@@ -246,13 +246,15 @@ const WISH = (T, i = 0) => ({ aLx: 2.7 + Math.sin(T * 6 + i) * .15, aRx: 2.7 - M
 //   Mama una fracción antes: celebra con los brazos arriba entre chispas doradas; Papa llega tarde y se tapa la cara. Golpe de zoom + zoom lento.
 shot(0, 'C', 'hook', L => { room('SZ', L, { dawn: true }); const X = SZX; SZ.quilt.position.y = 4.55;
   const uM = easeOut(clamp((L.lt - .28) / .16)), uP = easeOut(clamp((L.lt - .62) / .16));
-  riseBed(mama, X + 2.3, -6.6, uM, L, uM > .9 ? { aLx: lerp(.3, 2.8, clamp((L.lt - .42) / .14)), aRx: lerp(.3, 2.8, clamp((L.lt - .42) / .14)), aLz: .5, aRz: .5, aLe: .3, aRe: .3, headX: -.25 } : {});
-  riseBed(papa, X - 2.3, -6.6, uP, L, uP > .9 ? { aRx: 2.3, aRz: -.45, aRe: 2.35, headX: .3 } : {});
+  const pump = L.lt > .42 ? Math.sin((L.lt - .42) * 26) * .35 : 0;
+  riseBed(mama, X + 2.3, -6.6, uM, L, uM > .9 ? { aLx: lerp(.3, 2.8, clamp((L.lt - .42) / .14)) + pump, aRx: lerp(.3, 2.8, clamp((L.lt - .42) / .14)) - pump, aLz: .5, aRz: .5, aLe: .3, aRe: .3, headX: -.25, headZ: pump * .4 } : {});
+  if (L.lt > .42) mama.root.position.y += Math.abs(Math.sin((L.lt - .42) * 13)) * .7;
+  riseBed(papa, X - 2.3, -6.6, uP, L, uP > .9 ? { aRx: 2.3, aRz: -.45, aRe: 2.35, headX: .3, headZ: Math.sin(L.lt * 18) * .25 } : {});
   if (L.lt < .28) sleepF(mama, L.T); else if (L.lt < .42) mama.setFace({ eyes: 'wide', mouth: 'o' }); else laughF(mama, L.T);
   if (L.lt < .62) sleepF(papa, L.T); else cara(papa, L.T, { eyes: 'squint', mouth: 'grimace' });
   if (L.lt > .42) { SPK.at(hp(mama).add(V(0, -1.5, 0)), L.T, clamp((L.lt - .42) / .2), 2.4, 6, 26); badge('gold', 'ERSTE!', W / 2, H * .17, (L.lt - .45) / .2, 1, 1.1); }
   show(WK[0], X + 10, 3.4, -8.2, -.3, .9); clockAt(WK[0], '6:00', '#ffd23f');
-  cm([X + 3.4, 11, 13, X, 7.2, -5.4, 48], [X + 2.6, 10.2, 10, X, 7.4, -5.6, 46], L.k); sh(V(X, 0, -2), 20); },
+  cm([X + 7, 12, 14.5, X - 1.2, 5.0, -5.8, 48], [X + 2.2, 10.8, 11.5, X + 1.3, 5.3, -6, 46], L.k, easeOut); if (L.lt > .44 && L.lt < .7) { const q = (.7 - L.lt) * .5; camera.position.x += Math.sin(L.T * 90) * q; camera.position.y += Math.cos(L.T * 77) * q; } sh(V(X, 0, -2), 20); },
   [[.02, 'zoom_fast', .7], [.28, 'cloth', .7], [.32, 'gasp_f', .5], [.45, 'magic_hit', .7], [.48, 'cheer', .45], [.62, 'cloth', .5], [.7, 'sigh', .5]]);
 // 2 «der morgens als Erster aufwacht,»: Marktplatz al amanecer: un vecino en pijama sale corriendo al centro y salta con los brazos arriba («1.»); detrás, otros tres llegan bostezando
 shot(1.30, 'W', null, L => { town(L, 'dawn'); const c = SL[0], run = clamp(L.lt / .7);

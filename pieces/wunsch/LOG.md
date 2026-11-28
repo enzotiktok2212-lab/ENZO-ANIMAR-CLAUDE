@@ -27,3 +27,4 @@ Hay una tarea programada cada hora («Retomar vídeo wunsch») que lee este arch
 
 ## Entregado (2026-11-28 11:51)
 renders/wunsch.mp4 (176 s, 5280 fotogramas) + portada-2/1 + descripción entregados. Tarea programada desactivada.
+- Corrección: sin sonido de inicio (solo campanita, también en 0 s); gancho centrado y más movido (rebote, brazos, sacudida de cámara). Re-render 0–45.
