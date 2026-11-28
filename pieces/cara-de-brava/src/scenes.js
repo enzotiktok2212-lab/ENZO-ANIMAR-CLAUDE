@@ -19,28 +19,58 @@ const shake = (lt, t0, a = 14, d = 6) => (lt > t0 ? Math.sin(lt * 80) * a * Math
 // a bubble above the subject: the tail points down to the head the camera centred (screen x 540)
 const say = (str, lt, t0, o = {}) => { if (lt > t0 - 0.05) cbBubble(str, o.x ?? 540, o.y ?? 520, o.tx ?? 540, o.ty ?? 700, { size: o.size || 60, t: TT - lt + t0 - 0.05 }); };
 
-// ---------------------------------------------------------------- the hook
-scene('hook', { z1: 1.0, ty: 980 }, (p, lt) => {
-  setRadial('#7b5cff', '#9b82ff', { cy: 900 });
-  speedLines(540, 900, 1);
-  const sem = cue(p, 'sem'), smile = lt > sem;
-  const jump = bounceY(lt, 0.05, 90) + (smile ? bounceY(lt, sem, 50) : 0);
-  const b = personAt(540, FEET + 120 + jump, 1.15, BIA(17, { eyes: 'open', mouth: smile ? 'grin' : 'flat', arms: smile ? ['wave', 'hip'] : ['hip', 'hip'], lean: wig(lt, 5, 0.05) }));
-  if (!smile) { steam(b.head[0], b.top - 10, lt); angerMark(b.head[0] + b.r * 0.9, b.head[1] - b.r * 0.8, 1.1, lt); }
-  else { cbHearts(b.head[0], b.top + 40, lt - sem, 6); sparkRing(b.head[0], b.head[1], b.r * 1.7, 8, 22); }
-  // the title: the question pops word by word in the top band
+// ---------------------------------------------------------------- the hook: three scenes in the first line
+// the title lives on absolute time, so it carries over the cuts between the three hook scenes
+function hookTitle() {
+  const t = TT, tc = (w) => { const x = WORDS.find((q) => nrm(q.w).startsWith(nrm(w))); return x ? x.t0 : 0; };
   cbDefer(() => {
-    const k1 = inK(lt, 0.0, 0.25), k2 = inK(lt, cue(p, 'cara') - 0.05, 0.25);
-    bigText('POR QUE É CHATO', 540, 420, 88, k1, { color: '#fff', rot: -0.03 });
-    bigText('TER CARA DE BRAVA?', 540 + shake(lt, cue(p, 'brava'), 10), 545, 96, k2, { color: CB.yellow, rot: 0.02 });
-    if (smile) { const k3 = inK(lt, sem, 0.25); ctx.save(); ctx.translate(540, 680); ctx.scale(k3, k3); ctx.rotate(-0.04); cbShape(cbP.rr(-250, -48, 500, 96, 48), '#ffffff', { flat: true, shade: 0, lw: 6 }); cbText('SEM ESTAR BRAVA', 0, 18, 52, { color: CB.red }); ctx.restore(); }
+    bigText('POR QUE É CHATO', 540, 420, 88, inK(t, 0.0, 0.25), { color: '#fff', rot: -0.03 });
+    bigText('TER CARA DE BRAVA?', 540 + shake(t, tc('brava'), 10), 545, 96, inK(t, tc('cara') - 0.05, 0.25), { color: CB.yellow, rot: 0.02 });
+    const ks = inK(t, tc('sem') - 0.05, 0.25); if (ks > 0) { ctx.save(); ctx.translate(540, 680); ctx.scale(ks, ks); ctx.rotate(-0.04); cbShape(cbP.rr(-250, -48, 500, 96, 48), '#ffffff', { flat: true, shade: 0, lw: 6 }); cbText('SEM ESTAR BRAVA', 0, 18, 52, { color: CB.red }); ctx.restore(); }
   });
-  cbConfetti('hook', 40);
+}
+// 1 "Por que é chato": the school corridor — she walks in scowling, steam, everyone steps aside
+scene('hookA', { z1: 1.0, ty: 1000 }, (p, lt) => {
+  setLockers({ c: '#5f7dd8' });
+  for (const [kx, i, d] of [[160, 0, -1], [920, 1, 1]]) personAt(kx + d * 120 * fadeK(lt, 0.15, 0.4), FEET + 20, 0.78, KID(i, { age: 'teen', eyes: 'wide', mouth: 'o', arms: ['cheek', 'cheek'], lean: d * 0.12 * fadeK(lt, 0.15, 0.4), key: 'hk' + i }));
+  const b = personAt(lerp(420, 540, EZ.o3(clamp(lt / 0.5))), FEET + 120 + walkY(lt, 2.4, 18), 1.12, BIA(17, { eyes: 'open', mouth: 'flat', arms: ['down', 'down'], lean: wig(lt, 7.5, 0.04) }));
+  steam(b.head[0], b.top - 10, lt); angerMark(b.head[0] + b.r * 0.9, b.head[1] - b.r * 0.8, 1.1, lt);
+  hookTitle();
 });
+// 2 "ter cara de brava": the bathroom mirror — her face and her reflection, the same brava look
+scene('hookB', { z1: 1.0, ty: 1000 }, (p, lt) => {
+  setBathroom();
+  const b = personAt(540, FEET + 180 + bounceY(lt, 0.0, 20), 1.25, BIA(17, { eyes: 'open', mouth: 'flat', arms: ['cheek', 'down'], lean: wig(lt, 3, 0.03) }));
+  angerMark(b.head[0] - b.r * 1.0, b.head[1] - b.r * 0.9, 1.0, lt);
+  hookTitle();
+});
+// 3 "sem estar brava": the park — she's having the best time with an ice cream… and still looks brava
+scene('hookC', { z1: 1.0, ty: 1000 }, (p, lt) => {
+  setOutside(); cbBunting(-20, 330, W + 40, 'party');
+  for (let i = 0; i < 3; i++) { const bx = mod(lt * 120 + i * 360, 1300) - 100, by = 560 + i * 60 + Math.sin(lt * 9 + i) * 14; cbLine([[bx - 24, by - Math.abs(Math.sin(lt * 16 + i)) * 16], [bx, by], [bx + 24, by - Math.abs(Math.sin(lt * 16 + i)) * 16]], { w: 6 }); }
+  const b = personAt(540, FEET + 130 + Math.abs(Math.sin(lt * 6)) * -30, 1.12, BIA(17, { eyes: 'open', mouth: 'grin', arms: ['wave', 'front'], lean: wig(lt, 5, 0.05), hold: (x, shY) => cbIceCream(70, shY + 120, 0.6, CB.pink) }));
+  cbHearts(b.head[0], b.top + 40, lt, 6); sparkRing(b.head[0], b.head[1], b.r * 1.7, 8, 22);
+  hookTitle();
+  cbConfetti('hookc', 30);
+});
+function setBathroom() {
+  cbRoom('#cfeaf2', '#e9e3d4', FLOOR, { pattern: 'tiles', tileFrom: 200, floorPattern: 'checker' });
+  // a big mirror behind her with her reflection (seen from the back: the puffs)
+  cbShape(cbP.rr(170, 230, 740, 760, 30), '#d9c7a3', { bb: [230, 990], shade: 8 });
+  ctx.save(); ctx.beginPath(); ctx.roundRect(196, 256, 688, 708, 22); ctx.clip();
+  const g = ctx.createLinearGradient(0, 256, 0, 964); g.addColorStop(0, '#e8f6fb'); g.addColorStop(1, '#bfe0ec'); ctx.fillStyle = g; ctx.fillRect(196, 256, 688, 708);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.moveTo(230, 964); ctx.lineTo(520, 256); ctx.lineTo(600, 256); ctx.lineTo(310, 964); ctx.fill();
+  ctx.restore();
+  cbShape(cbP.rr(120, FLOOR - 220, 840, 60, 14), '#ffffff', { bb: [FLOOR - 220, FLOOR - 160], shade: 6 });   // sink counter
+  cbShape(cbP.rr(470, FLOOR - 270, 26, 60, 8), '#b9c0c9', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.rr(470, FLOOR - 270, 80, 20, 8), '#b9c0c9', { flat: true, shade: 0, lw: 4 });
+  for (const [x, c] of [[240, CB.pink], [300, CB.mint], [820, '#ffd23f']]) cbShape(cbP.rr(x, FLOOR - 310, 40, 90, 12), c, { bb: [FLOOR - 310, FLOOR - 220], shade: 5 });
+  cbShape(cbP.rr(40, 300, 90, 520, 20), '#ff9fb5', { bb: [300, 820], shade: 8 });   // towel
+  cbLightWash(540, 200);
+}
 
 // ---------------------------------------------------------------- age cards (as in the series)
 scene('ageCard', { z1: 1.0, ty: 1040 }, (p, lt) => {
-  setRadial(p.c1 || '#ffd23f', p.c2 || '#ffe27a', { cy: 820 });
+  ({ 5: () => setBedroom(), 8: () => setSchool(['ABC']), 11: () => setUK(), 14: () => setLockers({ c: '#9be37a' }), 17: () => setStreet(), 26: () => setApartment(), 35: () => setHospital({ monitor: true }) }[p.age] || setHome)();
   cbDefer(() => {
     const k = inK(lt, 0.0, 0.3);
     ctx.save(); ctx.translate(540, 520); ctx.scale(k, k); ctx.rotate(-0.04 + wig(lt, 5, 0.02));
@@ -69,7 +99,7 @@ scene('puppy', { z1: 1.0, z2: 1.3 }, (p, lt) => {
   if (lt > 0.8) cbHearts(b.head[0], b.top, lt - 0.8, 5);
 });
 scene('bestDay', { z1: 1.05, ty: 960 }, (p, lt) => {
-  setRadial('#ffd23f', '#ffe27a', { cy: 860 });
+  setOutside(); cbBunting(-20, 300, W + 40, 'party'); cbFence(FLOOR - 120);
   // she spins round holding the puppy up, still with the brava face
   const spin = lt * 5;
   const b = personAt(540, FEET + 80 + bounceY(lt, 0.0, 30) + Math.abs(Math.sin(lt * 7)) * -24, 1.1, BIA(5, { eyes: 'open', mouth: 'grin', arms: ['high', 'high'], lean: Math.sin(spin) * 0.12,
@@ -99,7 +129,7 @@ scene('momAsk', { z1: 1.05, z2: 1.35, ty: 900 }, (p, lt) => {
   say('TÁ BRAVA COMIGO, FILHA?', lt, 0.0, { size: 56 });
 });
 scene('happyFace', { z1: 1.15, z2: 1.5, ty: 880 }, (p, lt) => {
-  setRadial('#ff9fb5', '#ffb9ca', { cy: 820 });
+  setHome();
   const feliz = cue(p, 'feliz');
   const b = personAt(540, FEET + 120 + bounceY(lt, 0.0, 30), 1.2, BIA(5, { eyes: 'open', mouth: lt > feliz - 0.2 ? 'grin' : 'smile', arms: ['front', 'front'], lean: wig(lt, 3, 0.04),
     hold: (x, shY) => cbPuppy(0, shY + 170, 0.5, lt, { tilt: 0.2 + Math.sin(lt * 4) * 0.2 }) }));
@@ -239,7 +269,7 @@ scene('friendAsk', { z1: 1.05, z2: 1.35, ty: 920 }, (p, lt) => {
 });
 // ---------------------------------------------------------------- the comment call
 scene('squad', { z1: 1.0, z2: 1.3, ty: 940 }, (p, lt) => {
-  setRadial('#5bc0ff', '#7fd0ff', { cy: 860 });
+  setUK();
   // the whole group jumps for the photo… she stands in the middle with the brava face
   const xs = [150, 340, 540, 740, 930];
   xs.forEach((x, i) => {
@@ -250,7 +280,7 @@ scene('squad', { z1: 1.0, z2: 1.3, ty: 940 }, (p, lt) => {
   cbConfetti('sq', 30);
 });
 scene('comment', { z1: 1.0, z2: 1.25, ty: 1060 }, (p, lt) => {
-  setRadial('#ff9fb5', '#ffb9ca', { cy: 900 });
+  setBedroom();
   personAt(540, FEET + 120 + bounceY(lt, 0.0, 20), 0.95, BIA(17, { eyes: 'open', mouth: 'smile', arms: ['down', 'wave'] }));
   // a comment box types her name; a heart counter climbs
   cbDefer(() => {
@@ -310,7 +340,7 @@ scene('manager', { z1: 1.05, z2: 1.35, ty: 920 }, (p, lt) => {
   if (lt > sorri) { say('SORRI MAIS!', lt, sorri, { size: 66 }); sparkRing(g.head[0], g.head[1], g.r * 1.5, 6, 18); }
 });
 scene('smileMore', { z1: 1.15, z2: 1.5, ty: 880 }, (p, lt) => {
-  setRadial('#ffd23f', '#ffe27a', { cy: 820 });
+  setShop();
   // the smile stretches wider and wider — the brows stay where they are; an eye twitch
   const b = personAt(540, FEET + 120, 1.18, BIA(17, { eyes: 'open', mouth: 'shout', arms: ['cheek', 'cheek'], lean: Math.sin(lt * 30) * 0.015, blush: 0.8, top: { type: 'shirt', color: '#ff9fb5' } }));
   capOn(b);
@@ -379,7 +409,7 @@ scene('night', { z1: 1.0, z2: 1.3, ty: 900 }, (p, lt) => {
   for (let i = 0; i < 4; i++) if (mod(lt * 7 + i, 4) < 0.6) cbText(['tac', 'tic'][i % 2], 400 + i * 90, FEET - 300 - i * 20, 36, { color: '#fff', stroke: 8 });
 });
 scene('fact01', { z1: 1.0, ty: 1060 }, (p, lt) => {
-  setCard('#5bc0ff');
+  setNight(); cbTable(FEET + 40, 60, 1020, '#8a6143');
   // a stopwatch: the hand flicks round one tenth of a second; faces flash past being judged
   const ang = clamp((lt - 0.2) / 0.5) * TAU * 0.1 * 10;
   cbStopwatch(540, 1000, 1.25, ang); if (globalThis.FOCUS) { const m = ctx.getTransform(); FOCUS.push({ key: 'watch', x: m.a * 540 + m.e, y: m.d * 1000 + m.f, r: 140 * m.a }); }
@@ -387,7 +417,7 @@ scene('fact01', { z1: 1.0, ty: 1060 }, (p, lt) => {
   cbCard([{ text: '0,1 SEGUNDO', size: 96, color: CB.red }, { text: 'pra julgar um rosto', size: 46 }, { text: 'Willis & Todorov · Psychological Science, 2006', size: 24, color: '#8a7f75', weight: 700 }], 540, 520, { t: p.base + 0.15 });
 });
 scene('brows', { z1: 1.0, ty: 1000 }, (p, lt) => {
-  setRadial('#ffe1d6', '#ffd0c0', { cy: 900 });
+  setBathroom();
   const b = personAt(540, FEET + 260, 1.35, BIA(26, { eyes: 'open', mouth: 'flat', arms: ['down', 'down'], lean: wig(lt, 1, 0.01) }));
   // a red marker circles the brows, then the card
   const u = clamp((lt - 0.15) / 0.5);
@@ -411,12 +441,19 @@ scene('computer', { z1: 1.0, z2: 1.2, ty: 1000 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- Brazil: "cara de poucos amigos"… but many
-function setBrazil() {
-  fillAll('#1f9a4a'); ctx.save(); ctx.translate(540, 820); ctx.rotate(Math.sin(TT * 0.8) * 0.02);
-  cbShape(cbP.poly([[0, -620], [820, 0], [0, 620], [-820, 0]]), '#ffd21f', { flat: true, shade: 0, lw: 8 });
-  cbShape(cbP.ell(0, 0, 340, 340), '#2b4ea2', { flat: true, shade: 0, lw: 8 });
-  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 340, 0, TAU); ctx.clip(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 50; ctx.beginPath(); ctx.arc(-60, 480, 620, -Math.PI * 0.72, -Math.PI * 0.2); ctx.stroke(); const R = RNG('st'); ctx.fillStyle = '#fff'; for (let i = 0; i < 22; i++) { ctx.beginPath(); ctx.arc(R.r(-260, 260), R.r(-20, 280), 6, 0, TAU); ctx.fill(); } ctx.restore();
-  ctx.restore();
+function setBrazil() {   // a Brazilian beach promenade: sea, sugarloaf hill, palms, flags, the wavy black-and-white sidewalk
+  const g = ctx.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, '#7fd0ff'); g.addColorStop(1, '#d6f2ff'); ctx.fillStyle = g; ctx.fillRect(-200, -200, W + 400, 900);
+  cbShape(cbP.ell(860, 260, 70, 70), '#ffe25e', { bb: [190, 330], shade: 6, rim: false });
+  cbShape(cbP.smooth([[-100, 720], [120, 560], [260, 420], [360, 470], [430, 720]]), '#5c8f63', { bb: [420, 720], shade: 10 });   // the hill
+  cbShape(cbP.smooth([[600, 720], [700, 600], [820, 640], [1000, 560], [1180, 720]]), '#6fa274', { bb: [560, 720], shade: 8 });
+  const sg = ctx.createLinearGradient(0, 700, 0, 860); sg.addColorStop(0, '#2fa6d9'); sg.addColorStop(1, '#5ccfe6'); ctx.fillStyle = sg; ctx.fillRect(-200, 700, W + 400, 160);
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 5; for (let i = 0; i < 4; i++) { ctx.beginPath(); for (let x = -200; x < W + 200; x += 20) ctx.lineTo(x, 740 + i * 30 + Math.sin(x * 0.03 + TT * 2 + i) * 6); ctx.stroke(); }
+  ctx.fillStyle = '#f6e3b4'; ctx.fillRect(-200, 860, W + 400, 200);   // sand
+  // the promenade: black and white waves
+  ctx.fillStyle = '#f7f3ea'; ctx.fillRect(-200, 1060, W + 400, H);
+  ctx.fillStyle = '#2e2a2a'; for (let r = 0; r < 9; r++) { const y0 = 1080 + r * 110; ctx.beginPath(); ctx.moveTo(-200, y0); for (let x = -200; x <= W + 200; x += 10) ctx.lineTo(x, y0 + Math.sin(x * 0.012 + r) * 30); for (let x = W + 200; x >= -200; x -= 10) ctx.lineTo(x, y0 + 40 + Math.sin(x * 0.012 + r) * 30); ctx.fill(); }
+  for (const px of [60, 1010]) { cbShape(cbP.rr(px - 14, 520, 28, 560, 10), '#a8754f', { bb: [520, 1080], shade: 5 }); for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.55 + Math.sin(TT * 2 + i) * 0.05; cbShape(cbP.ell(px + Math.cos(a) * 110, 520 + Math.sin(a) * 60, 120, 26, a), '#3f9a5a', { flat: true, shade: 0, lw: 4 }); } }
+  cbBunting(-20, 180, W + 40, 'br');
 }
 scene('brazil', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
   setBrazil();
@@ -443,7 +480,7 @@ scene('many', { z1: 1.0, z2: 1.25, ty: 980 }, (p, lt) => {
 
 // ---------------------------------------------------------------- the share call
 scene('share', { z1: 1.0, z2: 1.15, ty: 960 }, (p, lt) => {
-  setRadial('#b89cff', '#cbb6ff', { cy: 900 });
+  setBedroom();
   const manda = cue(p, 'manda'), sent = lt > manda + 0.35;
   // a hand holds the phone: the share sheet, her friend's angry-looking avatar gets picked, the plane flies
   const py = 980 + Math.sin(lt * 2) * 8;
@@ -461,7 +498,7 @@ scene('share', { z1: 1.0, z2: 1.15, ty: 960 }, (p, lt) => {
   if (lt < manda) for (let i = 0; i < 2; i++) { const u = mod(lt * 1.2 + i / 2, 1); ctx.save(); ctx.globalAlpha = 1 - u; cbText('?', i ? 960 : 120, 1000 - u * 200, 110, { color: '#fff', stroke: 14 }); ctx.restore(); }
 });
 scene('swear', { z1: 1.1, z2: 1.4, ty: 900 }, (p, lt) => {
-  setRadial('#ffd23f', '#ffe27a', { cy: 860 });
+  setApartment();
   const juro = cue(p, 'Juro'), j = lt > juro - 0.1;
   const b = personAt(540, FEET + 140 + (j ? bounceY(lt, juro - 0.1, 30) : 0), 1.1, BIA(26, { eyes: 'open', mouth: 'smile', arms: j ? ['front', 'high'] : ['down', 'wave'], lean: wig(lt, 3, 0.03) }));
   cbHearts(b.head[0], b.top + 20, lt, 5);
@@ -478,7 +515,7 @@ scene('born', { z1: 1.0, z2: 1.3 }, (p, lt) => {
   sparkRing(540, b.head[1], 300, 8, 16);
 });
 scene('eyesOpen', { z1: 1.0, ty: 980 }, (p, lt) => {
-  setCard('#ffd0dc');
+  setHospital({ monitor: true }); cbCrib(540, FEET + 120, 1.6, false);
   const op = cue(p, 'olhos') - 0.05, open = lt > op;
   ctx.save(); ctx.translate(540, 1100); ctx.scale(2.6, 2.6);
   cbBaby(0, Math.sin(lt * 2) * 3, 1, { blanket: '#ff9fb5', skin: HERO_SKIN, eyes: open ? 'open' : 'closed', mouth: open ? 'flat' : 'smile', bow: CB.pink, rbf: open ? clamp((lt - op) / 0.3) : 0 });
@@ -487,7 +524,7 @@ scene('eyesOpen', { z1: 1.0, ty: 980 }, (p, lt) => {
   if (open) sparkRing(540, 1000, 260, 6, 18);
 });
 scene('furious', { z1: 1.0, ty: 1000 }, (p, lt) => {
-  setRadial('#ff6b5b', '#ff8a7a', { cy: 900 });
+  setHospital({ monitor: true }); ctx.save(); ctx.fillStyle = 'rgba(40,30,60,0.25)'; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore();
   // the same baby… with the brava face; a thunder cloud over her
   const sh = shake(lt, 0.02, 12, 4);
   ctx.save(); ctx.translate(540 + sh, 1120); ctx.scale(2.6, 2.6);
@@ -502,7 +539,7 @@ scene('furious', { z1: 1.0, ty: 1000 }, (p, lt) => {
   cbDefer(() => bigText('FURIOSA', 540 + shake(lt, 0, 10, 3), 470, 140, inK(lt, 0.0, 0.25), { color: CB.yellow, rot: -0.05 }));
 });
 scene('sameFace', { z1: 1.0, ty: 1000 }, (p, lt) => {
-  setSplit('#ff9fb5', '#b89cff');
+  setHospital({ monitor: false });
   // her face and the baby's face side by side, the same brows; a mirror "=" pops between
   const k1 = inK(lt, 0.0, 0.3), k2 = inK(lt, 0.15, 0.3);
   ctx.save(); ctx.translate(300, 980); ctx.scale(k1, k1); cbHead(0, 0, 190, { skin: HERO_SKIN, hair: { style: 'puffs', color: HERO_HAIR }, eyes: 'open', mouth: 'flat', rbf: 1, key: 'sf1', focus: 'bia', look: Math.sin(lt * 3) * 0.5 }); ctx.restore();

@@ -5,7 +5,9 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Por', 'hook'],
+  ['Por', 'hookA'],
+  ['ter', 'hookB'],
+  ['sem', 'hookC'],
   ['Aos', 'ageCard', { title: '5 ANOS', age: 5, c1: '#ffd23f', c2: '#ffe27a' }],
   ['você', 'puppy'],
   ['Melhor', 'bestDay'],

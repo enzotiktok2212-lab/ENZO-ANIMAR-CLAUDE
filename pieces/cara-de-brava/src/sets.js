@@ -162,3 +162,20 @@ cbBaby = function (x, y, s, o = {}) {
   if (o.bow) cbBow(0, -100, 1, o.bow);
   ctx.restore();
 };
+// a shopping street (age 17): colourful shop fronts, awnings, a lamp post, the sidewalk
+function setStreet() {
+  const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#7fd0ff'); g.addColorStop(1, '#d6f2ff'); ctx.fillStyle = g; ctx.fillRect(-200, -200, W + 400, FLOOR + 200);
+  cbClouds(-100, 120, W + 200, 300, 'st');
+  const fronts = [['#ffb4c8', '#ff5f8f'], ['#ffe08a', '#3fbfa6'], ['#b89cff', '#ffd23f'], ['#9fe3cf', '#ff7a59']];
+  fronts.forEach(([wall, aw], i) => {
+    const x = -60 + i * 300;
+    cbShape(cbP.rr(x, 300, 290, FLOOR - 290, 4), wall, { bb: [300, FLOOR], shade: 10 });
+    for (let k = 0; k < 2; k++) cbWindow(x + 40 + k * 120, 360, 90, 110, (wx, wy, ww, wh) => { ctx.fillStyle = '#cfe9ff'; ctx.fillRect(wx, wy, ww, wh); }, { frame: '#fffaf2', cross: false });
+    for (let k = 0; k < 6; k++) cbShape(cbP.rr(x + 10 + k * 46, 640, 46, 70, 0), k % 2 ? '#ffffff' : aw, { flat: true, shade: 0, lw: 3.5 });
+    cbShape(cbP.rr(x + 30, 760, 230, FLOOR - 760, 6), '#cfe9ff', { bb: [760, FLOOR], shade: 6 });
+  });
+  cbLine([[540, FLOOR + 40], [540, 520]], { w: 12, c: '#3a3f48' }); cbShape(cbP.ell(540, 510, 34, 24), '#fff6c2', { flat: true, shade: 0, lw: 4 });
+  const sg = ctx.createLinearGradient(0, FLOOR, 0, H); sg.addColorStop(0, '#cfc6b8'); sg.addColorStop(1, '#e8e1d4'); ctx.fillStyle = sg; ctx.fillRect(-200, FLOOR, W + 400, H);
+  ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 3; for (let x = -200; x < W + 200; x += 120) { ctx.beginPath(); ctx.moveTo(x, FLOOR); ctx.lineTo(x - 80, H); ctx.stroke(); }
+  cbLightWash(800, 300);
+}

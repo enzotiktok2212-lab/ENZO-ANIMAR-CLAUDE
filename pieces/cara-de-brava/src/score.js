@@ -98,8 +98,8 @@
   const WT = (sc, w, k = 0) => BT0(sc, k) + cue({ base: BT0(sc, k) }, w);
   // the hook: the very first frame
   sub(0, 0.9); noiseHit(0, 0.6, 'highpass', 4000, 0.7, 0.35, 0, 0.4); whoosh(0, 0.25, 0.5, false); stamp(0.06, 0.5);
-  pop(0.05, 0.35, 420); stamp(WT('hook', 'brava') - 0.05, 0.45); for (let k = 0; k < 3; k++) noiseHit(0.3 + k * 0.45, 0.3, 'bandpass', 900, 1, 0.12);   // the steam
-  pop(WT('hook', 'sem') - 0.05, 0.35, 520); chime(WT('hook', 'sem'), [nz('A5'), nz('E6')], 0.1); boing(WT('hook', 'sem') + 0.05, 0.22);
+  pop(0.05, 0.35, 420); stamp(WT('hookB', 'brava') - 0.05, 0.45); for (let k = 0; k < 3; k++) noiseHit(0.3 + k * 0.45, 0.3, 'bandpass', 900, 1, 0.12);   // the steam
+  pop(BT0('hookC') + 0.02, 0.35, 520); chime(BT0('hookC') + 0.05, [nz('A5'), nz('E6')], 0.1); boing(BT0('hookC') + 0.1, 0.22); for (let k = 0; k < 3; k++) blip(BT0('hookC') + 0.3 + k * 0.15, 2600, 3400, 0.05, 0.06);
   BEAT_SRC.forEach(([t, sc]) => { if (sc !== 'ageCard') return; pop(t + 0.02, 0.35, 340); partyHorn(t + 0.1, 0.12); ding(t + 0.2, 0.12); whoosh(t + 0.08, 0.25, 0.25, true); boing(t + 0.4, 0.15, 260); });
   // 5: the puppy
   { const t = BT0('puppy'); pop(t + 0.15, 0.4, 300); cheer(t + 0.25, 0.1, 0.8); boing(t + 0.3, 0.3, 220); for (let k = 0; k < 3; k++) blip(t + 0.9 + k * 0.16, 1400, 1900, 0.06, 0.12); fall(t + 0.5, 0.25, 0.08); }
