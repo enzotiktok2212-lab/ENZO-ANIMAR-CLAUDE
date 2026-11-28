@@ -191,7 +191,7 @@ export function thronsaal(scene, X) { const g = G(scene, X); const r = RNG(77);
   for (let k = 0; k < 3; k++) { box(34 - k * 2, 1, 2.2, st, .05, g, 0, .5 + k, -73.9 - k * 2.2); box(10, .06, 2.2, rd, 0, g, 0, 1.03 + k, -73.9 - k * 2.2); }
   const top = 2.5, zt0 = -80.5, zt1 = -103;   // plataforma de y = 0 a 3 entre z = -80.5 y -103, con hueco
   box(30, 3, 2.4 + .1, st, .05, g, 0, 1.5, -79.3); // borde delantero (z -78.1 a -80.5)
-  box(13, 3, 22.5, st, .05, g, -10.5, 1.5, -91.75); box(13, 3, 22.5, st, .05, g, 10.5, 1.5, -91.75); box(8, 3, 12.5, st, .05, g, 0, 1.5, -96.75);
+  box(13, 3, 22.5, st, .05, g, -10.5, 1.5, -91.75); box(13, 3, 22.5, st, .05, g, 10.5, 1.5, -91.75); const BACK = box(8, 3, 12.5, st, .05, g, 0, 1.5, -96.75);
   for (const s of [-1, 1]) box(1, .2, 22, GOLD(), .02, g, s * 4.3, 3.05, -91.5);
   const SLAB = G(g, 0, 0, -85.25); box(8, 3, 9.5, st, .05, SLAB, 0, 1.5, 0); box(8, .08, 9.5, rd, 0, SLAB, 0, 3.04, 0); const TH = thron(SLAB, .9); TH.position.set(0, 3, -1.2);
   // pasadizo: pozo con paredes de piedra y escalera que baja hacia -z, antorchas
@@ -199,8 +199,8 @@ export function thronsaal(scene, X) { const g = G(scene, X); const r = RNG(77);
   const sM = new THREE.MeshStandardMaterial({ map: rep(stoneT, 2, 6), roughness: .95 });
   for (const s of [-1, 1]) box(.6, 46, 40, sM, 0, g, s * 4.3, -20, -100); box(8, 46, .6, sM, 0, g, 0, -20, -80.2);
   for (let k = 0; k < 24; k++) box(8, 1.1, 1.7, mat(0x8a7a64, { roughness: .9 }), .05, g, 0, 2.4 - (k + 1) * 1.1, -81.2 - k * 1.6);
-  box(8, .6, 40, sM, 0, g, 0, -14, -100).position.y = 6; // techo del pasadizo por encima del final de la losa (se ve oscuro)
-  const glowT = canvasTex(64, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,150,40,0)'); gr.addColorStop(1, 'rgba(255,170,60,1)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  { const c = box(8.6, .8, 36.4, sM, 0, g, 0, -7, -105); c.rotation.x = -.6; }   // techo inclinado del pasadizo (bajo el estrado)
+    const glowT = canvasTex(64, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,150,40,0)'); gr.addColorStop(1, 'rgba(255,170,60,1)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(8, 16), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false })); glow.position.set(0, -20, -112); g.add(glow); glow.userData.noOutline = true;
   const TORCH = []; for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const t = G(g, s * 3.8, -1 - k * 6, -84 - k * 8.5); box(.3, 1.2, .3, mat(0x4a3220), .05, t, 0, 0, 0); const f = sphere(.35, glowM(0xff8a2a, 3), t, 0, .9, 0, 8, 6); f.scale.y = 1.6; TORCH.push(f); }
   // lámparas de araña
@@ -209,13 +209,14 @@ export function thronsaal(scene, X) { const g = G(scene, X); const r = RNG(77);
     for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; sphere(.2, glowM(0xffd890, 2.2), c, Math.cos(a) * 1.8, 1.9, Math.sin(a) * 1.8, 8, 6); } sphere(.5, mat(0xe8f4ff, { roughness: .05, metalness: .3, transparent: true, opacity: .8 }), c, 0, -.6, 0, 12, 10); CHAND.push(c); }
   // macetas con plantas y jarrones junto a las columnas
   for (let k = 0; k < 5; k++) for (const s of [-1, 1]) { const v = G(g, s * 27, 0, -60 + k * 22); cyl(1.2, .9, 2.4, mat(0x1a4a8a, { roughness: .3 }), 14, v, 0, 1.2, 0); for (let i = 0; i < 6; i++) sphere(1 + r() * .4, mat([0x2e6a26, 0x3a7a2e][i % 2], { roughness: .9 }), v, (r() - .5) * 1.6, 3 + r() * 1.4, (r() - .5) * 1.6, 8, 6); }
-  shadow(g); return { g, SLAB, TH, DOORS, CHAND, TORCH, glow, outside }; }
+  shadow(g); return { g, SLAB, TH, DOORS, CHAND, TORCH, glow, outside, BACK }; }
 // mundo subterráneo (X): túnel de piedra con antorchas (z de 0 a -60) y cámara redonda (centro (0, 0, -95), radio 30) con la estatua gigante de un rey,
 // retratos de reyes, trono viejo con polvo y telarañas, coronas por el suelo y una lápida «DIE WAHRE GESCHICHTE».
 export function unterwelt(scene, X) { const g = G(scene, X); const r = RNG(91);
   const stoneT = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#5a4c3e'; c.fillRect(0, 0, w, h); c.fillStyle = '#6a5a48'; for (let y = 0; y < h; y += 24) for (let x = (y / 24) % 2 * 20; x < w; x += 40) c.fillRect(x + 1, y + 1, 37, 21); const rr = RNG(4); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(0,0,0,${rr() * .2})`; c.fillRect(rr() * w, rr() * h, 3, 3); } });
   const sM = new THREE.MeshStandardMaterial({ map: rep(stoneT, 6, 3), roughness: .95 }), fM = new THREE.MeshStandardMaterial({ map: rep(stoneT, 4, 20), roughness: .95 });
   plane(12, 70, fM, g, 0, 0, -30); for (const s of [-1, 1]) box(1, 14, 70, sM, 0, g, s * 6.5, 7, -30); box(14, 1, 70, sM, 0, g, 0, 14, -30);
+  box(14, 14, 1, sM, 0, g, 0, 7, 4.5); for (let s = 0; s < 4; s++) box(12, 1, 1.4, mat(0x7a6a58, { roughness: .9 }), .05, g, 0, .5 + s, 3.4 - s * .0 - s * 1.2 + 0); // fondo del túnel: muro y escalones
   for (let k = 0; k < 10; k++) box(14, 1.2, 1.2, mat(0x4a3a2a, { roughness: .9 }), .05, g, 0, 13.4, -2 - k * 7);
   const TORCH = []; for (let k = 0; k < 5; k++) for (const s of [-1, 1]) { const t = G(g, s * 5.8, 7, -6 - k * 12); box(.4, 1.6, .4, mat(0x4a3220), .05, t, 0, 0, 0); const f = sphere(.4, glowM(0xff8a2a, 3), t, 0, 1.1, 0, 8, 6); f.scale.y = 1.6; TORCH.push(f); }
   // cámara

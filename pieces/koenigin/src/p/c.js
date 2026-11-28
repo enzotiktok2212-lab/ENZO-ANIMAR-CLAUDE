@@ -21,8 +21,8 @@ const POLA = P_(polaroid(scene, 1));
 RS.push(() => { TS.DOORS.forEach(d => d.rotation.y = 0); });
 
 // 53 «Am nächsten Morgen»: el palacio por la mañana; los chicos con traje suben la escalinata; pantalla «EHEFRAU-ZUTEILUNG 9:00»
-shot(59.45, 'Z', 'punch', L => { stadt(L, 'dawn', 'zuteilung'); JUNGS.slice(0, 10).forEach((c, i) => { walk(c, L, (i % 5 - 2) * 3.4, -20 + Math.floor(i / 5) * 5 - 6, PI, 2.2, i, { expr: 'worried', mouth: 'flat' }); });
-  cm([12, 6.4, -38, 0, 6, -22, 50], [10, 6.2, -36, 0, 6, -22, 50], L.k); SHC = V(0, 0, -25); },
+shot(59.45, 'Z', 'punch', L => { stadt(L, 'dawn', 'zuteilung'); JUNGS.slice(0, 10).forEach((c, i) => { walk(c, L, (i % 5 - 2) * 3.4 - 2, -24 + Math.floor(i / 5) * 5, PI + .5, 2.2, i, { expr: 'worried', mouth: 'flat' }); });
+  cm([17, 7, -26, -2, 9, -44, 50], [15, 6.8, -25, -2, 9, -44, 50], L.k); SHC = V(0, 0, -30); },
   [[.02, 'bell_big', .5], [.1, 'rooster', .3], [.3, 'steps', .5]]);
 // 54 «standen fünfhundert Jungs»: la sala del trono desde arriba de las puertas: filas y filas de chicos a los lados de la alfombra; «500»
 shot(60.21, 'W', null, L => { saal(L, { z: -30 }); reihen(L); put(ich, TSX + ICHSLOT[0], 0, ICHSLOT[1], PI / 2 - .6); cara(ich, L.T, { expr: 'worried', mouth: 'flat' }); queenSit(L); wachenStand(L);
@@ -120,7 +120,7 @@ shot(83.0, 'W', null, L => { saal(L, { z: -20 }); const t = L.lt; pose(papa, TSX
   [[.4, 'throw', .7], [.5, 'whoosh', .6]]);
 // 74 «Polaroid zu.»: la Polaroid vuela girando por el aire y la atrapo con las dos manos
 shot(84.14, 'R', null, L => { saal(L, { z: -34 }); const t = L.lt, k = clamp(t / .6); pose(ich, TSX, 0, -34, 0, L, k < 1 ? { aLx: 2.6, aRx: 2.6, aLz: .2, aRz: .2, aLe: .3, aRe: .3, headX: -.3 } : { aLx: 1.5, aRx: 1.5, aLe: .5, aRe: .5, aLz: -.3, aRz: -.3 }, k < 1 ? 'shock' : 'happy', { mouth: 'o' });
-  const h = handW(ich).lerp(handW(ich, 'L'), .5); show(POLA, 0, 0, 0, 0, .9); POLA.position.copy(V(TSX - 7, 8, -30).lerp(h.add(V(0, -.2, .6)), easeOut(k))); POLA.rotation.set(k < 1 ? t * 16 : 0, k < 1 ? t * 9 : 0, 0);
+  const h = handW(ich).lerp(handW(ich, 'L'), .5); show(POLA, 0, 0, 0, 0, .9); POLA.position.copy(V(TSX - 7, 4.5, -30).lerp(h.add(V(0, -.7, .7)), easeOut(k))); POLA.rotation.set(k < 1 ? t * 16 : 0, k < 1 ? t * 9 : 0, 0);
   onBody(ich, 12, .45, .14, 46, L.k, 10.6, .4, 3.4); },
   [[.05, 'whoosh_soft', .6], [.6, 'clack', .6], [.65, 'paper', .5]]);
 // 75 «Die Farben waren noch perfekt.»: la Polaroid de cerca en mis manos: colores vivos; destellos
