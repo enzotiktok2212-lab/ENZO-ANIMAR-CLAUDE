@@ -4,3 +4,7 @@ review*/
 node_modules
 src/index.js
 dbg2.mjs
+rv*/
+rvq*/
+rv2*.log
+__pycache__/

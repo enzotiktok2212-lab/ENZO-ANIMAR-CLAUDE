@@ -158,11 +158,11 @@ shot(12.37, 'P', null, L => { cueva(L); const R = [EXS[12], EXS[13], EXS[14], EX
 // 14 «haben die Leute so viel gedampft,»: la cueva se llena de nubes, todos echan humo a la vez
 shot(13.9, 'R', null, L => { cueva(L); const R = [EXS[12], EXS[13], EXS[14], EXS[15], EXS[16], EXS[17]];
   R.forEach((c, i) => { const x = HX - 7.5 + i * 3, z = -26 + (i % 2) * 3; put(c, x, 0, z, (i - 2.5) * -.12); vaper(c, L, L.t0 - .6 + i * .08, .3, { expr: 'joy', pow: 6, size: 1.3, n: 40, up: 1.2, bg: true }); });
-  SMK.haze(V(HX, 12, -30), L.T, 40, 22, 4, 10, 8, .55, 3); cm([HX - 4, 6, 4, HX, 5, -26, 48], [HX + 4, 6, 2, HX, 5, -26, 48], L.k); SHC = V(HX, 0, -26); },
+  SMK.haze(V(HX, 13, -32), L.T, 30, 20, 3, 8, 5, .3, 3); cm([HX - 4, 6, 4, HX, 5, -26, 48], [HX + 4, 6, 2, HX, 5, -26, 48], L.k); SHC = V(HX, 0, -26); },
   [[.05, 'big_puff', .8], [.5, 'cough_group', .5], [.8, 'fire_crackle', .5]]);
 // 15 «dass wir es heute brauchen.»: la calle de hoy: todos caminan con su vape, nubes por encima
 shot(15.34, 'W', null, L => { strasseS(L); [EXS[18], EXS[19], EXS[20], EXS[21]].forEach((c, i) => { const x = SX - 6 + i * 4, z = 12 - (i % 2) * 6; put(c, x, Math.abs(Math.sin(L.T * 9 + i)) * .1, z + L.lt * 2.2, 0); POST.push(() => toCam(c));
-    vapeLoop(c, L, i, { per: 1.4, inh: .3, expr: 'happy', pose: { lLx: Math.sin(L.T * 9 + i) * .5, lRx: -Math.sin(L.T * 9 + i) * .5, aLx: -Math.sin(L.T * 9 + i) * .4 } }); });
+    vapeLoop(c, L, i, { bg: false, per: 1.4, inh: .3, expr: 'happy', pose: { lLx: Math.sin(L.T * 9 + i) * .5, lRx: -Math.sin(L.T * 9 + i) * .5, aLx: -Math.sin(L.T * 9 + i) * .4 } }); });
   cm([SX - 2, 6, 34, SX, 4.4, 12, 46], [SX + 2, 5.6, 32, SX, 4.4, 13, 44], L.k); top('HEUTE', (L.lt - .1) * 3, 'cyan', .14); SHC = V(SX, 0, 12); },
   [[.05, 'street_amb', .6], [.3, 'footsteps', .5], [.6, 'vape_puff', .5]]);
 // 16 «Keine Vape,»: un vecino sin vape: se agarra el cuello, cara morada, nadie le ayuda
@@ -221,7 +221,7 @@ shot(33.31, 'Z', 'punch', L => { stadt(L); crowdBox(L, -22, 22, -10, 10, 22, 9, 
   cm([0, 9, 30, 0, 9, -26, 50], [0, 11, 24, 0, 10, -26, 48], L.k); SHC = V(0, 0, -10); }, [[.02, 'crowd_cheer', .8], [.2, 'fanfare', .6], [.6, 'party_horn', .5]]);
 // 33 «Die größte Wolke gewinnt»: un concursante en el escenario echa una nube que sube por encima de la plaza
 shot(34.82, 'F', null, L => { stadt(L); const c = EXS[29]; put(c, 6, 4, -23, -.2); vaper(c, L, L.t0 - .2, .3, { expr: 'determined', size: 3, pow: 12, n: 90, up: 2.5, dirUp: 1.4, life: 3.4 });
-  crowdBox(L, -16, 16, -12, -4, 10, 10, { mode: 'look', face: V(4, 14, -23), expr: 'shock' }); cm([8, 7, 4, 6, 10, -23, 50], [9, 6.4, 2, 6, 12, -23, 52], L.k); SHC = V(6, 0, -20); top('GRÖSSTE WOLKE', (L.lt - .2) * 3, 'gold', .13, .9); },
+  crowdBox(L, -16, 16, -12, -4, 10, 10, { mode: 'look', face: V(4, 14, -23), expr: 'shock' }); cm([8, 12, 4, 6, 9.6, -23, 50], [9, 11.4, 2, 6, 11.6, -23, 52], L.k); SHC = V(6, 0, -20); top('GRÖSSTE WOLKE', (L.lt - .2) * 3, 'gold', .13, .9); },
   [[.05, 'inhale_long', .7], [.4, 'big_puff', 1], [.7, 'crowd_oooh', .6]]);
 // 34 «die Goldene Vape,»: el trofeo: la Goldene Vape gira sobre un cojín rojo, destellos
 shot(35.96, 'I', 'slow', L => { stadt(L); show(GOLDV, 5, 8.5, -24, L.T * 1.6, 1.9); GOLDV.userData.setGlow(1.4); const cu = PILLOW; show(cu, 5, 7.9, -24, 0, 1); show(PED, 5, 4, -24, 0, .9); sparkle(V(5, 10.5, -24), L.T, 16, 3);

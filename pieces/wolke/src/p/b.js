@@ -16,9 +16,9 @@ const cctv = (T, txt) => FX2D.push(c => { c.save(); c.strokeStyle = 'rgba(255,25
 const stopwatch = (s, k) => badge('num', s, W / 2, H * .14, k);
 
 // 37 «Dieses Jahr hatte ich eine Geheimwaffe:»: mi cuarto de noche: abro la caja fuerte y sale una luz naranja
-shot(38.93, 'R', null, L => { zimmer(L, true); show(SAFE, KX - 2, 0, -9, .5, 1); SAFE.userData.door.rotation.y = -easeOut(clamp(L.lt / .9)) * 1.6; SAFE.userData.glow.intensity = 30 * clamp(L.lt / .6);
-  pose(ich, KX + 1.2, 0, -5.4, faceTo(V(KX + 1.2, 0, -5.4), V(KX - 2, 0, -9)), L, { crouch: .45, lean: .3, aRx: 1.4, aRe: .4, aLx: .6, headX: .2 }, 'smug', { mouth: 'smirk' }); FACES.push(ich);
-  cm([KX - 5.5, 8, -11, KX + 1.2, 3.6, -5.4, 48], [KX - 5, 7.6, -10.6, KX + 1.2, 3.8, -5.4, 44], L.k); badge('tag', 'GEHEIMWAFFE', W / 2, H * .14, (L.lt - .4) * 3); },
+shot(38.93, 'R', null, L => { zimmer(L, true); show(SAFE, KX + 4, 0, -9.4, -.3, 1); SAFE.userData.door.rotation.y = -easeOut(clamp(L.lt / .9)) * 1.6; SAFE.userData.glow.intensity = 30 * clamp(L.lt / .6);
+  pose(ich, KX + 6.6, 0, -5.2, faceTo(V(KX + 6.6, 0, -5.2), V(KX + 4, 0, -9.4)), L, { crouch: .45, lean: .3, aRx: 1.4, aRe: .4, aLx: .6, headX: .2 }, 'smug', { mouth: 'smirk' }); FACES.push(ich);
+  cm([KX + 1, 8.4, -11, KX + 6.6, 3.6, -5.2, 48], [KX + 1.4, 8, -10.6, KX + 6.6, 3.8, -5.2, 44], L.k); badge('tag', 'GEHEIMWAFFE', W / 2, H * .14, (L.lt - .4) * 3); },
   [[.05, 'safe_dial', .8], [.5, 'door_creak', .6], [.8, 'choir_ah', .5]]);
 // 38 «Pfirsich-Turbo Supreme.»: el vape melocotón con dorado, brillando en mi mano; destellos y zoom lento
 shot(40.54, 'F', 'slow', L => { zimmer(L, true); put(ich, KX + 1, 0, -4, .5); holdV(ich, L, { special: PFIRSICH, raise: .62, pose: { aLx: .4 } }); PFIRSICH.userData.setGlow(1.2 + Math.sin(L.T * 5) * .3); cara(ich, L.T, { expr: 'happy', eyes: 'happy', mouth: 'open_smile' });
@@ -28,7 +28,7 @@ shot(40.54, 'F', 'slow', L => { zimmer(L, true); put(ich, KX + 1, 0, -4, .5); ho
 // 39 «Drei Monatsgehälter.»: pagué tres sobres de sueldo: los lanzo uno a uno sobre la cama
 shot(42.28, 'Z', 'punch', L => { zimmer(L, true); pose(ich, KX - 3, 0, 3, -.9, L, { aRx: 1.5, aRe: .3, aLx: .5, lean: .1 }, 'worried', { mouth: 'grimace' }); sweat(ich, L.T, 2); FACES.push(ich);
   ENV.forEach((e, i) => { const k = clamp((L.lt - .1 - i * .28) / .35); const a = [KX - 4.4, 5.4, 3.6], b = [KX - 9 + (i - 1) * 1.8, 4.75, 1 + i * .8]; const p = arc(a, b, 1.6, easeOut(k)); e.visible = k > 0; e.position.copy(p); e.rotation.set(k > .99 ? -PI / 2 : k * 6, i, 0); });
-  cm([KX + 3, 7.4, 13, KX - 5, 4.2, 2.4, 46], [KX + 2, 7.2, 12, KX - 5, 4.2, 2.4, 44], L.k); top('3 MONATSGEHÄLTER', (L.lt - .1) * 3, 'green', .13, .85); }, [[.1, 'paper_slap', .7], [.38, 'paper_slap', .7], [.66, 'paper_slap', .7], [.8, 'cash_reg', .6]]);
+  cm([KX + 3, 7.4, 14, KX - 4, 4.6, 2.8, 46], [KX + 2, 7.2, 13, KX - 4, 4.6, 2.8, 44], L.k); top('3 MONATSGEHÄLTER', (L.lt - .1) * 3, 'green', .13, .85); }, [[.1, 'paper_slap', .7], [.38, 'paper_slap', .7], [.66, 'paper_slap', .7], [.8, 'cash_reg', .6]]);
 // 40 «Und ich wusste genau,»: en la calle, delante de mi casa, miro fijamente hacia la casa de enfrente
 shot(43.63, 'S', null, L => { strasseS(L); pose(ich, SX - 6, 0, -8, PI / 2 + .25, L, { aLx: .2, aRx: .2, aLz: .5, aRz: .5, aLe: 1.9, aRe: 1.9 }, 'angry', { mouth: 'frown' }); FACES.push(ich);
   crowdBox(L, SX - 4, SX + 4, 14, 30, 3, 21, { mode: 'walk', dir: PI / 2 }); onBody(ich, 12, -.2, .1, 44, L.k, 10.5, -.05); }, [[.05, 'street_amb', .6], [.3, 'hmph', .6]]);
@@ -54,10 +54,10 @@ shot(50.29, 'G', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1);
 // 47 «„Hast du unter deinem Hintern nachgeschaut?"»: Marlon me señala el culo; bocadillo
 shot(51.44, 'F', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(marlon, SX + 19.4, 0, -40, -PI / 2 - .2, L, { aRx: 1.1, aRz: -.1, aRe: .1, lean: .1, aLx: .3 }, 'smug', { mouth: 'open_smile' }); talk(marlon, L.T, 50.41, 52.5, 'smug');
   pose(ich, SX + 15.6, 0, -40, PI / 2 + .3, L, { aLx: .3, aRx: .3 }, 'confused', { mouth: 'o' }); FACES.push(ich, marlon); bubble(marlon, 'UNTERM HINTERN?', (L.lt - .1) * 3, 1.6);
-  cm([SX + 16, 5, -21, SX + 17.5, 3.4, -40, 46], [SX + 15, 5, -22, SX + 17.5, 3.4, -40, 44], L.k); }, [[.05, 'talk_mumble', .5], [.6, 'cartoon_boing', .4]]);
+  cm([SX + 11, 5.4, -27, SX + 17.5, 3.6, -40, 46], [SX + 11.6, 5.2, -28, SX + 17.5, 3.6, -40, 44], L.k); }, [[.05, 'talk_mumble', .5], [.6, 'cartoon_boing', .4]]);
 // 48 «Hab ich.»: me giro y me miro el trasero (de verdad)
 shot(52.5, 'S', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 - .9, L, { twist: .9 * easeOut(clamp(L.lt * 3)), headY: 1.1 * easeOut(clamp(L.lt * 3)), headX: .35, lean: .1, aLx: .6, aRx: -.4 }, 'confused', { mouth: 'o' }); FACES.push(ich);
-  onBody(ich, 12, 1.3, .12, 44, L.k, 10.5, 1.1); }, [[.05, 'cloth_rustle', .7], [.4, 'hmm', .5]]);
+  onBody(ich, 12, -1.3, .12, 44, L.k, 10.5, -1.1); }, [[.05, 'cloth_rustle', .7], [.4, 'hmm', .5]]);
 // 49 «Da war sie nicht.»: nada; me encojo de hombros, «?»
 shot(53.44, 'Z', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .4, L, GEST.shrug ?? { aLx: .6, aRx: .6, aLz: .9, aRz: .9, aLe: 1.6, aRe: 1.6 }, 'confused', { mouth: 'wavy' }); FACES.push(ich);
   onFace(ich, 6, 0, -.5, 42, L.k, 5.3); top('?', (L.lt - .1) * 3, 'q', .14); }, [[.05, 'shrug', .6], [.3, 'sad_trombone', .4]]);
@@ -70,7 +70,7 @@ shot(55.06, 'P', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .
   [[.05, 'sniff', .9], [.5, 'sparkle', .4]]);
 // 52 «Also habe ich eine Kamera»: de día en mi cuarto, subo una camarita a la estantería, entre los libros
 shot(56.1, 'R', null, L => { zimmer(L, false); pose(ich, KX + 9.6, 0, -6.4, PI - .1, L, { aRx: 2.6, aRz: .1, aRe: .4, aLx: 2.3, aLz: -.2, aLe: .5, headX: -.25 }, 'determined', { mouth: 'flat' }); FACES.push(ich);
-  show(CAMP, KX + 10.6, 9.2 + clamp(1 - L.lt * 2) * .6, -9.6, 0, 1); cm([KX + 2, 7.4, -3, KX + 9.6, 6.6, -8, 48], [KX + 3, 7.2, -3.6, KX + 9.6, 6.6, -8, 46], L.k); badge('tag', 'KAMERA', W / 2, H * .14, (L.lt - .3) * 3); },
+  show(CAMP, KX + 10.6, 9.2 + clamp(1 - L.lt * 2) * .6, -9.6, 0, 1); cm([KX + 2.5, 7, -6.2, KX + 9.8, 6.2, -7.4, 48], [KX + 3.2, 6.8, -6.6, KX + 9.8, 6.2, -7.4, 46], L.k); badge('tag', 'KAMERA', W / 2, H * .14, (L.lt - .3) * 3); },
   [[.05, 'footsteps_wood', .5], [.5, 'click_set', .7]]);
 // 53 «in meinem Zimmer versteckt.»: la cámara escondida entre los libros; la lucecita roja parpadea
 shot(57.36, 'I', 'slow', L => { zimmer(L, false); show(CAMP, KX + 10.6, 9.2, -9.6, .25, 1); CAMP.userData.led.visible = Math.floor(L.T * 3) % 2 === 0; cm([KX + 9.2, 9.6, -4.6, KX + 10.6, 9.2, -9.6, 38], [KX + 9.6, 9.4, -6.2, KX + 10.6, 9.2, -9.6, 36], L.k); DOF = 2; },
@@ -83,8 +83,8 @@ shot(58.79, 'B', null, L => { zimmer(L, true); sit(ich, KX - 8, 4.4, -1, PI / 2 
 shot(60.67, 'G', null, L => { zimmer(L, true); KZ.DOOR.rotation.y = -easeOut(clamp(L.lt / .8)) * 1.2; put(bro, KX + 16, 0, 2, -PI / 2); actuar(bro, 0, [[0, { crouch: .2, lean: .2, aLx: .6, aRx: .6 }]], { T: L.T }); cara(bro, L.T, { expr: 'sus', mouth: 'flat' }); DARK = .25;
   cam([KX + 10.4, 10, -9.4], [KX + 6, 3.6, 2], 60); BW = 1; cctv(L.T, '03:12'); badge('red', 'NICHT MARLON', W / 2, H * .62, (L.lt - .4) * 3, 1, .8); }, [[.05, 'door_creak', .8], [.3, 'tape_hiss', .5]]);
 // 56 «Es war mein großer Bruder.»: en la grabación, mi hermano coge el vape de la caja fuerte (zoom lento hasta su cara)
-shot(61.76, 'Z', 'slow', L => { zimmer(L, true); show(SAFE, KX - 2, 0, -9, .5, 1); SAFE.userData.door.rotation.y = -1.6; pose(bro, KX - .4, 0, -5.6, faceTo(V(KX - .4, 0, -5.6), V(KX + 10.4, 0, -9.4)) - .5, L, { crouch: .3, lean: .25, aRx: 1.6, aRe: .5 }, 'smug', { mouth: 'smirk' }); holdV(bro, L, { special: PFIRSICH, raise: .2, pose: { crouch: .3, lean: .25 } });
-  const h = hp(bro); cm([KX + 10.4, 10, -9.4, h.x, h.y - 1, h.z, 60], [KX + 10.4, 10, -9.4, h.x, h.y, h.z, 30], L.k); BW = 1; DARK = .2; cctv(L.T, '03:13'); top('BRUDER?!', (L.lt - .6) * 3, 'red', .13); }, [[.05, 'tape_hiss', .5], [.7, 'gasp', .7]]);
+shot(61.76, 'Z', 'slow', L => { zimmer(L, true); show(SAFE, KX + 4, 0, -9.4, -.3, 1); SAFE.userData.door.rotation.y = -1.6; pose(bro, KX + 5, 0, -5.4, faceTo(V(KX + 5, 0, -5.4), V(KX - 13, 0, 10)) + .3, L, { crouch: .3, lean: .25, aRx: 1.6, aRe: .5 }, 'smug', { mouth: 'smirk' }); holdV(bro, L, { special: PFIRSICH, raise: .2, pose: { crouch: .3, lean: .25 } });
+  const h = hp(bro); cm([KX - 13, 13, 10, h.x, h.y - 1.5, h.z, 56], [KX - 13, 13, 10, h.x, h.y, h.z, 24], L.k); BW = 1; DARK = .2; cctv(L.T, '03:13'); top('BRUDER?!', (L.lt - .6) * 3, 'red', .13); }, [[.05, 'tape_hiss', .5], [.7, 'gasp', .7]]);
 // 57 «Er hat heimlich trainiert.»: de noche, en el salón, mi hermano entrena: caladas enormes y cronómetro
 shot(63.51, 'F', null, L => { strasseS(L, 'night'); lp(0, SX + 8, 12, 22, 60, 0xffc070, 40); put(bro, SX + 4, 0, 18, -.4); vaper(bro, L, L.t0 - .3, .5, { expr: 'determined', size: 2.6, pow: 9, n: 80, up: 1 }); sweat(bro, L.T, 2);
   onBody(bro, 13, -.2, .12, 46, L.k, 11, .1); stopwatch('00:' + String(42 + Math.floor(L.lt * 9)).padStart(2, '0'), (L.lt) * 4); badge('tag', 'HEIMLICH', W / 2, H * .2, (L.lt - .3) * 3); }, [[.05, 'stopwatch', .8], [.3, 'big_puff', .8], [.9, 'heavy_breath', .6]]);

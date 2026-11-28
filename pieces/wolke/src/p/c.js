@@ -35,7 +35,7 @@ shot(74.32, 'I', 'slow', L => { stadt(L, 'noon'); put(ich, 2, 0, 4, PI + .2); ho
   onFace(ich, 5.4, 0, .4, 42, L.k, 4.4); top('1', (L.lt - .02) * 4, 'num', .14, 1.6); }, [[.02, 'drum_hit', .9], [.2, 'heartbeat', .7]]);
 // 70 «PUFF!»: todo el pueblo echa su nube a la vez: una muralla de nubes de colores sube sobre la plaza
 shot(74.98, 'C', 'punch', L => { stadt(L, 'noon'); publico(L, 24, 'look', { z0: -12, z1: 10 }); allPuff(L, L.t0 - .55, { n: 24, size: 3, pow: 12, np: 34 }); SMK.haze(V(0, 16, -2), L.T, 20, 24, 4, 12, 7, .25 * clamp(L.lt * 2), 6);
-  cm([0, 9, 34, 0, 10, -4, 52], [0, 10, 30, 0, 12, -4, 54], L.k); SHC = V(0, 0, 0); top('PUFF!', (L.lt - .02) * 4, 'big', .13, 1.3); SHAKE = clamp(1 - L.lt * 2) * .8; }, [[.0, 'big_puff', 1], [.05, 'boom', .6], [.3, 'crowd_cheer', .6]]);
+  cm([0, 10, 46, 0, 10, -4, 52], [0, 11, 42, 0, 12, -4, 54], L.k); SHC = V(0, 0, 0); top('PUFF!', (L.lt - .02) * 4, 'big', .13, 1.3); SHAKE = clamp(1 - L.lt * 2) * .8; }, [[.0, 'big_puff', 1], [.05, 'boom', .6], [.3, 'crowd_cheer', .6]]);
 // 71 «Omas Wolke hat eine Taube»: la abuela echa su nube y la paloma sale disparada dando vueltas
 shot(76.02, 'F', null, L => { stadt(L, 'noon'); put(oma, -3, 0, 14, .5); vaper(oma, L, L.t0 - .1, .3, { expr: 'joy', size: 2, pow: 12, n: 60, dirUp: .3 }); FACES.push(oma);
   const t = Math.max(0, L.lt - .4); show(TAUBE, -3 + 2.5 + t * 22, 7.6 + t * 9, 14 + t * 6, PI / 2, 1.4); TAUBE.rotation.z = -t * 9; TAUBE.userData.pose(L.T, 1);
@@ -48,7 +48,7 @@ shot(79.05, 'G', null, L => { stadt(L, 'noon'); put(mayor, 0, 4, -24, .25); vape
   [[.05, 'inhale', .7], [.5, 'big_puff', .8]]);
 // 74 «sah genauso aus»: encima del escenario se forma una nube con la cara del alcalde (bigote, gafas, peinado)
 shot(80.42, 'Z', 'punch', L => { stadt(L, 'noon'); put(mayor, -4, 4, -24, .3); holdV(mayor, L, { raise: .2 }); cara(mayor, L.T, { expr: 'happy', mouth: 'grin' }); FACES.push(mayor); const k = easeOut(clamp(L.lt / .5));
-  show(MCLOUD, 4, 16, -26, -.2, .6 + k * .4); cm([0, 10, 4, 0, 13, -25, 50], [0, 10.4, 2, 0, 13.6, -25, 50], L.k); publico(L, 8, 'point', { z0: -12, z1: -4, x0: -16, x1: 16, face: V(4, 16, -26), expr: 'joy' }); }, [[.05, 'poof', .8], [.4, 'crowd_laugh', .6]]);
+  show(MCLOUD, 4, 16, -26, -.2, .6 + k * .4); cm([0, 10, -6, 0, 13, -25, 50], [0, 10.4, -8, 0, 13.6, -25, 50], L.k); publico(L, 8, 'point', { z0: -12, z1: -4, x0: -16, x1: 16, face: V(4, 16, -26), expr: 'joy' }); }, [[.05, 'poof', .8], [.4, 'crowd_laugh', .6]]);
 // 75 «wie der Bürgermeister.»: comparación: el alcalde y su nube, la misma cara; el pueblo se parte
 shot(81.4, 'S', null, L => { stadt(L, 'noon'); pose(mayor, -2.4, 4, -24, .35, L, { aRx: 1.5, aRz: -.1, aRe: .2, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(mayor); show(MCLOUD, 4.6, 9.6, -26, -.25, .62);
   cm([1, 9.6, -4, 1, 8.4, -25, 46], [1.6, 9.4, -6.5, 1, 8.4, -25, 44], L.k); badge('tag', 'GENAU WIE ER', W / 2, H * .14, (L.lt - .1) * 3); }, [[.05, 'crowd_laugh', .7], [.4, 'ding', .4]]);
@@ -64,7 +64,7 @@ shot(84.88, 'C', 'punch', L => { stadt(L, 'noon'); pose(ich, 2, 0, 4, PI + .2, L
 // 79 «Seine Wolke war so groß,»: la nube melocotón crece y se traga el escenario entero
 shot(85.61, 'R', null, L => { stadt(L, 'noon'); const k = easeOut(clamp(L.lt / 1.3)); show(BIG, 0, 4 + k * 4, -22, L.T * .1, .3 + k * .6); BIG.userData.m.color.set(0xffc0a0); BIG.userData.m.emissive.set(0xffc0a0);
   put(bro, 0, 4 + k * 7, -16, 0); actuar(bro, 0, [[0, { aLx: 1.4, aRx: 1.4, aLz: .8, aRz: .8, lean: -.1 }]], { T: L.T }); cara(bro, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(bro); publico(L, 14, 'shock', { z0: -12, z1: 6 });
-  cm([0, 9, 30, 0, 11, -20, 54], [0, 10, 27, 0, 13, -20, 56], L.k); top('SO GROSS', (L.lt - .2) * 3, 'gold', .13); }, [[.02, 'big_puff', 1], [.3, 'rumble', .6], [.6, 'crowd_oooh', .6]]);
+  cm([0, 9, 22, 0, 11, -20, 56], [0, 10, 19, 0, 13, -20, 58], L.k); top('SO GROSS', (L.lt - .2) * 3, 'gold', .13); }, [[.02, 'big_puff', 1], [.3, 'rumble', .6], [.6, 'crowd_oooh', .6]]);
 // 80 «dass sie ihn in den Himmel gehoben hat.»: la nube sube con él encima hacia el cielo
 shot(87.07, 'Z', null, L => { stadt(L, 'noon'); const y = 10 + easeIn(L.k) * 10; broCloud(L, y, { z: -18 }); cm([4, 6, 16, 0, y, -18, 50], [6, 7, 16, 0, y + 2, -18, 54], L.k); badge('tag', 'IN DEN HIMMEL', W / 2, H * .14, (L.lt - .2) * 3); },
   [[.05, 'wind_strong', .7], [.4, 'scream_man', .6]]);
@@ -102,7 +102,7 @@ shot(98.38, 'R', null, L => { stadt(L, 'noon'); stairs(9, L); broCloud(L, 50, { 
 // 91 «Und ich habe meinen Bruder»: arriba: le tiendo la mano y él la agarra
 shot(100.17, 'Z', null, L => { stadt(L, 'noon'); stairs(9, L); const s8 = stepPos(8); broCloud(L, 50, { z: -4, ry: -2.2, expr: 'worried', mouth: 'o', eyes: 'worried', pose: { aRx: 1.6, aRz: -.2, aRe: .2, aLx: .6 } });
   put(ich, s8.x, s8.y + .8, s8.z, faceTo(s8, V(0, 0, -3))); actuar(ich, 0, [[0, { aRx: 1.6, aRe: .2, aLx: .5, lean: .1 }]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'smile' }); ich.blob.visible = false; FACES.push(ich);
-  const c = hp(ich).lerp(hp(bro), .5); cm([c.x + 18, c.y + 2, c.z + 20, c.x, c.y - 1, c.z, 44], [c.x + 16, c.y + 2, c.z + 18, c.x, c.y - 1, c.z, 42], L.k); }, [[.05, 'wind_soft', .5], [.6, 'grab', .8]]);
+  const c = hp(ich).lerp(hp(bro), .5), dd = V(c.x, 0, c.z + 4).normalize(); cm([c.x + dd.x * 18, c.y + 3, c.z + dd.z * 18, c.x, c.y - 1, c.z, 44], [c.x + dd.x * 15, c.y + 3, c.z + dd.z * 15, c.x, c.y - 1, c.z, 42], L.k); }, [[.05, 'wind_soft', .5], [.6, 'grab', .8]]);
 // 92 «gerettet.»: abrazo en la nube; corazón
 shot(101.25, 'I', null, L => { stadt(L, 'noon'); stairs(9, L); const s8 = stepPos(8); put(ich, s8.x, s8.y + .8, s8.z, 2.2); actuar(ich, 0, [[0, 'hug']], { T: L.T }); put(bro, s8.x - 1.6, s8.y + .8, s8.z + .9, 2.2 - PI); actuar(bro, 0, [[0, 'hug']], { T: L.T });
   grin(ich, L.T); cara(bro, L.T, { expr: 'cry', eyes: 'happy', mouth: 'smile' }); FACES.push(ich, bro); ich.blob.visible = bro.blob.visible = false; orb(L.k, s8.clone().add(V(-.8, 3.4, .4)), null, [12, 1.2, .1, 46], [10.5, 1.0, .08, 44]); badge('heart', '', W / 2, H * .2, (L.lt - .1) * 3); top('GERETTET', (L.lt - .1) * 3, 'green', .13); },
@@ -111,7 +111,7 @@ shot(101.25, 'I', null, L => { stadt(L, 'noon'); stairs(9, L); const s8 = stepPo
 shot(101.85, 'G', null, L => { stadt(L, 'noon'); const d = L.k; const c = new THREE.Color(0xffc0a0).lerp(new THREE.Color(0xc86a5a), d); show(BIG, 0, 44, -4, L.T * .1, 1.2 + Math.sin(L.T * 10) * .02 * d); BIG.userData.m.color.copy(c); BIG.userData.m.emissive.copy(c);
   cm([0, 20, 34, 0, 40, -4, 54], [0, 22, 30, 0, 42, -4, 54], L.k); if (L.lt > .6 && L.lt < .7) grade.uniforms.flash.value = .5; }, [[.05, 'rumble', .9], [.6, 'thunder', .7]]);
 // 94 «zu Pfirsich-Regen.»: llueven melocotones sobre la plaza (caen y rebotan)
-shot(103.01, 'C', 'punch', L => { stadt(L, 'noon'); peachRain(V(0, 0, 4), L.t0 - .2, L.T, 40, { h: 28, spread: 16, dur: 1 }); publico(L, 18, 'cheer', { z0: -8, z1: 12, face: V(0, 30, 4) }); cm([0, 10, 34, 0, 8, 4, 52], [0, 9, 31, 0, 7, 4, 52], L.k); top('PFIRSICH-REGEN', (L.lt - .1) * 3, 'gold', .13, .9); },
+shot(103.01, 'C', 'punch', L => { stadt(L, 'noon'); peachRain(V(0, 0, 4), L.t0 - .2, L.T, 40, { h: 28, spread: 16, dur: 1 }); publico(L, 18, 'cheer', { z0: -8, z1: 12, face: V(0, 30, 4) }); cm([0, 10, 46, 0, 8, 4, 52], [0, 9, 43, 0, 7, 4, 52], L.k); top('PFIRSICH-REGEN', (L.lt - .1) * 3, 'gold', .13, .9); },
   [[.05, 'rain_drops', .7], [.2, 'thud', .5], [.4, 'thud', .5], [.6, 'crowd_cheer', .6]]);
 // 95 «Gratis-Mittagessen für alle.»: todo el mundo coge melocotones y se los come, felices
 shot(104.23, 'W', null, L => { stadt(L, 'noon'); const E = [EXS[0], EXS[1], EXS[2], EXS[3]]; E.forEach((c, i) => { pose(c, -6 + i * 4, 0, 10 + (i % 2) * 2, (i - 1.5) * -.2, L, { aRx: 2 + Math.sin(L.T * 6 + i) * .2, aRe: 1.8, aRz: -.3, headX: .1 }, 'joy', { mouth: Math.sin(L.T * 10 + i) > 0 ? 'grin' : 'ah', eyes: 'happy' }); attach(PEACHES[i], c.aR.hand, [0, -.9, .6], [0, 0, 0], 1.1); FACES.push(c); });
@@ -143,6 +143,6 @@ shot(112.27, 'F', null, L => { kuecheS(L); put(mama, UX - 1.6, 0, 8, .5); holdV(
 shot(113.01, 'P', null, L => { kuecheS(L); put(bro, UX + 1, 0, 9.5, -.2); vaper(bro, L, L.t0 - .15, .4, { expr: 'sad', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace_wide', eyes: L.lt > .6 ? 'squint' : undefined }); if (L.lt > .7) sweat(bro, L.T, 2);
   onFace(bro, 5.4, 0, .7, 42, L.k, 4.6); TINT = 'rgba(40,160,40,.08)'; top('ROSENKOHL', (L.lt - .1) * 3, 'green', .13); }, [[.05, 'vape_puff', .8], [.6, 'gag', .9]]);
 // 104 «Für zwei Jahre.»: el calendario de la cocina: «2 JAHRE ROSENKOHL»; mamá sonríe, él llora al fondo
-shot(114.25, 'Z', 'slow', L => { kuecheS(L); calDraw('j2'); show(CAL, UX - 9, 9.4, -13.6, 0, .9); pose(mama, UX - 4, 0, 4, .4, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9 }, 'smug', { mouth: 'grin' }); FACES.push(mama);
-  put(bro, UX + 2, 0, 6, -.3); vaper(bro, L, L.t0 + .2, .4, { expr: 'cry', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace', eyes: 'cry' }); tears(bro, L.T);
-  cm([UX - 1, 8, 22, UX - 2, 6.4, -2, 50], [UX - 1, 7.8, 19.5, UX - 2, 6.4, -2, 48], L.k); top('2 JAHRE', (L.lt - .1) * 3, 'red', .13, 1.2); }, [[.05, 'page_flip', .7], [.3, 'cry_man', .6], [1.2, 'sad_trombone', .5]]);
+shot(114.25, 'Z', 'slow', L => { kuecheS(L); calDraw('j2'); show(CAL, UX - 9, 9.4, -13.6, 0, .9); pose(mama, UX - 5, 0, 8.5, .4, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9 }, 'smug', { mouth: 'grin' }); FACES.push(mama);
+  put(bro, UX + 2.4, 0, 8.5, -.3); vaper(bro, L, L.t0 + .2, .4, { expr: 'cry', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace', eyes: 'cry' }); tears(bro, L.T);
+  cm([UX - 2, 8, 26, UX - 3, 6.4, 0, 50], [UX - 2, 7.8, 23.5, UX - 3, 6.4, 0, 48], L.k); top('2 JAHRE', (L.lt - .1) * 3, 'red', .13, 1.2); }, [[.05, 'page_flip', .7], [.3, 'cry_man', .6], [1.2, 'sad_trombone', .5]]);

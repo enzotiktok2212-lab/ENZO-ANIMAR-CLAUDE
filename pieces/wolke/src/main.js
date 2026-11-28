@@ -56,7 +56,7 @@ const FEST = fest(RF.g); FEST.g.position.set(0, 0, -26);
   const rd = new THREE.Mesh(new THREE.PlaneGeometry(300, 16), mat(0x45454c, { roughness: .75 })); rd.rotation.x = -PI / 2; rd.position.set(0, .03, 37); rd.receiveShadow = true; g.add(rd);
   for (let k = -3; k <= 3; k++) giebelHaus(g, k * 22, 66, { w: 18, d: 16, fl: 2 + (k % 2 === 0), seed: 500 + k, ry: PI, tile2: k % 2 === 0 });
   for (const s of [-1, 1]) for (let k = 0; k < 3; k++) giebelHaus(g, s * (32 + k * 22), -6, { w: 18, d: 16, fl: 2 + (k % 2), seed: 520 + k * 2 + (s > 0), ry: 0, rose: k === 0 });
-  for (let k = -4; k <= 4; k++) if (k) baum(g, k * 12, 28, .8, 600 + k); }
+  for (let k = -4; k <= 4; k++) if (Math.abs(k) > 1) baum(g, k * 12, 28, .8, 600 + k); }
 console.log('sets', performance.now()|0);
 const SETS = { RF: RF.g, FE: FE.g, KZ: KZ.g, MZ: MZ.g, KU: KU.g, ST: ST.g };
 for (const k in SETS) outline(SETS[k], OS);
