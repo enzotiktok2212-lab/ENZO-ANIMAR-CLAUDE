@@ -1,7 +1,13 @@
 {
   "name": "nascer-em-2010",
   "title": "Por que é chato nascer em 2010",
-  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 121.3, "frames": 3639 },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 121.3,
+    "frames": 3639
+  },
   "storyFormat": "beat-cut on the voice (a cut every ~1.25s, a different transition + sound on every cut)",
   "style": "chibi",
   "build": [
@@ -15,10 +21,18 @@
     "src/timeline.js",
     "kit/morph.js",
     "src/render.js",
+    "src/cover.js",
     "kit/board.js",
     "kit/score-head.js",
     "src/score.js",
     "kit/score-tail.js"
   ],
-  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+  "review": {
+    "safe": {
+      "top": 240,
+      "bottom": 420,
+      "right": 140
+    },
+    "refs": {}
+  }
 }
