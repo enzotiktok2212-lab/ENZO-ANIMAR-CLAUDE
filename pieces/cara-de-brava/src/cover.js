@@ -1,10 +1,9 @@
 // ---------------------------------------------------------------- the cover (not part of the timeline)
-// A pink sunburst, the series title, the hero in close-up with the brava face, the gag bubble and the twist sticker.
+// The bathroom mirror set (as in the hook), the series title, the hero in close-up with the brava face, the gag bubble and the twist sticker.
 // Everything sits between y = 330 and y = 1480 so the top and bottom stay free for the app's interface.
 function drawCover(cv) {
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
-  fillAll('#ff7a59'); ctx.save(); ctx.translate(540, 1080); ctx.fillStyle = '#ff9a7e';
-  for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 2600, i / 20 * TAU, (i + 0.5) / 20 * TAU); ctx.fill(); } ctx.restore();
+  setBathroom(); ctx.fillStyle = 'rgba(40,20,40,0.22)'; ctx.fillRect(0, 0, W, H);
   cbGlow(540, 1150, 520, '#fff3d0', 0.6);
   cbText('POR QUE É CHATO', 540, 420, 92, { color: '#fff', stroke: 20 });
   cbText('TER CARA', 540, 560, 130, { color: '#fff', stroke: 24 });
