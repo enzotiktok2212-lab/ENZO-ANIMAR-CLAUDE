@@ -1,6 +1,6 @@
 # Roteiro: «Por que é chato nascer em 2010»
 
-Adaptado de «Why it sucks to be born in 2010» (@ughsametho, formato *Birth Year Check*, 83 s). Português do Brasil; tudo que era dos EUA foi trocado pelo Brasil. ~255 palavras, ~82 s.
+Adaptado de «Why it sucks to be born in 2010» (@ughsametho, formato *Birth Year Check*, 83 s). Português do Brasil; tudo que era dos EUA foi trocado pelo Brasil. ~330 palavras, ~105 s (o original tem 83 s).
 
 ## O que mudou em relação ao original
 
