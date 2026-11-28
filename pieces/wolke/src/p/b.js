@@ -42,7 +42,7 @@ shot(45.6, 'W', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); 
 shot(46.9, 'I', null, L => { strasseS(L, 'night'); const x = SX + 6 - L.lt * 4; put(marlon, x, 0, -4, -PI / 2); actuar(marlon, 0, [[0, { ...walkP(L.T * .6, 1), crouch: .25, lean: .25, aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 }]], { T: L.T }); cara(marlon, L.T, { expr: 'smug', mouth: 'smirk', eyes: 'side_r' }); FACES.push(marlon);
   show(LOOT[0], x - .4, 1.6, -5.6, -PI / 2, .6); onBody(marlon, 14, .35, .12, 44, L.k, 12, .25); }, [[.05, 'sneak_steps', .8], [.4, 'cricket', .5]]);
 // 44 «geklaut.»: en su jardín, el botín de los cuatro robos (gnomo, bici, maceta, buzón) y «4×»
-shot(47.8, 'C', 'punch', L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); LOOT.forEach((o, i) => show(o, SX + 21 + (i % 2) * 3, 0, -44 + i * 2.6, -PI / 2 + .3, 1)); pose(marlon, SX + 23, 0, -6, -PI / 2 - .3, L, { aRx: 2.6, aRz: .3, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(marlon);
+shot(47.8, 'C', 'punch', L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); LOOT.forEach((o, i) => show(o, SX + 21 + (i % 2) * 3, 0, -44 + i * 2.6, -PI / 2 + .3, 1)); pose(marlon, SX + 23, 0, -35, -PI / 2 - .5, L, { aRx: 2.6, aRz: .3, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(marlon);
   cm([SX + 4, 7, -30, SX + 22, 3.4, -40, 48], [SX + 5, 6.6, -31, SX + 22, 3.4, -40, 46], L.k); top('4×', (L.lt - .05) * 4, 'red', .13, 1.3); }, [[.05, 'impact', .6], [.2, 'cash', .5]]);
 // 45 «Ich habe ihn gefragt, ob er sie gesehen hat.»: en la valla: le pregunto; bocadillo «MEINE VAPE?»
 shot(48.58, 'R', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(ich, SX + 15.6, 0, -40, PI / 2, L, { aRx: 1.1, aRz: -.2, aRe: 1.4, aLx: .3 }, 'worried'); talk(ich, L.T, 48.58, 50.29, 'worried');
