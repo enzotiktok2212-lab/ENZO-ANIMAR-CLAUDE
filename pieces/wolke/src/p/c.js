@@ -47,10 +47,10 @@ shot(77.52, 'P', null, L => { stadt(L, 'noon'); show(ASIGN, 6, 0, 640, PI, 1.2);
 shot(79.05, 'G', null, L => { stadt(L, 'noon'); put(mayor, 0, 4, -24, .25); vaper(mayor, L, L.t0 - .15, .45, { expr: 'smug', size: 1.8, pow: 6, n: 50, dirUp: .8 }); onBody(mayor, 13, .2, .1, 44, L.k, 11, .05); },
   [[.05, 'inhale', .7], [.5, 'big_puff', .8]]);
 // 74 «sah genauso aus»: encima del escenario se forma una nube con la cara del alcalde (bigote, gafas, peinado)
-shot(80.42, 'Z', 'punch', L => { stadt(L, 'noon'); put(mayor, -4, 4, -24, .3); holdV(mayor, L, { raise: .2 }); cara(mayor, L.T, { expr: 'happy', mouth: 'grin' }); FACES.push(mayor); const k = easeOut(clamp(L.lt / .5));
-  show(MCLOUD, 4, 16, -26, -.2, .6 + k * .4); cm([0, 9.5, 2, 1, 12, -25, 58], [0, 9.8, 0, 1, 12.6, -25, 58], L.k); publico(L, 8, 'point', { z0: -12, z1: -4, x0: -16, x1: 16, face: V(4, 16, -26), expr: 'joy' }); }, [[.05, 'poof', .8], [.4, 'crowd_laugh', .6]]);
+shot(80.42, 'Z', 'punch', L => { stadt(L, 'noon'); put(mayor, -2.2, 4, -24, .3); holdV(mayor, L, { raise: .2 }); cara(mayor, L.T, { expr: 'happy', mouth: 'grin' }); FACES.push(mayor); const k = easeOut(clamp(L.lt / .5));
+  show(MCLOUD, 3, 14, -27, -.2, .5 + k * .3); cm([0, 9.5, 2, .4, 10.2, -25, 56], [0, 9.8, 0, .4, 10.8, -25, 56], L.k); publico(L, 8, 'point', { z0: -12, z1: -4, x0: -16, x1: 16, face: V(4, 16, -26), expr: 'joy' }); }, [[.05, 'poof', .8], [.4, 'crowd_laugh', .6]]);
 // 75 «wie der Bürgermeister.»: comparación: el alcalde y su nube, la misma cara; el pueblo se parte
-shot(81.4, 'S', null, L => { stadt(L, 'noon'); pose(mayor, -2.4, 4, -24, .35, L, { aRx: 1.5, aRz: -.1, aRe: .2, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(mayor); show(MCLOUD, 4.6, 9.6, -26, -.25, .62);
+shot(81.4, 'S', null, L => { stadt(L, 'noon'); pose(mayor, -1.6, 4, -24, .35, L, { aRx: 1.5, aRz: -.1, aRe: .2, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(mayor); show(MCLOUD, 3.2, 9.6, -26, -.25, .5);
   cm([1, 9.6, -4, 1, 8.4, -25, 46], [1.6, 9.4, -6.5, 1, 8.4, -25, 44], L.k); badge('tag', 'GENAU WIE ER', W / 2, H * .14, (L.lt - .1) * 3); }, [[.05, 'crowd_laugh', .7], [.4, 'ding', .4]]);
 // 76 «Dann hat mein großer Bruder»: mi hermano sube al escenario con MI Pfirsich-Turbo, chulo
 shot(82.0, 'W', null, L => { stadt(L, 'noon'); const x = -10 + easeOut(clamp(L.lt / 1.2)) * 9; put(bro, x, 4, -23, PI / 2 - .3); actuar(bro, 0, [[0, { ...walkP(L.T, 2) }]], { T: L.T }); holdV(bro, L, { special: PFIRSICH, raise: .5, pose: walkP(L.T, 2) }); cara(bro, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(bro);

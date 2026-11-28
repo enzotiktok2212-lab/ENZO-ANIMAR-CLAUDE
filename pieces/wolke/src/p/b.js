@@ -78,7 +78,7 @@ shot(57.36, 'I', 'slow', L => { zimmer(L, false); show(CAMP, KX + 10.6, 9.2, -9.
 // 54 «Als ich mir das Video angeschaut habe,»: de noche, en la cama con el portátil; la pantalla me ilumina la cara
 shot(58.79, 'B', null, L => { zimmer(L, true); sit(ich, KX - 8, 4.4, -1, PI / 2 + .35, L, { aLx: 1.1, aRx: 1.1, aLe: 1.2, aRe: 1.2, headX: .15 }); cara(ich, L.T, { expr: 'worried', mouth: 'o' }); FACES.push(ich);
   show(LAP, KX - 5.6, 4.6, -.1, -PI / 2 + .35, 1); LAP.userData.draw((c, w, h) => { c.fillStyle = '#1a2a3a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3030'; c.font = `700 30px ${FONT}`; c.fillText('● REC', 18, 40); c.fillStyle = '#9ab0c0'; c.fillRect(40, 70, 240, 110); });
-  lp(2, KX - 5, 6.6, -.4, 26, 0x7ab8ff, 10); cm([KX - .5, 7.6, -4.4, KX - 7.6, 5.6, -.6, 44], [KX - 1.4, 7.4, -4, KX - 7.6, 5.6, -.6, 42], L.k); }, [[.05, 'laptop_open', .7], [.4, 'keyboard', .5]]);
+  lp(2, KX - 5, 6.6, -.4, 26, 0x7ab8ff, 10); cm([KX - .5, 7.6, -4.4, KX - 7, 5.6, -1.4, 44], [KX - 1.4, 7.4, -4, KX - 7, 5.6, -1.4, 42], L.k); }, [[.05, 'laptop_open', .7], [.4, 'keyboard', .5]]);
 // 55 «war es nicht Marlon.»: la grabación (blanco y negro): se abre la puerta de mi cuarto, entra una sombra
 shot(60.67, 'G', null, L => { zimmer(L, true); KZ.DOOR.rotation.y = -easeOut(clamp(L.lt / .8)) * 1.2; put(bro, KX + 16, 0, 2, -PI / 2); actuar(bro, 0, [[0, { crouch: .2, lean: .2, aLx: .6, aRx: .6 }]], { T: L.T }); cara(bro, L.T, { expr: 'sus', mouth: 'flat' }); DARK = .25;
   cam([KX + 10.4, 10, -9.4], [KX + 6, 3.6, 2], 60); BW = 1; cctv(L.T, '03:12'); badge('red', 'NICHT MARLON', W / 2, H * .62, (L.lt - .4) * 3, 1, .8); }, [[.05, 'door_creak', .8], [.3, 'tape_hiss', .5]]);
@@ -90,10 +90,10 @@ shot(63.51, 'F', null, L => { strasseS(L, 'night'); lp(0, SX + 8, 12, 22, 60, 0x
   onBody(bro, 13, -.2, .12, 46, L.k, 11, .1); stopwatch('00:' + String(42 + Math.floor(L.lt * 9)).padStart(2, '0'), (L.lt) * 4); badge('tag', 'HEIMLICH', W / 2, H * .2, (L.lt - .3) * 3); }, [[.05, 'stopwatch', .8], [.3, 'big_puff', .8], [.9, 'heavy_breath', .6]]);
 // 58 «Und Marlons Zimmer»: el cuarto de Marlon (morado), él tumbado en la cama, satisfecho
 shot(64.95, 'S', null, L => { zimmer(L, false, true); sit(marlon, MX - 9, 4.4, -2, PI / 2 + .1, L, { lean: -.35, aLx: 2.8, aRx: 2.8, aLe: 2.4, aRe: 2.4, lLx: .2, lRx: .2, lLk: 0, lRk: 0 }); cara(marlon, L.T, { expr: 'happy', eyes: 'half', mouth: 'smile' }); FACES.push(marlon);
-  cm([MX + 4, 8, 9, MX - 7, 4.6, -2, 46], [MX + 3, 7.6, 7.6, MX - 7, 4.6, -2, 44], L.k); badge('tag', 'MARLONS ZIMMER', W / 2, H * .14, (L.lt - .2) * 3); }, [[.05, 'room_amb', .5], [.3, 'yawn', .5]]);
+  cm([MX + 2, 8, 9, MX - 9, 4.6, -2, 46], [MX + 1, 7.6, 7.6, MX - 9, 4.6, -2, 44], L.k); badge('tag', 'MARLONS ZIMMER', W / 2, H * .14, (L.lt - .2) * 3); }, [[.05, 'room_amb', .5], [.3, 'yawn', .5]]);
 // 59 «roch nach Pfirsich,»: el aroma naranja flota por todo su cuarto
 shot(65.73, 'W', null, L => { zimmer(L, false, true); sit(marlon, MX - 9, 4.4, -2, PI / 2 + .1, L, { lean: -.35, aLx: 2.8, aRx: 2.8, aLe: 2.4, aRe: 2.4 }); cara(marlon, L.T, { expr: 'happy', eyes: 'closed', mouth: 'smile' }); FACES.push(marlon);
-  SMK.tint.set(0xffa070); SMK.haze(V(MX - 4, 7, -2), L.T, 22, 7, 2, 5, 3.2, .35, 9); cm([MX - 1, 6, 6, MX - 8, 5, -2, 46], [MX, 6.4, 5, MX - 8, 5.2, -2, 44], L.k); top('PFIRSICH', (L.lt - .2) * 3, 'gold', .13); }, [[.05, 'sniff', .7], [.4, 'sparkle', .4]]);
+  SMK.tint.set(0xffa070); SMK.haze(V(MX - 4, 7, -2), L.T, 22, 7, 2, 5, 3.2, .35, 9); cm([MX - 3, 6, 7, MX - 9, 5, -2, 46], [MX - 2.4, 6.4, 6, MX - 9, 5.2, -2, 44], L.k); top('PFIRSICH', (L.lt - .2) * 3, 'gold', .13); }, [[.05, 'sniff', .7], [.4, 'sparkle', .4]]);
 // 60 «weil er einen echten Pfirsich»: Marlon se sienta y saca un melocotón de verdad, enorme
 shot(66.77, 'C', 'punch', L => { zimmer(L, false, true); sit(marlon, MX - 7.4, 4.4, -1, PI / 2 + .2, L, { aRx: 1.5, aRe: 1.4, aRz: -.2, aLx: .5 }); cara(marlon, L.T, { expr: 'happy', mouth: 'open_smile', eyes: 'happy' }); FACES.push(marlon);
   attach(BIGPEACH, marlon.aR.hand, [0, -.9, .6], [0, 0, 0], .95); onFace(marlon, 6, 0, .9, 42, L.k, 5.2); top('ECHTER PFIRSICH', (L.lt - .2) * 3, 'gold', .13, .85); }, [[.05, 'pop', .6], [.3, 'ding', .5]]);
