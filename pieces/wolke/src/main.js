@@ -330,6 +330,7 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
+window.AUDIT = () => { const cs = [...new Set(FACES)].filter(c => c.root.visible); const r = cs.map(c => { const [x, y, z] = proj(hp(c).add(V(0, .3, 0))); return [MAIN.includes(c) ? ['ich','bro','papa','mama','marlon','oma','mayor'][MAIN.indexOf(c)] : 'ex', +(x / W).toFixed(2), +(y / H).toFixed(2), +z.toFixed(2)]; }); const big = BIG.visible ? +camera.position.distanceTo(BIG.position).toFixed(1) + '/' + (9 * BIG.scale.x).toFixed(1) : null; return { r, big }; };
 window.DBG = { SMK, THREE, applyPose, hp, ich, bro, papa, cam, renderer, composer, bloom, sun, grade, scene, camera, RF, FEST };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

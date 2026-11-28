@@ -52,7 +52,7 @@ const ENV = Array.from({ length: 3 }, (_, i) => { const g = P_(new THREE.Group()
 const CLOUDM = c => new THREE.MeshStandardMaterial({ color: c, roughness: 1, emissive: c, emissiveIntensity: .18 });
 function blob(n, r, seed, col = 0xffffff, flat = .6) { const g = new THREE.Group(); const R = RNG(seed), m = CLOUDM(col); for (let i = 0; i < n; i++) { const a = R() * 6.283, d = R() * r * .8, s = r * (.35 + R() * .45); const b = sphere(s, m, g, Math.cos(a) * d, R() * r * flat * .5, Math.sin(a) * d * .7, 14, 10); b.castShadow = true; b.receiveShadow = true; } g.userData.m = m; return g; }
 const STEPS = Array.from({ length: 9 }, (_, i) => P_(blob(9, 1.8, 40 + i, 0xffffff, .4)));
-const BIG = P_(blob(36, 9, 7, 0xffc8a8, .9));
+const BIG = P_(blob(36, 9, 7, 0xff9a5a, .9));
 const MCLOUD = P_((() => { const g = blob(22, 6, 21, 0xffffff, 1.1); const m = CLOUDM(0xf0f0f4); const mu = [-1, 1].map(s => { const b = sphere(1.8, m, g, s * 1.7, 1.4, 4.6, 12, 8); b.scale.set(1.5, .55, .7); return b; });
   for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(1.2, .28, 8, 20), CLOUDM(0xe0e0e8)); r.position.set(s * 1.9, 3.6, 4.9); g.add(r); sphere(.45, mat(0x6a6e7a), g, s * 1.9, 3.6, 4.9, 10, 8); }
   const hat = sphere(3.4, m, g, 0, 6.6, 0, 14, 10); hat.scale.set(1.3, .5, 1.1); return g; })());
@@ -100,7 +100,7 @@ function feed(g, t, L, gx, gz, ry, o = {}) { put(g, gx, 0, gz, ry); const v = VP
 shot(0, 'C', 'hook', L => { stadt(L); const dad = EXS[5], son = EXS[2]; feed(dad, son, L, -1.6, 46, PI / 2 + .25, { glow: .9 }); cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(son, L.T, { expr: 'joy', eyes: L.lt > .3 ? 'happy' : 'wide', mouth: L.lt > .35 ? 'o' : 'flat' });
   if (L.lt > .35) { SMK.puff(mouthW(son).add(V(0, .3, 0)), V(.2, 1.4, .4), L.T, L.t0 + .35, .6, { pow: 7, size: 1.6, n: 60, dens: .9, seed: 3, life: 2 }); }
   show(BALL1, -5, 0, 43); show(BALL2, 5.5, 0, 44); show(CAKE, 3.6, 0, 43.2, 0, 1); show(TABLE, 3.6, 0, 43.2, 0, 1); crowdBox(L, -12, 12, 34, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); crowdBox(L, -26, 26, 10, 22, 8, 4, { mode: 'walk' });
-  orb(L.k, V(-.2, 3.8, 46.2), null, [13, .18, .1, 46], [10.5, .06, .08, 42]); SHC = V(0, 0, 46); badge('gold', '18', W / 2 + 230, H * .2, (L.lt - .1) * 4, 1, .9); },
+  { const m = hp(dad).lerp(hp(son), .5); orb(L.k, V(m.x, m.y - 1.2, m.z), null, [13, .18, .1, 46], [10.5, .06, .08, 42]); } SHC = V(0, 0, 46); badge('gold', '18', W / 2 + 230, H * .2, (L.lt - .1) * 4, 1, .9); },
   [[.02, 'party_horn', .6], [.1, 'crowd_cheer', .6], [.38, 'vape_puff', 1], [.4, 'whoosh_up', .5]]);
 // 2 «bekommt jeder an seinem»: calle del pueblo: tres vecinos abren su regalo y sacan su primer vape (le sale el humo); cámara lateral
 shot(.81, 'W', null, L => { stadt(L); [[EXS[8], -5, 70, .25], [EXS[9], 0, 72, 0], [EXS[10], 5, 70, -.25]].forEach(([c, x, z, ry], i) => { const k = clamp((L.lt - .1 - i * .18) * 3);

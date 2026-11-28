@@ -549,6 +549,9 @@ for _a, _b in [('vape_puff', 'vape_out'), ('big_puff', 'fire_whoosh'), ('tiny_pu
   ('stomach_growl', 'stomach'), ('stopwatch', 'tick_fast'), ('street_amb', 'street'), ('talk_mumble', 'murmur_soft'), ('tape_hiss', 'tv_static'), ('thunder', 'thunder_roll'), ('whistle_crowd', 'whistle'), ('yodel', 'oompah'), ('party_horn', 'party_horn')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+for _a, _b in [('wind_strong', 'wind_howl'), ('wind_strong', 'wind'), ('grab', 'glove_grab'), ('grab', 'catch'), ('thunder', 'thunder_far'), ('thunder', 'rumble'), ('inhale_long', 'inhale'), ('inhale_long', 'breath'), ('crowd_laugh', 'laugh_m'), ('heavy_breath', 'breath_heavy'), ('wings_flap', 'flag_flutter')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 116.1

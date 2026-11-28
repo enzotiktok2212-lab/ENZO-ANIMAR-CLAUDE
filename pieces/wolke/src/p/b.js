@@ -18,7 +18,7 @@ const stopwatch = (s, k) => badge('num', s, W / 2, H * .14, k);
 // 37 «Dieses Jahr hatte ich eine Geheimwaffe:»: mi cuarto de noche: abro la caja fuerte y sale una luz naranja
 shot(38.93, 'R', null, L => { zimmer(L, true); show(SAFE, KX + 4, 0, -9.4, -.3, 1); SAFE.userData.door.rotation.y = -easeOut(clamp(L.lt / .9)) * 1.6; SAFE.userData.glow.intensity = 30 * clamp(L.lt / .6);
   pose(ich, KX + 6.6, 0, -5.2, faceTo(V(KX + 6.6, 0, -5.2), V(KX + 4, 0, -9.4)), L, { crouch: .45, lean: .3, aRx: 1.4, aRe: .4, aLx: .6, headX: .2 }, 'smug', { mouth: 'smirk' }); FACES.push(ich);
-  cm([KX + 1, 8.4, -11, KX + 6.6, 3.6, -5.2, 48], [KX + 1.4, 8, -10.6, KX + 6.6, 3.8, -5.2, 44], L.k); badge('tag', 'GEHEIMWAFFE', W / 2, H * .14, (L.lt - .4) * 3); },
+  cm([KX + 1.4, 5.4, -11, KX + 6.6, 3.6, -5.2, 48], [KX + 1.8, 5.2, -10.6, KX + 6.6, 3.8, -5.2, 44], L.k); badge('tag', 'GEHEIMWAFFE', W / 2, H * .14, (L.lt - .4) * 3); },
   [[.05, 'safe_dial', .8], [.5, 'door_creak', .6], [.8, 'choir_ah', .5]]);
 // 38 «Pfirsich-Turbo Supreme.»: el vape melocotón con dorado, brillando en mi mano; destellos y zoom lento
 shot(40.54, 'F', 'slow', L => { zimmer(L, true); put(ich, KX + 1, 0, -4, .5); holdV(ich, L, { special: PFIRSICH, raise: .62, pose: { aLx: .4 } }); PFIRSICH.userData.setGlow(1.2 + Math.sin(L.T * 5) * .3); cara(ich, L.T, { expr: 'happy', eyes: 'happy', mouth: 'open_smile' });
@@ -69,8 +69,8 @@ shot(55.06, 'P', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .
   SMK.tint.set(0xffa070); SMK.puff(hp(ich).add(V(3, 1, -1)), V(-1, .1, .4), L.T, L.t0 - 1, 2.2, { pow: 1.6, size: .9, n: 26, dens: .6, seed: 33, life: 3 }); onFace(ich, 5.2, 0, .8, 42, L.k, 4.5); top('PFIRSICH', (L.lt - .1) * 3, 'gold', .14); },
   [[.05, 'sniff', .9], [.5, 'sparkle', .4]]);
 // 52 «Also habe ich eine Kamera»: de día en mi cuarto, subo una camarita a la estantería, entre los libros
-shot(56.1, 'R', null, L => { zimmer(L, false); pose(ich, KX + 9.6, 0, -6.4, PI - .1, L, { aRx: 2.6, aRz: .1, aRe: .4, aLx: 2.3, aLz: -.2, aLe: .5, headX: -.25 }, 'determined', { mouth: 'flat' }); FACES.push(ich);
-  show(CAMP, KX + 10.6, 9.2 + clamp(1 - L.lt * 2) * .6, -9.6, 0, 1); cm([KX + 2.5, 7, -6.2, KX + 9.8, 6.2, -7.4, 48], [KX + 3.2, 6.8, -6.6, KX + 9.8, 6.2, -7.4, 46], L.k); badge('tag', 'KAMERA', W / 2, H * .14, (L.lt - .3) * 3); },
+shot(56.1, 'R', null, L => { zimmer(L, false); pose(ich, KX + 4, 0, -2, .2, L, { aRx: 1.05, aRz: -.1, aRe: .9, aLx: 1.05, aLz: .1, aLe: .9, headX: .15 }, 'sus', { mouth: 'smirk' }); FACES.push(ich);
+  attach(CAMP, ich.aR.hand, [.3, -.9, .7], [0, 0, 0], 1.3); CAMP.userData.led.visible = Math.floor(L.T * 3) % 2 === 0; onBody(ich, 11, .1, .1, 44, L.k, 9.4, -.05); badge('tag', 'KAMERA', W / 2, H * .14, (L.lt - .3) * 3); },
   [[.05, 'footsteps_wood', .5], [.5, 'click_set', .7]]);
 // 53 «in meinem Zimmer versteckt.»: la cámara escondida entre los libros; la lucecita roja parpadea
 shot(57.36, 'I', 'slow', L => { zimmer(L, false); show(CAMP, KX + 10.6, 9.2, -9.6, .25, 1); CAMP.userData.led.visible = Math.floor(L.T * 3) % 2 === 0; cm([KX + 9.2, 9.6, -4.6, KX + 10.6, 9.2, -9.6, 38], [KX + 9.6, 9.4, -6.2, KX + 10.6, 9.2, -9.6, 36], L.k); DOF = 2; },
