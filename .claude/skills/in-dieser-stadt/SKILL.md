@@ -112,3 +112,5 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - **Llamadas a la acción**: por defecto **ninguna** (§1). Solo si el usuario la pide para esa pieza (en `wunsch` pidió «Und du? Was würdest du dir wünschen?» en los primeros 20 s).
 - `main.js` puede generarse con `main_top.js` (propio) + `main_rest.js` (común) → `python3 mk_main.py` (`wunsch`).
 - Dinero en pantalla: **caja registradora + lluvia de billetes** además de monedas (`namen`).
+- **Nitidez (dicho por el usuario 28-11, `koenigin`)**: todas las escenas **claras y nítidas**: nada borroso (bokeh/DOF muy suave o apagado en lo principal) ni demasiado brillante (bloom bajo, nada quemado a blanco).
+- **Guardar el progreso en la rama a cada paso (dicho por el usuario 28-11)**: commit + push tras cada avance (guion, voz, mundo, reparto, cada tanda de planos, revisión, mezcla, portadas) y `LOG.md` al día, para que si se acaba la cuenta otra sesión siga desde el repo. Vale para todos los proyectos.
