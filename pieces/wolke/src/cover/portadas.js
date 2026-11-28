@@ -14,13 +14,13 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
   if (v === 0) {
-    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 };
+    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 }; cam([0, 25, 30], [0, 26.6, -3], 54);
       broCloud(L2, 34, { z: -4, x: 0, s: .55 }); bro.root.position.set(0, 35.6, -3.4); toCam(bro);
-      for (let i = 0; i < 4; i++) { const s = STEPS[i]; s.visible = true; s.position.set(-1 + i * .6, 14 + i * 3.2, -2 + i * .2); s.scale.set(1, .7, 1); }
-      put(ich, .8, 23.2, -1.2, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
+      for (let i = 0; i < 4; i++) { const s = STEPS[i]; s.visible = true; s.position.set(-1 + i * .6, 8 + i * 3.2, -2 + i * .2); s.scale.set(1, .7, 1); }
+      put(ich, .8, 17.6, -1.2, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
       cara(ich, L.T, { expr: 'determined', mouth: 'o' }); ich.blob.visible = false; FACES.push(ich);
       peachRain(V(0, 24, -4), 49.6, 50.5, 16, { h: 16, spread: 9, y0: -50 });
-      cam([0, 27, 26], [0, 29.4, -3], 50); SHC = V(0, 20, -4); grade.uniforms.sat.value = 1.5; });
+      cam([0, 25, 30], [0, 26.6, -3], 54); SHC = V(0, 20, -4); grade.uniforms.sat.value = 1.5; });
     coverWord(c, 'IN DIESER STADT', W / 2, 860, 86, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
     coverWord(c, 'BEKOMMT JEDER', W / 2, 975, 96, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
     coverWord(c, 'EINE VAPE!', W / 2, 1120, 150, 'Lucky', ['#ffd8b0', '#ff7a5a'], { lw: 30, stroke: '#3a0a00', rot: -.02 });
