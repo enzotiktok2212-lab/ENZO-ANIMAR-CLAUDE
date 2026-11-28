@@ -104,7 +104,7 @@ const smokeDir = (ch, up = .3) => { const d = faceDir(ch); d.y = 0; d.normalize(
 const FACES = [];
 // ch da una calada que empieza en el tiempo absoluto t0 (calada de `inh` s). o.pose = pose base; o.expr; o.special = vape especial (PFIRSICH/GOLDV);
 // o.size/pow/n/dens del humo; o.col = color del humo (sabor)
-function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, o), base = o.pose || {};
+function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: undefined }), base = o.pose || {};
   const tilt = ph.ph === 'inh' ? -.1 - ph.inhK * .08 : ph.ph === 'exh' ? -.2 * (1 - ph.exhK * .5) : ph.ph === 'hold' ? -.14 : 0;
   const chest = ph.ph === 'inh' ? -.05 * ph.inhK : ph.ph === 'exh' ? -.05 * (1 - ph.exhK) : 0;
   const av = armVape(ph.raise); const pose = { ...base, ...av, headX: (base.headX || 0) + tilt + (o.headX || 0), lean: (base.lean || 0) + chest, headY: (base.headY || 0) };
@@ -120,7 +120,7 @@ function holdV(ch, L, o = {}) { const av = armVape(o.raise ?? .05); actuar(ch, 0
   if (o.special) { v.visible = false; const sp = o.special; v.parent.add(sp); sp.position.copy(v.position); sp.rotation.copy(v.rotation); sp.scale.copy(v.scale); sp.visible = true; sp.userData.setGlow(.3); } else { v.visible = true; v.userData.setGlow(.1); if (o.flav) v.userData.setFlav(...o.flav); } }
 // vapea en bucle (gente de fondo), desfasado por personaje
 function vapeLoop(ch, L, i = 0, o = {}) { const per = o.per ?? 4.2, inh = o.inh ?? (1 + (i % 3) * .5), off = (i * 1.37) % per; const t0 = Math.floor((L.T + off) / per) * per - off;
-  if (L.T - (t0 - per) < 3.5) { const pv = vapePhase(L.T - (t0 - per), inh, o); if (L.T - (t0 - per) > pv.t3) { const m = mouthW(ch), d = smokeDir(ch); SMK.puff(m, d, L.T, t0 - per + pv.t3, pv.t4 - pv.t3, { pow: 3.6, size: o.size ?? .75, n: 26, dens: .75, seed: ch.seed + i * 13 + Math.round((t0 - per) * 10) }); } }
+  if (L.T - (t0 - per) < 3.5) { const pv = vapePhase(L.T - (t0 - per), inh, { ...o, up: undefined }); if (L.T - (t0 - per) > pv.t3) { const m = mouthW(ch), d = smokeDir(ch); SMK.puff(m, d, L.T, t0 - per + pv.t3, pv.t4 - pv.t3, { pow: 3.6, size: o.size ?? .75, n: 26, dens: .75, seed: ch.seed + i * 13 + Math.round((t0 - per) * 10) }); } }
   return vaper(ch, L, t0, inh, { gap: 9, bg: true, ...o }); }
 // ningún humo tapa la cara de un protagonista
 function clearFaces() { if (!FACES.length) return; camera.updateMatrixWorld(); camera.updateProjectionMatrix();

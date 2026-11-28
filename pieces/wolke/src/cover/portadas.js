@@ -14,19 +14,19 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
   if (v === 0) {
-    coverShot(L => { stadt(L, 'dusk'); stairs(6, L); const L2 = { ...L, T: 50.5 };
-      broCloud(L2, 30, { z: -4, x: 0 }); BIG.scale.setScalar(.75); BIG.position.y = 27.6; bro.root.position.set(0, 31.4, -2.6); toCam(bro);
-      const s5 = stepPos(4); put(ich, s5.x, s5.y + .8, s5.z, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
+    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 };
+      broCloud(L2, 34, { z: -4, x: 0, s: .55 }); bro.root.position.set(0, 35.6, -3.4); toCam(bro);
+      for (let i = 0; i < 4; i++) { const s = STEPS[i]; s.visible = true; s.position.set(-1 + i * .6, 14 + i * 3.2, -2 + i * .2); s.scale.set(1, .7, 1); }
+      put(ich, .8, 23.2, -1.2, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
       cara(ich, L.T, { expr: 'determined', mouth: 'o' }); ich.blob.visible = false; FACES.push(ich);
-      SMK.tint.set(0xffc8a8); SMK.haze(V(0, 28, -6), 50.5, 26, 10, 3, 6, 4, .45, 3); SMK.tint.set(0xffffff);
-      peachRain(V(0, 20, -4), 49.6, 50.5, 16, { h: 16, spread: 10, y0: -50 });
-      const m = (hp(bro).y + hp(ich).y) / 2; cam([4, m - 2, 34], [0, m - .5, -4], 54); SHC = V(0, 0, -4); grade.uniforms.sat.value = 1.5; });
-    coverWord(c, 'IN DIESER STADT', W / 2, 880, 86, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'BEKOMMT JEDER', W / 2, 1000, 96, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    coverWord(c, 'EINE VAPE!', W / 2, 1150, 150, 'Lucky', ['#ffd8b0', '#ff7a5a'], { lw: 30, stroke: '#3a0a00', rot: -.02 });
+      peachRain(V(0, 24, -4), 49.6, 50.5, 16, { h: 16, spread: 9, y0: -50 });
+      cam([0, 27, 26], [0, 29.4, -3], 50); SHC = V(0, 20, -4); grade.uniforms.sat.value = 1.5; });
+    coverWord(c, 'IN DIESER STADT', W / 2, 860, 86, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
+    coverWord(c, 'BEKOMMT JEDER', W / 2, 975, 96, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
+    coverWord(c, 'EINE VAPE!', W / 2, 1120, 150, 'Lucky', ['#ffd8b0', '#ff7a5a'], { lw: 30, stroke: '#3a0a00', rot: -.02 });
     vign(c, .55);
   } else { let HC;
-    coverShot(L => { stadt(L, 'noon'); put(ich, 0, 0, 40, 0); vaper(ich, L, 49.2, .3, { expr: 'sad', size: .3, n: 10, pow: 1.4, after: 'flat', dirUp: .6 }); cara(ich, L.T, { expr: 'sad', mouth: 'wavy', eyes: 'worried' });
+    coverShot(L => { stadt(L, 'noon'); DOF = 0; put(ich, 0, 0, 40, 0); vaper(ich, L, 49.2, .3, { expr: 'sad', size: .3, n: 10, pow: 1.4, after: 'flat', dirUp: .6 }); cara(ich, L.T, { expr: 'sad', mouth: 'wavy', eyes: 'worried' });
       [EXS[24], EXS[25], EXS[26], EXS[27], EXS[28], EXS[30]].forEach((c2, i) => { const a = (i - 2.5) * .5, x = Math.sin(a) * 7.2, z = 40 - Math.cos(a) * 4.4 - 1; put(c2, x, 0, z, 0); toCam(c2); vaper(c2, L, 48.9 + i * .05, .4, { expr: 'joy', size: 2.6, pow: 9, n: 70, up: 1.6, dirUp: 1.6, bg: true }); laughF(c2, 50.5 + i); });
       cam([0, 6.4, 58], [0, 7.8, 38], 50); SHC = V(0, 0, 40); HC = hp(ich); grade.uniforms.sat.value = 1.5; });
     const [x, y] = proj(HC.clone().add(V(0, -.1, 0)));
