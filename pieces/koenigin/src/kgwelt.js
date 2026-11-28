@@ -51,7 +51,7 @@ export function kronstadt(scene) { const g = G(scene); const r = RNG(41);
   const LAMPS = []; for (let k = 0; k < 9; k++) for (const s of [-1, 1]) { const l = laterne(g, s * 32, -24 + k * 26, 0); l.userData.keep = true; LAMPS.push(l); }
   for (let k = 0; k < 6; k++) for (const s of [-1, 1]) baum(g, s * 38, -14 + k * 40, .8, k * 2 + (s > 0) + 300);
   for (let k = 0; k < 4; k++) for (const s of [-1, 1]) bank(g, s * 26, 0, 8 + k * 30, -s * PI / 2);
-  for (let k = 0; k < 8; k++) bunting(g, V(-32, 12.5, -24 + k * 26), V(32, 12.5, -24 + k * 26), 2.4);
+  for (const z of [-30, 110, 160]) bunting(g, V(-32, 13.5, z), V(32, 13.5, z), 2.4); // banderines solo donde no tapan
   for (let k = 0; k < 5; k++) for (const s of [-1, 1]) blumen(g, s * 18, 46 + k * 30, 6, 3, 14, k * 2 + (s > 0));
   // NAMENSBANK: edificio neoclásico con columnas, frontón, cúpula dorada y marcador LED gigante
   const nb = G(g, 0, 0, -66); const stone = mat(0xf2eadc, { roughness: .7 });

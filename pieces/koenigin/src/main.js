@@ -178,7 +178,7 @@ function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.pos
 function tod(t = 'day', fill = 26) { if (t === 'night') night(fill); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else day(t); }
 function stadt(L, t = 'day', board = null) { use('KR'); tod(t); if (board) boardDraw(board); if (t === 'night' || t === 'dusk') KR.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.2); }
 function strasseS(L, t = 'day') { use('ST'); tod(t); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.6); }
-function kuecheS(L) { use('KU'); inside(1, 34); lp(0, KUX, 11, 0, 40, 0xffe0b0, 40); }
+function kuecheS(L) { use('KU'); inside(1, 34); KU.W.p.material.map = KU.W.day; lp(0, KUX, 11, 0, 40, 0xffe0b0, 40); lp(1, KUX + 2, 10, -10, 30, 0xfff4e0, 40); }
 function klasseS(L, board = 'maedchen') { use('KL'); inside(1, 30); lp(0, KLX, 15, 4, 40, 0xfff0d8, 50); boardKL(board); }
 function schuleS(L, t = 'day') { use('SC'); tod(t); }
 // sala del trono: luz cálida de las arañas + día por las ventanas; k = intensidad
