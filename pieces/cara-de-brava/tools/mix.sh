@@ -2,7 +2,7 @@
 # Final audio: the voice on top, the music stem clearly audible (lightly ducked under the voice), the sfx stem loud.
 #   usage: tools/mix.sh [music_dB] [sfx_dB]   (run from the piece dir, after export.mjs wrote renders/stem-*.wav)
 set -e
-M=${1:--7}; S=${2:--2}
+M=${1:--7}; S=${2:--6}
 cd "$(dirname "$0")/.."
 ffmpeg -y -hide_banner -loglevel error -i voice/voice.wav -i renders/stem-music.wav -i renders/stem-sfx.wav -filter_complex "\
 [0:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][k];\
