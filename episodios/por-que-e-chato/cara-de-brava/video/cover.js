@@ -29,7 +29,7 @@
   L.text(ctx, 'DE BRAVA?', 0, V ? 132 : 104, { size: V ? 138 : 108, color: '#FFD23F', sw: 28 });
   ctx.restore();
   // speech bubble from the left (the running gag)
-  const bx = V ? 270 : 210, by = V ? 1530 : 880;
+  const bx = V ? 270 : 250, by = V ? 1530 : 880;
   ctx.save(); ctx.translate(bx, by); ctx.rotate(-0.06);
   L.poly(ctx, [[60, -70], [150, -170], [130, -60]]); L.fs(ctx, '#fff', 7);
   L.rr(ctx, -200, -90, 400, 170, 50); L.fs(ctx, '#fff', 7); ctx.fillStyle = '#fff'; ctx.fillRect(70, -96, 70, 14);
@@ -37,7 +37,7 @@
   L.text(ctx, 'comigo?', 0, 30, { size: 56, color: '#1C1826', stroke: null, shadow: false });
   ctx.restore();
   // yellow sticker on the other side (the twist)
-  const sx = V ? 800 : 870, sy = V ? 1560 : 900;
+  const sx = V ? 800 : 820, sy = V ? 1560 : 880;
   ctx.save(); ctx.translate(sx, sy); ctx.rotate(0.08);
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; L.rr(ctx, -200, -100 + 12, 400, 200, 26); ctx.fill();
   L.rr(ctx, -200, -100, 400, 200, 26); L.fs(ctx, '#FFD23F', 7);
