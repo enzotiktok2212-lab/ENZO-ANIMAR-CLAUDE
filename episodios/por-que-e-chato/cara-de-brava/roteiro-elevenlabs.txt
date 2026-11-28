@@ -28,6 +28,8 @@ O gerente dá uma dica: [overly cheerful] "Sorri mais!"
 [sarcastic] Até o computador acha.
 [playful] No Brasil, isso tem nome: [laughs] cara de poucos amigos.
 [proud] Mas você tem vários.
+[playful] E se alguém veio na sua cabeça agora… [whispers] manda pra ela.
+[laughs softly] Ela não tá brava. [pause] Juro.
 [tender] Aos 35, nasce a sua filha.
 [softly] Ela abre os olhos.
 [pause] [deadpan] Furiosa.
