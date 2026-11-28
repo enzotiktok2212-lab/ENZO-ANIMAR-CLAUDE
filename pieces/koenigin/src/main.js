@@ -54,6 +54,8 @@ const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 *
 const TSX = 2000, KLX = 3000, SCX = 3600, KUX = 4200, UWX = 5200, STX = 6400;
 const KR = kronstadt(scene), TS = thronsaal(scene, TSX), KL = klasse(scene, KLX), SC = schule(scene, SCX), KU = kueche(scene, KUX), UW = unterwelt(scene, UWX), ST = strasse(scene, STX);
 const SOCKEL = sockel(KR.g, 0, 14);
+{ const wm = new THREE.MeshStandardMaterial({ map: canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#f4e4c0'; c.fillRect(0, 0, w, h); c.fillStyle = '#ecd8b0'; for (let i = 0; i < 8; i += 2) c.fillRect(i * 8, 0, 8, h); }), roughness: .9 }); wm.map.wrapS = wm.map.wrapT = THREE.RepeatWrapping; wm.map.repeat.set(6, 1); box(40, 20, .4, wm, 0, KL.g, 0, 10, 16); box(40, .8, .5, mat(0xffffff), .05, KL.g, 0, .4, 15.7);
+  const poster = textPlane(8, 5, 320, 200, (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); c.fillStyle = '#c81e2a'; c.font = '700 44px Cap'; c.textAlign = 'center'; c.fillText('UNSERE KÖNIGIN', w / 2, 60); c.fillStyle = '#7a1a8a'; c.fillRect(w / 2 - 40, 80, 80, 100); c.fillStyle = '#e8b830'; c.fillRect(w / 2 - 40, 70, 80, 20); }); poster.position.set(-8, 11, 15.75); poster.rotation.y = PI; KL.g.add(poster); }
 const SETS = { KR: KR.g, TS: TS.g, KL: KL.g, SC: SC.g, KU: KU.g, UW: UW.g, ST: ST.g };
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
