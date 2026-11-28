@@ -104,7 +104,7 @@ const smokeDir = (ch, up = .3) => { const d = faceDir(ch); d.y = 0; d.normalize(
 const FACES = [];
 // ch da una calada que empieza en el tiempo absoluto t0 (calada de `inh` s). o.pose = pose base; o.expr; o.special = vape especial (PFIRSICH/GOLDV);
 // o.size/pow/n/dens del humo; o.col = color del humo (sabor)
-function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: undefined }), base = o.pose || {};
+function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: o.rise }), base = o.pose || {};
   const tilt = ph.ph === 'inh' ? -.1 - ph.inhK * .08 : ph.ph === 'exh' ? -.2 * (1 - ph.exhK * .5) : ph.ph === 'hold' ? -.14 : 0;
   const chest = ph.ph === 'inh' ? -.05 * ph.inhK : ph.ph === 'exh' ? -.05 * (1 - ph.exhK) : 0;
   const av = armVape(ph.raise); const pose = { ...base, ...av, headX: (base.headX || 0) + tilt + (o.headX || 0), lean: (base.lean || 0) + chest, headY: (base.headY || 0) };

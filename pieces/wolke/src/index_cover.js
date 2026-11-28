@@ -104,7 +104,7 @@ const smokeDir = (ch, up = .3) => { const d = faceDir(ch); d.y = 0; d.normalize(
 const FACES = [];
 // ch da una calada que empieza en el tiempo absoluto t0 (calada de `inh` s). o.pose = pose base; o.expr; o.special = vape especial (PFIRSICH/GOLDV);
 // o.size/pow/n/dens del humo; o.col = color del humo (sabor)
-function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: undefined }), base = o.pose || {};
+function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: o.rise }), base = o.pose || {};
   const tilt = ph.ph === 'inh' ? -.1 - ph.inhK * .08 : ph.ph === 'exh' ? -.2 * (1 - ph.exhK * .5) : ph.ph === 'hold' ? -.14 : 0;
   const chest = ph.ph === 'inh' ? -.05 * ph.inhK : ph.ph === 'exh' ? -.05 * (1 - ph.exhK) : 0;
   const av = armVape(ph.raise); const pose = { ...base, ...av, headX: (base.headX || 0) + tilt + (o.headX || 0), lean: (base.lean || 0) + chest, headY: (base.headY || 0) };
@@ -365,17 +365,31 @@ function feed(g, t, L, gx, gz, ry, o = {}) { put(g, gx, 0, gz, ry); const v = VP
 
 // ================= PLANOS =================
 // 1 «In dieser Stadt» (GANCHO, solo estas palabras): fiesta de 18 en la plaza: un padre le pone el vape en la boca a su hijo, el hijo echa una nube enorme; globos «18», vecinos aplaudiendo
-shot(0, 'C', 'hook', L => { stadt(L); const dad = EXS[5], son = EXS[2]; feed(dad, son, L, -1.6, 46, PI / 2 + .25, { glow: .9 }); cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(son, L.T, { expr: 'joy', eyes: L.lt > .3 ? 'happy' : 'wide', mouth: L.lt > .35 ? 'o' : 'flat' });
-  if (L.lt > .35) { SMK.puff(mouthW(son).add(V(0, .3, 0)), V(.2, 1.4, .4), L.T, L.t0 + .35, .6, { pow: 7, size: 1.6, n: 60, dens: .9, seed: 3, life: 2 }); }
-  show(BALL1, -5, 0, 43); show(BALL2, 5.5, 0, 44); show(CAKE, 3.6, 0, 43.2, 0, 1); show(TABLE, 3.6, 0, 43.2, 0, 1); crowdBox(L, -12, 12, 34, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); crowdBox(L, -26, 26, 10, 22, 8, 4, { mode: 'walk' });
-  { const m = hp(dad).lerp(hp(son), .5); orb(L.k, V(m.x, m.y - 1.2, m.z), null, [13, .18, .1, 46], [10.5, .06, .08, 42]); } SHC = V(0, 0, 46); badge('gold', '18', W / 2 + 230, H * .2, (L.lt - .1) * 4, 1, .9); },
-  [[.02, 'party_horn', .6], [.1, 'crowd_cheer', .6], [.38, 'vape_puff', 1], [.4, 'whoosh_up', .5]]);
+shot(0, 'C', 'hook', L => { stadt(L); const dad = EXS[5], son = EXS[2], lt = L.lt;
+  // el hijo de frente (3/4), el padre a su lado en 3/4 le mete el vape en la boca; a .38 lo retira y el hijo suelta una nube enorme
+  const SX0 = 1.2, SZ0 = 46, sry = -.85; put(son, SX0, 0, SZ0, sry); actuar(son, 0, [[0, lt < .38 ? { lean: .06, headX: .1, headY: .15, aLx: .25, aRx: .25 } : { lean: -.1, headX: -.3, aLx: 2.7, aRx: 2.7, aLz: .35, aRz: -.35, aLe: .3, aRe: .3 }]], { T: L.T }); FACES.push(son);
+  const dry = 1.3, k = clamp((lt - .36) / .14), base = { aRz: -.12, aRe: .3, aLx: .2, aLz: .2, headY: -.25, lean: .1 };
+  put(dad, SX0 - 2.8, 0, SZ0 - .2, dry); const v = VP.get(dad); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(lt < .38 ? 1 + Math.sin(L.T * 40) * .25 : .2);
+  const m = mouthW(son); let best = null; for (let ax = .3; ax <= 2.2; ax += .04) { applyPose(dad, { ...base, aRx: ax }); dad.root.updateMatrixWorld(true); const tip = v.localToWorld(V(0, 1.42, 0)); const d = Math.abs(tip.y - m.y); if (!best || d < best.d) best = { ax, d }; }
+  actuar(dad, 0, [[0, { ...base, aRx: lerp(best.ax, .5, easeInOut(k)) }]], { T: L.T }); dad.root.updateMatrixWorld(true);
+  if (k === 0) { const tip = v.localToWorld(V(0, 1.42, 0)); dad.root.position.x += m.x - tip.x - .05; dad.root.position.z += m.z - tip.z - .1; }
+  else { dad.root.position.x -= .25 * k; }
+  cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(son, L.T, { expr: lt < .38 ? 'neutral' : 'joy', eyes: lt < .38 ? 'half' : 'happy', mouth: lt < .38 ? 'flat' : 'o' }); FACES.push(dad);
+  if (lt > .38) { const mm = mouthW(son); SMK.puff(mm.add(V(0, .05, .25)), V(-1, .8, .3), L.T, L.t0 + .38, .45, { pow: 9, size: 2.4, n: 120, dens: 1, seed: 3, life: 2.4, up: .3 }); }
+  show(BALL1, -6, 0, 41); show(BALL2, 6.5, 0, 42); show(CAKE, 4.6, 0, 41.5, 0, 1); show(TABLE, 4.6, 0, 41.5, 0, 1);
+  crowdBox(L, -13, 13, 35, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); crowdBox(L, -26, 26, 10, 24, 8, 4, { mode: 'walk' }); confetti(V(0, 0, 44), L.t0 + .38, L.T, 50, 12);
+  cm([-.6, 5.2, 74, -.6, 3.6, 46, 38], [-.3, 5.0, 70, -.6, 3.6, 46, 38], L.k, easeOut); SHC = V(-.6, 0, 46); badge('gold', '18', W / 2, H * .13, (lt - .1) * 4, 1, 1.1); },
+  [[.02, 'zoom_fast', .6], [.05, 'party_horn', .5], [.1, 'crowd_cheer', .6], [.38, 'vape_puff', 1], [.42, 'whoosh_up', .5]]);
 // 2 «bekommt jeder an seinem»: calle del pueblo: tres vecinos abren su regalo y sacan su primer vape (le sale el humo); cámara lateral
-shot(.81, 'W', null, L => { stadt(L); [[EXS[8], -5, 70, .25], [EXS[9], 0, 72, 0], [EXS[10], 5, 70, -.25]].forEach(([c, x, z, ry], i) => { const k = clamp((L.lt - .1 - i * .18) * 3);
-  if (k < 1) { pose(c, x, 0, z, ry, L, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 1, aRe: 1 }, 'happy', { mouth: 'smile' }); const gg = GIFTS[i]; show(gg, x + Math.sin(ry) * 1.6, 2.6, z + Math.cos(ry) * 1.6, ry, .8); }
-  else { vaper(c, L, L.t0 + .1 + i * .18 + .33, .35, { expr: 'joy', up: .4 }); const gg = GIFTS[i]; show(gg, x + Math.sin(ry) * 1.6, 0, z + Math.cos(ry) * 1.6, ry + .4, .8); } });
-  crowdBox(L, -20, 20, 54, 60, 6, 6, { mode: 'walk' }); cm([-7, 5.2, 88, 0, 4.2, 71, 44], [5, 5, 87, 0, 4.2, 71, 44], L.k, easeOut); SHC = V(0, 0, 71); top('JEDER', (L.lt - .2) * 3, 'gold', .14, .9); },
-  [[.15, 'paper_rip', .7], [.35, 'pop', .6], [.55, 'vape_puff', .8], [.7, 'crowd_happy', .4]]);
+shot(.81, 'W', null, L => { stadt(L); [[EXS[8], -3.4, 71.5, .35], [EXS[9], 0, 72.5, 0], [EXS[10], 3.4, 71.5, -.35]].forEach(([c, x, z, ry], i) => {
+  // los tres de frente: abren el regalo (sacuden la caja, salta el papel), sacan el vape, calada y nube
+  put(c, x, 0, z, ry); const o0 = .22 + i * .05, gg = GIFTS[i];
+  if (L.lt < o0) { pose(c, x, 0, z, ry, L, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 1, aRe: 1, headX: .15 }, 'happy', { mouth: 'open_smile' }); FACES.push(c);
+    show(gg, x + Math.sin(ry) * 1.5, 2.5 + Math.abs(Math.sin(L.T * 22 + i)) * .15, z + Math.cos(ry) * 1.5, ry + Math.sin(L.T * 25 + i) * .12, .75); }
+  else { const t = L.lt - o0; vaper(c, L, L.t0 + o0, .12, { expr: 'joy', rise: .14, down: .08, exh: .8, dir: V(i === 0 ? -1 : 1, .7, .25), pow: 8, size: 2, n: 90, dens: 1, life: 2.2 });
+    const y = Math.max(0, 2.5 - 26 * t * t / 2); show(gg, x + Math.sin(ry) * 1.7 + (i - 1) * .5, y, z + Math.cos(ry) * 1.7, ry + .4 + t * 3, .75); confetti(V(x, 0, z + 1.5), L.t0 + o0, L.T, 14, 5); } });
+  crowdBox(L, -20, 20, 54, 62, 6, 6, { mode: 'walk' }); cm([-3, 4.8, 92, 0, 2.8, 72, 40], [3, 4.6, 90, 0, 2.8, 72, 40], L.k, easeOut); SHC = V(0, 0, 72); top('JEDER', (L.lt - .1) * 3, 'gold', .14, 1); },
+  [[.22, 'paper_rip', .7], [.28, 'pop', .5], [.6, 'vape_puff', .9], [.8, 'crowd_happy', .4]]);
 // 3 «achtzehnten Geburtstag»: la tarta con 18 velas: la cumpleañera las apaga con una nube de vape; «18» grande
 shot(1.95, 'Z', 'punch', L => { stadt(L); const g = EXS[4]; put(g, 0, 0, 24.5, PI); show(CAKE, 0, 3.4, 21.8, 0, .62); show(TABLE, 0, 0, 21.8, 0, 1); FACES.push(g);
   const ph = vaper(g, L, L.t0 + .05, .3, { expr: 'joy', dir: V(0, -.55, -1), pow: 6, size: 1.1, n: 50, up: .1 }); for (const f of FLAMES) f.visible = L.lt < .55;
@@ -840,6 +854,18 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
   octx.save(); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.drawImage(renderer.domElement, 0, 0, W, H); octx.restore(); for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); }
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
+  if (v === 2) { let HC, VC;
+    // 3 «mit 18»: fiesta de 18 en la plaza al atardecer: papá le acaba de dar el vape a su hijo, que suelta una nube enorme; tarta 18, globos, confeti, vecinos aplaudiendo; círculo rojo en el vape
+    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const dad = EXS[5], son = EXS[2];
+      put(son, .9, 0, 46, -.25); vaper(son, L, 49.35, .25, { expr: 'joy', size: 1.6, pow: 6, n: 110, dens: .9, dir: V(-.15, 1.4, .25), life: 3, eyes: 'happy' }); { const m = mouthW(son); show(BIG, m.x - .4, m.y + 4.4, m.z - 1.5, 0, .3); }
+      put(dad, -3.2, 0, 45.4, .55); actuar(dad, 0, [[0, { aLx: 2.7, aLz: .35, aLe: .3, aRx: 2.7, aRz: -.35, aRe: .3, headY: -.3 }]], { T: L.T }); cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); FACES.push(dad);
+      show(CAKE, 4.4, 0, 43.5, 0, 1); show(TABLE, 4.4, 0, 43.5, 0, 1); show(BALL1, -6.5, 0, 42); show(BALL2, 6.8, 0, 42.5); GIFTS.forEach((g, i) => show(g, -4.6 + i * 1.1, 0, 47.6 - (i % 2) * .8, i, .55));
+      crowdBox(L, -13, 13, 35, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); confetti(V(0, 0, 44), 49.2, 50.5, 60, 14);
+      cam([-.6, 5.6, 71], [-.6, 5.3, 46], 46); SHC = V(0, 0, 46); HC = hp(son); VC = wpos(VP.get(son)); grade.uniforms.sat.value = 1.5; });
+    coverWord(c, 'IN DIESER STADT', W / 2, 400, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
+    coverWord(c, 'BEKOMMT JEDER MIT', W / 2, 520, 104, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
+    coverWord(c, '18 EINE VAPE', W / 2, 690, 170, 'Lucky', ['#ffe08a', '#ff7a3a'], { lw: 32, stroke: '#3a0a00', rot: -.02 });
+    const [x, y] = proj(VC); redCircle(c, x, y, 85, 110); vign(c, .5); return; }
   if (v === 0) {
     coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 }; cam([0, 25, 30], [0, 26.6, -3], 54);
       broCloud(L2, 34, { z: -4, x: 0, s: .55 }); bro.root.position.set(0, 35.6, -3.4); toCam(bro);
