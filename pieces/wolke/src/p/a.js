@@ -121,7 +121,7 @@ shot(3.03, 'F', null, L => { stadt(L); const c = ich; put(c, 0, 0, 60, 0); holdV
 // 5 «Der erste Zug»: fiesta de 18 de mi hermano en casa (el cuarto de la ventana): papá le pone el vape en la boca; globos y tarta
 shot(4.55, 'S', null, L => { haus(L); const R = V(FX, 7.6, -10); papa.root.visible = true; feed(papa, bro, L, FX - 2.2, -8, PI / 2 - .2, { glow: .8 }); papa.root.position.y = 7.6; bro.root.position.y = 7.6;
   cara(papa, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(bro, L.T, { expr: 'joy', mouth: 'o', eyes: 'half' }); show(BALL1, FX - 9, 7.6, -14); show(BALL2, FX + 9, 7.6, -14); show(TABLE, FX + 5, 7.6, -13, 0, 1); show(CAKE, FX + 5, 7.6 + 3.4, -13, 0, .9);
-  HATS[MAIN.indexOf(bro)].visible = true; HATS[MAIN.indexOf(papa)].visible = true; cm([FX + 1, 11.4, 5, FX - .3, 10.8, -8, 46], [FX + 1.6, 11.2, 2, FX - .3, 10.8, -8, 42], L.k); lp(0, FX, 18, -4, 50, 0xffd8a0, 40); SHC = R; badge('tag', 'ERSTER ZUG', W / 2, H * .14, (L.lt - .3) * 3); },
+  HATS[MAIN.indexOf(bro)].visible = true; HATS[MAIN.indexOf(papa)].visible = true; { const m = hp(papa).lerp(hp(bro), .5); cm([m.x + 1, m.y + .4, m.z + 13, m.x, m.y - .6, m.z, 46], [m.x + 1.6, m.y + .2, m.z + 10, m.x, m.y - .6, m.z, 42], L.k); } lp(0, FX, 18, -4, 50, 0xffd8a0, 40); SHC = R; badge('tag', 'ERSTER ZUG', W / 2, H * .14, (L.lt - .3) * 3); },
   [[.05, 'party_horn', .5], [.3, 'vape_hiss', .7], [.6, 'crowd_happy', .3]]);
 // 6 «meines großen Bruders»: primer plano de mi hermano dando su primera calada: el LED arde, se le hinchan los mofletes
 shot(5.66, 'C', 'punch', L => { haus(L); put(bro, FX - .5, 7.6, -8, -.25); HATS[MAIN.indexOf(bro)].visible = true; const ph = vaper(bro, L, L.t0 - .25, 1.4, { expr: 'determined' }); VP.get(bro).userData.setGlow(1.3 + Math.sin(L.T * 30) * .3);
@@ -130,7 +130,7 @@ shot(5.66, 'C', 'punch', L => { haus(L); put(bro, FX - .5, 7.6, -8, -.25); HATS[
 // 7 «hat Papa aus dem»: fachada: la nube revienta la ventana y papá sale volando dentro de ella
 shot(6.64, 'R', null, L => { haus(L); const t = L.lt; SMK.puff(V(FX, 11.5, -2), V(0, .15, 1), L.T, L.t0 - .15, 1.0, { pow: 22, size: 4.2, n: 160, dens: 1, seed: 4, life: 2.4, spread: .5, up: .2 }); if (L.lt < .12) grade.uniforms.flash.value = .5;
   const k = clamp((t + .25) / .95), p = arc([FX, 11, -1], [FX + 4, 1, 20], 5, k); put(papa, p.x, p.y, p.z, PI); papa.root.rotation.x = -k * 3.2; actuar(papa, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .9, aRz: .9, lLx: .6, lRx: -.4 }]], { T: L.T }); cara(papa, L.T, { expr: 'shock', mouth: 'scream' }); FACES.push(papa);
-  crowdBox(L, FX - 16, FX - 8, 22, 28, 3, 12, { mode: 'point', face: V(FX, 11, 0) }); cm([FX - 20, 7, 44, FX + 1, 9, 6, 50], [FX - 16, 6.5, 40, FX + 2, 8.6, 9, 50], L.k); SHC = V(FX, 0, 8); },
+  crowdBox(L, FX - 16, FX - 8, 22, 28, 3, 12, { mode: 'point', face: V(FX, 11, 0) }); { const q = hp(papa); cm([FX - 20, 8, 44, q.x * .6 + FX * .4, q.y * .7 + 3, q.z * .6 + 2, 50], [FX - 16, 7.5, 40, q.x * .6 + FX * .4, q.y * .7 + 3, q.z * .6 + 3, 50], L.k); } SHC = V(FX, 0, 8); },
   [[0, 'big_puff', 1], [.05, 'glass_break', .8], [.15, 'scream_man', .6], [.4, 'whoosh', .6]]);
 // 8 «Fenster gepustet.»: papá aterriza en el seto de flores delante de casa y rebota; la nube sigue saliendo por la ventana
 shot(7.34, 'G', null, L => { haus(L); const t = L.lt + .7, y = Math.abs(Math.sin(t * 6)) * 2.2 * Math.exp(-t * 2.4); put(papa, FX + 3, y, 16, -.4); papa.root.rotation.z = Math.sin(t * 6) * .3 * Math.exp(-t * 2);
@@ -182,12 +182,12 @@ shot(18.27, 'F', null, L => { kuecheS(L); put(ich, UX + 1, 0, 7, -.3); vaper(ich
 shot(19.8, 'I', null, L => { kuecheS(L); put(ich, UX - 1, 0, 9.5, -.1); vaper(ich, L, L.t0 + .35, .5, { expr: 'happy', flav: ['APFELSCHORLE', '#ffe060'], col: 0xfff0a0 });
   onBody(ich, 10, -.15, .1, 42, L.k, 8.6, .05); badge('tag', 'DURST?', W / 2, H * .1, (L.lt) * 4); top('APFELSCHORLE', (L.lt - .4) * 3, 'gold', .17, .9); }, [[.05, 'gulp', .6], [.3, 'button_beep', .7], [.6, 'fizz', .7], [.9, 'vape_puff', .7]]);
 // 21 «Aber wenn du frech bist,»: le saco la lengua a mamá, que se pone en jarras
-shot(21.3, 'W', null, L => { kuecheS(L); pose(ich, UX - 1.9, 0, 8, .9, L, { aRx: 2.4, aRz: -.6, aRe: 1.8, aLx: 2.4, aLz: .6, aLe: 1.8, headY: Math.sin(L.T * 8) * .2 }, 'smug', { mouth: 'grin', eyes: 'wink' });
-  pose(mama, UX + 1.9, 0, 8.6, -PI / 2 - .2, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9, lean: -.05 }, 'angry', { mouth: 'frown' }); FACES.push(ich, mama);
+shot(21.3, 'W', null, L => { kuecheS(L); pose(ich, UX - 1.5, 0, 8, .9, L, { aRx: 2.4, aRz: -.6, aRe: 1.8, aLx: 2.4, aLz: .6, aLe: 1.8, headY: Math.sin(L.T * 8) * .2 }, 'smug', { mouth: 'grin', eyes: 'wink' });
+  pose(mama, UX + 1.5, 0, 8.6, -PI / 2 - .2, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9, lean: -.05 }, 'angry', { mouth: 'frown' }); FACES.push(ich, mama);
   cm([UX - 1, 6, 25, UX, 4, 8.3, 44], [UX + 1, 5.8, 23, UX, 4, 8.3, 44], L.k); top('FRECH', (L.lt - .3) * 3, 'red', .14); }, [[.05, 'raspberry', .7], [.5, 'hmph', .6]]);
 // 22 «stellt Mama dich»: mamá me quita el vape y aprieta el botón (primer plano del vape: ROSENKOHL)
 shot(22.62, 'C', 'punch', L => { kuecheS(L); put(mama, UX, 0, 6, .2); holdV(mama, L, { raise: .55, flav: ['ROSENKOHL', '#7aff6a'], pose: { aLx: 1.3, aLz: -.4, aLe: 1.3 } }); cara(mama, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(mama);
-  const v = VP.get(mama); v.updateMatrixWorld(true); const p = v.localToWorld(V(0, .5, 0)); cam([p.x + 1, p.y + 1.6, p.z + 4.6 - L.k * .8], [p.x, p.y + .9, p.z], 40); }, [[.1, 'button_beep', .8], [.4, 'evil_laugh', .4]]);
+  const v = VP.get(mama); v.updateMatrixWorld(true); const p = v.localToWorld(V(0, .5, 0)); { const t = p.clone().lerp(hp(mama), .5); cam([t.x + 1.4, t.y + 1, t.z + 7 - L.k * .8], [t.x, t.y, t.z], 42); } }, [[.1, 'button_beep', .8], [.4, 'evil_laugh', .4]]);
 // 23 «auf Rosenkohl.»: mi nube sale verde; pongo cara de asco
 shot(23.4, 'P', null, L => { kuecheS(L); put(ich, UX - 1, 0, 6, .1); vaper(ich, L, L.t0 - .15, .35, { expr: 'sad', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace_wide', eyes: L.lt > .5 ? 'squint' : undefined });
   onFace(ich, 5.6, 0, -.8, 42, L.k, 4.8); TINT = 'rgba(40,160,40,.08)'; top('ROSENKOHL', (L.lt - .05) * 3.5, 'green', .14); }, [[.05, 'vape_puff', .8], [.4, 'gag', .8]]);

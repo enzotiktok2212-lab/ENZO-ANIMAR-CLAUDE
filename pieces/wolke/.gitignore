@@ -10,3 +10,4 @@ rv2*.log
 __pycache__/
 audit.txt
 rv3.log
+aud.py
