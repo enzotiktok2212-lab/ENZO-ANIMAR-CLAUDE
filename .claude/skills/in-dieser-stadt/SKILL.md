@@ -5,7 +5,7 @@ description: Produce a German TikTok storytime for the channel «In dieser Stadt
 
 # «In dieser Stadt» — storytimes 3D en alemán
 
-Esta skill recoge **todo lo aprendido en los ~40 vídeos** del canal (de `schlafstadt`, el primero, a `schutzengel` y `statue`, los últimos). Catálogo con temas, duraciones, RPM y lecciones de cada uno: [references/catalogo.md](references/catalogo.md). API del motor y recetas de código: [references/motor.md](references/motor.md). Checklist de revisión: [references/checklist.md](references/checklist.md).
+Esta skill recoge **todo lo aprendido en los ~55 vídeos** del canal (de `schlafstadt`, el primero, a `namen`, `wunsch` y `wolke`, los últimos, 28-11-2026). Catálogo con temas, duraciones, RPM y lecciones de cada uno: [references/catalogo.md](references/catalogo.md). API del motor y recetas de código: [references/motor.md](references/motor.md). Checklist de revisión: [references/checklist.md](references/checklist.md).
 
 Documentos del repo que siguen siendo la referencia detallada (léelos al empezar):
 - `CLAUDE.md`, `ENCARGO-NUEVO-CHAT.md` (lecciones), `MENSAJE-NUEVO-CHAT.md`
@@ -17,7 +17,7 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 - **Entrega (cambio del usuario, nov 2026)**: cuando el vídeo esté listo, manda **el vídeo junto con su portada y su descripción ya hechas** (SendUserFile, `display: attach`). Ten las portadas y la descripción preparadas mientras se renderiza.
 - El usuario no oye lo que tú no puedes oír: recuérdale escuchar la mezcla.
 - Cuando el usuario diga "ya puedes renderizar", **no hagas más revisiones**: lanza el render.
-- Rama: **la rama de desarrollo que indique la sesión** (en este chat `claude/charming-euler-5lnaoi`, que ya une todas las ramas anteriores: wizardly-meitner, serene-clarke, determined-cerf, upbeat-maxwell, zen-clarke, chat-videos-in-dieser-stadt) del repo `enzotiktok2212-lab/enzo-animar-claude`. El trabajo de otros chats vive en ramas `claude/*`: si falta una pieza, búscala con `git log --all`. Antes de cada push: `git fetch` + `git rebase`. Commit y push de todo (el hook lo exige), **nunca** los vídeos finales (>100 MB), el vídeo de referencia, sus fotogramas ni las capturas de revisión (`review/`, `review60/` → `.gitignore`).
+- Rama: **la rama de desarrollo que indique la sesión** (la rama `claude/gracious-faraday-lxqy46` une todas las ramas «In dieser Stadt» hasta el 28-11-2026: charming-euler/namen, elegant-tesla + youthful-edison/wolke, serene-fermat/wunsch y las anteriores) del repo `enzotiktok2212-lab/enzo-animar-claude`. El trabajo de otros chats vive en ramas `claude/*`: si falta una pieza, búscala con `git log --all`. Antes de cada push: `git fetch` + `git rebase`. Commit y push de todo (el hook lo exige), **nunca** los vídeos finales (>100 MB), el vídeo de referencia, sus fotogramas ni las capturas de revisión (`review/`, `review60/` → `.gitignore`).
 
 ## 0b. Encargo fijo del usuario (27-11-2026, `namen`) — vale para TODOS los vídeos siguientes
 - **Motor**: el de los vídeos que salieron con mejor calidad: `schluck` (cerveza), `dampf` (vape), `frauenstadt` (derechos de las mujeres), `statue` (estatua) → plantilla `schutzengel`.
@@ -53,7 +53,7 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 5. **Revisión de TODOS los planos** (§5) con `node mids.mjs URL review all .12` y `review60 all .6`, `python3 sheet.py`. Corrige y repite hasta que todo esté bien.
 6. **Audio**: `node cues.mjs` → comprueba que todos los efectos existen en `sfx.LIB` (crea alias si faltan) → `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav` → `python3 marca.py …` (campanitas) → fundido final 1 s.
 7. **Render**: `./render.sh` (4 procesos, idempotente). Para correcciones, borra **solo** los fotogramas de esos planos y relanza (o `node render2.mjs URL renders/frames ini fin`). `./finish.sh` → `renders/<nombre>.mp4`.
-8. **Entrega**: solo el MP4. Luego, si los pide: descripción (empieza por «In dieser Stadt…», sin spoiler, con traducción, hashtags `#indieserstadt #storytime #roblox #animation`), comentario fijado sin spoiler y **portadas**.
+8. **Entrega**: el MP4 **junto con la portada y la descripción** (prepáralas mientras se renderiza). Descripción (empieza por «In dieser Stadt…», sin spoiler, con traducción, hashtags `#indieserstadt #storytime #roblox #animation`), comentario fijado sin spoiler y **portadas**.
 
 ## 2. Imagen (reglas del usuario)
 - 1080×1920, 30 fps. Plano medio **1,1–2 s**, con **cambio de entorno**; ráfagas más rápidas cuando la historia lo pide (cuentas, golpes, «HUSS»).
@@ -68,9 +68,9 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 
 ## 3. Plantilla y motor
 - **Al empezar un chat nuevo**: `./preparar.sh` (raíz del repo) instala faster-whisper, el modelo Whisper small en `/home/user/whisper-small/model` y `node_modules` de la plantilla, y comprueba ffmpeg/playwright (idempotente).
-- Copia **la última pieza terminada** (mira `git log` en `pieces/`; hoy `pieces/schutzengel/` —motor de mejor calidad: base `schlafwandler`/`schluck` con la luz realista de `frauenstadt`—, o `pieces/statue/`; antes `kaffee`, `neinhals`, `adrian`): `index.html, render.sh, render2.mjs, mids.mjs, sheet.py, cues.mjs, sfx.py, mezclar.sh, marca.py, finish.sh, cover.mjs, prep_audio.py, armar.py, package.json`, `src/*.js`, `src/caras/`, `audio/{campanita-recortada.wav,musica.mp3,musica-fondo.wav}`, y `node_modules` (o `npm install`).
+- Copia **la última pieza terminada** (mira `git log` en `pieces/`; hoy **`pieces/wolke/`** —cadena de motores `schluck`/`frauenstadt` → `schutzengel` → `ebbe` (cielo con nubes) → `namen` (física de monedas/balón, lluvia de billetes) → `wolke` (humo de vape de `dampf`, arreglo del AO)—; alternativas `pieces/namen/` o `pieces/wunsch/`): `serve.mjs, rango.sh, trozos.sh, juntar.sh, watchdog.sh, rv.sh, armar_cover.py, index_cover.html,` `index.html, render.sh, render2.mjs, mids.mjs, sheet.py, cues.mjs, sfx.py, mezclar.sh, marca.py, finish.sh, cover.mjs, prep_audio.py, armar.py, package.json`, `src/*.js`, `src/caras/`, `audio/{campanita-recortada.wav,musica.mp3,musica-fondo.wav}`, y `node_modules` (o `npm install`).
 - Cambia: `DUR` en `src/main.js`, la duración en `render.sh`/`mezclar.sh`/`sfx.py` (`DUR =`), el **puerto** (`render.sh`, `cues.mjs`, `cover.mjs`, servidor `python3 -m http.server <puerto>`), el nombre en `finish.sh`, las horas de campanita en `marca.py` (0 s y cada ≤10 s al empezar frase).
-- **Motor de máxima calidad** (el de `schutzengel`): supermuestreo `?ss=1.5` por defecto, AO (`?ao=0` lo apaga), contornos (`outline`), grade HQ (sat 1,38, nitidez .6, viñeta ≤.32, bloom suave), bokeh opcional `?dof=1`. Si el render va justo de tiempo: `?ss=1.25` sin AO (`statue`) o `ss=1` sin AO ni bokeh (`knopf`).
+- **Motor de máxima calidad** (el de `schutzengel` → `namen` → `wolke`): supermuestreo `?ss=1.5` por defecto, AO (`?ao=0` lo apaga), contornos (`outline`), grade HQ (sat 1,38, nitidez .6, viñeta ≤.32, bloom suave), bokeh opcional `?dof=1`. Si el render va justo de tiempo: `?ss=1.25` sin AO (`statue`) o `ss=1` sin AO (`wolke`, ≈5× más rápido; `render.sh`/`rango.sh` de `wolke` lo traen así: **para el render final de máxima calidad quita `?ss=1&ao=0`** si hay tiempo).
 - **Render repartido** (≈6 s/fotograma en HQ): `./rango.sh A B 4` renderiza un tramo (idempotente); sesiones hijas hacen otros tramos y suben `partes-render/p*.mp4` (`./trozos.sh A B`, CRF 12) a ramas `claude/<pieza>-render-N`; aquí `./juntar.sh partes-render` y `./finish.sh`. `watchdog.sh` relanza el render si se para y llama a `finish.sh` al acabar.
 - Escenarios y reparto nuevos van en archivos propios (`gsets.js`, `gcast.js`…). Detalles del API: [references/motor.md](references/motor.md).
 
@@ -102,3 +102,13 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - **Calidad**: supermuestreo `?ss=1.5` (por defecto en `main.js`), bordes gruesos (personajes 3, escenarios 2,2, atrezo 1,8), nitidez 1,6, bloom mínimo, adoquín fino; ~100 fotogramas/min con 4 procesos.
 - **Encuadre**: nunca la cámara dentro de casas (las fachadas de `townhouse` tienen 20 de fondo), ni detrás de la cabeza, ni objetos (megáfono, foto, carteles) delante de la cara; personajes sentados con `sitY`; las clases necesitan pared del fondo.
 - **Portadas**: escenario distinto al vídeo, otras tipografías y colores (`@fontsource/luckiest-guy`, `lilita-one`), pegatinas 2D, AO activado, círculo rojo intenso **ajustado solo al protagonista** (calculado con `proj`) y sin cruzarlo, personajes alrededor bien visibles señalando, nada tapando al protagonista; texto entre y = 240 y 1680.
+
+## 11. Lecciones de `namen`, `wunsch` y `wolke` (28-11-2026, las más recientes)
+- **Entrega**: vídeo + portada + descripción juntos (ya no solo el vídeo).
+- **Sonido de inicio**: solo la **campanita** en 0 s (en `wunsch` el usuario quitó el sonido de arranque).
+- **Gancho y escena 1**: centrados, **plano abierto con golpe de zoom** y la acción del tema clarísima desde el fotograma 0; los personajes **no desaparecen** a mitad de plano (en `wolke` se rehicieron las escenas 1-2: el padre le mete el vape en la boca; los tres abren el regalo y vapean). Más movimiento en el gancho (rebotes, brazos, sacudida de cámara).
+- **Auditoría de centrado** plano a plano antes del render (`wolke`: `audit.mjs`, `N=110 ./rv.sh rv .5`).
+- **Humo/sprites**: el GTAO los pinta de negro → se esconden durante el pase AO (`wolke/src/main.js`); no pasar `up` a `vapePhase` (retrasa la calada).
+- **Llamadas a la acción**: por defecto **ninguna** (§1). Solo si el usuario la pide para esa pieza (en `wunsch` pidió «Und du? Was würdest du dir wünschen?» en los primeros 20 s).
+- `main.js` puede generarse con `main_top.js` (propio) + `main_rest.js` (común) → `python3 mk_main.py` (`wunsch`).
+- Dinero en pantalla: **caja registradora + lluvia de billetes** además de monedas (`namen`).
