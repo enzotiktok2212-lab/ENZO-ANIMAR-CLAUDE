@@ -199,7 +199,7 @@ export function thronsaal(scene, X) { const g = G(scene, X); const r = RNG(77);
   const sM = new THREE.MeshStandardMaterial({ map: rep(stoneT, 2, 6), roughness: .95 });
   for (const s of [-1, 1]) box(.6, 46, 40, sM, 0, g, s * 4.3, -20, -100); box(8, 46, .6, sM, 0, g, 0, -20, -80.2);
   for (let k = 0; k < 24; k++) box(8, 1.1, 1.7, mat(0x8a7a64, { roughness: .9 }), .05, g, 0, 2.4 - (k + 1) * 1.1, -81.2 - k * 1.6);
-  { const c = box(8.6, .8, 36.4, sM, 0, g, 0, -7, -105); c.rotation.x = -.6; }   // techo inclinado del pasadizo (bajo el estrado)
+  { const c = box(8.6, .8, 26.7, sM, 0, g, 0, -13, -114); c.rotation.x = -.6; }   // techo inclinado del pasadizo (bajo el estrado)
     const glowT = canvasTex(64, 64, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,150,40,0)'); gr.addColorStop(1, 'rgba(255,170,60,1)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(8, 16), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false })); glow.position.set(0, -20, -112); g.add(glow); glow.userData.noOutline = true;
   const TORCH = []; for (let k = 0; k < 4; k++) for (const s of [-1, 1]) { const t = G(g, s * 3.8, -1 - k * 6, -84 - k * 8.5); box(.3, 1.2, .3, mat(0x4a3220), .05, t, 0, 0, 0); const f = sphere(.35, glowM(0xff8a2a, 3), t, 0, .9, 0, 8, 6); f.scale.y = 1.6; TORCH.push(f); }
@@ -228,7 +228,7 @@ export function unterwelt(scene, X) { const g = G(scene, X); const r = RNG(91);
   for (let k = 0; k < 8; k++) { const a = PI + (k - 3.5) * .3; const p = retrato(ch, 5, 7, portraitK(k)); p.position.set(Math.sin(a) * 29.2, 14, Math.cos(a) * 29.2 - 0); p.lookAt(0, 14, 0); p.position.z += 0; }
   for (let k = 0; k < 12; k++) { const c = crown(ch, .7 + r() * .3); c.position.set((r() - .5) * 30, .1, -2 + (r() - .5) * 20); c.rotation.set(r() * .5, r() * 6, r() * .4); }
   const oldT = thron(ch, .8); oldT.position.set(14, 0, -6); oldT.rotation.y = -.7; oldT.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.multiplyScalar(.55); } });
-  for (let k = 0; k < 10; k++) { const a = k / 10 * PI * 2; const t = G(ch, Math.sin(a) * 28.5, 9, Math.cos(a) * 28.5); box(.5, 2, .5, mat(0x4a3220), .05, t, 0, 0, 0); const f = sphere(.5, glowM(0xff8a2a, 3), t, 0, 1.4, 0, 8, 6); f.scale.y = 1.6; TORCH.push(f); }
+  for (let k = 1; k < 10; k++) { const a = k / 10 * PI * 2; const t = G(ch, Math.sin(a) * 28.5, 9, Math.cos(a) * 28.5); box(.5, 2, .5, mat(0x4a3220), .05, t, 0, 0, 0); const f = sphere(.5, glowM(0xff8a2a, 3), t, 0, 1.4, 0, 8, 6); f.scale.y = 1.6; TORCH.push(f); }
   shadow(g); return { g, TORCH, CH: ch, KS }; }
 // estatua: convierte un personaje en estatua dorada (material dorado para todo menos lo que ya brilla)
 export function goldify(ch, col = 0xffc83a) { const gm = mat(col, { metalness: .9, roughness: .2, emissive: 0x3a2400, emissiveIntensity: .2 }); ch.root.traverse(m => { if (m.isMesh && !(m.material && m.material.isMeshBasicMaterial)) m.material = gm; }); ch.setFace = () => {}; return ch; }

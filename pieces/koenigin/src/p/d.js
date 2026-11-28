@@ -56,7 +56,7 @@ shot(100.51, 'S', null, L => { saal(L, { z: -40 }); pose(queen, TSX, 0, -38, 0, 
 // 87 «Da fing der ganze Palast»: plano general: la sala tiembla, cae polvo del techo, la gente se tambalea
 shot(101.75, 'R', null, L => { saal(L, { z: -40 }); reihen(L, { mode: 'gasp' }); TS.CHAND.forEach((c, i) => c.rotation.z = Math.sin(L.T * 9 + i) * .12); staubFall(L.t0, L.T, TSX, -40, 24, 34);
   cm([TSX, 18, 6, TSX, 5, -46, 52], [TSX, 17.4, 4, TSX, 5, -46, 52], L.k); SHAKE = 1; },
-  [[.02, 'rumble_far', .8], [.1, 'explosion', .3], [.3, 'glass_rattle', .5], [.5, 'murmur', .4]]);
+  [[.02, 'thunder_roll', .7], [.1, 'explosion', .3], [.3, 'glass_rattle', .5], [.5, 'murmur', .4]]);
 // 88 «an zu beben.»: una lámpara de araña se balancea y cruje; los chicos caen al suelo
 shot(102.55, 'C', null, L => { saal(L, { z: -30 }); const c0 = TS.CHAND[2]; TS.CHAND.forEach((c, i) => c.rotation.z = Math.sin(L.T * 7 + i) * .22); const t = L.lt;
   [JUNGS[3], JUNGS[9], JUNGS[14]].forEach((j, i) => { const f = clamp((t - i * .12) / .4); put(j, TSX + (i - 1) * 3.6, 0, -26 - i, (i - 1) * .4); j.root.rotation.order = 'YXZ'; j.root.rotation.x = -f * 1.35; j.root.position.y = f * .9;
@@ -64,7 +64,7 @@ shot(102.55, 'C', null, L => { saal(L, { z: -30 }); const c0 = TS.CHAND[2]; TS.C
   staubFall(L.t0 - .4, L.T, TSX, -28, 20, 16); cm([TSX + 2, 12, -12, TSX, 9, -28, 52], [TSX + 1, 11.4, -13, TSX, 8, -28, 52], L.k); SHAKE = .8; },
   [[.05, 'metal_creak', .6], [.3, 'thud', .5], [.45, 'thud', .5], [.6, 'rubble', .4]]);
 // 89 «Der Königsthron rutschte»: el trono empieza a deslizarse hacia atrás con un chirrido de piedra; polvo
-shot(103.85, 'F', null, L => { saal(L, { z: -80 }); const k = easeIn(clamp(L.lt / .94)) * .35; slide(k); wachenStand(L, 6); dust(V(TSX, 3, -80.5), L.t0, L.T, 14, .9);
+shot(103.85, 'F', null, L => { saal(L, { z: -80 }); const k = easeIn(clamp(L.lt / .94)) * .35; slide(k); wachenStand(L, 6);
   cm([TSX + 5, 11, -62, TSX, 6, -86, 46], [TSX + 4, 10.4, -64, TSX, 6, -86, 46], L.k); SHAKE = .4; },
   [[.02, 'stretch_creak', .7], [.2, 'rubble', .6], [.5, 'gears', .5]]);
 // 90 «nach hinten.»: plano abierto: la losa del trono termina de deslizarse y deja un hueco negro; todos miran
@@ -78,7 +78,7 @@ shot(106.01, 'I', 'slow', L => { saal(L, { z: -84, h: .8 }); slide(1); LOCH(L); 
   [[.05, 'fire_crackle', .6], [.3, 'wind', .4]]);
 // 92 «Tief unter die Erde.»: la cámara baja por la escalera hacia la oscuridad
 shot(107.79, 'P', null, L => { saal(L, { z: -84, h: .6 }); slide(1); LOCH(L); const k = easeIn(L.k); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1));
-  cam([TSX, lerp(6, -15, k), lerp(-82, -106, k)], [TSX, lerp(-9, -27, k), lerp(-98, -124, k)], 54); DARK = .1 * k; },
+  cam([TSX, lerp(9, 1.5, k), lerp(-75, -84, k)], [TSX, lerp(-6, -17, k), lerp(-95, -110, k)], 52); DARK = .1 * k; },
   [[.02, 'whoosh_down', .6], [.2, 'drip', .5], [.6, 'hum_low', .5]]);
 // 93 «Die Königin wurde kreidebleich.»: la cara de la reina se pone blanca; sudor
 shot(109.06, 'B', 'slow', L => { saal(L, { z: -70 }); slide(1); pale(easeInOut(clamp(L.lt / .8))); pose(queen, TSX, 0, -66, 0, L, { aLx: .8, aRx: .8, aLe: 1.5, aRe: 1.5, aLz: -.3, aRz: -.3, headX: .05 }, 'shock', { mouth: 'grimace', eyes: 'wide' }); sweat(queen, L.T, 2);
@@ -99,9 +99,9 @@ shot(112.98, 'R', null, L => { saal(L, { z: -80 }); slide(1); pale(1); LOCH(L); 
   cm([TSX + 1.2, 9.6, -66.5, TSX - .8, 6.2, -79.4, 44], [TSX + 1, 9.4, -67.5, TSX - .8, 6.2, -79.4, 44], L.k); },
   [[.1, 'heartbeat', .5], [.5, 'wind', .4]]);
 // 97 «Also bin ich natürlich runtergegangen.»: sonrío de lado y bajo los escalones (cámara abajo, en la escalera, mirando hacia arriba)
-shot(114.13, 'G', null, L => { saal(L, { z: -84, h: .6 }); slide(1); LOCH(L); const k = clamp(L.lt / 1.6); const st = k * 5;
+shot(114.13, 'G', null, L => { saal(L, { z: -84, h: .6 }); slide(1); LOCH(L); const k = clamp(L.lt / 1.6); const st = k * 3.2;
   put(ich, TSX, 2.4 - 1.1 * st, -81.6 - 1.6 * st, PI); actuar(ich, 0, [[0, { ...walkP(L.T, 1), lean: .08 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug', mouth: 'grin' }); FACES.push(ich); ich.root.rotation.y = PI;
-  const p = ich.root.position; cam([p.x + .6, p.y + 2.6, p.z - 7.5], [p.x, p.y + 3.4, p.z], 50); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1)); },
+  const p = ich.root.position; cam([TSX + .5, -3.6, -93], [p.x, p.y + 4.0, p.z], 54); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1)); },
   [[.05, 'steps', .6], [.5, 'drip', .4], [.9, 'creepy_ting', .3]]);
 // 98 «Und was ich dort unten fand,»: el túnel de piedra con antorchas; camino hacia la cámara con cuidado
 shot(115.77, 'B', null, L => { unten(L, { z: -14 }); const z = -6 - L.lt * 4.4; walk(ich, L, UWX, z, PI, 0, 0, { expr: 'worried', mouth: 'flat', pose: { aRx: .6, aRe: .6 } }); FACES.push(ich); ich.root.rotation.y = PI;

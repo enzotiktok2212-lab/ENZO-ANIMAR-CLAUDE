@@ -102,7 +102,7 @@ shot(78.46, 'W', null, L => { saal(L, { z: -40 }); pose(DAMEN[1], TSX - 2, 0, -4
   [[.05, 'whisper', .5], [.4, 'gasp_f', .4]]);
 // 70 «Plötzlich stürmte»: las puertas del palacio se abren de golpe; polvo y luz de la calle
 shot(79.77, 'F', 'punch', L => { saal(L, { z: 30 }); const k = easeOut(clamp(L.lt / .3)); TS.DOORS.forEach((d, i) => d.rotation.y = (i ? 1 : -1) * k * 1.6);
-  dust(V(TSX, 0, 44), L.t0 + .05, L.T, 20, 1.6); reihen(L, { mode: 'look', at: V(TSX, 0, 46) });
+  dust(V(TSX, 0, 44), L.t0 + .05, L.T, 14, .7); reihen(L, { mode: 'look', at: V(TSX, 0, 46) });
   cm([TSX, 8, 12, TSX, 9, 46, 50], [TSX, 7.8, 14, TSX, 9, 46, 50], L.k); },
   [[.02, 'door_crash', .9], [.1, 'boom', .5], [.3, 'rubble', .4]]);
 // 71 «mein Vater in den Palast»: Papa entra corriendo por la alfombra hacia la cámara, delantal al viento

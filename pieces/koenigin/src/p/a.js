@@ -71,7 +71,7 @@ shot(0, 'C', 'hook', L => { stadt(L, 'day', 'koenigin'); put(QSTAT, 0, 8.6, 14, 
   const bow = clamp(L.lt / .35); [[VAETER[0], -4.4, 31.5, .5], [VAETER[1], 4.4, 31.5, -.5]].forEach(([c, x, z, ry], i) => { pose(c, x, 0, z, ry, L, { lean: .55 * bow, headX: .4 * bow, aLx: .3, aRx: .3, crouch: .05 }, 'happy', { mouth: 'smile' }); wob(c, L.T + i); });
   crowdBox(L, -26, 26, 20, 28, 8, 3, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 3, 50), list: [...DAMEN, ...EXS] }); crowdBox(L, -30, 30, -8, 6, 6, 4, { mode: 'walk', list: EXS.slice(6) });
   cm([0, 5.6, 60, 0, 11, 20, 54], [0, 5.4, 56, 0, 11, 20, 54], L.k, easeOut); SHC = V(0, 0, 28); },
-  [[.02, 'zoom_fast', .7], [.05, 'bell_big', .5], [.1, 'crowd_run', .3], [.3, 'cloth', .5], [.4, 'cheer', .4]]);
+  [[.3, 'cloth', .5], [.4, 'cheer', .4]]);
 // 2 «regieren Frauen die Welt»: la estatua dorada gira el globo en su mano; contrapicado girando alrededor; las mujeres aplauden abajo
 shot(.84, 'W', null, L => { stadt(L, 'day', 'koenigin'); put(QSTAT, 0, 8.6, 14, 0); actuar(QSTAT, 0, [[0, { aRx: 2.9, aRz: .15, aRe: .1, aLx: .3, aLz: .1 }]], { T: 0 });
   show(GLOBE, 0, 0, 0, L.T * 3, 3.2); GLOBE.position.copy(handW(QSTAT)).add(V(0, 2.8, 0));
@@ -80,7 +80,7 @@ shot(.84, 'W', null, L => { stadt(L, 'day', 'koenigin'); put(QSTAT, 0, 8.6, 14, 
   [[.1, 'choir', .5], [.2, 'sparkle', .6], [.5, 'cheer', .5], [.9, 'confetti', .5]]);
 // 3 «Frauen sind Präsidentinnen»: la Präsidentin en el atril delante del palacio, golpea el atril con el puño; banner PRÄSIDENTIN; confeti y aplausos
 shot(2.44, 'Z', 'punch', L => { stadt(L, 'day', 'praes'); show(ATRIL, 0, 0, -30);
-  const hit = L.lt > .55 && L.lt < .75; pose(praes, 0, 0, -32.4, 0, L, hit ? { aRx: 1.3, aRe: .3, aLx: .9, aLe: .9, lean: .12 } : FIST(L.T), 'determined', { mouth: kitLips(L.T, spoken(L.t0 - 2, L.t0)) || 'open_smile' });
+  const hit = L.lt > .55 && L.lt < .75; show(TISCH, 0, 0, -32.4, 0, .45); pose(praes, 0, 1.25, -32.4, 0, L, hit ? { aRx: 1.3, aRe: .3, aLx: .9, aLe: .9, lean: .12 } : FIST(L.T), 'determined', { mouth: kitLips(L.T, spoken(L.t0 - 2, L.t0)) || 'open_smile' });
   crowdBox(L, -16, -6, -24, -16, 4, 6, { mode: i => i % 2 ? 'cheer' : 'clap', face: V(0, 3, -30), list: DAMEN }); crowdBox(L, 6, 16, -24, -16, 4, 7, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, -30), list: MAED });
   cm([0, 8.4, -17, 0, 6.4, -32, 42], [0, 8.2, -19.5, 0, 6.4, -32, 42], L.k); SHC = V(0, 0, -28); confetti(V(0, 0, -26), L.t0, L.T, 50, 16); },
   [[.05, 'applause', .5], [.62, 'table_bang', .8], [.7, 'cheer', .5], [.3, 'party_horn', .4]]);
