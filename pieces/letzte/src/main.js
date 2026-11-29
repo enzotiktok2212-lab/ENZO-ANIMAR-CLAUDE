@@ -41,7 +41,7 @@ const HX = -1600, ZX = -2600, GX = -40000, WX = -6000, ZIX = 6000, BX = 6800, BA
 const ST = stadt(scene), HOF = hof(scene, HX), ZEN = zentrum(scene, ZX), GLOB = globus(scene, GX), WALD = wald(scene, WX), ZI = zimmerSet(scene, ZIX), BAD = badSet(scene, BX), BAHN = bahnSet(scene, BAX), HUE = huetteSet(scene, HUX), STU = studioSet(scene, STX);
 console.log('sets', performance.now()|0);
 // escala de los interiores (los muebles se construyeron grandes; el personaje mide ~5): local × S
-const SZI = .45, SBA = .55, SBH = .65, SHU = .45, SST = .45; ZI.g.scale.setScalar(SZI); BAD.g.scale.setScalar(SBA); BAHN.g.scale.setScalar(SBH); HUE.g.scale.setScalar(SHU); STU.g.scale.setScalar(SST); WALD.hut.scale.setScalar(.7);
+const SZI = .45, SBA = .55, SBH = .65, SHU = .45, SST = .45; ZI.g.scale.setScalar(SZI); BAD.g.scale.setScalar(SBA); BAHN.g.scale.set(1, SBH, SBH); HUE.g.scale.setScalar(SHU); STU.g.scale.setScalar(SST); WALD.hut.scale.setScalar(.7);
 const REGEN = regen(scene, 1800); REGEN.visible = false;
 const SETS = { ST: ST.g, HOF: HOF.g, ZEN: ZEN.g, GLOB: GLOB, WALD: WALD.g, ZI: ZI.g, BAD: BAD.g, BAHN: BAHN.g, HUE: HUE.g, STU: STU.g };
 for (const k in SETS) if (k !== 'GLOB') outline(SETS[k], OS);

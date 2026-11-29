@@ -80,8 +80,8 @@ shot(97.49, 'F', null, L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn
 shot(98.63, 'Z', 'slow', L => { zentrumS(L, 'dawn'); show(BIG, ZX + 30, 18, -6, -.35); bigNews('g1', 'LETZTE FRAU GEFUNDEN', 'ZENTRUM', { sil: true }); const p = V(ZX + 30, 15, -5.5);
   cm([p.x - 6, p.y - 4, p.z + 26, p.x, p.y, p.z, 46], [p.x - 3, p.y - 2, p.z + 14, p.x, p.y, p.z, 42], L.k); }, [[0, 'mystery_tone', .7]]);
 // 81 «Und genau in diesem Moment»: la cabaña en silencio; Greta gira la cabeza hacia la puerta
-shot(99.93, 'W', null, L => { huetteS(L, { fire: 0, morning: 1, h: .6 }); dialOn(0); const k = easeInOut(clamp(L.lt / .8)); sit(gretaM, HUX + 4.6, 1.6, 1.8, lerp(-PI / 2, -PI / 2 - .9, k), L, { aRx: .4, headY: lerp(0, -.5, k) }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'worried', mouth: 'flat' });
-  cm([HUX + 1.6, 4, 6, HUX + 4.6, 2.8, 1.8, 46], [HUX + 2, 3.9, 5.6, HUX + 4.6, 2.8, 1.8, 44], L.k); }, [[0, 'tension_low', .7]]);
+shot(99.93, 'W', null, L => { huetteS(L, { fire: 0, morning: 1, h: .6 }); dialOn(0); const k = easeInOut(clamp(L.lt / .8)); sit(gretaM, HUX + 4.6, 1.6, 1.8, -PI / 2, L, { aRx: .4, headY: lerp(0, -1.1, k) }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'worried', mouth: 'flat' });
+  const hh = hp(gretaM); cm([HUX + .2, 4.2, 5.2, hh.x, hh.y - .8, hh.z, 56], [HUX + .6, 4.1, 4.9, hh.x, hh.y - .8, hh.z, 54], L.k); }, [[0, 'tension_low', .7]]);
 // 82 «klopft es an der Tür.»: la puerta: ¡TOC! tiembla con el golpe; polvo cae
 shot(101.37, 'C', 'punch', L => { huetteS(L, { fire: 0, morning: 1, h: .6 }); const d = HUE.door; const kk = Math.max(0, 1 - ((L.lt % .45) / .12)); d.position.x = 16.6 + kk * .15; dust(V(DOOR.x - .3, 5.2, DOOR.z), L.t0, L.T, 8, .4);
   cm([DOOR.x - 5.6, 4, DOOR.z + 4.6, DOOR.x, 2.7, DOOR.z, 46], [DOOR.x - 5, 3.9, DOOR.z + 4, DOOR.x, 2.7, DOOR.z, 44], L.k); }, [[0, 'knock', 1], [.45, 'knock', 1]]);

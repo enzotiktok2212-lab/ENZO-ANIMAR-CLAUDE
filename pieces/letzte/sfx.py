@@ -530,21 +530,6 @@ for _a, _b in [('cash_reg', 'cash'), ('money_rain', 'coins'), ('money_burst', 'c
 # --- SCHUTZENGEL: alias ---
 LIB['crack'] = LIB['back_crack']
 
-if __name__ == '__main__':
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 106.3
-    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
-    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
-    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
-    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
-    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
-        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
-    sfx_f = out_f.replace('.wav', '-sfx.wav')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
-    import os
-    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
-    print('ok', out_f)
 
 # --- EBBE: mar, ola, caracola, conchas que cantan, gaviotas ---
 def surf_f(s, d=2.0, lo=150, hi=3000, a=.3, r=.6, swell=0.0):   # rumor de agua (olas/escurrir)
@@ -579,3 +564,25 @@ for _a, _b in [('birds_dawn', 'birds_morning'), ('bone_knock', 'wood_knock'), ('
   ('wind_strong', 'wind_howl'), ('shell_clink', 'porcelain'), ('wood_clack', 'wood_knock'), ('crowd_cheer', 'cheer')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['room_hall'] = LIB.get('hum_low', LIB['murmur'])
+
+
+# alias de «letzte»
+for _a, _b in {'alarm_short': 'alarm_soft', 'beep': 'beep', 'bell': 'bell_far', 'birds_morning': 'birds', 'boing': 'spring', 'boot_stomp': 'steps_heavy', 'breath_sleep': 'breath', 'cat_meow': 'meow', 'city_day': 'city_amb', 'city_morning': 'city_amb', 'click': 'click_set', 'cloth_rustle': 'cloth', 'cloth_slide': 'cloth', 'cloth_whoosh': 'whoosh_soft', 'coin_drop': 'coins', 'crack': 'glass_crack', 'crowd_gasp': 'gasp', 'crowd_murmur': 'murmur', 'digital_hum': 'machine_hum', 'door_heavy': 'door_open', 'fence_rattle': 'chain_rattle', 'flashlight_click': 'switch', 'footsteps_fast': 'steps_run', 'footsteps_group': 'steps', 'gong': 'ding_reveal', 'gravel_steps': 'steps', 'hair_fall': 'feathers', 'heartbeat_fast': 'heartbeat', 'knock_soft': 'knock', 'mirror_ding': 'sparkle', 'mystery_tone': 'creepy_ting', 'net_tighten': 'tension_str', 'news_jingle': 'ding_reveal', 'paper_flap': 'paper', 'paper_shake': 'pages', 'phone_buzz': 'phone_vibrate', 'question_ding': 'ding_soft', 'radar_ping': 'pling', 'radio_chatter': 'radio', 'radio_off': 'switch', 'radio_on': 'tv_static', 'radio_static': 'tv_static', 'radio_voice': 'radio', 'room_tone': 'hum_low', 'scan': 'power_on', 'scissors_pick': 'keys', 'scissors_snip': 'click_metal', 'seat_creak': 'wood_creak', 'servo': 'gears', 'sheet_rustle': 'blanket', 'shh': 'whisper', 'siren_far': 'siren', 'slap_paper': 'slap', 'snap_out': 'click_metal', 'sneak_steps': 'steps', 'soft_air': 'whoosh_soft', 'switch_click': 'switch', 'tap_drip': 'drip', 'tension_low': 'tension_str', 'throat_clear': 'cough', 'tick_small': 'tick', 'tram_bell': 'door_bell', 'tram_door': 'door_open', 'tram_leave': 'car_pass', 'tram_rumble': 'rumble_far', 'twig_snap': 'crash_wood', 'wind_night': 'wind', 'wind_soft': 'wind', 'yawn': 'yawn_f'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b]
+
+if __name__ == '__main__':
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
+    cues = json.load(open(cues_f)); DUR = 106.3
+    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
+    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
+    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
+    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
+    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
+        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
+    sfx_f = out_f.replace('.wav', '-sfx.wav')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
+    import os
+    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
+    print('ok', out_f)
+

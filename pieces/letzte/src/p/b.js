@@ -42,9 +42,9 @@ shot(36.82, 'B', 'slow', L => { badS(L); antesEspejo(gretaM, L, { headX: .05 }, 
 shot(38.38, 'F', 'punch', L => { badS(L); antesEspejo(gretaM, L, {}, 'shock'); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false; reflejo(L, { aRx: .3, headX: -.05 }, 'shock', { mouth: 'o' }, true);
   const h = hp(gretaR); cm([h.x + .1, h.y + .5, MZ + 1.6, h.x, h.y + .2, h.z, 40], [h.x + .1, h.y + .4, MZ + .8, h.x, h.y + .2, h.z, 38], L.k); badge('tag', 'JUNGER MANN?', W / 2, H * .14, (L.lt - .4) * 4, 1, .8); }, [[0, 'mirror_ding', .8]]);
 // 33 «Regel Nummer drei:»: REGEL 3; la calle de día gris (tormenta): Greta disfrazada camina con la cabeza baja entre hombres
-shot(40.05, 'I', 'slow', L => { strasse(L, 'storm'); walk(gretaM, L, -6, 17.4, PI / 2, 2.2, 0, { y: SW, expr: 'worried', pose: { headX: .3 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
+shot(40.05, 'I', 'slow', L => { strasse(L, 'storm'); walk(gretaM, L, -6, 7, PI / 2, 2.2, 0, { y: 0, expr: 'worried', pose: { headX: .3 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
   hombres(L, 6, -30, 30, 13, 15, 21, 'walk', null, { y: SW, ry: i => (i % 2 ? PI / 2 : -PI / 2), avoid: [[-6, 17.4], [-2, 17.4], [2, 17.4], [6, 17.4]] });
-  onBody(gretaM, 13, .35, .12, 46, L.k, 11.5, null, 2.6); badge('gold', 'REGEL 3', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'city_day', .5]]);
+  const gp = gretaM.root.position; cm([gp.x + 9, 4.4, 2, gp.x, 3, gp.z, 46], [gp.x + 8, 4.2, 2.6, gp.x, 3, gp.z, 44], L.k); badge('gold', 'REGEL 3', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'city_day', .5]]);
 // 34 «Die Stadt ist eine Falle.»: plano aéreo: la calle cortada por vallas, coches de policía con sirenas y patrullas
 shot(41.03, 'Z', null, L => { strasse(L, 'storm'); for (let i = 0; i < 3; i++) { show(CARS[i], -70 + i * 9, 0, -2 + i * 3, .6 - i * .4); CARS[i].userData.set(L.T + i * .3); }
   for (let i = 0; i < 4; i++) pose(WA[i], -62 + i * 4, 0, 6 - i, PI / 2 + .3, L, { aRx: .3 }, 'angry'); cm([-30, 58, 30, -64, 0, 0, 46], [-36, 52, 26, -64, 0, 0, 44], L.k); badge('red', 'FALLE', W / 2, H * .16, (L.lt - .2) * 4); }, [[0, 'siren', .7], [.4, 'radio_chatter', .5]]);
