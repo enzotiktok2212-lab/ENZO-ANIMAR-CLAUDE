@@ -12,8 +12,8 @@ Contenedor nuevo: `cd /home/user/ENZO-ANIMAR-CLAUDE && ./preparar-entorno.sh && 
 ## Hecho
 - Voz: `audio/voz-original.mp3` (gancho corto: «Heute Nacht sind alle anderen gestorben») → `audio/voz-sin-silencios.wav` 105,48 s, `audio/words.json`.
 
-## Pendiente
-1. Mundo `src/lwelt.js`, reparto `src/lvolk.js`, planos `src/p/a..d.js` → `python3 armar.py`.
-2. Revisión de todos los planos (12 % y 60 %).
-3. Audio: cues → sfx → marca (sonido-inicio en 0) → fundido.
-4. Render (`watchdog.sh` o repartido) → `finish.sh` → mandar SOLO el vídeo.
+## Estado (29-11 09:33 UTC)
+- 84 planos revisados (12 % y 60 %), mezcla hecha: `renders/mezcla-final.wav` (−12,6 LUFS). Si el contenedor es nuevo: `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav && python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-marca.wav && ffmpeg -y -i renders/mezcla-marca.wav -af afade=t=out:st=105.3:d=1 renders/mezcla-final.wav`.
+- Render repartido (3189 fotogramas): aquí `./rango.sh 0 319 4`; 9 sesiones hijas «letzte render N» suben `pieces/letzte/renders/partes` a `claude/letzte-render-1…9` (tramos de 319 desde 319).
+- Al terminar: para N en 1..9: `git fetch origin claude/letzte-render-N && git checkout origin/claude/letzte-render-N -- pieces/letzte/renders/partes`; `./juntar.sh renders/partes`; comprobar 3189 fotogramas; `./finish.sh` → renders/letzte.mp4.
+- Entregar: vídeo + descripción de TikTok (con traducción) + portada excelente (2 versiones, `cover.mjs`).
