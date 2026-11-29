@@ -10,6 +10,7 @@ Estilo de la referencia: 2D plano oscuro con contadores (8.000.000.000 → 1), e
 4. **Giro final sin respuesta** («¿a quién encontraron?» + 3 golpes) → comentarios y parte 2.
 
 ## Adaptación (decisión del usuario)
-- Guion **fiel a la referencia**: nada inventado; solo formato del canal: «In dieser Welt bin ich die letzte Frau», primera persona.
-- Datos cambiados para que no sea copia: Greta 23 → Lena 24; chaqueta del padre → del hermano; S-Bahn → Straßenbahn; Gartenhütte 40 km → Jagdhütte 35 km; Ofen → Kamin.
+- Guion **fiel a la referencia**, nada inventado. Perspectiva del original: segunda persona («du», la espectadora es Greta) y luego Greta en tercera persona. Nombre **Greta, 23** igual.
+- Gancho en formato del canal: «In dieser Welt bist du die letzte Frau.»
+- Parafraseo ligero y pocos datos cambiados: chaqueta del hermano, Straßenbahn, Jagdhütte 35 km, Kamin.
 - Final abierto igual que el original (tres golpes).
