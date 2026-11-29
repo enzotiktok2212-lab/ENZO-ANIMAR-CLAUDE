@@ -16,3 +16,8 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   Referência: vídeo em inglês "Why it sucks to look angry when you're not" (72 s).
   Fontes: Willis & Todorov, Psychological Science, 2006 (julgamento em 0,1 s);
   Said, Sebe & Todorov, Emotion, 2009 (rosto neutro com sobrancelha baixa lido como raiva).
+- `nascer-em-agosto/` — "Por que é chato nascer em agosto." Vídeo: `pieces/nascer-em-agosto/` (quando chegar o MP3).
+  Referência: vídeo em inglês "Why it sucks to be born in August" (85 s), transcrição em `referencia-en.txt`.
+  Fiel à referência (Inglaterra e EUA). Fontes a conferir: CDC/NCHS (agosto, mês com mais nascimentos nos EUA);
+  DfE, admissão de nascidos no verão (≈95% dos pedidos de adiar o início aceitos, 2025);
+  IFS, Crawford, Dearden & Greaves 2013 (diferenças somem na vida adulta).
