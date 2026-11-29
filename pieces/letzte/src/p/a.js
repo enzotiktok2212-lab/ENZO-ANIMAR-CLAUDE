@@ -1,105 +1,103 @@
-// ---------- a: gancho, la noche de las escaleras, el amanecer, el fondo marino, Herr Brösel, la regla, las gaviotas (0 – 34,1 s) ----------
+// ---------- a: gancho, Greta 23, 8 mil millones de ojos, regla 1 (0 – 25,57 s) ----------
 // helpers de esta pieza
 function walk(ch, L, x, z, ry, sp = 2.4, i = 0, o = {}) { const d = sp * (L.lt + (o.t0 ?? 0)); put(ch, x + Math.sin(ry) * d, (o.y ?? 0) + Math.abs(Math.sin(L.T * 9 + i)) * .1, z + Math.cos(ry) * d, ry); actuar(ch, 0, [[0, { ...walkP(L.T, i), ...(o.pose || {}) }]], { T: L.T }); if (o.expr !== false) cara(ch, L.T + i, { expr: o.expr || 'neutral', mouth: o.mouth }); return ch; }
-function run(ch, L, x, z, ry, sp = 9, i = 0, o = {}) { const d = sp * (L.lt + (o.t0 ?? 0)); put(ch, x + Math.sin(ry) * d, (o.y ?? 0) + Math.abs(Math.sin(L.T * 13 + i)) * .35, z + Math.cos(ry) * d, ry); actuar(ch, 0, [[0, { ...runP(L.T, i), ...(o.pose || {}) }]], { T: L.T }); cara(ch, L.T + i, { expr: o.expr || 'shock', mouth: o.mouth || 'o' }); return ch; }
-function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x, y, z, ry); actuar(ch, 0, [[0, typeof p === 'string' ? p : { headY: Math.sin(L.T * .9 + ch.seed) * .12, ...p }]], { T: L.T }); cara(ch, L.T, { expr, ...ex }); return ch; }
-// subir por una escalera de MW.LEIT[i] (k = 0 abajo … 1 arriba), mirando al acantilado
-function onLadder(ch, i, k, L, j = 0, o = {}) { const l = MW.LEIT[i], p = l.userData.at(clamp(k)); put(ch, p.x, p.y - 1.2 * (ch.spec.scale || 1), p.z + 1.6, PI); actuar(ch, 0, [[0, climbP(L.T * (o.sp ?? 1), j)]], { T: L.T, weight: false }); ch.blob.visible = false; cara(ch, L.T + j, { expr: o.expr || 'determined', mouth: o.mouth || 'o' }); return ch; }
-const LX = i => MW.LEIT[i].position.x;
-// el mar bajando por el acantilado (k 0 = lleno … 1 = seco)
-function seaDrop(L, k, t = 'dawn') { kueste(L, { t, sea: 1, seaY: lerp(26, 0, easeInOut(k)) }); }
-const SHIP = () => MW.SCHIFF.userData.ship;
-const mastP = (i, k) => SHIP().userData.mast(i, k);
-function rings(c, k, n = 4, R = 120, y = 1) { RINGS.forEach((r, i) => { if (i >= n) return; const q = (k * 1.2 - i * .18); if (q <= 0 || q > 1) return; r.visible = true; r.position.set(c.x, c.y + y, c.z); r.rotation.x = PI / 2; r.scale.setScalar(4 + q * R); r.material.opacity = .45 * (1 - q); }); }
+function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x, y, z, ry); actuar(ch, 0, [[0, typeof p === 'string' ? p : { headY: Math.sin(L.T * .9 + ch.seed) * .1, ...p }]], { T: L.T }); cara(ch, L.T, { expr, ...ex }); return ch; }
+const SW = .3;   // altura de la acera
+// pantallas de noticias / móvil
+function wrap(c, t, x, y, maxW, lh) { const words = t.split(' '); let line = '', yy = y; for (const w of words) { const tt = line ? line + ' ' + w : w; if (c.measureText(tt).width > maxW && line) { c.fillText(line, x, yy); line = w; yy += lh; } else line = tt; } c.fillText(line, x, yy); }
+function newsDraw(c, w, h, head, sub = '', o = {}) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0c1430'); g.addColorStop(1, '#1a2a5a'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#d8202a'; c.fillRect(0, h * .08, w, h * .16); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .1}px ${FONT}`; c.fillText(o.tag ?? 'EILMELDUNG', w / 2, h * .165);
+  c.font = `700 ${h * (o.size ?? .095)}px ${FONT}`; wrap(c, head, w / 2, h * .38, w * .88, h * .115);
+  if (o.sil) { c.fillStyle = '#3a4a7a'; c.beginPath(); c.arc(w / 2, h * .72, h * .08, 0, 7); c.fill(); c.beginPath(); c.ellipse(w / 2, h * .9, h * .14, h * .08, 0, PI, 0); c.fill(); c.fillStyle = '#ffd23f'; c.font = `700 ${h * .12}px ${FONT}`; c.fillText('?', w / 2, h * .73); }
+  if (sub) { c.fillStyle = '#ffd23f'; c.font = `700 ${h * .065}px ${FONT}`; c.fillText(sub, w / 2, h * .88); } }
+function phoneNews(k = 1) { PHONE.userData.scr.userData.draw('news' + (k > .5), (c, w, h) => { c.fillStyle = '#0e1a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `700 56px ${FONT}`; c.fillText('07:12', w / 2, 90);
+  for (let i = 0; i < (k > .5 ? 3 : 1); i++) { const y = 150 + i * 140; c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.roundRect(14, y, w - 28, 124, 18); c.fill(); c.fillStyle = '#d8202a'; c.fillRect(30, y + 14, 120, 26); c.fillStyle = '#fff'; c.font = `700 18px ${FONT}`; c.textAlign = 'left'; c.fillText('EILMELDUNG', 38, y + 34);
+    c.fillStyle = '#111'; c.font = `700 22px ${FONT}`; wrap(c, 'HEUTE NACHT SIND ALLE FRAUEN DER WELT GESTORBEN', 30, y + 66, w - 60, 26); c.textAlign = 'center'; } }); }
+function phoneMap(k) { PHONE.userData.scr.userData.draw('map' + Math.floor(k * 6), (c, w, h) => { c.fillStyle = '#e8e4d8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 18; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(0, 60 + i * 100); c.lineTo(w, 20 + i * 110); c.stroke(); c.beginPath(); c.moveTo(30 + i * 60, 0); c.lineTo(i * 50, h); c.stroke(); }
+  c.fillStyle = '#a8d8a0'; c.fillRect(180, 380, 90, 120); c.fillStyle = 'rgba(216,32,42,.25)'; c.beginPath(); c.arc(w / 2, h / 2, 40 + (k * 6 % 1) * 120, 0, 7); c.fill(); c.fillStyle = '#d8202a'; c.beginPath(); c.arc(w / 2, h / 2 - 30, 26, PI, 0); c.lineTo(w / 2, h / 2 + 20); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, h / 2 - 30, 10, 0, 7); c.fill();
+  c.fillStyle = '#d8202a'; c.fillRect(0, h - 90, w, 90); c.fillStyle = '#fff'; c.font = `700 30px ${FONT}`; c.textAlign = 'center'; c.fillText('STANDORT GEFUNDEN', w / 2, h - 36); }); }
+function bigNews(key, head, sub, o = {}) { BIG.userData.scr.userData.draw(key, (c, w, h) => newsDraw(c, w, h, head, sub, o)); }
+function tvNews(key, head, sub, o = {}) { TV.userData.scr.userData.draw(key, (c, w, h) => newsDraw(c, w, h, head, sub, o)); }
+// latido (2D): pulso rojo en los bordes
+function pulse(T, a = .5) { const b = Math.pow(Math.max(0, Math.sin(T * 9.5)), 8); FX2D.push(c => { const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(160,0,10,0)'); g.addColorStop(1, `rgba(160,0,10,${(a * b).toFixed(3)})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }); }
+// red de caza (2D): líneas rojas que se tejen sobre la imagen
+function netFX(k, cx = W / 2, cy = H * .45) { FX2D.push(c => { const r = RNG(5); c.save(); c.strokeStyle = 'rgba(255,40,60,.75)'; c.lineWidth = 3; c.shadowColor = '#ff2040'; c.shadowBlur = 12; const P = Array.from({ length: 26 }, () => [r() * W, H * .08 + r() * H * .62]);
+  P.forEach((p, i) => { const q = P[(i * 7 + 3) % P.length], e = clamp(k * 1.6 - i / P.length * .6); if (e <= 0) return; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(lerp(p[0], q[0], e), lerp(p[1], q[1], e)); c.stroke(); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(lerp(p[0], cx, e), lerp(p[1], cy, e)); c.stroke(); c.fillStyle = '#ff3a50'; c.beginPath(); c.arc(p[0], p[1], 6, 0, 7); c.fill(); });
+  c.restore(); }); }
+// contador grande (2D) con fondo oscuro
+function counter(text, k, y = H * .2, kind = 'red') { badge(kind, text, W / 2, y, k * 3); }
+// multitud de hombres en la calle (todos miran a pos)
+function hombres(L, n, x0, x1, z0, z1, seed, mode, face, o = {}) { crowdBox(L, x0, x1, z0, z1, n, seed, { mode, face, jit: .2, ...o }); }
 
-// 1 «In dieser Stadt zieht sich»: GANCHO. Amanecer dorado; el pueblo entero en el paseo, apoyado en la barandilla; bajo ellos el mar se vacía de golpe por el acantilado
-// (se ven aparecer las escaleras y las rocas). Golpe de zoom + zoom lento hacia la gente que señala y celebra.
-shot(0, 'C', 'hook', L => { kueste(L, { t: 'dawn', sea: 1, seaY: lerp(40, 6, easeInOut(L.k)) }); crowdBox(L, -20, 18, -6.2, -8.8, 16, 3, { y: CH, mode: i => ['point', 'cheer', 'shock', 'point', 'cheer', 'look'][i % 6], face: V(20, CH, 40), jit: .3 });
-  pose(jonte, 4, CH, -5.9, .5, L, { aRx: 1.5, aRz: .1, aRe: .1, headX: .25 }, 'shock', { mouth: 'o' }); MOEW.fly(L.T, V(-10, CH - 6, 30), V(1, .1, .2), { lt: L.lt, n: 8, speed: 12, sx: 40, sy: 10, sz: 20 });
-  cm([24, CH + 15, 10, -2, CH + 2, -8, 48], [19, CH + 13, 6, -2, CH + 3, -8, 44], L.k); SHC = V(2, CH, -4); }, [[0, 'water_drain', .9], [.3, 'crowd_gasp', .6]]);
-// 2 «alle hundert Jahre»: Opa junto a la placa de piedra de la última Ebbe («1926 · 2026»): 100 Jahre
-shot(1.62, 'Z', 'punch', L => { kueste(L, { t: 'dawn', sea: 1, seaY: 8 }); show(PLAQ, -34, CH + 5, -9, .25, .55);
-  pose(opa, -29, CH, -8, -.35, L, { aRx: 1.3, aRz: -.3, aRe: .2, headY: -.3 }, 'warm', { mouth: 'smile' }); pose(jonte, -24.5, CH, -7.4, -.5, L, { headY: .3 }, 'happy', { mouth: 'open_smile' });
-  orb(L.k, V(-28, CH + 4.4, -8), null, [11, .15, .04, 46], [9, -.05, .03, 46]); badge('gold', '100 JAHRE', W / 2, H * .22, (L.lt - .1) * 3); }, [[.1, 'ding_reveal', .7]]);
-// 3 «das Meer zurück»: plano aéreo de la costa: el agua se retira hacia el horizonte dejando la arena al descubierto
-shot(2.46, 'W', null, L => { kueste(L, { t: 'dawn', sea: lerp(.85, .4, L.k), seaY: 0 }); cm([-160, 170, 160, 0, 0, 420, 52], [-120, 160, 200, 0, 0, 520, 52], L.k); MOEW.fly(L.T, V(-40, 70, 220), V(.3, 0, 1), { lt: L.lt, n: 10, speed: 6, s: 1.6 }); }, [[0, 'wave_retreat', .8]]);
-// 4 «Einen ganzen Tag lang»: el sol sube sobre el fondo marino brillante; la gente baja ya por las escaleras
-shot(3.28, 'F', null, L => { kueste(L, { t: 'dawn', sea: .2 }); for (let i = 3; i < 8; i++) onLadder(NB[i], i, .35 + (i % 3) * .2 + L.k * .1, L, i, { expr: 'happy', mouth: 'open_smile' });
-  cm([-20, 8, 90, 10, 30, 0, 50], [-10, 14, 80, 10, 34, 0, 50], L.k); badge('tag', '1 TAG', W / 2, H * .2, (L.lt - .15) * 3); }, [[.1, 'clock_tick', .6]]);
-// 5 «Und du kannst über den Meeresboden laufen»: Jonte salta del último peldaño a la arena mojada y corre mar adentro; sus botas dejan huellas
-shot(4.6, 'S', null, L => { kueste(L, { t: 'dawn', sea: .1 }); const x = LX(6); const jk = clamp(L.lt / .5);
-  if (jk < 1) { put(jonte, x, arc([0, 6, 15], [0, 0, 19], 3, jk).y, lerp(15, 19, jk), 0); actuar(jonte, 0, [[0, { aLx: 2.4, aRx: 2.4, aLz: .5, aRz: .5, lLx: .6, lRx: .2, lLk: 1, lRk: .6 }]], { T: L.T }); cara(jonte, L.T, { expr: 'happy', mouth: 'open_smile' }); jonte.root.position.x = x; }
-  else { run(jonte, { ...L, lt: L.lt - .5 }, x, 19, 0, 7, 0, { expr: 'happy', mouth: 'open_smile' }); dust(V(x, 0, 19), L.T0 ?? L.t0 + .5, L.T, 8, .6); }
-  crowdBox(L, x - 34, x - 18, 24, 40, 5, 9, { mode: 'walk', expr: 'happy' }); cm([x + 8, 3, 46, x, 3, 22, 44], [x + 5, 4, 40, x, 2, 26, 44], L.k); }, [[.45, 'splash_step', .7], [.8, 'footsteps_sand', .5]]);
-
-// 6 «In der Nacht davor»: noche en el paseo, farolas encendidas; vecinos cargan escaleras de madera entre faroles
-shot(6.53, 'I', null, L => { kueste(L, { t: 'night', sea: 1, seaY: 12 }); lp(0, -6, CH + 10, -12, 70, 0xffb060, 50); lp(1, 10, CH + 10, -16, 60, 0xffb060, 50);
-  for (let i = 0; i < 3; i++) { const c = walk(NB[i], L, -14 + i * 9, -18 + i * 3, PI / 2, 2.2, i, { y: CH, expr: 'happy' }); const l = LADS[i]; attach(l, c.aR.hand, [0, -.4, 0], [0, 0, PI / 2 - .2], .6); }
-  pose(papa, 6, CH, -14, -PI / 2 + .4, L, { aLx: 1.6, aLe: .4 }, 'happy', { mouth: 'open_smile' }); attach(LANTS[0], papa.aL.hand, [0, -.8, 0]);
-  cm([-24, CH + 8, 6, 0, CH + 3, -16, 48], [-18, CH + 7, 2, 2, CH + 3, -16, 48], L.k); }, [[0, 'night_crickets', .6], [.3, 'wood_creak', .6]]);
-// 7 «die ganze Stadt»: plano general nocturno: decenas de faroles en la barandilla, cuerdas y escaleras bajando por todo el acantilado
-shot(7.53, 'Z', null, L => { kueste(L, { t: 'night', sea: 1, seaY: 12 }); crowdBox(L, -120, 120, -6.5, -9, 30, 5, { y: CH, mode: i => i % 3 ? 'look' : 'point', face: V(0, 0, 60) });
-  for (let i = 0; i < 6; i++) { show(LANTS[i], -100 + i * 40, CH + 3.6, -5, 0); lp(i % 4, -100 + i * 40, CH + 6, -2, 40, 0xffb060, 40); }
-  cm([60, 70, 160, 0, 30, -10, 54], [40, 64, 140, 0, 32, -10, 52], L.k); }, [[0, 'crowd_murmur', .5]]);
-// 8 «Leitern an die Klippen»: desde abajo, a la luz de los faroles, las escaleras se apoyan una tras otra en la roca
-shot(8.23, 'R', null, L => { kueste(L, { t: 'night', sea: 1, seaY: 2 }); const x = LX(5); MW.LEIT.forEach((l, i) => { if (i >= 4 && i <= 8) { const k = clamp(L.k * 3 - (i - 4) * .4); l.rotation.x = (1 - easeOut(k)) * .5; } });
-  crowdBox(L, x - 30, x + 30, -6.5, -8, 6, 7, { y: CH, mode: 'point', face: V(x, 0, 40) }); lp(0, x, CH + 6, 2, 80, 0xffb060, 70); lp(1, x - 26, CH + 6, 2, 60, 0xffb060, 60);
-  cm([x + 4, 3, 46, x, 30, 0, 50], [x + 2, 4, 40, x, 34, 0, 50], L.k); SHC = V(x, 25, 6); }, [[.1, 'wood_clack', .7], [.5, 'wood_clack', .6]]);
-
-// 9 «Bei Sonnenaufgang»: el sol asoma sobre el mar; el pueblo despierta en el paseo con tazas y mantas
-shot(9.36, 'F', 'slow', L => { kueste(L, { t: 'dawn', sea: 1, seaY: 3 }); crowdBox(L, -14, 14, -6.4, -9, 10, 11, { y: CH, mode: i => i % 3 ? 'look' : 'wave', face: V(0, CH, 60), jit: .25 });
-  cm([0, CH + 2, 16, 0, CH + 4, -8, 48], [0, CH + 2.6, 12, 0, CH + 4.4, -8, 44], L.k); }, [[0, 'birds_dawn', .4]]);
-// 10 «ist das Wasser einfach weg»: a ras de arena: el agua se escurre hacia el mar a toda velocidad, peces saltando en los charcos
-shot(10.47, 'P', null, L => { kueste(L, { t: 'dawn', sea: lerp(.25, .05, L.k), seaY: lerp(1.2, 0, L.k) }); cm([10, 2.2, 40, 0, 1, 140, 40], [10, 2.6, 52, 0, 1, 160, 40], L.k);
-  crowdBox(L, -12, 18, 28, 34, 3, 13, { mode: 'look', face: V(0, 0, 200), expr: 'shock' }); }, [[0, 'water_drain', .9]]);
-// 11 «Kilometer um Kilometer»: vuelo de dron sobre el fondo marino infinito; arena con ondas, charcos que reflejan el cielo y el barco pirata a lo lejos
-shot(11.78, 'Z', null, L => { kueste(L, { t: 'dawn' }); cm([0, 90, 60, 0, 0, 600, 56], [0, 120, 160, 0, 0, 900, 56], L.k); MOEW.fly(L.T, V(0, 80, 260), V(0, 0, 1), { lt: L.lt, n: 6, speed: 8, s: 1.6 }); badge('big', 'KILOMETER', W / 2, H * .2, (L.lt - .1) * 3); }, [[0, 'wind_soft', .7]]);
-// 12 «Die Leute laufen zwischen alten Schiffswracks»: familias paseando junto a la proa oxidada de un carguero hundido
-shot(13.5, 'C', null, L => { kueste(L, { t: 'day' }); crowdBox(L, -76, -44, 150, 190, 9, 21, { mode: i => i % 4 === 3 ? 'point' : 'walk', ry: i => .3, speed: 2, expr: 'happy' });
-  walk(papa, L, -54, 182, .4, 2.2, 1, { expr: 'happy', mouth: 'open_smile' }); cm([-30, 7, 205, -60, 12, 165, 52], [-36, 8, 210, -60, 13, 165, 52], L.k); }, [[0, 'footsteps_sand', .6], [.2, 'metal_creak', .5]]);
-// 13 «Schiffswracks herum»: contrapicado bajo el casco oxidado; un niño golpea el metal y suena hueco
-shot(14.83, 'W', null, L => { kueste(L, { t: 'day' }); pose(NB[3], -58, 0, 178, PI - .3, L, { aRx: 2.2 + Math.sin(L.T * 14) * .3, aRe: .4 }, 'happy', { mouth: 'open_smile' }); pose(NB[8], -54, 0, 182, PI + .5, L, { aLx: 1.5 }, 'shock', { mouth: 'o' });
-  cm([-26, 2.5, 206, -58, 14, 172, 56], [-28, 2, 204, -58, 18, 170, 56], L.k); }, [[.2, 'metal_bang', .7]]);
-// 14 «Die Kinder klettern auf Riffe»: niños trepando por un arrecife cubierto de corales
-shot(15.92, 'S', null, L => { kueste(L, { t: 'day' }); const R = MW.RIFFE[0].position; [NB[3], NB[8], NB[13]].forEach((c, i) => { put(c, R.x - 4 + i * 4, 6 + i * 5 + L.k * 3, R.z + 9 - i, PI + (i - 1) * .2); actuar(c, 0, [[0, climbP(L.T, i)]], { T: L.T, weight: false }); c.blob.visible = false; cara(c, L.T, { expr: 'happy', mouth: 'open_smile' }); });
-  cm([R.x + 6, 6, R.z + 40, R.x, 14, R.z, 50], [R.x + 8, 10, R.z + 36, R.x, 18, R.z, 50], L.k); }, [[0, 'kids_laugh', .6]]);
-// 15 «höher sind als ihre Häuser»: grúa hacia arriba: los niños saludan en la cima, el arrecife más alto que el tejado de una casa (pueblo detrás, lejos)
-shot(17.18, 'Z', 'punch', L => { kueste(L, { t: 'day' }); const R = MW.RIFFE[1].position; [NB[13], NB[18]].forEach((c, i) => { pose(c, R.x - 3 + i * 6, 36, R.z, PI - .2 + i * .4, L, i ? { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5 } : 'wave', 'happy', { mouth: 'open_smile' }); c.blob.visible = false; });
-  cm([R.x + 10, 4, R.z - 60, R.x, 24, R.z, 54], [R.x + 6, 12, R.z - 52, R.x, 34, R.z, 50], L.k); }, [[.1, 'cheer_kids', .6]]);
-
-// 16 «Herr Brösel hat eine Schatztruhe»: Brösel cava junto a un pecio y asoma un cofre
-shot(18.46, 'I', null, L => { kueste(L, { t: 'day' }); const c = V(80, 0, 400); show(TRUHE, c.x, -1.6 + L.k * 1.4, c.z, -.3); pose(broesel, c.x - 3.6, 0, c.z + 3, .9, L, { crouch: .5, lean: .5, aLx: 1.6 + Math.sin(L.T * 9) * .5, aRx: 1.6 - Math.sin(L.T * 9) * .5, headX: .3 }, 'happy', { mouth: 'open_smile' });
-  dust(V(c.x, 0, c.z + 1), L.t0, L.T, 10, .5); orb(L.k, V(c.x - 1, 2.6, c.z + 1), null, [16, .7, .2, 44], [13, .5, .16, 44]); }, [[0, 'dig_sand', .7], [.5, 'dig_sand', .6]]);
-// 17 «gefunden»: levanta la tapa: un destello dorado… (expectación)
-shot(19.86, 'F', 'punch', L => { kueste(L, { t: 'day' }); const c = V(80, 0, 400); show(TRUHE, c.x, -.2, c.z, -.3); TRUHE.userData.lid.rotation.x = -easeOut(clamp(L.lt / .35)) * 1.9;
-  pose(broesel, c.x - 1.5, 0, c.z + 4.5, PI * .85, L, { aLx: 1.8, aRx: 1.8, aLe: .5, aRe: .5, lean: .2 }, 'shock', { mouth: 'o' }); grade.uniforms.flash.value = Math.max(0, .5 - L.lt * 1.5);
-  onFace(broesel, 6, .4, -2, 42, L.k); broesel.root.rotation.y = PI * .85; }, [[0, 'chest_open', .8], [.1, 'sparkle', .6]]);
-// 18 «Sie war voller Algen»: dentro del cofre: solo algas verdes chorreando
-shot(20.42, 'C', null, L => { kueste(L, { t: 'day' }); const c = V(80, 0, 400); show(TRUHE, c.x, -.2, c.z, -.3); TRUHE.userData.lid.rotation.x = -1.9;
-  cm([c.x + 1, 6, c.z + 4, c.x, 1.8, c.z, 40], [c.x + 1, 5, c.z + 3.2, c.x, 1.8, c.z, 38], L.k); badge('green', 'ALGEN', W / 2, H * .24, (L.lt - .15) * 3); }, [[.1, 'squish', .7]]);
-// 19 «Trotzdem strahlt er»: Brösel levanta un puñado de algas como si fuera oro y ríe
-shot(21.52, 'R', null, L => { kueste(L, { t: 'day' }); const c = V(80, 0, 400); show(TRUHE, c.x, -.2, c.z, -.3); TRUHE.userData.lid.rotation.x = -1.9;
-  pose(broesel, c.x - 1, 0, c.z + 4, PI * .9 + PI, L, { aLx: 3, aRx: 3, aLz: .3, aRz: .3, aLe: .3, aRe: .3, lean: -.1 }, 'joy'); laughF(broesel, L.T); broesel.root.rotation.y = .3;
-  onFace(broesel, 7, .6, 0, 44, L.k); }, [[0, 'laugh_old', .6], [.2, 'sparkle', .5]]);
-
-// 20 «Und es gibt nur eine Regel»: el cartel en el paseo; zoom lento
-shot(22.76, 'B', 'slow', L => { kueste(L, { t: 'day' }); crowdBox(L, -76, -44, -15, -20, 4, 17, { y: CH, mode: 'walk', ry: () => PI / 2, expr: 'neutral' });
-  cm([-60, CH + 6, 16, -60, CH + 7, -12, 46], [-60, CH + 7, 8, -60, CH + 7, -12, 46], L.k); }, []);
-// 21 «Vor Sonnenuntergang zurück an Land»: atardecer, Opa da golpecitos con el dedo en el cartel; reloj del cartel en rojo
-shot(24.09, 'G', null, L => { kueste(L, { t: 'dusk' }); pose(opa, -67, CH, -10, .7, L, { aRx: 1.5, aRz: .2, aRe: .2 + Math.max(0, Math.sin(L.T * 10)) * .2, headY: .5 }, 'determined'); talk(opa, L.T, 24, 26, 'determined');
-  cm([-70, CH + 7, 8, -62, CH + 6, -12, 50], [-71, CH + 6.5, 5, -62, CH + 6, -12, 48], L.k); badge('red', 'VOR SONNENUNTERGANG!', W / 2, H * .2, (L.lt - .2) * 3, 1, .8); }, [[.2, 'knock_wood', .7]]);
-// 22 «Denn dann kommt das Meer nach Hause»: atardecer: el mar vuelve, sube suave por el pie del acantilado, las escaleras ya recogidas
-shot(26.06, 'P', null, L => { kueste(L, { t: 'dusk', sea: 1, seaY: lerp(2, 9, L.k) }); MW.LEIT.forEach(l => l.visible = false); crowdBox(L, -30, 30, -7.5, -10, 8, 19, { y: CH, mode: 'look', face: V(0, 0, 400) });
-  cm([30, 14, 90, 0, 24, 0, 52], [24, 16, 80, 0, 26, 0, 52], L.k); }, [[0, 'waves_shore', .8]]);
-// 23 «Aber jetzt kommt das Seltsame»: tejados del pueblo por la mañana: una gaviota en una chimenea gira la cabeza… zoom lento
-shot(27.53, 'Z', 'slow', L => { kueste(L, { t: 'day' }); const c = V(-60, CH + 24, -36); MOEW.fly(L.T, c, V(0, 0, 0), { n: 3, speed: 0, sx: 10, sy: 1, sz: 4, glide: true, s: 1.3 });
-  cm([-46, CH + 27, -6, -60, CH + 23, -36, 46], [-50, CH + 26, -16, -60, CH + 23.5, -36, 40], L.k); }, [[0, 'gull_call', .6]]);
-// 24 «Heute Morgen sind alle Möwen»: de golpe todas despegan a la vez de los tejados
-shot(29.2, 'W', null, L => { kueste(L, { t: 'day' }); MOEW.fly(L.T * (.6 + L.k), V(-20, CH + 26, -40), V(0, .3, -1), { lt: L.lt, n: 44, speed: 14, sx: 120, sy: 14, sz: 30 });
-  cm([20, CH + 12, 10, -20, CH + 34, -60, 56], [16, CH + 10, 14, -20, CH + 40, -70, 56], L.k); }, [[0, 'wings_flap', .8], [.1, 'gulls_flock', .7]]);
-// 25 «der Stadt ins Landesinnere geflogen»: plano general: la bandada se aleja tierra adentro sobre los tejados, el mar a la espalda
-shot(30.74, 'S', null, L => { kueste(L, { t: 'day' }); MOEW.fly(L.T, V(0, CH + 40, -30), V(0, .1, -1), { lt: L.lt, n: 44, speed: 20, sx: 160, sy: 26, sz: 50, s: 1.5 });
-  crowdBox(L, -20, 20, -14, -20, 5, 23, { y: CH, mode: 'point', face: V(0, CH + 60, -200), expr: 'confused' });
-  cm([10, CH + 8, 40, 0, CH + 36, -120, 54], [6, CH + 10, 34, 0, CH + 40, -160, 54], L.k); }, [[0, 'gulls_flock', .6]]);
-// 26 «Keine einzige ist am Strand geblieben»: la playa vacía: una sola pluma blanca rueda por la arena
-shot(32.33, 'I', null, L => { kueste(L, { t: 'day' }); const f = SHELLS[0]; show(f, 2 + L.k * 3, .3, 40, L.T * 2, .9); cm([6, 2, 56, 0, 1, 30, 46], [4, 2.4, 50, 0, 1, 30, 46], L.k); }, [[0, 'wind_soft', .7]]);
+// móvil: en la mano (pequeño) o, en primeros planos, delante del personaje mirando a cámara
+function phoneHand(ch, side = 'R') { attach(PHONE, (side === 'R' ? ch.aR : ch.aL).hand, [0, -.55, .15], [0, 0, 0], .34); POST.push(() => { PHONE.updateMatrixWorld(true); const p = wpos(PHONE); PHONE.parent.remove(PHONE); scene.add(PHONE); PHONE.position.copy(p); PHONE.scale.setScalar(.34); PHONE.lookAt(camera.position); }); }
+// cámara del dormitorio (coordenadas locales del set × SZI)
+const zi = (x, y, z) => [ZIX + x * SZI, y * SZI, z * SZI];
+const BEDY = 1.8;   // altura del colchón
+// 1 «In dieser Welt bist du»: GANCHO. Mañana en la calle: Greta (rubia, jersey verde) sola sobre las vías; a su alrededor DECENAS DE HOMBRES se giran y la señalan;
+// pantalla gigante con «EILMELDUNG». Golpe de zoom + zoom lento hacia ella (cámara a lo largo de la calle).
+shot(0, 'C', 'hook', L => { strasse(L, 'dawn'); show(BIG, -40, 20, -16, .5); bigNews('h1', 'ALLE FRAUEN DER WELT SIND GESTORBEN', '0 FRAUEN', {});
+  pose(greta, 0, 0, 0, PI / 2 - .25, L, { aLx: .4, aRx: .4, aLz: -.3, aRz: -.3, headY: Math.sin(L.T * 2) * .35, lean: -.05 }, 'shock', { mouth: 'o' });
+  hombres(L, 26, -34, 12, -11, 11, 3, i => ['point', 'shock', 'look', 'point', 'shock'][i % 5], V(0, 3, 0), { avoid: [[0, 0], [4, 0], [8, 0], [12, 0], [6, 3], [6, -3], [10, 3], [10, -3]], expr: 'shock' });
+  orb(L.k, V(0, 3.2, 0), null, [20, PI / 2 - .15, .14, 46], [13, PI / 2 - .1, .1, 44]); SHC = V(0, 0, 0); }, [[0, 'crowd_gasp', .7], [.3, 'city_morning', .5]]);
+// 2 «die letzte Frau.»: la Tierra desde el espacio: los puntos rosas (mujeres) se apagan; queda UNO amarillo. Contador 4.000.000.000 → 1
+shot(1.45, 'Z', 'punch', L => { weltall(L); const e = GLOB.userData.earth; e.rotation.y = .2 + L.T * .05; GLOB.userData.clouds.rotation.y = .2 + L.T * .06; GLOB.userData.dots.userData.set(clamp(L.k * 1.4));
+  cm([GX + 10, 30, 150, GX, 0, 0, 40], [GX + 6, 22, 125, GX, 0, 0, 40], L.k); const n = Math.round(4e9 * (1 - clamp(L.k * 1.4))); counter(n > 1 ? n.toLocaleString('de-DE') : '1', 1, H * .17, n > 1 ? 'red' : 'gold'); }, [[0, 'whoosh_down', .6], [.6, 'ding_reveal', .7]]);
+// 3 «Heute Nacht sind alle anderen»: su dormitorio al amanecer: Greta se incorpora en la cama y mira el móvil; tele encendida con la noticia
+shot(2.36, 'W', null, L => { zimmerS(L, 'dawn'); show(TV, ...zi(16.3, 9, -2), -PI / 2, .42); tvNews('t1', 'ALLE FRAUEN DER WELT GESTORBEN', '', {});
+  sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], -.45, L, { aRx: 1.35, aRe: 1.5, aRz: -.1, headX: .3, aLx: .3, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(L.k);
+  cara(greta, L.T, { expr: 'worried', mouth: 'flat' }); onBody(greta, 6.5, .25, .16, 44, L.k, 5.6, null, 2.6); }, [[0, 'sheet_rustle', .6], [.2, 'phone_buzz', .8]]);
+// 4 «gestorben.»: primer plano del móvil: notificaciones «EILMELDUNG» una tras otra; detrás, su cara de susto
+shot(3.32, 'F', null, L => { zimmerS(L, 'dawn'); sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], .5, L, { aRx: 1.5, aRe: 1.6, aRz: -.2, headX: .35, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(1); cara(greta, L.T, { expr: 'shock', mouth: 'o' });
+  POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .4, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.6, 2.1, L.k)).add(V(0, .5, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; }, [[0, 'notif', .8], [.35, 'notif', .7], [.7, 'notif', .6]]);
+// 5 «Verrate es niemandem.»: primer plano de Greta llevándose el dedo a los labios («pssst»), mirando a cámara
+shot(4.40, 'S', null, L => { zimmerS(L, 'dawn'); sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], .3, L, { aRx: 2.2, aRe: 2.5, aRz: -.5, headX: -.05, aLx: .2, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); cara(greta, L.T, { expr: 'determined', mouth: 'o', eyes: 'squint' });
+  onFace(greta, 4.2, .1, 0, 40, L.k, 3.6); }, [[0, 'shh', .7]]);
+// 6 «Denn du bist die Einzige,»: la Tierra: zoom hacia el único punto amarillo; «DAS BIST DU»
+shot(5.57, 'I', 'slow', L => { weltall(L); const e = GLOB.userData.earth; e.rotation.y = .2 + 5.57 * .05; GLOB.userData.clouds.rotation.y = .2 + L.T * .06; GLOB.userData.dots.userData.set(1); e.updateMatrixWorld(true);
+  const q = GLOB.userData.P0.clone().applyMatrix4(e.matrixWorld); const dir = q.clone().sub(V(GX, 0, 0)).normalize(); const cp = q.clone().addScaledVector(dir, lerp(150, 85, easeInOut(L.k))).add(V(0, 0, 10)); cam([cp.x, cp.y, cp.z], [lerp(GX, q.x, .5), lerp(0, q.y, .5), lerp(0, q.z, .5)], 40);
+  badge3('gold', 'DAS BIST DU', q.clone().add(V(0, 7, 0)), (L.lt - .2) * 3, .8); }, [[0, 'heartbeat', .7]]);
+// 7 «die noch übrig ist.»: Greta en la ventana mirando la calle; plano de perfil, luz del amanecer en la cara
+shot(6.55, 'W', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(-13.8, 0, -2), -PI / 2 + .3, L, { aLx: 1.1, aLe: 1, aLz: .1, headY: .15 }, 'sad', { mouth: 'flat' });
+  const p = greta.root.position; cm([p.x - 1.2, 4.2, p.z + 3.6, p.x - .3, 3.6, p.z, 44], [p.x - 1.1, 4.1, p.z + 3.1, p.x - .3, 3.6, p.z, 42], L.k); }, [[0, 'wind_soft', .5]]);
+// 8 «Greta, dreiundzwanzig.»: «ficha» de Greta: de frente en la acera, marco de escáner y GRETA · 23 JAHRE
+shot(7.66, 'F', 'punch', L => { strasse(L, 'dawn'); pose(greta, 6, SW, 15.2, -.15, L, { aLz: -.15, aRz: -.15, headY: .1, aRx: .2 }, 'smile', { mouth: 'smile' }); orb(L.k, V(6, 3, 15.2), null, [11, -.1, .06, 42], [9.5, -.05, .05, 42]);
+  FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; const x0 = W * .22, x1 = W * .78, y0 = H * .16, y1 = H * .64, l = 70; for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * l); c.lineTo(x, y); c.lineTo(x + dx * l, y); c.stroke(); } c.restore(); });
+  badge('tag', 'GRETA', W / 2, H * .1, (L.lt - .05) * 4); badge('gold', '23 JAHRE', W / 2, H * .68, (L.lt - .3) * 4, 1, .8); }, [[0, 'scan', .7], [.3, 'ding_reveal', .6]]);
+// 9 «Schon in einer Stunde»: el reloj de la torre de la iglesia; las agujas giran; «1 STUNDE»
+shot(9.16, 'R', null, L => { strasse(L, 'dawn'); cm([46, 40, -60, 40, 58, -123, 40], [45, 44, -70, 40, 58, -123, 36], L.k); badge('gold', '1 STUNDE', W / 2, H * .64, (L.lt - .1) * 4); }, [[0, 'clock_tick', .8], [.4, 'bell', .5]]);
+// 10 «suchen acht Milliarden Augen nach ihr.»: la calle llena de hombres que levantan la cabeza a la vez hacia la cámara (picado); 8.000.000.000 AUGEN
+shot(9.98, 'Z', 'slow', L => { strasse(L, 'dawn'); hombres(L, 34, -26, 26, -11, 11, 7, 'look', V(0, 30, 0), { expr: 'sus', mouth: 'flat', jit: 0, full: true });
+  cm([0, 34, 10, 0, 0, -1, 50], [0, 24, 7, 0, 1, -1, 48], L.k); counter('8.000.000.000', 1, H * .14); badge('tag', 'AUGEN', W / 2, H * .22, (L.lt - .2) * 4); }, [[0, 'crowd_murmur', .7]]);
+// 11 «Und nicht jeder davon»: de noche: patrulla con linternas avanza por la calle hacia nosotros (conos de luz), coche con sirena detrás
+shot(12.02, 'W', null, L => { strasse(L, 'night'); for (let i = 0; i < 3; i++) { const c = walk(WA[i], L, -14 - i * 3, -4 + i * 4, PI / 2, 1.8, i, { expr: 'angry' }); actuar(c, 0, [[0, { ...walkP(L.T, i), aRx: 1.4, aRe: .2 }]], { T: L.T }); attach(TORCH[i], c.aR.hand, [0, -.8, .4], [-.2 + Math.sin(L.T * 2 + i) * .3, 0, 0], .5); }
+  show(CARS[0], -34, 0, 2, PI / 2); CARS[0].userData.set(L.T); cm([4, 4.6, 4, -18, 3.6, 0, 46], [2, 4.4, 3.4, -18, 3.6, 0, 44], L.k); }, [[0, 'siren_far', .6], [.2, 'footsteps_group', .6]]);
+// 12 «will sie retten.»: primer plano de un hombre en la sombra con una sonrisa fría; luz roja
+shot(12.90, 'F', 'punch', L => { strasse(L, 'night'); pose(NB[4], 6, SW, 15, PI, L, { headX: .1, aLx: .2 }, 'smug', { mouth: 'smirk', eyes: 'squint' }); TINT = 'rgba(120,0,10,.22)'; onFace(NB[4], 4.4, .1, 0, 40, L.k, 3.8); }, [[0, 'heartbeat', .7]]);
+// 13 «Regel Nummer eins:»: REGEL 1 sobre Greta de pie en su cuarto, mirando el móvil
+shot(13.76, 'I', 'slow', L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.3, aRe: 1.5, aRz: -.1, headX: .3 }, 'worried'); phoneHand(greta); phoneNews(1);
+  onBody(greta, 7.2, .15, .14, 46, L.k, 6.2, null, 2.4); badge('gold', 'REGEL 1', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.1); }, [[0, 'stamp', .8]]);
+// 14 «Dein Handy verrät dich.»: primer plano del móvil: mapa con su ubicación y onda roja «STANDORT GEFUNDEN»
+shot(14.84, 'Z', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.45, aRe: 1.55, aRz: -.15, headX: .35 }, 'shock', { mouth: 'o' }); phoneHand(greta); phoneMap(L.k);
+  POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .3, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.4, 1.9, L.k)).add(V(0, .7, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; badge('red', 'GEFUNDEN!', W / 2, H * .15, (L.lt - .4) * 4, 1, .8); }, [[0, 'radar_ping', .8], [.5, 'alarm_short', .6]]);
+// 15 «Deshalb reißt Greta die SIM-Karte raus»: plano medio: abre el móvil y saca la SIM de un tirón con la otra mano
+shot(16.16, 'S', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / 1.2); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.4, aRe: 1.5, aRz: -.15, aLx: 1.4, aLe: 1.5, aLz: .15 - k * .4, headX: .35 }, 'determined', { mouth: 'grimace' });
+  phoneHand(greta); phoneMap(1); attach(SIM, greta.aL.hand, [0, -.6, .2], [0, 0, 0], .35); onFace(greta, 5.2, -.6, -.6, 42, L.k, 4.6); }, [[.2, 'click', .8], [.5, 'snap_out', .7]]);
+// 16 «und knickt sie in zwei Hälften.»: la SIM se parte en dos; las mitades saltan
+shot(17.78, 'C', 'punch', L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / .3); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.5 + k * .1, aRe: 1.7, aRz: -.3 - k * .3, aLx: 1.5 + k * .1, aLe: 1.7, aLz: .3 + k * .3, headX: .35 }, 'angry', { mouth: 'grimace' });
+  POST.unshift(() => { const h = wpos(greta.aL.hand).lerp(wpos(greta.aR.hand), .5).add(V(0, .4, 0)); show(SIM, h.x, h.y, h.z, 0, 1); const [a, b] = SIM.userData.halves; a.position.set(-.45 - k * .9, k * .5, 0); a.rotation.z = k * 1.2; b.position.set(.45 + k * .9, k * .4, 0); b.rotation.z = -k * 1.4; SIM.children[2].position.x = -.45 - k * .9;
+    const hh = hp(greta), d = hh.clone().sub(h).setY(0).normalize(); const c = h.clone().addScaledVector(d, -lerp(4.4, 3.8, L.k)).add(V(0, .6, 0)); cam([c.x, c.y, c.z], [lerp(h.x, hh.x, .3), lerp(h.y, hh.y, .3), lerp(h.z, hh.z, .3)], 44); SIM.lookAt(camera.position); }); DOF = .3; badge('red', '2 HÄLFTEN', W / 2, H * .15, (L.lt - .3) * 4, 1, .8); }, [[0, 'crack', 1], [.3, 'tick_small', .5]]);
+// 17 «Denn Kameras,»: cámara de vigilancia en una farola gira hacia la calle; LED rojo
+shot(19.52, 'R', null, L => { strasse(L, 'night'); const cp = V(-10.4, 12.6, -13.2); show(CCTV, cp.x, cp.y, cp.z, lerp(-.5, .9, easeInOut(L.k)), 1); CCTV.rotation.x = .35;
+  cm([cp.x + 5, cp.y - 2, cp.z + 8, cp.x, cp.y - .4, cp.z, 42], [cp.x + 4, cp.y - 1.6, cp.z + 6.5, cp.x, cp.y - .4, cp.z, 40], L.k); }, [[0, 'servo', .8], [.4, 'beep', .5]]);
+// 18 «Standortdaten,»: vista cenital de la calle de noche: un anillo rojo de radar late alrededor de Greta
+shot(20.42, 'Z', null, L => { strasse(L, 'night'); pose(greta, 0, 0, 0, 0, L, { headY: Math.sin(L.T * 3) * .5 }, 'worried'); RING.visible = true; RING.material.color.setHex(0xff2a3a); RING.position.set(0, .5, 0); RING.rotation.x = PI / 2; const q = (L.lt * 1.4) % 1; RING.scale.setScalar(2 + q * 16); RING.material.opacity = .9 * (1 - q);
+  cm([0, 70, 6, 0, 0, 0, 44], [0, 58, 5, 0, 0, 0, 42], L.k); badge('red', 'STANDORT', W / 2, H * .16, (L.lt - .05) * 4, 1, .8); }, [[0, 'radar_ping', .8]]);
+// 19 «soziale Netzwerke –»: pantalla gigante en la calle con publicaciones «#LETZTEFRAU»; hombres mirándola
+shot(21.26, 'W', null, L => { strasse(L, 'night'); show(BIG, 6, 20, -16, 0); BIG.userData.scr.userData.draw('soc' + Math.floor(L.lt * 4), (c, w, h) => { c.fillStyle = '#0e1222'; c.fillRect(0, 0, w, h); const r = RNG(Math.floor(L.lt * 4) + 3);
+    for (let i = 0; i < 6; i++) { const x = 20 + (i % 3) * 260, y = 20 + Math.floor(i / 3) * 210; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, 240, 190, 16); c.fill(); c.fillStyle = ['#ff6a9a', '#3a8aff', '#ffb030'][i % 3]; c.beginPath(); c.arc(x + 34, y + 34, 20, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = `700 28px ${FONT}`; c.textAlign = 'left'; c.fillText('#LETZTEFRAU', x + 64, y + 44); c.fillStyle = '#d8202a'; c.font = `700 24px ${FONT}`; c.fillText('♥ ' + (Math.floor(r() * 900) + 100) + 'K', x + 20, y + 160); c.fillStyle = '#ccc'; c.fillRect(x + 20, y + 70, 200, 60); } });
+  hombres(L, 8, -6, 18, 2, 8, 11, 'look', V(6, 22, -16), { expr: 'shock', mouth: 'o' }); cm([6, 7, 11.5, 6, 15, -16, 52], [6, 7.5, 10, 6, 15, -16, 50], L.k); }, [[0, 'notif', .7], [.3, 'notif', .6], [.6, 'notif', .5]]);
+// 20 «das alles ist ab jetzt ein einziges,»: plano aéreo nocturno de la ciudad; una red roja se teje
+shot(22.37, 'F', null, L => { strasse(L, 'night'); cm([120, 120, 0, 0, 0, 0, 46], [100, 110, 0, 0, 0, 0, 44], L.k); netFX(L.k); }, [[0, 'digital_hum', .7]]);
+// 21 «riesiges Jagdnetz.»: la red se cierra sobre una figura diminuta (Greta) en la calle; zoom lento cenital
+shot(24.11, 'Z', 'slow', L => { strasse(L, 'night'); pose(greta, 0, 0, 0, .3, L, { aLx: .3, aRx: .3, headY: Math.sin(L.T * 3) * .5 }, 'worried'); cm([0, 80, 4, 0, 0, 0, 44], [0, 40, 3, 0, 0, 0, 42], L.k); netFX(1, W / 2, H * .42); badge('red', 'JAGDNETZ', W / 2, H * .15, (L.lt - .3) * 4); }, [[0, 'net_tighten', .7]]);

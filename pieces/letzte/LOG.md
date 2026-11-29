@@ -6,7 +6,8 @@ Contenedor nuevo: `cd /home/user/ENZO-ANIMAR-CLAUDE && ./preparar-entorno.sh && 
 ## Encargo
 - Réplica de la referencia (Greta, última mujer del mundo), estilo Roblox 3D, escenas como el original pero movidas, cortes rápidos (más rápidos en listas), ambiente MUY realista y detallado (cielo incluido), personajes detallados, todo nítido.
 - Transiciones variadas con su efecto; efectos realistas. Plantilla: `pieces/ebbe/` (motor realista).
-- El usuario duerme: si se corta por el límite de uso, retomar sin preguntar y entregar SOLO el vídeo.
+- El usuario duerme: si se corta por el límite de uso, retomar sin preguntar (tarea programada cada 2 h).
+- Entregar JUNTO con el vídeo: descripción de TikTok (con traducción) y una portada excelente (2 versiones).
 
 ## Hecho
 - Voz: `audio/voz-original.mp3` (gancho corto: «Heute Nacht sind alle anderen gestorben») → `audio/voz-sin-silencios.wav` 105,48 s, `audio/words.json`.
