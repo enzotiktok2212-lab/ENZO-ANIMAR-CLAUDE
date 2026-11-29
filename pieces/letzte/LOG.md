@@ -20,3 +20,7 @@ Contenedor nuevo: `cd /home/user/ENZO-ANIMAR-CLAUDE && ./preparar-entorno.sh && 
 
 ## Estado final
 - [x] Render completo (3189 fotogramas), renders/letzte.mp4 (106,3 s) entregado 29-11 11:25 UTC con portadas y descripción (tiktok.md).
+
+## Cambios pedidos (29-11 tarde)
+- [x] Inicio: quitado `sonido-inicio.mp3` (venía de ebbe); en 0 ms va solo la campanita (`marca.py`).
+- Para reentregar: tramo 0..319 hay que volver a renderizar (`./rango.sh 0 319 4`); los demás están en `claude/letzte-render-1…9`.

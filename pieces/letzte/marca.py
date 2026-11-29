@@ -1,11 +1,10 @@
-# EBBE: en 0 ms el sonido del usuario (audio/sonido-inicio.mp3) por debajo de la voz, EN LUGAR de la campanita;
-# la campanita sigue al empezar frase cada ≤10 s.
-# python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-marca.wav [audio/sonido-inicio.mp3]
+# letzte: SOLO la campanita en 0 ms (sin el sonido de inicio de ebbe); luego campanita al empezar frase cada ≤10 s.
+# python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-marca.wav
 import sys, subprocess
-mix, snd, out = sys.argv[1:4]; ini = sys.argv[4] if len(sys.argv) > 4 else 'audio/sonido-inicio.mp3'
-T = [9.16, 19.52, 27.57, 36.82, 44.10, 53.16, 62.84, 70.83, 79.10, 87.49, 96.36, 104.17]
-gaps = [b - a for a, b in zip([0] + T, T)]; assert max(gaps) <= 11, gaps
-f = '[2:a]volume=-9.5dB[st];' + ';'.join(f'[1:a]adelay={int(t*1000)}|{int(t*1000)},volume=-4.5dB[m{i}]' for i, t in enumerate(T))
-f += ';[st]' + ''.join(f'[m{i}]' for i in range(len(T))) + f'amix=inputs={len(T) + 1}:normalize=0[mk];[0:a][mk]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8,volume=-1.4dB[o]'
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mix, '-i', snd, '-i', ini, '-filter_complex', f, '-map', '[o]', '-ar', '44100', out], check=True)
-print('sonido de inicio en 0 s +', len(T), 'campanitas:', T, '; hueco máximo', round(max(gaps), 2))
+mix, snd, out = sys.argv[1:4]
+T = [0.0, 9.16, 19.52, 27.57, 36.82, 44.10, 53.16, 62.84, 70.83, 79.10, 87.49, 96.36, 104.17]
+gaps = [b - a for a, b in zip(T, T[1:])]; assert max(gaps) <= 11, gaps
+f = ';'.join(f'[1:a]adelay={int(t*1000)}|{int(t*1000)},volume=-4.5dB[m{i}]' for i, t in enumerate(T))
+f += ';' + ''.join(f'[m{i}]' for i in range(len(T))) + f'amix=inputs={len(T)}:normalize=0[mk];[0:a][mk]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8,volume=-1.4dB[o]'
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', mix, '-i', snd, '-filter_complex', f, '-map', '[o]', '-ar', '44100', out], check=True)
+print(len(T), 'campanitas (la primera en 0 ms):', T, '; hueco máximo', round(max(gaps), 2))
