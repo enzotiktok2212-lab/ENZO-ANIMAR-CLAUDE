@@ -17,3 +17,6 @@ Contenedor nuevo: `cd /home/user/ENZO-ANIMAR-CLAUDE && ./preparar-entorno.sh && 
 - Render repartido (3189 fotogramas): aquí `./rango.sh 0 319 4`; 9 sesiones hijas «letzte render N» suben `pieces/letzte/renders/partes` a `claude/letzte-render-1…9` (tramos de 319 desde 319).
 - Al terminar: para N en 1..9: `git fetch origin claude/letzte-render-N && git checkout origin/claude/letzte-render-N -- pieces/letzte/renders/partes`; `./juntar.sh renders/partes`; comprobar 3189 fotogramas; `./finish.sh` → renders/letzte.mp4.
 - Entregar: vídeo + descripción de TikTok (con traducción) + portada excelente (2 versiones, `cover.mjs`).
+
+## Estado final
+- [x] Render completo (3189 fotogramas), renders/letzte.mp4 (106,3 s) entregado 29-11 11:25 UTC con portadas y descripción (tiktok.md).
