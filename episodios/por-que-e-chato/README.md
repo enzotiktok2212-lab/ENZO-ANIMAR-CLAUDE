@@ -23,6 +23,9 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   antes do pedido, a mãe/vó esperando acordada com uma vela, dado no meio, virada na filha aos 30.
   Fatos: Dia dos Pais no 2º domingo de agosto; Getúlio Vargas (24/8/1954), renúncia de Jânio (25/8/1961),
   morte de JK (22/8/1976); crendices populares "mês do cachorro louco" e "casar em agosto dá azar".
-- `nascer-em-janeiro/` — "Nascer em janeiro não é tão ruim." (roteiro aguardando aprovação)
+- `nascer-em-janeiro/` — "Nascer em janeiro não é tão ruim." Vídeo: `pieces/nascer-em-janeiro/` (61,5 s).
   Referência: vídeo em espanhol (México) "Nacer en enero no es tan malo" (62 s), transcrição em `referencia-es.txt`.
   Tradução fiel, frase por frase, com paráfrases ao longo do texto (o gancho fica idêntico). Nada adaptado nem trocado.
+  Som: todos os efeitos são gravações reais (CC0 + Oculus Audio Pack CC BY 4.0, créditos em `descricao.md`), colocados por
+  `tools/sfx.py` nos cortes e nas palavras; `tools/mix_dynamic.py` mantém a voz sempre acima (efeitos e música baixam quando ela fala).
+  Gancho: bebê chorando no centro, boca sincronizada com o choro (`CRY_ENV`), zoom rápido no primeiro quadro.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nascer em janeiro não é tão ruim</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  NASCER EM JANEIRO NÃO É TÃO RUIM — 9:16, 61.5s, 30fps, style "chibi" (the series look of setembro / 2010).
+//  The voice is the clock: beats start on words of voice/voice.wav (WORDS, src/words.js); every beat is split
+//  into shots of ~1.25s, each with its own camera move; every cut has its own transition and its own sound
+//  (src/render.js + src/score.js). Captions and the series tag are drawn over the transitions.
+// =====================================================================
+const FPS = 30, W = 1080, H = 1920;
+const DURATION = 61.5;   // voice/voice.wav is 60.30 s; a short hold on the final question
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const CX = 540, CAP_Y = 1440;
