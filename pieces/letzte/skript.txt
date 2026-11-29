@@ -1,4 +1,4 @@
-[whispers] In dieser Welt bist du die letzte lebende Frau. [serious] In allen Nachrichten steht nur ein Satz: Heute Nacht sind alle Frauen der Welt gestorben. [whispers] Verrate es niemandem. Denn du bist die Einzige.
+[whispers] In dieser Welt bist du die letzte Frau. [serious] In allen Nachrichten steht nur ein Satz: Heute Nacht sind alle Frauen der Welt gestorben. [whispers] Verrate es niemandem. Denn du bist die Einzige, die noch übrig ist.
 [calm] Greta, dreiundzwanzig.
 [serious] Schon in einer Stunde suchen acht Milliarden Augen nach ihr. Und nicht jeder davon will sie retten.
 [serious] Regel Nummer eins: Dein Handy verrät dich. Deshalb reißt Greta die SIM-Karte raus und knickt sie in zwei Hälften. Denn Kameras, Standortdaten, soziale Netzwerke – das alles ist ab jetzt ein einziges, riesiges Jagdnetz.
@@ -12,3 +12,4 @@
 [mysterious] Doch am nächsten Morgen springt das Radio von selbst an: „Die letzte Frau wurde gefunden und ins Zentrum gebracht. Sie ist in Sicherheit.“
 [nervous] Greta erstarrt, die Tasse noch in der Hand. Die letzte Frau? Aber das ist doch sie. Wen also haben sie gefunden?
 [whispers] Und genau in diesem Moment klopft es an der Tür. Drei leise Schläge.
+[whispers] Was würdest du jetzt tun?
