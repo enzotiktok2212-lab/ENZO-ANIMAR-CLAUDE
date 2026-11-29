@@ -16,7 +16,7 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   Referência: vídeo em inglês "Why it sucks to look angry when you're not" (72 s).
   Fontes: Willis & Todorov, Psychological Science, 2006 (julgamento em 0,1 s);
   Said, Sebe & Todorov, Emotion, 2009 (rosto neutro com sobrancelha baixa lido como raiva).
-- `nascer-em-agosto/` — "Por que é chato nascer em agosto." Vídeo: `pieces/nascer-em-agosto/` (quando chegar o MP3).
+- `nascer-em-agosto/` — "Por que é chato nascer em agosto." Vídeo: `pieces/nascer-em-agosto/` (voz cortada com `tools/trim_silences.py`: pausas de 0,14–0,28 s e 7% mais rápida, mesmo tom).
   Referência: vídeo em inglês "Why it sucks to be born in August" (85 s), transcrição em `referencia-en.txt`.
   Adaptado ao Brasil: no Brasil o corte escolar é 31 de março, então o "caçula da turma" da referência (Inglaterra/EUA)
   virou o "agosto, mês do desgosto"; bordão: "Logo em agosto…". Mantidos da referência: idades, velas apagadas
