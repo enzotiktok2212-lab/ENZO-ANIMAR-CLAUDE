@@ -9,13 +9,13 @@ function haarFall(L, k, n = 14) { const c = V(BX, 0, -5.1); HAIR.forEach((h, i) 
 
 // 22 «Regel Nummer zwei:»: REGEL 2; Greta (melena larga) frente al espejo del baño, de espaldas a cámara; en el espejo vemos su cara
 shot(25.57, 'I', 'slow', L => { badS(L); antesEspejo(greta, L, { headX: .05, aLx: .5, aLe: .8 }, 'sad', { mouth: 'flat' });
-  cm([BX + 1.3, 4.6, -9.4, BX + .2, 3.7, -3.5, 42], [BX + 1.1, 4.5, -8.6, BX + .2, 3.7, -3.5, 40], L.k); badge('gold', 'REGEL 2', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'tap_drip', .5]]);
+  cm([BX + 1.2, 5.9, -14, BX + .2, 3.4, -3.5, 44], [BX + .9, 5.7, -12.2, BX + .2, 3.5, -3.5, 40], L.k); badge('gold', 'REGEL 2', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'tap_drip', .5]]);
 // 23 «Werde unsichtbar.»: Greta coge las tijeras del estante, decidida (plano medio de frente desde el «espejo»)
 shot(26.49, 'S', null, L => { badS(L); const k = clamp(L.lt / .8); antesEspejo(greta, L, { aRx: lerp(.3, 2.1, k), aRe: lerp(.2, 1.8, k), aRz: -.2, headX: .05 }, 'determined', { mouth: 'flat' }); attach(SCHERE, greta.aR.hand, [0, -.5, .2], [0, 0, 0], .45);
-  cm([BX - 1.1, 4.4, -9.2, BX + .2, 3.4, -3.5, 42], [BX - .9, 4.3, -8.6, BX + .2, 3.4, -3.5, 40], L.k); }, [[0, 'scissors_pick', .7]]);
+  cm([BX - 1.4, 5.8, -13, BX + .2, 3.3, -3.5, 42], [BX - 1.1, 5.6, -11.8, BX + .2, 3.4, -3.5, 40], L.k); }, [[0, 'scissors_pick', .7]]);
 // 24 «Die Schere schnappt zu,»: primer plano: las tijeras se cierran sobre la melena: ¡CHAS!
 shot(27.57, 'C', 'punch', L => { badS(L); const k = clamp(L.lt / .25); antesEspejo(greta, L, { aRx: 2.6, aRe: 2.2, aRz: .5, headY: -.2, headZ: .15 }, 'determined', { mouth: 'grimace', eyes: 'squint' }); const h = hp(greta); show(SCHERE, h.x - .95, h.y - .35, h.z - .2, 0, .7); SCHERE.rotation.set(0, PI / 2, PI / 2);
-  SCHERE.children.forEach(b => { if (b.userData.blade) b.rotation.z = b.userData.blade * lerp(.35, .02, k); }); onFace(greta, 3.2, .1, -.9, 44, L.k, 2.8); }, [[0, 'scissors_snip', 1], [.25, 'scissors_snip', .8]]);
+  SCHERE.children.forEach(b => { if (b.userData.blade) b.rotation.z = b.userData.blade * lerp(.35, .02, k); }); onFace(greta, 5.4, .9, -2.2, 44, L.k, 4.8); }, [[0, 'scissors_snip', 1], [.25, 'scissors_snip', .8]]);
 // 25 «und ihre langen Haare fallen ins Waschbecken.»: plano picado sobre el lavabo: los mechones rubios caen y se amontonan
 shot(28.66, 'F', null, L => { badS(L); pose(gretaM, BX - 1.3, 0, -3.4, PI + .4, L, { aRx: 2.2, aRe: 2.1, aRz: .3, headX: .3 }, 'sad', { mouth: 'flat' }); gretaM.props.muetze.visible = false; attach(SCHERE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .45); haarFall(L, L.k * 1.2);
   cm([BX + 3.4, 5.2, -1.8, BX, 3, -5.2, 46], [BX + 3, 5, -2.2, BX, 3, -5.2, 44], L.k); }, [[0, 'hair_fall', .7], [.6, 'hair_fall', .5]]);
