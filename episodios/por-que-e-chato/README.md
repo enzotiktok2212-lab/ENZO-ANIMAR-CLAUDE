@@ -18,6 +18,8 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   Said, Sebe & Todorov, Emotion, 2009 (rosto neutro com sobrancelha baixa lido como raiva).
 - `nascer-em-agosto/` — "Por que é chato nascer em agosto." Vídeo: `pieces/nascer-em-agosto/` (quando chegar o MP3).
   Referência: vídeo em inglês "Why it sucks to be born in August" (85 s), transcrição em `referencia-en.txt`.
-  Fiel à referência (Inglaterra e EUA). Fontes a conferir: CDC/NCHS (agosto, mês com mais nascimentos nos EUA);
-  DfE, admissão de nascidos no verão (≈95% dos pedidos de adiar o início aceitos, 2025);
-  IFS, Crawford, Dearden & Greaves 2013 (diferenças somem na vida adulta).
+  Adaptado ao Brasil: no Brasil o corte escolar é 31 de março, então o "caçula da turma" da referência (Inglaterra/EUA)
+  virou o "agosto, mês do desgosto"; bordão: "Logo em agosto…". Mantidos da referência: idades, velas apagadas
+  antes do pedido, a mãe/vó esperando acordada com uma vela, dado no meio, virada na filha aos 30.
+  Fatos: Dia dos Pais no 2º domingo de agosto; Getúlio Vargas (24/8/1954), renúncia de Jânio (25/8/1961),
+  morte de JK (22/8/1976); crendices populares "mês do cachorro louco" e "casar em agosto dá azar".

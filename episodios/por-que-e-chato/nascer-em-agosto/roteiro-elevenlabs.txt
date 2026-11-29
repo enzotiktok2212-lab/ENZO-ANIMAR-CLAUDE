@@ -1,38 +1,35 @@
 [curious] Por que é chato nascer em agosto.
-[teasing] "Não dava pra esperar um minutinho?"
-[deadpan] Sua mãe fala isso às 23h59 do dia 31 de agosto.
-[curious] Por quê? [explaining] Na Inglaterra, o ano letivo começa em 1º de setembro.
-[wistful] Um minuto depois… você seria a mais velha da turma.
-[deadpan] Agora, você é a mais nova.
-[explaining] E nos Estados Unidos, agosto é o mês em que mais nascem bebês.
-Lá, muitos estados também fecham a turma em 1º de setembro.
-[cheerful] Aos 4 anos e 5 dias, primeiro dia de aula.
-[explaining] Na Inglaterra, a criança começa no setembro depois de fazer 4.
-[amused] Sua mochila é maior que você.
-[deadpan] A Olívia, nascida em 1º de setembro, é um ano inteirinho mais velha.
-[pause] Mesma turma.
-[excited] Aos 7, gincana da escola.
-[deadpan] Todo mundo é mais velho.
-[sighs] Você chega em último. [pause] Em todas as corridas.
-[cheerful] Aos 10, onda de calor.
-[deadpan] Todo mundo viajou.
-[sad] Seu único convidado é o ventilador.
-[sarcastic] Ele apaga as velinhas antes do seu pedido.
-[neutral] Aos 17, suas amigas fazem 18.
-[sad] Elas saem. [pause] Você fica em casa.
-[deadpan] Ainda a mais nova.
-[playful] Toda turma tem uma caçula assim… comenta o nome da sua.
-[warm] Aos 18, 23h59. [softly] Sua mãe te esperou acordada.
-[tender] Um cupcake. [pause] Uma vela.
-[teasing] "Não dava pra esperar um minutinho?"
-[softly] "Eu também não."
-[warm] Pela primeira vez, você ama ser a mais nova.
-[excited] E tem notícia boa: na Inglaterra, a caçula alcança a turma.
-[explaining] Adultos, quem nasce em agosto ganha o mesmo e é tão feliz quanto.
-E os pais podem pedir pra começar a escola um ano depois.
-[proud] Em 2025, 95% ouviram um sim.
+[warm] Você nasce num domingo de agosto.
+[deadpan] Sua vó olha pro calendário e suspira: [sighs] "Logo em agosto… mês do desgosto."
+[cheerful] Aos 5, seu aniversário cai no Dia dos Pais.
+[deadpan] O bolo diz: "Feliz Dia dos Pais!"
+[sarcastic] Seu nome vem embaixo. [pause] Pequenininho.
+[excited] Aos 7, você quer o cachorro na sua festa.
+[stern] Sua vó proíbe: "Agosto é mês do cachorro louco."
+[sad] Ele passa a festa trancado no banheiro.
+[cheerful] Aos 10, festa no quintal.
+[deadpan] Mas agosto é mês de ventania.
+[sighs] O vento apaga as velinhas antes do seu pedido.
+[sarcastic] E ainda leva o seu chapeuzinho.
+[neutral] Aos 13, aula de história.
+[mysterious] No Brasil, agosto tem fama de azarado.
+[explaining] Getúlio Vargas morreu num 24 de agosto.
+Jânio Quadros renunciou num 25 de agosto.
+JK morreu num 22 de agosto.
+[pause] [deadpan] A sala inteira vira pra você.
+[playful] Toda turma tem uma de agosto assim… comenta o nome da sua.
+[sad] Aos 17, seu primeiro namoro acaba. [pause] Em agosto.
+[deadpan] Sua vó: "Eu avisei."
+[warm] Aos 18, meia-noite. [softly] Sua vó te esperou acordada.
+[tender] Um bolo de fubá. [pause] Uma vela.
+[teasing] "Logo em agosto, né?"
+[softly] "Foi o melhor desgosto da minha vida."
+[warm] Pela primeira vez, você ama ter nascido em agosto.
+[excited] E tem notícia boa: aos 26, você casa no dia do seu aniversário.
+[worried] Todo mundo avisa: "Casar em agosto dá azar!"
+[proud] Mas é baixa temporada. O salão sai pela metade do preço.
 [playful] E se alguém de agosto veio na sua cabeça agora… manda pra essa pessoa.
-[warm] Aos 30, nasce o seu filho.
-[suspenseful] 23h59. [pause] 31 de agosto.
-[laughs] "Não dava pra esperar um minutinho?"
+[warm] Aos 30, nasce a sua filha. [pause] Num domingo de agosto.
+[deadpan] Sua vó, agora bisavó, suspira: [sighs] "Logo em agosto…"
+[laughs] Você sorri: "O melhor desgosto, vó."
 [cheerful] Nasceu em agosto? Marca alguém que nasceu. E segue pra ver o seu mês.
