@@ -18,7 +18,7 @@ shot(27.57, 'C', 'punch', L => { badS(L); const k = clamp(L.lt / .25); antesEspe
   SCHERE.children.forEach(b => { if (b.userData.blade) b.rotation.z = b.userData.blade * lerp(.35, .02, k); }); onFace(greta, 3.2, .1, -.9, 44, L.k, 2.8); }, [[0, 'scissors_snip', 1], [.25, 'scissors_snip', .8]]);
 // 25 «und ihre langen Haare fallen ins Waschbecken.»: plano picado sobre el lavabo: los mechones rubios caen y se amontonan
 shot(28.66, 'F', null, L => { badS(L); pose(gretaM, BX - 1.3, 0, -3.4, PI + .4, L, { aRx: 2.2, aRe: 2.1, aRz: .3, headX: .3 }, 'sad', { mouth: 'flat' }); gretaM.props.muetze.visible = false; attach(SCHERE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .45); haarFall(L, L.k * 1.2);
-  cm([BX + 2.4, 5.4, -3.6, BX, 2.8, -5.2, 44], [BX + 2.1, 5.1, -3.9, BX, 2.8, -5.2, 42], L.k); }, [[0, 'hair_fall', .7], [.6, 'hair_fall', .5]]);
+  cm([BX + 3.4, 5.2, -1.8, BX, 3, -5.2, 46], [BX + 3, 5, -2.2, BX, 3, -5.2, 44], L.k); }, [[0, 'hair_fall', .7], [.6, 'hair_fall', .5]]);
 // 26 «Dann die Jacke ihres Bruders,»: en su cuarto, Greta (pelo corto) se pone la parka verde enorme; foto del hermano en la pared
 shot(30.83, 'W', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / 1); pose(gretaM, ...zi(0, 0, 6), -.3, L, { aLx: lerp(2.4, .3, k), aLz: lerp(.8, .2, k), aLe: lerp(1.4, .3, k), aRx: lerp(.2, .6, k), aRz: .3, headY: -.3 }, 'neutral'); gretaM.props.muetze.visible = false;
   onBody(gretaM, 12.5, -.25, .12, 46, L.k, 11, null, 2.4); badge('tag', 'BRUDER', W / 2, H * .12, (L.lt - .3) * 4, 1, .8); }, [[0, 'cloth_rustle', .8], [.5, 'zip', .7]]);

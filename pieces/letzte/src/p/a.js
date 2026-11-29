@@ -61,7 +61,7 @@ shot(5.57, 'I', 'slow', L => { weltall(L); const e = GLOB.userData.earth; e.rota
 shot(6.55, 'W', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(-13.8, 0, -2), -PI / 2 + .3, L, { aLx: 1.1, aLe: 1, aLz: .1, headY: .15 }, 'sad', { mouth: 'flat' });
   greta.head.rotation.y += .5; const p = greta.root.position; cm([p.x + 3.4, 4.6, p.z + 3.4, p.x - 1.2, 3.8, p.z, 46], [p.x + 2.9, 4.4, p.z + 3, p.x - 1.2, 3.8, p.z, 44], L.k); }, [[0, 'wind_soft', .5]]);
 // 8 «Greta, dreiundzwanzig.»: «ficha» de Greta: de frente en la acera, marco de escáner y GRETA · 23 JAHRE
-shot(7.66, 'F', 'punch', L => { strasse(L, 'dawn'); pose(greta, 6, SW, 15.2, -.15, L, { aLz: -.15, aRz: -.15, headY: .1, aRx: .2 }, 'smile', { mouth: 'smile' }); orb(L.k, V(6, 3, 15.2), null, [11, -.1, .06, 42], [9.5, -.05, .05, 42]);
+shot(7.66, 'F', 'punch', L => { strasse(L, 'dawn'); pose(greta, 6, SW, 13.6, -1.3, L, { aLz: -.15, aRz: -.15, headY: .1, aRx: .2 }, 'smile', { mouth: 'smile' }); orb(L.k, V(6, 3, 13.6), null, [11, -1.3, .06, 42], [9.5, -1.25, .05, 42]);
   FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; const x0 = W * .22, x1 = W * .78, y0 = H * .16, y1 = H * .64, l = 70; for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * l); c.lineTo(x, y); c.lineTo(x + dx * l, y); c.stroke(); } c.restore(); });
   badge('tag', 'GRETA', W / 2, H * .1, (L.lt - .05) * 4); badge('gold', '23 JAHRE', W / 2, H * .68, (L.lt - .3) * 4, 1, .8); }, [[0, 'scan', .7], [.3, 'ding_reveal', .6]]);
 // 9 «Schon in einer Stunde»: el reloj de la torre de la iglesia; las agujas giran; «1 STUNDE»
