@@ -1,38 +1,41 @@
-// WOLKE — «In dieser Stadt bekommt jeder an seinem 18. Geburtstag eine Vape.» Sin vape no hay aire; sabores según el hambre; el Vape-Tag premia la nube más grande.
-// Yo (Flocke) tengo la nube más pequeña; me roban el Pfirsich-Turbo (fue mi hermano mayor, que entrenaba); su nube lo sube al cielo y le salvo con una escalera de nubes pequeñas.
-// Motor: el de namen/ebbe/schutzengel (cielo con nubes, AO, DOF, supermuestreo, sombras 4096) + humo de partículas de dampf + físicas (melocotones que caen y rebotan, papá que sale volando).
+// KÖNIGIN — «In dieser Stadt regieren Frauen die Welt.» Männer bleiben zu Hause und werden schwanger (Papa: Drillinge).
+// Ich (Elias) will Präsident werden; Ehefrau-Zuteilung im Königspalast; die Königin wählt mich, ich sage Nein; Papa bringt ein Polaroid: mein Urgroßvater war König;
+// der Thron rutscht weg → geheime Treppe → unten: die wahre Geschichte.
+// Motor: el de wolke/namen/ebbe/schutzengel (cielo con nubes, AO, supermuestreo, sombras 4096) — nítido: sin desenfoque de fondo por defecto, bloom bajo.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
 import { skyDome, SKIES, applySky, skyEnvs, giebelHaus } from './ebwelt.js';
-import { rufingen, drawRanking, strasse, euroCoin, sign, baum } from './nwelt.js';
-import { vape, holdVape, smokePool, vapePhase, armVape } from './vape.js';
-import { kinderzimmer, kueche } from './swelt.js';
-import { fenster } from './dwelt.js';
-import { fest } from './engwelt.js';
-import { pigeon, kalender } from './stwelt.js';
-import { makePapa, makeOma } from './gvolk.js';
-import { makeFlocke, makeBruder, makeMarlon } from './wvolk.js';
-import { makeMama, makeGenau } from './nvolk.js';
+import { strasse, euroCoin } from './nwelt.js';
+import { kronstadt, baum, sign, dynPlane, crown, scepter, speer, polaroid, goldBrief, briefOffen, thermomix, ultraschall, atril, banner, kinderwagen2, windel, pfanne, mopp, laptop, thronsaal, unterwelt, goldify, sockel } from './kgwelt.js';
+import { kueche } from './swelt.js';
+import { klasse } from './svsets.js';
+import { schule } from './nsets.js';
+import { sportsCar } from './pech.js';
+import { polizei } from './gsets.js';
+import { bike } from './asets.js';
+import { cake } from './hsets.js';
+import { makeElias, makePapa, makeMama, makeKoenigin, makeWache, makePraesidentin, makePolizistin, makeMilliardaerin, makeUropa, makeJunge, makeMaedchen, makeDame, makeVater, makePostbotin } from './kgvolk.js';
+import { makeLehrerin } from './stvolk.js';
+import { makeBaby } from './engvolk.js';
 import { makeExtra } from './ecast.js';
-import { partyHat, cake, gift, balloons } from './hsets.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
 
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = window.__TESTDUR ?? 116.1, U = W / 720, PI = Math.PI;
+const DUR = window.__TESTDUR ?? 120.4, U = W / 720, PI = Math.PI;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe0f0, .0004);
 const QS = new URLSearchParams(location.search); const HQ = QS.get('hq') !== '0';
 const camera = new THREE.PerspectiveCamera(50, W / H, .3, 30000); const { composer, bloom, grade, ao } = makeComposer(renderer, scene, camera); ao.enabled = QS.get('ao') !== '0';
-const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .012 }); composer.insertPass(bokeh, 2); let DOF = 1;
+const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .012 }); composer.insertPass(bokeh, 2); let DOF = 0;
 let CAMT = new THREE.Vector3(); { const la = camera.lookAt.bind(camera); camera.lookAt = (...a) => { if (a.length === 3) CAMT.set(...a); else CAMT.copy(a[0]); la(...a); }; }
 const SS = +(QS.get('ss') ?? 1.5); if (SS > 1) { renderer.setPixelRatio(SS); renderer.setSize(W, H); composer.setPixelRatio(SS); composer.setSize(W, H); grade.uniforms.px.value.set(1 / W, 1 / H); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; }
 renderer.toneMapping = { agx: THREE.AgXToneMapping, aces: THREE.ACESFilmicToneMapping, neutral: THREE.NeutralToneMapping }[QS.get('tm') ?? 'neutral'];
-console.log('t0', performance.now()|0); const ENVS = skyEnvs(renderer); console.log('envs', performance.now()|0); const ROOMENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const ENVS = skyEnvs(renderer); const ROOMENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
 const SKY = skyDome(); scene.add(SKY);
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0xb89a70, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2e0, 3); sun.castShadow = true; const SMS = +(QS.get('sm') ?? 4096); sun.shadow.mapSize.set(SMS, SMS); sun.shadow.bias = -.0002; sun.shadow.normalBias = .08; sun.shadow.radius = 1.5; scene.add(sun, sun.target);
@@ -44,88 +47,45 @@ let SHR = 70, SHC = null; function sh(p0, s = 40) { SHR = s; const q = 2 * s / S
 const SUND = V(-.35, .62, -.7).normalize();
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 // ---------- escenarios ----------
-// Rufingen (x = 0): plaza; RATHAUS en z = -66 (fachada z ≈ -48, pantalla en (0, 17, -45.4)); escenario del Vape-Tag en z = -30 (suelo y = 4, atril en (0, 4.2, -26)); fuente (0, 22).
-// Casa con ventana (FX): fachada mira a +z, hueco x ∈ [-4, 4], y ∈ [8, 15]; cuarto detrás (suelo y = 7.6, z ∈ [-20, 0]).
-// Mi cuarto (KX) y el de Marlon (MX): kinderzimmer (cama x = -9, ventana fondo (4, 9, -12), puerta x = 15). Cocina (UX): mesa (0, 0). Cueva (HX): stollen dentro (z < 0). Calle (SX).
-const FX = 1500, KX = 3000, MX = 3600, UX = 4200, HX = 5200, SX = 6400;
-const RF = rufingen(scene), FE = fenster(scene, FX), KZ = kinderzimmer(scene, KX), MZ = kinderzimmer(scene, MX, { lena: true }), KU = kueche(scene, UX), ST = strasse(scene, SX);
-const FEST = fest(RF.g); FEST.g.position.set(0, 0, -26);
-// la casa de la ventana necesita calle: césped, acera, calzada, casas vecinas a los lados y enfrente, árboles
-{ const g = FE.g; const gr = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), mat(0x5a9a46, { roughness: 1 })); gr.rotation.x = -PI / 2; gr.position.set(0, -.04, 60); gr.receiveShadow = true; g.add(gr);
-  const sw = new THREE.Mesh(new THREE.PlaneGeometry(300, 10), mat(0xc8c0b4, { roughness: .9 })); sw.rotation.x = -PI / 2; sw.position.set(0, .02, 24); sw.receiveShadow = true; g.add(sw);
-  const rd = new THREE.Mesh(new THREE.PlaneGeometry(300, 16), mat(0x45454c, { roughness: .75 })); rd.rotation.x = -PI / 2; rd.position.set(0, .03, 37); rd.receiveShadow = true; g.add(rd);
-  for (let k = -3; k <= 3; k++) giebelHaus(g, k * 22, 66, { w: 18, d: 16, fl: 2 + (k % 2 === 0), seed: 500 + k, ry: PI, tile2: k % 2 === 0 });
-  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) giebelHaus(g, s * (32 + k * 22), -6, { w: 18, d: 16, fl: 2 + (k % 2), seed: 520 + k * 2 + (s > 0), ry: 0, rose: k === 0 });
-  for (let k = -4; k <= 4; k++) if (Math.abs(k) > 1) baum(g, k * 12, 28, .8, 600 + k); }
-console.log('sets', performance.now()|0);
-const SETS = { RF: RF.g, FE: FE.g, KZ: KZ.g, MZ: MZ.g, KU: KU.g, ST: ST.g };
+// Kronstadt (x = 0): plaza; KÖNIGSPALAST en z = -66 (columnas en z ≈ -48, pantalla en (0, 17, -45.4)); estatua dorada de la reina en (0, 0, 14) sobre pedestal (y = 8.6).
+// Sala del trono (TSX): alfombra a lo largo de z; estrado al fondo (y = 3, z < -74), trono en z ≈ -86.5 sobre la losa; puertas en z = 46.
+// Aula (KLX): pizarra dinámica al fondo (z = -15.5), pupitres 3×3 en x = -11/0/11, z = -2/6/14, mesa de la profe en (-8, -10). Colegio por fuera (SCX): puerta en (0, -24).
+// Cocina (KUX): mesa (0, 0), ventana al fondo (z = -14). Calle (STX): mi casa en x = -30 (puerta en x = -21.4, y = 2.4). Mundo subterráneo (UWX): túnel z ∈ [0, -60], cámara en z = -95.
+const TSX = 2000, KLX = 3000, SCX = 3600, KUX = 4200, UWX = 5200, STX = 6400;
+const KR = kronstadt(scene), TS = thronsaal(scene, TSX), KL = klasse(scene, KLX), SC = schule(scene, SCX), KU = kueche(scene, KUX), UW = unterwelt(scene, UWX), ST = strasse(scene, STX);
+const SOCKEL = sockel(KR.g, 0, 14);
+{ const wm = new THREE.MeshStandardMaterial({ map: canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#f4e4c0'; c.fillRect(0, 0, w, h); c.fillStyle = '#ecd8b0'; for (let i = 0; i < 8; i += 2) c.fillRect(i * 8, 0, 8, h); }), roughness: .9 }); wm.map.wrapS = wm.map.wrapT = THREE.RepeatWrapping; wm.map.repeat.set(6, 1); box(40, 20, .4, wm, 0, KL.g, 0, 10, 16); box(40, .8, .5, mat(0xffffff), .05, KL.g, 0, .4, 15.7);
+  const poster = textPlane(8, 5, 320, 200, (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); c.fillStyle = '#c81e2a'; c.font = '700 44px Cap'; c.textAlign = 'center'; c.fillText('UNSERE KÖNIGIN', w / 2, 60); c.fillStyle = '#7a1a8a'; c.fillRect(w / 2 - 40, 80, 80, 100); c.fillStyle = '#e8b830'; c.fillRect(w / 2 - 40, 70, 80, 20); }); poster.position.set(-8, 11, 15.75); poster.rotation.y = PI; KL.g.add(poster); }
+const SETS = { KR: KR.g, TS: TS.g, KL: KL.g, SC: SC.g, KU: KU.g, UW: UW.g, ST: ST.g };
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
-const ich = makeFlocke(scene), bro = makeBruder(scene), papa = makePapa(scene), mama = makeMama(scene), marlon = makeMarlon(scene), oma = makeOma(scene), mayor = makeGenau(scene);
-kitFace(ich, 'kid'); kitFace(bro, 'hero'); kitFace(papa, 'mustache'); kitFace(mama, 'girl'); kitFace(marlon, 'hero'); kitFace(oma, 'girl'); kitFace(mayor, 'mustache');
-const EXS = Array.from({ length: 34 }, (_, i) => { const c = makeExtra(scene, i + 11); kitFace(c, ['girl', 'plain', 'kid', 'hero', 'girl', 'mustache', 'kid', 'plain'][i % 8]); return c; });
-console.log('cast', performance.now()|0); const MAIN = [ich, bro, papa, mama, marlon, oma, mayor];
-const NB = EXS; const POOL = [...MAIN, ...EXS];
+const ich = makeElias(scene), papa = makePapa(scene), mama = makeMama(scene), queen = makeKoenigin(scene), praes = makePraesidentin(scene), pol1 = makePolizistin(scene, 0), pol2 = makePolizistin(scene, 1),
+  milli = makeMilliardaerin(scene), uropa = makeUropa(scene), lehrerin = makeLehrerin(scene), post = makePostbotin(scene);
+kitFace(ich, 'kid'); kitFace(papa, 'mustache'); kitFace(mama, 'girl'); kitFace(queen, 'girl'); kitFace(praes, 'girl'); kitFace(pol1, 'girl'); kitFace(pol2, 'girl'); kitFace(milli, 'girl'); kitFace(uropa, 'mustache'); kitFace(lehrerin, 'girl'); kitFace(post, 'girl');
+const WACHEN = Array.from({ length: 20 }, (_, i) => { const c = makeWache(scene, i); kitFace(c, 'girl'); return c; });
+const JUNGS = Array.from({ length: 36 }, (_, i) => { const c = makeJunge(scene, i); kitFace(c, ['kid', 'hero', 'plain', 'kid'][i % 4]); return c; });
+const MAED = Array.from({ length: 10 }, (_, i) => { const c = makeMaedchen(scene, i); kitFace(c, 'girl'); return c; });
+const DAMEN = Array.from({ length: 6 }, (_, i) => { const c = makeDame(scene, i); kitFace(c, 'girl'); return c; });
+const VAETER = Array.from({ length: 4 }, (_, i) => { const c = makeVater(scene, i); kitFace(c, i % 2 ? 'mustache' : 'plain'); return c; });
+const BABIES = Array.from({ length: 4 }, (_, i) => { const c = makeBaby(scene, i); kitFace(c, 'kid'); return c; });
+const EXS = Array.from({ length: 16 }, (_, i) => { const c = makeExtra(scene, i + 11); kitFace(c, ['girl', 'plain', 'kid', 'hero', 'girl', 'mustache', 'kid', 'plain'][i % 8]); return c; });
+const QSTAT = goldify(makeKoenigin(scene)); QSTAT.spec.scale = 3.2; const KSTAT = goldify(makeUropa(scene)); KSTAT.spec.scale = 4.2;
+const MAIN = [ich, papa, mama, queen, praes, pol1, pol2, milli, uropa, lehrerin, post];
+const POOL = [...MAIN, ...WACHEN, ...JUNGS, ...MAED, ...DAMEN, ...VAETER, ...BABIES, ...EXS, QSTAT, KSTAT];
+const CR = EXS;
 POOL.forEach(c => outline(c.root, OC));
-const HATS = POOL.map((c, i) => { const h = partyHat(c.head, i); h.visible = false; return h; });
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
 const PROPS = [];
 const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
 const COINS = Array.from({ length: 40 }, () => P_(euroCoin(scene, 1)));
-const PHONE = P_(new THREE.Group()); box(1.1, 2.1, .14, mat(0x1a1a22, { roughness: .3, metalness: .4 }), .12, PHONE, 0, 0, 0);
-const TISSUE = P_(sphere(.35, mat(0xf8f8fc, { roughness: 1, flatShading: true }), null, 0, 0, 0, 6, 5));
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xd8d0c4, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
-const SPRAY = Array.from({ length: 30 }, () => P_(sphere(.12, mat(0xe8f4ff, { roughness: .1, transparent: true, opacity: .8 }), scene, 0, 0, 0, 6, 4)));
-const RING = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .06, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false }))); RING.userData.noOutline = true;
-const RINGS = Array.from({ length: 4 }, () => P_(new THREE.Mesh(new THREE.TorusGeometry(1, .5, 6, 64), new THREE.MeshBasicMaterial({ color: 0xfff0a0, transparent: true, opacity: .4, depthWrite: false }))));
 const CONF = Array.from({ length: 60 }, (_, i) => P_(new THREE.Mesh(new THREE.PlaneGeometry(.35, .5), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0x3a7ad8, 0xff4a8a, 0x8ad84a][i % 5], side: THREE.DoubleSide }))));
-// ---------- vapes y humo ----------
-// cada personaje con su vape en la mano derecha (colores distintos). setFlav(txt, col): etiqueta del sabor en el vape (pantallita).
-const FLAVT = {}; const flavTex = (t, col) => FLAVT[t] ??= canvasTex(256, 96, (c, w, h) => { c.fillStyle = '#0a0a10'; c.fillRect(0, 0, w, h); c.fillStyle = col; c.font = `700 ${t.length > 9 ? 30 : 40}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, h / 2 + 2); });
-const VP = new Map();
-POOL.forEach((c, i) => { const v = holdVape(c, vape(scene, i + 1)); v.visible = false; outline(v, OP * 1.2); outline(v.userData.grip, OC);
-  const sc = new THREE.Mesh(new THREE.PlaneGeometry(.44, .16), new THREE.MeshBasicMaterial({ toneMapped: false })); sc.position.set(0, .38, .128); sc.visible = false; v.add(sc); v.userData.noOutline = false;
-  v.userData.setFlav = (t, col = '#7aff9a') => { if (!t) { sc.visible = false; return; } sc.visible = true; sc.material.map = flavTex(t, col); sc.material.needsUpdate = true; }; VP.set(c, v); });
-// el Pfirsich-Turbo Supreme (melocotón con dorado) y la Goldene Vape (trofeo): vapes especiales que se pueden poner en la mano de cualquiera
-const PFIRSICH = vape(scene, 3); PFIRSICH.traverse(m => { if (m.isMesh && m.material.map) { m.material = m.material.clone(); m.material.map = canvasTex(128, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, '#ffc89a'); g.addColorStop(.5, '#ff8a6a'); g.addColorStop(1, '#ff5a7a'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#ffd23f'; c.fillRect(0, h * .45, w, 10); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(w * .12, 0, w * .12, h); }); } });
-outline(PFIRSICH, OP * 1.2); P_(PFIRSICH);
-const GOLDV = vape(scene, 0, { gold: true }); outline(GOLDV, OP * 1.2); P_(GOLDV);
-const SMK = smokePool(scene, 1400);
-// el GTAO pinta los sprites de negro (los dibuja en su pase de normales): se esconden solo durante ese pase
-{ const r0 = ao.render.bind(ao); ao.render = (...a) => { const vis = []; for (const s of SMK.list) if (s.visible) { vis.push(s); s.visible = false; } const r = r0(...a); for (const s of vis) s.visible = true; return r; }; }
-const mouthW = ch => { ch.root.updateMatrixWorld(true); return ch.head.localToWorld(V(0, .36 * (ch.spec.headScale || 1), .78)); };
-const faceDir = ch => { ch.root.updateMatrixWorld(true); const d = new THREE.Vector3(); ch.head.getWorldDirection(d); return d; };
-const smokeDir = (ch, up = .3) => { const d = faceDir(ch); d.y = 0; d.normalize(); const m = mouthW(ch), tc = camera.position.clone().sub(m); tc.y = 0; tc.normalize(); const k = d.dot(tc);
-  if (k > -.2) { d.addScaledVector(tc, -(k + .2)); const side = V(-tc.z, 0, tc.x); if (d.dot(side) < 0) side.negate(); d.addScaledVector(side, .9); } d.normalize(); d.y += up; return d; };
 const FACES = [];
-// ch da una calada que empieza en el tiempo absoluto t0 (calada de `inh` s). o.pose = pose base; o.expr; o.special = vape especial (PFIRSICH/GOLDV);
-// o.size/pow/n/dens del humo; o.col = color del humo (sabor)
-function vaper(ch, L, t0, inh, o = {}) { if (!o.bg) FACES.push(ch); const lt = L.T - t0, ph = vapePhase(Math.max(0, lt), inh, { ...o, up: o.rise }), base = o.pose || {};
-  const tilt = ph.ph === 'inh' ? -.1 - ph.inhK * .08 : ph.ph === 'exh' ? -.2 * (1 - ph.exhK * .5) : ph.ph === 'hold' ? -.14 : 0;
-  const chest = ph.ph === 'inh' ? -.05 * ph.inhK : ph.ph === 'exh' ? -.05 * (1 - ph.exhK) : 0;
-  const av = armVape(ph.raise); const pose = { ...base, ...av, headX: (base.headX || 0) + tilt + (o.headX || 0), lean: (base.lean || 0) + chest, headY: (base.headY || 0) };
-  actuar(ch, 0, [[0, pose]], { T: L.T, extra: o.extra }); ch.aR.sh.rotation.y = av.aRy;
-  const v = VP.get(ch); v.userData.grip.visible = true;
-  if (o.special) { v.visible = false; const sp = o.special; v.parent.add(sp); sp.position.copy(v.position); sp.rotation.copy(v.rotation); sp.scale.copy(v.scale); sp.visible = true; sp.userData.setGlow(ph.ph === 'inh' ? 1 + Math.sin(L.T * 30) * .2 : .15); }
-  else { v.visible = true; v.userData.setGlow(ph.ph === 'inh' ? .7 + Math.sin(L.T * 30) * .1 : .08); if (o.flav) v.userData.setFlav(...o.flav); }
-  const ex = o.expr || 'neutral'; cara(ch, L.T, { expr: ex, mouth: ph.ph === 'done' ? (o.after || 'smile') : ph.mouth, ...(ph.eyes && !o.eyes ? { eyes: ph.eyes } : {}), ...(o.eyes ? { eyes: o.eyes } : {}) });
-  if (lt > ph.t3 && !o.noSmoke) { if (o.col) SMK.tint.set(o.col); const m = mouthW(ch), d = o.dir ?? smokeDir(ch, .3 + (o.dirUp || 0)); SMK.puff(m, d, L.T, t0 + ph.t3, ph.t4 - ph.t3, { pow: o.pow ?? 4.2 + inh * .5, size: o.size ?? (.7 + Math.min(inh, 10) * .12), n: o.n ?? Math.round(30 + Math.min(inh, 10) * 6), dens: o.dens ?? .85, seed: ch.seed + Math.round(t0 * 10), life: o.life ?? 3, up: o.up }); }
-  return ph; }
-// sostiene el vape sin vapear (abajo, delante del pecho)
-function holdV(ch, L, o = {}) { const av = armVape(o.raise ?? .05); actuar(ch, 0, [[0, { ...(o.pose || {}), ...av }]], { T: L.T }); ch.aR.sh.rotation.y = av.aRy; const v = VP.get(ch); v.userData.grip.visible = true;
-  if (o.special) { v.visible = false; const sp = o.special; v.parent.add(sp); sp.position.copy(v.position); sp.rotation.copy(v.rotation); sp.scale.copy(v.scale); sp.visible = true; sp.userData.setGlow(.3); } else { v.visible = true; v.userData.setGlow(.1); if (o.flav) v.userData.setFlav(...o.flav); } }
-// vapea en bucle (gente de fondo), desfasado por personaje
-function vapeLoop(ch, L, i = 0, o = {}) { const per = o.per ?? 4.2, inh = o.inh ?? (1 + (i % 3) * .5), off = (i * 1.37) % per; const t0 = Math.floor((L.T + off) / per) * per - off;
-  if (L.T - (t0 - per) < 3.5) { const pv = vapePhase(L.T - (t0 - per), inh, { ...o, up: undefined }); if (L.T - (t0 - per) > pv.t3) { const m = mouthW(ch), d = smokeDir(ch); SMK.puff(m, d, L.T, t0 - per + pv.t3, pv.t4 - pv.t3, { pow: 3.6, size: o.size ?? .75, n: 26, dens: .75, seed: ch.seed + i * 13 + Math.round((t0 - per) * 10) }); } }
-  return vaper(ch, L, t0, inh, { gap: 9, bg: true, ...o }); }
-// ningún humo tapa la cara de un protagonista
-function clearFaces() { if (!FACES.length) return; camera.updateMatrixWorld(); camera.updateProjectionMatrix();
-  const F = FACES.filter(c => c.root.visible).map(c => { const h = hp(c).add(V(0, .65 * (c.spec.scale || 1), 0)); const p = h.clone().project(camera); const d = camera.position.distanceTo(h); const r = 1.25 * (c.spec.scale || 1) / (d * Math.tan(camera.fov * PI / 360)); return { p, d, r }; });
-  for (const s of SMK.list) if (s.visible) { const q = s.position.clone().project(camera); const dc = camera.position.distanceTo(s.position); for (const f of F) { if (dc > f.d + .5) continue; const dd = Math.hypot((q.x - f.p.x) * W / H, q.y - f.p.y); if (dd < f.r * 1.15) s.material.opacity *= (dd / (f.r * 1.15)) ** 2 * .25; } } }
+function clearFaces() {}
 // ---------- ambiente ----------
 const AIR = aire(scene, 300);
 let MODE = 'day', SKYK = 'day';
@@ -140,12 +100,12 @@ function night(fill = 30) { MODE = 'night'; setSky('night', .7); renderer.toneMa
   scene.fog.density = .0012; bloom.strength = .38; bloom.threshold = .7; FILL.intensity = fill; FILL.color.setRGB(1, .86, .7); }
 function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { scene.environment = ROOMENV; scene.environmentIntensity = .35; } renderer.toneMappingExposure = 1.0; hemi.intensity = h; hemi.color.setRGB(1, .97, .92); hemi.groundColor.setRGB(.55, .48, .42); sun.intensity = 0; rim.intensity = .5; bloom.strength = .2; bloom.threshold = .88; scene.fog.density = .0001; FILL.intensity = fill; }
 function hideAll() {
-  for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
-  for (const h of HATS) h.visible = false; for (const v of VP.values()) { v.visible = false; v.userData.grip.visible = false; v.userData.setFlav(null); } FACES.length = 0; SMK.reset(); SMK.tint.setRGB(1, 1, 1);
+  for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; if (c.belly) c.belly.scale.set(1, 1, 1); }
+  queen.cetro.visible = true; queen.krone.visible = true; WACHEN.forEach(w => w.speer.visible = true);
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const l of [...RF.LAMPS, ...ST.LAMPS]) l.userData.lamp.material.emissiveIntensity = .15;
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
-  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.16); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
+  for (const l of [...KR.LAMPS, ...ST.LAMPS]) l.userData.lamp.material.emissiveIntensity = .15;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0; resetSets();
+  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .3; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.16); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .62; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 0; BW = 0; BLOOMMAX = .16; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -192,7 +152,7 @@ const sitPose = (extra = {}) => ({ lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...ex
 const sitY = (c, seat) => seat + .1 - 2.05 * (c.spec.scale || 1);
 function sit(c, x, seat, z, ry, L, pose = {}) { put(c, x, sitY(c, seat), z, ry); actuar(c, 0, [[0, sitPose(pose)]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
 // ---------- gente ----------
-const CR = EXS;
+
 function crowdAt(L, cx, cz, n, r0, r1, seed = 1, o = {}) { POST.push(() => { const list = (o.list || CR).filter(c => !c.root.visible).slice(o.from || 0, (o.from || 0) + n); const r = RNG(seed); const ac = Math.atan2(camera.position.z - cz, camera.position.x - cx); const arc_ = o.full ? [0, 6.283] : [ac + (o.gap ?? 1.2), ac + 6.283 - (o.gap ?? 1.2)];
   const placed = o.avoid ? [...o.avoid] : [];
   list.forEach((c, i) => { let x, z, tries = 0; do { const a = arc_[0] + (i + r() * .8) / list.length * (arc_[1] - arc_[0]); const d = r0 + r() * (r1 - r0); x = cx + Math.cos(a) * d; z = cz + Math.sin(a) * d; tries++; } while (tries < 10 && placed.some(p => Math.hypot(p[0] - x, p[1] - z) < 3.6));
@@ -218,17 +178,23 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 function tod(t = 'day', fill = 26) { if (t === 'night') night(fill); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else day(t); }
-function stadt(L, t = 'day', board = 'vapetag') { use('RF'); FEST.PULT.visible = false; tod(t); boardDraw(board); if (t === 'night' || t === 'dusk') RF.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.2); }
-function strasseS(L, t = 'day') { use('ST'); tod(t); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.2); }
-function haus(L, t = 'day') { use('FE'); tod(t); }
-function zimmer(L, night = false, mar = false) { const Z = mar ? MZ : KZ; use(mar ? 'MZ' : 'KZ'); inside(night ? .55 : .95, night ? 18 : 34); Z.WN.p.material.map = night ? Z.WN.night : Z.WN.day; const X = mar ? MX : KX;
-  if (night) { lp(0, X - 3, 6, -7, 22, 0xffc070, 22); lp(1, X + 4, 12, -10, 18, 0x6a8aff, 30); } else lp(0, X + 4, 12, -6, 30, 0xfff0d8, 40); }
-function kuecheS(L) { use('KU'); inside(1, 34); lp(0, UX, 11, 0, 40, 0xffe0b0, 40); }
-function hoehle(L) { use('HH'); inside(1.0, 34); lp(0, HX, 3, -30, 130, 0xff8a2a, 60); lp(1, HX + 6, 10, -14, 60, 0xffc080, 50); grade.uniforms.sepia.value = .42; grade.uniforms.vig.value = .5; }
-let BKEY = ''; function boardDraw(k) { if (BKEY === k) return; BKEY = k; RF.BOARD.userData.draw((c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a0a4a'); gr.addColorStop(1, '#0a1a4a'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
-  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 150px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#1a0030'; c.strokeText('VAPE-TAG', w / 2, 250); const g = c.createLinearGradient(0, 160, 0, 340); g.addColorStop(0, '#fff2a0'); g.addColorStop(1, '#ffa820'); c.fillStyle = g; c.fillText('VAPE-TAG', w / 2, 250);
-  c.font = `700 90px ${FONT}`; c.fillStyle = '#7ae0ff'; c.fillText('14. MÄRZ', w / 2, 430); c.font = `700 64px ${FONT}`; c.fillStyle = '#ffffff'; c.fillText(k === 'sieger' ? 'SIEGER: FLOCKE' : 'GRÖSSTE WOLKE GEWINNT', w / 2, 600);
-  for (let i = 0; i < 14; i++) { c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(80 + i * 80, 730 + Math.sin(i) * 20, 40 + (i % 3) * 14, 0, 7); c.fill(); } }); }
+function stadt(L, t = 'day', board = null) { use('KR'); tod(t); if (board) boardDraw(board); if (t === 'night' || t === 'dusk') KR.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.2); }
+function strasseS(L, t = 'day') { use('ST'); tod(t); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.6); }
+function kuecheS(L) { use('KU'); inside(1, 34); KU.W.p.material.map = KU.W.day; lp(0, KUX, 11, 0, 40, 0xffe0b0, 40); lp(1, KUX + 2, 10, -10, 30, 0xfff4e0, 40); }
+function klasseS(L, board = 'maedchen') { use('KL'); inside(1, 30); lp(0, KLX, 15, 4, 40, 0xfff0d8, 50); boardKL(board); }
+function schuleS(L, t = 'day') { use('SC'); tod(t); }
+// sala del trono: luz cálida de las arañas + día por las ventanas; k = intensidad
+function saal(L, o = {}) { use('TS'); inside(o.h ?? 1.05, o.fill ?? 30); BLOOMMAX = .14; const z = o.z ?? 0; lp(0, TSX, 26, z - 10, 140, 0xffd8a0, 70); lp(1, TSX, 26, z + 14, 110, 0xffd8a0, 70); lp(2, TSX + 18, 20, z, 60, 0xdfeeff, 60); lp(3, TSX - 18, 20, z, 60, 0xdfeeff, 60); }
+function unten(L, o = {}) { use('UW'); inside(.42, 14); BLOOMMAX = .14; lp(0, UWX, 8, o.z ?? -20, 120, 0xff9a40, 60); lp(1, UWX, 20, -95, 220, 0xffb060, 90); grade.uniforms.vig.value = .45; }
+let RS = []; function resetSets() { for (const f of RS) f(); }
+let BKEY = ''; function boardDraw(k) { if (BKEY === k) return; BKEY = k; KR.BOARD.userData.draw((c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1a0a3a'); gr.addColorStop(1, '#3a0a2a'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; const T = { praes: ['UNSERE', 'PRÄSIDENTIN', '♛'], koenigin: ['LANG LEBE', 'DIE KÖNIGIN', '♛'], elias: ['ELIAS', 'FÜR PRÄSIDENT', '★'], zuteilung: ['EHEFRAU-', 'ZUTEILUNG', '9:00'] }[k] || ['KRONSTADT', '', ''];
+  c.font = `700 120px ${FONT}`; c.lineWidth = 16; c.strokeStyle = '#0a0020'; c.strokeText(T[0], w / 2, 220); c.fillStyle = '#ffffff'; c.fillText(T[0], w / 2, 220);
+  c.font = `700 ${T[1].length > 11 ? 120 : 150}px ${FONT}`; c.strokeText(T[1], w / 2, 420); const g = c.createLinearGradient(0, 340, 0, 500); g.addColorStop(0, '#fff2a0'); g.addColorStop(1, '#ffa820'); c.fillStyle = g; c.fillText(T[1], w / 2, 420);
+  c.font = `700 150px ${FONT}`; c.fillStyle = '#ffd23f'; c.fillText(T[2], w / 2, 630); }); }
+let KKEY = ''; function boardKL(k) { if (KKEY === k) return; KKEY = k; KL.BB.userData.draw(k, (c, w, h) => { c.fillStyle = '#1e4a32'; c.fillRect(0, 0, w, h); c.fillStyle = '#f4f4ec'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const T = { maedchen: ['FÜHREN', 'REDEN HALTEN', 'MILLIARDEN'], jungs: ['WINDELN', 'KUCHEN', 'FAMILIE'] }[k]; c.font = `700 44px ${FONT}`; c.fillText(k === 'maedchen' ? 'LEKTION 1: DAS LAND' : 'LEKTION 1: DER HAUSHALT', w / 2, 46);
+  T.forEach((t, i) => { c.font = `700 52px ${FONT}`; c.fillText(`${i + 1}. ${t}`, w / 2, 120 + i * 62); }); }); }
 // ---------- física de monedas y balón ----------
 // ráfaga de n monedas desde c (V) en T0: salen hacia arriba con dispersión, caen con gravedad y rebotan en el suelo (y0)
 function coinBurst(c, T0, T, n = 8, slot = 0, o = {}) { const t = T - T0; if (t < 0 || t > (o.life ?? 1.6)) return; const g = 30, y0 = o.y0 ?? 0;
@@ -255,7 +221,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Vape|Vape-Tag|achtzehnten|Geburtstag|Papa|Fenster|geklaut|dreitausend|Luft|Hunger|Döner-Geschmack|Durst|Apfelschorle-Geschmack|Rosenkohl|Leberwurst|Flocke|kleinste|Wolke|vierzehnten|Goldene|Geldschein|Geheimwaffe|Pfirsich-Turbo|Supreme|Monatsgehälter|Marlon|viermal|Hintern|Pfirsich|Kamera|Bruder|trainiert|Ekelhaft|PUFF|Drei|zwei|eins|Österreich|Bürgermeister|NEIN|Himmel|nutzlos|Treppe|gerettet|Pfirsich-Regen|Gratis-Mittagessen|Geld|Jahre|Euro|Namen|Haken|anderes|Bürgermeister|Genau|goldenen|Whirlpool|Krass|Einkaufszentrum|Digga|Baby|reich|Boah|Huss|HUSS|Niemand|dreizehn|drei|Zwei|Mama|niesen|Party|Plan|eins|Namensschild|Hans|Null|zwei|Döner|gratis|zweihundertvierzig|allein|Ein|Sechs|Neun|Platz|Hoodie|blauen|Spiel|fertig|Sechzig|Punkte|gut|gefeiert|Nacht|trainierten|pleite|Freitag|Million|besten|Welt|Danke)$/i;
+const KEY = /^(Stadt|Frauen|Welt|Präsidentinnen|Polizistinnen|Milliardärinnen|Männer|Hause|kochen|putzen|Kinder|schwanger|Drillingen|Porsche|Büro|Thermomix|zehn|Minuten|Frühstück|Präsident|Mund|Elias|nie|draußen|Schule|Mädchen|Land|Reden|Milliarden|Jungs|Windeln|Kuchen|Familien|Traum|Lehrerin|Klasse|unmöglich|Abend|goldenen|Brief|Palast|neun|Ehefrau|Nein|fünfhundert|Königspalast|totenstill|Königin|Luft|heiraten|zwanzig|Wachen|abgewiesen|Drillingsbauch|Polaroid|perfekt|Königsthron|Augen|ich|Urgroßvater|fest|regiert|beben|Treppe|Erde|kreidebleich|runter|runtergegangen|verändert)$/i;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -266,512 +232,641 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur 
 // ---------- planos ----------
 const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 let DARK = 0, TINT = null, SHAKE = 0, BW = 0, BLOOMMAX = .24; const FX2D = [];
-// ---------- a: atrezo de wolke + gancho, reglas, sabores, yo, Vape-Tag (0 – 39,18 s) ----------
+// ---------- a: ayudas, atrezo de koenigin, gancho y casa (0 – 30,13 s) ----------
 function walk(ch, L, x, z, ry, sp = 2.4, i = 0, o = {}) { const d = sp * (L.lt + (o.t0 ?? 0)); put(ch, x + Math.sin(ry) * d, (o.y ?? 0) + Math.abs(Math.sin(L.T * 9 + i)) * .1, z + Math.cos(ry) * d, ry); actuar(ch, 0, [[0, { ...walkP(L.T, i), ...(o.pose || {}) }]], { T: L.T }); if (o.expr !== false) cara(ch, L.T + i, { expr: o.expr || 'neutral', mouth: o.mouth }); return ch; }
 function run(ch, L, x, z, ry, sp = 9, i = 0, o = {}) { const d = sp * (L.lt + (o.t0 ?? 0)); put(ch, x + Math.sin(ry) * d, (o.y ?? 0) + Math.abs(Math.sin(L.T * 13 + i)) * .35, z + Math.cos(ry) * d, ry); actuar(ch, 0, [[0, { ...runP(L.T, i), ...(o.pose || {}) }]], { T: L.T }); cara(ch, L.T + i, { expr: o.expr || 'shock', mouth: o.mouth || 'o' }); return ch; }
-function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x, y, z, ry); actuar(ch, 0, [[0, typeof p === 'string' ? p : { headY: Math.sin(L.T * .9 + ch.seed) * .12, ...p }]], { T: L.T }); cara(ch, L.T, { expr, ...ex }); return ch; }
+function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x, y, z, ry); actuar(ch, 0, [[0, typeof p === 'string' ? p : { headY: Math.sin(L.T * .9 + ch.seed) * .12, ...p }]], { T: L.T }); cara(ch, L.T, { expr, ...ex }); FACES.push(ch); return ch; }
 const WAVE = (T, i = 0) => ({ aRx: 2.7, aRz: .35 + Math.sin(T * 12 + i) * .35, aRe: .5, aLx: .2, headY: 0 });
 const SHOUT = { aRx: 1.2, aRz: .5, aRe: 1.9, aLx: 1.2, aLz: .5, aLe: 1.9, lean: -.08, headX: -.18 };
 const LAUGH = (T) => ({ lean: -.12 + Math.sin(T * 14) * .04, aLx: .9, aLz: .3, aLe: 1.6, aRx: 1.5, aRz: -.1, aRe: .1, headX: -.2 + Math.sin(T * 14) * .05 });
 const POINT = { aRx: 1.6, aRz: .05, aRe: .1, aLx: .3 };
+const FIST = T => ({ aRx: 2.9, aRz: .1, aRe: .2 + Math.abs(Math.sin(T * 9)) * .5, aLx: .3, lean: -.06 });
+const BELLY = { aLx: .7, aRx: .7, aLz: -.35, aRz: -.35, aLe: 1.3, aRe: 1.3 };
 const top = (t, k, kind = 'big', y = .13, sc = 1) => badge(kind, t, W / 2, H * y, k, 1, sc);
-const Gp = (x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); return g; };
 const castSh = g => { g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; };
-
-// ---------- atrezo ----------
-// melocotón: degradado amarillo-naranja-rojo con pelusa, surco y hojita (s = escala); se usa como fruta y como lluvia
-const PEACHT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w * .35, h * .35, 4, w / 2, h / 2, w * .72); g.addColorStop(0, '#ffe2a0'); g.addColorStop(.5, '#ff9a62'); g.addColorStop(1, '#e8405a'); c.fillStyle = g; c.fillRect(0, 0, w, h); const r = RNG(3); c.fillStyle = 'rgba(255,255,255,.4)'; for (let i = 0; i < 700; i++) c.fillRect(r() * w, r() * h, 1, 1); });
-function peach(s = 1, bite = false) { const g = new THREE.Group(); const m = mat(0xffffff, { map: PEACHT, roughness: .9 }); const b = sphere(.7, m, g, 0, .7, 0, 18, 14); b.scale.set(1, .95, 1);
-  const gr = box(.06, 1.0, .06, mat(0xc8443a), .02, g, 0, .74, .68); gr.rotation.x = -.12; cyl(.05, .07, .3, mat(0x5a3a1a), 5, g, 0, 1.45, 0); const lf = sphere(.26, mat(0x4aa84a, { roughness: .6 }), g, .26, 1.5, 0, 8, 6); lf.scale.set(1.5, .25, .7);
-  if (bite) { const bt = sphere(.36, mat(0xfff0a0, { roughness: .4, emissive: 0x5a3a00, emissiveIntensity: .2 }), g, .5, .85, .25, 12, 10); bt.scale.set(.6, 1, 1); }
-  g.scale.setScalar(s); return castSh(g); }
-const PEACHES = Array.from({ length: 40 }, () => P_(peach()));
-const BIGPEACH = P_(peach(1, true));
-// lluvia de melocotones con gravedad y rebote (y0 = suelo); los que caen delante de la cámara se apartan
-function peachRain(c, T0, T, n = 30, o = {}) { const t0 = T - T0; if (t0 < 0) return; const g = 26, y0 = o.y0 ?? 0, h = o.h ?? 26, sp = o.spread ?? 16;
-  PEACHES.forEach((p, i) => { if (i >= n) return; const r = RNG(i * 31 + (o.seed ?? 1)); const d = r() * (o.dur ?? 1.2), t = t0 - d; if (t < 0) return; const x = c.x + (r() - .5) * sp * 2, z = c.z + (r() - .5) * sp * 1.4;
-    let y = c.y + h - .5 * g * t * t; if (y < y0) { const tc = Math.sqrt(2 * (c.y + h - y0) / g), vb = g * tc * .35, tb = t - tc; y = y0 + Math.max(0, vb * tb - .5 * g * tb * tb); }
-    p.visible = true; p.position.set(x, y, z); p.rotation.set(t * 3 + i, t * 2, 0); p.scale.setScalar(o.s ?? 1.2); }); }
-// tarta de 18 con velas y un «18» encima
-const CAKE = P_(new THREE.Group()); cake(CAKE, 18, 1.3); { const t = textPlane(1.6, 1.1, 160, 110, (c, w, h) => { c.font = `700 100px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 12; c.strokeStyle = '#7a1040'; c.strokeText('18', w / 2, h / 2 + 4); c.fillStyle = '#ffd23f'; c.fillText('18', w / 2, h / 2 + 4); }); t.position.set(0, 3.4, 0); CAKE.add(t); CAKE.userData.t = t; }
-const FLAMES = []; CAKE.traverse(m => { if (m.isMesh && m.material && m.material.emissive && m.material.emissive.getHex && m.material.emissive.getHex() > 0x444400) FLAMES.push(m); });
-const GIFTS = [0xd8323a, 0x2a6ad8, 0x2ab86a, 0xffb020].map(c => P_(new THREE.Group())).map((g, i) => { gift(g, [0xd8323a, 0x2a6ad8, 0x2ab86a, 0xffb020][i], 1.4); return g; });
-const BALL1 = P_(new THREE.Group()); balloons(BALL1, 0, 0, 0, 5, 3); const BALL2 = P_(new THREE.Group()); balloons(BALL2, 0, 0, 0, 4, 8);
-// geldschein: billete con la cara del ganador del Vape-Tag (Genau o yo), «50», «WOLKEN-EURO»
-function face2D(c, x, y, s, who) { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#ffd25a'; c.strokeStyle = '#3a2a10'; c.lineWidth = 4; c.beginPath(); c.roundRect(-50, -48, 100, 100, 18); c.fill(); c.stroke();
-  if (who === 'me') { c.fillStyle = '#e0d4b4'; c.beginPath(); c.moveTo(-54, -10); c.quadraticCurveTo(-50, -70, 0, -66); c.quadraticCurveTo(50, -70, 54, -10); c.lineTo(30, -30); c.lineTo(0, -44); c.lineTo(-30, -30); c.closePath(); c.fill(); c.stroke(); }
-  else { c.fillStyle = '#b8b8c0'; c.beginPath(); c.ellipse(0, -46, 50, 22, 0, PI, 0); c.fill(); c.stroke(); c.fillStyle = '#9a9aa2'; c.beginPath(); c.ellipse(-18, 26, 22, 8, -.2, 0, 7); c.ellipse(18, 26, 22, 8, .2, 0, 7); c.fill(); c.strokeStyle = '#1a1a1a'; c.lineWidth = 3; for (const s_ of [-1, 1]) { c.beginPath(); c.arc(s_ * 20, -6, 12, 0, 7); c.stroke(); } }
-  c.fillStyle = '#1a1a1a'; for (const s_ of [-1, 1]) { c.beginPath(); c.arc(s_ * 20, -6, 6, 0, 7); c.fill(); } c.strokeStyle = '#1a1a1a'; c.lineWidth = 4; c.beginPath(); c.arc(0, who === 'me' ? 14 : 38, 14, .2, PI - .2); c.stroke(); c.restore(); }
-const noteTex = who => canvasTex(512, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#9ad8b0'); g.addColorStop(.5, '#e8f8e8'); g.addColorStop(1, '#9ad8b0'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-  c.strokeStyle = '#2a7a4a'; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20); c.globalAlpha = .2; for (let i = 0; i < 12; i++) { c.beginPath(); c.arc(w / 2, h / 2, 20 + i * 14, 0, 7); c.stroke(); } c.globalAlpha = 1;
-  c.fillStyle = '#e8f8e8'; c.beginPath(); c.ellipse(w / 2, h / 2, 90, 100, 0, 0, 7); c.fill(); c.strokeStyle = '#2a7a4a'; c.lineWidth = 5; c.stroke(); face2D(c, w / 2, h / 2 + 6, .95, who);
-  c.fillStyle = '#1e5a36'; c.font = `700 70px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('50', 70, 70); c.fillText('50', w - 70, h - 66); c.font = `700 30px ${FONT}`; c.fillText('WOLKEN-EURO', w / 2, h - 32); c.font = `700 22px ${FONT}`; c.fillText(who === 'me' ? 'FLOCKE' : 'BÜRGERMEISTER', w / 2, 34); });
-const NOTE_M = P_(new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshStandardMaterial({ map: noteTex('mayor'), side: THREE.DoubleSide, roughness: .7 }))); NOTE_M.userData.noOutline = true;
-const NOTE_I = P_(new THREE.Mesh(new THREE.PlaneGeometry(4, 2), new THREE.MeshStandardMaterial({ map: noteTex('me'), side: THREE.DoubleSide, roughness: .7 }))); NOTE_I.userData.noOutline = true;
-const NOTES = Array.from({ length: 24 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .8), new THREE.MeshStandardMaterial({ map: NOTE_I.material.map, side: THREE.DoubleSide, roughness: .8 })); m.castShadow = true; m.userData.noOutline = true; return P_(m); });
-function notesRain(c, T0, T, n = 20, o = {}) { const t = T - T0; if (t < 0) return; const r0 = RNG(o.seed ?? 11), h = o.h ?? 9, sp = o.spread ?? 5;
+// la barriga se bambolea (patadas de los trillizos / al correr)
+const wob = (ch, T, a = .05, f = 9) => { if (!ch.belly) return; const k = Math.sin(T * f); ch.belly.scale.set(1 + k * a, 1 - k * a * .8, 1 + k * a * .6); };
+// alcance: busca la pose del brazo que lleva la mano a tgt (V) y devuelve la distancia que falta
+function reach(ch, tgt, base = {}, side = 'R', e = .3) { const hand = side === 'R' ? ch.aR.hand : ch.aL.hand; let best = null;
+  for (let ax = 0; ax <= 3.01; ax += .1) for (let az = -1; az <= 1.01; az += .1) { const p = { ...base, [`a${side}x`]: ax, [`a${side}z`]: az, [`a${side}e`]: e }; applyPose(ch, p); ch.root.updateMatrixWorld(true); const d = hand.getWorldPosition(V(0, 0, 0)).distanceTo(tgt); if (!best || d < best.d) best = { d, p }; }
+  applyPose(ch, best.p); return best; }
+const handW = (ch, side = 'R') => { ch.root.updateMatrixWorld(true); return (side === 'R' ? ch.aR.hand : ch.aL.hand).getWorldPosition(V(0, 0, 0)); };
+// billetes que caen girando
+const NOTET = [['#d8506a', '#f4b8c4', '10'], ['#4a7ad8', '#b8d0f4', '20'], ['#e8902a', '#f8d4a8', '50'], ['#2a9a5a', '#b8e8c8', '100']].map(([a, b, v]) => canvasTex(256, 128, (c, w, h) => {
+  const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, b); g.addColorStop(.5, '#fbf6ea'); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.fillStyle = a; c.fillRect(0, 0, w, 14); c.fillRect(0, h - 14, w, 14); c.globalAlpha = .35; c.beginPath(); c.arc(w * .68, h / 2, 34, 0, 7); c.fill(); c.globalAlpha = 1;
+  c.strokeStyle = a; c.lineWidth = 4; c.strokeRect(6, 6, w - 12, h - 12); c.fillStyle = a; c.font = `700 54px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(v, 18, h / 2 + 2); c.font = `700 30px ${FONT}`; c.fillText('€', 26 + v.length * 30, h / 2 - 14);
+  c.textAlign = 'right'; c.font = `700 26px ${FONT}`; c.fillText('EURO', w - 18, h - 30); }));
+const NOTES = Array.from({ length: 40 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .75), new THREE.MeshStandardMaterial({ map: NOTET[i % 4], side: THREE.DoubleSide, roughness: .8 })); m.castShadow = true; m.userData.noOutline = true; return P_(m); });
+function notesRain(c, T0, T, n = 24, o = {}) { const t = T - T0; if (t < 0) return; const r0 = RNG(o.seed ?? 11), h = o.h ?? 9, sp = o.spread ?? 5;
   NOTES.forEach((m, i) => { if (i >= n) return; const r = () => r0(); const x0 = (r() - .5) * sp * 2, z0 = (r() - .5) * sp * 1.4, d = r() * .5, v = 2.2 + r() * 1.4; const tt = t - d; if (tt < 0) return;
-    const y = Math.max(.05, c.y + h - tt * v); m.visible = true; m.position.set(c.x + x0 + Math.sin(tt * 3 + i) * .8, y, c.z + z0 + Math.cos(tt * 2.6 + i) * .5);
-    if (y <= .05) m.rotation.set(-PI / 2, 0, i); else m.rotation.set(Math.sin(tt * 4 + i) * 1.1 - .4, tt * 2.5 + i, Math.cos(tt * 3.4 + i) * .7); }); }
-// sobres de sueldo (GEHALT) con billetes asomando
-const ENV = Array.from({ length: 3 }, (_, i) => { const g = P_(new THREE.Group()); box(2.2, 1.3, .12, mat(0xf2e2c0, { roughness: .9 }), .05, g, 0, 0, 0); for (let k = 0; k < 3; k++) { const n = box(1.8, .9, .02, mat(0x9ad8b0), .01, g, -.1 + k * .08, .5 + k * .06, .02); n.rotation.z = .1 - k * .1; }
-  const t = textPlane(1.8, .5, 180, 50, (c, w, h) => { c.fillStyle = '#7a1a1a'; c.font = `700 40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GEHALT', w / 2, h / 2 + 2); }); t.position.set(0, -.15, .08); g.add(t); return castSh(g); });
-// nubes de verdad (malla esponjosa): blob(n bolas) — se usan para la escalera, la nube gigante del hermano y la nube-alcalde
-const CLOUDM = c => new THREE.MeshStandardMaterial({ color: c, roughness: 1, emissive: c, emissiveIntensity: .18 });
-function blob(n, r, seed, col = 0xffffff, flat = .6) { const g = new THREE.Group(); const R = RNG(seed), m = CLOUDM(col); for (let i = 0; i < n; i++) { const a = R() * 6.283, d = R() * r * .8, s = r * (.35 + R() * .45); const b = sphere(s, m, g, Math.cos(a) * d, R() * r * flat * .5, Math.sin(a) * d * .7, 14, 10); b.castShadow = true; b.receiveShadow = true; } g.userData.m = m; return g; }
-const STEPS = Array.from({ length: 9 }, (_, i) => P_(blob(9, 1.8, 40 + i, 0xffffff, .4)));
-const BIG = P_(blob(36, 9, 7, 0xff9a5a, .9));
-const MCLOUD = P_((() => { const g = blob(22, 6, 21, 0xffffff, 1.1); const m = CLOUDM(0xf0f0f4); const mu = [-1, 1].map(s => { const b = sphere(1.8, m, g, s * 1.7, 1.4, 4.6, 12, 8); b.scale.set(1.5, .55, .7); return b; });
-  for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(1.2, .28, 8, 20), CLOUDM(0xe0e0e8)); r.position.set(s * 1.9, 3.6, 4.9); g.add(r); sphere(.45, mat(0x6a6e7a), g, s * 1.9, 3.6, 4.9, 10, 8); }
-  const hat = sphere(3.4, m, g, 0, 6.6, 0, 14, 10); hat.scale.set(1.3, .5, 1.1); return g; })());
-// mesita de fiesta (mantel de lunares), pedestal y cojín del trofeo
-const TABLE = P_((() => { const g = new THREE.Group(); const top_ = box(4.4, .3, 3.2, mat(0xffffff, { map: canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#ff8ad0'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; for (let i = 0; i < 16; i++) { c.beginPath(); c.arc((i % 4) * 16 + 8, Math.floor(i / 4) * 16 + 8, 4, 0, 7); c.fill(); } }), roughness: .8 }), .08, g, 0, 3.25, 0);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(.14, .14, 3.2, mat(0xf4f4f4), 6, g, sx * 1.9, 1.6, sz * 1.3); return castSh(g); })());
-const PED = P_((() => { const g = new THREE.Group(); cyl(1.6, 1.9, 4, mat(0xf4efe6, { roughness: .4 }), 20, g, 0, 2, 0); cyl(2.1, 2.1, .4, mat(0xd8b040, { metalness: .8, roughness: .25 }), 20, g, 0, 4.1, 0); return castSh(g); })());
-const PILLOW = P_((() => { const g = new THREE.Group(); const p = box(2.6, .6, 2.6, mat(0xb8102a, { roughness: .6 }), .28, g, 0, .3, 0); for (const sx of [-1, 1]) for (const sz of [-1, 1]) sphere(.18, mat(0xffd23f, { metalness: .8 }), g, sx * 1.25, .4, sz * 1.25, 6, 4); return castSh(g); })());
-// cámara escondida con lucecita roja, portátil con la grabación, caja fuerte, cronómetro, taubé, calendario
-const CAMP = P_((() => { const g = new THREE.Group(); box(.9, .6, .7, mat(0x1a1a20, { roughness: .4 }), .1, g, 0, 0, 0); const l = cyl(.24, .28, .3, mat(0x2a2a30, { metalness: .6 }), 14, g, 0, 0, .45); l.rotation.x = PI / 2; sphere(.17, mat(0x2244aa, { roughness: .05, metalness: .6 }), g, 0, 0, .62, 12, 8);
-  g.userData.led = sphere(.07, new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false }), g, .3, .2, .36, 8, 6); return castSh(g); })());
-const LAP = P_((() => { const g = new THREE.Group(); box(3.2, .14, 2.2, mat(0xb8bcc8, { metalness: .7, roughness: .3 }), .06, g, 0, 0, 0); const lid = new THREE.Group(); lid.position.set(0, .07, -1.05); lid.rotation.x = -.25; g.add(lid); box(3.2, 2.1, .1, mat(0xb8bcc8, { metalness: .7, roughness: .3 }), .06, lid, 0, 1.05, 0);
-  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 200; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.8), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); s.position.set(0, 1.05, .06); lid.add(s);
-  g.userData.draw = f => { f(cv.getContext('2d'), 320, 200); t.needsUpdate = true; }; return castSh(g); })());
-const SAFE = P_((() => { const g = new THREE.Group(); const m = mat(0x3a3e48, { metalness: .7, roughness: .35 }); box(3, 3, 2.6, m, .15, g, 0, 1.5, 0); const d = new THREE.Group(); d.position.set(-1.4, 0, 1.32); g.add(d); box(2.7, 2.7, .2, mat(0x4a4e5a, { metalness: .75, roughness: .3 }), .1, d, 1.35, 1.5, 0);
-  const dial = cyl(.4, .4, .16, mat(0xd8d8e0, { metalness: .9, roughness: .2 }), 18, d, 1.35, 1.6, .18); dial.rotation.x = PI / 2; g.userData.door = d; g.userData.glow = new THREE.PointLight(0xff9a6a, 0, 8, 1.6); g.userData.glow.position.set(0, 1.6, .8); g.add(g.userData.glow); return castSh(g); })());
-const TAUBE = P_(pigeon(scene, 1)); const TAUBE2 = P_(pigeon(scene, 2));
-const CAL = P_(kalender(scene, 6, 7.5)); let CALK = ''; function calDraw(k) { if (CALK === k) return; CALK = k; CAL.userData.draw((c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#d8202a'; c.fillRect(0, 0, w, 110); c.fillStyle = '#fff'; c.font = `700 70px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MÄRZ', w / 2, 58);
-  const d = { m13: '13', m14: '14', j2: '2' }[k]; c.fillStyle = '#1a1a1a'; c.font = `700 210px ${FONT}`; c.fillText(d, w / 2, 270); c.font = `700 40px ${FONT}`; c.fillStyle = '#2a6ad8'; c.fillText(k === 'm13' ? 'MORGEN: VAPE-TAG' : k === 'm14' ? 'VAPE-TAG' : 'JAHRE ROSENKOHL', w / 2, 430);
-  if (k === 'm14') { c.strokeStyle = '#d8202a'; c.lineWidth = 12; c.beginPath(); c.ellipse(w / 2, 270, 150, 120, -.1, 0, 7); c.stroke(); } }); }
-// cueva de hace 3000 años: cúpula de roca, suelo de tierra, hoguera, pinturas rupestres de nubes
-const CAVE = new THREE.Group(); scene.add(CAVE); CAVE.position.set(HX, 0, 0); SETS.HH = CAVE; {
-  const rockT = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#7a6250'; c.fillRect(0, 0, w, h); const r = RNG(5); for (let i = 0; i < 900; i++) { c.fillStyle = ['#6a5242', '#8a725e', '#5a4436', '#94806a'][i % 4]; c.fillRect(r() * w, r() * h, 3 + r() * 10, 3 + r() * 8); } }); rockT.wrapS = rockT.wrapT = THREE.RepeatWrapping; rockT.repeat.set(4, 2);
-  const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(34, 3), new THREE.MeshStandardMaterial({ map: rockT, roughness: .95, flatShading: true, side: THREE.BackSide })); dome.scale.set(1, .55, 1); dome.position.set(0, 0, -20); CAVE.add(dome);
-  const fl = new THREE.Mesh(new THREE.CircleGeometry(36, 32), new THREE.MeshStandardMaterial({ color: 0x8a6a4a, roughness: 1 })); fl.rotation.x = -PI / 2; fl.position.set(0, .02, -20); fl.receiveShadow = true; CAVE.add(fl);
-  const r = RNG(8); for (let i = 0; i < 40; i++) { const a = r() * 6.283, d = 22 + r() * 10; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1 + r() * 3, 0), mat(0x6a5444, { roughness: .95, flatShading: true })); b.position.set(Math.cos(a) * d, r() * 2, -20 + Math.sin(a) * d); b.castShadow = true; CAVE.add(b); }
-  const F = new THREE.Group(); F.position.set(0, 0, -30); CAVE.add(F); for (let k = 0; k < 6; k++) { const l = cyl(.3, .3, 4, mat(0x4a2a14), 6, F, 0, .4, 0); l.rotation.set(PI / 2, k / 6 * PI, 0); }
-  for (let k = 0; k < 8; k++) sphere(.8, mat(0x6a6a6a, { roughness: 1 }), F, Math.cos(k / 8 * 6.283) * 2.6, .5, Math.sin(k / 8 * 6.283) * 2.6, 6, 5);
-  const fm = [0xffd040, 0xff8a20, 0xff4a10].map(c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), toneMapped: false, transparent: true, opacity: .9 }));
-  CAVE.userData.flames = Array.from({ length: 7 }, (_, k) => { const f = new THREE.Mesh(new THREE.ConeGeometry(.7 - k * .05, 2.6, 7), fm[k % 3]); f.position.set(Math.cos(k * 1.7) * .7, 1.4, Math.sin(k * 1.7) * .7); F.add(f); return f; });
-  const art = textPlane(16, 6, 640, 240, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(120,30,10,.85)'; c.fillStyle = 'rgba(120,30,10,.85)'; c.lineWidth = 8; for (let k = 0; k < 4; k++) { const x = 70 + k * 160; c.beginPath(); c.arc(x, 140, 18, 0, 7); c.stroke(); c.beginPath(); c.moveTo(x, 158); c.lineTo(x, 210); c.moveTo(x - 30, 180); c.lineTo(x + 30, 180); c.stroke();
-    for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(x + 40 + j * 18, 110 - j * 16, 14 + j * 6, 0, 7); c.stroke(); } } }); art.position.set(0, 8, -48); CAVE.add(art); }
-function cueva(L) { hoehle(L); CAVE.userData.flames.forEach((f, k) => { f.scale.set(1, .8 + Math.abs(Math.sin(L.T * 9 + k * 2)) * .5, 1); f.rotation.y = L.T * 2 + k; }); LP[0].intensity = 130 + Math.sin(L.T * 17) * 25; }
-// confeti, estrellitas: CONF de main.  Brillos alrededor de un punto 3D (oro)
-function sparkle(c, T, n = 12, r = 2) { CONF.forEach((p, i) => { if (i >= n) return; const a = i / n * 6.283 + T * 1.5; p.visible = true; p.position.set(c.x + Math.cos(a) * r, c.y + Math.sin(T * 3 + i) * r * .5, c.z + Math.sin(a) * r); p.rotation.set(T * 4 + i, T * 3, 0); p.scale.setScalar(.6); }); }
-// papá/abuela/quien sea le pone el vape en la boca a otro: el que recibe queda delante, con la boca justo en la boquilla
-function feed(g, t, L, gx, gz, ry, o = {}) { put(g, gx, 0, gz, ry); const v = VP.get(g); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(o.glow ?? .5); FACES.push(t);
-  put(t, gx + Math.sin(ry) * (o.d ?? 2.7), 0, gz + Math.cos(ry) * (o.d ?? 2.7), ry + PI); actuar(t, 0, [[0, { lean: .08, headX: .08, ...(o.tpose || {}) }]], { T: L.T });
-  const my = mouthW(t).y; let best = null; const base = { aRz: -.12, aRe: .3, aLx: .2, ...(o.pose || {}) };
-  for (let a = .2; a <= 2.2; a += .04) { applyPose(g, { ...base, aRx: a }); g.root.updateMatrixWorld(true); const tip = v.localToWorld(V(0, 1.42, 0)); const d = Math.abs(tip.y - my); if (!best || d < best.d) best = { a, d }; }
-  actuar(g, 0, [[0, { ...base, aRx: best.a }]], { T: L.T }); g.root.updateMatrixWorld(true); const tip = v.localToWorld(V(0, 1.42, 0)), m = mouthW(t); t.root.position.x += tip.x - m.x; t.root.position.z += tip.z - m.z; return v; }
+    const y = Math.max(.05 + (o.y0 ?? 0), c.y + h - tt * v); m.visible = true; m.position.set(c.x + x0 + Math.sin(tt * 3 + i) * .8, y, c.z + z0 + Math.cos(tt * 2.6 + i) * .5);
+    if (y <= .05 + (o.y0 ?? 0)) m.rotation.set(-PI / 2, 0, i); else m.rotation.set(Math.sin(tt * 4 + i) * 1.1 - .4, tt * 2.5 + i, Math.cos(tt * 3.4 + i) * .7); }); }
+// billetes lanzados hacia arriba desde las manos (salen, giran y caen)
+function notesThrow(c, T0, T, n = 20, o = {}) { const t = T - T0; if (t < 0) return; const g = 9;
+  NOTES.forEach((m, i) => { if (i >= n) return; const r = RNG(i * 7 + (o.seed ?? 3)); const a = r() * PI * 2, sp = 1.5 + r() * 2.5, vy = 7 + r() * 4, d = r() * .25, tt = t - d; if (tt < 0) return;
+    const drag = 1 - Math.exp(-tt * 1.6); const y = Math.max(.05, c.y + vy * drag / 1.6 - .5 * 2.4 * tt * tt); m.visible = true; m.position.set(c.x + Math.cos(a) * sp * drag, y, c.z + Math.sin(a) * sp * drag * .6); m.rotation.set(tt * 5 + i, tt * 3, tt * 4); }); }
+// globo terráqueo (en la mano de la estatua)
+const GLOBET = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#2a7ad8'; c.fillRect(0, 0, w, h); c.fillStyle = '#4ab84a'; const r = RNG(9); for (let i = 0; i < 9; i++) { c.beginPath(); c.ellipse(r() * w, 20 + r() * 88, 14 + r() * 26, 10 + r() * 20, r() * 3, 0, 7); c.fill(); } c.fillStyle = '#f4f4f4'; c.fillRect(0, 0, w, 8); c.fillRect(0, h - 8, w, 8); });
+const GLOBE = P_(sphere(1, new THREE.MeshStandardMaterial({ map: GLOBET, roughness: .4, metalness: .1 }), scene, 0, 0, 0, 32, 20));
+// atrezo fijo de esta pieza
+const ATRIL = P_(atril(scene)); const BANNER = P_(new THREE.Group()); { const b = banner('PRÄSIDENTIN', 22, 4); b.position.y = 0; BANNER.add(b); BANNER.userData.b = b; for (const s of [-1, 1]) cyl(.2, .2, 12, mat(0xe8b830, { metalness: .8, roughness: .2 }), 8, BANNER, s * 11.4, -4, -.1); }
+const BANNER2 = P_(new THREE.Group()); { const b = banner('ELIAS FÜR PRÄSIDENT', 26, 4, '#7a1a3a'); BANNER2.add(b); for (const s of [-1, 1]) cyl(.2, .2, 12, mat(0xe8b830, { metalness: .8, roughness: .2 }), 8, BANNER2, s * 13.4, -4, -.1); }
+const POLCAR = P_(new THREE.Group()); polizei(POLCAR); castSh(POLCAR);
+const GOLDCAR = P_(new THREE.Group()); sportsCar(GOLDCAR); castSh(GOLDCAR);
+const PORSCHE = P_(new THREE.Group()); sportsCar(PORSCHE); castSh(PORSCHE); PORSCHE.traverse(m => { if (m.isMesh && m.material.color && m.material.color.getHex() === 0xffc400) { m.material = m.material.clone(); m.material.color.setHex(0xc8ccd4); m.material.metalness = .8; m.material.roughness = .2; } });
+{ const pl = textPlane(2.6, .6, 260, 60, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1a1a1a'; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4); c.fillStyle = '#1a3aa8'; c.fillRect(2, 2, 26, h - 4); c.fillStyle = '#1a1a1a'; c.font = `700 40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('KS-MAMA 1', w / 2 + 12, h / 2 + 2); }); pl.position.set(0, 1.3, -5.56); pl.rotation.y = PI; PORSCHE.add(pl); }
+const PRAMS = [0x2a6ad8, 0xff6a9a, 0x2ab86a].map(c => P_(kinderwagen2(scene, c)));
+const PAN = P_(pfanne(scene)); const MOP = P_(mopp(scene)); const TMX = P_(thermomix(scene, 1)); const ECHO = P_(ultraschall(scene, .9));
+const KOFFER = P_(new THREE.Group()); box(1.8, 1.3, .5, mat(0x3a2414, { roughness: .4 }), .12, KOFFER, 0, -.9, 0); box(.7, .2, .2, mat(0xd9a531, { metalness: .8 }), .05, KOFFER, 0, -.15, 0);
+const SPOON = P_(new THREE.Group()); cyl(.06, .06, 1.4, mat(0xd8dce4, { metalness: .9, roughness: .2 }), 6, SPOON, 0, .6, 0); sphere(.22, mat(0xd8dce4, { metalness: .9, roughness: .2 }), SPOON, 0, 1.35, 0, 10, 8);
+const WHISTLE = P_(new THREE.Group()); box(.4, .25, .25, mat(0xd8dce4, { metalness: .9, roughness: .2 }), .08, WHISTLE, 0, 0, 0);
+// frühstück: platos que aparecen
+const FOOD = Array.from({ length: 7 }, (_, i) => { const g = P_(new THREE.Group()); cyl(1.2, 1.1, .12, mat(0xffffff, { roughness: .25 }), 22, g, 0, .06, 0);
+  if (i === 0) { for (let k = 0; k < 5; k++) cyl(.85, .85, .2, mat(k % 2 ? 0xe8a850 : 0xc87a30, { roughness: .6 }), 18, g, 0, .25 + k * .2, 0); cyl(.5, .5, .1, mat(0xd8202a), 14, g, 0, 1.3, 0); }
+  else if (i === 1) { for (const x of [-.4, .45]) { cyl(.5, .5, .08, mat(0xfafaf4), 16, g, x, .16, 0); sphere(.24, mat(0xffb820), g, x, .22, 0, 10, 8).scale.y = .5; } }
+  else if (i === 2) { cyl(.4, .35, 1.3, mat(0xffa820, { roughness: .1, transparent: true, opacity: .9 }), 14, g, 0, .7, 0); }
+  else if (i === 3) { for (let k = 0; k < 4; k++) { const c = box(.7, .45, .5, mat(0xe8b870, { roughness: .8 }), .15, g, (k % 2 - .5) * .8, .35, (k > 1 ? .3 : -.3)); } }
+  else if (i === 4) { cyl(.45, .4, 1.1, mat(0xf8f8f4, { roughness: .2 }), 14, g, 0, .6, 0); }
+  else if (i === 5) { for (let k = 0; k < 6; k++) sphere(.28, mat([0xd8202a, 0xffd23f, 0x6ab84a][k % 3], { roughness: .4 }), g, Math.cos(k) * .5, .35, Math.sin(k) * .5, 10, 8); }
+  else { box(1.2, .8, .9, mat(0xf4d080, { roughness: .7 }), .3, g, 0, .5, 0); } return castSh(g); });
+// tele del aula/cocina: pantalla dinámica
+RS.push(() => { KU.CH.forEach(c => c.visible = true); KU.T.visible = true; KU.LMP.visible = true; });
+const closeK = () => { KU.T.visible = false; KU.LMP.visible = false; KU.CH.forEach((c, i) => c.visible = i === 2); };
+const noTable = () => { KU.T.visible = false; KU.CH.forEach(c => c.visible = false); };
+const KX0 = KUX;   // atajo
 
-// ================= PLANOS =================
-// 1 «In dieser Stadt» (GANCHO, solo estas palabras): fiesta de 18 en la plaza: un padre le pone el vape en la boca a su hijo, el hijo echa una nube enorme; globos «18», vecinos aplaudiendo
-shot(0, 'C', 'hook', L => { stadt(L); const dad = EXS[5], son = EXS[2], lt = L.lt;
-  // el hijo de frente (3/4), el padre a su lado en 3/4 le mete el vape en la boca; a .38 lo retira y el hijo suelta una nube enorme
-  const SX0 = 1.2, SZ0 = 46, sry = -.85; put(son, SX0, 0, SZ0, sry); actuar(son, 0, [[0, lt < .38 ? { lean: .06, headX: .1, headY: .15, aLx: .25, aRx: .25 } : { lean: -.1, headX: -.3, aLx: 2.7, aRx: 2.7, aLz: .35, aRz: -.35, aLe: .3, aRe: .3 }]], { T: L.T }); FACES.push(son);
-  const dry = 1.3, k = clamp((lt - .36) / .14), base = { aRz: -.12, aRe: .3, aLx: .2, aLz: .2, headY: -.25, lean: .1 };
-  put(dad, SX0 - 2.8, 0, SZ0 - .2, dry); const v = VP.get(dad); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(lt < .38 ? 1 + Math.sin(L.T * 40) * .25 : .2);
-  const m = mouthW(son); let best = null; for (let ax = .3; ax <= 2.2; ax += .04) { applyPose(dad, { ...base, aRx: ax }); dad.root.updateMatrixWorld(true); const tip = v.localToWorld(V(0, 1.42, 0)); const d = Math.abs(tip.y - m.y); if (!best || d < best.d) best = { ax, d }; }
-  actuar(dad, 0, [[0, { ...base, aRx: lerp(best.ax, .5, easeInOut(k)) }]], { T: L.T }); dad.root.updateMatrixWorld(true);
-  if (k === 0) { const tip = v.localToWorld(V(0, 1.42, 0)); dad.root.position.x += m.x - tip.x - .05; dad.root.position.z += m.z - tip.z - .1; }
-  else { dad.root.position.x -= .25 * k; }
-  cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(son, L.T, { expr: lt < .38 ? 'neutral' : 'joy', eyes: lt < .38 ? 'half' : 'happy', mouth: lt < .38 ? 'flat' : 'o' }); FACES.push(dad);
-  if (lt > .38) { const mm = mouthW(son); SMK.puff(mm.add(V(0, .05, .25)), V(-1, .8, .3), L.T, L.t0 + .38, .45, { pow: 9, size: 2.4, n: 120, dens: 1, seed: 3, life: 2.4, up: .3 }); }
-  show(BALL1, -6, 0, 41); show(BALL2, 6.5, 0, 42); show(CAKE, 4.6, 0, 41.5, 0, 1); show(TABLE, 4.6, 0, 41.5, 0, 1);
-  crowdBox(L, -13, 13, 35, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); crowdBox(L, -26, 26, 10, 24, 8, 4, { mode: 'walk' }); confetti(V(0, 0, 44), L.t0 + .38, L.T, 50, 12);
-  cm([-.6, 5.2, 74, -.6, 3.6, 46, 38], [-.3, 5.0, 70, -.6, 3.6, 46, 38], L.k, easeOut); SHC = V(-.6, 0, 46); badge('gold', '18', W / 2, H * .13, (lt - .1) * 4, 1, 1.1); },
-  [[.02, 'zoom_fast', .6], [.05, 'party_horn', .5], [.1, 'crowd_cheer', .6], [.38, 'vape_puff', 1], [.42, 'whoosh_up', .5]]);
-// 2 «bekommt jeder an seinem»: calle del pueblo: tres vecinos abren su regalo y sacan su primer vape (le sale el humo); cámara lateral
-shot(.81, 'W', null, L => { stadt(L); [[EXS[8], -3.4, 71.5, .35], [EXS[9], 0, 72.5, 0], [EXS[10], 3.4, 71.5, -.35]].forEach(([c, x, z, ry], i) => {
-  // los tres de frente: abren el regalo (sacuden la caja, salta el papel), sacan el vape, calada y nube
-  put(c, x, 0, z, ry); const o0 = .22 + i * .05, gg = GIFTS[i];
-  if (L.lt < o0) { pose(c, x, 0, z, ry, L, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 1, aRe: 1, headX: .15 }, 'happy', { mouth: 'open_smile' }); FACES.push(c);
-    show(gg, x + Math.sin(ry) * 1.5, 2.5 + Math.abs(Math.sin(L.T * 22 + i)) * .15, z + Math.cos(ry) * 1.5, ry + Math.sin(L.T * 25 + i) * .12, .75); }
-  else { const t = L.lt - o0; vaper(c, L, L.t0 + o0, .12, { expr: 'joy', rise: .14, down: .08, exh: .8, dir: V(i === 0 ? -1 : 1, .7, .25), pow: 8, size: 2, n: 90, dens: 1, life: 2.2 });
-    const y = Math.max(0, 2.5 - 26 * t * t / 2); show(gg, x + Math.sin(ry) * 1.7 + (i - 1) * .5, y, z + Math.cos(ry) * 1.7, ry + .4 + t * 3, .75); confetti(V(x, 0, z + 1.5), L.t0 + o0, L.T, 14, 5); } });
-  crowdBox(L, -20, 20, 54, 62, 6, 6, { mode: 'walk' }); cm([-3, 4.8, 92, 0, 2.8, 72, 40], [3, 4.6, 90, 0, 2.8, 72, 40], L.k, easeOut); SHC = V(0, 0, 72); top('JEDER', (L.lt - .1) * 3, 'gold', .14, 1); },
-  [[.22, 'paper_rip', .7], [.28, 'pop', .5], [.6, 'vape_puff', .9], [.8, 'crowd_happy', .4]]);
-// 3 «achtzehnten Geburtstag»: la tarta con 18 velas: la cumpleañera las apaga con una nube de vape; «18» grande
-shot(1.95, 'Z', 'punch', L => { stadt(L); const g = EXS[4]; put(g, 0, 0, 24.5, PI); show(CAKE, 0, 3.4, 21.8, 0, .62); show(TABLE, 0, 0, 21.8, 0, 1); FACES.push(g);
-  const ph = vaper(g, L, L.t0 + .05, .3, { expr: 'joy', dir: V(0, -.55, -1), pow: 6, size: 1.1, n: 50, up: .1 }); for (const f of FLAMES) f.visible = L.lt < .55;
-  crowdAt(L, 0, 22, 6, 6, 9, 9, { mode: 'clap', gap: .9 }); orb(L.k, V(0, 4.4, 23.2), null, [15, PI + .55, .26, 46], [12.5, PI + .35, .22, 44]); SHC = V(0, 0, 23); top('18', (L.lt - .05) * 4, 'gold', .14, 1.3); },
-  [[.05, 'pop', .5], [.42, 'vape_puff', .9], [.6, 'candle_out', .7], [.7, 'applause', .5]]);
-// 4 «eine Vape.»: el vape de cerca (plano de producto): mano que lo gira, LED encendido, rejillas, ventana del líquido; humito fino
-shot(3.03, 'F', null, L => { stadt(L); const c = ich; put(c, 0, 0, 60, 0); holdV(c, L, { raise: .55, pose: { aLx: .3 } }); cara(c, L.T, { expr: 'happy', mouth: 'smile' }); VP.get(c).userData.setGlow(.6 + Math.sin(L.T * 6) * .3);
-  const v = VP.get(c); v.updateMatrixWorld(true); const p = v.localToWorld(V(0, .7, 0)); cam([p.x + 2.4 - L.k * .8, p.y + .5, p.z + 4.2 - L.k * 1.2], [p.x, p.y + .1, p.z], 36); c.root.rotation.y = L.k * .5 - .2;
-  SMK.puff(v.localToWorld(V(0, 1.45, 0)), V(0, 1, 0), L.T, L.t0, 1.2, { pow: 1.2, size: .3, n: 20, dens: .5, seed: 9, life: 1.4 }); DOF = 2; top('VAPE', (L.lt - .2) * 3, 'cyan', .14); },
-  [[.05, 'click_set', .6], [.3, 'sparkle', .5], [.6, 'vape_hiss', .6]]);
-// 5 «Der erste Zug»: fiesta de 18 de mi hermano en casa (el cuarto de la ventana): papá le pone el vape en la boca; globos y tarta
-shot(4.55, 'S', null, L => { haus(L); const R = V(FX, 7.6, -10); papa.root.visible = true; feed(papa, bro, L, FX - 2.2, -8, PI / 2 - .2, { glow: .8 }); papa.root.position.y = 7.6; bro.root.position.y = 7.6;
-  cara(papa, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(bro, L.T, { expr: 'joy', mouth: 'o', eyes: 'half' }); show(BALL1, FX - 9, 7.6, -14); show(BALL2, FX + 9, 7.6, -14); show(TABLE, FX + 5, 7.6, -13, 0, 1); show(CAKE, FX + 5, 7.6 + 3.4, -13, 0, .9);
-  HATS[MAIN.indexOf(bro)].visible = true; HATS[MAIN.indexOf(papa)].visible = true; { const m = hp(papa).lerp(hp(bro), .5); cm([m.x + 1, m.y + .4, m.z + 13, m.x, m.y - .6, m.z, 46], [m.x + 1.6, m.y + .2, m.z + 10, m.x, m.y - .6, m.z, 42], L.k); } lp(0, FX, 18, -4, 50, 0xffd8a0, 40); SHC = R; badge('tag', 'ERSTER ZUG', W / 2, H * .14, (L.lt - .3) * 3); },
-  [[.05, 'party_horn', .5], [.3, 'vape_hiss', .7], [.6, 'crowd_happy', .3]]);
-// 6 «meines großen Bruders»: primer plano de mi hermano dando su primera calada: el LED arde, se le hinchan los mofletes
-shot(5.66, 'C', 'punch', L => { haus(L); put(bro, FX - .5, 7.6, -8, -.25); HATS[MAIN.indexOf(bro)].visible = true; const ph = vaper(bro, L, L.t0 - .25, 1.4, { expr: 'determined' }); VP.get(bro).userData.setGlow(1.3 + Math.sin(L.T * 30) * .3);
-  bro.head.scale.set(1 + L.k * .08, 1, 1); onFace(bro, 4.6, -.2, .8, 40, L.k, 3.8); lp(0, FX, 18, -4, 50, 0xffd8a0, 40); badge('tag', 'GROSSER BRUDER', W / 2, H * .14, (L.lt - .1) * 3); },
-  [[0, 'inhale_long', 1], [.3, 'vape_crackle', .7]]);
-// 7 «hat Papa aus dem»: fachada: la nube revienta la ventana y papá sale volando dentro de ella
-shot(6.64, 'R', null, L => { haus(L); const t = L.lt; SMK.puff(V(FX, 11.5, -2), V(0, .15, 1), L.T, L.t0 - .15, 1.0, { pow: 22, size: 4.2, n: 160, dens: 1, seed: 4, life: 2.4, spread: .5, up: .2 }); if (L.lt < .12) grade.uniforms.flash.value = .5;
-  const k = clamp((t + .25) / .95), p = arc([FX, 11, -1], [FX + 4, 1, 20], 5, k); put(papa, p.x, p.y, p.z, PI); papa.root.rotation.x = -k * 3.2; actuar(papa, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .9, aRz: .9, lLx: .6, lRx: -.4 }]], { T: L.T }); cara(papa, L.T, { expr: 'shock', mouth: 'scream' }); FACES.push(papa);
-  crowdBox(L, FX - 16, FX - 8, 22, 28, 3, 12, { mode: 'point', face: V(FX, 11, 0) }); { const q = hp(papa); cm([FX - 20, 8, 44, q.x * .6 + FX * .4, q.y * .7 + 3, q.z * .6 + 2, 50], [FX - 16, 7.5, 40, q.x * .6 + FX * .4, q.y * .7 + 3, q.z * .6 + 3, 50], L.k); } SHC = V(FX, 0, 8); },
-  [[0, 'big_puff', 1], [.05, 'glass_break', .8], [.15, 'scream_man', .6], [.4, 'whoosh', .6]]);
-// 8 «Fenster gepustet.»: papá aterriza en el seto de flores delante de casa y rebota; la nube sigue saliendo por la ventana
-shot(7.34, 'G', null, L => { haus(L); const t = L.lt + .7, y = Math.abs(Math.sin(t * 6)) * 2.2 * Math.exp(-t * 2.4); put(papa, FX + 3, y, 16, -.4); papa.root.rotation.z = Math.sin(t * 6) * .3 * Math.exp(-t * 2);
-  actuar(papa, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: .9, aRz: .9, lLx: 1, lRx: .8, crouch: .3 }]], { T: L.T }); cara(papa, L.T, { expr: 'shock', eyes: 'terror', mouth: 'o' }); FACES.push(papa); dust(V(FX + 3, 0, 16), L.t0 + .02, L.T, 12, 1.2);
-  SMK.puff(V(FX, 11.5, -1), V(0, .4, 1), L.T, L.t0 - .3, 1.6, { pow: 9, size: 2.6, n: 90, dens: .8, seed: 5, life: 2.6 }); onBody(papa, 15, -.3, .14, 44, L.k, 12.5, -.15); SHC = V(FX + 3, 0, 16); },
-  [[.02, 'thud', 1], [.1, 'bush_rustle', .7], [.4, 'groan', .5]]);
-// 9 «Und gestern hat jemand»: mi cuarto de noche: me levanto y miro a la estantería donde estaba mi vape: vacía
-shot(8.49, 'B', null, L => { zimmer(L, true); pose(ich, KX + 4, 0, 1, .7, L, { aLx: .4, aRx: .4, headX: .1, headY: -.2 }, 'worried', { mouth: 'o' }); FACES.push(ich);
-  cm([KX + 11, 8.6, 8, KX + 4, 4.4, 1, 46], [KX + 10, 8, 7, KX + 4, 4.4, 1, 44], L.k); badge('tag', 'GESTERN', W / 2, H * .14, (L.lt - .1) * 3); },
-  [[.05, 'night_amb', .6], [.4, 'footsteps_wood', .5]]);
-// 10 «meine Vape geklaut.»: el soporte vacío: el hueco del vape con polvo alrededor; yo detrás, horrorizado (zoom de golpe)
-shot(9.49, 'Z', 'punch', L => { zimmer(L, true); pose(ich, KX + 9, 0, -5, .2, L, GEST.hands_head, 'shock', { mouth: 'scream' }); FACES.push(ich);
-  onFace(ich, 5.2, .2, -.8, 42, L.k, 4.4); top('GEKLAUT!', (L.lt - .3) * 3.5, 'red', .14); }, [[.05, 'gasp', .8], [.35, 'sting', .7]]);
-// 11 «Einen Tag vor dem»: el calendario: 13. MÄRZ — «MORGEN: VAPE-TAG»; una mano tacha el día
-shot(10.65, 'S', null, L => { zimmer(L, true); calDraw('m13'); show(CAL, KX - 4, 9, -11.6, 0, 1); cm([KX - 4.4, 8.6, 6, KX - 4, 8.6, -11.6, 46], [KX - 4, 8.6, 4, KX - 4, 8.6, -11.6, 46], L.k); top('1 TAG', (L.lt - .2) * 3, 'gold', .1); },
-  [[.1, 'page_flip', .7], [.4, 'clock_tick', .6]]);
-// 12 «Vape-Tag.»: la plaza se prepara: el escenario con la pancarta NATIONALER VAPE-TAG; operarios cuelgan guirnaldas
-shot(11.61, 'I', null, L => { stadt(L); crowdBox(L, -14, 14, -14, -8, 6, 7, { mode: i => i % 2 ? 'walk' : 'look', face: V(0, 10, -33) }); cm([0, 10, 18, 0, 11, -33, 48], [0, 13, 10, 0, 12, -33, 46], L.k); SHC = V(0, 0, -20); },
-  [[.05, 'crowd_murmur', .5], [.3, 'hammer', .5], [.6, 'ding_reveal', .6]]);
-// 13 «Denn vor dreitausend Jahren»: la cueva (sepia): hombres de las cavernas alrededor del fuego, todos vapeando; «VOR 3000 JAHREN»
-shot(12.37, 'P', null, L => { cueva(L); const R = [EXS[12], EXS[13], EXS[14], EXS[15], EXS[16]];
-  R.forEach((c, i) => { const a = -PI / 2 + (i - 2) * .55, x = HX + Math.cos(a) * 7, z = -30 + Math.sin(a) * 7 + 14; put(c, x, 0, z, Math.atan2(HX - x, -30 - z)); vapeLoop(c, L, i, { per: 2.2, inh: .5, expr: 'happy' }); FACES.push(c); });
-  cm([HX + 3, 8, 6, HX, 4, -24, 48], [HX + 1, 7, 2, HX, 4, -24, 46], L.k); top('VOR 3000 JAHREN', (L.lt - .1) * 3, 'gold', .14, .9); },
-  [[.05, 'fire_crackle', .8], [.3, 'cave_drip', .5], [.7, 'vape_puff', .5]]);
-// 14 «haben die Leute so viel gedampft,»: la cueva se llena de nubes, todos echan humo a la vez
-shot(13.9, 'R', null, L => { cueva(L); const R = [EXS[12], EXS[13], EXS[14], EXS[15], EXS[16], EXS[17]];
-  R.forEach((c, i) => { const x = HX - 7.5 + i * 3, z = -26 + (i % 2) * 3; put(c, x, 0, z, (i - 2.5) * -.12); vaper(c, L, L.t0 - .6 + i * .08, .3, { expr: 'joy', pow: 6, size: 1.3, n: 40, up: 1.2, bg: true }); });
-  SMK.haze(V(HX, 13, -32), L.T, 30, 20, 3, 8, 5, .3, 3); cm([HX - 4, 6, 4, HX, 5, -26, 48], [HX + 4, 6, 2, HX, 5, -26, 48], L.k); SHC = V(HX, 0, -26); },
-  [[.05, 'big_puff', .8], [.5, 'cough_group', .5], [.8, 'fire_crackle', .5]]);
-// 15 «dass wir es heute brauchen.»: la calle de hoy: todos caminan con su vape, nubes por encima
-shot(15.34, 'W', null, L => { strasseS(L); [EXS[18], EXS[19], EXS[20], EXS[21]].forEach((c, i) => { const x = SX - 6 + i * 4, z = 12 - (i % 2) * 6; put(c, x, Math.abs(Math.sin(L.T * 9 + i)) * .1, z + L.lt * 2.2, 0); POST.push(() => toCam(c));
-    vapeLoop(c, L, i, { bg: false, per: 1.4, inh: .3, expr: 'happy', pose: { lLx: Math.sin(L.T * 9 + i) * .5, lRx: -Math.sin(L.T * 9 + i) * .5, aLx: -Math.sin(L.T * 9 + i) * .4 } }); });
-  cm([SX - 2, 6, 34, SX, 4.4, 12, 46], [SX + 2, 5.6, 32, SX, 4.4, 13, 44], L.k); top('HEUTE', (L.lt - .1) * 3, 'cyan', .14); SHC = V(SX, 0, 12); },
-  [[.05, 'street_amb', .6], [.3, 'footsteps', .5], [.6, 'vape_puff', .5]]);
-// 16 «Keine Vape,»: un vecino sin vape: se agarra el cuello, cara morada, nadie le ayuda
-shot(16.44, 'C', 'punch', L => { strasseS(L); const c = EXS[22]; pose(c, SX, 0, 8, .2, L, { aLx: 1.9, aRx: 1.9, aLz: -.4, aRz: -.4, aLe: 2.2, aRe: 2.2, lean: .15 + Math.sin(L.T * 20) * .03, headX: -.3 }, 'shock', { mouth: 'grimace_wide', eyes: 'terror' }); FACES.push(c);
-  onFace(c, 6, .2, .6, 42, L.k, 5); TINT = 'rgba(80,0,140,.12)'; top('KEINE VAPE', (L.lt - .1) * 3.5, 'red', .14); }, [[.05, 'choke', .9], [.3, 'heartbeat', .7]]);
-// 17 «keine Luft.»: se cae de rodillas; su amiga le pasa su vape y da una calada salvadora
-shot(17.2, 'S', null, L => { strasseS(L); const c = EXS[22], f = EXS[23]; pose(c, SX, -.6, 8, .4, L, { crouch: .6, aLx: 1.4, aRx: .6, headX: -.2, lean: .3 }, 'shock', { mouth: 'grimace', eyes: 'worried' });
-  pose(f, SX + 3, 0, 9, -PI / 2 - .3, L, { aRx: 1.5, aRe: .2, aRz: -.2, lean: .2 }, 'worried', { mouth: 'o' }); holdV(f, L, { raise: .3, pose: { aRx: 1.5, aRe: .2 } }); FACES.push(c, f);
-  orb(L.k, V(SX + 1.5, 2.8, 8.5), null, [15, -.5, .2, 46], [13, -.3, .16, 46]); top('KEINE LUFT', (L.lt - .05) * 3.5, 'red', .14); }, [[.05, 'body_fall', .7], [.25, 'gasp', .6]]);
-// 18 «Hunger?»: la cocina: me agarro la tripa, que ruge
-shot(17.89, 'Z', null, L => { kuecheS(L); pose(ich, UX + 1, 0, 7, -.2, L, { aLx: .6, aRx: .6, aLz: -.5, aRz: -.5, aLe: 1.5, aRe: 1.5, crouch: .12, lean: .15 }, 'sad', { mouth: 'wavy' }); FACES.push(ich);
-  onBody(ich, 13, -.1, .1, 44, L.k, 11); top('HUNGER?', (L.lt - .05) * 4, 'gold', .14); }, [[.05, 'stomach_growl', 1], [.3, 'cartoon_boing', .3]]);
-// 19 «Dann stellst du auf Döner-Geschmack.»: aprieto el botón del vape: pone DÖNER; calada y nube marrón con olor a döner; feliz
-shot(18.27, 'F', null, L => { kuecheS(L); put(ich, UX + 1, 0, 7, -.3); vaper(ich, L, L.t0 + .25, .45, { expr: 'joy', flav: ['DÖNER', '#ffb060'], col: 0xe0b080 });
-  onFace(ich, 6, 0, .9, 42, L.k, 5.2); top('DÖNER-GESCHMACK', (L.lt - .15) * 3, 'gold', .13, .9); }, [[.05, 'button_beep', .7], [.5, 'vape_puff', .9], [1.1, 'yum', .6]]);
-// 20 «Durst? Apfelschorle-Geschmack.»: otro clic: APFELSCHORLE; nube dorada con burbujitas
-shot(19.8, 'I', null, L => { kuecheS(L); put(ich, UX - 1, 0, 9.5, -.1); vaper(ich, L, L.t0 + .35, .5, { expr: 'happy', flav: ['APFELSCHORLE', '#ffe060'], col: 0xfff0a0 });
-  onBody(ich, 10, -.15, .1, 42, L.k, 8.6, .05); badge('tag', 'DURST?', W / 2, H * .1, (L.lt) * 4); top('APFELSCHORLE', (L.lt - .4) * 3, 'gold', .17, .9); }, [[.05, 'gulp', .6], [.3, 'button_beep', .7], [.6, 'fizz', .7], [.9, 'vape_puff', .7]]);
-// 21 «Aber wenn du frech bist,»: le saco la lengua a mamá, que se pone en jarras
-shot(21.3, 'W', null, L => { kuecheS(L); pose(ich, UX - 1.5, 0, 8, .9, L, { aRx: 2.4, aRz: -.6, aRe: 1.8, aLx: 2.4, aLz: .6, aLe: 1.8, headY: Math.sin(L.T * 8) * .2 }, 'smug', { mouth: 'grin', eyes: 'wink' });
-  pose(mama, UX + 1.5, 0, 8.6, -PI / 2 - .2, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9, lean: -.05 }, 'angry', { mouth: 'frown' }); FACES.push(ich, mama);
-  cm([UX - 1, 6, 25, UX, 4, 8.3, 44], [UX + 1, 5.8, 23, UX, 4, 8.3, 44], L.k); top('FRECH', (L.lt - .3) * 3, 'red', .14); }, [[.05, 'raspberry', .7], [.5, 'hmph', .6]]);
-// 22 «stellt Mama dich»: mamá me quita el vape y aprieta el botón (primer plano del vape: ROSENKOHL)
-shot(22.62, 'C', 'punch', L => { kuecheS(L); put(mama, UX, 0, 6, .2); holdV(mama, L, { raise: .55, flav: ['ROSENKOHL', '#7aff6a'], pose: { aLx: 1.3, aLz: -.4, aLe: 1.3 } }); cara(mama, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(mama);
-  const v = VP.get(mama); v.updateMatrixWorld(true); const p = v.localToWorld(V(0, .5, 0)); { const t = p.clone().lerp(hp(mama), .5); cam([t.x + 1.4, t.y + 1, t.z + 7 - L.k * .8], [t.x, t.y, t.z], 42); } }, [[.1, 'button_beep', .8], [.4, 'evil_laugh', .4]]);
-// 23 «auf Rosenkohl.»: mi nube sale verde; pongo cara de asco
-shot(23.4, 'P', null, L => { kuecheS(L); put(ich, UX - 1, 0, 6, .1); vaper(ich, L, L.t0 - .15, .35, { expr: 'sad', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace_wide', eyes: L.lt > .5 ? 'squint' : undefined });
-  onFace(ich, 5.6, 0, -.8, 42, L.k, 4.8); TINT = 'rgba(40,160,40,.08)'; top('ROSENKOHL', (L.lt - .05) * 3.5, 'green', .14); }, [[.05, 'vape_puff', .8], [.4, 'gag', .8]]);
-// 24 «Oder noch schlimmer:»: mamá, primer plano desde abajo, sonrisa malvada, la luz de la lámpara parpadea
-shot(24.22, 'G', 'slow', L => { kuecheS(L); pose(mama, UX, 0, 4, 0, L, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 2, aRe: 2, headX: .1 }, 'smug', { mouth: 'grin', eyes: 'squint' }); FACES.push(mama);
-  onFace(mama, 4.6, -1.4, 0, 42, L.k, 4); lp(0, UX, 11, 0, 30 + (Math.sin(L.T * 30) > .3 ? 20 : 0), 0xffe0b0, 40); }, [[.05, 'thunder', .5], [.3, 'evil_laugh', .6]]);
-// 25 «auf Leberwurst.»: nube rosa-marrón; me pongo verde y me tapo la boca
-shot(25.25, 'C', 'punch', L => { kuecheS(L); put(ich, UX + 1, 0, 7, -.3); vaper(ich, L, L.t0 - .1, .3, { expr: 'sad', flav: ['LEBERWURST', '#ff9ab0'], col: 0xc89a8a, after: 'grimace_wide', eyes: 'cry' }); if (L.lt > .7) sweat(ich, L.T, 2);
-  onFace(ich, 5.4, 0, .7, 42, L.k, 4.6); TINT = 'rgba(120,80,40,.1)'; top('LEBERWURST', (L.lt - .05) * 3.5, 'red', .14); }, [[.05, 'vape_puff', .8], [.45, 'vomit_gag', .8]]);
-// 26 «Ich heiße Flocke,»: yo en la plaza, saludo; mi nombre en un cartelito
-shot(26.54, 'S', null, L => { stadt(L); pose(ich, 0, 0, 58, 0, L, WAVE(L.T), 'happy', { mouth: 'open_smile' }); FACES.push(ich); crowdBox(L, -20, 20, 44, 50, 8, 8, { mode: i => i % 2 ? 'walk' : 'talk' });
-  onBody(ich, 13, .2, .12, 42, L.k, 11, -.1); top('FLOCKE', (L.lt - .4) * 3, 'cyan', .14); }, [[.05, 'pop', .5], [.4, 'ding', .6]]);
-// 27 «und ich habe die kleinste»: doy una calada fuerte… y sale una nubecita de nada
-shot(28.0, 'Z', null, L => { stadt(L); put(ich, 0, 0, 58, .15); vaper(ich, L, L.t0 - .1, .4, { expr: 'determined', size: .22, n: 8, pow: 1.4, after: 'flat', dens: .9 });
-  onFace(ich, 5.6, 0, .6, 42, L.k, 4.8); top('MINI', (L.lt - .6) * 3, 'tag', .14); }, [[.05, 'inhale', .7], [.6, 'tiny_puff', .9], [.8, 'sad_trombone', .4]]);
-// 28 «Wolke der ganzen Stadt.»: plano general: a mi alrededor todos echan nubes enormes; la mía, diminuta
-shot(28.88, 'R', null, L => { stadt(L); put(ich, 0, 0, 58, 0); vaper(ich, L, L.t0 - .9, .3, { expr: 'sad', size: .22, n: 8, pow: 1.4, after: 'flat' });
-  [EXS[24], EXS[25], EXS[26], EXS[27], EXS[28]].forEach((c, i) => { const a = (i - 2) * .55, x = Math.sin(a) * 7, z = 58 - Math.cos(a) * 6 + 2; put(c, x, 0, z, a * .4); vaper(c, L, L.t0 - .95 + i * .1, .4, { expr: 'smug', size: 2.2, pow: 8, n: 70, up: 1.4, bg: true }); });
-  cm([0, 10, 82, 0, 4, 55, 46], [0, 12, 78, 0, 4.4, 55, 48], L.k); badge3('tag', 'MEINE', V(0, 7, 58), (L.lt - .2) * 3); SHC = V(0, 0, 56); }, [[.05, 'big_puff', .7], [.4, 'crowd_laugh', .5]]);
-// 29 «Sogar mein großer Bruder»: mi hermano en el sofá del salón (cuarto de la ventana) hace anillos de humo perfectos
-shot(30.22, 'I', null, L => { haus(L); put(bro, FX + 1, 7.6, -12, .1); vaper(bro, L, L.t0 - .1, .4, { expr: 'smug', size: 1.4, pow: 4, n: 40 }); show(BALL1, FX - 8, 7.6, -16);
-  onBody(bro, 12, -.25, .1, 44, L.k, 10.5, -.05); lp(0, FX, 18, -4, 50, 0xffd8a0, 40); badge('tag', 'MEIN BRUDER', W / 2, H * .14, (L.lt - .1) * 3); }, [[.05, 'vape_puff', .8], [.5, 'smoke_ring', .5]]);
-// 30 «lacht mich aus.»: se parte de risa y me señala
-shot(31.28, 'C', 'punch', L => { haus(L); pose(bro, FX + 1, 7.6, -12, -.1, L, LAUGH(L.T), 'joy'); laughF(bro, L.T); FACES.push(bro); onFace(bro, 5, 0, -.6, 42, L.k, 4.3); lp(0, FX, 18, -4, 50, 0xffd8a0, 40); },
-  [[.02, 'laugh_man', 1], [.5, 'laugh_man', .6]]);
-// 31 «Am vierzehnten März»: el calendario de la cocina: 14 rodeado en rojo
-shot(32.15, 'W', null, L => { kuecheS(L); calDraw('m14'); show(CAL, UX - 9, 9.6, -13.6, 0, .9); cm([UX - 9.4, 9.4, 4, UX - 9, 9.4, -13.6, 46], [UX - 9, 9.4, 2, UX - 9, 9.4, -13.6, 46], L.k); top('14. MÄRZ', (L.lt - .15) * 3, 'gold', .13); },
-  [[.1, 'marker_circle', .8], [.5, 'ding', .5]]);
-// 32 «ist der Nationale Vape-Tag.»: la plaza en fiesta: escenario, pancarta, guirnaldas y todo el pueblo celebrando con nubes de colores
-shot(33.31, 'Z', 'punch', L => { stadt(L); crowdBox(L, -22, 22, -10, 10, 22, 9, { mode: i => i % 3 ? 'cheer' : 'clap', face: V(0, 5, -26) }); confetti(V(0, 0, 0), L.t0, L.T, 50, 16);
-  cm([0, 9, 30, 0, 9, -26, 50], [0, 11, 24, 0, 10, -26, 48], L.k); SHC = V(0, 0, -10); }, [[.02, 'crowd_cheer', .8], [.2, 'fanfare', .6], [.6, 'party_horn', .5]]);
-// 33 «Die größte Wolke gewinnt»: un concursante en el escenario echa una nube que sube por encima de la plaza
-shot(34.82, 'F', null, L => { stadt(L); const c = EXS[29]; put(c, 6, 4, -23, -.2); vaper(c, L, L.t0 - .2, .3, { expr: 'determined', size: 3, pow: 12, n: 90, up: 2.5, dirUp: 1.4, life: 3.4 });
-  crowdBox(L, -16, 16, -12, -4, 10, 10, { mode: 'look', face: V(4, 14, -23), expr: 'shock' }); cm([8, 12, 4, 6, 8, -23, 50], [9, 11.4, 2, 6, 9.6, -23, 52], L.k); SHC = V(6, 0, -20); top('GRÖSSTE WOLKE', (L.lt - .2) * 3, 'gold', .13, .9); },
-  [[.05, 'inhale_long', .7], [.4, 'big_puff', 1], [.7, 'crowd_oooh', .6]]);
-// 34 «die Goldene Vape,»: el trofeo: la Goldene Vape gira sobre un cojín rojo, destellos
-shot(35.96, 'I', 'slow', L => { stadt(L); show(GOLDV, 5, 8.5, -24, L.T * 1.6, 1.9); GOLDV.userData.setGlow(1.4); const cu = PILLOW; show(cu, 5, 7.9, -24, 0, 1); show(PED, 5, 4, -24, 0, .9); sparkle(V(5, 10.5, -24), L.T, 16, 3);
-  cm([5, 10, -12, 5, 9.6, -24, 44], [5, 9.8, -14, 5, 9.6, -24, 42], L.k); lp(0, 5, 16, -18, 40, 0xffe0a0, 30); top('GOLDENE VAPE', (L.lt - .15) * 3, 'gold', .13, .9); }, [[.05, 'sparkle', .8], [.3, 'choir_ah', .5]]);
-// 35 «und dein Gesicht kommt»: el último ganador (el alcalde) posa sonriendo: flash del fotógrafo
-shot(37.0, 'F', null, L => { stadt(L); pose(mayor, 5, 4, -24, -.1, L, { aLx: .4, aRx: 2.4, aRz: .4, aRe: .6 }, 'happy', { mouth: 'grin' }); FACES.push(mayor); holdV(mayor, L, { special: GOLDV, raise: .9, pose: { aRx: 2.4 } });
-  onFace(mayor, 6, 0, .7, 42, L.k, 5.2); if (L.lt > .35 && L.lt < .5) grade.uniforms.flash.value = .8; badge('tag', 'GEWINNER', W / 2, H * .14, (L.lt - .1) * 3); }, [[.35, 'camera_flash', 1], [.5, 'crowd_cheer', .4]]);
-// 36 «auf den Geldschein.»: la foto se convierte en el billete de 50 WOLKEN-EURO con su cara
-shot(38.12, 'Z', 'punch', L => { stadt(L); show(NOTE_M, 0, 10, 30, 0, 1); NOTE_M.rotation.set(-.1, Math.sin(L.T * 2) * .15, Math.sin(L.T * 1.3) * .05);
-  cm([0, 9.3, 35.2, 0, 9.1, 30, 40], [0, 9.3, 34.4, 0, 9.1, 30, 40], L.k); notesRain(V(0, 0, 30), L.t0, L.T, 14, { h: 14, spread: 4 }); top('GELDSCHEIN', (L.lt - .2) * 3, 'green', .13); },
-  [[.05, 'cash_reg', .9], [.3, 'money_rain', .6]]);
-// ---------- b: la Geheimwaffe, Marlon, la cámara, el hermano, el melocotón (39,18 – 70,41 s) ----------
-// valla de madera blanca entre la acera y el jardín de Marlon (a lo largo de z, en x = SX + 17)
-const FENCE = P_((() => { const g = new THREE.Group(); const w = mat(0xf8f6f0, { roughness: .6 }); for (let k = 0; k < 15; k++) { box(.5, 3.2, .8, w, .08, g, 0, 1.6, -14 + k * 2); const t = new THREE.Mesh(new THREE.ConeGeometry(.45, .7, 4), w); t.position.set(0, 3.5, -14 + k * 2); t.rotation.y = PI / 4; g.add(t); }
-  for (const y of [1, 2.4]) box(.3, .4, 30, w, .05, g, -.3, y, 0); return castSh(g); })());
-// cartelitos de lo que robó Marlon (4): gnomo, bici, maceta, buzón
-const LOOT = [0xd8323a, 0x2a6ad8, 0xffb020, 0x2ab86a].map((c, i) => P_(castSh((() => { const g = new THREE.Group(); if (i === 0) { cyl(.6, .8, 1.8, mat(0x2a6ad8), 10, g, 0, .9, 0); sphere(.55, mat(0xf2c4a0), g, 0, 2.2, 0, 10, 8); const h = new THREE.Mesh(new THREE.ConeGeometry(.6, 1.4, 10), mat(0xd8323a)); h.position.y = 3.1; g.add(h); }
-  else if (i === 1) { for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.TorusGeometry(1, .12, 6, 20), mat(0x1a1a1a)); w.position.set(s * 1.3, 1, 0); g.add(w); } box(2.6, .2, .2, mat(c), .05, g, 0, 1.6, 0); }
-  else if (i === 2) { cyl(.9, .7, 1.4, mat(0xb85a2a), 10, g, 0, .7, 0); sphere(1, mat(0xff6aa8), g, 0, 2, 0, 8, 6); }
-  else { cyl(.12, .12, 3, mat(0x2a2a30), 6, g, 0, 1.5, 0); box(1.4, 1.1, 2, mat(0xffd23f), .2, g, 0, 3.4, 0); } return g; })())));
-// marco de cámara de vigilancia (2D): REC parpadeando, hora, esquinas
-const cctv = (T, txt) => FX2D.push(c => { c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 8; const m = 70, l = 110;
-  for (const [x, y, dx, dy] of [[m, m + 120, 1, 1], [W - m, m + 120, -1, 1], [m, H - m - 380, 1, -1], [W - m, H - m - 380, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * l); c.lineTo(x, y); c.lineTo(x + dx * l, y); c.stroke(); }
-  c.font = `700 56px ${FONT}`; c.textBaseline = 'middle'; if (Math.floor(T * 2) % 2) { c.fillStyle = '#ff2020'; c.beginPath(); c.arc(m + 50, m + 170, 18, 0, 7); c.fill(); } c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText('REC', m + 80, m + 172);
-  c.textAlign = 'right'; c.font = `700 40px ${FONT}`; c.fillText(txt, W - m - 20, m + 172); c.fillStyle = 'rgba(255,255,255,.05)'; for (let y = 0; y < H; y += 6) c.fillRect(0, y, W, 2); c.restore(); });
-// cronómetro de entrenamiento (2D)
-const stopwatch = (s, k) => badge('num', s, W / 2, H * .14, k);
+// =============================== GANCHO ===============================
+// 1 «In dieser Stadt»: la plaza de Kronstadt con la reina dorada gigante en el centro. La Präsidentin camina hacia nosotros,
+// dos padres con barriga de embarazo y delantal le hacen una reverencia a cada lado; el pueblo alrededor. Golpe de zoom + acercamiento.
+shot(0, 'C', 'hook', L => { stadt(L, 'day', 'koenigin'); put(QSTAT, 0, 8.6, 14, 0); actuar(QSTAT, 0, [[0, { aRx: 2.9, aRz: .15, aRe: .1, aLx: .3, aLz: .1 }]], { T: 0 });
+  show(GLOBE, 0, 0, 0, L.T * .8, 3.2); GLOBE.position.copy(handW(QSTAT)).add(V(0, 2.8, 0));
+  walk(praes, L, 0, 27, 0, 2.6, 0, { expr: 'smug', mouth: 'smile', pose: { aLx: .2 } }); FACES.push(praes);
+  const bow = clamp(L.lt / .35); [[VAETER[0], -4.4, 31.5, .5], [VAETER[1], 4.4, 31.5, -.5]].forEach(([c, x, z, ry], i) => { pose(c, x, 0, z, ry, L, { lean: .55 * bow, headX: .4 * bow, aLx: .3, aRx: .3, crouch: .05 }, 'happy', { mouth: 'smile' }); wob(c, L.T + i); });
+  crowdBox(L, -26, 26, 20, 28, 8, 3, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 3, 50), list: [...DAMEN, ...EXS] }); crowdBox(L, -30, 30, -8, 6, 6, 4, { mode: 'walk', list: EXS.slice(6) });
+  cm([0, 5.6, 60, 0, 11, 20, 54], [0, 5.4, 56, 0, 11, 20, 54], L.k, easeOut); SHC = V(0, 0, 28); },
+  [[.3, 'cloth', .5], [.4, 'cheer', .4]]);
+// 2 «regieren Frauen die Welt»: la estatua dorada gira el globo en su mano; contrapicado girando alrededor; las mujeres aplauden abajo
+shot(.84, 'W', null, L => { stadt(L, 'day', 'koenigin'); put(QSTAT, 0, 8.6, 14, 0); actuar(QSTAT, 0, [[0, { aRx: 2.9, aRz: .15, aRe: .1, aLx: .3, aLz: .1 }]], { T: 0 });
+  show(GLOBE, 0, 0, 0, L.T * 3, 3.2); GLOBE.position.copy(handW(QSTAT)).add(V(0, 2.8, 0));
+  crowdAt(L, 0, 14, 10, 9, 13, 5, { mode: i => i % 2 ? 'cheer' : 'clap', list: [...DAMEN, ...MAED], full: false, gap: .9 });
+  orb(L.k, V(0, 21, 14), null, [52, .3, .12, 50], [46, -.2, .2, 50]); SHC = V(0, 0, 14); confetti(V(0, 0, 18), L.t0 + .3, L.T, 40, 18); },
+  [[.1, 'choir', .5], [.2, 'sparkle', .6], [.5, 'cheer', .5], [.9, 'confetti', .5]]);
+// 3 «Frauen sind Präsidentinnen»: la Präsidentin en el atril delante del palacio, golpea el atril con el puño; banner PRÄSIDENTIN; confeti y aplausos
+shot(2.44, 'Z', 'punch', L => { stadt(L, 'day', 'praes'); show(ATRIL, 0, 0, -30);
+  const hit = L.lt > .55 && L.lt < .75; show(TISCH, 0, 0, -32.4, 0, .45); pose(praes, 0, 1.25, -32.4, 0, L, hit ? { aRx: 1.3, aRe: .3, aLx: .9, aLe: .9, lean: .12 } : FIST(L.T), 'determined', { mouth: kitLips(L.T, spoken(L.t0 - 2, L.t0)) || 'open_smile' });
+  crowdBox(L, -16, -6, -24, -16, 4, 6, { mode: i => i % 2 ? 'cheer' : 'clap', face: V(0, 3, -30), list: DAMEN }); crowdBox(L, 6, 16, -24, -16, 4, 7, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, -30), list: MAED });
+  cm([0, 8.4, -17, 0, 6.4, -32, 42], [0, 8.2, -19.5, 0, 6.4, -32, 42], L.k); SHC = V(0, 0, -28); confetti(V(0, 0, -26), L.t0, L.T, 50, 16); },
+  [[.05, 'applause', .5], [.62, 'table_bang', .8], [.7, 'cheer', .5], [.3, 'party_horn', .4]]);
+// 4 «Polizistinnen»: dos policías delante del coche patrulla: una toca el silbato y para el tráfico con la mano, la otra saluda
+shot(3.96, 'S', null, L => { stadt(L); show(POLCAR, 0, 0, 52, .5);
+  pose(pol1, -2.2, 0, 60, .25, L, { aRx: 2.8, aRz: .15, aRe: .1, aLx: 1.3, aLe: 1.7, aLz: -.3 }, 'determined', { mouth: 'o' }); attach(WHISTLE, pol1.head, [0, .3, .82], [0, 0, 0], 1);
+  pose(pol2, 2.4, 0, 60, -.25, L, { aRx: 2.4, aRz: -.6, aRe: 2.4, aLx: .2 }, 'smug', { mouth: 'smile' });
+  crowdBox(L, -20, 20, 30, 40, 5, 8, { mode: 'walk', list: EXS.slice(2) }); cm([-3, 5.2, 76, 0, 4.4, 58, 46], [2, 4.8, 73, 0, 4.4, 58, 46], L.k); SHC = V(0, 0, 58); },
+  [[.05, 'whistle', .7], [.2, 'siren', .25], [.5, 'click_set', .4]]);
+// 5 «und Milliardärinnen»: la millonaria con vestido dorado delante de su deportivo dorado lanza billetes al aire; lluvia de billetes y monedas; caja registradora
+shot(4.84, 'F', null, L => { stadt(L, 'day', 'koenigin'); show(GOLDCAR, 5.5, 0, 38, -.6);
+  const t = L.lt; pose(milli, -1.2, 0, 44, .15, L, t < .15 ? { aLx: 1.2, aRx: 1.2, aLe: 1, aRe: 1 } : { aLx: 2.9, aRx: 2.9, aLz: .4, aRz: .4, aLe: .2, aRe: .2, headX: -.15 }, 'joy', { mouth: 'open_smile' });
+  notesThrow(V(-1.2, 7, 44.5), L.t0 + .15, L.T, 30, { seed: 5 }); coinBurst(V(-1.2, 6.5, 44.5), L.t0 + .2, L.T, 12, 0, { vy: 12, spread: 5 });
+  cm([0, 4.2, 59, -.6, 5.2, 42, 46], [.6, 3.8, 56, -.6, 5.4, 42, 46], L.k); SHC = V(0, 0, 42); top('€€€', (t - .1) * 4, 'gold', .14, 1.2); },
+  [[.12, 'cash_reg', .9], [.18, 'money_rain', .7], [.25, 'coins', .6], [.6, 'laugh_old', .3]]);
+// 6 «Männer bleiben zu Hause»: en la puerta de casa, el padre (barriga y delantal, bebé en brazos) dice adiós; ella se va con el maletín
+shot(5.83, 'R', null, L => { strasseS(L); const v = VAETER[2], X = STX;
+  pose(v, X - 22.6, 2.4, 0, PI / 2 - .25, L, { ...WAVE(L.T), aLx: 1.2, aLe: 1.6, aLz: -.2 }, 'happy', { mouth: 'open_smile' }); wob(v, L.T); const b = BABIES[0], ry = v.root.rotation.y; pose(b, 0, 0, 0, 0, L, { aLx: 2.6, aRx: 2.6 }, 'joy', { mouth: 'open_smile' }); b.root.position.set(v.root.position.x + Math.sin(ry) * 1.6 + Math.cos(ry) * .9, 2.4 + 3.0, v.root.position.z + Math.cos(ry) * 1.6 - Math.sin(ry) * .9); b.root.rotation.y = ry;
+  walk(DAMEN[1], L, X - 15, 1.5, PI * .92, 2.4, 1, { expr: 'happy', mouth: 'smile', pose: { aRx: .15 } }); attach(KOFFER, DAMEN[1].aR.hand, [0, -.25, .1], [0, 0, 0], 1); FACES.push(DAMEN[1]);
+  cm([X - 9.5, 7.4, 9.5, X - 21.4, 6.2, .6, 46], [X - 10.5, 7.2, 8.5, X - 21.4, 6.2, .6, 46], L.k); SHC = V(X - 20, 0, 0); },
+  [[.05, 'door_open', .6], [.2, 'steps', .4], [.4, 'baby_gasp', .4], [.7, 'birds', .3]]);
+// 7 «kochen»: el padre da la vuelta a la tortita en la sartén (sube girando y cae)
+shot(7.02, 'C', 'punch', L => { kuecheS(L); const v = VAETER[3], X = KX0 - 12.6, t = L.lt;
+  pose(v, X, 0, -6, PI / 2, L, { aRx: 1.25 + (t > .1 && t < .25 ? .35 : 0), aRe: .5, aLx: .4, headX: -.1 - (t > .15 ? .25 : 0) }, 'happy', { mouth: 'open_smile' }); wob(v, L.T);
+  show(PAN, X + 2.4, 6.3, -6, PI / 2); const pc = PAN.userData.pc; const u = clamp((t - .12) / .36); pc.position.y = .2 + 4 * 2.6 * u * (1 - u); pc.rotation.z = u * PI * 2;
+  cm([KX0 - .5, 10.4, -1.2, X + 1.6, 7.6, -6, 46], [KX0 - 1.5, 10.2, -1.8, X + 1.6, 7.6, -6, 46], L.k); },
+  [[.02, 'pan_sizzle', .7], [.14, 'whoosh_up', .5], [.46, 'plate_slide', .4]]);
+// 8 «putzen»: el padre friega el suelo con la fregona, deja el suelo brillando (destellos)
+shot(7.52, 'W', null, L => { kuecheS(L); noTable(); const v = VAETER[1], sw = Math.sin(L.T * 9);
+  pose(v, KX0 + 2 + sw * .5, 0, 5, .85 + sw * .1, L, { aRx: .9 + sw * .3, aLx: .9 - sw * .3, aRe: .8, aLe: .8, aRz: -.3, aLz: -.3, lean: .2 }, 'happy', { mouth: 'smile' }); wob(v, L.T);
+  show(MOP, 0, 0, 0, 0); MOP.position.copy(handW(v)).add(V(0, -5.4, .6)); MOP.rotation.set(.25, 0, sw * .3);
+  for (let i = 0; i < 4; i++) badge3('q', '✦', V(KX0 + 3 + (i - 1.5) * 2.2, .6, 7 + (i % 2)), (L.lt - i * .1) * 4, .35);
+  cm([KX0 + 12, 9, 12.5, KX0 + 2.6, 4.4, 5, 48], [KX0 + 11, 8.8, 13, KX0 + 2.6, 4.4, 5, 48], L.k); },
+  [[.02, 'water_slosh', .5], [.2, 'brush', .6], [.4, 'sparkle', .6]]);
+// 9 «und ziehen die Kinder groß»: en la plaza, tres padres con cochecitos; el del centro lanza a su bebé al aire y lo recoge; los bebés ríen
+shot(8.02, 'Z', null, L => { stadt(L); const t = L.lt;
+  [[VAETER[0], -7, 44, .3, 0], [VAETER[2], 7, 44, -.3, 2]].forEach(([v, x, z, ry, pi]) => { walk(v, L, x, z, ry + PI * 0, 1.2, pi, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.2, aRx: 1.2, aLe: .5, aRe: .5 } }); FACES.push(v); wob(v, L.T + pi);
+    const pr = PRAMS[pi]; show(pr, 0, 0, 0, ry - PI / 2); pr.position.copy(v.root.position).add(V(Math.sin(ry) * 4.2, 0, Math.cos(ry) * 4.2)); });
+  const v = VAETER[3]; const up = clamp((t - .15) / .7), yb = 4 * 3 * up * (1 - up); pose(v, 0, 0, 48, 0, L, { aLx: 2.6 - (up > 0 && up < 1 ? .3 : 0), aRx: 2.6 - (up > 0 && up < 1 ? .3 : 0), aLz: .1, aRz: .1, aLe: .3, aRe: .3, headX: -.25 }, 'joy', { mouth: 'open_smile' }); wob(v, L.T);
+  const b = BABIES[1]; pose(b, 0, 0, 0, 0, L, { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5, lLx: .4, rLx: -.4 }, 'joy', { mouth: 'open_smile', eyes: 'happy' }); b.root.position.set(0, 7.4 + yb, 48.6); b.root.rotation.x = Math.sin(up * PI) * .4;
+  crowdBox(L, -24, 24, 22, 30, 6, 9, { mode: 'walk', list: EXS }); cm([0, 4.6, 66, 0, 7.4, 46, 50], [0, 4.4, 64, 0, 7.4, 46, 50], L.k); SHC = V(0, 0, 46); },
+  [[.05, 'wheels', .4], [.16, 'whoosh_up', .5], [.3, 'kids_laugh', .5], [.85, 'hug', .4]]);
+// 10 «Und ja: Hier werden»: los cuatro padres embarazados caminan hacia la cámara, orgullosos, acariciándose la barriga
+shot(9.2, 'I', null, L => { stadt(L, 'day', 'koenigin'); VAETER.slice(0, 3).forEach((v, i) => { walk(v, L, (i - 1) * 3.6, 36 + (i === 1 ? 1.2 : 0), 0, 2.2, i, { expr: 'happy', mouth: 'smile', pose: { ...BELLY, aRx: .7 + Math.sin(L.T * 6 + i) * .15 } }); FACES.push(v); wob(v, L.T + i, .04); });
+  crowdBox(L, -26, 26, 8, 18, 6, 11, { mode: 'look', list: DAMEN, expr: 'happy' }); cm([0, 5.6, 58, 0, 4.8, 37, 50], [0, 5.4, 55, 0, 4.8, 37, 50], L.k, easeOut); SHC = V(0, 0, 38); },
+  [[.05, 'steps', .5], [.4, 'hmm', .3], [.8, 'heartbeat', .4]]);
+// 11 «Männer schwanger»: primer plano de un padre que se acaricia la barriga; la barriga da una patada (bote) y le salen corazones
+shot(10.36, 'C', 'punch', L => { stadt(L); const v = VAETER[0]; pose(v, 0, 0, 40, 0, L, { ...BELLY, aRx: .6 + Math.sin(L.T * 5) * .12, headX: .15 }, 'joy', { mouth: 'open_smile', eyes: 'happy' });
+  const kick = Math.max(0, Math.sin((L.lt - .35) * 14)) * (L.lt > .35 && L.lt < .6 ? 1 : 0); v.belly.scale.set(1 + kick * .1, 1 + kick * .06, 1 + kick * .16);
+  for (let i = 0; i < 3; i++) badge3('heart', '', hp(v).add(V((i - 1) * 1.6, 2 + i * .5, 0)), (L.lt - .3 - i * .12) * 4, .45);
+  onBody(v, 11, 0, .05, 40, L.k, 9.5, null, 2.8); SHC = V(0, 0, 40); },
+  [[.05, 'heartbeat', .6], [.38, 'boing_metal', .5], [.5, 'aah', .4]]);
+// 12 «Nicht Frauen»: una mujer con su helado se ríe y niega con el dedo, se da palmaditas en la tripa plana
+shot(11.22, 'S', null, L => { stadt(L); const d = DAMEN[3], t = L.lt;
+  pose(d, 0, 0, 42, 0, L, { aRx: 1.9, aRz: -.25, aRe: 1.5 + Math.sin(L.T * 16) * .2, aLx: .6, aLz: -.3, aLe: 1.2, headY: Math.sin(L.T * 10) * .25 }, 'happy', { mouth: 'grin' });
+  crowdBox(L, -18, 18, 20, 30, 5, 12, { mode: 'walk', list: EXS.slice(3) }); onBody(d, 12, .15, .06, 42, L.k, 10.5, -.1, 3); SHC = V(0, 0, 42); },
+  [[.05, 'laugh_old', .3], [.3, 'tick', .5], [.5, 'tick', .5]]);
+// 13 «Mein Vater war sogar schwanger»: Papa en la cocina con una barriga enorme, las dos manos encima; la barriga se mueve; acercamiento lento
+shot(12.04, 'W', 'slow', L => { kuecheS(L); noTable(); pose(papa, KX0, 0, 4, 0, L, { ...BELLY, aRx: .62 + Math.sin(L.T * 4) * .1 }, 'happy', { mouth: 'smile' }); wob(papa, L.T, .05, 6);
+  onBody(papa, 14, .2, .08, 44, L.k, 11, .05, 3); },
+  [[.1, 'heartbeat', .5]]);
+// 14 «Mit Drillingen»: el monitor de la ecografía: tres bebés; Papa al lado señala con la boca abierta; «3»
+shot(13.36, 'F', 'punch', L => { kuecheS(L); noTable(); show(ECHO, KX0 + 2.0, 0, -1.8, -.2, .72); pose(papa, KX0 - 1.9, 0, -1, .35, L, { aRx: 1.5, aRz: -.4, aRe: .1, aLx: .7, aLz: -.3, aLe: 1.3 }, 'shock', { mouth: 'open_smile' }); wob(papa, L.T, .06, 12);
+  for (let i = 0; i < 3; i++) badge3('gold', String(i + 1), V(KX0 + 2.0 + (i - 1) * 1.2, 9.6, -1.4), (L.lt - .1 - i * .15) * 5, .6);
+  cm([KX0, 7, 13.4, KX0, 5.4, -1.2, 50], [KX0, 7, 12.6, KX0, 5.4, -1.2, 50], L.k); },
+  [[.1, 'pling', .6], [.25, 'pling', .6], [.4, 'pling', .7], [.5, 'baby_gasp', .4]]);
+// convertible: el Porsche sin techo ni cristal (para ver a Mama al volante)
+PORSCHE.traverse(m => { if (m.isMesh && Math.abs(m.position.z + .8) < .05 && m.position.y > 2.5) m.visible = false; });
+// a la mesa: yo me siento al fondo (z = -5.6, de cara a la cámara); Papa de pie a mi lado
+const ICHSIT = (L, pz = {}, ry = 0) => { sit(ich, KX0 - 3.4, 2.9, -5.6, ry, L, pz); FACES.push(ich); };
+const FOODON = (n = 6) => FOOD.forEach((f, i) => { if (i < n) show(f, KX0 + [.4, -1.2, 2.6, 4.4, 5.6, -5.8][i], 4.75, [-1.2, 2.2, 1.2, -1.6, 1.8, 2.4][i], 0, 1.1); });
+// 15 «Jeden Morgen fuhr meine Mutter»: en la puerta de casa, Mama (traje burdeos, maletín) le da un beso a Papa y se va escalones abajo; los dos de tres cuartos
+shot(14.18, 'G', null, L => { strasseS(L, 'dawn'); const X = STX, t = L.lt;
+  pose(papa, X - 22.6, 2.4, -1.5, PI / 2 - .75, L, t < .5 ? { aLx: .9, aRx: .9, aLe: 1.2, aRe: 1.2, aLz: -.2, aRz: -.2, lean: .1 } : WAVE(L.T), 'happy', { mouth: t < .5 ? 'o' : 'open_smile', eyes: t < .5 ? 'closed' : undefined }); wob(papa, L.T);
+  const k = clamp((t - .5) / .5); put(mama, X - 20.4 + k * 2.2, 2.4 - k * 1.6, 1.3 + k * 1.4, t < .5 ? PI / 2 + .75 : PI / 2 - .1); 
+  actuar(mama, 0, [[0, t < .5 ? { lean: .22, headX: .1, aRx: .2 } : { ...walkP(L.T, 3), aRx: .2 }]], { T: L.T }); cara(mama, L.T, { expr: 'happy', mouth: t < .5 ? 'o' : 'smile', eyes: t < .5 ? 'closed' : undefined }); FACES.push(mama);
+  attach(KOFFER, mama.aR.hand, [0, -.25, .1], [0, 0, 0], 1); if (t > .2 && t < .6) badge3('heart', '', V(X - 21.4, 9, 0), (t - .2) * 5, .5);
+  cm([X - 7.5, 6.8, .4, X - 21.2, 5.6, .2, 44], [X - 8.5, 6.6, .6, X - 21.2, 5.6, .2, 44], L.k); SHC = V(X - 20, 0, 0); },
+  [[.25, 'hug', .5], [.55, 'steps', .5], [.8, 'birds', .3]]);
+// 16 «mit ihrem Porsche ins Büro»: el Porsche plateado descapotable arranca y pasa; Mama al volante saluda; polvo
+shot(15.28, 'W', null, L => { strasseS(L, 'dawn'); const X = STX, t = L.lt, z = -6 + 26 * t * t; show(PORSCHE, X + 4, 0, z, 0);
+  sit(mama, X + 4 - 1.1, 1.9, z - .4, 0, L, { aRx: 1.1, aRe: 1, aLx: 2.6, aLz: .3 + Math.sin(L.T * 12) * .3, aLe: .4 }); cara(mama, L.T, { expr: 'joy', mouth: 'open_smile' }); FACES.push(mama);
+  dust(V(X + 4, 0, z - 6), L.t0, L.T, 10, 1); cm([X - 8, 5.2, 16, X + 3, 3.2, z, 46], [X - 8.5, 5, 17, X + 3, 3.2, z, 46], L.k); SHC = V(X + 4, 0, z); },
+  [[.02, 'ignite', .6], [.15, 'car', .8], [.6, 'car_pass', .6]]);
+// 17 «während Papa mit dem Thermomix»: Papa (tres cuartos) pulsa el botón de la Thermomix; la pantalla pasa a START; la máquina vibra
+shot(16.63, 'I', null, L => { kuecheS(L); noTable(); const t = L.lt, TX = KX0 - 13.4; show(TMX, TX, 6.4, -2, PI / 2 + .3, 1.1);
+  TMX.userData.scr.userData.draw((c, w, h) => { c.fillStyle = '#0a2a1a'; c.fillRect(0, 0, w, h); c.fillStyle = '#5aff9a'; c.font = `700 52px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t > .4 ? 'START' : '10:00', w / 2, h / 2 + 2); });
+  TMX.position.y = 6.4 + (t > .45 ? Math.sin(L.T * 60) * .03 : 0); put(papa, KX0 - 11.4, 0, -3.8, .95); FACES.push(papa);
+  const btn = TMX.localToWorld(V(.6, .66, 2.0)); if (t < .45) { reach(papa, btn.clone().add(V(0, .15, 0)), { aRx: .3, headX: .25, headY: .5, lean: .08 }, 'L', .4); } else actuar(papa, 0, [[0, { aLx: .3, aRx: 2.6, aRz: .3, aRe: .3 }]], { T: L.T });
+  cara(papa, L.T, { expr: 'happy', mouth: t < .45 ? 'flat' : 'open_smile' }); wob(papa, L.T);
+  cm([KX0 - 1.6, 8.4, 7.4, KX0 - 12, 6.4, -3, 50], [KX0 - 2.4, 8.2, 6.6, KX0 - 12, 6.4, -3, 50], L.k); },
+  [[.4, 'button', .7], [.48, 'machine_hum', .6], [.6, 'power_on', .4]]);
+// 18 «in zehn Minuten»: la pantalla de la Thermomix cuenta atrás a toda velocidad 10:00 → 0:00, vapor; «10 MIN»
+shot(17.81, 'Z', 'punch', L => { kuecheS(L); const X = KX0 - 12.6, t = L.lt; show(TMX, X, 6.4, -4, PI / 2, 1.1); const s = Math.max(0, Math.round(600 * (1 - t)));
+  TMX.userData.scr.userData.draw((c, w, h) => { c.fillStyle = '#0a2a1a'; c.fillRect(0, 0, w, h); c.fillStyle = '#5aff9a'; c.font = `700 56px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, w / 2, h / 2 + 2); });
+  TMX.position.y = 6.4 + Math.sin(L.T * 60) * .04; for (let i = 0; i < 8; i++) { const d = DUST[i], k = (L.T * .9 + i / 8) % 1; d.visible = true; d.position.set(X + Math.sin(i * 2) * .5, 11.2 + k * 4, -4 + Math.cos(i * 3) * .5); d.scale.setScalar(.6 + k * 1.2); d.material.opacity = .45 * (1 - k); }
+  cm([X + 7.4, 9.4, -2.2, X + .5, 8.4, -4, 40], [X + 6.2, 9.2, -2.6, X + .5, 8.4, -4, 40], L.k); top('10 MIN', (t - .05) * 4, 'cyan', .17, 1); },
+  [[.02, 'counter_fast', .7], [.3, 'steam', .5], [.6, 'clock_tick', .5]]);
+// 19 «Frühstück für uns alle zauberte»: la mesa se llena por arte de magia (tortitas, huevos, zumo, cruasanes, leche, fruta, bizcocho); Papa la presenta abriendo los brazos
+shot(18.51, 'F', null, L => { kuecheS(L); KU.LMP.visible = false; KU.CH.slice(0, 2).forEach(c => c.visible = false); const t = L.lt;
+  const SP = [[-4.4, -1.6], [-1.6, 1.6], [1.2, -1.8], [3.8, 1.4], [5.4, -1.2], [-5.2, 1.6], [0, -.2]];
+  FOOD.forEach((f, i) => { const k = clamp((t - i * .14) * 6); if (k <= 0) return; show(f, KX0 + SP[i][0], 4.75, SP[i][1], 0, spring(k) * 1.2); if (k < 1) badge3('q', '✦', V(KX0 + SP[i][0], 6.5, SP[i][1]), k * 3, .4); });
+  pose(papa, KX0 + .6, 0, -8.2, 0, L, { aLx: 1.5, aRx: 1.5, aLz: .7, aRz: .7, aLe: .2, aRe: .2 }, 'joy', { mouth: 'open_smile' }); wob(papa, L.T);
+  cm([KX0, 13.4, 11.8, KX0, 5.4, -3, 48], [KX0, 13, 11.2, KX0, 5.4, -3, 48], L.k); },
+  [[.02, 'magic_hit', .5], [.1, 'pop', .5], [.24, 'pop', .5], [.38, 'pop', .5], [.52, 'pop', .5], [.66, 'pop', .5], [.8, 'pop', .5], [.94, 'sparkle', .5]]);
+// 20 «Eines Tages fragte ich ihn»: yo, sentado al fondo de la mesa, levanto la mano para preguntar; Papa a mi lado me sirve zumo
+shot(20.11, 'S', null, L => { kuecheS(L); KU.LMP.visible = false; KU.CH.slice(0, 2).forEach(c => c.visible = false); FOODON(); ICHSIT(L, { aRx: 2.3, aRz: .1, aRe: .5, aLx: 1.3, aLe: 1.2 }, .25); cara(ich, L.T, { expr: 'confused', mouth: 'flat' });
+  pose(papa, KX0 + .6, 0, -7.4, -.35, L, { aRx: 1.3, aRe: .9, aLx: .5, headY: .5 }, 'warm', { mouth: 'smile' }); wob(papa, L.T);
+  cm([KX0 - 1.4, 10.6, 5.6, KX0 - 1.4, 6.2, -6.4, 46], [KX0 - 1.6, 10.4, 4.8, KX0 - 1.4, 6.2, -6.4, 46], L.k); },
+  [[.1, 'chair_roll', .4], [.4, 'pour', .5], [.8, 'cloth', .4]]);
+// 21 «„Papa, warum darf ein Mann eigentlich»: yo de frente hablando, con un «?» que salta
+shot(21.46, 'C', 'punch', L => { kuecheS(L); closeK(); ICHSIT(L, { aRx: 1.4, aRz: -.1, aRe: 1.2 + Math.sin(L.T * 7) * .2, aLx: 1.1, aLe: 1.3 }, 0); talk(ich, L.T, L.t0, L.t1, 'confused');
+  badge3('q', '?', hp(ich).add(V(1.6, 2.2, 0)), (L.lt - .2) * 4, .8); onFace(ich, 6.2, .1, .6, 40, L.k, 5.4); },
+  [[.2, 'pop', .5], [.6, 'hmm', .3]]);
+// 22 «nicht Präsident werden?»: yo de pie en la silla, la cuchara de micrófono, «doy un discurso»; Papa se lleva las manos a la cara
+shot(23.05, 'W', null, L => { kuecheS(L); closeK();
+  pose(ich, KX0 - 3.4, 2.9, -5.6, .15, L, { ...FIST(L.T), aLx: 1.6, aLe: 1.6, aLz: -.3 }, 'joy', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'open_smile' }); attach(SPOON, ich.aL.hand, [0, -.25, .2], [-.8, 0, 0], .9);
+  pose(papa, KX0 - .2, 0, -5.4, -.5, L, { aLx: 2.3, aRx: 2.3, aLz: -.3, aRz: -.3, aLe: 2.2, aRe: 2.2, headX: .1 }, 'shock', { mouth: 'grimace' }); wob(papa, L.T, .07, 14);
+  cm([KX0 - 1.8, 8.8, 8, KX0 - 1.8, 7.4, -5.6, 48], [KX0 - 2, 8.6, 7.2, KX0 - 1.8, 7.4, -5.6, 48], L.k); },
+  [[.05, 'chair_roll', .5], [.2, 'cheer', .25], [.6, 'gasp', .5]]);
+// 23 «Sofort hielt er mir den Mund zu»: Papa me tapa la boca con la mano (golpe de zoom); los dos de tres cuartos
+shot(24.2, 'C', 'punch', L => { kuecheS(L); closeK(); ICHSIT(L, { aLx: .6, aRx: .6, lean: -.1 }, .35); cara(ich, L.T, { expr: 'shock', eyes: 'wide', mouth: 'flat' });
+  put(papa, KX0 - 1.1, 0, -4.9, -1.3); const m = ich.head.localToWorld(V(0, .4, .9)); reach(papa, m, { lean: .12, aLx: .5, aLe: 1.1, headY: -.2 }, 'R', .2); const d = m.clone().sub(handW(papa)); d.y = 0; if (d.length() > 1.2) d.setLength(1.2); papa.root.position.add(d);
+  cara(papa, L.T, { expr: 'worried', mouth: 'grimace' }); FACES.push(papa); wob(papa, L.T);
+  cm([KX0 - .6, 7.6, 6.4, KX0 - 2.4, 5.8, -5.4, 44], [KX0 - .8, 7.4, 5.6, KX0 - 2.4, 5.8, -5.4, 44], L.k); },
+  [[.02, 'slap', .7], [.1, 'gasp', .4]]);
+// 24 «„Elias.»: Papa de cerca, serio, susurra mirando de reojo a la ventana
+shot(25.48, 'R', null, L => { kuecheS(L); noTable(); pose(papa, KX0 - .5, 0, -2, -.2, L, { lean: .2, headX: .2, headY: Math.sin(L.T * 2) * .15, aRx: .9, aRe: 1.3 }, 'worried', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'flat', eyes: L.lt > .4 ? 'side_l' : 'worried' }); wob(papa, L.T);
+  onFace(papa, 6.4, -.2, -.8, 40, L.k, 5.6); sweat(papa, L.T, 2); },
+  [[.02, 'whisper', .5]]);
+// 25 «Stell diese Frage nie wieder.»: Papa con el dedo en los labios («psst»), gotas de sudor; yo asiento con miedo
+shot(26.31, 'Z', null, L => { kuecheS(L); closeK(); ICHSIT(L, { aLx: .6, aRx: .6, headX: Math.sin(L.T * 12) * .15 }, .35); cara(ich, L.T, { expr: 'worried', mouth: 'flat' });
+  pose(papa, KX0 + .4, 0, -6.4, -.55, L, { aRx: 2.25, aRz: -.75, aRe: 2.4, aLx: .5, lean: .15 }, 'worried', { mouth: 'o' }); wob(papa, L.T); sweat(papa, L.T, 2);
+  cm([KX0 - 1.4, 7.8, 7.6, KX0 - 1.4, 5.8, -6, 46], [KX0 - 1.6, 7.6, 6.8, KX0 - 1.4, 5.8, -6, 46], L.k); },
+  [[.1, 'whisper', .5], [.6, 'shiver', .4]]);
+// 26 «Schon gar nicht draußen.»: fuera, la policía pasa por delante de casa y mira la ventana con sospecha
+shot(27.87, 'S', null, L => { strasseS(L); const X = STX; walk(pol1, L, X - 13.2, -4, 0, 2.2, 1, { expr: 'sus', mouth: 'flat', pose: { headY: .7, aRx: .2 } }); FACES.push(pol1);
+  crowdBox(L, X - 2, X + 8, -14, 6, 3, 14, { mode: 'walk', list: EXS.slice(8) }); onBody(pol1, 13, 1.0, .08, 44, L.k, 11.5, .85); SHC = V(X - 14, 0, 0); },
+  [[.05, 'steps', .5], [.4, 'creepy_ting', .4]]);
+// 27 «Ich verstand nicht, warum.»: yo, confundido, con signos de interrogación; acercamiento lento
+shot(29.0, 'B', 'slow', L => { kuecheS(L); closeK(); ICHSIT(L, { aRx: 2.0, aRz: -.3, aRe: 2.2, headX: .1, headY: Math.sin(L.T * 1.4) * .2 }, 0); cara(ich, L.T, { expr: 'confused', mouth: 'flat' });
+  for (let i = 0; i < 3; i++) badge3('q', '?', hp(ich).add(V((i - 1) * 1.8, 2.2 + (i % 2) * .6, 0)), (L.lt - i * .2) * 3, .55 + i * .1); onFace(ich, 7, .2, .4, 40, L.k, 5.8); },
+  [[.1, 'hmm', .4]]);
+// ---------- b: escuela, la carta dorada y «las mujeres eligen» (30,13 – 59,45 s) ----------
+const FLAG = P_(new THREE.Group()); cyl(.1, .1, 8, mat(0xe8b830, { metalness: .8, roughness: .2 }), 8, FLAG, 0, 4, 0); { const f = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.2, 8, 1), new THREE.MeshStandardMaterial({ map: canvasTex(128, 84, (c, w, h) => { c.fillStyle = '#c81e2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(34, 56); for (let k = 0; k <= 4; k++) c.lineTo(34 + k * 15, 56 - (k % 2 ? 10 : 30)); c.lineTo(94, 56); c.closePath(); c.fill(); c.fillRect(34, 56, 60, 10); }), side: THREE.DoubleSide, roughness: .8 })); f.position.set(1.75, 6.8, 0); f.userData.noOutline = true; FLAG.add(f); FLAG.userData.f = f; }
+const LAP = P_(laptop(scene)); const CAKE2 = P_(new THREE.Group()); cake(CAKE2, 0, 1.2); castSh(CAKE2);
+const DIAPERS = Array.from({ length: 3 }, () => P_(windel(scene, 1)));
+const BOTTLE = P_(new THREE.Group()); cyl(.3, .3, 1.2, mat(0xf4f8ff, { roughness: .1, transparent: true, opacity: .85 }), 12, BOTTLE, 0, .6, 0); cyl(.2, .12, .5, mat(0xffc0a0), 10, BOTTLE, 0, 1.45, 0);
+const POSTBIKE = P_(new THREE.Group()); bike(POSTBIKE, 0xffcc1a, 1); castSh(POSTBIKE); { const bag = box(1.8, 1.4, 1.2, mat(0xffcc1a, { roughness: .6 }), .2, POSTBIKE, 0, 2.6, -2.4); }
+const BRIEFE = Array.from({ length: 6 }, () => P_(goldBrief(scene, 1)));
+const BRIEFO = P_(briefOffen(scene, 1));
+const GLOBE2 = P_(sphere(1, new THREE.MeshStandardMaterial({ map: GLOBET, roughness: .4 }), scene, 0, 0, 0, 28, 18));
+// alumnos sentados en los pupitres del aula: lista de [personaje, pupitre (0–8)], todos mirando a la pizarra (-z)
+const DESKS = [[-11, -2], [0, -2], [11, -2], [-11, 6], [0, 6], [11, 6], [-11, 14], [0, 14], [11, 14]];
+function sitzen(L, list, mode = 'neutral') { list.forEach(([c, d], i) => { const [x, z] = DESKS[d]; sit(c, KLX + x + (i % 2 ? .4 : -.4), 2.45, z + 2.8, PI, L, mode === 'laugh' ? { ...LAUGH(L.T + i), lLx: 1.5, rLx: 1.5 } : mode === 'clap' ? { aLx: 1.3, aRx: 1.3, aLz: -.2 - Math.sin(L.T * 14 + i) * .25, aRz: -.2 - Math.sin(L.T * 14 + i) * .25, aLe: 1.3, aRe: 1.3 } : mode === 'point' ? { aRx: 1.6, aRe: .1, aLx: LAUGH(L.T).aLx, aLe: 1.6 } : { aLx: .9, aRx: .9, aLe: 1.2, aRe: 1.2 });
+  if (mode === 'laugh' || mode === 'point') laughF(c, L.T + i); else if (mode === 'clap') cara(c, L.T + i, { expr: 'joy' }); else cara(c, L.T + i, { expr: 'neutral' }); }); }
+const TISCH = P_(new THREE.Group()); box(6.4, .3, 3.6, mat(0xd8c8a0, { roughness: .6 }), .05, TISCH, 0, 2.75, 0); for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(.25, 2.6, .25, mat(0x3a3a40, { metalness: .5 }), 0, TISCH, sx * 2.9, 1.3, sz * 1.5); castSh(TISCH);
+const noDesks = () => KL.desks.forEach(d => d.visible = false);
+RS.push(() => { KL.desks.forEach(d => d.visible = true); DUST.forEach(d => d.material.color.setHex(0xd8d0c4)); });
 
-// 37 «Dieses Jahr hatte ich eine Geheimwaffe:»: mi cuarto de noche: abro la caja fuerte y sale una luz naranja
-shot(38.93, 'R', null, L => { zimmer(L, true); show(SAFE, KX + 4, 0, -9.4, -.3, 1); SAFE.userData.door.rotation.y = -easeOut(clamp(L.lt / .9)) * 1.6; SAFE.userData.glow.intensity = 30 * clamp(L.lt / .6);
-  pose(ich, KX + 6.6, 0, -5.2, faceTo(V(KX + 6.6, 0, -5.2), V(KX + 4, 0, -9.4)), L, { crouch: .45, lean: .3, aRx: 1.4, aRe: .4, aLx: .6, headX: .2 }, 'smug', { mouth: 'smirk' }); FACES.push(ich);
-  cm([KX + 1.4, 5.4, -11, KX + 6.6, 3.6, -5.2, 48], [KX + 1.8, 5.2, -10.6, KX + 6.6, 3.8, -5.2, 44], L.k); badge('tag', 'GEHEIMWAFFE', W / 2, H * .14, (L.lt - .4) * 3); },
-  [[.05, 'safe_dial', .8], [.5, 'door_creak', .6], [.8, 'choir_ah', .5]]);
-// 38 «Pfirsich-Turbo Supreme.»: el vape melocotón con dorado, brillando en mi mano; destellos y zoom lento
-shot(40.54, 'F', 'slow', L => { zimmer(L, true); put(ich, KX + 1, 0, -4, .5); holdV(ich, L, { special: PFIRSICH, raise: .62, pose: { aLx: .4 } }); PFIRSICH.userData.setGlow(1.2 + Math.sin(L.T * 5) * .3); cara(ich, L.T, { expr: 'happy', eyes: 'happy', mouth: 'open_smile' });
-  PFIRSICH.updateMatrixWorld(true); const p = PFIRSICH.localToWorld(V(0, .7, 0)); cam([p.x + 2.2, p.y + .8, p.z + 3.6 - L.k * .6], [p.x, p.y + .2, p.z], 40); sparkle(p, L.T, 14, 1.4); lp(2, p.x + 1, p.y + 1, p.z + 1, 20, 0xff9a6a, 8);
-  SMK.tint.set(0xffb090); SMK.puff(PFIRSICH.localToWorld(V(0, 1.45, 0)), V(0, 1, 0), L.T, L.t0, 1.6, { pow: 1.2, size: .35, n: 24, dens: .7, seed: 12, life: 1.6 }); top('PFIRSICH-TURBO', (L.lt - .05) * 3, 'gold', .12, .85); top('SUPREME', (L.lt - .9) * 3, 'red', .19, .8); },
-  [[.05, 'sparkle', .9], [.9, 'ding_reveal', .7]]);
-// 39 «Drei Monatsgehälter.»: pagué tres sobres de sueldo: los lanzo uno a uno sobre la cama
-shot(42.28, 'Z', 'punch', L => { zimmer(L, true); pose(ich, KX - 3, 0, 3, -.9, L, { aRx: 1.5, aRe: .3, aLx: .5, lean: .1 }, 'worried', { mouth: 'grimace' }); sweat(ich, L.T, 2); FACES.push(ich);
-  ENV.forEach((e, i) => { const k = clamp((L.lt - .1 - i * .28) / .35); const a = [KX - 4.4, 5.4, 3.6], b = [KX - 9 + (i - 1) * 1.8, 4.75, 1 + i * .8]; const p = arc(a, b, 1.6, easeOut(k)); e.visible = k > 0; e.position.copy(p); e.rotation.set(k > .99 ? -PI / 2 : k * 6, i, 0); });
-  cm([KX + 3, 7.4, 14, KX - 4, 4.6, 2.8, 46], [KX + 2, 7.2, 13, KX - 4, 4.6, 2.8, 44], L.k); top('3 MONATSGEHÄLTER', (L.lt - .1) * 3, 'green', .13, .85); }, [[.1, 'paper_slap', .7], [.38, 'paper_slap', .7], [.66, 'paper_slap', .7], [.8, 'cash_reg', .6]]);
-// 40 «Und ich wusste genau,»: en la calle, delante de mi casa, miro fijamente hacia la casa de enfrente
-shot(43.63, 'S', null, L => { strasseS(L); pose(ich, SX - 6, 0, -8, PI / 2 + .25, L, { aLx: .2, aRx: .2, aLz: .5, aRz: .5, aLe: 1.9, aRe: 1.9 }, 'angry', { mouth: 'frown' }); FACES.push(ich);
-  crowdBox(L, SX - 4, SX + 4, 14, 30, 3, 21, { mode: 'walk', dir: PI / 2 }); onBody(ich, 12, -.2, .1, 44, L.k, 10.5, -.05); }, [[.05, 'street_amb', .6], [.3, 'hmph', .6]]);
-// 41 «wer sie geklaut hat.»: primer plano: entrecierro los ojos
-shot(44.67, 'C', 'punch', L => { strasseS(L); pose(ich, SX - 6, 0, -8, PI / 2 - .15, L, { headX: .05 }, 'sus', { mouth: 'flat', eyes: 'squint' }); FACES.push(ich); onFace(ich, 4.6, 0, .4, 40, L.k, 3.9); },
-  [[.05, 'sus_sting', .8]]);
-// 42 «Marlon von nebenan.»: Marlon, apoyado en la valla de su jardín, sonrisa chulesca
-shot(45.6, 'W', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(marlon, SX + 19.2, 0, -40, -PI / 2 + .2, L, { lean: .18, aLx: 1.2, aLz: -.1, aLe: 1.1, aRx: .9, aRz: -.1, aRe: 1.4, headY: Math.sin(L.T * 2) * .1 }, 'smug', { mouth: 'smirk' }); FACES.push(marlon);
-  onBody(marlon, 13, -.15, .1, 44, L.k, 11, .05); top('MARLON', (L.lt - .2) * 3, 'big', .13); }, [[.05, 'whistle', .6], [.4, 'gum_pop', .5]]);
-// 43 «Er hat schon viermal»: de noche, Marlon cruza la calle de puntillas con un gnomo robado
-shot(46.9, 'I', null, L => { strasseS(L, 'night'); const x = SX + 6 - L.lt * 4; put(marlon, x, 0, -4, -PI / 2); actuar(marlon, 0, [[0, { ...walkP(L.T * .6, 1), crouch: .25, lean: .25, aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 }]], { T: L.T }); cara(marlon, L.T, { expr: 'smug', mouth: 'smirk', eyes: 'side_r' }); FACES.push(marlon);
-  show(LOOT[0], x - .4, 1.6, -5.6, -PI / 2, .6); onBody(marlon, 14, .35, .12, 44, L.k, 12, .25); }, [[.05, 'sneak_steps', .8], [.4, 'cricket', .5]]);
-// 44 «geklaut.»: en su jardín, el botín de los cuatro robos (gnomo, bici, maceta, buzón) y «4×»
-shot(47.8, 'C', 'punch', L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); LOOT.forEach((o, i) => show(o, SX + 21 + (i % 2) * 3, 0, -44 + i * 2.6, -PI / 2 + .3, 1)); pose(marlon, SX + 23, 0, -35, -PI / 2 - .5, L, { aRx: 2.6, aRz: .3, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(marlon);
-  cm([SX + 4, 7, -30, SX + 22, 3.4, -40, 48], [SX + 5, 6.6, -31, SX + 22, 3.4, -40, 46], L.k); top('4×', (L.lt - .05) * 4, 'red', .13, 1.3); }, [[.05, 'impact', .6], [.2, 'cash', .5]]);
-// 45 «Ich habe ihn gefragt, ob er sie gesehen hat.»: en la valla: le pregunto; bocadillo «MEINE VAPE?»
-shot(48.58, 'R', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(ich, SX + 15.6, 0, -40, PI / 2, L, { aRx: 1.1, aRz: -.2, aRe: 1.4, aLx: .3 }, 'worried'); talk(ich, L.T, 48.58, 50.29, 'worried');
-  pose(marlon, SX + 19.4, 0, -40, -PI / 2, L, { aLx: .3, aRx: .3, aLz: .7, aRz: .7, aLe: 1.8, aRe: 1.8 }, 'smug', { mouth: 'smirk' }); FACES.push(ich, marlon); bubble(ich, 'MEINE VAPE?', (L.lt - .2) * 3, 1.6);
-  cm([SX + 17.5, 5.6, -24, SX + 17.5, 4.2, -40, 46], [SX + 17.5 + 1.2, 5.4, -25.5, SX + 17.5, 4.2, -40, 44], L.k); }, [[.05, 'talk_mumble', .5]]);
-// 46 «Er meinte:»: Marlon, primer plano, se ríe por lo bajo
-shot(50.29, 'G', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(marlon, SX + 19.4, 0, -40, -PI / 2 + .2, L, { aLx: .3, aRx: .3, aLz: .7, aRz: .7, aLe: 1.8, aRe: 1.8, headX: Math.sin(L.T * 12) * .04 }, 'smug', { mouth: 'grin', eyes: 'squint' }); FACES.push(marlon);
-  onFace(marlon, 4.8, 0, .6, 42, L.k, 4.1); }, [[.05, 'snicker', .8]]);
-// 47 «„Hast du unter deinem Hintern nachgeschaut?"»: Marlon me señala el culo; bocadillo
-shot(51.44, 'F', null, L => { strasseS(L); show(FENCE, SX + 17.5, 0, -40, 0, 1); pose(marlon, SX + 19.4, 0, -40, -PI / 2 - .2, L, { aRx: 1.1, aRz: -.1, aRe: .1, lean: .1, aLx: .3 }, 'smug', { mouth: 'open_smile' }); talk(marlon, L.T, 50.41, 52.5, 'smug');
-  pose(ich, SX + 15.6, 0, -40, PI / 2 + .3, L, { aLx: .3, aRx: .3 }, 'confused', { mouth: 'o' }); FACES.push(ich, marlon); bubble(marlon, 'UNTERM HINTERN?', (L.lt - .1) * 3, 1.6);
-  cm([SX + 11, 5.4, -27, SX + 17.5, 3.6, -40, 46], [SX + 11.6, 5.2, -28, SX + 17.5, 3.6, -40, 44], L.k); }, [[.05, 'talk_mumble', .5], [.6, 'cartoon_boing', .4]]);
-// 48 «Hab ich.»: me giro y me miro el trasero (de verdad)
-shot(52.5, 'S', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 - .9, L, { twist: .9 * easeOut(clamp(L.lt * 3)), headY: 1.1 * easeOut(clamp(L.lt * 3)), headX: .35, lean: .1, aLx: .6, aRx: -.4 }, 'confused', { mouth: 'o' }); FACES.push(ich);
-  onBody(ich, 12, -1.3, .12, 44, L.k, 10.5, -1.1); }, [[.05, 'cloth_rustle', .7], [.4, 'hmm', .5]]);
-// 49 «Da war sie nicht.»: nada; me encojo de hombros, «?»
-shot(53.44, 'Z', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .4, L, GEST.shrug ?? { aLx: .6, aRx: .6, aLz: .9, aRz: .9, aLe: 1.6, aRe: 1.6 }, 'confused', { mouth: 'wavy' }); FACES.push(ich);
-  onFace(ich, 6, 0, -.5, 42, L.k, 5.3); top('?', (L.lt - .1) * 3, 'q', .14); }, [[.05, 'shrug', .6], [.3, 'sad_trombone', .4]]);
-// 50 «Aber sein Zimmer roch»: la casa de Marlon: por su ventana sale un aroma naranja que serpentea hasta la calle
-shot(54.32, 'W', null, L => { strasseS(L); SMK.tint.set(0xffa070); for (let k = 0; k < 3; k++) SMK.puff(V(SX + 24, 10 - k, -40 + k * 2), V(-1, .05, .2), L.T, L.t0 - 1.5 + k * .3, 2.5, { pow: 2.4, size: 1.5, n: 30, dens: .75, seed: 30 + k, life: 3.5, up: .1 });
-  show(FENCE, SX + 17.5, 0, -40, 0, 1); cm([SX - 4, 8, -22, SX + 22, 8, -40, 48], [SX - 2, 8.6, -24, SX + 22, 8.4, -40, 46], L.k); top('ROCH NACH…', (L.lt - .2) * 3, 'gold', .13, .85); }, [[.05, 'wind_soft', .6], [.3, 'sniff', .6]]);
-// 51 «nach Pfirsich.»: olfateo con los ojos cerrados, el aroma naranja me rodea
-shot(55.06, 'P', null, L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .3, L, { headX: -.2 + Math.sin(L.T * 10) * .04, lean: -.06 }, 'happy', { eyes: 'closed', mouth: 'o' }); FACES.push(ich);
-  SMK.tint.set(0xffa070); SMK.puff(hp(ich).add(V(3, 1, -1)), V(-1, .1, .4), L.T, L.t0 - 1, 2.2, { pow: 1.6, size: .9, n: 26, dens: .6, seed: 33, life: 3 }); onFace(ich, 5.2, 0, .8, 42, L.k, 4.5); top('PFIRSICH', (L.lt - .1) * 3, 'gold', .14); },
-  [[.05, 'sniff', .9], [.5, 'sparkle', .4]]);
-// 52 «Also habe ich eine Kamera»: de día en mi cuarto, subo una camarita a la estantería, entre los libros
-shot(56.1, 'R', null, L => { zimmer(L, false); pose(ich, KX + 4, 0, -2, .2, L, { aRx: 1.05, aRz: -.1, aRe: .9, aLx: 1.05, aLz: .1, aLe: .9, headX: .15 }, 'sus', { mouth: 'smirk' }); FACES.push(ich);
-  attach(CAMP, ich.aR.hand, [.3, -.9, .7], [0, 0, 0], 1.3); CAMP.userData.led.visible = Math.floor(L.T * 3) % 2 === 0; onBody(ich, 11, .1, .1, 44, L.k, 9.4, -.05); badge('tag', 'KAMERA', W / 2, H * .14, (L.lt - .3) * 3); },
-  [[.05, 'footsteps_wood', .5], [.5, 'click_set', .7]]);
-// 53 «in meinem Zimmer versteckt.»: la cámara escondida entre los libros; la lucecita roja parpadea
-shot(57.36, 'I', 'slow', L => { zimmer(L, false); show(CAMP, KX + 10.6, 9.2, -9.6, .25, 1); CAMP.userData.led.visible = Math.floor(L.T * 3) % 2 === 0; cm([KX + 9.2, 9.6, -4.6, KX + 10.6, 9.2, -9.6, 38], [KX + 9.6, 9.4, -6.2, KX + 10.6, 9.2, -9.6, 36], L.k); DOF = 2; },
-  [[.05, 'beep_small', .7], [.7, 'beep_small', .7]]);
-// 54 «Als ich mir das Video angeschaut habe,»: de noche, en la cama con el portátil; la pantalla me ilumina la cara
-shot(58.79, 'B', null, L => { zimmer(L, true); sit(ich, KX - 8, 4.4, -1, PI / 2 + .35, L, { aLx: 1.1, aRx: 1.1, aLe: 1.2, aRe: 1.2, headX: .15 }); cara(ich, L.T, { expr: 'worried', mouth: 'o' }); FACES.push(ich);
-  show(LAP, KX - 5.6, 4.6, -.1, -PI / 2 + .35, 1); LAP.userData.draw((c, w, h) => { c.fillStyle = '#1a2a3a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3030'; c.font = `700 30px ${FONT}`; c.fillText('● REC', 18, 40); c.fillStyle = '#9ab0c0'; c.fillRect(40, 70, 240, 110); });
-  lp(2, KX - 5, 6.6, -.4, 26, 0x7ab8ff, 10); cm([KX - .5, 7.6, -4.4, KX - 7, 5.6, -1.4, 44], [KX - 1.4, 7.4, -4, KX - 7, 5.6, -1.4, 42], L.k); }, [[.05, 'laptop_open', .7], [.4, 'keyboard', .5]]);
-// 55 «war es nicht Marlon.»: la grabación (blanco y negro): se abre la puerta de mi cuarto, entra una sombra
-shot(60.67, 'G', null, L => { zimmer(L, true); KZ.DOOR.rotation.y = -easeOut(clamp(L.lt / .8)) * 1.2; put(bro, KX + 16, 0, 2, -PI / 2); actuar(bro, 0, [[0, { crouch: .2, lean: .2, aLx: .6, aRx: .6 }]], { T: L.T }); cara(bro, L.T, { expr: 'sus', mouth: 'flat' }); DARK = .25;
-  cam([KX + 10.4, 10, -9.4], [KX + 6, 3.6, 2], 60); BW = 1; cctv(L.T, '03:12'); badge('red', 'NICHT MARLON', W / 2, H * .62, (L.lt - .4) * 3, 1, .8); }, [[.05, 'door_creak', .8], [.3, 'tape_hiss', .5]]);
-// 56 «Es war mein großer Bruder.»: en la grabación, mi hermano coge el vape de la caja fuerte (zoom lento hasta su cara)
-shot(61.76, 'Z', 'slow', L => { zimmer(L, true); show(SAFE, KX + 4, 0, -9.4, -.3, 1); SAFE.userData.door.rotation.y = -1.6; pose(bro, KX + 5, 0, -5.4, faceTo(V(KX + 5, 0, -5.4), V(KX - 13, 0, 10)) + .3, L, { crouch: .3, lean: .25, aRx: 1.6, aRe: .5 }, 'smug', { mouth: 'smirk' }); holdV(bro, L, { special: PFIRSICH, raise: .2, pose: { crouch: .3, lean: .25 } });
-  const h = hp(bro); cm([KX - 13, 13, 10, h.x, h.y - 1.5, h.z, 56], [KX - 13, 13, 10, h.x, h.y, h.z, 24], L.k); BW = 1; DARK = .2; cctv(L.T, '03:13'); top('BRUDER?!', (L.lt - .6) * 3, 'red', .13); }, [[.05, 'tape_hiss', .5], [.7, 'gasp', .7]]);
-// 57 «Er hat heimlich trainiert.»: de noche, en el salón, mi hermano entrena: caladas enormes y cronómetro
-shot(63.51, 'F', null, L => { strasseS(L, 'night'); lp(0, SX + 8, 12, 22, 60, 0xffc070, 40); put(bro, SX + 4, 0, 18, -.4); vaper(bro, L, L.t0 - .3, .5, { expr: 'determined', size: 2.6, pow: 9, n: 80, up: 1 }); sweat(bro, L.T, 2);
-  onBody(bro, 13, -.2, .12, 46, L.k, 11, .1); stopwatch('00:' + String(42 + Math.floor(L.lt * 9)).padStart(2, '0'), (L.lt) * 4); badge('tag', 'HEIMLICH', W / 2, H * .2, (L.lt - .3) * 3); }, [[.05, 'stopwatch', .8], [.3, 'big_puff', .8], [.9, 'heavy_breath', .6]]);
-// 58 «Und Marlons Zimmer»: el cuarto de Marlon (morado), él tumbado en la cama, satisfecho
-shot(64.95, 'S', null, L => { zimmer(L, false, true); sit(marlon, MX - 9, 4.4, -2, PI / 2 + .1, L, { lean: -.35, aLx: 2.8, aRx: 2.8, aLe: 2.4, aRe: 2.4, lLx: .2, lRx: .2, lLk: 0, lRk: 0 }); cara(marlon, L.T, { expr: 'happy', eyes: 'half', mouth: 'smile' }); FACES.push(marlon);
-  cm([MX + 2, 8, 9, MX - 9, 4.6, -2, 46], [MX + 1, 7.6, 7.6, MX - 9, 4.6, -2, 44], L.k); badge('tag', 'MARLONS ZIMMER', W / 2, H * .14, (L.lt - .2) * 3); }, [[.05, 'room_amb', .5], [.3, 'yawn', .5]]);
-// 59 «roch nach Pfirsich,»: el aroma naranja flota por todo su cuarto
-shot(65.73, 'W', null, L => { zimmer(L, false, true); sit(marlon, MX - 9, 4.4, -2, PI / 2 + .1, L, { lean: -.35, aLx: 2.8, aRx: 2.8, aLe: 2.4, aRe: 2.4 }); cara(marlon, L.T, { expr: 'happy', eyes: 'closed', mouth: 'smile' }); FACES.push(marlon);
-  SMK.tint.set(0xffa070); SMK.haze(V(MX - 4, 7, -2), L.T, 22, 7, 2, 5, 3.2, .35, 9); cm([MX - 3, 6, 7, MX - 9, 5, -2, 46], [MX - 2.4, 6.4, 6, MX - 9, 5.2, -2, 44], L.k); top('PFIRSICH', (L.lt - .2) * 3, 'gold', .13); }, [[.05, 'sniff', .7], [.4, 'sparkle', .4]]);
-// 60 «weil er einen echten Pfirsich»: Marlon se sienta y saca un melocotón de verdad, enorme
-shot(66.77, 'C', 'punch', L => { zimmer(L, false, true); sit(marlon, MX - 7.4, 4.4, -1, PI / 2 + .2, L, { aRx: 1.5, aRe: 1.4, aRz: -.2, aLx: .5 }); cara(marlon, L.T, { expr: 'happy', mouth: 'open_smile', eyes: 'happy' }); FACES.push(marlon);
-  attach(BIGPEACH, marlon.aR.hand, [0, -.9, .6], [0, 0, 0], .95); onFace(marlon, 6, 0, .9, 42, L.k, 5.2); top('ECHTER PFIRSICH', (L.lt - .2) * 3, 'gold', .13, .85); }, [[.05, 'pop', .6], [.3, 'ding', .5]]);
-// 61 «gegessen hat.»: le pega un mordisco; salpica zumo
-shot(68.02, 'F', null, L => { zimmer(L, false, true); sit(marlon, MX - 7.4, 4.4, -1, PI / 2 + .2, L, { aRx: 2.2 - Math.sin(L.lt * 9) * .15, aRe: 1.8, aRz: -.3, aLx: .5, headX: .12 }); cara(marlon, L.T, { expr: 'happy', mouth: L.lt > .3 ? 'grin' : 'ah', eyes: 'closed' }); FACES.push(marlon);
-  attach(BIGPEACH, marlon.aR.hand, [0, -.9, .6], [0, 0, 0], .95); SPRAY.forEach((s, i) => { if (i > 14 || L.lt < .3) return; const r = RNG(i * 7 + 1), t = L.lt - .3, h = hp(marlon); s.visible = true; s.material.color.set(0xffc060); s.position.set(h.x + (r() - .3) * 3 * t + 1.2, h.y + .2 + 4 * t - 12 * t * t, h.z + (r() - .5) * 3 * t); });
-  onFace(marlon, 4.6, 0, -.7, 42, L.k, 4); }, [[.25, 'bite_crunch', 1], [.4, 'slurp', .7]]);
-// 62 «Mit Haut und Haaren.»: el melocotón mordido de muy cerca: la pelusa, el mordisco, el zumo
-shot(68.75, 'I', null, L => { zimmer(L, false, true); show(BIGPEACH, MX, 6, 0, L.T * .8, 2.4); cm([MX + 3, 10.4, 9.4, MX, 7.8, 0, 40], [MX + 2.2, 10, 8.4, MX, 7.8, 0, 40], L.k); DOF = 2; top('MIT HAUT', (L.lt - .05) * 3.5, 'gold', .14); top('UND HAAREN', (L.lt - .5) * 3.5, 'red', .2); },
-  [[.05, 'chew_wet', .9], [.5, 'chew_wet', .7]]);
-// 63 «Ekelhaft.»: yo en la acera, cara de asco total, verde
-shot(69.89, 'C', 'punch', L => { strasseS(L); pose(ich, SX + 14, 0, -36, PI / 2 + .3, L, { aLx: 1.6, aLz: -.3, aLe: 2.2, lean: -.15, headX: -.1 }, 'sad', { mouth: 'grimace_wide', eyes: 'squint' }); FACES.push(ich); TINT = 'rgba(60,180,40,.12)';
-  onFace(ich, 4.6, 0, .5, 40, L.k, 3.9); top('EKELHAFT', (L.lt - .05) * 4, 'green', .14); }, [[.02, 'gag', 1]]);
-// ---------- c: el Vape-Tag, la abuela, el alcalde, mi hermano al cielo, la escalera de nubes, la lluvia, el premio y el castigo (70,41 – 116,1 s) ----------
-// cartel de frontera «ÖSTERREICH» (rojo-blanco-rojo) junto a la carretera, lejos (z = 640)
-const ASIGN = P_(castSh((() => { const g = new THREE.Group(); for (const s of [-1, 1]) cyl(.25, .25, 9, mat(0x9aa0a8, { metalness: .7 }), 8, g, s * 3.6, 4.5, 0);
-  const t = textPlane(9, 5, 450, 250, (c, w, h) => { c.fillStyle = '#ed2939'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.fillRect(0, h / 3, w, h / 3); c.strokeStyle = '#ffffff'; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10); c.fillStyle = '#1a1a1a'; c.font = `700 58px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ÖSTERREICH', w / 2, h / 2 + 3); });
-  t.position.set(0, 8, .3); g.add(t); box(9.4, 5.4, .3, mat(0xd8d8d8), .1, g, 0, 8, 0); return g; })()));
-// escalera de nubes: escalón i en espiral alrededor de (0, y, -4) subiendo hasta mi hermano (cima ≈ y 44)
-const stepPos = i => V(Math.cos(i * .8) * 7, 3 + i * 5, -4 + Math.sin(i * .8) * 7);
-const TOPP = V(0, 50, -4);
-function stairs(n, L, grow = 0) { STEPS.forEach((s, i) => { if (i >= n) return; const p = stepPos(i); const k = i === n - 1 && grow ? clamp(grow) : 1; s.visible = k > 0; s.position.copy(p); s.scale.set(k, k * .7, k); s.rotation.y = i; }); }
-// mi hermano sobre su nube melocotón gigante a la altura y
-function broCloud(L, y, o = {}) { show(BIG, o.x ?? 0, y - 3, o.z ?? -4, L.T * .1, o.s ?? 1); BIG.userData.m.color.set(o.col ?? 0xff9a5a); BIG.userData.m.emissive.set(o.col ?? 0xff9a5a);
-  put(bro, (o.x ?? 0), y + 2.2, (o.z ?? -4) + 1, o.ry ?? 0); actuar(bro, 0, [[0, o.pose || { aLx: 2.6, aRx: 2.6, aLz: .6 + Math.sin(L.T * 9) * .3, aRz: .6 + Math.sin(L.T * 9 + 1) * .3, lLx: .3, lRx: -.2, crouch: .1 }]], { T: L.T }); cara(bro, L.T, { expr: o.expr || 'shock', mouth: o.mouth || 'scream', eyes: o.eyes || 'terror' }); FACES.push(bro); bro.blob.visible = false; }
-// público del Vape-Tag delante del escenario (todos con su vape)
-function publico(L, n = 22, mode = 'cheer', o = {}) { crowdBox(L, o.x0 ?? -22, o.x1 ?? 22, o.z0 ?? -12, o.z1 ?? 12, n, o.seed ?? 9, { mode, face: o.face ?? V(0, 5, -26), from: o.from || 0, expr: o.expr }); }
-// todos echan la nube hacia arriba a la vez (en POST, después de colocar al público)
-function allPuff(L, t0, o = {}) { POST.push(() => { EXS.filter(c => c.root.visible).slice(0, o.n ?? 18).forEach((c, i) => { vaper(c, L, t0 + (i % 5) * .04, .3, { bg: true, expr: 'joy', size: o.size ?? 2.2, pow: o.pow ?? 9, n: o.np ?? 40, up: o.up ?? 1.6, dirUp: o.dirUp ?? 1.2, col: o.col, life: 3 }); }); }); }
+// 28 «In der Schule»: el colegio por fuera; los niños corren hacia la puerta; suena el timbre
+shot(30.13, 'W', 'punch', L => { schuleS(L); [...MAED.slice(0, 4), ...JUNGS.slice(0, 4)].forEach((c, i) => { run(c, L, SCX + (i - 3.5) * 2.6, -4 + (i % 3) * 2.4, PI + (i - 3.5) * .05, 6, i, { expr: 'happy', mouth: 'open_smile' }); });
+  cm([SCX, 7, 24, SCX, 9, -16, 50], [SCX, 6.6, 21, SCX, 9, -16, 50], L.k); SHC = V(SCX, 0, -8); },
+  [[.02, 'bell_far', .6], [.1, 'kids_laugh', .4], [.2, 'run_cobble', .5]]);
+// 29 «die Mädchen, wie man ein Land führt»: en el aula, una chica en el atril con la bandera y el globo; las demás aplauden a los lados; pizarra «FÜHREN»
+shot(30.87, 'Z', null, L => { klasseS(L, 'maedchen'); noDesks(); show(ATRIL, KLX, 0, -8, 0, .75); show(FLAG, KLX + 2.8, 0, -11.4, -.3); FLAG.userData.f.rotation.y = Math.sin(L.T * 3) * .25;
+  const g = MAED[0]; pose(g, KLX, 0, -9.8, 0, L, FIST(L.T), 'determined', { mouth: 'open_smile' }); show(GLOBE2, KLX - 2.6, 6.4, -11.4, L.T * 2, .9);
+  [[MAED[1], -4.6, -11.6, .5], [MAED[3], 4.6, -11.6, -.5]].forEach(([c, x, z, ry], i) => { pose(c, KLX + x, 0, z, ry, L, { aLx: 1.3, aRx: 1.3, aLz: -.2 - Math.sin(L.T * 14 + i) * .25, aRz: -.2 - Math.sin(L.T * 14 + i) * .25, aLe: 1.3, aRe: 1.3 }, 'joy'); });
+  cm([KLX, 7.4, 2.6, KLX, 6.4, -10, 46], [KLX, 7.2, 1.2, KLX, 6.4, -10, 46], L.k); },
+  [[.05, 'applause', .5], [.3, 'cloth', .4], [.8, 'cheer', .3]]);
+// 30 «Reden hält»: la chica de cerca habla al micro con gestos; ondas
+shot(32.53, 'C', 'punch', L => { klasseS(L, 'maedchen'); noDesks(); show(ATRIL, KLX + 1.2, 0, -7.2, -.3, .7); const g = MAED[0]; pose(g, KLX, 0, -10.2, 0, L, { aRx: 1.5 + Math.sin(L.T * 8) * .3, aRz: .4, aRe: .6, aLx: .4, aLe: .6 }, 'happy', { mouth: Math.sin(L.T * 22) > 0 ? 'open_smile' : 'o' });
+  for (let i = 0; i < 3; i++) { const k = (L.T * 1.6 + i / 3) % 1; badge3('q', ')', hp(g).add(V(1.4 + k * 2.2, .2, .8)), 1, .3 + k * .4); }
+  onFace(g, 6.4, .5, -1.2, 40, L.k, 5.4); },
+  [[.02, 'radio', .4], [.2, 'cheer', .2]]);
+// 31 «und Milliarden verdient»: una chica en su pupitre con el portátil: la gráfica sube; billetes y monedas saltan; caja registradora
+shot(33.17, 'F', null, L => { klasseS(L, 'maedchen'); const g = MAED[2], t = L.lt; noDesks();
+  pose(g, KLX, 0, -6, 0, L, { aLx: .8, aRx: .8, aLe: .9, aRe: .9, aLz: -.15, aRz: -.15 }, t > .3 ? 'joy' : 'happy', { mouth: t > .3 ? 'open_smile' : 'smile' });
+  show(LAP, 0, 0, 0, PI, 1.1); LAP.position.set(KLX, 2.9, -4.4); LAP.rotation.x = -1.0; LAP.userData.scr.userData.draw((c, w, h) => { c.fillStyle = '#0a1430'; c.fillRect(0, 0, w, h); c.strokeStyle = '#3aff7a'; c.lineWidth = 8; c.beginPath(); const n = 12; for (let i = 0; i <= n * Math.min(1, t * 1.4); i++) { const x = 20 + i / n * (w - 40), y = h - 30 - (i / n) ** 2 * (h - 60) + Math.sin(i * 2) * 6; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.fillStyle = '#ffd23f'; c.font = `700 34px ${FONT}`; c.textAlign = 'left'; c.fillText('+1.000.000.000 €', 14, 38); });
+  notesThrow(V(KLX, 6, -5), L.t0 + .3, L.T, 24, { seed: 8 }); coinBurst(V(KLX, 5.4, -5), L.t0 + .35, L.T, 10, 0, { vy: 10, spread: 4, y0: 0 });
+  cm([KLX, 7.4, 5.6, KLX, 5.6, -6, 46], [KLX, 7.2, 4.4, KLX, 5.6, -6, 46], L.k); top('MILLIARDEN', (t - .3) * 4, 'gold', .14, .9); },
+  [[.25, 'cash_reg', .9], [.3, 'money_rain', .7], [.35, 'coins', .6], [.05, 'keys', .4]]);
+// 32 «Wir Jungs dagegen lernten»: el aula de los chicos (pizarra «WINDELN»): de pie tras los pupitres, cada uno con su muñeco-bebé, su tarta o sus pañales
+shot(34.32, 'R', null, L => { klasseS(L, 'jungs'); sitzen(L, [[JUNGS[0], 1], [JUNGS[1], 4], [JUNGS[2], 7], [JUNGS[3], 0], [JUNGS[4], 2]]); JUNGS.slice(0, 5).forEach((c, i) => cara(c, L.T + i, { expr: i % 2 ? 'worried' : 'neutral', mouth: 'flat' }));
+  [1, 7].forEach((d, i) => { const b = BABIES[i]; const [x, z] = DESKS[d]; pose(b, KLX + x, 3.95, z - .4, PI, L, { aLx: 2.4, aRx: 2.4, aLz: .4, aRz: .4 }, 'joy', { mouth: 'open_smile' }); });
+  [4].forEach((d, i) => { const [x, z] = DESKS[d]; show(DIAPERS[i], KLX + x - .8, 4.1, z - .6, .3); show(CAKE2, KLX + x + 1, 3.95, z - .6, 0, .9); });
+  cm([KLX + 1, 10.6, -13.6, KLX, 4.4, 4, 56], [KLX - 1, 10.4, -13.2, KLX, 4.4, 4, 56], L.k); },
+  [[.05, 'baby_gasp', .4], [.4, 'chair_roll', .3], [.7, 'sigh', .4]]);
+// 33 «Windeln wechseln»: un chico cambia el pañal al bebé: el pañal viejo sale volando, el nuevo se pone; el bebé ríe
+shot(35.34, 'C', 'punch', L => { klasseS(L, 'jungs'); noDesks(); show(TISCH, KLX, 0, -2.6, 0); const j = JUNGS[1], t = L.lt;
+  pose(j, KLX, 0, -5.0, 0, L, { aLx: 1.1 + Math.sin(L.T * 10) * .15, aRx: 1.1 - Math.sin(L.T * 10) * .15, aLe: .9, aRe: .9, lean: .1, headX: .15 }, t > .5 ? 'joy' : 'worried', { mouth: t > .5 ? 'open_smile' : 'grimace' });
+  const b = BABIES[2]; put(b, KLX, 3.0, -2.6, 0); b.root.rotation.x = -PI / 2 + .3; actuar(b, 0, [[0, { lLx: 1.2 + Math.sin(L.T * 9) * .4, rLx: 1.2, lRx: 1.2 - Math.sin(L.T * 9) * .4, aLx: 2.2, aRx: 2.2 }]], { T: L.T }); cara(b, L.T, { expr: 'joy', mouth: 'open_smile', eyes: 'happy' }); b.blob.visible = false;
+  const u = clamp((t - .1) / .6); show(DIAPERS[0], KLX + u * 4, 3.4 + 4 * 3 * u * (1 - u), -2.6 + u * 1, u * 9); show(DIAPERS[1], KLX, 3.1, -1.4, 0);
+  cm([KLX, 7.6, 5.4, KLX, 5.6, -3.6, 46], [KLX, 7.4, 4.6, KLX, 5.6, -3.6, 46], L.k); },
+  [[.1, 'whoosh', .5], [.3, 'baby_gasp', .4], [.55, 'kids_laugh', .4], [.7, 'tape', .5]]);
+// 34 «Kuchen backen»: un chico saca la tarta y le estalla una nube de harina en la cara (sigue sonriendo)
+shot(36.4, 'S', null, L => { klasseS(L, 'jungs'); noDesks(); const j = JUNGS[3], t = L.lt; pose(j, KLX, 0, -4, 0, L, { aLx: .9, aRx: .9, aLe: .9, aRe: .9, aLz: -.25, aRz: -.25 }, t > .25 ? 'joy' : 'happy', { mouth: 'open_smile', eyes: t > .25 ? 'happy' : undefined });
+  show(CAKE2, 0, 0, 0, L.T * .4, .75); CAKE2.position.copy(handW(j)).lerp(handW(j, 'L'), .5).add(V(0, -.9, .8)); dust(V(KLX, 5, -3), L.t0 + .22, L.T, 18, .55); DUST.forEach(d => d.material.color.setHex(0xfaf8f0)); onBody(j, 12, .2, .1, 42, L.k, 10.5, .05, 3); },
+  [[.2, 'pop', .5], [.24, 'soft_air', .7], [.5, 'kids_laugh', .3]]);
+// 35 «und Familien versorgen»: otro chico da el biberón al bebé en brazos y lo mece
+shot(37.16, 'I', null, L => { klasseS(L, 'jungs'); noDesks(); const j = JUNGS[4]; pose(j, KLX, 0, -4, 0, L, { aLx: .8, aLe: 1.4, aLz: -.4, aRx: 1.0, aRe: 1.3, aRz: -.4, headX: .25, lean: Math.sin(L.T * 3) * .05 }, 'warm', { mouth: 'smile' });
+  const b = BABIES[3]; put(b, 0, 0, 0, 0); actuar(b, 0, [[0, { aLx: 1.6, aRx: 1.6, lLx: .6, lRx: .6 }]], { T: L.T }); cara(b, L.T, { expr: 'joy', mouth: 'o', eyes: 'happy' }); b.blob.visible = false;
+  const hl = handW(j, 'L'); b.root.position.copy(hl).add(V(.6, -1.3, .9)); b.root.rotation.z = PI / 2 - .3 + Math.sin(L.T * 3) * .1; show(BOTTLE, 0, 0, 0, 0); BOTTLE.position.copy(handW(j)).add(V(0, .1, .3)); BOTTLE.rotation.z = 1.9;
+  onBody(j, 11, -.15, .1, 42, L.k, 9.6, .05, 3); },
+  [[.05, 'lullaby', .4], [.4, 'gulp', .4]]);
+// 36 «Aber ich hatte einen ganz anderen»: yo, entre los chicos, aparto el muñeco y miro hacia arriba soñando; acercamiento lento
+shot(38.21, 'G', 'slow', L => { klasseS(L, 'jungs'); noDesks(); show(TISCH, KLX, 0, -.6, 0); pose(ich, KLX, 0, -3.6, 0, L, { aRx: 1.4, aRz: -.2, aRe: 1.6, aLx: .5, headX: -.35, headY: .2 }, 'happy', { mouth: 'smile', eyes: 'happy' }); const b = BABIES[0]; pose(b, KLX - 1.8, 2.9, -.6, -.6, L, { aLx: 2, aRx: 2 }, 'neutral');
+  pose(JUNGS[0], KLX - 5.4, 0, -7.4, .4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 }, 'neutral'); pose(JUNGS[2], KLX + 5.4, 0, -7.4, -.4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 }, 'neutral');
+  for (let i = 0; i < 5; i++) badge3('q', '✦', hp(ich).add(V(Math.sin(L.T * 2 + i * 1.3) * 2.4, 2 + (i % 3) * .8, 0)), 1, .3);
+  cm([KLX, 6.6, 7, KLX, 5.2, -3.4, 46], [KLX, 6.4, 5, KLX, 5.2, -3.4, 46], L.k); },
+  [[.1, 'musicbox2', .4]]);
+// 37 «Traum.»: el sueño, de cerca: mis ojos brillan y aparece una corona dorada sobre mi cabeza
+const CRSMALL = P_(crown(scene, .5));
+shot(39.35, 'F', null, L => { klasseS(L, 'jungs'); noDesks(); pose(ich, KLX, 0, -3.4, 0, L, { headX: -.3, aLx: .5, aRx: .5 }, 'joy', { mouth: 'open_smile', eyes: 'happy' }); const k = clamp(L.lt * 2.5);
+  show(CRSMALL, 0, 0, 0, L.T, .5 * spring(k)); CRSMALL.position.copy(hp(ich)).add(V(0, 1.55 * .9 + (1 - k) * 2, 0)); TINT = 'rgba(255,200,80,.12)';
+  onFace(ich, 6.6, .2, 0, 40, L.k, 5.8); },
+  [[.05, 'magic_hit', .5], [.2, 'choir', .5], [.5, 'sparkle', .5]]);
+// 38 «Ich wollte Präsident werden»: el sueño: yo en el atril delante del palacio, banner «ELIAS FÜR PRÄSIDENT», confeti y gente aplaudiendo; luz dorada
+shot(40.27, 'P', 'punch', L => { stadt(L, 'dusk', 'elias'); show(ATRIL, 0, 0, -30, 0, .8); show(BANNER2, 0, 13.4, -33.5, 0, .5); show(TISCH, 0, 0, -32, 0, 1); TISCH.scale.set(.5, .5, .5); pose(ich, 0, 1.5, -32, 0, L, FIST(L.T), 'joy', { mouth: 'open_smile' }); attach(CRSMALL, ich.head, [0, 1.48, 0], [0, 0, 0], 1);
+  crowdBox(L, -16, -6, -24, -16, 4, 6, { mode: 'cheer', face: V(0, 3, -30), list: JUNGS.slice(10) }); crowdBox(L, 6, 16, -24, -16, 4, 7, { mode: 'cheer', face: V(0, 3, -30), list: JUNGS.slice(14) });
+  confetti(V(0, 0, -26), L.t0, L.T, 60, 16); TINT = 'rgba(255,190,60,.1)'; cm([0, 8.8, -16.5, 0, 6.6, -32, 42], [0, 8.6, -19, 0, 6.6, -32, 42], L.k); SHC = V(0, 0, -28); },
+  [[.02, 'cheer', .6], [.1, 'firework', .5], [.4, 'party_horn', .4]]);
+// 39 «Als ich das meiner Lehrerin erzählte»: yo junto a la mesa de la profesora, se lo cuento; ella levanta la vista por encima de las gafas
+shot(41.7, 'W', null, L => { klasseS(L, 'jungs'); noDesks(); const T0 = KLX - 8; put(lehrerin, T0, 0, -6.6, .6); actuar(lehrerin, 0, [[0, { aLx: .8, aRx: .9, aLe: 1.2, aRe: 1.1, headX: .15, headY: -.2 }]], { T: L.T }); cara(lehrerin, L.T, { expr: 'sus', mouth: 'flat' }); FACES.push(lehrerin);
+  pose(ich, T0 + 3.8, 0, -4.6, -1.0, L, { aRx: 1.3 + Math.sin(L.T * 6) * .2, aRz: .3, aRe: .7, aLx: .4 }, 'happy', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'open_smile' });
+  cm([T0 + 4.4, 7.4, 8.6, T0 + 1.8, 5.2, -5.6, 46], [T0 + 4, 7.2, 7.4, T0 + 1.8, 5.2, -5.6, 46], L.k); },
+  [[.1, 'steps', .3], [.6, 'pencil', .4]]);
+// 40 «lachte die ganze Klasse»: toda la clase se ríe y me señala (desde mi punto de vista, junto a la pizarra)
+shot(43.36, 'C', 'punch', L => { klasseS(L, 'jungs'); noDesks();
+  [[MAED[0], -2.4, -6], [JUNGS[1], 2.4, -6], [MAED[1], -5.6, -3], [JUNGS[3], 0, -3], [MAED[2], 5.6, -3], [JUNGS[4], -3, 0], [JUNGS[5], 3, 0]].forEach(([c, x, z], i) => pose(c, KLX + x, 0, z, PI - x * .06, L, i % 2 ? { ...POINT, lean: -.1 + Math.sin(L.T * 14 + i) * .04, headX: -.15 } : LAUGH(L.T + i), 'joy', { mouth: Math.sin(L.T * 22 + i) > 0 ? 'laugh' : 'open_smile', eyes: 'happy' }));
+  cm([KLX, 7, -13.6, KLX, 4.6, -2, 56], [KLX, 6.8, -13.2, KLX, 4.6, -2, 56], L.k); SHAKE = .25; },
+  [[.02, 'kids_laugh', .8], [.3, 'laugh_m', .4]]);
+// 41 «„Ein Junge als Präsident?»: la profesora se ríe a carcajadas, la mano en la tripa
+shot(44.65, 'Z', null, L => { klasseS(L, 'jungs'); noDesks(); pose(lehrerin, KLX - 6, 0, -6.6, .2, L, { ...LAUGH(L.T), aLx: .8, aLz: -.3, aLe: 1.5 }, 'joy', { mouth: Math.sin(L.T * 22) > 0 ? 'laugh' : 'open_smile', eyes: 'happy' });
+  onFace(lehrerin, 6.6, .1, -.4, 40, L.k, 5.6); },
+  [[.05, 'laugh_old', .6]]);
+// 42 «Das ist unmöglich."»: yo, triste, se me escapa una lágrima; la clase sigue riéndose detrás
+shot(46.21, 'B', 'slow', L => { klasseS(L, 'jungs'); noDesks(); pose(ich, KLX, 0, -6, 0, L, { headX: .3, aLx: .2, aRx: .2, lean: .05 }, 'sad', { mouth: 'grimace' }); tears(ich, L.T);
+  [[JUNGS[1], -4.2], [MAED[2], 4.2]].forEach(([c, x], i) => pose(c, KLX + x, 0, -10, -x * .1, L, LAUGH(L.T + i), 'joy', { mouth: 'laugh', eyes: 'happy' })); onFace(ich, 8, .4, .3, 42, L.k, 6.6); },
+  [[.1, 'sad_tone', .5], [.3, 'kids_laugh', .3]]);
+// 43 «Am selben Abend»: la calle al atardecer, farolas encendidas; la cartera llega en bici con la cartera llena de cartas doradas
+shot(47.49, 'S', null, L => { strasseS(L, 'dusk'); const X = STX, z = -14 + L.lt * 9; show(POSTBIKE, X - 3, 0, z, 0); sit(post, X - 3, 3.2, z - .3, 0, L, { aLx: 1.5, aRx: 1.5, aLe: .3, aRe: .3, lLx: 1.2 + Math.sin(L.T * 9) * .5, lRx: 1.2 - Math.sin(L.T * 9) * .5 }); cara(post, L.T, { expr: 'happy', mouth: 'smile' }); FACES.push(post);
+  for (let i = 0; i < 3; i++) show(BRIEFE[i], X - 3 + (i - 1) * .4, 4.2 + i * .12, z - 2.6, 0, .6);
+  cm([X + 3, 6, z + 13, X - 3, 4.6, z, 46], [X + 2.6, 5.8, z + 12, X - 3, 4.6, z, 46], L.k); SHC = V(X - 3, 0, z); },
+  [[.05, 'wheels', .5], [.3, 'door_bell', .5], [.6, 'crickets', .3]]);
+// 44 «bekam jeder Junge der Stadt»: tres chicos en la acera reciben cada uno una carta dorada que llega volando
+shot(48.27, 'R', null, L => { strasseS(L, 'dusk'); const X = STX; [JUNGS[6], JUNGS[7], JUNGS[8]].forEach((c, i) => { const x = X - 12 + i * 0, z = -4 + i * 4; const k = clamp((L.lt - .15 - i * .15) * 3);
+  pose(c, X - 13, 0, -4.5 + i * 4.5, PI / 2 + .55, L, k < 1 ? { aLx: 1.6, aRx: 1.6, aLe: .4, aRe: .4 } : { aLx: 2.4, aRx: 2.4, aLe: .4, aRe: .4, headX: -.1 }, k < 1 ? 'happy' : 'joy', { mouth: 'open_smile' });
+  const h = handW(c).lerp(handW(c, 'L'), .5).add(V(0, .3, .4)); const s = V(X + 6, 6, -10); show(BRIEFE[i], 0, 0, 0, 0, .6); BRIEFE[i].position.copy(arc([s.x, s.y, s.z], [h.x, h.y, h.z], 2.5, easeOut(k))); BRIEFE[i].rotation.set(0, k < 1 ? k * 12 : PI / 2 + .55, 0); });
+  cm([X - 1, 6.4, 7.5, X - 13, 5, 0, 48], [X - 1.5, 6.2, 6.5, X - 13, 5, 0, 48], L.k); SHC = V(X - 13, 0, 0); },
+  [[.15, 'whoosh', .4], [.3, 'whoosh', .4], [.45, 'whoosh', .4], [.6, 'paper', .5]]);
+// 45 «einen goldenen Brief vom Palast»: yo en la puerta de casa con la carta dorada brillando (sello de cera con corona)
+shot(49.61, 'F', 'punch', L => { strasseS(L, 'dusk'); const X = STX; pose(ich, X - 21.6, 2.4, 0, PI / 2, L, { aLx: 1.05, aRx: 1.05, aLe: .9, aRe: .9, aLz: -.2, aRz: -.2 }, 'shock', { mouth: 'o' });
+  show(BRIEFE[0], 0, 0, 0, PI / 2, 1.1); BRIEFE[0].position.copy(handW(ich)).lerp(handW(ich, 'L'), .5).add(V(.6, -.7, 0)); BRIEFE[0].rotation.x = -.15;
+  for (let i = 0; i < 6; i++) badge3('q', '✦', BRIEFE[0].position.clone().add(V(0, Math.sin(L.T * 3 + i) * 1.4, Math.cos(L.T * 2 + i * 1.7) * 1.8)), 1, .3);
+  lp(0, X - 19, 6, 0, 30, 0xffd890, 20); onBody(ich, 11, 0, .12, 42, L.k, 9.2, 0, 3.2); SHC = V(X - 21, 0, 0); },
+  [[.02, 'ding_reveal', .6], [.1, 'sparkle', .6], [.4, 'paper', .4]]);
+// 46 «„Morgen um neun Uhr»: la carta abierta de cerca: «PFLICHT! EHEFRAU-ZUTEILUNG · MORGEN 9:00 UHR»; mis ojos por encima
+shot(51.31, 'I', null, L => { strasseS(L, 'dusk'); const X = STX; pose(ich, X - 21.6, 2.4, 0, PI / 2, L, { aLx: 1.6, aRx: 1.6, aLe: .5, aRe: .5, aLz: -.25, aRz: -.25, headX: .2 }, 'worried', { mouth: 'flat' });
+  show(BRIEFO, 0, 0, 0, PI / 2, 1.5); BRIEFO.position.copy(handW(ich)).lerp(handW(ich, 'L'), .5).add(V(.7, 1.2, 0)); lp(0, X - 18, 7, 0, 30, 0xffe0b0, 18);
+  const c = BRIEFO.position; cm([c.x + 8.2, c.y + .9, .6, c.x, c.y + .9, 0, 40], [c.x + 7.2, c.y + .9, .4, c.x, c.y + .9, 0, 40], L.k); SHC = V(X - 21, 0, 0); },
+  [[.05, 'pages', .5], [.4, 'clock_tick', .5]]);
+// 47 «wird jedem Jungen eine»: en la calle, otros chicos leen su carta y se quedan blancos; a uno se le cae
+shot(52.44, 'G', null, L => { strasseS(L, 'dusk'); const X = STX; [JUNGS[6], JUNGS[7], JUNGS[8]].forEach((c, i) => { pose(c, X - 13 + (i - 1) * .5, 0, -4.5 + i * 4.5, PI / 2 + .55 - i * .15, L, i === 1 ? { aLx: .3, aRx: .3, aLz: .5, aRz: .5, headX: .1 } : { aLx: 1.6, aRx: 1.6, aLe: .5, aRe: .5, headX: .2 }, 'shock', { mouth: i % 2 ? 'o' : 'grimace' });
+  show(BRIEFE[i], 0, 0, 0, PI / 2, .6); if (i === 1) { const u = clamp(L.lt * 2); BRIEFE[i].position.copy(c.root.position).add(V(1.4, 3.4 * (1 - u) + .1, 0)); BRIEFE[i].rotation.set(-u * PI / 2, PI / 2, u); } else BRIEFE[i].position.copy(handW(c)).lerp(handW(c, 'L'), .5).add(V(.4, .4, 0)); });
+  cm([X - 1, 6.4, 7.5, X - 13, 5, 0, 48], [X - 2, 6.2, 6.5, X - 13, 5, 0, 48], L.k); SHC = V(X - 13, 0, 0); },
+  [[.05, 'gasp', .5], [.3, 'paper', .4], [.5, 'sad_trombone', .3]]);
+// 48 «Ehefrau zugeteilt."»: yo, de cerca, en shock: la carta tiembla; corazón que se rompe
+shot(53.6, 'C', 'punch', L => { strasseS(L, 'dusk'); const X = STX; pose(ich, X - 21.6, 2.4, 0, PI / 2, L, { aLx: 1.0, aRx: 1.0, aLe: .9, aRe: .9, aLz: -.2, aRz: -.2, headX: -.1 + Math.sin(L.T * 30) * .03 }, 'shock', { mouth: 'grimace', eyes: 'wide' });
+  show(BRIEFE[0], 0, 0, 0, PI / 2, 1); BRIEFE[0].position.copy(handW(ich)).lerp(handW(ich, 'L'), .5).add(V(.6, -.3 + Math.sin(L.T * 40) * .05, 0)); sweat(ich, L.T, 2);
+  badge3('heart', '', hp(ich).add(V(0, 2.6, 0)), (L.lt - .2) * 4, .7); onFace(ich, 6, .1, 0, 40, L.k, 5.4); SHC = V(X - 21, 0, 0); },
+  [[.02, 'impact', .5], [.3, 'glass_crack', .5], [.4, 'gasp', .4]]);
+// 49 «Denn hier suchen sich»: en la plaza, chicos en fila; tres mujeres pasan por delante mirándolos como en una tienda
+shot(54.83, 'W', null, L => { stadt(L); const row = JUNGS.slice(9, 15); row.forEach((c, i) => { pose(c, (i - 2.5) * 3.2, 0, 30, 0, L, { aLx: .2, aRx: .2, headY: Math.sin(L.T * 2 + i) * .2 }, 'worried', { mouth: 'flat' }); });
+  DAMEN.slice(0, 3).forEach((d, i) => { walk(d, L, -9 + i * 3.4, 35, PI / 2, 2, i, { expr: 'sus', mouth: 'smile', pose: { headY: .9, aRx: .5, aRe: 1 } }); FACES.push(d); });
+  cm([0, 6, 50, 0, 4.8, 32, 50], [-1, 5.8, 48, 0, 4.8, 32, 50], L.k); SHC = V(0, 0, 32); },
+  [[.05, 'steps', .4], [.4, 'hmm', .4]]);
+// 50 «die Frauen ihre Männer aus.»: una mujer señala a un chico y se lo lleva tirando de la corbata; él tropieza
+shot(55.79, 'Z', null, L => { stadt(L); const t = L.lt, j = JUNGS[11], d = DAMEN[1]; const k = clamp((t - .35) / .6);
+  pose(d, -1.6 - k * 4, 0, 34, t < .35 ? .3 : -PI / 2 - .4, L, t < .35 ? POINT : { aRx: 1.2, aRz: -.4, aRe: .2, ...walkP(L.T, 2) }, 'smug', { mouth: 'grin' });
+  pose(j, 1.4 - k * 4, 0, 32.5, -PI / 2 + .9, L, t < .35 ? { aLx: .2, aRx: .2 } : { lean: .3, aLx: 1.4, aRx: 1.4, aLz: .5, aRz: .5, headX: .2, ...walkP(L.T, 4), lean: .3 }, 'shock', { mouth: 'o' });
+  JUNGS.slice(12, 15).forEach((c, i) => pose(c, 4 + i * 3.2, 0, 30, 0, L, { aLx: .2, aRx: .2 }, 'worried', { mouth: 'flat' }));
+  if (t < .5) badge3('heart', '', hp(j).add(V(0, 2.4, 0)), (t - .1) * 4, .5); cm([-1, 6, 47, -1.4, 5, 32, 48], [-3, 5.8, 46, -2.6, 5, 32, 48], L.k); SHC = V(0, 0, 32); },
+  [[.1, 'whistle_inno', .4], [.4, 'cloth', .5], [.5, 'whoosh', .4]]);
+// 51 «Und ein Mann darf niemals»: un hombre levanta la mano para protestar; la mujer se cruza de brazos y le fulmina con la mirada
+shot(57.09, 'S', null, L => { stadt(L); const m = EXS[1], d = DAMEN[4];
+  pose(m, 1.8, 0, 36, -.6, L, L.lt < .6 ? { aRx: 2.6, aRz: .2, aRe: .4, aLx: .3 } : { aRx: .8, aRe: .8, aLx: .3, headX: .25 }, L.lt < .6 ? 'determined' : 'worried', { mouth: L.lt < .6 ? 'open_smile' : 'flat' });
+  pose(d, -1.8, 0, 36, .6, L, { aLx: 1.3, aRx: 1.3, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, lean: -.05 }, 'angry', { mouth: 'flat' });
+  cm([0, 6.4, 50, 0, 5.4, 36, 44], [0, 6.2, 48, 0, 5.4, 36, 44], L.k); SHC = V(0, 0, 36); },
+  [[.1, 'hmm', .4], [.6, 'growl', .3]]);
+// 52 «Nein sagen.»: «NEIN» rojo gigante tachado con un sello; el hombre se encoge
+shot(58.62, 'C', 'punch', L => { stadt(L); const m = EXS[1]; pose(m, 0, 0, 36, 0, L, { crouch: .15, lean: .1, aLx: .6, aRx: .6, aLz: -.2, aRz: -.2, headX: .3 }, 'sad', { mouth: 'grimace' }); const k = clamp(L.lt * 4);
+  badge('red', 'NEIN', W / 2, H * .15, k, 1, 1.3); if (L.lt > .25) FX2D.push(c => { c.save(); c.strokeStyle = '#1a1a1a'; c.lineWidth = 28; c.lineCap = 'round'; const e = clamp((L.lt - .25) * 6); c.beginPath(); c.moveTo(W * .22, H * .1); c.lineTo(W * .22 + W * .56 * e, H * .1 + H * .1 * e); c.stroke(); c.restore(); });
+  onBody(m, 12, 0, .1, 44, L.k, 10.5); SHC = V(0, 0, 36); },
+  [[.02, 'stamp', .8], [.25, 'slam', .6], [.4, 'sad_trombone', .4]]);
+// ---------- c: el palacio — elección, la reina, el «no», los guardias, Papa y la Polaroid (59,45 – 88,84 s) ----------
+// filas de chicos a los dos lados de la alfombra: 3 columnas × 6 filas por lado; yo ocupo el hueco (-7.5, -30)
+const SLOTS = []; for (const sd of [-1, 1]) for (let col = 0; col < 3; col++) for (let row = 0; row < 6; row++) SLOTS.push([sd * (7.5 + col * 3.6), -58 + row * 8 + (col % 2) * 1.2, sd]);
+const ICHSLOT = [-7.5, -34];
+// o.mode: 'stand' | 'gasp' | 'bow' | 'look' (miran a o.at) ; o.skip: lista de personajes que no se colocan (los uso en el plano)
+function reihen(L, o = {}) { let n = 0; const used = new Set(o.skip || []); const mode = o.mode || 'stand';
+  for (const [x, z, sd] of SLOTS) { if (Math.abs(x - ICHSLOT[0]) < .1 && Math.abs(z - ICHSLOT[1]) < 1.5) continue; let c = JUNGS[n++]; while (c && used.has(c)) c = JUNGS[n++]; if (!c) break; if (o.maxZ != null && z > o.maxZ) continue;
+    const ry = -sd * (PI / 2 - (o.turn ?? .6)); const T = L.T + n * .37;
+    if (mode === 'gasp') pose(c, TSX + x, 0, z, ry, L, { aLx: 2.2, aRx: 2.2, aLz: -.3, aRz: -.3, aLe: 2.3, aRe: 2.3, lean: -.06 }, 'shock', { mouth: 'o', eyes: 'wide' });
+    else if (mode === 'bow') pose(c, TSX + x, 0, z, ry, L, { lean: .45, headX: .3, aLx: .3, aRx: .3 }, 'worried', { mouth: 'flat' });
+    else if (mode === 'look') { const a = o.at || V(TSX, 0, -80); put(c, TSX + x, 0, z, ry); c.root.rotation.y = lerp(ry, Math.atan2(a.x - c.root.position.x, a.z - c.root.position.z), .5); actuar(c, 0, [[0, { aLx: .3, aRx: .3, headX: .05 }]], { T }); cara(c, T, { expr: o.expr || 'worried', mouth: o.mouth || 'flat' }); }
+    else pose(c, TSX + x, 0, z, ry, L, { aLx: .25, aRx: .25, headY: Math.sin(T * .8) * .15 }, o.expr || 'neutral', { mouth: 'flat' }); } }
+// guardias quietos: a los lados del estrado y a lo largo de las paredes
+function wachenStand(L, n = 20, o = {}) { WACHEN.slice(0, n).forEach((w, i) => { const sd = i % 2 ? 1 : -1, k = i >> 1; const x = k < 3 ? sd * (6 + k * 3.2) : sd * 19.5, z = k < 3 ? -76 : -62 + (k - 3) * 12; const y = 0;
+  pose(w, TSX + x, y, z, k < 3 ? 0 : -sd * PI / 2, L, { aRx: .35, aRe: .2, aLx: .1, headY: 0 }, 'neutral', { mouth: 'flat' }); }); }
+function queenSit(L, ex = {}) { sit(queen, TSX, 3 + 3.6 * .9, -86.2, 0, L, { aRx: .9, aRe: .9, aLx: .7, aLe: .9, ...ex }); FACES.push(queen); }
+// marco de Polaroid sobre la imagen (mundo de la foto)
+function polaFrame(c) { c.save(); c.fillStyle = '#fbfaf4'; const m = W * .07, b = H * .16; c.fillRect(0, 0, W, m); c.fillRect(0, 0, m, H); c.fillRect(W - m, 0, m, H); c.fillRect(0, H - b, W, b);
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 6; c.strokeRect(m, m, W - 2 * m, H - m - b); c.fillStyle = '#4a4a5a'; c.font = `700 ${H * .03}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('König Elias I. — 1925', W / 2, H - b * .5); c.restore(); }
+const POLA = P_(polaroid(scene, 1));
+RS.push(() => { TS.DOORS.forEach(d => d.rotation.y = 0); });
 
-// 64 «Vape-Tag.»: el día: la plaza llena, nubes de colores, confeti, fanfarria
-shot(70.41, 'Z', 'punch', L => { stadt(L, 'noon'); publico(L, 26, 'cheer'); confetti(V(0, 0, 0), L.t0, L.T, 60, 18); SMK.tint.set(0xffd0f0); SMK.haze(V(0, 18, -6), L.T, 26, 26, 4, 14, 6, .35, 4);
-  cm([0, 16, 34, 0, 9, -16, 50], [0, 14, 30, 0, 9, -16, 48], L.k); SHC = V(0, 0, -6); top('VAPE-TAG', (L.lt - .05) * 4, 'gold', .13, 1.1); }, [[.02, 'fanfare', .8], [.2, 'crowd_cheer', .7]]);
-// 65 «Die ganze Stadt stand»: desde el escenario: el pueblo entero mirando, con los vapes en alto
-shot(71.38, 'S', null, L => { stadt(L, 'noon'); publico(L, 30, i => i % 3 ? 'cheer' : 'look', { z0: -14, z1: 16, face: V(0, 5, -24) }); cm([-6, 10, -18, 0, 4, 6, 50], [6, 10.6, -17, 0, 4, 6, 50], L.k); SHC = V(0, 0, 2); },
-  [[.05, 'crowd_cheer', .6], [.5, 'whistle_crowd', .4]]);
-// 66 «auf dem Marktplatz.»: vista aérea de la plaza a reventar (grúa que sube)
-shot(72.32, 'R', null, L => { stadt(L, 'noon'); publico(L, 34, 'cheer', { x0: -26, x1: 26, z0: -14, z1: 26 }); cm([0, 30, 40, 0, 0, -4, 52], [0, 44, 36, 0, 0, -6, 54], L.k); SHC = V(0, 0, 4); },
-  [[.05, 'crowd_murmur', .6], [.4, 'wind_soft', .4]]);
-// 67 «Drei,»: el alcalde en el atril cuenta con los dedos
-shot(73.35, 'C', 'punch', L => { stadt(L, 'noon'); FEST.PULT.visible = true; pose(mayor, 0, 4, -24.5, 0, L, { aRx: 2.8, aRz: .3, aRe: .3, aLx: .4 }, 'happy', { mouth: 'open_smile' }); FACES.push(mayor); onFace(mayor, 7, 0, .5, 44, L.k, 6); top('3', (L.lt - .02) * 4, 'num', .14, 1.6); },
-  [[.02, 'drum_hit', .9], [.05, 'mic_feedback', .3]]);
-// 68 «zwei,»: el público levanta los vapes a la vez
-shot(73.82, 'W', null, L => { stadt(L, 'noon'); POST.push(() => EXS.filter(c => c.root.visible).forEach(c => holdV(c, L, { raise: .9, pose: { aLx: .3 } }))); publico(L, 18, 'look', { z0: -8, z1: 6 }); cm([0, 6, 18, 0, 5, -2, 46], [3, 6, 16, 0, 5, -2, 46], L.k); top('2', (L.lt - .02) * 4, 'num', .14, 1.6); },
-  [[.02, 'drum_hit', .9], [.3, 'cloth_rustle', .5]]);
-// 69 «eins…»: yo, entre el público, nervioso, con mi vape
-shot(74.32, 'I', 'slow', L => { stadt(L, 'noon'); put(ich, 2, 0, 4, PI + .2); holdV(ich, L, { raise: .7 }); cara(ich, L.T, { expr: 'worried', mouth: 'grimace' }); sweat(ich, L.T, 2); publico(L, 10, 'look', { z0: -6, z1: 10, x0: -10, x1: 12 });
-  onFace(ich, 5.4, 0, .4, 42, L.k, 4.4); top('1', (L.lt - .02) * 4, 'num', .14, 1.6); }, [[.02, 'drum_hit', .9], [.2, 'heartbeat', .7]]);
-// 70 «PUFF!»: todo el pueblo echa su nube a la vez: una muralla de nubes de colores sube sobre la plaza
-shot(74.98, 'C', 'punch', L => { stadt(L, 'noon'); publico(L, 24, 'look', { z0: -12, z1: 10 }); allPuff(L, L.t0 - .55, { n: 24, size: 3, pow: 12, np: 34 }); SMK.haze(V(0, 16, -2), L.T, 20, 24, 4, 12, 7, .25 * clamp(L.lt * 2), 6);
-  cm([0, 10, 46, 0, 10, -4, 52], [0, 11, 42, 0, 12, -4, 54], L.k); SHC = V(0, 0, 0); top('PUFF!', (L.lt - .02) * 4, 'big', .13, 1.3); SHAKE = clamp(1 - L.lt * 2) * .8; }, [[.0, 'big_puff', 1], [.05, 'boom', .6], [.3, 'crowd_cheer', .6]]);
-// 71 «Omas Wolke hat eine Taube»: la abuela echa su nube y la paloma sale disparada dando vueltas
-shot(76.02, 'F', null, L => { stadt(L, 'noon'); put(oma, -3, 0, 14, .5); vaper(oma, L, L.t0 - .1, .3, { expr: 'joy', size: 2, pow: 12, n: 60, dirUp: .3 }); FACES.push(oma);
-  const t = Math.max(0, L.lt - .4); show(TAUBE, -3 + 2.5 + t * 22, 7.6 + t * 9, 14 + t * 6, PI / 2, 1.4); TAUBE.rotation.z = -t * 9; TAUBE.userData.pose(L.T, 1);
-  orb(L.k, V(-1, 4.6, 15), null, [16, .9, .14, 48], [14, 1.1, .12, 48]); }, [[.05, 'vape_puff', .9], [.4, 'pigeon_coo', .8], [.45, 'whoosh', .6], [.6, 'wings_flap', .6]]);
-// 72 «bis nach Österreich gepustet.»: la paloma vuela por encima de los montes hasta el cartel de ÖSTERREICH
-shot(77.52, 'P', null, L => { stadt(L, 'noon'); show(ASIGN, 6, 0, 640, PI, 1.2); const p = V(lerp(-4, 4, L.k), 18 - L.k * 6, 600 + L.k * 30); show(TAUBE, p.x, p.y, p.z, 0, 1.6); TAUBE.rotation.z = Math.sin(L.T * 20) * .3; TAUBE.userData.pose(L.T, 1);
-  cam([p.x - 3, p.y + 3, p.z - 14], [p.x + 1, p.y - 3, p.z + 12], 50); top('ÖSTERREICH', (L.lt - .3) * 3, 'red', .13); }, [[.05, 'wings_flap', .8], [.4, 'wind_strong', .5], [1.0, 'yodel', .4]]);
-// 73 «Die Wolke des Bürgermeisters»: el alcalde da su calada en el escenario
-shot(79.05, 'G', null, L => { stadt(L, 'noon'); put(mayor, 0, 4, -24, .25); vaper(mayor, L, L.t0 - .15, .45, { expr: 'smug', size: 1.8, pow: 6, n: 50, dirUp: .8 }); onBody(mayor, 13, .2, .1, 44, L.k, 11, .05); },
-  [[.05, 'inhale', .7], [.5, 'big_puff', .8]]);
-// 74 «sah genauso aus»: encima del escenario se forma una nube con la cara del alcalde (bigote, gafas, peinado)
-shot(80.42, 'Z', 'punch', L => { stadt(L, 'noon'); put(mayor, -2.2, 4, -24, .3); holdV(mayor, L, { raise: .2 }); cara(mayor, L.T, { expr: 'happy', mouth: 'grin' }); FACES.push(mayor); const k = easeOut(clamp(L.lt / .5));
-  show(MCLOUD, 3, 14, -27, -.2, .5 + k * .3); cm([0, 9.5, 2, .4, 10.2, -25, 56], [0, 9.8, 0, .4, 10.8, -25, 56], L.k); publico(L, 8, 'point', { z0: -12, z1: -4, x0: -16, x1: 16, face: V(4, 16, -26), expr: 'joy' }); }, [[.05, 'poof', .8], [.4, 'crowd_laugh', .6]]);
-// 75 «wie der Bürgermeister.»: comparación: el alcalde y su nube, la misma cara; el pueblo se parte
-shot(81.4, 'S', null, L => { stadt(L, 'noon'); pose(mayor, -1.6, 4, -24, .35, L, { aRx: 1.5, aRz: -.1, aRe: .2, aLx: .3 }, 'smug', { mouth: 'grin' }); FACES.push(mayor); show(MCLOUD, 3.2, 9.6, -26, -.25, .5);
-  cm([1, 9.6, -4, 1, 8.4, -25, 46], [1.6, 9.4, -6.5, 1, 8.4, -25, 44], L.k); badge('tag', 'GENAU WIE ER', W / 2, H * .14, (L.lt - .1) * 3); }, [[.05, 'crowd_laugh', .7], [.4, 'ding', .4]]);
-// 76 «Dann hat mein großer Bruder»: mi hermano sube al escenario con MI Pfirsich-Turbo, chulo
-shot(82.0, 'W', null, L => { stadt(L, 'noon'); const x = -10 + easeOut(clamp(L.lt / 1.2)) * 9; put(bro, x, 4, -23, PI / 2 - .3); actuar(bro, 0, [[0, { ...walkP(L.T, 2) }]], { T: L.T }); holdV(bro, L, { special: PFIRSICH, raise: .5, pose: walkP(L.T, 2) }); cara(bro, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(bro);
-  cm([x + 2, 9, -6, x, 7.6, -23, 44], [x + 1, 9, -8, x, 7.6, -23, 44], L.k); badge('tag', 'MEIN PFIRSICH-TURBO!', W / 2, H * .14, (L.lt - .4) * 3); }, [[.05, 'footsteps_wood', .6], [.4, 'crowd_oooh', .5]]);
-// 77 «den Pfirsich-Turbo gezogen.»: la calada interminable: el LED al rojo, se le hincha el pecho
-shot(83.51, 'C', 'slow', L => { stadt(L, 'noon'); put(bro, -1, 4, -23, .15); vaper(bro, L, L.t0 - .3, 3, { special: PFIRSICH, expr: 'determined' }); PFIRSICH.userData.setGlow(1.6 + Math.sin(L.T * 30) * .4); bro.spine.scale.set(1 + L.k * .12, 1, 1 + L.k * .12);
-  onFace(bro, 5.2, 0, .6, 42, L.k, 4.2); }, [[.0, 'inhale_long', 1], [.6, 'vape_crackle', .8]]);
-// 78 «NEIN!»: yo entre el público, gritando con las manos en la cabeza
-shot(84.88, 'C', 'punch', L => { stadt(L, 'noon'); pose(ich, 2, 0, 4, PI + .2, L, { ...SHOUT, aLx: 2.6, aRx: 2.6, aLe: 2, aRe: 2 }, 'shock', { mouth: 'scream', eyes: 'terror' }); FACES.push(ich); onFace(ich, 5, .2, -.4, 42, L.k, 4.2); top('NEIN!', (L.lt - .02) * 4, 'red', .13, 1.2); },
-  [[.02, 'sting', .8], [.1, 'gasp', .5]]);
-// 79 «Seine Wolke war so groß,»: la nube melocotón crece y se traga el escenario entero
-shot(85.61, 'R', null, L => { stadt(L, 'noon'); const k = easeOut(clamp(L.lt / 1.3)); show(BIG, 0, 4 + k * 4, -22, L.T * .1, .3 + k * .6); BIG.userData.m.color.set(0xff9a5a); BIG.userData.m.emissive.set(0xff9a5a);
-  put(bro, 0, 4 + k * 7, -16, 0); actuar(bro, 0, [[0, { aLx: 1.4, aRx: 1.4, aLz: .8, aRz: .8, lean: -.1 }]], { T: L.T }); cara(bro, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(bro); publico(L, 14, 'shock', { z0: -12, z1: 6 });
-  cm([0, 9, 22, 0, 11, -20, 56], [0, 10, 19, 0, 13, -20, 58], L.k); top('SO GROSS', (L.lt - .2) * 3, 'gold', .13); }, [[.02, 'big_puff', 1], [.3, 'rumble', .6], [.6, 'crowd_oooh', .6]]);
-// 80 «dass sie ihn in den Himmel gehoben hat.»: la nube sube con él encima hacia el cielo
-shot(87.07, 'Z', null, L => { stadt(L, 'noon'); const y = 10 + easeIn(L.k) * 10; broCloud(L, y, { z: -18 }); cm([4, 6, 16, 0, y, -18, 50], [6, 7, 16, 0, y + 2, -18, 54], L.k); badge('tag', 'IN DEN HIMMEL', W / 2, H * .14, (L.lt - .2) * 3); },
-  [[.05, 'wind_strong', .7], [.4, 'scream_man', .6]]);
-// 81 «Alle haben gepustet,»: todos soplan sus nubes hacia arriba para bajarle
-shot(88.61, 'F', null, L => { stadt(L, 'noon'); publico(L, 18, 'look', { z0: -10, z1: 8, face: V(0, 30, -18) }); allPuff(L, L.t0 - .4, { n: 18, size: 2.4, pow: 10, dirUp: 3, up: 3 }); cm([0, 4, 22, 0, 14, -8, 54], [3, 4, 20, 0, 16, -8, 56], L.k); },
-  [[.05, 'big_puff', .9], [.3, 'crowd_shout', .5]]);
-// 82 «um ihn runterzuholen.»: arriba, las nubes le llegan por debajo… y le empujan
-shot(89.55, 'S', null, L => { stadt(L, 'noon'); const y = 24 + L.k * 4; broCloud(L, y, { z: -18 }); SMK.tint.set(0xfff0ff); for (let k = 0; k < 4; k++) SMK.puff(V(-6 + k * 4, y - 10, -18 + k), V(0, 1, 0), L.T, L.t0 - .6 + k * .15, 1.2, { pow: 9, size: 2.4, n: 30, dens: .8, seed: 50 + k, life: 2 });
-  cm([0, y - 8, 22, 0, y + 1, -18, 52], [3, y - 7, 20, 0, y + 2, -18, 52], L.k); }, [[.05, 'whoosh_up', .7], [.4, 'scream_man', .5]]);
-// 83 «Aber ihre Wolken haben ihn»: sube más, pasa la cúpula dorada del Rathaus
-shot(90.57, 'W', null, L => { stadt(L, 'noon'); const y = 34 + L.k * 12; broCloud(L, y, { z: -44, x: 10 }); cm([22, y - 4, -8, 10, y, -44, 50], [24, y + 2, -10, 10, y + 4, -44, 52], L.k); },
-  [[.05, 'wind_strong', .7], [.5, 'scream_man', .4]]);
-// 84 «nur noch höher geschoben.»: desde arriba: mi hermano diminuto sobre la nube, el pueblo abajo
-shot(91.67, 'R', null, L => { stadt(L, 'noon'); const y = 50 + L.k * 6; broCloud(L, y, { z: -10, eyes: 'cry', mouth: 'scream' }); tears(bro, L.T); cm([0, y + 20, 22, 0, y, -10, 56], [0, y + 24, 20, 0, y, -10, 58], L.k); top('HÖHER', (L.lt - .2) * 3, 'red', .13); },
-  [[.05, 'wind_strong', .8], [.6, 'cry_man', .5]]);
-// 85 «Große Wolken»: las nubes enormes del pueblo se quedan flotando sin llegar a ningún sitio
-shot(92.95, 'I', null, L => { stadt(L, 'noon'); SMK.haze(V(0, 26, -10), L.T, 34, 30, 6, 16, 9, .5, 8); publico(L, 14, 'look', { z0: -10, z1: 8, face: V(0, 30, -10), expr: 'sad' }); cm([0, 8, 26, 0, 20, -10, 54], [0, 10, 24, 0, 22, -10, 54], L.k); },
-  [[.05, 'wind_soft', .6], [.4, 'crowd_murmur', .5]]);
-// 86 «waren nutzlos.»: el público, triste, los vapes bajados
-shot(93.75, 'C', null, L => { stadt(L, 'noon'); publico(L, 12, 'look', { z0: -4, z1: 8, x0: -10, x1: 10, expr: 'sad', face: V(0, 4, 30) }); cm([0, 5.6, 24, 0, 4.4, 2, 44], [2, 5.4, 22, 0, 4.4, 2, 44], L.k); top('NUTZLOS', (L.lt - .2) * 3, 'red', .13); },
-  [[.05, 'sad_trombone', .6]]);
-// 87 «Aber kleine Wolken…»: yo miro mi vape: la idea (zoom lento)
-shot(94.85, 'F', 'slow', L => { stadt(L, 'noon'); put(ich, 2, 0, 4, PI + .1); holdV(ich, L, { raise: .55 }); cara(ich, L.T, { expr: L.lt > .6 ? 'determined' : 'think', mouth: L.lt > .6 ? 'smirk' : 'flat' }); FACES.push(ich);
-  onFace(ich, 5.6, 0, .6, 42, L.k, 4.4); top('KLEINE WOLKEN', (L.lt - .5) * 3, 'cyan', .13); }, [[.05, 'idea_ding', .7]]);
-// 88 «Ich habe gepustet,»: mi nubecita se solidifica en el aire: primer escalón
-shot(96.08, 'C', 'punch', L => { stadt(L, 'noon'); put(ich, 4, 0, -2, -1.2); vaper(ich, L, L.t0 - .3, .3, { expr: 'determined', size: .3, n: 10, pow: 1.8 }); stairs(1, L, (L.lt - .4) * 3); onBody(ich, 13, .5, .14, 46, L.k, 11.5, .7); },
-  [[.05, 'tiny_puff', .9], [.5, 'pop', .8], [.6, 'sparkle', .5]]);
-// 89 «Wolke für Wolke,»: salto de escalón en escalón y voy soplando el siguiente
-shot(97.39, 'S', null, L => { stadt(L, 'noon'); const n = 2 + Math.floor(L.lt * 3); stairs(Math.min(n, 5), L); const i = Math.min(3, Math.floor(L.lt * 3)), f = (L.lt * 3) % 1, a = stepPos(i), b = stepPos(i + 1);
-  const p = arc([a.x, a.y + .8, a.z], [b.x, b.y + .8, b.z], 2.4, easeInOut(f)); put(ich, p.x, p.y, p.z, faceTo(a, b)); actuar(ich, 0, [[0, { aLx: 2, aRx: 2, aLz: .5, aRz: .5, lLx: .8, lRx: -.3, lLk: .8 }]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'o' }); FACES.push(ich); ich.blob.visible = false;
-  cm([p.x + 14, p.y + 4, p.z + 14, p.x, p.y + 2, p.z, 50], [p.x + 13, p.y + 6, p.z + 13, p.x, p.y + 3, p.z, 50], L.k); }, [[.05, 'jump', .7], [.35, 'pop', .6], [.68, 'jump', .7], [.9, 'pop', .6]]);
-// 90 «eine Treppe bis ganz nach oben.»: plano general: la escalera de nubecitas en espiral hasta mi hermano
-shot(98.38, 'R', null, L => { stadt(L, 'noon'); stairs(9, L); broCloud(L, 50, { z: -4, expr: 'shock', mouth: 'o', eyes: 'wide' }); const q = stepPos(Math.min(8, 5 + Math.floor(L.lt * 2))); put(ich, q.x, q.y + .8, q.z, 0); actuar(ich, 0, [[0, climbP(L.T, 0)]], { T: L.T }); cara(ich, L.T, { expr: 'determined' }); ich.blob.visible = false;
-  cm([40, 26, 44, 0, 33, -4, 56], [44, 32, 40, 0, 36, -4, 58], L.k); top('TREPPE', (L.lt - .3) * 3, 'cyan', .13); }, [[.05, 'choir_ah', .6], [.6, 'wind_soft', .4]]);
-// 91 «Und ich habe meinen Bruder»: arriba: le tiendo la mano y él la agarra
-shot(100.17, 'Z', null, L => { stadt(L, 'noon'); stairs(9, L); const s8 = stepPos(8); broCloud(L, 50, { s: .55, z: -4, ry: -2.2, expr: 'worried', mouth: 'o', eyes: 'worried', pose: { aRx: 1.6, aRz: -.2, aRe: .2, aLx: .6 } });
-  put(ich, s8.x, s8.y + .8, s8.z, faceTo(s8, V(0, 0, -3))); actuar(ich, 0, [[0, { aRx: 1.6, aRe: .2, aLx: .5, lean: .1 }]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'smile' }); ich.blob.visible = false; FACES.push(ich);
-  const c = hp(ich).lerp(hp(bro), .5); cm([c.x + 26, c.y + 4, c.z + 22, c.x, c.y - 2.2, c.z, 40], [c.x + 23, c.y + 4, c.z + 19, c.x, c.y - 2.2, c.z, 38], L.k); }, [[.05, 'wind_soft', .5], [.6, 'grab', .8]]);
-// 92 «gerettet.»: abrazo en la nube; corazón
-shot(101.25, 'I', null, L => { stadt(L, 'noon'); stairs(9, L); const s8 = stepPos(8); put(ich, s8.x, s8.y + .8, s8.z, 2.2); actuar(ich, 0, [[0, 'hug']], { T: L.T }); put(bro, s8.x - 1.6, s8.y + .8, s8.z + .9, 2.2 - PI); actuar(bro, 0, [[0, 'hug']], { T: L.T });
-  grin(ich, L.T); cara(bro, L.T, { expr: 'cry', eyes: 'happy', mouth: 'smile' }); FACES.push(ich, bro); ich.blob.visible = bro.blob.visible = false; orb(L.k, s8.clone().add(V(-.8, 3.4, .4)), null, [12, 1.2, .1, 46], [10.5, 1.0, .08, 44]); badge('heart', '', W / 2, H * .2, (L.lt - .1) * 3); top('GERETTET', (L.lt - .1) * 3, 'green', .13); },
-  [[.05, 'hug_cloth', .6], [.2, 'choir_ah', .6]]);
-// 93 «Und die Pfirsich-Wolke wurde»: la nube melocotón, sola en el cielo, se oscurece y retumba
-shot(101.85, 'G', null, L => { stadt(L, 'noon'); const d = L.k; const c = new THREE.Color(0xff9a5a).lerp(new THREE.Color(0xc86a5a), d); show(BIG, 0, 44, -4, L.T * .1, 1.2 + Math.sin(L.T * 10) * .02 * d); BIG.userData.m.color.copy(c); BIG.userData.m.emissive.copy(c);
-  cm([0, 20, 34, 0, 40, -4, 54], [0, 22, 30, 0, 42, -4, 54], L.k); if (L.lt > .6 && L.lt < .7) grade.uniforms.flash.value = .5; }, [[.05, 'rumble', .9], [.6, 'thunder', .7]]);
-// 94 «zu Pfirsich-Regen.»: llueven melocotones sobre la plaza (caen y rebotan)
-shot(103.01, 'C', 'punch', L => { stadt(L, 'noon'); peachRain(V(0, 0, 4), L.t0 - .2, L.T, 40, { h: 28, spread: 16, dur: 1 }); publico(L, 18, 'cheer', { z0: -8, z1: 12, face: V(0, 30, 4) }); cm([0, 10, 46, 0, 8, 4, 52], [0, 9, 43, 0, 7, 4, 52], L.k); top('PFIRSICH-REGEN', (L.lt - .1) * 3, 'gold', .13, .9); },
-  [[.05, 'rain_drops', .7], [.2, 'thud', .5], [.4, 'thud', .5], [.6, 'crowd_cheer', .6]]);
-// 95 «Gratis-Mittagessen für alle.»: todo el mundo coge melocotones y se los come, felices
-shot(104.23, 'W', null, L => { stadt(L, 'noon'); const E = [EXS[0], EXS[1], EXS[2], EXS[3]]; E.forEach((c, i) => { pose(c, -4.2 + i * 2.8, 0, 10 + (i % 2) * 2, (i - 1.5) * -.2, L, { aRx: 2 + Math.sin(L.T * 6 + i) * .2, aRe: 1.8, aRz: -.3, headX: .1 }, 'joy', { mouth: Math.sin(L.T * 10 + i) > 0 ? 'grin' : 'ah', eyes: 'happy' }); attach(PEACHES[i], c.aR.hand, [0, -.9, .6], [0, 0, 0], 1.1); FACES.push(c); });
-  peachRain(V(0, 0, 4), L.t0 - 1.4, L.T, 20, { h: 28, spread: 18, dur: 1, seed: 4 }); publico(L, 10, 'cheer', { z0: -10, z1: 2 }); cm([-2, 6.6, 26, 0, 4.4, 10, 46], [2, 6.4, 24, 0, 4.4, 10, 46], L.k); top('GRATIS', (L.lt - .2) * 3, 'green', .13); },
-  [[.05, 'bite_crunch', .7], [.4, 'yum', .6], [.8, 'crowd_happy', .5]]);
-// 96 «Ich habe die Goldene Vape»: en el escenario, el alcalde me entrega la Goldene Vape; confeti
-shot(105.87, 'F', null, L => { stadt(L, 'noon'); pose(mayor, -1.6, 4, -23, PI / 2 - .3, L, { aRx: 1.4, aRe: .2, aRz: -.1 }, 'happy', { mouth: 'open_smile' }); pose(ich, 1.6, 4, -23, -PI / 2 + .3, L, { aRx: 1.4, aRe: .3, aLx: 2.6, aLz: .4 }, 'joy', { mouth: 'open_smile', eyes: 'happy' }); FACES.push(ich, mayor);
-  holdV(ich, L, { special: GOLDV, raise: .1, pose: { aLx: 2.6, aLz: .4 } }); confetti(V(0, 4, -22), L.t0, L.T, 60, 14); orb(L.k, V(0, 7.4, -23), null, [17, .1, .1, 46], [15, -.05, .08, 44]); top('GEWONNEN!', (L.lt - .2) * 3, 'gold', .13); },
-  [[.05, 'fanfare', .8], [.3, 'applause', .7]]);
-// 97 «gewonnen,»: levanto el trofeo; el público grita mi nombre
-shot(106.83, 'Z', 'punch', L => { stadt(L, 'noon'); put(ich, 0, 4, -23, 0); holdV(ich, L, { special: GOLDV, raise: .3, pose: { aRx: 2.9, aRz: .2, aRe: .2, aLx: 2.6, aLz: .5 } }); actuar(ich, 0, [[0, { aRx: 2.9, aRz: .2, aRe: .2, aLx: 2.6, aLz: .5 }]], { T: L.T }); GOLDV.userData.setGlow(1.5); cara(ich, L.T, { expr: 'joy', eyes: 'happy', mouth: 'open_smile' }); FACES.push(ich);
-  confetti(V(0, 4, -22), L.t0 - 1, L.T, 60, 14); sparkle(wpos(ich.aR.hand), L.T, 10, 1.4); onBody(ich, 13, 0, .02, 46, L.k, 11); }, [[.05, 'crowd_cheer', .8], [.3, 'sparkle', .6]]);
-// 98 «für die kleinste Wolke in der Geschichte.»: con la Goldene Vape echo mi nubecita… y el pueblo la aplaude como si fuera enorme
-shot(107.77, 'S', null, L => { stadt(L, 'noon'); put(ich, 0, 4, -23, .2); vaper(ich, L, L.t0 - .1, .4, { special: GOLDV, expr: 'happy', size: .25, n: 8, pow: 1.4 }); publico(L, 16, i => i % 2 ? 'clap' : 'cheer', { z0: -12, z1: 4 });
-  onBody(ich, 16, .1, .1, 46, L.k, 13); top('KLEINSTE WOLKE', (L.lt - .2) * 3, 'cyan', .13, .9); badge('tag', 'IN DER GESCHICHTE', W / 2, H * .2, (L.lt - .7) * 3); }, [[.05, 'tiny_puff', .8], [.4, 'applause', .7]]);
-// 99 «Jetzt ist mein Gesicht»: el billete nuevo con MI cara gira hacia la cámara
-shot(109.31, 'I', null, L => { stadt(L, 'noon'); show(NOTE_I, 0, 9.4, 30, 0, 1); NOTE_I.rotation.set(-.05, (1 - easeOut(clamp(L.lt / .7))) * PI * 1.5, 0); cm([0, 9.4, 35.2, 0, 9.2, 30, 40], [0, 9.4, 34.4, 0, 9.2, 30, 40], L.k); },
-  [[.05, 'whoosh', .6], [.5, 'ding_reveal', .7]]);
-// 100 «auf dem Geld.»: en la panadería pagan con mis billetes; me llueven billetes alrededor
-shot(110.53, 'C', 'punch', L => { stadt(L, 'noon'); pose(ich, 0, 0, 52, 0, L, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5 }, 'joy', { eyes: 'happy', mouth: 'open_smile' }); FACES.push(ich); notesRain(V(0, 0, 52), L.t0 - .1, L.T, 22, { h: 10, spread: 4.5 });
-  onBody(ich, 13, .2, .12, 44, L.k, 11); top('MEIN GESICHT', (L.lt - .1) * 3, 'green', .13); }, [[.05, 'cash_reg', .9], [.2, 'money_rain', .7]]);
-// 101 «Und mein Bruder?»: en casa, mi hermano entra por la cocina, encogido, mirando a mamá
-shot(111.49, 'W', null, L => { kuecheS(L); pose(bro, UX + 1, 0, 9.5, -.3, L, { crouch: .1, aLx: .4, aRx: .4, aLz: -.2, aRz: -.2, headX: .2 }, 'worried', { mouth: 'grimace' }); sweat(bro, L.T, 2); FACES.push(bro);
-  onBody(bro, 13, -.2, .1, 44, L.k, 11); top('MEIN BRUDER?', (L.lt - .1) * 3, 'tag', .13); }, [[.05, 'door_creak', .6], [.3, 'gulp', .6]]);
-// 102 «Mama hat ihn»: mamá le quita el vape y le cambia el sabor con cara de juez
-shot(112.27, 'F', null, L => { kuecheS(L); put(mama, UX - 1.6, 0, 8, .5); holdV(mama, L, { raise: .55, flav: ['ROSENKOHL', '#7aff6a'], pose: { aLx: 1.3, aLz: -.4, aLe: 1.3 } }); cara(mama, L.T, { expr: 'smug', mouth: 'smirk', eyes: 'squint' }); FACES.push(mama);
-  pose(bro, UX + 1.8, 0, 9, -PI / 2 - .4, L, { aLx: .9, aRx: .9, aLz: .3, aRz: .3 }, 'worried', { mouth: 'o' }); cm([UX - 1.6, 6, 24, UX - .8, 4.6, 8.5, 46], [UX - 1.2, 5.8, 22, UX - .8, 4.6, 8.5, 44], L.k); }, [[.1, 'button_beep', .9], [.4, 'evil_laugh', .5]]);
-// 103 «auf Rosenkohl gestellt.»: él da la calada: nube verde, asco total
-shot(113.01, 'P', null, L => { kuecheS(L); put(bro, UX + 1, 0, 9.5, -.2); vaper(bro, L, L.t0 - .15, .4, { expr: 'sad', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace_wide', eyes: L.lt > .6 ? 'squint' : undefined }); if (L.lt > .7) sweat(bro, L.T, 2);
-  onFace(bro, 5.4, 0, .7, 42, L.k, 4.6); TINT = 'rgba(40,160,40,.08)'; top('ROSENKOHL', (L.lt - .1) * 3, 'green', .13); }, [[.05, 'vape_puff', .8], [.6, 'gag', .9]]);
-// 104 «Für zwei Jahre.»: el calendario de la cocina: «2 JAHRE ROSENKOHL»; mamá sonríe, él llora al fondo
-shot(114.25, 'Z', 'slow', L => { kuecheS(L); calDraw('j2'); show(CAL, UX - 9, 9.4, -13.6, 0, .9); pose(mama, UX - 2.2, 0, 10, .3, L, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: 1.9, aRe: 1.9 }, 'smug', { mouth: 'grin' }); FACES.push(mama);
-  put(bro, UX + 2.2, 0, 10, -.3); vaper(bro, L, L.t0 + .2, .4, { expr: 'cry', flav: ['ROSENKOHL', '#7aff6a'], col: 0x7ad85a, after: 'grimace', eyes: 'cry' }); tears(bro, L.T);
-  cm([UX, 7.2, 28, UX, 5.4, 4, 50], [UX, 7, 26, UX, 5.4, 4, 50], L.k); top('2 JAHRE', (L.lt - .1) * 3, 'red', .13, 1.2); }, [[.05, 'page_flip', .7], [.3, 'cry_man', .6], [1.2, 'sad_trombone', .5]]);
+// 53 «Am nächsten Morgen»: el palacio por la mañana; los chicos con traje suben la escalinata; pantalla «EHEFRAU-ZUTEILUNG 9:00»
+shot(59.45, 'Z', 'punch', L => { stadt(L, 'dawn', 'zuteilung'); JUNGS.slice(0, 10).forEach((c, i) => { walk(c, L, (i % 5 - 2) * 3.4 - 2, -24 + Math.floor(i / 5) * 5, PI + .5, 2.2, i, { expr: 'worried', mouth: 'flat' }); });
+  cm([17, 7, -26, -2, 9, -44, 50], [15, 6.8, -25, -2, 9, -44, 50], L.k); SHC = V(0, 0, -30); },
+  [[.02, 'bell_big', .5], [.1, 'rooster', .3], [.3, 'steps', .5]]);
+// 54 «standen fünfhundert Jungs»: la sala del trono desde arriba de las puertas: filas y filas de chicos a los lados de la alfombra; «500»
+shot(60.21, 'W', null, L => { saal(L, { z: -30 }); reihen(L); put(ich, TSX + ICHSLOT[0], 0, ICHSLOT[1], PI / 2 - .6); cara(ich, L.T, { expr: 'worried', mouth: 'flat' }); queenSit(L); wachenStand(L);
+  cm([TSX, 20, 34, TSX, 4, -40, 52], [TSX, 18, 30, TSX, 4, -40, 52], L.k); top('500', (L.lt - .15) * 4, 'gold', .16, 1.3); },
+  [[.05, 'murmur', .5], [.2, 'pling', .5], [.6, 'steps_heavy', .3]]);
+// 55 «im Königspalast»: grúa: desde las arañas de luz bajamos hacia el trono con la reina sentada; columnas y estandartes
+shot(61.49, 'S', null, L => { saal(L, { z: -70 }); reihen(L, { mode: 'look' }); queenSit(L); cara(queen, L.T, { expr: 'smug', mouth: 'smile' }); wachenStand(L);
+  cm([TSX + 6, 30, -36, TSX, 22, -86, 50], [TSX + 2, 16, -52, TSX, 8, -86, 46], L.k); },
+  [[.05, 'choir', .5], [.4, 'whoosh_down', .4]]);
+// 56 «Eine Frau nach der anderen»: una dama camina por la alfombra, se para delante de un chico y le coge la mano
+shot(62.55, 'R', null, L => { saal(L, { z: -40 }); const d = DAMEN[0], j = JUNGS[2], t = L.lt; reihen(L, { skip: [j] });
+  const k = clamp(t / .5); put(d, TSX - 2.4 - k * 1.8, 0, -31 - k * 10, k < 1 ? PI + .15 : -PI / 2 + .55); actuar(d, 0, [[0, k < 1 ? walkP(L.T, 1) : { aLx: 1.2, aLz: -.3, aRx: .3 }]], { T: L.T }); cara(d, L.T, { expr: 'smug', mouth: 'smile' }); FACES.push(d);
+  pose(j, TSX - 7.5, 0, -42.8, PI / 2 - .6, L, k < 1 ? { aLx: .2, aRx: .2 } : { aRx: 1.2, aRz: -.2 }, k < 1 ? 'worried' : 'shock', { mouth: 'o' });
+  walk(DAMEN[2], L, TSX + 2.2, -6, PI, 2, 2, { expr: 'sus', mouth: 'smile', pose: { headY: .6 } });
+  cm([TSX + 3.6, 7.2, -27, TSX - 5.4, 5, -41.5, 46], [TSX + 3, 7, -28.5, TSX - 5.4, 5, -41.5, 46], L.k); },
+  [[.05, 'steps', .5], [.55, 'cloth', .5]]);
+// 57 «wählte ihren Mann»: otra dama señala «¡DICH!» y el chico sale de la fila; corazón
+shot(63.69, 'Z', null, L => { saal(L, { z: -40 }); const d = DAMEN[5], j = JUNGS[20], t = L.lt; reihen(L, { skip: [j] });
+  pose(d, TSX + 2, 0, -36, -1.0, L, POINT, 'joy', { mouth: 'open_smile' }); const k = clamp((t - .3) * 2.5);
+  walk(j, L, TSX + 7.5 - k * 3, -38 + k * 1, -PI / 2 + .6, 0, 4, { expr: 'shock', mouth: 'o' }); FACES.push(j); badge3('heart', '', hp(d).add(V(0, 2.6, 0)), (t - .15) * 4, .6); bubble(d, 'DICH!', (t - .1) * 4);
+  cm([TSX - 2, 7.6, -22, TSX + 4.4, 5, -37, 46], [TSX - 1, 7.4, -24, TSX + 4.4, 5, -37, 46], L.k); },
+  [[.1, 'shout_m', .3], [.3, 'pling', .5], [.5, 'steps', .4]]);
+// 58 «Als ich dran war»: yo en la fila, tragando saliva, gotas de sudor; una dama pasa delante mirándome
+shot(64.75, 'S', null, L => { saal(L, { z: -40 }); reihen(L, { maxZ: -30 }); pose(ich, TSX + ICHSLOT[0], 0, ICHSLOT[1], PI / 2 - .6, L, { aLx: .3, aRx: .3, headX: Math.sin(L.T * 8) * .05 }, 'worried', { mouth: 'grimace' }); sweat(ich, L.T, 2);
+  onBody(ich, 12, -.1, .1, 44, L.k, 10.5, -.05, 3); },
+  [[.1, 'gulp_nervous', .6], [.5, 'heartbeat', .5]]);
+// 59 «wurde es plötzlich totenstill»: toda la sala se queda quieta mirando al trono; acercamiento lento por la alfombra
+shot(65.81, 'B', 'slow', L => { saal(L, { z: -60 }); reihen(L, { mode: 'look', expr: 'worried', at: V(TSX, 0, -86) }); put(ich, TSX + ICHSLOT[0], 0, ICHSLOT[1], PI / 2 - .2); cara(ich, L.T, { expr: 'worried', mouth: 'flat' }); queenSit(L, { headY: -.3 }); cara(queen, L.T, { expr: 'smug', mouth: 'smile' }); wachenStand(L);
+  cm([TSX, 9, -4, TSX, 7, -86, 44], [TSX, 8.4, -20, TSX, 7, -86, 44], L.k); },
+  [[.05, 'silence_tick', .5], [.6, 'heartbeat', .5]]);
+// 60 «Die Königin selbst»: la reina se levanta del trono; la corona brilla
+shot(67.47, 'F', 'punch', L => { saal(L, { z: -80 }); wachenStand(L); const k = easeInOut(clamp(L.lt / .5)); const seatY = sitY(queen, 3 + 3.6 * .9);
+  put(queen, TSX, lerp(seatY, 3, k), -86.2 + k * 2.6, 0); actuar(queen, 0, [[0, { lLx: 1.5 * (1 - k), rLx: 1.5 * (1 - k), lRx: 1.5 * (1 - k), lLk: 1.5 * (1 - k), lRk: 1.5 * (1 - k), aRx: 1.2, aRe: .4, aLx: .4, headX: -.1 }]], { T: L.T, weight: false }); queen.blob.visible = k > .9; cara(queen, L.T, { expr: 'smug', mouth: 'smile' }); FACES.push(queen);
+  for (let i = 0; i < 4; i++) badge3('q', '✦', hp(queen).add(V((i - 1.5) * .9, 1.9 + (i % 2) * .4, .5)), (L.lt - i * .08) * 4, .35);
+  onBody(queen, 13, 0, .12, 44, L.k, 11.5, 0, 3); },
+  [[.05, 'cloth', .6], [.2, 'sparkle', .6], [.4, 'choir', .4]]);
+// 61 «kam direkt auf mich zu»: la reina baja por la alfombra hacia la cámara (mis ojos), los guardias detrás; los chicos hacen reverencia
+shot(68.27, 'W', null, L => { saal(L, { z: -50 }); reihen(L, { mode: 'bow' }); const z = -70 + L.lt * 8; walk(queen, L, TSX, z, 0, 0, 0, { expr: 'smug', mouth: 'smile', pose: { aRx: .9, aRe: .5 } }); FACES.push(queen);
+  WACHEN.slice(0, 4).forEach((w, i) => walk(w, L, TSX + (i % 2 ? 4 : -4), z - 5 - (i >> 1) * 4, 0, 0, i, { expr: 'determined', mouth: 'flat', pose: { aRx: .35, aRe: .2 } }));
+  cm([TSX, 6.8, z + 14, TSX, 5.4, z - 2, 46], [TSX, 6.6, z + 12.4, TSX, 5.4, z - 2, 46], L.k); },
+  [[.05, 'steps_heavy', .6], [.3, 'cloth', .4], [.6, 'murmur', .3]]);
+// 62 «„Ich nehme Elias."»: la reina de cerca me señala con el cetro, sonrisa de suficiencia; corazones
+shot(69.74, 'C', 'punch', L => { saal(L, { z: -40 }); pose(queen, TSX - 2.2, 0, -34, -1.25, L, { aRx: 1.5, aRz: .1, aRe: .1, aLx: .5, aLe: 1.2, aLz: -.3 }, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' });
+  for (let i = 0; i < 2; i++) badge3('heart', '', hp(queen).add(V(-1 + i * 2, 2.4 + i * .4, 0)), (L.lt - .3 - i * .15) * 4, .5);
+  onFace(queen, 7.2, .2, .8, 40, L.k, 6.2); },
+  [[.05, 'impact_soft', .5], [.4, 'pling', .5]]);
+// 63 «Alle hielten die Luft an.»: todos se llevan las manos a la boca; plano general
+shot(70.98, 'G', null, L => { saal(L, { z: -40 }); reihen(L, { mode: 'gasp', turn: .9 }); DAMEN.slice(0, 4).forEach((d, i) => pose(d, TSX + (i - 1.5) * 3.2, 0, -48 - (i % 2) * 2, 0, L, { aLx: 2.2, aRx: 2.2, aLz: -.3, aRz: -.3, aLe: 2.3, aRe: 2.3 }, 'shock', { mouth: 'o' }));
+  pose(queen, TSX + 1.8, 0, -36, -1.1, L, { aRx: .9, aRe: .5 }, 'smug', { mouth: 'smile' }); put(ich, TSX - 2.4, 0, -34, 1.2); cara(ich, L.T, { expr: 'worried', mouth: 'flat' });
+  cm([TSX, 9.4, -16, TSX, 4.6, -42, 52], [TSX, 9, -18, TSX, 4.6, -42, 52], L.k); },
+  [[.02, 'gasp', .7], [.2, 'gasp_f', .5], [.5, 'silence_tick', .4]]);
+// 64 «Ich sah ihr in die Augen und sagte:»: la reina y yo frente a frente (los dos de tres cuartos); yo, serio y decidido
+shot(72.2, 'S', null, L => { saal(L, { z: -40 }); pose(queen, TSX + 2.3, 0, -34.8, -.9, L, { aRx: .9, aRe: .5, aLx: .3 }, 'smug', { mouth: 'smile' }); pose(ich, TSX - 2.3, 0, -34, .9, L, { aLx: .3, aRx: .3, headX: -.12 }, 'determined', { mouth: 'flat' });
+  reihen(L, { mode: 'look', maxZ: -38, at: V(TSX, 0, -34) }); cm([TSX, 6.6, -20.5, TSX, 5.2, -34.4, 44], [TSX - .5, 6.4, -21.8, TSX, 5.2, -34.4, 44], L.k); },
+  [[.1, 'tension_str', .5]]);
+// 65 «„Ich will Sie nicht heiraten."»: yo de cerca, firme, niego con la cabeza y me cruzo de brazos; golpe de zoom
+shot(73.84, 'C', 'punch', L => { saal(L, { z: -40 }); pose(ich, TSX - 2.3, 0, -34, .6, L, { aLx: 1.3, aRx: 1.3, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headY: Math.sin(L.T * 10) * .3 }, 'determined', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'flat' });
+  onFace(ich, 6.4, .1, -.5, 40, L.k, 5.4); badge('red', 'NEIN!', W / 2, H * .14, (L.lt - .55) * 4, 1, 1.1); },
+  [[.05, 'impact', .6], [.6, 'stamp', .6]]);
+// 66 «Sofort umzingelten mich»: los guardias entran corriendo desde los lados con las lanzas
+shot(75.23, 'R', null, L => { saal(L, { z: -40 }); put(ich, TSX, 0, -34, 0); actuar(ich, 0, [[0, { aLx: .6, aRx: .6, aLz: .4, aRz: .4, headY: Math.sin(L.T * 6) * .5 }]], { T: L.T }); cara(ich, L.T, { expr: 'shock', mouth: 'o' }); FACES.push(ich);
+  WACHEN.slice(0, 10).forEach((w, i) => { const a = (i / 10) * PI * 2, r = lerp(16, 6.5, easeOut(clamp(L.lt * 1.3))); put(w, TSX + Math.sin(a) * r, Math.abs(Math.sin(L.T * 13 + i)) * .3, -34 + Math.cos(a) * r, a + PI); actuar(w, 0, [[0, { ...runP(L.T, i), aRx: 1.5, aRe: .3 }]], { T: L.T }); cara(w, L.T, { expr: 'angry', mouth: 'o' }); });
+  cm([TSX + 2, 17, -14, TSX, 3, -34, 50], [TSX + 1, 18, -16, TSX, 3, -34, 50], L.k); },
+  [[.02, 'crowd_run', .7], [.2, 'chain_rattle', .4], [.5, 'metal_hit', .4]]);
+// 67 «zwanzig Wachen.»: plano cenital girando: un anillo de 20 guardias con las lanzas apuntándome; «20»
+shot(76.39, 'Z', 'punch', L => { saal(L, { z: -34 }); put(ich, TSX, 0, -34, 0); actuar(ich, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, aLe: .4, aRe: .4, headX: -.4 }]], { T: L.T }); cara(ich, L.T, { expr: 'shock', mouth: 'o' }); FACES.push(ich);
+  WACHEN.forEach((w, i) => { const a = (i / 20) * PI * 2, r = 7.2; pose(w, TSX + Math.sin(a) * r, 0, -34 + Math.cos(a) * r, a + PI, L, { aRx: 1.55, aRe: .1, aLx: 1.2, aLe: .6, lean: .12 }, 'angry', { mouth: 'flat' }); w.speer.rotation.x = PI / 2 + .1; });
+  const a = L.T * .5; cam([TSX + Math.sin(a) * 4, 26, -34 + Math.cos(a) * 4], [TSX, 0, -34], 50); camera.up.set(0, 1, 0); top('20', (L.lt - .1) * 4, 'red', .14, 1.4); },
+  [[.02, 'metal_hit', .6], [.1, 'slam', .5], [.3, 'tension_str', .4]]);
+// 68 «Denn noch nie hatte jemand»: la reina, furiosa, aprieta el cetro; tiembla de rabia
+shot(77.28, 'C', null, L => { saal(L, { z: -40 }); pose(queen, TSX, 0, -38, 0, L, { aRx: .9 + Math.sin(L.T * 30) * .05, aRe: 1.2, aLx: .6, aLe: 1.6, aLz: -.3, headX: .1 + Math.sin(L.T * 40) * .02 }, 'angry', { mouth: 'grimace' }); TINT = 'rgba(200,0,0,.06)';
+  onFace(queen, 7, .2, 0, 40, L.k, 6.2); SHAKE = .3; },
+  [[.05, 'growl', .4], [.3, 'tension_str', .5]]);
+// 69 «die Königin abgewiesen.»: dos damas cuchichean escandalizadas; un chico se tapa la boca
+shot(78.46, 'W', null, L => { saal(L, { z: -40 }); pose(DAMEN[1], TSX - 2, 0, -44, .7, L, { aRx: 2.2, aRz: -.3, aRe: 2.4, lean: .12, headY: .4 }, 'shock', { mouth: 'o' }); pose(DAMEN[3], TSX + 2, 0, -44, -.7, L, { aLx: 2.2, aLz: -.3, aLe: 2.3, aRx: 2.2, aRz: -.3, aRe: 2.3 }, 'shock', { mouth: 'grimace', eyes: 'wide' });
+  reihen(L, { mode: 'gasp', maxZ: -42 }); cm([TSX, 7, -31, TSX, 5.2, -44, 44], [TSX + .8, 6.8, -32.5, TSX, 5.2, -44, 44], L.k); },
+  [[.05, 'whisper', .5], [.4, 'gasp_f', .4]]);
+// 70 «Plötzlich stürmte»: las puertas del palacio se abren de golpe; polvo y luz de la calle
+shot(79.77, 'F', 'punch', L => { saal(L, { z: 30 }); const k = easeOut(clamp(L.lt / .3)); TS.DOORS.forEach((d, i) => d.rotation.y = (i ? 1 : -1) * k * 1.6);
+  dust(V(TSX, 0, 44), L.t0 + .05, L.T, 14, .7); reihen(L, { mode: 'look', at: V(TSX, 0, 46) });
+  cm([TSX, 8, 12, TSX, 9, 46, 50], [TSX, 7.8, 14, TSX, 9, 46, 50], L.k); },
+  [[.02, 'door_crash', .9], [.1, 'boom', .5], [.3, 'rubble', .4]]);
+// 71 «mein Vater in den Palast»: Papa entra corriendo por la alfombra hacia la cámara, delantal al viento
+shot(80.65, 'S', null, L => { saal(L, { z: 20 }); TS.DOORS.forEach((d, i) => d.rotation.y = (i ? 1 : -1) * 1.6); const z = 40 - L.lt * 9; run(papa, L, TSX, z, PI, 0, 0, { expr: 'determined', mouth: 'open_smile' }); FACES.push(papa); wob(papa, L.T, .09, 13);
+  reihen(L, { mode: 'look', at: V(TSX, 0, z) }); cm([TSX + 1, 6.8, z - 15, TSX, 5.2, z, 46], [TSX + .5, 6.6, z - 13.5, TSX, 5.2, z, 46], L.k); },
+  [[.02, 'run_cobble', .6], [.3, 'shout_m', .3]]);
+// 72 «Mit Drillingsbauch.»: Papa de cerca corriendo, la barriga rebota (boing)
+shot(81.95, 'C', 'punch', L => { saal(L, { z: 20 }); const z = 30 - L.lt * 6; run(papa, L, TSX, z, PI, 0, 0, { expr: 'determined', mouth: 'grimace' }); FACES.push(papa); const b = Math.sin(L.T * 13); papa.belly.scale.set(1 + b * .12, 1 - b * .1, 1 + b * .08);
+  onBody(papa, 11, 0, .05, 44, L.k, 9.6, null, 2.6); },
+  [[.05, 'boing_metal', .6], [.4, 'boing_metal', .5], [.7, 'steps_run', .4]]);
+// 73 «Er warf mir ein uraltes»: Papa lanza la Polaroid con todas sus fuerzas
+shot(83.0, 'W', null, L => { saal(L, { z: -20 }); const t = L.lt; pose(papa, TSX, 0, -22, PI, L, t < .45 ? { aRx: 3.0, aRz: .3, aRe: 1.4, lean: -.12, aLx: .8 } : { aRx: 1.2, aRz: -.2, aRe: .1, lean: .2, aLx: .6 }, 'determined', { mouth: t < .45 ? 'grimace' : 'open_smile' }); wob(papa, L.T, .06, 12);
+  if (t < .45) { show(POLA, 0, 0, 0, 0, .9); POLA.position.copy(handW(papa)); } else { const u = (t - .45) * 1.6; show(POLA, TSX, 7 + u * 2, -22 - u * 8, u * 14, .9); POLA.rotation.x = u * 9; }
+  onBody(papa, 12, .55, .12, 44, L.k, 10.6, .45, 3); },
+  [[.4, 'throw', .7], [.5, 'whoosh', .6]]);
+// 74 «Polaroid zu.»: la Polaroid vuela girando por el aire y la atrapo con las dos manos
+shot(84.14, 'R', null, L => { saal(L, { z: -34 }); const t = L.lt, k = clamp(t / .6); pose(ich, TSX, 0, -34, 0, L, k < 1 ? { aLx: 2.6, aRx: 2.6, aLz: .2, aRz: .2, aLe: .3, aRe: .3, headX: -.3 } : { aLx: 1.5, aRx: 1.5, aLe: .5, aRe: .5, aLz: -.3, aRz: -.3 }, k < 1 ? 'shock' : 'happy', { mouth: 'o' });
+  const h = handW(ich).lerp(handW(ich, 'L'), .5); show(POLA, 0, 0, 0, 0, .9); POLA.position.copy(V(TSX - 7, 4.5, -30).lerp(h.add(V(0, -.7, .7)), easeOut(k))); POLA.rotation.set(k < 1 ? t * 16 : 0, k < 1 ? t * 9 : 0, 0);
+  onBody(ich, 12, .45, .14, 46, L.k, 10.6, .4, 3.4); },
+  [[.05, 'whoosh_soft', .6], [.6, 'clack', .6], [.65, 'paper', .5]]);
+// 75 «Die Farben waren noch perfekt.»: la Polaroid de cerca en mis manos: colores vivos; destellos
+shot(85.04, 'I', null, L => { saal(L, { z: -34 }); pose(ich, TSX, 0, -34, 0, L, { aLx: 1.5, aRx: 1.5, aLe: .5, aRe: .5, aLz: -.3, aRz: -.3, headX: .25 }, 'shock', { mouth: 'o' });
+  const h = handW(ich).lerp(handW(ich, 'L'), .5); show(POLA, 0, 0, 0, 0, 1.2); POLA.position.copy(h.add(V(0, .9, .55))); POLA.rotation.x = -.1;
+  for (let i = 0; i < 5; i++) badge3('q', '✦', POLA.position.clone().add(V(Math.sin(i * 2.1) * 1.4, Math.cos(i * 1.7) * 1.6, .3)), (L.lt - i * .1) * 4, .3);
+  const c = POLA.position; cm([c.x, c.y + .6, c.z + 5.6, c.x, c.y + .1, c.z, 40], [c.x, c.y + .4, c.z + 4.6, c.x, c.y + .1, c.z, 40], L.k); },
+  [[.05, 'sparkle', .6], [.4, 'film_roll', .4]]);
+// 76 «Darauf: ein Mann.»: el mundo de la foto (marco de Polaroid): un hombre con corona, de cerca
+shot(86.53, 'F', 'punch', L => { saal(L, { z: -86 }); sit(uropa, TSX, 3 + 3.6 * .9, -86.2, 0, L, { aRx: .9, aRe: .9, aLx: .7, aLe: .9 }); cara(uropa, L.T * .2, { expr: 'smug', mouth: 'smile', noBlink: true }); FACES.push(uropa); WACHEN.forEach(w => w.root.visible = false);
+  onFace(uropa, 7.4, .2, 0, 40, L.k, 6.6); grade.uniforms.warm.value = 1.1; FX2D.push(polaFrame); },
+  [[.02, 'film_roll', .6], [.2, 'click_set', .5]]);
+// 77 «Auf dem Königsthron.»: la foto más abierta: el rey en el trono; acercamiento lento
+shot(87.43, 'S', 'slow', L => { saal(L, { z: -86 }); sit(uropa, TSX, 3 + 3.6 * .9, -86.2, 0, L, { aRx: .9, aRe: .9, aLx: .7, aLe: .9 }); cara(uropa, L.T * .2, { expr: 'smug', mouth: 'smile', noBlink: true }); FACES.push(uropa);
+  cm([TSX, 10, -58, TSX, 9, -86, 44], [TSX, 9.6, -64, TSX, 8.6, -86, 44], L.k); grade.uniforms.warm.value = 1.1; FX2D.push(polaFrame); },
+  [[.05, 'choir', .5]]);
+// ---------- d: el bisabuelo, «¡arrestadlo!», el palacio tiembla, el trono se desliza, la escalera secreta y lo de abajo (88,84 – 120,4 s) ----------
+// piel de la reina: se puede poner pálida (kreidebleich)
+const QSKIN = []; queen.root.traverse(m => { if (m.isMesh && m.material && m.material.color && m.material.color.getHex() === 0xf6d6c0) QSKIN.push(m.material); });
+const pale = k => QSKIN.forEach(m => m.color.setHex(0xf6d6c0).lerp(new THREE.Color(0xeef2f6), k));
+RS.push(() => { pale(0); TS.SLAB.position.z = -85.25; TS.BACK.visible = true; TS.CHAND.forEach(c => c.rotation.set(0, 0, 0)); });
+const slide = k => { TS.SLAB.position.z = -85.25 - 9.5 * k; TS.BACK.visible = k < .02; };
+// polvo que cae del techo (temblor)
+function staubFall(T0, T, x0, z0, n = 24, w = 30) { DUST.forEach((d, i) => { if (i >= n) return; const r = RNG(i * 11 + 5), t = (T - T0 - r() * .6); if (t < 0) return; d.visible = true; d.position.set(x0 + (r() - .5) * w, 38 - 9 * t * t, z0 + (r() - .5) * w); d.scale.setScalar(.35 + r() * .4); d.material.opacity = .55; }); }
+const LOCH = (L) => { lp(2, TSX, -6, -96, 120, 0xff8a2a, 50); lp(3, TSX, 2, -84, 60, 0xffb060, 20); };
+
+// 78 «Ich traute meinen Augen nicht.»: yo, de cerca, ojos como platos y boca abierta (golpe de zoom)
+shot(88.84, 'C', 'punch', L => { saal(L, { z: -34 }); pose(ich, TSX, 0, -34, 0, L, { aLx: 1.5, aRx: 1.5, aLe: .5, aRe: .5, aLz: -.3, aRz: -.3, headX: -.05, lean: -.05 }, 'shock', { mouth: 'o', eyes: 'wide' });
+  const h = handW(ich).lerp(handW(ich, 'L'), .5); show(POLA, 0, 0, 0, 0, 1.0); POLA.position.copy(h.add(V(0, -.4, .6))); POLA.rotation.x = -.4;
+  onFace(ich, 5.8, .1, 0, 40, L.k, 5.0); },
+  [[.02, 'impact', .5], [.1, 'gasp', .5], [.5, 'ding_reveal', .4]]);
+// 79 «Der Mann sah genauso aus wie ich.»: sostengo la Polaroid junto a mi cara: la misma cara; «=»
+shot(90.48, 'S', null, L => { saal(L, { z: -34 }); pose(ich, TSX, 0, -34, 0, L, { aRx: 2.25, aRz: .55, aRe: 1.9, aLx: .4, headY: -.15 }, 'shock', { mouth: 'o' });
+  show(POLA, 0, 0, 0, 0, 1.25); const hp_ = hp(ich); POLA.position.copy(hp_).add(V(1.75, .7, .3)); POLA.rotation.y = -.1;
+  badge3('big', '=', hp_.clone().add(V(1.15, .9, .8)), (L.lt - .3) * 4, .9); onFace(ich, 8.4, .1, .5, 40, L.k, 7.6); },
+  [[.05, 'whoosh_soft', .4], [.35, 'pling', .6], [.6, 'gasp', .4]]);
+// 80 «„Elias,»: Papa grita y señala la foto
+shot(92.36, 'Z', 'punch', L => { saal(L, { z: -30 }); pose(papa, TSX + 2.4, 0, -29, -.6, L, { ...POINT, aRz: -.2, lean: -.05, headX: -.1 }, 'shout', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'open_smile' }); wob(papa, L.T, .05, 10);
+  pose(ich, TSX - 2.2, 0, -33, .7, L, { aLx: 1.4, aRx: 1.4, aLe: .5, aRe: .5 }, 'shock', { mouth: 'o' }); show(POLA, 0, 0, 0, .7, .9); POLA.position.copy(handW(ich).lerp(handW(ich, 'L'), .5).add(V(.2, .5, .4)));
+  cm([TSX + .4, 7.2, -16.5, TSX + .2, 5.6, -31, 46], [TSX + .4, 7, -18, TSX + .2, 5.6, -31, 46], L.k); },
+  [[.02, 'shout_m', .4]]);
+// 81 «das ist dein Urgroßvater!"»: la foto cobra vida (marco de Polaroid): el rey me guiña el ojo y la corona brilla
+shot(93.34, 'F', 'slow', L => { saal(L, { z: -86 }); sit(uropa, TSX, 3 + 3.6 * .9, -86.2, 0, L, { aRx: .9, aRe: .9, aLx: 2.6, aLz: .2, aLe: .5 }); cara(uropa, L.T, { expr: 'happy', mouth: 'smile', eyes: L.lt > .4 && L.lt < .7 ? 'closed' : 'happy' }); FACES.push(uropa);
+  for (let i = 0; i < 5; i++) badge3('q', '✦', hp(uropa).add(V((i - 2) * .9, 2.2 + (i % 2) * .5, .5)), (L.lt - i * .1) * 4, .35);
+  onFace(uropa, 8, .2, 0, 40, L.k, 6.4); grade.uniforms.warm.value = 1.1; FX2D.push(polaFrame); },
+  [[.05, 'choir', .5], [.45, 'sparkle', .6]]);
+// 82 «Die Königin schrie:»: la reina grita de cerca (temblor)
+shot(94.56, 'C', 'punch', L => { saal(L, { z: -40 }); pose(queen, TSX, 0, -38, 0, L, { ...SHOUT, aRx: 1.6, aRe: .2, aRz: .1 }, 'shout', { mouth: 'grimace' }); TINT = 'rgba(200,0,0,.05)'; onFace(queen, 6.6, .2, -.3, 40, L.k, 5.8); SHAKE = .5; },
+  [[.02, 'shout_m', .4], [.05, 'braam_short', .5]]);
+// 83 «„Wachen! Nehmt ihn fest!"»: la reina señala a Papa; los guardias corren hacia él
+shot(95.67, 'W', null, L => { saal(L, { z: -30 }); pose(queen, TSX - 4.6, 0, -38, .6, L, { ...POINT, aRz: -.3 }, 'angry', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'grimace' });
+  pose(papa, TSX + 3.4, 0, -24, -.6, L, { aLx: .9, aRx: .9, aLz: .5, aRz: .5, lean: -.1 }, 'shock', { mouth: 'o' }); wob(papa, L.T);
+  WACHEN.slice(0, 6).forEach((w, i) => { const a = -.9 + i * .1; run(w, L, TSX - 6 + i * 1.6, -46 + (i % 2) * 2.5, .55, 7, i, { expr: 'angry', mouth: 'o', pose: { aRx: 1.5, aRe: .3 } }); });
+  cm([TSX - 1, 9, -12, TSX - .5, 4.6, -32, 50], [TSX - .5, 8.8, -13.5, TSX - .5, 4.6, -32, 50], L.k); },
+  [[.02, 'crowd_run', .6], [.3, 'chain_rattle', .4]]);
+// 84 «Doch bevor sie ihn packen konnten»: dos guardias se lanzan; Papa se agacha y ellos chocan entre sí y caen
+shot(97.25, 'G', null, L => { saal(L, { z: -24 }); const t = L.lt, k = clamp(t / .55); pose(papa, TSX, 0, -24, 0, L, k < .6 ? { aLx: .6, aRx: .6 } : { crouch: .45, lean: .35, aLx: 2.4, aRx: 2.4, aLe: 1.6, aRe: 1.6, headX: .4 }, 'shock', { mouth: 'grimace' }); wob(papa, L.T, .07, 12);
+  [[WACHEN[0], -1], [WACHEN[1], 1]].forEach(([w, sd], i) => { const x = TSX + sd * lerp(7, .9, k); const fall = clamp((t - .55) / .35); put(w, x + sd * fall * 1.2, 3.4 * k * (1 - k) * 2 * (1 - fall) + .1, -24, -sd * PI / 2); w.root.rotation.z = sd * (.6 * k + fall * .9); w.root.rotation.order = 'YXZ';
+    actuar(w, 0, [[0, { aLx: 2.4, aRx: 2.4, aLe: .3, aRe: .3, lean: .6, lLx: -.6, lRx: .4 }]], { T: L.T }); cara(w, L.T, { expr: fall > 0 ? 'shock' : 'angry', mouth: 'o', eyes: fall > .3 ? 'closed' : undefined }); FACES.push(w); });
+  if (t > .55) for (let i = 0; i < 3; i++) badge3('q', '✦', V(TSX + (i - 1) * .8, 7.2 + (i % 2) * .6, -24), (t - .55) * 4, .4);
+  cm([TSX + 1.5, 6.6, -10.5, TSX, 4.6, -24, 48], [TSX + 1, 6.4, -11.5, TSX, 4.6, -24, 48], L.k); },
+  [[.1, 'whoosh', .5], [.55, 'metal_hit', .7], [.58, 'thud', .6], [.7, 'laugh_m', .2]]);
+// 85 «rief mein Vater: „Frauen haben diese Welt»: Papa, en contrapicado, puño en alto, grita
+shot(98.64, 'Z', 'punch', L => { saal(L, { z: -24 }); pose(papa, TSX, 0, -24, 0, L, { ...FIST(L.T), aLx: .6, aLz: .3, lean: -.12, headX: -.15 }, 'shout', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'open_smile' }); wob(papa, L.T, .05, 10);
+  onBody(papa, 13, .15, -.12, 48, L.k, 11.5, .05, 3.6); },
+  [[.02, 'shout_crowd', .3], [.4, 'braam_short', .4]]);
+// 86 «nicht immer regiert!"»: la reina se queda con la boca abierta; las damas detrás también
+shot(100.51, 'S', null, L => { saal(L, { z: -40 }); pose(queen, TSX, 0, -38, 0, L, { aLx: .9, aRx: .3, aLe: 2.1, aLz: -.3, lean: -.06 }, 'shock', { mouth: 'o', eyes: 'wide' });
+  DAMEN.slice(0, 3).forEach((d, i) => pose(d, TSX + (i - 1) * 3.4, 0, -44, (i - 1) * -.2, L, { aLx: 2.2, aRx: 2.2, aLz: -.3, aRz: -.3, aLe: 2.3, aRe: 2.3 }, 'shock', { mouth: 'o' }));
+  cm([TSX, 7, -26.5, TSX, 5.4, -40, 44], [TSX, 6.8, -28, TSX, 5.4, -40, 44], L.k); },
+  [[.05, 'gasp_f', .6], [.4, 'gasp', .4]]);
+// 87 «Da fing der ganze Palast»: plano general: la sala tiembla, cae polvo del techo, la gente se tambalea
+shot(101.75, 'R', null, L => { saal(L, { z: -40 }); reihen(L, { mode: 'gasp' }); TS.CHAND.forEach((c, i) => c.rotation.z = Math.sin(L.T * 9 + i) * .12); staubFall(L.t0, L.T, TSX, -40, 24, 34);
+  cm([TSX, 18, 6, TSX, 5, -46, 52], [TSX, 17.4, 4, TSX, 5, -46, 52], L.k); SHAKE = 1; },
+  [[.02, 'thunder_roll', .7], [.1, 'explosion', .3], [.3, 'glass_rattle', .5], [.5, 'murmur', .4]]);
+// 88 «an zu beben.»: una lámpara de araña se balancea y cruje; los chicos caen al suelo
+shot(102.55, 'C', null, L => { saal(L, { z: -30 }); const c0 = TS.CHAND[2]; TS.CHAND.forEach((c, i) => c.rotation.z = Math.sin(L.T * 7 + i) * .22); const t = L.lt;
+  [JUNGS[3], JUNGS[9], JUNGS[14]].forEach((j, i) => { const f = clamp((t - i * .12) / .4); put(j, TSX + (i - 1) * 3.6, 0, -26 - i, (i - 1) * .4); j.root.rotation.order = 'YXZ'; j.root.rotation.x = -f * 1.35; j.root.position.y = f * .9;
+    actuar(j, 0, [[0, { aLx: 2.6 * f, aRx: 2.6 * f, aLz: .5, aRz: .5, lLx: .6 * f }]], { T: L.T }); cara(j, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(j); });
+  staubFall(L.t0 - .4, L.T, TSX, -28, 20, 16); cm([TSX + 2, 12, -12, TSX, 9, -28, 52], [TSX + 1, 11.4, -13, TSX, 8, -28, 52], L.k); SHAKE = .8; },
+  [[.05, 'metal_creak', .6], [.3, 'thud', .5], [.45, 'thud', .5], [.6, 'rubble', .4]]);
+// 89 «Der Königsthron rutschte»: el trono empieza a deslizarse hacia atrás con un chirrido de piedra; polvo
+shot(103.85, 'F', null, L => { saal(L, { z: -80 }); const k = easeIn(clamp(L.lt / .94)) * .35; slide(k); wachenStand(L, 6);
+  cm([TSX + 5, 11, -62, TSX, 6, -86, 46], [TSX + 4, 10.4, -64, TSX, 6, -86, 46], L.k); SHAKE = .4; },
+  [[.02, 'stretch_creak', .7], [.2, 'rubble', .6], [.5, 'gears', .5]]);
+// 90 «nach hinten.»: plano abierto: la losa del trono termina de deslizarse y deja un hueco negro; todos miran
+shot(104.79, 'W', null, L => { saal(L, { z: -80 }); slide(.35 + easeOut(clamp(L.lt / .7)) * .65); reihen(L, { mode: 'look', at: V(TSX, 0, -84), maxZ: -40 }); LOCH(L);
+  pose(queen, TSX - 6, 0, -66, .3, L, { aLx: 1.6, aRx: 1.6, aLe: 1.7, aRe: 1.7 }, 'shock', { mouth: 'o' }); pose(ich, TSX + 4, 0, -64, -.4, L, { aLx: .4, aRx: .4 }, 'shock', { mouth: 'o' });
+  cm([TSX, 16, -44, TSX, 2, -82, 48], [TSX, 15.4, -46, TSX, 2, -82, 48], L.k); },
+  [[.02, 'slam', .6], [.1, 'rubble', .5], [.5, 'creepy_ting', .4]]);
+// 91 «Und darunter war eine geheime Treppe.»: miramos dentro del hueco: una escalera de piedra con antorchas que baja; luz cálida
+shot(106.01, 'I', 'slow', L => { saal(L, { z: -84, h: .8 }); slide(1); LOCH(L); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1));
+  cm([TSX, 13, -72, TSX, -4, -94, 46], [TSX, 11, -76, TSX, -6, -96, 46], L.k); },
+  [[.05, 'fire_crackle', .6], [.3, 'wind', .4]]);
+// 92 «Tief unter die Erde.»: la cámara baja por la escalera hacia la oscuridad
+shot(107.79, 'P', null, L => { saal(L, { z: -84, h: .6 }); slide(1); LOCH(L); const k = easeIn(L.k); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1));
+  cam([TSX, lerp(9, 1.5, k), lerp(-75, -84, k)], [TSX, lerp(-6, -17, k), lerp(-95, -110, k)], 52); DARK = .1 * k; },
+  [[.02, 'whoosh_down', .6], [.2, 'drip', .5], [.6, 'hum_low', .5]]);
+// 93 «Die Königin wurde kreidebleich.»: la cara de la reina se pone blanca; sudor
+shot(109.06, 'B', 'slow', L => { saal(L, { z: -70 }); slide(1); pale(easeInOut(clamp(L.lt / .8))); pose(queen, TSX, 0, -66, 0, L, { aLx: .8, aRx: .8, aLe: 1.5, aRe: 1.5, aLz: -.3, aRz: -.3, headX: .05 }, 'shock', { mouth: 'grimace', eyes: 'wide' }); sweat(queen, L.T, 2);
+  onFace(queen, 7, .2, 0, 40, L.k, 6); },
+  [[.1, 'shiver', .5], [.4, 'heartbeat', .5]]);
+// 94 «„Elias.»: la reina me agarra del brazo, suplicante
+shot(110.89, 'Z', null, L => { saal(L, { z: -74 }); slide(1); pale(1); LOCH(L); pose(ich, TSX + 1.8, 3, -79.2, -.45, L, { aLx: .3, aRx: .3, headY: .5 }, 'determined', { mouth: 'flat' });
+  put(queen, TSX - 2.2, 3, -77.2, .9); reach(queen, handW(ich, 'L').add(V(0, .3, 0)), { aRx: .6, aRe: .9, lean: .1 }, 'L', .3); cara(queen, L.T, { expr: 'worried', mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'o' }); FACES.push(queen);
+  cm([TSX, 9.6, -64, TSX, 7.6, -78.4, 44], [TSX, 9.4, -65, TSX, 7.6, -78.4, 44], L.k); },
+  [[.05, 'cloth', .5]]);
+// 95 «Egal, was du tust.»: la reina, pálida, con las manos juntas, suplica
+shot(111.6, 'S', null, L => { saal(L, { z: -74 }); slide(1); pale(1); pose(queen, TSX - 1.4, 3, -77.4, .25, L, { aLx: 1.5, aRx: 1.5, aLz: -.55, aRz: -.55, aLe: 1.4, aRe: 1.4, lean: .1, headX: .1 }, 'worried', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'o' }); sweat(queen, L.T, 2);
+  onFace(queen, 7, .2, .3, 40, L.k, 6.2); },
+  [[.05, 'whisper', .5]]);
+// 96 «Geh da nicht runter."»: yo, al borde del hueco, miro hacia abajo; detrás, la reina niega con la cabeza
+shot(112.98, 'R', null, L => { saal(L, { z: -80 }); slide(1); pale(1); LOCH(L); pose(ich, TSX + .4, 3, -80.4, 0, L, { headX: .45, aLx: .3, aRx: .3, lean: .12 }, 'determined', { mouth: 'flat' });
+  pose(queen, TSX - 3.4, 3, -77, .5, L, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 1.2, aRe: 1.2, headY: Math.sin(L.T * 9) * .4 }, 'worried', { mouth: 'grimace' });
+  cm([TSX + 1.2, 9.6, -66.5, TSX - .8, 6.2, -79.4, 44], [TSX + 1, 9.4, -67.5, TSX - .8, 6.2, -79.4, 44], L.k); },
+  [[.1, 'heartbeat', .5], [.5, 'wind', .4]]);
+// 97 «Also bin ich natürlich runtergegangen.»: sonrío de lado y bajo los escalones (cámara abajo, en la escalera, mirando hacia arriba)
+shot(114.13, 'G', null, L => { saal(L, { z: -84, h: .6 }); slide(1); LOCH(L); const k = clamp(L.lt / 1.6); const st = k * 3.2;
+  put(ich, TSX, 2.4 - 1.1 * st, -81.6 - 1.6 * st, PI); actuar(ich, 0, [[0, { ...walkP(L.T, 1), lean: .08 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug', mouth: 'grin' }); FACES.push(ich); ich.root.rotation.y = PI;
+  const p = ich.root.position; cam([TSX + .5, -3.6, -93], [p.x, p.y + 4.0, p.z], 54); TS.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1)); },
+  [[.05, 'steps', .6], [.5, 'drip', .4], [.9, 'creepy_ting', .3]]);
+// 98 «Und was ich dort unten fand,»: el túnel de piedra con antorchas; camino hacia la cámara con cuidado
+shot(115.77, 'B', null, L => { unten(L, { z: -14 }); const z = -6 - L.lt * 4.4; walk(ich, L, UWX, z, PI, 0, 0, { expr: 'worried', mouth: 'flat', pose: { aRx: .6, aRe: .6 } }); FACES.push(ich); ich.root.rotation.y = PI;
+  UW.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1)); cm([UWX + .8, 6.4, z - 8.4, UWX, 4.6, z, 48], [UWX + .6, 6.2, z - 8, UWX, 4.6, z, 48], L.k); },
+  [[.02, 'steps', .5], [.3, 'drip', .4], [.6, 'fire_crackle', .4]]);
+// 99 «hat alles verändert,»: mi cara iluminada desde delante: boca abierta (golpe de zoom)
+shot(117.13, 'F', 'punch', L => { unten(L, { z: -60 }); pose(ich, UWX, 0, -72, PI, L, { aLx: .5, aRx: .5, aLz: .3, aRz: .3, headX: -.25 }, 'shock', { mouth: 'o', eyes: 'wide' }); lp(2, UWX, 6, -80, 120, 0xffc060, 30);
+  const h = hp(ich); cam([h.x + .3, h.y + .5, h.z - 6.4], [h.x, h.y + .2, h.z], 42); },
+  [[.02, 'ding_reveal', .6], [.1, 'choir', .6]]);
+// 100 «was ich über unsere Welt wusste.»: la cámara redonda: la estatua dorada gigante de un REY, retratos de reyes, coronas por el suelo; yo, pequeño, delante; alejamiento lento
+shot(118.3, 'B', null, L => { unten(L, { z: -95 }); put(KSTAT, UWX, 4, -111, 0); actuar(KSTAT, 0, [[0, { aRx: 2.9, aRz: .1, aRe: .1, aLx: .4 }]], { T: 0 }); pose(ich, UWX, 0, -86, PI, L, { headX: -.5, aLx: .4, aRx: .4, aLz: .3, aRz: .3 }, 'shock', { mouth: 'o' }); ich.root.rotation.y = PI;
+  UW.TORCH.forEach((f, i) => f.scale.set(1, 1.6 + Math.sin(L.T * 14 + i) * .25, 1)); for (let i = 0; i < 6; i++) badge3('q', '✦', V(UWX + Math.sin(i * 1.3) * 6, 18 + Math.cos(i * 2) * 6, -110), (L.lt - i * .1) * 3, .35);
+  cm([UWX + 1, 10, -66, UWX, 14, -105, 52], [UWX + 1.5, 11, -60, UWX, 14, -105, 52], L.k); DARK = clamp((L.T - (DUR - .8)) / .8) * .9; },
+  [[.05, 'choir', .7], [.3, 'braam', .5], [1.2, 'hum_low', .5]]);
 
 
 // ---------- transiciones, sonidos, render ----------
@@ -786,7 +881,6 @@ S.forEach((s, i) => { for (const [lt, n, g] of s.sfx) CUES.push({ t: +(s.t0 + lt
   if (s.tr && i + 1 < S.length) { const L_ = TRS[s.tr]; let n = L_[i % L_.length]; if (n === lastTr) n = L_[(i + 1) % L_.length]; lastTr = n; CUES.push({ t: +(s.t1 - TRW[s.tr] / FPS * .5).toFixed(3), s: n, g: .8, tr: 1 }); }
   if (s.zoom === 'slow') { CUES.push({ t: s.t0 + .05, s: 'riser', g: .9, d: +(s.t1 - s.t0 - .05).toFixed(3) }); CUES.push({ t: s.t1 - .02, s: 'braam', g: 1 }); }
   if (s.zoom === 'punch') CUES.push({ t: s.t0, s: 'impact', g: .6 }); });
-CUES.push({ t: 0, s: 'zoom_fast', g: .7 });
 CUES.sort((a, b) => a.t - b.t);
 const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return i; return S.length - 1; };
 let COVER = null;
@@ -835,13 +929,13 @@ function renderAt(T) {
   if (DARK > 0) { octx.fillStyle = `rgba(0,0,0,${DARK})`; octx.fillRect(0, 0, W, H); }
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
-console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.AUDIT = () => { const cs = [...new Set(FACES)].filter(c => c.root.visible); const r = cs.map(c => { const [x, y, z] = proj(hp(c).add(V(0, .3, 0))); return [MAIN.includes(c) ? ['ich','bro','papa','mama','marlon','oma','mayor'][MAIN.indexOf(c)] : 'ex', +(x / W).toFixed(2), +(y / H).toFixed(2), +z.toFixed(2)]; }); const big = BIG.visible ? +camera.position.distanceTo(BIG.position).toFixed(1) + '/' + (9 * BIG.scale.x).toFixed(1) : null; return { r, big }; };
-window.DBG = { SMK, THREE, applyPose, hp, ich, bro, papa, cam, renderer, composer, bloom, sun, grade, scene, camera, RF, FEST };
+window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
+window.AUDIT = () => { const cs = [...new Set(FACES)].filter(c => c.root.visible); return { r: cs.map(c => { const [x, y, z] = proj(hp(c).add(V(0, .3, 0))); return [MAIN.includes(c) ? ['ich','papa','mama','queen','praes','pol1','pol2','milli','uropa','lehrerin','post'][MAIN.indexOf(c)] : 'ex', +(x / W).toFixed(2), +(y / H).toFixed(2), +z.toFixed(2)]; }) }; };
+window.DBG = { THREE, applyPose, hp, ich, papa, queen, cam, renderer, composer, bloom, sun, grade, scene, camera, KR, TS };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 // ---------- portadas (fuera del vídeo; python3 armar_cover.py && node cover.mjs) ----------
-// 1 «cielo»: mi hermano arriba sobre la nube melocotón gigante gritando; yo abajo subiendo la escalera de nubecitas con el vape; el pueblo en fiesta abajo. Texto en medio.
-// 2 «kleinste Wolke»: yo en el centro de la plaza con mi nubecita (círculo rojo); a mi alrededor todos echan nubes enormes y se ríen. Texto en medio.
+// 1 «schwanger»: plaza de Kronstadt; Papa con la barriga de trillizos en el centro, feliz, corazones; dos padres embarazados más a los lados; mujeres señalando y riendo; círculo rojo en la barriga.
+// 2 «Nein zur Königin»: sala del trono; yo en el centro, decidido, brazos cruzados; un semicírculo de guardias con lanzas apuntándome; la reina furiosa detrás con el cetro; círculo rojo en mí.
 function coverWord(c, t, x, y, size, font, fill, o = {}) { c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.font = `${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   const tw = c.measureText(t).width, k = Math.min(1, (o.maxW || W * .9) / tw); c.scale(k, k);
   c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 28; c.shadowOffsetY = 12; c.lineWidth = o.lw || 20; c.strokeStyle = o.stroke || '#000'; c.strokeText(t, 0, 0); c.shadowColor = 'transparent';
@@ -854,38 +948,27 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
   octx.save(); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.drawImage(renderer.domElement, 0, 0, W, H); octx.restore(); for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); }
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
-  if (v === 2) { let HC, VC;
-    // 3 «mit 18»: fiesta de 18 en la plaza al atardecer: papá le acaba de dar el vape a su hijo, que suelta una nube enorme; tarta 18, globos, confeti, vecinos aplaudiendo; círculo rojo en el vape
-    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const dad = EXS[5], son = EXS[2];
-      put(son, .9, 0, 46, -.25); vaper(son, L, 49.35, .25, { expr: 'joy', size: 1.6, pow: 6, n: 110, dens: .9, dir: V(-.15, 1.4, .25), life: 3, eyes: 'happy' }); { const m = mouthW(son); show(BIG, m.x - .4, m.y + 4.4, m.z - 1.5, 0, .3); }
-      put(dad, -3.2, 0, 45.4, .55); actuar(dad, 0, [[0, { aLx: 2.7, aLz: .35, aLe: .3, aRx: 2.7, aRz: -.35, aRe: .3, headY: -.3 }]], { T: L.T }); cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); FACES.push(dad);
-      show(CAKE, 4.4, 0, 43.5, 0, 1); show(TABLE, 4.4, 0, 43.5, 0, 1); show(BALL1, -6.5, 0, 42); show(BALL2, 6.8, 0, 42.5); GIFTS.forEach((g, i) => show(g, -4.6 + i * 1.1, 0, 47.6 - (i % 2) * .8, i, .55));
-      crowdBox(L, -13, 13, 35, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); confetti(V(0, 0, 44), 49.2, 50.5, 60, 14);
-      cam([-.6, 5.6, 71], [-.6, 5.3, 46], 46); SHC = V(0, 0, 46); HC = hp(son); VC = wpos(VP.get(son)); grade.uniforms.sat.value = 1.5; });
-    coverWord(c, 'IN DIESER STADT', W / 2, 400, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'BEKOMMT JEDER MIT', W / 2, 520, 104, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    coverWord(c, '18 EINE VAPE', W / 2, 690, 170, 'Lucky', ['#ffe08a', '#ff7a3a'], { lw: 32, stroke: '#3a0a00', rot: -.02 });
-    const [x, y] = proj(VC); redCircle(c, x, y, 85, 110); vign(c, .5); return; }
-  if (v === 0) {
-    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 }; cam([0, 25, 30], [0, 26.6, -3], 54);
-      broCloud(L2, 34, { z: -4, x: 0, s: .55 }); bro.root.position.set(0, 35.6, -3.4); toCam(bro);
-      for (let i = 0; i < 4; i++) { const s = STEPS[i]; s.visible = true; s.position.set(-1 + i * .6, 8 + i * 3.2, -2 + i * .2); s.scale.set(1, .7, 1); }
-      put(ich, .8, 17.6, -1.2, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
-      cara(ich, L.T, { expr: 'determined', mouth: 'o' }); ich.blob.visible = false; FACES.push(ich);
-      peachRain(V(0, 24, -4), 49.6, 50.5, 16, { h: 16, spread: 9, y0: -50 });
-      cam([0, 25, 30], [0, 26.6, -3], 54); SHC = V(0, 20, -4); grade.uniforms.sat.value = 1.5; });
-    coverWord(c, 'IN DIESER STADT', W / 2, 860, 86, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'BEKOMMT JEDER', W / 2, 975, 96, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    coverWord(c, 'EINE VAPE!', W / 2, 1120, 150, 'Lucky', ['#ffd8b0', '#ff7a5a'], { lw: 30, stroke: '#3a0a00', rot: -.02 });
-    vign(c, .55);
-  } else { let HC;
-    coverShot(L => { stadt(L, 'noon'); DOF = 0; put(ich, 0, 0, 40, 0); vaper(ich, L, 49.2, .3, { expr: 'sad', size: .3, n: 10, pow: 1.4, after: 'flat', dirUp: .6 }); cara(ich, L.T, { expr: 'sad', mouth: 'wavy', eyes: 'worried' });
-      [EXS[24], EXS[25], EXS[26], EXS[27], EXS[28], EXS[30]].forEach((c2, i) => { const a = (i - 2.5) * .5, x = Math.sin(a) * 7.2, z = 40 - Math.cos(a) * 4.4 - 1; put(c2, x, 0, z, 0); toCam(c2); vaper(c2, L, 48.9 + i * .05, .4, { expr: 'joy', size: 2.6, pow: 9, n: 70, up: 1.6, dirUp: 1.6, bg: true }); laughF(c2, 50.5 + i); });
-      cam([0, 6.4, 58], [0, 7.8, 38], 50); SHC = V(0, 0, 40); HC = hp(ich); grade.uniforms.sat.value = 1.5; });
-    const [x, y] = proj(HC.clone().add(V(0, -.1, 0)));
-    coverWord(c, 'MEINE WOLKE IST', W / 2, 560, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'DIE KLEINSTE', W / 2, 720, 150, 'Lucky', ['#d8f4ff', '#7ac8ff'], { lw: 28, stroke: '#0a1e3a', rot: -.02 });
-    coverWord(c, 'DER STADT', W / 2, 850, 110, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    redCircle(c, x, y, 150, 200); vign(c, .55);
-  } };
+  if (v === 0) { let BC;
+    coverShot(L => { stadt(L, 'day', 'koenigin'); DOF = 0; BLOOMMAX = .06; put(QSTAT, 0, 8.6, 14, 0); actuar(QSTAT, 0, [[0, { aRx: 2.9, aRz: .15, aRe: .1, aLx: .3, aLz: .1 }]], { T: 0 });
+      show(GLOBE, 0, 0, 0, .6, 3.2); GLOBE.position.copy(handW(QSTAT)).add(V(0, 2.8, 0));
+      pose(papa, 0, 0, 40, 0, L, { ...BELLY, aRx: .75, headX: -.12 }, 'joy', { mouth: 'open_smile', eyes: 'happy' }); papa.belly.scale.set(1.06, 1.02, 1.1);
+      [[VAETER[0], -5.2, 37.6, .45], [VAETER[1], 5.2, 37.6, -.45]].forEach(([w, x, z, ry]) => pose(w, x, 0, z, ry, L, { ...BELLY, headX: -.05 }, 'happy', { mouth: 'smile' }));
+      [[DAMEN[0], -8.6, 41.5, .9], [DAMEN[1], 8.6, 41.5, -.9]].forEach(([d, x, z, ry], i) => pose(d, x, 0, z, ry, L, { ...(i ? { aLx: 1.6, aLe: .1, aRx: 1.3, aRz: -.2, aRe: 2.2 } : POINT), lean: -.08 }, 'joy', { mouth: 'open_smile' }));
+      for (let i = 0; i < 3; i++) badge3('heart', '', hp(papa).add(V((i - 1) * 1.8, 2.3 + (i % 2) * .6, 0)), 3, .5);
+      crowdBox(L, -24, 24, 22, 30, 10, 3, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 3, 50), list: [...DAMEN.slice(2), ...EXS] });
+      cam([0, 4.6, 55], [0, 6.4, 38], 50); SHC = V(0, 0, 40); BC = papa.belly.getWorldPosition(V(0, 0, 0)); grade.uniforms.sat.value = 1.5; });
+    coverWord(c, 'IN DIESER STADT', W / 2, 430, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#2a0a1e' });
+    coverWord(c, 'WERDEN MÄNNER', W / 2, 560, 112, 'Lucky', ['#ffffff', '#ffe0ec'], { lw: 24, stroke: '#2a0a1e', rot: -.02 });
+    coverWord(c, 'SCHWANGER!', W / 2, 730, 168, 'Lucky', ['#ffd0e4', '#ff4a8a'], { lw: 32, stroke: '#3a0018', rot: -.02 });
+    const [x, y] = proj(BC); redCircle(c, x, y, 150, 135); vign(c, .55); return; }
+  let HC;
+  coverShot(L => { saal(L, { z: -40 }); DOF = 0; const Z = -38;
+    pose(ich, TSX, 0, Z + 4.5, 0, L, { aLx: .15, aRx: .15, aLz: -.12, aRz: .12, headX: -.08 }, 'determined', { mouth: 'flat', noBlink: true });
+    pose(queen, TSX, 0, Z - 9.5, 0, L, { aRx: 1.5, aRz: .05, aRe: .1, aLx: .6, aLe: 1.6, aLz: -.3, headX: .08 }, 'angry', { mouth: 'grimace', noBlink: true }); queen.cetro && (queen.cetro.visible = true);
+    WACHEN.slice(0, 12).forEach((w, i) => { const a = i < 6 ? PI * (.5 + i * .07) : PI * (1.5 - (i - 6) * .07), r = 6.6; pose(w, TSX + Math.sin(a) * r, 0, Z + Math.cos(a) * r, a + PI, L, { aRx: 1.55, aRe: .1, aLx: 1.2, aLe: .6, lean: .12 }, 'angry', { mouth: 'flat' }); if (w.speer) w.speer.rotation.x = PI / 2 + .1; });
+    cam([TSX, 7.6, Z + 19], [TSX, 5, Z - 1], 50); BLOOMMAX = .08; SHC = V(TSX, 0, Z); HC = hp(ich); grade.uniforms.sat.value = 1.45; TINT = 'rgba(200,0,0,.05)'; });
+  coverWord(c, 'ICH SAGTE', W / 2, 430, 120, 'Lucky', ['#ffffff', '#ffe8c0'], { lw: 24, stroke: '#2a0a00', rot: -.02 });
+  coverWord(c, 'NEIN', W / 2, 620, 200, 'Lucky', ['#ff8a7a', '#e00000'], { lw: 36, stroke: '#2a0000', rot: -.03 });
+  coverWord(c, 'ZUR KÖNIGIN', W / 2, 760, 118, 'Lucky', ['#ffe89a', '#ffb000'], { lw: 26, stroke: '#3a1a00', rot: -.02 });
+  const [x, y] = proj(HC.clone().add(V(0, -.7, 0))); redCircle(c, x, y, 190, 330); vign(c, .55); };
 

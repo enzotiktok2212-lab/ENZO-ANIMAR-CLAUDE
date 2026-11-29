@@ -1,6 +1,6 @@
 // ---------- portadas (fuera del vídeo; python3 armar_cover.py && node cover.mjs) ----------
-// 1 «cielo»: mi hermano arriba sobre la nube melocotón gigante gritando; yo abajo subiendo la escalera de nubecitas con el vape; el pueblo en fiesta abajo. Texto en medio.
-// 2 «kleinste Wolke»: yo en el centro de la plaza con mi nubecita (círculo rojo); a mi alrededor todos echan nubes enormes y se ríen. Texto en medio.
+// 1 «schwanger»: plaza de Kronstadt; Papa con la barriga de trillizos en el centro, feliz, corazones; dos padres embarazados más a los lados; mujeres señalando y riendo; círculo rojo en la barriga.
+// 2 «Nein zur Königin»: sala del trono; yo en el centro, decidido, brazos cruzados; un semicírculo de guardias con lanzas apuntándome; la reina furiosa detrás con el cetro; círculo rojo en mí.
 function coverWord(c, t, x, y, size, font, fill, o = {}) { c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.font = `${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
   const tw = c.measureText(t).width, k = Math.min(1, (o.maxW || W * .9) / tw); c.scale(k, k);
   c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 28; c.shadowOffsetY = 12; c.lineWidth = o.lw || 20; c.strokeStyle = o.stroke || '#000'; c.strokeText(t, 0, 0); c.shadowColor = 'transparent';
@@ -13,37 +13,26 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
   octx.save(); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.drawImage(renderer.domElement, 0, 0, W, H); octx.restore(); for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); }
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
-  if (v === 2) { let HC, VC;
-    // 3 «mit 18»: fiesta de 18 en la plaza al atardecer: papá le acaba de dar el vape a su hijo, que suelta una nube enorme; tarta 18, globos, confeti, vecinos aplaudiendo; círculo rojo en el vape
-    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const dad = EXS[5], son = EXS[2];
-      put(son, .9, 0, 46, -.25); vaper(son, L, 49.35, .25, { expr: 'joy', size: 1.6, pow: 6, n: 110, dens: .9, dir: V(-.15, 1.4, .25), life: 3, eyes: 'happy' }); { const m = mouthW(son); show(BIG, m.x - .4, m.y + 4.4, m.z - 1.5, 0, .3); }
-      put(dad, -3.2, 0, 45.4, .55); actuar(dad, 0, [[0, { aLx: 2.7, aLz: .35, aLe: .3, aRx: 2.7, aRz: -.35, aRe: .3, headY: -.3 }]], { T: L.T }); cara(dad, L.T, { expr: 'happy', mouth: 'open_smile' }); FACES.push(dad);
-      show(CAKE, 4.4, 0, 43.5, 0, 1); show(TABLE, 4.4, 0, 43.5, 0, 1); show(BALL1, -6.5, 0, 42); show(BALL2, 6.8, 0, 42.5); GIFTS.forEach((g, i) => show(g, -4.6 + i * 1.1, 0, 47.6 - (i % 2) * .8, i, .55));
-      crowdBox(L, -13, 13, 35, 40, 8, 3, { mode: i => i % 2 ? 'clap' : 'cheer', face: V(0, 3, 46) }); confetti(V(0, 0, 44), 49.2, 50.5, 60, 14);
-      cam([-.6, 5.6, 71], [-.6, 5.3, 46], 46); SHC = V(0, 0, 46); HC = hp(son); VC = wpos(VP.get(son)); grade.uniforms.sat.value = 1.5; });
-    coverWord(c, 'IN DIESER STADT', W / 2, 400, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'BEKOMMT JEDER MIT', W / 2, 520, 104, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    coverWord(c, '18 EINE VAPE', W / 2, 690, 170, 'Lucky', ['#ffe08a', '#ff7a3a'], { lw: 32, stroke: '#3a0a00', rot: -.02 });
-    const [x, y] = proj(VC); redCircle(c, x, y, 85, 110); vign(c, .5); return; }
-  if (v === 0) {
-    coverShot(L => { stadt(L, 'dusk'); DOF = 0; const L2 = { ...L, T: 50.5 }; cam([0, 25, 30], [0, 26.6, -3], 54);
-      broCloud(L2, 34, { z: -4, x: 0, s: .55 }); bro.root.position.set(0, 35.6, -3.4); toCam(bro);
-      for (let i = 0; i < 4; i++) { const s = STEPS[i]; s.visible = true; s.position.set(-1 + i * .6, 8 + i * 3.2, -2 + i * .2); s.scale.set(1, .7, 1); }
-      put(ich, .8, 17.6, -1.2, 0); toCam(ich); actuar(ich, 0, [[0, { aLx: 2.8, aLz: .3, aLe: .2, ...armVape(.1) }]], { T: L.T }); const v = VP.get(ich); v.visible = true; v.userData.grip.visible = true; v.userData.setGlow(1); ich.aR.sh.rotation.y = armVape(.1).aRy;
-      cara(ich, L.T, { expr: 'determined', mouth: 'o' }); ich.blob.visible = false; FACES.push(ich);
-      peachRain(V(0, 24, -4), 49.6, 50.5, 16, { h: 16, spread: 9, y0: -50 });
-      cam([0, 25, 30], [0, 26.6, -3], 54); SHC = V(0, 20, -4); grade.uniforms.sat.value = 1.5; });
-    coverWord(c, 'IN DIESER STADT', W / 2, 860, 86, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'BEKOMMT JEDER', W / 2, 975, 96, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    coverWord(c, 'EINE VAPE!', W / 2, 1120, 150, 'Lucky', ['#ffd8b0', '#ff7a5a'], { lw: 30, stroke: '#3a0a00', rot: -.02 });
-    vign(c, .55);
-  } else { let HC;
-    coverShot(L => { stadt(L, 'noon'); DOF = 0; put(ich, 0, 0, 40, 0); vaper(ich, L, 49.2, .3, { expr: 'sad', size: .3, n: 10, pow: 1.4, after: 'flat', dirUp: .6 }); cara(ich, L.T, { expr: 'sad', mouth: 'wavy', eyes: 'worried' });
-      [EXS[24], EXS[25], EXS[26], EXS[27], EXS[28], EXS[30]].forEach((c2, i) => { const a = (i - 2.5) * .5, x = Math.sin(a) * 7.2, z = 40 - Math.cos(a) * 4.4 - 1; put(c2, x, 0, z, 0); toCam(c2); vaper(c2, L, 48.9 + i * .05, .4, { expr: 'joy', size: 2.6, pow: 9, n: 70, up: 1.6, dirUp: 1.6, bg: true }); laughF(c2, 50.5 + i); });
-      cam([0, 6.4, 58], [0, 7.8, 38], 50); SHC = V(0, 0, 40); HC = hp(ich); grade.uniforms.sat.value = 1.5; });
-    const [x, y] = proj(HC.clone().add(V(0, -.1, 0)));
-    coverWord(c, 'MEINE WOLKE IST', W / 2, 560, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#0a0e1e' });
-    coverWord(c, 'DIE KLEINSTE', W / 2, 720, 150, 'Lucky', ['#d8f4ff', '#7ac8ff'], { lw: 28, stroke: '#0a1e3a', rot: -.02 });
-    coverWord(c, 'DER STADT', W / 2, 850, 110, 'Lucky', ['#ffffff', '#dfe8ff'], { lw: 22, stroke: '#0a0e1e', rot: -.02 });
-    redCircle(c, x, y, 150, 200); vign(c, .55);
-  } };
+  if (v === 0) { let BC;
+    coverShot(L => { stadt(L, 'day', 'koenigin'); DOF = 0; BLOOMMAX = .06; put(QSTAT, 0, 8.6, 14, 0); actuar(QSTAT, 0, [[0, { aRx: 2.9, aRz: .15, aRe: .1, aLx: .3, aLz: .1 }]], { T: 0 });
+      show(GLOBE, 0, 0, 0, .6, 3.2); GLOBE.position.copy(handW(QSTAT)).add(V(0, 2.8, 0));
+      pose(papa, 0, 0, 40, 0, L, { ...BELLY, aRx: .75, headX: -.12 }, 'joy', { mouth: 'open_smile', eyes: 'happy' }); papa.belly.scale.set(1.06, 1.02, 1.1);
+      [[VAETER[0], -5.2, 37.6, .45], [VAETER[1], 5.2, 37.6, -.45]].forEach(([w, x, z, ry]) => pose(w, x, 0, z, ry, L, { ...BELLY, headX: -.05 }, 'happy', { mouth: 'smile' }));
+      [[DAMEN[0], -8.6, 41.5, .9], [DAMEN[1], 8.6, 41.5, -.9]].forEach(([d, x, z, ry], i) => pose(d, x, 0, z, ry, L, { ...(i ? { aLx: 1.6, aLe: .1, aRx: 1.3, aRz: -.2, aRe: 2.2 } : POINT), lean: -.08 }, 'joy', { mouth: 'open_smile' }));
+      for (let i = 0; i < 3; i++) badge3('heart', '', hp(papa).add(V((i - 1) * 1.8, 2.3 + (i % 2) * .6, 0)), 3, .5);
+      crowdBox(L, -24, 24, 22, 30, 10, 3, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 3, 50), list: [...DAMEN.slice(2), ...EXS] });
+      cam([0, 4.6, 55], [0, 6.4, 38], 50); SHC = V(0, 0, 40); BC = papa.belly.getWorldPosition(V(0, 0, 0)); grade.uniforms.sat.value = 1.5; });
+    coverWord(c, 'IN DIESER STADT', W / 2, 430, 92, 'Lilita', '#ffffff', { lw: 18, stroke: '#2a0a1e' });
+    coverWord(c, 'WERDEN MÄNNER', W / 2, 560, 112, 'Lucky', ['#ffffff', '#ffe0ec'], { lw: 24, stroke: '#2a0a1e', rot: -.02 });
+    coverWord(c, 'SCHWANGER!', W / 2, 730, 168, 'Lucky', ['#ffd0e4', '#ff4a8a'], { lw: 32, stroke: '#3a0018', rot: -.02 });
+    const [x, y] = proj(BC); redCircle(c, x, y, 150, 135); vign(c, .55); return; }
+  let HC;
+  coverShot(L => { saal(L, { z: -40 }); DOF = 0; const Z = -38;
+    pose(ich, TSX, 0, Z + 4.5, 0, L, { aLx: .15, aRx: .15, aLz: -.12, aRz: .12, headX: -.08 }, 'determined', { mouth: 'flat', noBlink: true });
+    pose(queen, TSX, 0, Z - 9.5, 0, L, { aRx: 1.5, aRz: .05, aRe: .1, aLx: .6, aLe: 1.6, aLz: -.3, headX: .08 }, 'angry', { mouth: 'grimace', noBlink: true }); queen.cetro && (queen.cetro.visible = true);
+    WACHEN.slice(0, 12).forEach((w, i) => { const a = i < 6 ? PI * (.5 + i * .07) : PI * (1.5 - (i - 6) * .07), r = 6.6; pose(w, TSX + Math.sin(a) * r, 0, Z + Math.cos(a) * r, a + PI, L, { aRx: 1.55, aRe: .1, aLx: 1.2, aLe: .6, lean: .12 }, 'angry', { mouth: 'flat' }); if (w.speer) w.speer.rotation.x = PI / 2 + .1; });
+    cam([TSX, 7.6, Z + 19], [TSX, 5, Z - 1], 50); BLOOMMAX = .08; SHC = V(TSX, 0, Z); HC = hp(ich); grade.uniforms.sat.value = 1.45; TINT = 'rgba(200,0,0,.05)'; });
+  coverWord(c, 'ICH SAGTE', W / 2, 430, 120, 'Lucky', ['#ffffff', '#ffe8c0'], { lw: 24, stroke: '#2a0a00', rot: -.02 });
+  coverWord(c, 'NEIN', W / 2, 620, 200, 'Lucky', ['#ff8a7a', '#e00000'], { lw: 36, stroke: '#2a0000', rot: -.03 });
+  coverWord(c, 'ZUR KÖNIGIN', W / 2, 760, 118, 'Lucky', ['#ffe89a', '#ffb000'], { lw: 26, stroke: '#3a1a00', rot: -.02 });
+  const [x, y] = proj(HC.clone().add(V(0, -.7, 0))); redCircle(c, x, y, 190, 330); vign(c, .55); };
