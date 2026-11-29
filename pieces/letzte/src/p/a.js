@@ -46,7 +46,7 @@ shot(1.45, 'Z', 'punch', L => { weltall(L); const e = GLOB.userData.earth; e.rot
 // 3 «Heute Nacht sind alle anderen»: su dormitorio al amanecer: Greta se incorpora en la cama y mira el móvil; tele encendida con la noticia
 shot(2.36, 'W', null, L => { zimmerS(L, 'dawn'); show(TV, ...zi(16.3, 9, -2), -PI / 2, .42); tvNews('t1', 'ALLE FRAUEN DER WELT GESTORBEN', '', {});
   sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], -.45, L, { aRx: 1.35, aRe: 1.5, aRz: -.1, headX: .3, aLx: .3, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(L.k);
-  cara(greta, L.T, { expr: 'worried', mouth: 'flat' }); onBody(greta, 6.5, .25, .16, 44, L.k, 5.6, null, 2.6); }, [[0, 'sheet_rustle', .6], [.2, 'phone_buzz', .8]]);
+  cara(greta, L.T, { expr: 'worried', mouth: 'flat' }); onBody(greta, 12, .25, .14, 46, L.k, 10.5, null, 2.4); }, [[0, 'sheet_rustle', .6], [.2, 'phone_buzz', .8]]);
 // 4 «gestorben.»: primer plano del móvil: notificaciones «EILMELDUNG» una tras otra; detrás, su cara de susto
 shot(3.32, 'F', null, L => { zimmerS(L, 'dawn'); sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], .5, L, { aRx: 1.5, aRe: 1.6, aRz: -.2, headX: .35, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(1); cara(greta, L.T, { expr: 'shock', mouth: 'o' });
   POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .4, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.6, 2.1, L.k)).add(V(0, .5, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; }, [[0, 'notif', .8], [.35, 'notif', .7], [.7, 'notif', .6]]);
@@ -59,7 +59,7 @@ shot(5.57, 'I', 'slow', L => { weltall(L); const e = GLOB.userData.earth; e.rota
   badge3('gold', 'DAS BIST DU', q.clone().add(V(0, 7, 0)), (L.lt - .2) * 3, .8); }, [[0, 'heartbeat', .7]]);
 // 7 «die noch übrig ist.»: Greta en la ventana mirando la calle; plano de perfil, luz del amanecer en la cara
 shot(6.55, 'W', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(-13.8, 0, -2), -PI / 2 + .3, L, { aLx: 1.1, aLe: 1, aLz: .1, headY: .15 }, 'sad', { mouth: 'flat' });
-  const p = greta.root.position; cm([p.x - 1.2, 4.2, p.z + 3.6, p.x - .3, 3.6, p.z, 44], [p.x - 1.1, 4.1, p.z + 3.1, p.x - .3, 3.6, p.z, 42], L.k); }, [[0, 'wind_soft', .5]]);
+  greta.head.rotation.y += .5; const p = greta.root.position; cm([p.x + 3.4, 4.6, p.z + 3.4, p.x - 1.2, 3.8, p.z, 46], [p.x + 2.9, 4.4, p.z + 3, p.x - 1.2, 3.8, p.z, 44], L.k); }, [[0, 'wind_soft', .5]]);
 // 8 «Greta, dreiundzwanzig.»: «ficha» de Greta: de frente en la acera, marco de escáner y GRETA · 23 JAHRE
 shot(7.66, 'F', 'punch', L => { strasse(L, 'dawn'); pose(greta, 6, SW, 15.2, -.15, L, { aLz: -.15, aRz: -.15, headY: .1, aRx: .2 }, 'smile', { mouth: 'smile' }); orb(L.k, V(6, 3, 15.2), null, [11, -.1, .06, 42], [9.5, -.05, .05, 42]);
   FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; const x0 = W * .22, x1 = W * .78, y0 = H * .16, y1 = H * .64, l = 70; for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * l); c.lineTo(x, y); c.lineTo(x + dx * l, y); c.stroke(); } c.restore(); });
@@ -76,7 +76,7 @@ shot(12.02, 'W', null, L => { strasse(L, 'night'); for (let i = 0; i < 3; i++) {
 shot(12.90, 'F', 'punch', L => { strasse(L, 'night'); pose(NB[4], 6, SW, 15, PI, L, { headX: .1, aLx: .2 }, 'smug', { mouth: 'smirk', eyes: 'squint' }); TINT = 'rgba(120,0,10,.22)'; onFace(NB[4], 4.4, .1, 0, 40, L.k, 3.8); }, [[0, 'heartbeat', .7]]);
 // 13 «Regel Nummer eins:»: REGEL 1 sobre Greta de pie en su cuarto, mirando el móvil
 shot(13.76, 'I', 'slow', L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.3, aRe: 1.5, aRz: -.1, headX: .3 }, 'worried'); phoneHand(greta); phoneNews(1);
-  onBody(greta, 7.2, .15, .14, 46, L.k, 6.2, null, 2.4); badge('gold', 'REGEL 1', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.1); }, [[0, 'stamp', .8]]);
+  onBody(greta, 13, .15, .14, 46, L.k, 11, null, 2.4); badge('gold', 'REGEL 1', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.1); }, [[0, 'stamp', .8]]);
 // 14 «Dein Handy verrät dich.»: primer plano del móvil: mapa con su ubicación y onda roja «STANDORT GEFUNDEN»
 shot(14.84, 'Z', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.45, aRe: 1.55, aRz: -.15, headX: .35 }, 'shock', { mouth: 'o' }); phoneHand(greta); phoneMap(L.k);
   POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .3, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.4, 1.9, L.k)).add(V(0, .7, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; badge('red', 'GEFUNDEN!', W / 2, H * .15, (L.lt - .4) * 4, 1, .8); }, [[0, 'radar_ping', .8], [.5, 'alarm_short', .6]]);

@@ -11,7 +11,7 @@ function pasajeros(L) { const seats = [[BAX + 2.21, -5.46, PI], [BAX + 2.21, 5.4
 // 40 «Also meidet Greta die Straßen.»: en la acera, Greta ve una patrulla al fondo, da media vuelta y se mete en un portal oscuro
 shot(47.76, 'W', null, L => { strasse(L, 'dusk'); const k = clamp(L.lt / .7); const c = walk(gretaM, L, 4, 15.5, lerp(PI / 2, -PI / 2 + .6, k), k < 1 ? 0 : 2.6, 0, { y: SW, expr: 'worried' }); hoodOn(gretaM);
   for (let i = 0; i < 2; i++) pose(WA[i], 30 + i * 4, SW, 15 + i, -PI / 2, L, { aRx: .5 }, 'sus'); show(CARS[0], 36, 0, 8, -.2); CARS[0].userData.set(L.T);
-  cm([-8, 6, 4, 8, 3.5, 15.5, 46], [-6, 5.6, 5, 8, 3.5, 15.5, 44], L.k); }, [[0, 'footsteps_fast', .7], [.3, 'siren_far', .5]]);
+  const gp = gretaM.root.position; cm([gp.x - 12, 5.6, gp.z - 9, gp.x, 3, gp.z, 46], [gp.x - 10, 5.4, gp.z - 8, gp.x, 3, gp.z, 44], L.k); }, [[0, 'footsteps_fast', .7], [.3, 'siren_far', .5]]);
 // 41 «Sie schleicht durch Hinterhöfe»: patio trasero de noche: se agacha entre cubos de basura y ropa tendida, charcos
 shot(49.36, 'S', null, L => { hinterhof(L, 'night'); sneak(gretaM, L, HX - 2, 12, PI, 2.4); hoodOn(gretaM); lp(0, HX + 8, 14, 0, 70, 0xffc880, 50); lp(1, HX - 8, 14, -20, 50, 0xa8c8ff, 50);
   const p = gretaM.root.position; cm([p.x + 6, 4, p.z - 9, p.x, 2.6, p.z, 46], [p.x + 5, 3.6, p.z - 8, p.x, 2.6, p.z, 44], L.k); }, [[0, 'sneak_steps', .8], [.4, 'cat_meow', .4]]);
@@ -26,28 +26,29 @@ shot(53.16, 'C', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(80, 66, eas
   cm([42, 5.4, -17.5, 58, 3.5, -8, 46], [43, 5.2, -17, 58, 3.5, -8, 44], L.k); }, [[0, 'tram_bell', .9], [.3, 'tram_door', .7]]);
 // 45 «Doch der Mann gegenüber»: dentro del tranvía: Greta sentada; frente a ella, el hombre de abrigo gris la mira
 shot(54.34, 'W', null, L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headX: .3 }); mannSitzt(L, { headX: .15 }, 'sus', { mouth: 'flat' });
-  cm([BAX + 1.6, 4.6, -7.4, BAX - 2.2, 3.4, 0, 46], [BAX + 1.3, 4.5, -6.6, BAX - 2.2, 3.4, 0, 44], L.k); }, [[0, 'tram_rumble', .8]]);
+  cm([BAX + 2, 4.3, 6.4, BAX - 2.2, 3.4, -1.7, 50], [BAX + 1.8, 4.2, 5.6, BAX - 2.2, 3.4, -1.7, 48], L.k); }, [[0, 'tram_rumble', .8]]);
 // 46 «starrt viel zu lange»: primer plano del hombre: no parpadea; zoom lento
-shot(55.38, 'I', 'slow', L => { bahnS(L); gretaSitzt(L); mannSitzt(L, { headX: .25 }, 'sus', { eyes: 'squint', mouth: 'flat', noBlink: true }); onFace(mann, 5.2, -.2, 0, 40, L.k, 4.2); }, []);
+shot(55.38, 'I', 'slow', L => { bahnS(L); gretaSitzt(L); mannSitzt(L, { headX: .25 }, 'sus', { eyes: 'squint', mouth: 'flat', noBlink: true }); const h = hp(mann);
+  cm([BAX + 2, 4.2, -6.6, h.x, h.y, h.z, 46], [BAX + 1.6, 4.1, -5.4, h.x, h.y, h.z, 40], L.k); }, []);
 // 47 «auf ihre Hände.»: sus manos sobre las rodillas (finas, con las uñas cuidadas), vistas por encima del hombro de él
 shot(56.38, 'S', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([h.x + .6, h.y + 3.6, h.z + 4.4, h.x, h.y, h.z, 40], [h.x + .5, h.y + 3.2, h.z + 3.6, h.x, h.y, h.z, 38], L.k); DOF = .6; }, [[0, 'heartbeat', .6]]);
+  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + 2.2, 4.8, 4, h.x, h.y, h.z, 46], [BAX + 2, 4.6, 3.6, h.x, h.y, h.z, 42], L.k); DOF = .4; }, [[0, 'heartbeat', .6]]);
 // 48 «Auf ihre zarten Handgelenke.»: primerísimo plano de las muñecas delgadas; latido en rojo
 shot(57.29, 'Z', 'slow', L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aR.hand); cm([h.x + 1.6, h.y + 1.6, h.z + 2.6, h.x, h.y + .3, h.z, 38], [h.x + 1.1, h.y + 1.2, h.z + 1.9, h.x, h.y + .3, h.z, 34], L.k); DOF = .7; pulse(L.T, .45); }, [[0, 'heartbeat', .9]]);
+  const h = wpos(gretaM.aR.hand); cm([BAX + 2, 4.4, 3.2, h.x, h.y, h.z, 44], [BAX + 1.6, 4.1, 2.6, h.x, h.y, h.z, 36], L.k); DOF = .5; pulse(L.T, .45); }, [[0, 'heartbeat', .9]]);
 // 49 «Ganz langsam zieht sie die Ärmel darüber»: las mangas de la parka bajan despacio hasta tapar las manos
 shot(58.78, 'F', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }, 'worried'); mannSitzt(L, { headX: .45 }, 'sus'); const k = easeInOut(clamp(L.lt / 2));
   for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) { cf.visible = true; cf.position.y = lerp(1.4, .35, k); }
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([h.x + 1.2, h.y + 2.4, h.z + 3.6, h.x, h.y + .2, h.z, 40], [h.x + 1, h.y + 2.1, h.z + 3.1, h.x, h.y + .2, h.z, 38], L.k); DOF = .6; }, [[0, 'cloth_slide', .8]]);
+  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + 2.2, 4.6, 3.6, h.x, h.y, h.z, 44], [BAX + 2, 4.4, 3.2, h.x, h.y, h.z, 40], L.k); DOF = .4; }, [[0, 'cloth_slide', .8]]);
 // 50 «und dreht den Kopf zum Fenster.»: plano de frente: gira la cabeza hacia la ventana; las luces de la ciudad pasan
 shot(61.15, 'R', null, L => { bahnS(L); pasajeros(L); const k = easeInOut(clamp(L.lt / .8)); gretaSitzt(L, { headY: lerp(0, -1.0, k), headX: .1 }, 'worried'); for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) cf.visible = true; mannSitzt(L, { headX: .3 }, 'sus');
-  onFace(gretaM, 6.2, .1, 1.2, 40, L.k, 5.4); }, [[0, 'tram_rumble', .7]]);
+  const h = hp(gretaM); cm([BAX + 2, 4.2, 5.4, h.x, h.y, h.z, 44], [BAX + 1.7, 4.1, 4.4, h.x, h.y, h.z, 40], L.k); }, [[0, 'tram_rumble', .7]]);
 // 51 «Nächste Haltestelle.»: la pantalla del tranvía: NÄCHSTE HALTESTELLE (naranja); gong
-shot(62.84, 'C', 'punch', L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headY: -1 }); mannSitzt(L); cm([BAX, 4.4, -14.5, BAX, 5.59, -19.3, 40], [BAX, 4.5, -15.6, BAX, 5.59, -19.3, 38], L.k); }, [[0, 'gong', .9]]);
+shot(62.84, 'C', 'punch', L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headY: -1 }); mannSitzt(L); cm([BAX, 4.2, -9.6, BAX, 5.5, -19.3, 50], [BAX, 4.3, -10.6, BAX, 5.5, -19.3, 48], L.k); }, [[0, 'gong', .9]]);
 // 52 «Er steht auf…»: el hombre se levanta despacio, sin dejar de mirarla (plano desde abajo, desde ella)
 shot(63.77, 'S', 'slow', L => { bahnS(L); gretaSitzt(L, { headY: -.6, headX: -.2 }, 'scared', { mouth: 'flat' }); const k = easeInOut(clamp(L.lt / .5));
-  put(mann, MS[0], lerp(sitY(mann, MS[1]), 0, k), MS[2] + k * .6, PI); actuar(mann, 0, [[0, { lLx: lerp(1.5, 0, k), rLx: 0, lRx: lerp(1.5, 0, k), lLk: lerp(1.5, 0, k), lRk: lerp(1.5, 0, k), headX: .35, aLx: .3, aRx: .3 }]], { T: L.T, weight: false }); cara(mann, L.T, { expr: 'sus', eyes: 'squint', mouth: 'flat' });
-  const h = hp(gretaM); cm([h.x + .6, h.y + .2, h.z + .4, h.x, h.y + 4, MS[2] + 1, 46], [h.x + .6, h.y + .2, h.z + .6, h.x, h.y + 5, MS[2] + 1, 44], L.k); }, [[0, 'seat_creak', .8]]);
+  put(mann, MS[0], lerp(sitY(mann, MS[1]), 0, k), MS[2] + k * .6, PI); actuar(mann, 0, [[0, { lLx: lerp(1.5, 0, k), lRx: lerp(1.5, 0, k), lLk: lerp(1.5, 0, k), lRk: lerp(1.5, 0, k), headX: .35, aLx: .3, aRx: .3 }]], { T: L.T, weight: false }); cara(mann, L.T, { expr: 'sus', eyes: 'squint', mouth: 'flat' });
+  const h = hp(mann); cm([BAX + 2, 2.4, -5, h.x, h.y - .4, h.z, 50], [BAX + 1.8, 2.4, -4.4, h.x, h.y - .2, h.z, 48], L.k); }, [[0, 'seat_creak', .8]]);
 // 53 «und steigt aus.»: exterior: el tranvía en la parada; el hombre baja y se queda en el andén mirando; el tranvía arranca
 shot(64.33, 'W', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(66, 54, easeIn(clamp((L.lt - .3) / .8))), 0, -3, -PI / 2, 1.6); walk(mann, L, 58, -7.4, PI, 2.4, 0, { expr: 'sus' });
   cm([46, 5, -17.5, 58, 3.5, -9, 44], [47, 5, -17, 58, 3.5, -9, 42], L.k); }, [[0, 'tram_door', .8], [.5, 'tram_leave', .7]]);

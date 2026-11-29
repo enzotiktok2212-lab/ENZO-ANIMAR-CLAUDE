@@ -255,8 +255,8 @@ shot(1.45, 'Z', 'punch', L => { weltall(L); const e = GLOB.userData.earth; e.rot
   cm([GX + 10, 30, 150, GX, 0, 0, 40], [GX + 6, 22, 125, GX, 0, 0, 40], L.k); const n = Math.round(4e9 * (1 - clamp(L.k * 1.4))); counter(n > 1 ? n.toLocaleString('de-DE') : '1', 1, H * .17, n > 1 ? 'red' : 'gold'); }, [[0, 'whoosh_down', .6], [.6, 'ding_reveal', .7]]);
 // 3 «Heute Nacht sind alle anderen»: su dormitorio al amanecer: Greta se incorpora en la cama y mira el móvil; tele encendida con la noticia
 shot(2.36, 'W', null, L => { zimmerS(L, 'dawn'); show(TV, ...zi(16.3, 9, -2), -PI / 2, .42); tvNews('t1', 'ALLE FRAUEN DER WELT GESTORBEN', '', {});
-  sit(greta, ...zi(1.5, 0, -2).slice(0, 1), BEDY, zi(0, 0, -2)[2], .5, L, { aRx: 1.35, aRe: 1.5, aRz: -.1, headX: .3, aLx: .3, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(L.k);
-  cara(greta, L.T, { expr: 'worried', mouth: 'flat' }); onBody(greta, 10, .2, .16, 44, L.k, 8.5, null, 2.6); }, [[0, 'sheet_rustle', .6], [.2, 'phone_buzz', .8]]);
+  sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], -.45, L, { aRx: 1.35, aRe: 1.5, aRz: -.1, headX: .3, aLx: .3, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(L.k);
+  cara(greta, L.T, { expr: 'worried', mouth: 'flat' }); onBody(greta, 12, .25, .14, 46, L.k, 10.5, null, 2.4); }, [[0, 'sheet_rustle', .6], [.2, 'phone_buzz', .8]]);
 // 4 «gestorben.»: primer plano del móvil: notificaciones «EILMELDUNG» una tras otra; detrás, su cara de susto
 shot(3.32, 'F', null, L => { zimmerS(L, 'dawn'); sit(greta, zi(1.5, 0, 0)[0], BEDY, zi(0, 0, -2)[2], .5, L, { aRx: 1.5, aRe: 1.6, aRz: -.2, headX: .35, lLx: 1.2, lRx: 1.2, lLk: .2, lRk: .2 }); phoneHand(greta); phoneNews(1); cara(greta, L.T, { expr: 'shock', mouth: 'o' });
   POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .4, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.6, 2.1, L.k)).add(V(0, .5, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; }, [[0, 'notif', .8], [.35, 'notif', .7], [.7, 'notif', .6]]);
@@ -265,11 +265,11 @@ shot(4.40, 'S', null, L => { zimmerS(L, 'dawn'); sit(greta, zi(1.5, 0, 0)[0], BE
   onFace(greta, 4.2, .1, 0, 40, L.k, 3.6); }, [[0, 'shh', .7]]);
 // 6 «Denn du bist die Einzige,»: la Tierra: zoom hacia el único punto amarillo; «DAS BIST DU»
 shot(5.57, 'I', 'slow', L => { weltall(L); const e = GLOB.userData.earth; e.rotation.y = .2 + 5.57 * .05; GLOB.userData.clouds.rotation.y = .2 + L.T * .06; GLOB.userData.dots.userData.set(1); e.updateMatrixWorld(true);
-  const q = GLOB.userData.P0.clone().applyMatrix4(e.matrixWorld); const dir = q.clone().sub(V(GX, 0, 0)).normalize(); const cp = q.clone().addScaledVector(dir, lerp(110, 50, easeInOut(L.k))).add(V(0, 0, 10)); cam([cp.x, cp.y, cp.z], [lerp(GX, q.x, .6), lerp(0, q.y, .6), lerp(0, q.z, .6)], 40);
-  badge3('gold', 'DAS BIST DU', q.clone().add(V(0, 6, 0)), (L.lt - .2) * 3, .8); }, [[0, 'heartbeat', .7]]);
+  const q = GLOB.userData.P0.clone().applyMatrix4(e.matrixWorld); const dir = q.clone().sub(V(GX, 0, 0)).normalize(); const cp = q.clone().addScaledVector(dir, lerp(150, 85, easeInOut(L.k))).add(V(0, 0, 10)); cam([cp.x, cp.y, cp.z], [lerp(GX, q.x, .5), lerp(0, q.y, .5), lerp(0, q.z, .5)], 40);
+  badge3('gold', 'DAS BIST DU', q.clone().add(V(0, 7, 0)), (L.lt - .2) * 3, .8); }, [[0, 'heartbeat', .7]]);
 // 7 «die noch übrig ist.»: Greta en la ventana mirando la calle; plano de perfil, luz del amanecer en la cara
 shot(6.55, 'W', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(-13.8, 0, -2), -PI / 2 + .3, L, { aLx: 1.1, aLe: 1, aLz: .1, headY: .15 }, 'sad', { mouth: 'flat' });
-  const p = greta.root.position; cm([p.x + 4.5, 4.4, p.z + 4.2, p.x - .6, 3.6, p.z, 42], [p.x + 3.8, 4.3, p.z + 3.6, p.x - .6, 3.6, p.z, 40], L.k); }, [[0, 'wind_soft', .5]]);
+  greta.head.rotation.y += .5; const p = greta.root.position; cm([p.x + 3.4, 4.6, p.z + 3.4, p.x - 1.2, 3.8, p.z, 46], [p.x + 2.9, 4.4, p.z + 3, p.x - 1.2, 3.8, p.z, 44], L.k); }, [[0, 'wind_soft', .5]]);
 // 8 «Greta, dreiundzwanzig.»: «ficha» de Greta: de frente en la acera, marco de escáner y GRETA · 23 JAHRE
 shot(7.66, 'F', 'punch', L => { strasse(L, 'dawn'); pose(greta, 6, SW, 15.2, -.15, L, { aLz: -.15, aRz: -.15, headY: .1, aRx: .2 }, 'smile', { mouth: 'smile' }); orb(L.k, V(6, 3, 15.2), null, [11, -.1, .06, 42], [9.5, -.05, .05, 42]);
   FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 8; const x0 = W * .22, x1 = W * .78, y0 = H * .16, y1 = H * .64, l = 70; for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * l); c.lineTo(x, y); c.lineTo(x + dx * l, y); c.stroke(); } c.restore(); });
@@ -286,7 +286,7 @@ shot(12.02, 'W', null, L => { strasse(L, 'night'); for (let i = 0; i < 3; i++) {
 shot(12.90, 'F', 'punch', L => { strasse(L, 'night'); pose(NB[4], 6, SW, 15, PI, L, { headX: .1, aLx: .2 }, 'smug', { mouth: 'smirk', eyes: 'squint' }); TINT = 'rgba(120,0,10,.22)'; onFace(NB[4], 4.4, .1, 0, 40, L.k, 3.8); }, [[0, 'heartbeat', .7]]);
 // 13 «Regel Nummer eins:»: REGEL 1 sobre Greta de pie en su cuarto, mirando el móvil
 shot(13.76, 'I', 'slow', L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.3, aRe: 1.5, aRz: -.1, headX: .3 }, 'worried'); phoneHand(greta); phoneNews(1);
-  onBody(greta, 11, .15, .1, 44, L.k, 9, null, 2.6); badge('gold', 'REGEL 1', W / 2, H * .15, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8]]);
+  onBody(greta, 13, .15, .14, 46, L.k, 11, null, 2.4); badge('gold', 'REGEL 1', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.1); }, [[0, 'stamp', .8]]);
 // 14 «Dein Handy verrät dich.»: primer plano del móvil: mapa con su ubicación y onda roja «STANDORT GEFUNDEN»
 shot(14.84, 'Z', null, L => { zimmerS(L, 'dawn'); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.45, aRe: 1.55, aRz: -.15, headX: .35 }, 'shock', { mouth: 'o' }); phoneHand(greta); phoneMap(L.k);
   POST.unshift(() => { const p = wpos(greta.aR.hand).add(V(0, .3, 0)); const h = hp(greta); const d = h.clone().sub(p).setY(0).normalize(); const c = p.clone().addScaledVector(d, -lerp(2.4, 1.9, L.k)).add(V(0, .7, 0)); cam([c.x, c.y, c.z], [p.x, p.y, p.z], 40); }); DOF = .5; badge('red', 'GEFUNDEN!', W / 2, H * .15, (L.lt - .4) * 4, 1, .8); }, [[0, 'radar_ping', .8], [.5, 'alarm_short', .6]]);
@@ -295,8 +295,8 @@ shot(16.16, 'S', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / 1.2); p
   phoneHand(greta); phoneMap(1); attach(SIM, greta.aL.hand, [0, -.6, .2], [0, 0, 0], .35); onFace(greta, 5.2, -.6, -.6, 42, L.k, 4.6); }, [[.2, 'click', .8], [.5, 'snap_out', .7]]);
 // 16 «und knickt sie in zwei Hälften.»: la SIM se parte en dos; las mitades saltan
 shot(17.78, 'C', 'punch', L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / .3); pose(greta, ...zi(2, 0, 6), .4, L, { aRx: 1.5 + k * .1, aRe: 1.7, aRz: -.3 - k * .3, aLx: 1.5 + k * .1, aLe: 1.7, aLz: .3 + k * .3, headX: .35 }, 'angry', { mouth: 'grimace' });
-  POST.unshift(() => { const h = wpos(greta.aL.hand).lerp(wpos(greta.aR.hand), .5).add(V(0, .3, 0)); show(SIM, h.x, h.y, h.z, 0, .6); const [a, b] = SIM.userData.halves; a.position.set(-.45 - k * .9, k * .5, 0); a.rotation.z = k * 1.2; b.position.set(.45 + k * .9, k * .4, 0); b.rotation.z = -k * 1.4; SIM.children[2].position.x = -.45 - k * .9;
-    const hh = hp(greta), d = hh.clone().sub(h).setY(0).normalize(); const c = h.clone().addScaledVector(d, -lerp(3, 2.5, L.k)).add(V(0, .9, 0)); cam([c.x, c.y, c.z], [h.x, h.y + .3, h.z], 42); SIM.lookAt(camera.position); }); DOF = .4; badge('red', '2 HÄLFTEN', W / 2, H * .17, (L.lt - .3) * 4, 1, .8); }, [[0, 'crack', 1], [.3, 'tick_small', .5]]);
+  POST.unshift(() => { const h = wpos(greta.aL.hand).lerp(wpos(greta.aR.hand), .5).add(V(0, .4, 0)); show(SIM, h.x, h.y, h.z, 0, 1); const [a, b] = SIM.userData.halves; a.position.set(-.45 - k * .9, k * .5, 0); a.rotation.z = k * 1.2; b.position.set(.45 + k * .9, k * .4, 0); b.rotation.z = -k * 1.4; SIM.children[2].position.x = -.45 - k * .9;
+    const hh = hp(greta), d = hh.clone().sub(h).setY(0).normalize(); const c = h.clone().addScaledVector(d, -lerp(4.4, 3.8, L.k)).add(V(0, .6, 0)); cam([c.x, c.y, c.z], [lerp(h.x, hh.x, .3), lerp(h.y, hh.y, .3), lerp(h.z, hh.z, .3)], 44); SIM.lookAt(camera.position); }); DOF = .3; badge('red', '2 HÄLFTEN', W / 2, H * .15, (L.lt - .3) * 4, 1, .8); }, [[0, 'crack', 1], [.3, 'tick_small', .5]]);
 // 17 «Denn Kameras,»: cámara de vigilancia en una farola gira hacia la calle; LED rojo
 shot(19.52, 'R', null, L => { strasse(L, 'night'); const cp = V(-10.4, 12.6, -13.2); show(CCTV, cp.x, cp.y, cp.z, lerp(-.5, .9, easeInOut(L.k)), 1); CCTV.rotation.x = .35;
   cm([cp.x + 5, cp.y - 2, cp.z + 8, cp.x, cp.y - .4, cp.z, 42], [cp.x + 4, cp.y - 1.6, cp.z + 6.5, cp.x, cp.y - .4, cp.z, 40], L.k); }, [[0, 'servo', .8], [.4, 'beep', .5]]);
@@ -304,9 +304,9 @@ shot(19.52, 'R', null, L => { strasse(L, 'night'); const cp = V(-10.4, 12.6, -13
 shot(20.42, 'Z', null, L => { strasse(L, 'night'); pose(greta, 0, 0, 0, 0, L, { headY: Math.sin(L.T * 3) * .5 }, 'worried'); RING.visible = true; RING.material.color.setHex(0xff2a3a); RING.position.set(0, .5, 0); RING.rotation.x = PI / 2; const q = (L.lt * 1.4) % 1; RING.scale.setScalar(2 + q * 16); RING.material.opacity = .9 * (1 - q);
   cm([0, 70, 6, 0, 0, 0, 44], [0, 58, 5, 0, 0, 0, 42], L.k); badge('red', 'STANDORT', W / 2, H * .16, (L.lt - .05) * 4, 1, .8); }, [[0, 'radar_ping', .8]]);
 // 19 «soziale Netzwerke –»: pantalla gigante en la calle con publicaciones «#LETZTEFRAU»; hombres mirándola
-shot(21.26, 'W', null, L => { strasse(L, 'night'); show(BIG, 0, 20, -16, 0); BIG.userData.scr.userData.draw('soc' + Math.floor(L.lt * 4), (c, w, h) => { c.fillStyle = '#0e1222'; c.fillRect(0, 0, w, h); const r = RNG(Math.floor(L.lt * 4) + 3);
+shot(21.26, 'W', null, L => { strasse(L, 'night'); show(BIG, 6, 20, -16, 0); BIG.userData.scr.userData.draw('soc' + Math.floor(L.lt * 4), (c, w, h) => { c.fillStyle = '#0e1222'; c.fillRect(0, 0, w, h); const r = RNG(Math.floor(L.lt * 4) + 3);
     for (let i = 0; i < 6; i++) { const x = 20 + (i % 3) * 260, y = 20 + Math.floor(i / 3) * 210; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, 240, 190, 16); c.fill(); c.fillStyle = ['#ff6a9a', '#3a8aff', '#ffb030'][i % 3]; c.beginPath(); c.arc(x + 34, y + 34, 20, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = `700 28px ${FONT}`; c.textAlign = 'left'; c.fillText('#LETZTEFRAU', x + 64, y + 44); c.fillStyle = '#d8202a'; c.font = `700 24px ${FONT}`; c.fillText('♥ ' + (Math.floor(r() * 900) + 100) + 'K', x + 20, y + 160); c.fillStyle = '#ccc'; c.fillRect(x + 20, y + 70, 200, 60); } });
-  hombres(L, 8, -12, 12, 2, 8, 11, 'look', V(0, 22, -16), { expr: 'shock', mouth: 'o' }); cm([0, 7, 17, 0, 15, -16, 50], [0, 7.5, 15, 0, 15, -16, 48], L.k); }, [[0, 'notif', .7], [.3, 'notif', .6], [.6, 'notif', .5]]);
+  hombres(L, 8, -6, 18, 2, 8, 11, 'look', V(6, 22, -16), { expr: 'shock', mouth: 'o' }); cm([6, 7, 11.5, 6, 15, -16, 52], [6, 7.5, 10, 6, 15, -16, 50], L.k); }, [[0, 'notif', .7], [.3, 'notif', .6], [.6, 'notif', .5]]);
 // 20 «das alles ist ab jetzt ein einziges,»: plano aéreo nocturno de la ciudad; una red roja se teje
 shot(22.37, 'F', null, L => { strasse(L, 'night'); cm([120, 120, 0, 0, 0, 0, 46], [100, 110, 0, 0, 0, 0, 44], L.k); netFX(L.k); }, [[0, 'digital_hum', .7]]);
 // 21 «riesiges Jagdnetz.»: la red se cierra sobre una figura diminuta (Greta) en la calle; zoom lento cenital
@@ -322,42 +322,42 @@ function haarFall(L, k, n = 14) { const c = V(BX, 0, -5.1); HAIR.forEach((h, i) 
 
 // 22 «Regel Nummer zwei:»: REGEL 2; Greta (melena larga) frente al espejo del baño, de espaldas a cámara; en el espejo vemos su cara
 shot(25.57, 'I', 'slow', L => { badS(L); antesEspejo(greta, L, { headX: .05, aLx: .5, aLe: .8 }, 'sad', { mouth: 'flat' });
-  cm([BX + .2, 4.2, -9.6, BX + .2, 3.6, -3.5, 40], [BX + .2, 4.1, -8.6, BX + .2, 3.6, -3.5, 38], L.k); badge('gold', 'REGEL 2', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'tap_drip', .5]]);
+  cm([BX + 1.3, 4.6, -9.4, BX + .2, 3.7, -3.5, 42], [BX + 1.1, 4.5, -8.6, BX + .2, 3.7, -3.5, 40], L.k); badge('gold', 'REGEL 2', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'tap_drip', .5]]);
 // 23 «Werde unsichtbar.»: Greta coge las tijeras del estante, decidida (plano medio de frente desde el «espejo»)
 shot(26.49, 'S', null, L => { badS(L); const k = clamp(L.lt / .8); antesEspejo(greta, L, { aRx: lerp(.3, 2.1, k), aRe: lerp(.2, 1.8, k), aRz: -.2, headX: .05 }, 'determined', { mouth: 'flat' }); attach(SCHERE, greta.aR.hand, [0, -.5, .2], [0, 0, 0], .45);
-  cm([BX + .2, 4.2, -9.4, BX + .2, 3.4, -3.5, 40], [BX + .2, 4.1, -8.8, BX + .2, 3.4, -3.5, 38], L.k); }, [[0, 'scissors_pick', .7]]);
+  cm([BX - 1.1, 4.4, -9.2, BX + .2, 3.4, -3.5, 42], [BX - .9, 4.3, -8.6, BX + .2, 3.4, -3.5, 40], L.k); }, [[0, 'scissors_pick', .7]]);
 // 24 «Die Schere schnappt zu,»: primer plano: las tijeras se cierran sobre la melena: ¡CHAS!
-shot(27.57, 'C', 'punch', L => { badS(L); const k = clamp(L.lt / .25); antesEspejo(greta, L, { aRx: 2.6, aRe: 2.2, aRz: .5, headY: -.2, headZ: .15 }, 'determined', { mouth: 'grimace', eyes: 'squint' }); const h = hp(greta); show(SCHERE, h.x - .9, h.y - .3, h.z + .1, 0, .6); SCHERE.rotation.set(0, PI / 2, PI / 2);
-  SCHERE.children.forEach(b => { if (b.userData.blade) b.rotation.z = b.userData.blade * lerp(.35, .02, k); }); cm([h.x - 2.6, h.y + .3, h.z - 2.6, h.x - .5, h.y - .3, h.z, 40], [h.x - 2.2, h.y + .3, h.z - 2.2, h.x - .5, h.y - .3, h.z, 38], L.k); }, [[0, 'scissors_snip', 1], [.25, 'scissors_snip', .8]]);
+shot(27.57, 'C', 'punch', L => { badS(L); const k = clamp(L.lt / .25); antesEspejo(greta, L, { aRx: 2.6, aRe: 2.2, aRz: .5, headY: -.2, headZ: .15 }, 'determined', { mouth: 'grimace', eyes: 'squint' }); const h = hp(greta); show(SCHERE, h.x - .95, h.y - .35, h.z - .2, 0, .7); SCHERE.rotation.set(0, PI / 2, PI / 2);
+  SCHERE.children.forEach(b => { if (b.userData.blade) b.rotation.z = b.userData.blade * lerp(.35, .02, k); }); onFace(greta, 3.2, .1, -.9, 44, L.k, 2.8); }, [[0, 'scissors_snip', 1], [.25, 'scissors_snip', .8]]);
 // 25 «und ihre langen Haare fallen ins Waschbecken.»: plano picado sobre el lavabo: los mechones rubios caen y se amontonan
-shot(28.66, 'F', null, L => { badS(L); antesEspejo(gretaM, L, { aRx: 2.2, aRe: 2.1, aRz: .3, headX: .3 }, 'sad', { mouth: 'flat' }); gretaM.props.muetze.visible = false; attach(SCHERE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .45); haarFall(L, L.k * 1.2);
-  cm([BX - 1.6, 6.4, -2.2, BX, 2.8, -5.1, 42], [BX - 1.3, 6, -2.6, BX, 2.8, -5.1, 40], L.k); }, [[0, 'hair_fall', .7], [.6, 'hair_fall', .5]]);
+shot(28.66, 'F', null, L => { badS(L); pose(gretaM, BX - 1.3, 0, -3.4, PI + .4, L, { aRx: 2.2, aRe: 2.1, aRz: .3, headX: .3 }, 'sad', { mouth: 'flat' }); gretaM.props.muetze.visible = false; attach(SCHERE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .45); haarFall(L, L.k * 1.2);
+  cm([BX + 2.4, 5.4, -3.6, BX, 2.8, -5.2, 44], [BX + 2.1, 5.1, -3.9, BX, 2.8, -5.2, 42], L.k); }, [[0, 'hair_fall', .7], [.6, 'hair_fall', .5]]);
 // 26 «Dann die Jacke ihres Bruders,»: en su cuarto, Greta (pelo corto) se pone la parka verde enorme; foto del hermano en la pared
-shot(30.83, 'W', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / 1); pose(gretaM, ...zi(4, 0, 4), -.3, L, { aLx: lerp(2.4, .3, k), aLz: lerp(.8, .2, k), aLe: lerp(1.4, .3, k), aRx: lerp(.2, .6, k), aRz: .3, headY: -.3 }, 'neutral'); gretaM.props.muetze.visible = false;
-  onBody(gretaM, 10, -.25, .1, 44, L.k, 8.5, null, 2.6); badge('tag', 'BRUDER', W * .3, H * .2, (L.lt - .3) * 4, 1, .7); }, [[0, 'cloth_rustle', .8], [.5, 'zip', .7]]);
+shot(30.83, 'W', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / 1); pose(gretaM, ...zi(0, 0, 6), -.3, L, { aLx: lerp(2.4, .3, k), aLz: lerp(.8, .2, k), aLe: lerp(1.4, .3, k), aRx: lerp(.2, .6, k), aRz: .3, headY: -.3 }, 'neutral'); gretaM.props.muetze.visible = false;
+  onBody(gretaM, 12.5, -.25, .12, 46, L.k, 11, null, 2.4); badge('tag', 'BRUDER', W / 2, H * .12, (L.lt - .3) * 4, 1, .8); }, [[0, 'cloth_rustle', .8], [.5, 'zip', .7]]);
 // 27 «zwei Nummern zu groß.»: las mangas le cuelgan por encima de las manos; levanta los brazos y se le escurren; «XXL»
-shot(32.09, 'Z', 'punch', L => { zimmerS(L, 'dawn'); const w = Math.sin(L.lt * 6) * .2; pose(gretaM, ...zi(4, 0, 4), -.3, L, { aLx: 1.2 + w, aRx: 1.2 - w, aLz: .5, aRz: .5, aLe: .3, aRe: .3, headX: .2 }, 'confused', { mouth: 'wavy' }); gretaM.props.muetze.visible = false; gretaM.props.cuffsL.visible = gretaM.props.cuffsR.visible = true;
-  onBody(gretaM, 9.5, -.2, .14, 44, L.k, 8, null, 2.6); badge('gold', 'XXL', W / 2, H * .15, (L.lt - .1) * 4); badge('tag', '2 NUMMERN ZU GROSS', W / 2, H * .22, (L.lt - .3) * 4, 1, .7); }, [[0, 'boing', .6], [.3, 'cloth_rustle', .6]]);
+shot(32.09, 'Z', 'punch', L => { zimmerS(L, 'dawn'); const w = Math.sin(L.lt * 6) * .2; pose(gretaM, ...zi(0, 0, 6), -.3, L, { aLx: 1.2 + w, aRx: 1.2 - w, aLz: .5, aRz: .5, aLe: .3, aRe: .3, headX: .2 }, 'confused', { mouth: 'wavy' }); gretaM.props.muetze.visible = false; gretaM.props.cuffsL.visible = gretaM.props.cuffsR.visible = true;
+  onBody(gretaM, 12, -.2, .14, 46, L.k, 10.5, null, 2.4); badge('gold', 'XXL', W / 2, H * .12, (L.lt - .1) * 4); badge('tag', '2 NUMMERN ZU GROSS', W / 2, H * .66, (L.lt - .3) * 4, 1, .7); }, [[0, 'boing', .6], [.3, 'cloth_rustle', .6]]);
 // 28 «Kapuze tief ins Gesicht,»: se sube la capucha; la cara queda en sombra
-shot(33.31, 'S', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / .6); pose(gretaM, ...zi(4, 0, 4), -.3, L, { aLx: lerp(2.6, .4, k), aRx: lerp(2.6, .4, k), aLz: .3, aRz: .3, aLe: lerp(2, .3, k), aRe: lerp(2, .3, k), headX: .25 }, 'determined', { mouth: 'flat' });
-  gretaM.props.muetze.visible = true; gretaM.props.hood.visible = k > .35; gretaM.props.cuffsL.visible = gretaM.props.cuffsR.visible = true; onFace(gretaM, 4.6, .3, 0, 40, L.k, 3.9); }, [[0, 'cloth_whoosh', .8]]);
+shot(33.31, 'S', null, L => { zimmerS(L, 'dawn'); const k = clamp(L.lt / .6); pose(gretaM, ...zi(0, 0, 6), -.3, L, { aLx: lerp(2.6, .4, k), aRx: lerp(2.6, .4, k), aLz: .3, aRz: .3, aLe: lerp(2, .3, k), aRe: lerp(2, .3, k), headX: .25 }, 'determined', { mouth: 'flat' });
+  gretaM.props.hood.visible = k > .35; gretaM.props.muetze.visible = false; gretaM.props.cuffsL.visible = gretaM.props.cuffsR.visible = true; onFace(gretaM, 4.6, .3, 0, 40, L.k, 3.9); }, [[0, 'cloth_whoosh', .8]]);
 // 29 «die Stimme tiefer,»: se toca la garganta y carraspea; onda de voz en la pared baja de tono
-shot(34.76, 'R', null, L => { zimmerS(L, 'dawn'); pose(gretaM, ...zi(4, 0, 4), -.3, L, { aRx: 2.1, aRe: 2.3, aRz: -.4, headX: -.15 }, 'determined', { mouth: Math.sin(L.T * 12) > 0 ? 'o' : 'talk' }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
-  onFace(gretaM, 4.8, .2, .6, 40, L.k, 4.2); FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 7; c.beginPath(); for (let x = 0; x <= W * .7; x += 6) { const y = H * .2 + Math.sin(x * lerp(.06, .02, L.k) + L.T * 10) * 40 * (1 - Math.abs(x / (W * .7) - .5) * 1.6); x ? c.lineTo(W * .15 + x, y) : c.moveTo(W * .15 + x, y); } c.stroke(); c.restore(); });
-  badge('tag', 'TIEFER', W / 2, H * .28, (L.lt - .2) * 4, 1, .7); }, [[0, 'throat_clear', .8]]);
+shot(34.76, 'R', null, L => { zimmerS(L, 'dawn'); pose(gretaM, ...zi(0, 0, 6), -.3, L, { aRx: 2.1, aRe: 2.3, aRz: -.4, headX: -.15 }, 'determined', { mouth: Math.sin(L.T * 12) > 0 ? 'o' : 'talk' }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
+  onFace(gretaM, 4.8, .2, .6, 40, L.k, 4.2); FX2D.push(c => { c.save(); c.strokeStyle = '#ffd23f'; c.lineWidth = 7; c.beginPath(); for (let x = 0; x <= W * .7; x += 6) { const y = H * .1 + Math.sin(x * lerp(.06, .02, L.k) + L.T * 10) * 40 * (1 - Math.abs(x / (W * .7) - .5) * 1.6); x ? c.lineTo(W * .15 + x, y) : c.moveTo(W * .15 + x, y); } c.stroke(); c.restore(); });
+  badge('tag', 'TIEFER', W / 2, H * .66, (L.lt - .2) * 4, 1, .8); }, [[0, 'throat_clear', .8]]);
 // 30 «die Schritte schwerer.»: plano bajo de sus botas pisando fuerte por el pasillo del cuarto
-shot(35.72, 'C', null, L => { zimmerS(L, 'dawn'); const c = walk(gretaM, L, ZIX - 5, -1.5, PI / 2 + .3, 2, 0, { expr: 'determined', pose: { lean: .12, lLk: .5, lRk: .5 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
-  const p = gretaM.root.position; cm([p.x + 3.4, 1.1, p.z + 3.4, p.x + .6, 1.4, p.z, 46], [p.x + 3.6, 1.2, p.z + 3, p.x + 1, 1.5, p.z, 46], L.k); }, [[.1, 'boot_stomp', 1], [.5, 'boot_stomp', .9], [.9, 'boot_stomp', .8]]);
+shot(35.72, 'C', null, L => { zimmerS(L, 'dawn'); walk(gretaM, L, ZIX - 4.5, 3, PI / 2, 2, 0, { expr: 'determined', pose: { lean: .12, lLk: .5, lRk: .5 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
+  const p = gretaM.root.position; cm([p.x + 4.6, .6, p.z + 3.4, p.x, .9, p.z, 50], [p.x + 4.8, .7, p.z + 3.2, p.x + .4, 1, p.z, 50], L.k); }, [[.1, 'boot_stomp', 1], [.5, 'boot_stomp', .9], [.9, 'boot_stomp', .8]]);
 // 31 «Und plötzlich starrt ihr aus dem Spiegel»: de nuevo en el baño; zoom lento sobre el espejo (ella de espaldas, el reflejo aún desenfocado)
 shot(36.82, 'B', 'slow', L => { badS(L); antesEspejo(gretaM, L, { headX: .05 }, 'neutral'); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false; reflejo(L, { headX: .05 }, 'shock', { mouth: 'o' }, true);
-  cm([BX + 1.6, 4.6, 3.5, BX + .2, 4, -8.5, 42], [BX + 1, 4.3, 1, BX + .2, 4, -8.5, 38], L.k); }, [[0, 'tension_low', .7]]);
+  cm([BX + 4.4, 4.8, 5.4, BX + .2, 4.2, -8.5, 46], [BX + 4, 4.6, 3.6, BX + .2, 4.2, -8.5, 42], L.k); }, [[0, 'tension_low', .7]]);
 // 32 «ein schmaler junger Mann entgegen.»: el reflejo de frente: un chico delgado con capucha. Ella se baja la capucha despacio, sorprendida
 shot(38.38, 'F', 'punch', L => { badS(L); antesEspejo(gretaM, L, {}, 'shock'); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false; reflejo(L, { aRx: .3, headX: -.05 }, 'shock', { mouth: 'o' }, true);
   const h = hp(gretaR); cm([h.x + .1, h.y + .5, MZ + 1.6, h.x, h.y + .2, h.z, 40], [h.x + .1, h.y + .4, MZ + .8, h.x, h.y + .2, h.z, 38], L.k); badge('tag', 'JUNGER MANN?', W / 2, H * .14, (L.lt - .4) * 4, 1, .8); }, [[0, 'mirror_ding', .8]]);
 // 33 «Regel Nummer drei:»: REGEL 3; la calle de día gris (tormenta): Greta disfrazada camina con la cabeza baja entre hombres
-shot(40.05, 'I', 'slow', L => { strasse(L, 'storm'); walk(gretaM, L, -6, 15.5, PI / 2, 2.2, 0, { y: SW, expr: 'worried', pose: { headX: .3 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
-  hombres(L, 8, -30, 30, 13, 19, 21, 'walk', null, { y: SW, ry: i => (i % 2 ? PI / 2 : -PI / 2), avoid: [[-6, 15.5], [-2, 15.5], [2, 15.5]] });
-  onBody(gretaM, 16, .5, .12, 44, L.k, 13); badge('gold', 'REGEL 3', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'city_day', .5]]);
+shot(40.05, 'I', 'slow', L => { strasse(L, 'storm'); walk(gretaM, L, -6, 17.4, PI / 2, 2.2, 0, { y: SW, expr: 'worried', pose: { headX: .3 } }); gretaM.props.hood.visible = true; gretaM.props.muetze.visible = false;
+  hombres(L, 6, -30, 30, 13, 15, 21, 'walk', null, { y: SW, ry: i => (i % 2 ? PI / 2 : -PI / 2), avoid: [[-6, 17.4], [-2, 17.4], [2, 17.4], [6, 17.4]] });
+  onBody(gretaM, 13, .35, .12, 46, L.k, 11.5, null, 2.6); badge('gold', 'REGEL 3', W / 2, H * .13, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'stamp', .8], [.2, 'city_day', .5]]);
 // 34 «Die Stadt ist eine Falle.»: plano aéreo: la calle cortada por vallas, coches de policía con sirenas y patrullas
 shot(41.03, 'Z', null, L => { strasse(L, 'storm'); for (let i = 0; i < 3; i++) { show(CARS[i], -70 + i * 9, 0, -2 + i * 3, .6 - i * .4); CARS[i].userData.set(L.T + i * .3); }
   for (let i = 0; i < 4; i++) pose(WA[i], -62 + i * 4, 0, 6 - i, PI / 2 + .3, L, { aRx: .3 }, 'angry'); cm([-30, 58, 30, -64, 0, 0, 46], [-36, 52, 26, -64, 0, 0, 44], L.k); badge('red', 'FALLE', W / 2, H * .16, (L.lt - .2) * 4); }, [[0, 'siren', .7], [.4, 'radio_chatter', .5]]);
@@ -365,8 +365,8 @@ shot(41.03, 'Z', null, L => { strasse(L, 'storm'); for (let i = 0; i < 3; i++) {
 shot(42.35, 'W', null, L => { strasse(L, 'storm'); show(CARS[0], 34, 0, 8, -.4); CARS[0].userData.set(L.T); pose(WA[0], 28, SW, 14.5, PI + .4, L, { aRx: .8, aRe: 1.2, headY: Math.sin(L.T * 1.5) * .5 }, 'angry'); pose(WA[1], 32, SW, 15.5, PI - .3, L, { aLx: .4, aRx: .4, headY: -Math.sin(L.T * 1.3) * .5 }, 'sus');
   cm([22, 6.5, -4, 30, 4.5, 15, 44], [24, 6.5, -2, 30, 4.5, 15, 42], L.k); }, [[0, 'radio_chatter', .7]]);
 // 36 (Patrouillen): un policía para a un hombre y le enfoca la cara con la linterna
-shot(43.09, 'S', null, L => { strasse(L, 'storm'); pose(WA[2], -20, SW, 15, -PI / 2 + .3, L, { aRx: 1.5, aRe: .1 }, 'angry', { mouth: 'talk' }); attach(TORCH[0], WA[2].aR.hand, [0, -.8, .4], [-.1, 0, 0]); pose(NB[2], -14.5, SW, 15.4, PI / 2 + .2, L, 'shock', 'shock', { mouth: 'o' });
-  cm([-17.4, 4.6, 5, -17.4, 3.6, 15, 42], [-17.4, 4.6, 6.5, -17.4, 3.6, 15, 40], L.k); }, [[0, 'flashlight_click', .8]]);
+shot(43.09, 'S', null, L => { strasse(L, 'storm'); pose(WA[2], -19.2, SW, 15, -PI / 2 + .3, L, { aRx: 1.5, aRe: .1 }, 'angry', { mouth: 'talk' }); attach(TORCH[0], WA[2].aR.hand, [0, -.8, .4], [-.1, 0, 0], .5); pose(NB[2], -15.6, SW, 15.4, PI / 2 + .2, L, 'shock', 'shock', { mouth: 'o' });
+  cm([-17.4, 4.6, 3, -17.4, 3.4, 15, 46], [-17.4, 4.6, 4.5, -17.4, 3.4, 15, 44], L.k); }, [[0, 'flashlight_click', .8]]);
 // 37 «Und an jeder Laterne klebt ein Flugblatt:»: travelling por la fila de farolas, cada una con su cartel GESUCHT
 shot(44.10, 'R', null, L => { strasse(L, 'storm'); const x = lerp(-60, -40, L.k); cm([x, 7, -4, x - 20, 5.6, -13.4, 44], [x + 2, 7, -4, x - 18, 5.6, -13.4, 44], L.k); badge('tag', 'FLUGBLATT', W / 2, H * .15, (L.lt - .3) * 4, 1, .8); }, [[0, 'paper_flap', .7], [.5, 'wind_soft', .5]]);
 // 38 (Flugblatt): un hombre pega un cartel nuevo en la farola de un manotazo
@@ -387,7 +387,7 @@ function pasajeros(L) { const seats = [[BAX + 2.21, -5.46, PI], [BAX + 2.21, 5.4
 // 40 «Also meidet Greta die Straßen.»: en la acera, Greta ve una patrulla al fondo, da media vuelta y se mete en un portal oscuro
 shot(47.76, 'W', null, L => { strasse(L, 'dusk'); const k = clamp(L.lt / .7); const c = walk(gretaM, L, 4, 15.5, lerp(PI / 2, -PI / 2 + .6, k), k < 1 ? 0 : 2.6, 0, { y: SW, expr: 'worried' }); hoodOn(gretaM);
   for (let i = 0; i < 2; i++) pose(WA[i], 30 + i * 4, SW, 15 + i, -PI / 2, L, { aRx: .5 }, 'sus'); show(CARS[0], 36, 0, 8, -.2); CARS[0].userData.set(L.T);
-  cm([-8, 6, 4, 8, 3.5, 15.5, 46], [-6, 5.6, 5, 8, 3.5, 15.5, 44], L.k); }, [[0, 'footsteps_fast', .7], [.3, 'siren_far', .5]]);
+  const gp = gretaM.root.position; cm([gp.x - 12, 5.6, gp.z - 9, gp.x, 3, gp.z, 46], [gp.x - 10, 5.4, gp.z - 8, gp.x, 3, gp.z, 44], L.k); }, [[0, 'footsteps_fast', .7], [.3, 'siren_far', .5]]);
 // 41 «Sie schleicht durch Hinterhöfe»: patio trasero de noche: se agacha entre cubos de basura y ropa tendida, charcos
 shot(49.36, 'S', null, L => { hinterhof(L, 'night'); sneak(gretaM, L, HX - 2, 12, PI, 2.4); hoodOn(gretaM); lp(0, HX + 8, 14, 0, 70, 0xffc880, 50); lp(1, HX - 8, 14, -20, 50, 0xa8c8ff, 50);
   const p = gretaM.root.position; cm([p.x + 6, 4, p.z - 9, p.x, 2.6, p.z, 46], [p.x + 5, 3.6, p.z - 8, p.x, 2.6, p.z, 44], L.k); }, [[0, 'sneak_steps', .8], [.4, 'cat_meow', .4]]);
@@ -402,28 +402,29 @@ shot(53.16, 'C', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(80, 66, eas
   cm([42, 5.4, -17.5, 58, 3.5, -8, 46], [43, 5.2, -17, 58, 3.5, -8, 44], L.k); }, [[0, 'tram_bell', .9], [.3, 'tram_door', .7]]);
 // 45 «Doch der Mann gegenüber»: dentro del tranvía: Greta sentada; frente a ella, el hombre de abrigo gris la mira
 shot(54.34, 'W', null, L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headX: .3 }); mannSitzt(L, { headX: .15 }, 'sus', { mouth: 'flat' });
-  cm([BAX + 1.6, 4.6, -7.4, BAX - 2.2, 3.4, 0, 46], [BAX + 1.3, 4.5, -6.6, BAX - 2.2, 3.4, 0, 44], L.k); }, [[0, 'tram_rumble', .8]]);
+  cm([BAX + 2, 4.3, 6.4, BAX - 2.2, 3.4, -1.7, 50], [BAX + 1.8, 4.2, 5.6, BAX - 2.2, 3.4, -1.7, 48], L.k); }, [[0, 'tram_rumble', .8]]);
 // 46 «starrt viel zu lange»: primer plano del hombre: no parpadea; zoom lento
-shot(55.38, 'I', 'slow', L => { bahnS(L); gretaSitzt(L); mannSitzt(L, { headX: .25 }, 'sus', { eyes: 'squint', mouth: 'flat', noBlink: true }); onFace(mann, 5.2, -.2, 0, 40, L.k, 4.2); }, []);
+shot(55.38, 'I', 'slow', L => { bahnS(L); gretaSitzt(L); mannSitzt(L, { headX: .25 }, 'sus', { eyes: 'squint', mouth: 'flat', noBlink: true }); const h = hp(mann);
+  cm([BAX + 2, 4.2, -6.6, h.x, h.y, h.z, 46], [BAX + 1.6, 4.1, -5.4, h.x, h.y, h.z, 40], L.k); }, []);
 // 47 «auf ihre Hände.»: sus manos sobre las rodillas (finas, con las uñas cuidadas), vistas por encima del hombro de él
 shot(56.38, 'S', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([h.x + .6, h.y + 3.6, h.z + 4.4, h.x, h.y, h.z, 40], [h.x + .5, h.y + 3.2, h.z + 3.6, h.x, h.y, h.z, 38], L.k); DOF = .6; }, [[0, 'heartbeat', .6]]);
+  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + 2.2, 4.8, 4, h.x, h.y, h.z, 46], [BAX + 2, 4.6, 3.6, h.x, h.y, h.z, 42], L.k); DOF = .4; }, [[0, 'heartbeat', .6]]);
 // 48 «Auf ihre zarten Handgelenke.»: primerísimo plano de las muñecas delgadas; latido en rojo
 shot(57.29, 'Z', 'slow', L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aR.hand); cm([h.x + 1.6, h.y + 1.6, h.z + 2.6, h.x, h.y + .3, h.z, 38], [h.x + 1.1, h.y + 1.2, h.z + 1.9, h.x, h.y + .3, h.z, 34], L.k); DOF = .7; pulse(L.T, .45); }, [[0, 'heartbeat', .9]]);
+  const h = wpos(gretaM.aR.hand); cm([BAX + 2, 4.4, 3.2, h.x, h.y, h.z, 44], [BAX + 1.6, 4.1, 2.6, h.x, h.y, h.z, 36], L.k); DOF = .5; pulse(L.T, .45); }, [[0, 'heartbeat', .9]]);
 // 49 «Ganz langsam zieht sie die Ärmel darüber»: las mangas de la parka bajan despacio hasta tapar las manos
 shot(58.78, 'F', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }, 'worried'); mannSitzt(L, { headX: .45 }, 'sus'); const k = easeInOut(clamp(L.lt / 2));
   for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) { cf.visible = true; cf.position.y = lerp(1.4, .35, k); }
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([h.x + 1.2, h.y + 2.4, h.z + 3.6, h.x, h.y + .2, h.z, 40], [h.x + 1, h.y + 2.1, h.z + 3.1, h.x, h.y + .2, h.z, 38], L.k); DOF = .6; }, [[0, 'cloth_slide', .8]]);
+  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + 2.2, 4.6, 3.6, h.x, h.y, h.z, 44], [BAX + 2, 4.4, 3.2, h.x, h.y, h.z, 40], L.k); DOF = .4; }, [[0, 'cloth_slide', .8]]);
 // 50 «und dreht den Kopf zum Fenster.»: plano de frente: gira la cabeza hacia la ventana; las luces de la ciudad pasan
 shot(61.15, 'R', null, L => { bahnS(L); pasajeros(L); const k = easeInOut(clamp(L.lt / .8)); gretaSitzt(L, { headY: lerp(0, -1.0, k), headX: .1 }, 'worried'); for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) cf.visible = true; mannSitzt(L, { headX: .3 }, 'sus');
-  onFace(gretaM, 6.2, .1, 1.2, 40, L.k, 5.4); }, [[0, 'tram_rumble', .7]]);
+  const h = hp(gretaM); cm([BAX + 2, 4.2, 5.4, h.x, h.y, h.z, 44], [BAX + 1.7, 4.1, 4.4, h.x, h.y, h.z, 40], L.k); }, [[0, 'tram_rumble', .7]]);
 // 51 «Nächste Haltestelle.»: la pantalla del tranvía: NÄCHSTE HALTESTELLE (naranja); gong
-shot(62.84, 'C', 'punch', L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headY: -1 }); mannSitzt(L); cm([BAX, 4.4, -14.5, BAX, 5.59, -19.3, 40], [BAX, 4.5, -15.6, BAX, 5.59, -19.3, 38], L.k); }, [[0, 'gong', .9]]);
+shot(62.84, 'C', 'punch', L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headY: -1 }); mannSitzt(L); cm([BAX, 4.2, -9.6, BAX, 5.5, -19.3, 50], [BAX, 4.3, -10.6, BAX, 5.5, -19.3, 48], L.k); }, [[0, 'gong', .9]]);
 // 52 «Er steht auf…»: el hombre se levanta despacio, sin dejar de mirarla (plano desde abajo, desde ella)
 shot(63.77, 'S', 'slow', L => { bahnS(L); gretaSitzt(L, { headY: -.6, headX: -.2 }, 'scared', { mouth: 'flat' }); const k = easeInOut(clamp(L.lt / .5));
-  put(mann, MS[0], lerp(sitY(mann, MS[1]), 0, k), MS[2] + k * .6, PI); actuar(mann, 0, [[0, { lLx: lerp(1.5, 0, k), rLx: 0, lRx: lerp(1.5, 0, k), lLk: lerp(1.5, 0, k), lRk: lerp(1.5, 0, k), headX: .35, aLx: .3, aRx: .3 }]], { T: L.T, weight: false }); cara(mann, L.T, { expr: 'sus', eyes: 'squint', mouth: 'flat' });
-  const h = hp(gretaM); cm([h.x + .6, h.y + .2, h.z + .4, h.x, h.y + 4, MS[2] + 1, 46], [h.x + .6, h.y + .2, h.z + .6, h.x, h.y + 5, MS[2] + 1, 44], L.k); }, [[0, 'seat_creak', .8]]);
+  put(mann, MS[0], lerp(sitY(mann, MS[1]), 0, k), MS[2] + k * .6, PI); actuar(mann, 0, [[0, { lLx: lerp(1.5, 0, k), lRx: lerp(1.5, 0, k), lLk: lerp(1.5, 0, k), lRk: lerp(1.5, 0, k), headX: .35, aLx: .3, aRx: .3 }]], { T: L.T, weight: false }); cara(mann, L.T, { expr: 'sus', eyes: 'squint', mouth: 'flat' });
+  const h = hp(mann); cm([BAX + 2, 2.4, -5, h.x, h.y - .4, h.z, 50], [BAX + 1.8, 2.4, -4.4, h.x, h.y - .2, h.z, 48], L.k); }, [[0, 'seat_creak', .8]]);
 // 53 «und steigt aus.»: exterior: el tranvía en la parada; el hombre baja y se queda en el andén mirando; el tranvía arranca
 shot(64.33, 'W', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(66, 54, easeIn(clamp((L.lt - .3) / .8))), 0, -3, -PI / 2, 1.6); walk(mann, L, 58, -7.4, PI, 2.4, 0, { expr: 'sus' });
   cm([46, 5, -17.5, 58, 3.5, -9, 44], [47, 5, -17, 58, 3.5, -9, 42], L.k); }, [[0, 'tram_door', .8], [.5, 'tram_leave', .7]]);
@@ -447,15 +448,15 @@ shot(67.81, 'W', 'slow', L => { waldS(L, 'night'); walk(gretaM, L, WX + 2, 22, P
 // 57 «fünfunddreißig Kilometer vor der Stadt.»: el letrero «STADT 35 km» en el camino; a lo lejos el resplandor de la ciudad
 shot(68.91, 'S', null, L => { waldS(L, 'night'); lp(0, WX + 22, 14, 48, 60, 0xd8e4ff, 40); cm([WX + 16, 5, 58, WX + 22, 6, 40, 44], [WX + 18, 5.4, 54, WX + 22, 6, 40, 42], L.k); badge('gold', '35 KM', W / 2, H * .2, (L.lt - .3) * 4, 1, 1); }, [[0, 'wind_night', .6]]);
 // 58 «Ein Kamin,»: el fuego de la chimenea crepita (primer plano)
-shot(70.83, 'F', null, L => { huetteS(L); const f = V(...hu(-10, 0, -13)); cm([f.x + 1.4, 1.8, f.z + 4.2, f.x, 1.1, f.z, 42], [f.x + 1, 1.7, f.z + 3.6, f.x, 1.1, f.z, 40], L.k); }, [[0, 'fire_crackle', .9]]);
+shot(70.83, 'F', null, L => { huetteS(L, { fire: 70 }); const f = V(...hu(-10, 0, -13)); cm([f.x + 2, 2.6, f.z + 5.6, f.x, 1.3, f.z, 44], [f.x + 1.6, 2.4, f.z + 4.8, f.x, 1.3, f.z, 42], L.k); }, [[0, 'fire_crackle', .9]]);
 // 59 «ein paar Dosen,»: Greta en la mesa abre una lata con la navaja; latas de colores
-shot(71.54, 'C', null, L => { huetteS(L); gretaStuhl(L, { aRx: 1.3, aRe: 1.4, aLx: 1.2, aLe: 1.1, headX: .45 }, 'tired'); const c = V(...hu(1.6, 6.3, -2.4)); cm([c.x - 2.6, 4.6, c.z + 3, c.x, 2.9, c.z, 42], [c.x - 2.2, 4.4, c.z + 2.6, c.x, 2.9, c.z, 40], L.k); }, [[0, 'can_open', .9]]);
+shot(71.54, 'C', null, L => { huetteS(L); gretaStuhl(L, { aRx: 1.3, aRe: 1.4, aLx: 1.2, aLe: 1.1, headX: .45 }, 'tired'); const c = V(...hu(1.6, 6.3, -2.4)); cm([c.x - 1.2, 4, c.z - 3, c.x, 2.9, c.z + .6, 44], [c.x - 1, 3.8, c.z - 2.6, c.x, 2.9, c.z + .6, 42], L.k); }, [[0, 'can_open', .9]]);
 // 60 «sonst nur Stille.»: plano general: Greta sola en la mesa, la cabaña en penumbra
-shot(72.27, 'W', null, L => { huetteS(L); gretaStuhl(L, { aLx: .8, aRx: .8, headX: .2 }, 'sad', { mouth: 'flat' }); cm([HUX - 5, 4.4, 5.6, HUX + 1.6, 2.6, -1, 46], [HUX - 4.4, 4.2, 5, HUX + 1.6, 2.6, -1, 44], L.k); }, [[0, 'room_tone', .5]]);
+shot(72.27, 'W', null, L => { huetteS(L); gretaStuhl(L, { aLx: .8, aRx: .8, headX: .2 }, 'sad', { mouth: 'flat' }); cm([HUX - 2.6, 4.4, -5.6, HUX + 1.8, 2.6, .7, 48], [HUX - 2.2, 4.2, -5.2, HUX + 1.8, 2.6, .7, 46], L.k); }, [[0, 'room_tone', .5]]);
 // 61 «Zu viel Stille.»: zoom lento a su cara: los ojos van a la puerta y a la ventana
 shot(73.36, 'Z', 'slow', L => { huetteS(L); gretaStuhl(L, { headY: Math.sin(L.lt * 3) * .6, headX: .05 }, 'worried', { eyes: Math.sin(L.lt * 3) > 0 ? 'side_l' : 'side_r', noBlink: true }); onFace(gretaM, 4.4, 0, 0, 40, L.k, 3.4); }, [[0, 'clock_tick', .5]]);
 // 62 «Und aus dem alten Radio»: la radio antigua sobre la mesa, el dial se ilumina
-shot(74.38, 'S', null, L => { huetteS(L); gretaStuhl(L, { headX: .2, headY: -.5 }, 'neutral'); dialOn(1.6); const r = RADIO(); cm([r.x - .6, r.y + .9, r.z + 3.6, r.x, r.y, r.z, 40], [r.x - .4, r.y + .7, r.z + 2.9, r.x, r.y, r.z, 38], L.k); radioRings(L.T); }, [[0, 'radio_static', .8]]);
+shot(74.38, 'S', null, L => { huetteS(L); gretaStuhl(L, { headX: .2, headY: -.5 }, 'neutral'); dialOn(1.6); const r = RADIO(); cm([r.x - .4, r.y + 1.6, r.z + 3.2, r.x, r.y, r.z, 42], [r.x - .3, r.y + 1.4, r.z + 2.7, r.x, r.y, r.z, 40], L.k); radioRings(L.T); }, [[0, 'radio_static', .8]]);
 // 63 «kommt jede Stunde dieselbe Durchsage:»: el reloj de pared avanza deprisa (horas) junto a la radio; «JEDE STUNDE»
 shot(75.59, 'R', null, L => { huetteS(L); gretaStuhl(L, { headX: .2, headY: -.5 }, 'tired'); dialOn(1.6); const r = RADIO(); cm([r.x - 4, r.y + 1.6, r.z + 4.6, r.x - 1, r.y, r.z, 44], [r.x - 3.4, r.y + 1.4, r.z + 4, r.x - 1, r.y, r.z, 42], L.k); radioRings(L.T); badge('tag', 'JEDE STUNDE', W / 2, H * .18, (L.lt - .2) * 4, 1, .9);
   const hh = Math.floor(9 + L.k * 8); badge('gold', `${hh}:00`, W / 2, H * .26, (L.lt - .4) * 4, 1, .8); }, [[0, 'radio_static', .6], [.4, 'clock_tick', .6]]);
@@ -463,11 +464,11 @@ shot(75.59, 'R', null, L => { huetteS(L); gretaStuhl(L, { headX: .2, headY: -.5 
 shot(77.52, 'Z', null, L => { zentrumS(L, 'night'); lp(0, ZX - 30, 20, -10, 120, 0xfff0d0, 90); lp(1, ZX + 30, 20, -10, 120, 0xfff0d0, 90); for (let i = 0; i < 4; i++) pose(WA[i], ZX - 9 + i * 6, 0, -12 - (i % 2) * 2, 0, L, { aLx: .3, aRx: .3 }, 'neutral');
   cm([ZX + 10, 8, 46, ZX, 22, -38, 50], [ZX + 8, 8, 40, ZX, 22, -38, 48], L.k); }, [[0, 'radio_voice', .6]]);
 // 65 «Melden Sie sich bei uns.»: las puertas del Zentrum se abren; un guardia hace un gesto de «ven» bajo la luz
-shot(79.10, 'S', null, L => { zentrumS(L, 'night'); lp(0, ZX, 12, -26, 140, 0xfff0d0, 60); pose(WA[2], ZX, 6, -30, 0, L, { aRx: 1.2 + Math.sin(L.T * 6) * .4, aRe: 1.2 + Math.sin(L.T * 6) * .5, aRz: -.2 }, 'smile', { mouth: 'smile' });
-  pose(WA[3], ZX - 5, 6, -31, .2, L, { aLx: .4 }, 'neutral'); cm([ZX + 2, 7, -12, ZX, 8.6, -30, 44], [ZX + 1.6, 7.4, -14, ZX, 8.6, -30, 42], L.k); }, [[0, 'door_heavy', .7]]);
+shot(79.10, 'S', null, L => { zentrumS(L, 'night'); lp(0, ZX, 9, -24, 50, 0xfff0d0, 50); pose(WA[2], ZX, 1, -33, 0, L, { aRx: 1.2 + Math.sin(L.T * 6) * .4, aRe: 1.2 + Math.sin(L.T * 6) * .5, aRz: -.2 }, 'smile', { mouth: 'smile' });
+  pose(WA[3], ZX - 5, 1, -34, .2, L, { aLx: .4 }, 'neutral'); cm([ZX + 3, 6, -14, ZX, 4.6, -33, 44], [ZX + 2.4, 6, -17, ZX, 4.6, -33, 42], L.k); }, [[0, 'door_heavy', .7]]);
 // 66 «Aber die Stimme des Sprechers zittert.»: en el estudio, el locutor suda y le tiembla el papel; detrás, dos guardias le vigilan
-shot(80.31, 'F', 'slow', L => { studioS(L); const j = Math.sin(L.T * 40) * .04; sit(sprecher, STX, 1.6, -2.4, 0, L, { aRx: 1.3, aRe: 1.2 + j * 3, aLx: 1.3, aLe: 1.2 - j * 3, headX: .1 + j }); talk(sprecher, L.T, L.t0, L.t1, 'worried'); sweat(sprecher, L.T, 3);
-  for (let i = 0; i < 2; i++) pose(WA[4 + i], STX + (i ? 2.6 : -2.6), 0, -4.4, 0, L, { aLx: .3, aRx: .3 }, 'angry'); onFace(sprecher, 4.6, .3, 0, 42, L.k, 3.8); }, [[0, 'paper_shake', .8], [.2, 'tension_low', .5]]);
+shot(80.31, 'F', 'slow', L => { studioS(L); const j = Math.sin(L.T * 40) * .04; sit(sprecher, STX + 1.3, 1.6, -2.4, -.15, L, { aRx: 1.3, aRe: 1.2 + j * 3, aLx: 1.3, aLe: 1.2 - j * 3, headX: .1 + j }); talk(sprecher, L.T, L.t0, L.t1, 'worried'); sweat(sprecher, L.T, 3);
+  for (let i = 0; i < 2; i++) pose(WA[4 + i], STX + (i ? 3.8 : -1.6), 0, -4.4, 0, L, { aLx: .3, aRx: .3 }, 'angry'); onFace(sprecher, 5, .3, .6, 44, L.k, 4.2); }, [[0, 'paper_shake', .8], [.2, 'tension_low', .5]]);
 // 67 «Also schaltet Greta das Radio aus.»: su mano gira el botón: clic; el dial se apaga
 shot(81.89, 'C', null, L => { huetteS(L); const k = clamp((L.lt - .5) / .3); gretaStuhl(L, { aLx: 1.3, aLe: .4, aLz: -.5, headY: -.7, headX: .2 }, 'determined'); dialOn(lerp(1.6, 0, k)); if (k < 1) radioRings(L.T);
   const r = RADIO(); cm([r.x - 1.8, r.y + 1.4, r.z + 2.6, r.x, r.y - .1, r.z, 42], [r.x - 1.5, r.y + 1.2, r.z + 2.2, r.x, r.y - .1, r.z, 40], L.k); }, [[.5, 'switch_click', 1], [.55, 'radio_off', .7]]);
@@ -475,18 +476,18 @@ shot(81.89, 'C', null, L => { huetteS(L); const k = clamp((L.lt - .5) / .3); gre
 shot(84.10, 'I', null, L => { waldS(L, 'night'); SMOKE.forEach((s, i) => { const q = (L.T * .25 + i / 10) % 1; s.visible = true; s.position.set(WX + 5.6 + q * 3, 15 + q * 10, -2 - q * 2); s.scale.setScalar(1 + q * 2.5); s.material.opacity = .4 * (1 - q); });
   cm([WX - 26, 4, 30, WX, 8, 0, 46], [WX - 22, 4, 26, WX, 8, 0, 44], L.k); badge('gold', 'TAG 7', W / 2, H * .2, (L.lt - .05) * 4, 1, 1.2); }, [[0, 'owl', .6]]);
 // 69 «Zum ersten Mal seit einer Woche»: Greta tumbada en el catre, se le cierran los ojos; el fuego se apaga despacio
-shot(84.73, 'W', null, L => { huetteS(L, { fire: 90 }); gretaLiegt(L, L.k < .6 ? 'half' : 'closed', 'tired'); const h = hp(gretaM); cm([h.x - 3, h.y + 2.6, h.z + 3, h.x, h.y, h.z + .6, 44], [h.x - 2.6, h.y + 2.3, h.z + 2.6, h.x, h.y, h.z + .6, 42], L.k); }, [[0, 'yawn', .6], [.3, 'fire_crackle', .4]]);
+shot(84.73, 'W', null, L => { huetteS(L, { fire: 90 }); gretaLiegt(L, L.k < .6 ? 'half' : 'closed', 'tired'); const h = hp(gretaM); cm([h.x - 4, h.y + 3.6, h.z - 2.4, h.x, h.y, h.z + .6, 46], [h.x - 3.5, h.y + 3.2, h.z - 2.1, h.x, h.y, h.z + .6, 44], L.k); }, [[0, 'yawn', .6], [.3, 'fire_crackle', .4]]);
 // 70 «schläft sie ruhig ein.»: plano cenital suave; respira tranquila; luz de la luna por la ventana
 shot(86.17, 'B', null, L => { huetteS(L, { fire: 40, h: .4 }); gretaLiegt(L, 'closed', 'relief'); const h = hp(gretaM); cm([h.x - .6, h.y + 4.6, h.z + 1.4, h.x, h.y, h.z + .4, 42], [h.x - .5, h.y + 4, h.z + 1.2, h.x, h.y, h.z + .4, 40], L.k);
   badge('tag', 'Z Z Z', W * .62, H * .3 - L.k * 60, (L.lt - .3) * 3, .9, .7); }, [[0, 'breath_sleep', .6]]);
 // 71 «Doch am nächsten Morgen»: la cabaña al amanecer, niebla y pájaros
 shot(87.49, 'W', null, L => { waldS(L, 'dawn'); cm([WX + 24, 5, 34, WX, 7, 0, 46], [WX + 20, 5.4, 30, WX, 7, 0, 44], L.k); }, [[0, 'birds_morning', .7]]);
 // 72 «springt das Radio von selbst an:»: ¡CLAC! el dial se enciende solo; Greta se despierta de golpe en el catre
-shot(88.39, 'C', 'punch', L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn(2.2); radioRings(L.T); gretaLiegt(L, L.lt > .25 ? 'wide' : 'closed', 'shock'); const r = RADIO();
-  cm([r.x - 3.4, r.y + 2.2, r.z + 6.4, (r.x + HUX + 4.95) / 2, 2.6, 1, 46], [r.x - 3, r.y + 2, r.z + 5.8, (r.x + HUX + 4.95) / 2, 2.6, 1, 44], L.k); }, [[0, 'radio_on', 1], [.1, 'radio_static', .7]]);
+shot(88.39, 'C', 'punch', L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn(2.2); radioRings(L.T); gretaLiegt(L, L.lt > .25 ? 'wide' : 'closed', 'shock');
+  cm([HUX + 5, 4.4, 6.3, HUX + 4, 2.2, -.6, 50], [HUX + 4.9, 4.2, 6.1, HUX + 4, 2.2, -.6, 48], L.k); }, [[0, 'radio_on', 1], [.1, 'radio_static', .7]]);
 // 73 «Die letzte Frau wurde gefunden»: pantalla gigante en la plaza del Zentrum: EILMELDUNG · LETZTE FRAU GEFUNDEN, con una silueta
-shot(90.20, 'F', null, L => { zentrumS(L, 'dawn'); show(BIG, ZX + 30, 18, -6, -.35); bigNews('g1', 'LETZTE FRAU GEFUNDEN', 'ZENTRUM', { sil: true }); hombres(L, 10, ZX + 12, ZX + 46, 8, 20, 31, 'look', V(ZX + 30, 18, -6), { expr: 'shock', mouth: 'o', list: NB });
-  cm([ZX + 24, 6, 44, ZX + 30, 16, -6, 46], [ZX + 24.6, 6.4, 40, ZX + 30, 16, -6, 44], L.k); }, [[0, 'news_jingle', .8], [.3, 'crowd_gasp', .5]]);
+shot(90.20, 'F', null, L => { zentrumS(L, 'dawn'); show(BIG, ZX + 30, 18, -6, -.35); bigNews('g1', 'LETZTE FRAU GEFUNDEN', 'ZENTRUM', { sil: true }); hombres(L, 10, ZX + 14, ZX + 42, 2, 12, 31, 'look', V(ZX + 30, 18, -6), { expr: 'shock', mouth: 'o', list: NB });
+  cm([ZX + 22, 6, 20, ZX + 30, 16, -6, 50], [ZX + 22.6, 6.4, 18, ZX + 30, 16, -6, 48], L.k); }, [[0, 'news_jingle', .8], [.3, 'crowd_gasp', .5]]);
 // 74 «und ins Zentrum gebracht.»: dos guardias escoltan a una figura cubierta con una manta escaleras arriba; coches con sirenas
 shot(91.82, 'W', null, L => { zentrumS(L, 'dawn'); for (let i = 0; i < 2; i++) { show(CARS[i], ZX - 20 + i * 40, 0, 4, PI / 2 * (i ? 1 : -1)); CARS[i].userData.set(L.T + i * .3); }
   const k = L.lt * 1.4; for (let i = 0; i < 2; i++) walk(WA[i], { ...L, lt: k }, ZX - 2 + i * 4, -12, PI, 1, i, { expr: 'angry', y: lerp(0, 4, clamp(k / 4)) });
@@ -500,29 +501,29 @@ shot(94.18, 'Z', 'slow', L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dial
   attach(TASSE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .32); onFace(gretaM, 5.2, .1, 0, 40, L.k, 4); }, [[0, 'heartbeat', .7]]);
 // 77 «die Tasse noch in der Hand.»: primer plano de la taza que tiembla; el café se mueve
 shot(95.16, 'S', null, L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn(2.2); const j = Math.sin(L.T * 38) * .05; sit(gretaM, HUX + 4.6, 1.6, 1.8, -PI / 2, L, { aRx: 1.2 + j, aRe: 1.4, aRz: -.2 + j, headX: .1 }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
-  attach(TASSE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .32); POST.unshift(() => { const p = wpos(TASSE); cm([p.x - 2.4, p.y + .9, p.z + .5, p.x, p.y + .2, p.z, 40], [p.x - 2, p.y + .8, p.z + .4, p.x, p.y + .2, p.z, 38], L.k); }); DOF = .5; }, [[0, 'cup_rattle', .9]]);
+  attach(TASSE, gretaM.aR.hand, [0, -.5, .2], [0, 0, 0], .32); onFace(gretaM, 4.6, -.6, -.4, 44, L.k, 4); }, [[0, 'cup_rattle', .9]]);
 // 78 «Die letzte Frau?»: Greta frunce el ceño, confundida; «?» gigante
 shot(96.36, 'C', null, L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn(2.2); sit(gretaM, HUX + 4.6, 1.6, 1.8, -PI / 2, L, { aRx: .6, aRe: .4, headZ: .25 }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'confused', mouth: 'wavy' });
   onFace(gretaM, 4.8, .1, .8, 40, L.k, 4.2); badge('q', '?', W * .5, H * .16, (L.lt - .1) * 4); }, [[0, 'question_ding', .7]]);
 // 79 «Aber das ist doch sie.»: ella se señala a sí misma; detrás, en el espejo de la ventana, su reflejo
 shot(97.49, 'F', null, L => { huetteS(L, { fire: 0, morning: 1, h: .7 }); dialOn(2.2); sit(gretaM, HUX + 4.6, 1.6, 1.8, -PI / 2, L, { aRx: 1.6, aRe: 2.3, aRz: -.6, headX: -.1 }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'shock', mouth: 'o' });
-  onBody(gretaM, 8, .25, .1, 44, L.k, 7, null, 2.2); badge('gold', 'ICH?!', W / 2, H * .16, (L.lt - .2) * 4); }, [[0, 'whoosh_soft', .6]]);
+  onFace(gretaM, 5.6, .3, .4, 44, L.k, 4.8); badge('gold', 'ICH?!', W / 2, H * .14, (L.lt - .2) * 4); }, [[0, 'whoosh_soft', .6]]);
 // 80 «Wen haben sie dann gefunden?»: de nuevo la pantalla del Zentrum: zoom lento a la silueta con interrogante
 shot(98.63, 'Z', 'slow', L => { zentrumS(L, 'dawn'); show(BIG, ZX + 30, 18, -6, -.35); bigNews('g1', 'LETZTE FRAU GEFUNDEN', 'ZENTRUM', { sil: true }); const p = V(ZX + 30, 15, -5.5);
   cm([p.x - 6, p.y - 4, p.z + 26, p.x, p.y, p.z, 46], [p.x - 3, p.y - 2, p.z + 14, p.x, p.y, p.z, 42], L.k); }, [[0, 'mystery_tone', .7]]);
 // 81 «Und genau in diesem Moment»: la cabaña en silencio; Greta gira la cabeza hacia la puerta
 shot(99.93, 'W', null, L => { huetteS(L, { fire: 0, morning: 1, h: .6 }); dialOn(0); const k = easeInOut(clamp(L.lt / .8)); sit(gretaM, HUX + 4.6, 1.6, 1.8, lerp(-PI / 2, -PI / 2 - .9, k), L, { aRx: .4, headY: lerp(0, -.5, k) }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'worried', mouth: 'flat' });
-  cm([HUX - 2, 4, 5, HUX + 6, 2.6, -1, 46], [HUX - 1.4, 3.8, 4.4, HUX + 6, 2.6, -1, 44], L.k); }, [[0, 'tension_low', .7]]);
+  cm([HUX + 1.6, 4, 6, HUX + 4.6, 2.8, 1.8, 46], [HUX + 2, 3.9, 5.6, HUX + 4.6, 2.8, 1.8, 44], L.k); }, [[0, 'tension_low', .7]]);
 // 82 «klopft es an der Tür.»: la puerta: ¡TOC! tiembla con el golpe; polvo cae
 shot(101.37, 'C', 'punch', L => { huetteS(L, { fire: 0, morning: 1, h: .6 }); const d = HUE.door; const kk = Math.max(0, 1 - ((L.lt % .45) / .12)); d.position.x = 16.6 + kk * .15; dust(V(DOOR.x - .3, 5.2, DOOR.z), L.t0, L.T, 8, .4);
-  cm([DOOR.x - 6, 3, DOOR.z + 1.2, DOOR.x, 2.6, DOOR.z, 44], [DOOR.x - 5.2, 2.9, DOOR.z + 1, DOOR.x, 2.6, DOOR.z, 42], L.k); }, [[0, 'knock', 1], [.45, 'knock', 1]]);
+  cm([DOOR.x - 5.6, 4, DOOR.z + 4.6, DOOR.x, 2.7, DOOR.z, 46], [DOOR.x - 5, 3.9, DOOR.z + 4, DOOR.x, 2.7, DOOR.z, 44], L.k); }, [[0, 'knock', 1], [.45, 'knock', 1]]);
 // 83 «Drei leise Schläge.»: bajo la puerta, la sombra de dos pies se mueve en la rendija de luz; contador 1·2·3
 shot(102.81, 'S', null, L => { huetteS(L, { fire: 0, morning: 1, h: .45 }); const d = HUE.door; const kk = Math.max(0, 1 - (((L.lt + .1) % .4) / .1)); d.position.x = 16.6 + kk * .12; DARK = .25;
   FX2D.push(c => { const p = proj(V(DOOR.x - .2, .05, DOOR.z)); if (p[2] >= 1) return; const g = c.createLinearGradient(p[0] - 260, 0, p[0] + 260, 0); g.addColorStop(0, 'rgba(255,220,160,0)'); g.addColorStop(.2, 'rgba(255,220,160,.8)'); g.addColorStop(.35, 'rgba(0,0,0,.9)'); g.addColorStop(.45, 'rgba(255,220,160,.8)'); g.addColorStop(.55, 'rgba(0,0,0,.9)'); g.addColorStop(.65, 'rgba(255,220,160,.8)'); g.addColorStop(1, 'rgba(255,220,160,0)'); c.fillStyle = g; c.fillRect(p[0] - 260, p[1] - 10, 520, 18); });
   cm([DOOR.x - 4, 1, DOOR.z + .4, DOOR.x, .6, DOOR.z, 46], [DOOR.x - 3.4, .9, DOOR.z + .3, DOOR.x, .6, DOOR.z, 44], L.k); const n = Math.min(3, 1 + Math.floor(L.lt / .4)); badge('gold', ['1', '1 · 2', '1 · 2 · 3'][n - 1], W / 2, H * .2, 1, 1, 1); }, [[0, 'knock_soft', 1], [.4, 'knock_soft', 1], [.8, 'knock_soft', 1]]);
 // 84 «Würdest du die Tür öffnen?»: zoom lento al pomo; la mano de Greta se acerca… y la imagen se funde a negro
-shot(104.17, 'B', 'slow', L => { huetteS(L, { fire: 0, morning: 1, h: .5 }); const k = easeInOut(clamp(L.lt / 1.4)); put(gretaM, DOOR.x - 2.6, 0, DOOR.z + 1.4, PI / 2 + .3); actuar(gretaM, 0, [[0, { aRx: lerp(.3, 1.5, k), aRe: .2, lean: .05, headX: .1 }]], { T: L.T }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'scared', mouth: 'flat' });
-  cm([DOOR.x - 5.6, 3.6, DOOR.z + 4, DOOR.x - .2, 2.6, DOOR.z - .9, 44], [DOOR.x - 3.4, 3, DOOR.z + 2.2, DOOR.x - .2, 2.6, DOOR.z - .9, 40], L.k); DARK = clamp((L.lt - 1.3) / .8) * .95; badge('q', '?', W / 2, H * .18, (L.lt - .4) * 3); }, [[0, 'heartbeat', .8], [.6, 'door_creak', .5]]);
+shot(104.17, 'B', 'slow', L => { huetteS(L, { fire: 0, morning: 1, h: .5 }); const k = easeInOut(clamp(L.lt / 1.4)); put(gretaM, DOOR.x - 2.4, 0, DOOR.z - 1, PI / 2 + .4); actuar(gretaM, 0, [[0, { aRx: lerp(.3, 1.5, k), aRe: .2, lean: .05, headX: .1 }]], { T: L.T }); gretaM.props.hood.visible = false; gretaM.props.muetze.visible = false; cara(gretaM, L.T, { expr: 'scared', mouth: 'flat' });
+  cm([DOOR.x - 5.6, 4.2, DOOR.z + 4.8, DOOR.x - .2, 2.7, DOOR.z, 46], [DOOR.x - 4.2, 3.7, DOOR.z + 3.4, DOOR.x - .2, 2.7, DOOR.z, 42], L.k); DARK = clamp((L.lt - 1.3) / .8) * .95; badge('q', '?', W / 2, H * .14, (L.lt - .4) * 3); }, [[0, 'heartbeat', .8], [.6, 'door_creak', .5]]);
 
 
 // ---------- transiciones, sonidos, render ----------
