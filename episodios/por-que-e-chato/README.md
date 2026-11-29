@@ -23,3 +23,11 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   antes do pedido, a mãe/vó esperando acordada com uma vela, dado no meio, virada na filha aos 30.
   Fatos: Dia dos Pais no 2º domingo de agosto; Getúlio Vargas (24/8/1954), renúncia de Jânio (25/8/1961),
   morte de JK (22/8/1976); crendices populares "mês do cachorro louco" e "casar em agosto dá azar".
+- `nascer-em-janeiro/` — "Por que é chato nascer em janeiro… ou não." (roteiro aguardando aprovação)
+  Referência: vídeo em espanhol (México) "Nacer en enero no es tan malo" (62 s), transcrição em `referencia-es.txt`.
+  Adaptado ao Brasil: o frio de enero virou o calor e as férias ("tá todo mundo na praia" como bordão); "la cuesta de enero"
+  virou IPVA, IPTU e material escolar; rebajas → liquidação de janeiro. No Brasil o corte escolar é 31 de março (quem é de
+  janeiro não é o mais velho da sala), então a vantagem de idade foi para o futebol, onde as categorias de base são por ano
+  de nascimento. A carteira de motorista aos 18 saiu (com o corte de março não é verdade no Brasil).
+  Dado: efeito da idade relativa no futebol — Helsen, Van Winckel & Williams, Journal of Sports Sciences, 2005;
+  também observado em categorias de base brasileiras.
