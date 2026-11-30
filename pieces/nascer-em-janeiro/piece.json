@@ -1,0 +1,41 @@
+{
+  "name": "nascer-em-janeiro",
+  "title": "Nascer em janeiro não é tão ruim",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 61.5,
+    "frames": 1845
+  },
+  "storyFormat": "beat-cut on the voice (a cut every ~1.25s, a different transition + sound on every cut)",
+  "style": "chibi",
+  "build": [
+    "src/head.html",
+    "src/words.js",
+    "kit/core.js",
+    "style",
+    "src/sets-base.js",
+    "src/sets-props.js",
+    "src/sets.js",
+    "src/props-agosto.js",
+    "src/props-janeiro.js",
+    "src/scenes.js",
+    "src/timeline.js",
+    "kit/morph.js",
+    "src/render.js",
+    "src/cover.js",
+    "kit/board.js",
+    "kit/score-head.js",
+    "src/score.js",
+    "kit/score-tail.js"
+  ],
+  "review": {
+    "safe": {
+      "top": 240,
+      "bottom": 420,
+      "right": 60
+    },
+    "refs": {}
+  }
+}
