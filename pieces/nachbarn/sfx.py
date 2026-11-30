@@ -586,6 +586,11 @@ for _a, _b in [('birds_dawn', 'birds_morning'), ('bone_knock', 'wood_knock'), ('
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['room_hall'] = LIB.get('hum_low', LIB['murmur'])
 
+LIB['chair_scrape'] = LIB['chairs_scrape']
+LIB['door'] = LIB['door_close']
+LIB['nervous_laugh'] = LIB['chuckle']
+LIB['sweat_drop'] = LIB['drip']
+LIB['water_pour'] = LIB['pour']
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 90.4
