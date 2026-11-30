@@ -46,8 +46,8 @@ shot(13.48, 'Z', 'punch', L => { strasseS(L, 'night'); parked(1, L.T); const c =
 // 13 «in der Straße los.»: plano alto de toda la calle: todos los coches parpadean
 shot(14.93, 'S', null, L => { strasseS(L, 'night'); parked(1, L.T); cm([0, 26, -40, 0, 0, 30, 46], [0, 30, -48, 0, 0, 30, 44], L.k); hussWave(NH, L.T, .4); }, [[0, 'alarm_beep', .6], [.3, 'car_horn', .5], [.6, 'dog_bark', .5]]);
 // 14 «Papas Handy denkt»: salón de noche: Papa en el sofá; el móvil vibra en su mano
-shot(16.01, 'R', null, L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 1, 1.6, 3.2, PI, L, { ...GEST.phone_look, headX: .3 }); cara(papa, L.T, { expr: 'confused', mouth: 'flat' }); FACES.push(papa);
-  phoneQuake(L.k); attach(PHONE, papa.aR.hand, [0, -.6, .3], [0, 0, 0], .5); onBody(papa, 13, .25, .22, 44, L.k, 11, null, 2.2); }, [[0, 'phone_vibrate', .8]]);
+shot(16.01, 'R', null, L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 1, 1.6, 3.2, PI, L, { aRx: 1.1, aRe: 1.4, aRz: -.2, aLx: .3, headX: .35 }); cara(papa, L.T, { expr: 'confused', mouth: 'flat' }); FACES.push(papa);
+  phoneQuake(L.k); onBody(papa, 12, .2, .16, 44, L.k, 10.5, null, 2.6); front(PHONE, 6, .55, -1.1, .32); }, [[0, 'phone_vibrate', .8]]);
 // 15 «jede Nacht, es gibt ein Erdbeben.»: la pantalla del móvil: ERDBEBEN WARNUNG; detrás, la cara de susto de Papa
 shot(16.81, 'C', 'punch', L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 1, 1.6, 3.2, PI, L, { ...GEST.phone_look, headX: .15 }); cara(papa, L.T, { expr: 'shock', mouth: 'o' }); FACES.push(papa);
   phoneQuake(L.k * 4); onFace(papa, 5, -.4, 0, 42, L.k, 4.4); front(PHONE, 4.2, 0, -.55 + Math.sin(L.T * 40) * .03, .55); SHAKE = .4; }, [[0, 'warning', .8], [.6, 'rumble', .6], [1.2, 'phone_vibrate', .7]]);
@@ -55,7 +55,7 @@ shot(16.81, 'C', 'punch', L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 
 shot(18.68, 'I', null, L => { wohnS(L, { tv: 'show' }); sit(ich, WZX, 1.6, 3.2, PI, L, { aLx: .3, aRx: .3, headY: Math.sin(L.T * 2) * .2 }); cara(ich, L.T, { expr: 'confused', mouth: 'o' }); FACES.push(ich);
   sit(mama, WZX + 2.8, 1.6, 3.2, PI - .5, L, { aLx: 1.9, aLz: -.9, aLe: 1.5, aRx: 2, aRz: .2, aRe: 1.2, lean: .1 }); cara(mama, L.T, { expr: 'worried', mouth: 'grimace' }); FACES.push(mama);
   sit(papa, WZX - 2.8, 1.6, 3.2, PI, L, {}); cara(papa, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(papa);
-  cm([WZX + .8, 5.6, -10, WZX + .6, 3.6, 3.2, 46], [WZX + .6, 5.4, -8.6, WZX + .6, 3.6, 3.2, 44], L.k); }, [[0, 'cushion', .6], [.4, 'cloth_rustle', .5]]);
+  cm([WZX + 1.6, 5.8, -12, WZX + 1.4, 3.8, 3.2, 46], [WZX + 1.5, 5.6, -10.6, WZX + 1.4, 3.8, 3.2, 44], L.k); }, [[0, 'cushion', .6], [.4, 'cloth_rustle', .5]]);
 // 17 «und dreht den Fernseher richtig laut.»: la tele: barras de LAUTSTÄRKE que suben al máximo
 shot(20.08, 'Z', null, L => { wohnS(L, { tv: 'vol', vol: lerp(.2, 1, easeOut(clamp(L.lt / 1.1))) }); cm([WZX + .5, 5.2, .6, WZX, 4.8, -9.6, 44], [WZX + .3, 5.2, -1.2, WZX, 4.8, -9.6, 42], L.k);
   badge('red', 'LAUT!', W / 2, H * .16, (L.lt - .9) * 4, 1, .9); }, [[0, 'button_beep', .6], [.2, 'beep_small', .5], [.4, 'beep_small', .5], [.6, 'beep_small', .5], [.9, 'crowd_tv', .6]]);
@@ -71,10 +71,10 @@ shot(24.24, 'C', null, L => { wohnS(L, { tv: 'vol', vol: 1 }); const k = clamp((
   sit(papa, WZX - 2.8, 1.6, 3.2, PI, L, hit ? { ...GEST.cower, lean: .3 } : { headX: .1 }); cara(papa, L.T, { expr: hit ? 'shock' : 'smug', mouth: hit ? 'o' : 'smirk', eyes: hit ? 'closed' : undefined }); FACES.push(papa);
   attach(PILLOW, mama.aR.hand, [0, -.9, 0], [0, 0, .3], 1); cm([WZX - .4, 5.6, -7.5, WZX - 1.6, 3.8, 3.2, 44], [WZX - .6, 5.4, -6.4, WZX - 1.6, 3.8, 3.2, 42], L.k); if (hit && L.lt < .9) SHAKE = .5; }, [[.15, 'whoosh_soft', .6], [.55, 'pillow', .9], [.62, 'ouch', .6]]);
 // 21 «Oma lächelt und sagt:»: Oma en su sillón junto a la ventana del salón, con las agujas de punto, sonríe
-shot(26.09, 'W', null, L => { wohnS(L, { tv: 'vol', vol: 1 }); sit(oma, WZX + 3, 1.6, 3.2, PI - .25, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, aLz: -.35, aRz: -.35, headX: .1 + Math.sin(L.T * 2) * .05 }); sit(papa, WZX - 3, 1.6, 3.2, PI, L, { headX: .2 }); cara(papa, L.T, { expr: 'tired', mouth: 'flat' }); cara(oma, L.T, { expr: 'warm', mouth: 'smile' }); FACES.push(oma);
+shot(26.09, 'W', null, L => { wohnS(L, { tv: 'vol', vol: 1 }); sit(oma, WZX + 3, 1.6, 3.2, PI - .25, L, { aLx: .5 + Math.sin(L.T * 8) * .05, aRx: .5 - Math.sin(L.T * 8) * .05, aLe: 1.2, aRe: 1.2, aLz: -.3, aRz: -.3, headX: .15 + Math.sin(L.T * 2) * .05 }); sit(papa, WZX - 3, 1.6, 3.2, PI, L, { headX: .2 }); cara(papa, L.T, { expr: 'tired', mouth: 'flat' }); cara(oma, L.T, { expr: 'warm', mouth: 'smile' }); FACES.push(oma);
   onBody(oma, 12, 0, .08, 44, L.k, 10, null, 2.6); }, [[0, 'knit', .7], [.6, 'chuckle', .4]]);
 // 22 «Ach, junge Liebe.»: primer plano de Oma; corazones que suben
-shot(27.57, 'I', null, L => { wohnS(L, { tv: 'vol', vol: 1 }); sit(oma, WZX + 3, 1.6, 3.2, PI - .25, L, { aLx: 1.1, aRx: 1.1, aLe: 1.6, aRe: 1.6, aLz: -.4, aRz: -.4, headZ: Math.sin(L.T * 2) * .12 }); talk(oma, L.T, 27.5, 28.6, 'warm', { eyes: 'happy' }); FACES.push(oma);
+shot(27.57, 'I', null, L => { wohnS(L, { tv: 'vol', vol: 1 }); sit(oma, WZX + 3, 1.6, 3.2, PI - .25, L, { aLx: .5, aRx: .5, aLe: 1.2, aRe: 1.2, aLz: -.3, aRz: -.3, headZ: Math.sin(L.T * 2) * .12 }); talk(oma, L.T, 27.5, 28.6, 'warm', { eyes: 'happy' }); FACES.push(oma);
   onFace(oma, 5, -.2, 0, 42, L.k, 4.4); hearts(hp(oma).add(V(0, 1, 0)), L.T, 7, .8); top('JUNGE LIEBE', (L.lt - .45) * 4, 'red', .13, .95); }, [[0, 'sparkle', .6], [.5, 'aah', .5]]);
 // 23 «Ich verstehe das nicht.»: mi cuarto: me encojo de hombros con cara de no entender; «?»
 shot(28.52, 'R', null, L => { kinderS(L, { h: .9, fill: 30, clock: '19:30' }); pose(ich, KZX + 2, 0, 0, -.2, L, { ...GEST.shrug, headZ: Math.sin(L.T * 3) * .15 }, 'confused', { mouth: 'flat' });

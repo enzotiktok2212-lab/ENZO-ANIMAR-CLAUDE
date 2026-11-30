@@ -66,3 +66,5 @@ const stepP = s => [THX, .75 * (clamp(s, 0, 16) + (s > 0 ? 1 : 0)) * (s >= 16 ? 
 const TRANS = ['W', 'Z', 'F', 'S', 'R', 'I', 'C', 'G'];
 // montaña de cartas, periódicos y paquetes delante de la puerta rosa
 const MAIL = P_(new THREE.Group()); { const r = RNG(4); for (let i = 0; i < 26; i++) { const p = i % 3 === 0 ? box(1.2 + r() * .6, .8 + r() * .5, 1 + r() * .5, mat(0xc89a5a, { roughness: .9 }), .05, MAIL, 0, 0, 0) : box(1, .08, .7, mat([0xffffff, 0xf4f0d8, 0xd8e8f4][i % 3], { roughness: .9 }), .01, MAIL, 0, 0, 0); p.position.set((r() - .5) * 2.4, .3 + r() * 1.4 * (i / 26), (r() - .5) * 4); p.rotation.set((r() - .5) * .4, r() * 3, (r() - .5) * .4); } }
+// tumbado boca arriba en mi cama (cabeza hacia el cabecero, -x); k = 1 tumbado, 0 sentado (mirando a +x); bounce = salto
+function enCama(ch, k = 1, bounce = 0) { put(ch, KZX - 8.4 + 1.6 * (1 - k), 2.5 + bounce, -7.4, 0); ch.root.rotation.order = 'YXZ'; ch.root.rotation.set(-PI / 2 * k, PI / 2, 0); ch.blob.visible = false; }
