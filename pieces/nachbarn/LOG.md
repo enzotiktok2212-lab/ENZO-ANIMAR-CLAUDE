@@ -8,3 +8,4 @@
 - Render REPARTIDO (2712 fotogramas, calidad máxima): aquí `./rango.sh 0 452 4`; sesiones hijas «nachbarn render N» (N=1..5) hacen 452-904, 904-1356, 1356-1808, 1808-2260, 2260-2712 y suben `pieces/nachbarn/renders/partes/p*.mp4` a `claude/nachbarn-render-N`.
   Al terminar: para N en 1..5 `git fetch origin claude/nachbarn-render-N && git checkout FETCH_HEAD -- pieces/nachbarn/renders/partes`; `./juntar.sh renders/partes`; comprobar 2712 fotogramas; `./finish.sh` → renders/nachbarn.mp4. **`python3 armar.py` antes de renderizar.**
 - Portadas: `python3 armar_cover.py && node cover.mjs` → renders/portada-1/2.png. Descripción: `descripcion.md`.
+- 30-11 06:00: render local 0-452 hecho (renders/partes p00000, p00300). Hijas: el límite de 5 h las cortó antes de subir; se les pidió subir a claude/nachbarn-render-1..5. Portadas hechas (renders/portada-1/2.png).

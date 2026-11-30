@@ -14,13 +14,13 @@ function coverShot(build) { COVER = { cam() {} }; const s = { t0: 50, t1: 51, tr
 function vign(c, k = .6) { const g = c.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 window.renderCover = async v => { await document.fonts.load('80px Lucky'); await document.fonts.load('80px Lilita'); const c = octx;
   if (v === 0) { let WX_;
-    coverShot(L => { strasseS(L, 'night', { huss: 1 }); DOF = 0; BLOOMMAX = .08; parked(1, 1.2);
+    coverShot(L => { strasseS(L, 'night', { huss: 1 }); DOF = 0; BLOOMMAX = .08;
       pose(ich, -13, 0, 24, PI / 2, L, { aRx: .5, aRe: 1.6, aRz: -.3, aLx: .9, aLz: .6, aLe: 1, lean: -.1 }, 'shock', { mouth: 'o', eyes: 'wide' }); show(BALL, 0, 0, 0); attach(BALL, ich.aR.hand, [0, -.4, .6], [0, 0, 0], 1);
-      pose(papa, -12, 0, 19.2, PI / 2 + .35, L, { ...EARS }, 'angry', { mouth: 'grimace' }); pose(oma, -12, 0, 28.8, PI / 2 - .35, L, { ...EARS }, 'shock', { mouth: 'o' });
-      cam([4, 6.4, 24], [-20, 7.2, 24], 46); WX_ = proj(V(-22.8, 9.8, 28.5)); });
-    vign(c, .55); redCircle(c, WX_[0], WX_[1], 120, 150);
+      pose(papa, -12.4, 0, 20.6, PI / 2 + .35, L, { ...EARS }, 'angry', { mouth: 'grimace' }); pose(oma, -12.4, 0, 27.4, PI / 2 - .35, L, { ...EARS }, 'shock', { mouth: 'o' });
+      cam([12, 6.2, 24], [-16, 5.6, 24], 46); WX_ = proj(hp(ich).add(V(0, .5, 0))); });
+    vign(c, .55); redCircle(c, WX_[0], WX_[1], 110, 120);
     coverWord(c, 'MEINE NACHBARN', W / 2, H * .2, 120, 'Lucky', ['#ffffff', '#ffd0e0'], { maxW: W * .92 });
-    coverWord(c, 'HUSS! HUSS!', W / 2, H * .62, 150, 'Lucky', ['#ff7aa8', '#ff1a5a'], { rot: -.05, lw: 24 }); }
+    coverWord(c, 'HUSS! HUSS!', W / 2, H * .36, 150, 'Lucky', ['#ff7aa8', '#ff1a5a'], { rot: -.05, lw: 24 }); }
   else { coverShot(L => { treppeS(L); TH.DOOR.rotation.y = 1.9; TH.LP.intensity = 260; DOF = 0; BLOOMMAX = .08;
       pose(ich, THX, 12, -22.6, 0, L, { aRx: 2.7, aRz: .2, aRe: .3, aLx: .6, aLz: .2 }, 'happy', { mouth: 'open_smile', eyes: 'happy' }); show(BALL, 0, 0, 0); attach(BALL, ich.aR.hand, [0, -.4, .6], [0, 0, 0], 1);
       cam([THX, 15.4, -10.5], [THX, 15.2, -24], 46); grade.uniforms.lift.value = .03; });
