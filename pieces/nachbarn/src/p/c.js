@@ -71,7 +71,7 @@ shot(57.69, 'F', 'punch', L => { strasseS(L, 'dusk'); pose(ich, -14.6, 0, 26, PI
 shot(58.57, 'W', null, L => { strasseS(L, 'day', { huss: .2 }); parked(0, L.T); cm([-6, 5, 16, -22, 4, 24, 44], [-8, 4.8, 18, -22, 4, 24, 42], L.k);
   show(MAIL, -21.2, 0, 24, PI / 2); badge('gold', 'NIE DRAUSSEN', W / 2, H * .14, (L.lt - .4) * 4, 1, .9); }, [[0, 'wind_soft', .5], [.4, 'paper', .5]]);
 // 48 «Mama sagt,»: Mama en nuestros escalones con los brazos cruzados y sonrisa pícara
-shot(59.95, 'I', null, L => { strasseS(L, 'day'); pose(mama, -20, 2.4, 1.6, PI / 2 + .3, L, { ...GEST.cross, headZ: .12 }, 'sus', { mouth: 'smirk' }); talk(mama, L.T, 59.9, 61.3, 'smug');
+shot(59.95, 'I', null, L => { strasseS(L, 'day'); pose(mama, -20, 2.4, 1.6, PI / 2 + .3, L, { aLz: .9, aRz: .9, aLe: 1.7, aRe: 1.7, aLx: .25, aRx: .25, headZ: .12 }, 'sus', { mouth: 'smirk' }); talk(mama, L.T, 59.9, 61.3, 'smug');
   onBody(mama, 12, 0, .08, 44, L.k, 10, null, 3); }, [[0, 'hmm', .5]]);
 // 49 «die haben sich da drin richtig eingeschlossen.»: la puerta rosa con cadenas y un gran candado; zoom lento
 shot(61.38, 'R', 'slow', L => { strasseS(L, 'day'); show(CHAIN, -22.5, 4, 24, PI / 2); cm([-12, 5, 24, -22.6, 3.6, 24, 44], [-15, 4.6, 24, -22.6, 3.4, 24, 40], L.k); }, [[0, 'chain_rattle', .8], [.8, 'lock', .7]]);

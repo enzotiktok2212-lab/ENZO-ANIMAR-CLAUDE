@@ -17,13 +17,13 @@ shot(3.58, 'F', 'punch', L => { strasseS(L, 'day', { huss: 1 }); quake(L, 1); zw
 shot(4.75, 'I', null, L => { strasseS(L); const D = ST.NDOOR; const z = 24; parked(0, L.T);
   pose(er, -19.6, 0, z - 1.5, PI / 2, L, { aRx: 2.6, aRz: .3, aRe: .4, aLx: .9, aLz: -.5, aLe: 1.2 }, 'happy', { mouth: 'open_smile' }); pose(sie, -19.6, 0, z + 1.5, PI / 2, L, { aLx: 2.6, aLz: .3, aLe: .4, aRx: .9, aRz: -.5, aRe: 1.2 }, 'happy', { mouth: 'open_smile' });
   attach(VEIL, sie.head, [0, .6, -.5], [-.3, 0, 0], .8); confetti(V(-19, 0, 24), 4.75, L.T, 60, 12); hearts(V(-19.6, 5, 24), L.T, 8);
-  crowdBox(L, -14, -11, 15, 33, 4, 7, { mode: 'clap', face: V(-19.6, 4, 24), avoid: [[-12.5, 24]] });
+  crowdBox(L, -16, -14.5, 16, 32, 2, 7, { mode: 'clap', face: V(-19.6, 4, 24), avoid: [[-15, 21], [-15, 24], [-15, 27]] });
   orb(L.k, V(-19.6, 4.4, 24), null, [21, PI / 2, .14, 44], [18, PI / 2 - .1, .12, 42]); badge('gold', 'FRISCH VERHEIRATET', W / 2, H * .13, (L.lt - .55) * 4, 1, .85); }, [[0, 'confetti_pop', .8], [.2, 'applause', .6], [.5, 'church_bells', .5]]);
 // 5 «und sie hussen jede einzelne»: de noche, las ventanas de arriba de la casa rosa laten; HUSS
 shot(6.21, 'S', null, L => { strasseS(L, 'night', { huss: .7 + .3 * Math.sin(L.T * 12) }); parked(0, L.T); quake(L, .25);
   cm([6, 5, 16, -23, 9, 24, 44], [6, 5.4, 22, -23, 9.5, 24, 42], L.k); hussWave(V(-23, 9.8, 26), L.T, .7); }, [[0, 'night_crickets', .5], [.3, 'bed_creak', .6]]);
 // 6 «Nacht.»: plano alto de la calle de noche: todo apagado, solo la casa rosa encendida y latiendo
-shot(7.19, 'R', null, L => { strasseS(L, 'night', { huss: 1 }); parked(0, L.T); cm([30, 40, -10, -23, 4, 24, 44], [26, 34, -2, -23, 5, 24, 42], L.k);
+shot(7.19, 'R', null, L => { strasseS(L, 'night', { huss: 1 }); cm([10, 50, -12, -23, 6, 24, 44], [8, 44, -4, -23, 7, 24, 42], L.k);
   badge('gold', 'JEDE EINZELNE NACHT', W / 2, H * .14, (L.lt - .1) * 4, 1, .8); hussWave(NH, L.T, .6); }, [[0, 'night_amb', .5], [.2, 'owl', .5]]);
 // 7 «Manchmal sogar beim Kaffee»: tarde: la mesa del café en el jardín rosa; la pareja se levanta corriendo hacia casa
 shot(8.32, 'W', null, L => { strasseS(L, 'dusk'); show(TABLE, -20.5, 0, 31, PI / 2); const k = clamp(L.lt / .7);

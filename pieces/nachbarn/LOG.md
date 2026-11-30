@@ -4,3 +4,7 @@
 - Pedido: campanitas (solo campanita en 0 s), efectos variados, transiciones distintas, **3 cambios de escena en los primeros 5 s**.
 - 30-11: plantilla copiada de `koenigin` (motor, scripts, audio de campanita y música); DUR 90.4. node_modules → ../letzte/node_modules.
 - 30-11: 70 planos escritos (src/p/b,c,d.js), efectos alias en sfx.py, campanitas en marca.py, portadas (src/cover/portadas.js), descripcion.md. Protagonista con HUSS en el pecho. Pendiente: revisión de planos, mezcla, render.
+- 30-11: 70 planos revisados al 12/50/85 %; mezcla `renders/mezcla-final.wav` (90,4 s, −12,8 LUFS; regenerar: `node cues.mjs; python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav; python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-marca.wav; ffmpeg -y -i renders/mezcla-marca.wav -af afade=t=out:st=89.4:d=1 renders/mezcla-final.wav`).
+- Render REPARTIDO (2712 fotogramas, calidad máxima): aquí `./rango.sh 0 452 4`; sesiones hijas «nachbarn render N» (N=1..5) hacen 452-904, 904-1356, 1356-1808, 1808-2260, 2260-2712 y suben `pieces/nachbarn/renders/partes/p*.mp4` a `claude/nachbarn-render-N`.
+  Al terminar: para N en 1..5 `git fetch origin claude/nachbarn-render-N && git checkout FETCH_HEAD -- pieces/nachbarn/renders/partes`; `./juntar.sh renders/partes`; comprobar 2712 fotogramas; `./finish.sh` → renders/nachbarn.mp4. **`python3 armar.py` antes de renderizar.**
+- Portadas: `python3 armar_cover.py && node cover.mjs` → renders/portada-1/2.png. Descripción: `descripcion.md`.

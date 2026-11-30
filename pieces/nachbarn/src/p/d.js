@@ -22,9 +22,9 @@ shot(72.89, 'I', null, L => { kinderS(L, { clock: '03:13' }); const k = easeOut(
 shot(73.94, 'C', 'slow', L => { kinderS(L, { clock: '03:13' }); enCama(ich, 0); actuar(ich, 0, [[0, { lLx: 1.5, lRx: 1.5, lLk: 1.4, lRk: 1.4, ...GEST.fists }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'determined', mouth: 'smirk' }); FACES.push(ich);
   onFace(ich, 5.6, .6, 0, 42, L.k, 4.6); top('ETWAS GANZ GROSSES', (L.lt - .9) * 4, 'gold', .13, .85); }, [[0, 'heartbeat', .6]]);
 // 59 «Und in dieser Stadt hilft man seinen Nachbarn.»: de día, los vecinos se ayudan: llevan bolsas y una caja juntos; Oma recibe ayuda en la acera
-shot(76.09, 'R', null, L => { strasseS(L, 'day'); parked(0, L.T); walk(EXS[0], L, 11.5, -6, PI, 1.6, 0, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } }); walk(EXS[1], L, 11.5, -2, PI, 1.6, 1, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } });
+shot(76.09, 'R', null, L => { strasseS(L, 'day'); walk(EXS[0], L, 11.5, -6, PI, 1.6, 0, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } }); walk(EXS[1], L, 11.5, -2, PI, 1.6, 1, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } });
   walk(oma, L, 13.5, 4, PI, 1.4, 2, { expr: 'warm', mouth: 'smile' }); walk(EXS[2], L, 14.6, 4.3, PI, 1.4, 3, { expr: 'happy', mouth: 'smile', pose: { aLx: .9, aLz: -.6, aLe: .4 } });
-  cm([2, 5, -16, 12.5, 3, 0, 46], [1, 5, -14, 12.5, 3, -1, 44], L.k); top('HILFE', (L.lt - .3) * 4, 'green', .13, .9); }, [[0, 'street_amb', .6], [.4, 'footsteps', .5], [1, 'chuckle', .4]]);
+  cm([5, 6, -20, 12.5, 3.2, -2, 44], [5, 6, -18, 12.5, 3.2, -3, 42], L.k); top('HILFE', (L.lt - .3) * 4, 'green', .13, .9); }, [[0, 'street_amb', .6], [.4, 'footsteps', .5], [1, 'chuckle', .4]]);
 // 60 «seinen Nachbarn.»: yo en mis escalones, de noche, me ajusto la cinta, decidido
 shot(77.53, 'S', null, L => { strasseS(L, 'night', { huss: 1 }); pose(ich, -20, 2.4, 0, PI / 2 + .3, L, { aRx: 2.6, aRz: -.2, aRe: 2.2, aLx: .3, headX: -.05 }, 'determined', { mouth: 'flat' });
   onBody(ich, 11, 0, .1, 44, L.k, 9.5, null, 2.9); }, [[0, 'cloth', .6]]);
