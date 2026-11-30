@@ -1,28 +1,22 @@
-// KÖNIGIN — «In dieser Stadt regieren Frauen die Welt.» Männer bleiben zu Hause und werden schwanger (Papa: Drillinge).
-// Ich (Elias) will Präsident werden; Ehefrau-Zuteilung im Königspalast; die Königin wählt mich, ich sage Nein; Papa bringt ein Polaroid: mein Urgroßvater war König;
-// der Thron rutscht weg → geheime Treppe → unten: die wahre Geschichte.
-// Motor: el de wolke/namen/ebbe/schutzengel (cielo con nubes, AO, supermuestreo, sombras 4096) — nítido: sin desenfoque de fondo por defecto, bloom bajo.
+// NACHBARN — «In dieser Stadt husst niemand lauter als unsere Nachbarn.» Los vecinos recién casados hacen HUSS cada noche;
+// alarmas, terremoto, la familia (Papa «Respekt», cojinazo de Mama, Oma «junge Liebe»); yo creo que entrenan; 8 s contra 7 horas;
+// 5 camas, el alcalde rojo, «für Tischtennis?», candado; la noche más fuerte (Gartenzwerge bailando); cojo el balón, subo y abro la puerta.
+// Motor: el de koenigin/wolke/namen/ebbe/schutzengel (cielo con nubes, AO, supermuestreo, sombras 4096) — nítido, bloom bajo.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
 import { skyDome, SKIES, applySky, skyEnvs, giebelHaus } from './ebwelt.js';
-import { strasse, euroCoin } from './nwelt.js';
-import { kronstadt, baum, sign, dynPlane, crown, scepter, speer, polaroid, goldBrief, briefOffen, thermomix, ultraschall, atril, banner, kinderwagen2, windel, pfanne, mopp, laptop, thronsaal, unterwelt, goldify, sockel } from './kgwelt.js';
-import { kueche } from './swelt.js';
-import { klasse } from './svsets.js';
-import { schule } from './nsets.js';
-import { sportsCar } from './pech.js';
-import { polizei } from './gsets.js';
-import { bike } from './asets.js';
-import { cake } from './hsets.js';
-import { makeElias, makePapa, makeMama, makeKoenigin, makeWache, makePraesidentin, makePolizistin, makeMilliardaerin, makeUropa, makeJunge, makeMaedchen, makeDame, makeVater, makePostbotin } from './kgvolk.js';
-import { makeLehrerin } from './stvolk.js';
-import { makeBaby } from './engvolk.js';
+import { euroCoin, dynPlane, sign } from './nwelt.js';
+import { rosenweg, kinderzimmer, treppenhaus, autoAlarm, zwerg, glowM } from './nbwelt.js';
+import { wohnzimmer } from './zsets.js';
+import { fireTruck } from './gort.js';
+import { football, cake } from './hsets.js';
+import { makeHuss } from './hvolk.js';
+import { makePapa, makeMama, makeOma, makeMayor, makeSie, makeEr } from './gvolk.js';
 import { makeExtra } from './ecast.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
-
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
 const DUR = window.__TESTDUR ?? 90.4, U = W / 720, PI = Math.PI;
@@ -47,31 +41,24 @@ let SHR = 70, SHC = null; function sh(p0, s = 40) { SHR = s; const q = 2 * s / S
 const SUND = V(-.35, .62, -.7).normalize();
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 // ---------- escenarios ----------
-// Kronstadt (x = 0): plaza; KÖNIGSPALAST en z = -66 (columnas en z ≈ -48, pantalla en (0, 17, -45.4)); estatua dorada de la reina en (0, 0, 14) sobre pedestal (y = 8.6).
-// Sala del trono (TSX): alfombra a lo largo de z; estrado al fondo (y = 3, z < -74), trono en z ≈ -86.5 sobre la losa; puertas en z = 46.
-// Aula (KLX): pizarra dinámica al fondo (z = -15.5), pupitres 3×3 en x = -11/0/11, z = -2/6/14, mesa de la profe en (-8, -10). Colegio por fuera (SCX): puerta en (0, -24).
-// Cocina (KUX): mesa (0, 0), ventana al fondo (z = -14). Calle (STX): mi casa en x = -30 (puerta en x = -21.4, y = 2.4). Mundo subterráneo (UWX): túnel z ∈ [0, -60], cámara en z = -95.
-const TSX = 2000, KLX = 3000, SCX = 3600, KUX = 4200, UWX = 5200, STX = 6400;
-const KR = kronstadt(scene), TS = thronsaal(scene, TSX), KL = klasse(scene, KLX), SC = schule(scene, SCX), KU = kueche(scene, KUX), UW = unterwelt(scene, UWX), ST = strasse(scene, STX);
-const SOCKEL = sockel(KR.g, 0, 14);
-{ const wm = new THREE.MeshStandardMaterial({ map: canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#f4e4c0'; c.fillRect(0, 0, w, h); c.fillStyle = '#ecd8b0'; for (let i = 0; i < 8; i += 2) c.fillRect(i * 8, 0, 8, h); }), roughness: .9 }); wm.map.wrapS = wm.map.wrapT = THREE.RepeatWrapping; wm.map.repeat.set(6, 1); box(40, 20, .4, wm, 0, KL.g, 0, 10, 16); box(40, .8, .5, mat(0xffffff), .05, KL.g, 0, .4, 15.7);
-  const poster = textPlane(8, 5, 320, 200, (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); c.fillStyle = '#c81e2a'; c.font = '700 44px Cap'; c.textAlign = 'center'; c.fillText('UNSERE KÖNIGIN', w / 2, 60); c.fillStyle = '#7a1a8a'; c.fillRect(w / 2 - 40, 80, 80, 100); c.fillStyle = '#e8b830'; c.fillRect(w / 2 - 40, 70, 80, 20); }); poster.position.set(-8, 11, 15.75); poster.rotation.y = PI; KL.g.add(poster); }
-const SETS = { KR: KR.g, TS: TS.g, KL: KL.g, SC: SC.g, KU: KU.g, UW: UW.g, ST: ST.g };
+// Rosenweg (x = 0): calle a lo largo de z; mi casa (-30, 0), casa rosa de los vecinos (-30, 24) con fachada en x = -23, puerta (-22.8, 0, 24).
+// Kronstadt (KRX) como vista aérea de la ciudad. Interiores: Wohnzimmer (WZX: sofá z = 3.2 mirando a -z, tele en z = -9.6), Kinderzimmer (KZX), Treppenhaus (THX).
+const KRX = -3000, WZX = 3000, KZX = 3600, THX = 4400;
+const ST = rosenweg(scene, 0);
+const TVC = document.createElement('canvas'); TVC.width = 640; TVC.height = 360; const TVT = new THREE.CanvasTexture(TVC); TVT.colorSpace = THREE.SRGBColorSpace;
+const WZ = wohnzimmer(scene, WZX, TVT, '#f4d8a8', '#ecc890', 0x3a6ad8), KZ = kinderzimmer(scene, KZX), TH = treppenhaus(scene, THX);
+{ const wm = mat(0xf4d8a8, { roughness: .9 }); const b = box(32, 14, .4, wm, 0, WZ.g, 0, 7, 11.2); b.castShadow = b.receiveShadow = true;
+  const pic = textPlane(7, 4.6, 280, 184, (c, w, h) => { c.fillStyle = '#8a5a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#bfe0ff'; c.fillRect(14, 14, w - 28, h - 28); c.fillStyle = '#4aa84a'; c.fillRect(14, h * .62, w - 28, h * .38 - 14); c.fillStyle = '#f6b8cc'; c.fillRect(w * .3, h * .35, w * .4, h * .3); c.fillStyle = '#c83a2a'; c.beginPath(); c.moveTo(w * .26, h * .36); c.lineTo(w * .5, h * .16); c.lineTo(w * .74, h * .36); c.fill(); }, .15); pic.position.set(0, 8.4, 10.95); pic.rotation.y = PI; WZ.g.add(pic);
+  const cl = new THREE.Group(); cyl(1.4, 1.4, .3, mat(0xffffff), 24, cl, 0, 0, 0).rotation.x = PI / 2; cl.position.set(-8, 9.5, 10.9); WZ.g.add(cl);
+  const sh = box(5, 8, 1.4, mat(0x8a5a2a), .1, WZ.g, 9, 4, 10.3); }
+const SETS = { ST: ST.g, WZ: WZ.g, KZ: KZ.g, TH: TH.g };
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
-const ich = makeElias(scene), papa = makePapa(scene), mama = makeMama(scene), queen = makeKoenigin(scene), praes = makePraesidentin(scene), pol1 = makePolizistin(scene, 0), pol2 = makePolizistin(scene, 1),
-  milli = makeMilliardaerin(scene), uropa = makeUropa(scene), lehrerin = makeLehrerin(scene), post = makePostbotin(scene);
-kitFace(ich, 'kid'); kitFace(papa, 'mustache'); kitFace(mama, 'girl'); kitFace(queen, 'girl'); kitFace(praes, 'girl'); kitFace(pol1, 'girl'); kitFace(pol2, 'girl'); kitFace(milli, 'girl'); kitFace(uropa, 'mustache'); kitFace(lehrerin, 'girl'); kitFace(post, 'girl');
-const WACHEN = Array.from({ length: 20 }, (_, i) => { const c = makeWache(scene, i); kitFace(c, 'girl'); return c; });
-const JUNGS = Array.from({ length: 36 }, (_, i) => { const c = makeJunge(scene, i); kitFace(c, ['kid', 'hero', 'plain', 'kid'][i % 4]); return c; });
-const MAED = Array.from({ length: 10 }, (_, i) => { const c = makeMaedchen(scene, i); kitFace(c, 'girl'); return c; });
-const DAMEN = Array.from({ length: 6 }, (_, i) => { const c = makeDame(scene, i); kitFace(c, 'girl'); return c; });
-const VAETER = Array.from({ length: 4 }, (_, i) => { const c = makeVater(scene, i); kitFace(c, i % 2 ? 'mustache' : 'plain'); return c; });
-const BABIES = Array.from({ length: 4 }, (_, i) => { const c = makeBaby(scene, i); kitFace(c, 'kid'); return c; });
-const EXS = Array.from({ length: 16 }, (_, i) => { const c = makeExtra(scene, i + 11); kitFace(c, ['girl', 'plain', 'kid', 'hero', 'girl', 'mustache', 'kid', 'plain'][i % 8]); return c; });
-const QSTAT = goldify(makeKoenigin(scene)); QSTAT.spec.scale = 3.2; const KSTAT = goldify(makeUropa(scene)); KSTAT.spec.scale = 4.2;
-const MAIN = [ich, papa, mama, queen, praes, pol1, pol2, milli, uropa, lehrerin, post];
-const POOL = [...MAIN, ...WACHEN, ...JUNGS, ...MAED, ...DAMEN, ...VAETER, ...BABIES, ...EXS, QSTAT, KSTAT];
+const ich = makeHuss(scene), papa = makePapa(scene), mama = makeMama(scene), oma = makeOma(scene), er = makeEr(scene), sie = makeSie(scene), mayor = makeMayor(scene);
+kitFace(ich, 'kid'); kitFace(papa, 'mustache'); kitFace(mama, 'girl'); kitFace(oma, 'girl'); kitFace(er, 'hero'); kitFace(sie, 'girl'); kitFace(mayor, 'mustache');
+const EXS = Array.from({ length: 18 }, (_, i) => { const c = makeExtra(scene, i + 3); kitFace(c, ['girl', 'plain', 'kid', 'hero', 'girl', 'mustache', 'kid', 'plain'][i % 8]); return c; });
+const MAIN = [ich, papa, mama, oma, er, sie, mayor];
+const POOL = [...MAIN, ...EXS];
 const CR = EXS;
 POOL.forEach(c => outline(c.root, OC));
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
@@ -101,9 +88,8 @@ function night(fill = 30) { MODE = 'night'; setSky('night', .7); renderer.toneMa
 function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { scene.environment = ROOMENV; scene.environmentIntensity = .35; } renderer.toneMappingExposure = 1.0; hemi.intensity = h; hemi.color.setRGB(1, .97, .92); hemi.groundColor.setRGB(.55, .48, .42); sun.intensity = 0; rim.intensity = .5; bloom.strength = .2; bloom.threshold = .88; scene.fog.density = .0001; FILL.intensity = fill; }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; if (c.belly) c.belly.scale.set(1, 1, 1); }
-  queen.cetro.visible = true; queen.krone.visible = true; WACHEN.forEach(w => w.speer.visible = true);
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const l of [...KR.LAMPS, ...ST.LAMPS]) l.userData.lamp.material.emissiveIntensity = .15;
+  for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .15; ST.BW.material.emissiveIntensity = 0; ST.ZW.forEach(z => { z.position.copy(z.userData.base); z.rotation.set(0, z.userData.ry, 0); }); ST.BK.forEach(b => b.rotation.z = 0); TH.DOOR.rotation.y = 0; TH.LP.intensity = 0; TH.LA.intensity = 0; KZ.LL.intensity = 0; WZ.LL.intensity = 60;
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0; resetSets();
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .3; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.16); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .62; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 0; BW = 0; BLOOMMAX = .16; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
@@ -178,23 +164,19 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 function tod(t = 'day', fill = 26) { if (t === 'night') night(fill); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else day(t); }
-function stadt(L, t = 'day', board = null) { use('KR'); tod(t); if (board) boardDraw(board); if (t === 'night' || t === 'dusk') KR.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.2); }
-function strasseS(L, t = 'day') { use('ST'); tod(t); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.6); }
-function kuecheS(L) { use('KU'); inside(1, 34); KU.W.p.material.map = KU.W.day; lp(0, KUX, 11, 0, 40, 0xffe0b0, 40); lp(1, KUX + 2, 10, -10, 30, 0xfff4e0, 40); }
-function klasseS(L, board = 'maedchen') { use('KL'); inside(1, 30); lp(0, KLX, 15, 4, 40, 0xfff0d8, 50); boardKL(board); }
-function schuleS(L, t = 'day') { use('SC'); tod(t); }
-// sala del trono: luz cálida de las arañas + día por las ventanas; k = intensidad
-function saal(L, o = {}) { use('TS'); inside(o.h ?? 1.05, o.fill ?? 30); BLOOMMAX = .14; const z = o.z ?? 0; lp(0, TSX, 26, z - 10, 140, 0xffd8a0, 70); lp(1, TSX, 26, z + 14, 110, 0xffd8a0, 70); lp(2, TSX + 18, 20, z, 60, 0xdfeeff, 60); lp(3, TSX - 18, 20, z, 60, 0xdfeeff, 60); }
-function unten(L, o = {}) { use('UW'); inside(.42, 14); BLOOMMAX = .14; lp(0, UWX, 8, o.z ?? -20, 120, 0xff9a40, 60); lp(1, UWX, 20, -95, 220, 0xffb060, 90); grade.uniforms.vig.value = .45; }
+// la calle; o.huss = 0..1 brillo de las ventanas rosas (de noche)
+function strasseS(L, t = 'day', o = {}) { use('ST'); tod(t); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = t === 'night' ? 2.6 : 1.6); ST.BW.material.emissiveIntensity = (o.huss ?? (t === 'night' ? .6 : 0)) * 2.4; }
+// salón: o.tv = clave del dibujo de la tele; luz de la tele
+function wohnS(L, o = {}) { use('WZ'); inside(o.h ?? .95, o.fill ?? 30); lp(0, WZX, 11, 4, 40, 0xffe0b0, 40); lp(1, WZX, 6, -6, 30, 0x9ac8ff, 30); tvDraw(o.tv ?? 'show', L.T, o.vol ?? 0); }
+function kinderS(L, o = {}) { use('KZ'); inside(o.h ?? .7, o.fill ?? 22); KZ.LL.intensity = 70; lp(0, KZX - 9, 7, -8, 40, 0xffd8a0, 30); lp(1, KZX + 5, 9, -6, 25, 0x8ab0ff, 30); KZ.setClock(o.clock ?? '23:00'); }
+function treppeS(L, o = {}) { use('TH'); inside(o.h ?? .55, o.fill ?? 18); TH.LA.intensity = 60; lp(0, THX, 10, 6, 30, 0xffd0b0, 40); }
 let RS = []; function resetSets() { for (const f of RS) f(); }
-let BKEY = ''; function boardDraw(k) { if (BKEY === k) return; BKEY = k; KR.BOARD.userData.draw((c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1a0a3a'); gr.addColorStop(1, '#3a0a2a'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
-  c.textAlign = 'center'; c.textBaseline = 'middle'; const T = { praes: ['UNSERE', 'PRÄSIDENTIN', '♛'], nachbarn: ['LANG LEBE', 'DIE KÖNIGIN', '♛'], elias: ['ELIAS', 'FÜR PRÄSIDENT', '★'], zuteilung: ['EHEFRAU-', 'ZUTEILUNG', '9:00'] }[k] || ['KRONSTADT', '', ''];
-  c.font = `700 120px ${FONT}`; c.lineWidth = 16; c.strokeStyle = '#0a0020'; c.strokeText(T[0], w / 2, 220); c.fillStyle = '#ffffff'; c.fillText(T[0], w / 2, 220);
-  c.font = `700 ${T[1].length > 11 ? 120 : 150}px ${FONT}`; c.strokeText(T[1], w / 2, 420); const g = c.createLinearGradient(0, 340, 0, 500); g.addColorStop(0, '#fff2a0'); g.addColorStop(1, '#ffa820'); c.fillStyle = g; c.fillText(T[1], w / 2, 420);
-  c.font = `700 150px ${FONT}`; c.fillStyle = '#ffd23f'; c.fillText(T[2], w / 2, 630); }); }
-let KKEY = ''; function boardKL(k) { if (KKEY === k) return; KKEY = k; KL.BB.userData.draw(k, (c, w, h) => { c.fillStyle = '#1e4a32'; c.fillRect(0, 0, w, h); c.fillStyle = '#f4f4ec'; c.textAlign = 'center'; c.textBaseline = 'middle';
-  const T = { maedchen: ['FÜHREN', 'REDEN HALTEN', 'MILLIARDEN'], jungs: ['WINDELN', 'KUCHEN', 'FAMILIE'] }[k]; c.font = `700 44px ${FONT}`; c.fillText(k === 'maedchen' ? 'LEKTION 1: DAS LAND' : 'LEKTION 1: DER HAUSHALT', w / 2, 46);
-  T.forEach((t, i) => { c.font = `700 52px ${FONT}`; c.fillText(`${i + 1}. ${t}`, w / 2, 120 + i * 62); }); }); }
+let TVK = ''; function tvDraw(k, T, vol = 0) { const key = k + '|' + Math.round(vol * 10) + '|' + (k === 'vol' ? Math.floor(T * 8) : 0); if (key === TVK) return; TVK = key; const c = TVC.getContext('2d'), w = 640, h = 360;
+  if (k === 'vol') { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2a1a5a'); g.addColorStop(1, '#ff5a8a'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(w / 2, h * .62, 70, PI, 0); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(60, 40, w - 120, 70); c.fillStyle = '#fff'; c.font = `700 46px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LAUTSTÄRKE', w / 2, 76);
+    const n = 20, on = Math.round(vol * n); for (let i = 0; i < n; i++) { c.fillStyle = i < on ? (i > 15 ? '#ff3a3a' : '#5aff7a') : 'rgba(255,255,255,.25)'; const bh = 30 + i * 8; c.fillRect(60 + i * 26, 330 - bh, 20, bh); } }
+  else { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5ab0ff'); g.addColorStop(1, '#ffe0a0'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#3aa84a'; c.fillRect(0, h * .72, w, h); c.fillStyle = '#ff8a2a'; c.beginPath(); c.arc(w * .3, h * .62, 60, 0, 7); c.fill(); c.fillStyle = '#fff'; c.font = `700 40px ${FONT}`; c.textAlign = 'left'; c.fillText('KOCHSHOW', 30, 50); }
+  TVT.needsUpdate = true; }
 // ---------- física de monedas y balón ----------
 // ráfaga de n monedas desde c (V) en T0: salen hacia arriba con dispersión, caen con gravedad y rebotan en el suelo (y0)
 function coinBurst(c, T0, T, n = 8, slot = 0, o = {}) { const t = T - T0; if (t < 0 || t > (o.life ?? 1.6)) return; const g = 30, y0 = o.y0 ?? 0;
@@ -221,7 +203,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Frauen|Welt|Präsidentinnen|Polizistinnen|Milliardärinnen|Männer|Hause|kochen|putzen|Kinder|schwanger|Drillingen|Porsche|Büro|Thermomix|zehn|Minuten|Frühstück|Präsident|Mund|Elias|nie|draußen|Schule|Mädchen|Land|Reden|Milliarden|Jungs|Windeln|Kuchen|Familien|Traum|Lehrerin|Klasse|unmöglich|Abend|goldenen|Brief|Palast|neun|Ehefrau|Nein|fünfhundert|Königspalast|totenstill|Königin|Luft|heiraten|zwanzig|Wachen|abgewiesen|Drillingsbauch|Polaroid|perfekt|Königsthron|Augen|ich|Urgroßvater|fest|regiert|beben|Treppe|Erde|kreidebleich|runter|runtergegangen|verändert)$/i;
+const KEY = /^(Stadt|HUSS|Nachbarn|geheiratet|Nacht|Samstagmorgen|Autoalarmanlage|Erdbeben|Respekt|Kissen|Liebe|trainieren|acht|Sekunden|sieben|Stunden|strahlend|Oma|fünf|Betten|Bürgermeister|Feuerwehrauto|Hilfe|Tischtennis|eingeschlossen|Wortwörtlich|lauter|Gartenzwerge|Großes|Fußball|Treppe|Schlafzimmertür|mittrainieren)$/i;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -295,7 +277,7 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.AUDIT = () => { const cs = [...new Set(FACES)].filter(c => c.root.visible); return { r: cs.map(c => { const [x, y, z] = proj(hp(c).add(V(0, .3, 0))); return [MAIN.includes(c) ? ['ich','papa','mama','queen','praes','pol1','pol2','milli','uropa','lehrerin','post'][MAIN.indexOf(c)] : 'ex', +(x / W).toFixed(2), +(y / H).toFixed(2), +z.toFixed(2)]; }) }; };
-window.DBG = { THREE, applyPose, hp, ich, papa, queen, cam, renderer, composer, bloom, sun, grade, scene, camera, KR, TS };
+window.AUDIT = () => { const cs = [...new Set(FACES)].filter(c => c.root.visible); return { r: cs.map(c => { const [x, y, z] = proj(hp(c).add(V(0, .3, 0))); return [MAIN.includes(c) ? ['ich','papa','mama','oma','er','sie','mayor'][MAIN.indexOf(c)] : 'ex', +(x / W).toFixed(2), +(y / H).toFixed(2), +z.toFixed(2)]; }) }; };
+window.DBG = { THREE, applyPose, hp, ich, papa, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, TH, KZ, WZ };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

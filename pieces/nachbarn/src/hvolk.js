@@ -9,9 +9,9 @@ import { FONT } from './sets.js';
 
 const hex = c => '#' + c.toString(16).padStart(6, '0');
 const S = (o) => ({ noBelt: true, ...o, skinCss: hex(o.skin) });
-const numT = (bg, fg, n, stripe) => canvasTex(128, 128, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); if (stripe) { c.fillStyle = stripe; for (let x = 0; x < w; x += 32) c.fillRect(x, 0, 10, h); } c.font = `700 64px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 8; c.strokeStyle = 'rgba(0,0,0,.35)'; c.strokeText(n, w / 2, h / 2 + 8); c.fillStyle = fg; c.fillText(n, w / 2, h / 2 + 8); });
+const numT = (bg, fg, n, stripe) => canvasTex(128, 128, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); if (stripe) { c.fillStyle = stripe; for (let x = 0; x < w; x += 32) c.fillRect(x, 0, 10, h); } c.font = `700 ${n.length > 2 ? 38 : 64}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = n.length > 2 ? 6 : 8; c.strokeStyle = 'rgba(0,0,0,.35)'; c.strokeText(n, w / 2, h / 2 + 8); c.fillStyle = fg; c.fillText(n, w / 2, h / 2 + 8); });
 const jersey = (col, collar, n, fg = '#ffffff', stripe = null) => sp => { const t = numT(hex(col), fg, n, stripe); const plain = mat(col, { roughness: .6, map: stripe ? canvasTex(64, 64, (c, w, h) => { c.fillStyle = hex(col); c.fillRect(0, 0, w, h); c.fillStyle = stripe; for (let x = 0; x < w; x += 16) c.fillRect(x, 0, 5, h); }) : null });
-  box(2.1, 2.08, 1.12, plain, .14, sp, 0, 1.02, 0); const front = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), mat(0xffffff, { map: t, transparent: true, roughness: .6 })); front.position.set(.1, 1.0, .575); sp.add(front);
+  box(2.1, 2.08, 1.12, plain, .14, sp, 0, 1.02, 0); const front = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), mat(0xffffff, { map: t, transparent: true, roughness: .6 })); front.position.set(n.length > 2 ? 0 : .1, 1.0, .575); sp.add(front);
   const back = front.clone(); back.position.set(0, 1.05, -.575); back.rotation.y = Math.PI; sp.add(back); box(2.12, .3, 1.14, mat(collar), .05, sp, 0, 1.95, 0); const v = new THREE.Mesh(new THREE.ConeGeometry(.32, .55, 3), mat(collar)); v.position.set(0, 1.78, .56); v.rotation.x = Math.PI; v.scale.z = .1; sp.add(v);
   box(2.14, .2, 1.16, mat(collar), .04, sp, 0, .1, 0); };
 const headband = col => o => { const b = new THREE.Mesh(new THREE.TorusGeometry(.7, .09, 6, 28), mat(col, { roughness: .9 })); b.rotation.x = Math.PI / 2; b.position.y = 1.0; b.scale.set(1, 1.02, 1); o.head.add(b); };
@@ -30,7 +30,7 @@ const capBack = col => o => { cap(o.head, col, 0xffffff); o.head.children.slice(
 const armband = col => o => box(.98, .3, 1.0, mat(col), .04, o.aL.sh, 0, -.55, 0);
 
 export function makeHuss(scene) { return mk(scene, S({ seed: 5101, scale: .84, skin: 0xe8b48c, shirt: 0xe02a2a, shirt2: 0xe8b48c, cuffs: 0xffffff, pants: 0x16161c, shorts: true, socks: 0xffffff, shoes: 0x16161c, sole: 0x16161c, hair: 0x4a2a14, hairBuild: curls(0x4a2a14), sleeveShort: true,
-  torsoDetail: jersey(0xe02a2a, 0xffffff, '10'), face: { iris: '#5a3a1a', browColor: '#3a2010', blush: .35, freckles: 1 } }), [headband(0xffffff), boots(0x16161c), stripeSocks(0xe02a2a)]); }
+  torsoDetail: jersey(0xe02a2a, 0xffffff, 'HUSS'), face: { iris: '#5a3a1a', browColor: '#3a2010', blush: .35, freckles: 1 } }), [headband(0xffffff), boots(0x16161c), stripeSocks(0xe02a2a)]); }
 export function makeGerda(scene) { return mk(scene, S({ seed: 5102, scale: .92, skin: 0xf4cdb0, shirt: 0x8a4ac8, shirt2: 0x8a4ac8, cuffs: 0x6a2aa8, pants: 0x2a3a5a, shoes: 0xffd23f, sole: 0xd8a820, hair: 0xd8582a, hairBuild: bob(0xd8582a),
   torsoDetail: cardigan(0x8a4ac8, 0xffd23f), face: { iris: '#4a7a3a', browColor: '#b8401a', blush: .5, lashes: 1 } }), [bigGlasses, hoops]); }
 export function makeKapitaen(scene) { return mk(scene, S({ seed: 5103, scale: 1.04, skin: 0xc68b5e, shirt: 0x2a5ad8, shirt2: 0xc68b5e, cuffs: 0xffffff, pants: 0xffffff, shorts: true, socks: 0x2a5ad8, shoes: 0xffffff, sole: 0x2a2a2a, hair: 0x1a1008, hairBuild: hairS(0x1a1008, 'plain'), sleeveShort: true,
