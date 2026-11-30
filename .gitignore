@@ -71,3 +71,9 @@ review60.log
 entrega/
 pieces/letzte/rvA/
 pieces/letzte/rvB/
+pieces/nachbarn/node_modules
+pieces/nachbarn/renders/
+pieces/nachbarn/rv*/
+pieces/nachbarn/review*/
+pieces/nachbarn/*.log
+pieces/nachbarn/src/index.js
