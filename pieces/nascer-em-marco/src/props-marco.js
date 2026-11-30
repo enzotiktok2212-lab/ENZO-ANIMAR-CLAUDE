@@ -51,7 +51,8 @@ function setJacStreet(o = {}) {
 // the flower costume: a ring of petals round the face (drawn after the person, on its head)
 function cbFlowerCostume(head, r, lt, c = '#ffd23f', c2 = '#ff9fb5') {
   const [hx, hy] = head;
-  for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + Math.sin(lt * 3) * 0.05, px = hx + Math.cos(a) * r * 1.28, py = hy + Math.sin(a) * r * 1.22;
+  for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + Math.sin(lt * 3) * 0.05; if (Math.sin(a) > 0.55) continue;   // none under the chin: the face stays clear
+    const px = hx + Math.cos(a) * r * 1.36, py = hy + Math.sin(a) * r * 1.26;
     ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.PI / 2); cbShape(cbP.ell(0, 0, r * 0.3, r * 0.46), i % 2 ? c : c2, { bb: [-r * 0.46, r * 0.46], shade: 6, lw: 4 }); ctx.restore(); }
 }
 // a smiling sun; o.shades: sunglasses; o.rays: spinning rays

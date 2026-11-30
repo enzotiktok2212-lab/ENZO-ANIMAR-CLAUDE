@@ -65,7 +65,7 @@ def W(sc, w, k=0):
         if x['t0'] >= t0 - 0.05 and n(x['w']).startswith(n(w)): return x['t0']
     raise KeyError(w)
 
-# ---------------------------------------------------------------- transitions (63 cuts): realistic whooshes, swishes, page turns, shutters…
+# ---------------------------------------------------------------- transitions: realistic whooshes, swishes, page turns, shutters…
 WH = 'whooshes-transitions/'
 POOL = {
     'whip':   [WH + 'air-swipe-whoosh', WH + 'quick-swipe-transition', WH + 'bamboo-swoosh-fast', WH + 'rope-whoosh-short', 'meta:SWSH_Swoosh_OS_01', 'meta:SWSH_Swoosh_OS_03', WH + 'whip-whoosh-snap', WH + 'quick-game-swish-1'],
@@ -82,6 +82,8 @@ POOL = {
     'thud':   ['impacts-hits/soft-thud-impact', 'impacts-hits/wood-knock-hit', 'impacts-hits/light-hit-tap'],
     'boing':  ['cartoon-funny/cartoon-boing-short', 'cartoon-funny/boing-jump-short', 'cartoon-funny/slinky-spring-bounce'],
 }
+POOL = {k: [n for n in v if os.path.exists('sfx/' + n.replace('meta:', 'meta-').replace('/', '--') + '.flac')] for k, v in POOL.items()}
+POOL = {k: v for k, v in POOL.items() if v}
 BY_TYPE = {'whipL': ['whip', 'slide'], 'whipR': ['whip', 'slide'], 'slideUp': ['slide', 'whip'], 'slideDown': ['slide', 'thud'], 'zoom': ['zoom', 'whip'],
            'zoomOut': ['zoomOut', 'thud'], 'spin': ['spin', 'whip'], 'flash': ['flash', 'sparkle'], 'glitch': ['glitch', 'flash'], 'iris': ['pop', 'slide'],
            'star': ['sparkle', 'pop'], 'heart': ['sparkle', 'pop'], 'wipe': ['whip', 'slide'], 'bounce': ['boing', 'pop'], 'radial': ['tick', 'page'],
@@ -90,97 +92,78 @@ LEVEL = {'whip': -13, 'slide': -14, 'zoom': -14, 'zoomOut': -14, 'spin': -14, 'f
 rng = random.Random(29)
 last = []
 for i, c in enumerate(meta['cuts']):
-    cands = [s for fam in BY_TYPE.get(c['type'], ['whip']) for s in POOL[fam]]
+    cands = [s for fam in BY_TYPE.get(c['type'], ['whip']) for s in POOL.get(fam, [])] or POOL['whip']
     fam_of = {s: f for f, L in POOL.items() for s in L}
     rng.shuffle(cands)
     pick = next((s for s in cands if s not in last), cands[0])
     last.append(pick); last[:] = last[-7:]
-    place(pick, c['t'], LEVEL[fam_of[pick]] + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True)
+    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True)
 
 # ---------------------------------------------------------------- scene sounds
 H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
-# 1 the hook: the newborn's cry, in sync with the mouth (the CRY_ENV of src/props-janeiro.js is this exact part)
-place(WH + 'air-whoosh', 0.0, -18, dur=0.35)                       # the fast zoom-out at the very start
-place(H + 'baby-crying', 0.03, -1, start=1.80, dur=1.72, fade_out=0.3)
-place(H + 'baby-crying', 1.75, -12, start=3.35, dur=0.5, fade_out=0.25)
+# 1 the hook: the grey calendar bursts into flowers (sparkle + cheer), the baby giggles
+place(WH + 'air-whoosh', 0.0, -18, dur=0.35)
+place(N + 'magic-chime-sparkle', 0.85, -10, dur=1.4); place('pops/cork-pop-single', 0.95, -12)
+place(L + 'baby-amused-giggle', 1.4, -16, dur=1.0)
 # 2 born
-t = B('born'); place('typing-paper/map-paper-rustle', t + 0.1, -16); place(C + 'baby-giggle', t + 0.55, -15, dur=1.0)
-place(N + 'magic-chime-sparkle', W('born', '10') - 0.05, -17, dur=1.0)
-# 3 the cold outside: a howling wind, snow, chattering teeth
-t = B('coldOutside'); place(NW + 'strong-wind', t - 0.1, -11, dur=1.9, fade_in=0.15, fade_out=0.4)
-place('horror-suspense/howling-wind-chimney', t + 0.3, -17, dur=1.4, fade_in=0.2, fade_out=0.4)
-place(H + 'teeth-chattering-cold', W('coldOutside', 'doer') - 0.05, -12, dur=0.9, fade_out=0.2)
-# 4 mom worries: nobody will come (crickets), a sigh
-t = B('momWorry'); place(H + 'nose-sigh', t + 0.1, -16)
-place(C + 'crickets-awkward-silence', W('momWorry', 'ninguém') - 0.1, -15, dur=2.4, fade_in=0.1, fade_out=0.5)
-# 5 the nurse laughs (a real woman's laugh)
-place('meta:VOXLaff_Female01Laugh_OS_01', W('nurseLaugh', 'risada') - 0.25, -9, dur=1.5, fade_out=0.3)
-# 6 the calm hospital: soft footsteps, the nurse snoozing
-t = B('calmHospital'); place('meta:FEETHmn_ShoeWoodWalk_OS_01', t + 0.05, -20, dur=1.2, fade_out=0.3)
-place(C + 'cartoon-snore', W('calmHospital', 'calminho') - 0.1, -17, dur=1.6, fade_out=0.3)
-# 7 the best room: the door swings open, sparkle, the baby giggles
-t = B('bestRoom'); place('meta:DOORWood_FrontDoorOpen_OS_01', t, -9, dur=1.0)
-place(N + 'wind-chime-sparkle', t + 0.4, -15, dur=1.5); place(L + 'baby-amused-giggle', t + 1.05, -15, dur=0.9)
-# age cards: each its own sound
+t = B('born'); place(C + 'baby-giggle', t + 0.4, -15, dur=1.0); place(N + 'success-chime', W('born', '21') - 0.05, -16)
+# 3 dull: crickets, a sigh
+t = B('boring'); place(C + 'crickets-awkward-silence', t + 0.1, -15, dur=2.2, fade_in=0.1, fade_out=0.5); place(H + 'nose-sigh', W('boring', 'sem') - 0.2, -14)
+# 4 no holidays, no party: two stamps (record scratch on the first)
+place('impacts-hits/wood-knock-hit', W('noHolidays', 'férias') - 0.05, -9); place(C + 'record-scratch-short', W('noHolidays', 'férias') + 0.05, -17)
+place('impacts-hits/wood-knock-hit', W('noHolidays', 'festa') - 0.05, -9, pan=0.3)
+# 5 heat and pollen: a sneeze-like surprise, buzzing summer air
+t = B('heatPollen'); place(NW + 'strong-wind', t, -24, start=1.0, dur=1.4, fade_in=0.2, fade_out=0.4)
+place(H + 'surprised-wah-exclamation', W('heatPollen', 'pólen') + 0.15, -12)
+# 6 the hospital front, the jacarandas painting the street purple, the car passing
+t = B('hospitalFront'); place(NW + 'strong-wind', t + 0.1, -22, start=2.0, dur=1.6, fade_in=0.3, fade_out=0.5)
+t = B('jacarandas'); place(N + 'wind-chime-sparkle', t + 0.1, -14, dur=1.8); place('vehicles-horns/car-engine-start', t + 0.3, -20, dur=1.6, fade_out=0.5)
+place(N + 'magic-chime-sparkle', W('jacarandas', 'roxo') - 0.1, -13, dur=1.2)
+t = B('justForYou'); place(L + 'baby-amused-giggle', t + 0.15, -14, dur=0.9)
+# age cards
 ages = [b for b in BEATS if b['sc'] == 'ageCard']
-place(N + 'small-hand-bell', ages[0]['t'] + 0.05, -14, dur=1.0)                    # 6: the school bell
-place(M + 'coins-jingle', ages[1]['t'] + 0.05, -14, dur=0.8)                       # 11: pocket money
-place('vehicles-horns/car-horn-short-beep', ages[2]['t'] + 0.12, -16)             # 18: the car
-place(NW + 'strong-wind', ages[3]['t'] - 0.1, -15, start=1.0, dur=1.2, fade_in=0.15, fade_out=0.3)   # 25: the cold again
+place(N + 'small-hand-bell', ages[0]['t'] + 0.05, -14, dur=1.0)                    # 6: school bell
+place(C + 'party-horn-short', ages[1]['t'] + 0.08, -16)                            # 11: party
+place(N + 'wind-chime-sparkle', ages[2]['t'] + 0.05, -16, dur=1.0)                  # 15: garden
+place('meta:FEETHmn_ShoeWoodWalk_OS_01', ages[3]['t'] + 0.05, -14, dur=0.8)         # 18: travelling
+place(N + 'idea-ding', ages[4]['t'] + 0.05, -16)                                   # 25
 for k, a in enumerate(ages): place('pops/pluck-pop', a['t'] + 0.06, -13, pan=(-0.3, 0.3)[k % 2])
-# 6: the biggest one grows, laces, the book
-place(C + 'cartoon-spring-twang-long', B('tallest') + 0.3, -18, dur=0.7, fade_out=0.2)
-t = B('laces'); place('meta:CLOTHMvmt_ClothingMovement_OS_01', t + 0.1, -12); place('meta:CLOTHMvmt_ClothingMovement_OS_03', t + 0.95, -12, pan=0.3)
-place(C + 'cartoon-tiptoe-woodblock', t + 0.5, -20, dur=0.8)
-t = B('readsAloud'); place('meta:OBJBook_BookOpen_OS_01', t + 0.05, -8); place('typing-paper/page-turn', t + 1.0, -14)
-place(L + 'toddler-giggle', t + 1.35, -18, dur=0.8)
-# 11: the tight month (coins falling out), the sale, the double cart, the July brother
-t = B('tightMonth'); place(WH + 'wings-flap-whoosh', t + 0.3, -18, dur=0.8); place(NW + 'strong-wind', t, -22, start=2.0, dur=2.5, fade_in=0.3, fade_out=0.5)
-place(M + 'coins-falling', W('tightMonth', 'apertado') + 0.05, -9)
-place(M + 'coin-drop-clink', W('tightMonth', 'apertado') + 0.6, -14)
-t = B('sale'); place(N + 'shop-door-chime', t + 0.05, -12, dur=1.4)
-place(M + 'cash-register-beep', W('sale', 'liquidação') - 0.1, -17); place(L + 'small-audience-applause', W('sale', 'liquidação') + 0.2, -20, dur=1.2, fade_out=0.4)
-t = B('doubleCart')
-for k, s in enumerate(['meta:PLASImpt_PlasticObjDrop_OS_01', 'meta:PLASImpt_PlasticBottleDrop_OS_01', 'meta:PLASImpt_PlasticCupDrop_OS_01', 'meta:PLASImpt_PlasticObjOnMetalDrop_OS_01']):
-    place(s, t + 0.2 + k * 0.33, -14, pan=(-0.3, 0.2, -0.1, 0.35)[k])
-place(M + 'cash-register-scan-beep', W('doubleCart', 'dobro') - 0.05, -14)
-t = B('brotherJuly'); place(C + 'record-scratch-short', W('brotherJuly', 'julho') - 0.05, -16)
-place(H + 'surprised-wah-exclamation', W('brotherJuly', 'acreditar') + 0.1, -11)
-# 18: the licence, the rides
-t = B('license'); place('camera-shutters/dslr-shutter-click', t + 0.12, -13); place(N + 'success-confirmation', W('license', 'carteira') + 0.15, -12)
-place(N + 'confirmation-ding', W('license', 'antes') - 0.05, -18)
-t = B('rides'); place('vehicles-horns/car-engine-start', t - 0.05, -14, dur=1.6, fade_out=0.4)
-place('meta:FEETHmn_ShoeWoodRun_OS_01', t + 0.15, -18, dur=0.8)
-place('vehicles-horns/car-horn-short-beep', W('rides', 'carona') + 0.05, -14); place(L + 'teens-cheering-yeah', W('rides', 'pede') - 0.05, -18, dur=1.2, fade_out=0.3)
-# the science
-t = B('scientists'); place('typing-paper/map-paper-rustle', t + 0.1, -15); place(N + 'idea-ding', W('scientists', 'coisa') - 0.05, -12)
-t = B('soccerChart'); place('sports-games/referee-whistle', t + 0.02, -18, dur=0.6); place('sports-games/soccer-ball-kick', t + 0.35, -9)
-place(L + 'outdoor-show-applause', t + 0.6, -24, dur=3.0, fade_in=0.4, fade_out=0.8)
-for k in range(12): place('ui-clicks/ui-scroll-tick', t + 0.25 + k * 0.075, -20, pan=-0.4 + k * 0.07)
-place('pops/pluck-pop', W('soccerChart', 'começo') - 0.05, -14)
-t = B('advantage'); place(C + 'crowd-cheer-yeah', t + 0.2, -17, dur=1.3, fade_out=0.4); place('sports-games/ball-bounce', t + 0.7, -17)
-# 25: everybody hates January, you don't
-t = B('hateJan'); place(NW + 'strong-wind', t - 0.1, -14, start=0.5, dur=1.8, fade_in=0.1, fade_out=0.4)
-place('typing-paper/paper-tear', W('hateJan', 'odeia') - 0.02, -12); place(H + 'teeth-chattering-cold', W('hateJan', 'janeiro') + 0.1, -16, start=1.0, dur=0.7)
+# 6: the parade, the flower costume, birthday
+t = B('springParade'); place(L + 'outdoor-show-applause', t + 0.1, -20, dur=2.4, fade_in=0.3, fade_out=0.6); place(L + 'toddler-giggle', t + 1.2, -18, dur=0.8)
+t = B('flowerCostume'); place(C + 'cartoon-spring-twang-long', t + 0.1, -16, dur=0.7, fade_out=0.2); place(N + 'magic-chime-sparkle', W('flowerCostume', 'flor') - 0.05, -14, dur=1.0)
+t = B('paradeBirthday'); place(NW + 'match-strike', t + 0.15, -12); place(C + 'party-horn-short', W('paradeBirthday', 'aniversário') - 0.05, -12)
+place(L + 'teens-cheering-yeah', W('paradeBirthday', 'aniversário') + 0.1, -18, dur=1.2, fade_out=0.3)
+# 11: the long weekend (snore in the hammock), everybody comes (doorbell, walla)
+t = B('longWeekend'); place(C + 'cartoon-snore', t + 0.1, -15, dur=1.6, fade_out=0.3); place(N + 'success-confirmation', W('longWeekend', 'feriadão') - 0.05, -12)
+t = B('everyoneComes'); place(N + 'doorbell-ding-dong', t - 0.05, -14, dur=1.2, fade_out=0.3); place('meta:FEETHmn_ShoeWoodRun_OS_01', t + 0.3, -16, dur=0.8)
+place(L + 'busy-room-walla', t + 0.4, -22, dur=2.0, fade_in=0.3, fade_out=0.5); place(C + 'party-rattle-noisemaker', W('everyoneComes', 'festa') - 0.1, -20, dur=0.8)
+# 15: the garden party, perfect weather
+t = B('gardenParty'); place(L + 'small-audience-applause', t + 0.2, -22, dur=1.4, fade_out=0.4); place('pops/cork-pop-single', W('gardenParty', 'jardim') - 0.05, -14)
+t = B('perfectWeather'); place('impacts-hits/soft-thud-impact', W('perfectWeather', 'frio') - 0.1, -12); place('impacts-hits/soft-thud-impact', W('perfectWeather', 'chove') - 0.1, -12, pan=0.3)
+place(N + 'wind-chime-sparkle', W('perfectWeather', 'florido') - 0.1, -14, dur=1.2)
+# 18: the pyramid, the serpent of shadow, the crowd
+t = B('chichen'); place('meta:FEETHmn_ShoeWoodWalk_OS_01', t, -16, dur=1.0); place(H + 'surprised-wah-exclamation', W('chichen', 'Chichén') + 0.3, -16)
+t = B('serpent'); place('horror-suspense/howling-wind-chimney', t, -20, dur=2.4, fade_in=0.3, fade_out=0.6)
+for k in range(7): place('ui-clicks/ui-scroll-tick', W('serpent', 'serpente') + k * 0.28, -18, pan=-0.3 + k * 0.08)
+place('meta:UIMisc_BelltreeUp_OS_01', W('serpent', 'pirâmide') - 0.3, -16, dur=1.4)
+t = B('crowdWatch'); place(C + 'crowd-cheer-yeah', t + 0.1, -16, dur=1.4, fade_out=0.4); place(C + 'crowd-applause', t + 0.6, -22, dur=1.6, fade_in=0.2, fade_out=0.6)
+# the curious fact, day and night, 12 + 12
+t = B('curiousFact'); place('typing-paper/map-paper-rustle', t + 0.05, -16); place(N + 'idea-ding', t + 0.2, -12)
+t = B('dayNight'); place('meta:UIMisc_BelltreeUp_OS_01', t + 0.05, -18, dur=1.2)
+for k in range(8): place('ui-clicks/ui-scroll-tick', t + 0.5 + k * 0.35, -22)
+t = B('twelveTwelve'); place('impacts-hits/wood-knock-hit', t + 0.05, -12); place(N + 'success-chime', W('twelveTwelve', 'doze', 0) + 0.1, -16)
+# 25: everybody complains about the heat; you don't; the sun rises for you; everything blooms
+t = B('heatComplain'); place(H + 'nose-sigh', t + 0.1, -13); place(NW + 'strong-wind', t, -24, start=0.5, dur=1.6, fade_in=0.2, fade_out=0.4)
 t = B('youNo'); place('meta:MUSCStngr_VictoryMallet_OS_01', t + 0.02, -16, dur=1.0, fade_out=0.3); place(N + 'success-chime', t + 0.05, -16)
-# friends arrive from the snow, the cake lights up the darkest month
-t = B('friendsArrive'); place(N + 'doorbell-ding-dong', t - 0.05, -19, dur=1.2, fade_out=0.3)
-place('meta:DOORWood_FrontDoorOpen_OS_01', t + 0.3, -11); place(NW + 'strong-wind', t + 0.35, -18, start=3.0, dur=1.5, fade_in=0.1, fade_out=0.4)
-place('meta:FEETHmn_ShoeSnowWalk_OS_01', t + 0.7, -13, dur=1.2, fade_out=0.3); place(H + 'teeth-chattering-cold', W('friendsArrive', 'frio') - 0.05, -17, start=2.0, dur=0.6)
-t = B('cakeGlow'); place(NW + 'match-strike', t + 0.08, -9); place(NW + 'lighter-flick', t + 0.4, -15)
-place(NW + 'fireplace-crackling', t + 0.2, -22, dur=2.6, fade_in=0.4, fade_out=0.6)
-place(N + 'wind-chime-sparkle', W('cakeGlow', 'ilumina') - 0.05, -18, dur=1.2)
-# the saddest month: the wind outside, a small candle
-t = B('saddestMonth'); place('horror-suspense/howling-wind-chimney', t, -19, dur=1.8, fade_in=0.3, fade_out=0.5)
-# a reason to smile: friends, a party horn, it's you
-t = B('smileReason'); place(L + 'busy-room-walla', t, -23, dur=2.0, fade_in=0.3, fade_out=0.4); place(C + 'party-horn-short', W('smileReason', 'sorrir') - 0.05, -16)
-place(C + 'party-rattle-noisemaker', t + 0.3, -22, dur=0.8)
-t = B('itsYou'); place(N + 'magic-chime-sparkle', W('itsYou', 'você') - 0.15, -12, dur=1.4)
+t = B('sunForYou'); place(N + 'wind-chime-sparkle', W('sunForYou', 'sol') - 0.1, -14, dur=1.6); place(L + 'teens-cheering-yeah', W('sunForYou', 'nasce') + 0.2, -22, dur=1.2, fade_out=0.3)
+t = B('bloom'); place(N + 'magic-chime-sparkle', W('bloom', 'florir') - 0.1, -13, dur=1.4); place(NW + 'match-strike', t + 0.4, -14)
+place(C + 'party-horn-short', W('bloom', 'aniversário') - 0.05, -14); place(L + 'small-audience-applause', W('bloom', 'aniversário') + 0.2, -20, dur=1.4, fade_out=0.4)
 # the question: the month grid pops in, COMENTA
 t = B('question')
 for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.05, -19, pan=-0.3 + (k % 3) * 0.3)
 place(N + 'notification-ping-2', t + 1.25, -13)
 place(C + 'crowd-applause', t + 1.5, -24, dur=1.6, fade_in=0.2, fade_out=0.6)
+
 
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
