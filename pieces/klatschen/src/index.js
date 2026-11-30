@@ -110,10 +110,13 @@ function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { s
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  REGEN.visible = false; SKY.visible = true; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; LAMPE.userData.spot.intensity = 0;
+  REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; LAMPE.userData.spot.intensity = 0;
   for (const h of MT.HOUSES) { h.position.y = 0; h.rotation.z = 0; } MD.pv.rotation.y = 0; FL.DOOR.rotation.y = 0; FL.doorL.intensity = 0; FL.LAMP.rotation.set(0, 0, 0); FL.PICS.forEach(p => p.rotation.z = 0); FL.VASE.position.y = 4;
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
+const HIDDEN = [];
+// oculta el mobiliario de la calle (farolas, postes, árboles) cerca de (x, z) en el lado de la cámara (z0..z1)
+function clearNear(x, r, z0 = 8, z1 = 20) { for (const o of ST.g.children) { const p = o.position; if (Math.abs(p.x - x) < r && p.z > z0 && p.z < z1 && o.visible) { o.visible = false; HIDDEN.push(o); } } }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -189,14 +192,14 @@ function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.pos
 function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else if (t === 'storm') storm(); else day(t); }
 function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
 // Mondtal de noche: farolas encendidas, ventanas con luz (o todas apagadas si o.dark)
-function mondS(L, o = {}) { use('MT'); night(o.fill ?? 26); scene.fog.density = .0016; MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .05 : (i % 3 ? .1 : 1.4)); }
+function mondS(L, o = {}) { use('MT'); POST.push(() => { const c = camera.position, t = CAMT, dx = t.x - c.x, dz = t.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of MT.LAMPS) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if ((d < 3.2 && u < 1) && l.visible) { l.visible = false; HIDDEN.push(l); } } }); night(o.fill ?? 26); scene.fog.density = .0016; MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .05 : (i % 3 ? .1 : 1.4)); }
 function kzS(L, o = {}) { use('KZ'); inside(.55, 18); FILL.color.setRGB(1, .82, .6); KZ.WN.p.material.map = KZ.WN.night; lp(0, KZX + 22, 14, 2, 30, 0xffd890, 40); lp(1, KZX - 1, 8, -8, o.lamp ?? 18, 0xffc870, 20); lp(2, KZX + 4, 9, -9, 40, 0x8aa8ff, 30); }
 function treppeS(L) { use('TR'); inside(.35, 10); }
 function flurS(L, o = {}) { use('FL'); inside(o.h ?? .35, o.fill ?? 12); FL.doorL.intensity = o.door ?? 40; }
 function waschS(L) { use('WK'); inside(.9, 26); }
 function kuecheS(L) { use('KU'); inside(.8, 30); }
 function stadionS(L, t = 'dusk') { use('SD'); sky_(t, 20); }
-function saalS(L) { use('SA'); inside(.8, 24); }
+function saalS(L) { use('SA'); inside(.8, 24); SA.CK.visible = true; }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
@@ -231,7 +234,7 @@ function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x
 // tiptoe (de puntillas, lento, brazos encogidos)
 const tipP = (T, i = 0) => { const p = Math.sin(T * 5 + i); return { aLx: .5, aRx: .5, aLe: 1.6, aRe: 1.6, aLz: .2, aRz: .2, lLx: -p * .35, lRx: p * .35, lLk: .3 + Math.max(0, p) * .5, lRk: .3 + Math.max(0, -p) * .5, lean: .2, headX: -.05, crouch: .12 }; };
 // linterna en la mano derecha de ch, apuntando hacia delante (brazo levantado)
-function torch(ch, on = 1, aim = 0) { attach(LAMPE, ch.aR.hand, [0, -.55, .25], [PI / 2 - .15 + aim, 0, 0], .55); LAMPE.userData.spot.intensity = on * 380; LAMPE.userData.cone.visible = on > 0; LAMPE.userData.lens.visible = true; }
+function torch(ch, on = 1, aim = 0) { if (!on) { LAMPE.visible = false; return; } attach(LAMPE, ch.aR.hand, [0, -.55, .25], [PI / 2 - .15 + aim, 0, 0], .55); LAMPE.userData.spot.intensity = on * 380; LAMPE.userData.cone.visible = on > 0; LAMPE.userData.lens.visible = true; }
 // la casa tiembla (KLATSCH): h = casa (grupo), amt 0..1
 function shakeHouse(h, T, amt = 1) { h.position.y = Math.abs(Math.sin(T * 26)) * .35 * amt; h.rotation.z = Math.sin(T * 31) * .012 * amt; h.rotation.x = Math.sin(T * 23 + 1) * .006 * amt; }
 // anillos de sonido que se expanden desde c (Vector3) mirando a la cámara
@@ -254,15 +257,15 @@ function sitUp(ch, x, zP, k, L, p = {}) { const s = ch.spec.scale || 1; lie(ch, 
 // ---------- a: gancho, el mundo sin aplausos, Bäcker Udo (0 – 19,85 s) ----------
 // 1 «In dieser Stadt»: GANCHO. Calle al atardecer llena de gente; en el centro el cartel KLATSCHEN VERBOTEN; un señor levanta las manos para
 // aplaudir a un músico callejero y TODOS le señalan; golpe de zoom + zoom lento hacia él.
-shot(0, 'W', 'hook', L => { strasse(L, 'dusk'); const X0 = 25; show(VERBOT[0], X0 + 4.4, SW, -16.4, 0);
+shot(0, 'W', 'hook', L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16, 8, 20); clearNear(X0, 5, -14, -12); show(VERBOT[0], X0 + 3, SW, -15.6, 0);
   const g = pose(EX[6], X0 - 5, SW, -16.4, .5, L, { aRx: 1.2 + Math.sin(L.T * 12) * .2, aRe: 1.4, aLx: 1.1, aLe: 1.2, aLz: .2, headY: Math.sin(L.T * 3) * .2 }, 'happy', { mouth: 'open_smile' }); attach(GUITAR, g.aL.hand, [0, -.4, .6], [0, 0, -1.1], .9);
   pose(NB[0], X0, SW, -13.6, 0, L, [[0, { aLx: .4, aRx: .4 }], [.3, { aLx: 1.35, aRx: 1.35, aLz: -.12, aRz: -.12, aLe: 1.1, aRe: 1.1, lean: .05 }]], L.lt > .35 ? 'shock' : 'happy', { mouth: L.lt > .35 ? 'grimace' : 'open_smile' });
   crowdBox(L, X0 - 12, X0 + 12, -18.5, -15, 7, 3, { list: EX.slice(10), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6), avoid: [[X0, -13.6], [X0 + 4.4, -16.4], [X0 - 5, -16.4]] });
-  crowdBox(L, X0 - 14, X0 + 14, -3, 6, 5, 7, { list: EX.slice(20), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6), avoid: [[X0, 0]] });
+  crowdBox(L, X0 - 15, X0 - 6, -8, -4, 3, 7, { list: EX.slice(20), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) }); crowdBox(L, X0 + 6, X0 + 15, -8, -4, 3, 8, { list: EX.slice(24), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) });
   cm([X0, 9, 22, X0, 4.6, -14, 48], [X0, 7.4, 12, X0, 4.4, -14, 46], L.k); sh(V(X0, 0, -12), 34); },
   [[0, 'city_amb', .5], [.05, 'guitar', .5], [.3, 'gasp', .6], [.45, 'murmur', .4]]);
 // 2 «darfst du nicht in die Hände klatschen.»: de cerca, sus manos se juntan… y una señora le sujeta el brazo justo antes («PSST!»)
-shot(0.96, 'Z', null, L => { strasse(L, 'dusk'); const X0 = 25; show(VERBOT[0], X0 + 3.4, SW, -17.4, 0);
+shot(0.96, 'Z', null, L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16, 8, 20); show(VERBOT[0], X0 + 3.4, SW, -17.4, 0);
   const m = pose(NB[0], X0, SW, -13.6, .15, L, [[0, { aLx: 1.35, aRx: 1.35, aLz: .05, aRz: .05, aLe: 1.1, aRe: 1.1 }], [.45, { aLx: 1.35, aRx: 1.35, aLz: -.14, aRz: -.14, aLe: 1.1, aRe: 1.1 }], [.6, { aLx: 1.3, aRx: 1.3, aLz: -.08, aRz: -.08, aLe: 1.2, aRe: 1.2, lean: -.06 }]], L.lt > .6 ? 'shock' : 'happy', { mouth: L.lt > .6 ? 'o' : 'smile' });
   const w = pose(BRIDE, X0 - 2.6, SW, -13, 1.1, L, [[0, { aRx: .4, lean: 0 }], [.5, { aRx: 1.5, aRz: -.4, aRe: .3, aLx: 1.6, aLe: 1.6, lean: .12 }]], 'angry', { mouth: 'o' });
   if (L.lt > .55) bubble(w, 'PSST!', (L.lt - .55) / .3, 1.6);
@@ -297,10 +300,10 @@ shot(6.91, 'G', null, L => { kzS(L); sitUp(mika, KZX - 9, -7.4, 1, L); KZ.quilt.
 shot(8.01, 'W', null, L => { kzS(L); const x = KZX - 4.4; put(mika, x, sitY(mika, 3.9), -3, PI / 2 - .3); mika.blob.visible = false; actuar(mika, L.lt, [[0, { lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...GEST.think }]], { T: L.T, weight: false }); cara(mika, L.T, { expr: 'confused', mouth: 'flat' });
   pop3('q', '?', hp(mika).add(V(0, 2.4, 0)), L, .25); const h = hp(mika); cm([h.x + 7, h.y + 1, h.z + 3, h.x, h.y - 1, h.z, 44], [h.x + 6, h.y + .8, h.z + 1.4, h.x, h.y - 1, h.z, 42], L.k); sh(V(x, 0, -3), 18); }, [[.25, 'pop', .5], [.3, 'hum', .3]]);
 // 10 «Hier klatscht doch niemand.»: de día, un mago termina su número y el público solo levanta los pulgares en silencio
-shot(9.22, 'S', null, L => { strasse(L, 'day'); const m = pose(EX[8], -88, SW, -15.6, 0, L, [[0, { aRx: 1.2, aRe: .3, aLx: .4 }], [.4, { aRx: 2.9, aRz: .3, aRe: .1, aLx: 2.6, aLz: .4 }]], 'happy', { mouth: 'open_smile' });
-  crowdAt(L, -88, -15.6, 7, 6, 8, 9, { list: EX.slice(14), mode: i => i % 2 ? 'look' : 'wave', face: V(-88, 3, -15.6), gap: 1.7 });
+shot(9.22, 'S', null, L => { strasse(L, 'day'); const m = pose(EX[8], -108, SW, -15.6, 0, L, [[0, { aRx: 1.2, aRe: .3, aLx: .4 }], [.4, { aRx: 2.9, aRz: .3, aRe: .1, aLx: 2.6, aLz: .4 }]], 'happy', { mouth: 'open_smile' });
+  crowdAt(L, -108, -15.6, 7, 5, 7.5, 9, { list: EX.slice(14), mode: i => i % 2 ? 'look' : 'wave', face: V(-108, 3, -15.6), gap: 1.6 });
   POST.push(() => EX.slice(14, 22).forEach((c, i) => { if (c.root.visible && i % 2 === 0) actuar(c, 0, [[0, { aRx: 1.7, aRz: -.1, aRe: .9, aLx: .3 }]], { T: L.T }); }));
-  cm([-88, 8, 8, -88, 4.4, -15.6, 46], [-86, 7.4, 4, -88, 4.4, -15.6, 44], L.k); sh(V(-88, 0, -14), 24); }, [[0, 'city_amb', .4], [.4, 'sparkle', .4], [.5, 'silence_tick', .5]]);
+  cm([-108, 8.4, 9, -108, 4, -14, 46], [-106.8, 8, 6, -108, 4, -14, 44], L.k); sh(V(-108, 0, -12), 24); }, [[0, 'city_amb', .4], [.4, 'sparkle', .4], [.5, 'silence_tick', .5]]);
 // 11 «Nicht beim Fußball,»: estadio: ¡gol! la grada salta con los brazos arriba… sin aplaudir
 shot(10.49, 'Z', null, L => { stadionS(L, 'day'); const k = clamp(L.lt / .5); show(BALL, SDX + lerp(4, 1.5, k), lerp(1, 3.2, Math.sin(k * PI)), lerp(-20, -34, k), L.T * 6, 1.6);
   pose(EX[2], SDX + 4, 0, -21, PI - .5 + (L.lt > .5 ? PI - .2 : 0), L, [[0, runP(L.T, 0)], [.5, GEST.cheer]], L.lt > .5 ? 'joy' : 'determined', { mouth: 'open_smile' });
@@ -312,27 +315,27 @@ shot(10.49, 'Z', null, L => { stadionS(L, 'day'); const k = clamp(L.lt / .5); sh
 shot(11.55, 'I', null, L => { saalS(L); show(BAN.hz, SAX, 11, -15.6, 0, 1);
   const b = pose(BRIDE, SAX - 1.2, 0, -1.4, .9, L, { aLx: .6, aLz: .3, aRx: .4 }, 'happy', { eyes: 'closed', mouth: 'smile' }); const g = pose(NB[2], SAX + 1.2, 0, -1.4, -.9, L, { aRx: .6, aRz: .3, aLx: .4, lean: .06 }, 'happy', { eyes: 'closed', mouth: 'smile' });
   if (L.lt > .3) BAD_.push({ kind: 'heart', w3: hp(b).lerp(hp(g), .5).add(V(0, 1.6 + L.lt, 0)), s: spring(clamp((L.lt - .3) * 3) * 1.6) * .6, a: 1, on: true });
-  crowdBox(L, SAX - 14, SAX + 14, -3, 3, 6, 21, { list: EX.slice(10), mode: 'look', face: V(SAX, 3, -1.4), avoid: [[SAX - 1.2, -1.4], [SAX + 1.2, -1.4], [SAX - 4, -1.4], [SAX + 4, -1.4]] });
-  POST.push(() => EX.slice(10, 17).forEach(c => { if (c.root.visible) actuar(c, 0, [[0, { aLx: -.5, aRx: -.5, aLz: .2, aRz: .2, aLe: .6, aRe: .6 }]], { T: L.T }); }));
-  cm([SAX + 2, 6, 13, SAX, 4.6, -2, 44], [SAX + 1, 5.8, 10, SAX, 4.6, -2, 42], L.k); sh(V(SAX, 0, 0), 22); }, [[0, 'bells', .5], [.3, 'hug', .4], [.5, 'sparkle', .4]]);
+  crowdBox(L, SAX - 12, SAX + 12, -11, -9, 6, 21, { list: EX.slice(10), mode: 'look', face: V(SAX, 3, -1.4), avoid: [[SAX, -10]] }); crowdBox(L, SAX - 13, SAX - 8, -4, 2, 2, 22, { list: EX.slice(16), mode: 'look', face: V(SAX, 3, -1.4) }); crowdBox(L, SAX + 8, SAX + 13, -4, 2, 2, 23, { list: EX.slice(18), mode: 'look', face: V(SAX, 3, -1.4) });
+  POST.push(() => EX.slice(10, 20).forEach(c => { if (c.root.visible) actuar(c, 0, [[0, { aLx: -.5, aRx: -.5, aLz: .2, aRz: .2, aLe: .6, aRe: .6 }]], { T: L.T }); }));
+  cm([SAX + 1.2, 5.6, 9, SAX, 4.4, -1.4, 44], [SAX + .6, 5.4, 7, SAX, 4.4, -1.4, 42], L.k); sh(V(SAX, 0, 0), 22); }, [[0, 'bells', .5], [.3, 'hug', .4], [.5, 'sparkle', .4]]);
 // 13 «nicht mal nach einem Konzert.»: concierto: luces de colores, la guitarrista acaba y el público solo mece mecheros
-shot(12.67, 'P', null, L => { saalS(L); show(BAN.kz, SAX, 11, -15.6, 0, 1); SA.LC.forEach((l, i) => l.intensity = 120 + Math.sin(L.T * 6 + i) * 60);
-  const g = pose(EX[7], SAX, 0, -8, 0, L, { aRx: 1 + Math.sin(L.T * 14) * .3, aRe: 1.2, aLx: 1.2, aLe: .8, aLz: .2, headX: .2 + Math.sin(L.T * 8) * .15 }, 'happy', { eyes: 'closed', mouth: 'open_smile' }); attach(GUITAR, g.aL.hand, [0, -.4, .6], [0, 0, -1.1], .9);
-  crowdBox(L, SAX - 13, SAX + 13, 0, 7, 9, 31, { list: EX.slice(10), mode: 'look', face: V(SAX, 5, -8), avoid: [[SAX, -8], [SAX, 2], [SAX, 5], [SAX - 1.5, 7], [SAX + 1.5, 7]] });
+shot(12.67, 'P', null, L => { saalS(L); SA.CK.visible = false; show(BAN.kz, SAX, 11, -15.6, 0, 1); SA.LC.forEach((l, i) => l.intensity = 120 + Math.sin(L.T * 6 + i) * 60);
+  const g = pose(EX[7], SAX + 2.4, 3.8, -6.2, 0, L, { aRx: 1 + Math.sin(L.T * 14) * .3, aRe: 1.2, aLx: 1.2, aLe: .8, aLz: .2, headX: .2 + Math.sin(L.T * 8) * .15 }, 'happy', { eyes: 'closed', mouth: 'open_smile' }); attach(GUITAR, g.aL.hand, [0, -.4, .6], [0, 0, -1.1], .9);
+  crowdBox(L, SAX - 13, SAX + 13, 0, 7, 9, 31, { list: EX.slice(10), mode: 'look', face: V(SAX + 2.4, 6, -6), avoid: [[SAX + 2.4, 2], [SAX + 2.4, 5], [SAX + 1, 7], [SAX + 3.8, 7]] });
   POST.push(() => EX.slice(10, 19).forEach((c, i) => { if (!c.root.visible || i > 5) return; actuar(c, 0, [[0, { aRx: 2.8, aRz: Math.sin(L.T * 2 + i) * .3, aRe: .2 }]], { T: L.T }); attach(LIGHTER[i], c.aR.hand, [0, -.6, 0], [PI, 0, 0], .9); }));
-  cm([SAX + 1.5, 9, 17, SAX, 4.4, -8, 44], [SAX - 1, 8.4, 14, SAX, 4.6, -8, 42], L.k); sh(V(SAX, 0, -2), 22); }, [[0, 'guitar', .6], [.6, 'silence_tick', .5]]);
+  cm([SAX + 3.4, 9, 16, SAX + 2.4, 6.4, -6, 44], [SAX + 1.4, 8.6, 13, SAX + 2.4, 6.6, -6, 42], L.k); sh(V(SAX, 0, -2), 22); }, [[0, 'guitar', .6], [.6, 'silence_tick', .5]]);
 // 14 «Der Letzte, der geklatscht hat,»: RECUERDO sepia: delante de la BÄCKEREI, el panadero aplaude feliz; los vecinos se escandalizan
 shot(13.95, 'F', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; pose(udo, x, SW, -16, 0, L, { aLx: 1.35, aRx: 1.35, aLz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aRz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aLe: 1.2, aRe: 1.2 }, 'joy', { mouth: 'open_smile' });
   crowdAt(L, x, -15, 5, 5, 7, 41, { list: EX.slice(10), mode: i => i % 2 ? 'shock' : 'point', face: V(x, 3, -16), gap: 1.4 });
   cm([x + 2, 6.4, 2, x, 5, -16, 44], [x + 1, 6.2, -1, x, 5, -16, 42], L.k); sh(V(x, 0, -15), 22); }, [[0, 'film_roll', .5], [.1, 'clap', .6], [.4, 'clap', .6], [.5, 'gasp_old', .5]]);
 // 15 «war Bäcker Udo,»: plano medio de Udo aplaudiendo, la harina vuela; etiqueta con su nombre
-shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: 1.35, aRx: 1.35, aLz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aRz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aLe: 1.2, aRe: 1.2, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
-  const c = wpos(u.aL.hand).lerp(wpos(u.aR.hand), .5); dust(c, L.t0 + Math.floor(L.lt / .45) * .45, L.T, 8, .4); badge('tag', 'BÄCKER UDO', W / 2, H * .16, (L.lt - .15) / .3);
-  onBody(udo, 15, .25, .1, 40, L.k, 13); }, [[.05, 'clap', .6], [.5, 'clap', .6], [.2, 'iris_pop', .4]]);
+shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: 1.0, aRx: 1.0, aLz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aRz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aLe: 1.2, aRe: 1.2, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
+  const c = wpos(u.aL.hand).lerp(wpos(u.aR.hand), .5); dust(c, L.t0 + Math.floor(L.lt / .45) * .45, L.T, 8, .4); badge('tag', 'BÄCKER UDO', W / 2, H * .63, (L.lt - .15) / .3);
+  const h = hp(u); cm([h.x + 3, h.y + .2, h.z + 12, h.x, h.y - 1.2, h.z, 42], [h.x + 2.4, h.y + .1, h.z + 10.4, h.x, h.y - 1.2, h.z, 40], L.k); sh(V(x, 0, -15), 14); }, [[.05, 'clap', .6], [.5, 'clap', .6], [.2, 'iris_pop', .4]]);
 // 16 «vor genau zwölf Jahren.»: cartel VERMISST en la pared, viejo y ondeando; «12 JAHRE»
-shot(16.25, 'R', null, L => { strasse(L, 'dusk'); const P = POSTER[0]; P.visible = true; P.position.set(26, 5.6, -19.7); P.rotation.set(0, 0, Math.sin(L.T * 3) * .03); P.scale.setScalar(1);
+shot(16.25, 'R', null, L => { strasse(L, 'dusk'); const P = POSTER[0]; P.visible = true; P.position.set(12, 5.4, -13.2); P.rotation.set(0, 0, Math.sin(L.T * 3) * .03); P.scale.setScalar(1);
   badge('red', '12 JAHRE', W / 2, H * .62, (L.lt - .25) / .3);
-  cm([27, 5.4, -7, 26, 5, -19.7, 42], [26.6, 5.4, -9.5, 26, 5, -19.7, 40], L.k); sh(V(26, 0, -18), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
+  clearNear(12, 6, 8, 20); cm([13, 5.6, -3, 12, 5.2, -13.2, 42], [12.6, 5.5, -5.4, 12, 5.2, -13.2, 40], L.k); sh(V(12, 0, -13), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
 // 17 «Seitdem hat ihn niemand mehr gesehen.»: de noche, la panadería cerrada; su gorro tirado en la acera; zoom lento
 shot(17.86, 'B', 'slow', L => { strasse(L, 'night'); const x = -234; show(HAT, x + 1, SW, -15, .4, .7); HAT.rotation.z = 1.3;
   cm([x + 4, 5, 2, x, 3, -16, 46], [x + 2, 3.4, -6, x + 1, 1.6, -15, 44], L.k); sh(V(x, 0, -14), 18); }, [[0, 'wind', .5], [.4, 'creepy_ting', .5]]);
@@ -341,25 +344,26 @@ shot(17.86, 'B', 'slow', L => { strasse(L, 'night'); const x = -234; show(HAT, x
 const DP = () => hW(MD.pv);   // bisagra de la puerta de Mika (x ≈ MX - 15)
 // 18 «Also beschloss ich herauszufinden,»: Mika de pie en su cuarto, aprieta los puños y asiente decidido
 shot(19.85, 'W', null, L => { kzS(L); const m = pose(mika, KZX + 2, 0, 2, -.3, L, [[0, { aLx: .2, aRx: .2 }], [.3, { aLx: .9, aRx: .9, aLe: 2.2, aRe: 2.2, aLz: .3, aRz: .3, headX: .15 }], [.6, { aLx: .9, aRx: .9, aLe: 2.2, aRe: 2.2, aLz: .3, aRz: .3, headX: -.1 }]], 'determined', { mouth: 'flat' });
-  onBody(m, 9, .15, .14, 42, L.k, 7.4, -.1, 2.6); }, [[.3, 'cloth', .5], [.6, 'whoosh_up', .4]]);
+  onBody(m, 13, .15, .1, 42, L.k, 11, -.1, 3); }, [[.3, 'cloth', .5], [.6, 'whoosh_up', .4]]);
 // 19 «woher das Geräusch kommt.»: en la ventana, mano en la oreja; ondas que vienen de fuera
 shot(21.48, 'S', null, L => { kzS(L); const m = pose(mika, KZX + 4, 0, -8.2, PI, L, { aRx: 2.4, aRz: .5, aRe: 2.4, lean: .12, headY: Math.sin(L.T * 2) * .25 }, 'worried', { mouth: 'flat' });
-  rings(V(KZX + 4, 9.5, -12.5), L.T, 3, .55); cm([KZX + 9, 8, 4, KZX + 3.6, 6.6, -9, 44], [KZX + 7.4, 7.6, 1.6, KZX + 3.6, 6.6, -9, 42], L.k); sh(V(KZX + 4, 0, -8), 16); }, [[0, 'wind', .3], [.3, 'creepy_ting', .4]]);
+  rings(V(KZX + 4, 9.5, -12.5), L.T, 3, .55); const h = hp(m); cm([KZX + 11, h.y + .8, -5.2, h.x, h.y - 1, h.z, 44], [KZX + 10, h.y + .7, -5.6, h.x, h.y - 1, h.z, 42], L.k); sh(V(KZX + 4, 0, -8), 16); }, [[0, 'wind', .3], [.3, 'creepy_ting', .4]]);
 // 20 «Um zwei Uhr nachts»: el despertador marca 2:00 (parpadea), primerísimo plano
 shot(22.83, 'C', 'punch', L => { kzS(L); show(CLOCK, KZX - 3.8, 3.4, -8.3, .15, 1.6); CLOCK.userData.set(Math.floor(L.T * 3) % 2 ? '2:00' : '2 00', '#ff4a3a');
-  cm([KZX - 3.4, 5.4, -3.6, KZX - 3.8, 4.4, -8.3, 40], [KZX - 3.5, 5.2, -4.6, KZX - 3.8, 4.4, -8.3, 38], L.k); sh(V(KZX - 4, 0, -8), 10); }, [[0, 'tick', .6], [.4, 'tick', .5]]);
+  cm([KZX - 3.4, 5.6, -1.6, KZX - 3.8, 4.4, -8.3, 40], [KZX - 3.5, 5.4, -2.8, KZX - 3.8, 4.4, -8.3, 38], L.k); sh(V(KZX - 4, 0, -8), 10); }, [[0, 'tick', .6], [.4, 'tick', .5]]);
 // 21 «nahm ich meine Taschenlampe.»: la coge de la mesilla y la enciende: ¡clic! haz de luz
 shot(23.79, 'Z', null, L => { kzS(L); const on = L.lt > .55; const m = pose(mika, KZX - 1.6, 0, -4.6, -.9, L, [[0, { aRx: .6, lean: .15 }], [.5, { aRx: 1.5, aRe: .2, aRz: -.1, aLx: .5, aLe: 1.2 }]], on ? 'determined' : 'worried', { mouth: on ? 'smile' : 'flat' });
-  torch(m, on ? 1 : 0); if (on) DARK = 0; const h = hp(m); cm([h.x + 6, h.y + 1, h.z + 6, h.x - .5, h.y - 1, h.z - 1, 44], [h.x + 5, h.y + .8, h.z + 4.6, h.x - .5, h.y - 1, h.z - 1, 42], L.k); sh(V(KZX - 2, 0, -5), 16); }, [[.2, 'rummage', .5], [.55, 'switch', .7], [.6, 'hum_glow', .3]]);
+  torch(m, on ? 1 : 0); if (on) DARK = 0; const h = hp(m); cm([h.x + 8, h.y + .6, h.z + 8, h.x - .5, h.y - 1.4, h.z - 1, 44], [h.x + 7, h.y + .5, h.z + 6.6, h.x - .5, h.y - 1.4, h.z - 1, 42], L.k); sh(V(KZX - 2, 0, -5), 16); }, [[.2, 'rummage', .5], [.55, 'switch', .7], [.6, 'hum_glow', .3]]);
 // 22 «Ich prüfte jede Straße,»: Mondtal de noche: Mika camina por el centro de la calle con la linterna; plano abierto y lateral
 shot(25.11, 'R', null, L => { mondS(L); const z0 = DP().z - 30; const m = walk(mika, L, MX, z0, PI, 2.2, 0, { expr: 'determined', pose: { aRx: 1.4, aRe: .2 } }); torch(m, 1, Math.sin(L.T * 2) * .2);
   const p = m.root.position; cm([p.x + 9, 6, p.z + 14, p.x, 3.4, p.z - 2, 48], [p.x + 6, 5.6, p.z + 10, p.x, 3.4, p.z - 2, 46], L.k); sh(p, 24); }, [[0, 'steps', .5], [.2, 'cricket', .4], [.6, 'owl', .3]]);
 // 23 «jedes Haus,»: ilumina una puerta de otra casa (lado derecho)
 shot(26.68, 'S', null, L => { mondS(L); const d = MT.DOORS.find(d => d.side > 0 && d.z < DP().z - 50) || MT.DOORS[10]; const dp = hW(d.pv); const m = pose(mika, dp.x - 7, 0, dp.z + 1.6, PI / 2 + .2, L, { aRx: 1.5, aRe: .15, aLx: .3, lean: .08 }, 'worried', { mouth: 'flat' }); torch(m, 1);
-  cm([dp.x - 14, 5.6, dp.z + 6, dp.x - 3, 4, dp.z + .5, 44], [dp.x - 12.5, 5.4, dp.z + 4.4, dp.x - 3, 4, dp.z + .5, 42], L.k); sh(V(dp.x - 4, 0, dp.z), 18); }, [[0, 'steps', .4], [.3, 'door_bell', .2]]);
-// 24 «jedes Fenster.»: de puntillas, mira por una ventana iluminada (de espaldas a cámara pero se gira hacia nosotros)
-shot(27.55, 'F', null, L => { mondS(L); const d = MT.DOORS.find(d => d.side < 0 && d.z < DP().z - 40) || MT.DOORS[5]; const dp = hW(d.pv); const m = pose(mika, dp.x + 2.4, 0, dp.z - 6, -PI / 2 + (L.lt > .45 ? 1.2 : 0), L, [[0, { aRx: 1.5, aRe: .2, crouch: -.05, lean: .1 }], [.45, { aRx: .8, aRe: .6, headY: .3 }]], L.lt > .45 ? 'shock' : 'worried', { mouth: L.lt > .45 ? 'o' : 'flat' }); torch(m, 1); m.root.position.y = .4;
-  cm([dp.x + 10, 6, dp.z - 1, dp.x + 1.6, 5, dp.z - 6, 42], [dp.x + 9, 5.8, dp.z - 2.4, dp.x + 1.6, 5, dp.z - 6, 40], L.k); sh(V(dp.x + 2, 0, dp.z - 6), 16); }, [[0, 'curtain', .4], [.45, 'gasp', .4]]);
+  cm([dp.x - 16, 8, dp.z - 4, dp.x - 1, 4, dp.z + 1, 46], [dp.x - 15, 7.6, dp.z - 3.4, dp.x - 1, 4, dp.z + 1, 44], L.k); sh(V(dp.x - 4, 0, dp.z), 18); }, [[0, 'steps', .4], [.3, 'door_bell', .2]]);
+// 24 «jedes Fenster.»: contrapicado: Mika barre con la linterna la fila de ventanas de una fachada; cada ventana se enciende al pasar el haz
+shot(27.55, 'F', null, L => { mondS(L); const d = MT.DOORS.find(d => d.side < 0 && d.z < DP().z - 40) || MT.DOORS[5]; const dp = hW(d.pv); const sw = Math.sin(L.lt * 2.4 - 1.2);
+  const m = pose(mika, dp.x + 11, 0, dp.z - 5, -PI / 2 + sw * .35, L, { aRx: 2.2, aRe: .1, headX: -.45, headY: sw * .2 }, 'worried', { mouth: 'flat' }); torch(m, 1);
+  cm([dp.x + 21, 3.6, dp.z - 2, dp.x, 9.4, dp.z - 6, 50], [dp.x + 20, 3.8, dp.z - 2.6, dp.x, 9.8, dp.z - 6, 48], L.k); sh(V(dp.x + 3, 0, dp.z - 5), 22); }, [[0, 'whoosh_soft', .4], [.3, 'switch', .3]]);
 // 25 «Stille.»: plano general de la calle vacía bajo la luna, Mika pequeño en el centro con su haz de luz; nada se mueve
 shot(28.41, 'B', null, L => { mondS(L, { dark: true }); const z = DP().z - 70; const m = pose(mika, MX, 0, z, PI - .2 + Math.sin(L.T) * .3, L, { aRx: 1.4, aRe: .2 }, 'worried', { mouth: 'flat' }); torch(m, 1);
   cm([MX + 2, 16, z + 34, MX, 3, z - 6, 46], [MX + 1.6, 14, z + 30, MX, 3, z - 6, 44], L.k); sh(V(MX, 0, z), 30); }, [[0, 'silence_tick', .6], [.3, 'cricket', .3]]);
@@ -371,15 +375,15 @@ shot(29.25, 'I', null, L => { mondS(L); const lp_ = DETL(); show(DET, lp_.x + 1.
 // 27 «an der Laterne schlief.»: contrapicado: Mika apunta la linterna al detector dormido
 shot(30.48, 'W', null, L => { mondS(L); const lp_ = DETL(); show(DET, lp_.x + 1.2, 9, lp_.z, PI / 2, 1); DET.userData.set('sleep', L.T); zzz(V(lp_.x + 1.2, 10.4, lp_.z), L.T);
   const m = pose(mika, lp_.x + 5, 0, lp_.z + 1.5, -PI / 2 - .25, L, { aRx: 2.3, aRe: .1, headX: -.45 }, 'confused', { mouth: 'flat' }); torch(m, 1);
-  cm([lp_.x + 11, 2.2, lp_.z + 6, lp_.x + 2.6, 6.4, lp_.z, 50], [lp_.x + 10, 2.4, lp_.z + 4.4, lp_.x + 2.6, 6.6, lp_.z, 48], L.k); sh(V(lp_.x + 3, 0, lp_.z), 16); }, [[0, 'snore', .4], [.5, 'zzz', .3]]);
+  cm([lp_.x + 14, 2.4, lp_.z + 7, lp_.x + 2.4, 6.6, lp_.z, 52], [lp_.x + 13, 2.6, lp_.z + 5.6, lp_.x + 2.4, 6.8, lp_.z, 50], L.k); sh(V(lp_.x + 3, 0, lp_.z), 16); }, [[0, 'snore', .4], [.5, 'zzz', .3]]);
 // 28 «Dann hörte ich es.»: Mika se queda helado; zoom lento a su cara
 shot(31.65, 'Z', 'slow', L => { mondS(L); const z = DP().z - 52; const m = pose(mika, MX + 1, 0, z, PI * .9, L, [[0, { aRx: 1.4, aRe: .2 }], [.3, { aRx: .6, aRe: .6, lean: -.08, headY: -.4 }]], 'shock', { mouth: 'o', eyes: 'wide' }); torch(m, 1, -.4);
   onFace(m, 5, .1, -.8, 42, L.k, 3); }, [[.3, 'heartbeat', .5]]);
 // 29 «KLATSCH! KLATSCH!»: plano largo: al fondo de la calle SU casa tiembla con cada golpe (ondas); Mika da un salto
-shot(33.06, 'C', 'punch', L => { mondS(L); const p = DP(); const z = p.z - 30; const m = pose(mika, MX + 2, 0, z, PI * .05, L, [[0, GEST.recoil]], 'shock', { mouth: 'o' }); torch(m, 1, .1); saltar(m, L.lt, 0, { h: 1.2, dur: .35 });
+shot(33.06, 'C', 'punch', L => { mondS(L); const p = DP(); const z = p.z - 30; const m = pose(mika, MX + 2, 0, z + 8, PI * .05, L, [[0, GEST.recoil]], 'shock', { mouth: 'o' }); torch(m, 1, .1); saltar(m, L.lt, 0, { h: 1.2, dur: .35 });
   const j = WORDS.filter(w => /KLATSCH/.test(w[2]) && w[0] <= L.T).pop(); shakeHouse(MH, L.T, j && L.T - j[0] < .4 ? 1 : .3); rings(V(p.x - 4, 10, p.z), L.T, 3, 1.2);
   klatschFX(L, 33, 34.1, { pos: [[.3, .2], [.7, .28]] }); klatschHit(L, 33, 34.1);
-  cm([MX + 8, 4, z - 10, p.x - 2, 7, p.z, 46], [MX + 7, 4.2, z - 8, p.x - 2, 7, p.z, 44], L.k); sh(V(MX, 0, z + 12), 30); }, [[0, 'shake', .4]]);
+  cm([MX + 7, 7, z - 9, p.x - 2, 7, p.z, 46], [MX + 6.4, 7, z - 7.6, p.x - 2, 7, p.z, 44], L.k); sh(V(MX, 0, z + 12), 30); }, [[0, 'shake', .4]]);
 // 30 «Ich folgte dem Geräusch.»: Mika corre calle arriba hacia su casa, travelling lateral
 shot(34.17, 'S', null, L => { mondS(L); const z0 = DP().z - 28; const m = run(mika, L, MX + 2, z0, 0, 6.5, 0, { expr: 'determined', mouth: 'flat', pose: { aRx: 1.4, aRe: .2 } }); torch(m, 1);
   const p = m.root.position; cm([p.x + 10, 4.6, p.z + 2, p.x, 3.4, p.z + 1, 46], [p.x + 10, 4.6, p.z + 2, p.x, 3.4, p.z + 1, 46], 0); sh(p, 20); }, [[0, 'run_cobble', .6]]);
@@ -388,12 +392,113 @@ shot(35.23, 'G', null, L => { mondS(L); const p = DP(); const m = walk(mika, L, 
   rings(V(p.x - 2, 6, p.z), L.T, 4, .8 + L.k * .8); shakeHouse(MH, L.T, .15);
   const q = m.root.position; cm([q.x + 2, 4.6, q.z + 12, q.x, 3.6, q.z, 44], [q.x + 1.6, 4.4, q.z + 9, q.x, 3.6, q.z, 42], L.k); sh(q, 20); }, [[0, 'steps', .5], [.4, 'heartbeat', .4]]);
 // 32 «Es war in meinem Haus.»: Mika delante de SU casa (buzón «MIKA»), la señala horrorizado; la casa vibra
-shot(36.77, 'Z', 'punch', L => { mondS(L); const p = DP(); const m = pose(mika, p.x + 8, 0, p.z + 3, -PI / 2 + .55, L, [[0, GEST.point_l]], 'shock', { mouth: 'o' }); torch(m, 0);
+shot(36.77, 'Z', 'punch', L => { mondS(L); const p = DP(); const m = pose(mika, p.x + 10, 0, p.z + 4, PI / 2 + .6, L, [[0, { aRx: 1.3, aRz: -1.1, aRe: .1, aLx: .5, aLz: .6, aLe: 1.4, headY: .35, lean: -.08 }]], 'shock', { mouth: 'o' }); torch(m, 0);
   shakeHouse(MH, L.T, .25); badge('tag', 'MEIN HAUS?!', W / 2, H * .18, (L.lt - .2) / .3);
-  cm([p.x + 22, 7, p.z + 8, p.x + 2, 6.4, p.z + 1, 50], [p.x + 19, 6.8, p.z + 7, p.x + 2, 6.4, p.z + 1, 48], L.k); sh(V(p.x + 4, 0, p.z), 26); }, [[0, 'gasp', .6], [.3, 'creepy_ting', .5]]);
+  cm([p.x + 19, 5, p.z + 9, p.x + 3, 5.4, p.z + 1.4, 52], [p.x + 18, 5, p.z + 8.4, p.x + 3, 5.4, p.z + 1.4, 50], L.k); sh(V(p.x + 4, 0, p.z), 26); }, [[0, 'gasp', .6], [.3, 'creepy_ting', .5]]);
 // 33 «Ich ging hinein.»: la puerta se abre despacio con un crujido y Mika entra de puntillas
 shot(38.14, 'I', null, L => { mondS(L); const p = DP(); MD.pv.rotation.y = -1.55 * easeOut(clamp(L.lt / .45)); const m = put(mika, p.x + 5 - L.lt * 3, 0, p.z + 1.8, -PI / 2); actuar(m, 0, [[0, tipP(L.T)]], { T: L.T }); cara(m, L.T, { expr: 'worried', mouth: 'flat' }); torch(m, 1);
-  cm([p.x + 15, 6, p.z + 6, p.x + 1, 4, p.z + 1.8, 44], [p.x + 13, 5.6, p.z + 4.6, p.x + 1, 4, p.z + 1.8, 42], L.k); sh(V(p.x + 4, 0, p.z), 16); }, [[0, 'wood_creak', .6], [.1, 'door_open', .5]]);
+  cm([p.x + 12, 6.8, p.z - 4.6, p.x + 2.4, 4, p.z + 1.8, 46], [p.x + 11, 6.6, p.z - 3.6, p.x + 2.4, 4, p.z + 1.8, 44], L.k); sh(V(p.x + 4, 0, p.z), 16); }, [[0, 'wood_creak', .6], [.1, 'door_open', .5]]);
+// ---------- c: dentro de casa: escalera, pasillo y la puerta de Mama & Papa (38,96 – 56,21 s) ----------
+// Treppe (TRX): escalones del k = 0 (arriba, y ≈ 26.3, z = 0) al k = 13 (abajo, y ≈ 1.6, z = -31.2); se sube mirando a +z.
+const stepY = k => 26 - k * 1.9 + .3, stepZ = k => -k * 2.4, ysz = z => 26.3 + z * .79;   // altura de la escalera en z
+// Flur (FLX): pasillo a lo largo de -z; la puerta de los padres en z = -29.7 (x ∈ [-3, 3]); la lámpara FL.LAMP en z = -16.
+const DOORZ = -29.7;
+// cámara entre la puerta y Mika, mirándole a la cara (nunca detrás de la puerta): d0→d1 distancia, side desplazamiento lateral
+function doorCam(m, d0, d1, side, k, dy = .3, fov = 40) { const h = hp(m); const d = Math.min(lerp(d0, d1, easeInOut(clamp(k))), h.z - DOORZ - .9); cam([h.x + side, h.y + dy, h.z - d], [h.x, h.y - .35, h.z], fov); }
+function flurShake(L, amt = 1) { FL.LAMP.rotation.z = Math.sin(L.T * 9) * .12 * amt; FL.LAMP.rotation.x = Math.sin(L.T * 7) * .06 * amt; FL.PICS.forEach((p, i) => p.rotation.z = Math.sin(L.T * 30 + i) * .05 * amt + (i % 2 ? .08 : -.06) * amt); FL.VASE.position.y = 4 + Math.abs(Math.sin(L.T * 26)) * .25 * amt; FL.DOOR.rotation.y = Math.sin(L.T * 40) * .01 * amt; }
+// 34 «KLATSCH! KLATSCH! KLATSCH!»: abajo de la escalera: el plafón se balancea, el cuadro tiembla, Mika mira arriba con cada golpe
+shot(38.96, 'C', 'punch', L => { treppeS(L); const j = WORDS.filter(w => /KLATSCH/.test(w[2]) && w[0] <= L.T).pop(); const d = j ? L.T - j[0] : 9;
+  const m = pose(mika, TRX, stepY(13), stepZ(13), 0, L, [[0, { aRx: 1.2, aRe: .3, headX: -.4 }], [.2, { ...GEST.recoil, aRx: 1.2, aRe: .3, headX: -.5 }]], 'shock', { mouth: d < .25 ? 'o' : 'grimace', eyes: 'wide' }); torch(m, 1, -.6);
+  m.root.position.y += d < .15 ? (1 - d / .15) * .2 : 0; klatschFX(L, 38.9, 40.7, { pos: [[.3, .16], [.7, .24], [.5, .1]] }); klatschHit(L, 38.9, 40.7);
+  const h = hp(m); cm([h.x + 1.6, ysz(h.z + 7) + 3.4, h.z + 7, h.x, h.y - .8, h.z, 50], [h.x + 1.2, ysz(h.z + 6) + 3.2, h.z + 6, h.x, h.y - .8, h.z, 48], L.k); sh(V(TRX, 0, -28), 20); }, [[.05, 'shake', .5]]);
+// 35 «Es kam von oben.»: contrapicado escalera arriba: luz cálida al final, Mika de espaldas apuntando la linterna arriba
+shot(40.73, 'S', null, L => { treppeS(L); const m = pose(mika, TRX + .6, stepY(13), stepZ(13), .1, L, { aRx: 2.2, aRe: .1, headX: -.5 }, 'worried'); torch(m, 1);
+  const h = hp(m); cm([TRX + 2, h.y - .6, -35, TRX, 20, -4, 50], [TRX + 1.8, h.y - .4, -34.4, TRX, 21, -4, 48], L.k); sh(V(TRX, 0, -20), 26); }, [[0, 'whoosh_up', .4], [.3, 'creepy_ting', .4]]);
+// 36 «Ich hatte Angst, es meinen Eltern zu sagen.»: subiendo despacio, escalón a escalón, sudando; cámara delante bajando
+shot(41.76, 'R', null, L => { treppeS(L); const k = lerp(11, 8, L.k); const kk = Math.floor(k); const fr = k - kk; const y = lerp(stepY(kk), stepY(kk + 1), 1 - fr), z = lerp(stepZ(kk), stepZ(kk + 1), 1 - fr);
+  const m = put(mika, TRX, y, z, 0); actuar(m, 0, [[0, { ...climbP(L.T * .6, 0), aRx: 1.4, aRe: .2, aLx: .4, lean: .15 }]], { T: L.T }); cara(m, L.T, { expr: 'worried', mouth: 'grimace' }); sweat(m, L.T, 2); torch(m, 1, -.2);
+  const h = hp(m); cm([h.x + 1.6, ysz(h.z + 8) + 3.4, h.z + 8, h.x, h.y - .8, h.z, 46], [h.x + 1.2, ysz(h.z + 7) + 3.2, h.z + 7, h.x, h.y - .8, h.z, 44], L.k); sh(V(TRX, 0, -14), 20); }, [[0, 'wood_creak', .6], [.7, 'wood_creak', .5], [1.3, 'gulp', .5]]);
+// 37 «Aber je näher ich ihrem Zimmer kam,»: pasillo de arriba: Mika avanza de puntillas hacia la puerta del fondo, travelling detrás-lateral
+shot(43.68, 'W', null, L => { flurS(L, { door: 30 }); const z = lerp(2, -12, L.k); const m = put(mika, FLX + .6, 0, z, PI); actuar(m, 0, [[0, { ...tipP(L.T), aRx: 1.2, aRe: .3 }]], { T: L.T }); cara(m, L.T, { expr: 'worried', mouth: 'flat' }); torch(m, 1, -.15);
+  flurShake(L, .2); cm([FLX - .8, 6.6, z + 9, FLX + .4, 3.4, z - 4, 46], [FLX - .8, 6.6, z + 9, FLX + .4, 3.4, z - 4, 46], 0); sh(V(FLX, 0, z - 8), 24); }, [[0, 'steps', .3], [.6, 'wood_creak', .4]]);
+// 38 «desto lauter wurde es.»: la puerta MAMA & PAPA de frente: vibra, la luz de debajo late, ondas cada vez más grandes
+shot(45.48, 'Z', 'slow', L => { flurS(L, { door: 40 + Math.abs(Math.sin(L.T * 12)) * 40 }); flurShake(L, .5 + L.k * .5); rings(V(FLX, 5, DOORZ + .5), L.T, 4, .5 + L.k * .9);
+  cm([FLX + .4, 5.4, -14, FLX, 5.2, DOORZ, 46], [FLX + .3, 5.4, -19, FLX, 5.4, DOORZ, 44], L.k); sh(V(FLX, 0, -24), 16); }, [[0, 'hum_low', .5]]);
+// 39 «KLATSCH! KLATSCH!»: plano del pasillo: cuadros torcidos, la lámpara se balancea, el jarrón salta; Mika da un salto atrás
+shot(46.81, 'C', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, 1.6); const m = pose(mika, FLX - .4, 0, -14, PI + .2, L, [[0, GEST.recoil]], 'shock', { mouth: 'o', eyes: 'wide' }); torch(m, 1, .1); saltar(m, L.lt, 0, { h: 1, dur: .3 });
+  klatschFX(L, 46.8, 48, { pos: [[.32, .16], [.68, .24]] }); klatschHit(L, 46.8, 48);
+  cm([FLX + 3.6, 7, -4, FLX - .4, 4.6, -18, 50], [FLX + 3.2, 6.8, -5.4, FLX - .4, 4.6, -18, 48], L.k); sh(V(FLX, 0, -16), 22); }, [[0, 'shake', .5], [.3, 'glass_rattle', .4]]);
+// 40 «Es kam aus dem Schlafzimmer»: primer plano del cartel MAMA & PAPA (corazón), la puerta tiembla
+shot(48.00, 'F', null, L => { flurS(L, { door: 60 }); flurShake(L, .4); const s = hW(FL.sign);
+  cm([s.x + .6, s.y - .2, s.z + 6, s.x, s.y, s.z, 40], [s.x + .4, s.y - .1, s.z + 4.6, s.x, s.y, s.z, 38], L.k); sh(s, 10); }, [[0, 'flash', .4], [.2, 'heartbeat', .5]]);
+// 41 «von Mama und Papa.»: Mika traga saliva, sudando, la luz cálida de la rendija le ilumina la cara desde abajo
+shot(49.12, 'S', null, L => { flurS(L, { door: 70 }); const m = pose(mika, FLX + .4, 0, DOORZ + 7, PI, L, { aRx: 1.2, aRe: .3, headX: .05 }, 'worried', { mouth: L.lt > .5 ? 'grimace' : 'o' }); torch(m, 1, .3); sweat(m, L.T, 2);
+  doorCam(m, 5.6, 4.8, 1, L.k, .2, 44); }, [[.45, 'gulp', .7]]);
+// 42 «Ich drückte mein Ohr an die Tür.»: de perfil: pega la oreja a la puerta, ojos cerrados para escuchar
+shot(50.25, 'I', null, L => { flurS(L, { door: 60 }); const m = pose(mika, FLX + .6, 0, DOORZ + 1.4 - (1 - easeOut(clamp(L.lt / .5))) * 1.2, PI - 1.35, L, [[0, { aRx: .6, aRe: .8 }], [.5, { aLx: 1.1, aLz: -.5, aLe: .5, lean: .1, headZ: -.25, aRx: .4 }]], 'worried', { eyes: L.lt > .5 ? 'closed' : 'normal', mouth: 'flat' }); torch(m, 0);
+  const h = hp(m); cm([FLX + 5, h.y + .6, h.z + 2.6, h.x, h.y - .5, h.z - .4, 46], [FLX + 4.6, h.y + .5, h.z + 2, h.x, h.y - .5, h.z - .4, 44], L.k); sh(V(FLX, 0, DOORZ + 2), 12); }, [[.3, 'cloth', .5], [.5, 'silence_tick', .4]]);
+// 43 «KLATSCH! KLATSCH!»: primerísimo plano: con cada golpe la cara rebota contra la puerta y abre los ojos de par en par
+shot(51.88, 'G', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, .8); const j = WORDS.filter(w => /KLATSCH/.test(w[2]) && w[0] <= L.T).pop(); const d = j ? L.T - j[0] : 9;
+  const m = pose(mika, FLX + .6 + (d < .15 ? (1 - d / .15) * .5 : 0), 0, DOORZ + 1.4, PI - 1.35, L, { aLx: 1.1, aLz: -.5, aLe: .5, headZ: -.2 }, 'shock', { eyes: 'wide', mouth: 'o' });
+  klatschFX(L, 51.8, 53, { pos: [[.3, .18], [.7, .26]] }); klatschHit(L, 51.8, 53);
+  const h = hp(m); cm([FLX + 4.8, h.y + .4, h.z + 2.2, h.x, h.y - .4, h.z - .4, 44], [FLX + 4.4, h.y + .4, h.z + 1.8, h.x, h.y - .4, h.z - .4, 42], L.k); sh(V(FLX, 0, DOORZ + 2), 12); }, []);
+// 44 «Ich klopfte.»: llama con los nudillos: TOK TOK
+shot(53.03, 'W', null, L => { flurS(L, { door: 60 }); const kn = Math.abs(Math.sin(L.lt * 10)); const m = pose(mika, FLX + 1, 0, DOORZ + 2.4, PI + .15, L, { aRx: 1.7 + kn * .25, aRe: 1.2 - kn * .3, aRz: .3, lean: .05, headY: -.3 }, 'worried', { mouth: 'flat' }); torch(m, 0);
+  if (L.lt > .1) badge('big', 'TOK TOK', W / 2, H * .2, (L.lt - .1) / .25, 1, .8);
+  cm([FLX + 4.4, 5.8, DOORZ + 8, FLX + .4, 4.8, DOORZ + .6, 46], [FLX + 4, 5.6, DOORZ + 7.2, FLX + .4, 4.8, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
+// 45 «Es hörte auf.»: la puerta, quieta; la luz de debajo se apaga poco a poco
+shot(53.80, 'B', null, L => { flurS(L, { door: lerp(60, 8, easeOut(L.k)) }); FL.glow.material.color.setRGB(2.4 * (1 - L.k * .7), 1.9 * (1 - L.k * .7), 1.3 * (1 - L.k * .7));
+  cm([FLX - .4, 4, DOORZ + 9, FLX, 3, DOORZ, 44], [FLX - .3, 4, DOORZ + 8, FLX, 3, DOORZ, 42], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
+// 46 «Stille.»: cara de Mika en silencio, solo parpadea; viñeta
+shot(54.42, 'F', null, L => { flurS(L, { door: 6 }); grade.uniforms.vig.value = .6; const m = pose(mika, FLX + .4, 0, DOORZ + 6.4, PI, L, { aRx: .3 }, 'worried', { mouth: 'flat', eyes: L.lt > .3 && L.lt < .38 ? 'closed' : 'side_l' }); torch(m, 0);
+  doorCam(m, 4.8, 4.2, -.8, L.k, .3, 44); }, [[0, 'heartbeat', .4]]);
+// 47 «Dann ging es wieder los.»: FUERA: la casa entera tiembla en la noche, ventanas parpadeando, tejas que saltan; ondas
+shot(54.96, 'Z', null, L => { mondS(L); const p = DP(); shakeHouse(MH, L.T, 1); MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = (i % 3 ? .1 : .6 + Math.abs(Math.sin(L.T * 14 + i)) * 1.6));
+  TILES.forEach((t, i) => { const k = ((L.lt * 1.6) + i / TILES.length) % 1; t.visible = true; t.position.set(p.x - 6 + (i % 4) * 1.4, 18 + 6 * k - 9 * k * k, p.z - 4 + (i * 2.3) % 8); t.rotation.set(k * 6, i, k * 4); });
+  rings(V(p.x - 6, 12, p.z), L.T, 3, 1.4);
+  cm([p.x + 22, 8, p.z + 12, p.x - 6, 9, p.z, 52], [p.x + 20, 7.6, p.z + 10, p.x - 6, 9, p.z, 50], L.k); sh(V(p.x - 4, 0, p.z), 34); }, [[0, 'shake', .6], [.3, 'wood_creak', .6], [.6, 'rubble', .4]]);
+// ---------- d: «Schneller!», la lavadora que no existe y la puerta (56,21 – 71,8 s) ----------
+// 48 «Schneller!»: la casa tiembla MÁS rápido; un coche aparcado pita con las luces y el vecino de enfrente enciende la luz
+shot(56.21, 'R', 'punch', L => { mondS(L); const p = DP(); shakeHouse(MH, L.T * 1.7, 1.4); MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = (i % 3 ? .1 : .6 + Math.abs(Math.sin(L.T * 22 + i)) * 1.6));
+  rings(V(p.x - 6, 10, p.z), L.T * 1.8, 4, 1.4); badge('red', 'SCHNELLER!', W / 2, H * .2, L.lt / .25, 1, 1.1);
+  cm([p.x + 20, 4, p.z - 10, p.x - 6, 9, p.z, 50], [p.x + 18, 4.4, p.z - 8, p.x - 6, 9, p.z, 48], L.k); sh(V(p.x - 4, 0, p.z), 30); }, [[0, 'shake', .6], [.2, 'alarm_soft', .4]]);
+// 49 «Mama? Papa?»: Mika grita hacia la puerta con las manos en la boca
+shot(57.10, 'S', null, L => { flurS(L, { door: 70 }); flurShake(L, .4); const m = pose(mika, FLX + .4, 0, DOORZ + 7, PI + .15, L, { aLx: 2.1, aRx: 2.1, aLz: -.3, aRz: -.3, aLe: 2.2, aRe: 2.2, lean: -.05 }, 'shout', { mouth: 'o' }); torch(m, 0);
+  bubble(m, 'MAMA? PAPA?', (L.lt - .1) / .3, 1.6); doorCam(m, 5.8, 5.2, 1.6, L.k, .8, 48); }, [[0, 'shout_m', .3]]);
+// 50 «Habt ihr das Klatschen gehört?»: plano medio, se encoge de hombros, «?» grande
+shot(58.22, 'W', null, L => { flurS(L, { door: 50 }); const m = pose(mika, FLX + .4, 0, DOORZ + 7, PI - .25, L, [[0, GEST.shrug]], 'confused', { mouth: 'talk' }); torch(m, 0);
+  pop3('q', '?', hp(m).add(V(-1.6, 2.2, 0)), L, .5); doorCam(m, 5.8, 5.2, -1.4, L.k, .6, 46); }, [[.5, 'pop', .4]]);
+// 51 «Mama sagte: Hmm…»: la puerta cerrada de frente; detrás suena la voz de mamá: bocadillo «HMM…» desde la puerta
+shot(59.45, 'I', null, L => { flurS(L, { door: 50 }); const s = hW(FL.sign); if (L.lt > .7) badge3('bubble', 'HMM…', s.clone().add(V(-.6, 1.6, .5)), (L.lt - .7) / .3);
+  cm([s.x - .8, 5.8, s.z + 12, s.x, 5.6, s.z, 46], [s.x - .6, 5.8, s.z + 10, s.x, 5.6, s.z, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.2, 'silence_tick', .4], [.7, 'pop', .4]]);
+// 52 «nein, Schatz.»: la cara de Mika, aliviado a medias, bocadillo «NEIN, SCHATZ.» desde la puerta
+shot(61.09, 'F', null, L => { flurS(L, { door: 50 }); const m = pose(mika, FLX + .4, 0, DOORZ + 6.4, PI + .2, L, { aRx: .4 }, 'confused', { mouth: 'flat' }); torch(m, 0);
+  badge('tag', 'NEIN, SCHATZ.', W / 2, H * .13, L.lt / .25); doorCam(m, 5, 4.4, -.8, L.k, .5, 44); }, [[0, 'pop', .4]]);
+// 53 «Das ist bestimmt die Waschmaschine.»: (lo que dice mamá) una lavadora que centrifuga y tiembla, con burbujas; «WASCHMASCHINE?»
+shot(62.14, 'P', null, L => { waschS(L); show(WASHER, WKX - 6, 0, -6.6, 0, 1.1); WASHER.position.x += Math.sin(L.T * 40) * .08; WASHER.rotation.z = Math.sin(L.T * 33) * .02; WK.HOLE.visible = false;
+  badge('cyan', 'WASCHMASCHINE?', W / 2, H * .2, L.lt / .3, 1, .9); grade.uniforms.lift.value = .03;
+  cm([WKX - 4, 6, 6, WKX - 6, 3, -6.6, 44], [WKX - 4.6, 5.4, 3.6, WKX - 6, 3, -6.6, 42], L.k); sh(V(WKX - 6, 0, -6), 16); }, [[0, 'machine_shake', .6], [.2, 'water_slosh', .5]]);
+// 54 «Komm nicht rein!»: la puerta: bocadillo rojo enorme «KOMM NICHT REIN!»; Mika da un respingo hacia atrás
+shot(63.60, 'C', 'punch', L => { flurS(L, { door: 70 }); flurShake(L, .3); const m = pose(mika, FLX + 1.6, 0, DOORZ + 5.6 + easeOut(clamp(L.lt / .3)) * 1.2, .35, L, [[0, GEST.recoil]], 'shock', { mouth: 'o', eyes: 'wide' }); torch(m, 0);
+  badge('red', 'KOMM NICHT REIN!', W / 2, H * .2, L.lt / .2, 1, .95);
+  cm([FLX - 1.6, 6, DOORZ + 15, FLX + 1.2, 4.4, DOORZ + 5.4, 46], [FLX - 1.4, 5.8, DOORZ + 13.8, FLX + 1.2, 4.4, DOORZ + 5.4, 44], L.k); sh(V(FLX, 0, DOORZ + 5), 16); }, [[0, 'slam', .5], [.05, 'gasp', .5]]);
+// 55 «Wir haben gar keine Waschmaschine.»: en el lavadero: el hueco VACÍO, el barreño con tabla de lavar; Mika lo señala con cara de póquer
+shot(64.54, 'Z', null, L => { waschS(L); WK.HOLE.visible = true; const m = pose(mika, WKX - 2.6, 0, -2, -.5, L, [[0, { aLx: .2 }], [.3, GEST.point_l]], 'sus', { mouth: 'flat' }); torch(m, 0);
+  badge('red', '0 WASCHMASCHINEN', W / 2, H * .17, (L.lt - .4) / .3, 1, .8);
+  cm([WKX + 1, 5.6, 7, WKX - 3.4, 3.8, -5, 46], [WKX + .6, 5.4, 5.6, WKX - 3.4, 3.8, -5, 44], L.k); sh(V(WKX - 3, 0, -4), 16); }, [[0, 'record_scratch', .5], [.4, 'pop', .4]]);
+// 56 «Ich hatte Angst.»: de vuelta en el pasillo, Mika tiembla y suda, la luz de la rendija vuelve a latir
+shot(66.12, 'R', null, L => { flurS(L, { door: 40 + Math.abs(Math.sin(L.T * 8)) * 30 }); const m = pose(mika, FLX + .4 + Math.sin(L.T * 40) * .03, 0, DOORZ + 6.4, PI, L, { aLx: .9, aRx: .9, aLz: -.2, aRz: -.2, aLe: 1.6, aRe: 1.6, crouch: .1 }, 'worried', { mouth: 'grimace' }); torch(m, 0); sweat(m, L.T, 2);
+  doorCam(m, 4.8, 4.2, .8, L.k, .3, 44); }, [[0, 'shiver', .5]]);
+// 57 «Aber ich musste es wissen.»: se seca el sudor, frunce el ceño, decidido; contrapicado
+shot(67.06, 'W', null, L => { flurS(L, { door: 60 }); const m = pose(mika, FLX + .4, 0, DOORZ + 6.4, PI, L, [[0, { aRx: 2.2, aRe: 2.2, aRz: .4 }], [.5, { aLx: .9, aRx: .9, aLe: 2.2, aRe: 2.2, aLz: .3, aRz: .3, headX: -.1 }]], 'determined', { mouth: 'flat' }); torch(m, 0);
+  doorCam(m, 5, 4.4, -1.2, L.k, -2, 46); }, [[.4, 'whoosh_up', .5]]);
+// 58 «Ich griff nach der Klinke…»: primerísimo plano: su mano se acerca y agarra el picaporte dorado; tiembla
+shot(68.50, 'I', 'slow', L => { flurS(L, { door: 70 }); const m = pose(mika, FLX + 2.4, 0, DOORZ + 2.2, PI - .1, L, [[0, { aRx: .8, aRe: .6 }], [.5, { aRx: 1.45, aRe: .25, aRz: -.05, lean: .08 }]], 'worried', { mouth: 'flat' }); torch(m, 0);
+  const k = hW(FL.knob); cm([k.x + 2.4, k.y + 1.2, k.z + 4, k.x, k.y, k.z, 40], [k.x + 1.6, k.y + .9, k.z + 2.8, k.x, k.y, k.z, 38], L.k); sh(k, 10); }, [[.4, 'click_metal', .5]]);
+// 59 «und öffnete die Tür.»: la puerta se abre hacia dentro, una luz blanca cegadora sale y baña a Mika; su cara de horror; final en blanco
+shot(69.62, 'F', null, L => { flurS(L, { door: 60 + L.k * 400 }); const e = easeIn(clamp(L.lt / 1.2)); FL.DOOR.rotation.y = -e * 1.5;
+  const m = pose(mika, FLX + 1.2, 0, DOORZ + 5.6, PI, L, [[0, { aRx: 1.4, aRe: .25 }], [.5, { ...GEST.shock }]], 'shock', { mouth: 'o', eyes: 'wide' }); torch(m, 0);
+  grade.uniforms.flash.value = clamp((L.lt - 1.3) / .8) * .95; FILL.color.setRGB(1, 1, 1); doorCam(m, 4.4, 3.4, .6, L.k, .3, 46); }, [[0, 'door_open', .7], [.1, 'wood_creak', .6], [.6, 'riser_short', .6], [1.4, 'braam', .8]]);
 
 
 // ---------- transiciones, sonidos, render ----------

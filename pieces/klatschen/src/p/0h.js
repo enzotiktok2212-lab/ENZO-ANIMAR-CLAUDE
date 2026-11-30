@@ -6,7 +6,7 @@ function pose(ch, x, y, z, ry, L, p = {}, expr = 'neutral', ex = {}) { put(ch, x
 // tiptoe (de puntillas, lento, brazos encogidos)
 const tipP = (T, i = 0) => { const p = Math.sin(T * 5 + i); return { aLx: .5, aRx: .5, aLe: 1.6, aRe: 1.6, aLz: .2, aRz: .2, lLx: -p * .35, lRx: p * .35, lLk: .3 + Math.max(0, p) * .5, lRk: .3 + Math.max(0, -p) * .5, lean: .2, headX: -.05, crouch: .12 }; };
 // linterna en la mano derecha de ch, apuntando hacia delante (brazo levantado)
-function torch(ch, on = 1, aim = 0) { attach(LAMPE, ch.aR.hand, [0, -.55, .25], [PI / 2 - .15 + aim, 0, 0], .55); LAMPE.userData.spot.intensity = on * 380; LAMPE.userData.cone.visible = on > 0; LAMPE.userData.lens.visible = true; }
+function torch(ch, on = 1, aim = 0) { if (!on) { LAMPE.visible = false; return; } attach(LAMPE, ch.aR.hand, [0, -.55, .25], [PI / 2 - .15 + aim, 0, 0], .55); LAMPE.userData.spot.intensity = on * 380; LAMPE.userData.cone.visible = on > 0; LAMPE.userData.lens.visible = true; }
 // la casa tiembla (KLATSCH): h = casa (grupo), amt 0..1
 function shakeHouse(h, T, amt = 1) { h.position.y = Math.abs(Math.sin(T * 26)) * .35 * amt; h.rotation.z = Math.sin(T * 31) * .012 * amt; h.rotation.x = Math.sin(T * 23 + 1) * .006 * amt; }
 // anillos de sonido que se expanden desde c (Vector3) mirando a la cámara
