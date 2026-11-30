@@ -6,7 +6,7 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1) => ({ title: n + ' ANOS', age: n, c1 });
 const BEAT_WORDS = [
-  ['Nascer', 'hookMarch'], ['Você', 'born'], ['Todo', 'boring'], ['Sem', 'noHolidays'], ['só', 'heatPollen'], ['Mas', 'hospitalFront'], ['os', 'jacarandas'], ['Só', 'justForYou'],
+  ['Nascer', 'hookBaby'], ['Você', 'born'], ['Todo', 'boring'], ['Sem', 'noHolidays'], ['só', 'heatPollen'], ['Mas', 'hospitalFront'], ['os', 'jacarandas'], ['Só', 'justForYou'],
   ['Aos', 'ageCard', AGE(6, '#3fbf6a')], ['no', 'springParade'], ['Você', 'flowerCostume'], ['E', 'paradeBirthday'],
   ['Aos', 'ageCard', AGE(11, '#7b5cff')], ['o', 'longWeekend'], ['Todo', 'everyoneComes'],
   ['Aos', 'ageCard', AGE(15, '#ff5f8f')], ['você', 'gardenParty'], ['Não', 'perfectWeather'],
@@ -21,7 +21,7 @@ const SHOT_LEN = 1.25, SHOT_MAX = 1.4;
 const SHOT_LIST = [];
 BEAT_SRC.forEach(([t0, sc, p], i) => {
   const t1 = i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION;
-  const d = t1 - t0, n = d > SHOT_MAX && sc !== 'hookMarch' ? Math.ceil(d / SHOT_LEN - 0.15) : 1, cuts = [t0];
+  const d = t1 - t0, n = d > SHOT_MAX && sc !== 'hookBaby' ? Math.ceil(d / SHOT_LEN - 0.15) : 1, cuts = [t0];
   for (let k = 1; k < n; k++) {
     const ideal = t0 + d * k / n;
     const w = WORDS.filter((x) => x.t0 > cuts[cuts.length - 1] + 0.75 && x.t0 < t1 - 0.6 && Math.abs(x.t0 - ideal) < 0.3).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];

@@ -101,10 +101,9 @@ for i, c in enumerate(meta['cuts']):
 
 # ---------------------------------------------------------------- scene sounds
 H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
-# 1 the hook: the grey calendar bursts into flowers (sparkle + cheer), the baby giggles
+# 1 the hook: the newborn's cry, in sync with the mouth (CRY_ENV_M of src/props-marco.js is this exact part)
 place(WH + 'air-whoosh', 0.0, -18, dur=0.35)
-place(N + 'magic-chime-sparkle', 0.85, -10, dur=1.4); place('pops/cork-pop-single', 0.95, -12)
-place(L + 'baby-amused-giggle', 1.4, -16, dur=1.0)
+place(H + 'baby-crying', 0.03, -1, start=1.80, dur=2.45, fade_out=0.3)
 # 2 born
 t = B('born'); place(C + 'baby-giggle', t + 0.4, -15, dur=1.0); place(N + 'success-chime', W('born', '21') - 0.05, -16)
 # 3 dull: crickets, a sigh

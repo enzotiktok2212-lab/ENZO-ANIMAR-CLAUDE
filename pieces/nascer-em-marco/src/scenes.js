@@ -57,19 +57,23 @@ function hookTitle() {
   });
 }
 
-// ---------------------------------------------------------------- 1 the hook: a grey March calendar bursts into purple flowers, the baby laughs
-scene('hookMarch', { z1: 1.0, ty: 1120 }, (p, lt) => {
-  const pop = EZ.o3(clamp((lt - 0.9) / 0.5));
-  setRadial(pop > 0.5 ? '#c4a5f5' : '#d9d2e6', pop > 0.5 ? '#ddc8ff' : '#e9e4f0');
-  cbPetals(lt, Math.round(70 * pop), 'hk', { wind: 80 });
-  ctx.save(); ctx.translate(540, 1080); ctx.rotate(wig(lt, 3, 0.04)); ctx.scale(1 + 0.08 * pop, 1 + 0.08 * pop);
-  cbCalendar(0, 0, 1.05, 21, { month: 'MARÇO', head: pop > 0.5 ? JAC3 : '#9a95a8', circle: clamp((lt - 0.6) / 0.5) });
+// ---------------------------------------------------------------- 1 the hook: a newborn crying, centred (synced to the cry sample)
+scene('hookBaby', { z1: 1.15, ty: 1080 }, (p, lt) => {
+  setHospitalM({ monitor: true });
+  const ck = cryKM(TT), cry = ck > 0.35;
+  cbCrib(540, FEET + 200, 1.7, false);
+  ctx.save(); ctx.translate(540 + shake(lt, 0, 7 * ck, 0.2) + Math.sin(lt * 50) * 5 * ck, 1120 - 10 * ck); ctx.scale(2.3 + 0.06 * ck, 2.3 - 0.04 * ck);
+  cbBaby(0, 0, 1, { blanket: '#c4a5f5', skin: CB.skin.brown, eyes: 'closed', mouth: cry ? 'shout' : (ck > 0.1 ? 'o' : 'frown'), focus: 'baby' });
   ctx.restore();
-  focusAt(540, 1080, 220, 'cal');
-  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + lt; if (Math.sin(a) < -0.35) continue; cbFlower(540 + Math.cos(a) * 330, 1260 + Math.sin(a) * 260, 0.9, [JAC, '#ff9fb5', '#ffd23f', '#ffffff'][i % 4], clamp((lt - 1.0 - i * 0.05) / 0.4), i); }
-  flashOver(lt, 0.95, 0.25, 0.7);
-  hookTitle();
+  focusAt(540, 1030, 150, 'baby');
+  // tears squirting from both eyes while it cries, and the BUÁÁ letters popping on the peaks
+  if (cry) for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const u = mod(lt * 2.2 + i / 3, 1); ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#8fd3ff'; ctx.strokeStyle = '#3a8fd0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(540 + sx * (70 + u * 170), 1010 - Math.sin(u * Math.PI) * 120 + u * 60, 11, 16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  if (ck > 0.6) { ctx.save(); ctx.globalAlpha = 0.8; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.35; cbLine([[540 + Math.cos(a) * 260, 900 + Math.sin(a) * 200], [540 + Math.cos(a) * (300 + 40 * ck), 900 + Math.sin(a) * (240 + 40 * ck)]], { w: 9, c: '#ffffff' }); } ctx.restore(); }
+  cbDefer(() => { const k = inK(lt, 0.15, 0.2) * (0.9 + 0.25 * ck); if (k > 0 && lt < 2.4) bigText('BUÁÁÁ!', 820 + shake(lt, 0.2, 6, 0.5), 760, 76, k, { color: '#8fd3ff', rot: 0.12 }); });
+  cbPetals(lt, 16, 'hk', { a: 0.6, s: 0.8 });
+  hookTitle(lt);
 });
+
 // 2 born on 21 March
 scene('born', { z1: 1.0, z2: 1.3, closeKey: 'mom' }, (p, lt) => {
   setHospitalM();

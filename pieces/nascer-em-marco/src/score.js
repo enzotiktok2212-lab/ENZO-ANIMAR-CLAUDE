@@ -19,7 +19,7 @@
   for (let bar = 0; bar * BAR < T.duration - 0.3; bar++) {
     const t0 = bar * BAR;
     for (let b8 = 0; b8 < 8; b8++) {
-      const t = t0 + b8 * BT / 2; if (t > T.duration - 0.2) continue;
+      const t = t0 + b8 * BT / 2; if (t > T.duration - 0.2 || t < 2.4) continue;   // the hook is the baby: no music under the cry
       if (inR(t, S.night)) continue;
       const ch = prog[bar % 4], soft = inR(t, S.cold) || inR(t, S.sad), v = soft ? 0.45 : 1;
       if ([0, 3, 4, 7].includes(b8)) ch.forEach((n, k) => pluck(t + k * 0.011, nz(n), 0.08 * v, -0.25 + k * 0.25, 0.3, soft ? 1500 : 3200, 0.15));

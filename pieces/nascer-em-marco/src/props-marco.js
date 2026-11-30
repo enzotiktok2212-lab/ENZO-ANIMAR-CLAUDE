@@ -207,3 +207,7 @@ function cbBee(x, y, s, lt, seed = 0) {
   cbShape(cbP.ell(26, -4, 4, 4), CB.line, { flat: true, shade: 0, line: false });
   ctx.restore();
 }
+
+// the envelope of the baby-cry sample (30 fps, from 1.80 s of baby-crying.flac, 2.45 s), placed at t = 0.03: drives the mouth
+const CRY_ENV_M = [0.03,0.09,0.24,0.41,0.52,0.67,0.67,0.81,0.76,0.8,0.64,0.64,0.62,0.68,0.77,0.9,0.79,0.82,1,0.86,0.84,0.68,0.64,0.61,0.54,0.51,0.53,0.54,0.51,0.51,0.38,0.34,0.25,0.24,0.26,0.23,0.2,0.14,0.14,0.16,0.17,0.24,0.36,0.35,0.09,0.05,0.26,0.73,0.78,0.39,0.12,0.04,0.03,0.03,0.03,0.03,0.03,0.17,0.07,0.08,0.4,0.4,0.15,0.05,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03];
+const cryKM = (t) => { const i = Math.floor((t - 0.03) * 30); return i < 0 || i >= CRY_ENV_M.length ? 0 : CRY_ENV_M[i]; };
