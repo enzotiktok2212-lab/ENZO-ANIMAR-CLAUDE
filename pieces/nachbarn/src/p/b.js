@@ -47,15 +47,15 @@ shot(13.48, 'Z', 'punch', L => { strasseS(L, 'night'); parked(1, L.T); const c =
 shot(14.93, 'S', null, L => { strasseS(L, 'night'); parked(1, L.T); cm([0, 26, -40, 0, 0, 30, 46], [0, 30, -48, 0, 0, 30, 44], L.k); hussWave(NH, L.T, .4); }, [[0, 'alarm_beep', .6], [.3, 'car_horn', .5], [.6, 'dog_bark', .5]]);
 // 14 «Papas Handy denkt»: salón de noche: Papa en el sofá; el móvil vibra en su mano
 shot(16.01, 'R', null, L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 1, 1.6, 3.2, PI, L, { aRx: 1.1, aRe: 1.4, aRz: -.2, aLx: .3, headX: .35 }); cara(papa, L.T, { expr: 'confused', mouth: 'flat' }); FACES.push(papa);
-  phoneQuake(L.k); onBody(papa, 12, .2, .16, 44, L.k, 10.5, null, 2.6); front(PHONE, 6, .55, -1.1, .32); }, [[0, 'phone_vibrate', .8]]);
+  phoneQuake(L.k); onBody(papa, 12, .2, .16, 44, L.k, 10.5, null, 2.6); front(PHONE, 6, .15, -.45, .42); }, [[0, 'phone_vibrate', .8]]);
 // 15 «jede Nacht, es gibt ein Erdbeben.»: la pantalla del móvil: ERDBEBEN WARNUNG; detrás, la cara de susto de Papa
 shot(16.81, 'C', 'punch', L => { wohnS(L, { h: .6, fill: 20 }); sit(papa, WZX - 1, 1.6, 3.2, PI, L, { ...GEST.phone_look, headX: .15 }); cara(papa, L.T, { expr: 'shock', mouth: 'o' }); FACES.push(papa);
   phoneQuake(L.k * 4); onFace(papa, 5, -.4, 0, 42, L.k, 4.4); front(PHONE, 4.2, 0, -.55 + Math.sin(L.T * 40) * .03, .55); SHAKE = .4; }, [[0, 'warning', .8], [.6, 'rumble', .6], [1.2, 'phone_vibrate', .7]]);
 // 16 «Mama hält mir die Ohren zu»: en el sofá, Mama me tapa los oídos; yo en medio, confundido
 shot(18.68, 'I', null, L => { wohnS(L, { tv: 'show' }); sit(ich, WZX, 1.6, 3.2, PI, L, { aLx: .3, aRx: .3, headY: Math.sin(L.T * 2) * .2 }); cara(ich, L.T, { expr: 'confused', mouth: 'o' }); FACES.push(ich);
-  sit(mama, WZX + 2.8, 1.6, 3.2, PI - .5, L, { aLx: 1.9, aLz: -.9, aLe: 1.5, aRx: 2, aRz: .2, aRe: 1.2, lean: .1 }); cara(mama, L.T, { expr: 'worried', mouth: 'grimace' }); FACES.push(mama);
+  sit(mama, WZX + 2.2, 1.6, 3.0, PI - .9, L, { aLx: 2.1, aLz: -.5, aLe: 1.1, aRx: 2.2, aRz: .3, aRe: 1.3, lean: .15 }); cara(mama, L.T, { expr: 'worried', mouth: 'grimace' }); FACES.push(mama);
   sit(papa, WZX - 2.8, 1.6, 3.2, PI, L, {}); cara(papa, L.T, { expr: 'smug', mouth: 'smirk' }); FACES.push(papa);
-  cm([WZX + 1.6, 5.8, -12, WZX + 1.4, 3.8, 3.2, 46], [WZX + 1.5, 5.6, -10.6, WZX + 1.4, 3.8, 3.2, 44], L.k); }, [[0, 'cushion', .6], [.4, 'cloth_rustle', .5]]);
+  cm([WZX + 1.6, 5.8, -9.4, WZX + 1.4, 3.8, 3.2, 48], [WZX + 1.5, 5.6, -8.4, WZX + 1.4, 3.8, 3.2, 46], L.k); }, [[0, 'cushion', .6], [.4, 'cloth_rustle', .5]]);
 // 17 «und dreht den Fernseher richtig laut.»: la tele: barras de LAUTSTÄRKE que suben al máximo
 shot(20.08, 'Z', null, L => { wohnS(L, { tv: 'vol', vol: lerp(.2, 1, easeOut(clamp(L.lt / 1.1))) }); cm([WZX + .5, 5.2, .6, WZX, 4.8, -9.6, 44], [WZX + .3, 5.2, -1.2, WZX, 4.8, -9.6, 42], L.k);
   badge('red', 'LAUT!', W / 2, H * .16, (L.lt - .9) * 4, 1, .9); }, [[0, 'button_beep', .6], [.2, 'beep_small', .5], [.4, 'beep_small', .5], [.6, 'beep_small', .5], [.9, 'crowd_tv', .6]]);

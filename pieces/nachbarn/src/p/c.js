@@ -11,7 +11,7 @@ shot(33.80, 'F', 'punch', L => { kinderS(L, { clock: '23:00' }); const j = Math.
 // 28 «Ich habe acht Sekunden geschafft.»: caigo de espaldas en la cama, agotado; cronómetro 8 SEKUNDEN
 shot(34.99, 'W', null, L => { kinderS(L, { clock: '23:00' }); enCama(ich, 1, (1 - easeOut(clamp(L.lt / .35))) * 1.2);
   actuar(ich, 0, [[0, { aLz: .9, aRz: .9, aLx: .2, aRx: .2, lLx: .2, lRx: -.1 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'tired', mouth: Math.sin(L.T * 10) > 0 ? 'o' : 'open', eyes: 'half' }); sweat(ich, L.T, 2); FACES.push(ich);
-  cm([KZX - 3.5, 13, -4, KZX - 7.6, 2.6, -7.4, 44], [KZX - 4, 12, -4.6, KZX - 7.6, 2.6, -7.4, 42], L.k); top('8 SEKUNDEN', (L.lt - .3) * 4, 'gold', .14, 1); }, [[0, 'bed_creak', .8], [.2, 'breath_heavy', .7], [.4, 'stopwatch', .6]]);
+  cm([KZX - 3, 12, -2.5, KZX - 7, 3, -7.4, 44], [KZX - 3.5, 11, -3.4, KZX - 7, 3, -7.4, 42], L.k); top('8 SEKUNDEN', (L.lt - .3) * 4, 'gold', .14, 1); }, [[0, 'bed_creak', .8], [.2, 'breath_heavy', .7], [.4, 'stopwatch', .6]]);
 // 29 «Sie sieben Stunden.»: la casa rosa de noche, zoom lento; el reloj gira de 23:00 a 06:00; 7 STUNDEN
 shot(36.80, 'Z', 'slow', L => { strasseS(L, 'night', { huss: .7 + .3 * Math.sin(L.T * 14) }); parked(0, L.T); quake(L, .3); cm([8, 6, 24, -23, 8.5, 24, 46], [2, 7, 24, -23, 9, 24, 42], L.k);
   const h = Math.floor(lerp(23, 30, easeInOut(L.k))) % 24; top((h < 10 ? '0' : '') + h + ':00', 1, 'num', .1, 1); top('7 STUNDEN', (L.lt - .25) * 4, 'red', .2, 1.05); hussWave(NH, L.T, .6); }, [[0, 'clock_fast', .8]]);

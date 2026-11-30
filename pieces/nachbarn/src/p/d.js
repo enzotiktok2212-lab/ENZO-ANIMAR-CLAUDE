@@ -8,7 +8,7 @@ shot(66.55, 'F', 'punch', L => { strasseS(L, 'night', { huss: 1 }); parked(1, L.
 // 54 «Immer wieder.»: en mi cama, reboto con cada sacudida; el despertador tiembla
 shot(68.26, 'S', null, L => { kinderS(L, { clock: '03:12' }); const j = Math.abs(Math.sin(L.T * 9)); enCama(ich, 1, j * .6);
   actuar(ich, 0, [[0, { aLz: .5, aRz: .5, aLx: 1.6, aRx: 1.6, aLe: 1.6, aRe: 1.6 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(ich); SHAKE = .5;
-  cm([KZX - 3.5, 13, -4, KZX - 7.6, 2.8, -7.4, 44], [KZX - 4, 12, -4.6, KZX - 7.6, 2.8, -7.4, 42], L.k); }, [[0, 'bed_creak', .8], [.4, 'bed_creak', .7], [.7, 'rumble', .5]]);
+  cm([KZX - 3, 12, -2.5, KZX - 7, 3.2, -7.4, 44], [KZX - 3.5, 11, -3.4, KZX - 7, 3.2, -7.4, 42], L.k); }, [[0, 'bed_creak', .8], [.4, 'bed_creak', .7], [.7, 'rumble', .5]]);
 // 55 «Die ganze Straße hat gebebt.»: toda la calle tiembla: farolas, coches con alarma, polvo
 shot(69.20, 'W', null, L => { strasseS(L, 'night', { huss: 1 }); parked(1, L.T); quake(L, 1); zwergTanz(L.T, .8); cm([6, 9, -20, -6, 3, 30, 46], [6, 10, -14, -6, 3, 30, 44], L.k); dust(V(-3, 0, 20), 69.25, L.T, 14, 2); }, [[0, 'rumble', .8], [.3, 'alarm_beep', .5], [.8, 'glass_rattle', .5]]);
 // 56 «Sogar die Gartenzwerge haben getanzt.»: los enanitos bailan en el jardín; los buzones se balancean
@@ -16,11 +16,11 @@ shot(70.97, 'Z', null, L => { strasseS(L, 'night', { huss: 1 }); quake(L, .3); z
   top('GARTENZWERGE', (L.lt - .4) * 4, 'gold', .14, .95); }, [[0, 'party_horn', .4], [.2, 'boing', .6], [.6, 'boing', .5], [1.0, 'boing', .6], [1.4, 'boing', .5]]);
 // 57 «Da wusste ich es:»: me incorporo en la cama de golpe: idea
 shot(72.89, 'I', null, L => { kinderS(L, { clock: '03:13' }); const k = easeOut(clamp(L.lt / .3)); enCama(ich, 1 - k);
-  actuar(ich, 0, [[0, { aLx: .4, aRx: .4, lLx: 1.5 * k, lRx: 1.5 * k }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(ich);
-  cm([KZX + 1, 6.4, -4, KZX - 6.6, 4.8, -7.4, 42], [KZX + .2, 6.4, -4.6, KZX - 6.6, 4.8, -7.4, 40], L.k); badge3('q', '!', hp(ich).add(V(0, 2.4, 0)), (L.lt - .25) * 4); }, [[0, 'sheet_rustle', .7], [.3, 'ding_idea', .8]]);
+  actuar(ich, 0, [[0, { aLx: .4, aRx: .4, lLx: 1.5 * k, lRx: 1.5 * k, lLk: 1.4 * k, lRk: 1.4 * k }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); FACES.push(ich);
+  cm([KZX + .5, 8, -5, KZX - 6.8, 5.6, -7.4, 42], [KZX - .3, 7.8, -5.4, KZX - 6.8, 5.6, -7.4, 40], L.k); badge3('q', '!', hp(ich).add(V(0, 2.4, 0)), (L.lt - .25) * 4); }, [[0, 'sheet_rustle', .7], [.3, 'ding_idea', .8]]);
 // 58 «Die trainieren für etwas ganz Großes.»: primer plano decidido; zoom lento; ETWAS GANZ GROSSES
-shot(73.94, 'C', 'slow', L => { kinderS(L, { clock: '03:13' }); enCama(ich, 0); actuar(ich, 0, [[0, { lLx: 1.5, lRx: 1.5, ...GEST.fists }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'determined', mouth: 'smirk' }); FACES.push(ich);
-  onFace(ich, 5.6, -.2, 0, 42, L.k, 4.6); top('ETWAS GANZ GROSSES', (L.lt - .9) * 4, 'gold', .13, .85); }, [[0, 'heartbeat', .6]]);
+shot(73.94, 'C', 'slow', L => { kinderS(L, { clock: '03:13' }); enCama(ich, 0); actuar(ich, 0, [[0, { lLx: 1.5, lRx: 1.5, lLk: 1.4, lRk: 1.4, ...GEST.fists }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'determined', mouth: 'smirk' }); FACES.push(ich);
+  onFace(ich, 5.6, .6, 0, 42, L.k, 4.6); top('ETWAS GANZ GROSSES', (L.lt - .9) * 4, 'gold', .13, .85); }, [[0, 'heartbeat', .6]]);
 // 59 «Und in dieser Stadt hilft man seinen Nachbarn.»: de día, los vecinos se ayudan: llevan bolsas y una caja juntos; Oma recibe ayuda en la acera
 shot(76.09, 'R', null, L => { strasseS(L, 'day'); parked(0, L.T); walk(EXS[0], L, 11.5, -6, PI, 1.6, 0, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } }); walk(EXS[1], L, 11.5, -2, PI, 1.6, 1, { expr: 'happy', mouth: 'smile', pose: { aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 } });
   walk(oma, L, 13.5, 4, PI, 1.4, 2, { expr: 'warm', mouth: 'smile' }); walk(EXS[2], L, 14.6, 4.3, PI, 1.4, 3, { expr: 'happy', mouth: 'smile', pose: { aLx: .9, aLz: -.6, aLe: .4 } });
@@ -33,7 +33,7 @@ shot(78.40, 'C', 'punch', L => { kinderS(L, { clock: '03:14' }); const k = easeO
   const h = handW(ich, 'R').add(handW(ich, 'L')).multiplyScalar(.5); show(BALL, h.x, Math.max(.62, h.y - .1), h.z + .7); onBody(ich, 11, -.1, .08, 44, L.k, 9.5, null, 2.7); }, [[0, 'grab', .7], [.3, 'ball_catch', .7]]);
 // 62 «und ging rüber.»: cruzo el jardín de noche hacia la casa rosa con el balón bajo el brazo
 shot(79.72, 'W', null, L => { strasseS(L, 'night', { huss: 1 }); walk(ich, L, -14, 10, 0, 4.2, 0, { expr: 'determined', mouth: 'flat', pose: { aRx: .5, aRe: 1.6, aRz: -.3 } }); show(BALL, 0, 0, 0); attach(BALL, ich.aR.hand, [0, -.4, .6], [0, 0, 0], 1);
-  cm([-5, 5, 4, -15, 4, 15, 46], [-5.5, 5, 7, -16, 4, 18, 44], L.k); hussWave(NH, L.T, .5); }, [[0, 'footsteps_run', .6], [.3, 'night_crickets', .4]]);
+  cm([-6, 5.5, 5, -14, 3.4, 11, 46], [-6, 5.5, 9, -14, 3.4, 14.5, 44], L.k); hussWave(NH, L.T, .5); }, [[0, 'footsteps_run', .6], [.3, 'night_crickets', .4]]);
 // 63 «Die Haustür war offen.»: la puerta blanca de los vecinos se entreabre crujiendo; luz cálida dentro
 shot(80.65, 'Z', null, L => { strasseS(L, 'night', { huss: 1 }); pose(ich, -18.6, 0, 24, -PI / 2, L, { aRx: .5, aRe: 1.6, aRz: -.3, headX: -.05 }, 'shock', { mouth: 'o' }); show(BALL, 0, 0, 0); attach(BALL, ich.aR.hand, [0, -.4, .6], [0, 0, 0], 1);
   lp(0, -24, 3, 24, 60 * clamp(L.lt * 2), 0xffd8a0, 20); cm([-13, 5, 28, -21, 4, 24, 44], [-14, 4.8, 27, -21, 4, 24, 42], L.k); }, [[0, 'door_creak', .9]]);
@@ -42,7 +42,7 @@ shot(81.75, 'S', null, L => { treppeS(L); const s = L.lt * 3.2; const [x, y, z] 
   cm([THX + 1.5, y + 9, z - 11, THX, y + 3, z, 46], [THX + 1.5, y + 9, z - 10, THX, y + 3, z, 44], L.k); }, [[0, 'footsteps_wood', .7], [.5, 'creak', .5]]);
 // 65 «HUSS! HUSS! HUSS!»: todo tiembla: los cuadros se tuercen, yo me agarro a la barandilla
 shot(82.87, 'F', 'punch', L => { treppeS(L); const [x, y, z] = stair(4.5); pose(ich, x + 1.5, y, z, PI, L, { aRx: 1.4, aRz: -.6, aRe: .4, aLx: .5, aLe: 1.5 }, 'shock', { mouth: 'o', eyes: 'wide' }); show(BALL, 0, 0, 0); attach(BALL, ich.aL.hand, [0, -.4, .6], [0, 0, 0], 1); SHAKE = .9;
-  cm([THX + 1.5, y + 7, z - 10, THX + 1.5, y + 3.4, z, 46], [THX + 1.3, y + 7, z - 9, THX + 1.5, y + 3.4, z, 44], L.k); hussWave(V(THX, 18, -26), L.T, .8); }, [[0, 'shake', .7], [.4, 'shake', .7], [.8, 'shake', .7], [.2, 'glass_rattle', .5]]);
+  cm([THX + 1.5, y + 10, z - 9, THX + 1.5, y + 3.4, z, 46], [THX + 1.3, y + 10, z - 8.2, THX + 1.5, y + 3.4, z, 44], L.k); hussWave(V(THX, 18, -26), L.T, .8); }, [[0, 'shake', .7], [.4, 'shake', .7], [.8, 'shake', .7], [.2, 'glass_rattle', .5]]);
 // 66 «Immer lauter.»: subo más deprisa hacia la puerta del fondo
 shot(84.34, 'C', null, L => { treppeS(L); const s = 9 + L.lt * 4.5; const [x, y, z] = stair(s); pose(ich, x, y, z, PI, L, { ...walkP(L.T * 1.4, 0), aRx: .5, aRe: 1.6 }, 'determined', { mouth: 'grimace' }); show(BALL, 0, 0, 0); attach(BALL, ich.aR.hand, [0, -.4, .6], [0, 0, 0], 1); SHAKE = .4;
   cm([THX + 2, 10, 4, THX, y + 2, z, 46], [THX + 2, 12, 0, THX, y + 2.4, z, 44], L.k); hussWave(V(THX, 16, -26), L.T, .7); }, [[0, 'footsteps_wood', .8], [.6, 'heartbeat', .6]]);
