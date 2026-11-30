@@ -29,3 +29,7 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   Som: todos os efeitos são gravações reais (CC0 + Oculus Audio Pack CC BY 4.0, créditos em `descricao.md`), colocados por
   `tools/sfx.py` nos cortes e nas palavras; `tools/mix_dynamic.py` mantém a voz sempre acima (efeitos e música baixam quando ela fala).
   Gancho: bebê chorando no centro, boca sincronizada com o choro (`CRY_ENV`), zoom rápido no primeiro quadro.
+- `nascer-em-marco/` — "Nascer em março não é tão ruim." Roteiro pronto, falta a voz (MP3).
+  Referência: vídeo em espanhol (México) "Nacer en marzo no es tan malo" (61 s), mesma série de janeiro; transcrição em `referencia-es.txt`.
+  Tradução fiel frase por frase, como janeiro (gancho idêntico): jacarandás roxos, desfile da primavera, Chichén Itzá no equinócio,
+  dia e noite de 12 horas. "Puente" virou "feriadão"; "kínder" virou "prezinho".
