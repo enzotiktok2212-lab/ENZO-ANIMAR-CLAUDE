@@ -6,7 +6,7 @@ shot(0, 'W', 'hook', L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16,
   pose(NB[0], X0, SW, -13.6, 0, L, [[0, { aLx: .4, aRx: .4 }], [.3, { aLx: 1.35, aRx: 1.35, aLz: -.12, aRz: -.12, aLe: 1.1, aRe: 1.1, lean: .05 }]], L.lt > .35 ? 'shock' : 'happy', { mouth: L.lt > .35 ? 'grimace' : 'open_smile' });
   crowdBox(L, X0 - 12, X0 + 12, -18.5, -15, 7, 3, { list: EX.slice(10), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6), avoid: [[X0, -13.6], [X0 + 4.4, -16.4], [X0 - 5, -16.4]] });
   crowdBox(L, X0 - 15, X0 - 6, -8, -4, 3, 7, { list: EX.slice(20), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) }); crowdBox(L, X0 + 6, X0 + 15, -8, -4, 3, 8, { list: EX.slice(24), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) });
-  cm([X0, 9, 22, X0, 4.6, -14, 48], [X0, 7.4, 12, X0, 4.4, -14, 46], L.k); sh(V(X0, 0, -12), 34); },
+  cm([X0, 8.6, 18, X0, 4.6, -14, 48], [X0, 7.4, 10, X0, 4.4, -14, 46], L.k); sh(V(X0, 0, -12), 34); },
   [[0, 'city_amb', .5], [.05, 'guitar', .5], [.3, 'gasp', .6], [.45, 'murmur', .4]]);
 // 2 «darfst du nicht in die Hände klatschen.»: de cerca, sus manos se juntan… y una señora le sujeta el brazo justo antes («PSST!»)
 shot(0.96, 'Z', null, L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16, 8, 20); show(VERBOT[0], X0 + 3.4, SW, -17.4, 0);
@@ -23,7 +23,7 @@ shot(2.19, 'F', 'punch', L => { strasse(L, 'dusk'); const m = pose(NB[0], 25, SW
   [[0, 'freeze', .6], [.1, 'buzzer', .4]]);
 // 4 «jede Nacht,»: noche en Mondtal; la cámara vuela hacia la casa de Mika
 shot(2.83, 'R', null, L => { mondS(L); const p = hW(MD.pv);
-  cm([p.x + 46, 26, p.z + 34, p.x - 4, 8, p.z, 50], [p.x + 30, 17, p.z + 16, p.x - 4, 8, p.z, 46], L.k, easeOut); sh(V(p.x, 0, p.z), 40); }, [[0, 'owl', .5], [.2, 'crickets', .5]]);
+  cm([p.x + 26, 32, p.z + 40, p.x - 4, 8, p.z, 50], [p.x + 22, 15, p.z + 14, p.x - 4, 8, p.z, 46], L.k, easeOut); sh(V(p.x, 0, p.z), 40); }, [[0, 'owl', .5], [.2, 'crickets', .5]]);
 // 5 «wenn ich einschlafe,»: Mika en su cama, se le cierran los ojos; zzz
 shot(3.69, 'I', null, L => { kzS(L); lie(mika, KZX - 9, -7.4, 4.15, L); KZ.quilt.position.y = 4.6; cara(mika, L.T, L.lt < .4 ? { eyes: 'half', mouth: 'smile' } : { eyes: 'closed', mouth: 'smile' }); const h = hp(mika); zzz(h.clone().add(V(0, 1, 0)), L.T);
   cm([h.x + 5, h.y + 5, h.z + 6, h.x, h.y, h.z + 1, 44], [h.x + 3.6, h.y + 4, h.z + 4.6, h.x, h.y, h.z + 1, 42], L.k); sh(V(KZX - 9, 0, -4), 18); }, [[0, 'yawn_big', .4], [.4, 'zzz', .4]]);
@@ -73,13 +73,13 @@ shot(13.95, 'F', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; pos
   crowdAt(L, x, -15, 5, 5, 7, 41, { list: EX.slice(10), mode: i => i % 2 ? 'shock' : 'point', face: V(x, 3, -16), gap: 1.4 });
   cm([x + 2, 6.4, 2, x, 5, -16, 44], [x + 1, 6.2, -1, x, 5, -16, 42], L.k); sh(V(x, 0, -15), 22); }, [[0, 'film_roll', .5], [.1, 'clap', .6], [.4, 'clap', .6], [.5, 'gasp_old', .5]]);
 // 15 «war Bäcker Udo,»: plano medio de Udo aplaudiendo, la harina vuela; etiqueta con su nombre
-shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: 1.0, aRx: 1.0, aLz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aRz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aLe: 1.2, aRe: 1.2, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
-  const c = wpos(u.aL.hand).lerp(wpos(u.aR.hand), .5); dust(c, L.t0 + Math.floor(L.lt / .45) * .45, L.T, 8, .4); badge('tag', 'BÄCKER UDO', W / 2, H * .63, (L.lt - .15) / .3);
+shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: .6, aRx: .6, aLz: -.25 - Math.abs(Math.sin(L.T * 14)) * .3, aRz: -.25 - Math.abs(Math.sin(L.T * 14)) * .3, aLe: 1.5, aRe: 1.5, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
+  badge('tag', 'BÄCKER UDO', W / 2, H * .63, (L.lt - .15) / .3);
   const h = hp(u); cm([h.x + 3, h.y + .2, h.z + 12, h.x, h.y - 1.2, h.z, 42], [h.x + 2.4, h.y + .1, h.z + 10.4, h.x, h.y - 1.2, h.z, 40], L.k); sh(V(x, 0, -15), 14); }, [[.05, 'clap', .6], [.5, 'clap', .6], [.2, 'iris_pop', .4]]);
 // 16 «vor genau zwölf Jahren.»: cartel VERMISST en la pared, viejo y ondeando; «12 JAHRE»
 shot(16.25, 'R', null, L => { strasse(L, 'dusk'); const P = POSTER[0]; P.visible = true; P.position.set(12, 5.4, -13.2); P.rotation.set(0, 0, Math.sin(L.T * 3) * .03); P.scale.setScalar(1);
-  badge('red', '12 JAHRE', W / 2, H * .62, (L.lt - .25) / .3);
-  clearNear(12, 6, 8, 20); cm([13, 5.6, -3, 12, 5.2, -13.2, 42], [12.6, 5.5, -5.4, 12, 5.2, -13.2, 40], L.k); sh(V(12, 0, -13), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
+  badge('red', '12 JAHRE', W / 2, H * .1, (L.lt - .25) / .3);
+  clearNear(12, 6, 8, 20); cm([13, 5.4, -1, 12, 4.8, -13.2, 42], [12.6, 5.3, -3, 12, 4.8, -13.2, 40], L.k); sh(V(12, 0, -13), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
 // 17 «Seitdem hat ihn niemand mehr gesehen.»: de noche, la panadería cerrada; su gorro tirado en la acera; zoom lento
 shot(17.86, 'B', 'slow', L => { strasse(L, 'night'); const x = -234; show(HAT, x + 1, SW, -15, .4, .7); HAT.rotation.z = 1.3;
   cm([x + 4, 5, 2, x, 3, -16, 46], [x + 2, 3.4, -6, x + 1, 1.6, -15, 44], L.k); sh(V(x, 0, -14), 18); }, [[0, 'wind', .5], [.4, 'creepy_ting', .5]]);

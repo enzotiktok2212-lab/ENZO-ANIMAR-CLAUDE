@@ -10,7 +10,7 @@ for w in ks:
     else: B.append([w[0], w[1]])
 B = [[a - .03, b + .12] for a, b in B]
 sw = [w for w in W if w[2].startswith('Dann') and w[0] > 54]; sc = [w for w in W if w[2].startswith('Schneller')]
-B.append([sw[0][0], sc[0][1] + .5])   # la casa tiembla
+B.append([sw[0][0], min(sc[0][1] + .3, [w for w in W if w[0] > sc[0][0]][0][0] - .05)])   # la casa tiembla
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mix], capture_output=True, text=True).stdout)
 k = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/klatsch-sonido.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 k = k[int(.18 * SR):]   # quita el silencio del principio

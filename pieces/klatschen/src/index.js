@@ -193,7 +193,7 @@ function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'd
 function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
 // Mondtal de noche: farolas encendidas, ventanas con luz (o todas apagadas si o.dark)
 function mondS(L, o = {}) { use('MT'); POST.push(() => { const c = camera.position, t = CAMT, dx = t.x - c.x, dz = t.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of MT.LAMPS) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if ((d < 3.2 && u < 1) && l.visible) { l.visible = false; HIDDEN.push(l); } } }); night(o.fill ?? 26); scene.fog.density = .0016; MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .05 : (i % 3 ? .1 : 1.4)); }
-function kzS(L, o = {}) { use('KZ'); inside(.55, 18); FILL.color.setRGB(1, .82, .6); KZ.WN.p.material.map = KZ.WN.night; lp(0, KZX + 22, 14, 2, 30, 0xffd890, 40); lp(1, KZX - 1, 8, -8, o.lamp ?? 18, 0xffc870, 20); lp(2, KZX + 4, 9, -9, 40, 0x8aa8ff, 30); }
+function kzS(L, o = {}) { use('KZ'); inside(.55, 18); FILL.color.setRGB(1, .82, .6); KZ.WN.p.material.map = KZ.WN.night; KZ.CLOCK.userData.set('2:00', '#ff4a3a'); lp(0, KZX + 22, 14, 2, 30, 0xffd890, 40); lp(1, KZX - 1, 8, -8, o.lamp ?? 18, 0xffc870, 20); lp(2, KZX + 4, 9, -9, 40, 0x8aa8ff, 30); }
 function treppeS(L) { use('TR'); inside(.35, 10); }
 function flurS(L, o = {}) { use('FL'); inside(o.h ?? .35, o.fill ?? 12); FL.doorL.intensity = o.door ?? 40; }
 function waschS(L) { use('WK'); inside(.9, 26); }
@@ -262,7 +262,7 @@ shot(0, 'W', 'hook', L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16,
   pose(NB[0], X0, SW, -13.6, 0, L, [[0, { aLx: .4, aRx: .4 }], [.3, { aLx: 1.35, aRx: 1.35, aLz: -.12, aRz: -.12, aLe: 1.1, aRe: 1.1, lean: .05 }]], L.lt > .35 ? 'shock' : 'happy', { mouth: L.lt > .35 ? 'grimace' : 'open_smile' });
   crowdBox(L, X0 - 12, X0 + 12, -18.5, -15, 7, 3, { list: EX.slice(10), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6), avoid: [[X0, -13.6], [X0 + 4.4, -16.4], [X0 - 5, -16.4]] });
   crowdBox(L, X0 - 15, X0 - 6, -8, -4, 3, 7, { list: EX.slice(20), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) }); crowdBox(L, X0 + 6, X0 + 15, -8, -4, 3, 8, { list: EX.slice(24), mode: i => L.lt > .3 ? 'point' : 'walk', face: V(X0, 3, -13.6) });
-  cm([X0, 9, 22, X0, 4.6, -14, 48], [X0, 7.4, 12, X0, 4.4, -14, 46], L.k); sh(V(X0, 0, -12), 34); },
+  cm([X0, 8.6, 18, X0, 4.6, -14, 48], [X0, 7.4, 10, X0, 4.4, -14, 46], L.k); sh(V(X0, 0, -12), 34); },
   [[0, 'city_amb', .5], [.05, 'guitar', .5], [.3, 'gasp', .6], [.45, 'murmur', .4]]);
 // 2 «darfst du nicht in die Hände klatschen.»: de cerca, sus manos se juntan… y una señora le sujeta el brazo justo antes («PSST!»)
 shot(0.96, 'Z', null, L => { strasse(L, 'dusk'); const X0 = 25; clearNear(X0, 16, 8, 20); show(VERBOT[0], X0 + 3.4, SW, -17.4, 0);
@@ -279,7 +279,7 @@ shot(2.19, 'F', 'punch', L => { strasse(L, 'dusk'); const m = pose(NB[0], 25, SW
   [[0, 'freeze', .6], [.1, 'buzzer', .4]]);
 // 4 «jede Nacht,»: noche en Mondtal; la cámara vuela hacia la casa de Mika
 shot(2.83, 'R', null, L => { mondS(L); const p = hW(MD.pv);
-  cm([p.x + 46, 26, p.z + 34, p.x - 4, 8, p.z, 50], [p.x + 30, 17, p.z + 16, p.x - 4, 8, p.z, 46], L.k, easeOut); sh(V(p.x, 0, p.z), 40); }, [[0, 'owl', .5], [.2, 'crickets', .5]]);
+  cm([p.x + 26, 32, p.z + 40, p.x - 4, 8, p.z, 50], [p.x + 22, 15, p.z + 14, p.x - 4, 8, p.z, 46], L.k, easeOut); sh(V(p.x, 0, p.z), 40); }, [[0, 'owl', .5], [.2, 'crickets', .5]]);
 // 5 «wenn ich einschlafe,»: Mika en su cama, se le cierran los ojos; zzz
 shot(3.69, 'I', null, L => { kzS(L); lie(mika, KZX - 9, -7.4, 4.15, L); KZ.quilt.position.y = 4.6; cara(mika, L.T, L.lt < .4 ? { eyes: 'half', mouth: 'smile' } : { eyes: 'closed', mouth: 'smile' }); const h = hp(mika); zzz(h.clone().add(V(0, 1, 0)), L.T);
   cm([h.x + 5, h.y + 5, h.z + 6, h.x, h.y, h.z + 1, 44], [h.x + 3.6, h.y + 4, h.z + 4.6, h.x, h.y, h.z + 1, 42], L.k); sh(V(KZX - 9, 0, -4), 18); }, [[0, 'yawn_big', .4], [.4, 'zzz', .4]]);
@@ -329,13 +329,13 @@ shot(13.95, 'F', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; pos
   crowdAt(L, x, -15, 5, 5, 7, 41, { list: EX.slice(10), mode: i => i % 2 ? 'shock' : 'point', face: V(x, 3, -16), gap: 1.4 });
   cm([x + 2, 6.4, 2, x, 5, -16, 44], [x + 1, 6.2, -1, x, 5, -16, 42], L.k); sh(V(x, 0, -15), 22); }, [[0, 'film_roll', .5], [.1, 'clap', .6], [.4, 'clap', .6], [.5, 'gasp_old', .5]]);
 // 15 «war Bäcker Udo,»: plano medio de Udo aplaudiendo, la harina vuela; etiqueta con su nombre
-shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: 1.0, aRx: 1.0, aLz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aRz: -.2 - Math.abs(Math.sin(L.T * 14)) * .25, aLe: 1.2, aRe: 1.2, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
-  const c = wpos(u.aL.hand).lerp(wpos(u.aR.hand), .5); dust(c, L.t0 + Math.floor(L.lt / .45) * .45, L.T, 8, .4); badge('tag', 'BÄCKER UDO', W / 2, H * .63, (L.lt - .15) / .3);
+shot(15.21, 'S', null, L => { strasse(L, 'day'); recuerdo(); const x = -234; const u = pose(udo, x, SW, -16, .1, L, { aLx: .6, aRx: .6, aLz: -.25 - Math.abs(Math.sin(L.T * 14)) * .3, aRz: -.25 - Math.abs(Math.sin(L.T * 14)) * .3, aLe: 1.5, aRe: 1.5, headY: Math.sin(L.T * 3) * .1 }, 'joy', { mouth: 'laugh' });
+  badge('tag', 'BÄCKER UDO', W / 2, H * .63, (L.lt - .15) / .3);
   const h = hp(u); cm([h.x + 3, h.y + .2, h.z + 12, h.x, h.y - 1.2, h.z, 42], [h.x + 2.4, h.y + .1, h.z + 10.4, h.x, h.y - 1.2, h.z, 40], L.k); sh(V(x, 0, -15), 14); }, [[.05, 'clap', .6], [.5, 'clap', .6], [.2, 'iris_pop', .4]]);
 // 16 «vor genau zwölf Jahren.»: cartel VERMISST en la pared, viejo y ondeando; «12 JAHRE»
 shot(16.25, 'R', null, L => { strasse(L, 'dusk'); const P = POSTER[0]; P.visible = true; P.position.set(12, 5.4, -13.2); P.rotation.set(0, 0, Math.sin(L.T * 3) * .03); P.scale.setScalar(1);
-  badge('red', '12 JAHRE', W / 2, H * .62, (L.lt - .25) / .3);
-  clearNear(12, 6, 8, 20); cm([13, 5.6, -3, 12, 5.2, -13.2, 42], [12.6, 5.5, -5.4, 12, 5.2, -13.2, 40], L.k); sh(V(12, 0, -13), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
+  badge('red', '12 JAHRE', W / 2, H * .1, (L.lt - .25) / .3);
+  clearNear(12, 6, 8, 20); cm([13, 5.4, -1, 12, 4.8, -13.2, 42], [12.6, 5.3, -3, 12, 4.8, -13.2, 40], L.k); sh(V(12, 0, -13), 14); }, [[.1, 'paper', .6], [.25, 'pop', .4], [0, 'wind', .4]]);
 // 17 «Seitdem hat ihn niemand mehr gesehen.»: de noche, la panadería cerrada; su gorro tirado en la acera; zoom lento
 shot(17.86, 'B', 'slow', L => { strasse(L, 'night'); const x = -234; show(HAT, x + 1, SW, -15, .4, .7); HAT.rotation.z = 1.3;
   cm([x + 4, 5, 2, x, 3, -16, 46], [x + 2, 3.4, -6, x + 1, 1.6, -15, 44], L.k); sh(V(x, 0, -14), 18); }, [[0, 'wind', .5], [.4, 'creepy_ting', .5]]);
@@ -445,10 +445,11 @@ shot(51.88, 'G', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, .8); const
 // 44 «Ich klopfte.»: llama con los nudillos: TOK TOK
 shot(53.03, 'W', null, L => { flurS(L, { door: 60 }); const kn = Math.abs(Math.sin(L.lt * 10)); const m = pose(mika, FLX + 1, 0, DOORZ + 2.4, PI + .15, L, { aRx: 1.7 + kn * .25, aRe: 1.2 - kn * .3, aRz: .3, lean: .05, headY: -.3 }, 'worried', { mouth: 'flat' }); torch(m, 0);
   if (L.lt > .1) badge('big', 'TOK TOK', W / 2, H * .2, (L.lt - .1) / .25, 1, .8);
-  cm([FLX + 4.4, 5.8, DOORZ + 8, FLX + .4, 4.8, DOORZ + .6, 46], [FLX + 4, 5.6, DOORZ + 7.2, FLX + .4, 4.8, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
+  cm([FLX + 4.4, 7.4, DOORZ + 8.4, FLX + .4, 4.6, DOORZ + .6, 46], [FLX + 4, 7.2, DOORZ + 7.6, FLX + .4, 4.6, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
 // 45 «Es hörte auf.»: la puerta, quieta; la luz de debajo se apaga poco a poco
 shot(53.80, 'B', null, L => { flurS(L, { door: lerp(60, 8, easeOut(L.k)) }); FL.glow.material.color.setRGB(2.4 * (1 - L.k * .7), 1.9 * (1 - L.k * .7), 1.3 * (1 - L.k * .7));
-  cm([FLX - .4, 4, DOORZ + 9, FLX, 3, DOORZ, 44], [FLX - .3, 4, DOORZ + 8, FLX, 3, DOORZ, 42], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
+  const m = pose(mika, FLX + 1, 0, DOORZ + 2.6, PI + .15, L, { aRx: .4, headX: .1 }, 'worried'); torch(m, 0);
+  cm([FLX - 3, 7, DOORZ + 9, FLX + .4, 4.4, DOORZ + .6, 46], [FLX - 2.6, 6.8, DOORZ + 8.2, FLX + .4, 4.4, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
 // 46 «Stille.»: cara de Mika en silencio, solo parpadea; viñeta
 shot(54.42, 'F', null, L => { flurS(L, { door: 6 }); grade.uniforms.vig.value = .6; const m = pose(mika, FLX + .4, 0, DOORZ + 6.4, PI, L, { aRx: .3 }, 'worried', { mouth: 'flat', eyes: L.lt > .3 && L.lt < .38 ? 'closed' : 'side_l' }); torch(m, 0);
   doorCam(m, 4.8, 4.2, -.8, L.k, .3, 44); }, [[0, 'heartbeat', .4]]);

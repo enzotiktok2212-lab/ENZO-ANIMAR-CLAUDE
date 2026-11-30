@@ -12,4 +12,7 @@ Reintento programado cada hora (tarea «Reintento klatschen (cada hora)», trig_
 ## Estado
 - [x] Guion, voz recortada y sincronizada.
 - [x] 59 planos escritos (src/p/0h.js ayudas, a.js…d.js). Mundo extra: src/kwelt.js (pasillo con puerta MAMA & PAPA, lavadero, detector, carteles, linterna).
-- [ ] Revisión de todos los planos, mezcla (klatsch-sonido al nivel de la voz en las ráfagas y la casa temblando), render, portadas, descripción, entrega.
+- [x] Revisión de los 59 planos al 12, 50 y 85 % y corrección.
+- [x] Mezcla: `node cues.mjs; python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav; python3 klatsch_pista.py renders/mezcla.wav renders/mezcla-k.wav; python3 marca.py renders/mezcla-k.wav audio/campanita-recortada.wav renders/mezcla-marca.wav; ffmpeg -y -i renders/mezcla-marca.wav -af afade=t=out:st=70.8:d=1 renders/mezcla-final.wav` (−11,8 LUFS).
+- [ ] Render en marcha: `setsid nohup ./watchdog.sh >> renders/watchdog.log 2>&1 < /dev/null & disown` (idempotente; al acabar llama a finish.sh → renders/klatschen.mp4). Contenedor nuevo: rehacer la mezcla antes.
+- [ ] Portadas y descripción; entrega (vídeo + portada + descripción); borrar el reintento programado.

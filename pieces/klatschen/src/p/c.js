@@ -45,10 +45,11 @@ shot(51.88, 'G', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, .8); const
 // 44 «Ich klopfte.»: llama con los nudillos: TOK TOK
 shot(53.03, 'W', null, L => { flurS(L, { door: 60 }); const kn = Math.abs(Math.sin(L.lt * 10)); const m = pose(mika, FLX + 1, 0, DOORZ + 2.4, PI + .15, L, { aRx: 1.7 + kn * .25, aRe: 1.2 - kn * .3, aRz: .3, lean: .05, headY: -.3 }, 'worried', { mouth: 'flat' }); torch(m, 0);
   if (L.lt > .1) badge('big', 'TOK TOK', W / 2, H * .2, (L.lt - .1) / .25, 1, .8);
-  cm([FLX + 4.4, 5.8, DOORZ + 8, FLX + .4, 4.8, DOORZ + .6, 46], [FLX + 4, 5.6, DOORZ + 7.2, FLX + .4, 4.8, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
+  cm([FLX + 4.4, 7.4, DOORZ + 8.4, FLX + .4, 4.6, DOORZ + .6, 46], [FLX + 4, 7.2, DOORZ + 7.6, FLX + .4, 4.6, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
 // 45 «Es hörte auf.»: la puerta, quieta; la luz de debajo se apaga poco a poco
 shot(53.80, 'B', null, L => { flurS(L, { door: lerp(60, 8, easeOut(L.k)) }); FL.glow.material.color.setRGB(2.4 * (1 - L.k * .7), 1.9 * (1 - L.k * .7), 1.3 * (1 - L.k * .7));
-  cm([FLX - .4, 4, DOORZ + 9, FLX, 3, DOORZ, 44], [FLX - .3, 4, DOORZ + 8, FLX, 3, DOORZ, 42], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
+  const m = pose(mika, FLX + 1, 0, DOORZ + 2.6, PI + .15, L, { aRx: .4, headX: .1 }, 'worried'); torch(m, 0);
+  cm([FLX - 3, 7, DOORZ + 9, FLX + .4, 4.4, DOORZ + .6, 46], [FLX - 2.6, 6.8, DOORZ + 8.2, FLX + .4, 4.4, DOORZ + .6, 44], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
 // 46 «Stille.»: cara de Mika en silencio, solo parpadea; viñeta
 shot(54.42, 'F', null, L => { flurS(L, { door: 6 }); grade.uniforms.vig.value = .6; const m = pose(mika, FLX + .4, 0, DOORZ + 6.4, PI, L, { aRx: .3 }, 'worried', { mouth: 'flat', eyes: L.lt > .3 && L.lt < .38 ? 'closed' : 'side_l' }); torch(m, 0);
   doorCam(m, 4.8, 4.2, -.8, L.k, .3, 44); }, [[0, 'heartbeat', .4]]);
