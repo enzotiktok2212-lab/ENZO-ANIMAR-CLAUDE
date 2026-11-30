@@ -17,4 +17,4 @@ Reintento programado cada hora (tarea «Reintento klatschen (cada hora)», trig_
 - [ ] Render en marcha: `setsid nohup ./watchdog.sh >> renders/watchdog.log 2>&1 < /dev/null & disown` (idempotente; al acabar llama a finish.sh → renders/klatschen.mp4). Contenedor nuevo: rehacer la mezcla antes.
 - [x] Portadas (src/cover/portadas.js; `python3 armar_cover.py && node cover.mjs`) y descripcion.md hechas.
 - Render repartido: aquí `./rango.sh 0 240 4`; sesiones «klatschen render 1…8» suben renders/partes a claude/klatschen-render-1…8 (tramos de 240 desde 240). Al acabar: para N en 1..8 `git fetch origin claude/klatschen-render-N && git checkout FETCH_HEAD -- pieces/klatschen/renders/partes`; `./juntar.sh renders/partes`; comprobar 2154 fotogramas; `./finish.sh`.
-- [ ] Entrega (vídeo + portada + descripción); borrar el reintento programado.
+- [x] Entrega 30-11 06:50 UTC: renders/klatschen.mp4 (71,8 s, 2154 fotogramas, −11,9 LUFS) + portadas + descripción (copia en entrega/, fuera de git). (vídeo + portada + descripción); borrar el reintento programado.
