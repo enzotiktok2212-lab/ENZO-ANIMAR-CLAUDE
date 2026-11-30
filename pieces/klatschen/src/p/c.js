@@ -1,56 +1,59 @@
-// ---------- c: patios, vías, tranvía y el hombre de enfrente (47,76 – 67,16 s) ----------
-function hoodOn(ch) { ch.props.hood.visible = true; ch.props.muetze.visible = false; }
-const sneakP = (T, i = 0) => { const p = Math.sin(T * 7 + i); return { crouch: .35, lean: .35, aLx: .6 + p * .3, aRx: .6 - p * .3, aLe: 1.1, aRe: 1.1, lLx: -p * .5, lRx: p * .5, lLk: .6 + Math.max(0, p) * .6, lRk: .6 + Math.max(0, -p) * .6, headX: -.1 }; };
-function sneak(ch, L, x, z, ry, sp = 1.6, o = {}) { const d = sp * L.lt; put(ch, x + Math.sin(ry) * d, o.y ?? 0, z + Math.cos(ry) * d, ry); actuar(ch, 0, [[0, { ...sneakP(L.T), headY: Math.sin(L.T * 2.2) * .5, ...(o.pose || {}) }]], { T: L.T }); cara(ch, L.T, { expr: o.expr || 'worried', mouth: 'flat' }); return ch; }
-// tranvía: Greta sentada (BAX - 3.4, z = -2.6, mira a +z) y el hombre enfrente (z = +2.6, mira a -z)
-const GS = [BAX - 3.4, 2.3, -1.69], MS = [BAX - 3.4, 2.3, 1.69];
-function gretaSitzt(L, p = {}, expr = 'worried', ex = {}) { sit(gretaM, GS[0], GS[1], GS[2], 0, L, { aLx: .9, aRx: .9, aLe: .9, aRe: .9, aLz: .15, aRz: -.15, ...p }); hoodOn(gretaM); cara(gretaM, L.T, { expr, ...ex }); }
-function mannSitzt(L, p = {}, expr = 'sus', ex = {}) { sit(mann, MS[0], MS[1], MS[2], PI, L, { aLx: .7, aRx: .7, aLe: 1, aRe: 1, ...p }); cara(mann, L.T, { expr, ...ex }); }
-function pasajeros(L) { const seats = [[BAX + 3.4, 12.6, PI], [BAX + 3.4, 5.46, 0], [BAX - 3.4, 8.84, PI], [BAX + 3.4, -15.99, 0]]; seats.forEach(([x, z, ry], i) => { sit(NB[20 + i], x, 2.3, z, ry, L, { headX: .3, aLx: .8, aRx: .8, aLe: 1.2, aRe: 1.2 }); cara(NB[20 + i], L.T, { expr: i % 2 ? 'tired' : 'neutral', eyes: i % 2 ? 'closed' : undefined }); }); }
-
-// 40 «Also meidet Greta die Straßen.»: en la acera, Greta ve una patrulla al fondo, da media vuelta y se mete en un portal oscuro
-shot(47.76, 'W', null, L => { strasse(L, 'dusk'); const k = clamp(L.lt / .7); const c = walk(gretaM, L, 4, 15.5, lerp(PI / 2, -PI / 2 + .6, k), k < 1 ? 0 : 2.6, 0, { y: SW, expr: 'worried' }); hoodOn(gretaM);
-  for (let i = 0; i < 2; i++) pose(WA[i], 30 + i * 4, SW, 15 + i, -PI / 2, L, { aRx: .5 }, 'sus'); show(CARS[0], 36, 0, 8, -.2); CARS[0].userData.set(L.T);
-  const gp = gretaM.root.position; cm([gp.x + 11, 5.4, gp.z - 8, gp.x, 3, gp.z, 46], [gp.x + 9.5, 5.2, gp.z - 7.4, gp.x, 3, gp.z, 44], L.k); }, [[0, 'footsteps_fast', .7], [.3, 'siren_far', .5]]);
-// 41 «Sie schleicht durch Hinterhöfe»: patio trasero de noche: se agacha entre cubos de basura y ropa tendida, charcos
-shot(49.36, 'S', null, L => { hinterhof(L, 'night'); sneak(gretaM, L, HX - 2, 12, PI, 2.4); hoodOn(gretaM); lp(0, HX + 8, 14, 0, 70, 0xffc880, 50); lp(1, HX - 8, 14, -20, 50, 0xa8c8ff, 50);
-  const p = gretaM.root.position; cm([p.x + 6, 4, p.z - 9, p.x, 2.6, p.z, 46], [p.x + 5, 3.6, p.z - 8, p.x, 2.6, p.z, 44], L.k); }, [[0, 'sneak_steps', .8], [.4, 'cat_meow', .4]]);
-// 42 «bis zu den Gleisen,»: llega a la valla; detrás, las vías del tren; se cuela por un hueco
-shot(50.58, 'Z', null, L => { hinterhof(L, 'night'); const k = clamp(L.lt / 1); sneak(gretaM, { ...L, lt: k * .9 }, HX + 2, -80, PI, 6); hoodOn(gretaM); lp(0, HX, 10, -92, 80, 0xa8c8ff, 60);
-  cm([HX - 6, 5, -66, HX + 2, 2.6, -90, 46], [HX - 5, 4.6, -70, HX + 2, 2.6, -92, 44], L.k); badge('tag', 'GLEISE', W / 2, H * .16, (L.lt - .3) * 4, 1, .8); }, [[0, 'fence_rattle', .8], [.5, 'gravel_steps', .6]]);
-// 43 «weit weg von allen Menschen,»: plano aéreo: una figurita diminuta camina sola entre las vías; la ciudad iluminada a lo lejos
-shot(51.64, 'W', null, L => { hinterhof(L, 'night'); walk(gretaM, L, HX - 40, -104, PI / 2, 3, 0, { expr: 'sad' }); hoodOn(gretaM); lp(0, HX - 30, 20, -104, 120, 0xa8c8ff, 90);
-  cm([HX - 70, 50, -60, HX - 34, 0, -104, 44], [HX - 60, 46, -66, HX - 30, 0, -104, 42], L.k); }, [[0, 'wind_night', .7]]);
-// 44 «und steigt in die Straßenbahn.»: la parada: el tranvía amarillo llega; Greta sube por la puerta iluminada
-shot(53.16, 'C', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(80, 66, easeOut(clamp(L.lt / .6))), 0, -3, -PI / 2, 1.6); const k = clamp((L.lt - .2) / .8); walk(gretaM, { ...L, lt: k * .9 }, 56, -13.5, 0, 3, 0, { expr: 'worried', y: SW }); hoodOn(gretaM);
-  cm([42, 5.4, -17.5, 58, 3.5, -8, 46], [43, 5.2, -17, 58, 3.5, -8, 44], L.k); }, [[0, 'tram_bell', .9], [.3, 'tram_door', .7]]);
-// 45 «Doch der Mann gegenüber»: dentro del tranvía: Greta sentada; frente a ella, el hombre de abrigo gris la mira
-shot(54.34, 'W', null, L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headX: .3 }); mannSitzt(L, { headX: .15 }, 'sus', { mouth: 'flat' });
-  cm([BAX + 4.7, 3.9, 1, BAX - 3.4, 3.3, 0, 52], [BAX + 4.5, 3.8, .6, BAX - 3.4, 3.3, 0, 50], L.k); }, [[0, 'tram_rumble', .8]]);
-// 46 «starrt viel zu lange»: primer plano del hombre: no parpadea; zoom lento
-shot(55.38, 'I', 'slow', L => { bahnS(L); gretaSitzt(L); mannSitzt(L, { headX: .25 }, 'sus', { eyes: 'squint', mouth: 'flat', noBlink: true }); const h = hp(mann);
-  cm([BAX + 1.8, 4, -1.6, h.x, h.y, h.z, 48], [BAX + 1, 3.9, -1, h.x, h.y, h.z, 42], L.k); }, []);
-// 47 «auf ihre Hände.»: sus manos sobre las rodillas (finas, con las uñas cuidadas), vistas por encima del hombro de él
-shot(56.38, 'S', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + .8, 4.6, 1.4, h.x, h.y, h.z, 46], [BAX + .5, 4.4, 1.2, h.x, h.y, h.z, 42], L.k); DOF = .4; }, [[0, 'heartbeat', .6]]);
-// 48 «Auf ihre zarten Handgelenke.»: primerísimo plano de las muñecas delgadas; latido en rojo
-shot(57.29, 'Z', 'slow', L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }); mannSitzt(L, { headX: .45 }, 'sus');
-  const h = wpos(gretaM.aR.hand); cm([BAX + .6, 4.4, 1.4, h.x, h.y, h.z, 46], [BAX + .3, 4.2, 1.2, h.x, h.y, h.z, 42], L.k); DOF = .5; pulse(L.T, .45); }, [[0, 'heartbeat', .9]]);
-// 49 «Ganz langsam zieht sie die Ärmel darüber»: las mangas de la parka bajan despacio hasta tapar las manos
-shot(58.78, 'F', null, L => { bahnS(L); gretaSitzt(L, { aLx: .95, aRx: .95, aLe: 1.1, aRe: 1.1, aLz: .05, aRz: -.05 }, 'worried'); mannSitzt(L, { headX: .45 }, 'sus'); const k = easeInOut(clamp(L.lt / 2));
-  for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) { cf.visible = true; cf.position.y = lerp(1.4, .35, k); }
-  const h = wpos(gretaM.aL.hand).lerp(wpos(gretaM.aR.hand), .5); cm([BAX + .4, 4.4, 1.3, h.x, h.y, h.z, 44], [BAX + .1, 4.2, 1.1, h.x, h.y, h.z, 40], L.k); DOF = .4; }, [[0, 'cloth_slide', .8]]);
-// 50 «und dreht den Kopf zum Fenster.»: plano de frente: gira la cabeza hacia la ventana; las luces de la ciudad pasan
-shot(61.15, 'R', null, L => { bahnS(L); pasajeros(L); const k = easeInOut(clamp(L.lt / .8)); gretaSitzt(L, { headY: lerp(0, -1.0, k), headX: .1 }, 'worried'); for (const cf of [gretaM.props.cuffsL, gretaM.props.cuffsR]) cf.visible = true; mannSitzt(L, { headX: .3 }, 'sus');
-  const h = hp(gretaM); cm([BAX + 4.6, 4, -2.8, h.x, h.y - .3, h.z, 44], [BAX + 4.4, 3.9, -2.4, h.x, h.y - .3, h.z, 40], L.k); }, [[0, 'tram_rumble', .7]]);
-// 51 «Nächste Haltestelle.»: la pantalla del tranvía: NÄCHSTE HALTESTELLE (naranja); gong
-shot(62.84, 'C', 'punch', L => { bahnS(L); pasajeros(L); gretaSitzt(L, { headY: -1 }); mannSitzt(L); cm([BAX, 4.2, -9.6, BAX, 5.5, -19.3, 50], [BAX, 4.3, -10.6, BAX, 5.5, -19.3, 48], L.k); }, [[0, 'gong', .9]]);
-// 52 «Er steht auf…»: el hombre se levanta despacio, sin dejar de mirarla (plano desde abajo, desde ella)
-shot(63.77, 'S', 'slow', L => { bahnS(L); gretaSitzt(L, { headY: -.6, headX: -.2 }, 'scared', { mouth: 'flat' }); const k = easeInOut(clamp(L.lt / .5));
-  put(mann, MS[0], lerp(sitY(mann, MS[1]), 0, k), MS[2] + k * .6, PI); actuar(mann, 0, [[0, { lLx: lerp(1.5, 0, k), lRx: lerp(1.5, 0, k), lLk: lerp(1.5, 0, k), lRk: lerp(1.5, 0, k), headX: .35, aLx: .3, aRx: .3 }]], { T: L.T, weight: false }); cara(mann, L.T, { expr: 'sus', eyes: 'squint', mouth: 'flat' });
-  const h = hp(mann); cm([BAX + 2, 2.8, -1.6, h.x, h.y - .4, h.z, 52], [BAX + 1.8, 2.8, -1.4, h.x, h.y - .2, h.z, 50], L.k); }, [[0, 'seat_creak', .8]]);
-// 53 «und steigt aus.»: exterior: el tranvía en la parada; el hombre baja y se queda en el andén mirando; el tranvía arranca
-shot(64.33, 'W', null, L => { strasse(L, 'night'); show(BAHN_X, lerp(66, 54, easeIn(clamp((L.lt - .3) / .8))), 0, -3, -PI / 2, 1.6); walk(mann, L, 58, -7.4, PI, 2.4, 0, { expr: 'sus' });
-  cm([46, 5, -17.5, 58, 3.5, -9, 44], [47, 5, -17, 58, 3.5, -9, 42], L.k); }, [[0, 'tram_door', .8], [.5, 'tram_leave', .7]]);
-// 54 «Ihr Herz hämmert bis zum Hals.»: primer plano de Greta: sudor, respiración agitada; latido rojo
-shot(65.45, 'Z', 'slow', L => { bahnS(L); gretaSitzt(L, { headX: .05 }, 'scared', { mouth: Math.sin(L.T * 10) > 0 ? 'o' : 'flat' }); sweat(gretaM, L.T, 2); const h = hp(gretaM); cm([BAX + 1.4, 3.9, 1.4, h.x, h.y, h.z, 46], [BAX + .6, 3.8, .8, h.x, h.y, h.z, 40], L.k); pulse(L.T, .6); }, [[0, 'heartbeat_fast', 1]]);
+// ---------- c: dentro de casa: escalera, pasillo y la puerta de Mama & Papa (38,96 – 56,21 s) ----------
+// Treppe (TRX): escalones del k = 0 (arriba, y ≈ 26.3, z = 0) al k = 13 (abajo, y ≈ 1.6, z = -31.2); se sube mirando a +z.
+const stepY = k => 26 - k * 1.9 + .3, stepZ = k => -k * 2.4;
+// Flur (FLX): pasillo a lo largo de -z; la puerta de los padres en z = -29.7 (x ∈ [-3, 3]); la lámpara FL.LAMP en z = -16.
+const DOORZ = -29.7;
+// cámara entre la puerta y Mika, mirándole a la cara (nunca detrás de la puerta): d0→d1 distancia, side desplazamiento lateral
+function doorCam(m, d0, d1, side, k, dy = .3, fov = 40) { const h = hp(m); const d = Math.min(lerp(d0, d1, easeInOut(clamp(k))), h.z - DOORZ - .9); cam([h.x + side, h.y + dy, h.z - d], [h.x, h.y - .35, h.z], fov); }
+function flurShake(L, amt = 1) { FL.LAMP.rotation.z = Math.sin(L.T * 9) * .12 * amt; FL.LAMP.rotation.x = Math.sin(L.T * 7) * .06 * amt; FL.PICS.forEach((p, i) => p.rotation.z = Math.sin(L.T * 30 + i) * .05 * amt + (i % 2 ? .08 : -.06) * amt); FL.VASE.position.y = 4 + Math.abs(Math.sin(L.T * 26)) * .25 * amt; FL.DOOR.rotation.y = Math.sin(L.T * 40) * .01 * amt; }
+// 34 «KLATSCH! KLATSCH! KLATSCH!»: abajo de la escalera: el plafón se balancea, el cuadro tiembla, Mika mira arriba con cada golpe
+shot(38.96, 'C', 'punch', L => { treppeS(L); const j = WORDS.filter(w => /KLATSCH/.test(w[2]) && w[0] <= L.T).pop(); const d = j ? L.T - j[0] : 9;
+  const m = pose(mika, TRX, stepY(13), stepZ(13) - 1.2, 0, L, [[0, { aRx: 1.2, aRe: .3, headX: -.4 }], [.2, { ...GEST.recoil, aRx: 1.2, aRe: .3, headX: -.5 }]], 'shock', { mouth: d < .25 ? 'o' : 'grimace', eyes: 'wide' }); torch(m, 1, -.6);
+  m.root.position.y += d < .15 ? (1 - d / .15) * .2 : 0; klatschFX(L, 38.9, 40.7, { pos: [[.3, .16], [.7, .24], [.5, .1]] }); klatschHit(L, 38.9, 40.7);
+  const h = hp(m); cm([h.x + 2, h.y - 1.6, h.z + 8, h.x, h.y + 1, h.z, 52], [h.x + 1.4, h.y - 1.2, h.z + 6.6, h.x, h.y + 1.2, h.z, 50], L.k); sh(V(TRX, 0, -30), 20); }, [[.05, 'shake', .5]]);
+// 35 «Es kam von oben.»: contrapicado escalera arriba: luz cálida al final, Mika de espaldas apuntando la linterna arriba
+shot(40.73, 'S', null, L => { treppeS(L); const m = pose(mika, TRX + .6, stepY(13), stepZ(13) - 1, .1, L, { aRx: 2.2, aRe: .1, headX: -.5 }, 'worried'); torch(m, 1);
+  const h = hp(m); cm([h.x + 2.2, h.y - 1.6, h.z - 4.6, TRX, 22, -2, 50], [h.x + 2, h.y - 1.2, h.z - 3.6, TRX, 23, -2, 48], L.k); sh(V(TRX, 0, -20), 26); }, [[0, 'whoosh_up', .4], [.3, 'creepy_ting', .4]]);
+// 36 «Ich hatte Angst, es meinen Eltern zu sagen.»: subiendo despacio, escalón a escalón, sudando; cámara delante bajando
+shot(41.76, 'R', null, L => { treppeS(L); const k = lerp(11, 8, L.k); const kk = Math.floor(k); const fr = k - kk; const y = lerp(stepY(kk), stepY(kk + 1), 1 - fr), z = lerp(stepZ(kk), stepZ(kk + 1), 1 - fr);
+  const m = put(mika, TRX, y, z - .6, 0); actuar(m, 0, [[0, { ...climbP(L.T * .6, 0), aRx: 1.4, aRe: .2, aLx: .4, lean: .15 }]], { T: L.T }); cara(m, L.T, { expr: 'worried', mouth: 'grimace' }); sweat(m, L.T, 2); torch(m, 1, -.2);
+  const h = hp(m); cm([h.x + 1.6, h.y + 2, h.z + 9, h.x, h.y - .6, h.z, 46], [h.x + 1.2, h.y + 1.8, h.z + 7.6, h.x, h.y - .6, h.z, 44], L.k); sh(V(TRX, 0, -14), 20); }, [[0, 'wood_creak', .6], [.7, 'wood_creak', .5], [1.3, 'gulp', .5]]);
+// 37 «Aber je näher ich ihrem Zimmer kam,»: pasillo de arriba: Mika avanza de puntillas hacia la puerta del fondo, travelling detrás-lateral
+shot(43.68, 'W', null, L => { flurS(L, { door: 30 }); const z = lerp(2, -12, L.k); const m = put(mika, FLX + .6, 0, z, PI); actuar(m, 0, [[0, { ...tipP(L.T), aRx: 1.2, aRe: .3 }]], { T: L.T }); cara(m, L.T, { expr: 'worried', mouth: 'flat' }); torch(m, 1, -.15);
+  flurShake(L, .2); cm([FLX - 3.4, 6.6, z + 9, FLX, 4.6, DOORZ, 46], [FLX - 3, 6.4, z + 8, FLX, 4.6, DOORZ, 46], 0); sh(V(FLX, 0, z - 8), 24); }, [[0, 'steps', .3], [.6, 'wood_creak', .4]]);
+// 38 «desto lauter wurde es.»: la puerta MAMA & PAPA de frente: vibra, la luz de debajo late, ondas cada vez más grandes
+shot(45.48, 'Z', 'slow', L => { flurS(L, { door: 40 + Math.abs(Math.sin(L.T * 12)) * 40 }); flurShake(L, .5 + L.k * .5); rings(V(FLX, 5, DOORZ + .5), L.T, 4, .5 + L.k * .9);
+  cm([FLX + .4, 5.4, -14, FLX, 5.2, DOORZ, 46], [FLX + .3, 5.4, -19, FLX, 5.4, DOORZ, 44], L.k); sh(V(FLX, 0, -24), 16); }, [[0, 'hum_low', .5]]);
+// 39 «KLATSCH! KLATSCH!»: plano del pasillo: cuadros torcidos, la lámpara se balancea, el jarrón salta; Mika da un salto atrás
+shot(46.81, 'C', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, 1.6); const m = pose(mika, FLX - .4, 0, -14, PI + .2, L, [[0, GEST.recoil]], 'shock', { mouth: 'o', eyes: 'wide' }); torch(m, 1, .1); saltar(m, L.lt, 0, { h: 1, dur: .3 });
+  klatschFX(L, 46.8, 48, { pos: [[.32, .16], [.68, .24]] }); klatschHit(L, 46.8, 48);
+  cm([FLX + 3.6, 7, -4, FLX - .4, 4.6, -18, 50], [FLX + 3.2, 6.8, -5.4, FLX - .4, 4.6, -18, 48], L.k); sh(V(FLX, 0, -16), 22); }, [[0, 'shake', .5], [.3, 'glass_rattle', .4]]);
+// 40 «Es kam aus dem Schlafzimmer»: primer plano del cartel MAMA & PAPA (corazón), la puerta tiembla
+shot(48.00, 'F', null, L => { flurS(L, { door: 60 }); flurShake(L, .4); const s = hW(FL.sign);
+  cm([s.x + .6, s.y - .2, s.z + 6, s.x, s.y, s.z, 40], [s.x + .4, s.y - .1, s.z + 4.6, s.x, s.y, s.z, 38], L.k); sh(s, 10); }, [[0, 'flash', .4], [.2, 'heartbeat', .5]]);
+// 41 «von Mama und Papa.»: Mika traga saliva, sudando, la luz cálida de la rendija le ilumina la cara desde abajo
+shot(49.12, 'S', null, L => { flurS(L, { door: 70 }); const m = pose(mika, FLX + .4, 0, DOORZ + 5, PI, L, { aRx: 1.2, aRe: .3, headX: .05 }, 'worried', { mouth: L.lt > .5 ? 'grimace' : 'o' }); torch(m, 1, .3); sweat(m, L.T, 2);
+  doorCam(m, 4, 3.4, 1, L.k, -.1); }, [[.45, 'gulp', .7]]);
+// 42 «Ich drückte mein Ohr an die Tür.»: de perfil: pega la oreja a la puerta, ojos cerrados para escuchar
+shot(50.25, 'I', null, L => { flurS(L, { door: 60 }); const m = pose(mika, FLX + .6, 0, DOORZ + 1.4 - (1 - easeOut(clamp(L.lt / .5))) * 1.2, PI - 1.35, L, [[0, { aRx: .6, aRe: .8 }], [.5, { aLx: 1.7, aLz: -.3, aLe: 1.2, lean: .1, headZ: -.25, aRx: .4 }]], 'worried', { eyes: L.lt > .5 ? 'closed' : 'normal', mouth: 'flat' }); torch(m, 0);
+  const h = hp(m); cm([h.x + 6.4, h.y + .4, h.z + 2.4, h.x, h.y - .3, h.z - .3, 40], [h.x + 5.2, h.y + .3, h.z + 1.6, h.x, h.y - .3, h.z - .3, 38], L.k); sh(V(FLX, 0, DOORZ + 2), 12); }, [[.3, 'cloth', .5], [.5, 'silence_tick', .4]]);
+// 43 «KLATSCH! KLATSCH!»: primerísimo plano: con cada golpe la cara rebota contra la puerta y abre los ojos de par en par
+shot(51.88, 'G', 'punch', L => { flurS(L, { door: 90 }); flurShake(L, .8); const j = WORDS.filter(w => /KLATSCH/.test(w[2]) && w[0] <= L.T).pop(); const d = j ? L.T - j[0] : 9;
+  const m = pose(mika, FLX + .6 + (d < .15 ? (1 - d / .15) * .5 : 0), 0, DOORZ + 1.4, PI - 1.35, L, { aLx: 1.7, aLz: -.3, aLe: 1.2, headZ: -.2 }, 'shock', { eyes: 'wide', mouth: 'o' });
+  klatschFX(L, 51.8, 53, { pos: [[.3, .18], [.7, .26]] }); klatschHit(L, 51.8, 53);
+  const h = hp(m); cm([h.x + 4, h.y + .2, h.z + 1.4, h.x, h.y - .2, h.z - .4, 40], [h.x + 3.4, h.y + .2, h.z + 1, h.x, h.y - .2, h.z - .4, 38], L.k); sh(V(FLX, 0, DOORZ + 2), 12); }, []);
+// 44 «Ich klopfte.»: llama con los nudillos: TOK TOK
+shot(53.03, 'W', null, L => { flurS(L, { door: 60 }); const kn = Math.abs(Math.sin(L.lt * 10)); const m = pose(mika, FLX + 1.4, 0, DOORZ + 3.4, PI + .2, L, { aRx: 1.7 + kn * .25, aRe: 1.2 - kn * .3, aRz: -.2, lean: .05 }, 'worried', { mouth: 'flat' }); torch(m, 0);
+  if (L.lt > .1) badge('big', 'TOK TOK', W / 2, H * .2, (L.lt - .1) / .25, 1, .8);
+  cm([FLX + 6, 6, DOORZ + 9, FLX + .6, 5, DOORZ + 1, 44], [FLX + 5.4, 5.8, DOORZ + 8, FLX + .6, 5, DOORZ + 1, 42], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.08, 'knock', .8], [.38, 'knock', .8]]);
+// 45 «Es hörte auf.»: la puerta, quieta; la luz de debajo se apaga poco a poco
+shot(53.80, 'B', null, L => { flurS(L, { door: lerp(60, 8, easeOut(L.k)) }); FL.glow.material.color.setRGB(2.4 * (1 - L.k * .7), 1.9 * (1 - L.k * .7), 1.3 * (1 - L.k * .7));
+  cm([FLX - .4, 4, DOORZ + 9, FLX, 3, DOORZ, 44], [FLX - .3, 4, DOORZ + 8, FLX, 3, DOORZ, 42], L.k); sh(V(FLX, 0, DOORZ + 3), 14); }, [[.1, 'silence_tick', .5]]);
+// 46 «Stille.»: cara de Mika en silencio, solo parpadea; viñeta
+shot(54.42, 'F', null, L => { flurS(L, { door: 6 }); grade.uniforms.vig.value = .6; const m = pose(mika, FLX + .4, 0, DOORZ + 4, PI, L, { aRx: .3 }, 'worried', { mouth: 'flat', eyes: L.lt > .3 && L.lt < .38 ? 'closed' : 'side_l' }); torch(m, 0);
+  doorCam(m, 3.2, 2.7, -.8, L.k); }, [[0, 'heartbeat', .4]]);
+// 47 «Dann ging es wieder los.»: FUERA: la casa entera tiembla en la noche, ventanas parpadeando, tejas que saltan; ondas
+shot(54.96, 'Z', null, L => { mondS(L); const p = DP(); shakeHouse(MH, L.T, 1); MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = (i % 3 ? .1 : .6 + Math.abs(Math.sin(L.T * 14 + i)) * 1.6));
+  TILES.forEach((t, i) => { const k = ((L.lt * 1.6) + i / TILES.length) % 1; t.visible = true; t.position.set(p.x - 6 + (i % 4) * 1.4, 18 + 6 * k - 9 * k * k, p.z - 4 + (i * 2.3) % 8); t.rotation.set(k * 6, i, k * 4); });
+  rings(V(p.x - 6, 12, p.z), L.T, 3, 1.4);
+  cm([p.x + 34, 9, p.z + 14, p.x - 6, 9, p.z, 50], [p.x + 30, 8, p.z + 11, p.x - 6, 9, p.z, 48], L.k); sh(V(p.x - 4, 0, p.z), 34); }, [[0, 'shake', .6], [.3, 'wood_creak', .6], [.6, 'rubble', .4]]);

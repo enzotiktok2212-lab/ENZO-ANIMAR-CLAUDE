@@ -11,4 +11,5 @@ Reintento programado cada hora (tarea «Reintento klatschen (cada hora)», trig_
 
 ## Estado
 - [x] Guion, voz recortada y sincronizada.
-- [ ] Planos (src/p/a.js…d.js), revisión, mezcla, render, portadas, descripción, entrega.
+- [x] 59 planos escritos (src/p/0h.js ayudas, a.js…d.js). Mundo extra: src/kwelt.js (pasillo con puerta MAMA & PAPA, lavadero, detector, carteles, linterna).
+- [ ] Revisión de todos los planos, mezcla (klatsch-sonido al nivel de la voz en las ráfagas y la casa temblando), render, portadas, descripción, entrega.
