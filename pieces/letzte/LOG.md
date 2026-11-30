@@ -24,3 +24,5 @@ Contenedor nuevo: `cd /home/user/ENZO-ANIMAR-CLAUDE && ./preparar-entorno.sh && 
 ## Cambios pedidos (29-11 tarde)
 - [x] Inicio: quitado `sonido-inicio.mp3` (venía de ebbe); en 0 ms va solo la campanita (`marca.py`).
 - Para reentregar: tramo 0..319 hay que volver a renderizar (`./rango.sh 0 319 4`); los demás están en `claude/letzte-render-1…9`.
+
+- [x] Primeros 30 s corregidos (gancho en una sola escena, móvil/SIM delante, «PSSST», «NUR NOCH DU», baño). Re-render solo de lo cambiado (ramas claude/letzte-arreglo-1…6); renders/letzte.mp4 entregado 29-11 16:05 UTC.
