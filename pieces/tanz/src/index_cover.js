@@ -647,9 +647,9 @@ window.renderCover = async v => { await document.fonts.load('80px Lucky'); await
     finishCover(); const e = proj(eyeW()); ringMark(e[0], e[1] + 10, 150, 165);
     strokeTxt('WER AUFHÖRT', W / 2, 300, 120, 'Lucky', ['#ffffff', '#ffe46a'], '#0e1226', 26, -.03); strokeTxt('ZU TANZEN…', W / 2, 430, 120, 'Lucky', ['#ffffff', '#ffe46a'], '#0e1226', 26, -.03);
     strokeTxt('WIRD GEFRESSEN!', W / 2, 1560, 110, 'Lucky', ['#ff6a6a', '#d6202f'], '#3a0008', 24, .02); }
-  else { metzS(L); eyeAt(V(MZX, 15, -31), 7, 0, { jaw: 0, pupil: .7, blink: .3, look: [0, -.2] }); dput(bruno, MZX + .5, 0, 9, -.15, 'savage', L, 0, { off: .9, expr: 'shock', mouth: 'grimace', eyes: 'wide' }); sweat(bruno, T, 2);
-    cam([MZX + 1.5, 7.5, 21], [MZX, 10.5, -16], 58);
-    finishCover(); const e = proj(eyeW()); ringMark(e[0], e[1], 210, 150);
-    strokeTxt('NUR 1 SONG', W / 2, 300, 130, 'Lucky', ['#ffffff', '#ffe46a'], '#0e1226', 26, -.03); strokeTxt('PAUSE…', W / 2, 440, 130, 'Lucky', ['#ff6a6a', '#d6202f'], '#3a0008', 26, -.03); }
+  else { metzS(L); eyeAt(V(MZX, 15, -31), 7, 0, { jaw: 0, pupil: .7, blink: .3, look: [0, -.2] }); dput(bruno, MZX + .5, 0, 7, -.15, 'savage', L, 0, { off: .9, expr: 'shock', mouth: 'grimace', eyes: 'wide' }); sweat(bruno, T, 2);
+    ES.eye.children[0].material.emissiveIntensity = 1.0; cam([MZX + 1.5, 6.5, 21], [MZX, 9.5, -16], 62);
+    finishCover(); ES.eye.children[0].material.emissiveIntensity = .35; const e = proj(eyeW()); ringMark(e[0], e[1], 190, 140);
+    strokeTxt('NUR 1 SONG', W / 2, 280, 130, 'Lucky', ['#ffffff', '#ffe46a'], '#0e1226', 26, -.03); strokeTxt('PAUSE…', W / 2, 410, 130, 'Lucky', ['#ff6a6a', '#d6202f'], '#3a0008', 26, -.03); }
 };
 
