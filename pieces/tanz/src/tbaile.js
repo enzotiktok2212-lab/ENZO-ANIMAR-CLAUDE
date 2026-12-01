@@ -211,6 +211,14 @@ export function tanzen(ch, name, t, opt = {}) {
     else { const fy = Math.cos(bt); p.sx = (p.sx ?? 0) + sw * st.sway * 1.3; p.tilt = (p.tilt ?? 0) - Math.sin(bt / 2 - .4) * .12; p.twist = (p.twist ?? 0) + Math.sin(bt / 2 + .6) * st.twist * 1.4;
       p.crouch = (p.crouch ?? 0) + bo * .14 + fy * .03; p.lean = (p.lean ?? 0) + Math.sin(bt - .5) * .05; p.headZ = (p.headZ ?? 0) + Math.sin(bt / 2 - 1.2) * .14; p.headX = (p.headX ?? 0) + Math.sin(bt - 1) * .06;
       p.aLx += Math.sin(bt / 2 - .8) * .12; p.aRx -= Math.sin(bt / 2 - .8) * .12; }
+    // capa orgánica: cada articulación con su propio vaivén (sumas de senos de frecuencias distintas) para que nada quede rígido
+    const n = (f1, f2, ph) => Math.sin(t * f1 + ph) * .6 + Math.sin(t * f2 + ph * 1.7) * .4, A = p.perreo ? 1.3 : 1;
+    p.aLx += n(4.1, 6.7, .3) * .16 * A; p.aRx += n(3.7, 7.3, 1.9) * .16 * A; p.aLz = (p.aLz ?? 0) + n(5.3, 2.9, .8) * .14 * A; p.aRz = (p.aRz ?? 0) + n(4.9, 3.3, 2.4) * .14 * A;
+    p.aLe += n(6.1, 9.7, 1.1) * .18 * A; p.aRe += n(5.7, 8.9, 2.7) * .18 * A;
+    p.headX = (p.headX ?? 0) + n(3.9, 7.1, .5) * .12 * A; p.headY = (p.headY ?? 0) + n(2.3, 5.1, 1.3) * .18 * A; p.headZ = (p.headZ ?? 0) + n(3.1, 6.3, 2.1) * .12 * A;
+    p.lean = (p.lean ?? 0) + n(2.7, 5.9, .9) * .07 * A; p.twist = (p.twist ?? 0) + n(2.1, 4.3, 1.6) * .16 * A; p.tilt = (p.tilt ?? 0) + n(2.5, 5.5, 2.2) * .08 * A;
+    if (p.perreo) { const w = t * Math.PI * 2 * 2.4; p.twist += Math.sin(w / 2) * .22; p.sx = (p.sx ?? 0) + Math.sin(w / 2 + .4) * .25; }
+    if ((p.jump ?? 0) > .05) { p.lLk = (p.lLk ?? 0) + Math.max(0, n(9, 13, .2)) * .5; p.lRk = (p.lRk ?? 0) + Math.max(0, n(8, 12, 1.4)) * .5; }
     ch.dance(p, t);
     // pies plantados con IK cuando está de pie (no en el salto ni a cuatro patas ni con la pierna levantada)
     if (!p.perreo && (p.jump ?? 0) < .05 && (p.crouch ?? 0) < .95) { ch.hips.updateMatrix(); const inv = new THREE.Matrix4().copy(ch.hips.matrix).invert(); const LG = ch.legLen;
