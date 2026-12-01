@@ -573,9 +573,14 @@ for _a, _b in {'alarm_short': 'alarm_soft', 'beep': 'beep', 'bell': 'bell_far', 
 # alias de «klatschen»
 if 'water_whoosh' not in LIB: LIB['water_whoosh'] = LIB['whoosh_magic']
 
+
+# alias de «spuren»
+for _a, _b in {'awkward': 'silence_tick', 'bones_crack': 'back_crack', 'branch_snap': 'twig_snap', 'breath_fast': 'breath_shaky', 'breath_monster': 'breath_heavy', 'city_night': 'night_amb', 'clock_chime': 'chime', 'crouch_leaves': 'leaves', 'crowd_steps': 'footsteps_group', 'cutlery': 'spoon', 'determined_hit': 'impact_soft', 'dog_far': 'bark', 'door_click': 'lid_click', 'door_close_soft': 'door_close', 'drone_low': 'tension_low', 'dust': 'dust_puff', 'factory_hum': 'machine_hum', 'flashback': 'memory_whoosh', 'footsteps': 'steps', 'footsteps_echo': 'steps_slow', 'footsteps_leaves': 'leaves', 'forest_night': 'wind_trees', 'ghost_whoosh': 'whoosh_magic', 'giggle': 'laugh_kid', 'gravel_step': 'gravel_steps', 'growl_low': 'growl', 'heavy_step': 'steps_heavy', 'jacket_zip': 'zip', 'kitchen_amb': 'room_tone', 'land_soft': 'land', 'light_on': 'flashlight_click', 'monster_roar': 'roar', 'muffle': 'shh', 'phone_unlock': 'button_click', 'plate': 'plate_slide', 'rail_bell': 'train_bell', 'red_hum': 'hum_glow', 'red_surge': 'magic_rise', 'silence_hit': 'silence', 'stairs_creak': 'wood_creak', 'step_glow': 'sparkle', 'tap_table': 'knock_soft', 'thud_heavy': 'thud', 'tiptoe': 'sneak_steps', 'twig_snap_far': 'twig_snap', 'voices_far': 'murmur_soft', 'whisper_creepy': 'whisper', 'whoosh_dark': 'whoosh_down'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 71.8
+    cues = json.load(open(cues_f)); DUR = 127.0
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
