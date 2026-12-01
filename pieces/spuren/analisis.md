@@ -1,25 +1,23 @@
-# spuren — análisis de la referencia (137,6 s, 576×1024, ~74 cortes, ~1,9 s/plano)
+# klatschen — análisis de la referencia (64,5 s, 576×1024, ~65 cortes, ~1 s/plano)
 
-Original en inglés ("In this town, everyone's footprints glow at night…"). 3D de bloques, noche azul con niebla, huellas que brillan, subtítulo amarillo palabra a palabra.
+Original en inglés doblado al alemán ("In this town you're not allowed to clap your hands…").
 
 ## Estructura
-- 0–24 s gancho + regla: ciudad de noche con huellas que brillan → humanos azules (calle, coche) → animales verdes (perro, gato) → blancas que aparecen de la nada en el cementerio (muertos) → «una color que todos temen» → callejón rojo → «Rojo».
-- 24–39 s la regla de los padres: nadie sabe qué deja huellas rojas → salón, padres enseñan la regla al niño → «si ves huellas rojas, corre» → «nunca las sigas» → 16 años cumpliéndola (calle, huellas azules).
-- 39–54 s el misterio: algo raro en mis padres → reloj a medianoche → salen de casa → «vamos a trabajar» → cambian de tema → «anoche descubrí por qué».
-- 54–71 s descubrimiento: puerta que se cierra → linterna, escaleras → abre la puerta: dos rastros rojos salen de casa → recuerda la regla → «necesitaba saber la verdad».
-- 71–93 s persecución: calles vacías, parking abandonado, bosque → las huellas cada vez más grandes → voces → son mis padres → se esconde tras un árbol → mamá: «No tenemos mucho tiempo. Empieza.»
-- 93–116 s transformación: brazos que crecen hasta el suelo, piernas que se estiran, cuerpos enormes → criaturas de cuatro patas larguísimas, ojos rojos → «no eran humanos».
-- 116–137 s remate: pisa una rama → se paran → apaga la linterna, se tapa la boca → silencio → algo respira detrás → se gira → voz de mamá: «Cariño, no tenías que ver esto.» (corte).
+- 0–10 s gancho: ciudad (golpe de zoom) → cartel «prohibido aplaudir» → niño dormido en la cama → CLAP CLAP (despierta) → «¿cómo es posible? nadie aplaude».
+- 10–17 s mundo: cumpleaños sin aplausos, boda, cine; película en blanco y negro: el último que aplaudió desapareció (cartel MISSING, octubre 1959); «nadie lo volvió a ver».
+- 17–29 s investigación: el niño decide buscar el sonido; a medianoche coge la linterna; calles, casas, ventanas; «silencio»; el detector de aplausos de la farola duerme.
+- 29–41 s pista: CLAP → sigue el sonido, cada vez más cerca → es en su casa → entra → viene de arriba → escaleras.
+- 41–53 s tensión: pasillo, cuanto más cerca más fuerte → puerta «MOM & DAD» → oreja en la puerta → llama → se para → silencio → vuelve, más rápido.
+- 53–64 s remate: «¿Mamá? ¿Papá? ¿Habéis oído los aplausos?» — «Hmm… no, cariño, será el lavavajillas. ¡No entres!» → flash: cocina con platos → «No tenemos lavavajillas.» → coge el pomo y abre (luz blanca, corte).
 
 ## Por qué se hizo viral
-1. **Regla visual clarísima** (cada color = qué eres) que se entiende en 3 s sin sonido; el rojo queda como misterio abierto desde el segundo 23.
-2. **Giro con la familia**: los padres que ponen la regla son el monstruo; el espectador lo sospecha desde «salen a medianoche» y se queda para confirmarlo.
-3. Escalada de tensión (huellas cada vez más grandes, silencio, respiración detrás) y **final abierto** → repeticiones y comentarios («¿qué le pasa ahora?», «¿él también es rojo?»).
-4. Estética muy fotogénica: neón azul/verde/rojo sobre noche azul.
+1. **Chiste de doble sentido para adultos** contado con inocencia de niño: el espectador adulto entiende desde el primer CLAP; la gracia es esperar a que el niño lo descubra. Comentarios y compartidos ("we don't have a dishwasher").
+2. Regla absurda + misterio (desaparecido, detector de aplausos) que lo vende como thriller.
+3. Final abierto (abre la puerta) → repeticiones y comentarios.
+4. Onomatopeyas CLAP repetidas con texto gigante: ritmo y humor sonoro.
 
 ## Palabras clave / conectores
-leuchten, Spuren, blau, grün, weiß, rot, Regel, lauf, niemals folgen, Mitternacht, Wahrheit, je tiefer… desto größer, plötzlich, dann, aber.
-Mini-ganchos: blancas = muertos, «Rojo.», «nunca las sigas», salen a medianoche, cambian de tema, «anoche descubrí por qué», dos rastros rojos desde MI casa, huellas cada vez más grandes, «empieza», la rama, algo respira detrás.
+klatschen, Stille, näher und näher, je näher… desto lauter, dann, aber, plötzlich. Mini-ganchos: el desaparecido, el detector dormido, «era en mi casa», «viene de arriba», «más rápido», el lavavajillas.
 
 ## RPM esperado
-Terror/monstruos (como `dunkel`, `augen`, `tuer`, `spiegelbild`): RPM ≈ $1,5–2. Duración buena (≈2:15).
+Insinuación (como `gaense`/`goon`): muchas vistas, RPM bajo; corto (≈1:05).
