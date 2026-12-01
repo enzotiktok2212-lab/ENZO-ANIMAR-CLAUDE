@@ -30,7 +30,7 @@ shot(2.90, 'R', null, L => { mondS(L); const X = MX - 5; const m = walker(EX[9],
   [[0, 'footsteps', .5], [.5, 'meow', .5]]);
 // 5 «verrät, was sie wirklich sind.»: me miro los pies: mis huellas azules; aparecen los cuatro colores
 shot(4.31, 'I', null, L => { mondS(L); const X = MX; const c = pose(ich, X, 0, -90, PI * .9, L, { headX: .5, aLx: .2, aRx: .2 }, 'happy', { mouth: 'smile' });
-  SP.trail([[X + 1, -104], [X, -90.6]], { col: 'blau', t: L.T, seed: 4, side: .5 * .88, s: .88, fade: true }); glowAt(0, X, 1, -91, 'blau', 34, 12);
+  SP.trail([[X + 1, -104], [X, -90.6]], { col: 'blau', t: L.T, seed: 4, side: .5 * .88, s: .88, fade: true }); glowAt(0, X, 1, -93, 'blau', 12, 10);
   const h = hp(c); cm([h.x + 3, h.y + .6, h.z - 13, h.x, h.y - 2.2, h.z + 1, 44], [h.x + 2.4, h.y + .4, h.z - 11, h.x, h.y - 2, h.z + 1, 42], L.k); sh(V(X, 0, -90), 16);
   [['cyan', 'BLAU'], ['green', 'GRÜN'], ['big', 'WEISS'], ['red', 'ROT']].forEach(([k, t], i) => { if (L.lt > .15 + i * .22) badge(k, t, W * (.2 + i * .2), H * .15, (L.lt - .15 - i * .22) / .3, 1, .55); }); },
   [[.15, 'pop', .5], [.37, 'pop', .5], [.59, 'pop', .5], [.81, 'pop', .5]]);
@@ -88,10 +88,10 @@ shot(16.22, 'S', null, L => { friedhofS(L); const X = FHX;
   [[0, 'bell_far', .5], [.2, 'pop', .5]]);
 // 14 «Aber es gibt eine Farbe,»: la plaza de noche, la gente camina tranquila… y de golpe todos se paran
 shot(17.51, 'R', null, L => { strasse(L, 'night'); const X0 = 120; const stop = L.lt > .8;
-  clearNear(X0, 22, 6, 20); const ws = [[EX[15], -2.5, -1, .5], [EX[16], 2.8, -4, -.6], [NB[6], 0, 3, 0], [EX[17], 3.2, -10, -.3], [EX[18], -3.4, -9, .4]];
+  clearNear(X0, 22, -14, 20); const ws = [[EX[15], -2.5, -1, .5], [EX[16], 2.8, -4, -.6], [NB[6], 0, 3, 0], [EX[17], 3.2, -10, -.3], [EX[18], -3.4, -9, .4]];
   ws.forEach(([c, x, z, ry], i) => { if (!stop) walker(c, L, X0 + x, z, ry, 'blau', { i, len: 10 }); else { pose(c, X0 + x + Math.sin(ry) * 1.9, 0, z + Math.cos(ry) * 1.9, ry + .6, L, { headY: -.5, aLx: .3, aRx: .3 }, 'worried'); trailBehind(c, L, 'blau', { len: 10 }); } });
   glowAt(0, X0, 2, 4, 'blau', 34, 20);
-  cm([X0, 8, 17, X0, 2.6, -2, 48], [X0 + 1, 7, 15, X0, 2.6, -2, 46], L.k); sh(V(X0, 0, -2), 24); },
+  cm([X0 + 5, 8, 17, X0 + 1, 2.6, -2, 48], [X0 + 5.5, 7, 15, X0 + 1, 2.6, -2, 46], L.k); sh(V(X0, 0, -2), 24); },
   [[0, 'city_night', .4], [.8, 'record_scratch', .5]]);
 // 15 «vor der jeder in dieser Stadt Angst hat.»: la gente retrocede asustada de la boca de un callejón (zoom lento)
 shot(18.89, 'C', 'slow', L => { strasse(L, 'night'); const X0 = 200; DARK = .1;
