@@ -35,7 +35,7 @@ function hookTitle() {
 }
 
 // ---------------------------------------------------------------- 1 the hook: a newborn crying on a stormy night, centred (synced to the cry)
-scene('hookBaby', { z1: 1.15, ty: 1080 }, (p, lt) => {
+scene('hookBaby', { z1: 1.15, ty: 930 }, (p, lt) => {
   const ck = cryKJ(TT), cry = ck > 0.35, fl = lt > 0.55 && lt < 0.75 ? 0.9 * (1 - (lt - 0.55) / 0.2) : lt > 1.5 && lt < 1.62 ? 0.6 : 0;
   setHospitalNight({ flash: fl });
   cbCrib(540, FEET + 200, 1.7, false);
@@ -45,7 +45,7 @@ scene('hookBaby', { z1: 1.15, ty: 1080 }, (p, lt) => {
   focusAt(540, 1030, 150, 'baby');
   if (cry) for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const u = mod(lt * 2.2 + i / 3, 1); ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#8fd3ff'; ctx.strokeStyle = '#3a8fd0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(540 + sx * (70 + u * 170), 1010 - Math.sin(u * Math.PI) * 120 + u * 60, 11, 16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
   if (ck > 0.6) { ctx.save(); ctx.globalAlpha = 0.8; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.35; cbLine([[540 + Math.cos(a) * 260, 900 + Math.sin(a) * 200], [540 + Math.cos(a) * (300 + 40 * ck), 900 + Math.sin(a) * (240 + 40 * ck)]], { w: 9, c: '#ffffff' }); } ctx.restore(); }
-  cbDefer(() => { const k = inK(lt, 0.15, 0.2) * (0.9 + 0.25 * ck); if (k > 0 && lt < 2.4) bigText('BUÁÁÁ!', 820 + shake(lt, 0.2, 6, 0.5), 760, 76, k, { color: '#8fd3ff', rot: 0.12 }); });
+  cbDefer(() => { for (const [t0, x, y, r] of [[0.12, 810, 760, 0.12], [0.62, 250, 820, -0.14], [1.55, 830, 1180, 0.1], [1.98, 260, 1200, -0.1]]) { const u = (lt - t0) / 0.42; if (u < 0 || u > 1) continue; const k = u < 0.3 ? EZ.back(u / 0.3) : u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1; bigText('BUÁÁÁ!', x + shake(lt, t0, 6, 6), y, 80, k, { color: '#8fd3ff', rot: r }); } });
   hookTitle();
 });
 
@@ -174,7 +174,7 @@ scene('puddles', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- 8: Father's Day on your birthday, one cake for two, the first slice
-scene('fathersDay', { z1: 1.0, z2: 1.3, ty: 1000, closeKey: 'th' }, (p, lt) => {
+scene('fathersDay', { z1: 1.0, z2: 1.15, ty: 1000 }, (p, lt) => {
   setHome();
   const pa = cue(p, 'Dia'), cl = clamp((lt - pa + 0.1) / 0.5);
   ctx.save(); ctx.translate(540, 560); ctx.rotate(-0.03); cbCalendar(0, 0, 0.62, 21, { month: 'JUNHO', head: JUN, circle: clamp((lt - cue(p, 'aniversário') + 0.1) / 0.5) }); ctx.restore();
@@ -183,7 +183,7 @@ scene('fathersDay', { z1: 1.0, z2: 1.3, ty: 1000, closeKey: 'th' }, (p, lt) => {
   cbDefer(() => { const k = inK(lt, pa - 0.1, 0.3); if (k <= 0) return; ctx.save(); ctx.translate(540, 820 + shake(lt, pa, 6, 6)); ctx.scale(k, k); ctx.rotate(0.04); cbShape(cbP.rr(-250, -50, 500, 100, 30), '#5f7dd8', { flat: true, shade: 0, lw: 6 }); cbText('DIA DOS PAIS', 0, 22, 56, { color: '#fff' }); ctx.restore(); });
   void cl;
 });
-scene('shareCake', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+scene('shareCake', { z1: 1.0, z2: 1.1, ty: 1000 }, (p, lt) => {
   setHome(); cbBunting(-20, 260, W + 40);
   cbTable(FEET + 20, 180, 900, '#d79b5f', '#ffd8f0');
   personAt(300, FEET - 40, 0.85, DAD({ eyes: 'happy', mouth: 'grin', arms: ['up', 'wave'], noShadow: true, look: 0.5 }));
@@ -192,9 +192,9 @@ scene('shareCake', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
   cbConfetti('sc', 26);
   label('UM BOLO PRA DOIS', 540, 380, 54, inK(lt, cue(p, 'bolo') - 0.15, 0.25), CB.yellow, CB.line, -0.03);
 });
-scene('firstSlice', { z1: 1.05, z2: 1.35, ty: 980, closeKey: 'th' }, (p, lt) => {
+scene('firstSlice', { z1: 1.0, z2: 1.15, ty: 980 }, (p, lt) => {
   setHome();
-  const pr = cue(p, 'primeiro'), give = EZ.o3(clamp((lt - pr + 0.3) / 0.6));
+  const pr = 0.3, give = EZ.o3(clamp((lt - 0.2) / 0.6));
   personAt(330, FEET + 120, 1.0, DAD({ eyes: 'happy', mouth: 'smile', arms: ['down', 'point'], look: 0.6 }));
   heroJ(760, FEET + 150 + bounceY(lt, pr + 0.4, 30), 0.95, TH(8, { eyes: give > 0.8 ? 'happy' : 'wide', mouth: give > 0.8 ? 'grin' : 'o', arms: ['down', give > 0.6 ? 'front' : 'down'], look: -0.6, blush: give, top: { type: 'hoodie', color: TH_C } }));
   ctx.save(); ctx.translate(lerp(420, 640, give), 1290); cbShape(cbP.ell(0, 30, 80, 22), '#ffffff', { bb: [10, 50], shade: 4 }); cbShape(cbP.poly([[-60, 20], [60, 20], [40, -70], [-60, -40]]), '#bfe0ff', { bb: [-70, 20], shade: 8 }); cbShape(cbP.poly([[-60, -40], [40, -70], [30, -84], [-64, -56]]), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.ell(-10, -70, 14, 12), '#ff5f8f', { flat: true, shade: 0, lw: 3 }); ctx.restore();
@@ -360,7 +360,7 @@ scene('musk28', { z1: 1.0, z2: 1.25, ty: 980 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- 25: you already earn more than your friends; cocoa by the window; the rainbow
-scene('earnMore', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+scene('earnMore', { z1: 0.9, z2: 1.1, ty: 1000 }, (p, lt) => {
   setCard('#9fe3cf');
   const ga = cue(p, 'ganha'), am = cue(p, 'amigos');
   // a bar per person: the friends' bars low, Theo's grows tall
@@ -431,4 +431,138 @@ scene('question', { z1: 1.0, ty: 1000 }, (p, lt) => {
   focusAt(540, 980, 220, 'grid');
   cbDefer(() => { bigText('E VOCÊ, QUANDO', 540, 420, 90, inK(lt, 0.0, 0.25), { color: '#fff', rot: -0.03 }); bigText('FAZ ANIVERSÁRIO?', 540, 540, 96, inK(lt, 0.5, 0.25), { color: CB.yellow, rot: 0.02 });
     const k = inK(lt, 1.2, 0.3); if (k > 0) { ctx.save(); ctx.translate(540, 1300 + Math.sin(lt * 6) * 8); ctx.scale(k, k); cbShape(cbP.rr(-250, -50, 500, 100, 50), '#fe2c55', { flat: true, shade: 0, lw: 6 }); cbText('COMENTA', -30, 20, 54, { color: '#fff' }); cbShape(cbP.poly([[150, -6], [200, -6], [175, 30]]), '#fff', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } });
+});
+
+// =====================================================================
+//  SPLIT SCENES — every long sentence now cuts to a second, different scene (not only a new framing)
+// =====================================================================
+scene('downpourCU', { z1: 1.1, z2: 1.35, ty: 980 }, (p, lt) => {
+  setRainy(); cbRainH(lt, 120, 1);
+  const ag = cue(p, 'aguaceiro');
+  const g = personAt(540, FEET + 130, 1.05, GUEST(3, { eyes: lt > ag ? 'closed' : 'open', mouth: lt > ag ? 'shout' : 'frown', brows: 1.5, arms: ['up', 'hip'], key: 'dpc', focus: 'g', lean: shake(lt, ag, 0.04, 4) }));
+  cbUmbrella(g.head[0] - 130, g.head[1] + 330, 1.15, '#3d8fe0', 1, -0.15 + Math.sin(lt * 3) * 0.05);
+  for (let i = 0; i < 6; i++) drip(g.head[0] - 420 + i * 40, g.head[1] - 120, lt, i * 0.17);
+  bigTextS('AGUACEIRO!', 540 + shake(lt, ag, 10, 5), 470, 108, inK(lt, ag - 0.1, 0.25), { color: '#9fd4ff', rot: -0.03 });
+});
+scene('sunClock', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
+  setRadial('#ffe58a', '#fff2b8');
+  cbSun(540, 940, 200, lt, { shades: true });
+  focusAt(540, 940, 230, 'sun');
+  cbDefer(() => { const k = inK(lt, 0.1, 0.3); if (k <= 0) return; ctx.save(); ctx.translate(540, 1300); ctx.scale(k, k);
+    cbShape(cbP.rr(-420, -60, 840, 120, 60), '#ffffff', { flat: true, shade: 0, lw: 7 }); cbShape(cbP.rr(-410, -50, 820 * clamp((lt - 0.2) / 1.0) + 1, 100, 50), '#ffd23f', { flat: true, shade: 0, line: false }); cbText('13h40 DE SOL', 0, 22, 56, { color: CB.line, stroke: 0 }); ctx.restore(); });
+  label('O DIA MAIS LONGO', 540, 380, 56, inK(lt, cue(p, 'longo') - 0.2, 0.25), '#ff9f43', '#fff', -0.03);
+});
+scene('lightBaby', { z1: 1.1, z2: 1.4, ty: 960 }, (p, lt) => {
+  cbRoom('#fff1cf', '#e7dccd', FLOOR, { pattern: 'tiles', tileFrom: 640, floorPattern: 'boards' });
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbRays(700, 200, 800, 1600, -0.35, 0.35); cbGlow(540, 900, 500, '#fff4c0', 0.5); ctx.restore();
+  personAt(540, FEET + 60, 1.05, MAMA({ eyes: 'happy', mouth: 'smile', arms: ['front', 'front'], blush: 1, hold: (x, shY) => cbBaby(0, shY + 90 + Math.sin(lt * 3) * 4, 0.95, { blanket: '#7fb6e6', skin: CB.skin.tan, eyes: 'happy', mouth: 'grin' }) }));
+  sparkRing(540, 900, 300, 8, 18);
+  label('TANTAS HORAS DE LUZ', 540, 380, 52, inK(lt, 0.05, 0.25), CB.yellow, CB.line, 0.03);
+});
+scene('gossip', { z1: 1.0, z2: 1.1, ty: 1000 }, (p, lt) => {
+  setHome();
+  personAt(330, FEET + 130, 0.95, GUEST(4, { eyes: 'open', mouth: 'o', arms: ['cheek', 'down'], look: 0.7, key: 'gs1', focus: 'g' }));
+  personAt(760, FEET + 130, 0.95, GUEST(2, { eyes: 'wide', mouth: 'grin', arms: ['down', 'chin'], look: -0.7, key: 'gs2', focus: 'g' }));
+  cbDefer(() => { const k = inK(lt, 0.1, 0.25); if (k > 0) { ctx.save(); ctx.translate(540, 560); ctx.scale(k, k); ctx.rotate(-0.04); cbShape(cbP.rr(-230, -60, 460, 120, 40), '#fff', { flat: true, shade: 0, lw: 6 }); cbText('PSST… DIZEM QUE…', 0, 18, 44, { color: CB.line }); ctx.restore(); } });
+  for (let i = 0; i < 3; i++) { const u = mod(lt * 1.2 + i / 3, 1); ctx.save(); ctx.globalAlpha = 1 - u; cbCoin(540 + Math.sin(u * 6 + i) * 60, 900 - u * 200, 22, lt * 6 + i); ctx.restore(); }
+});
+scene('splashNeighbor', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+  setRainy();
+  const hit = 0.35, wet = lt > hit;
+  cbPuddle(380, FEET + 240, 200, lt, 'sn');
+  cbSplash(380, FEET + 240, 1.5, clamp((lt - hit) / 0.6));
+  heroJ(340, FEET + 150 - Math.sin(clamp(lt / hit) * Math.PI) * 120, 0.85, TH(6, { eyes: 'happy', mouth: 'shout', arms: ['high', 'high'] }));
+  const g = personAt(760, FEET + 130, 0.9, GUEST(5, { eyes: wet ? 'wide' : 'open', mouth: wet ? 'shout' : 'smile', arms: wet ? ['high', 'high'] : ['down', 'down'], look: -0.6, key: 'sn', tint: wet ? ['#7fb6e6', 0.25] : null }));
+  if (wet) for (let i = 0; i < 5; i++) drip(g.head[0] - 80 + i * 40, g.head[1] - 40, lt, i * 0.2);
+  label('TODAS AS POÇAS DO BAIRRO', 540, 380, 42, inK(lt, 0.05, 0.25), '#9fd4ff', CB.line, -0.02);
+});
+scene('calendarClash', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
+  setCard('#ffd8a8');
+  ctx.save(); ctx.translate(540, 920); ctx.rotate(-0.03); cbCalendar(0, 0, 0.95, 21, { month: 'JUNHO', head: JUN, circle: clamp((lt - 0.2) / 0.5) }); ctx.restore();
+  focusAt(540, 920, 240, 'cal');
+  const k = EZ.back(clamp((lt - 0.3) / 0.4)), x = lerp(-300, 330, k), x2 = lerp(1380, 750, k);
+  cbDefer(() => { labelW('🎂 ANIVERSÁRIO', x, 1290, 40, 1, '#ff9fb5', '#fff', -0.05); labelW('DIA DOS PAIS', x2, 1290, 40, 1, '#5f7dd8', '#fff', 0.05); });
+  if (k > 0.95) flashOver(lt, 0.7, 0.2, 0.6);
+  bigTextS('NO MESMO DIA?!', 540 + shake(lt, 0.7, 10, 5), 470, 96, inK(lt, 0.6, 0.25), { color: '#fff', rot: -0.03 });
+});
+scene('sliceCU', { z1: 1.1, z2: 1.4, ty: 960 }, (p, lt) => {
+  setRadial('#ffd8f0', '#ffe9f4');
+  const b = heroJ(540, FEET + 130, 1.05, TH(8, { eyes: 'happy', mouth: Math.sin(lt * 10) > 0 ? 'grin' : 'o', arms: ['front', 'front'], blush: 1, lean: wig(lt, 4, 0.04),
+    hold: (x, shY) => { ctx.save(); ctx.translate(0, shY + 150); cbShape(cbP.ell(0, 30, 90, 24), '#ffffff', { bb: [10, 50], shade: 4 }); cbShape(cbP.poly([[-70, 20], [70, 20], [50, -70], [-70, -40]]), '#bfe0ff', { bb: [-70, 20], shade: 8 }); cbShape(cbP.poly([[-70, -40], [50, -70], [40, -84], [-74, -56]]), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.ell(-10, -74, 14, 12), '#ff5f8f', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } }));
+  cbHearts(540, 760, lt, 5);
+  label('HUMM!', 540, 380, 70, inK(lt, 0.1, 0.25), '#ff9fb5', '#fff', 0.04);
+  void b;
+});
+scene('every4', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
+  setCard('#9be37a');
+  const yrs = ['2014', '2018', '2022', '2026'], i = Math.min(3, Math.floor(lt / 0.32)), fl = mod(lt / 0.32, 1);
+  cbDefer(() => { ctx.save(); ctx.translate(540, 920); ctx.rotate(-0.03); cbShape(cbP.rr(-320, -200, 640, 400, 40), '#ffffff', { flat: true, shade: 0, lw: 8 }); cbShape(cbP.rr(-320, -200, 640, 110, [40, 40, 0, 0]), '#3fbf6a', { flat: true, shade: 0, lw: 8 }); cbText('COPA', 0, -125, 60, { color: '#fff' }); ctx.scale(1, i < 3 ? 1 - 0.3 * Math.sin(fl * Math.PI) : 1); cbText(yrs[i], 0, 100, 170, { color: CB.line }); ctx.restore(); });
+  focusAt(540, 920, 240, 'cal');
+  cbBall(200, 1300 - Math.abs(Math.sin(lt * 6)) * 200, 60, lt * 8);
+  bigTextS('A CADA 4 ANOS', 540, 470, 96, inK(lt, 0.05, 0.25), { color: '#fff', rot: -0.03 });
+});
+scene('sunCake', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+  setOutside(); cbFairyLights(300, lt);
+  cbSun(540, 520, 110, lt, { shades: true });
+  cbTable(FEET + 20, 220, 860, '#d79b5f', '#fff1b8');
+  cbCake(540, FEET + 20, 0.6, { lines: [['15', 110, '#ff9f43']], candles: 5, lit: 1, c1: '#ffe08a', c2: '#ffffff' });
+  focusAt(540, FEET - 150, 220, 'cake');
+  [[150, 0], [930, 1]].forEach(([x, i], k) => personAt(x, FEET - 20 + bounceY(lt, 0.2 + k * 0.2, 30), 0.7, AMIGO(i, { eyes: 'happy', mouth: 'grin', arms: ['high', 'front'], key: 'sc' + i, noShadow: true })));
+  cbConfetti('sck', 24);
+  label('FESTA COM SOL', 540, 380, 58, inK(lt, 0.05, 0.25), '#ff9f43', '#fff', -0.03);
+});
+scene('danceCU', { z1: 1.1, z2: 1.4, ty: 960 }, (p, lt) => {
+  setRainy({ night: true }); cbFairyLights(300, lt); cbRainH(lt, 90, 0.9);
+  const sp = Math.sin(lt * 7);
+  const b = heroJ(540, FEET + 120 - Math.abs(sp) * 40, 1.05, TH(18, { eyes: 'happy', mouth: 'shout', arms: sp > 0 ? ['high', 'wave'] : ['wave', 'high'], lean: sp * 0.14 }));
+  cbUmbrella(b.head[0] + 260, b.head[1] + 300, 0.9, '#ff5f8f', 1, 0.4 + sp * 0.3);
+  cbNotes(540, 650, lt, 6, '#fff');
+  bigTextS('DANÇANDO NA CHUVA!', 540, 470, 86, inK(lt, cue(p, 'dançando') - 0.1, 0.25), { color: CB.yellow, rot: 0.03 });
+});
+scene('calJunho', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
+  setCard('#bfe0ff');
+  ctx.save(); ctx.translate(540, 940); ctx.rotate(-0.03 + wig(lt, 3, 0.02)); cbCalendar(0, 0, 1.0, 1, { month: 'JUNHO', head: JUN, flip: clamp(1 - lt / 0.5) }); ctx.restore();
+  focusAt(540, 940, 240, 'cal');
+  label('DE ONDE VEM O NOME?', 540, 380, 50, inK(lt, 0.1, 0.25), '#ffffff', JUN, -0.03);
+});
+scene('mintInside', { z1: 1.05, z2: 1.35, ty: 980 }, (p, lt) => {
+  cbRoom('#e9d8b4', '#c9a27a', FLOOR, { pattern: 'stripes', floorPattern: 'boards' });
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbGlow(540, 1000, 500, '#ffe58a', 0.35); ctx.restore();
+  const hit = mod(lt, 0.6) < 0.08;
+  const w = personAt(540, FEET + 120, 1.0, GUEST(1, { eyes: 'happy', mouth: hit ? 'grin' : 'flat', arms: [hit ? 'front' : 'high', 'down'], key: 'mint', focus: 'g', top: { type: 'dress', color: '#fbf6ec' } }));
+  cbShape(cbP.rr(380, FEET - 20, 320, 80, 10), '#6b6f7a', { bb: [FEET - 20, FEET + 60], shade: 8 });
+  cbCoin(560, FEET - 40, 46, 0);
+  for (let i = 0; i < 9; i++) cbCoin(200 + (i % 3) * 40, FEET + 60 - Math.floor(i / 3) * 30, 34, i);
+  if (hit) cbExcl(700, 900, 0.6, 0.3, 0);
+  label('CASA DA MOEDA', 540, 380, 58, inK(lt, 0.05, 0.25), GOLD, CB.line, 0.03);
+  void w;
+});
+scene('richParty', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+  setRadial('#ffe58a', GOLD);
+  cbMoneyStack(540, FEET + 260, 1.2, 5, 1);
+  const g = personAt(540, FEET + 30, 0.9, GUEST(1, { eyes: 'happy', mouth: 'grin', arms: ['high', 'high'], top: { type: 'shirt', color: '#2f3e55' }, glasses: true, key: 'rp', focus: 'g', noShadow: true }));
+  cbCoinRain(lt, 20, 'rpy');
+  cbDefer(() => { const k = inK(lt, 0.05, 0.3); if (k <= 0) return; ctx.save(); ctx.translate(540, 470); ctx.scale(k, k); ctx.rotate(0.03); cbShape(cbP.rr(-300, -70, 600, 140, 36), '#fff', { flat: true, shade: 0, lw: 7 }); cbText('NASCERAM EM JUNHO', 0, 20, 52, { color: '#2f8a4a' }); ctx.restore(); });
+  void g;
+});
+scene('jealous', { z1: 1.05, z2: 1.35, ty: 980 }, (p, lt) => {
+  setCard('#9fe3cf');
+  [[300, 0], [780, 1]].forEach(([x, i], k) => personAt(x, FEET + 130 + shake(lt, 0.15, 6, 4), 0.95, AMIGO(i, { age: 'adult', eyes: 'wide', mouth: 'o', arms: ['cheek', 'cheek'], key: 'jl' + i, focus: 'g' })));
+  for (let i = 0; i < 4; i++) cbBill(240 + i * 200, 700 + Math.sin(lt * 4 + i) * 30, 0.6, lt * 3 + i);
+  bigTextS('QUE INVEJA!', 540 + shake(lt, 0.15, 10, 5), 470, 104, inK(lt, 0.1, 0.25), { color: '#2f8a4a', rot: -0.03 });
+});
+scene('busStop', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+  setRainy(); cbRainH(lt, 120, 1);
+  cbShape(cbP.rr(140, 640, 800, 50, 10), '#3d8fe0', { bb: [640, 690], shade: 6 });
+  for (const x of [170, 890]) cbShape(cbP.rr(x, 690, 20, FEET + 160 - 690, 6), '#5a6070', { flat: true, shade: 0, lw: 4 });
+  [[300, 0], [430, 3], [560, 5], [690, 1], [800, 4]].forEach(([x, i], k) => personAt(x + Math.sin(lt * 8 + k) * 4, FEET + 160, 0.68, GUEST(i, { eyes: k % 2 ? 'closed' : 'wide', mouth: k % 2 ? 'wavy' : 'o', arms: ['front', 'front'], key: 'bs' + i, focus: k === 2 ? 'g' : undefined })));
+  label('TODO MUNDO SE ESCONDE', 540, 380, 50, inK(lt, 0.05, 0.25), '#ffffff', CB.line, -0.03);
+});
+scene('rainStops', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+  const clear = EZ.o3(clamp(lt / 1.2));
+  setRainy(); if (clear < 0.9) cbRainH(lt, Math.round(80 * (1 - clear)), 0.8);
+  ctx.save(); ctx.globalAlpha = clear; ctx.globalCompositeOperation = 'screen'; cbRays(800, 200, 700, 1500, -0.4, 0.35); ctx.restore();
+  cbPuddle(540, FEET + 230, 260, lt, 'rsp');
+  heroJ(540, FEET + 120, 1.0, TH(25, { eyes: clear > 0.5 ? 'wide' : 'open', mouth: clear > 0.5 ? 'o' : 'smile', arms: clear > 0.5 ? ['high', 'down'] : ['front', 'front'], look: 0.3 }));
+  label('PAROU DE CHOVER…', 540, 380, 54, inK(lt, 0.3, 0.25), '#ffffff', JUN, -0.03);
 });

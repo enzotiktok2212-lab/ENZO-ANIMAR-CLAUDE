@@ -6,16 +6,16 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1) => ({ title: n + ' ANOS', age: n, c1 });
 const BEAT_WORDS = [
-  ['Nascer', 'hookBaby'], ['Você', 'born'], ['Ah', 'downpour'], ['Sua', 'wetParty'], ['Mas', 'longestDay'], ['Ninguém', 'hospitalLight'], ['E', 'luckyMoney'],
-  ['Aos', 'ageCard', AGE(6, '#3d8fe0')], ['começam', 'rainStarts'], ['Você', 'boots'], ['e', 'puddles'],
-  ['Aos', 'ageCard', AGE(8, '#ff9f43')], ['você', 'fathersDay'], ['Vocês', 'shareCake'], ['e', 'firstSlice'],
-  ['Aos', 'ageCard', AGE(11, '#3fbf6a')], ['a', 'worldCup'], ['Sua', 'partyGame'],
-  ['Aos', 'ageCard', AGE(15, '#ff5f8f')], ['como', 'sunParty'], ['e', 'lateLight'],
-  ['Aos', 'ageCard', AGE(18, '#7b5cff')], ['chove', 'rainOnParty'], ['Ninguém', 'nobodyLeaves'], ['e', 'danceRain'],
-  ['E', 'curiousFact'], ['junho', 'juno'], ['A', 'junoWedding'], ['e', 'junoMoney'], ['A', 'mint'], ['É', 'moedaWord'],
-  ['E', 'millionaires'], ['O', 'richest'], ['28', 'musk28'],
-  ['Aos', 'ageCard', AGE(25, '#2f8a4a')], ['você', 'earnMore'], ['E', 'hideRain'], ['você', 'cocoa'], ['e', 'windowRain'],
-  ['E', 'rainbow'], ['Igual', 'likeYou'], ['E', 'question'],
+  ['Nascer', 'hookBaby'], ['Você', 'born'], ['Ah', 'downpour'], ['junho', 'downpourCU'], ['Sua', 'wetParty'], ['Mas', 'longestDay'], ['dia', 'sunClock'], ['Ninguém', 'hospitalLight'], ['tantas', 'lightBaby'], ['E', 'gossip'], ['já', 'luckyMoney'],
+  ['Aos', 'ageCard', AGE(6, '#3d8fe0')], ['começam', 'rainStarts'], ['Você', 'boots'], ['e', 'puddles'], ['todas', 'splashNeighbor'],
+  ['Aos', 'ageCard', AGE(8, '#ff9f43')], ['você', 'calendarClash'], ['Dia', 'fathersDay'], ['Vocês', 'shareCake'], ['e', 'firstSlice'], ['te', 'sliceCU'],
+  ['Aos', 'ageCard', AGE(11, '#3fbf6a')], ['a', 'every4'], ['seu', 'worldCup'], ['Sua', 'partyGame'],
+  ['Aos', 'ageCard', AGE(15, '#ff5f8f')], ['como', 'sunParty'], ['sua', 'sunCake'], ['e', 'lateLight'],
+  ['Aos', 'ageCard', AGE(18, '#7b5cff')], ['chove', 'rainOnParty'], ['Ninguém', 'nobodyLeaves'], ['e', 'danceRain'], ['acaba', 'danceCU'],
+  ['E', 'curiousFact'], ['junho', 'calJunho'], ['por', 'juno'], ['A', 'junoWedding'], ['e', 'junoMoney'], ['A', 'mint'], ['ficava', 'mintInside'], ['É', 'moedaWord'],
+  ['E', 'millionaires'], ['nasceu', 'richParty'], ['O', 'richest'], ['28', 'musk28'],
+  ['Aos', 'ageCard', AGE(25, '#2f8a4a')], ['você', 'earnMore'], ['todos', 'jealous'], ['E', 'hideRain'], ['se', 'busStop'], ['você', 'cocoa'], ['e', 'windowRain'],
+  ['E', 'rainStops'], ['sai', 'rainbow'], ['Igual', 'likeYou'], ['E', 'question'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];

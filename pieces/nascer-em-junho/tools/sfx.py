@@ -111,12 +111,14 @@ def END(sc, k=0):
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
 # rain ambience under every rainy scene (soft: the voice is on top)
-for sc, db in [('downpour', -24), ('wetParty', -25), ('rainStarts', -25), ('puddles', -27), ('rainOnParty', -24), ('nobodyLeaves', -27), ('danceRain', -27), ('hideRain', -24)]:
+for sc, db in [('downpourCU', -24), ('splashNeighbor', -27), ('danceCU', -27), ('busStop', -24), ('rainStops', -30), ('downpour', -24), ('wetParty', -25), ('rainStarts', -25), ('puddles', -27), ('rainOnParty', -24), ('nobodyLeaves', -27), ('danceRain', -27), ('hideRain', -24)]:
     bed(NW + ('rain-on-umbrella' if sc in ('downpour', 'nobodyLeaves') else 'heavy-summer-rain' if sc in ('hideRain', 'rainOnParty', 'wetParty') else 'rain-on-puddles'), B(sc), END(sc), db)
 for k in range(5): bed(NW + 'rain-on-puddles', B('ageCard', 0) if k == 0 else B('ageCard', 4), END('ageCard', 0) if k == 0 else END('ageCard', 4), -29) if k in (0, 4) else None
 bed(NW + 'heavy-summer-rain', B('windowRain'), END('windowRain'), -30)
 # 1 the hook: thunder, the newborn's cry in sync with the mouth (CRY_ENV_M = this exact part of the take)
 place(NW + 'thunder-clap-single', 0.5, -20, dur=2.5, fade_out=0.8)
+place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15)   # the zoom-out of the first frame
+for t0, pn in [(0.12, 0.35), (0.62, -0.35), (1.55, 0.35), (1.98, -0.35)]: place('pops/pluck-pop', t0, -18, pan=pn)   # each BUÁÁ pops
 place(H + 'baby-crying', 0.03, -1, start=1.80, dur=2.45, fade_out=0.3)
 bed(NW + 'heavy-summer-rain', 0.0, B('born'), -30, fade=0.2)
 # 2 born: a giggle, the calendar ding
@@ -183,6 +185,24 @@ t = B('cocoa'); place('doors-household/water-pour-into-mug', W('cocoa', 'chocola
 t = B('windowRain'); place(C + 'cartoon-snore', t + 0.6, -24, dur=1.4, fade_out=0.4)
 t = B('rainbow'); place(N + 'magic-chime-sparkle', W('rainbow', 'arco') - 0.15, -14, dur=1.6); place('meta:UIMisc_BelltreeUp_OS_01', W('rainbow', 'arco') + 0.3, -18, dur=1.2)
 t = B('likeYou'); place(N + 'success-chime', t + 0.05, -16); place(L + 'baby-amused-giggle', t + 0.4, -20, dur=0.9)
+
+# the split scenes
+place(H + 'nose-sigh', B('downpourCU') + 0.1, -15)
+place(N + 'idea-ding', B('sunClock') + 0.1, -17)
+place(L + 'baby-amused-giggle', B('lightBaby') + 0.3, -17, dur=0.9)
+place(C + 'cartoon-tiptoe-woodblock', B('gossip') + 0.05, -18, dur=0.8)
+place(C + 'big-water-splash', B('splashNeighbor') + 0.35, -15, dur=1.0); place(H + 'surprised-wah-exclamation', B('splashNeighbor') + 0.5, -15)
+place('impacts-hits/soft-thud-impact', B('calendarClash') + 0.68, -12); place(C + 'record-scratch-short', B('calendarClash') + 0.72, -19)
+place(C + 'baby-giggle', B('sliceCU') + 0.2, -19, dur=0.8)
+for k in range(4): place('typing-paper/page-turn', B('every4') + k * 0.32, -17, dur=0.3)
+place('doors-household/glass-clink-cheers', B('sunCake') + 0.15, -16)
+place(NW + 'small-water-splash', B('danceCU') + 0.2, -17)
+place('typing-paper/book-page-flip', B('calJunho') + 0.05, -15)
+for k in range(4): place('impacts-hits/wood-knock-hit', B('mintInside') + k * 0.6, -16); coin(B('mintInside') + k * 0.6 + 0.05, -20)
+place(M + 'coins-jingle', B('richParty') + 0.1, -16)
+place(H + 'surprised-wah-exclamation', B('jealous') + 0.15, -15)
+place('meta:FEETHmn_ShoeWoodRun_OS_01', B('busStop') + 0.05, -19, dur=0.8)
+place(N + 'wind-chime-sparkle', B('rainStops') + 0.3, -17, dur=1.2)
 # the question: the month grid pops in, COMENTA
 t = B('question')
 for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.05, -20, pan=-0.3 + (k % 3) * 0.3)
