@@ -101,3 +101,25 @@ export function makeSchlaefer(scene, i) { const p = PJ[(i * 5 + 1) % PJ.length],
     torsoDetail: pjTop(parseInt(p[0].slice(1), 16), parseInt(p[1].slice(1), 16)), face: { iris: ['#3a2410', '#3a6a8a', '#4a7a4a'][i % 3], browColor: hex(hair), blush: .4 } }), acc); pantsMap(o, t); o.kid = kid; o.girl = gown || HS[(i * 3 + 1) % HS.length] === 'pony' || HS[(i * 3 + 1) % HS.length] === 'long'; return finish(o); }
 // compañero del cole (concurso de miradas)
 export function makeMitschueler(scene) { const o = mk(scene, S({ seed: 9150, scale: .76, skin: 0xc68b5e, shirt: 0x2a6ad8, shirt2: 0x2a6ad8, cuffs: 0x2a6ad8, pants: 0x3a3e4a, shoes: 0xd8323a, hair: 0x1a120c, hairBuild: hairS(0x1a120c, 'curly'), torsoDetail: hoodie(0x2a6ad8, 0xffffff), face: { iris: '#2a1a10', browColor: '#1a120c', blush: .3 } }), common); return finish(o); }
+
+// ---------- DRAUSSEN: niños en pijama (todos distintos del original y de klatschen) ----------
+// teddy de peluche en la mano izquierda (o.teddy.visible)
+const teddyIn = col => o => { const g = new THREE.Group(); o.aL.hand.add(g); g.position.set(0, -.75, .35); const m = mat(col, { roughness: 1 }); box(.9, 1.0, .7, m, .3, g, 0, 0, 0); const hd = box(.8, .7, .66, m, .3, g, 0, .8, 0); for (const s of [-1, 1]) { sphere(.2, m, g, s * .34, 1.22, 0, 8, 6); sphere(.07, mat(0x1a1a1a), g, s * .17, .88, .34, 6, 4); } box(.32, .22, .1, mat(0xf4e0c0), .05, g, 0, .7, .34); o.teddy = g; g.visible = false; };
+const braids = col => h => { hairS(col, 'fringe')(h); const m = mat(col, { roughness: .6 }); for (const s of [-1, 1]) { for (let k = 0; k < 3; k++) sphere(.2 - k * .02, m, h, s * .72, .7 - k * .36, -.05, 8, 6); sphere(.12, mat(0xff4a8a), h, s * .72, -.38, -.05, 8, 6); } };
+const curls = col => h => { hairS(col, 'curly')(h); };
+const ichHair = h => { hairS(0x2a1a10, 'spiky')(h); const m = mat(0x2a1a10, { roughness: .6 }); for (let i = -2; i <= 2; i++) { const t = box(.3, .55, .3, m, .1, h, i * .25, 1.1, .5); t.rotation.set(-.4, 0, i * .16); } };
+const hoodPJ = (col, pr) => sp => { pjTop(col, pr)(sp); const j = mat(col, { roughness: .9 }); const hd = box(1.5, .5, .55, j, .2, sp, 0, 2.0, -.6); hd.rotation.x = .35; for (const s of [-1, 1]) cyl(.04, .04, .6, mat(pr), 6, sp, s * .22, 1.6, .6); };
+const kidS = (seed, sc, skin, a, b, kind, hair, hb, iris, extra = {}) => { const t = pjT(a, b, kind); const col = parseInt(a.slice(1), 16); return [t, S({ seed, scale: sc, skin, shirt: col, shirtMap: t, cuffs: parseInt(b.slice(1), 16), pants: col, shoes: skin, sole: 0xc89878, hair, hairBuild: hb, torsoDetail: extra.torso || pjTop(col, parseInt(b.slice(1), 16)), face: { iris, browColor: hex(hair), blush: .5, ...(extra.face || {}) }, ...(extra.spec || {}) })]; };
+// yo (Finn, 10): pijama azul noche con rayos amarillos, pelo castaño oscuro de pinchos, zapatillas rojas
+export function makeIch(scene) { const [t, sp] = kidS(9301, .74, 0xf2c8a8, '#22305a', '#ffd23f', 'stars', 0x2a1a10, ichHair, '#3a6a9a', { torso: hoodPJ(0x22305a, 0xffd23f), face: { freckles: 1 } }); const o = mk(scene, sp, [...common, slippers(0xd8323a)]); pantsMap(o, t); return finish(o); }
+// Leon: rubio de rizos, pijama naranja de cuadros, gorro de dormir verde
+export function makeLeon(scene) { const [t, sp] = kidS(9302, .72, 0xf6d2b4, '#f08a2a', '#fff0d8', 'check', 0xe8c060, curls(0xe8c060), '#3a7a5a'); const o = mk(scene, sp, [...common, nightcap(0x3aa86a, 0xffffff), slippers(0x6a4224)]); pantsMap(o, t); return finish(o); }
+// Mia: trenzas castaño rojizo, pijama rosa de lunares, teddy
+export function makeMia(scene) { const [t, sp] = kidS(9303, .7, 0xd8a07a, '#f06aa8', '#ffffff', 'dots', 0x8a3a1a, braids(0x8a3a1a), '#4a2a14'); const o = mk(scene, sp, [...common, slippers(0xffffff), teddyIn(0xc89060)]); pantsMap(o, t); return finish(o); }
+// Ben: gafas, pelo negro, pijama gris con capucha y rayas turquesa
+export function makeBenK(scene) { const [t, sp] = kidS(9304, .73, 0x8a5a3a, '#6a7280', '#4ad8d0', 'stripe', 0x141010, hairS(0x141010, 'buzz'), '#2a1a10', { torso: hoodPJ(0x6a7280, 0x4ad8d0) }); const o = mk(scene, sp, [...common, x => glasses(x.head), slippers(0x2a2a3a)]); pantsMap(o, t); return finish(o); }
+// niños extra en pijama (todos distintos)
+export function makeKind(scene, i) { const p = PJ[(i * 7 + 2) % PJ.length], skin = SK[(i * 5 + 1) % SK.length], hair = HC[(i * 3 + 1) % HC.length]; const st = ['fringe', 'pony', 'spiky', 'curly', 'long', 'swoop', 'bun', 'buzz'][i % 8];
+  const [t, sp] = kidS(9400 + i, .62 + (i % 4) * .035, skin, p[0], p[1], p[2], hair, hairS(hair, st), ['#3a2410', '#3a6a8a', '#4a7a4a'][i % 3], i % 5 === 2 ? { torso: hoodPJ(parseInt(p[0].slice(1), 16), parseInt(p[1].slice(1), 16)) } : {});
+  const acc = [...common]; if (i % 4 === 1) acc.push(nightcap(parseInt(PJ[(i + 3) % PJ.length][0].slice(1), 16), 0xffffff)); acc.push(slippers([0x6a4224, 0xf4b8d0, 0x4a6ac8, 0xffffff, 0xd8323a][i % 5])); if (i % 3 === 0) acc.push(teddyIn([0xc89060, 0xf4f4f4, 0x8a5a3a, 0xf4a8c8][i % 4])); if (i % 9 === 4) acc.push(x => glasses(x.head));
+  const o = mk(scene, sp, acc); pantsMap(o, t); o.kid = true; return finish(o); }

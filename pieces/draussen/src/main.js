@@ -1,24 +1,23 @@
-// KLATSCHEN — «In dieser Stadt darfst du nicht in die Hände klatschen.» Mika (10) oye aplausos cada noche; los sigue hasta la puerta de Mama & Papa («bestimmt die Waschmaschine»).
+// DRAUSSEN — «In dieser Stadt schicken die Eltern ihre Kinder jede einzelne Nacht nach draußen.» Finn (10, yo) y los niños de Sonnenfeld; los padres «hussen».
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
-import { skyDome, SKIES, applySky, skyEnvs, regen, schild } from './ebwelt.js';
-import { stadt, bad as badSet, glowM, flugTex } from './lwelt.js';
-import { mondtal, kinderzimmer, schlafzimmer, kueche, wecker } from './swelt.js';
+import { skyDome, SKIES, applySky, skyEnvs, regen } from './ebwelt.js';
+import { kueche } from './swelt.js';
 import { treppe } from './ksets.js';
-import { stadion, saal, cake, balloons, partyHat, football } from './hsets.js';
-import { flur, waschkueche, detektor, verbotSchild, vermisst, banner, taschenlampe } from './kwelt.js';
-import { makeBen, makeMama, makePapa, makeBaecker } from './svolk.js';
+import { flur, taschenlampe } from './kwelt.js';
+import { wohnzimmer } from './zsets.js';
+import { makeIch, makeLeon, makeMia, makeBenK, makeKind, makeMama, makePapa, makeSchlaefer } from './svolk.js';
 import { makeMann } from './lvolk.js';
-import { makeExtra } from './ecast.js';
-import { phoneProp, screen, washer } from './props.js';
+import { phoneProp } from './props.js';
+import { sonnenfeld, spielplatz, setRoll, katze, kinderwagen, walkie, milka, pad, herzBallon, bettdecke, kalender, uhr, schluessel, torte, wimpel } from './dwelt.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
 
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = window.__TESTDUR ?? 71.8, U = W / 720, PI = Math.PI;
+const DUR = window.__TESTDUR ?? 87.3, U = W / 720, PI = Math.PI;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe0f0, .0004);
@@ -40,33 +39,34 @@ let SHR = 70, SHC = null; function sh(p0, s = 40) { SHR = s; const q = 2 * s / S
 const SUND = V(-.35, .62, -.7).normalize();
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 // ---------- escenarios ----------
-// STADT (x = 0, lwelt): calle a lo largo de x, z ∈ [-12, 12], aceras ±[12, 20], fachadas z = ±20; BÄCKEREI en x ≈ -234 (lado z = -20).
-// MONDTAL (MX): calle de adoquín a lo largo de z entre x = MX ± 15, casas a x = MX ± 24 con puertas (DOORS); la casa de Mika = HOUSES[MIKAH].
-// Interiores: Kinderzimmer (KZX), Schlafzimmer (SZX, no se usa de dentro), Treppe (TRX), Flur (FLX), Waschküche (WKX), Küche (KUX); Stadion (SDX), Saal (SAX).
-const MX = 3000, KZX = 6000, SZX = 6800, TRX = 7600, FLX = 8400, WKX = 9200, KUX = 10000, SDX = 12000, SAX = 13000;
-const ST = stadt(scene), MT = mondtal(scene); MT.g.position.x = MX;
-ST.LAMPS.forEach(l => l.children.forEach(m => { if (m.geometry?.parameters?.height === 2.5) m.visible = false; })); ST.SPERRE.visible = false;
-const KZ = kinderzimmer(scene, KZX), TR = treppe(scene, TRX), FL = flur(scene, FLX), WK = waschkueche(scene, WKX), KU = kueche(scene, KUX), SD = stadion(scene, SDX), SA = saal(scene, SAX);
-SA.g.children.forEach(o => { if (Math.abs(o.position.y - 11) < .01 && Math.abs(o.position.z + 15.7) < .01) o.visible = false; }); SA.FB.visible = false;
+// SONNENFELD (x = 0): calle de asfalto a lo largo de z (x ∈ ±10), aceras ±[10, 14], casas con el frente en x = ±24 (SF.HOUSES, cada una {g, door, inner, rolls, lights, front, side, zc, doorZ}).
+// Spielplatz en el lado izquierdo, centro (-40, 0, -123): Wippe (SP.WP), Rutsche (SP.R), Schaukel (SP.S).
+// Interiores: Küche (KUX), Treppe (TRX), Flur con la puerta de Mama & Papa (FLX), Wohnzimmer con tele (WZX).
+const KUX = 6000, TRX = 6800, FLX = 7600, WZX = 8400;
+const SF = sonnenfeld(scene, 0), SP = spielplatz(SF.g);
+const TVC = document.createElement('canvas'); TVC.width = 512; TVC.height = 288; const TVT = new THREE.CanvasTexture(TVC); TVT.colorSpace = THREE.SRGBColorSpace;
+const KU = kueche(scene, KUX), TR = treppe(scene, TRX), FL = flur(scene, FLX), WZ = wohnzimmer(scene, WZX, TVT, '#e8d8b8', '#dccaa8', 0x4a6ac8);
 console.log('sets', performance.now()|0);
 const REGEN = regen(scene, 1800); REGEN.visible = false;
-const SETS = { ST: ST.g, MT: MT.g, KZ: KZ.g, TR: TR, FL: FL.g, WK: WK.g, KU: KU.g, SD: SD.g, SA: SA.g };
+const SETS = { SF: SF.g, KU: KU.g, TR: TR, FL: FL.g, WZ: WZ.g };
 for (const k in SETS) outline(SETS[k], OS);
-// la casa de Mika: la 3.ª del lado izquierdo (puerta mirando a la calle, +x)
-const MIKAH = 2, MH = MT.HOUSES[MIKAH], MD = MT.DOORS[MIKAH];
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
+// casas clave: la mía (izquierda, junto al parque), la del bebé (al lado), la de Leon (enfrente), la de los vecinos de papá
+const HS = SF.HOUSES; const hIdx = (side, z) => { let best = 0, d = 1e9; HS.forEach((h, i) => { if (h.side === side && Math.abs(h.zc - z) < d) { d = Math.abs(h.zc - z); best = i; } }); return best; };
+const MY = HS[hIdx(-1, -70)], BABYH = HS[hIdx(-1, -40)], LEONH = HS[hIdx(1, -70)], NACHH = HS[hIdx(1, -45)];
+// punto del felpudo de una casa (mundo) y la dirección hacia la calle (ry de alguien que sale por la puerta)
+const doorPt = (h, out = 0) => V(h.side * (24 - 1.6 - out), h.base, h.doorZ);
+const outRy = h => h.side < 0 ? PI / 2 : -PI / 2;
 // ---------- reparto ----------
-// Mika (10, yo): Ben de svolk con pelo castaño oscuro y pijama azul cielo con estrellas amarillas.
-const mika = makeBen(scene); mika.root.traverse(m => { if (m.isMesh && m.material?.color && m.material.color.getHex() === 0xb8541a) { m.material = m.material.clone(); m.material.color.setHex(0x3a2414); } });
-{ const t = document.createElement('canvas'); t.width = t.height = 128; const c = t.getContext('2d'); c.fillStyle = '#5aa8e8'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#ffe04a'; for (let i = 0; i < 14; i++) { const x = (i * 47) % 128, y = (i * 83) % 128; c.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283 - 1.57, r = k % 2 ? 3 : 7; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill(); }
-  const tx = new THREE.CanvasTexture(t); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; mika.root.traverse(m => { if (m.isMesh && m.material?.map && m.material.color && (m.material.color.getHex() === 0x7ad8b0 || m.material.color.getHex() === 0xffffff) && m.material.map.image?.width === 128) { m.material = m.material.clone(); m.material.map = tx; m.material.color.setHex(0xffffff); } else if (m.isMesh && m.material?.color?.getHex() === 0x7ad8b0) { m.material = m.material.clone(); m.material.color.setHex(0x5aa8e8); } }); }
-const mama = makeMama(scene), papa = makePapa(scene), udo = makeBaecker(scene);
-kitFace(mika, 'kid'); kitFace(mama, 'girl'); kitFace(papa, 'mustache'); kitFace(udo, 'mustache');
-const EX = Array.from({ length: 30 }, (_, i) => { const c = makeExtra(scene, i); kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); return c; });
-const BRIDE = makeExtra(scene, 40); kitFace(BRIDE, 'girl');
-const NB = Array.from({ length: 10 }, (_, i) => { const c = makeMann(scene, i + 3); kitFace(c, ['plain', 'hero', 'mustache'][i % 3]); return c; });
-console.log('cast', performance.now()|0); const MAIN = [mika, mama, papa, udo, BRIDE];
-const POOL = [...MAIN, ...EX, ...NB];
+// Finn (yo, 10): pijama azul noche con rayos, pelo oscuro de pinchos. Leon (rizos rubios, gorro verde), Mia (trenzas, lunares rosas, teddy), Ben (gafas, capucha gris).
+// Mama (moño rubio, camisón azul de lunares), Papa (barba, pijama de cuadros), Herr Wagner (vecino), padres en bata y 26 niños en pijama, todos distintos.
+const ich = makeIch(scene), leon = makeLeon(scene), mia = makeMia(scene), ben = makeBenK(scene);
+const mama = makeMama(scene), papa = makePapa(scene), wagner = makeMann(scene, 5);
+kitFace(ich, 'kid'); kitFace(leon, 'kid'); kitFace(mia, 'girl'); kitFace(ben, 'kid'); kitFace(mama, 'girl'); kitFace(papa, 'mustache'); kitFace(wagner, 'hero');
+const KIDS = Array.from({ length: 26 }, (_, i) => { const c = makeKind(scene, i); kitFace(c, ['kid', 'girl', 'kid', 'plain', 'girl', 'hero'][i % 6]); return c; });
+const ELT = Array.from({ length: 10 }, (_, i) => { const c = makeSchlaefer(scene, [0, 1, 2, 3, 5, 6, 7, 8, 10, 11][i]); kitFace(c, ['mustache', 'girl', 'plain', 'girl', 'hero'][i % 5]); return c; });
+console.log('cast', performance.now()|0); const MAIN = [ich, leon, mia, ben, mama, papa, wagner];
+const POOL = [...MAIN, ...KIDS, ...ELT];
 POOL.forEach(c => outline(c.root, OC));
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
@@ -75,24 +75,25 @@ const PROPS = [];
 const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
 const PHONE = P_(phoneProp(scene)); PHONE.scale.setScalar(1.3);
 const LAMPE = P_(taschenlampe());
-const DET = P_(detektor(scene));
-const VERBOT = Array.from({ length: 2 }, () => P_(verbotSchild(scene)));
-const POSTER = Array.from({ length: 3 }, () => P_(vermisst(null)));
-const WASHER = P_(new THREE.Group()); washer(WASHER);
-const CLOCK = P_(wecker(scene)); 
-const BALL = P_(football(null));
-const HATS = Array.from({ length: 4 }, (_, k) => P_(partyHat(null, k)));
-const CAKE = P_(cake(null, 3, 1));
-const BAN = { hz: P_(banner('JUST VERHEIRATET', 16, 2.6, '#ffffff', '#d8323a', '#ffd23f')), kz: P_(banner('KONZERT HEUTE', 18, 2.8, '#1a1a2a', '#ffd23f', '#ff4a8a')), fb: P_(banner('TOOOR!', 14, 3, '#ffd23f', '#d8202a', '#ffffff')) };
-const GUITAR = P_(new THREE.Group()); { box(1.6, 2.2, .4, mat(0xd8202a, { roughness: .3 }), .3, GUITAR, 0, 0, 0); box(.3, 3.4, .2, mat(0x3a2414), .05, GUITAR, 0, 2.6, 0); box(.6, .8, .25, mat(0x1a1a1a), .05, GUITAR, 0, 4.4, 0); }
-const LIGHTER = Array.from({ length: 6 }, () => { const g = new THREE.Group(); box(.3, .6, .2, mat(0x2a6ad8), .05, g, 0, 0, 0); const f = sphere(.18, new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2, .6), toneMapped: false }), g, 0, .5, 0, 8, 6); f.scale.y = 1.8; return P_(g); });
+const KATER = P_(katze(null, '#e88a2a', '#b85a12', 1)), KATZ2 = P_(katze(null, '#8a8a94', '#5a5a64', .9)), KATZ3 = P_(katze(null, '#f4f0e8', '#d8c8b0', .85));
+const KW = [P_(kinderwagen(null, 0x4ac8c8)), P_(kinderwagen(null, 0xf08ab0)), P_(kinderwagen(null, 0x8ad86a)), P_(kinderwagen(null, 0xffc84a)), P_(kinderwagen(null, 0x8a8ae8))];
+const WALKIE = [P_(walkie(null)), P_(walkie(null))];
+const MILKA = [P_(milka(null, true)), P_(milka(null)), P_(milka(null))];
+const PADS = [P_(pad(null)), P_(pad(null, 0x1a1a22))];
+const HERZ = Array.from({ length: 6 }, (_, k) => P_(herzBallon(null, [0xe8203a, 0xff6aa8, 0xe8203a][k % 3])));
+const DECKE = P_(bettdecke(null));
+const KAL = { feb: P_(kalender(null, 'FEBRUAR', [14, 15, 16], '#e8203a')), nov: P_(kalender(null, 'NOVEMBER', [], '#c8641a')) };
+const UHR = P_(uhr(null)), UHR2 = P_(uhr(null, 1.6, 1.0));
+const KEYL = P_(schluessel(null));
+const TORTE = P_(torte(null));
+const WIMPEL = P_(wimpel(null, 'ALLES GUTE PAPA', 16));
+const PILLOW = P_(box(2.2, .7, 1.4, mat(0xffffff, { roughness: 1 }), .3, null, 0, 0, 0));
+const POPC = P_(new THREE.Group()); { cyl(.8, .6, 1.6, mat(0xffffff, { map: canvasTex(32, 32, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#e8203a' : '#ffffff'; c.fillRect(i * 4, 0, 4, h); } }) }), 12, POPC, 0, .8, 0); for (let k = 0; k < 12; k++) sphere(.22, mat(0xfff4c8, { roughness: 1 }), POPC, Math.cos(k * 2.1) * .5, 1.7 + (k % 3) * .15, Math.sin(k * 2.1) * .5, 6, 4); }
 const RING = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .08, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false }))); RING.userData.noOutline = true;
 const RINGS = Array.from({ length: 4 }, () => { const r = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .1, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffe080, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending }))); r.userData.noOutline = true; return r; });
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
-const TILES = Array.from({ length: 8 }, () => P_(box(1.6, .3, 1.2, mat(0xb8402a, { roughness: .6 }), .05, null, 0, 0, 0)));
-const HAT = P_(new THREE.Group()); { cyl(1.1, 1.1, 1.4, mat(0xffffff, { roughness: .8 }), 16, HAT, 0, .7, 0); sphere(1.3, mat(0xffffff, { roughness: .8 }), HAT, 0, 1.7, 0, 14, 10).scale.y = .6; }
 const ZZZ = P_(new THREE.Group());
 // ---------- ambiente ----------
 const AIR = aire(scene, 300);
@@ -110,13 +111,13 @@ function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { s
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; LAMPE.userData.spot.intensity = 0;
-  for (const h of MT.HOUSES) { h.position.y = 0; h.rotation.z = 0; } MD.pv.rotation.y = 0; FL.DOOR.rotation.y = 0; FL.doorL.intensity = 0; FL.LAMP.rotation.set(0, 0, 0); FL.PICS.forEach(p => p.rotation.z = 0); FL.VASE.position.y = 4;
+  REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; PHONE.userData.scr.material.emissiveIntensity = .75; LAMPE.userData.spot.intensity = 0;
+  for (const h of SF.HOUSES) { h.g.position.y = 0; h.g.rotation.z = 0; h.g.rotation.x = 0; h.door.rotation.y = 0; h.g.scale.set(1, 1, 1); } SF.ROLLS.forEach(r => setRoll(r, 0)); SP.WP.rotation.x = 0; SP.SW.forEach(p => p.rotation.x = 0); FL.DOOR.rotation.y = 0; FL.doorL.intensity = 0; FL.LAMP.rotation.set(0, 0, 0); FL.PICS.forEach(p => p.rotation.z = 0); FL.VASE.position.y = 4; for (const k of [KATER, KATZ2, KATZ3]) k.userData.still(0); KW.forEach(k => { k.userData.set('awake'); k.userData.spin(0); });
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
 const HIDDEN = [];
 // oculta el mobiliario de la calle (farolas, postes, árboles) cerca de (x, z) en el lado de la cámara (z0..z1)
-function clearNear(x, r, z0 = 8, z1 = 20) { for (const o of ST.g.children) { const p = o.position; if (Math.abs(p.x - x) < r && p.z > z0 && p.z < z1 && o.visible) { o.visible = false; HIDDEN.push(o); } } }
+function clearNear(x, r, z0 = 8, z1 = 20) { for (const o of SF.g.children) { const p = o.position; if (Math.abs(p.x - x) < r && p.z > z0 && p.z < z1 && o.visible) { o.visible = false; HIDDEN.push(o); } } }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -163,7 +164,7 @@ const sitPose = (extra = {}) => ({ lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...ex
 const sitY = (c, seat) => seat + .1 - 2.05 * (c.spec.scale || 1);
 function sit(c, x, seat, z, ry, L, pose = {}) { put(c, x, sitY(c, seat), z, ry); actuar(c, 0, [[0, sitPose(pose)]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
 // ---------- gente ----------
-const CR = NB;
+const CR = KIDS;
 function crowdAt(L, cx, cz, n, r0, r1, seed = 1, o = {}) { POST.push(() => { const list = (o.list || CR).filter(c => !c.root.visible).slice(o.from || 0, (o.from || 0) + n); const r = RNG(seed); const ac = Math.atan2(camera.position.z - cz, camera.position.x - cx); const arc_ = o.full ? [0, 6.283] : [ac + (o.gap ?? 1.2), ac + 6.283 - (o.gap ?? 1.2)];
   const placed = o.avoid ? [...o.avoid] : [];
   list.forEach((c, i) => { let x, z, tries = 0; do { const a = arc_[0] + (i + r() * .8) / list.length * (arc_[1] - arc_[0]); const d = r0 + r() * (r1 - r0); x = cx + Math.cos(a) * d; z = cz + Math.sin(a) * d; tries++; } while (tries < 10 && placed.some(p => Math.hypot(p[0] - x, p[1] - z) < 3.6));
@@ -190,16 +191,13 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 // escenarios por plano. t: 'day' | 'noon' | 'dawn' | 'dusk' | 'night' | 'storm'
 function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else if (t === 'storm') storm(); else day(t); }
-function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
-// Mondtal de noche: farolas encendidas, ventanas con luz (o todas apagadas si o.dark)
-function mondS(L, o = {}) { use('MT'); POST.push(() => { const c = camera.position, t = CAMT, dx = t.x - c.x, dz = t.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of MT.LAMPS) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if ((d < 3.2 && u < 1) && l.visible) { l.visible = false; HIDDEN.push(l); } } }); night(o.fill ?? 26); scene.fog.density = .0016; MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .05 : (i % 3 ? .1 : 1.4)); }
-function kzS(L, o = {}) { use('KZ'); inside(.55, 18); FILL.color.setRGB(1, .82, .6); KZ.WN.p.material.map = KZ.WN.night; KZ.CLOCK.userData.set('2:00', '#ff4a3a'); lp(0, KZX + 22, 14, 2, 30, 0xffd890, 40); lp(1, KZX - 1, 8, -8, o.lamp ?? 18, 0xffc870, 20); lp(2, KZX + 4, 9, -9, 40, 0x8aa8ff, 30); }
-function treppeS(L) { use('TR'); inside(.35, 10); }
-function flurS(L, o = {}) { use('FL'); inside(o.h ?? .35, o.fill ?? 12); FL.doorL.intensity = o.door ?? 40; }
-function waschS(L) { use('WK'); inside(.9, 26); }
-function kuecheS(L) { use('KU'); inside(.8, 30); }
-function stadionS(L, t = 'dusk') { use('SD'); sky_(t, 20); }
-function saalS(L) { use('SA'); inside(.8, 24); SA.CK.visible = true; }
+// Sonnenfeld de noche (o al atardecer): farolas y porches encendidos, ventanas con luz; oculta farolas entre cámara y objetivo
+function sfS(L, t = 'night', o = {}) { use('SF'); POST.push(() => { const c = camera.position, tt = CAMT, dx = tt.x - c.x, dz = tt.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of [...SF.LAMPS, ...SP.LP]) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if (d < 3.4 && u < .95 && l.visible) { l.visible = false; HIDDEN.push(l); } } });
+  if (t === 'night') night(o.fill ?? 30); else sky_(t, o.fill); scene.fog.density = o.fog ?? .0011; SF.LIGHTS.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .08 : (i % 4 === 3 ? .25 : 1.25)); }
+function kuecheS(L) { use('KU'); inside(.55, 18); KU.W.p.material.map = KU.W.night; lp(0, KUX + 2, 12, -8, 24, 0x9ab8ff, 30); }
+function treppeS(L) { use('TR'); inside(.45, 14); }
+function flurS(L, o = {}) { use('FL'); inside(o.h ?? .4, o.fill ?? 14); FL.doorL.intensity = o.door ?? 40; }
+function wzS(L, o = {}) { use('WZ'); inside(.75, 22); WZ.LL.intensity = 50; }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
@@ -215,7 +213,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Hände|klatschen|KLATSCH|Nacht|einschlafe|Gleiche|möglich|niemand|Fußball|Hochzeiten|Konzert|Letzte|geklatscht|Bäcker|Udo|zwölf|Jahren|gesehen|Geräusch|zwei|Uhr|Taschenlampe|Straße|Haus|Fenster|Stille|Klatsch-Detektor|Laterne|schlief|näher|Haus|hinein|oben|Angst|Eltern|lauter|Schlafzimmer|Mama|Papa|Ohr|Tür|klopfte|auf|Schneller|Klatschen|Hmm|Schatz|Waschmaschine|rein|keine|wissen|Klinke|öffnete)$/i;
+const KEY = /^(Stadt|draußen|HUSS|Nacht|acht|Mama|Papa|Tür|Dreimal|Straße|Schlafanzug|Baby|Kinderwagen|Bettdecke|Wippe|Katzen|Kater|freiwillig|gehört|Rollläden|hussen|Gewitter|Geburtstag|Valentinstag|Wochenende|November|Geschwisterchen|Theorie|Milka|Horrorfilme|Netflix|PlayStation|beschäftigt|älter|abgeklatscht|warten|Treffen|Plan|zehn|gleichzeitig|Küchenfenster|Treppe|Türklinken|Walkie-Talkie|Drei|Zwei|Eins)$/i;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -290,6 +288,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, mika, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, MT, FL };
+window.DBG = { THREE, applyPose, hp, ich, cam, renderer, composer, bloom, sun, grade, scene, camera, SF, SP, FL };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
