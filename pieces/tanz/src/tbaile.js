@@ -1,0 +1,203 @@
+// TANZ — los bailes del vídeo de referencia, copiados pose a pose (hoja a 7 fotogramas/s de cada clip).
+// Convención (personaje mirando a cámara): aL = brazo a la IZQUIERDA de la imagen, aR = a la derecha. x = adelante/arriba, z = hacia fuera, e = codo.
+// Extras sobre applyPose: tilt (inclinación lateral, + hacia la izquierda de la imagen), turn (giro de todo el cuerpo), lLz/lRz (pierna hacia fuera), jump (salto).
+import { applyPose, lerp, clamp } from './engine.js';
+
+const F = 1 / 7;
+// k(f, brazoL [x,z,e], brazoR [x,z,e], resto)
+// el codo dobla en el mismo plano que el hombro: si hombro + codo pasa de ~3,5 rad la mano acaba detrás de la cabeza.
+// fx() traduce la intención (mano a la cara / a los ojos / sobre la cabeza / brazo doblado junto a la cabeza) a ángulos que la dejan delante.
+const fx = ([x, z, e]) => { if (x + e <= 3.5) return [x, z, e];
+  if (e >= 2.3 && x > 2.1) return [1.5, Math.min(z, -.25), 2.0];   // a los ojos
+  if (x >= 2.45) return [2.4, z, 1.45];                       // sobre la cabeza
+  if (e >= 2.15) return [1.1, Math.min(z, -.35), 2.05];       // a la cara / boca
+  return [2.15, z, 1.3]; };                                   // brazo doblado junto a la cabeza
+const k = (f, L0, R0, o = {}) => { const L = fx(L0), R = fx(R0); return [f * F, { aLx: L[0], aLz: L[1], aLe: L[2], aRx: R[0], aRz: R[1], aRe: R[2], ...o }]; };
+const DN = [.15, .2, .3];            // brazo colgando suelto
+const FACE = [2.05, -.15, 2.35];     // mano a la cara/boca
+const HEAD = [2.55, .55, 2.1];       // mano sobre la cabeza
+const EAR = [2.2, .95, 2.0];         // mano a la oreja / saludo
+const CHEST = [.85, -.6, 1.65];     // mano al pecho
+const OUT = [1.5, 1.45, .12];        // brazo estirado en horizontal
+const UPOUT = [2.2, 1.2, .2];        // brazo en diagonal hacia arriba
+const UP = [2.95, .35, .15];         // brazo arriba
+const ACROSS = [1.45, -.75, .35];    // brazo cruzado por delante
+const CHICK = [.55, .85, 1.65];      // codo fuera (gallina)
+const FIST = [1.25, .55, 2.2];       // puño arriba junto al hombro
+const PALMUP = [1.4, 1.05, 1.55];    // manos arriba a los lados («raise the roof»)
+const EYE = [2.45, .1, 2.45];        // mano al ojo (gafas con los dedos)
+
+export const DANCES = {
+  // «Savage» (árbitro; el gigante lo copia al final). 4,4 s.
+  savage: [
+    k(0, [.5, .3, .6], [.5, .3, .6], { headX: -.1, mouth: 'o' }),
+    k(1, FACE, [.2, .25, .3], { twist: .1 }),
+    k(2, EAR, [.2, .1, .4], { twist: -.35, tilt: -.12, headZ: .2 }),
+    k(3, HEAD, [.2, 1.3, .2], { tilt: .18, sx: -.25, headZ: -.2 }),
+    k(4, [.4, .2, .3], FACE, { tilt: .05 }),
+    k(5, FACE, CHEST, { tilt: -.1, sx: .2 }),
+    k(6, [1.2, -.4, 1.9], [1.2, -.4, 1.9], { crouch: .15, lLk: .25, lRk: .25 }),
+    k(7, PALMUP, PALMUP, { headX: -.12 }),
+    k(8, [2.1, .2, 2.4], [2.1, .2, 2.4], { headX: .1 }),
+    k(9, [1.4, -.35, 1.6], [1.4, -.35, 1.6], { crouch: .08 }),
+    k(10, [.3, .5, .2], [1.0, -.4, 1.5], { twist: .2, tilt: -.1 }),
+    k(11, [.8, -.3, 1.5], [2.2, .6, 2.0], { twist: -.2 }),
+    k(12, [1.8, -.5, 2.2], [.4, .9, .5], { twist: -.15 }),
+    k(13, [.8, -.2, 1.4], [.2, .25, .3], { tilt: .12, sx: -.2, crouch: .1 }),
+    k(14, [.3, .25, .5], [.3, .25, .5], { tilt: .15, sx: -.3, crouch: .2, lLk: .3, lRk: .3 }),
+    k(15, [.3, .25, .5], [.3, .25, .5], { tilt: -.15, sx: .3, crouch: .2, lLk: .3, lRk: .3 }),
+    k(16, [1.0, -.3, 1.7], [.6, .7, 1.4], { tilt: .1, sx: -.2 }),
+    k(17, CHICK, CHICK, { tilt: -.1, sx: .2, crouch: .1 }),
+    k(18, [.4, .2, .7], [.4, .2, .7], { tilt: .1, sx: -.2 }),
+    k(19, [.2, .15, .2], [1.0, -.3, 1.6], { tilt: -.08 }),
+    k(20, [1.4, -.6, .3], [.3, .4, .4], { twist: .4, tilt: .1, crouch: .15 }),
+    k(21, OUT, [2.0, -.3, 2.2], { twist: .2 }),
+    k(22, [1.8, 1.5, .1], [.8, .3, 1.3], { lean: -.15 }),
+    k(23, [2.6, .3, 2.0], [1.6, 1.4, .1], { headX: .45, headZ: .3, tilt: .15 }),
+    k(24, OUT, OUT, { headX: -.1, mouth: 'o' }),
+    k(25, OUT, [1.5, -.4, .5], { twist: .2 }),
+    k(26, [1.5, 1.6, .2], [1.4, .2, 1.2], { twist: .25 }),
+    k(27, [1.4, .1, .3], [.4, .4, .6], { twist: -.6, crouch: .2, lean: .15 }),
+    k(28, HEAD, [1.5, 1.3, .2], { twist: -.3 }),
+    k(29, [1.5, 1.4, .3], [1.5, 1.3, .3], { tilt: .1, lLx: .3 }),
+    k(30, [1.5, 1.4, .3], [1.5, 1.3, .3], { tilt: -.1, lRx: .3 }),
+  ],
+  // Dentista: groove de hip-hop con brazos que se cruzan y ruedan, postura abierta. 5,2 s.
+  zahnarzt: [
+    k(0, CHEST, [1.3, -.7, 1.95], { twist: .3, crouch: .15, lLz: .22, lRz: .22, lLk: .2, lRk: .2 }),
+    k(1, [2.3, .3, 1.8], [.9, -.6, 1.4], { twist: .4, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(2, [1.2, -.8, 1.8], [.6, -.2, 1.2], { twist: .2, crouch: .15, lLz: .22, lRz: .22 }),
+    k(3, [1.0, -.5, 2.0], [1.3, -.6, 2.0], { twist: .1, crouch: .25, lLz: .22, lRz: .22, lLk: .35, lRk: .35 }),
+    k(4, [.4, .1, .8], CHEST, { twist: .25, crouch: .15, lLz: .22, lRz: .22 }),
+    k(5, [1.6, -.7, 2.4], [.5, .1, .9], { twist: .35, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(6, CHEST, [.3, .2, .6], { twist: .2, crouch: .15, lLz: .22, lRz: .22 }),
+    k(7, [.6, .2, 1.0], [2.0, .5, 2.3], { twist: .4, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(8, [1.2, -.6, 1.9], [2.1, .4, 2.2], { twist: .3, crouch: .15, lLz: .22, lRz: .22 }),
+    k(9, [.5, .1, 1.2], [1.4, -.7, 2.0], { twist: .15, crouch: .25, lLz: .22, lRz: .22, lLk: .35, lRk: .35, headZ: .1 }),
+    k(10, [2.2, .4, 2.0], [.7, -.3, 1.3], { twist: .35, crouch: .2, lLz: .22, lRz: .22 }),
+    k(11, [1.1, -.7, 1.9], [.4, .2, .7], { twist: .2, crouch: .15, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(12, [.6, .3, 1.2], [1.3, -.6, 2.1], { twist: .05, crouch: .2, lLz: .22, lRz: .22 }),
+    k(13, [1.5, -.5, 2.3], [.8, .2, 1.5], { twist: .3, crouch: .25, lLz: .22, lRz: .22, lLk: .35, lRk: .35 }),
+    k(14, [.5, .2, 1.0], [2.2, .5, 2.1], { twist: .45, crouch: .2, lLz: .22, lRz: .22 }),
+    k(15, CHEST, [1.0, -.5, 1.8], { twist: .2, crouch: .15, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(16, [.4, .3, .8], [1.4, -.7, 2.0], { twist: .1, crouch: .25, lLz: .22, lRz: .22 }),
+    k(17, [2.0, .3, 2.3], [.6, .1, 1.1], { twist: .35, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(18, [1.2, -.6, 2.0], CHEST, { twist: .25, crouch: .15, lLz: .22, lRz: .22 }),
+    k(19, [1.4, -.7, 1.9], [1.4, -.7, 1.9], { twist: .1, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3 }),
+    k(20, [2.3, .5, 2.0], [.7, .1, 1.3], { twist: .5, crouch: .25, lLz: .22, lRz: .22 }),
+    k(21, [.9, -.2, 1.4], [.9, .5, 1.6], { twist: .7, crouch: .3, lLz: .22, lRz: .22, lLk: .45, lRk: .45, lean: .1 }),
+    k(22, [.6, .3, 1.3], [1.3, .4, 1.8], { twist: .2, crouch: .2, lLz: .22, lRz: .22 }),
+    k(23, [1.4, -.4, 1.7], [.9, .3, 1.6], { twist: -.1, crouch: .2, lLz: .22, lRz: .22, lLk: .3, lRk: .3, mouth: 'smile' }),
+    k(24, [1.2, .4, 1.9], [1.3, -.5, 1.8], { twist: -.2, crouch: .15, lLz: .22, lRz: .22 }),
+    k(25, [1.4, -.6, 1.9], [1.0, .5, 1.7], { twist: -.1, crouch: .25, lLz: .22, lRz: .22, lLk: .35, lRk: .35 }),
+    k(26, [1.1, .3, 1.8], [1.4, -.6, 2.0], { twist: 0, crouch: .2, lLz: .22, lRz: .22 }),
+    k(27, [1.3, -.72, 1.95], [1.3, -.72, 1.95], { twist: .05, crouch: .15, lLz: .22, lRz: .22, mouth: 'smile' }),
+  ],
+  // Dackel: patitas a la boca, saludos junto a la cara, cucú-tras, puños. 4,05 s.
+  dackel: [
+    k(0, FACE, [.3, .4, .4]),
+    k(1, [.3, .4, .4], CHEST),
+    k(2, [.2, .3, .3], [1.0, .8, 1.5]),
+    k(3, [.3, .5, .4], [.8, .9, 1.2], { tilt: -.08 }),
+    k(4, FIST, FIST, { tilt: .08 }),
+    k(5, FACE, [1.2, -.6, 1.6]),
+    k(6, [1.9, -.3, 2.3], [1.9, -.3, 2.3]),
+    k(7, [1.0, -.5, 1.6], HEAD, { headZ: -.15 }),
+    k(8, [1.2, -.3, 1.7], [2.2, .2, 2.4]),
+    k(9, [.9, -.5, 1.4], FIST, { tilt: -.06 }),
+    k(10, [2.25, -.08, 2.45], [2.25, -.08, 2.45], { headX: .1 }),
+    k(11, [.3, .3, .4], FACE),
+    k(12, [1.8, -.25, 2.3], [1.8, -.25, 2.3]),
+    k(13, [2.6, .65, 1.2], [2.6, .65, 1.2], { mouth: 'smile', headZ: .1 }),
+    k(14, EYE, [.3, .3, .4], { lRx: .2 }),
+    k(15, FACE, [.3, .3, .5], { lRx: .55, lRk: .9 }),
+    k(16, FACE, [1.3, .9, 1.3]),
+    k(17, [1.3, -.7, 1.8], [1.3, -.7, 1.8]),
+    k(18, FACE, [.3, .2, .5], { lLx: .85, lLk: 1.1 }),
+    k(19, [.3, .3, .9], [.3, .3, .9], { crouch: .08 }),
+    k(20, [1.2, .5, 2.2], [2.0, -.15, 2.3], { headZ: .2 }),
+    k(21, [1.0, .9, 1.7], [1.0, .9, 1.7], { tilt: .15, headZ: -.2 }),
+    k(22, FIST, FIST, { tilt: -.15, headZ: .2 }),
+    k(23, [1.3, -.72, 1.95], [1.3, -.72, 1.95]),
+    k(24, [.5, .2, 1.4], [.5, .2, 1.4], { crouch: .15, lLk: .3, lRk: .3 }),
+    k(25, [.4, .3, 1.2], [.4, .3, 1.2], { crouch: .1 }),
+    k(26, [1.0, .3, 2.2], [1.0, .3, 2.2], { mouth: 'smile' }),
+    k(27, [1.1, .3, 2.3], [1.1, .3, 2.3], { crouch: .1, mouth: 'smile' }),
+  ],
+  // «Right Foot Creep» (el quinto baile del niño): paso del pie derecho, rodillas arriba, mano a la nuca, gafas con los dedos. 2,6 s (+ cola).
+  rightfoot: [
+    k(0, [.3, .2, .3], [.5, .3, .6], { lLx: .7, lLk: 1.0, tilt: -.06 }),
+    k(1, HEAD, [.2, .25, .3], { tilt: .12, lLx: .2, lLk: .3 }),
+    k(2, [.4, .2, .4], [.7, -.2, .6], { lRx: .4, lRk: .5, crouch: .08 }),
+    k(3, [.8, -.4, 1.0], [.8, -.4, 1.0], { crouch: .12, lean: .1 }),
+    k(4, [.5, .3, .4], [.2, .3, .2], { twist: -.25, lLx: .5, lLk: .7 }),
+    k(5, [.2, .2, .3], [1.6, -.6, 2.3], { twist: .1 }),
+    k(6, [.8, .7, 1.2], [1.0, -.5, 1.5], { twist: .25, lRx: .4, lRk: .6 }),
+    k(7, DN, DN, { lRx: .8, lRk: 1.1, lean: .05 }),
+    k(8, [.3, .2, .3], [1.2, -.2, 1.4], { lLx: .3, lLk: .4 }),
+    k(9, DN, DN, { crouch: .06 }),
+    k(10, [.5, .85, 1.2], [.5, .85, 1.2], { headX: .15 }),
+    k(11, [.3, .3, .3], [.3, .3, .3], { lLx: .8, lLk: 1.1 }),
+    k(12, [.8, -.4, 1.1], [.8, -.4, 1.1], { lRx: .85, lRk: 1.2, lean: .08 }),
+    k(13, DN, DN, {}),
+    k(14, [.4, .7, .5], [.4, .7, .5], { headX: .35 }),
+    k(15, [.5, .8, .6], [.5, .8, .6], { headX: .3, crouch: .05 }),
+    k(16, [.5, .2, .5], [1.3, -.3, 1.8], { lLx: .7, lLk: 1.0 }),
+    k(17, [.4, .2, .4], CHEST, {}),
+    k(18, EYE, EYE, { headX: -.1, mouth: 'smile' }),
+    k(19, EYE, EYE, { headX: -.12, lean: -.06, mouth: 'smile' }),
+    k(20, EYE, EYE, { headX: -.1, mouth: 'smile' }),
+    k(21, [1.1, -.4, 1.8], [1.1, -.4, 1.8], { lRx: .6, lRk: .9 }),
+    k(22, DN, DN, { headX: -.2 }),
+  ],
+  // Gigante (gancho): salto con brazos arriba, patada, sentadilla de rana y se tira a cuatro patas. 3,7 s.
+  gigante: [
+    k(0, UP, [2.9, .5, .3], { lRx: .9, lRk: .4, jump: .4 }),
+    k(1, [2.9, .7, .4], [2.9, .7, .4], { lLx: .3, lLk: .6, jump: .8 }),
+    k(2, OUT, OUT, { lLx: 1.2, lLk: .5, jump: .3 }),
+    k(3, [.4, .6, .2], [.4, .6, .2], {}),
+    k(4, [.15, .35, .1], [.15, .35, .1], {}),
+    k(5, [1.4, 1.3, .3], [1.4, 1.3, .3], { crouch: .4, lLk: .6, lRk: .6, lLz: .3, lRz: .3 }),
+    k(6, [2.9, .55, .3], [2.9, .55, .3], { crouch: 1.0, lLx: .9, lRx: .9, lLk: 1.8, lRk: 1.8, lLz: .5, lRz: .5 }),
+    k(7, [2.95, .05, .9], [2.95, .05, .9], { crouch: 1.1, lLx: 1.0, lRx: 1.0, lLk: 2.0, lRk: 2.0, lLz: .55, lRz: .55 }),
+    k(8, [2.5, 1.0, .2], [2.2, .8, .4], { crouch: .7, lean: .4, tilt: .2, lLx: .7, lRx: .7, lLk: 1.4, lRk: 1.4 }),
+    k(9, [1.8, .4, .3], [1.6, .3, .4], { turn: .7, crouch: .9, lean: .9, lLx: 1.0, lRx: .8, lLk: 1.6, lRk: 1.5 }),
+    k(10, [1.4, .3, .2], [1.3, .3, .2], { turn: 1.45, crouch: 1.6, lean: 1.35, lLx: 1.3, lRx: 1.1, lLk: 2.0, lRk: 1.9, headX: -.9 }),
+    k(11, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
+    k(14, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
+    k(17, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
+    k(20, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
+    k(23, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
+    k(26, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
+  ],
+};
+export const DANCE_LEN = Object.fromEntries(Object.entries(DANCES).map(([n, K]) => [n, K[K.length - 1][0] + F]));
+
+const sm = x => x * x * (3 - 2 * x);
+// pose del baile `name` en el tiempo t (s). tempo < 1 = más lento. loop: vuelve a empezar.
+export function dancePose(name, t, { tempo = 1, loop = true } = {}) {
+  const K = DANCES[name], L = DANCE_LEN[name]; let x = t * tempo; x = loop ? ((x % L) + L) % L : clamp(x, 0, K[K.length - 1][0]);
+  let i = 0; while (i < K.length - 1 && K[i + 1][0] <= x) i++;
+  const n = K.length, g = j => K[loop ? (j + n) % n : Math.max(0, Math.min(n - 1, j))];
+  const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+  const t1 = p1[0], t2 = i + 1 < n ? p2[0] : (loop ? L : t1 + F); const u = clamp((x - t1) / Math.max(1e-4, t2 - t1));
+  const cr = (a, b, c, d) => .5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
+  const o = {}; for (const key of new Set([...Object.keys(p1[1]), ...Object.keys(p2[1])])) { if (key === 'mouth') { o.mouth = (u < .5 ? p1[1].mouth : p2[1].mouth) || null; continue; }
+    const v = q => q[1][key] ?? 0; o[key] = cr(v(p0), v(p1), v(p2), v(p3)); }
+  // rebote al ritmo (≈ 2 golpes por segundo de la canción) para que nada quede rígido
+  const beat = Math.sin(x * Math.PI * 2 * 2.0); o.crouch = (o.crouch ?? 0) + Math.max(0, beat) * .07; o.headX = (o.headX ?? 0) + beat * .04;
+  return o;
+}
+// aplica el baile al personaje (después de colocarlo con put()). base: pose que se suma (p. ej. hipY de personajes distintos).
+export function tanzen(ch, name, t, opt = {}) {
+  const p = { ...dancePose(name, t, opt), ...(opt.over || {}) };
+  if (ch.monster) return ch.dance(p, t);
+  const hipY = ch.hipY ?? 2.05; applyPose(ch, { ...p, hipY });
+  ch.spine.rotation.z = (p.tilt ?? 0);
+  ch.hips.rotation.y = (p.turn ?? 0);
+  ch.lL.hp.rotation.z = -(p.lLz ?? 0); ch.lR.hp.rotation.z = (p.lRz ?? 0);
+  ch.hips.position.y += (p.jump ?? 0);
+  // compensación: con las piernas abiertas la cadera baja un poco
+  ch.hips.position.y -= ((p.lLz ?? 0) + (p.lRz ?? 0)) * .25;
+  return p;
+}
