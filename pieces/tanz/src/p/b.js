@@ -26,27 +26,27 @@ shot(27.82, 'I', null, L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); const c = 
   onFace(arzt, 6, .3, .6, 42, L.k, 5); sh(V(ZAX, 0, 0), 26); },
   [[0, 'room_tone', .4], [.3, 'servo', .4]]);
 // 26 «Zahnärzte.»: el paciente en el sillón, la ayudante con la bandeja; los dos dentistas mueven la cadera
-shot(28.9, 'S', null, L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); sit(EX[12], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'worried', mouth: 'o' });
+shot(28.9, 'S', null, L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); sit(EX[13], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .15, aRx: .15, aLz: .25, aRz: .25 }); cara(EX[13], L.T, { expr: 'worried', mouth: 'o' });
   dput(arzt, ZAX + 3.6, 0, 4, -.9, 'zahnarzt', L, 27.82, { expr: 'happy' }); dput(helf, ZAX - 5, 0, 4, .7, 'zahnarzt', L, 28.2, { expr: 'happy' }); show(MONI, ZAX - 6, 9, -8, .5);
-  cm([ZAX + 2, 10, 13, ZAX - .5, 4.5, 0, 50], [ZAX + 1, 9.6, 11.5, ZAX - .5, 4.5, 0, 48], L.k); sh(V(ZAX, 0, 0), 26); },
+  cm([ZAX + 2, 8, 16, ZAX + .5, 4.5, 2, 56], [ZAX + 1.5, 7.8, 15, ZAX + .5, 4.5, 2, 54], L.k); sh(V(ZAX, 0, 0), 26); },
   [[0, 'beep', .3], [.5, 'beep', .3]]);
 // 27 «Mitten beim Bohren.»: primer plano: el taladro zumba junto a la boca abierta del paciente, que mira con ojos como platos
-shot(29.86, 'Z', 'punch', L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); const p = sit(EX[12], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
+shot(29.86, 'Z', 'punch', L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); const p = sit(EX[13], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .15, aRx: .15, aLz: .25, aRz: .25 }); cara(EX[13], L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
   const a = pose(arzt, ZAX + 3.2, 0, 2.4, -1.1, L, { aRx: 1.4, aRz: -.4, aRe: .9, lean: .3, headX: .3 }, 'happy', { mouth: 'smile' }); attach(DRILL, a.aR.hand, [0, -.5, .3], [0, PI / 2, 0], 1); DRILL.rotation.z = Math.sin(L.T * 60) * .02;
-  const h = hp(EX[12]); cm([h.x + 5.4, h.y + 3, h.z + 7.6, h.x, h.y + .4, h.z, 44], [h.x + 4.6, h.y + 2.6, h.z + 6.4, h.x, h.y + .4, h.z, 42], L.k); sh(V(ZAX, 0, 0), 20); },
+  const h = hp(EX[13]); cm([h.x - 1, h.y + 4, h.z + 12, h.x + 2.4, h.y + .5, h.z, 48], [h.x - .6, h.y + 3.6, h.z + 10.5, h.x + 2.4, h.y + .5, h.z, 46], L.k); sh(V(ZAX, 0, 0), 20); },
   [[0, 'drill', .6], [.2, 'gasp', .5]]);
 // 28 (canción) el dentista baila de frente con el taladro en la mano; la ayudante detrás
 shot(31.08, 'R', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); const c = dput(arzt, ZAX + 1, 0, 2, 0, 'zahnarzt', L, 31.08, { expr: 'happy' });
   dput(helf, ZAX - 5, 0, -3, .2, 'zahnarzt', L, 31.08, { off: .4 }); onBody(arzt, 10, 0, .1, 44, L.k, 8.6, .15, 2.7); sh(V(ZAX, 0, 0), 26); }, []);
 // 29 (canción) de lado: el monitor marca 72 y el paciente mueve la cabeza al ritmo
-shot(32.4, 'G', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); sit(EX[12], ZAX - 6.6, 3.4, -4.6, .4, L, { lean: -.5, headX: -.2 + Math.sin(L.T * 10) * .15, headZ: Math.sin(L.T * 5) * .2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'happy', mouth: 'smile' });
+shot(32.4, 'G', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); sit(EX[13], ZAX - 6.6, 3.4, -4.6, .4, L, { lean: -.5, headX: -.2 + Math.sin(L.T * 10) * .15, headZ: Math.sin(L.T * 5) * .2, aLx: .6, aRx: .6 }); cara(EX[13], L.T, { expr: 'happy', mouth: 'smile' });
   dput(arzt, ZAX + 1, 0, 2, -.3, 'zahnarzt', L, 31.08, { expr: 'happy' }); show(MONI, ZAX - 11, 8, -9, .6);
   onBody(arzt, 12, -.9, .16, 46, L.k, 11, -.6, 2.4); sh(V(ZAX - 3, 0, 0), 26); }, []);
 // 30 (canción) contrapicado: dentista y ayudante bailando juntos
 shot(33.7, 'W', null, L => { zahnS(L); dput(arzt, ZAX + 2.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 2.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' });
   cm([ZAX, 2.2, 12, ZAX, 5, 0, 52], [ZAX, 2.6, 10.5, ZAX, 5, 0, 50], L.k); sh(V(ZAX, 0, 0), 26); }, []);
 // 31 (canción) el paciente se levanta y se une al baile
-shot(35.0, 'S', null, L => { zahnS(L); dput(arzt, ZAX + 3.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 3.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(EX[12], ZAX, 0, 3, 0, 'savage', L, 35.0, { expr: 'happy' });
+shot(35.0, 'S', null, L => { zahnS(L); dput(arzt, ZAX + 3.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 3.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(EX[13], ZAX, 0, 3, 0, 'savage', L, 35.0, { expr: 'happy' });
   cm([ZAX - 3, 8, 14, ZAX, 4, 0, 50], [ZAX + 2, 8, 12.5, ZAX, 4, 0, 48], L.k); sh(V(ZAX, 0, 0), 26); }, []);
 // 32 «Früher hatten wir nämlich mal eine Weststadt.»: el cartel WESTSTADT torcido entre escombros
 shot(36.29, 'F', null, L => { talS(L); const P = V(TX - 300, 0, 60); show(WEST, P.x, 0, P.z, .3, 1.3);
@@ -59,11 +59,11 @@ shot(37.3, 'Z', 'slow', L => { talS(L); const P = V(TX - 300, 0, -20);
 // 34 «Und sogar der Dackel tanzt.»: en la acera, el Dackel Otto (con pañuelo) mira a cámara y menea el rabo
 shot(38.44, 'I', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); pose(otto, X0, SW, -15, 0, L, { aLx: .4, aRx: .4, headZ: Math.sin(L.T * 3) * .15 }, 'happy', { mouth: 'open_smile' }); otto.tail.rotation.y = Math.sin(L.T * 16) * .6;
   walk(EX[7], L, X0 + 8, -17, -PI / 2, 1, 2, { expr: 'happy' });
-  onFace(otto, 5, .2, .4, 42, L.k, 4); sh(V(X0, 0, -15), 26); },
+  cm([X0 + 1, 4.5, -3, X0, 2.6, -15, 44], [X0 + .5, 4.2, -5, X0, 2.6, -15, 42], L.k); sh(V(X0, 0, -15), 26); },
   [[0, 'bark', .5], [.6, 'city_day', .4]]);
 // 35 (canción) Otto baila en la acera, de frente
 shot(39.97, 'W', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); dput(otto, X0, SW, -15, 0, 'dackel', L, 39.97, { expr: 'happy' });
-  onBody(otto, 8, 0, .12, 42, L.k, 7, .15, 2.6); sh(V(X0, 0, -15), 26); }, []);
+  cm([X0 - 1, 4.6, 0, X0, 2.5, -15, 46], [X0 + 1, 4.4, -2, X0, 2.5, -15, 44], L.k); sh(V(X0, 0, -15), 26); }, []);
 // 36 (canción) la dueña y los que pasan se ponen a bailar con él
 shot(41.3, 'S', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); dput(otto, X0, SW, -15, 0, 'dackel', L, 39.97, { expr: 'happy' });
   crowdDance(L, [EX[7], EX[13], EX[14]], [[X0 - 4.5, -16.5, .3], [X0 + 4.5, -16.5, -.3], [X0 + 7, -13.5, -.5]], { y: SW, name: 'dackel' });

@@ -2,8 +2,8 @@
 // 1 «In dieser Stadt»: GANCHO. Calle llena de gente bailando; por encima de los tejados asoma ES y copia el baile. Golpe de zoom.
 shot(0, 'Z', 'hook', L => { strasse(L, 'day'); const X0 = 40; clearNear(X0, 24, -21, 21);
   crowdDance(L, EX.slice(0, 14), grid(X0 - 11, X0 + 11, -9, 5, 5, 3, 0, .9, 4).concat([[X0 - 6, -15, .2], [X0 + 6, -15, -.2]]).map(([x, z, r], i) => [x, z < -12 ? z : z, r]), {});
-  giant(X0 + 2, 0, -78, 8.5, 0, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
-  cm([X0, 9, 16, X0, 34, -60, 64], [X0, 8.5, 14, X0, 38, -60, 60], L.k); sh(V(X0, 0, 0), 40); },
+  giant(X0 + 2, -22, -55, 5.6, 0, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
+  cm([X0, 7, 16, X0, 24, -60, 68], [X0, 6.8, 14, X0, 26, -60, 64], L.k); sh(V(X0, 0, 0), 40); },
   [[0, 'city_amb', .5], [.05, 'crowd_murmur', .4], [.3, 'boot_stomp', .5]]);
 // 2 (canción) ES en la plaza del valle: salta con los brazos arriba; casas pequeñitas a sus pies
 shot(0.87, 'W', null, L => { talS(L); const M = giant(TX, 0, -10, 9, 0, 'gigante', L.T - .87, { jaw: .35, pupil: 1.15 }); const c = gc();
@@ -35,9 +35,9 @@ shot(5.98, 'W', null, L => { strasse(L, 'day'); const X0 = 200; clearNear(X0, 24
   [[0, 'crowd_murmur', .4], [.4, 'footsteps_group', .4]]);
 // 8 «dass sogar ES uns nachmacht.»: una chica baila delante; detrás de los tejados ES hace EXACTAMENTE el mismo paso
 shot(7.1, 'I', 'slow', L => { strasse(L, 'day'); const X0 = 260; clearNear(X0, 24, -21, 21); const t = L.T - 7.1;
-  dput(EX[1], X0 - 3, 0, 4, .25, 'savage', L, 7.1, { expr: 'happy' });
+  dput(EX[1], X0 - 2, 0, 6, .25, 'savage', L, 7.1, { expr: 'happy' });
   giant(X0 + 6, 0, -100, 7.5, -.1, 'savage', t * .95, { jaw: .2, pupil: 1.3 });
-  cm([X0 - 5, 4, 16, X0 + 1, 26, -50, 60], [X0 - 4, 4.2, 14, X0 + 1, 28, -50, 58], L.k); sh(V(X0, 0, 0), 40); },
+  cm([X0 - 4, 5, 16, X0 + 1, 20, -50, 62], [X0 - 3, 5.2, 14.5, X0 + 1, 22, -50, 60], L.k); sh(V(X0, 0, 0), 40); },
   [[.1, 'mystery_tone', .5]]);
 // 9 «Denn wenn ihm langweilig wird,»: el ojo enorme se cierra a medias, aburrido, por encima de los tejados
 shot(8.71, 'F', null, L => { talS(L); const k = clamp(L.lt / .9); const M = giant(TX, 0, -10, 9, 0, null, L.T, { jaw: .05, pupil: .9, blink: lerp(.1, .55, k), look: [0, -.3] }, { pose: { headX: .15, headZ: .12, aLx: .2, aRx: .2, aLz: .15, aRz: .15 } }); const e = eyeW();
