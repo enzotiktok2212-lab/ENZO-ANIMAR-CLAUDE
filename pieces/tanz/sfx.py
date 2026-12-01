@@ -570,13 +570,17 @@ LIB['room_hall'] = LIB.get('hum_low', LIB['murmur'])
 for _a, _b in {'alarm_short': 'alarm_soft', 'beep': 'beep', 'bell': 'bell_far', 'birds_morning': 'birds', 'boing': 'spring', 'boot_stomp': 'steps_heavy', 'breath_sleep': 'breath', 'cat_meow': 'meow', 'city_day': 'city_amb', 'city_morning': 'city_amb', 'click': 'click_set', 'cloth_rustle': 'cloth', 'cloth_slide': 'cloth', 'cloth_whoosh': 'whoosh_soft', 'coin_drop': 'coins', 'crack': 'glass_crack', 'crowd_gasp': 'gasp', 'crowd_murmur': 'murmur', 'digital_hum': 'machine_hum', 'door_heavy': 'door_open', 'fence_rattle': 'chain_rattle', 'flashlight_click': 'switch', 'footsteps_fast': 'steps_run', 'footsteps_group': 'steps', 'gong': 'ding_reveal', 'gravel_steps': 'steps', 'hair_fall': 'feathers', 'heartbeat_fast': 'heartbeat', 'knock_soft': 'knock', 'mirror_ding': 'sparkle', 'mystery_tone': 'creepy_ting', 'net_tighten': 'tension_str', 'news_jingle': 'ding_reveal', 'paper_flap': 'paper', 'paper_shake': 'pages', 'phone_buzz': 'phone_vibrate', 'question_ding': 'ding_soft', 'radar_ping': 'pling', 'radio_chatter': 'radio', 'radio_off': 'switch', 'radio_on': 'tv_static', 'radio_static': 'tv_static', 'radio_voice': 'radio', 'room_tone': 'hum_low', 'scan': 'power_on', 'scissors_pick': 'keys', 'scissors_snip': 'click_metal', 'seat_creak': 'wood_creak', 'servo': 'gears', 'sheet_rustle': 'blanket', 'shh': 'whisper', 'siren_far': 'siren', 'slap_paper': 'slap', 'snap_out': 'click_metal', 'sneak_steps': 'steps', 'soft_air': 'whoosh_soft', 'switch_click': 'switch', 'tap_drip': 'drip', 'tension_low': 'tension_str', 'throat_clear': 'cough', 'tick_small': 'tick', 'tram_bell': 'door_bell', 'tram_door': 'door_open', 'tram_leave': 'car_pass', 'tram_rumble': 'rumble_far', 'twig_snap': 'crash_wood', 'wind_night': 'wind', 'wind_soft': 'wind', 'yawn': 'yawn_f'}.items():
     if _a not in LIB: LIB[_a] = LIB[_b]
 
+# alias de «tanz»
+if 'drill' not in LIB: LIB['drill'] = LIB['machine_hum']
+if 'record_scratch' not in LIB: LIB['record_scratch'] = LIB['glitch']
 # alias de «klatschen»
 if 'water_whoosh' not in LIB: LIB['water_whoosh'] = LIB['whoosh_magic']
 
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 71.8
-    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
+    cues = json.load(open(cues_f)); DUR = 90.9
+    SONG = [(c['t0'], c['t1']) for c in json.load(open('audio/canciones.json'))]
+    cues = [c for c in fill_gaps(cues, DUR) if c.get('tr') or not any(a + .1 < c['t'] < b - .1 for a, b in SONG)]; print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
     sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
