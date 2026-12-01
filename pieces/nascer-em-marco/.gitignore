@@ -1,0 +1,11 @@
+voice/asr
+voice/raw.wav
+voice/v16.wav
+review/
+export.log
+index.html
+voice/voice_cut.wav
+voice/raw16.wav
+voice/rawtokens.json
+renders/
+frames*/
