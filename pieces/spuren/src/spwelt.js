@@ -136,9 +136,9 @@ export function kiefernwald(scene, X) { const g = G(scene, X); const r = RNG(99)
 export function eyesRojos(ch) { if (ch.userData_eyes) return ch.userData_eyes; const gm = glow(0xff1a10, 4); const hs = ch.spec.headScale || 1; const e = [];
   for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.3 * hs, .14 * hs, .05), gm); m.position.set(s * .26 * hs, .74 * hs, .63 * hs); m.visible = false; m.userData.noOutline = true; ch.head.add(m); e.push(m); }
   const l = new THREE.PointLight(0xff2010, 0, 14, 1.6); l.position.set(0, .7 * hs, 1.4 * hs); ch.head.add(l); ch.userData_eyes = { e, l }; return ch.userData_eyes; }
-export function kreatur(ch, k, eyes = k) { const L = 1 + k * 3.2, A = 1 + k * 3.6, B = 1 + k * .55; const E = eyesRojos(ch);
-  for (const leg of [ch.lL, ch.lR]) { leg.hp.scale.set(1 - k * .35, L, 1 - k * .35); leg.shoe.scale.y = 1 / L; }
-  for (const arm of [ch.aL, ch.aR]) { arm.sh.scale.set(1 - k * .35, A, 1 - k * .35); arm.hand.scale.set(1 / (1 - k * .35), 1 / A, 1 / (1 - k * .35)); }
+export function kreatur(ch, k, eyes = k, ka = k, kl = k) { const L = 1 + kl * 5.2, A = 1 + ka * 6.2, B = 1 + k * .7; const E = eyesRojos(ch);
+  for (const leg of [ch.lL, ch.lR]) { leg.hp.scale.set(1 - kl * .35, L, 1 - kl * .35); leg.shoe.scale.y = 1 / L; }
+  for (const arm of [ch.aL, ch.aR]) { arm.sh.scale.set(1 - ka * .35, A, 1 - ka * .35); arm.hand.scale.set(1 / (1 - ka * .35), 1 / A, 1 / (1 - ka * .35)); }
   ch.spine.scale.set(B, 1 + k * .25, B); ch.head.scale.setScalar(1 + k * .1);
   for (const m of E.e) m.visible = eyes > .05; E.l.intensity = eyes * 40;
   return 2.05 * L; }

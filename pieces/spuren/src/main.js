@@ -293,6 +293,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, ich, SP, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, MT, FL };
+window.DBG = { THREE, applyPose, hp, ich, SP, mama, papa, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, MT, FL };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
