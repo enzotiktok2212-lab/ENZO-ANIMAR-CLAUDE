@@ -133,14 +133,14 @@ export function kiefernwald(scene, X) { const g = G(scene, X); const r = RNG(99)
 
 // ---------- CRIATURA: estira a un personaje (k 0..1): brazos hasta el suelo, piernas larguísimas, cuerpo enorme, ojos rojos ----------
 // Devuelve la altura de cadera para applyPose (hipY). Usar con actuar(..., { extra }) o applyPose directamente.
-export function eyesRojos(ch) { if (ch.userData_eyes) return ch.userData_eyes; const gm = glow(0xff1a10, 4); const hs = ch.spec.headScale || 1; const e = [];
+export function eyesRojos(ch) { if (ch.userData_eyes) return ch.userData_eyes; const gm = glow(0xff1206, 1.6); const hs = ch.spec.headScale || 1; const e = [];
   for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.3 * hs, .14 * hs, .05), gm); m.position.set(s * .26 * hs, .74 * hs, .63 * hs); m.visible = false; m.userData.noOutline = true; ch.head.add(m); e.push(m); }
   const l = new THREE.PointLight(0xff2010, 0, 14, 1.6); l.position.set(0, .7 * hs, 1.4 * hs); ch.head.add(l); ch.userData_eyes = { e, l }; return ch.userData_eyes; }
 export function kreatur(ch, k, eyes = k, ka = k, kl = k) { const L = 1 + kl * 5.2, A = 1 + ka * 6.2, B = 1 + k * .7; const E = eyesRojos(ch);
   for (const leg of [ch.lL, ch.lR]) { leg.hp.scale.set(1 - kl * .35, L, 1 - kl * .35); leg.shoe.scale.y = 1 / L; }
   for (const arm of [ch.aL, ch.aR]) { arm.sh.scale.set(1 - ka * .35, A, 1 - ka * .35); arm.hand.scale.set(1 / (1 - ka * .35), 1 / A, 1 / (1 - ka * .35)); }
   ch.spine.scale.set(B, 1 + k * .25, B); ch.head.scale.setScalar(1 + k * .1);
-  for (const m of E.e) m.visible = eyes > .05; E.l.intensity = eyes * 40;
+  for (const m of E.e) m.visible = eyes > .05; E.l.intensity = eyes * 10;
   return 2.05 * L; }
 export function unKreatur(ch) { for (const leg of [ch.lL, ch.lR]) { leg.hp.scale.set(1, 1, 1); leg.shoe.scale.y = 1; } for (const arm of [ch.aL, ch.aR]) { arm.sh.scale.set(1, 1, 1); arm.hand.scale.set(1, 1, 1); } ch.spine.scale.set(1, 1, 1); ch.head.scale.setScalar(1); if (ch.userData_eyes) { ch.userData_eyes.e.forEach(m => m.visible = false); ch.userData_eyes.l.intensity = 0; } }
 
