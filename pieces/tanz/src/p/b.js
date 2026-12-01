@@ -44,7 +44,7 @@ shot(32.4, 'G', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); sit(EX[
   onBody(arzt, 12, -.9, .16, 46, L.k, 11, -.6, 2.4); sh(V(ZAX - 3, 0, 0), 26); }, []);
 // 30 (canción) contrapicado: dentista y ayudante bailando juntos
 shot(33.7, 'W', null, L => { zahnS(L); dput(arzt, ZAX + 2.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 2.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' });
-  cm([ZAX, 2.2, 12, ZAX, 5, 0, 52], [ZAX, 2.6, 10.5, ZAX, 5, 0, 50], L.k); sh(V(ZAX, 0, 0), 26); }, []);
+  cm([ZAX, 3, 19, ZAX, 4.4, 1, 54], [ZAX, 3.2, 16.5, ZAX, 4.4, 1, 52], L.k); sh(V(ZAX, 0, 0), 26); }, []);
 // 31 (canción) el paciente se levanta y se une al baile
 shot(35.0, 'S', null, L => { zahnS(L); dput(arzt, ZAX + 3.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 3.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(EX[13], ZAX, 0, 3, 0, 'savage', L, 35.0, { expr: 'happy' });
   cm([ZAX - 3, 8, 14, ZAX, 4, 0, 50], [ZAX + 2, 8, 12.5, ZAX, 4, 0, 48], L.k); sh(V(ZAX, 0, 0), 26); }, []);

@@ -1,9 +1,9 @@
 // ---------- a: gancho, la regla, el TANZPLAN, el árbitro (0 – 22,5 s) ----------
 // 1 «In dieser Stadt»: GANCHO. Calle llena de gente bailando; por encima de los tejados asoma ES y copia el baile. Golpe de zoom.
-shot(0, 'Z', 'hook', L => { strasse(L, 'day'); const X0 = 40; clearNear(X0, 24, -21, 21);
-  crowdDance(L, EX.slice(0, 14), grid(X0 - 11, X0 + 11, -9, 5, 5, 3, 0, .9, 4).concat([[X0 - 6, -15, .2], [X0 + 6, -15, -.2]]).map(([x, z, r], i) => [x, z < -12 ? z : z, r]), {});
-  giant(X0 + 2, -22, -55, 5.6, 0, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
-  cm([X0, 7, 16, X0, 24, -60, 68], [X0, 6.8, 14, X0, 26, -60, 64], L.k); sh(V(X0, 0, 0), 40); },
+shot(0, 'Z', 'hook', L => { strasse(L, 'day'); const X0 = 40; clearNear(X0 - 50, 75, -13, 13);
+  crowdDance(L, EX.slice(0, 14), grid(X0 - 14, X0 + 6, -8, 8, 3, 5, PI / 2, .9, 4), {});
+  giant(X0 - 95, 0, 0, 5.6, PI / 2, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
+  cm([X0 + 20, 6, 0, X0 - 95, 34, 0, 70], [X0 + 16, 6, 0, X0 - 95, 36, 0, 66], L.k); sh(V(X0, 0, 0), 40); },
   [[0, 'city_amb', .5], [.05, 'crowd_murmur', .4], [.3, 'boot_stomp', .5]]);
 // 2 (canción) ES en la plaza del valle: salta con los brazos arriba; casas pequeñitas a sus pies
 shot(0.87, 'W', null, L => { talS(L); const M = giant(TX, 0, -10, 9, 0, 'gigante', L.T - .87, { jaw: .35, pupil: 1.15 }); const c = gc();
@@ -93,4 +93,4 @@ shot(19.8, 'S', null, L => { stadionS(L, 'day'); const R = V(SDX + 1, 0, -22); d
 shot(21.0, 'W', null, L => { stadionS(L, 'day'); const R = V(SDX + 1, 0, -22); dput(schiri, R.x, 0, R.z, 0, 'savage', L, 18.56, { expr: 'happy' });
   crowdDance(L, EX.slice(8, 26), grid(SDX - 42, SDX - 27, -16, 16, 3, 6, 1.4, .6, 11).map(([x, z, r], i) => [x, z, r]), { y: 0 });
   dput(EX[6], SDX - 1, 0, -33, 0, 'dackel', L, 19.8, { expr: 'happy' });
-  cm([SDX + 28, 14, 10, SDX - 6, 3, -20, 50], [SDX + 24, 12, 4, SDX - 6, 3, -20, 48], L.k); sh(V(SDX - 10, 0, -15), 50); }, []);
+  cm([R.x + 9, 7, R.z + 20, R.x, 3.6, R.z, 50], [R.x + 6, 6.5, R.z + 16, R.x, 3.6, R.z, 48], L.k); sh(V(SDX - 10, 0, -15), 50); }, []);
