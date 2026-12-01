@@ -1,28 +1,28 @@
 [mysterious] In dieser Stadt tanzt jeder.
-So viel, dass sogar ES uns nachmacht.
-[ominous] Und wenn ihm langweilig wird, bekommt es Hunger.
-[matter-of-fact] Deshalb tanzt hier immer irgendjemand. Den ganzen Tag. Die ganze Nacht.
+Und zwar so viel, dass sogar ES uns nachmacht.
+[ominous] Denn wenn ihm langweilig wird, bekommt es Hunger.
+[matter-of-fact] Deshalb tanzt hier immer irgendjemand. Den ganzen Tag. Und die ganze Nacht.
 [amused] Sogar der Schiedsrichter. Mitten im Elfmeter.
-[serious] Letztes Jahr hat der Metzger einen einzigen Song lang aufgehört.
-[whispers] Da wurde ihm langweilig.
-[amused] Sogar die Zahnärzte. Mitten beim Bohren.
-[serious] Früher hatten wir mal eine Weststadt.
-[amused] Sogar der Dackel.
+[serious] Denn letztes Jahr hat der Metzger einen einzigen Song lang aufgehört.
+[whispers] Und prompt wurde ihm langweilig.
+[amused] Darum tanzen sogar die Zahnärzte. Mitten beim Bohren.
+[serious] Früher hatten wir nämlich mal eine Weststadt.
+[amused] Und sogar der Dackel tanzt.
 [warmly] Opa hat mir alle vier Tänze beigebracht.
-[whispers] Und einen fünften. Den durfte ES niemals sehen. Das musste ich ihm versprechen.
-[sad] Dann, an einem Freitag, ist Opa gestorben.
+[whispers] Und dazu einen fünften. Aber den durfte ES niemals sehen. Das musste ich ihm versprechen.
+[sad] Doch dann, an einem Freitag, ist Opa gestorben.
 Die ganze Stadt kam. Sogar die Nachtschicht.
 [softly] Das mit deinem Opa tut mir so leid.
 [alarmed] Moment mal. Wer tanzt gerade?
 [whispers] Niemand.
-[nervous] Wir haben alle vier Tänze probiert.
-ES hat nur gegähnt.
-[determined] Also habe ich mein Versprechen gebrochen.
+[nervous] Also haben wir sofort alle vier Tänze probiert.
+Aber ES hat nur gegähnt.
+[determined] Deshalb habe ich mein Versprechen gebrochen.
 Rechter Fuß vor.
-[awed] ES blieb stehen.
-Diesen Tanz hatte es noch nie gesehen.
+[awed] Und plötzlich blieb ES stehen.
+Denn diesen Tanz hatte es noch nie gesehen.
 Und dann hat es mich nachgemacht.
-[ominous] Bisher hat es uns immer nur aus dem Tal nachgemacht.
-Für den fünften Tanz kam es näher.
+[ominous] Bisher hat es uns nämlich immer nur aus dem Tal nachgemacht.
+Aber für den fünften Tanz kam es näher.
 [mysterious] In dieser Stadt tanzt jeder.
 [whispers] Und jetzt will ES mit uns tanzen.
