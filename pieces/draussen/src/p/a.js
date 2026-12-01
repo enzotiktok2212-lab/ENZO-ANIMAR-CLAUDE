@@ -2,7 +2,7 @@
 // 1 «In dieser Stadt»: GANCHO en la calle de noche. Mama empuja a Finn (pijama, almohada) fuera de casa; en el porche de al lado otro padre saca a su hija.
 shot(0, 'W', 'hook', L => { sfS(L); const h = MY; doorOpen(h, 1);
   atDoor2(mama, h, L, .5, [[0, { aLx: .8, aRx: .8, aLe: .6, aRe: .6 }], [.2, { ...GEST.push, lean: .2 }]], 'happy', { mouth: 'open_smile' }, outRy(h) + .35, -1.2);
-  const f = atDoor2(ich, h, L, 1.6 + L.lt * 2.4, [[0, { ...GEST.recoil }], [.3, { ...walkP(L.T, 1), lean: .25, aLx: .25, aLe: .2, aRx: 1.2, aRz: .6, aRe: .4 }]], 'shock', { mouth: 'o' }, null, 1.6); attach(PILLOW, f.aL.hand, [0, -1.0, .1], [0, 0, PI / 2], .6);
+  const f = atDoor2(ich, h, L, 1.6 + L.lt * 2.4, [[0, { ...GEST.recoil }], [.3, { ...walkP(L.T, 1), lean: .25, aLx: .25, aLe: .2, aRx: 1.2, aRz: .6, aRe: .4 }]], 'shock', { mouth: 'o' }, null, 1.6); attach(PILLOW, f.aL.hand, [0, -1.0, .2], [0, PI / 2, 0], .55);
   const h2 = BABYH; doorOpen(h2, 1); atDoor2(ELT[1], h2, L, .4, 'wave', 'happy', { mouth: 'open_smile' }); atDoor2(KIDS[4], h2, L, 2.4 + L.lt * 1.6, walkP(L.T, 3), 'sad');
   camHouse(h, L.k, [1.4, 22, 8.5, 9, 4.4, .6, 48], [1.4, 17, 7, 7, 4.2, .4, 46]); }, [[0, 'door_open', .6], [.2, 'push', .5]]);
 // 2 «schicken die Eltern ihre»: enfrente, el padre de Leon le saca de la mano y le da la almohada; Leon con el gorro de dormir, enfurruñado
@@ -17,10 +17,10 @@ shot(1.96, 'F', null, L => { sfS(L); const hs = HS.filter(h => h.zc < -10 && h.z
   cm([22, 26, -20, -4, 0, -62, 46], [18, 21, -28, -4, 0, -66, 44], L.k); }, [[0, 'door_open', .4], [.3, 'crowd_murmur', .4]]);
 // 4 «Nacht nach draußen»: la puerta se cierra de golpe delante de Finn, que se queda con la almohada en el porche
 shot(3.30, 'S', 'punch', L => { sfS(L); const h = MY; doorOpen(h, 1 - clamp((L.lt - .15) / .2));
-  const f = atDoor2(ich, h, L, 1.6, [[0, { aLx: .9, aLe: 1.7, aRx: .3 }], [.35, { ...GEST.recoil, aLx: 1.1, aLe: 1.8 }]], L.lt > .35 ? 'shock' : 'sad', { mouth: L.lt > .35 ? 'o' : 'frown' }, outRy(h) + PI + .9, -.4); attach(PILLOW, f.aL.hand, [0, -1.0, .1], [0, 0, PI / 2], .6);
+  const f = atDoor2(ich, h, L, 1.6, [[0, { aLx: .9, aLe: 1.7, aRx: .3 }], [.35, { ...GEST.recoil, aLx: 1.1, aLe: 1.8 }]], L.lt > .35 ? 'shock' : 'sad', { mouth: L.lt > .35 ? 'o' : 'frown' }, outRy(h) + PI + .9, -.4); attach(PILLOW, f.aL.hand, [0, -1.0, .2], [0, PI / 2, 0], .55);
   const q = doorPt(h); cm([q.x + .4, 4.4, q.z + 7.4, q.x + .9, 3.9, q.z - .2, 42], [q.x + .5, 4.2, q.z + 6.4, q.x + .9, 3.9, q.z - .2, 40], L.k); }, [[.3, 'door_slam', .9], [.35, 'lock', .4]]);
 // 5 HUSS: la casa tiembla detrás de Finn, que se encoge en el césped
-shot(4.36, 'C', null, L => { sfS(L); const h = MY; const f = atDoor2(ich, h, L, 9.5, { ...GEST.cower, crouch: .25 }, 'shock', { mouth: 'grimace' }); attach(PILLOW, f.aL.hand, [0, -1.0, .1], [0, 0, PI / 2], .6);
+shot(4.36, 'C', null, L => { sfS(L); const h = MY; const f = atDoor2(ich, h, L, 9.5, { ...GEST.cower, crouch: .25 }, 'shock', { mouth: 'grimace' }); attach(PILLOW, f.aL.hand, [0, -1.0, .2], [0, PI / 2, 0], .55);
   hussFX(L); camHouse(h, L.k, [9.5, 11, 1.6, 2.4, 6.4, 0, 56], [9.5, 9.6, 1.6, 2, 6.6, 0, 56]); });
 // 6 HUSS: toda la fila de casas tiembla; los niños de la acera dan un salto
 shot(4.95, 'G', null, L => { sfS(L); crowdBox(L, -13, -9, -110, -30, 8, 5, { list: KIDS, mode: 'shock', ry: PI / 2 - .3 });
@@ -39,7 +39,7 @@ shot(7.25, 'W', null, L => { kuecheS(L); const m = pose(mama, KUX + 10, 0, 2, -.
   orb(L.k, V(KUX + 8.2, 3.6, 3.1), null, [15, .1, .12, 42], [12.5, 0, .1, 40]); }, [[.3, 'cloth', .4]]);
 // 10 «spielen, Schatz.“»: en la puerta, Mama le da la almohada a Finn y le lanza un beso (corazón)
 shot(8.40, 'Z', null, L => { sfS(L); const h = MY; doorOpen(h, 1); const m = atDoor2(mama, h, L, .4, [[0, { aRx: 1.3, aRe: .3, lean: .12 }], [.5, { aRx: 2.0, aRz: -.3, aRe: 1.9, headZ: .2 }]], 'warm', { mouth: L.lt > .5 ? 'smile' : 'open_smile' }, null, -.6);
-  const f = atDoor2(ich, h, L, 2.2, { aLx: 1.0, aLe: 1.6, headX: .1 }, 'sad', { mouth: 'frown' }, outRy(h) + PI + 1.1, 2.0); attach(PILLOW, f.aL.hand, [0, -1.0, .1], [0, 0, PI / 2], .6);
+  const f = atDoor2(ich, h, L, 2.2, { aLx: 1.0, aLe: 1.6, headX: .1 }, 'sad', { mouth: 'frown' }, outRy(h) + PI + 1.1, 2.0); attach(PILLOW, f.aL.hand, [0, -1.0, .2], [0, PI / 2, 0], .55);
   if (L.lt > .55) badge('heart', '', W * .42, H * .3 - (L.lt - .55) * 120, (L.lt - .55) / .3, clamp(2 - L.lt), .9);
   camHouse(h, L.k, [1.4, 13, 5.2, 7, 4.4, .8, 42], [1.4, 11, 5, 6, 4.4, .8, 40]); }, [[.55, 'kiss', .7]]);
 // 11 «Dann schließt sie die Tür ab.»: dentro, Mama gira la llave con una sonrisa

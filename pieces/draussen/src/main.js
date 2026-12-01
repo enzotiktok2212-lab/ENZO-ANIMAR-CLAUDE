@@ -46,6 +46,9 @@ const KUX = 6000, TRX = 6800, FLX = 7600, WZX = 8400;
 const SF = sonnenfeld(scene, 0), SP = spielplatz(SF.g);
 const TVC = document.createElement('canvas'); TVC.width = 512; TVC.height = 288; const TVT = new THREE.CanvasTexture(TVC); TVT.colorSpace = THREE.SRGBColorSpace;
 const KU = kueche(scene, KUX), TR = treppe(scene, TRX), FL = flur(scene, FLX), WZ = wohnzimmer(scene, WZX, TVT, '#e8d8b8', '#dccaa8', 0x4a6ac8);
+{ const wm = mat(0xffffff, { map: (() => { const t = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#e8d8b8'; c.fillRect(0, 0, w, h); c.fillStyle = '#dccaa8'; for (let x = 0; x < w; x += 16) c.fillRect(x, 0, 6, h); }, true); t.repeat.set(4, 1); t.wrapS = THREE.RepeatWrapping; return t; })(), roughness: .9 }); box(32, 14, .4, wm, 0, WZ.g, 0, 7, 11.8);
+  const pic = textPlane(7, 4.6, 280, 184, (c, w, h) => { c.fillStyle = '#8a5a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#9ad0f4'; c.fillRect(10, 10, w - 20, h - 20); c.fillStyle = '#3a8a3a'; c.fillRect(10, h * .65, w - 20, h * .35 - 10); for (const [x, col, hh] of [[.3, '#f4b8d0', 60], [.5, '#2a6ad8', 80], [.62, '#ffd23f', 50], [.75, '#7ad8b0', 48]]) { c.fillStyle = col; c.fillRect(w * x - 14, h * .65 - hh, 28, hh); c.fillStyle = '#f2c8a8'; c.fillRect(w * x - 12, h * .65 - hh - 26, 24, 24); } });
+  pic.position.set(-5, 8, 11.55); pic.rotation.y = PI; WZ.g.add(pic); const lampW = box(1.2, 1.6, .6, new THREE.MeshStandardMaterial({ color: 0xffe8c0, emissive: 0xffc880, emissiveIntensity: 1.2 }), .2, WZ.g, 7, 8, 11.3); }
 console.log('sets', performance.now()|0);
 const REGEN = regen(scene, 1800); REGEN.visible = false;
 const SETS = { SF: SF.g, KU: KU.g, TR: TR, FL: FL.g, WZ: WZ.g };
