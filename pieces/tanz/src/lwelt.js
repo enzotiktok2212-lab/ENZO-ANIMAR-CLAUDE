@@ -49,8 +49,7 @@ export function stadt(scene) { const g = G(scene); const r = RNG(91);
   // raíles
   const rail = mat(0xb8bcc4, { metalness: .9, roughness: .25 }); for (const z of [-3, 3]) for (const d of [-.75, .75]) box(1600, .14, .22, rail, 0, g, 0, .07, z + d);
   // catenaria
-  for (let x = -400; x <= 400; x += 40) { for (const s of [-1, 1]) cyl(.18, .2, 13, mat(0x3a3e44, { metalness: .5 }), 8, g, x, 6.5, s * 12.6); box(.12, .12, 25, mat(0x3a3e44), 0, g, x, 12.6, 0); }
-  for (const z of [-3, 3]) box(800, .05, .05, mat(0x222222), 0, g, 0, 12.2, z);
+  // (TANZ: sin catenaria, tapaba los planos)
   // casas: fachada alemana de entramado/Altbau
   const pl = [0xf4e8c8, 0xe8d0b0, 0xd8e4ec, 0xf0d8c8, 0xe0e8d0, 0xf4f0e4, 0xe8c8a8, 0xd0d8e8];
   const shops = { 4: 'BÄCKEREI', 8: 'APOTHEKE', 11: 'KIOSK', 15: 'CAFÉ', 19: 'BLUMEN', 23: 'FRISEUR' };
