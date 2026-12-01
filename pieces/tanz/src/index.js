@@ -94,7 +94,7 @@ function hideAll() {
   SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2;
   ES.root.visible = false; ES.root.position.set(0, 0, 0); ES.root.rotation.set(0, 0, 0); ES.root.scale.setScalar(1); ES.face({}); for (const h of TS.HOUSES) { h.position.y = 0; h.rotation.x = h.rotation.z = 0; }
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
-  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
+  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 0; BW = 0; BLOOMMAX = .24; day(); }
 const HIDDEN = [];
 // oculta el mobiliario de la calle (farolas, postes, árboles) cerca de (x, z) en el lado de la cámara (z0..z1)
 const CEN = new Map(); const cen = o => { let c = CEN.get(o); if (!c) { const b = new THREE.Box3().setFromObject(o); c = b.getCenter(V(0, 0, 0)); c.big = b.max.x - b.min.x > 50 || b.max.z - b.min.z > 50; CEN.set(o, c); } return c; };
@@ -175,8 +175,8 @@ function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'd
 function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
 function talS(L, t = 'day') { use('TS'); sky_(t); scene.fog.density = t === 'night' ? .0008 : .00022; }
 function stadionS(L, t = 'day') { use('SD'); sky_(t, 20); }
-function metzS(L) { use('MZ'); inside(.85, 30); }
-function zahnS(L) { use('ZA'); inside(.9, 34); ZA.LL.visible = true; }
+function metzS(L) { use('MZ'); inside(.6, 16); }
+function zahnS(L) { use('ZA'); inside(.55, 14); ZA.LL.visible = false; }
 function stubeS(L) { use('OS'); inside(.8, 30); FILL.color.setRGB(1, .86, .66); }
 function friedS(L, t = 'day') { use('FH'); sky_(t); scene.fog.density = .0006; }
 // ---------- capa 2D ----------
@@ -229,13 +229,14 @@ function eyeAt(target, s, ry = 0, face = {}, pose = {}) { giant(0, 0, 0, s, ry, 
 function quake(L, c, amp = 1) { SHAKE = Math.max(SHAKE, .6 * amp); dust(c, L.T - (L.lt % .5), L.T, 12, 3 * amp); }
 // notas musicales que salen de alguien
 function notes(c, T, n = 5, s = 1) { for (let i = 0; i < n; i++) { const k = (T * .7 + i / n) % 1, nt = NOTES[i]; nt.visible = true; nt.position.set(c.x + Math.sin(i * 2.3 + T) * 2.5 * s, c.y + k * 6 * s, c.z + Math.cos(i * 1.7) * 1.5 * s); nt.scale.setScalar(s * (k < .15 ? k / .15 : k > .8 ? (1 - k) / .2 : 1)); nt.lookAt(camera.position); } }
+// sillón del dentista
+const DCHAIR = P_(new THREE.Group()); { const w = mat(0x3ab8c8, { roughness: .4 }), m = mat(0xe8e8ec, { metalness: .6, roughness: .3 }); cyl(1.2, 1.6, 2.4, m, 16, DCHAIR, 0, 1.2, 0); box(3.4, .9, 6, w, .4, DCHAIR, 0, 3, .6); const bk = box(3.4, 5, .9, w, .4, DCHAIR, 0, 5.2, -2.6); bk.rotation.x = -.55; box(2, 1, 1, w, .4, DCHAIR, 0, 7.4, -3.8); box(3, .6, 3, w, .3, DCHAIR, 0, 2.3, 4.6); }
 // ---------- a: gancho, la regla, el TANZPLAN, el árbitro (0 – 22,5 s) ----------
 // 1 «In dieser Stadt»: GANCHO. Calle llena de gente bailando; por encima de los tejados asoma ES y copia el baile. Golpe de zoom.
 shot(0, 'Z', 'hook', L => { strasse(L, 'day'); const X0 = 40; clearNear(X0, 24, -21, 21);
   crowdDance(L, EX.slice(0, 14), grid(X0 - 11, X0 + 11, -9, 5, 5, 3, 0, .9, 4).concat([[X0 - 6, -15, .2], [X0 + 6, -15, -.2]]).map(([x, z, r], i) => [x, z < -12 ? z : z, r]), {});
-  dput(leo, X0, 0, 8, 0, 'rightfoot', L, 0, { off: .3 });
-  giant(X0 + 2, 0, -100, 7.5, 0, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
-  cm([X0, 4.5, 17, X0, 30, -60, 62], [X0, 4.2, 15, X0, 32, -60, 58], L.k); sh(V(X0, 0, 0), 40); },
+  giant(X0 + 2, 0, -78, 8.5, 0, 'savage', L.T + .4, { jaw: .3, pupil: 1.1 });
+  cm([X0, 9, 16, X0, 34, -60, 64], [X0, 8.5, 14, X0, 38, -60, 60], L.k); sh(V(X0, 0, 0), 40); },
   [[0, 'city_amb', .5], [.05, 'crowd_murmur', .4], [.3, 'boot_stomp', .5]]);
 // 2 (canción) ES en la plaza del valle: salta con los brazos arriba; casas pequeñitas a sus pies
 shot(0.87, 'W', null, L => { talS(L); const M = giant(TX, 0, -10, 9, 0, 'gigante', L.T - .87, { jaw: .35, pupil: 1.15 }); const c = gc();
@@ -298,9 +299,9 @@ shot(13.59, 'W', null, L => { talS(L, 'noon'); const C = V(TX + 40, 0, 40);
 // 14 «Und die ganze Nacht.»: de noche la Nachtschicht baila bajo las farolas; detrás, el ojo de ES brilla sobre los tejados
 shot(14.45, 'B', null, L => { strasse(L, 'night'); const X0 = 320; clearNear(X0, 24, -21, 21);
   crowdDance(L, SCH, [[X0 - 5, 2, .2], [X0 - 1.5, -1, 0], [X0 + 2, 1.5, -.1], [X0 + 5.5, -1.5, -.25]], { name: 'savage' });
-  giant(X0 + 4, 0, -100, 7.5, 0, 'savage', L.T, { jaw: .2, pupil: 1.4 }); ES.eye.children[0].material.emissiveIntensity = 1.6;
+  giant(X0 + 4, 0, -80, 8.5, 0, 'savage', L.T, { jaw: .2, pupil: 1.4 }); ES.eye.children[0].material.emissiveIntensity = 1.6;
   POST.push(() => { ES.eye.children[0].material.emissiveIntensity = .35; });
-  cm([X0, 4.5, 16, X0 + 2, 26, -50, 60], [X0, 4.8, 14, X0 + 2, 28, -50, 58], L.k); sh(V(X0, 0, 0), 40); },
+  cm([X0, 5.5, 16, X0 + 2, 34, -50, 62], [X0, 5.8, 14, X0 + 2, 36, -50, 60], L.k); sh(V(X0, 0, 0), 40); },
   [[0, 'crickets', .5], [.2, 'owl', .4], [.6, 'wind_night', .3]]);
 // 15 «Sogar der Schiedsrichter.»: estadio; primer plano del árbitro con el silbato en la boca
 shot(16.02, 'R', null, L => { stadionS(L, 'day'); const R = V(SDX + 3, 0, -20); pose(schiri, R.x, 0, R.z, -.1, L, { aRx: 2.0, aRz: -.4, aRe: 2.1, aLx: .2, aLz: .15, headX: -.05 }, 'determined', { mouth: 'o' });
@@ -326,6 +327,79 @@ shot(21.0, 'W', null, L => { stadionS(L, 'day'); const R = V(SDX + 1, 0, -22); d
   crowdDance(L, EX.slice(8, 26), grid(SDX - 42, SDX - 27, -16, 16, 3, 6, 1.4, .6, 11).map(([x, z, r], i) => [x, z, r]), { y: 0 });
   dput(EX[6], SDX - 1, 0, -33, 0, 'dackel', L, 19.8, { expr: 'happy' });
   cm([SDX + 28, 14, 10, SDX - 6, 3, -20, 50], [SDX + 24, 12, 4, SDX - 6, 3, -20, 48], L.k); sh(V(SDX - 10, 0, -15), 50); }, []);
+// ---------- b: el Metzger, los dentistas, la Weststadt y el Dackel (22,5 – 44 s) ----------
+// 20 «Denn letztes Jahr hat der Metzger»: Bruno baila detrás del mostrador cortando salchichas al ritmo; una clienta baila también
+shot(22.52, 'W', null, L => { metzS(L); dput(bruno, MZX, 0, 10, 0, 'savage', L, 20.0, { expr: 'happy' }); dput(EX[2], MZX - 7, 0, 12, .3, 'dackel', L, 21);
+  cm([MZX + 3, 7, 21, MZX, 4.5, 8, 50], [MZX + 2, 6.8, 19.5, MZX, 4.5, 8, 48], L.k); sh(V(MZX, 0, 0), 30); },
+  [[0, 'counter_fast', .4], [.3, 'cash_reg', .4]]);
+// 21 «einen einzigen Song lang aufgehört.»: se para, se seca el sudor y se apoya en el mostrador, rendido
+shot(23.8, 'S', null, L => { metzS(L); const b = pose(bruno, MZX, 0, 10, 0, L, [[0, { aRx: 2.0, aRz: -.4, aRe: 2.2, aLx: .3 }], [.6, { aLx: 1.2, aRx: 1.2, aLe: .5, aRe: .5, lean: .35, headX: .3 }]], 'tired', { mouth: 'o' }); sweat(b, L.T, 2);
+  badge('gold', '1 SONG', W / 2, H * .22, L.lt / .3, 1, .9); notes(hp(b).add(V(0, 2, 0)), L.T, 3, .6);
+  onFace(bruno, 6.5, .5, -.8, 42, L.k, 5.2); sh(V(MZX, 0, 0), 30); },
+  [[0, 'sigh', .6], [.4, 'record_scratch', .5]]);
+// 22 «aufgehört.»: plano medio, él sentado en un taburete abanicándose; detrás, la ventana del fondo… vacía
+shot(24.9, 'Z', null, L => { metzS(L); sit(bruno, MZX + 1, 3.2, 9, 0, L, { aRx: 1.6, aRz: -.3, aRe: 1.4 + Math.sin(L.T * 14) * .4, aLx: .2, headX: .1 }); cara(bruno, L.T, { expr: 'tired', eyes: 'half', mouth: 'flat' });
+  cm([MZX + 3, 8, 21, MZX, 7, -6, 50], [MZX + 2, 8, 19.5, MZX, 7.5, -6, 48], L.k); sh(V(MZX, 0, -6), 30); },
+  [[0, 'cloth', .4], [.5, 'clock_tick', .5]]);
+// 23 «Und prompt wurde ihm langweilig.»: golpe: el OJO de ES llena la ventana detrás de Bruno; él se gira aterrado
+shot(25.93, 'C', 'punch', L => { metzS(L); eyeAt(V(MZX, 15, -31), 7, 0, { jaw: 0, pupil: .8, blink: .45, look: [0, -.2] });
+  pose(bruno, MZX + 1, 0, 9, L.lt > .3 ? PI * .85 : 0, L, 'shock', 'shock', { mouth: 'grimace' });
+  cm([MZX + 2, 7, 21, MZX, 10, -20, 56], [MZX + 1, 7.2, 19.5, MZX, 10.5, -20, 54], L.k); sh(V(MZX, 0, -6), 34); },
+  [[0, 'braam_short', .6], [.3, 'gasp_old', .6]]);
+// 24 «langweilig.»: zoom lento al ojo aburrido: el párpado baja, la pupila se encoge
+shot(26.91, 'F', 'slow', L => { metzS(L); eyeAt(V(MZX, 15, -31), 7, 0, { jaw: 0, pupil: lerp(.8, .45, L.k), blink: lerp(.45, .6, L.k), look: [0, -.2] });
+  cm([MZX, 14, 6, MZX, 15, -26, 46], [MZX, 14.6, -6, MZX, 15, -26, 44], L.k); sh(V(MZX, 0, -10), 30); },
+  [[0, 'heartbeat', .5]]);
+// 25 «Darum tanzen sogar die Zahnärzte.»: consulta; el dentista con sus gafas-lupa sonríe y empieza a mover los hombros
+shot(27.82, 'I', null, L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); const c = dput(arzt, ZAX + 3, 0, 4, -.5, 'zahnarzt', L, 27.82, { expr: 'happy', tempo: .7 });
+  onFace(arzt, 6, .3, .6, 42, L.k, 5); sh(V(ZAX, 0, 0), 26); },
+  [[0, 'room_tone', .4], [.3, 'servo', .4]]);
+// 26 «Zahnärzte.»: el paciente en el sillón, la ayudante con la bandeja; los dos dentistas mueven la cadera
+shot(28.9, 'S', null, L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); sit(EX[12], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'worried', mouth: 'o' });
+  dput(arzt, ZAX + 3.6, 0, 4, -.9, 'zahnarzt', L, 27.82, { expr: 'happy' }); dput(helf, ZAX - 5, 0, 4, .7, 'zahnarzt', L, 28.2, { expr: 'happy' }); show(MONI, ZAX - 6, 9, -8, .5);
+  cm([ZAX + 2, 10, 13, ZAX - .5, 4.5, 0, 50], [ZAX + 1, 9.6, 11.5, ZAX - .5, 4.5, 0, 48], L.k); sh(V(ZAX, 0, 0), 26); },
+  [[0, 'beep', .3], [.5, 'beep', .3]]);
+// 27 «Mitten beim Bohren.»: primer plano: el taladro zumba junto a la boca abierta del paciente, que mira con ojos como platos
+shot(29.86, 'Z', 'punch', L => { zahnS(L); show(DCHAIR, ZAX, 0, 0, -.4); const p = sit(EX[12], ZAX - .6, 3.4, -.6, -.4, L, { lean: -.5, headX: -.2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
+  const a = pose(arzt, ZAX + 3.2, 0, 2.4, -1.1, L, { aRx: 1.4, aRz: -.4, aRe: .9, lean: .3, headX: .3 }, 'happy', { mouth: 'smile' }); attach(DRILL, a.aR.hand, [0, -.5, .3], [0, PI / 2, 0], 1); DRILL.rotation.z = Math.sin(L.T * 60) * .02;
+  const h = hp(EX[12]); cm([h.x + 5.4, h.y + 3, h.z + 7.6, h.x, h.y + .4, h.z, 44], [h.x + 4.6, h.y + 2.6, h.z + 6.4, h.x, h.y + .4, h.z, 42], L.k); sh(V(ZAX, 0, 0), 20); },
+  [[0, 'drill', .6], [.2, 'gasp', .5]]);
+// 28 (canción) el dentista baila de frente con el taladro en la mano; la ayudante detrás
+shot(31.08, 'R', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); const c = dput(arzt, ZAX + 1, 0, 2, 0, 'zahnarzt', L, 31.08, { expr: 'happy' });
+  dput(helf, ZAX - 5, 0, -3, .2, 'zahnarzt', L, 31.08, { off: .4 }); onBody(arzt, 10, 0, .1, 44, L.k, 8.6, .15, 2.7); sh(V(ZAX, 0, 0), 26); }, []);
+// 29 (canción) de lado: el monitor marca 72 y el paciente mueve la cabeza al ritmo
+shot(32.4, 'G', null, L => { zahnS(L); show(DCHAIR, ZAX - 6, 0, -4, .4); sit(EX[12], ZAX - 6.6, 3.4, -4.6, .4, L, { lean: -.5, headX: -.2 + Math.sin(L.T * 10) * .15, headZ: Math.sin(L.T * 5) * .2, aLx: .6, aRx: .6 }); cara(EX[12], L.T, { expr: 'happy', mouth: 'smile' });
+  dput(arzt, ZAX + 1, 0, 2, -.3, 'zahnarzt', L, 31.08, { expr: 'happy' }); show(MONI, ZAX - 11, 8, -9, .6);
+  onBody(arzt, 12, -.9, .16, 46, L.k, 11, -.6, 2.4); sh(V(ZAX - 3, 0, 0), 26); }, []);
+// 30 (canción) contrapicado: dentista y ayudante bailando juntos
+shot(33.7, 'W', null, L => { zahnS(L); dput(arzt, ZAX + 2.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 2.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' });
+  cm([ZAX, 2.2, 12, ZAX, 5, 0, 52], [ZAX, 2.6, 10.5, ZAX, 5, 0, 50], L.k); sh(V(ZAX, 0, 0), 26); }, []);
+// 31 (canción) el paciente se levanta y se une al baile
+shot(35.0, 'S', null, L => { zahnS(L); dput(arzt, ZAX + 3.5, 0, 1, -.25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(helf, ZAX - 3.5, 0, 1, .25, 'zahnarzt', L, 31.08, { expr: 'happy' }); dput(EX[12], ZAX, 0, 3, 0, 'savage', L, 35.0, { expr: 'happy' });
+  cm([ZAX - 3, 8, 14, ZAX, 4, 0, 50], [ZAX + 2, 8, 12.5, ZAX, 4, 0, 48], L.k); sh(V(ZAX, 0, 0), 26); }, []);
+// 32 «Früher hatten wir nämlich mal eine Weststadt.»: el cartel WESTSTADT torcido entre escombros
+shot(36.29, 'F', null, L => { talS(L); const P = V(TX - 300, 0, 60); show(WEST, P.x, 0, P.z, .3, 1.3);
+  cm([P.x + 6, 9, P.z + 22, P.x, 11, P.z, 46], [P.x + 3, 10, P.z + 17, P.x, 11.5, P.z, 44], L.k); sh(P, 40); },
+  [[0, 'wind', .5], [.3, 'metal_creak', .5]]);
+// 33 «Weststadt.»: desde el aire: donde había casas solo quedan HUELLAS gigantes
+shot(37.3, 'Z', 'slow', L => { talS(L); const P = V(TX - 300, 0, -20);
+  cm([P.x + 80, 260, P.z + 220, P.x, 0, P.z - 10, 50], [P.x + 60, 220, P.z + 170, P.x, 0, P.z - 10, 48], L.k); sh(P, 260); },
+  [[0, 'wind_howl', .4]]);
+// 34 «Und sogar der Dackel tanzt.»: en la acera, el Dackel Otto (con pañuelo) mira a cámara y menea el rabo
+shot(38.44, 'I', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); pose(otto, X0, SW, -15, 0, L, { aLx: .4, aRx: .4, headZ: Math.sin(L.T * 3) * .15 }, 'happy', { mouth: 'open_smile' }); otto.tail.rotation.y = Math.sin(L.T * 16) * .6;
+  walk(EX[7], L, X0 + 8, -17, -PI / 2, 1, 2, { expr: 'happy' });
+  onFace(otto, 5, .2, .4, 42, L.k, 4); sh(V(X0, 0, -15), 26); },
+  [[0, 'bark', .5], [.6, 'city_day', .4]]);
+// 35 (canción) Otto baila en la acera, de frente
+shot(39.97, 'W', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); dput(otto, X0, SW, -15, 0, 'dackel', L, 39.97, { expr: 'happy' });
+  onBody(otto, 8, 0, .12, 42, L.k, 7, .15, 2.6); sh(V(X0, 0, -15), 26); }, []);
+// 36 (canción) la dueña y los que pasan se ponen a bailar con él
+shot(41.3, 'S', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); dput(otto, X0, SW, -15, 0, 'dackel', L, 39.97, { expr: 'happy' });
+  crowdDance(L, [EX[7], EX[13], EX[14]], [[X0 - 4.5, -16.5, .3], [X0 + 4.5, -16.5, -.3], [X0 + 7, -13.5, -.5]], { y: SW, name: 'dackel' });
+  cm([X0 + 1, 7, 6, X0, 3, -15, 50], [X0 - 1, 6.5, 3, X0, 3, -15, 48], L.k); sh(V(X0, 0, -15), 30); }, []);
+// 37 (canción) contrapicado de Otto con el rabo a toda velocidad
+shot(42.6, 'R', null, L => { strasse(L, 'day'); const X0 = -150; clearNear(X0, 24, -21, 21); dput(otto, X0, SW, -15, .2, 'dackel', L, 39.97, { expr: 'happy' });
+  const p = otto.root.position; cm([p.x + 2.4, 1.4, p.z + 7, p.x, 3, p.z, 50], [p.x + 1.6, 1.6, p.z + 6, p.x, 3, p.z, 48], L.k); sh(V(X0, 0, -15), 20); }, []);
 
 
 // ---------- transiciones, sonidos, render ----------
@@ -390,6 +464,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, leo, ES, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, TS, FH };
+window.DBG = { THREE, applyPose, hp, leo, bruno, ES, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, TS, FH };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

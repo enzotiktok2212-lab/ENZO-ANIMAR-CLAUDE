@@ -22,3 +22,5 @@ function eyeAt(target, s, ry = 0, face = {}, pose = {}) { giant(0, 0, 0, s, ry, 
 function quake(L, c, amp = 1) { SHAKE = Math.max(SHAKE, .6 * amp); dust(c, L.T - (L.lt % .5), L.T, 12, 3 * amp); }
 // notas musicales que salen de alguien
 function notes(c, T, n = 5, s = 1) { for (let i = 0; i < n; i++) { const k = (T * .7 + i / n) % 1, nt = NOTES[i]; nt.visible = true; nt.position.set(c.x + Math.sin(i * 2.3 + T) * 2.5 * s, c.y + k * 6 * s, c.z + Math.cos(i * 1.7) * 1.5 * s); nt.scale.setScalar(s * (k < .15 ? k / .15 : k > .8 ? (1 - k) / .2 : 1)); nt.lookAt(camera.position); } }
+// sillón del dentista
+const DCHAIR = P_(new THREE.Group()); { const w = mat(0x3ab8c8, { roughness: .4 }), m = mat(0xe8e8ec, { metalness: .6, roughness: .3 }); cyl(1.2, 1.6, 2.4, m, 16, DCHAIR, 0, 1.2, 0); box(3.4, .9, 6, w, .4, DCHAIR, 0, 3, .6); const bk = box(3.4, 5, .9, w, .4, DCHAIR, 0, 5.2, -2.6); bk.rotation.x = -.55; box(2, 1, 1, w, .4, DCHAIR, 0, 7.4, -3.8); box(3, .6, 3, w, .3, DCHAIR, 0, 2.3, 4.6); }

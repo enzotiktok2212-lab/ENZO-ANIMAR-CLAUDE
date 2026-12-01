@@ -17,7 +17,7 @@ export function talstadt(scene, X) { const g = G(scene, X); const r = RNG(41);
   const am = mat(0xffffff, { map: asphT(), roughness: .9 }); am.map.wrapS = am.map.wrapT = THREE.RepeatWrapping;
   // calles en cuadrícula cada 90
   for (let i = -5; i <= 5; i++) { const s1 = plane(1000, 16, am, g, 0, .02, i * 90); const s2 = plane(16, 1000, am, g, i * 90, .03, 0); s2.rotation.z = 0; }
-  const HOUSES = []; const free = (x, z) => Math.hypot(x, z + 0) > 70;  // plaza central libre (ahí se pone ES)
+  const HOUSES = []; const free = (x, z) => Math.hypot(x, z + 0) > 70 && !(x < -240 && z > -230 && z < 190);   // plaza central libre; la Weststadt, arrasada  // plaza central libre (ahí se pone ES)
   for (let bx = -5; bx < 5; bx++) for (let bz = -5; bz < 5; bz++) { const cx = bx * 90 + 45, cz = bz * 90 + 45; if (Math.hypot(cx, cz) > 470) continue;
     for (let k = 0; k < 4; k++) { const sx = k % 2 ? 1 : -1, sz = k < 2 ? 1 : -1; const x = cx + sx * 18, z = cz + sz * 18; if (!free(x, z)) continue; if (r() < .12) { tree(g, x, z, 2.2 + r()); continue; }
       const h = townhouse(g, x, z, 16 + Math.floor(r() * 3) * 4, 1 + Math.floor(r() * 3), Math.floor(r() * 8), sz > 0 ? 0 : Math.PI); HOUSES.push(h); } }
@@ -53,11 +53,11 @@ export function metzgerei(scene, X) { const g = G(scene, X);
   const sign = textPlane(20, 3.2, 512, 82, (c, w, h) => { c.fillStyle = '#c8202a'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 54px Cap'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('METZGEREI BRUNO', w / 2, h / 2 + 3); });
   sign.position.set(0, 23.2, -21.4); g.add(sign);
   // mostrador con vitrina y carnes, báscula, caja
-  box(34, 6, 5, mat(0xf4f4f4, { roughness: .3 }), .2, g, 0, 3, 4); box(34, .5, 5.4, mat(0x8a8a92, { metalness: .8, roughness: .3 }), .05, g, 0, 6.2, 4);
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0xe8f4ff, transparent: true, opacity: .25, roughness: .02 }); const gl = box(33, 3, .2, glass, 0, g, 0, 7.8, 6.4); gl.rotation.x = -.35; gl.userData.noOutline = true;
+  box(34, 3.6, 5, mat(0xf4f4f4, { roughness: .3 }), .2, g, 0, 1.8, 4); box(34, .5, 5.4, mat(0x8a8a92, { metalness: .8, roughness: .3 }), .05, g, 0, 3.8, 4);
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xe8f4ff, transparent: true, opacity: .25, roughness: .02 }); const gl = box(33, 2, .2, glass, 0, g, 0, 4.9, 6.4); gl.rotation.x = -.35; gl.userData.noOutline = true; gl.visible = false;
   const meats = [0xc83a3a, 0xe86a6a, 0xd85a4a, 0xa82a2a, 0xf4a0a0];
-  for (let i = 0; i < 9; i++) { const m = box(2.8, .7, 2.2, mat(meats[i % 5], { roughness: .55 }), .3, g, -14 + i * 3.5, 6.8, 4.3); for (let k = 0; k < 3; k++) cyl(.35, .35, 2.2, mat(0xb8603a, { roughness: .5 }), 10, g, -14.6 + i * 3.5 + k * .5, 7.5, 3.5).rotation.z = Math.PI / 2; }
-  const sc = G(g, 13, 6.4, 3); box(3, .6, 2.4, mat(0xe8e8e8, { metalness: .4 }), .1, sc, 0, .3, 0); box(2.2, 1.6, .3, mat(0x1a1a1a), .05, sc, 0, 1.4, -.8); const disp = textPlane(1.8, .8, 96, 40, (c, w, h) => { c.fillStyle = '#103a10'; c.fillRect(0, 0, w, h); c.fillStyle = '#8aff8a'; c.font = '700 26px monospace'; c.fillText('1,49 €', 6, 28); }, .8); disp.position.set(0, 1.4, -.62); sc.add(disp);
+  for (let i = 0; i < 9; i++) { const m = box(2.8, .7, 2.2, mat(meats[i % 5], { roughness: .55 }), .3, g, -14 + i * 3.5, 4.4, 4.3); for (let k = 0; k < 3; k++) cyl(.35, .35, 2.2, mat(0xb8603a, { roughness: .5 }), 10, g, -14.6 + i * 3.5 + k * .5, 5.1, 3.5).rotation.z = Math.PI / 2; }
+  const sc = G(g, 13, 4.0, 3); box(3, .6, 2.4, mat(0xe8e8e8, { metalness: .4 }), .1, sc, 0, .3, 0); box(2.2, 1.6, .3, mat(0x1a1a1a), .05, sc, 0, 1.4, -.8); const disp = textPlane(1.8, .8, 96, 40, (c, w, h) => { c.fillStyle = '#103a10'; c.fillRect(0, 0, w, h); c.fillStyle = '#8aff8a'; c.font = '700 26px monospace'; c.fillText('1,49 €', 6, 28); }, .8); disp.position.set(0, 1.4, -.62); sc.add(disp);
   // embutidos colgando de una barra
   cyl(.15, .15, 40, mat(0x8a8a92, { metalness: .9 }), 8, g, 0, 18, -12).rotation.z = Math.PI / 2;
   for (let i = 0; i < 16; i++) { const x = -18 + i * 2.4, l = 2.2 + (i % 3) * .8; cyl(.04, .04, 1.2, mat(0xe8e0c8), 4, g, x, 17.3, -12); const s = cyl(.45, .4, l, mat([0x8a3a2a, 0xb8603a, 0x6a2a1a][i % 3], { roughness: .45 }), 10, g, x, 16.6 - l / 2, -12); }

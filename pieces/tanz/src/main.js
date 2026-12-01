@@ -94,7 +94,7 @@ function hideAll() {
   SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2;
   ES.root.visible = false; ES.root.position.set(0, 0, 0); ES.root.rotation.set(0, 0, 0); ES.root.scale.setScalar(1); ES.face({}); for (const h of TS.HOUSES) { h.position.y = 0; h.rotation.x = h.rotation.z = 0; }
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
-  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
+  FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 0; BW = 0; BLOOMMAX = .24; day(); }
 const HIDDEN = [];
 // oculta el mobiliario de la calle (farolas, postes, árboles) cerca de (x, z) en el lado de la cámara (z0..z1)
 const CEN = new Map(); const cen = o => { let c = CEN.get(o); if (!c) { const b = new THREE.Box3().setFromObject(o); c = b.getCenter(V(0, 0, 0)); c.big = b.max.x - b.min.x > 50 || b.max.z - b.min.z > 50; CEN.set(o, c); } return c; };
@@ -175,8 +175,8 @@ function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'd
 function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
 function talS(L, t = 'day') { use('TS'); sky_(t); scene.fog.density = t === 'night' ? .0008 : .00022; }
 function stadionS(L, t = 'day') { use('SD'); sky_(t, 20); }
-function metzS(L) { use('MZ'); inside(.85, 30); }
-function zahnS(L) { use('ZA'); inside(.9, 34); ZA.LL.visible = true; }
+function metzS(L) { use('MZ'); inside(.6, 16); }
+function zahnS(L) { use('ZA'); inside(.55, 14); ZA.LL.visible = false; }
 function stubeS(L) { use('OS'); inside(.8, 30); FILL.color.setRGB(1, .86, .66); }
 function friedS(L, t = 'day') { use('FH'); sky_(t); scene.fog.density = .0006; }
 // ---------- capa 2D ----------
@@ -269,6 +269,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, leo, ES, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, TS, FH };
+window.DBG = { THREE, applyPose, hp, leo, bruno, ES, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, TS, FH };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
