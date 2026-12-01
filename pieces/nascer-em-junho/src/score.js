@@ -1,4 +1,4 @@
-  // SCORE BODY (inside buildScore) for "nascer em março": only the MUSIC bed is synthesized here (a light
+  // SCORE BODY (inside buildScore) for "nascer em junho": only the MUSIC bed is synthesized here (a light
   // ukulele-pop loop in D, softer in the dull/hot passages, a music box + pad at the pyramid and the day/night fact).
   // Every sound effect is a real recording (CC0), placed by tools/sfx.py on the cuts and on what happens in each
   // scene; tools/mix_dynamic.py keeps the voice on top.
@@ -6,16 +6,16 @@
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
   const S = {
-    cold: [BT0('boring'), BT0('hospitalFront')],
-    sad: [BT0('heatComplain'), BT0('youNo')],
-    night: [BT0('serpent'), BT0('ageCard', 4)],
-    warm: [BT0('sunForYou'), T.duration],
+    cold: [BT0('downpour'), BT0('longestDay')],
+    sad: [BT0('rainOnParty'), BT0('nobodyLeaves')],
+    night: [BT0('curiousFact'), BT0('millionaires')],
+    warm: [BT0('rainbow'), T.duration],
   };
   const inR = (t, a) => t >= a[0] && t < a[1];
-  const BPM = 118, BT = 60 / BPM, BAR = BT * 4;
-  const prog = [['D4', 'Fs4', 'A4'], ['B3', 'D4', 'Fs4'], ['G3', 'B3', 'D4'], ['A3', 'Cs4', 'E4']];
-  const roots = ['D3', 'B2', 'G2', 'A2'];
-  const melody = ['A5', 'Fs5', 'E5', 'D5', 'E5', 'Fs5', 'A5', 'B5', 'A5', 'Fs5', 'D5', 'E5', 'Fs5', 'E5', 'D5', 'A4'];
+  const BPM = 112, BT = 60 / BPM, BAR = BT * 4;
+  const prog = [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']];
+  const roots = ['C3', 'A2', 'F2', 'G2'];
+  const melody = ['G5', 'E5', 'D5', 'C5', 'D5', 'E5', 'G5', 'A5', 'G5', 'E5', 'C5', 'D5', 'E5', 'D5', 'C5', 'G4'];
   for (let bar = 0; bar * BAR < T.duration - 0.3; bar++) {
     const t0 = bar * BAR;
     for (let b8 = 0; b8 < 8; b8++) {
@@ -32,8 +32,8 @@
     }
     if (bar % 2 === 1 && !inR(t0, S.night) && !inR(t0, S.cold) && !inR(t0, S.sad) && t0 > 2) for (let k = 0; k < 4; k++) chime(t0 + k * BT, [nz(melody[(bar * 2 + k) % 16])], 0.035, 0.2);
   }
-  { const [a, b] = S.night, tune = ['A5', 'Fs5', 'D5', 'Fs5', 'A5', 'B5', 'A5', 'Fs5'];
-    pad(a, b + 0.4, ['D4', 'Fs4', 'A4'], 0.026, { cut: 1300, att: 0.4, rel: 0.8 });
+  { const [a, b] = S.night, tune = ['G5', 'E5', 'C5', 'E5', 'G5', 'A5', 'G5', 'E5'];
+    pad(a, b + 0.4, ['C4', 'E4', 'G4'], 0.026, { cut: 1300, att: 0.4, rel: 0.8 });
     for (let t = a + 0.1, i = 0; t < b - 0.2; t += 0.32, i++) chime(t, [nz(tune[i % 8])], 0.04, 0.3); }
-  pad(S.warm[0], T.duration, ['D4', 'Fs4', 'A4', 'Cs5'], 0.018, { cut: 1800, att: 0.6, rel: 1.0 });
-  pad(S.sad[0], S.sad[1], ['B3', 'D4', 'Fs4'], 0.02, { cut: 1100, att: 0.3, rel: 0.4 });
+  pad(S.warm[0], T.duration, ['C4', 'E4', 'G4', 'B4'], 0.018, { cut: 1800, att: 0.6, rel: 1.0 });
+  pad(S.sad[0], S.sad[1], ['A3', 'C4', 'E4'], 0.02, { cut: 1100, att: 0.3, rel: 0.4 });

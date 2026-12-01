@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nascer em março não é tão ruim</title>
+<title>Nascer em junho não é tão ruim</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -15,13 +15,13 @@
 <script>
 "use strict";
 // =====================================================================
-//  NASCER EM MARÇO NÃO É TÃO RUIM — 9:16, 62.0s, 30fps, style "chibi" (the series look of setembro / 2010 / janeiro).
+//  NASCER EM JUNHO NÃO É TÃO RUIM — 9:16, 87.5s, 30fps, style "chibi" (the series look of setembro / 2010 / janeiro).
 //  The voice is the clock: beats start on words of voice/voice.wav (WORDS, src/words.js); every beat is split
 //  into shots of ~1.25s, each with its own camera move; every cut has its own transition and its own sound
 //  (src/render.js + src/score.js). Captions and the series tag are drawn over the transitions.
 // =====================================================================
 const FPS = 30, W = 1080, H = 1920;
-const DURATION = 62.0;   // voice/voice.wav is 60.59 s; a short hold on the final question
+const DURATION = 87.5;   // voice/voice.wav is 87.4 s (the last line spliced from narracao-final.mp3)
 const NFRAMES = Math.round(DURATION * FPS);
 const LOOP_T = NFRAMES / FPS;
 const SAFE = { top: 240, bottom: 420, right: 140 };

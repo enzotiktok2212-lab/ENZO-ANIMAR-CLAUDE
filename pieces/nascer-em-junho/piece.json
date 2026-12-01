@@ -1,12 +1,12 @@
 {
-  "name": "nascer-em-marco",
-  "title": "Nascer em março não é tão ruim",
+  "name": "nascer-em-junho",
+  "title": "Nascer em junho n\u00e3o \u00e9 t\u00e3o ruim",
   "format": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 62.0,
-    "frames": 1860
+    "duration": 87.5,
+    "frames": 2625
   },
   "storyFormat": "beat-cut on the voice (a cut every ~1.25s, a different transition + sound on every cut)",
   "style": "chibi",
@@ -21,6 +21,7 @@
     "src/props-agosto.js",
     "src/props-janeiro.js",
     "src/props-marco.js",
+    "src/props-junho.js",
     "src/scenes.js",
     "src/timeline.js",
     "kit/morph.js",

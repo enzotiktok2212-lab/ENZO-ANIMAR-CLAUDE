@@ -6,13 +6,16 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1) => ({ title: n + ' ANOS', age: n, c1 });
 const BEAT_WORDS = [
-  ['Nascer', 'hookBaby'], ['Você', 'born'], ['Todo', 'boring'], ['Sem', 'noHolidays'], ['só', 'heatPollen'], ['Mas', 'hospitalFront'], ['os', 'jacarandas'], ['Só', 'justForYou'],
-  ['Aos', 'ageCard', AGE(6, '#3fbf6a')], ['no', 'springParade'], ['Você', 'flowerCostume'], ['E', 'paradeBirthday'],
-  ['Aos', 'ageCard', AGE(11, '#7b5cff')], ['o', 'longWeekend'], ['Todo', 'everyoneComes'],
-  ['Aos', 'ageCard', AGE(15, '#ff5f8f')], ['você', 'gardenParty'], ['Não', 'perfectWeather'],
-  ['Aos', 'ageCard', AGE(18, '#c2832f')], ['você', 'chichen'], ['No', 'serpent'], ['e', 'crowdWatch'],
-  ['E', 'curiousFact'], ['no', 'dayNight'], ['Doze', 'twelveTwelve'],
-  ['Aos', 'ageCard', AGE(25, '#e0403a')], ['todo', 'heatComplain'], ['Você', 'youNo'], ['É', 'sunForYou'], ['Quando', 'bloom'], ['E', 'question'],
+  ['Nascer', 'hookBaby'], ['Você', 'born'], ['Ah', 'downpour'], ['Sua', 'wetParty'], ['Mas', 'longestDay'], ['Ninguém', 'hospitalLight'], ['E', 'luckyMoney'],
+  ['Aos', 'ageCard', AGE(6, '#3d8fe0')], ['começam', 'rainStarts'], ['Você', 'boots'], ['e', 'puddles'],
+  ['Aos', 'ageCard', AGE(8, '#ff9f43')], ['você', 'fathersDay'], ['Vocês', 'shareCake'], ['e', 'firstSlice'],
+  ['Aos', 'ageCard', AGE(11, '#3fbf6a')], ['a', 'worldCup'], ['Sua', 'partyGame'],
+  ['Aos', 'ageCard', AGE(15, '#ff5f8f')], ['como', 'sunParty'], ['e', 'lateLight'],
+  ['Aos', 'ageCard', AGE(18, '#7b5cff')], ['chove', 'rainOnParty'], ['Ninguém', 'nobodyLeaves'], ['e', 'danceRain'],
+  ['E', 'curiousFact'], ['junho', 'juno'], ['A', 'junoWedding'], ['e', 'junoMoney'], ['A', 'mint'], ['É', 'moedaWord'],
+  ['E', 'millionaires'], ['O', 'richest'], ['28', 'musk28'],
+  ['Aos', 'ageCard', AGE(25, '#2f8a4a')], ['você', 'earnMore'], ['E', 'hideRain'], ['você', 'cocoa'], ['e', 'windowRain'],
+  ['E', 'rainbow'], ['Igual', 'likeYou'], ['E', 'question'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -35,7 +38,7 @@ const BRIDGES = [];
 const TRANS_TYPES = ['zoom', 'whipL', 'flash', 'spin', 'slideUp', 'iris', 'glitch', 'whipR', 'star', 'wipe', 'bounce', 'zoomOut', 'slideDown', 'heart', 'radial', 'flip', 'drop', 'blinds'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-marco'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-junho'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -47,9 +50,9 @@ const TIMELINE = {
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
     { name: '1 Hook + birth', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 6)[0] },
-    { name: '2 Childhood', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[2].age === 18)[0] },
-    { name: '3 Chichén Itzá + fact', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 18)[0], t1: BEAT_SRC.find((b) => b[2].age === 25)[0] },
-    { name: '4 Your month', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 25)[0], t1: DURATION },
+    { name: '2 Childhood', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[1] === 'curiousFact')[0] },
+    { name: '3 Juno + money', role: 'journey', t0: BEAT_SRC.find((b) => b[1] === 'curiousFact')[0], t1: BEAT_SRC.find((b) => b[2].age === 25)[0] },
+    { name: '4 Rainbow', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 25)[0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),

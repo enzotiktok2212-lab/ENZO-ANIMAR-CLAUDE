@@ -95,7 +95,7 @@ function glitch(src, amt, key) {   // RGB split + shifted slices
 }
 
 // ---- the screen-space layer
-const TAG = 'NASCER EM MARÇO';
+const TAG = 'NASCER EM JUNHO';
 function drawTag() {
   const size = 34, w = cbTextW(TAG, size) + 60, x = (W - w) / 2, y = 228;
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = CB.coral; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.fill(); ctx.restore();
