@@ -117,7 +117,7 @@ export function sonnenfeld(scene, X = 0) { const g = G(scene, X); const r = RNG(
   street(0); for (const x of [-80, 80, -136, 136]) street(x);
   // cruces
   for (const z of [140, -340]) plane(300, 20, mat(0xffffff, { map: rep(asphaltT(), 60, 4), roughness: .75 }), g, 0, .03, z);
-  const HOUSES = [], LAMPS = [], ROLLS = [], LIGHTS = [], LAMPP = [];
+  const HOUSES = [], LAMPS = [], ROLLS = [], LIGHTS = [], LAMPP = [], FURN = [];
   const parkZ = [-150, -96];
   let ci = 0;
   for (const side of [-1, 1]) { let z = 128; let k = side > 0 ? 5 : 0;
@@ -128,12 +128,12 @@ export function sonnenfeld(scene, X = 0) { const g = G(scene, X); const r = RNG(
       const fx = side * 24, dz = zc + side * 0 - (side < 0 ? -h.DX : h.DX); const wx = side * 14.2;
       plane(2.6, 1, mat(0xffffff, { map: rep(pavT(), 1, 1), roughness: .8 }), g, 0, 0, 0).visible = false;
       const path = plane(Math.abs(fx - wx) - h.pd, 3, mat(0xffffff, { map: rep(pavT(), 3, 1), roughness: .8 }), g, (fx + wx) / 2 - side * h.pd / 2, .06, side < 0 ? zc - h.DX : zc + h.DX);
-      mailbox(g, side * 15, (side < 0 ? zc - h.DX : zc + h.DX) + 3, side < 0 ? PI / 2 : -PI / 2);
-      if (k % 2 === 0) bin(g, side * 15.5, zc + side * (wid / 2 - 2), [0x3a4a3a, 0x4a4a52, 0x2a4a7a][k % 3]);
-      hedge(g, side * 16.2, zc + (side < 0 ? -1 : 1) * (wid * .3), wid * .3, 0).rotation.y = 0;
-      for (const q of [-1, 1]) bush(g, side * 22.6, zc + q * (wid * .38), [0x2f7a3a, 0x3a8a2a, 0x2a6a3a][k % 3]);
-      if (k % 3 === 1) car(g, side * 19, zc + (side < 0 ? 1 : -1) * (wid / 2 + 3.5) * 0 + (side < 0 ? -1 : 1) * (wid / 2 - 3), side < 0 ? PI / 2 : -PI / 2, [0xd8323a, 0x2a5aa8, 0xf4f4f4, 0x2a2a2a][k % 4]);
-      if (k % 2 === 1) baum(g, side * 18.5, z + 2.5, .9 + r() * .3, [0x3a7a34, 0x4a8a3a, 0x2e6a2e][k % 3]);
+      FURN.push(mailbox(g, side * 15, (side < 0 ? zc - h.DX : zc + h.DX) + 3, side < 0 ? PI / 2 : -PI / 2));
+      if (k % 2 === 0) FURN.push(bin(g, side * 15.5, zc + side * (wid / 2 - 2), [0x3a4a3a, 0x4a4a52, 0x2a4a7a][k % 3]));
+      FURN.push(hedge(g, side * 16.2, zc + (side < 0 ? -1 : 1) * (wid * .3), wid * .3, 0));
+      for (const q of [-1, 1]) FURN.push(bush(g, side * 22.6, zc + q * (wid * .38), [0x2f7a3a, 0x3a8a2a, 0x2a6a3a][k % 3]));
+      if (k % 3 === 1) FURN.push(car(g, side * 19, zc + (side < 0 ? 1 : -1) * (wid / 2 + 3.5) * 0 + (side < 0 ? -1 : 1) * (wid / 2 - 3), side < 0 ? PI / 2 : -PI / 2, [0xd8323a, 0x2a5aa8, 0xf4f4f4, 0x2a2a2a][k % 4]));
+      if (k % 2 === 1) FURN.push(baum(g, side * 18.5, z + 2.5, .9 + r() * .3, [0x3a7a34, 0x4a8a3a, 0x2e6a2e][k % 3]));
       z -= wid + 7; k++; ci++; }
   }
   for (let z = 120; z > -330; z -= 30) for (const s of [-1, 1]) { const l = laterneV(g, s * 11, z + (s > 0 ? 15 : 0)); l.rotation.y = s > 0 ? PI : 0; LAMPS.push(l); }
@@ -144,7 +144,7 @@ export function sonnenfeld(scene, X = 0) { const g = G(scene, X); const r = RNG(
   for (let k = 0; k < 120; k++) { const x = (r() - .5) * 600, z = 200 - r() * 600; if (Math.abs(x) < 160) continue; baum(g, x, z, 1 + r() * .6, [0x2e5a2e, 0x3a6a34, 0x2a5030][k % 3]); }
   // casas lejanas en el horizonte (bloques con tejado, luces) para que no quede «monte» vacío
   for (let k = 0; k < 70; k++) { const x = (r() - .5) * 900, z = -380 - r() * 500; const hg = G(g, x, 0, z); const w = 14 + r() * 8, hh = 10 + r() * 10; box(w, hh, 14, mat(new THREE.Color(WALL[k % WALL.length]).multiplyScalar(.7).getHex(), { roughness: .9 }), .05, hg, 0, hh / 2, 0); const gb = gable(w, w * .4, 15, mat(0x3a3e4a, { roughness: .9 })); gb.position.y = hh; hg.add(gb); for (let j = 0; j < 3; j++) plane(2, 2.6, glowM(0xffb860, r() < .7 ? 1.2 : .1), hg, -w / 3 + j * w / 3, hh * .55, 7.05, 0); }
-  return { g: shade(g), HOUSES, LAMPS, ROLLS, LIGHTS, LAMPP, BACK, parkZ }; }
+  return { g: shade(g), HOUSES, LAMPS, ROLLS, LIGHTS, LAMPP, BACK, parkZ, FURN }; }
 
 // ---------- SPIELPLATZ (en el hueco izquierdo de Sonnenfeld, centro en (-40, -123)): Wippe, Rutsche, Schaukel, Sandkasten, Bänke, Zaun ----------
 export function spielplatz(parent, cx = -40, cz = -123) { const g = G(parent, cx, 0, cz);
@@ -193,9 +193,9 @@ export function kinderwagen(parent, col = 0x4ac8c8) { const g = G(parent); const
   for (let k = 0; k < 3; k++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(1.5, .06, 6, 16, PI), wh); rib.position.set(-.9 - k * .02, .8, 0); rib.rotation.set(0, PI / 2, 0); rib.rotation.z = 0; tub.add(rib); rib.visible = false; }
   const WH = []; for (const x of [-1.3, 1.3]) for (const z of [-1.2, 1.2]) { const w = G(g, x, .65, z); const t = cyl(.65, .65, .25, dk, 16, w, 0, 0, 0); t.rotation.x = PI / 2; const hub = cyl(.25, .25, .3, wh, 10, w, 0, 0, 0); hub.rotation.x = PI / 2; for (let k = 0; k < 3; k++) { const sp = box(.08, 1.1, .08, wh, 0, w, 0, 0, 0); sp.rotation.z = k * PI / 3; } WH.push(w); }
   for (const z of [-1.1, 1.1]) { const a = cyl(.07, .07, 2.6, dk, 6, g, .2, 1.4, z); a.rotation.z = .6; const b = cyl(.07, .07, 2.6, dk, 6, g, -.2, 1.4, z); b.rotation.z = -.6; }
-  const hb = G(g, 2.3, 3.6, 0); for (const z of [-1.05, 1.05]) { const s = cyl(.07, .07, 2.4, dk, 6, hb, -.4, -.4, z); s.rotation.z = .5; } const hd = cyl(.12, .12, 2.3, mat(0xf4f4f4, { roughness: .4 }), 8, hb, .1, .6, 0); hd.rotation.x = PI / 2;
+  const hb = G(g, -2.3, 3.6, 0); for (const z of [-1.05, 1.05]) { const s = cyl(.07, .07, 2.4, dk, 6, hb, .4, -.4, z); s.rotation.z = -.5; } const hd = cyl(.12, .12, 2.3, mat(0xf4f4f4, { roughness: .4 }), 8, hb, -.1, .6, 0); hd.rotation.x = PI / 2;
   // bebé: cabeza grande con gorrito, manta, chupete
-  const baby = G(tub, .6, 1.3, 0); const skin = mat(0xf6d2b4, { roughness: .6 }); const bh = G(baby, 0, .2, 0); box(1.1, 1.0, 1.0, skin, .4, bh, 0, 0, 0); const cap_ = new THREE.Mesh(new THREE.SphereGeometry(.62, 16, 8, 0, PI * 2, 0, PI / 2), mat(0xffc8e0, { roughness: .9 })); cap_.position.y = .18; bh.add(cap_); sphere(.16, mat(0xffffff), bh, 0, .82, 0, 8, 6);
+  const baby = G(tub, -.5, 1.25, 0); const skin = mat(0xf6d2b4, { roughness: .6 }); const bh = G(baby, 0, .2, 0); box(1.1, 1.0, 1.0, skin, .4, bh, 0, 0, 0); const cap_ = new THREE.Mesh(new THREE.SphereGeometry(.62, 16, 8, 0, PI * 2, 0, PI / 2), mat(0xffc8e0, { roughness: .9 })); cap_.position.y = .18; bh.add(cap_); sphere(.16, mat(0xffffff), bh, 0, .82, 0, 8, 6);
   const BF = textPlane(1, .9, 100, 90, () => {}); BF.position.set(0, -.05, .51); bh.add(BF); BF.userData.noOutline = true; bh.rotation.y = PI / 2;
   const drawB = m => { const c = BF.material.map.image.getContext('2d'); c.clearRect(0, 0, 100, 90); c.fillStyle = '#1a1a1a'; for (const sx of [-1, 1]) { if (m === 'sleep') { c.lineWidth = 4; c.strokeStyle = '#1a1a1a'; c.beginPath(); c.arc(50 + sx * 20, 34, 8, 0, PI); c.stroke(); } else { c.beginPath(); c.arc(50 + sx * 20, 36, 7, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(52 + sx * 20, 33, 2.5, 0, 7); c.fill(); c.fillStyle = '#1a1a1a'; } }
     c.fillStyle = 'rgba(255,120,140,.35)'; for (const sx of [-1, 1]) { c.beginPath(); c.arc(50 + sx * 32, 52, 9, 0, 7); c.fill(); } BF.material.map.needsUpdate = true; };

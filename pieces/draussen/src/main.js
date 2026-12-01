@@ -87,6 +87,7 @@ const UHR = P_(uhr(null)), UHR2 = P_(uhr(null, 1.6, 1.0));
 const KEYL = P_(schluessel(null));
 const TORTE = P_(torte(null));
 const WIMPEL = P_(wimpel(null, 'ALLES GUTE PAPA', 16));
+const LEAVES = Array.from({ length: 40 }, (_, k) => P_(box(.7, .08, .5, mat([0xe8742a, 0xd8442a, 0xf4b83a, 0xb8541a][k % 4], { roughness: .8 }), .03, null, 0, 0, 0)));
 const PILLOW = P_(box(2.2, .7, 1.4, mat(0xffffff, { roughness: 1 }), .3, null, 0, 0, 0));
 const POPC = P_(new THREE.Group()); { cyl(.8, .6, 1.6, mat(0xffffff, { map: canvasTex(32, 32, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#e8203a' : '#ffffff'; c.fillRect(i * 4, 0, 4, h); } }) }), 12, POPC, 0, .8, 0); for (let k = 0; k < 12; k++) sphere(.22, mat(0xfff4c8, { roughness: 1 }), POPC, Math.cos(k * 2.1) * .5, 1.7 + (k % 3) * .15, Math.sin(k * 2.1) * .5, 6, 4); }
 const RING = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .08, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false }))); RING.userData.noOutline = true;
@@ -192,8 +193,10 @@ function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.pos
 // escenarios por plano. t: 'day' | 'noon' | 'dawn' | 'dusk' | 'night' | 'storm'
 function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else if (t === 'storm') storm(); else day(t); }
 // Sonnenfeld de noche (o al atardecer): farolas y porches encendidos, ventanas con luz; oculta farolas entre cámara y objetivo
-function sfS(L, t = 'night', o = {}) { use('SF'); POST.push(() => { const c = camera.position, tt = CAMT, dx = tt.x - c.x, dz = tt.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of [...SF.LAMPS, ...SP.LP]) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if (d < 3.4 && u < .95 && l.visible) { l.visible = false; HIDDEN.push(l); } } });
-  if (t === 'night') night(o.fill ?? 30); else sky_(t, o.fill); scene.fog.density = o.fog ?? .0011; SF.LIGHTS.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .08 : (i % 4 === 3 ? .25 : 1.25)); }
+function sfS(L, t = 'night', o = {}) { use('SF'); POST.push(() => { const c = camera.position, tt = CAMT, dx = tt.x - c.x, dz = tt.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of [...SF.LAMPS, ...SP.LP, ...SF.FURN]) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); const r = SF.FURN.includes(l) ? 4.2 : 3.4; if (d < r && u < .9 && Math.hypot(p.x - c.x, p.z - c.z) < 60 && l.visible) { l.visible = false; HIDDEN.push(l); } } });
+  if (t === 'night') night(o.fill ?? 30); else sky_(t, o.fill); scene.fog.density = o.fog ?? .0011; SF.LIGHTS.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .08 : (i % 4 === 3 ? .25 : 1.25));
+  // HUSS: todas las casas tiemblan (cada una con su fase), las luces parpadean y la cámara da un golpe en cada HUSS
+  const ha = hussAmt(L.T) * (o.huss ?? 1); if (ha > 0) { for (const h of SF.HOUSES) shakeHouse(h, L.T + h.zc * .013, ha); for (const h of SF.BACK) shakeHouse(h, L.T + h.zc * .017, ha * .8); SF.LIGHTS.forEach((w, i) => w.material.emissiveIntensity *= .75 + .45 * Math.sin(L.T * 40 + i)); hussHit(L, ha * .7); } }
 function kuecheS(L) { use('KU'); inside(.55, 18); KU.W.p.material.map = KU.W.night; lp(0, KUX + 2, 12, -8, 24, 0x9ab8ff, 30); }
 function treppeS(L) { use('TR'); inside(.45, 14); }
 function flurS(L, o = {}) { use('FL'); inside(o.h ?? .4, o.fill ?? 14); FL.doorL.intensity = o.door ?? 40; }
