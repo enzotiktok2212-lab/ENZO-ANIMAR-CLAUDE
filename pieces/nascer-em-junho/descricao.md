@@ -1,12 +1,12 @@
-# Descrição para o TikTok — «Nascer em março não é tão ruim»
+# Descrição para o TikTok — «Nascer em junho não é tão ruim»
 
-Nascer em março não é tão ruim 💜🌸 Dizem que é sem graça, só calor e pólen… mas os jacarandás pintam a rua de roxo só pra você, o aniversário cai no feriadão e a festa no jardim nunca pega chuva ☀️
-E o dado curioso: no dia em que você nasceu, o dia e a noite duram quase o mesmo — 12 horas de luz, 12 de noite 🌗
-Quando tudo volta a florir, é o seu aniversário 🎂
+Nascer em junho não é tão ruim ☔🌈 Festa molhada todo ano… mas você nasce no dia mais longo do ano, ganha galochas, divide o bolo com o seu pai e ainda tem festa com jogo da Copa ⚽
+E o nome “junho” vem de Juno, a deusa romana dos casamentos… e do dinheiro 💰 A primeira casa da moeda de Roma ficava no templo dela. E o homem mais rico do mundo? 28 de junho 🚀
+Depois de cada aguaceiro, sai o arco-íris. Igual a você ❤️
 
-E você, nasceu em qual mês? Comenta 👇
+E você, quando faz aniversário? Comenta 👇
 
-#marco #nasceuemmarco #aniversario #aries #peixes #equinocio #jacaranda #curiosidades #animacao #fyp #paravoce #foryou
+#junho #nasceuemjunho #aniversario #gemeos #cancer #curiosidades #dinheiro #animacao #fyp #paravoce #foryou
 
 ---
-Créditos de som: efeitos CC0 (BigSoundBank, Kenney, OpenGameArt) e "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0 (passos e efeitos).
+Créditos de som: efeitos CC0 (BigSoundBank, Kenney, OpenGameArt) e "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0 (passos, porta e efeitos de interface).

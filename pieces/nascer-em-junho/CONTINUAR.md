@@ -13,7 +13,10 @@ Entregar: video + portada (vertical y cuadrada) + descripción, todo junto con S
   tools/whisper_tokens.py; instalar con el bloque de preparar-entorno.sh de la rama claude/admiring-pascal-tu5043).
 - SFX reales nuevos en `sfx/` (lluvia, truenos, charcos, monedas, iglesia, estadio…).
 
-## Falta
+## Hecho también
+- Render, mezcla, portadas y descripción: ENTREGADO.
+
+## (antes) Falta
 1. `src/props-junho.js`, `src/scenes.js`, `src/timeline.js` (BEAT_WORDS), `src/score.js`, `src/cover.js`, head.html (DURATION 87.5).
 2. Build: `node ../../plugins/animate/skills/animate/tools/build.mjs .` → `node tools/check.mjs --stills` → revisar.
 3. `node tools/dump_cuts.mjs` → `python3 tools/sfx.py` → export (stems) → `python3 tools/mix_dynamic.py`.

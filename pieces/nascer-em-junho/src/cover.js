@@ -1,46 +1,43 @@
 // ---------------------------------------------------------------- the cover (not part of the timeline)
-// A painted golden-hour street under jacarandas (depth: far trees pale, near trees framing), sun rays, petals in the
-// light; a clean white title card; the hero with a flower crown catching a petal. Calm sky on top, calm ground below.
+// The rain stopping over the neighbourhood: a grey sky clearing into blue, a big rainbow behind, wet street with
+// puddles; the hero in his yellow raincoat jumping into a puddle (a splash crown), golden coins flying out of the
+// splash; a clean white title card on top. Calm sky on top, calm ground below for TikTok's UI.
 function drawCover(cv) {
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
   const HOR = 1180;
-  // sky: a soft golden-hour gradient (no pattern)
-  const g = ctx.createLinearGradient(0, 0, 0, HOR); g.addColorStop(0, '#f6d9c7'); g.addColorStop(0.55, '#ffe6c4'); g.addColorStop(1, '#fff1d8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbGlow(820, 760, 720, '#fff4c0', 0.7); ctx.restore();
-  // far trees: pale lilac, small, slightly hazy
-  ctx.save(); ctx.globalAlpha = 0.5; for (let i = 0; i < 7; i++) cbJacaranda(-20 + i * 185, HOR + 10, 0.5, { key: 'far' + i, c: '#cdb6ee' }); ctx.restore();
-  
-  ctx.save(); ctx.fillStyle = 'rgba(255,236,210,0.35)'; ctx.fillRect(0, 700, W, HOR - 700); ctx.restore();
-  // the ground: a path covered in petals, receding to the horizon
-  const gg = ctx.createLinearGradient(0, HOR, 0, H); gg.addColorStop(0, '#d9c6f0'); gg.addColorStop(1, '#b89be6'); ctx.fillStyle = gg; ctx.fillRect(0, HOR, W, H - HOR);
-  cbShape(cbP.poly([[500, HOR], [580, HOR], [900, H], [180, H]]), '#efe4d2', { flat: true, shade: 0, line: false });
-  cbPurpleCarpet(HOR + 10, H, 0.55, 'cvc');
-  // near trees framing both sides
-  // an avenue of jacarandas in perspective: far ones small and paler, near ones big at the edges
-  [[0.42, 1215, 400, 0.75], [0.6, 1270, 300, 0.85], [0.85, 1360, 170, 0.95], [1.2, 1500, 10, 1]].forEach(([sc, y, dx, a], k) => {
-    ctx.save(); ctx.globalAlpha = a; cbJacaranda(dx, y, sc, { key: 'L' + k }); cbJacaranda(W - dx, y + 8, sc, { key: 'R' + k }); ctx.restore(); });
-  // light rays through the crowns
-  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.5; cbRays(560, 300, 700, 1500, -0.35, 0.22); ctx.restore();
-  // the hero, centred, with a flower crown, one hand catching a petal
-  const b = personAt(540, 1580, 0.72, LU(15, { top: { type: 'dress', color: LU_C }, eyes: 'happy', mouth: 'grin', arms: ['reach', 'hip'], look: 0.3, focus: null }));
-  cbCrown(b.head, b.r);
-  ctx.save(); ctx.translate(b.head[0] - b.r * 1.9, b.head[1] - b.r * 1.4); ctx.rotate(0.6); cbShape(cbP.ell(0, 0, 18, 11), JAC, { flat: true, shade: 0, lw: 3 }); ctx.restore();
-  sparkRing(b.head[0], b.head[1], b.r * 1.9, 6, 14);
-  cbPetals(1.3, 46, 'cvp', { y1: 1700 });
-  // the title card (white, shadowed), the month in purple, a yellow ribbon
-  ctx.save(); ctx.translate(540, 520); ctx.rotate(-0.025);
-  ctx.shadowColor = 'rgba(70,40,110,0.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  const g = ctx.createLinearGradient(0, 0, 0, HOR); g.addColorStop(0, '#8a96aa'); g.addColorStop(0.45, '#8fd0ff'); g.addColorStop(1, '#e9f7ff'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbGlow(860, 820, 620, '#fff4c0', 0.6); ctx.restore();
+  cbRainbow(540, HOR + 20, 760, 1, 0.95);
+  cbShape(cbP.multi(cbP.ell(60, 230, 300, 120), cbP.ell(380, 170, 260, 120), cbP.ell(760, 210, 300, 120), cbP.ell(1040, 170, 240, 110)), '#9aa5b6', { bb: [60, 340], shade: 10, outer: true });
+  const cols = ['#ffb4c8', '#9fe3cf', '#ffe08a', '#b89cff', '#ff9f80'];
+  for (let i = 0; i < 5; i++) { const x = -80 + i * 260, h = 250 + (i % 2) * 60;
+    cbShape(cbP.rr(x, HOR - h, 230, h, 6), cols[i], { bb: [HOR - h, HOR], shade: 10 });
+    cbShape(cbP.poly([[x - 20, HOR - h + 4], [x + 115, HOR - h - 80], [x + 250, HOR - h + 4]]), '#d0705a', { bb: [HOR - h - 80, HOR - h], shade: 8 });
+    cbWindow(x + 65, HOR - h + 60, 100, 90, (wx, wy, ww, wh) => { ctx.fillStyle = '#cfe9ff'; ctx.fillRect(wx, wy, ww, wh); }, { cross: true }); }
+  const sg = ctx.createLinearGradient(0, HOR, 0, H); sg.addColorStop(0, '#7f8b9c'); sg.addColorStop(1, '#a3aebd'); ctx.fillStyle = sg; ctx.fillRect(0, HOR, W, H - HOR);
+  ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) ctx.fillRect(-60 + i * 220, HOR + 40, 120, 700); ctx.restore();
+  cbPuddle(200, 1700, 150, 0.4, 'cv1'); cbPuddle(900, 1720, 130, 0.4, 'cv2');
+  // last drops of rain, thin
+  cbRainH(0.4, 40, 0.45, { seed: 'cvr' });
+  // the hero mid-jump over the splash, coins flying out
+  cbPuddle(540, 1560, 260, 0.4, 'cvm');
+  cbSplash(540, 1560, 1.6, 0.42);
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.32, d = 300 + (i % 3) * 70; if (i % 3 === 1) cbBill(540 + Math.cos(a) * d, 1450 + Math.sin(a) * d * 0.9, 0.6, i); else cbCoin(540 + Math.cos(a) * d, 1450 + Math.sin(a) * d * 0.9, 40, i * 0.7); }
+  const b = personAt(540, 1440, 0.95, TH(6, { eyes: 'happy', mouth: 'shout', arms: ['high', 'high'], sq: -0.04, blush: 1 }));
+  sparkRing(b.head[0], b.head[1], b.r * 1.9, 6, 16);
+  // the title card
+  ctx.save(); ctx.translate(540, 500); ctx.rotate(-0.025);
+  ctx.shadowColor = 'rgba(30,50,90,0.3)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
   ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-420, -190, 840, 380, 46); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 7; ctx.strokeStyle = CB.line; ctx.stroke();
   cbText('NASCER EM', 0, -90, 82, { color: CB.line });
-  cbText('MARÇO', 0, 70, 190, { color: JAC3 });
+  cbText('JUNHO', 0, 70, 190, { color: JUN });
   ctx.restore();
-  ctx.save(); ctx.translate(540, 735); ctx.rotate(0.02);
+  ctx.save(); ctx.translate(540, 715); ctx.rotate(0.02);
   ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8; ctx.fillStyle = CB.yellow; ctx.beginPath(); ctx.roundRect(-330, -52, 660, 104, 52); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 6; ctx.strokeStyle = CB.line; ctx.stroke();
   cbText('NÃO É TÃO RUIM?', 0, 22, 64, { color: CB.line });
   ctx.restore();
-  // a soft vignette
-  const v = ctx.createRadialGradient(540, 1000, 500, 540, 1000, 1250); v.addColorStop(0, 'rgba(60,30,90,0)'); v.addColorStop(1, 'rgba(60,30,90,0.28)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  const v = ctx.createRadialGradient(540, 1000, 500, 540, 1000, 1250); v.addColorStop(0, 'rgba(20,30,60,0)'); v.addColorStop(1, 'rgba(20,30,60,0.28)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   STYLE.post();
 }
 window.renderCover = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; drawCover(c); return c.toDataURL('image/png'); };
