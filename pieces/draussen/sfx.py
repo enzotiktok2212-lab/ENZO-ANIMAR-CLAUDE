@@ -573,6 +573,10 @@ for _a, _b in {'alarm_short': 'alarm_soft', 'beep': 'beep', 'bell': 'bell_far', 
 # alias de «klatschen»
 if 'water_whoosh' not in LIB: LIB['water_whoosh'] = LIB['whoosh_magic']
 
+# alias de «draussen»
+for _a, _b in {'awkward': 'gasp_small', 'baby_laugh': 'baby_coo', 'button_mash': 'button_click', 'cat_hiss': 'meow', 'cat_meow_low': 'meow', 'cat_purr': 'meow', 'clock_ding': 'ding_reveal' if 'ding_reveal' in LIB else 'bell', 'clock_tick_fast': 'tick_fast', 'door_handle': 'click_metal', 'footsteps': 'steps', 'footsteps_crowd': 'steps_run', 'high_five': 'clap', 'key_turn': 'keys', 'kiss': 'pop', 'laugh': 'laugh_m', 'monster_roar': 'roar', 'paper_flip': 'paper', 'paw_steps': 'steps_soft', 'popcorn': 'confetti_pop', 'race_car': 'car_pass', 'rain_heavy': 'rain', 'scream_tv': 'screams', 'shutter_down': 'chair_roll', 'silence_hum': 'tension_tick', 'stroller_roll': 'ball_roll', 'team_clap': 'clap', 'think': 'hmm', 'thunder': 'thunder_roll', 'tiptoe': 'steps_soft', 'walkie_beep': 'beep', 'walkie_static': 'tv_static', 'window_slide': 'door_whoosh', 'wrapper': 'paper'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 87.3

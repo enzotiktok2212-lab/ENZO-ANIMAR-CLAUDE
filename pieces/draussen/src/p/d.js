@@ -46,16 +46,16 @@ shot(77.89, 'Z', null, L => { flurS(L, { door: 45, h: .35 }); FL.sign.visible = 
 shot(79.31, 'R', null, L => { flurS(L, { door: 40, h: .35 }); FL.sign.visible = false; const l = anDerTuer(leon, L, 0, { pose: { aLx: 1.6, aLz: .2, aLe: 2.2, headX: .1 }, expr: 'sus', ex: {} }); show(WALKIE[1], 0, 0, 0); const lh = wpos(l.aL.hand); WALKIE[1].position.copy(lh).add(V(0, .6, 0)); WALKIE[1].rotation.set(0, PI + .75, 0);
   talk(leon, L.T, 79.3, 80.9, 'sus'); if (L.lt > .2) bubble(leon, 'psst…', (L.lt - .2) / .3, 2.4); flCam(L, l, .8, .68); }, [[0, 'walkie_static', .7]]);
 // 77–79 «Drei. Zwei. Eins.»: Finn, Mia y Ben con la mano en el picaporte; número enorme en cada uno
-const cuenta = (ch, n, tr) => shot(wt(new RegExp('^' + n), 80.5), tr, 'punch', L => { flurS(L, { door: 45, h: .3 }); FL.sign.visible = false; const c = anDerTuer(ch, L, 1); badge(n === 'Eins' ? 'red' : 'gold', { Drei: '3', Zwei: '2', Eins: '1' }[n], W / 2, H * .17, L.lt / .2, 1, 2.2); flCam(L, c, .62, .52); }, [[0, 'heartbeat', .9]]);
+const cuenta = (ch, n, tr) => shot(wt(new RegExp('^' + n), 80.5), tr, 'punch', L => { flurS(L, { door: 45, h: .3 }); FL.sign.visible = false; const c = anDerTuer(ch, L, 1); badge(n === 'Eins' ? 'red' : 'gold', { Drei: '3', Zwei: '2', Eins: '1' }[n], W * .78, H * .3, L.lt / .2, 1, 2.0); flCam(L, c, .9, .8); }, [[0, 'heartbeat', .9]]);
 cuenta(ich, 'Drei', 'F'); cuenta(mia, 'Zwei', 'C'); cuenta(ben, 'Eins', 'W');
 // 80 «Und jedes Kind der Stadt»: aérea del barrio en silencio un segundo antes
 shot(82.60, 'Z', null, L => { sfS(L); HS.forEach(h => rollH(h, 1)); cm([-40, 40, -10, 10, 2, -80, 46], [-36, 36, -18, 10, 2, -82, 46], L.k); }, [[0, 'silence_hum', .5]]);
 // 81 «macht die Tür auf und …»: ZOOM LENTO: Finn baja el picaporte, la puerta se abre y le baña la luz
-shot(83.70, 'F', 'slow', L => { flurS(L, { door: 30 + L.k * 60, h: .3 }); FL.sign.visible = false; FL.knob.rotation.z = -.5; FL.DOOR.rotation.y = -easeIn(clamp((L.lt - .4) / 1.1)) * .6; const f = anDerTuer(ich, L, 1, { expr: 'shock', ex: { mouth: 'o' } }); lp(0, FLX + .5, 5, -30.5, 40 + L.k * 120, 0xffd8a0, 24); flCam(L, f, 1, .5); }, [[0, 'door_creak', .8]]);
+shot(83.70, 'F', 'slow', L => { flurS(L, { door: 30 + L.k * 60, h: .3 }); FL.sign.visible = false; FL.knob.rotation.z = -.5; FL.DOOR.rotation.y = easeIn(clamp((L.lt - .4) / 1.1)) * .6; const f = anDerTuer(ich, L, 1, { expr: 'shock', ex: { mouth: 'o' } }); lp(0, FLX + .5, 5, -30.5, 40 + L.k * 120, 0xffd8a0, 24); flCam(L, f, 1, .72); }, [[0, 'door_creak', .8]]);
 // 82 HUSS: aérea de todo el barrio temblando
 shot(85.16, 'C', null, L => { sfS(L); HS.forEach(h => rollH(h, 1)); hussFX(L); cm([30, 46, 10, -6, 4, -70, 48], [28, 44, 6, -6, 4, -70, 48], L.k); });
 // 83 HUSS: nuestra casa tiembla; el gato, en el césped, da un bote
-shot(85.48, 'G', null, L => { sfS(L); HS.forEach(h => rollH(h, 1)); const h = MY; const k = dP(h, 10, 0); show(KATER, k.x, Math.abs(Math.sin(L.T * 9)) * 1.2, k.z, outRy(h) + PI - .4, .7); KATER.userData.set('shock'); hussFX(L, { off: 1 }); camHouse(h, L.k, [6, 18, 3, 1, 7, 0, 52], [6, 17, 3, 1, 7, 0, 52]); });
+shot(85.48, 'G', null, L => { sfS(L); HS.forEach(h => rollH(h, 1)); const h = MY; const k = dP(h, 10, 0); show(KATER, k.x, Math.abs(Math.sin(L.T * 9)) * 1.2, k.z, outRy(h) - .4, .7); KATER.userData.set('shock'); hussFX(L, { off: 1 }); camHouse(h, L.k, [6, 18, 3, 1, 7, 0, 52], [6, 17, 3, 1, 7, 0, 52]); });
 // 84 HUSS: Finn, iluminado por la puerta abierta, con la boca abierta (fin)
-shot(85.84, 'F', 'punch', L => { flurS(L, { door: 90, h: .3 }); FL.sign.visible = false; FL.knob.rotation.z = -.5; FL.DOOR.rotation.y = -.6; const f = anDerTuer(ich, L, 0, { pose: { ...GEST.shock, lean: -.12 }, expr: 'shock', ex: { mouth: 'grimace_wide', eyes: 'wide' } }); lp(0, FLX + .5, 5, -30.5, 170, 0xffd8a0, 24);
-  hussFX(L, { off: 2 }); hussHit(L, 1); flCam(L, f, .55, .45); }, [[.3, 'gasp', .6]]);
+shot(85.84, 'F', 'punch', L => { flurS(L, { door: 90, h: .3 }); FL.sign.visible = false; FL.knob.rotation.z = -.5; FL.DOOR.rotation.y = .6; const f = anDerTuer(ich, L, 0, { pose: { ...GEST.shock, lean: -.12 }, expr: 'shock', ex: { mouth: 'grimace_wide', eyes: 'wide' } }); lp(0, FLX + .5, 5, -30.5, 170, 0xffd8a0, 24);
+  hussFX(L, { off: 2, pos: [[.25, .12], [.75, .16], [.5, .08]] }); hussHit(L, 1); flCam(L, f, .78, .68); }, [[.3, 'gasp', .6]]);
