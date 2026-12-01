@@ -59,7 +59,9 @@ const SETS = { ST: ST.g, MT: MT.g, KZ: KZ.g, TR: TR, FL: FL.g, KU: KU.g, FH: FH.
 for (const k in SETS) outline(SETS[k], OS);
 // la casa de la familia: la 3.ª del lado izquierdo de Mondtal (puerta mirando a la calle, +x)
 const HOMEH = 2, MH = MT.HOUSES[HOMEH], MD = MT.DOORS[HOMEH];
+MH.children.forEach(o => { if (o.isGroup && Math.abs(o.position.z - 11.4) < .05) o.visible = false; });
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
+{ const dz = hW(MD.pv).z; (MT.BINS || []).forEach(b => { if (Math.abs(hW(b).z - dz) < 10) b.visible = false; }); }
 // ---------- reparto ----------
 // Yo (20): Jonas de engvolk (sudadera turquesa con cordones). Yo de niño (5): el mismo, pequeño. Mama y Papa (ebvolk): ropa de calle (salen «a trabajar»).
 const ich = makeJonasE(scene); ich.spec.scale = .88;

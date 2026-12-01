@@ -59,7 +59,9 @@ const SETS = { ST: ST.g, MT: MT.g, KZ: KZ.g, TR: TR, FL: FL.g, KU: KU.g, FH: FH.
 for (const k in SETS) outline(SETS[k], OS);
 // la casa de la familia: la 3.ª del lado izquierdo de Mondtal (puerta mirando a la calle, +x)
 const HOMEH = 2, MH = MT.HOUSES[HOMEH], MD = MT.DOORS[HOMEH];
+MH.children.forEach(o => { if (o.isGroup && Math.abs(o.position.z - 11.4) < .05) o.visible = false; });
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
+{ const dz = hW(MD.pv).z; (MT.BINS || []).forEach(b => { if (Math.abs(hW(b).z - dz) < 10) b.visible = false; }); }
 // ---------- reparto ----------
 // Yo (20): Jonas de engvolk (sudadera turquesa con cordones). Yo de niño (5): el mismo, pequeño. Mama y Papa (ebvolk): ropa de calle (salen «a trabajar»).
 const ich = makeJonasE(scene); ich.spec.scale = .88;
@@ -439,10 +441,10 @@ shot(34.37, 'R', null, L => { mondS(L); const X = MX + 5; const turn = clamp((L.
   SP.trail([[X - 8, -214], [X - 2, -206], [X + 1, -203]], { col: 'rot', t: L.T, seed: 53, hk: 1.2 }); glowAt(0, X - 2, 1, -206, 'rot', 30, 14);
   const p = ich.root.position; cm([X + 9, 4.4, -188, X - 1, 2.6, -202, 44], [X + 8, 4, -190, X - 1, 2.6, -202, 42], L.k); sh(V(X, 0, -202), 18); },
   [[.1, 'gasp', .4], [.4, 'footsteps', .5]]);
-// 29 «Aber mit meinen Eltern»: desde el pasillo, yo miro por la puerta de la cocina: mis padres cuchichean
-shot(35.95, 'I', null, L => { kuecheS(L); KU.W.p.material.map = KU.W.night; const X = KUX; pose(mama, X - 6, 0, -8, .5, L, { aRx: .8, aRe: 1.4, headY: .4 }, 'worried'); talk(mama, L.T, 35.9, 37.7, 'worried'); pose(papa, X - 2.6, 0, -7, -.6, L, { headY: -.4, aLx: .3, aRx: .3, lean: .1 }, 'sus');
-  pose(ich, X + 4, 0, 6, -PI * .78, L, { headY: -.2, lean: .1 }, 'sus');
-  cm([X + 6, 11.5, 13, X - 3.6, 4.6, -6.6, 46], [X + 5, 11, 11, X - 3.6, 4.6, -6.6, 44], L.k); sh(V(X, 0, 0), 20); },
+// 29 «Aber mit meinen Eltern»: en el pasillo, mis padres cuchichean al fondo; yo los espío desde la esquina
+shot(35.95, 'I', null, L => { flurS(L, { door: 0, h: .45, fill: 16 }); FL.sign.visible = false; const X = FLX; pose(mama, X - 1.5, 0, -24, PI / 2 - .2, L, { aRx: .8, aRe: 1.4, headY: .2 }, 'worried'); talk(mama, L.T, 35.9, 37.7, 'worried'); pose(papa, X + 1.6, 0, -24, -PI / 2 + .2, L, { headY: -.2, aLx: .3, aRx: .3, lean: .1 }, 'sus');
+  pose(ich, X + 3.6, 0, -8, PI + .25, L, { headY: .2, lean: .12, aLx: .6, aLe: 1.2 }, 'sus');
+  cm([X + 5, 6.4, -1, X + .4, 4.2, -24, 44], [X + 4.6, 6, -3, X + .4, 4.2, -24, 42], L.k); sh(V(X, 0, -18), 20); },
   [[0, 'whisper', .5], [.4, 'clock_tick', .4]]);
 // 30 «stimmte etwas nicht.»: los dos se callan de golpe y me miran (zoom lento)
 shot(36.99, 'C', 'slow', L => { kuecheS(L); KU.W.p.material.map = KU.W.night; const X = KUX; pose(mama, X - 6, 0, -8, .9, L, { headY: .2 }, 'shock', { mouth: 'flat' }); pose(papa, X - 2.6, 0, -7, .7, L, { headY: .2, aLx: .2, aRx: .2 }, 'shock', { mouth: 'flat' });
@@ -459,7 +461,7 @@ shot(39.15, 'F', 'punch', L => { flurS(L, { door: 0, h: .4, fill: 14 }); FL.sign
   [[0, 'clock_tick', .6], [.25, 'clock_chime', .5]]);
 // 33 «verließen sie das Haus.»: mis padres salen de puntillas por la puerta y la cierran
 shot(40.11, 'Z', null, L => { mondS(L); const p = doorP(); const ry = PI / 2; MD.pv.rotation.y = lerp(-1.5, 0, clamp((L.lt - .5) / .5));
-  pose(mama, p.x + 3 + L.lt * 2, 0, p.z - 2, ry + .3, L, tipP(L.T, 0), 'sus'); pose(papa, p.x + 1.2 + L.lt * 1.6, 0, p.z + 1, ry + .2, L, tipP(L.T, 2), 'sus');
+  pose(mama, p.x + 3 + L.lt * 2, 0, p.z - 4, ry + .3, L, tipP(L.T, 0), 'sus'); pose(papa, p.x + 1.2 + L.lt * 1.6, 0, p.z - 1, ry + .2, L, tipP(L.T, 2), 'sus');
   cm([p.x + 18, 6, p.z + 6, p.x + 2, 4.6, p.z - .5, 44], [p.x + 15, 5.6, p.z + 5, p.x + 2.4, 4.6, p.z - .5, 42], L.k); sh(V(p.x, 0, p.z), 20); },
   [[0, 'door_creak', .5], [.4, 'tiptoe', .5], [.9, 'door_close_soft', .5]]);
 // 34 «Sie sagten immer,»: en el pasillo, papá con la chaqueta se despide con la mano y sonríe
@@ -503,7 +505,7 @@ shot(49.41, 'W', 'punch', L => { kzS(L, { lamp: 4 }); sitUp(ich, KZX - 9, -7.4, 
   [[0, 'gasp', .6], [.05, 'bed_creak', .5]]);
 // 42 «weil unsere Haustür leise ins Schloss fiel.»: fuera: la puerta de casa se cierra despacio… clic
 shot(50.21, 'R', null, L => { mondS(L); const p = doorP(); MD.pv.rotation.y = lerp(-1.2, 0, easeInOut(clamp(L.lt / 1.4)));
-  cm([p.x + 17, 5, p.z + 1.8, p.x, 3.2, p.z + 1.8, 40], [p.x + 15, 4.8, p.z + 1.8, p.x, 3.2, p.z + 1.8, 38], L.k); sh(V(p.x, 0, p.z), 14);
+  cm([p.x + 17, 5, p.z - 1.8, p.x, 3.2, p.z - 1.8, 40], [p.x + 15, 4.8, p.z - 1.8, p.x, 3.2, p.z - 1.8, 38], L.k); sh(V(p.x, 0, p.z), 14);
   if (L.lt > 1.4) badge('tag', '*KLICK*', W / 2, H * .25, (L.lt - 1.4) / .2, 1, .9); },
   [[0, 'door_creak', .5], [1.4, 'door_click', .7]]);
 // 43 «Ich nahm mein Handy,»: cojo el móvil de la mesilla
@@ -522,12 +524,12 @@ shot(54.30, 'S', null, L => { treppeS(L); DARK = .12; const X = TRX; const k = L
   [[0, 'stairs_creak', .6], [.5, 'stairs_creak', .5]]);
 // 46 «Doch als ich die Haustür öffnete,»: desde fuera: la puerta se abre y aparezco yo con la linterna
 shot(55.31, 'C', null, L => { mondS(L, { dark: true }); const p = doorP(); MD.pv.rotation.y = lerp(0, -1.55, easeOut(clamp(L.lt / .6)));
-  pose(ich, p.x + .4 + L.lt * 1.2, .5, p.z + 1.8, PI / 2, L, HANDP, 'worried'); handy(ich, 1);
-  cm([p.x + 17, 5, p.z + 1.8, p.x + 1, 3.6, p.z + 1.8, 42], [p.x + 15, 4.8, p.z + 1.8, p.x + 1, 3.6, p.z + 1.8, 40], L.k); sh(V(p.x, 0, p.z), 14); },
+  pose(ich, p.x + .4 + L.lt * 1.2, .5, p.z - 1.8, PI / 2, L, HANDP, 'worried'); handy(ich, 1);
+  cm([p.x + 17, 5, p.z - 1.8, p.x + 1, 3.6, p.z - 1.8, 42], [p.x + 15, 4.8, p.z - 1.8, p.x + 1, 3.6, p.z - 1.8, 40], L.k); sh(V(p.x, 0, p.z), 14); },
   [[0, 'door_creak', .6]]);
 // 47 «blieb mir fast das Herz stehen.»: mi cara iluminada en rojo desde abajo, los ojos como platos (zoom lento + latido)
 shot(56.85, 'Z', 'slow', L => { mondS(L, { dark: true }); const p = doorP(); MD.pv.rotation.y = -1.55;
-  pose(ich, p.x + 1.6, .5, p.z + 1.8, PI / 2, L, { ...HANDP, aRx: .9, lean: -.08 }, 'shock', { mouth: 'o' }); handy(ich, 1); sweat(ich, L.T, 2); glowAt(0, p.x + 5, .5, p.z + 1.8, 'rot', 50, 12);
+  pose(ich, p.x + 1.6, .5, p.z - 1.8, PI / 2, L, { ...HANDP, aRx: .9, lean: -.08 }, 'shock', { mouth: 'o' }); handy(ich, 1); sweat(ich, L.T, 2); glowAt(0, p.x + 5, .5, p.z - 1.8, 'rot', 50, 12);
   { const h = hp(ich); cm([h.x + 7.5, h.y + .6, h.z + .4, h.x, h.y + .6, h.z, 40], [h.x + 5.5, h.y + .5, h.z + .3, h.x, h.y + .6, h.z, 38], L.k); } sh(V(p.x, 0, p.z), 12); },
   [[0, 'heartbeat', .7], [.6, 'heartbeat', .6]]);
 
