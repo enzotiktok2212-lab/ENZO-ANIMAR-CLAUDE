@@ -189,20 +189,34 @@ export function dancePose(name, t, { tempo = 1, loop = true } = {}) {
 const STYLE = { savage: { sway: .3, bounce: .16, twist: .22, wide: .58, step: 'touch', bpm: 84 }, zahnarzt: { sway: .22, bounce: .2, twist: .35, wide: .78, step: 'bounce', bpm: 96 },
   dackel: { sway: .2, bounce: .18, twist: .18, wide: .5, step: 'hop', bpm: 100 }, rightfoot: { sway: .22, bounce: .14, twist: .2, wide: .52, step: 'creep', bpm: 100 },
   gigante: { sway: .12, bounce: .1, twist: .1, wide: .65, step: 'none', bpm: 100 } };
-const L1 = 1.0, L2 = 1.02;
 // IK de una pierna: cadera en H (marco de las caderas), pie en F → rotaciones de hp (x, z) y kn (x)
-function legIK(leg, H, Fp) { const dx = Fp.x - H.x, dy = H.y - Fp.y, dz = Fp.z - H.z; const d = Math.min(L1 + L2 - .001, Math.hypot(dx, dy, dz));
+function legIK(leg, H, Fp, L1 = 1.0, L2 = 1.02) { const dx = Fp.x - H.x, dy = H.y - Fp.y, dz = Fp.z - H.z; const d = Math.min(L1 + L2 - .001, Math.hypot(dx, dy, dz));
   const kb = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)); const a1 = Math.asin(clamp(L2 * Math.sin(kb) / Math.max(d, 1e-3), -1, 1));
   const roll = Math.atan2(dx, dy); const pitch = Math.atan2(dz, Math.hypot(dx, dy)) + a1; leg.hp.rotation.set(-pitch, 0, roll); leg.kn.rotation.set(kb, 0, 0); }
 // aplica el baile: poses clave + capa de groove (cadera que se balancea y se inclina, rodillas que rebotan con los pies plantados,
 // torso que gira y se inclina al contrario que la cadera, cabeza que acompaña, brazos con inercia)
 export function tanzen(ch, name, t, opt = {}) {
   const p = { ...dancePose(name, t, opt), ...(opt.over || {}) }; const st = STYLE[name] || STYLE.savage;
+  // acción superpuesta: los codos llegan un poco tarde respecto al hombro y la cabeza aún más (latigazo suave, nada robótico)
+  const lagK = ch.monster ? 1.8 : 1; const q1 = dancePose(name, t - .06 * lagK, opt), q2 = dancePose(name, t - .13 * lagK, opt);
+  for (const key of ['aLe', 'aRe']) p[key] = lerp(p[key] ?? 0, q1[key] ?? 0, .7);
+  for (const key of ['headX', 'headY', 'headZ']) p[key] = lerp(p[key] ?? 0, q2[key] ?? 0, .6);
+  p.twist = lerp(p.twist ?? 0, q1.twist ?? 0, .5);
   const bt = t * (opt.tempo ?? 1) * st.bpm / 60 * Math.PI * 2;   // fase del pulso
   const sw = Math.sin(bt / 2), bo = Math.abs(Math.sin(bt / 2)), b2 = Math.sin(bt);
-  if (ch.monster) { if (p.perreo) { const o = Math.sin(t * Math.PI * 2 * 2.4); p.crouch = (p.crouch ?? 0) + o * .14; p.pelvis = o * .3; p.lean = (p.lean ?? 0) - o * .08; p.headX = (p.headX ?? 0) + o * .1; p.lLx += o * .12; }
-    else { p.sx = (p.sx ?? 0) + sw * st.sway; p.tilt = (p.tilt ?? 0) - sw * .1; p.twist = (p.twist ?? 0) + Math.sin(bt / 2 + .6) * st.twist; }
-    return ch.dance(p, t); }
+  if (ch.monster) {
+    if (p.perreo) { const w = t * Math.PI * 2 * 2.4, o = Math.sin(w), o2 = Math.sin(w - .9), o3 = Math.sin(w - 1.6);
+      p.crouch = (p.crouch ?? 0) + o * .14; p.pelvis = o * .32; p.lean = (p.lean ?? 0) - o2 * .1; p.headX = (p.headX ?? 0) + o3 * .16; p.headZ = (p.headZ ?? 0) + Math.sin(w / 2) * .12;
+      p.lLx += o * .12; p.aLx += o2 * .1; p.aRx -= o2 * .08; p.aLe += o3 * .12; p.aRe += o3 * .1; p.tilt = Math.sin(w / 2 - .5) * .08; }
+    else { const fy = Math.cos(bt); p.sx = (p.sx ?? 0) + sw * st.sway * 1.3; p.tilt = (p.tilt ?? 0) - Math.sin(bt / 2 - .4) * .12; p.twist = (p.twist ?? 0) + Math.sin(bt / 2 + .6) * st.twist * 1.4;
+      p.crouch = (p.crouch ?? 0) + bo * .14 + fy * .03; p.lean = (p.lean ?? 0) + Math.sin(bt - .5) * .05; p.headZ = (p.headZ ?? 0) + Math.sin(bt / 2 - 1.2) * .14; p.headX = (p.headX ?? 0) + Math.sin(bt - 1) * .06;
+      p.aLx += Math.sin(bt / 2 - .8) * .12; p.aRx -= Math.sin(bt / 2 - .8) * .12; }
+    ch.dance(p, t);
+    // pies plantados con IK cuando está de pie (no en el salto ni a cuatro patas ni con la pierna levantada)
+    if (!p.perreo && (p.jump ?? 0) < .05 && (p.crouch ?? 0) < .95) { ch.hips.updateMatrix(); const inv = new THREE.Matrix4().copy(ch.hips.matrix).invert(); const LG = ch.legLen;
+      for (const [leg, xs, lx, lk] of [[ch.lL, -.65, p.lLx ?? 0, p.lLk ?? 0], [ch.lR, .65, p.lRx ?? 0, p.lRk ?? 0]]) { if (lx > .35 || lk > .8) continue;
+        const Fw = new THREE.Vector3(xs * 1.25 + (xs < 0 ? -1 : 1) * ((xs < 0 ? p.lLz : p.lRz) ?? 0) * 2, .35, 0).applyMatrix4(inv); legIK(leg, { x: xs, y: 0, z: 0 }, Fw, LG, LG); } }
+    ch.jiggle(t, p); return p; }
   const hipY = ch.hipY ?? 2.05;
   const sx = (p.sx ?? 0) + sw * st.sway, roll = sw * st.sway * .55 + (p.tilt ?? 0) * .3;
   const crouch = (p.crouch ?? 0) + bo * st.bounce;

@@ -90,9 +90,11 @@ export function makeMonster(scene, o = {}) {
     M.spine.rotation.z = p.tilt ?? 0; M.hips.rotation.set(p.pelvis ?? 0, p.turn ?? 0, 0);
     M.lL.hp.rotation.z = -(p.lLz ?? 0); M.lR.hp.rotation.z = p.lRz ?? 0;
     M.hips.position.y += (p.jump ?? 0) * 2.4; M.hips.position.x = (p.sx ?? 0) * 1.6;
-    // pelo que se balancea un poco con el movimiento
-    M.spine.children.forEach(c => { if (c.isInstancedMesh) c.rotation.z = Math.sin(t * 9) * .02; });
     return p; };
+  // pelo que se sacude con el movimiento (cada mechón con su fase)
+  const FUR = []; root.traverse(o => { if (o.isInstancedMesh) FUR.push(o); });
+  M.jiggle = (t, p) => FUR.forEach((f, i) => { f.rotation.z = Math.sin(t * 11 + i * 1.7) * .035; f.rotation.x = Math.sin(t * 9 + i) * .03; });
+  M.legLen = LEG;
   M.pose = (p) => M.dance(p, 0);
   M.face({});
   return M;
