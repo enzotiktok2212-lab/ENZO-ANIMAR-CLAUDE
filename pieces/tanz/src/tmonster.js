@@ -86,8 +86,8 @@ export function makeMonster(scene, o = {}) {
     lidTop.rotation.x = -Math.PI / 2 - .05 + blink * 1.5; };
   // baile con las poses de tbaile (la sentadilla y la cadera se escalan a sus piernas largas)
   M.dance = (p, t) => {
-    const c = p.crouch ?? 0, k = c > 1.3 ? 1.9 : 2.3; applyPose(M, { ...p, hipY, crouch: c * k });
-    M.spine.rotation.z = p.tilt ?? 0; M.hips.rotation.y = p.turn ?? 0;
+    const c = p.crouch ?? 0, k = 1.9; applyPose(M, { ...p, hipY, crouch: c * k });
+    M.spine.rotation.z = p.tilt ?? 0; M.hips.rotation.set(p.pelvis ?? 0, p.turn ?? 0, 0);
     M.lL.hp.rotation.z = -(p.lLz ?? 0); M.lR.hp.rotation.z = p.lRz ?? 0;
     M.hips.position.y += (p.jump ?? 0) * 2.4; M.hips.position.x = (p.sx ?? 0) * 1.6;
     // pelo que se balancea un poco con el movimiento

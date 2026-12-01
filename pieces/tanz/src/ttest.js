@@ -24,8 +24,8 @@ function renderAt(T) {
   let i = WIN.findIndex(w => T < w[1]); if (i < 0) i = SEG.length - 1; const [n, c] = SEG[i], lt = T - WIN[i][0];
   SEG.forEach(s => s[1].root.visible = false); X.forEach(x => x.root.visible = false); c.root.visible = true;
   c.root.position.set(0, 0, 0); c.root.rotation.y = 0;
-  if (c.monster) { tanzen(c, n, lt, { tempo: n === 'savage' ? .8 : 1, loop: n !== 'gigante' }); M.face({ jaw: .3, tongue: n === 'savage', pupil: 1.2 }); camera.position.set(0, 9, 34); camera.lookAt(0, 8.5, 0); camera.fov = 40; }
-  else { tanzen(c, n, lt); if (c.tail) c.tail.rotation.y = Math.sin(lt * 18) * .5; X.forEach(x => x.root.visible = true); camera.position.set(Math.sin(lt * .4) * 2, 3.4, 13 - lt * .4); camera.lookAt(0, 2.6, 0); camera.fov = 40; }
+  if (c.monster) { tanzen(c, n, lt, { tempo: n === 'savage' ? .8 : 1, loop: n !== 'gigante' }); M.face({ jaw: .3, tongue: n === 'savage', pupil: 1.2 }); M.root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(M.root), cc = bb.getCenter(new THREE.Vector3()); camera.position.set(cc.x, cc.y + 2, 42 - lt * .6); camera.lookAt(cc.x, cc.y, 0); camera.fov = 40; }
+  else { tanzen(c, n, lt); X.forEach(x => x.root.visible = true); camera.position.set(Math.sin(lt * .4) * 2, 3.4, 13 - lt * .4); camera.lookAt(0, 2.6, 0); camera.fov = 40; }
   camera.updateProjectionMatrix(); SKY.position.copy(camera.position); composer.render();
 }
 window.renderAt = renderAt; window.FPS = FPS; window.__ready = true; console.log('ready', acc);

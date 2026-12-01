@@ -1,7 +1,7 @@
 // TANZ — los bailes del vídeo de referencia, copiados pose a pose (hoja a 7 fotogramas/s de cada clip).
 // Convención (personaje mirando a cámara): aL = brazo a la IZQUIERDA de la imagen, aR = a la derecha. x = adelante/arriba, z = hacia fuera, e = codo.
 // Extras sobre applyPose: tilt (inclinación lateral, + hacia la izquierda de la imagen), turn (giro de todo el cuerpo), lLz/lRz (pierna hacia fuera), jump (salto).
-import { applyPose, lerp, clamp } from './engine.js';
+import { THREE, applyPose, lerp, clamp } from './engine.js';
 
 const F = 1 / 7;
 // k(f, brazoL [x,z,e], brazoR [x,z,e], resto)
@@ -162,13 +162,10 @@ export const DANCES = {
     k(7, [2.95, .05, .9], [2.95, .05, .9], { crouch: 1.1, lLx: 1.0, lRx: 1.0, lLk: 2.0, lRk: 2.0, lLz: .55, lRz: .55 }),
     k(8, [2.5, 1.0, .2], [2.2, .8, .4], { crouch: .7, lean: .4, tilt: .2, lLx: .7, lRx: .7, lLk: 1.4, lRk: 1.4 }),
     k(9, [1.8, .4, .3], [1.6, .3, .4], { turn: .7, crouch: .9, lean: .9, lLx: 1.0, lRx: .8, lLk: 1.6, lRk: 1.5 }),
-    k(10, [1.4, .3, .2], [1.3, .3, .2], { turn: 1.45, crouch: 1.6, lean: 1.35, lLx: 1.3, lRx: 1.1, lLk: 2.0, lRk: 1.9, headX: -.9 }),
-    k(11, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
-    k(14, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
-    k(17, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
-    k(20, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
-    k(23, [1.2, .35, .1], [1.5, .3, .15], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.4, lRx: 1.0, lLk: 2.1, lRk: 1.8, headX: -1.0, creep: 1 }),
-    k(26, [1.5, .3, .15], [1.2, .35, .1], { turn: 1.5, crouch: 1.75, lean: 1.4, lLx: 1.0, lRx: 1.4, lLk: 1.8, lRk: 2.1, headX: -1.0, creep: 1 }),
+    k(10, [1.3, .3, .2], [1.2, .3, .2], { turn: 1.45, crouch: 1.1, lean: 1.15, lLx: .6, lRx: 1.2, lLk: 1.2, lRk: 1.9, headX: -.8 }),
+    k(11, [1.7, .25, .3], [1.8, .25, .25], { turn: 1.5, crouch: 1.2, lean: 1.2, lLx: -.9, lRx: 1.1, lLk: .3, lRk: 1.75, headX: -.9, perreo: 1 }),
+    k(13, [1.75, .25, .25], [1.8, .25, .25], { turn: 1.5, crouch: 1.26, lean: 1.2, lLx: -1.0, lRx: 1.15, lLk: .25, lRk: 1.75, headX: -.95, perreo: 1 }),
+    k(26, [1.75, .25, .25], [1.8, .25, .25], { turn: 1.5, crouch: 1.26, lean: 1.2, lLx: -1.0, lRx: 1.15, lLk: .25, lRk: 1.75, headX: -.95, perreo: 1 }),
   ],
 };
 export const DANCE_LEN = Object.fromEntries(Object.entries(DANCES).map(([n, K]) => [n, K[K.length - 1][0] + F]));
@@ -185,19 +182,52 @@ export function dancePose(name, t, { tempo = 1, loop = true } = {}) {
   const o = {}; for (const key of new Set([...Object.keys(p1[1]), ...Object.keys(p2[1])])) { if (key === 'mouth') { o.mouth = (u < .5 ? p1[1].mouth : p2[1].mouth) || null; continue; }
     const v = q => q[1][key] ?? 0; o[key] = cr(v(p0), v(p1), v(p2), v(p3)); }
   // rebote al ritmo (≈ 2 golpes por segundo de la canción) para que nada quede rígido
-  const beat = Math.sin(x * Math.PI * 2 * 2.0); o.crouch = (o.crouch ?? 0) + Math.max(0, beat) * .07; o.headX = (o.headX ?? 0) + beat * .04;
+  
   return o;
 }
-// aplica el baile al personaje (después de colocarlo con put()). base: pose que se suma (p. ej. hipY de personajes distintos).
+// estilo de cada baile: balanceo de cadera (sway), rebote de rodillas (bounce), giro del torso (twist), postura (wide), pasos (step: marcha / creep)
+const STYLE = { savage: { sway: .3, bounce: .16, twist: .22, wide: .58, step: 'touch', bpm: 84 }, zahnarzt: { sway: .22, bounce: .2, twist: .35, wide: .78, step: 'bounce', bpm: 96 },
+  dackel: { sway: .2, bounce: .18, twist: .18, wide: .5, step: 'hop', bpm: 100 }, rightfoot: { sway: .22, bounce: .14, twist: .2, wide: .52, step: 'creep', bpm: 100 },
+  gigante: { sway: .12, bounce: .1, twist: .1, wide: .65, step: 'none', bpm: 100 } };
+const L1 = 1.0, L2 = 1.02;
+// IK de una pierna: cadera en H (marco de las caderas), pie en F → rotaciones de hp (x, z) y kn (x)
+function legIK(leg, H, Fp) { const dx = Fp.x - H.x, dy = H.y - Fp.y, dz = Fp.z - H.z; const d = Math.min(L1 + L2 - .001, Math.hypot(dx, dy, dz));
+  const kb = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)); const a1 = Math.asin(clamp(L2 * Math.sin(kb) / Math.max(d, 1e-3), -1, 1));
+  const roll = Math.atan2(dx, dy); const pitch = Math.atan2(dz, Math.hypot(dx, dy)) + a1; leg.hp.rotation.set(-pitch, 0, roll); leg.kn.rotation.set(kb, 0, 0); }
+// aplica el baile: poses clave + capa de groove (cadera que se balancea y se inclina, rodillas que rebotan con los pies plantados,
+// torso que gira y se inclina al contrario que la cadera, cabeza que acompaña, brazos con inercia)
 export function tanzen(ch, name, t, opt = {}) {
-  const p = { ...dancePose(name, t, opt), ...(opt.over || {}) };
-  if (ch.monster) return ch.dance(p, t);
-  const hipY = ch.hipY ?? 2.05; applyPose(ch, { ...p, hipY });
-  ch.spine.rotation.z = (p.tilt ?? 0);
-  ch.hips.rotation.y = (p.turn ?? 0);
-  ch.lL.hp.rotation.z = -(p.lLz ?? 0); ch.lR.hp.rotation.z = (p.lRz ?? 0);
+  const p = { ...dancePose(name, t, opt), ...(opt.over || {}) }; const st = STYLE[name] || STYLE.savage;
+  const bt = t * (opt.tempo ?? 1) * st.bpm / 60 * Math.PI * 2;   // fase del pulso
+  const sw = Math.sin(bt / 2), bo = Math.abs(Math.sin(bt / 2)), b2 = Math.sin(bt);
+  if (ch.monster) { if (p.perreo) { const o = Math.sin(t * Math.PI * 2 * 2.4); p.crouch = (p.crouch ?? 0) + o * .14; p.pelvis = o * .3; p.lean = (p.lean ?? 0) - o * .08; p.headX = (p.headX ?? 0) + o * .1; p.lLx += o * .12; }
+    else { p.sx = (p.sx ?? 0) + sw * st.sway; p.tilt = (p.tilt ?? 0) - sw * .1; p.twist = (p.twist ?? 0) + Math.sin(bt / 2 + .6) * st.twist; }
+    return ch.dance(p, t); }
+  const hipY = ch.hipY ?? 2.05;
+  const sx = (p.sx ?? 0) + sw * st.sway, roll = sw * st.sway * .55 + (p.tilt ?? 0) * .3;
+  const crouch = (p.crouch ?? 0) + bo * st.bounce;
+  applyPose(ch, { ...p, hipY, crouch, sx });
+  ch.hips.rotation.set(p.pelvis ?? 0, p.turn ?? 0, roll);
+  // torso: se inclina al contrario que la cadera, gira con el pulso, respira con el rebote
+  ch.spine.rotation.set((p.lean ?? 0) + bo * .06, (p.twist ?? 0) + Math.sin(bt / 2 + .7) * st.twist, (p.tilt ?? 0) - roll * 1.25);
+  ch.neck.rotation.x += -bo * .05; ch.neck.rotation.z += roll * .6 - (p.tilt ?? 0) * .3; ch.neck.rotation.y += Math.sin(bt / 2 + 1.4) * .12;
+  // brazos con algo de inercia (siguen al torso con retraso)
+  ch.aL.sh.rotation.x -= Math.sin(bt / 2 - .5) * .1; ch.aR.sh.rotation.x += Math.sin(bt / 2 - .5) * .1; ch.aL.el.rotation.x -= bo * .12; ch.aR.el.rotation.x -= bo * .12;
+  // pies: plantados (IK) salvo los que la pose levanta
+  ch.hips.updateMatrix(); const inv = new THREE.Matrix4().copy(ch.hips.matrix).invert();
+  const W_ = st.wide + ((p.lLz ?? 0) + (p.lRz ?? 0)) * .6;
+  // pasos: touch = paso lateral alterno; creep = un pie adelante/atrás alterno; hop = saltitos alternos
+  let fL = { x: -W_ / 2 * 1.0 - .02, y: 0, z: 0 }, fR = { x: W_ / 2 + .02, y: 0, z: 0 };
+  const ph = (bt / 2) % (Math.PI * 2);
+  if (st.step === 'touch') { const s1 = Math.sin(bt / 2); fL.x -= Math.max(0, -s1) * .35; fR.x += Math.max(0, s1) * .35; fL.y = Math.max(0, Math.sin(bt)) * (s1 < 0 ? .25 : 0); fR.y = Math.max(0, Math.sin(bt)) * (s1 > 0 ? .25 : 0); }
+  if (st.step === 'creep') { const s1 = Math.sin(bt / 2); fR.z = s1 * .45; fL.z = -s1 * .25; fR.y = Math.max(0, Math.sin(bt)) * .3 * (s1 > 0 ? 1 : .3); fL.y = Math.max(0, -Math.sin(bt)) * .25; }
+  if (st.step === 'hop') { fL.y = Math.max(0, Math.sin(bt)) * .3; fR.y = Math.max(0, -Math.sin(bt)) * .3; }
+  if (st.step === 'bounce') { fL.z = .1; fR.z = -.1; }
+  const fy = .02; // altura de la suela
+  for (const [leg, f, xs, lx, lk] of [[ch.lL, fL, -.5, p.lLx ?? 0, p.lLk ?? 0], [ch.lR, fR, .5, p.lRx ?? 0, p.lRk ?? 0]]) {
+    if (lx > .35 || lk > .7) { leg.hp.rotation.set(-lx, 0, xs < 0 ? -(p.lLz ?? 0) : (p.lRz ?? 0)); leg.kn.rotation.set(lk, 0, 0); continue; }   // pierna levantada por la coreografía
+    const Fw = new THREE.Vector3(f.x, f.y + fy + 0.0, f.z).applyMatrix4(inv); legIK(leg, { x: xs, y: 0, z: 0 }, Fw); }
   ch.hips.position.y += (p.jump ?? 0);
-  // compensación: con las piernas abiertas la cadera baja un poco
-  ch.hips.position.y -= ((p.lLz ?? 0) + (p.lRz ?? 0)) * .25;
+  if (ch.tail) ch.tail.rotation.y = Math.sin(t * 16) * .55;
   return p;
 }
