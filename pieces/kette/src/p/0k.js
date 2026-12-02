@@ -1,3 +1,4 @@
+const BZ = () => C.P[NCH].z;
 // ---------- ayudas de esta pieza (kette) ----------
 // número/cartel grande en pantalla (centrado, y en fracción de H)
 const NB = (txt, L, t0 = 0, kind = 'num', y = .3, sc = 1) => { if (L.lt >= t0) badge(kind, txt, W / 2, H * y, (L.lt - t0) / .35, 1, sc); };
@@ -13,10 +14,10 @@ function climb(c, n, L, k = 0, side = 1, expr = 'determined') { const p = C.P[n]
 // ich colgado en el puesto n (con su escala)
 function ichAt(n, L, o = {}) { const c = hang(ich, n, L, o); c.root.scale.setScalar(.74); c.root.position.y += (C.S[n] - .74) * 2.2; return c; }
 // manos gigantes (primer plano de «drückte dreimal»): mamá agarra la de ich; pulso de apretón en los instantes ts
-function manos(L, ts = [], o = {}) { const base = V(70, nY(1150), 60); HANDM.visible = HANDI.visible = true;
+function manos(L, ts = [], o = {}) { const base = V(C.P[1150].x + 16, nY(1150), C.P[1150].z + 10); HANDM.visible = HANDI.visible = true;
   let sq = 0; for (const t of ts) sq = Math.max(sq, Math.exp(-Math.pow((L.T - t) * 6, 2)));
-  HANDM.position.copy(base).add(V(0, 1.6 - sq * .35, 0)); HANDM.rotation.set(PI, 0, .08); HANDM.scale.set(1 + sq * .08, 1 - sq * .12, 1 + sq * .08);
-  HANDI.position.copy(base).add(V(.1, -.8, .15)); HANDI.rotation.set(0, .1, -.06); HANDI.scale.setScalar(1);
+  HANDM.position.copy(base).add(V(0, 1.15 - sq * .25, -.2)); HANDM.rotation.set(PI, 0, .08); HANDM.scale.set(1 + sq * .08, 1 - sq * .12, 1 + sq * .08);
+  HANDI.position.copy(base).add(V(.1, -.75, .25)); HANDI.rotation.set(0, PI + .1, -.06); HANDI.scale.setScalar(1);
   if (o.solo) HANDM.visible = false; return base; }
 // una persona susurra al de abajo (cabeza inclinada hacia abajo)
 const WHISPER = { headX: .5, lean: .12 };

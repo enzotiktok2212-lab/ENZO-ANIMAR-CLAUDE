@@ -111,9 +111,9 @@ shot(145.84, 'C', null, L => { amb('lila'); tramo(L, 840, 850, { expr: m => m % 
 shot(146.49, 'R', null, L => { amb('lila'); tramo(L, 636, 644, { expr: m => m === 640 ? 'shock' : 'gasp', pose: { headX: .4 } }); onN(640, 5.4, .3, .03, 36, 1.4); },
   [[.05, 'gasp', .5]]);
 // 124 «Dann kam der Nebel»: ich cae hacia el mar de niebla, que lo envuelve
-shot(147.11, 'P', null, L => { amb('lila'); const y = NEBY + lerp(60, 4, easeIn(L.k)); put(ich, 0, y, 0, 0); ich.root.scale.setScalar(.74); ich.root.rotation.z = L.T * .6; actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4 }]], { T: L.T, weight: false }); cara(ich, L.T, { eyes: 'closed', mouth: 'flat', noBlink: true });
-  cam([10, y + 20, 30, 0, y - 6, 0, 46]); DARK = easeIn(L.k) * .2; },
+shot(147.11, 'P', null, L => { amb('lila'); const y = NEBY + lerp(60, 4, easeIn(L.k)); put(ich, 0, y, BZ(), 0); ich.root.scale.setScalar(.74); ich.root.rotation.z = L.T * .6; actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4 }]], { T: L.T, weight: false }); cara(ich, L.T, { eyes: 'closed', mouth: 'flat', noBlink: true });
+  cam([10, y + 20, BZ() + 30, 0, y - 6, BZ(), 46]); DARK = easeIn(L.k) * .2; },
   [[0, 'wind', .6]]);
 // 125 «Und dann nichts mehr.»: blanco de niebla que se vuelve negro
-shot(148.38, 'B', null, L => { amb('lila'); cam([0, NEBY - 2, 30, 0, NEBY - 4, 0, 46]); TINT = `rgba(240,230,240,${(1 - L.k).toFixed(3)})`; DARK = easeIn(L.k); },
+shot(148.38, 'B', null, L => { amb('lila'); cam([0, NEBY - 2, BZ() + 30, 0, NEBY - 4, BZ(), 46]); TINT = `rgba(240,230,240,${(1 - L.k).toFixed(3)})`; DARK = easeIn(L.k); },
   []);

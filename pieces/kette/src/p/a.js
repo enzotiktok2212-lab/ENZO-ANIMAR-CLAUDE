@@ -5,7 +5,7 @@ shot(0, 'Z', 'hook', L => { amb('rosa'); tramo(L, 1, 14); const k = easeOut(L.k)
   [[0, 'wind', .6], [.2, 'creak', .4], [.5, 'gente', .3]]);
 // 2 «gibt es keinen Boden»: mirando hacia abajo a lo largo de la cadena: se pierde en el mar de niebla
 shot(1.10, 'S', null, L => { amb('rosa'); tramo(L, 1186, 1200); const y = nY(1190);
-  cm([10, y + 30, 26, 0, y - 40, 0, 50], [8, y + 24, 22, 0, y - 48, 0, 48], L.k); NB('KEIN BODEN', L, .5, 'red', .2, .8); },
+  const z = C.P[1190].z; cm([10, y + 30, z + 26, 0, y - 40, z + 20, 50], [8, y + 24, z + 22, 0, y - 48, z + 22, 48], L.k); NB('KEIN BODEN', L, .5, 'red', .2, .8); },
   [[0, 'wind_strong', .6], [.6, 'impact_soft', .5]]);
 // 3 «Wir alle hängen an der Hand»: tres personas colgando, balanceándose, las manos agarradas
 shot(2.45, 'F', null, L => { amb('rosa'); tramo(L, 700, 712); onN(705, lerp(22, 18, easeOut(L.k)), .35, .05, 40, 2); },
@@ -17,7 +17,7 @@ shot(3.43, 'R', null, L => { amb('rosa'); const b = manos(L, [3.9]); cm([b.x + 3
 shot(4.39, 'W', null, L => { amb('rosa'); tramo(L, 590, 640); lejos(nY(615), lerp(150, 120, L.k), .25, .05, 42); NB('1.200', L, .2, 'gold', .28, 1.3); },
   [[.25, 'pling', .7], [.4, 'gente', .3]]);
 // 6 «und ich»: la cámara baja por la cadena hasta el final
-shot(5.56, 'S', null, L => { amb('rosa'); tramo(L, 1180, 1200); const y = lerp(nY(1182), nY(1197), easeInOut(L.k)); orbit(V(0, y, .8), 34, .2, .03, 44); },
+shot(5.56, 'S', null, L => { amb('rosa'); tramo(L, 1180, 1200); const y = lerp(nY(1182), nY(1197), easeInOut(L.k)); orbit(V(0, y, zAt(y) + .8), 34, .2, .03, 44); },
   [[0, 'whoosh_down', .5]]);
 // 7 «bin der Letzte»: ich (el último) de frente, colgando de la mano de mamá; zoom lento
 shot(6.33, 'I', 'slow', L => { amb('rosa'); tramo(L, 1192, 1199); ichAt(1200, L, { expr: 'worried', mouth: lips(L, 6.33, 7.6) }); onN(1200, lerp(11, 8, L.k), .1, .04, 40, .6); NB('DER LETZTE', L, .5, 'tag', .2); },
@@ -36,7 +36,7 @@ shot(10.30, 'F', null, L => { amb('rosa'); tramo(L, 1192, 1199, { expr: n => n =
   [[.1, 'sigh_happy', .5]]);
 // 11 «Von allen anderen»: mirando hacia arriba a lo largo de la cadena: suelas, suelas, suelas
 shot(10.82, 'W', null, L => { amb('rosa'); tramo(L, 1180, 1199); ichAt(1200, L, { expr: 'neutral' }); const p = C.P[1199];
-  cm([p.x + 1.5, p.y - 2, p.z + 3.5, p.x, p.y + 40, p.z, 50], [p.x + 1.2, p.y - 1, p.z + 3.2, p.x, p.y + 44, p.z, 48], L.k); },
+  cm([p.x + 1.5, p.y - 2, p.z + 3.5, p.x, p.y + 40, p.z - 21, 50], [p.x + 1.2, p.y - 1, p.z + 3.2, p.x, p.y + 44, p.z - 23, 48], L.k); },
   [[.1, 'shoe_squeak', .4], [.4, 'creak', .3]]);
 // 12 «kenne ich nur die Schuhe»: primer plano de zapatos colgando (de distintos colores)
 shot(11.96, 'G', null, L => { amb('rosa'); tramo(L, 1180, 1199); const p = C.P[1196]; orbit(V(p.x, p.y + .6, p.z + .2), lerp(9, 7.5, L.k), .45, -.25, 40); },

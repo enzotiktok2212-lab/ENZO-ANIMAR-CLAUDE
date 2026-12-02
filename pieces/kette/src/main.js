@@ -42,7 +42,7 @@ const OLF_ = 0;
 // ---------- mundo ----------
 // La cadena: persona n en C.P[n] (la 1 arriba, en y≈0; la 1.200 abajo, y≈-5000). Isla con el árbol encima; mar de niebla debajo; pradera debajo de la niebla.
 const C = chainLayout(n => n === NCH ? .74 : .9);
-const TOPY = C.P[1].y, BOTY = C.P[NCH].y, NEBY = BOTY - 46, WIESEY = BOTY - 120;
+const TOPY = C.P[1].y, BOTY = C.P[NCH].y, NEBY = BOTY - 70, WIESEY = BOTY - 120;
 const FAR = chainFar(scene, C);
 const INS = insel(scene, V(-1, 40, -8));
 const CLOUDT = await new THREE.TextureLoader().loadAsync('./recursos/texturas/nube.webp'); CLOUDT.colorSpace = THREE.SRGBColorSpace;
@@ -54,7 +54,7 @@ const NUBEN = await cloudLayer({ n: 30, y: 0, r: 520, size: [120, 240], spread: 
 const NUBEN2 = await cloudLayer({ n: 26, y: 0, r: 600, size: [140, 280], spread: 50, seed: 19, shade: 0xc8b0d0 }); scene.add(NUBEN2.group);
 const LEITER = leiter(BOTY - WIESEY + 4); scene.add(LEITER); LEITER.position.set(4, BOTY + 2, C.P[NCH].z + 1); LEITER.visible = false;
 const SETS = { INS: INS.g, FAR: FAR.g, NEB: NEBEL.g, WI: WIESE.g };
-outline(INS.g, 2.2);
+outline(INS.g, 2.2); INS.g.traverse(o => { if (o.isMesh && o.geometry.type === 'TubeGeometry') o.userData.estorbo = true; });
 const ENV = await loadEnv(renderer, ['qwantani_dusk_2_puresky', 'kloofendal_48d_partly_cloudy_puresky', 'qwantani_night_puresky', 'farm_field']);
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
 console.log('sets', performance.now()|0);
@@ -68,6 +68,8 @@ const EX = Array.from({ length: 30 }, (_, i) => { const c = makeVolk(scene, i); 
 console.log('cast', performance.now()|0); const MAIN = [ich, mama, alte, akk, rolexM, fotoOpa, frau9, mann5];
 const POOL = [...MAIN, ...EX];
 POOL.forEach(c => { outline(c.root, OC); c.root.userData.castRoot = true; });
+// la cara (cilindro) un poco por fuera de la cabeza: así nunca la tapa la cabeza en primeros planos desde abajo
+POOL.forEach(c => c.face.scale.set(1.02, 1, 1.02));
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // quién está en cada número (los demás son extras)
@@ -81,7 +83,11 @@ const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { rough
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
 // manos gigantes para los primeros planos de «drückte dreimal» (piel de mamá / de ich)
-function bigHand(col, sleeve) { const g = new THREE.Group(); const sk = mat(col, { roughness: .5 }); box(1.6, 1.1, 1.6, sk, .32, g, 0, 0, 0); box(.5, .6, .5, sk, .16, g, -.85, .1, .45); box(1.5, 1.8, 1.5, mat(sleeve, { roughness: .9 }), .3, g, 0, 1.35, 0); return g; }
+function bigHand(col, sleeve) { const g = new THREE.Group(); const sk = mat(col, { roughness: .5 });
+  box(1.7, 1.2, .8, sk, .3, g, 0, 0, 0);                                                     // palma
+  for (let i = 0; i < 4; i++) { const f = new THREE.Group(); f.position.set(-.6 + i * .4, -.55, .1); g.add(f); box(.34, .6, .38, sk, .15, f, 0, -.25, 0); const t = new THREE.Group(); t.position.set(0, -.52, 0); f.add(t); box(.32, .5, .36, sk, .14, t, 0, -.2, 0); f.rotation.x = .9; t.rotation.x = 1.0; }  // dedos doblados
+  const th = box(.38, .7, .4, sk, .16, g, .95, -.1, .3); th.rotation.z = .6; th.rotation.x = .5;  // pulgar
+  box(1.85, 1.6, 1.1, mat(sleeve, { roughness: .9 }), .3, g, 0, 1.3, 0); box(1.95, .3, 1.2, mat(new THREE.Color(sleeve).multiplyScalar(.8)), .1, g, 0, .55, 0); outline(g, 0); return g; }
 const HANDM = P_(bigHand(0xe8b894, 0x7ac8b0)), HANDI = P_(bigHand(0xf2caa8, 0xc8541e));
 
 // ---------- ambiente ----------
@@ -179,10 +185,10 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 // cuelga a c en el puesto n de la cadena (pose de colgado + cara); o: { expr, mouth, pose (encima), libre (sin brazo de abajo) }
-function hang(c, n, L, o = {}) { NOWAT[n] = c; const p = C.P[n]; put(c, p.x + (o.dx ?? 0), p.y + (o.dy ?? 0), p.z, o.ry ?? 0); c.root.scale.setScalar(C.S[n]);
+function hang(c, n, L, o = {}) { NOWAT[n] = c; FARH = FARH[1] < FARH[0] ? [n, n] : [Math.min(FARH[0], n), Math.max(FARH[1], n)]; const p = C.P[n]; put(c, p.x + (o.dx ?? 0), p.y + (o.dy ?? 0), p.z, o.ry ?? 0); c.root.scale.setScalar(C.S[n]);
   const b = hangPose(C, n, L.T, o); actuar(c, 0, [[0, { ...b, ...(o.pose || {}) }]], { T: L.T, weight: false }); cara(c, L.T + n * .37, { expr: o.expr || 'neutral', mouth: o.mouth, ...(o.face || {}) }); return c; }
 // tramo de la cadena con personajes de verdad entre n0 y n1 (el resto, figuras lejanas). o.skip: números que pone el plano; o.expr / o.mode por número
-function tramo(L, n0, n1, o = {}) { n0 = Math.max(1, n0); n1 = Math.min(NCH, n1); if (n1 - n0 > 26) { const m = Math.round((n0 + n1) / 2); n0 = m - 13; n1 = m + 13; } FARH = [n0, n1]; const used = new Set();
+function tramo(L, n0, n1, o = {}) { n0 = Math.max(1, n0); n1 = Math.min(NCH, n1); if (n1 - n0 > 26) { const m = Math.round((n0 + n1) / 2); n0 = m - 13; n1 = m + 13; } FARH = FARH[1] < FARH[0] ? [n0, n1] : [Math.min(FARH[0], n0), Math.max(FARH[1], n1)]; const used = new Set();
   for (let n = n0; n <= n1; n++) { if (o.skip && o.skip.includes(n)) continue; let c = WHO[n]; if (!c || (o.noWho && o.noWho.includes(n))) { let k = (n * 7) % EX.length; while (used.has(k)) k = (k + 1) % EX.length; used.add(k); c = EX[k]; }
     const e = typeof o.expr === 'function' ? o.expr(n) : o.expr; const m = typeof o.mouth === 'function' ? o.mouth(n) : o.mouth; const ps = typeof o.pose === 'function' ? o.pose(n) : o.pose;
     hang(c, n, L, { expr: e || ['neutral', 'tired', 'neutral', 'worried'][n % 4], mouth: m, pose: ps }); } }
@@ -190,7 +196,8 @@ const CP = n => C.P[n].clone().add(V(0, 3.4 * C.S[n], 0));   // centro del cuerp
 // cámara mirando a la persona n (de frente), a distancia d, con yaw/pitch
 function onN(n, d, yaw = 0, pitch = .05, fov = 42, dy = 0) { const c = NOWAT[n]; if (c && d <= 9.5) { const s = c.root.scale.x; orbit(hp(c).add(V(0, .62 * s, 0)), d * .9, yaw, Math.min(pitch, 0) - .03, fov); return; } orbit(CP(n).add(V(0, dy, 0)), d, yaw, pitch, fov); }
 // vista lejana de la cadena: centrada en y, desde distancia d
-function lejos(y, d, yaw = 0, pitch = .02, fov = 40) { orbit(V(0, y, 0), d, yaw, pitch, fov); }
+const zAt = y => { const n = clamp(Math.round((TOPY - y) / (TOPY - BOTY) * (NCH - 1)) + 1, 1, NCH); return C.P[n].z; };
+function lejos(y, d, yaw = 0, pitch = .02, fov = 40) { orbit(V(0, y, zAt(y)), d, yaw, pitch, fov); }
 const nY = n => C.P[n].y + 3.4 * C.S[n];
 
 // ---------- capa 2D ----------
@@ -261,7 +268,7 @@ function renderShot(i, T, tr, a) {
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
   desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
   const _rest = quitarEstorbos(scene, camera, [CAMT, CAMT.clone().add(V(0, 2.5, 0)), CAMT.clone().add(V(0, -2, 0))], { margen: 1, filtro: o => !!o.userData.estorbo });
-  composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
+  if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
 }
 let BLUR = 0, LASTI = -1;
 function renderAt(T) {

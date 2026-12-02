@@ -1,6 +1,5 @@
 // ---------- d: tres días después, la pradera, mamá y yo, la cuenta de hoy (149,5 – 193,3 s) ----------
 // pradera: suelo en WIESEY, centro (0, BZ) bajo el final de la cadena; los dos en (6, BZ + 10)
-const BZ = () => C.P[NCH].z;
 function wieseS(L, o = {}) { amb('klar', o); WIESE.g.visible = true; SETS.NEB.visible = false; sh(V(0, WIESEY, BZ()), 60); }
 function zweiAt(L) { const z = BZ() + 10; lieW(mama, 4.4, z, 0, L, { aRz: -.9, aRx: .1 }); lieW(ich, 7.6, z + .6, 0, L, { aLz: -.9, aLx: .1 }); ich.root.scale.setScalar(.74); ich.root.position.y = WIESEY + .45;
   show(AKK2, -4, WIESEY + 1.2, z + 3, .6, .45); show(UHR2, 12, WIESEY + .3, z - 1, 0, .5); UHR2.rotation.x = -PI / 2;

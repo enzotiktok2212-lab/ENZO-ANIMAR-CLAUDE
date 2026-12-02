@@ -49,7 +49,7 @@ shot(70.47, 'R', null, L => { amb('nacht'); tramo(L, 1194, 1199, { expr: n => n 
 shot(71.97, 'W', null, L => { amb('nacht'); tramo(L, 1192, 1198); const k = easeInOut(clamp(L.lt / 1.4)); const p98 = C.P[1198], s = C.S[1198];
   // ich sube: de su puesto (1.200) al de mamá (1.199), su mano va a la del 1.198
   ichAt(1199, L, { expr: 'scared', dy: lerp(-5, 0, k), pose: { headX: -.4 } }); hang(mama, 1199, L, { expr: 'determined', dx: 2.6, dy: lerp(0, -2, k), dz: 0, libre: true, pose: C.U[1199] > 0 ? { aLx: 2.6, aLz: .6 } : { aRx: 2.6, aRz: -.6 } });
-  const hy = p98.y + (3.87 - 2.1) * s; cm([3.5, hy - 1, 8, 0, hy - 1.5, .6, 40], [3, hy - 1.2, 7, 0, hy - 1.5, .6, 38], L.k); },
+  const hy = p98.y + (3.87 - 2.1) * s; const zz = C.P[1199].z; cm([3.5, hy - 1, zz + 8, 0, hy - 1.5, zz + .6, 40], [3, hy - 1.2, zz + 7, 0, hy - 1.5, zz + .6, 38], L.k); },
   [[.2, 'cloth', .5], [1.1, 'grab', .6]]);
 // 64 «Und kletterte an meinem Bein hinunter»: mamá baja agarrada a la pierna de ich
 shot(73.89, 'S', null, L => { amb('nacht'); tramo(L, 1190, 1198); ichAt(1199, L, { expr: 'cry', pose: { headX: .45 } }); const k = easeInOut(L.k); const p = C.P[1199];

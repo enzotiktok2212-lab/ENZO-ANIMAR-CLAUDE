@@ -105,7 +105,7 @@ export function insel(scene, top) {
 export function nebelMeer(scene, y, tex) {
   const g = new THREE.Group(); scene.add(g); const r = RNG(5); const items = [];
   for (let i = 0; i < 160; i++) { const a = r() * PI * 2, d = Math.sqrt(r()) * 900, m = new THREE.SpriteMaterial({ map: tex, color: i % 3 ? 0xf4e8f0 : 0xd8c8e0, transparent: true, opacity: .9, depthWrite: false, fog: false });
-    const s = new THREE.Sprite(m); const sz = 120 + r() * 160; s.scale.set(sz * 1.6, sz * .55, 1); s.position.set(Math.cos(a) * d, y + (r() - .5) * 18, Math.sin(a) * d); s.userData.noOutline = true; g.add(s); items.push(s); }
+    const s = new THREE.Sprite(m); const sz = 120 + r() * 160; s.scale.set(sz * 1.6, sz * .3, 1); s.position.set(Math.cos(a) * d, y - 12 + (r() - .5) * 10, Math.sin(a) * d); s.userData.noOutline = true; g.add(s); items.push(s); }
   // capa plana que tapa del todo lo de abajo
   const t = canvasTex(256, 256, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(244,232,240,1)'); gr.addColorStop(.75, 'rgba(236,222,234,1)'); gr.addColorStop(1, 'rgba(236,222,234,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
   const plano = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, color: 0xffffff })); plano.rotation.x = -PI / 2; plano.position.y = y - 6; g.add(plano); plano.userData.noOutline = true;
