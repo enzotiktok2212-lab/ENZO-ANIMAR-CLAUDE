@@ -100,7 +100,7 @@ function hideAll() {
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   WA.root.visible = false; WA.root.scale.setScalar(1); WA.root.rotation.set(0, 0, 0); BE.root.visible = false; BE.root.scale.setScalar(1); BE.root.rotation.set(0, 0, 0);
   REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; PHONE.userData.scr.material.emissiveIntensity = .75; HANDY.userData.sp.intensity = 0; HANDY.userData.cone.visible = false;
-  GW.BR.GL.material.opacity = 0; GW.BR.bucket.position.y = 3.6; GW.MYW.userData.curt.forEach((c, i) => c.position.x = (i ? 1 : -1) * 2.6); MZ.DL.rotation.y = 0; MZ.DR.rotation.y = 0; AM.DOOR.rotation.y = 0; SC.EYES.scale.setScalar(1); SC.EL.intensity = 0; SC.eyes.forEach(e => e.scale.set(1.2, .5, 1.2));
+  GW.BR.GL.material.opacity = 0; GW.BR.bucket.position.y = 3.6; GW.MYW.userData.curt.forEach((c, i) => c.position.x = (i ? 1 : -1) * 2.6); MZ.DL.rotation.y = 0; MZ.DR.rotation.y = 0; AM.DOOR.rotation.y = 0; SC.EYES.scale.setScalar(1); SC.EL.intensity = 0; SC.eyes.forEach(e => e.scale.set(1.3, .5, .6));
   for (const o of [...GW.CARS, GW.TRUCK]) { o.position.copy(o.userData.p0[0]); o.rotation.y = o.userData.p0[1]; } GW.AMP.forEach(a => { a.userData.lights[1].material.emissiveIntensity = 1.6; a.userData.lights[2].material.emissiveIntensity = 2.2; }); CRK.uR.value = 0; CRK.uC.value.set(0, 0); CRK.uTint.value = 1; CRK.uGlow.value = 2.2; GW.RH.drawClock(0, 0);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .3; day(); }
@@ -188,7 +188,7 @@ function grietas(x, z, R, tint = 1, glow = 2.2) { CRK.uC.value.set(x, z); CRK.uR
 function zimmerS(L, o = {}) { use('MZ'); inside(o.h ?? .4, o.fill ?? 16); FILL.color.setRGB(1, .82, .62); lp(0, ZX + 7, 9, -9, 26, 0xffc870, 22); lp(1, ZX - 2, 9, -14, 22, 0x7a9aff, 30); scene.fog.density = .0001; }
 function salonS(L) { use('SA'); inside(.95, 36); FILL.color.setRGB(1, .95, .9); lp(0, FX, 13, -8, 40, 0xfff0e0, 30); }
 function amtS(L, o = {}) { use('AM'); inside(o.h ?? .32, o.fill ?? 12); FILL.color.setRGB(1, .84, .66); lp(0, AX, 13, 0, o.lamp ?? 30, 0xffc070, 30); lp(1, AX - 6, 10, -16, 18, 0x6a8aff, 26); CRK.uTime.value = L.T; }
-function schachtS(L) { use('SC'); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
+function schachtS(L) { use('SC'); SC.eyes.forEach(e => e.scale.set(1.3, .5, .03)); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
@@ -234,7 +234,7 @@ const hair = (k = 0) => ich.hairGlow(k);
 const hoodOn = (on = true) => { ich.hood.visible = on; ich.head.children.forEach(o => { if (o !== ich.hood && ich.hairMats.includes(o.material)) o.visible = !on; }); };
 // gorra y olla en la cabeza
 function kappeAuf(ch) { attach(KAPPE, ch.head, [0, 1.02, .02], [0, 0, 0], 1.02); }
-function topfAuf(ch, tilt = 0) { attach(TOPF, ch.head, [0, 1.35, 0], [PI + tilt, 0, 0], 1); }
+function topfAuf(ch, tilt = 0) { attach(TOPF, ch.head, [0, 1.85, 0], [PI + tilt, 0, 0], .95); }
 // móvil con linterna en la mano derecha
 function handy(ch, on = 1) { attach(HANDY, ch.aR.hand, [0, -.45, .3], [-PI / 2, 0, 0], .9); HANDY.userData.sp.intensity = on * 320; HANDY.userData.cone.visible = on > 0; HANDY.userData.led.visible = on > 0; }
 const HANDP = { aRx: 1.45, aRe: .25, aRz: .05 };
@@ -278,12 +278,12 @@ shot(0, 'Z', 'hook', L => { stadtS(L); const z0 = 236; wach(L, 0, z0, 0, { sp: 3
 shot(0.98, 'C', null, L => { stadtS(L); wach(L, 0, 250, PI * .02, { headY: lerp(.5, -.15, easeInOut(L.k)), headX: .25, aL: [.15, .3, .5], aR: [.2, .25, .6], eyes: 1 + L.k * .5 });
   const h = wHead(); cm([h.x - 2, h.y - 8, h.z + 14, h.x, h.y - 1, h.z, 46], [h.x - 1, h.y - 7, h.z + 11, h.x, h.y - .6, h.z, 42], L.k); sh(V(0, 0, 250), 30); }, [[.05, 'growl', .4], [.4, 'creepy_ting', .5]]);
 // 3 «nur eine einzige Farbe»: primerísimo plano de los ojos rojos (todo lo demás oscuro); destello rojo
-shot(1.98, 'F', null, L => { stadtS(L); wach(L, 0, 250, 0, { headY: Math.sin(L.T * 2) * .08, headX: .1, eyes: 1.4 }); const h = wHead(); cm([h.x + .3, h.y - .1, h.z + 5.5, h.x, h.y - .1, h.z, 34], [h.x + .2, h.y - .1, h.z + 3.8, h.x, h.y - .1, h.z, 30], L.k); DARK = .1; sh(h, 14); }, [[.1, 'hum_low', .5]]);
+shot(1.98, 'F', null, L => { stadtS(L); wach(L, 0, 250, 0, { headY: Math.sin(L.T * 2) * .08, headX: .1, eyes: 1.4 }); const h = wHead(); cm([h.x + .6, h.y - .4, h.z + 10, h.x, h.y - .2, h.z, 34], [h.x + .4, h.y - .3, h.z + 8, h.x, h.y - .2, h.z, 32], L.k); DARK = .1; sh(h, 14); }, [[.1, 'hum_low', .5]]);
 // 4 «sehen:»: la calle vista desde arriba del Wächter: todo gris-azul, la gente quieta
-shot(3.13, 'W', null, L => { stadtS(L); wach(L, 0, 230, 0, { headX: .5 }); gentio(L, -10, 10, 246, 280, 9, 8, { expr: 'shock' }); BW = .55; const h = wHead(); cm([h.x, h.y + 2, h.z - 2, 0, 0, 262, 56], [h.x, h.y + 1.5, h.z - 1, 0, 0, 264, 52], L.k); }, [[0, 'whoosh_down', .5]]);
+shot(3.13, 'W', null, L => { stadtS(L); wach(L, 0, 230, 0, { headX: .5 }); gentio(L, -10, 10, 246, 280, 9, 8, { expr: 'shock' }); BW = .55; const h = wHead(); cm([h.x + 2, h.y + 7, h.z - 16, 0, 0, 262, 56], [h.x + 2, h.y + 6, h.z - 13, 0, 0, 264, 52], L.k); }, [[0, 'whoosh_down', .5]]);
 // 5 «Rot.»: golpe: la manzana roja en la garra, que se cierra; ROT
-shot(3.65, 'I', 'punch', L => { stadtS(L); wach(L, 0, 250, 0, { aR: [1.5, .3, 1.1, .2 + .9 * easeOut(clamp(L.lt / .35)), 0], headX: .45, eyes: 1.5 }); const hd = wHand(1); const AP = APFEL; AP.visible = true; AP.position.copy(hd).add(V(0, .3, .4)); AP.scale.setScalar(1.6);
-  cm([hd.x + 3, hd.y + 1, hd.z + 7, hd.x, hd.y, hd.z, 40], [hd.x + 2.4, hd.y + .8, hd.z + 5.6, hd.x, hd.y, hd.z, 38], L.k); pop2('red', 'ROT', W / 2, H * .2, L, .05, 1.2); sh(hd, 14); }, [[0, 'impact', .7], [.05, 'magic_hit', .5]]);
+shot(3.65, 'I', 'punch', L => { stadtS(L); wach(L, 0, 250, 0, { aR: [1.5, .3, 1.1, .2 + .9 * easeOut(clamp(L.lt / .35)), 0], headX: .45, eyes: 1.5 }); const hd = wHand(1); const AP = APFEL; AP.visible = true; AP.position.copy(hd).add(V(0, .3, .4)); AP.scale.setScalar(1.0);
+  cm([hd.x + 4, hd.y + 1.5, hd.z + 11, hd.x, hd.y - .5, hd.z, 40], [hd.x + 3.4, hd.y + 1.2, hd.z + 9.4, hd.x, hd.y - .5, hd.z, 38], L.k); pop2('red', 'ROT', W / 2, H * .2, L, .05, 1.2); sh(hd, 14); }, [[0, 'impact', .7], [.05, 'magic_hit', .5]]);
 // 6 «Deshalb gibt es bei uns keine roten Autos,»: coches azules, blancos y plateados pasan por la Hauptstraße de día
 shot(4.31, 'S', null, L => { stadtS(L, { t: 'dawn' }); const z = 140 + L.lt * 14; GW.CARS[0].position.set(-6, 0, z); GW.CARS[1].position.set(6, 0, 214 - L.lt * 16);
   walk(EX[0], L, -14, 150, 0, 2.2, 0, { expr: 'happy' }); walk(EX[1], L, 14, 175, PI, 2.2, 1); cm([-1, 4.5, z + 22, -4, 2.4, z, 46], [1, 4.2, z + 20, -4, 2.4, z + 3, 44], L.k); pop2('big', 'KEINE ROTEN AUTOS', W / 2, H * .17, L, .15, .62); },
@@ -298,14 +298,14 @@ shot(8.96, 'W', null, L => { stadtS(L, { t: 'dawn' }); const T_ = GW.TRUCK; cons
   const d = walk(EX[2], L, 13, 122, PI * .9, .8, 0, { pose: { aLx: 1.2, aRx: 1.2, aLe: 1.4, aRe: 1.4 }, expr: 'happy', mouth: 'smile' }); attach(KISTE, d.root, [0, 4.3, 1.6], [0, 0, 0], .85);
   cm([-6, 5, 92, 8, 4, 122, 48], [-4.5, 4.4, 96, 9, 4, 121, 44], L.k); }, [[0, 'car', .6], [.6, 'steam', .4], [.9, 'cup_rattle', .4]]);
 // 10 «nur silberne Dosen.»: la lata plateada gira en primer plano, destello metálico
-shot(10.41, 'Z', null, L => { stadtS(L, { t: 'dawn' }); const D = DOSEN[0]; show(D, 14, 3.6, 112, L.T * 2.2, 2.4); lp(0, 18, 8, 118, 50, 0xfff4e8, 26); cm([14, 5.4, 120, 14, 4.8, 112, 34], [14, 5.2, 118.4, 14, 4.8, 112, 32], L.k); pop2('big', 'SILBER', W / 2, H * .2, L, .45, .8); }, [[.15, 'sparkle', .6], [.5, 'can_open', .5]]);
+shot(10.41, 'Z', null, L => { stadtS(L, { t: 'dawn' }); const D = DOSEN[0]; show(D, 14, 3.6, 112, L.T * 2.2, 2.4); lp(0, 18, 8, 118, 50, 0xfff4e8, 26); cm([15, 5.6, 125, 14, 4.6, 112, 34], [15, 5.4, 123, 14, 4.6, 112, 32], L.k); pop2('big', 'SILBER', W / 2, H * .2, L, .45, .8); }, [[.15, 'sparkle', .6], [.5, 'can_open', .5]]);
 // 11 «Und trotzdem kaufen wir sie kistenweise,»: cola de vecinos sacando cajas del camión, apilándolas en carretillas
 shot(11.81, 'S', null, L => { stadtS(L, { t: 'dawn' }); GW.TRUCK.position.set(7.2, 0, 118);
   for (let i = 0; i < 4; i++) { const c = walk(EX[3 + i], L, 13.5, 124 + i * 5, PI * .02, -.6, i, { pose: { aLx: 1.2, aRx: 1.2, aLe: 1.4, aRe: 1.4 }, expr: 'happy', mouth: i % 2 ? 'smile' : 'open_smile' }); if (i < 1) attach(KISTE, c.root, [0, 4.3, 1.6], [0, 0, 0], .85); }
   cm([2, 7, 152, 13, 3, 126, 46], [3, 6.4, 147, 13, 3, 127, 44], L.k); pop2('gold', 'KISTENWEISE', W / 2, H * .17, L, .5, .7); }, [[0, 'cup_rattle', .5], [.5, 'steps', .4], [1, 'cup_rattle', .4]]);
 // 12 «weil sie einfach am besten schmeckt.»: Herr Krämer abre una lata, bebe y suspira de gusto
 shot(13.75, 'P', null, L => { stadtS(L, { t: 'dawn' }); const c = pose(kraemer, 14, 0, 140, -PI / 2 - .4, L, [[0, { aRx: 1.0, aRe: 1.6, aLx: .2 }], [.3, { aRx: 2.0, aRe: 2.0, headX: -.35, aLx: .3, aLz: .4 }]], 'happy', { eyes: L.lt > .5 ? 'happy' : undefined, mouth: L.lt > .9 ? 'open_smile' : 'o' });
-  attach(DOSEN[1], c.aR.hand, [0, -.6, .2], [0, 0, 0], .9); onFace(c, 5.2, .2, 1, 38, L.k, 4.4); if (L.lt > .9) pop3('green', 'AAAH!', hp(c).add(V(0, 2.4, 0)), L, .9, .6); }, [[.1, 'can_open', .6], [.4, 'gulp', .6], [.9, 'sigh', .5]]);
+  attach(DOSEN[1], c.aR.hand, [0, -.6, .2], [0, 0, 0], .9); onFace(c, 8.5, .6, 1.4, 40, L.k, 7.5); if (L.lt > .9) pop3('green', 'AAAH!', hp(c).add(V(0, 2.4, 0)), L, .9, .6); }, [[.1, 'can_open', .6], [.4, 'gulp', .6], [.9, 'sigh', .5]]);
 // 13 «Denn jede Nacht um Mitternacht»: la torre del Rathaus: las agujas llegan a las 12 y suenan las campanas
 shot(15.23, 'B', 'slow', L => { stadtS(L); GW.RH.drawClock(11 + clamp(L.k * 1.6), clamp(L.k * 1.6) >= 1 ? 0 : 59 * clamp(L.k * 1.6)); const c = GW.RH.clockPos; cm([c.x + 4, c.y - 10, c.z + 34, c.x, c.y - 1, c.z, 40], [c.x + 2, c.y - 6, c.z + 20, c.x, c.y - .5, c.z, 36], L.k); pop2('big', '00:00', W / 2, H * .17, L, .9, .8); }, [[.1, 'clock_tick', .5], [.9, 'bells', .7]]);
 // 14 «läuft das Monster durch unsere Straße,»: el Wächter camina hacia cámara por la Hauptstraße; la cámara retrocede a ras de suelo
@@ -318,8 +318,8 @@ shot(19.75, 'F', null, L => { stadtS(L); const p = wach(L, 0, 322, 0, { sp: 2.6 
 // 17 «Nur ein Mensch fällt ihm auf:»: el Wächter se para en seco y gira la cabeza hacia una casa (mi casa)
 shot(20.93, 'C', null, L => { stadtS(L); wach(L, -2, MYZ + 6, PI, { headY: lerp(0, -1.2, easeOut(clamp(L.k * 2))), headX: .2, eyes: 1 + L.k * .6 }); const h = wHead(); cm([h.x + 12, h.y - 6, h.z - 10, h.x, h.y - 2, h.z, 46], [h.x + 9, h.y - 5, h.z - 8, h.x, h.y - 1.5, h.z, 42], L.k); }, [[.05, 'freeze', .5], [.3, 'creepy_ting', .5]]);
 // 18 «ich.»: golpe: YO en mi ventana, el pelo rojo encendido, cara de susto
-shot(22.66, 'I', 'punch', L => { stadtS(L); const c = pose(ich, -19.8, 0, MYZ + 2.4, PI / 2, L, { aLx: .6, aLe: 1.6, aRx: .6, aRe: 1.6, headX: -.05 }, 'shock', { mouth: 'o' }); hair(.5); lp(0, -16, 8, MYZ + 2.4, 30, 0xffc880, 16);
-  cm([-6, 6.2, MYZ + 3.2, -19.8, 5.8, MYZ + 2.4, 36], [-8, 6.2, MYZ + 3, -19.8, 5.8, MYZ + 2.4, 32], L.k); pop2('red', 'ICH', W / 2, H * .17, L, .1, 1); }, [[0, 'impact', .7], [.1, 'gasp', .6]]);
+shot(22.66, 'I', 'punch', L => { stadtS(L); GW.MYW.userData.curt.forEach((q, i) => q.position.x = (i ? 1 : -1) * 3.4); const c = pose(ich, -19.8, 0, MYZ + 3.3, PI / 2, L, { aLx: .6, aLe: 1.6, aRx: .6, aRe: 1.6, headX: -.05 }, 'shock', { mouth: 'o' }); hair(.5); lp(0, -16, 8, MYZ + 2.4, 30, 0xffc880, 16);
+  cm([-3, 6.6, MYZ + 5.6, -19.8, 6, MYZ + 3.3, 28], [-5, 6.6, MYZ + 5.2, -19.8, 6, MYZ + 3.3, 25], L.k); pop2('red', 'ICH', W / 2, H * .17, L, .1, 1); }, [[0, 'impact', .7], [.1, 'gasp', .6]]);
 // 19 «Weil ich mit knallroten Haaren»: primer plano de mi pelo: me lo revuelvo, brilla como fuego
 shot(23.11, 'Z', null, L => { zimmerS(L); const c = pose(ich, ZX, 0, -2, 0, L, [[0, { aRx: 2.7, aRe: 1.5, aRz: .1, headX: .15 }], [.5, { aRx: 2.9, aRe: 1.2, aRz: -.1, headX: -.1 }]], 'sad', { mouth: 'flat' }); hair(.35 + .2 * Math.sin(L.T * 6));
   const h = hp(c); cm([h.x + 1.5, h.y + 3.2, h.z + 5.4, h.x, h.y + 1.2, h.z, 40], [h.x + 1, h.y + 2.6, h.z + 4.4, h.x, h.y + 1.1, h.z, 38], L.k); pop2('red', 'KNALLROT', W / 2, H * .16, L, .3, .8); }, [[.1, 'cloth', .5], [.6, 'brush', .4]]);
@@ -328,15 +328,15 @@ shot(24.55, 'F', null, L => { zimmerS(L, { h: .9, fill: 30 }); recuerdo(1); cons
   const crib = KISTE; KISTE.visible = false; const m = pose(EX[7], ZX + 1.5, 0, -1.5, -PI / 4, L, { aLx: 1.2, aLe: 1.2, aRx: 1.2, aRe: 1.2, lean: .2, headX: .3 }, 'warm', { mouth: 'smile' });
   cm([ZX - 3, 5.4, 8.6, ZX - 3, 2.6, 2, 40], [ZX - 3, 5, 7.2, ZX - 3, 2.6, 2, 38], L.k); pop2('tag', 'TAG 1', W / 2, H * .16, L, .2); }, [[.1, 'baby_gasp', .5], [.4, 'lullaby', .4]]);
 // 21 «und keine Farbe der Welt hält darauf.»: me echo tinte de tres botes: el color resbala y el rojo vuelve
-shot(25.45, 'S', null, L => { salonS(L); const c = pose(ich, FX, 0, -4, 0, L, [[0, { aRx: 2.4, aRe: 1.2, aLx: .4 }], [.6, { aRx: .4, aLx: 2.4, aLe: 1.2 }]], 'confused', { mouth: 'frown' }); const k = clamp(L.k * 1.5); ich.paintHair(0x1a1a1a, 1 - k); attach(BRUSH, c.aR.hand, [0, -.6, .3], [-1, 0, 0], 1);
-  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.2 + i * .13) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .7, h.y + 1.6 - t * 2.6, h.z + .55 + Math.cos(i) * .1); });
+shot(25.45, 'S', null, L => { salonS(L); const c = pose(ich, FX + 7, 0, 3, 0, L, [[0, { aRx: 2.4, aRe: 1.2, aLx: .4 }], [.6, { aRx: .4, aLx: 2.4, aLe: 1.2 }]], 'confused', { mouth: 'frown' }); const k = clamp(L.k * 1.5); ich.paintHair(0x1a1a1a, 1 - k); attach(BRUSH, c.aR.hand, [0, -.6, .3], [-1, 0, 0], 1);
+  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.2 + i * .13) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .7, h.y + 1.6 - t * 2.6, h.z + .62 + Math.cos(i) * .05); d.scale.set(.5, .8, .5); });
   cm([h.x + 2, h.y + 1.2, h.z + 7, h.x, h.y + .6, h.z, 40], [h.x + 1.4, h.y + 1, h.z + 5.6, h.x, h.y + .6, h.z, 38], L.k); ['SCHWARZ', 'BLOND', 'BRAUN'].forEach((t, i) => pop2('tag', t + ' ✗', W * (.2 + i * .3), H * .14, L, .1 + i * .35, .7)); }, [[.1, 'drip', .5], [.5, 'drip', .5], [.9, 'sad_tone', .4]]);
 // 22 «Bis letzte Woche dachte ich,»: yo en la cama tapado hasta los ojos; en la ventana, la silueta del Wächter
 shot(27.17, 'G', null, L => { zimmerS(L, { h: .25, fill: 8 }); const c = put(ich, ZX - 9.5, 3.2, -4.2, 0); c.root.rotation.x = -PI / 2 + .25; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.6, aRx: 2.6, aLe: 2, aRe: 2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', mouth: 'frown' }); shiver && shiver(c, L.T, .03);
   wach(L, ZX + 2, -22, 0, { s: .62, headX: .1, eyes: 1.2, y: -4 }); cm([ZX - 2, 9, 8, ZX - 7, 4, -6, 50], [ZX - 3, 8.4, 6, ZX - 7, 4, -6, 48], L.k); }, [[0, 'glitch', .4], [.3, 'heartbeat', .6]]);
 // 23 «es will mich holen.»: la garra del Wächter rasca el cristal (desde fuera, la ventana de mi cuarto)
 shot(28.85, 'C', null, L => { stadtS(L); wach(L, -9, MYZ + 2.4, -PI / 2, { aR: [1.2 + Math.sin(L.T * 4) * .1, .1, .5, .9], headX: .5, lean: .3 }); const w = V(-17.5, 6, MYZ + 2.4); lp(0, -19, 7, MYZ + 2.4, 20, 0xffc880, 14);
-  cm([-5, 9, MYZ + 12, -15, 6.5, MYZ + 2.4, 44], [-6, 8.6, MYZ + 10, -15, 6.5, MYZ + 2.4, 42], L.k); }, [[.1, 'glass_rattle', .6], [.5, 'metal_creak', .4]]);
+  cm([5, 7, MYZ + 22, -14, 7, MYZ + 2.4, 44], [4, 7, MYZ + 19, -14, 7, MYZ + 2.4, 42], L.k); }, [[.1, 'glass_rattle', .6], [.5, 'metal_creak', .4]]);
 // 24 «Heute weiß ich,»: hoy: yo tranquilo, sonrisa leve, de día en la plaza (zoom lento)
 shot(29.80, 'F', 'slow', L => { stadtS(L, { t: 'dawn' }); const c = pose(ich, 0, 0, 24, 0, L, { headY: .1, aLz: .1, aRz: .1 }, 'warm', { mouth: 'smirk' }); onFace(c, 6, .4, 0, 40, L.k, 4.2); }, [[.2, 'piano_note', .5]]);
 // 25 «warum es jede Nacht»: noche: el Wächter baja por la calle hacia mi casa
@@ -358,7 +358,7 @@ shot(36.83, 'C', 'punch', L => { zimmerS(L, { h: .15, fill: 4 }); const c = pose
   lp(0, ZX + 7, 5, -1, 16, 0xffc870, 8); onFace(c, 3.2, .1, .3, 40, L.k, 2.8); pop2('tag', 'KOCHTOPF', W / 2, H * .17, L, .2); }, [[0, 'boing_metal', .6], [.3, 'shiver', .5]]);
 // 30 «Denn ich wusste,»: recuerdo: Herr Krämer pasea por la calle de noche, silbando, con su gorra roja
 shot(38.41, 'W', null, L => { stadtS(L); recuerdo(.5); const c = walk(kraemer, L, 4, 190, 0, 2.2, 0, { expr: 'happy', mouth: 'o' }); kappeAuf(c); const p = c.root.position;
-  cm([p.x + 7, 5, p.z + 14, p.x, 3.6, p.z, 46], [p.x + 6, 4.8, p.z + 12, p.x, 3.6, p.z + 1, 44], L.k); pop3('tag', 'HERR KRÄMER', hp(c).add(V(0, 2.6, 0)), L, .2, .7); }, [[0, 'whistle', .5], [.3, 'steps', .4]]);
+  cm([p.x - 6, 5, p.z + 14, p.x, 3.6, p.z, 46], [p.x - 5, 4.8, p.z + 12, p.x, 3.6, p.z + 1, 44], L.k); pop3('tag', 'HERR KRÄMER', hp(c).add(V(0, 2.6, 0)), L, .2, .7); }, [[0, 'whistle', .5], [.3, 'steps', .4]]);
 // 31 «was mit Herrn Krämer passiert war.»: ¡clang! una farola parpadea encima de él; él no se da cuenta
 shot(39.05, 'F', null, L => { stadtS(L); recuerdo(.5); const c = walk(kraemer, L, 4, 192, -.2, 2.2, 0, { expr: 'happy', mouth: 'smile' }); kappeAuf(c); onBody(c, 9, .5, .2, 40, L.k, 7.5); }, [[.2, 'hum', .4]]);
 // 32 «Er hatte vergessen,»: primer plano de la gorra roja de Ferrari brillando en la noche gris
@@ -401,17 +401,17 @@ shot(56.02, 'Z', null, L => { stadtS(L, { t: 'dawn' }); gentio(L, -30, 30, -30, 
 shot(56.92, 'W', null, L => { stadtS(L, { t: 'dawn' }); gentio(L, -40, 40, -40, 30, 12, 23, { mode: 'walk' }); cm([-30, 14, 74, 0, 10, -40, 50], [-24, 14, 70, 0, 10, -40, 48], L.k); pop2('big', 'MARKTPLATZ', W / 2, H * .16, L, .15, .7); }, [[0, 'city_amb', .4]]);
 // 45 «darf niemand anfassen.»: un niño alarga la mano hacia la cadena… su madre tira de él; cartel BETRETEN VERBOTEN
 shot(57.54, 'C', null, L => { stadtS(L, { t: 'dawn' }); const k = easeInOut(clamp(L.k * 1.6)); const kid = pose(EX[9], 0, 0, 11.2 + k * 1.6, PI, L, { aRx: lerp(1.6, .4, k), aRe: .2 }, 'shock', { mouth: 'o' }); kid.root.scale.setScalar(.6);
-  const m = pose(EX[10], 2, 0, 13.6, PI + .5, L, { aLx: 1.4, aLz: -.3, aLe: .4, lean: -.1 }, 'angry', { mouth: 'shout' }); cm([5, 4, 25, 0, 3, 9.6, 44], [4.2, 3.8, 23, 0, 3, 9.6, 42], L.k); pop2('red', 'NIEMALS ANFASSEN!', W / 2, H * .16, L, .3, .6); }, [[.2, 'chain_rattle', .6], [.5, 'shout_m', .4]]);
+  const m = pose(EX[10], 3.8, 0, 13.6, PI + .5, L, { aLx: 1.4, aLz: -.3, aLe: .4, lean: -.1 }, 'angry', { mouth: 'shout' }); cm([5, 4, 25, 0, 3, 9.6, 44], [4.2, 3.8, 23, 0, 3, 9.6, 42], L.k); pop2('red', 'NIEMALS ANFASSEN!', W / 2, H * .16, L, .3, .6); }, [[.2, 'chain_rattle', .6], [.5, 'shout_m', .4]]);
 // ---------- C: el pozo brilla, las grietas, el pueblo me culpa (59 – 108 s) ----------
 // 46 «Doch gestern um sieben Uhr früh»: amanecer en la plaza: el reloj marca las 7; el panadero sube la persiana; 07:00
 shot(59.00, 'F', null, L => { stadtS(L, { t: 'dawn' }); GW.RH.drawClock(7, 0); const b = SH_baecker(); const c = pose(EX[11], b.x - 6, 0, b.z + 3, -PI / 2 - .3, L, { aRx: 2.6 - L.k * .6, aLx: 2.6 - L.k * .6, aRe: .3, aLe: .3, headX: -.2 }, 'tired', { eyes: 'half', mouth: 'yawn' });
   const cp = GW.RH.clockPos; cm([30, 10, 40, cp.x, cp.y - 6, cp.z, 48], [26, 10, 34, cp.x, cp.y - 5, cp.z, 46], L.k); pop2('big', '07:00', W / 2, H * .16, L, .1, .85); }, [[0, 'rooster', .5], [.3, 'bells7', .6], [.6, 'yawn_big', .4]]);
 // 47 «fing genau dieser Brunnen»: la gente pasa junto al pozo… y del agua sale un resplandor rojo
-shot(60.52, 'Z', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(clamp(L.k * 1.5), L); gentio(L, -16, 16, -14, 18, 8, 31, { mode: 'walk' }); cm([10, 9, 22, 0, 2.6, 0, 46], [8, 8, 18, 0, 2.6, 0, 44], L.k); }, [[0, 'hum_low', .5], [.6, 'power_on', .5]]);
+shot(60.52, 'Z', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(clamp(L.k * 1.5), L); crowdAt(L, 0, 0, 7, 9, 15, 31, { mode: 'walk' }); cm([10, 9, 22, 0, 2.6, 0, 46], [8, 8, 18, 0, 2.6, 0, 44], L.k); }, [[0, 'hum_low', .5], [.6, 'power_on', .5]]);
 // 48 «an zu glühen.»: dentro del pozo, el agua hierve en rojo; la gente se gira asustada (zoom lento)
 shot(61.54, 'R', 'slow', L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crowdAt(L, 0, 0, 7, 9, 13, 33, { mode: 'shock', face: V(0, 2, 0) }); cm([0, 13, 9, 0, 0, 0, 52], [0, 10.5, 6.5, 0, 0, 0, 50], L.k); }, [[.1, 'steam', .5], [.4, 'gasp', .5]]);
 // 49 «Rote Risse krochen»: a ras de suelo: las grietas salen del pie del pozo y avanzan hacia cámara
-shot(62.99, 'C', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 4, 16); cm([0, 1.6, 26, 0, 1, 6, 44], [0, 1.4, 24, 0, .8, 8, 42], L.k); }, [[0, 'glass_crack', .7], [.4, 'rubble', .4]]);
+shot(62.99, 'C', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 4, 16); cm([7, 1.8, 26, 0, 1, 6, 44], [6, 1.6, 24, 0, .8, 8, 42], L.k); }, [[0, 'glass_crack', .7], [.4, 'rubble', .4]]);
 // 50 «aus ihm heraus,»: plano alto: las grietas rojas se abren en estrella desde el pozo
 shot(63.99, 'F', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 14, 28); crowdAt(L, 0, 0, 8, 16, 22, 35, { mode: 'shock', face: V(0, 2, 0) }); cm([0, 48, 14, 0, 0, 0, 50], [0, 44, 12, 0, 0, 0, 48], L.k); }, [[0, 'glass_crack', .6], [.5, 'crowd_run', .4]]);
 // 51 «über das Pflaster»: las grietas corren bajo los pies de la gente, que salta
@@ -470,23 +470,23 @@ shot(89.16, 'F', null, L => { stadtS(L, { t: 'day' }); grietas(0, 0, 215); const
   cm([f.x + 26, 7, f.z + 10, f.x, 6, f.z, 46], [f.x + 24, 7, f.z + 8, f.x, 6, f.z, 44], L.k); pop2('tag', 'FRISEUR', W / 2, H * .16, L, .2, .8); }, [[.3, 'door_bell', .6]]);
 // 73 «Der nahm seine teuerste Farbe,»: el peluquero saca el bote negro de lujo de la estantería; la lista de precios
 shot(90.08, 'S', null, L => { salonS(L); const c = pose(friseur, FX - 6, 0, -8, PI * .9, L, [[0, { aRx: 2.4, aRe: .4 }], [.5, { aRx: 1.1, aRe: 1.3, headY: .3 }]], 'smug', { mouth: 'smirk' }); attach(BRUSH, c.aR.hand, [0, -.6, .3], [-1.2, 0, 0], 1.3);
-  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX + 4, 8, 6, FX - 4, 6, -7, 46], [FX + 3, 7.6, 4.6, FX - 4, 6, -7, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
+  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX + 3, 7.5, 1, FX - 5, 5.5, -7, 46], [FX + 2.4, 7.3, 0, FX - 5, 5.5, -7, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
 // 74 «120 Euro»: la lista de precios: «Schwarz 120 €»; caja registradora + lluvia de billetes
-shot(91.83, 'I', 'punch', L => { salonS(L); cm([FX - 9, 8.6, -3, FX - 15.7, 8.4, -3, 40], [FX - 10.5, 8.6, -3, FX - 15.7, 8.4, -3, 36], L.k); pop2('gold', '120 €', W / 2, H * .22, L, .05, 1.2); geld(L, .1); }, [[0, 'cash_reg', .8], [.1, 'money_rain', .6]]);
+shot(91.83, 'I', 'punch', L => { salonS(L); cm([FX - 1, 8.6, -3, FX - 15.7, 8.4, -3, 34], [FX - 2.4, 8.6, -3, FX - 15.7, 8.4, -3, 32], L.k); pop2('gold', '120 €', W / 2, H * .22, L, .05, 1.2); geld(L, .1); }, [[0, 'cash_reg', .8], [.1, 'money_rain', .6]]);
 // 75 «für Schwarz.»: me pinta el pelo de negro con la brocha: el rojo desaparece
 shot(93.09, 'R', null, L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(c, L.T, { expr: 'worried', mouth: 'frown' }); ich.paintHair(0x101014, easeInOut(clamp(L.k * 1.3)));
   const f = pose(friseur, FX + 1.6, 0, -.6, PI + .6, L, { aRx: 2.2 + Math.sin(L.T * 12) * .2, aRe: 1.2, aRz: -.3, aLx: .8, aLe: 1.2 }, 'smug', { mouth: 'smile' }); attach(BRUSH, f.aR.hand, [0, -.6, .3], [-1.2, 0, 0], 1.2);
-  cm([FX, 9, 3, FX, 6.4, -3.4, 40], [FX, 8.6, 2, FX, 6.4, -3.4, 38], L.k); }, [[.1, 'brush', .6], [.6, 'brush', .5]]);
+  cm([FX + 1.5, 8.6, -10, FX, 6.6, -3.2, 40], [FX + 1.2, 8.4, -9.2, FX, 6.6, -3.2, 38], L.k); }, [[.1, 'brush', .6], [.6, 'brush', .5]]);
 // 76 «Aber nach zwei Minuten»: un reloj de arena / temporizador «2:00»; los dos nos miramos en el espejo
 shot(94.05, 'B', null, L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(c, L.T, { expr: 'smile', mouth: 'smile' }); ich.paintHair(0x101014, 1); pose(friseur, FX + 2.4, 0, -1, PI + .3, L, { aRx: .9, aRe: 1.6, aLx: .9, aLe: 1.6 }, 'smug', { mouth: 'smile' });
-  cm([FX - 3, 7.4, 6, FX, 6, -4, 44], [FX - 2.4, 7.2, 5, FX, 6, -4, 42], L.k); pop2('big', '2 MINUTEN', W / 2, H * .16, L, .1, .8); }, [[.1, 'clock_tick', .6]]);
+  cm([FX - 2.5, 7.6, -9.6, FX + .5, 6.2, -2, 44], [FX - 2.2, 7.4, -9.2, FX + .5, 6.2, -2, 42], L.k); pop2('big', '2 MINUTEN', W / 2, H * .16, L, .1, .8); }, [[.1, 'clock_tick', .6]]);
 // 77 «lief sie mir einfach übers Gesicht.»: el tinte negro chorrea por mi cara; el rojo vuelve a brillar; el peluquero suelta la brocha
 shot(94.92, 'C', 'punch', L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .4, aRx: .4, headX: -.1 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); ich.paintHair(0x101014, 1 - easeOut(clamp(L.k * 1.4))); hair(L.k * .4);
-  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.1 + i * .09) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .55, h.y + 1.4 - t * 2.4, h.z - .6 - Math.cos(i) * .05); });
+  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.1 + i * .09) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .55, h.y + 1.4 - t * 2.4, h.z - .64 - Math.cos(i) * .05); d.scale.set(.35, .6, .35); });
   pose(friseur, FX + 2.4, 0, -1, PI + .3, L, { aRx: .8, aLx: .8, aLe: 1.9, aRe: 1.9, lean: -.1 }, 'shock', { mouth: 'o' }); onFace(c, 3.6, .2, .4, 40, L.k, 3); }, [[0, 'drip', .6], [.3, 'drip', .5], [.6, 'gasp', .5]]);
 // 78 «Deshalb sperrten sie mich»: me empujan dentro del despacho del Rathaus; la puerta se cierra de golpe
 shot(96.66, 'S', null, L => { amtS(L, { h: .5, fill: 20 }); const o = 1 - easeIn(clamp(L.k * 1.6)); AM.DOOR.rotation.y = o * 1.4; const c = put(ich, AX + 6 - L.k * 3, 0, 2, -PI / 2 - .4); actuar(c, 0, [[0, { lean: .35, aLx: 1.2, aRx: 1.2, lLx: .5, lRx: -.3 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); hair(.2);
-  cm([AX - 6, 8, 12, AX + 6, 5, 2, 46], [AX - 5, 7.6, 10, AX + 6, 5, 2, 44], L.k); }, [[.6, 'slam', .7], [.8, 'keys', .5]]);
+  cm([AX - 10, 9, 14, AX + 5, 4, 1, 48], [AX - 9, 8.6, 12.6, AX + 5, 4, 1, 46], L.k); }, [[.6, 'slam', .7], [.8, 'keys', .5]]);
 // 79 «bis Mitternacht ins Rathaus.»: fuera: el Rathaus con el reloj en las 11 de la noche, la plaza roja vacía
 shot(97.60, 'Z', null, L => { stadtS(L); grietas(0, 0, 330, 1, 2.6); GW.RH.drawClock(23, 5 + L.k * 3); cm([-24, 8, 30, 0, 14, -86, 50], [-20, 8, 24, 0, 15, -86, 48], L.k); pop2('big', 'BIS 00:00', W / 2, H * .16, L, .3, .8); }, [[.1, 'wind', .5], [.5, 'owl', .4]]);
 // 80 «Dort hörte ich in der Nacht»: solo en el despacho, sentado contra la pared; levanto la cabeza
@@ -494,18 +494,18 @@ shot(99.09, 'F', null, L => { amtS(L); const c = sit(ich, AX - 8, .9, -5, PI / 4
 // 81 «etwas unter dem Boden.»: los tablones del suelo crujen; anillos de sonido salen del suelo
 shot(100.24, 'R', null, L => { amtS(L); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: .6, aRx: .6, headX: .45, headY: .3 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); rings(V(AX, .4, 0), L.T, 3, .9); cm([AX + 4, 5, 9, AX - 2, 1, -2, 46], [AX + 3, 4.6, 8, AX - 2, 1, -2, 44], L.k); }, [[0, 'wood_creak', .6], [.5, 'growl', .4]]);
 // 82 «Die roten Risse hatten das Rathaus erreicht,»: las grietas rojas entran por debajo de la puerta y trepan por las paredes
-shot(101.48, 'W', null, L => { amtS(L); crecer(L, AX + 12, 6, 2, 16); cm([AX - 4, 6, 12, AX + 8, 2, 2, 48], [AX - 3, 5.6, 10, AX + 8, 2, 2, 46], L.k); }, [[0, 'glass_crack', .7], [.5, 'rubble', .4]]);
+shot(101.48, 'W', null, L => { amtS(L); crecer(L, AX + 12, 6, 8, 26); cm([AX - 4, 6, 12, AX + 8, 2, 2, 48], [AX - 3, 5.6, 10, AX + 8, 2, 2, 46], L.k); }, [[0, 'glass_crack', .7], [.5, 'rubble', .4]]);
 // 83 «erreicht,»: dron dentro: el suelo del despacho entero cubierto de venas rojas que laten
-shot(102.44, 'G', null, L => { amtS(L, { lamp: 14 }); grietas(AX + 10, 6, 24 + L.k * 10, 1, 2.4); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.8, aRe: 1.8 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); cm([AX + 2, 15, 6, AX - 1, 0, -2, 54], [AX + 2, 14.4, 5, AX - 1, 0, -2, 52], L.k); }, [[0, 'hum_low', .5]]);
+shot(102.44, 'G', null, L => { amtS(L, { lamp: 14 }); grietas(AX + 10, 6, 24 + L.k * 10, .55, 2.4); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.8, aRe: 1.8 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); cm([AX + 2, 15, 6, AX - 6, 0, -4, 54], [AX + 1.6, 14.4, 5, AX - 6, 0, -4, 52], L.k); }, [[0, 'hum_low', .5]]);
 // 84 «und in ihnen bewegte sich etwas.»: a ras de suelo: dentro de las grietas, una sombra se desliza (la luz se mueve)
-shot(103.42, 'Z', 'slow', L => { amtS(L, { lamp: 10 }); grietas(AX + 10, 6, 40, 1, 1.8 + 1.4 * Math.max(0, Math.sin(L.T * 3))); lp(2, AX - 4 + L.k * 8, -.5, 0, 60, 0xff2010, 8); cm([AX - 5, .8, 5, AX + 2, 0, -1, 40], [AX - 4, .7, 4, AX + 2, 0, -1, 38], L.k); }, [[.1, 'crawl', .6], [.6, 'growl', .4]]);
-// 85 «Ich legte mein Ohr auf die Dielen.»: me tumbo en el suelo y pego la oreja
-shot(105.57, 'S', null, L => { amtS(L, { lamp: 12 }); grietas(AX + 10, 6, 40, 1, 2); const k = easeInOut(clamp(L.k * 1.5)); const c = put(ich, AX, lerp(0, .6, k), -1, -PI / 2); c.root.rotation.z = lerp(0, PI / 2 - .05, k); c.blob.visible = false; actuar(c, 0, [[0, { aLx: 1.6 * k, aRx: 1.6 * k, aLe: 1, aRe: 1, headY: k * 1.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'worried', mouth: 'flat' });
-  cm([AX + 2, 3.6, 6, AX - 1.4, .8, -1, 40], [AX + 1.4, 3, 5, AX - 1.4, .8, -1, 38], L.k); }, [[.1, 'cloth', .5], [.5, 'wood_creak', .4]]);
+shot(103.42, 'Z', 'slow', L => { amtS(L, { lamp: 10 }); grietas(AX + 10, 6, 40, .55, 1.8 + 1.4 * Math.max(0, Math.sin(L.T * 3))); lp(2, AX - 4 + L.k * 8, -.5, 0, 60, 0xff2010, 8); cm([AX - 5, .8, 5, AX + 2, 0, -1, 40], [AX - 4, .7, 4, AX + 2, 0, -1, 38], L.k); }, [[.1, 'crawl', .6], [.6, 'growl', .4]]);
+// 85 «Ich legte mein Ohr auf die Dielen.»: me tumbo de lado en el suelo y pego la oreja
+shot(105.57, 'S', null, L => { amtS(L, { lamp: 12 }); grietas(AX + 10, 6, 40, .55, 2); const k = easeInOut(clamp(L.k * 1.5)); const c = put(ich, AX - 1, lerp(0, .75, k), -1, 0); c.root.rotation.z = lerp(0, PI / 2, k); c.blob.visible = false; actuar(c, 0, [[0, { aLx: .4 * k, aRx: 1.2 * k, aLe: .6, aRe: 1.4 * k, headZ: -.2 * k }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'worried', mouth: 'flat' });
+  cm([AX - 1.5, 4.6, 9, AX - 3, 1.2, -1, 42], [AX - 2, 4.2, 8, AX - 3.2, 1, -1, 40], L.k); }, [[.1, 'cloth', .5], [.5, 'wood_creak', .4]]);
 // 86 «Und es atmete.»: el suelo sube y baja con la respiración; las grietas laten; mis ojos se abren mucho (zoom lento + golpe)
-shot(107.27, 'C', 'slow', L => { amtS(L, { lamp: 10 }); const br = .5 + .5 * Math.sin(L.T * 3.2); grietas(AX + 10, 6, 40, 1, 1.4 + br * 2.6); AM.g.children[0].position.y = -.2 + br * .25; POST.push(() => AM.g.children[0].position.y = -.2);
-  const c = put(ich, AX, .6 + br * .25, -1, -PI / 2); c.root.rotation.z = PI / 2 - .05; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 1.6, aRx: 1.6, aLe: 1, aRe: 1, headY: 1.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
-  const h = hp(c); cm([h.x + 3, h.y + 1.4, h.z + 2, h.x, h.y + .3, h.z, 36], [h.x + 2.4, h.y + 1.1, h.z + 1.6, h.x, h.y + .3, h.z, 34], L.k); pop2('red', 'ES ATMETE', W / 2, H * .16, L, .3, .8); }, [[0, 'breath', .8], [.5, 'breath', .7]]);
+shot(107.27, 'C', 'slow', L => { amtS(L, { lamp: 10 }); const br = .5 + .5 * Math.sin(L.T * 3.2); grietas(AX + 10, 6, 40, .55, 1.4 + br * 2.6); AM.g.children[0].position.y = -.2 + br * .25; POST.push(() => AM.g.children[0].position.y = -.2);
+  const c = put(ich, AX - 1, .75 + br * .25, -1, 0); c.root.rotation.z = PI / 2; c.blob.visible = false; actuar(c, 0, [[0, { aLx: .4, aRx: 1.2, aLe: .6, aRe: 1.4, headZ: -.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
+  const h = hp(c); cm([h.x + 1, h.y + 2.4, h.z + 7.4, h.x, h.y + .2, h.z, 38], [h.x + .8, h.y + 2, h.z + 6.2, h.x, h.y + .2, h.z, 36], L.k); pop2('red', 'ES ATMETE', W / 2, H * .16, L, .3, .8); }, [[0, 'breath', .8], [.5, 'breath', .7]]);
 // ---------- D: Jonas, el pozo, la Bestie y la verdad (108 – 155 s) ----------
 const BS = 2.6;   // escala de la Bestie en la plaza
 // pedaleo: Jonas encima de la bici (bici en x, z, rumbo ry)
@@ -514,9 +514,9 @@ function radfahren(L, x, z, ry, sp = 14, o = {}) { const d = sp * L.lt; const X 
 // 87 «Zum Glück kam»: la Hauptstraße roja de noche: una luz de bici aparece al fondo y se acerca rapidísimo
 shot(108.35, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); radfahren(L, 3, 200, PI, 16); lp(0, 3, 4, 200 - 16 * L.lt + 4, 30, 0xfff0c0, 20); cm([0, 4, 150, 3, 3, 190, 46], [0, 4, 152, 3, 3, 186, 44], L.k); }, [[0, 'wheels', .6], [.4, 'whoosh', .4]]);
 // 88 «mein bester Freund Jonas»: travelling lateral junto a Jonas pedaleando de pie, con su gorro mostaza; JONAS
-shot(109.22, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = radfahren(L, 3, 180, PI, 14); const p = c.root.position; cm([p.x + 9, 4.6, p.z - 2, p.x, 3.6, p.z, 42], [p.x + 8, 4.4, p.z - 3, p.x, 3.6, p.z - 1, 40], L.k, x => x); pop3('tag', 'JONAS', hp(c).add(V(0, 2.6, 0)), L, .2, .8); }, [[0, 'wheels', .6], [.5, 'bell_far', .4]]);
+shot(109.22, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = radfahren(L, 3, 180, PI, 14); const p = c.root.position; cm([p.x + 12, 5.5, p.z - 3, p.x, 3.6, p.z, 44], [p.x + 11, 5.3, p.z - 4, p.x, 3.6, p.z - 1, 42], L.k, x => x); pop3('tag', 'JONAS', hp(c).add(V(0, 2.6, 0)), L, .2, .8); }, [[0, 'wheels', .6], [.5, 'bell_far', .4]]);
 // 89 «auf seinem Cube-Fahrrad,»: primer plano del cuadro verde lima de la bici con CUBE; las ruedas giran, chispas del pavimento
-shot(110.33, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = radfahren(L, 3, 160, PI, 3); const b = BIKE.position; cm([b.x + 4.4, 3.2, b.z + 1.2, b.x, 2.6, b.z + .7, 36], [b.x + 3.8, 3, b.z + .6, b.x, 2.6, b.z + .7, 34], L.k); pop2('green', 'CUBE', W / 2, H * .16, L, .2, .9); }, [[0, 'zip', .5], [.3, 'wheels', .6]]);
+shot(110.33, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = radfahren(L, 3, 160, PI, 3); const b = BIKE.position; cm([b.x + 7, 2.6, b.z + 1.5, b.x, 2.6, b.z, 40], [b.x + 6.4, 2.5, b.z + 1.2, b.x, 2.6, b.z, 38], L.k); pop2('green', 'CUBE', W / 2, H * .16, L, .2, .9); }, [[0, 'zip', .5], [.3, 'wheels', .6]]);
 // 90 «dem schnellsten der ganzen Stadt.»: la bici pasa como un rayo junto a cámara; derrapa; estelas
 shot(111.60, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = radfahren(L, 3, 130, PI, 30, { lean: -.25 }); cm([-2, 2, 92, 3, 3, 112, 50], [-2, 2, 94, 3, 3, 106, 48], L.k); pop2('green', 'DAS SCHNELLSTE', W / 2, H * .16, L, .2, .7); FX2D.push(c_ => { c_.strokeStyle = 'rgba(255,255,255,.35)'; c_.lineWidth = 6; for (let i = 0; i < 8; i++) { const y = H * (.3 + i * .05); c_.beginPath(); c_.moveTo(W * .1, y); c_.lineTo(W * .45, y); c_.stroke(); } }); }, [[0, 'whoosh', .7], [.4, 'wheels', .5]]);
 // 91 «Er schlug die Scheibe ein,»: desde dentro del despacho: la ventana con barrotes revienta en mil cristales; Jonas asoma con un adoquín
@@ -528,18 +528,18 @@ shot(114.46, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); brunnenGlo
   cm([p.x + 6, 3.4, p.z + 18, p.x - 2, 3, p.z - 2, 48], [p.x + 5, 3.2, p.z + 15, p.x - 2, 3, p.z - 4, 46], L.k); }, [[0, 'run_cobble', .7], [.5, 'run_cobble', .6]]);
 // 93 «Ich leuchtete»: asomado al borde del pozo: enciendo la linterna del móvil
 shot(116.03, 'I', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); brunnenGlow(.4, L); const c = pose(ich, 0, 0, 5.6, PI, L, { lean: .5, ...HANDP, aRx: 1.1, aLx: .8, aLe: .4, headX: .5 }, 'worried', { mouth: 'flat' }); handy(c, L.lt > .3 ? 1 : 0); pose(jonas, 3.2, 0, 6, PI + .6, L, { lean: .35, headX: .4, aLx: .6, aRx: .6 }, 'worried');
-  cm([-5, 6.5, 12, 0, 3.4, 4.6, 44], [-4.4, 6.2, 11, 0, 3.4, 4.6, 42], L.k); }, [[.3, 'switch', .7]]);
+  cm([3, 5, -9, 0, 4.5, 5.6, 44], [2.6, 4.8, -8, 0, 4.5, 5.6, 42], L.k); }, [[.3, 'switch', .7]]);
 // 94 «mit meinem Samsung hinunter.»: primer plano del móvil Samsung con la linterna como un foco; SAMSUNG
-shot(116.97, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = pose(ich, 0, 0, 5.6, PI, L, { lean: .5, ...HANDP, aRx: 1.1, headX: .5 }, 'worried'); handy(c, 1); const p = wpos(HANDY); BEAM.visible = true; BEAM.position.copy(p).add(V(0, -6, -.6)); BEAM.scale.set(1, 12, 1);
-  cm([p.x + 2.4, p.y + 1.4, p.z + 2.6, p.x, p.y - .3, p.z, 38], [p.x + 2, p.y + 1.2, p.z + 2.2, p.x, p.y - .3, p.z, 36], L.k); pop2('cyan', 'SAMSUNG', W / 2, H * .16, L, .15, .85); }, [[.1, 'sparkle', .5]]);
+shot(116.97, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.4); const c = pose(ich, 0, 0, 5.6, PI, L, { lean: .5, ...HANDP, aRx: 1.1, headX: .5 }, 'worried'); handy(c, 1); const p = wpos(HANDY); BEAM.visible = true; BEAM.position.copy(p).add(V(0, -5, -.3)); BEAM.scale.set(.5, 10, .5);
+  cm([p.x + 2, p.y + 1.5, p.z - 4, p.x, p.y, p.z, 40], [p.x + 1.8, p.y + 1.3, p.z - 3.4, p.x, p.y, p.z, 38], L.k); pop2('cyan', 'SAMSUNG', W / 2, H * .16, L, .15, .85); }, [[.1, 'sparkle', .5]]);
 // 95 «Die Taschenlampe ist so stark,»: el haz de luz blanca baja por el pozo como un láser; las piedras brillan
 shot(118.03, 'F', null, L => { schachtS(L); lp(0, SX, -10 - L.k * 40, 0, 220, 0xfff4e0, 70); cm([SX + 1, 3, 0, SX, -40, 0, 56], [SX + .8, 0, 0, SX, -60, 0, 54], L.k); pop2('big', 'SO STARK', W / 2, H * .16, L, .3, .8); }, [[0, 'whoosh_down', .5], [.3, 'hum', .4]]);
 // 96 «dass man bis auf den Grund sieht.»: el foco llega al agua del fondo: quieta, negra… (zoom lento)
 shot(119.65, 'R', 'slow', L => { schachtS(L); lp(0, SX, -96, 0, 220, 0xfff4e0, 40); cm([SX + .5, -70, .5, SX, -110, 0, 46], [SX + .3, -84, .3, SX, -110, 0, 44], L.k); pop2('tag', 'BIS AUF DEN GRUND', W / 2, H * .16, L, .3, .7); }, [[.1, 'water_bloop', .5], [.5, 'drip', .4]]);
 // 97 «Und dort unten öffneten sich»: en el fondo, dos rendijas rojas se abren poco a poco
-shot(121.31, 'B', null, L => { schachtS(L); lp(0, SX, -96, 0, 120, 0xfff4e0, 40); const k = easeInOut(clamp(L.k * 1.2)); SC.eyes.forEach(e => e.scale.set(1.2, .05 + k * .55, 1.2)); SC.EL.intensity = 60 * k; cm([SX + .4, -88, .4, SX, -110, 0, 44], [SX + .3, -92, .3, SX, -110, 0, 42], L.k); }, [[.1, 'creepy_ting', .6], [.6, 'growl', .5]]);
+shot(121.31, 'B', null, L => { schachtS(L); lp(0, SX, -96, 0, 120, 0xfff4e0, 40); const k = easeInOut(clamp(L.k * 1.2)); SC.eyes.forEach(e => e.scale.set(1.3, .5, .03 + k * .6)); SC.EL.intensity = 60 * k; cm([SX + .4, -88, .4, SX, -110, 0, 44], [SX + .3, -92, .3, SX, -110, 0, 42], L.k); }, [[.1, 'creepy_ting', .6], [.6, 'growl', .5]]);
 // 98 «zwei riesige rote Augen.»: golpe: los dos ojos ENORMES abiertos, pupilas de rendija; la luz roja sube por el pozo
-shot(122.77, 'C', 'slow', L => { schachtS(L); SC.eyes.forEach(e => e.scale.set(1.3, .65, 1.3)); SC.EL.intensity = 90; SC.EYES.scale.setScalar(1 + L.k * .3); cm([SX + .3, -97, .3, SX, -110, 0, 40], [SX + .2, -101, .2, SX, -110, 0, 36], L.k); pop2('red', 'ZWEI ROTE AUGEN', W / 2, H * .16, L, .2, .8); }, [[0, 'braam_short', .7], [.3, 'heartbeat', .6]]);
+shot(122.77, 'C', 'slow', L => { schachtS(L); SC.eyes.forEach(e => e.scale.set(1.4, .5, .7)); SC.EL.intensity = 90; SC.EYES.scale.setScalar(1 + L.k * .3); cm([SX + .3, -97, .3, SX, -110, 0, 40], [SX + .2, -101, .2, SX, -110, 0, 36], L.k); pop2('red', 'ZWEI ROTE AUGEN', W / 2, H * .16, L, .2, .8); }, [[0, 'braam_short', .7], [.3, 'heartbeat', .6]]);
 // 99 «Sofort fing der Boden»: arriba: Jonas y yo saltamos hacia atrás; el pozo escupe luz roja
 shot(124.87, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); brunnenGlow(1.4, L); beben(L, 0, 8, 1); run(ich, L, 0, 7, 0, 4, 0, { expr: 'shock', mouth: 'shout' }); run(jonas, L, 3, 8, .2, 4, 2); cm([0, 4, 30, 0, 3, 8, 46], [0, 4, 27, 0, 3, 8, 44], L.k); }, [[0, 'rubble', .6], [.2, 'machine_shake', .5]]);
 // 100 «an zu beben.»: plano general: toda la plaza tiembla, las farolas se balancean, cae polvo de las fachadas
@@ -550,24 +550,24 @@ shot(126.82, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); brunnenGlow(
 shot(128.16, 'C', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -62 + L.k * 6, 0, 0, { s: BS, jaw: .5, headX: -.2 }); beben(L, 0, 0, .8, 10); cm([0, 4, 62, 0, 30, 0, 54], [0, 4, 58, 0, 34, 0, 52], L.k); pop2('red', 'BESTIE', W / 2, H * .16, L, .3, 1); }, [[0, 'wave_roar', .8]]);
 // 103 «schob ihre Krallen aus dem Brunnen,»: una garra gigante se agarra al borde de la plaza y hunde los adoquines
 shot(128.64, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); const k = easeOut(clamp(L.k * 1.4)); bestie(L, 0, -60, 0, 0, { s: BS, aR: [lerp(1.2, 2.2, k), .8, lerp(1.4, .4, k), .6 + k * .6], aL: [1.6, .7, .8, .9], jaw: .4 }); beben(L, 20, 10, 1, 10);
-  cm([42, 10, 46, 20, 6, 6, 50], [40, 9, 42, 20, 6, 6, 48], L.k); }, [[.3, 'rubble', .7], [.5, 'impact', .6]]);
+  cm([-6, 8, 66, 22, 8, 8, 52], [-5, 8, 62, 22, 8, 8, 50], L.k); }, [[.3, 'rubble', .7], [.5, 'impact', .6]]);
 // 104 «größer als der Kirchturm.»: plano general: la Bestie más alta que el Kirchturm; nosotros diminutos
-shot(130.37, 'F', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -40 + L.k * 4, 0, 0, { s: BS * 1.15, aR: [2.4, .9, .5, .8], aL: [2.2, .9, .6, .8], jaw: .45, headX: -.1 }); run(ich, L, -4, 30, 0, 2, 0); run(jonas, L, 0, 31, 0, 2, 1);
-  cm([-30, 6, 150, 20, 50, -40, 56], [-28, 6, 144, 20, 50, -40, 54], L.k); pop3('tag', 'KIRCHTURM', V(58, 100, -92), L, .4, .7); }, [[0, 'braam', .6], [.2, 'wave_roar', .6]]);
+shot(130.37, 'F', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -40 + L.k * 4, 0, 0, { s: BS * 1.15, aR: [2.4, .9, .5, .8], aL: [2.2, .9, .6, .8], jaw: .45, headX: -.1 }); run(ich, L, -4, 150, 0, 5, 0); run(jonas, L, 0, 152, 0, 5, 1);
+  cm([0, 10, 232, 10, 55, -20, 52], [0, 10, 224, 10, 57, -20, 50], L.k); pop3('tag', 'KIRCHTURM', V(58, 100, -92), L, .4, .7); }, [[0, 'braam', .6], [.2, 'wave_roar', .6]]);
 // 105 «Da wurde mir klar:»: mi cara iluminada en rojo desde abajo, los ojos se abren poco a poco (zoom lento)
 shot(132.02, 'B', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); const c = pose(ich, -4, 0, 30, PI + .2, L, { headX: -.35, aLx: .3, aRx: .3 }, 'shock', { mouth: 'o' }); hair(.3); lp(0, -4, 1, 26, 40, 0xff3010, 14); onFace(c, 5, -.2, .3, 40, L.k, 3.6); }, [[.1, 'heartbeat', .6]]);
 // 106 «Das waren nie Risse.»: primer plano de una grieta que late en el adoquín
 shot(133.33, 'I', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2 + 1.2 * Math.max(0, Math.sin(L.T * 4))); cm([10, 2.6, 40, 8, 0, 34, 40], [10, 2.2, 39, 8, 0, 34, 38], L.k); pop2('big', 'KEINE RISSE', W / 2, H * .16, L, .2, .8); }, [[0, 'hum_low', .5]]);
 // 107 «Das waren ihre Wurzeln.»: corte: bajo la plaza (rayos X): las raíces de la Bestie salen en todas direcciones
 shot(134.71, 'G', null, L => { stadtS(L); grietas(0, 0, 1e5, .6, 1.4); bestie(L, 0, -40, 0, 0, { s: BS * 1.1, roots: true, jaw: .3 }); GW.plaza.visible = false; GW.street.visible = false; POST.push(() => { GW.plaza.visible = true; GW.street.visible = true; });
-  cm([40, 30, 120, 0, -20, 0, 56], [36, 26, 112, 0, -20, 0, 54], L.k); pop2('red', 'WURZELN', W / 2, H * .16, L, .2, 1); }, [[0, 'glitch', .6], [.3, 'crawl', .5]]);
+  cm([0, 40, 150, 0, -20, 0, 56], [0, 36, 140, 0, -20, 0, 54], L.k); pop2('red', 'WURZELN', W / 2, H * .16, L, .2, 1); }, [[0, 'glitch', .6], [.3, 'crawl', .5]]);
 // 108 «Sie hatte sie durch die ganze Stadt»: vista aérea: las venas rojas convergen todas hacia el pozo
 shot(136.03, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3.2); bestie(L, 0, -50, 0, 0, { s: BS, aR: [2.2, .9, .5, .8], aL: [2.2, .9, .6, .8] }); cm([0, 260, 220, 0, 0, 80, 54], [0, 240, 200, 0, 0, 60, 52], L.k); }, [[0, 'wind', .5], [.3, 'hum_low', .4]]);
 // 109 «gezogen,»: las raíces tiran: los adoquines se levantan en líneas hacia el pozo
-shot(137.08, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); beben(L, 0, 40, 1, 14); bestie(L, 0, -50, 0, 0, { s: BS, aR: [2.2, .9, .5, .8], aL: [2.2, .9, .6, .8] }); cm([20, 3, 90, 0, 2, 40, 46], [18, 3, 84, 0, 2, 40, 44], L.k); }, [[0, 'rubble', .6], [.4, 'metal_creak', .5]]);
+shot(137.08, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); beben(L, 0, 40, 1, 14); bestie(L, 0, -50, 0, 0, { s: BS, aR: [2.2, .9, .5, .8], aL: [2.2, .9, .6, .8] }); cm([0, 4, 110, 0, 4, 40, 46], [0, 4, 104, 0, 4, 40, 44], L.k); }, [[0, 'rubble', .6], [.4, 'metal_creak', .5]]);
 // 110 «um sich daran nach oben zu ziehen.»: la Bestie tira con los dos brazos y sube un poco más, con esfuerzo
 shot(138.36, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, lerp(-48, -40, easeOut(L.k)), 0, 0, { s: BS, aR: [lerp(2.6, 1.6, L.k), 1, .3, 1], aL: [lerp(2.6, 1.6, L.k), 1, .3, 1], jaw: .6, headX: .2 }); beben(L, 0, 0, 1, 12);
-  cm([-50, 8, 90, 0, 40, 0, 54], [-46, 8, 84, 0, 42, 0, 52], L.k); }, [[0, 'wave_roar', .6], [.5, 'rubble', .5]]);
+  cm([0, 10, 190, 0, 45, 0, 54], [0, 10, 182, 0, 47, 0, 52], L.k); }, [[0, 'wave_roar', .6], [.5, 'rubble', .5]]);
 // 111 «Und plötzlich ergab alles»: yo bajo el resplandor rojo: miro hacia el Wächter lejano; los ojos se mueven, pensando
 shot(139.99, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); const c = pose(ich, -4, 0, 30, -.3, L, { headY: Math.sin(L.T * 3) * .3, aRx: 1.1, aRe: 1.8, aRz: -.4 }, 'confused', { mouth: 'flat' }); hair(.3); onFace(c, 4.6, .3, -.6, 40, L.k, 4); }, [[.2, 'tick', .5]]);
 // 112 «einen Sinn.»: golpe: mis ojos se iluminan; entiendo
@@ -580,30 +580,30 @@ shot(143.99, 'I', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); bestie(L, 
 shot(145.72, 'C', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); bestie(L, 0, -40, 0, 0, { s: BS, jaw: .4 }); wach(L, 0, 110, PI, { s: 1.5, aR: [1.6, .2, .2, .9], lean: .2, eyes: 1.5 }); const h = wHead(); cm([h.x + 6, h.y - 2, h.z + 14, h.x, h.y + 4, h.z - 40, 50], [h.x + 5, h.y - 2, h.z + 12, h.x, h.y + 6, h.z - 40, 48], L.k); pop2('red', 'ES JAGT', W / 2, H * .16, L, .2, .9); }, [[.1, 'growl', .5]]);
 // 116 «Es war nie hinter uns her.»: recuerdo cálido: el Wächter pasa junto a una familia en la calle; ni los mira
 shot(146.55, 'R', null, L => { stadtS(L); recuerdo(.7); wach(L, 0, 200, 0, { sp: 2.4 }); pose(EX[25], -6, 0, 216, PI / 2, L, { aLx: .4, aRx: .6 }, 'worried'); pose(EX[26], -6, 0, 219, PI / 2, L, { aRx: .8 }, 'worried'); const k = pose(EX[27], -4.6, 0, 217.4, PI / 2, L, {}, 'worried'); k.root.scale.setScalar(.6);
-  cm([12, 5, 232, -2, 5, 210, 48], [11, 5, 229, -2, 5, 210, 46], L.k); }, [[0, 'steps', .5], [.4, 'lullaby', .3]]);
+  cm([14, 6, 236, -3, 5, 214, 48], [13, 6, 233, -3, 5, 214, 46], L.k); }, [[0, 'steps', .5], [.4, 'lullaby', .3]]);
 // 117 «Jede Nacht kontrollierte es,»: recuerdo: el Wächter, de noche, se inclina sobre el pozo y mira dentro
 shot(148.09, 'F', null, L => { stadtS(L); recuerdo(.7); wach(L, 0, 10, PI, { lean: .55, headX: .7, aL: [.6, .4, .6], aR: [.6, .4, .6] }); cm([16, 10, 26, 0, 6, 0, 46], [14, 9.6, 22, 0, 6, 0, 44], L.k); }, [[.2, 'breath', .5]]);
 // 118 «ob die Bestie noch schläft.»: abajo, en el fondo, la Bestie duerme: ojos cerrados, respira (zzz)
-shot(149.71, 'S', null, L => { schachtS(L); recuerdo(.5); SC.eyes.forEach(e => e.scale.set(1.2, .04, 1.2)); SC.EL.intensity = 8; lp(0, SX, -100, 0, 40, 0x8090c0, 30); cm([SX + .4, -94, .4, SX, -110, 0, 44], [SX + .3, -96, .3, SX, -110, 0, 42], L.k); if (L.lt > .2) badge('tag', 'Z z z', W / 2, H * .3, (L.lt - .2) / .3); }, [[.1, 'snore', .5]]);
+shot(149.71, 'S', null, L => { schachtS(L); recuerdo(.5); SC.eyes.forEach(e => e.scale.set(1.3, .5, .03)); SC.EL.intensity = 8; lp(0, SX, -100, 0, 40, 0x8090c0, 30); cm([SX + .4, -94, .4, SX, -110, 0, 44], [SX + .3, -96, .3, SX, -110, 0, 42], L.k); if (L.lt > .2) badge('tag', 'Z z z', W / 2, H * .3, (L.lt - .2) / .3); }, [[.1, 'snore', .5]]);
 // 119 «Und vor meinem Fenster blieb es stehen,»: recuerdo: el Wächter se agacha ante mi ventana; dentro, yo con la olla en la cabeza
 shot(151.12, 'W', null, L => { stadtS(L); recuerdo(.5); wach(L, -8.5, MYZ + 2.4, -PI / 2, { lean: .4, headX: .55 }); lp(0, -19, 7, MYZ + 2.4, 26, 0xffc880, 16); const c = pose(ich, -20.2, 0, MYZ + 3.4, PI / 2, L, { aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6 }, 'shock'); topfAuf(c);
-  cm([-2, 8, MYZ + 14, -15, 7, MYZ + 2.4, 46], [-3, 7.6, MYZ + 12, -15, 7, MYZ + 2.4, 44], L.k); }, [[.1, 'freeze', .4]]);
+  cm([6, 7, MYZ + 24, -15, 7, MYZ + 3, 46], [5, 7, MYZ + 21, -15, 7, MYZ + 3, 44], L.k); }, [[.1, 'freeze', .4]]);
 // 120 «um sicherzugehen,»: desde dentro de mi cuarto, por el cristal: los ojos rojos se acercan; yo de espaldas con la olla (zoom lento)
-shot(152.96, 'B', 'slow', L => { stadtS(L); recuerdo(.4); wach(L, -8.2, MYZ + 2.4, -PI / 2, { lean: .45, headX: .55, eyes: 1.4 }); const c = pose(ich, -21, 0, MYZ + 3.8, PI / 2, L, { aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6, headX: Math.sin(L.T * 30) * .02 }, 'shock'); topfAuf(c);
-  cm([-24.5, 5.6, MYZ + 4.2, -10, 10, MYZ + 2, 50], [-23.6, 5.8, MYZ + 3.8, -10, 10, MYZ + 2, 46], L.k); }, [[.2, 'heartbeat', .5]]);
+shot(152.96, 'B', 'slow', L => { stadtS(L); recuerdo(.4); wach(L, -9.4, MYZ + 2.4, -PI / 2, { y: -5.5, lean: .3, headX: .25, eyes: 1.4 }); GW.MYW.userData.curt.forEach((q, i) => q.position.x = (i ? 1 : -1) * 3.4); const c = pose(ich, -21, 0, MYZ + 3.8, PI / 2, L, { aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6, headX: Math.sin(L.T * 30) * .02 }, 'shock'); topfAuf(c);
+  cm([-24.5, 5.6, MYZ + 4.2, -10, 7, MYZ + 2.6, 50], [-23.6, 5.8, MYZ + 3.8, -10, 7.2, MYZ + 2.6, 46], L.k); }, [[.2, 'heartbeat', .5]]);
 // 121 «dass ich nicht die Bestie bin.»: el Wächter asiente despacio, se incorpora y se va; ICH ≠ BESTIE
 shot(153.94, 'F', null, L => { stadtS(L); recuerdo(.4); wach(L, -8.5, MYZ + 2.4, -PI / 2 + L.k * .6, { lean: lerp(.4, 0, L.k), headX: .3 + Math.sin(L.T * 4) * .12 }); cm([4, 6, MYZ - 8, -12, 9, MYZ + 2, 48], [3, 6, MYZ - 6, -12, 9, MYZ + 2, 46], L.k); pop2('big', 'ICH ≠ BESTIE', W / 2, H * .16, L, .2, .75); }, [[.2, 'piano_note', .5]]);
 // ---------- E: el cebo, la persecución y el final (155 – 222,2 s) ----------
 // 122 «Aber jetzt war alles rot,»: vista enorme desde lo alto: Grauwald entero rojo, la Bestie en la plaza
-shot(155.35, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -44, 0, 0, { s: BS, aR: [2, .9, .5, .8], aL: [2, .9, .6, .8], jaw: .3 }); cm([-200, 220, 520, 0, 0, 150, 52], [-190, 210, 500, 0, 0, 160, 50], L.k); pop2('red', 'ALLES ROT', W / 2, H * .16, L, .2, .9); }, [[0, 'wind', .5], [.3, 'hum_low', .4]]);
+shot(155.35, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -44, 0, 0, { s: BS, aR: [2, .9, .5, .8], aL: [2, .9, .6, .8], jaw: .3 }); cm([0, 70, 330, 0, 30, 0, 52], [0, 66, 320, 0, 30, 0, 50], L.k); pop2('red', 'ALLES ROT', W / 2, H * .16, L, .2, .9); }, [[0, 'wind', .5], [.3, 'hum_low', .4]]);
 // 123 «und unser Monster»: el Wächter en el Stadtrand, junto al cartel de Grauwald
-shot(156.83, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 2, 476, PI, { headY: Math.sin(L.T * 9) * .25, eyes: 1.2 }); cm([22, 4, 448, 4, 9, 474, 48], [20, 4, 452, 4, 9, 474, 46], L.k); }, [[.1, 'wind', .5]]);
+shot(156.83, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 2, 476, PI, { headY: Math.sin(L.T * 9) * .25, eyes: 1.2 }); cm([7, 4, 440, 2, 9, 476, 48], [6.5, 4, 444, 2, 9, 476, 46], L.k); }, [[.1, 'wind', .5]]);
 // 124 «stand wie gelähmt am Stadtrand.»: primer plano: tiembla, la cabeza da tirones, los jirones quietos (gelähmt)
 shot(157.78, 'G', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 2, 476, PI, { headY: Math.sin(L.T * 23) * .12, headX: Math.sin(L.T * 17) * .06, aL: [.1, .2, .3, .9], aR: [.1, .2, .3, .9], wind: -.1 }); const h = wHead(); cm([h.x - 3, h.y - 2, h.z - 9, h.x, h.y - .6, h.z, 40], [h.x - 2.4, h.y - 1.8, h.z - 7.6, h.x, h.y - .6, h.z, 38], L.k); pop2('big', 'GELÄHMT', W / 2, H * .16, L, .3, .85); }, [[.1, 'freeze', .5], [.4, 'glitch', .4]]);
 // 125 «Es sah überall Rot»: el Wächter gira la cabeza a un lado y otro: todo rojo, todo brilla igual (BW + tinte rojo)
-shot(159.66, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3.2); wach(L, 2, 470, PI, { headY: Math.sin(L.T * 5) * .9, eyes: 1.4 }); TINT = 'rgba(255,0,0,.18)'; const h = wHead(); cm([h.x, h.y + 1, h.z + 3, h.x + Math.sin(L.T * 5) * 30, 4, h.z - 60, 60], [h.x, h.y + 1, h.z + 3, h.x + Math.sin(L.T * 5) * 30, 4, h.z - 60, 58], L.k); }, [[0, 'whoosh', .5], [.5, 'whoosh', .4]]);
+shot(159.66, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3.2); wach(L, 2, 470, PI, { headY: Math.sin(L.T * 5) * .9, eyes: 1.4 }); TINT = 'rgba(255,0,0,.18)'; const h = wHead(); cm([h.x + 2, h.y + 4, h.z + 8, h.x + Math.sin(L.T * 5) * 10, 4, h.z - 60, 60], [h.x + 2, h.y + 4, h.z + 7, h.x + Math.sin(L.T * 5) * 10, 4, h.z - 60, 58], L.k); }, [[0, 'whoosh', .5], [.5, 'whoosh', .4]]);
 // 126 «und fand die echte Bestie nicht mehr.»: desde lejos: la Bestie en la plaza; el Wächter, pequeño en la otra punta, sin moverse
-shot(160.82, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.8); bestie(L, 0, -44, 0, 0, { s: BS, jaw: .4, aR: [2, .9, .5, .8] }); wach(L, 2, 470, PI, { headY: Math.sin(L.T * 4) * .6 }); cm([30, 30, 520, 0, 20, 200, 46], [28, 30, 515, 0, 20, 200, 44], L.k); if (L.lt > .3) badge('q', '?', W / 2, H * .3, (L.lt - .3) / .3); }, [[.2, 'growl', .4]]);
+shot(160.82, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.8); bestie(L, 0, -44, 0, 0, { s: BS, jaw: .4, aR: [2, .9, .5, .8] }); wach(L, 2, 470, PI, { headY: Math.sin(L.T * 4) * .6 }); cm([0, 30, 560, 0, 20, 200, 46], [0, 30, 554, 0, 20, 200, 44], L.k); if (L.lt > .3) badge('q', '?', W / 2, H * .3, (L.lt - .3) / .3); }, [[.2, 'growl', .4]]);
 // 127 «Es brauchte eine einzige rote Spur,»: yo en medio de la Hauptstraña, quieto, decidido; la capucha puesta (zoom lento)
 shot(162.56, 'Z', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = pose(ich, 0, 0, 300, 0, L, { aLx: .1, aRx: .1, aLz: .2, aRz: .2 }, 'determined', { mouth: 'flat' }); hoodOn(true); cm([0, 4.6, 284, 0, 4, 304, 46], [0, 4.4, 290, 0, 4, 304, 42], L.k); }, [[.1, 'heartbeat', .5]]);
 // 128 «rote Spur,»: recuerdo/imagen: un rastro rojo que brilla en el suelo hasta mis pies
@@ -617,9 +617,9 @@ shot(166.35, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const k = 
 // 132 «und rannte die Hauptstraße hinunter,»: corro por la Hauptstraße hacia el Stadtrand; dejo un brillo rojo
 shot(167.83, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = run(ich, L, 0, 330, 0, 10, 0, { expr: 'determined', mouth: 'flat' }); hair(.6); const p = c.root.position; cm([4, 6, p.z - 18, 0, 4, p.z + 20, 50], [4, 5.6, p.z - 16, 0, 4, p.z + 22, 48], L.k, x => x); }, [[0, 'run_cobble', .7], [.5, 'run_cobble', .6]]);
 // 133 «direkt auf es zu.»: desde detrás del Wächter: yo corro hacia él, diminuto, con el pelo encendido
-shot(169.61, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 0, 468, PI, { headY: .1 }); const c = run(ich, L, 0, 420, 0, 10, 1, { expr: 'determined' }); hair(.7); cm([3, 15, 482, 0, 3, 430, 46], [3, 14, 480, 0, 3, 434, 44], L.k); }, [[0, 'run_cobble', .6]]);
+shot(169.61, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 0, 468, PI, { headY: .1 }); const c = run(ich, L, 0, 420, 0, 10, 1, { expr: 'determined' }); hair(.7); cm([4, 22, 492, 0, 3, 430, 46], [4, 21, 490, 0, 3, 434, 44], L.k); }, [[0, 'run_cobble', .6]]);
 // 134 «Sein Kopf schnellte zu mir herum,»: la cabeza del Wächter gira de golpe hacia cámara; los ojos se clavan
-shot(170.84, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 0, 468, PI, { headY: lerp(1.2, 0, easeOut(clamp(L.lt / .2))), eyes: 1.6, headX: .1 }); const h = wHead(); cm([h.x + .6, h.y - .3, h.z - 6, h.x, h.y - .4, h.z, 38], [h.x + .5, h.y - .3, h.z - 5, h.x, h.y - .4, h.z, 36], L.k); }, [[0, 'whoosh', .6], [.1, 'creepy_ting', .6]]);
+shot(170.84, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 0, 468, PI, { headY: lerp(1.2, 0, easeOut(clamp(L.lt / .2))), eyes: 1.6, headX: .1 }); const h = wHead(); cm([h.x + 1, h.y - .6, h.z - 10, h.x, h.y - .6, h.z, 38], [h.x + .8, h.y - .6, h.z - 8.6, h.x, h.y - .6, h.z, 36], L.k); }, [[0, 'whoosh', .6], [.1, 'creepy_ting', .6]]);
 // 135 «und es jagte mir hinterher.»: el Wächter echa a correr, los jirones vuelan hacia atrás
 shot(172.28, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const p = wach(L, 0, 462, PI, { sp: 14, lean: .35, aL: [-.6, .4, .2, .9], aR: [-.6, .4, .2, .9], wind: .4 }).root.position; cm([-10, 4, p.z - 30, 0, 9, p.z, 50], [-9, 4, p.z - 32, 0, 9, p.z - 6, 48], L.k); }, [[0, 'steps', .7], [.3, 'cloth', .6]]);
 // 136 «Ich machte kehrt»: derrapo, me doy la vuelta (chispas, polvo)
@@ -634,7 +634,7 @@ shot(176.25, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = 
 shot(177.83, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = run(ich, L, -2, 392, PI, 11, 0, { expr: 'shock' }); hair(.6); cm([2, 4, 368, -2, .5, 381, 44], [2, 3.4, 370, -2, .5, 381, 42], L.k); pop3('tag', 'SCHLAMM', V(-2, 3, 380), L, .2, .7); }, [[0, 'run_cobble', .6]]);
 // 140 «rutschte ich aus»: mi pie resbala, salgo volando hacia delante (cámara lenta)
 shot(178.63, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const k = easeOut(clamp(L.k)); const c = put(ich, -2, 1.8 * Math.sin(k * PI) + .3, 386 - k * 4, PI); c.root.rotation.x = -k * 1.2; actuar(c, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .6, aRz: .6, lLx: -.6, lRx: .4, lLk: .3 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'shout' }); hair(.6); c.blob.visible = false;
-  cm([8, 3, 382, -2, 2, 384, 44], [7, 3, 381, -2, 2, 383, 42], L.k); }, [[0, 'whoosh', .5], [.2, 'gasp', .6]]);
+  cm([10, 4, 376, -2, 2, 384, 46], [9.4, 4, 377, -2, 2, 383, 44], L.k); }, [[0, 'whoosh', .5], [.2, 'gasp', .6]]);
 // 141 «und landete mit dem Gesicht»: ¡plaf! de cara en el charco: salpicadura de barro
 shot(179.45, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = put(ich, -2, .7, 380.5, PI); c.root.rotation.x = -PI / 2 + .1; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock' }); ich.paintHair(0x5a3a20, clamp(L.lt / .3));
   splash(V(-2, .5, 379), L.t0, L.T, MUDS, 12, 1); cm([4, 3, 372, -2, .6, 380, 44], [3.5, 2.8, 373, -2, .6, 380, 42], L.k); }, [[0, 'splash', .8], [.1, 'thud', .6]]);
@@ -642,15 +642,15 @@ shot(179.45, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c
 shot(180.71, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = put(ich, -2, .7, 380.5, PI); c.root.rotation.x = -PI / 2 + .1; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]], { T: L.T, weight: false }); ich.paintHair(0x5a3a20, 1); cm([-2, 18, 386, -2, 0, 380, 46], [-2, 16, 385, -2, 0, 380, 44], L.k); pop2('tag', 'SCHLAMMPFÜTZE', W / 2, H * .16, L, .2, .8); }, [[.2, 'water_slosh', .5]]);
 // 143 «Meine Haare waren braun vor Schlamm,»: levanto la cabeza: el pelo marrón de barro, goteando
 shot(181.96, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = put(ich, -2, .9, 380.5, PI); c.root.rotation.x = -PI / 2 + .55; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 1.6, aRx: 1.6, aLe: 1.4, aRe: 1.4, headX: -.6 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'worried', mouth: 'frown' }); ich.paintHair(0x5a3a20, 1);
-  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.2 + i * .13) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .6, h.y + .8 - t * 1.6, h.z - .3); d.material = MUDS[0].material; }); onFace(c, 4, .2, .3, 40, L.k, 3.4); pop2('tag', 'BRAUN', W / 2, H * .16, L, .3, .8); }, [[.1, 'drip', .5], [.6, 'drip', .4]]);
+  const h = hp(c); MUDS.forEach((d, i) => { const t = (L.T * 1.2 + i * .13) % 1; d.visible = true; d.position.set(h.x + Math.sin(i * 2.3) * .6, h.y + .8 - t * 1.6, h.z - .3); d.scale.setScalar(.45); }); onFace(c, 4, .2, .3, 40, L.k, 3.4); pop2('tag', 'BRAUN', W / 2, H * .16, L, .3, .8); }, [[.1, 'drip', .5], [.6, 'drip', .4]]);
 // 144 «und das Monster blieb stehen.»: el Wächter se frena en seco justo encima de mí
 shot(183.69, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const k = easeOut(clamp(L.k * 1.6)); wach(L, -1, 392 - k * 3, PI, { lean: .4 * (1 - k), wind: .4 * (1 - k), aL: [.4, .3, .4], aR: [.4, .3, .4] }); const c = put(ich, -2, .7, 380.5, PI); c.root.rotation.x = -PI / 2 + .1; c.blob.visible = false; ich.paintHair(0x5a3a20, 1);
   cm([16, 4, 372, -1, 8, 386, 50], [15, 4, 374, -1, 8, 386, 48], L.k); }, [[0, 'tug', .5], [.2, 'freeze', .5]]);
 // 145 «Es hatte mich verloren.»: el Wächter gira la cabeza a todos lados; yo, a sus pies, aguanto la respiración
 shot(185.30, 'G', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, -1, 389, PI, { headY: Math.sin(L.T * 4) * .9, headX: .3, eyes: 1.2 }); const c = put(ich, -2, .9, 380.5, PI); c.root.rotation.x = -PI / 2 + .3; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.6, aRx: 2.6, headX: -.3 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', mouth: 'flat' }); ich.paintHair(0x5a3a20, 1);
-  cm([-2, 2, 374, -1, 9, 388, 50], [-2, 2, 375, -1, 10, 388, 50], L.k); if (L.lt > .3) badge('q', '?', W * .62, H * .24, (L.lt - .3) / .3); }, [[.1, 'breath', .5], [.5, 'whoosh_soft', .4]]);
+  cm([6, 2.4, 373, -1, 9, 388, 50], [6, 2.4, 374, -1, 10, 388, 50], L.k); if (L.lt > .3) badge('q', '?', W * .62, H * .24, (L.lt - .3) / .3); }, [[.1, 'breath', .5], [.5, 'whoosh_soft', .4]]);
 // 146 «Währenddessen war die Bestie schon halb draußen»: la Bestie fuera hasta la cintura, ruge
-shot(186.41, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -30, 0, PI * .05, { s: BS, jaw: .8, headX: -.25, aR: [2.2, .9, .5, .8], aL: [2.4, 1, .4, .8] }); beben(L, 0, 0, 1, 12); cm([-40, 12, 120, 0, 40, 0, 54], [-36, 12, 112, 0, 44, 0, 52], L.k); pop2('red', 'HALB DRAUSSEN', W / 2, H * .16, L, .3, .8); }, [[0, 'wave_roar', .8]]);
+shot(186.41, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -30, 0, PI * .05, { s: BS, jaw: .8, headX: -.25, aR: [2.2, .9, .5, .8], aL: [2.4, 1, .4, .8] }); beben(L, 0, 0, 1, 12); cm([0, 14, 200, 0, 50, 0, 54], [0, 14, 192, 0, 52, 0, 52], L.k); pop2('red', 'HALB DRAUSSEN', W / 2, H * .16, L, .3, .8); }, [[0, 'wave_roar', .8]]);
 // 147 «und griff nach den ersten Häusern.»: la garra gigante agarra el tejado de una casa de la plaza: tejas y piedras caen
 shot(188.39, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -30, 0, -.5, { s: BS, aL: [lerp(1.6, 2.6, easeOut(L.k)), 1.4, .3, lerp(.3, 1.2, L.k)], aR: [2, .9, .5, .8], jaw: .6 }); beben(L, -60, 10, 1.2, 14); dust(V(-66, 20, 0), L.t0 + .3, L.T, 14, 3);
   cm([-20, 10, 60, -62, 24, 0, 52], [-18, 10, 56, -62, 26, 0, 50], L.k); }, [[.3, 'collapse', .7], [.5, 'rubble', .6]]);
@@ -658,18 +658,18 @@ shot(188.39, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0,
 shot(190.01, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const t = GW.TONNE.position; const c = run(ich, L, t.x - 14, t.z + 4, PI / 2 - .2, 9, 0, { expr: 'determined' }); ich.paintHair(0x5a3a20, 1); cm([t.x - 12, 5, t.z + 18, t.x - 3, 3, t.z, 48], [t.x - 11, 5, t.z + 16, t.x - 3, 3, t.z, 46], L.k); pop3('tag', 'REGENTONNE', V(t.x, 7, t.z), L, .2, .7); }, [[0, 'run_cobble', .6]]);
 // 149 «in die Regentonne vom Bäcker»: ¡splash! meto la cabeza en el barril
 shot(191.12, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const t = GW.TONNE.position; const c = pose(ich, t.x - 2.6, 0, t.z, PI / 2, L, { lean: 1.25, aLx: 1.3, aRx: 1.3, aLz: .7, aRz: .7, aLe: .4, aRe: .4, lLx: -.2 }, 'determined'); ich.paintHair(0x5a3a20, 1);
-  splash(V(t.x, 3.6, t.z), L.t0, L.T, SPL, 14, 1); cm([t.x - 4, 6, t.z + 9, t.x - 1, 3.4, t.z, 44], [t.x - 3.6, 5.8, t.z + 8, t.x - 1, 3.4, t.z, 42], L.k); }, [[0, 'splash', .8]]);
+  splash(V(t.x, 3.6, t.z), L.t0, L.T, SPL, 14, 1); cm([t.x - 3, 8, t.z + 12, t.x - 1.5, 3, t.z, 44], [t.x - 3, 7.6, t.z + 11, t.x - 1.5, 3, t.z, 42], L.k); }, [[0, 'splash', .8]]);
 // 150 «und schrubbte,»: dentro del barril (bajo el agua): mis manos frotan el pelo, nubes de barro
 shot(192.12, 'P', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const t = GW.TONNE.position; const c = pose(ich, t.x - 2.6, 0, t.z, PI / 2, L, { lean: 1.25, aLx: 2.2, aRx: 2.2, aLe: 1.6 + Math.sin(L.T * 24) * .4, aRe: 1.6 - Math.sin(L.T * 24) * .4, aLz: .4, aRz: .4 }, 'determined'); ich.paintHair(0x5a3a20, 1 - L.k * .5);
-  splash(V(t.x, 3.6, t.z), L.t0 + (L.lt % .4), L.T, SPL, 10, .6); cm([t.x - 6, 4.6, t.z - 5, t.x - 1, 3.6, t.z, 44], [t.x - 5.4, 4.4, t.z - 4.4, t.x - 1, 3.6, t.z, 42], L.k); }, [[0, 'water_slosh', .7], [.4, 'brush', .5]]);
+  splash(V(t.x, 3.6, t.z), L.t0 + (L.lt % .4), L.T, SPL, 10, .6); cm([t.x - 3, 8, t.z - 12, t.x - 1.5, 3, t.z, 44], [t.x - 3, 7.6, t.z - 11, t.x - 1.5, 3, t.z, 42], L.k); }, [[0, 'water_slosh', .7], [.4, 'brush', .5]]);
 // 151 «so schnell ich konnte,»: ráfaga: más frote, gotas por todas partes (cámara en mano)
 shot(192.76, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const t = GW.TONNE.position; pose(ich, t.x - 2.6, 0, t.z, PI / 2, L, { lean: 1.15, aLx: 2.4, aRx: 2.4, aLe: 1.6 + Math.sin(L.T * 30) * .5, aRe: 1.6 - Math.sin(L.T * 30) * .5 }, 'determined'); ich.paintHair(0x5a3a20, .5 - L.k * .4); SHAKE = .5;
-  splash(V(t.x - 1, 4, t.z), L.t0 + (L.lt % .3), L.T, SPL, 14, .8); cm([t.x - 6, 6, t.z + 4, t.x - 1, 4, t.z, 40], [t.x - 5.4, 5.8, t.z + 3.6, t.x - 1, 4, t.z, 38], L.k); }, [[0, 'water_slosh', .6], [.4, 'water_slosh', .5]]);
+  splash(V(t.x - 1, 4, t.z), L.t0 + (L.lt % .3), L.T, SPL, 14, .8); cm([t.x - 4, 9, t.z + 10, t.x - 1.5, 3.4, t.z, 42], [t.x - 4, 8.6, t.z + 9, t.x - 1.5, 3.4, t.z, 40], L.k); }, [[0, 'water_slosh', .6], [.4, 'water_slosh', .5]]);
 // 152 «bis das Rot wieder leuchtete.»: saco la cabeza de golpe: el pelo rojo brilla como fuego, el agua salta en abanico (cámara lenta)
 shot(193.90, 'F', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const t = GW.TONNE.position; const k = easeOut(clamp(L.k * 2.2)); const c = pose(ich, t.x - 2.6, 0, t.z, PI / 2 - .3, L, { lean: lerp(1.1, -.25, k), aLx: .4, aRx: .4, headX: lerp(.5, -.3, k) }, 'determined', { mouth: 'flat' }); hair(1.4 * k);
   splash(hp(c).add(V(0, 1, 0)), L.t0 + .1, L.T, SPL, 16, 1.2); onFace(c, 5, .4, -.6, 40, L.k, 4); pop2('red', 'ROT!', W / 2, H * .16, L, .3, 1); }, [[.1, 'water_rush', .7], [.3, 'magic_hit', .6]]);
 // 153 «Sofort entdeckte mich das Monster»: los ojos del Wächter se encienden al máximo; gira hacia mí
-shot(195.44, 'I', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 10, 120, PI * .8, { headY: lerp(-.8, .3, easeOut(clamp(L.lt / .3))), eyes: 1.8 }); const h = wHead(); cm([h.x + 3, h.y - 1, h.z - 7, h.x, h.y - .4, h.z, 38], [h.x + 2.6, h.y - 1, h.z - 6, h.x, h.y - .4, h.z, 36], L.k); }, [[0, 'creepy_ting', .7], [.1, 'whoosh', .5]]);
+shot(195.44, 'I', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); wach(L, 10, 120, PI * .8, { headY: lerp(-.8, .3, easeOut(clamp(L.lt / .3))), eyes: 1.8 }); const h = wHead(); cm([h.x + 4, h.y - 1.4, h.z - 11, h.x, h.y - .6, h.z, 38], [h.x + 3.6, h.y - 1.4, h.z - 10, h.x, h.y - .6, h.z, 36], L.k); }, [[0, 'creepy_ting', .7], [.1, 'whoosh', .5]]);
 // 154 «und stürmte los.»: el Wächter carga a cuatro zancadas por la plaza hacia cámara
 shot(196.90, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const p = wach(L, 10, 96, PI * .8 + PI, { sp: 16, lean: .45, aL: [-.7, .4, .2, .9], aR: [-.7, .4, .2, .9], wind: .5 }).root.position; dust(V(p.x, 0, p.z), L.t0, L.T, 10, 1);
   cm([p.x - 14, 4, p.z - 30, p.x, 9, p.z, 52], [p.x - 13, 4, p.z - 28, p.x, 9, p.z, 50], L.k); }, [[0, 'steps', .8], [.4, 'cloth', .6]]);
@@ -678,7 +678,7 @@ shot(198.16, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.8); bestie(L, 
   cm([p.x + 12, 4, p.z + 18, 0, 20, 0, 54], [p.x + 10, 4, p.z + 15, 0, 22, 0, 52], L.k, x => x); }, [[0, 'run_cobble', .7], [.4, 'growl', .5]]);
 // 156 «und sprang»: salto de lado: me lanzo en plancha (cámara lenta)
 shot(199.66, 'Z', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.8); const k = easeOut(clamp(L.k)); const c = put(ich, 12 + k * 6, .3 + Math.sin(k * PI) * 3, 16 + k * 2, PI / 2); c.root.rotation.z = -k * 1.2; actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8, lLx: -.3, lRx: .2 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'shout' }); hair(1); c.blob.visible = false;
-  cm([16, 4, 34, 14, 3, 16, 44], [17, 4, 32, 15, 3, 16, 42], L.k); }, [[0, 'jump', .6], [.4, 'whoosh', .5]]);
+  cm([16, 4, 33, 16.5, 3, 17, 42], [16.5, 4, 32, 17, 3, 17, 40], L.k); }, [[0, 'jump', .6], [.4, 'whoosh', .5]]);
 // 157 «in der allerletzten Sekunde zur Seite.»: el Wächter pasa a toda velocidad por donde yo estaba; su garra roza mis zapatillas
 shot(200.48, 'G', 'slow', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.8); const p = wach(L, 30, 34, -PI * .7, { sp: 18, lean: .5, aR: [1.6, .3, .2, 1], aL: [-.6, .4, .2, .9], wind: .5 }).root.position; const c = put(ich, 20, .6, 18, PI / 2); c.root.rotation.z = -1.3; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); hair(1);
   cm([30, 3, 6, 18, 3, 20, 50], [29, 3, 7, 16, 4, 20, 48], L.k); }, [[0, 'whoosh', .7], [.4, 'heartbeat', .5]]);
@@ -687,12 +687,12 @@ shot(202.22, 'F', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L,
   grade.uniforms.flash.value = Math.max(0, .9 - L.lt * 2.2); rings(V(4, 20, 8), L.T, 4, 2.2, 0xffd080); cm([40, 8, 70, 4, 22, 6, 54], [36, 8, 64, 4, 24, 6, 52], L.k); }, [[0, 'explosion', .8], [.05, 'impact', .8]]);
 // 159 «mit voller Wucht»: onda expansiva: polvo, adoquines volando, la gente de los balcones se agacha
 shot(203.28, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -32, 0, .3, { s: BS, jaw: .9, lean: -.35, headX: -.5 }); wach(L, 4, 10, -PI * .85, { s: 1.6, lean: .8, aL: [2.4, .6, .4, 1], aR: [2.4, .6, .4, 1], y: 10 }); beben(L, 0, 20, 1.6, 14); dust(V(0, 2, 10), L.t0, L.T, 20, 4); SHAKE = 1;
-  cm([-30, 6, 80, 0, 18, 0, 54], [-28, 6, 76, 0, 18, 0, 52], L.k); pop2('big', 'WUMMS!', W / 2, H * .16, L, .05, 1); }, [[0, 'collapse', .7], [.2, 'rubble', .6]]);
+  cm([0, 8, 110, 0, 25, 0, 54], [0, 8, 104, 0, 25, 0, 52], L.k); pop2('big', 'WUMMS!', W / 2, H * .16, L, .05, 1); }, [[0, 'collapse', .7], [.2, 'rubble', .6]]);
 // 160 «in die Bestie»: los dos cuerpos enganchados, la garra del Wächter clavada en el cuello de la Bestie
 shot(204.16, 'W', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); bestie(L, 0, -34, 0, .3, { s: BS, jaw: 1, lean: -.4, headX: -.5, aR: [2.2, 1, .4, 1] }); wach(L, 3, 12, -PI * .85, { s: 1.6, lean: .9, aL: [2.8, .2, .2, 1.2], aR: [2.6, .5, .3, 1.2], y: 14 }); const h = wHead(); cm([h.x + 20, h.y - 4, h.z + 26, h.x, h.y, h.z, 50], [h.x + 18, h.y - 4, h.z + 23, h.x, h.y, h.z, 48], L.k); }, [[0, 'growl', .7], [.4, 'wave_roar', .6]]);
 // 161 «und riss sie mit sich»: se hunden juntos en el pozo (los dos bajan)
 shot(204.80, 'S', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 3); const k = easeIn(clamp(L.k)); bestie(L, 0, -34 - k * 40, 0, .3, { s: BS, jaw: 1, lean: -.4, headX: -.6, aR: [2.8, 1, .2, .3], aL: [2.8, 1, .2, .3] }); wach(L, 3, 12, -PI * .85, { s: 1.6, lean: .9, aL: [2.8, .2, .2, 1.2], aR: [2.6, .5, .3, 1.2], y: 14 - k * 46 }); beben(L, 0, 0, 1.2, 14);
-  cm([30, 14, 90, 0, 20 - k * 10, 0, 52], [28, 14, 84, 0, 16 - k * 10, 0, 50], L.k); }, [[0, 'wave_roar', .7], [.4, 'collapse', .6]]);
+  cm([0, 12, 120, 0, 20 - k * 10, 0, 52], [0, 12, 114, 0, 16 - k * 10, 0, 50], L.k); }, [[0, 'wave_roar', .7], [.4, 'collapse', .6]]);
 // 162 «in die Tiefe.»: dentro del pozo, desde abajo: los dos cuerpos caen hacia la oscuridad
 shot(205.50, 'R', null, L => { schachtS(L); lp(0, SX, -30, 0, 80, 0xff4020, 60); const k = easeIn(clamp(L.k)); bestie(L, SX, -60 - k * 40, 0, 0, { s: .55, jaw: 1 }); wach(L, SX + 1.5, -40 - k * 46, 0, { s: .5, lean: .9, aL: [2.6, .2, .2, 1], aR: [2.6, .5, .3, 1] }); cm([SX + .4, -6, .4, SX, -80, 0, 56], [SX + .3, -8, .3, SX, -90, 0, 54], L.k); pop2('big', 'IN DIE TIEFE', W / 2, H * .16, L, .3, .8); }, [[0, 'whoosh_down', .8], [.6, 'water_rush', .5]]);
 // 163 «Der Marktplatz bebte.»: la plaza tiembla una última vez; el pozo escupe polvo rojo; los tejados vibran
@@ -711,17 +711,17 @@ shot(213.77, 'S', null, L => { stadtS(L); const p = wach(L, 1, MYZ - 30, 0, { sp
 // 169 «und blieb vor meinem Fenster stehen,»: se para delante de mi ventana, como siempre
 shot(215.69, 'R', null, L => { stadtS(L); wach(L, -8.5, MYZ + 2.4, -PI / 2, { lean: lerp(0, .35, easeInOut(L.k)), headX: .4 }); lp(0, -19, 7, MYZ + 2.4, 26, 0xffc880, 16); cm([8, 6, MYZ + 22, -12, 8, MYZ + 2, 50], [7, 6, MYZ + 19, -12, 8, MYZ + 2, 48], L.k); }, [[.3, 'breath', .4]]);
 // 170 «wie immer.»: los ojos rojos asomando al cristal (desde dentro)
-shot(217.54, 'Z', null, L => { stadtS(L); wach(L, -8.2, MYZ + 2.4, -PI / 2, { lean: .45, headX: .55, eyes: 1.1 }); cm([-24.5, 6, MYZ + 4, -10, 10, MYZ + 2, 46], [-24, 6, MYZ + 3.8, -10, 10, MYZ + 2, 44], L.k); }, [[0, 'tick', .4]]);
+shot(217.54, 'Z', null, L => { stadtS(L); wach(L, -9.4, MYZ + 2.4, -PI / 2, { y: -5.5, lean: .3, headX: .25, eyes: 1.1 }); GW.MYW.userData.curt.forEach((q, i) => q.position.x = (i ? 1 : -1) * 3.4); cm([-24.5, 5.8, MYZ + 4, -10, 7.4, MYZ + 2.6, 46], [-24, 5.8, MYZ + 3.8, -10, 7.6, MYZ + 2.6, 44], L.k); }, [[0, 'tick', .4]]);
 // 171 «Aber diesmal habe ich mich nicht versteckt.»: yo de pie junto a la ventana, sin olla, abriendo las cortinas
 shot(217.90, 'F', null, L => { zimmerS(L, { h: .5, fill: 18 }); const k = easeInOut(clamp(L.k * 1.5)); MZ.CURT[0].position.x = -4 - k * 1.5; MZ.CURT[1].position.x = 4 + k * 1.5; const c = pose(ich, ZX, 0, -8, PI, L, { aLx: 1.6, aRx: 1.6, aLz: lerp(.2, .9, k), aRz: lerp(.2, .9, k), aLe: .3, aRe: .3 }, 'determined', { mouth: 'smile' }); hair(.2);
   cm([ZX + 3, 7.6, 4, ZX, 6.4, -8, 46], [ZX + 2.4, 7.4, 2.6, ZX, 6.4, -8, 44], L.k); }, [[.1, 'cloth', .6]]);
 // 172 «nicht versteckt.»: el armario abierto y vacío, la olla en el suelo
 shot(218.80, 'I', null, L => { zimmerS(L, { h: .5, fill: 18 }); MZ.DL.rotation.y = -1.5; MZ.DR.rotation.y = 1.5; show(TOPF, ZX + 8, .8, 2, .4, 1); TOPF.rotation.z = 1.4; cm([ZX - 2, 7, 8, ZX + 10, 5, -1, 46], [ZX - 1, 6.6, 6.6, ZX + 10, 5, -1, 44], L.k); pop2('tag', 'NICHT VERSTECKT', W / 2, H * .16, L, .2, .8); }, [[.1, 'boing_metal', .4]]);
 // 173 «Ich winkte,»: desde fuera, a través del cristal: yo saludo con la mano, sonriendo
-shot(220.17, 'S', null, L => { stadtS(L); lp(0, -19, 7, MYZ + 2.4, 30, 0xffc880, 16); const c = pose(ich, -20.2, 0, MYZ + 3.4, PI / 2, L, { ...waveP(L.T) }, 'happy', { mouth: 'open_smile' }); hair(.3); wach(L, -8.5, MYZ + 2.4, -PI / 2, { lean: .3, headX: .4 });
-  cm([-12, 6.2, MYZ + 6, -19.5, 6, MYZ + 3.2, 40], [-12.6, 6.2, MYZ + 5.6, -19.5, 6, MYZ + 3.2, 38], L.k); }, [[.1, 'cloth', .4]]);
+shot(220.17, 'S', null, L => { stadtS(L); lp(0, -19, 7, MYZ + 2.4, 30, 0xffc880, 16); const c = pose(ich, -20.2, 0, MYZ + 3.7, PI / 2, L, { ...waveP(L.T) }, 'happy', { mouth: 'open_smile' }); hair(.3); GW.MYW.userData.curt.forEach((q, i) => q.position.x = (i ? 1 : -1) * 3.4);
+  cm([-9, 6.6, MYZ + 4.6, -19.8, 6.2, MYZ + 2.4, 40], [-9.8, 6.6, MYZ + 3.2, -19.8, 6.2, MYZ + 2.4, 38], L.k); }, [[.1, 'cloth', .4]]);
 // 174 «und es winkte zurück.»: el Wächter levanta su mano larguísima y me devuelve el saludo; sus ojos, suaves (final, zoom lento)
-shot(220.69, 'B', 'slow', L => { stadtS(L); lp(0, -19, 7, MYZ + 2.4, 30, 0xffc880, 16); wach(L, -8.5, MYZ + 2.4, -PI / 2 + .3, { lean: .25, headX: .3, headZ: .2, aR: [2.6, .5 + Math.sin(L.T * 6) * .35, .4, .2], eyes: .9 }); const c = pose(ich, -20.2, 0, MYZ + 3.4, PI / 2, L, { ...waveP(L.T) }, 'happy', { mouth: 'open_smile' }); hair(.3);
+shot(220.69, 'B', 'slow', L => { stadtS(L); lp(0, -19, 7, MYZ + 2.4, 30, 0xffc880, 16); wach(L, -8.5, MYZ + 2.4, -PI / 2 + .3, { lean: .25, headX: .3, headZ: .2, aR: [2.6, .5 + Math.sin(L.T * 6) * .35, .4, .2], eyes: .9 }); const c = pose(ich, -20.2, 0, MYZ + 2.4, PI / 2, L, { ...waveP(L.T) }, 'happy', { mouth: 'open_smile' }); hair(.3); GW.MYW.userData.curt.forEach((q, i) => q.position.x = (i ? 1 : -1) * 3.4);
   cm([14, 4, MYZ + 22, -10, 10, MYZ + 2, 50], [12, 4, MYZ + 19, -10, 10, MYZ + 2, 48], L.k); DARK = clamp((L.lt - 1.1) / .4) * .9; }, [[.1, 'piano_note', .6], [.5, 'lullaby', .4]]);
 
 

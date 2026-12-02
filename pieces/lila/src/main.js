@@ -188,7 +188,7 @@ function grietas(x, z, R, tint = 1, glow = 2.2) { CRK.uC.value.set(x, z); CRK.uR
 function zimmerS(L, o = {}) { use('MZ'); inside(o.h ?? .4, o.fill ?? 16); FILL.color.setRGB(1, .82, .62); lp(0, ZX + 7, 9, -9, 26, 0xffc870, 22); lp(1, ZX - 2, 9, -14, 22, 0x7a9aff, 30); scene.fog.density = .0001; }
 function salonS(L) { use('SA'); inside(.95, 36); FILL.color.setRGB(1, .95, .9); lp(0, FX, 13, -8, 40, 0xfff0e0, 30); }
 function amtS(L, o = {}) { use('AM'); inside(o.h ?? .32, o.fill ?? 12); FILL.color.setRGB(1, .84, .66); lp(0, AX, 13, 0, o.lamp ?? 30, 0xffc070, 30); lp(1, AX - 6, 10, -16, 18, 0x6a8aff, 26); CRK.uTime.value = L.T; }
-function schachtS(L) { use('SC'); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
+function schachtS(L) { use('SC'); SC.eyes.forEach(e => e.scale.set(1.3, .5, .03)); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
