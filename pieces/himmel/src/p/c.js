@@ -10,7 +10,7 @@ shot(112.05, 'S', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { aLx
   [[.1, 'clock_tick', .4]]);
 // 83 «Stattdessen hat sie mich etwas Seltsames gefragt»: yo entro en el salón; ella me mira por encima de las gafas
 shot(113.21, 'C', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { aLx: .4, aRx: .4 }); cara(oma, L.T, { expr: 'sus', mouth: 'flat' }); walk(ich, L, OSX + 2.6, 3, 2.8, 1.8, 0, { expr: 'happy', mouth: 'smile' });
-  cm([OSX - 4, 7, 10, OSX + 6, 4.5, -4, 46], [OSX - 3, 6.6, 9, OSX + 6, 4.5, -4, 44], L.k); },
+  cm([OSX + 12, 6, -2, OSX + 4, 4.5, 1, 46], [OSX + 11.5, 6, -2.5, OSX + 4, 4.5, 1, 44], L.k); },
   [[0, 'footsteps_wood', .5]]);
 // 84 «Seltsames gefragt»: primer plano de la Oma inclinándose hacia delante
 shot(114.35, 'I', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .2 + easeOut(clamp(L.lt / .6)) * .15, aLx: .4, aRx: .4 }); talk(oma, L.T, L.t0, L.t1, 'sus');
@@ -75,7 +75,7 @@ shot(138.00, 'R', null, L => { marktS(L, 'night', { fest: true, lonas: false, fi
   [[0, 'boom', .5]]);
 // 101 «Ich habe nach oben gezeigt»: señalo al cielo; Lotte a mi lado con la cámara
 shot(138.71, 'W', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); ges(ich, MKX - 6, 0, 10, PI * .9, L, 'senalar', 0, 'determined', {}, { aRx: 0 }); actuar(ich, L.lt, [[0, UPP]], { T: L.T }); pose(lotte, MKX - 2.4, 0, 10.6, PI * .9, L, { headX: -.3 }, 'happy', { mouth: 'o' });
-  crowdBox(L, MKX - 30, MKX + 30, 18, 40, 16, 9, { mode: 'look' }); cm([MKX - 3, 3, -4, MKX - 4, 8, 12, 48], [MKX - 3, 3.4, -2, MKX - 4, 8.4, 12, 46], L.k); },
+  crowdBox(L, MKX - 30, MKX + 30, 18, 40, 16, 9, { mode: 'look' }); cm([MKX - 4, 4, 1, MKX - 4.5, 6.5, 10.4, 46], [MKX - 4, 4.2, 2, MKX - 4.5, 6.8, 10.4, 44], L.k); },
   [[.1, 'whoosh_soft', .4]]);
 // 102 «und einer nach dem anderen hat die Augen geschlossen»: una fila de Langen en el cielo nocturno cierran los ojos uno tras otro
 shot(140.21, 'C', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); LG.slice(0, 7).forEach((g, i) => lang(g, L, MKX - 90 + i * 30, 76 + (i % 2) * 8, -60 - (i % 3) * 10, 0, .9, { lid: lidK(L, .1 + i * .22, .22) }));
@@ -140,4 +140,4 @@ shot(160.63, 'C', null, L => { marktS(L, 'night', { fest: true, lonas: false, fi
   cm([MKX + 40, 20, 60, MKX, 40, -40, 56], [MKX + 37, 20, 56, MKX, 42, -40, 54], L.k); },
   [[.1, 'crowd_gasp', .5]]);
 // 119 «und sie kamen langsam näher»: el cielo de ojos baja despacio
-shot(161.37, 'W', 'slow', L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); lila(.6); AUGEN.set(L.T, 1, easeIn(L.k) * .6 + .1, V(MKX, 0, 0), 2600); cm([MKX, 4, 30, MKX, 60, -60, 58], [MKX, 4, 30, MKX, 54, -60, 54], L.k); });
+shot(161.37, 'W', 'slow', L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); lila(.6); AUGEN.set(L.T, 1, easeIn(L.k) * .6 + .1, V(MKX, 0, 0), 2600); cm([MKX + 13, 4, 34, MKX, 60, -60, 58], [MKX + 13, 4, 34, MKX, 54, -60, 54], L.k); });

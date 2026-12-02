@@ -132,9 +132,9 @@ shot(42.07, 'W', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); s
   cm([S_.x + 6, 4, S_.z + 22, S_.x, 6, S_.z, 46], [S_.x + 5, 10, S_.z + 20, S_.x, 8, S_.z, 44], L.k); },
   [[0, 'swoosh_up', .5], [.4, 'wood_creak', .4]]);
 // 33 «Für fünfzig Euro am Tag»: el alcalde me da un billete; 50 € salta
-shot(44.31, 'C', null, L => { marktS(L); bajoLona(.5); const t = L.lt; ges(bm, MKX - 20, 0, 13, PI * .85, L, 'dar', 0, 'happy', { mouth: 'smile' }); ges(ich, MKX - 22.5, 0, 9, .35, L, 'coger', .15, 'happy', { mouth: 'open_smile', eyes: 'happy' });
+shot(44.31, 'C', null, L => { marktS(L); bajoLona(.5); const t = L.lt; ges(bm, MKX - 18.4, 0, 10.6, -PI / 2 - .3, L, 'dar', 0, 'happy', { mouth: 'smile' }); ges(ich, MKX - 22.5, 0, 9.4, PI / 2 - .2, L, 'coger', .15, 'happy', { mouth: 'open_smile', eyes: 'happy' });
   pop3('gold', '50 €', V(MKX - 21, 8.5, 11), L, .15, 1.1); COINS.slice(0, 5).forEach((c, i) => { const tt = Math.max(0, t - .2 - i * .05); show(c, MKX - 21 + (i - 2) * .6, 6 + tt * 6 - 9 * tt * tt, 11 + i * .2, 0, 1).rotation.set(PI / 2 + tt * 8, tt * 5, 0); if (c.position.y < .2) c.position.y = .2; });
-  cm([MKX - 31, 6, 6, MKX - 21, 4.5, 11, 42], [MKX - 30, 6, 6.5, MKX - 21, 4.5, 11, 40], L.k); },
+  cm([MKX - 20.5, 5, 22, MKX - 20.5, 4.5, 10, 42], [MKX - 20.5, 5, 21, MKX - 20.5, 4.5, 10, 40], L.k); },
   [[.15, 'cash', .7], [.3, 'coins', .6]]);
 // 34 «sitze ich auf dem Marktplatz»: plano general de la plaza cubierta de lonas, yo arriba en el Hochsitz
 shot(45.49, 'S', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); sit(ich, S_.x, S_.y + 7.4, S_.z + .4, .35, L, { headX: -.2 }); cara(ich, L.T, { expr: 'neutral' });
@@ -166,5 +166,5 @@ shot(52.40, 'R', null, L => { marktS(L, 'day', { lonas: false }); lang(HERB, L, 
   [[.1, 'pop', .5]]);
 // 41 «weil er immer über Herberts Bäckerei hängt»: Herbert (el panadero) barre delante de su tienda; arriba, Herbert el Langen
 shot(53.10, 'F', null, L => { marktS(L); const z0 = 14; const j = Math.sin(L.T * 6); pose(herbert, MKX + 64, 0, z0, -PI / 2 + .6, L, { aLx: .9 + j * .3, aRx: .7 + j * .3, aLe: .4, aRe: .6, lean: .15 }, 'happy', { mouth: 'smile' });
-  lang(HERB, L, MKX + 72, 58, z0, -PI / 2, .9, { look: [0, -.6] }); cm([MKX + 30, 10, z0 + 12, MKX + 70, 26, z0, 50], [MKX + 34, 11, z0 + 10, MKX + 70, 28, z0, 48], L.k); },
+  lang(HERB, L, MKX + 66, 50, z0, -PI / 2, .8, { look: [0, -.6] }); MK.LONAS.forEach(l => { if (l.x > 40) { l.g.visible = false; } }); cm([MKX + 40, 5, z0 + 6, MKX + 64, 22, z0, 54], [MKX + 42, 5.5, z0 + 5, MKX + 64, 24, z0, 52], L.k); },
   [[0, 'broom', .5], [.5, 'bakery_bell', .4]]);

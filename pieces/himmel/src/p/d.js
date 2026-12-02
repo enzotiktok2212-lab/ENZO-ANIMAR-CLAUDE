@@ -18,7 +18,7 @@ shot(169.50, 'Z', 'slow', L => { marktS(L, 'night', { lonas: false, fill: 10 });
 // 125 «Denn jedes Mal, wenn ich auf einen gezeigt habe»: sepia: señalo al Langen justo encima de la cola de gente
 shot(171.10, 'G', null, L => { hausS(L, 'night', { fill: 18 }); recuerdo(.8); ges(ich, HSX - 3, 0, 18, 0, L, 'senalar', 0, 'happy', { mouth: 'smile' }, { aRx: 0 }); actuar(ich, L.lt, [[0, UPP]], { T: L.T });
   for (let i = 0; i < 8; i++) pose(EX[i], HSX + 2 + i * 3.2, 0, 42, -PI / 2, L, {}, 'happy'); lang(LANG, L, HSX + 10, 44, 30, 0, .9, { lid: lidK(L, .7, .3) });
-  cm([HSX - 6, 6, 50, HSX + 6, 24, 26, 54], [HSX - 5, 6, 48, HSX + 6, 26, 26, 52], L.k); },
+  cm([HSX - 8, 4, 26, HSX + 6, 26, 28, 52], [HSX - 7.5, 4, 25, HSX + 6, 27, 28, 50], L.k); },
   [[.7, 'eyelid', .5]]);
 // 126 «habe ich ihm verraten»: cenital: la cola de gente y la sombra de una mano enorme sobre ellos
 shot(172.62, 'R', null, L => { hausS(L); lila(.4); for (let i = 0; i < 14; i++) pose(EX[i], HSX + i * 3.2, 0, 42, -PI / 2, L, {}, 'happy'); lang(LANG, L, HSX + 20, 30, 42, 0, 1, { reachL: .6, reachR: .6 });
@@ -32,7 +32,7 @@ shot(175.15, 'S', null, L => { omaS(L); DARK = .15; sit(oma, OSX + 8, 3.9, -8.4,
   [[.1, 'sad_sting', .5]]);
 // 129 «Im selben Moment gingen die Lichter aus»: las guirnaldas y farolas se apagan una a una
 shot(176.44, 'W', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 26 }); lila(.6); const k = clamp(L.lt / 1.2); DARK = k * .45; MK.LAMPS.forEach((l, i) => l.userData.lamp.material.emissiveIntensity = (i / 7 > k ? 3 : .05)); FILL.intensity *= 1 - k * .7;
-  crowdBox(L, MKX - 30, MKX + 30, 0, 30, 20, 21, { mode: 'shock' }); cm([MKX, 14, 50, MKX, 8, -20, 52], [MKX, 13, 46, MKX, 8, -20, 50], L.k); },
+  crowdBox(L, MKX - 30, MKX + 30, 0, 30, 20, 21, { mode: 'shock' }); cm([MKX + 8, 14, 50, MKX, 8, -20, 52], [MKX + 8, 13, 46, MKX, 8, -20, 50], L.k); },
   [[.1, 'power_down', .8], [.5, 'crowd_gasp', .5]]);
 // 130 «und die Musik verstummte»: el altavoz del escenario se apaga; una nota cae
 shot(178.14, 'F', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 8 }); lila(.8); DARK = .45; burstAt(scene, 'notes', L.lt * .5, [MKX + 10, 6, -51], { size: 1.2 }); cm([MKX + 14, 5.5, -42, MKX + 10, 4.6, -51, 40], [MKX + 13, 5.5, -43, MKX + 10, 4.6, -51, 38], L.k); },

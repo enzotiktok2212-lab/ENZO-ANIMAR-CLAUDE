@@ -10,7 +10,7 @@ shot(43.15, 'Z', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); s
 shot(54.00, 'C', null, L => { marktS(L); ges(herbert, MKX + 64, 0, 14, -PI / 2 + .9, L, 'saludar', 0, 'happy', { mouth: 'open_smile' }, { headX: .3 }); onBody(herbert, 13, 0, .08, 42, L.k, 11.5); },
   [[.1, 'hello_m', .4]]);
 // «Seitdem hängt das Bild» (2): Lotte en la cama, abrazada a la almohada, mira el dibujo
-shot(61.40, 'W', null, L => { lzS(L, { lamp: 24 }); lie(lotte, LZX - 9, -2, 4.15, L, { aLx: 1.2, aRx: 1.2, aLe: 1.6, aRe: 1.6, headX: -.4 }); cara(lotte, L.T, { expr: 'happy', eyes: 'happy', mouth: 'smile' }); const h = hp(lotte); cm([h.x + 3, h.y + 3, h.z + 3, h.x, h.y + .4, h.z - 1, 40], [h.x + 2.6, h.y + 2.8, h.z + 2.6, h.x, h.y + .4, h.z - 1, 38], L.k); },
+shot(61.40, 'W', null, L => { lzS(L, { lamp: 24 }); lie(lotte, LZX - 9, -2, 4.9, L, { aLx: 1.2, aRx: 1.2, aLe: 1.6, aRe: 1.6, headX: -.4 }); cara(lotte, L.T, { expr: 'happy', eyes: 'happy', mouth: 'smile' }); const h = hp(lotte); cm([h.x + 3, h.y + 3, h.z + 3, h.x, h.y + .4, h.z - 1, 40], [h.x + 2.6, h.y + 2.8, h.z + 2.6, h.x, h.y + .4, h.z - 1, 38], L.k); },
   [[.1, 'sigh_happy', .4]]);
 // «will sie ihn in echt sehen» (2): el dibujo de la luna, de cerca (la carita de la luna)
 shot(63.50, 'S', 'slow', L => { lzS(L, { lamp: 30 }); cm([LZX - 9, 10.2, -5, LZX - 9, 10.2, -11.7, 40], [LZX - 9, 10.2, -7.5, LZX - 9, 10.2, -11.7, 36], L.k); });
@@ -25,8 +25,8 @@ shot(76.80, 'F', null, L => { hausS(L, 'night', { fill: 20 }); pose(lotte, HSX +
 shot(78.70, 'C', null, L => { hausS(L, 'night', { fill: 18 }); lang(LANG, L, HSX, 44, -8, 0, 1, { look: [0, -.8], brow: .2 }); const f = faceOf(LANG); cm([HSX + 2, 4, 18, f.x, f.y, f.z, 48], [HSX + 2, 4, 17, f.x, f.y, f.z, 46], L.k); },
   [[.1, 'low_drone', .4]]);
 // «Am nächsten Tag wusste es die ganze Schule» (2): dos compañeros boquiabiertos
-shot(87.20, 'W', null, L => { klasseS(L); for (const [c, x, ex] of [[KIDS[4], -1.6, 'o'], [KIDS[5], 1.6, 'grimace']]) { pose(c, KLX + x, 0, 2, PI, L, { aLx: .8, aRx: .8, aLe: 1.6, aRe: 1.6 }, 'shock', { mouth: ex }); }
-  cm([KLX, 3.6, -4.5, KLX, 3.4, 2, 42], [KLX, 3.6, -4, KLX, 3.4, 2, 40], L.k); },
+shot(87.20, 'W', null, L => { klasseS(L); for (const [c, x, ex] of [[KIDS[4], 4, 'o'], [KIDS[5], 7, 'grimace']]) { pose(c, KLX + x, 0, -8.5, 0, L, { aLx: .8, aRx: .8, aLe: 1.6, aRe: 1.6 }, 'shock', { mouth: ex }); }
+  cm([KLX + 5.5, 3.6, -1.5, KLX + 5.5, 3.4, -8.5, 42], [KLX + 5.5, 3.6, -2, KLX + 5.5, 3.4, -8.5, 40], L.k); },
   [[.1, 'kids_wow', .5]]);
 // «Das hat den Bürgermeister auf eine Idee gebracht» (2): primer plano del alcalde sonriendo, «IDEE!»
 shot(99.40, 'Z', 'punch', L => { hausS(L); ges(bm, HSX + 6, 0, 42, -PI / 2 + .6, L, 'senalar', 0, 'happy', { mouth: 'open_smile', eyes: 'happy' }, { aRx: 0 }); pop3('gold', 'IDEE!', V(HSX + 6, 9, 42), L, .1, 1); onFace(bm, 5.4, -.2, .4, 42, L.k, 4.6); },
@@ -38,7 +38,7 @@ shot(109.60, 'S', null, L => { marktS(L); bajoLona(.5); ges(ich, MKX + 2.2, 0, 1
 shot(126.40, 'C', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .2 }); cara(oma, L.T, { expr: 'sad', mouth: 'frown' }); onFace(oma, 4, -.2, -.5, 40, L.k, 3.5); },
   [[.1, 'clock_tick', .4]]);
 // «siebenhundert Leute» (2): caras de la multitud, felices, en contrapicado
-shot(129.80, 'R', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); crowdBox(L, MKX - 8, MKX + 8, 14, 20, 8, 23, { mode: i => i % 2 ? 'cheer' : 'clap', face: V(MKX, 3, 30) }); cm([MKX, 2.5, 30, MKX, 5, 16, 50], [MKX, 2.6, 29, MKX, 5.4, 16, 48], L.k); },
+shot(129.80, 'R', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); crowdBox(L, MKX + 5, MKX + 21, 14, 20, 8, 23, { mode: i => i % 2 ? 'cheer' : 'clap', face: V(MKX + 13, 3, 25) }); cm([MKX + 13, 2.5, 25, MKX + 13, 5, 16, 50], [MKX + 13, 2.6, 24.4, MKX + 13, 5.4, 16, 48], L.k); },
   [[.1, 'crowd_cheer', .5]]);
 // «ein Foto unter den Sternen» (2): la cámara rosa en las manos de Lotte, de cerca
 shot(133.50, 'F', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); ges(lotte, MKX - 4, 0, 20, PI * .9, L, 'coger', 0, 'happy', { eyes: 'happy', mouth: 'smile' }); attach(KAMERA, lotte.aR.hand, [0, -.6, .3], [0, 0, 0], .9);
@@ -60,7 +60,7 @@ shot(187.90, 'C', null, L => { marktS(L, 'night', { fest: true, lonas: false, fi
   [[.1, 'whisper', .4]]);
 // «Nur Lottes Kleid» (2): yo, de rodillas, cojo el vestido con las manos temblando
 shot(195.70, 'S', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 22 }); show(KLEID, MKX - 3.6, 0, 10.6, .4, 1); put(ich, MKX - 5, 0, 10.2, PI * .9 + .9); actuar(ich, 0, [[0, { crouch: 1.1, lLx: 1.2, lRx: .4, lLk: 1.8, lRk: 1.4, lean: .5, aLx: 1.2, aRx: 1.2, aLe: .6, aRe: .6, headX: .5, ...shiver(L.T, .7) }]], { T: L.T });
-  cara(ich, L.T, { expr: 'cry', eyes: 'cry' }); tears(ich, L.T); cm([MKX - 1.5, 4.5, 6, MKX - 4.4, 1.4, 10.4, 42], [MKX - 1.8, 4.2, 6.6, MKX - 4.4, 1.4, 10.4, 40], L.k); },
+  cara(ich, L.T, { expr: 'cry', eyes: 'cry' }); tears(ich, L.T); cm([MKX - 1, 5, 4.5, MKX - 4.4, 2, 10.4, 44], [MKX - 1.3, 4.8, 5, MKX - 4.4, 2, 10.4, 42], L.k); },
   [[.1, 'cloth', .5], [.4, 'sob', .5]]);
 // «Alle Langen hatten die Augen geschlossen» (2): plano más cerca de dos de ellos, quietos, ojos cerrados
 shot(199.10, 'R', null, L => { marktS(L, 'night', { lonas: false, fill: 10 }); lila(1); lang(DICK, L, MKX - 14, 72, -40, .2, 1, { lid: 1, sway: .3 }); lang(SCHL, L, MKX + 14, 72, -46, -.2, 1, { lid: 1, sway: .3 }); cm([MKX, 66, -4, MKX, 70, -42, 48], [MKX, 66, -6, MKX, 70, -42, 46], L.k); },
