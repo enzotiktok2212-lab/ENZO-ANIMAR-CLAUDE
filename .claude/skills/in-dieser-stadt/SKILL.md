@@ -114,3 +114,6 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - Dinero en pantalla: **caja registradora + lluvia de billetes** además de monedas (`namen`).
 - **Nitidez (dicho por el usuario 28-11, `koenigin`)**: todas las escenas **claras y nítidas**: nada borroso (bokeh/DOF muy suave o apagado en lo principal) ni demasiado brillante (bloom bajo, nada quemado a blanco).
 - **Guardar el progreso en la rama a cada paso (dicho por el usuario 28-11)**: commit + push tras cada avance (guion, voz, mundo, reparto, cada tanda de planos, revisión, mezcla, portadas) y `LOG.md` al día, para que si se acaba la cuenta otra sesión siga desde el repo. Vale para todos los proyectos.
+
+## 12. Lección de `spuren` (01-12-2026, dicho por el usuario)
+- **La esencia del original no se toca**: la regla/mecánica central (en `spuren`, las huellas de colores, qué significa cada color, que crezcan, las criaturas) se cuenta igual. Solo se cambian **datos irrelevantes** (edades, horas, años, excusas, objetos) y **algunos ambientes** donde pasan escenas (parking → gasolinera + vías + pinar; árbol → tronco caído). Parafrasear el resto sin inventar detalles nuevos sobre la mecánica.
