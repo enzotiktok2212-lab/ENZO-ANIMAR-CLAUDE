@@ -10,6 +10,7 @@ Guion: `episodios/por-que-e-chato/nascer-em-julho/` (referencia `referencia-es.t
 - Voz: `voice/narracao-original.mp3` → `voice/voice.wav` (97,4 s, pausas recortadas + 7 % más rápida), `voice/words.json`, `src/words.js`.
 - Escenas (`src/scenes.js`, `src/props-julho.js`, `src/timeline.js`), build y `tools/check.mjs --stills` revisado.
 
-## Falta
-1. `node tools/dump_cuts.mjs` → `python3 tools/sfx.py` (sonidos de escena de julho) → export con stems → `python3 tools/mix_dynamic.py`.
-2. Render 1080×1920, portada (`src/cover.js` + `node tools/cover.mjs`), `descricao.md`, entregar.
+## Hecho también
+- Efectos reales (`tools/sfx.py`, 301 sonidos), mezcla con la voz siempre encima (`tools/mix_dynamic.py`, -14 LUFS),
+  render 1080×1920 → `nascer-em-julho.mp4` (98,5 s), portada `capa-vertical.jpg` / `capa-quadrada.jpg` (la primera versión,
+  la que prefirió el usuario: Davi grande con la tarta en la playa al atardecer con fuegos), `descricao.md`. ENTREGADO.

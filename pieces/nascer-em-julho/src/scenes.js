@@ -430,7 +430,7 @@ scene('bankNotif', { z1: 1.05, z2: 1.35, ty: 1000 }, (p, lt) => {
   const mi = cue(p, 'mil');
   const b = heroV(540, FEET + 130 + bounceY(lt, mi, 60), 1.0, DV(25, { eyes: lt > mi ? 'happy' : 'wide', mouth: lt > mi ? 'shout' : 'o', arms: ['front', lt > mi ? 'high' : 'down'], look: 0,
     hold: (x, shY) => cbPhone(-230, shY + 120, 0.95, { rot: -0.15, bg: '#f3ecff', screen: () => { ctx.fillStyle = '#8a2be2'; ctx.fillRect(-60, -120, 120, 50); cbText('BANCO', 0, -86, 22, { color: '#fff', stroke: 0 }); cbText('+R$ 1.500', 0, 10, 24, { color: '#2f8a4a', stroke: 0 }); } }) }));
-  cbDefer(() => cbBankNotif(540, 540, 1, clamp((lt - cue(p, 'terço') + 0.15) / 0.35), '+R$ ' + Math.round(1500 * EZ.o3(clamp((lt - mi + 0.1) / 0.6))).toLocaleString('pt-BR'), 'TERÇO DE FÉRIAS'));
+  cbDefer(() => cbBankNotif(540, 540, 1, clamp((lt - cue(p, 'terço') + 0.15) / 0.35), '+R$ ' + Math.round(1500 * EZ.o3(clamp((lt - cue(p, 'terço') + 0.1) / 1.2))).toLocaleString('pt-BR'), 'TERÇO DE FÉRIAS'));
   if (lt > mi) { cbRealRain(lt - mi, 14, 'bn', { vals: [100, 50], s: 0.55 }); sparkRing(b.head[0], b.head[1], b.r * 1.7, 6, 18); }
 });
 // everyone counts the days to the holidays… you were born in them

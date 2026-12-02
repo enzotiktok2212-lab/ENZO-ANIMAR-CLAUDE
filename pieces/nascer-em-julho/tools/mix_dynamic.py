@@ -16,7 +16,7 @@ SR = 48000
 VOICE_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 else -8.0
 SFX_DB = float(sys.argv[3]) if len(sys.argv) > 3 else -10.0
-DUR = 87.5
+DUR = 98.5
 
 
 def load(path):
