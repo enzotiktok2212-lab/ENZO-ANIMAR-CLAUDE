@@ -292,7 +292,7 @@ function renderAt(T) {
   if (tr === 'B') { octx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; octx.fillRect(0, 0, W, H); }
   if (TINT) { octx.fillStyle = TINT; octx.fillRect(0, 0, W, H); }
   if (DARK > 0) { octx.fillStyle = `rgba(0,0,0,${DARK})`; octx.fillRect(0, 0, W, H); }
-  for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
+  if (!QS.get('nocap')) { for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T); }
 }
 antiParpadeo(scene, o => !!o.userData.castRoot);
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
