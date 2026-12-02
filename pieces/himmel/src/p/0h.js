@@ -11,3 +11,13 @@ const pop3 = (kind, text, w3, L, t0 = 0, sc = 1) => { if (L.lt >= t0) badge3(kin
 function lang(Lg, L, x, y, z, ry = 0, s = 1, st = {}) { const topY = y + (Lg.Lb + 5.4 * Lg.s + 2) * s; placeLanger(Lg, x, topY, z, ry, s); langerAt(Lg, L.T, st); return Lg; }
 // cierre de párpados entre t0 y t0 + d (0 → 1)
 const lidK = (L, t0, d = .35) => easeInOut(clamp((L.lt - t0) / d));
+function recuerdo(a = 1) { BW = .6 * a; TINT = `rgba(120,80,30,${(.14 * a).toFixed(3)})`; }
+function lila(a = 1) { TINT = `rgba(70,20,110,${(.22 * a).toFixed(3)})`; }
+// mirar arriba (cabeza hacia atrás)
+const LOOKUP = { headX: -.62, lean: -.1, aLx: .15, aRx: .15 };
+// Fernglas (prismáticos) en las manos
+function fernglas(ch) { const g = KAMERA; attach(g, ch.aR.hand, [ -.9, -.3, .6], [0, 0, 0], .8); }
+// lluvia alrededor de la cámara
+function regenAn(L, c, r = 22, h = 40) { REGEN.visible = true; REGEN.userData.set(c, L.T, { r, h }); }
+// la lona rota de la Gasse (z = 185): 0 = casi entera, 1 = con agujero
+function rotaLona(i) { RIPL.forEach(l => { l.visible = false; HIDDEN.push(l); }); RIP[i].visible = true; }

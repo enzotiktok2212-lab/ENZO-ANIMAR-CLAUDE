@@ -52,8 +52,11 @@ const OLF_ = 0;
 const LZX = 7000, OSX = 8500, KLX = 10000;
 const GA = gasse(scene), MK = markt(scene), SPL = spielplatz(scene), UH = unserHaus(scene);
 const LZ = kinderzimmer(scene, LZX), OST = omaStube(scene, OSX), KL = klasse(scene, KLX);
-const MONDB = mondBild(); LZ.g.add(MONDB); MONDB.position.set(-4, 10.5, -11.7);
+const MONDB = mondBild(); LZ.g.add(MONDB); MONDB.position.set(-9, 10.2, -11.7);
 KL.desks.forEach((d, i) => { const b = grauBild(i + 1); b.rotation.x = -PI / 2 + .25; b.position.set(-1, 3.95, .1); d.add(b); });
+const RIP = [.02, .16].map(r => { const m = plane_(GA.g, 0, 17, 185, 23.2, 13.3, { ci: 1, seed: 5, sag: 1.4, hole: { x: 0, z: .05, r } }); m.visible = false; return m; });
+const RIPL = GA.LONAS.filter(l => Math.abs(l.position.z - 185) < 3);
+const REGEN = regen(scene, 1800); REGEN.visible = false;
 const AUGEN = augenHimmel(scene, 2600), HAENG = haengende(scene, 700);
 const NUBEN = await cloudLayer({ n: 34, y: 170, r: 650, size: [140, 280] }); scene.add(NUBEN.group);
 const SETS = { GA: GA.g, MK: MK.g, SP: SPL.g, UH: UH.g, LZ: LZ.g, OS: OST.g, KL: KL.g };
@@ -92,6 +95,7 @@ const KASSE = P_(new THREE.Group()); { box(2.4, 1.6, 1.6, mat(0x2a6ad8, { roughn
 const KAMERA = P_(new THREE.Group()); { box(1.4, 1, .6, mat(0xd86aa8, { roughness: .4 }), .15, KAMERA, 0, 0, 0); cyl(.35, .35, .4, mat(0x1a1a1a, { metalness: .6 }), 16, KAMERA, 0, 0, .45).rotation.x = PI / 2; }
 const COINS = Array.from({ length: 10 }, () => { const c = cyl(.5, .5, .12, mat(0xffd23f, { metalness: .9, roughness: .2, emissive: 0x6a4a00, emissiveIntensity: .3 }), 18, null, 0, 0, 0); c.rotation.x = PI / 2; return P_(c); });
 const KLEID = P_(new THREE.Group()); { const k = mat(0xf6c83a, { roughness: .85 }); const b = box(2.6, .25, 3.2, k, .2, KLEID, 0, .15, 0); b.rotation.y = .3; const s = box(2.2, .3, 1.6, k, .2, KLEID, .6, .3, -1.8); s.rotation.y = -.5; }
+const MONDB2 = P_(mondBild());
 const SILH = P_(new THREE.Group()); // la silueta de Lotte (para el final), con su collar de estrella
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
@@ -113,7 +117,7 @@ function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { s
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.blob.scale.setScalar(1); c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of [...GA.LAMPS, ...MK.LAMPS]) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; MK.FEST.visible = false; NUBEN.group.visible = false; AUGEN.g.visible = false; HAENG.g.visible = false; LG.forEach(L => { L.root.visible = false; L.root.scale.setScalar(1); }); resetBursts(scene);
+  REGEN.visible = false; RIP.forEach(r => r.visible = false); SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of [...GA.LAMPS, ...MK.LAMPS]) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; MK.FEST.visible = false; NUBEN.group.visible = false; AUGEN.g.visible = false; HAENG.g.visible = false; LG.forEach(L => { L.root.visible = false; L.root.scale.setScalar(1); }); resetBursts(scene);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
 const HIDDEN = [];
