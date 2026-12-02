@@ -10,6 +10,6 @@ await p.route('http://pieza/**', r => { const f = path.join(root, decodeURICompo
   r.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
 p.on('pageerror', e => console.log('pageerror:', e.message));
 let i = 0;
-for (const q of qs) { await p.goto('http://pieza/recursos/prueba/index.html?' + q); await p.waitForFunction('window.READY === true', null, { timeout: 180000 });
+for (const q of qs) { await p.goto((process.env.PAGE || 'http://pieza/recursos/prueba/index.html') + '?' + q); await p.waitForFunction('window.READY === true', null, { timeout: 180000 });
   await (await p.$('#stage')).screenshot({ path: `${out}_${i++}.jpg`, quality: 85 }); console.log('ok', q); }
 await br.close();
