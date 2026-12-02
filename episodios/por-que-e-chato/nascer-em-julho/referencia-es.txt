@@ -1,0 +1,25 @@
+  0.0 Nacer en julio no es tan malo, naces un 20 de julio.
+  4.0 Todos dicen que tu cumpleaños va a ser en vacaciones.
+  6.6 Tus amigos de la escuela nunca van a ir a tu fiesta,
+  9.3 pero esa noche cae una tormenta de verano y en el hospital
+ 12.9 hasta los relámpagos parecen fuegos artificiales para ti.
+ 16.4 A los seis, el último día de clases te dan tu boleta
+ 19.7 y unos días después es tu cumpleaños.
+ 22.1 Sales de vacaciones y de fiesta al mismo tiempo.
+ 25.2 A los ocho, como no hay escuela,
+ 27.2 tus primos vienen a quedarse toda la semana.
+ 30.0 Tu cumpleaños no dura un día, dura siete.
+ 33.3 A los once, en vez de tarea, tienes alberca, helado y bici
+ 37.7 hasta que oscurece.
+ 38.9 A los quince, tu fiesta es en la playa.
+ 41.5 Mientras todos están en clases, tu estás partiendo pastel
+ 45.1 frente al mar.
+ 46.1 A los dieciocho, te vas de viaje con tus amigos y despiertas
+ 50.2 tu cumpleaños en otra ciudad.
+ 52.3 Y un dato raro, Julio se llama así por Julio César.
+ 55.6 Nació en este mes y le pusieron su nombre.
+ 58.2 A los veinticinco, cada año pides vacaciones justo en tu
+ 61.6 cumpleaños, ni tu jefe puede decirte que no.
+ 64.4 Mientras todos cuentan los días para las vacaciones,
+ 67.2 tú naciste en ellas y tú.
+ 69.5 ¿En qué mes naciste?

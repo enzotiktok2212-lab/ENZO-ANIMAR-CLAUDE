@@ -33,3 +33,8 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
   Referência: vídeo em espanhol (México) "Nacer en marzo no es tan malo" (61 s), mesma série de janeiro; transcrição em `referencia-es.txt`.
   Tradução fiel frase por frase, como janeiro (gancho idêntico): jacarandás roxos, desfile da primavera, Chichén Itzá no equinócio,
   dia e noite de 12 horas. "Puente" virou "feriadão"; "kínder" virou "prezinho".
+- `nascer-em-julho/` — "Nascer em julho não é tão ruim." Vídeo: `pieces/nascer-em-julho/`.
+  Referência: vídeo em espanhol (México) "Nacer en julio no es tan malo" (72 s), transcrição em `referencia-es.txt`.
+  Parafraseado frase por frase (gancho idêntico) e com valor comercial leve, dentro da história: nota de cinquenta do avô,
+  picolé da Kibon, Caloi nova, promoção da Azul, rosto de César numa moeda (44 a.C.), terço de férias na conta.
+  "Alberca" virou "piscina"; "boleta" virou "boletim"; férias de julho do Brasil no lugar das férias de verão do México.
