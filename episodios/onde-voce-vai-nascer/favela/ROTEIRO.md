@@ -58,9 +58,9 @@ Hoje, turista paga uns 150 reais pra andar nas suas ruas.
 
 | Momento | Cena | Card / título |
 | --- | --- | --- |
-| Gancho | Globo girando, pin desce no Brasil | «Onde você vai nascer dessa vez?» |
-| Favela · Rio | Zoom no Rio, pin na Rocinha | Rio de Janeiro |
-| 1 em 7 mil | Bilhete «Passagem pra vida» | 1 em 7.000 |
+| Gancho (igual aos episódios anteriores) | Globo-roleta sob o pin fixo (tique a cada gomo), para no Brasil, o Brasil vira bandeira | «Onde você vai nascer dessa vez?» → BRASIL + bandeira |
+| Favela · Rio | Zoom no Brasil e no Rio (anel amarelo), flash, panorama do morro | «Entre o morro e o mar» → RIO DE JANEIRO |
+| 1 em 7 mil | Bilhete «Bilhete pra vida» (contando de 0 a 7.000) | 1 em 7.000 |
 | Kauã | Kauã (chibi) acenando no alto de casas empilhadas, casa do vizinho embaixo | «sua casa» / «do vizinho» |
 | 1 em 4 · mil | Grade de bonequinhos (1 em 4 acende) → mapa com mil pontinhos | 1 em 4 · 1.000+ |
 | Planta | Morro antigo, 1897, Kauã encosta na planta: «Ai!» | 1897 · planta favela |

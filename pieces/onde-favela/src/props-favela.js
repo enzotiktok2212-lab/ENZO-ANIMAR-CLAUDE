@@ -309,8 +309,9 @@ function cbTicket(x, y, s, k, lines) {
   ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12; ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-360, -170, 720, 340, 30); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 7; ctx.strokeStyle = CB.line; ctx.stroke();
   ctx.save(); ctx.setLineDash([14, 12]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(46,31,28,0.35)'; ctx.beginPath(); ctx.moveTo(-360, -100); ctx.lineTo(360, -100); ctx.stroke(); ctx.restore();
-  cbText('PASSAGEM PRA VIDA', 0, -122, 32, { color: '#a08a7a', stroke: 0 });
-  cbText(lines[0], 0, -42, 44, { color: CB.line, stroke: 0 });
+  cbText('BILHETE PRA VIDA', 0, -122, 32, { color: '#a08a7a', stroke: 0 });
+  if (lines[0].startsWith('Brasil')) { const tw = cbTextW(lines[0], 44); opFlagBR(-tw / 2 - 74, -74, 56, 38); ctx.lineWidth = 3; ctx.strokeStyle = CB.line; ctx.strokeRect(-tw / 2 - 74, -74, 56, 38); cbText(lines[0], 18, -42, 44, { color: CB.line, stroke: 0 }); }
+  else cbText(lines[0], 0, -42, 44, { color: CB.line, stroke: 0 });
   cbText(lines[1], 0, 76, 110, { color: '#ff9f2e', stroke: 12 });
   cbText(lines[2], 0, 140, 34, { color: '#6a5a50', stroke: 0 });
   ctx.restore();

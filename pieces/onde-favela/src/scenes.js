@@ -36,39 +36,119 @@ const cardIn = (lt, t0) => inK(lt, t0, 0.3);
 const dustPuff = (x, y, lt, t0, n = 5) => { if (lt < t0 || lt > t0 + 0.6) return; const u = (lt - t0) / 0.6; for (let i = 0; i < n; i++) { const a = Math.PI + i / (n - 1) * Math.PI; ctx.save(); ctx.globalAlpha = 1 - u; cbShape(cbP.ell(x + Math.cos(a) * 140 * u, y + Math.sin(a) * 40 * u, 30 + 30 * u, 22 + 20 * u), '#e8e0d2', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } };
 const runX = (lt, a, b, d = 1.2, t0 = 0) => lerp(a, b, EZ.io(clamp((lt - t0) / d)));
 
-// ---------------------------------------------------------------- 1 HOOK: the globe spins fast, slows, a pin slams on Rio, the question
-scene('hookGlobe', { z1: 1.0, ty: 960 }, (p, lt) => {
-  setSpace(lt);
-  const spin = EZ.o3(clamp(lt / 1.5)), lon0 = lerp(160, RIO[0], spin), lat0 = lerp(10, RIO[1] * 0.6, spin);
-  const gp = cbGlobe(540, 1000, 400 + 30 * spin, lon0, lat0);
-  focusAt(540, 1000, 330, 'globe');
-  const pk = clamp((lt - 1.05) / 0.25);
-  if (pk > 0 && gp.vis) { const drop = (1 - EZ.back(pk)) * -300; cbPin(gp.x, gp.y + drop, 0.9 + 0.2 * Math.exp(-(lt - 1.3) * 8) * (lt > 1.3)); if (lt > 1.28) { ctx.save(); ctx.globalAlpha = clamp(1 - (lt - 1.28) * 2); cbRing(gp.x, gp.y, 60 + (lt - 1.28) * 300, 20 + (lt - 1.28) * 90, '#ffd23f', 1); ctx.restore(); } }
-  for (let i = 0; i < 6; i++) { const u = mod(lt * 1.6 + i / 6, 1); ctx.save(); ctx.globalAlpha = (1 - u) * 0.5; cbLine([[540 + Math.cos(i) * (470 + u * 200), 1000 + Math.sin(i) * (470 + u * 200)], [540 + Math.cos(i) * (500 + u * 260), 1000 + Math.sin(i) * (500 + u * 260)]], { w: 8, c: '#bfe0ff' }); ctx.restore(); }
-  cbDefer(() => {
-    bigText('ONDE VOCÊ VAI', 540, 420, 90, inK(lt, 0.0, 0.22), { color: '#fff', rot: -0.03 });
-    bigText('NASCER DESSA VEZ?', 540 + shake(lt, 0.9, 7), 535, 90, inK(lt, 0.55, 0.22), { color: CB.yellow, rot: 0.02 });
-  });
-});
-// 2 "Numa favela. No Rio de Janeiro.": the globe zooms into Brazil, then the hill of colourful houses + the pin
-scene('zoomRio', { z1: 1.0, z2: 1.15, ty: 960 }, (p, lt, d) => {
-  if (p.setup === 1) {
-    setSpace(lt);
-    const z = EZ.i2(clamp(lt / 1.0)), r = 430 * Math.pow(9, z);
-    const gp = cbGlobe(540 + (RIO[0] + 43.2) * 0, 1000 + r * 0.0, r, RIO[0], RIO[1] * 0.98);
-    focusAt(540, 1000, 300, 'rio');
-    cbPin(gp.x, gp.y, 1.0 + 0.3 * z);
-    label('BRASIL', 540, 680, 60, cardIn(lt, 0.05), '#2fa36b', '#ffd23f', -0.04);
-    if (lt > 0.85) flashOver(lt, 0.85, 0.3, 0.8);
-  } else {
-    setFavela(lt, { sky: 'day', seed: 'rocA' });
-    const sl = TT - p.st, pk = clamp((sl - 0.05) / 0.3); cbPin(540, 760 - (1 - EZ.back(pk)) * 400, 1.3);
-    focusAt(540, 700, 150, 'pin');
-    for (let i = 0; i < 5; i++) { const u = mod(lt * 0.9 + i / 5, 1); ctx.save(); ctx.globalAlpha = 1 - u; cbRing(540, 760, 40 + u * 220, 14 + u * 70, '#ffd23f', 1); ctx.restore(); }
-    // a few kites over the hill
-    for (const [kx, ky, c, ph] of [[230, 520, '#ff5f8f', 0], [840, 470, '#5bc0ff', 1.3]]) { const x = kx + Math.sin(lt * 1.5 + ph) * 30, y = ky + Math.cos(lt * 1.9 + ph) * 20; cbShape(cbP.poly([[x, y - 50], [x + 36, y], [x, y + 50], [x - 36, y]]), c, { bb: [y - 50, y + 50], shade: 5, lw: 4 }); cbLine([[x, y + 50], [x + 30, y + 140], [kx + 60, 1100]], { curve: true, w: 2, c: '#5a4a40' }); }
+// ---------------------------------------------------------------- 1 THE SERIES OPENING (the same in every episode)
+// A globe-roulette on deep blue with stars: a red pin stays fixed, the globe spins two turns and slows down, the pin
+// flicks on every notch (tick-tick), it stops with Brazil under the pin (thud), Brazil fills with its flag, "BRASIL"
+// pops and the flag card rises; zoom into Brazil, then into Rio (ring), a flash and the city panorama with its name.
+const OP_INK = '#1f1a17', OP_Y = '#ffd21f';
+const OP = (() => { const w = (s, from = 0) => (WORDS.find((x) => x.t0 >= from - 0.02 && nrm(x.w).startsWith(nrm(s))) || { t0: 0 }).t0;
+  const tStop = w('Numa') - 0.05; return { tStop, tStick: tStop + 0.02, tZ1: tStop + 0.25, tZ2: tStop + 0.6, tPan: w('Rio', 2) - 0.06, NOTCH: 30 }; })();
+const OP_K3 = (t) => { const k = clamp(t / OP.tStop); return 1 - Math.pow(1 - k, 3); };
+const OP_TICKS = (() => { const th = (t) => -720 * (1 - OP_K3(t)), r = []; let last = Math.floor(th(0) / OP.NOTCH), lt = -1;
+  for (let t = 0; t <= OP.tStop; t += 1 / 600) { const c = Math.floor(th(t) / OP.NOTCH); if (c !== last) { last = c; if (t - lt > 0.04) { r.push(t); lt = t; } } } return r; })();
+const opFlick = (ticks, t) => { let lt = -9; for (const x of ticks) { if (x <= t) lt = x; else break; } return -22 * Math.exp(-(t - lt) / 0.045); };
+const BR_C = [-52.5, -13.5];
+const OP_GRAT = D3.geoGraticule10();
+// a Lilita title line, white with the thick ink stroke and the drop shadow of the series
+function opText(str, x, y, size, color = '#fff', stroke = 12, maxW = 1000) {
+  ctx.save(); ctx.font = `${size}px Lilita, ${CB.font}`; const m = ctx.measureText(str).width; if (m > maxW) { ctx.translate(x, y); ctx.scale(maxW / m, maxW / m); ctx.translate(-x, -y); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.letterSpacing = '1px';
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowOffsetY = 8; ctx.lineWidth = stroke; ctx.strokeStyle = OP_INK; ctx.strokeText(str, x, y);
+  ctx.shadowColor = 'transparent'; ctx.fillStyle = color; ctx.fillText(str, x, y); ctx.restore();
+}
+function opBg(seed) {
+  const g = ctx.createRadialGradient(540, 1056, 0, 540, 1056, 1150); g.addColorStop(0, '#2a4fa8'); g.addColorStop(0.55, '#16296a'); g.addColorStop(1, '#0c1640');
+  ctx.fillStyle = g; ctx.fillRect(-600, -600, W + 1200, H + 1200);
+  const R = RNG('opstars' + seed); ctx.fillStyle = '#fff';
+  for (let i = 0; i < 90; i++) { const x = Math.floor(R.r(0, 1080)), y = Math.floor(R.r(0, 1920)), r = 1.5 + R.r(0, 2.5); ctx.globalAlpha = 0.3 + R.r(0, 0.6); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+// the Brazilian flag in a box (x, y, w, h)
+function opFlagBR(x, y, w, h) {
+  ctx.save(); ctx.fillStyle = '#1e9e46'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = '#ffd520'; ctx.beginPath(); ctx.moveTo(x + w * 0.08, y + h / 2); ctx.lineTo(x + w / 2, y + h * 0.1); ctx.lineTo(x + w * 0.92, y + h / 2); ctx.lineTo(x + w / 2, y + h * 0.9); ctx.closePath(); ctx.fill();
+  const r = Math.min(w, h) * 0.24; ctx.fillStyle = '#1f3f9e'; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, r, 0, TAU); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, r, 0, TAU); ctx.clip(); ctx.strokeStyle = '#fff'; ctx.lineWidth = r * 0.2; ctx.beginPath(); ctx.arc(x + w / 2 + r * 0.2, y + h / 2 + r * 2.2, r * 2.35, -Math.PI * 0.72, -Math.PI * 0.28); ctx.stroke();
+  ctx.fillStyle = '#fff'; const R = RNG('brstars'); for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(x + w / 2 + R.r(-0.7, 0.7) * r, y + h / 2 + R.r(0.05, 0.75) * r, r * 0.05, 0, TAU); ctx.fill(); } ctx.restore();
+  ctx.restore();
+}
+// the globe: ocean, graticule, land, Brazil (flag inside, alpha trA), shading, ink rim, the yellow ring on Rio
+function opGlobe(lam, phi, R, trA, ringA, cy = 1040) {
+  const proj = D3.geoOrthographic().clipAngle(90).scale(R).translate([540, cy]).rotate([lam, phi]), path = D3.geoPath(proj, ctx);
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = '#5f8cff'; ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(540, cy, R + 20, 0, TAU); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = '#1f8cf0'; ctx.fill(); ctx.clip();
+  if (R <= 3000) { ctx.beginPath(); path(OP_GRAT); ctx.globalAlpha = 0.12; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1; }
+  ctx.lineJoin = 'round';
+  ctx.beginPath(); path(GEO_LAND); ctx.fillStyle = '#5fd35a'; ctx.fill(); ctx.strokeStyle = '#1e4d1c'; ctx.lineWidth = 3.5; ctx.stroke();
+  if (R > 1500) { ctx.beginPath(); path(GEO_BR); ctx.fillStyle = '#5fd35a'; ctx.fill(); ctx.strokeStyle = OP_INK; ctx.lineWidth = 6; ctx.stroke(); }
+  if (trA > 0) {
+    const [[x0, y0], [x1, y1]] = path.bounds(GEO_BR);
+    ctx.save(); ctx.globalAlpha = trA; ctx.beginPath(); path(GEO_BR); ctx.save(); ctx.clip();
+    if (x1 - x0 < 6000) opFlagBR(x0, y0, x1 - x0, y1 - y0); else { ctx.fillStyle = '#1e9e46'; ctx.fillRect(-600, -600, W + 1200, H + 1200); }
+    ctx.restore(); ctx.strokeStyle = OP_INK; ctx.lineWidth = 7; ctx.stroke(); ctx.restore();
   }
-  fvTitle('NUMA FAVELA', 'RIO DE JANEIRO', lt, 0.05, cue(p, 'Rio') - 0.1, '#fff', CB.yellow, 80);
+  if (R <= 3000) { const sx = 540 - R, sy = cy - R, g = ctx.createRadialGradient(sx + 0.72 * R, sy + 0.64 * R, 0, sx + 0.72 * R, sy + 0.64 * R, 1.44 * R);
+    g.addColorStop(0, 'rgba(255,255,255,0.32)'); g.addColorStop(0.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.35)'); ctx.fillStyle = g; ctx.fillRect(sx, sy, 2 * R, 2 * R); }
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); path({ type: 'Sphere' }); ctx.strokeStyle = OP_INK; ctx.lineWidth = 9; ctx.stroke(); ctx.restore();
+  const pt = proj(RIO);
+  if (ringA > 0 && R > 3000) { ctx.save(); ctx.globalAlpha = ringA; ctx.fillStyle = '#ff3b30'; ctx.strokeStyle = OP_INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(pt[0], pt[1], 14, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  if (ringA > 0) { ctx.save(); ctx.globalAlpha = ringA; ctx.strokeStyle = OP_Y; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(pt[0], pt[1], 40, 0, TAU); ctx.stroke(); ctx.restore(); }
+  return proj;
+}
+// the series pin: a red needle with a white head, its tip at (x, y), rotated by rot (deg) around the tip
+function opPin(x, y, rot = 0, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot * Math.PI / 180); ctx.translate(-50, -190); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(38, 70); ctx.lineTo(50, 190); ctx.lineTo(62, 70); ctx.closePath(); ctx.fillStyle = '#ff3b30'; ctx.fill(); ctx.strokeStyle = OP_INK; ctx.lineWidth = 7; ctx.stroke();
+  ctx.beginPath(); ctx.arc(50, 48, 40, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 8; ctx.stroke();
+  ctx.beginPath(); ctx.arc(50, 48, 15, 0, TAU); ctx.fillStyle = OP_INK; ctx.fill(); ctx.restore();
+}
+const opPop = (t, t0, d = 0.3) => (t < t0 ? 0 : EZ.back(clamp((t - t0) / d)));
+const opVig = (a) => { if (a <= 0) return; const g = ctx.createRadialGradient(540, 960, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(5,10,40,0)'); g.addColorStop(1, `rgba(5,10,40,${0.55 * a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+const opTitle = (t, k, last) => { if (k <= 0) return; ctx.save(); ctx.translate(540, 390); ctx.scale(k.s, k.s); ctx.translate(-540, -390 + k.y); ctx.globalAlpha = k.a;
+  opText('ONDE VOCÊ VAI', 540, 302, 88); opText('NASCER', 540, 394, 88); opText(last, 540, 487, 88, OP_Y); ctx.restore(); };
+const pw4 = (u) => 1 - Math.pow(1 - u, 4), sio = (u) => -(Math.cos(Math.PI * u) - 1) / 2, cub = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+scene('opening', { fixed: true }, (p, lt) => {
+  const t = lt, { tStop, tStick, tZ1, tZ2, tPan } = OP;
+  // the world's scale: a fast zoom-in from 1.9, a slow push while it spins, back to 1 on the first zoom
+  let s = t < 0.38 ? 1.9 - 0.9 * pw4(t / 0.38) : t < tZ1 ? 1 + 0.1 * sio(clamp((t - 0.4) / (tStop - 0.4))) : 1.1 - 0.1 * (1 - Math.pow(1 - clamp((t - tZ1) / 0.4), 2));
+  ctx.save(); ctx.translate(540, 960); ctx.scale(s, s); ctx.translate(-540, -960);
+  opBg(3);
+  const k = OP_K3(t), PHI0 = -RIO[1] + 26.7;
+  let lam = -RIO[0] - 720 * (1 - k), phi = -10 + (PHI0 + 10) * k, R = 380;
+  const z1 = cub(clamp((t - tZ1) / 0.4)), z2 = cub(clamp((t - tZ2) / 0.45));
+  lam += (-BR_C[0] - lam) * z1; phi += (-BR_C[1] - phi) * z1; R = Math.exp(Math.log(380) + (Math.log(1250) - Math.log(380)) * z1);
+  lam += (-RIO[0] - lam) * z2; phi += (-RIO[1] - phi) * z2; R = Math.exp(Math.log(R) + (Math.log(9000) - Math.log(R)) * z2);
+  const proj = opGlobe(lam, phi, R, clamp((t - tStick) / 0.15) * (1 - clamp(z2 * 3)), clamp((t - tStick) / 0.1) * (1 - z2) + (t > tZ2 + 0.3 ? clamp((t - tZ2 - 0.3) / 0.15) : 0), 1040 - 80 * z1);
+  // the pin: fixed while it spins (it flicks on every notch), then rides on Rio until the second zoom
+  const pr = proj(RIO), f = t < tStick ? opFlick(OP_TICKS, t) * 0.45 : 0, b = t < tStick ? -Math.abs(opFlick(OP_TICKS, t)) * 0.25 : 0;
+  if (t < tZ1) opPin(540, 869 + b, f); else opPin(pr[0], pr[1], 0, 1 - clamp((t - tZ2) / 0.2));
+  // title, then BRASIL + the flag card, then "ENTRE O MORRO E O MAR"
+  const ti = t < 0.4 ? { s: 1.2 - 0.2 * EZ.back(clamp(t / 0.4)), y: -40 * (1 - EZ.back(clamp(t / 0.4))), a: 1 } : { s: 1, y: -60 * clamp((t - tStick + 0.05) / 0.25), a: 1 - clamp((t - tStick + 0.05) / 0.25) };
+  if (ti.a > 0) opTitle(t, ti, 'DESSA VEZ?');
+  const hideT = 1 - clamp((t - tZ2 + 0.1) / 0.2);
+  { const kk = opPop(t, tStick + 0.1); if (kk > 0 && hideT > 0) { ctx.save(); ctx.globalAlpha = clamp(kk * 3) * hideT; ctx.translate(540, 520); ctx.scale(0.6 + 0.4 * kk, 0.6 + 0.4 * kk); opText('BRASIL', 0, 0, 110); ctx.restore(); } }
+  { const u = t - tStick - 0.2; if (u > 0 && hideT > 0) { const e = EZ.back(clamp(u / 0.4)), wv = Math.sin(t * 9) * 0.03; ctx.save(); ctx.globalAlpha = hideT; ctx.translate(540, 1331 + 300 * (1 - e)); ctx.rotate((-12 * (1 - e)) * Math.PI / 180); ctx.transform(1, wv, 0, 1, 0, 0);
+    ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 10; ctx.fillStyle = '#fff'; ctx.fillRect(-120, -81, 240, 162); ctx.shadowColor = 'transparent';
+    opFlagBR(-115, -76, 230, 152); ctx.lineWidth = 6; ctx.strokeStyle = OP_INK; ctx.strokeRect(-115, -76, 230, 152); ctx.restore(); } }
+  { const kk = opPop(t, tZ2 + 0.15); if (kk > 0 && t < tPan) { ctx.save(); ctx.globalAlpha = clamp(kk * 3); ctx.translate(540, 470); ctx.scale(0.6 + 0.4 * kk, 0.6 + 0.4 * kk); opText('ENTRE O MORRO', 0, -40, 80); opText('E O MAR', 0, 44, 80, OP_Y); ctx.restore(); } }
+  opVig(t < 0.4 ? 0 : t < tStop - 0.2 ? clamp((t - 0.4) / 0.5) : 1 - clamp((t - tStop + 0.2) / 0.3));
+  ctx.restore();
+  // the city: a flash and the panorama of Rio (the hill of houses, the statue, the sea), two neighbours waving
+  if (t >= tPan) {
+    const u = t - tPan, e = 1 - Math.pow(1 - clamp(u / 2.0), 2), sc = 1.3 - 0.26 * e;
+    ctx.save(); ctx.globalAlpha = clamp(u / 0.12); ctx.translate(540, 960 + 80 * (1 - e)); ctx.scale(sc, sc); ctx.translate(-540, -960);
+    setFavela(lt, { sky: 'day', seed: 'rocA' });
+    const g1 = VIZ(1, { eyes: 'happy', mouth: 'grin', arms: [Math.sin(t * 9) > 0 ? 'wave' : 'high', 'down'] }), g2 = VIZ(2, { eyes: 'happy', mouth: 'open', arms: ['down', 'front'] });
+    personAt(410 + 30 * clamp(u / 1), 1690, 0.55, g2); personAt(680, 1690 + hop(lt, 2.2, 14), 0.55, g1);
+    ctx.restore();
+    const kk = opPop(t, tPan + 0.1), k2 = clamp((t - tPan - 0.25) / 0.3);
+    if (kk > 0) { ctx.save(); ctx.translate(540, 380); ctx.scale(1.8 - 0.8 * kk, 1.8 - 0.8 * kk); ctx.globalAlpha = clamp(kk * 3); opText('RIO DE JANEIRO', 0, 0, 120, OP_Y, 12, 960); ctx.restore(); }
+    if (k2 > 0) { ctx.save(); ctx.globalAlpha = k2; opText('Cidade Maravilhosa · 6,2 milhões de pessoas', 540, 470 + 40 * (1 - k2), 50, '#fff', 9, 960); ctx.restore(); }
+    flashOver(t, tPan, 0.3, 0.8);
+    opVig(clamp(u / 0.4) * (1 - clamp((u - 1.3) / 0.3)) * 0.6);
+  }
 });
 // 3 "uma chance em sete mil": the ticket to life drops, the newborn Kauã cries in his mum's arms on a laje
 scene('ticketBaby', { z1: 1.05, z2: 1.3, ty: 1000 }, (p, lt) => {
@@ -85,7 +165,7 @@ scene('ticketBaby', { z1: 1.05, z2: 1.3, ty: 1000 }, (p, lt) => {
   if (cry > 0.6) { ctx.save(); ctx.globalAlpha = 0.8; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * 0.35; cbLine([[540 + Math.cos(a) * 250, 860 + Math.sin(a) * 190], [540 + Math.cos(a) * 300, 860 + Math.sin(a) * 230]], { w: 9, c: '#ffffff' }); } ctx.restore(); }
   cbDefer(() => {
     for (const [t0, x, y, r] of [[0.15, 220, 900, -0.12], [0.8, 860, 940, 0.14], [1.5, 230, 1230, -0.1], [2.1, 850, 1210, 0.1]]) { const u = (lt - t0) / 0.45; if (u < 0 || u > 1) continue; const k = u < 0.3 ? EZ.back(u / 0.3) : u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1; bigText('BUÁÁÁ!', x + shake(lt, t0, 6, 6), y, 76, k, { color: '#8fd3ff', rot: r }); }
-    cbTicket(540, 480 - (1 - EZ.back(clamp(lt / 0.35))) * 200, 0.72, clamp(lt / 0.2), ['FAVELA · RIO DE JANEIRO', '1 EM 7.000', 'chance de nascer aqui']);
+    { const c0 = cue(p, 'uma'), n = Math.round(7000 * EZ.o3(clamp((lt - c0) / 0.9)) / 1) ; cbTicket(540, 500 - (1 - EZ.back(clamp(lt / 0.35))) * 200, 1.1, clamp(lt / 0.2), ['Brasil · Rio de Janeiro', '1 em ' + n.toLocaleString('pt-BR'), 'bebês do mundo nasce numa favela do Rio']); }
   });
 });
 // 4 "Você é o Kauã": a kid in a red cap jumps on a laje, waves; his name card pops
@@ -381,11 +461,15 @@ scene('free', { z1: 1.0, z2: 1.25, ty: 980 }, (p, lt) => {
   cbDefer(() => cbStamp('GRÁTIS', 540, 520, 120, clamp((lt - cue(p, 'graça') + 0.15) / 0.25), '#2fbf71', -0.12));
 });
 // 25 OUTRO: the globe spins again, the pin lifts off, "Onde você vai nascer da próxima vez?"
-scene('outro', { z1: 1.0, ty: 980 }, (p, lt) => {
-  setSpace(lt);
-  const gp = cbGlobe(540, 1000, 420, RIO[0] + lt * 140, RIO[1] * 0.6 + lt * 10);
-  focusAt(540, 1000, 330, 'globe3');
-  if (gp.vis) cbPin(gp.x, gp.y - EZ.i2(clamp(lt / 0.8)) * 300, 1.0);
-  cbPin(540 + Math.sin(lt * 5) * 200, 640 + Math.cos(lt * 4) * 30, 0.7, '#ffd23f');
-  cbDefer(() => { bigText('ONDE VOCÊ VAI NASCER', 540, 420, 76, inK(lt, 0.0, 0.22), { color: '#fff', rot: -0.03 }); bigText('DA PRÓXIMA VEZ?', 540 + shake(lt, 0.6, 7), 530, 90, inK(lt, 0.35, 0.22), { color: CB.yellow, rot: 0.02 }); });
+scene('outro', { fixed: true }, (p, lt) => {
+  // the series' loop: the globe spins again under the fixed pin (tick-tick), "ONDE VOCÊ VAI NASCER DA PRÓXIMA VEZ?"
+  const s = lt < 0.38 ? 1.9 - 0.9 * pw4(lt / 0.38) : 1 + 0.08 * sio(clamp((lt - 0.4) / 1.2));
+  ctx.save(); ctx.translate(540, 960); ctx.scale(s, s); ctx.translate(-540, -960);
+  opBg(9);
+  opGlobe(-RIO[0] + 220 * lt, -10, 380, 0, 0);
+  const fl = opFlick(OUT_TICKS, lt);
+  opPin(540, 869 - Math.abs(fl) * 0.25, fl * 0.45);
+  opTitle(lt, { s: 1.2 - 0.2 * EZ.back(clamp(lt / 0.4)), y: -40 * (1 - EZ.back(clamp(lt / 0.4))), a: 1 }, 'DA PRÓXIMA VEZ?');
+  ctx.restore();
 });
+const OUT_TICKS = (() => { const th = (t) => -900 * (t / 3.2), r = []; let last = Math.floor(th(0) / 30); for (let t = 0; t < 4; t += 1 / 600) { const c = Math.floor(th(t) / 30); if (c !== last) { last = c; r.push(t); } } return r; })();

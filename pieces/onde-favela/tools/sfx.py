@@ -112,17 +112,33 @@ def END(sc, k=0):
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
 S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicles-horns/'; I = 'impacts-hits/'; P = 'pops/'; A = 'animals/'; T = 'typing-paper/'; U = 'ui-clicks/'; CS = 'camera-shutters/'
 reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
-# 1 the hook: a riser + the zoom whoosh, the globe spinning past, the titles pop, the pin slams on Rio
+# 1 the series opening: the fast zoom-in, the globe-roulette ticking on every notch (the pin flicks), the thud as it
+#   stops on Brazil, BRASIL pops, the flag flaps up, two zooms (Brazil, Rio), a pop, the flash and a chime on the city
+def wt(w, after=0.0):
+    import unicodedata
+    n = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum())
+    return next(x['t0'] for x in words if x['t0'] >= after - 0.02 and n(x['w']).startswith(n(w)))
+tStop = wt('Numa') - 0.05; tStick = tStop + 0.02; tZ1 = tStop + 0.25; tZ2 = tStop + 0.6; tPan = wt('Rio', 2) - 0.06
+def ticks(th, t_end, gap=0.04):
+    r, last, lt, t = [], np.floor(th(0) / 30), -1, 0.0
+    while t <= t_end:
+        c = np.floor(th(t) / 30)
+        if c != last:
+            last = c
+            if t - lt > gap: r.append(t); lt = t
+        t += 1 / 600
+    return r
+k3 = lambda t: 1 - (1 - min(1, max(0, t / tStop))) ** 3
+for i, t in enumerate(ticks(lambda t: -720 * (1 - k3(t)), tStop)): place(U + 'ui-scroll-tick', t, -15 + 2 * (t / tStop), pan=0.15 if i % 2 else -0.15)
 place(WH + 'metal-tube-whoosh-bright', 0.0, -12, dur=0.6, fade_in=0.002, fade_out=0.15)
-place(WH + 'spinning-fly-by-whoosh', 0.15, -17, dur=1.0, fade_out=0.3)
-place(P + 'pluck-pop', 0.02, -15); place(P + 'pluck-pop', 0.57, -15, pan=0.2)
-place(I + 'soft-thud-impact', 1.3, -9); place(P + 'drop-pop', 1.28, -14); place(N + 'magic-chime-sparkle', 1.35, -20, dur=0.8)
-# 2 zoom into Brazil, the flash, the pin drops on the hill; the favela's life underneath (kids playing, birds)
-place(R_ + 'spaceship-rise-pass', B('zoomRio'), -20, dur=1.0, fade_out=0.2)
-place(CS + 'dslr-shutter-click', B('zoomRio') + 0.85, -15)
-place(P + 'suction-cup-release', B('zoomRio', 0) + (B('ticketBaby') - B('zoomRio')) / 2 + 0.05, -14)
-bed(L + 'kids-screaming-playing', B('zoomRio') + 1.0, B('oneInFour'), -33)
-bed(NW + 'forest-birds-ambience', B('zoomRio') + 1.0, B('rocinha'), -32)
+place(WH + 'slow-motion-whoosh', 0.4, -24, dur=tStop - 0.4, fade_out=0.3)
+place(I + 'soft-thud-impact', tStick + 0.05, -8); place(I + 'light-hit-tap', tStick + 0.08, -12)
+place(P + 'pluck-pop', tStick + 0.1, -15); place(T + 'map-paper-rustle', tStick + 0.2, -15, dur=0.5, fade_out=0.15)
+place(WH + 'mega-swoosh', tZ1, -15, dur=0.7, fade_out=0.15); place(WH + 'air-whoosh', tZ2, -14, dur=0.7, fade_out=0.15)
+place(P + 'drop-pop', tZ2 + 0.15, -15)
+place(CS + 'dslr-shutter-click', tPan - 0.03, -13); place(N + 'magic-chime-sparkle', tPan + 0.1, -18, dur=0.9)
+bed(L + 'kids-screaming-playing', tPan + 0.2, B('oneInFour'), -33)
+bed(NW + 'forest-birds-ambience', tPan + 0.2, B('rocinha'), -32)
 # 3 the newborn cries in the tub; the ticket flaps in; each BUÁ pops
 place(H + 'baby-crying', B('ticketBaby') + 0.03, -6, start=1.8, dur=B('kaua') - B('ticketBaby') - 0.05, fade_out=0.3)
 place(T + 'page-turn', B('ticketBaby') + 0.05, -14)
@@ -199,10 +215,11 @@ reg(W('tourists', '150') - 0.05, -12); place(T + 'map-paper-rustle', W('tourists
 place(S + 'soccer-ball-kick', B('free') + 0.05, -14)
 for k in range(2): place(S + 'ball-bounce', B('free') + 0.5 + k * 0.83, -18)
 place(I + 'wood-knock-hit', W('free', 'graça') - 0.15, -10); place(C + 'crowd-cheer-yeah', W('free', 'graça') + 0.05, -20, dur=1.0)
-# 25 outro: the globe whooshes, the question pops, a final ping
+# 25 outro: the same globe-roulette again (zoom-in whoosh, a tick on every notch), the question; a final ping
 t = B('outro')
-place(WH + 'spinning-fly-by-whoosh', t + 0.05, -15, dur=1.0); place(P + 'pluck-pop', t + 0.02, -15); place(P + 'pluck-pop', t + 0.37, -15, pan=0.2)
-place(N + 'notification-ping-2', t + 1.3, -14)
+place(WH + 'metal-tube-whoosh-bright', t, -13, dur=0.6, fade_in=0.002, fade_out=0.15)
+for i, x in enumerate(ticks(lambda u: -900 * (u / 3.2), DUR - t - 0.1, 0.0)): place(U + 'ui-scroll-tick', t + x, -17, pan=0.15 if i % 2 else -0.15)
+place(N + 'notification-ping-2', t + 1.3, -16)
 
 
 y = out[:int(DUR * SR)]

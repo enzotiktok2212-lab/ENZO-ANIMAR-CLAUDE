@@ -159,10 +159,13 @@ function renderFrame2(t, canvas, sub) {
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   E0 = SHOT_LIST[i][0];
-  drawTag(); drawCaption(TT);
+  if (!(SCENE_CAM[SHOT_LIST[i][1]] || {}).fixed) drawTag();
+  drawCaption(TT);
   if (STYLE.post) STYLE.post();
   ctx.restore();
   return i + 1;
 }
 window.renderFrame = renderFrame2;
 renderFrame = renderFrame2;
+// hold renderFrame until the series title font (Lilita) is loaded
+{ const rf = window.renderFrame; window.renderFrame = undefined; window.FONT_READY.then(() => { window.renderFrame = rf; }); }

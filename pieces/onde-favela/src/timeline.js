@@ -5,7 +5,7 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Onde', 'hookGlobe'], ['Numa', 'zoomRio'], ['Mais', 'ticketBaby'], ['Você', 'kaua'], ['E', 'stacked'],
+  ['Onde', 'opening'], ['Mais', 'ticketBaby'], ['Você', 'kaua'], ['E', 'stacked'],
   ['Aqui', 'oneInFour'], ['E', 'thousand'], ['O', 'plant'], ['Você', 'rocinha'], ['No', 'census'], ['Os', 'neighbors'],
   ['As', 'alley'], ['Então', 'motoTaxi'], ['numa', 'hondaCG'], ['A', 'gato'], ['Mas', 'money'], ['Tanto', 'ifood'],
   ['E', 'between'], ['A', 'laje'], ['Sexta', 'baile'], ['Esse', 'spotify'], ['Em', 'mj'], ['Hoje', 'tourists'],
@@ -18,7 +18,7 @@ const SHOT_LEN = 1.25, SHOT_MAX = 1.4;
 const SHOT_LIST = [];
 BEAT_SRC.forEach(([t0, sc, p], i) => {
   const t1 = i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION;
-  const d = t1 - t0, n = d > SHOT_MAX && sc !== 'hookGlobe' && sc !== 'outro' ? Math.ceil(d / SHOT_LEN - 0.15) : 1, cuts = [t0];
+  const d = t1 - t0, n = d > SHOT_MAX && sc !== 'opening' && sc !== 'outro' ? Math.ceil(d / SHOT_LEN - 0.15) : 1, cuts = [t0];
   for (let k = 1; k < n; k++) {
     const ideal = t0 + d * k / n;
     const w = WORDS.filter((x) => x.t0 > cuts[cuts.length - 1] + 0.75 && x.t0 < t1 - 0.6 && Math.abs(x.t0 - ideal) < 0.3).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];
@@ -74,7 +74,9 @@ function aimShot(i) {
 // limits on screen: subject head between TOP_Y (below tag/cards) and BOT_Y (above the captions at CAP_Y)
 const TOP_Y = 640, BOT_Y = 1330, MOVE_K = 1.13;
 function shotCam(i, t) {
-  const [t0, sc, p] = SHOT_LIST[i], t1 = ERA_LIST[i][1], c = SCENE_CAM[sc] || {}, u = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0)));
+  const [t0, sc, p] = SHOT_LIST[i], t1 = ERA_LIST[i][1], c = SCENE_CAM[sc] || {};
+  if (c.fixed) return { z: 1, p: [540, 960], to: [540, 960], rot: 0 };   // the series globe scenes frame themselves
+  const u = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0)));
   const close = p.setup % 2 === 0 && c.z2;
   let z = close ? c.z2 : (c.z1 ?? 1.04), rot = 0, dx = 0, dy = 0;
   const A = aimShot(i);

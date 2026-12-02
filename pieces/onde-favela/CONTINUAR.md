@@ -20,3 +20,9 @@ Guion: `episodios/onde-voce-vai-nascer/favela/ROTEIRO.md` (+ `referencia-en.txt`
 node ../../plugins/animate/skills/animate/tools/build.mjs . ; node ../../plugins/animate/skills/animate/tools/export.mjs pieces/onde-favela --no-captions
 (desde la raíz), luego `SFX_LIB=<free-sfx-download>/sounds python3 tools/sfx.py` (¡export sobrescribe stem-sfx!),
 `python3 tools/mix_dynamic.py` y mux de renders/final.mp4 + renders/mix.wav.
+
+## Abertura igual à série (2026-12-02)
+- A abertura e o fecho agora são os mesmos dos episódios do HYPERFRAMES (Butão, Singapura…): globo d3 real
+  (`src/geo-favela.js`: d3-geo + Natural Earth 1:110m + Brasil, fonte Lilita do título), pin fixo, roleta com
+  tique a cada 30°, para no Brasil, bandeira, zoom Brasil → Rio, flash e panorama «RIO DE JANEIRO».
+- Cena `opening` (substitui hookGlobe + zoomRio) e `outro` com `{ fixed: true }`: câmera parada, sem a etiqueta da série.

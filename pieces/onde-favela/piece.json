@@ -23,6 +23,7 @@
     "src/props-marco.js",
     "src/props-junho.js",
     "src/props-julho.js",
+    "src/geo-favela.js",
     "src/props-favela.js",
     "src/scenes.js",
     "src/timeline.js",

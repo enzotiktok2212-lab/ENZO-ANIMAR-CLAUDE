@@ -6,7 +6,7 @@
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
   const S = {
-    hook: [0, BT0('zoomRio')],
+    hook: [0, OP.tStop],
     soft: [BT0('plant'), BT0('rocinha')],
     baile: [BT0('baile'), BT0('mj')],
     outro: [BT0('outro'), T.duration],
@@ -16,7 +16,7 @@
   // tamborzão: kick on 16ths 0,3,6,10,13 ; the hand drum (tom) on 2,5,8,11,14 ; a clap on 4,12
   const KICK = [0, 3, 6, 10, 13], TOM = [2, 5, 8, 11, 14], CLAP = [4, 12];
   const roots = ['A1', 'A1', 'F1', 'G1'], stab = [['A4', 'C5', 'E5'], ['A4', 'C5', 'E5'], ['F4', 'A4', 'C5'], ['G4', 'B4', 'D5']];
-  riser(0.0, BT0('zoomRio') - 0.05, 0.05);
+  riser(0.0, OP.tStop - 0.05, 0.05);
   for (let bar = 0; bar * BAR + S.hook[1] < T.duration - 0.3; bar++) {
     const t0 = S.hook[1] + bar * BAR;
     for (let s = 0; s < 16; s++) {

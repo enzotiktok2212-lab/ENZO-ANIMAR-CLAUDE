@@ -72,7 +72,6 @@
 "pops/pluck-pop",
 "pops/suction-cup-release",
 "risers-sweeps/motorcycle-rev-up",
-"risers-sweeps/spaceship-rise-pass",
 "sports-games/ball-bounce",
 "sports-games/soccer-ball-kick",
 "typing-paper/book-page-flip",
@@ -86,8 +85,10 @@
 "vehicles-horns/car-engine-start",
 "vehicles-horns/car-horn-honks-triple",
 "whooshes-transitions/air-swipe-whoosh",
+"whooshes-transitions/air-whoosh",
 "whooshes-transitions/bamboo-swoosh-double",
 "whooshes-transitions/bamboo-swoosh-light",
+"whooshes-transitions/mega-swoosh",
 "whooshes-transitions/mega-swoosh-reverse",
 "whooshes-transitions/metal-tube-whoosh-bright",
 "whooshes-transitions/metal-tube-whoosh-deep",
@@ -99,7 +100,6 @@
 "whooshes-transitions/slow-motion-whoosh",
 "whooshes-transitions/soft-sheet-whoosh",
 "whooshes-transitions/spaceship-pass-whoosh",
-"whooshes-transitions/spinning-fly-by-whoosh",
 "whooshes-transitions/sword-swish-through-air",
 "whooshes-transitions/whip-whoosh-snap"
 ]
