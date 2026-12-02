@@ -39,7 +39,7 @@ shot(176.25, 'C', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = 
 shot(177.83, 'F', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = run(ich, L, -2, 392, PI, 11, 0, { expr: 'shock' }); hair(.6); cm([2, 4, 368, -2, .5, 381, 44], [2, 3.4, 370, -2, .5, 381, 42], L.k); pop3('tag', 'SCHLAMM', V(-2, 3, 380), L, .2, .7); }, [[0, 'run_cobble', .6]]);
 // 140 «rutschte ich aus»: mi pie resbala, salgo volando hacia delante (cámara lenta)
 shot(178.63, 'R', null, L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const k = easeOut(clamp(L.k)); const c = put(ich, -2, 1.8 * Math.sin(k * PI) + .3, 386 - k * 4, PI); c.root.rotation.x = -k * 1.2; actuar(c, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .6, aRz: .6, lLx: -.6, lRx: .4, lLk: .3 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'shout' }); hair(.6); c.blob.visible = false;
-  cm([10, 4, 376, -2, 2, 384, 46], [9.4, 4, 377, -2, 2, 383, 44], L.k); }, [[0, 'whoosh', .5], [.2, 'gasp', .6]]);
+  cm([13, 5, 374, -2, 1.6, 384, 52], [12.4, 5, 375, -2, 1.6, 383, 50], L.k); }, [[0, 'whoosh', .5], [.2, 'gasp', .6]]);
 // 141 «und landete mit dem Gesicht»: ¡plaf! de cara en el charco: salpicadura de barro
 shot(179.45, 'C', 'punch', L => { stadtS(L); grietas(0, 0, 1e5, 1, 2.6); const c = put(ich, -2, .7, 380.5, PI); c.root.rotation.x = -PI / 2 + .1; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock' }); ich.paintHair(0x5a3a20, clamp(L.lt / .3));
   splash(V(-2, .5, 379), L.t0, L.T, MUDS, 12, 1); cm([4, 3, 372, -2, .6, 380, 44], [3.5, 2.8, 373, -2, .6, 380, 42], L.k); }, [[0, 'splash', .8], [.1, 'thud', .6]]);

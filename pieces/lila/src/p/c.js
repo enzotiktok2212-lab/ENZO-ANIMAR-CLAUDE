@@ -66,7 +66,7 @@ shot(89.16, 'F', null, L => { stadtS(L, { t: 'day' }); grietas(0, 0, 215); const
   cm([f.x + 26, 7, f.z + 10, f.x, 6, f.z, 46], [f.x + 24, 7, f.z + 8, f.x, 6, f.z, 44], L.k); pop2('tag', 'FRISEUR', W / 2, H * .16, L, .2, .8); }, [[.3, 'door_bell', .6]]);
 // 73 «Der nahm seine teuerste Farbe,»: el peluquero saca el bote negro de lujo de la estantería; la lista de precios
 shot(90.08, 'S', null, L => { salonS(L); const c = pose(friseur, FX - 6, 0, -8, PI * .9, L, [[0, { aRx: 2.4, aRe: .4 }], [.5, { aRx: 1.1, aRe: 1.3, headY: .3 }]], 'smug', { mouth: 'smirk' }); attach(BRUSH, c.aR.hand, [0, -.6, .3], [-1.2, 0, 0], 1.3);
-  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX + 3, 7.5, 1, FX - 5, 5.5, -7, 46], [FX + 2.4, 7.3, 0, FX - 5, 5.5, -7, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
+  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX - 4, 7.5, 5, FX - 6, 5.5, -8, 46], [FX - 4.2, 7.3, 4, FX - 6, 5.5, -8, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
 // 74 «120 Euro»: la lista de precios: «Schwarz 120 €»; caja registradora + lluvia de billetes
 shot(91.83, 'I', 'punch', L => { salonS(L); cm([FX - 1, 8.6, -3, FX - 15.7, 8.4, -3, 34], [FX - 2.4, 8.6, -3, FX - 15.7, 8.4, -3, 32], L.k); pop2('gold', '120 €', W / 2, H * .22, L, .05, 1.2); geld(L, .1); }, [[0, 'cash_reg', .8], [.1, 'money_rain', .6]]);
 // 75 «für Schwarz.»: me pinta el pelo de negro con la brocha: el rojo desaparece
