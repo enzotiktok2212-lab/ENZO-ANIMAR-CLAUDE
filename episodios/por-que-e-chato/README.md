@@ -36,5 +36,5 @@ peças em `pieces/<nome>/`, construídas com `plugins/animate/skills/animate/too
 - `nascer-em-julho/` — "Nascer em julho não é tão ruim." Vídeo: `pieces/nascer-em-julho/`.
   Referência: vídeo em espanhol (México) "Nacer en julio no es tan malo" (72 s), transcrição em `referencia-es.txt`.
   Parafraseado frase por frase (gancho idêntico) e com valor comercial leve, dentro da história: nota de cinquenta do avô,
-  picolé da Kibon, Caloi nova, promoção da Azul, rosto de César numa moeda (44 a.C.), terço de férias na conta.
+  valores concretos em reais (vó: R$ 20 por nota dez; tios: notas de 50; Azul por R$ 200; terço de férias R$ 1.500), Kibon, Caloi, Azul; dado de César trocado (o usuário não gostou) por dinheiro de presente nas férias. Gancho: "não é tão horrível".
   "Alberca" virou "piscina"; "boleta" virou "boletim"; férias de julho do Brasil no lugar das férias de verão do México.

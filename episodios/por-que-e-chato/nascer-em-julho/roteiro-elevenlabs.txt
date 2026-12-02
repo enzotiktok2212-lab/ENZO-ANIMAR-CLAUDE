@@ -1,27 +1,27 @@
-[curious] Nascer em julho [short pause] não é tão ruim.
+[curious] Nascer em julho [short pause] não é tão horrível.
 [warmly] Você nasce num 20 de julho.
 [sighs] Todo mundo diz que o seu aniversário vai cair sempre nas férias.
 [annoyed] E que os seus amigos da escola [dramatically] nunca vão aparecer na sua festa.
 [mischievously] Mas, naquela noite, [amazed] cai uma tempestade enorme.
 [tender] E, da janela do hospital, até os relâmpagos parecem fogos de artifício [short pause] só pra você.
 [happy] Aos 6, no último dia de aula, você recebe o boletim.
-[excited] Seu avô te dá uma nota de cinquenta [laughs] por cada dez.
+[warmly] Sua vó te dá vinte reais [short pause] por cada nota dez.
+[excited] Você tirou cinco. [laughs] Cem reais no bolso.
 [curious] E poucos dias depois, [happy] é o seu aniversário.
 [excited] Você entra de férias e de festa ao mesmo tempo.
 [warmly] Aos 8, como não tem aula, seus primos vêm passar a semana inteira na sua casa.
-[giggles] A vó enche o freezer de picolé da Kibon.
+[whispers] Cada tio que chega te dá uma nota de cinquenta escondido.
 [mischievously] E o seu aniversário não dura um dia. [excited] Dura sete.
-[happy] Aos 11, em vez de dever de casa, você tem piscina, sorvete…
-[excited] E uma Caloi novinha pra pedalar até escurecer.
+[happy] Aos 11, em vez de dever de casa, você tem piscina, picolé da Kibon…
+[proudly] E uma Caloi novinha, comprada com o dinheiro que você juntou, pra pedalar até escurecer.
 [warmly] Aos 15, a sua festa é na praia.
 [mischievously] Enquanto todo mundo tá na sala de aula, [happy] você tá cortando o bolo de frente pro mar.
-[proudly] Aos 18, você junta o dinheiro do estágio, pega uma promoção da Azul…
-[amazed] E acorda no seu aniversário em outra cidade, com os seus amigos.
-[curious] E um dado curioso: [short pause] julho tem esse nome por causa de Júlio César.
-[serious] Ele nasceu nesse mês, [short pause] e deram o nome dele.
-[amazed] E foi o primeiro romano a ter o próprio rosto numa moeda, [whispers] ainda vivo.
+[proudly] Aos 18, você junta o dinheiro do estágio [amazed] e acha uma passagem da Azul por duzentos reais.
+[happy] E acorda no seu aniversário em outra cidade, com os seus amigos.
+[curious] E um dado curioso: [short pause] no Brasil, quem faz aniversário nas férias ganha quase o dobro de dinheiro de presente.
+[laughs] É que a família inteira tá junta… [mischievously] e ninguém quer ser o tio que não deu nada.
 [mischievously] Aos 25, todo ano você pede férias bem no seu aniversário.
-[laughs] Nem o seu chefe pode dizer não… [happy] e ainda cai o terço de férias na conta.
+[laughs] Nem o seu chefe pode dizer não… [excited] e ainda cai o terço de férias: mil e quinhentos reais a mais na conta.
 [sighs] Enquanto todo mundo conta os dias pras férias…
 [tender] Você nasceu nelas.
 [curious] E você, nasceu em qual mês?
