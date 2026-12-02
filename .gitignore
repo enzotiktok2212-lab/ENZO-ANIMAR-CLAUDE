@@ -107,3 +107,11 @@ pieces/himmel/entrega/
 pieces/himmel/node_modules
 pieces/himmel/src/index.js
 pieces/himmel/src/index_cover.js
+pieces/kette/rv*/
+pieces/kette/review*/
+pieces/kette/renders/
+pieces/kette/*.log
+pieces/kette/entrega/
+pieces/kette/node_modules
+pieces/kette/src/index.js
+pieces/kette/src/index_cover.js

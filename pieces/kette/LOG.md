@@ -4,3 +4,6 @@ Rama `claude/trusting-heisenberg-s91urs`. Skill `.claude/skills/in-dieser-stadt/
 - [x] Análisis y guion v1 (02-12): datos cambiados 1000→1.200, 1 h→casi 2 h, violín/velo/cartas→acordeón/Rolex/fotos, 100/500/900→200/600/1.100, testigos 700/400/100→900/500/150, «Aquí estoy contigo»→«Ich. Bin. Da.». Sin la pregunta final al espectador (regla del canal).
 - [x] Guion v2 (pedido del usuario): final trágico y agridulce — al bajar para avisar, el hombre del 500 se duerme y lo suelta; cae; 3 días después se va la niebla: había suelo, encuentran a mamá y a él de la mano; ya no hay cadena, pero al llegar al 1.200 todos aprietan la mano 3 veces.
 - [ ] Voz del usuario → prep_audio + words.json.
+- [x] Voz (02-12): audio/voz-original.mp3 (209,2 s) → prep_audio .055 → voz-sin-silencios.wav (192,5 s), words.json (587). DUR = 193.3. Música nueva del usuario: audio/musica.mp3 (TEMPOREX – Numbers, 184,5 s) → musica-fondo.wav en bucle (194 s).
+- [x] Mundo `src/ketwelt.js` (cadena: chainLayout/hangPose/chainFar instanciada, isla con árbol y raíces, mar de niebla, pradera con PBR, acordeón, Rolex, fotos, escalera, estrellas; cielos rosa/lila/nacht/klar). Reparto `src/ketvolk.js` (ropa nueva, pelo 3D nuevo, caras del kit). main.js = motor de himmel + todo esto (hang, tramo, onN, lejos). Ayudas de planos: src/p/0k.js.
+- [x] Planos a.js (0–54,9 s, 49 planos).
