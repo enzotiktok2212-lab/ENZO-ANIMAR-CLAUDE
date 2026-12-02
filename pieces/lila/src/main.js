@@ -5,7 +5,7 @@ import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
 import { skyDome, SKIES, applySky, skyEnvs, regen } from './ebwelt.js';
-import { grauwald, meinZimmer, salon, amtszimmer, schacht, crackify, CRK, HAUPT, MYZ, glowM, dose, kiste, bake } from './rwelt.js';
+import { grauwald, meinZimmer, salon, amtszimmer, schacht, crackify, CRK, HAUPT, MYZ, glowM, dose, kiste, bake, auto } from './rwelt.js';
 import { makeWaechter, makeBestie, ferrariKappe, kochtopf, fahrrad, tropfen } from './rmonster.js';
 import { makeFinn, makeJonasR, makeKraemer, makeMeister, makeFriseur, makeLeute } from './rvolk.js';
 import { handyLampe } from './spwelt.js';
@@ -43,6 +43,7 @@ const ZX = 4000, FX = 5000, AX = 6000, SX = 7000;
 const GW = grauwald(scene); const MZ = meinZimmer(scene, ZX), SA = salon(scene, FX), AM = amtszimmer(scene, AX), SC = schacht(scene, SX);
 console.log('sets', performance.now()|0);
 for (const s of [GW.g, MZ.g, SA.g, AM.g]) crackify(s);
+for (const o of [...GW.CARS, GW.TRUCK]) o.userData.p0 = [o.position.clone(), o.rotation.y];
 const REGEN = regen(scene, 1800); REGEN.visible = false;
 const SETS = { GW: GW.g, MZ: MZ.g, SA: SA.g, AM: AM.g, SC: SC.g };
 for (const k in SETS) outline(SETS[k], OS);
@@ -78,6 +79,8 @@ const RING = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .08, 6, 48), new THREE
 const RINGS = Array.from({ length: 4 }, () => { const r = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .1, 6, 48), new THREE.MeshBasicMaterial({ color: 0xff6040, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending }))); r.userData.noOutline = true; return r; });
 const BEAM = P_(new THREE.Mesh(new THREE.CylinderGeometry(.2, 3.2, 1, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff4d8, transparent: true, opacity: .18, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }))); BEAM.userData.noOutline = true;
 const ZZZ = P_(new THREE.Group());
+const ROTAUTO = P_(auto(scene, 0xd8101a)); ROTAUTO.scale.set(1, .85, 1.05);
+const APFEL = P_(new THREE.Group()); { sphere(.55, mat(0xd8101a, { roughness: .25 }), APFEL, 0, 0, 0, 18, 14).scale.y = .9; cyl(.05, .05, .4, mat(0x4a2a10), 5, APFEL, 0, .55, 0); const lf = sphere(.2, mat(0x3a8a2a), APFEL, .18, .62, 0, 8, 6); lf.scale.set(1.4, .3, .7); }
 // ---------- ambiente ----------
 const AIR = aire(scene, 300);
 let MODE = 'day', SKYK = 'day';
@@ -93,12 +96,12 @@ function night(fill = 30) { MODE = 'night'; setSky('night', .7); renderer.toneMa
 function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { scene.environment = ROOMENV; scene.environmentIntensity = .35; } renderer.toneMappingExposure = 1.0; hemi.intensity = h; hemi.color.setRGB(1, .97, .92); hemi.groundColor.setRGB(.55, .48, .42); sun.intensity = 0; rim.intensity = .5; bloom.strength = .2; bloom.threshold = .88; scene.fog.density = .0001; FILL.intensity = fill; }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.blob.scale.setScalar(1); c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; if (c.hood) c.hood.visible = false; }
-  ich.paintHair(0x000000, 0); ich.hairGlow(0); ich.head.children.forEach(o => o.visible = true);
+  ich.paintHair(0x000000, 0); ich.hairGlow(0); ich.head.children.forEach(o => o.visible = true); ich.hood.visible = false;
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   WA.root.visible = false; WA.root.scale.setScalar(1); WA.root.rotation.set(0, 0, 0); BE.root.visible = false; BE.root.scale.setScalar(1); BE.root.rotation.set(0, 0, 0);
   REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; PHONE.userData.scr.material.emissiveIntensity = .75; HANDY.userData.sp.intensity = 0; HANDY.userData.cone.visible = false;
   GW.BR.GL.material.opacity = 0; GW.BR.bucket.position.y = 3.6; GW.MYW.userData.curt.forEach((c, i) => c.position.x = (i ? 1 : -1) * 2.6); MZ.DL.rotation.y = 0; MZ.DR.rotation.y = 0; AM.DOOR.rotation.y = 0; SC.EYES.scale.setScalar(1); SC.EL.intensity = 0; SC.eyes.forEach(e => e.scale.set(1.2, .5, 1.2));
-  CRK.uR.value = 0; CRK.uC.value.set(0, 0); CRK.uTint.value = 1; CRK.uGlow.value = 2.2; GW.RH.drawClock(0, 0);
+  for (const o of [...GW.CARS, GW.TRUCK]) { o.position.copy(o.userData.p0[0]); o.rotation.y = o.userData.p0[1]; } GW.AMP.forEach(a => { a.userData.lights[1].material.emissiveIntensity = 1.6; a.userData.lights[2].material.emissiveIntensity = 2.2; }); CRK.uR.value = 0; CRK.uC.value.set(0, 0); CRK.uTint.value = 1; CRK.uGlow.value = 2.2; GW.RH.drawClock(0, 0);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .3; day(); }
 const HIDDEN = [];
