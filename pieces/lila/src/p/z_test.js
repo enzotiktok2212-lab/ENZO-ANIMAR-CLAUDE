@@ -1,0 +1,10 @@
+shot(0, 'Z', null, L => { stadtS(L); cm([0, 30, 140, 0, 8, 0, 50], [0, 26, 120, 0, 8, 0, 48], L.k); });
+shot(2, 'W', null, L => { stadtS(L); cm([0, 9, 200, 0, 7, 300, 50], [0, 9, 210, 0, 7, 300, 48], L.k); });
+shot(4, 'F', null, L => { stadtS(L); cm([-60, 20, 60, 40, 10, -60, 50], [-60, 20, 60, 40, 10, -60, 48], L.k); });
+shot(6, 'F', null, L => { stadtS(L); grietas(0, 0, 60); cm([30, 14, 50, 0, 3, 0, 50], [30, 14, 50, 0, 3, 0, 48], L.k); });
+shot(8, 'F', null, L => { stadtS(L); put(ich, 0, 0, 240, 0); put(jonas, 4, 0, 238, 0); put(kraemer, -4, 0, 238, 0); WA.root.visible = true; WA.root.position.set(0, 0, 225); WA.set(L.T, {}); cm([0, 8, 262, 0, 7, 232, 48], [0, 8, 262, 0, 7, 232, 48], L.k); });
+shot(10, 'F', null, L => { stadtS(L); BE.root.visible = true; BE.root.position.set(0, -10, 0); BE.set(L.T, {}); grietas(0, 0, 1e5); cm([0, 20, 90, 0, 25, 0, 50], [0, 20, 90, 0, 25, 0, 50], L.k); });
+shot(12, 'F', null, L => { zimmerS(L); cm([ZX, 8, 10, ZX, 6, -6, 55], [ZX, 8, 10, ZX, 6, -6, 55], L.k); });
+shot(14, 'F', null, L => { salonS(L); cm([FX, 8, 10, FX, 6, -6, 55], [FX, 8, 10, FX, 6, -6, 55], L.k); });
+shot(16, 'F', null, L => { amtS(L); grietas(AX, 0, 14); cm([AX, 9, 12, AX, 4, -6, 55], [AX, 9, 12, AX, 4, -6, 55], L.k); });
+shot(18, 'F', null, L => { stadtS(L); cm([-4, 6, 290, -17, 6, 262, 50], [-4, 6, 290, -17, 6, 262, 50], L.k); });
