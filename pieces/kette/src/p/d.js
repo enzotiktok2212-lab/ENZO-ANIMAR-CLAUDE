@@ -51,15 +51,15 @@ shot(165.99, 'W', 'slow', L => { wieseS(L); const c = zweiAt(L); cm([c.x, WIESEY
 shot(167.11, 'S', null, L => { wieseS(L); const c = zweiAt(L); cm([c.x + .5, WIESEY + 14, c.z + 3, c.x, WIESEY, c.z, 42], [c.x + .4, WIESEY + 12, c.z + 2.6, c.x, WIESEY, c.z, 40], L.k); },
   [[.1, 'wind_soft', .5]]);
 // 140 «die sich an der Hand hielten»: primer plano de las dos manos juntas en la hierba
-shot(168.23, 'C', null, L => { wieseS(L); const c = zweiAt(L); const h = hp(mama).lerp(hp(ich), .5); h.y = WIESEY + .4; h.z += 3.2; cm([h.x + 2.2, h.y + 2.2, h.z + 3.4, h.x, h.y, h.z, 36], [h.x + 1.8, h.y + 1.8, h.z + 2.8, h.x, h.y, h.z, 34], L.k); },
+shot(168.23, 'C', null, L => { wieseS(L); const c = zweiAt(L); const h = V(6, WIESEY + .6, c.z - 2.4); cm([h.x + .4, h.y + 9, h.z + 1.5, h.x, h.y, h.z, 40], [h.x + .3, h.y + 7.5, h.z + 1.2, h.x, h.y, h.z, 38], L.k); },
   [[.2, 'heartbeat', .4]]);
 // 141 «Mama und ich.»: las dos caras, tranquilas, con los ojos cerrados; flores
-shot(169.41, 'F', null, L => { wieseS(L); const c = zweiAt(L); const h = hp(mama).lerp(hp(ich), .5); cm([h.x, h.y + 7, h.z + 2.2, h.x, h.y, h.z, 40], [h.x, h.y + 6, h.z + 1.8, h.x, h.y, h.z, 38], L.k); },
+shot(169.41, 'F', null, L => { wieseS(L); const c = zweiAt(L); const h = V(6, WIESEY + .6, c.z - 1.8); cm([h.x, h.y + 10, h.z + 3, h.x, h.y, h.z, 40], [h.x, h.y + 8.5, h.z + 2.6, h.x, h.y, h.z, 38], L.k); },
   [[.1, 'music_box', .5]]);
 // 142 «Einer nach dem anderen kletterten sie hinunter»: la escalera de cuerda; la gente baja
 shot(170.59, 'W', null, L => { wieseS(L); tramo(L, 1180, 1198, { expr: 'sad' }); LEITER.visible = true; const p = C.P[1198];
-  for (let i = 0; i < 4; i++) { const c = EX[29 - i]; const y = p.y - 6 - ((L.lt * 3 + i * 9) % (p.y - WIESEY - 4)); put(c, 4, y, p.z + 1.8, PI); c.root.scale.setScalar(.9); actuar(c, 0, [[0, climbP(L.T, i)]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'sad' }); }
-  orbit(V(4, (p.y + WIESEY) / 2, p.z), lerp(70, 62, L.k), .6, .05, 46); },
+  for (let i = 0; i < 4; i++) { const c = EX[29 - i]; const y = WIESEY + 3 + ((i * 8 + 30 - L.lt * 3) % 32); put(c, 4, y, p.z + 1.8, PI); c.root.scale.setScalar(.9); actuar(c, 0, [[0, climbP(L.T, i)]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'sad' }); }
+  orbit(V(4, WIESEY + 18, p.z + 1.8), lerp(46, 40, L.k), .6, .05, 46); },
   [[.1, 'rope_creak', .5], [.5, 'pasos_madera', .4], [1.2, 'rope_creak', .4]]);
 // 143 «1.198 Menschen»: la gente en la pradera, alrededor del centro
 shot(172.49, 'Z', null, L => { wieseS(L); const c = zweiAt(L); crowdAt(L, c.x, c.z, 24, 9, 20, 4, { mode: 'look', expr: 'sad', mouth: 'frown', face: c, y: WIESEY, list: EX });

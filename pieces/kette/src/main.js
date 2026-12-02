@@ -62,9 +62,9 @@ console.log('sets', performance.now()|0);
 const ich = makeIch(scene), mama = makeMama(scene), alte = makeAlter(scene), akk = makeAkk(scene), rolexM = makeRolexMann(scene), fotoOpa = makeFotoOpa(scene), frau9 = makeFrau900(scene), mann5 = makeMann500(scene);
 kitFace(ich, 'kid'); kitFace(mama, 'girl'); kitFace(alte, 'mustache'); kitFace(akk, 'mustache'); kitFace(rolexM, 'hero'); kitFace(fotoOpa, 'plain'); kitFace(frau9, 'girl'); kitFace(mann5, 'hero');
 await loadPelos([...new Set([...Object.values(PELO).filter(Boolean), ...PELOS_EXTRA])]);
-ponPelo(ich, PELO.ich, { y: .14 }); ponPelo(mama, PELO.mama, { y: 0 }); ponPelo(akk, PELO.akk, { y: -.05, scale: .95 }); ponPelo(rolexM, PELO.rolex, { tint: 0x9a9aa0 }); ponPelo(mann5, PELO.mann500, { tint: 0xc8541e });
+ponPelo(ich, PELO.ich, { y: .14 }); ponPelo(mama, PELO.mama, { y: 0 }); ponPelo(akk, PELO.akk, { y: -.05, scale: .95 }); ponPelo(rolexM, PELO.rolex, { tint: 0x9a9aa0 }); ponPelo(mann5, PELO.mann500, {});
 for (const c of [mama, alte, akk, rolexM, fotoOpa, frau9, mann5]) c.spec.scale = .9;
-const EX = Array.from({ length: 30 }, (_, i) => { const c = makeVolk(scene, i); c.spec.scale = .9; kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); ponPelo(c, PELOS_EXTRA[i % PELOS_EXTRA.length], { tint: [null, 0x6a3a1a, null, 0xd8b060, null, 0x2a1a10][i % 6] ?? undefined }); return c; });
+const EX = Array.from({ length: 30 }, (_, i) => { const c = makeVolk(scene, i); c.spec.scale = .9; kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); ponPelo(c, PELOS_EXTRA[i % PELOS_EXTRA.length], { scale: 1.05, tint: [null, 0x6a3a1a, null, 0xd8b060, null, 0x2a1a10][i % 6] ?? undefined }); return c; });
 console.log('cast', performance.now()|0); const MAIN = [ich, mama, alte, akk, rolexM, fotoOpa, frau9, mann5];
 const POOL = [...MAIN, ...EX];
 POOL.forEach(c => { outline(c.root, OC); c.root.userData.castRoot = true; });
@@ -268,6 +268,7 @@ function renderShot(i, T, tr, a) {
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
   desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
   const _rest = quitarEstorbos(scene, camera, [CAMT, CAMT.clone().add(V(0, 2.5, 0)), CAMT.clone().add(V(0, -2, 0))], { margen: 1, filtro: o => !!o.userData.estorbo });
+  { const near = camera.position.distanceTo(C.P[1]) < 30; INS.g.traverse(o => { if (o.isMesh && o.geometry.type === 'TubeGeometry' && !o.userData.root0) o.visible = !near; }); }
   if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
 }
 let BLUR = 0, LASTI = -1;

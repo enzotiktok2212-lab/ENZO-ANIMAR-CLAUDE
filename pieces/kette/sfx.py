@@ -585,6 +585,9 @@ for _a, _b in [('airplane', 'jet'), ('bakery_bell', 'door_bell'), ('boing_soft',
 # librería de efectos grabados (recursos/sfx, 730 sonidos CC0): mejora los nombres de siempre y añade r_* y alias en español
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../../recursos'))
 import sfxlib; sfxlib.registrar(LIB, SR)
+# kette: alias
+for _a, _b in [('shoe_squeak', 'r_k_footstep')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 193.3

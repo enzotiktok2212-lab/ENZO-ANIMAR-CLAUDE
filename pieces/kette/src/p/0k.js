@@ -12,7 +12,7 @@ const yell = L => Math.sin(L.T * 30) > -.3 ? 'talk_wide' : 'o';
 function climb(c, n, L, k = 0, side = 1, expr = 'determined') { const p = C.P[n], s = C.S[n]; put(c, p.x + side * 2.3 * s, p.y + (.4 + k * 3.4) * s, p.z + 1.3, -side * PI / 2 + side * .5);
   c.root.scale.setScalar(.74); actuar(c, 0, [[0, climbP(L.T, 0)]], { T: L.T, weight: false }); cara(c, L.T, { expr }); return c; }
 // ich colgado en el puesto n (con su escala)
-function ichAt(n, L, o = {}) { const c = hang(ich, n, L, o); c.root.scale.setScalar(.74); c.root.position.y += (C.S[n] - .74) * 2.2; return c; }
+function ichAt(n, L, o = {}) { const c = hang(ich, n, L, o); if (n === NCH - 1) FARH[1] = Math.max(FARH[1], NCH); c.root.scale.setScalar(.74); c.root.position.y += (C.S[n] - .74) * 2.2; return c; }
 // manos gigantes (primer plano de «drückte dreimal»): mamá agarra la de ich; pulso de apretón en los instantes ts
 function manos(L, ts = [], o = {}) { const base = V(C.P[1150].x + 16, nY(1150), C.P[1150].z + 10); HANDM.visible = HANDI.visible = true;
   let sq = 0; for (const t of ts) sq = Math.max(sq, Math.exp(-Math.pow((L.T - t) * 6, 2)));
@@ -36,4 +36,4 @@ function lieW(c, x, z, ry, L, p = {}) { put(c, x, WIESEY + .55 * (c.spec.scale |
 // círculo de gente de la mano en la pradera
 function kreis(L, cx, cz, r, n, o = {}) { const list = EX.filter(c => !c.root.visible).slice(0, n);
   list.forEach((c, i) => { const a = i / list.length * PI * 2 + (o.rot ?? 0); const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; const ry = Math.atan2(cx - x, cz - z);
-    const sq = o.sq ? Math.max(0, Math.sin((L.T - i * .08) * 9)) : 0; standW(c, x, z, ry, L, { aLx: .35, aRx: .35, aLz: -.75 - sq * .1, aRz: -.75 - sq * .1, aLe: .15, aRe: .15 }, o.expr || 'smile', { mouth: o.mouth }); }); }
+    const sq = o.sq ? Math.max(0, Math.sin((L.T - i * .08) * 9)) : 0; standW(c, x, z, ry, L, { aLx: .25, aRx: .25, aLz: .95 + sq * .08, aRz: .95 + sq * .08, aLe: .1, aRe: .1 }, o.expr || 'smile', { mouth: o.mouth }); }); }

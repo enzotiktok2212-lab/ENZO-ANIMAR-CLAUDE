@@ -95,11 +95,11 @@ shot(141.92, 'C', null, L => { amb('lila'); tramo(L, 496, 504, { pose: n => n ==
   [[.5, 'grab', .4], [.9, 'gasp', .5]]);
 // 119 «Ich fiel»: desde arriba, ich se aleja cayendo, con los brazos hacia arriba
 shot(143.34, 'S', null, L => { amb('lila'); tramo(L, 496, 512, { expr: 'shock' }); const p = C.P[500]; const t = L.lt; put(ich, p.x + 1.5, p.y - 3 - 9 * t * t, p.z + 2.4, 0); ich.root.scale.setScalar(.74); ich.root.rotation.z = t * .8;
-  actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4, lLx: .4, lRx: -.2, headX: -.6 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'scream', mouth: 'scream' }); cam([p.x + 3, p.y + 3, p.z + 8, p.x + 1.5, p.y - 14, p.z + 2, 50]); },
+  actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4, lLx: .4, lRx: -.2, headX: -.6 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'scream', mouth: 'scream' }); cam([p.x + 6, p.y + 2, p.z + 12, p.x + 1.5, p.y - 8, p.z + 3, 50]); },
   [[0, 'whoosh_down', .7], [.2, 'scream_kid', .5]]);
 // 120 «an allen vorbei»: la cámara cae con él; la cadena sube a toda velocidad
-shot(143.86, 'W', null, L => { amb('lila'); const n = Math.round(lerp(520, 640, L.k)); tramo(L, n - 8, n + 8, { expr: 'shock', pose: { headX: .5 } }); const y = nY(n) - 1; put(ich, 3.5, y, 3.2, 0); ich.root.scale.setScalar(.74); ich.root.rotation.z = L.T * .8;
-  actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4, headX: -.4 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'scream', mouth: 'scream' }); orbit(V(2, y + 1, 1), 16, .6, .05, 44); BLUR = .05; },
+shot(143.86, 'W', null, L => { amb('lila'); const n = Math.round(lerp(520, 640, L.k)); tramo(L, n - 8, n + 8, { expr: 'shock', pose: { headX: .5 } }); const y = nY(n) - 1; put(ich, 3.5, y, C.P[n].z + 3.2, 0); ich.root.scale.setScalar(.74); ich.root.rotation.z = L.T * .8;
+  actuar(ich, 0, [[0, { aLx: 2.9, aRx: 2.7, aLz: .4, aRz: .4, headX: -.4 }]], { T: L.T, weight: false }); cara(ich, L.T, { expr: 'scream', mouth: 'scream' }); orbit(V(2, y + 1, C.P[n].z + 2), 11, .6, .05, 44); BLUR = .05; },
   [[0, 'wind_strong', .7]]);
 // 121 «Und zum ersten Mal sah ich ihre Gesichter»: caras de la cadena, de frente, asustadas, que le miran caer
 shot(144.82, 'G', null, L => { amb('lila'); tramo(L, 700, 712, { expr: m => m % 2 ? 'shock' : 'gasp', pose: { headX: .4 } }); onN(706, lerp(9, 7, L.k), .2, .03, 40, 1); },

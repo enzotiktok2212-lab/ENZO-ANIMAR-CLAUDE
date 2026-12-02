@@ -9,7 +9,7 @@
 set -e
 V=$1; M=$2; S=$3; O=$4; D=193.3
 gain() { ffmpeg -hide_banner -i "$1" -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | awk -v t=$2 '{printf "%.2f", t - $2}'; }
-GV=$(gain "$V" -16); GM=$(gain "$M" ${5:--24}); GS=$(gain "$S" ${6:--30})
+GV=$(gain "$V" -16); GM=$(gain "$M" ${5:--24}); GS=$(gain "$S" ${6:--27})
 TEN=${TENSION:-}; [ -n "$TEN" ] && [ -f "$TEN" ] || TEN=""
 if [ -n "$TEN" ]; then GT=$(gain "$TEN" -27); TIN="-i $TEN"; TF="[3:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GT}dB,equalizer=f=1500:t=q:w=1.2:g=-3[t0];[t0][sc3]sidechaincompress=threshold=0.05:ratio=1.5:attack=30:release=400[t]"; SPL=4; MIXIN="[v][m][s][t]"; N=4; else TIN=""; TF=""; SPL=3; MIXIN="[v][m][s]"; N=3; fi
 ffmpeg -loglevel error -y -i "$V" -i "$M" -i "$S" $TIN -filter_complex "\

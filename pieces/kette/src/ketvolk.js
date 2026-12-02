@@ -32,7 +32,7 @@ export function makeMama(scene) { return fin(mk(scene, S({ seed: 9902, scale: .9
 const mantel = (col, scarf) => sp => { const j = mat(col, { roughness: .85 }); box(2.16, 2.1, 1.16, j, .14, sp, 0, 1.0, 0); for (const s of [-1, 1]) { box(.26, .26, .05, mat(0xd9c8a8), .04, sp, s * .3, .5 + (s + 1) * .35, .6); }
   for (let k = 0; k < 4; k++) sphere(.08, mat(0x2a1a10), sp, .25, .4 + k * .45, .6, 6, 4); if (scarf) box(2.0, .5, 1.25, mat(scarf, { roughness: .95 }), .2, sp, 0, 2.0, .04); };
 const bart = (col, len = 1.3) => o => { const b = box(1.3, len, .5, mat(col, { roughness: 1 }), .25, o.head, 0, .2 - len / 2 + .3, .55); for (let k = 0; k < 5; k++) sphere(.3, mat(col, { roughness: 1 }), o.head, -.5 + k * .25, .2 - len + .45, .62, 8, 6);
-  for (const s of [-1, 1]) box(.42, .14, .14, mat(col, { roughness: 1 }), .05, o.head, s * .3, 1.0, .62); };
+};
 export function makeAlter(scene) { return fin(mk(scene, S({ seed: 9903, scale: .92, skin: 0xeec4a4, shirt: 0x7a5a3a, shirt2: 0x7a5a3a, cuffs: 0x6a4a2a, pants: 0x4a3a2a, shoes: 0x2a1a10, hair: 0xe8e8ec, hairBuild: hairS(0xe8e8ec, 'bald'),
   torsoDetail: mantel(0x7a5a3a, 0x8a8e96), face: { iris: '#6a8aa8', browColor: '#e8e8ec', blush: .55, bags: .45 } }), [bart(0xf4f4f6, 1.5)])); }
 const weste = sp => { box(2.1, 2.06, 1.12, mat(0xf4f0e6, { roughness: .7 }), .14, sp, 0, 1.02, 0); const v = mat(0x3a2a4a, { roughness: .5 }); for (const s of [-1, 1]) box(.8, 1.9, 1.16, v, .1, sp, s * .62, 1.0, 0); box(2.12, 1.9, .5, v, .1, sp, 0, 1.0, -.34); box(.2, .6, .05, mat(0xc8202a), .02, sp, 0, 1.7, .58); };
@@ -49,7 +49,7 @@ export function makeFrau900(scene) { return fin(mk(scene, S({ seed: 9907, scale:
   torsoDetail: mantel(0x6a3a8a, 0xe8c840), face: { iris: '#3a2410', browColor: '#2a1a10', blush: .45 } }), [o => { const m = mat(0xe8603a, { roughness: .9 }); box(1.55, .7, 1.45, m, .3, o.head, 0, 1.15, -.05); box(1.5, 1.2, .3, m, .15, o.head, 0, .6, -.62); }])); }
 const arbeit = sp => { const j = mat(0x3a6a3a, { roughness: .8 }); box(2.12, 2.06, 1.14, j, .14, sp, 0, 1.02, 0); for (const s of [-1, 1]) box(.6, .5, .08, mat(0x2a5a2a), .04, sp, s * .55, 1.5, .58); box(.08, 1.9, .05, mat(0xc8c8c8, { metalness: .6 }), .01, sp, 0, 1.0, .58); };
 export function makeMann500(scene) { return fin(mk(scene, S({ seed: 9908, scale: .96, skin: 0xf2c4a0, shirt: 0x3a6a3a, shirt2: 0x3a6a3a, cuffs: 0x2a5a2a, pants: 0x3a3a44, shoes: 0x5a3a1a, hairBuild: NOHAIR,
-  torsoDetail: arbeit, face: { iris: '#4a7a4a', browColor: '#b8441a', blush: .55 } }), [bart(0xc8541e, 1.0)])); }
+  torsoDetail: arbeit, face: { iris: '#4a7a4a', browColor: '#3a2214', blush: .55 } }))); }
 
 // extras de la cadena: ropa variada y moderna, pelo 3D (se pone en main con ponPelo)
 const SK = [0xf2c4a0, 0xd8a07a, 0x8a5a3a, 0xf4cfb6, 0xc68b5e, 0xeab08a, 0x6a4028, 0xf0b088];
@@ -65,5 +65,5 @@ export function makeVolk(scene, i) { const r = k => (i * 7 + k * 13 + Math.floor
   return fin(mk(scene, S({ seed: 7300 + i, scale: .86 + (i % 4) * .04, skin: sk, shirt: col, shirt2: col, cuffs: col, pants: pa, shoes: [0xf4f4f4, 0x1a1a1a, 0xd8323a, 0x2a6ad8][i % 4], hairBuild: NOHAIR, sleeveShort: i % 5 === 0,
     skirt: i % 7 === 3 ? pa : undefined, torsoDetail: TOPS[i % 4](col), face: { iris: ['#3a2410', '#3a6a8a', '#4a7a4a'][i % 3], browColor: '#3a2214', blush: .35 } }), acc)); }
 // pelos 3D para el reparto
-export const PELO = { ich: '16878193624', mama: '8273742858', akk: '11268431947', rolex: '3780589016', frau: null, mann500: '12254154663' };
-export const PELOS_EXTRA = ['12401269941', '4829021752', '5435023554', '4599157519', '10644617308', '2283903158', '16081537394', '15896152563', '8169113830', '6580281577', '17266891295', '115860934341949'];
+export const PELO = { ich: '16878193624', mama: '8273742858', akk: '11268431947', rolex: '3780589016', frau: null, mann500: '5435023554' };
+export const PELOS_EXTRA = ['12401269941', '5435023554', '4599157519', '2283903158', '8169113830', '6580281577', '11268431947', '3780589016'];

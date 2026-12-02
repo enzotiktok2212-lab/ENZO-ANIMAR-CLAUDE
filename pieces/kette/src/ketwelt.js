@@ -94,7 +94,7 @@ export function insel(scene, top) {
   for (let i = 0; i < 16; i++) {
     const r = RNG(i * 3 + 1), a = i ? r() * PI * 2 : -PI / 2, d = i ? 4 + r() * 14 : 2.0, len = i ? 14 + r() * 26 : 30;
     const p0 = V(Math.cos(a) * d, 0, Math.sin(a) * d), p1 = V(Math.cos(a) * d * .6 + (r() - .5) * 4, -len * .5, Math.sin(a) * d * .6 + (r() - .5) * 4), p2 = i ? V(p1.x + (r() - .5) * 6, -len, p1.z + (r() - .5) * 6) : V(0 - top.x + 1.47 * .9, -top.y + SHY * .9 + ARM * .9 + 1.4, 0 - top.z);
-    const curve = new THREE.CatmullRomCurve3([p0, p1, p2]); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, i ? .9 - r() * .4 : 1.0, 8), RM); tube.castShadow = true; g.add(tube); roots.push(curve);
+    const curve = new THREE.CatmullRomCurve3([p0, p1, p2]); const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, i ? .9 - r() * .4 : 1.0, 8), RM); tube.castShadow = true; tube.userData.root0 = !i; g.add(tube); roots.push(curve);
     for (let k = 0; k < 3; k++) { const q = curve.getPoint(.4 + k * .2), b = V(q.x + (r() - .5) * 6, q.y - 3 - r() * 4, q.z + (r() - .5) * 6); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([q, q.clone().lerp(b, .5).add(V(0, 1, 0)), b]), 8, .3, 6), RM)); }
   }
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });

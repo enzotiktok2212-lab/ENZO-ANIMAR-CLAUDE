@@ -85,7 +85,7 @@ shot(81.25, 'F', null, L => { amb('nacht'); const p = C.P[1199]; put(mama, p.x +
 // 71 «ließ sie los»: desde arriba, mamá se aleja cayendo hacia la niebla oscura
 shot(82.07, 'S', null, L => { amb('nacht'); tramo(L, 1194, 1198); ichAt(1199, L, { expr: 'scream', mouth: 'scream', pose: { headX: .6, aLx: C.U[1199] > 0 ? .9 : 3.0, aRx: C.U[1199] > 0 ? 3.0 : .9 } }); const p = C.P[1199]; const t = L.lt;
   put(mama, p.x + .5, p.y - 6.2 - 7 * t * t, p.z + .2, 0); mama.root.scale.setScalar(.9); mama.root.rotation.z = t * .6; actuar(mama, 0, [[0, { aLx: 2.8, aRx: 2.6, aLz: .3, aRz: .3, lLx: .3, headX: -.6 }]], { T: L.T, weight: false }); cara(mama, L.T, { expr: 'relief' });
-  cam([p.x + 2, p.y + 3, p.z + 5, p.x + .5, p.y - 12, p.z, 50]); },
+  const m = hp(mama); cam([p.x + 7, p.y - 2, p.z + 10, m.x, m.y - 1, m.z, 46]); },
   [[0, 'whoosh_down', .6], [.3, 'wind_strong', .5]]);
 // 72 «Man hörte nichts»: plano lejano y silencioso de la cadena en la noche, la niebla abajo
 shot(83.04, 'B', null, L => { amb('nacht'); tramo(L, 1190, 1198); ichAt(1199, L, { expr: 'cry' }); lejos(nY(1170), lerp(150, 170, L.k), -.25, -.1, 44); },
@@ -101,7 +101,7 @@ shot(85.12, 'W', null, L => { amanecer(); const n = 1196 + Math.min(2, Math.floo
 shot(86.18, 'Z', 'punch', L => { amanecer(); tramo(L, 1192, 1198); ichAt(1199, L, { expr: 'cry', mouth: L.lt < 2 ? yell(L) : 'frown', pose: { headX: -.3 } }); onN(1199, lerp(6.5, 5.2, L.k), -.2, .03, 38, .6); NB('1.199', L, .1, 'gold', .27, 1.3); },
   [[0, 'impact', .5], [.1, 'pling', .5]]);
 // 76 «rief ich»: plano abierto: nadie debajo de él (el vacío)
-shot(88.26, 'R', null, L => { amanecer(); tramo(L, 1188, 1198); ichAt(1199, L, { expr: 'sad', pose: { headX: .4 } }); const p = C.P[1199]; cm([p.x - 4, p.y - 14, p.z + 10, p.x, p.y + 2, p.z, 46], [p.x - 3.5, p.y - 12, p.z + 9, p.x, p.y + 2, p.z, 44], L.k); },
+shot(88.26, 'R', null, L => { amanecer(); tramo(L, 1188, 1198); ichAt(1199, L, { expr: 'sad', pose: { headX: .4 } }); onN(1199, lerp(8, 7, L.k), -.3, .02, 40, 1); },
   [[.1, 'wind', .5]]);
 // 77 «Und niemand fragte nach der 1.200»: los de arriba miran hacia otro lado; «1.200 ?»
 shot(88.96, 'G', null, L => { amanecer(); tramo(L, 1186, 1198, { expr: 'bored', pose: m => ({ headY: (m % 2 ? .9 : -.9) }) }); ichAt(1199, L, { expr: 'sad' }); onN(1193, lerp(20, 17, L.k), -.3, .03, 42); NB('1.200 ?', L, .5, 'red', .27, 1.1); },
@@ -114,7 +114,7 @@ shot(93.47, 'C', null, L => { amb('rosa'); tramo(L, 1185, 1198); climb(ich, 1192
   [[0, 'grab', .6], [.4, 'shoe_squeak', .5]]);
 // 80 «Ich wollte das Gesicht von dem sehen»: ich mira hacia arriba, con rabia; la cadena hasta el cielo
 shot(94.47, 'W', null, L => { amb('rosa'); tramo(L, 1170, 1192); climb(ich, 1185, L, .3, 1, 'angry'); ich.neck.rotation.x = -.6; const h = hp(ich);
-  cm([h.x + 4, h.y - 1, h.z + 5, h.x - 2, h.y + 30, h.z - 1, 48], [h.x + 3.6, h.y - .5, h.z + 4.6, h.x - 2, h.y + 34, h.z - 1, 46], L.k); },
+  cm([h.x + 4, h.y - 1, h.z + 5, h.x - 2, h.y + 30, h.z - 16, 48], [h.x + 3.6, h.y - .5, h.z + 4.6, h.x - 2, h.y + 34, h.z - 18, 46], L.k); },
   [[.1, 'wind', .4], [.6, 'determined_hit', .5]]);
 // 81 «der den Befehl gegeben hatte»: arriba del todo, la isla en contraluz; zoom lento
 shot(96.15, 'Z', 'slow', L => { amb('rosa'); tramo(L, 1, 10, { expr: 'neutral' }); orbit(V(0, 22, -4), lerp(150, 110, L.k), .2, .15, 46); },

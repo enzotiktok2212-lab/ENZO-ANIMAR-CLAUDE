@@ -5,7 +5,7 @@ shot(0, 'Z', 'hook', L => { amb('rosa'); tramo(L, 1, 14); const k = easeOut(L.k)
   [[0, 'wind', .6], [.2, 'creak', .4], [.5, 'gente', .3]]);
 // 2 «gibt es keinen Boden»: mirando hacia abajo a lo largo de la cadena: se pierde en el mar de niebla
 shot(1.10, 'S', null, L => { amb('rosa'); tramo(L, 1186, 1200); const y = nY(1190);
-  const z = C.P[1190].z; cm([10, y + 30, z + 26, 0, y - 40, z + 20, 50], [8, y + 24, z + 22, 0, y - 48, z + 22, 48], L.k); NB('KEIN BODEN', L, .5, 'red', .2, .8); },
+  orbit(CP(1194), lerp(40, 34, L.k), .35, .95, 48); NB('KEIN BODEN', L, .5, 'red', .2, .8); },
   [[0, 'wind_strong', .6], [.6, 'impact_soft', .5]]);
 // 3 «Wir alle hängen an der Hand»: tres personas colgando, balanceándose, las manos agarradas
 shot(2.45, 'F', null, L => { amb('rosa'); tramo(L, 700, 712); onN(705, lerp(22, 18, easeOut(L.k)), .35, .05, 40, 2); },
@@ -24,7 +24,7 @@ shot(6.33, 'I', 'slow', L => { amb('rosa'); tramo(L, 1192, 1199); ichAt(1200, L,
   [[.1, 'tela', .4]]);
 // 8 «Unter mir ist nichts»: desde abajo de sus pies: zapatillas colgando sobre el vacío y la niebla
 shot(7.70, 'Z', null, L => { amb('rosa'); tramo(L, 1193, 1199); ichAt(1200, L, { expr: 'scared', pose: { lLx: .2 + Math.sin(L.T * 3) * .25, lRx: -.1 - Math.sin(L.T * 3) * .25 } });
-  const p = C.P[1200]; cm([p.x + 2.5, p.y - 9, p.z + 6, p.x, p.y + 1.5, p.z, 46], [p.x + 2, p.y - 8, p.z + 5, p.x, p.y + 1, p.z, 44], L.k); },
+  const p = C.P[1200]; cm([p.x + 2.5, p.y - 6, p.z + 5, p.x, p.y + 1.5, p.z, 46], [p.x + 2, p.y - 5.5, p.z + 4.4, p.x, p.y + 1.5, p.z, 44], L.k); },
   [[0, 'wind', .6], [.3, 'drone_low', .4]]);
 // 9 «Über mir ist die Hand von Mama»: mirando hacia arriba: la mano de ich en la de mamá, mamá sonríe
 shot(9.06, 'C', null, L => { amb('rosa'); tramo(L, 1190, 1199, { expr: n => n === 1199 ? 'warm' : 'neutral', pose: n => n === 1199 ? { headX: .45 } : {} }); ichAt(1200, L, { expr: 'smile', pose: { headX: -.5 } });
@@ -36,7 +36,7 @@ shot(10.30, 'F', null, L => { amb('rosa'); tramo(L, 1192, 1199, { expr: n => n =
   [[.1, 'sigh_happy', .5]]);
 // 11 «Von allen anderen»: mirando hacia arriba a lo largo de la cadena: suelas, suelas, suelas
 shot(10.82, 'W', null, L => { amb('rosa'); tramo(L, 1180, 1199); ichAt(1200, L, { expr: 'neutral' }); const p = C.P[1199];
-  cm([p.x + 1.5, p.y - 2, p.z + 3.5, p.x, p.y + 40, p.z - 21, 50], [p.x + 1.2, p.y - 1, p.z + 3.2, p.x, p.y + 44, p.z - 23, 48], L.k); },
+  cm([p.x + 4.5, p.y - 2, p.z + 5, p.x, p.y + 40, p.z - 21, 50], [p.x + 4, p.y - 1, p.z + 4.6, p.x, p.y + 44, p.z - 23, 48], L.k); },
   [[.1, 'shoe_squeak', .4], [.4, 'creak', .3]]);
 // 12 «kenne ich nur die Schuhe»: primer plano de zapatos colgando (de distintos colores)
 shot(11.96, 'G', null, L => { amb('rosa'); tramo(L, 1180, 1199); const p = C.P[1196]; orbit(V(p.x, p.y + .6, p.z + .2), lerp(9, 7.5, L.k), .45, -.25, 40); },
@@ -51,7 +51,7 @@ shot(13.53, 'S', null, L => { amanecer(); tramo(L, 300, 312, { expr: 'neutral', 
 shot(14.61, 'Z', null, L => { amanecer(); tramo(L, 1, 8, { expr: n => n === 1 ? 'determined' : 'neutral' }); orbit(V(0, 18, -4), lerp(95, 80, L.k), .4, .12, 46); },
   [[0, 'wind', .5], [.3, 'leaves', .4]]);
 // 16 «ruft: Eins!»: el viejo grita «¡Eins!»
-shot(15.69, 'C', 'punch', L => { amanecer(); tramo(L, 1, 6, { expr: n => n === 1 ? 'shout' : 'neutral', mouth: n => n === 1 && L.T > 16 ? yell(L) : undefined }); onN(1, lerp(7.5, 6.5, L.k), .2, .02, 38, 1.4); NB('1', L, .33, 'gold', .26, 1.4); },
+shot(15.69, 'C', 'punch', L => { amanecer(); tramo(L, 1, 6, { expr: n => n === 1 ? 'shout' : 'neutral', mouth: n => n === 1 && L.T > 16 ? yell(L) : undefined }); onN(1, lerp(7.5, 6.5, L.k), -.35, .02, 38, 1.4); NB('1', L, .33, 'gold', .26, 1.4); },
   [[.33, 'pling', .7], [.35, 'shout_far', .5]]);
 // 17 «Der Nächste: Zwei!»
 shot(16.89, 'R', 'punch', L => { amanecer(); tramo(L, 1, 6, { expr: n => n === 2 ? 'shout' : 'neutral', mouth: n => n === 2 && L.T > 17.2 ? yell(L) : undefined }); onN(2, lerp(7, 6.2, L.k), -.25, .02, 38, 1.4); NB('2', L, .3, 'gold', .26, 1.4); },
@@ -83,7 +83,7 @@ shot(24.88, 'W', null, L => { amb('rosa'); tramo(L, 840, 852, { expr: 'relief' }
 shot(25.89, 'C', null, L => { amb('rosa'); const b = manos(L, [26.3, 26.7]); cm([b.x - 3, b.y + .6, b.z + 6.5, b.x, b.y + .3, b.z, 34], [b.x - 2.4, b.y + .4, b.z + 5.8, b.x, b.y + .3, b.z, 32], L.k); NB('0', L, .5, 'green', .25, 1.2); },
   [[.1, 'grab', .6], [.5, 'pling', .4]]);
 // 26 «Es gibt nur eine Regel»: zoom lento al viejo en la raíz, con la isla encima
-shot(27.13, 'B', 'slow', L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'determined' : 'neutral' }); onN(1, lerp(14, 8.5, L.k), .15, .05, 40, 1.3); NB('1 REGEL', L, .5, 'red', .24, 1); },
+shot(27.13, 'B', 'slow', L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'determined' : 'neutral' }); onN(1, lerp(9, 6.5, L.k), -.3, .05, 40, 1.3); NB('1 REGEL', L, .5, 'red', .24, 1); },
   []);
 // 27 «Was oben gesagt wird»: el viejo agacha la cabeza y le dice algo al de abajo
 shot(28.68, 'I', null, L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'talk' : n === 2 ? 'neutral' : 'neutral', mouth: n => n === 1 ? lips(L, 28.68, 29.8, 'talk') : undefined, pose: n => n === 1 ? WHISPER : n === 2 ? { headX: -.4 } : {} });
