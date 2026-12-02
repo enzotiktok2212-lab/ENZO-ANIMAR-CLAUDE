@@ -11,3 +11,6 @@ Rama `claude/trusting-heisenberg-s91urs`. Skill `.claude/skills/in-dieser-stadt/
 - [x] Mezcla: 471 efectos (grabados de recursos/sfx), efectos a −27 LUFS (más claros), música TEMPOREX −24, 22 campanitas; −12,9 LUFS. renders/mezcla-final.wav.
 - Render FINAL en calidad máxima (ss 1,5 + AO, dof=0), pedido del usuario (vale hasta 5 h): ≈40 fotogramas/min → ~2,5 h, lanzado 20:40 (02-12). ./render.sh es idempotente; al acabar ./finish.sh → renders/kette.mp4.
 - [x] Portadas (portada-1.jpg «1.200 MENSCHEN / ICH BIN DER LETZTE» con círculo rojo; portada-2.jpg «EIN EINZIGES WORT HAT ALLES VERÄNDERT»; PNG en entrega/) con portadas.py; descripción en descripcion.md.
+
+## 02-12-2026 22:35 — Entregado
+Render a calidad máxima (ss, AO, sin DOF): 5799 fotogramas, 1080×1920, 193,3 s, −12,9 LUFS. Enviados vídeo + portada-1/2 + descripcion.md.
