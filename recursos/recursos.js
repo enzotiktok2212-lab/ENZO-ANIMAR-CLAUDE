@@ -89,3 +89,47 @@ export function ocultarEnAO(ao, lista) {
   const r0 = ao.render.bind(ao);
   ao.render = (...a) => { const vis = []; for (const s of lista()) if (s.visible) { vis.push(s); s.visible = false; } const r = r0(...a); for (const s of vis) s.visible = true; return r; };
 }
+
+// ---------- Pelo 3D de verdad (mallas de pelo tipo Roblox del plugin roblox-shorts: recursos/roblox/hair) ----------
+// const P = await loadPelos(['12401269941', '15394571184']);
+// const ch = character(scene, { ..., hairBuild: () => {} });   // sin el pelo de bloques
+// ponPelo(ch, '12401269941', { tint: 0x8a4a22 });               // tint opcional (multiplica la textura)
+// Nombres: PELOS (id → nombre) tras loadPelos.
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+export const PELOS = {}; let HIDX = null; const HC = {};
+const HEAD_ATT = { LegacyHat: [0, .5, 0], HairAttachment: [0, .6, 0], HatAttachment: [0, .6, 0], FaceCenterAttachment: [0, 0, 0], FaceFrontAttachment: [0, 0, -.6] };
+export async function loadPelos(ids = null) {
+  HIDX ??= await fetch(BASE + 'roblox/hair/index.json').then(r => r.json());
+  for (const [k, v] of Object.entries(HIDX)) PELOS[k] = v.name;
+  ids ??= Object.keys(HIDX); const L = new GLTFLoader();
+  await Promise.all(ids.filter(id => HIDX[id] && !HC[id]).map(async id => {
+    const g = (await L.loadAsync(BASE + 'roblox/hair/' + HIDX[id].file)).scene; const fill = [];
+    g.traverse(o => { if (!o.isMesh) return; const m = o.material;
+      o.material = new THREE.MeshStandardMaterial({ map: m.map ?? null, color: m.map ? 0xffffff : 0x5b3a26, roughness: .55, alphaTest: .08, side: THREE.DoubleSide });
+      if (o.material.map) o.material.map.colorSpace = THREE.SRGBColorSpace; o.castShadow = true; o.userData.noOutline = true;
+      // capa interior maciza del color medio de la textura (tapa los huecos entre mechones)
+      let col = '#4a3020'; const img = o.material.map?.image;
+      if (img) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data; let r = 0, gg = 0, b = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 160) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; } if (n) col = `rgb(${Math.round(r / n * .85)},${Math.round(gg / n * .85)},${Math.round(b / n * .85)})`; }
+      const inner = new THREE.Mesh(o.geometry, new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); inner.userData.noOutline = true; inner.userData.hairFill = true; fill.push([o, inner]); });
+    for (const [o, inner] of fill) { o.geometry.computeBoundingBox(); const c = o.geometry.boundingBox.getCenter(new THREE.Vector3()); inner.position.copy(o.position).add(c.multiplyScalar(.035)); inner.scale.copy(o.scale).multiplyScalar(.965); inner.rotation.copy(o.rotation); o.parent.add(inner); }
+    HC[id] = g; }));
+  return PELOS;
+}
+export function ponPelo(ch, id, o = {}) {
+  const info = HIDX?.[id], src = HC[id]; if (!info || !src) return null;
+  const hs = ch.spec.headScale || 1, k = (o.scale ?? 1.1) * hs;          // nuestra cabeza (1,32) frente a la de Roblox (1,2)
+  const g = src.clone(true), pivot = new THREE.Group();
+  if (o.tint != null) g.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.multiply(new THREE.Color(o.tint)); } });
+  const [mn, mx] = info.bbox, bx = mx.map((v, i) => v - mn[i] || 1);
+  const sc = info.meshClass === 'MeshPart' && info.size ? info.size.map((v, i) => v / bx[i]) : info.scale ?? [1, 1, 1];
+  g.scale.set(...sc); const ha = HEAD_ATT[info.attachName], off = info.offset ?? [0, 0, 0];
+  let p = ha ? [ha[0] - info.attach[0] + off[0], ha[1] - info.attach[1] + off[1], ha[2] - info.attach[2] + off[2]]
+             : [-(mn[0] + mx[0]) / 2 * sc[0], .35 - (mn[1] + mx[1]) / 2 * sc[1], -(mn[2] + mx[2]) / 2 * sc[2]];
+  if (info.nudge) p = p.map((v, i) => v + info.nudge[i]);
+  if (info.meshClass === 'MeshPart') p = p.map((v, i) => v - (mn[i] + mx[i]) / 2 * sc[i]);
+  if (info.flip) { g.rotation.x = Math.PI; p[1] += (mn[1] + mx[1]) / 2 * sc[1] * 2; }
+  p[1] += .12 + (o.y ?? 0); g.position.set(...p);
+  pivot.add(g); pivot.rotation.y = Math.PI + (info.turn ?? 0) * Math.PI / 180;
+  pivot.scale.setScalar(k); pivot.position.set(0, .64 * hs, 0); ch.head.add(pivot); ch.props.pelo = pivot; return pivot;
+}

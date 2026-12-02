@@ -1,7 +1,7 @@
 // Prueba de recursos: ?env=<hdri|none>&ei=.8&relieve=1&nubes=1
 import * as THREE from 'three';
 import { makeRenderer, makeComposer, character, applyPose, idlePose, box, mat, outline } from '/pieces/spuren/src/engine.js';
-import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO } from '../recursos.js';
+import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO, loadPelos, ponPelo } from '../recursos.js';
 const Q = new URLSearchParams(location.search), env = Q.get('env') || 'none';
 const renderer = makeRenderer(document.getElementById('stage'));
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8cc4f0); scene.fog = new THREE.FogExp2(0xcfe0f0, .0012);
@@ -25,4 +25,10 @@ if (Q.get('relieve') === '1') {
   conRelieve(house, await relieve('tablas', 1), .8, (o, m) => m.color.getHex() === 0x5a3a22);
 }
 if (Q.get('nubes') === '1') { camera.position.set(0, 5, 26); camera.lookAt(0, 9, 0); const N = await cloudLayer({ n: 30, y: 180, r: 700 }); scene.add(N.group); N.update(0); ocultarEnAO(ao, () => N.sprites); }
+if (Q.get('pelos')) { // ?pelos=0 → 6 pelos a partir del índice 0, primeros planos
+  ch.root.visible = ch2.root.visible = false; const P = await loadPelos(); const ids = Object.keys(P).slice(+Q.get('pelos'), +Q.get('pelos') + 3);
+  const skins = [0xf6cfb3, 0x8d5a3b, 0xe8b48f, 0x5a3825, 0xf2d0b8, 0xc68a5e], shirts = [0xe63946, 0x2a9d8f, 0xf4a261, 0x6a4c93, 0x1d3557, 0xffb703];
+  ids.forEach((id, i) => { const c = character(scene, { skin: skins[i], shirt: shirts[i], pants: 0x2b3a67, hairBuild: () => {}, face: { mouth: i % 2 ? 'smile' : 'grin' } });
+    c.root.position.set((i - 1) * 4.4, 0, 6); c.root.rotation.y = (i % 3 - 1) * -.25; outline(c.root, 3); applyPose(c, idlePose(i)); ponPelo(c, id); });
+  camera.position.set(0, 6.6, 20); camera.fov = 34; camera.updateProjectionMatrix(); camera.lookAt(0, 5.6, 6); }
 composer.render(); window.READY = true;

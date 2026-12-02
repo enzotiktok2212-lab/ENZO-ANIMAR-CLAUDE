@@ -27,3 +27,15 @@ const N = await cloudLayer({ n: 30, y: 180, r: 700 }); scene.add(N.group); ocult
 ## Efectos de sonido
 Siguen siendo los de `plugins/animate/skills/animate/styles/blocky-3d/sfx-reales/` + los sintetizados de `sfx.py`.
 Desde este contenedor solo se llega a npm, PyPI y raw.githubusercontent.com (freesound, Poly Haven, Kenney y CDNs están bloqueados).
+
+## Del plugin `roblox-shorts` (añadido por el usuario 02-12-2026) — enlace `recursos/roblox` → `plugins/roblox-shorts/skills/roblox-shorts/template`
+- **Pelo 3D de verdad** (28 mallas tipo Roblox: despeinado, liso, flequillo, punk, melena rubia…): `await loadPelos()` y luego
+  `character(scene, { ..., hairBuild: () => {} })` + `ponPelo(ch, id, { tint, y, scale })`. Nombres en `PELOS`. Probado: queda mucho mejor que el pelo de bloques.
+- Otros recursos listos para usar con `GLTFLoader`/`TextureLoader` desde `recursos/roblox/`:
+  - `textures/*.jpg` + `*_n.jpg`: color gris (se tiñe con el color del material) + relieve: ladrillo, adoquín, pizarra, tejas, tablas, piedra, hierba, asfalto, arena, nieve, baldosas…
+  - `textures/trees/*.png`: árboles (abetos) en billboard; `textures/sky/day.hdr`: cielo HDR.
+  - `kits/kaykit-furniture`, `kaykit-restaurant`, `styloo-kitchen`: muebles glTF (camas, sofás, cocina, restaurante) para interiores detallados.
+  - `vehicles/kenney/*.glb`: ambulancia, camión de bomberos, basura, SUV, furgoneta, tractor, camión de reparto; `vehicles/car.glb`.
+  - `outfits/*/shirt.webp|pants.webp`: ropa con estampado (plantillas de camiseta/pantalón tipo Roblox).
+  - `faces/`: caras pixeladas (ojos/bocas) del estilo Roblox; `audio/sfx-kit/`: break, camera, click, drop, hit, pop, snap, ting (+ whooshes, que el usuario no quiere).
+- Polyfork (`pf.mjs`, kits online) está bloqueado desde aquí.
