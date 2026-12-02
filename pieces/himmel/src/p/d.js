@@ -18,7 +18,7 @@ shot(169.50, 'Z', 'slow', L => { marktS(L, 'night', { lonas: false, fill: 10 });
 // 125 «Denn jedes Mal, wenn ich auf einen gezeigt habe»: sepia: señalo al Langen justo encima de la cola de gente
 shot(171.10, 'G', null, L => { hausS(L, 'night', { fill: 18 }); recuerdo(.8); ges(ich, HSX - 3, 0, 18, 0, L, 'senalar', 0, 'happy', { mouth: 'smile' }, { aRx: 0 }); actuar(ich, L.lt, [[0, UPP]], { T: L.T });
   for (let i = 0; i < 8; i++) pose(EX[i], HSX + 2 + i * 3.2, 0, 42, -PI / 2, L, {}, 'happy'); lang(LANG, L, HSX + 10, 44, 30, 0, .9, { lid: lidK(L, .7, .3) });
-  cm([HSX - 8, 4, 26, HSX + 6, 26, 28, 52], [HSX - 7.5, 4, 25, HSX + 6, 27, 28, 50], L.k); },
+  cm([HSX - 24, 22, 12, HSX + 10, 40, 30, 52], [HSX - 23, 22, 12.5, HSX + 10, 41, 30, 50], L.k); },
   [[.7, 'eyelid', .5]]);
 // 126 «habe ich ihm verraten»: cenital: la cola de gente y la sombra de una mano enorme sobre ellos
 shot(172.62, 'R', null, L => { hausS(L); lila(.4); for (let i = 0; i < 14; i++) pose(EX[i], HSX + i * 3.2, 0, 42, -PI / 2, L, {}, 'happy'); lang(LANG, L, HSX + 20, 30, 42, 0, 1, { reachL: .6, reachR: .6 });

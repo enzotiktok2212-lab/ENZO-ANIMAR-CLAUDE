@@ -7,7 +7,7 @@ shot(54.94, 'W', null, L => { lzS(L); const j = Math.abs(Math.sin(L.T * 5)); ges
 // 43 «und jeden Abend soll ich ihr die Sterne»: de noche, Lotte en la cama tapada; yo sentado al lado explico con las manos
 shot(56.44, 'S', null, L => { lzS(L, { lamp: 26 }); LZ.WN.p.material.map = LZ.WN.night; lie(lotte, LZX - 9, -2, 4.9, L, { aLx: .4, aRx: .4 }); cara(lotte, L.T, { expr: 'happy', mouth: 'smile' });
   sit(ich, LZX - 3.6, 3.2, 2, -PI / 2 + .3, L, { aRx: 1.4 + Math.sin(L.T * 4) * .3, aRz: .4, aRe: .6, aLx: 1.1, aLz: .5, aLe: .4 }); talk(ich, L.T, L.t0, L.t1, 'happy');
-  cm([LZX - 2, 9, 14, LZX - 7, 3.5, 0, 46], [LZX - 2.5, 8.4, 12.5, LZX - 7, 3.5, 0, 44], L.k); },
+  cm([LZX - 3, 8, 6, LZX - 7.5, 4.6, -3.5, 42], [LZX - 3.4, 7.6, 5, LZX - 7.5, 4.6, -3.5, 40], L.k); },
   [[.1, 'night_room', .5]]);
 // 44 «die Sterne beschreiben»: primer plano de mis manos dibujando estrellas en el aire; chispas
 shot(57.70, 'F', null, L => { lzS(L, { lamp: 26 }); sit(ich, LZX - 3.6, 3.2, 2, -PI / 2 + .3, L, { aRx: 2 + Math.sin(L.T * 5) * .3, aRz: .6 + Math.sin(L.T * 3) * .3, aRe: .3, aLx: 1.8, aLz: .8, aLe: .3, headX: -.2 }); talk(ich, L.T, L.t0, L.t1, 'happy', { eyes: 'happy' });
@@ -55,7 +55,7 @@ shot(74.30, 'W', null, L => { hausS(L, 'night', { fill: 20 }); const t = L.lt; c
   [[0, 'door_open', .6], [.4, 'crickets', .5], [.6, 'footsteps_grass', .4]]);
 // 56 «Ich habe auf den gezeigt»: en el jardín señalo hacia arriba; Lotte mira mi brazo
 shot(75.70, 'C', null, L => { hausS(L, 'night', { fill: 20 }); ges(ich, HSX - 1.6, 0, 18, PI, L, 'senalar', 0, 'determined'); actuar(ich, L.lt, [[0, UPP]], { T: L.T }); pose(lotte, HSX + 1.6, 0, 18.4, PI - .3, L, { headX: -.3 }, 'happy', { mouth: 'o' });
-  cm([HSX + 3, 4, 7, HSX, 6, 18, 46], [HSX + 2.6, 4.2, 8, HSX, 6.4, 18, 44], L.k); },
+  cm([HSX, 4.6, 8.5, HSX, 5.2, 18, 50], [HSX, 4.7, 9.5, HSX, 5.4, 18, 48], L.k); },
   [[.1, 'whoosh_soft', .4]]);
 // 57 «der über unserem Haus hing»: nuestra casa de noche y, encima, un Langen colgando con los ojos abiertos
 shot(77.70, 'R', null, L => { hausS(L, 'night', { fill: 18 }); lang(LANG, L, HSX, 44, -8, 0, 1, { look: [0, -.6] }); cm([HSX + 6, 5, 32, HSX, 26, 0, 54], [HSX + 5, 5, 30, HSX, 28, 0, 52], L.k); },

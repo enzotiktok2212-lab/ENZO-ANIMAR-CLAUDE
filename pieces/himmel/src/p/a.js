@@ -132,9 +132,9 @@ shot(42.07, 'W', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); s
   cm([S_.x + 6, 4, S_.z + 22, S_.x, 6, S_.z, 46], [S_.x + 5, 10, S_.z + 20, S_.x, 8, S_.z, 44], L.k); },
   [[0, 'swoosh_up', .5], [.4, 'wood_creak', .4]]);
 // 33 «Für fünfzig Euro am Tag»: el alcalde me da un billete; 50 € salta
-shot(44.31, 'C', null, L => { marktS(L); bajoLona(.5); const t = L.lt; ges(bm, MKX - 18.4, 0, 10.6, -PI / 2 - .3, L, 'dar', 0, 'happy', { mouth: 'smile' }); ges(ich, MKX - 22.5, 0, 9.4, PI / 2 - .2, L, 'coger', .15, 'happy', { mouth: 'open_smile', eyes: 'happy' });
-  pop3('gold', '50 €', V(MKX - 21, 8.5, 11), L, .15, 1.1); COINS.slice(0, 5).forEach((c, i) => { const tt = Math.max(0, t - .2 - i * .05); show(c, MKX - 21 + (i - 2) * .6, 6 + tt * 6 - 9 * tt * tt, 11 + i * .2, 0, 1).rotation.set(PI / 2 + tt * 8, tt * 5, 0); if (c.position.y < .2) c.position.y = .2; });
-  cm([MKX - 20.5, 5, 22, MKX - 20.5, 4.5, 10, 42], [MKX - 20.5, 5, 21, MKX - 20.5, 4.5, 10, 40], L.k); },
+shot(44.31, 'C', null, L => { marktS(L); bajoLona(.5); const t = L.lt; ges(bm, MKX - 8.4, 0, 20.6, -PI / 2 - .3, L, 'dar', 0, 'happy', { mouth: 'smile' }); ges(ich, MKX - 12.5, 0, 19.4, PI / 2 - .2, L, 'coger', .15, 'happy', { mouth: 'open_smile', eyes: 'happy' });
+  pop3('gold', '50 €', V(MKX - 10.5, 8.5, 20), L, .15, 1.1); COINS.slice(0, 5).forEach((c, i) => { const tt = Math.max(0, t - .2 - i * .05); show(c, MKX - 10.5 + (i - 2) * .6, 6 + tt * 6 - 9 * tt * tt, 20 + i * .2, 0, 1).rotation.set(PI / 2 + tt * 8, tt * 5, 0); if (c.position.y < .2) c.position.y = .2; });
+  cm([MKX - 10.5, 5, 32, MKX - 10.5, 4.5, 20, 42], [MKX - 10.5, 5, 31, MKX - 10.5, 4.5, 20, 40], L.k); },
   [[.15, 'cash', .7], [.3, 'coins', .6]]);
 // 34 «sitze ich auf dem Marktplatz»: plano general de la plaza cubierta de lonas, yo arriba en el Hochsitz
 shot(45.49, 'S', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); sit(ich, S_.x, S_.y + 7.4, S_.z + .4, .35, L, { headX: -.2 }); cara(ich, L.T, { expr: 'neutral' });
