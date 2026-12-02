@@ -15,3 +15,4 @@ Rama `claude/friendly-carson-oc86i1` (une tanz, spuren, draussen, nachbarn y tod
 - Render REPARTIDO (02-12, calidad máxima): aquí `./rango.sh 0 2200 4`; sesiones hijas «lila render N» → ramas claude/lila-render-N: 1 = 2200-3300 (session_017B1yBnWwj38u5qVNBi4qtp), 2 = 3300-4400 (session_017B1yBo3xYThmZsqDWo6LLF), 3 = 4400-5500 (session_017B1yBqrhht4npouFeXtMxD), 4 = 5500-6666 (session_017B1yBqkWtBECzjoXaWxuWt).
   Al terminar: para N en 1..4 `git fetch origin claude/lila-render-N && git checkout FETCH_HEAD -- pieces/lila/renders/partes`; `./juntar.sh renders/partes`; comprobar 6666 fotogramas; `./finish.sh` → renders/lila.mp4.
 - [x] Portadas (`python3 armar_cover.py && node cover.mjs` → renders/portada-1/2.png) y descripcion.md (copia en entrega/).
+- Tareas programadas de reintento (pedido 02-12, cada 1 h 30): trig_01EQizctBcVuZGupTZXoNJxL (A, :07 cada 3 h) y trig_01GoestoaVoctNmn8PJqXRYT (B, :37 de 1-23/3). **Borrarlas al entregar.**
