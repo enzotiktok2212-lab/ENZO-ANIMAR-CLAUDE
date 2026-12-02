@@ -1,7 +1,7 @@
 // Prueba de recursos: ?env=<hdri|none>&ei=.8&relieve=1&nubes=1
 import * as THREE from 'three';
 import { makeRenderer, makeComposer, character, applyPose, idlePose, box, mat, outline } from '/pieces/spuren/src/engine.js';
-import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO, loadPelos, ponPelo } from '../recursos.js';
+import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO, loadPelos, ponPelo, conPBR, pbr } from '../recursos.js';
 const Q = new URLSearchParams(location.search), env = Q.get('env') || 'none';
 const renderer = makeRenderer(document.getElementById('stage'));
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8cc4f0); scene.fog = new THREE.FogExp2(0xcfe0f0, .0012);
@@ -19,6 +19,12 @@ const ch = character(scene, { shirt: 0xf5d70a, pants: 0x2b3a67, hair: 0x6a3b1e, 
 const ch2 = character(scene, { shirt: 0x2fb36b, pants: 0x3a2b20, hair: 0x111111, skin: 0x8d5a3b, face: { mouth: 'smile' } }); ch2.root.position.set(3, 0, 5); ch2.root.rotation.y = -.4; outline(ch2.root, 3); applyPose(ch2, idlePose(2));
 const { composer, ao } = makeComposer(renderer, scene, camera);
 if (env !== 'none') { const E = await loadEnv(renderer, [env]); scene.environment = E[env]; scene.environmentIntensity = +(Q.get('ei') ?? .8); if (Q.get('bg') === '1') scene.background = E.raw[env]; }
+if (Q.get('pbr') === '1') {   // texturas PBR de Poly Haven: ?pbr=1&suelo=cobblestone_floor_08&pared=grey_plaster&techo=clay_roof_tiles
+  const t = await pbr(Q.get('suelo') || 'cobblestone_floor_08', 60); Object.assign(ground.material, { map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1 }); ground.material.color.set(0xffffff); ground.material.needsUpdate = true;
+  await conPBR(house, Q.get('pared') || 'grey_plaster', 2, (o, m) => m.color.getHex() === 0xf2e2c4, { tinte: true });
+  await conPBR(house, Q.get('techo') || 'clay_roof_tiles', 2, (o, m) => m.color.getHex() === 0x8a3b2a);
+  await conPBR(house, 'rough_pine_door', 1, (o, m) => m.color.getHex() === 0x5a3a22);
+}
 if (Q.get('relieve') === '1') {
   ground.material.normalMap = await relieve('adoquin', 110); ground.material.normalScale.set(.9, .9);
   conRelieve(house, await relieve('yeso', 3), .6, (o, m) => m.color.getHex() === 0xf2e2c4);

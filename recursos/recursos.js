@@ -26,8 +26,10 @@ export const HDRI = {
   overpass: 'hdri/pedestrian_overpass_1k.hdr', spruit_sunrise: 'hdri/spruit_sunrise_1k.hdr', blouberg_sunrise: 'hdri/blouberg_sunrise_2_1k.hdr',
 };
 
+// + 53 HDRI 1k de Poly Haven en hdri/ph/<nombre>.hdr (calles alemanas, plazas, parques, nieve, atardecer, noche, interiores):
+//   loadEnv(renderer, ['german_town_street', 'dresden_square', 'comfy_cafe']) — lista en LEEME.md
 export async function loadHDR(name) {
-  const f = HDRI[name] || name;
+  const f = HDRI[name] || (name.includes('.') ? name : 'hdri/ph/' + name + '.hdr');
   const L = f.endsWith('.exr') ? new EXRLoader() : new RGBELoader();
   const t = await L.loadAsync(BASE + f); t.mapping = THREE.EquirectangularReflectionMapping; return t;
 }
@@ -52,6 +54,31 @@ export async function relieve(name, rep = 4) {
   const t = await TL.loadAsync(BASE + 'texturas/normales/' + (NORMALES[name] || name) + '.webp');
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; NC.set(k, t); return t;
 }
+// Texturas PBR de verdad (Poly Haven 1k, CC0) en pbr/<nombre>/{diff,nor,rough}.jpg: color + relieve + rugosidad.
+//   const m = await pbrMat('cobblestone_floor_08', 40, { color: 0xffffff, normal: .9 });   // MeshStandardMaterial nuevo
+//   await pbr('clay_roof_tiles', 6) → { map, normalMap, roughnessMap } para poner en un material existente
+// Lista en LEEME.md (adoquín, tejas, yeso, ladrillo, madera, parqué, hierba, nieve, telas, metal…).
+const PC = new Map();
+export async function pbr(name, rep = 4, repY = rep) {
+  const k = name + ':' + rep + ':' + repY; if (PC.has(k)) return PC.get(k);
+  const ld = async (f, srgb) => { const t = await TL.loadAsync(BASE + 'pbr/' + name + '/' + f + '.jpg').catch(() => null); if (!t) return null;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, repY); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const [map, normalMap, roughnessMap] = await Promise.all([ld('diff', true), ld('nor', false), ld('rough', false)]);
+  const r = { map, normalMap, roughnessMap }; PC.set(k, r); return r;
+}
+export async function pbrMat(name, rep = 4, o = {}) {
+  const t = await pbr(name, rep, o.repY ?? rep);
+  const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, color: o.color ?? 0xffffff, roughness: o.roughness ?? 1, metalness: o.metalness ?? 0 });
+  const n = o.normal ?? .8; m.normalScale.set(n, n); return m;
+}
+// Pone una textura PBR en los materiales de un grupo que cumplan `filtro` (conserva su color como tinte si o.tinte).
+export async function conPBR(root, name, rep = 4, filtro = () => true, o = {}) {
+  const t = await pbr(name, rep); const seen = new Set();
+  root.traverse(ob => { const m = ob.material; if (!ob.isMesh || !m || !m.isMeshStandardMaterial || seen.has(m) || !filtro(ob, m)) return; seen.add(m);
+    m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.roughness = 1; if (!o.tinte) m.color.set(0xffffff);
+    const n = o.normal ?? .8; m.normalScale.set(n, n); m.needsUpdate = true; });
+}
+
 // Aplica relieve a todos los MeshStandardMaterial de un grupo cuyo color/nombre cumpla `filtro`.
 export function conRelieve(root, tex, fuerza = .5, filtro = () => true) {
   const seen = new Set();

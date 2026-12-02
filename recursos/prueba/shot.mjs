@@ -2,7 +2,7 @@
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
 const { chromium } = createRequire(path.resolve('pieces/spuren/') + '/')('playwright');
 const [out, ...qs] = process.argv.slice(2), root = process.cwd();
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json' };
 const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.route('http://pieza/**', r => { const f = path.join(root, decodeURIComponent(new URL(r.request().url()).pathname));
