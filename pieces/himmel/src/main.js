@@ -1,34 +1,33 @@
-// SPUREN — «In dieser Stadt leuchten nachts die Fußspuren von allen.» Azul humanos, verde animales, blanco muertos, rojo… mis padres (criaturas).
+// HIMMEL — «In dieser Stadt ist es verboten, in den Himmel zu schauen.» Die Langen hängen in den Wolken; ich kann sie ansehen.
+// Motor: el de spuren/klatschen (supermuestreo, AO, DOF, sombras 4096, cielo con nubes) + recursos nuevos (recursos/): HDRI de interiores,
+// nubes de verdad, relieves (adoquín, yeso), gestos con anticipación y rebote, suavizado de poses, pop, antiparpadeo, desenfoque de movimiento.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
 import { skyDome, SKIES, applySky, skyEnvs, regen, schild } from './ebwelt.js';
-import { stadt, bad as badSet, glowM, flugTex } from './lwelt.js';
-import { mondtal, kinderzimmer, schlafzimmer, kueche, wecker } from './swelt.js';
-import { treppe } from './ksets.js';
-import { flur } from './kwelt.js';
-import { spurenSys, friedhof, rand, kiefernwald, kreatur, unKreatur, eyesRojos, handyLampe, regelZettel, wanduhr, glow, SPC } from './spwelt.js';
-import { dackel } from './esets.js';
-import { cat as katzeM } from './diam.js';
-import { makeBenTag } from './svolk.js';
-import { makeMama, makePapa } from './ebvolk.js';
-import { makeJonas as makeJonasE } from './engvolk.js';
-import { makeMann } from './lvolk.js';
+import { gasse, markt, spielplatz, unserHaus, mondBild, grauBild, MKX, SPX, HSX, plane_ } from './hwelt.js';
+import { makeLanger, langerAt, placeLanger, faceOf, augenHimmel, haengende } from './hlange.js';
+import { kinderzimmer } from './swelt.js';
+import { klasse, omaStube } from './svsets.js';
+import { makeIch, makeLotte, makeOma, makeBuergermeister, makeHerbert } from './hvolk.js';
 import { makeExtra } from './ecast.js';
 import { phoneProp } from './props.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
-
+import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO, loadPelos, ponPelo } from '../recursos/recursos.js';
+import { usarMotor, gesto, ponGesto, reaccionEn, pop, aterrizar, suavizar, movCam, curva, impacto, desenfoqueMov, burstAt, loopFx, resetBursts } from '../recursos/anim.js';
+import { antiParpadeo } from '../recursos/estabilidad.js';
+usarMotor({ applyPose });
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = window.__TESTDUR ?? 127.0, U = W / 720, PI = Math.PI;
+const DUR = window.__TESTDUR ?? 213.3, U = W / 720, PI = Math.PI;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe0f0, .0004);
 const QS = new URLSearchParams(location.search); const HQ = QS.get('hq') !== '0';
 const camera = new THREE.PerspectiveCamera(50, W / H, .3, 30000); const { composer, bloom, grade, ao } = makeComposer(renderer, scene, camera); ao.enabled = QS.get('ao') !== '0';
-{ const r0 = ao.render.bind(ao); ao.render = (...a) => { const vis = []; for (const s of (window.__SPL || [])) if (s.visible) { vis.push(s); s.visible = false; } const r = r0(...a); for (const s of vis) s.visible = true; return r; }; }
+{ const r0 = ao.render.bind(ao); ao.render = (...a) => { const vis = []; for (const s of [...(window.__SPL || []), ...NUBEN.sprites, ...scene.children.filter(o => o.isSprite)]) if (s.visible) { vis.push(s); s.visible = false; } const r = r0(...a); for (const s of vis) s.visible = true; return r; }; }
 const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .012 }); composer.insertPass(bokeh, 2); let DOF = 1;
 let CAMT = new THREE.Vector3(); { const la = camera.lookAt.bind(camera); camera.lookAt = (...a) => { if (a.length === 3) CAMT.set(...a); else CAMT.copy(a[0]); la(...a); }; }
 const SS = +(QS.get('ss') ?? 1.5); if (SS > 1) { renderer.setPixelRatio(SS); renderer.setSize(W, H); composer.setPixelRatio(SS); composer.setSize(W, H); grade.uniforms.px.value.set(1 / W, 1 / H); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; }
@@ -44,59 +43,60 @@ let SHR = 70, SHC = null; function sh(p0, s = 40) { SHR = s; const q = 2 * s / S
   sun.target.position.copy(p); sun.position.copy(p).addScaledVector(SUND, 500); rim.target.position.copy(p); rim.position.copy(p).add(V(-SUND.x * 100, 60, -SUND.z * 100)); }
 const SUND = V(-.35, .62, -.7).normalize();
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
+const OLF_ = 0;
 // ---------- escenarios ----------
-// STADT (x = 0, lwelt): calle a lo largo de x, z ∈ [-12, 12], aceras ±[12, 20], fachadas z = ±20; BÄCKEREI en x ≈ -234 (lado z = -20).
-// MONDTAL (MX): calle de adoquín a lo largo de z entre x = MX ± 15, casas a x = MX ± 24 con puertas (DOORS); la casa de Mika = HOUSES[MIKAH].
-// Interiores: Kinderzimmer (KZX), Schlafzimmer (SZX, no se usa de dentro), Treppe (TRX), Flur (FLX), Waschküche (WKX), Küche (KUX); Stadion (SDX), Saal (SAX).
-const MX = 3000, KZX = 6000, TRX = 7600, FLX = 8400, KUX = 10000, FHX = 15000, RDX = 19000, KWX = 23000;
-const ST = stadt(scene), MT = mondtal(scene); MT.g.position.x = MX;
-ST.LAMPS.forEach(l => l.children.forEach(m => { if (m.geometry?.parameters?.height === 2.5) m.visible = false; })); ST.SPERRE.visible = false;
-const KZ = kinderzimmer(scene, KZX), TR = treppe(scene, TRX), FL = flur(scene, FLX), KU = kueche(scene, KUX), FH = friedhof(scene, FHX), RD = rand(scene, RDX), KW = kiefernwald(scene, KWX);
-const SP = spurenSys(scene); window.__SPL = SP.list;
+// GASSE (0,0): calle con lonas a lo largo de z (x ∈ ±11), casas a x = ±17,5, cartel IN DEN HIMMEL SCHAUEN VERBOTEN en (9, 18).
+// MARKT (MKX): plaza 150×150 con lonas a y = 22 (6×6, lado 23), Hochsitz en (MKX−22, 8), Bäckerei Herbert al este (x = MKX+75, z ≈ 14), Rathaus al norte, fiesta FEST.
+// SPIEL (SPX): parque bajo lona. HAUS (HSX): nuestra casa (frente z = 0), jardín z 0..36 sin lona, calle con lonas en z = 48.
+// Interiores: Lottes Zimmer (LZX), Omas Stube (OSX), Klasse (KLX). CIELO (los Langen) arriba de todo.
+const LZX = 7000, OSX = 8500, KLX = 10000;
+const GA = gasse(scene), MK = markt(scene), SPL = spielplatz(scene), UH = unserHaus(scene);
+const LZ = kinderzimmer(scene, LZX), OST = omaStube(scene, OSX), KL = klasse(scene, KLX);
+const MONDB = mondBild(); LZ.g.add(MONDB); MONDB.position.set(-4, 10.5, -11.7);
+KL.desks.forEach((d, i) => { const b = grauBild(i + 1); b.rotation.x = -PI / 2 + .25; b.position.set(-1, 3.95, .1); d.add(b); });
+const AUGEN = augenHimmel(scene, 2600), HAENG = haengende(scene, 700);
+const NUBEN = await cloudLayer({ n: 34, y: 170, r: 650, size: [140, 280] }); scene.add(NUBEN.group);
+const SETS = { GA: GA.g, MK: MK.g, SP: SPL.g, UH: UH.g, LZ: LZ.g, OS: OST.g, KL: KL.g };
 console.log('sets', performance.now()|0);
-const REGEN = regen(scene, 1800); REGEN.visible = false;
-const SETS = { ST: ST.g, MT: MT.g, KZ: KZ.g, TR: TR, FL: FL.g, KU: KU.g, FH: FH.g, RD: RD.g, KW: KW.g };
+// relieves reales: adoquín en el suelo, yeso en las fachadas (materiales compartidos de rwelt), madera en puertas
+{ const ad = await relieve('adoquin', 1), ye = await relieve('yeso', 2), te = await relieve('tela', 3);
+  for (const k of ['GA', 'MK', 'UH']) { conRelieve(SETS[k], ye, .45, (o, m) => m.map && m.roughness > .9 && !m.side); conRelieve(SETS[k], ad, .7, (o, m) => m.map && m.roughness === .75); conRelieve(SETS[k], te, .5, (o, m) => m.side === THREE.DoubleSide && m.roughness > .9); } }
 for (const k in SETS) outline(SETS[k], OS);
-// la casa de la familia: la 3.ª del lado izquierdo de Mondtal (puerta mirando a la calle, +x)
-const HOMEH = 2, MH = MT.HOUSES[HOMEH], MD = MT.DOORS[HOMEH];
-MH.children.forEach(o => { if (o.isGroup && Math.abs(o.position.z - 11.4) < .05) o.visible = false; });
+const ENV = await loadEnv(renderer, ['apartment', 'lobby', 'hall']);
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
-{ const dz = hW(MD.pv).z; (MT.BINS || []).forEach(b => { if (Math.abs(hW(b).z - dz) < 10) b.visible = false; }); }
+// ---------- los Langen ----------
+const LG = [makeLanger(scene, 'normal', { seed: 3 }), makeLanger(scene, 'dick', { seed: 5 }), makeLanger(scene, 'schlaefer', { seed: 7 }), makeLanger(scene, 'herbert', { seed: 9 }),
+  ...Array.from({ length: 8 }, (_, i) => makeLanger(scene, 'normal', { seed: 11 + i, len: 22 + (i % 3) * 4, arm: 15 + (i % 2) * 4 }))];
+const [LANG, DICK, SCHL, HERB] = LG;
+LG.forEach(L => { L.root.visible = false; outline(L.root, OC * .8); });
 // ---------- reparto ----------
-// Yo (20): Jonas de engvolk (sudadera turquesa con cordones). Yo de niño (5): el mismo, pequeño. Mama y Papa (ebvolk): ropa de calle (salen «a trabajar»).
-const ich = makeJonasE(scene); ich.spec.scale = .88;
-const kid = makeJonasE(scene); kid.spec.scale = .56;
-const mama = makeMama(scene), papa = makePapa(scene);
-kitFace(ich, 'hero'); kitFace(kid, 'kid'); kitFace(mama, 'girl'); kitFace(papa, 'mustache');
-eyesRojos(mama); eyesRojos(papa);
-const EX = Array.from({ length: 30 }, (_, i) => { const c = makeExtra(scene, i); kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); return c; });
-const NB = Array.from({ length: 10 }, (_, i) => { const c = makeMann(scene, i + 3); kitFace(c, ['plain', 'hero', 'mustache'][i % 3]); return c; });
-console.log('cast', performance.now()|0); const MAIN = [ich, kid, mama, papa];
-const POOL = [...MAIN, ...EX, ...NB];
-POOL.forEach(c => outline(c.root, OC));
+const ich = makeIch(scene), kid = makeIch(scene), lotte = makeLotte(scene), oma = makeOma(scene), bm = makeBuergermeister(scene), herbert = makeHerbert(scene);
+kid.spec.scale = .56;
+kitFace(ich, 'hero'); kitFace(kid, 'kid'); kitFace(lotte, 'girl'); kitFace(oma, 'girl'); kitFace(bm, 'mustache'); kitFace(herbert, 'mustache');
+await loadPelos(['12401269941', '15394571184']);
+for (const c of [ich, kid]) { ponPelo(c, '12401269941', { y: -.05 }); }
+const EX = Array.from({ length: 40 }, (_, i) => { const c = makeExtra(scene, i); kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); return c; });
+const KIDS = Array.from({ length: 9 }, (_, i) => { const c = makeExtra(scene, i + 50); c.spec.scale = .6; kitFace(c, ['kid', 'girl', 'kid'][i % 3]); return c; });
+console.log('cast', performance.now()|0); const MAIN = [ich, kid, lotte, oma, bm, herbert];
+const POOL = [...MAIN, ...EX, ...KIDS];
+POOL.forEach(c => { outline(c.root, OC); c.root.userData.castRoot = true; });
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
 const PROPS = [];
 const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
 const PHONE = P_(phoneProp(scene)); PHONE.scale.setScalar(1.3);
-const HANDY = P_(handyLampe());
-const CLOCK = P_(wanduhr());
-const AUGEN = P_(new THREE.Group()); for (const x of [-.45, .45]) box(.5, .2, .1, glow(0xff1a10, 5), .02, AUGEN, x, 0, 0); AUGEN.children.forEach(m => m.userData.noOutline = true);
-const WECK = P_(wecker(scene));
-const ZETTEL = P_(regelZettel());
-const DOGS = Array.from({ length: 3 }, (_, i) => { const d = P_(dackel(scene, 1)); return d; });
-const CATS = Array.from({ length: 2 }, () => P_(katzeM(scene)));
-const PLATES = Array.from({ length: 4 }, () => { const g = new THREE.Group(); cyl(1.1, 1, .12, mat(0xffffff, { roughness: .3 }), 20, g, 0, 0, 0); sphere(.5, mat(0xd8a040), g, -.2, .2, .1, 8, 6).scale.y = .5; sphere(.35, mat(0x3a8a3a), g, .4, .15, -.2, 8, 6).scale.y = .5; return P_(g); });
-const CAR = P_(new THREE.Group()); { const body = mat(0x2a5ab8, { roughness: .3, metalness: .4 }); box(5, 1.6, 10, body, .4, CAR, 0, 1.4, 0); box(4.2, 1.4, 5, mat(0x1a2a3a, { roughness: .1, metalness: .6 }), .3, CAR, 0, 2.8, -.5); for (const [x, z] of [[-2.3, 3.2], [2.3, 3.2], [-2.3, -3.2], [2.3, -3.2]]) { const w = cyl(.9, .9, .6, mat(0x1a1a1a), 14, CAR, x, .9, z); w.rotation.z = PI / 2; } for (const x of [-1.6, 1.6]) box(1, .5, .1, glow(0xfff4d0, 3), .05, CAR, x, 1.6, 5.02); for (const x of [-1.8, 1.8]) box(1, .4, .1, glow(0xff2010, 2), .05, CAR, x, 1.7, -5.02); }
-const RING = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .08, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7, depthWrite: false }))); RING.userData.noOutline = true;
-const RINGS = Array.from({ length: 4 }, () => { const r = P_(new THREE.Mesh(new THREE.TorusGeometry(1, .1, 6, 48), new THREE.MeshBasicMaterial({ color: 0xffe080, transparent: true, opacity: .8, depthWrite: false, blending: THREE.AdditiveBlending }))); r.userData.noOutline = true; return r; });
+const BALL = P_(new THREE.Group()); { const t = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#111'; for (let i = 0; i < 12; i++) { const x = (i % 6) * 44 + (i > 5 ? 22 : 0), y = i > 5 ? 86 : 30; c.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * PI * 2; c.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); } c.fill(); } }); sphere(1, new THREE.MeshStandardMaterial({ map: t, roughness: .5 }), BALL, 0, 0, 0, 20, 16); }
+const MOND = P_(new THREE.Group()); { const mm = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff4d0).multiplyScalar(1.6), toneMapped: false, fog: false }); sphere(1, mm, MOND, 0, 0, 0, 32, 24); const halo = new THREE.Mesh(new THREE.SphereGeometry(1.6, 24, 16), new THREE.MeshBasicMaterial({ color: 0xbfd0ff, transparent: true, opacity: .22, depthWrite: false, fog: false })); MOND.add(halo); MOND.traverse(o => o.userData.noOutline = true); }
+const KASSE = P_(new THREE.Group()); { box(2.4, 1.6, 1.6, mat(0x2a6ad8, { roughness: .4 }), .2, KASSE, 0, .8, 0); const sg = textPlane(2.4, 1, 240, 100, (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); c.font = `700 56px ${FONT}`; c.fillStyle = '#1a1a1a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('5 € / 1 MIN', w / 2, h / 2 + 2); }, .2); sg.position.set(0, 2.3, 0); KASSE.add(sg); }
+const KAMERA = P_(new THREE.Group()); { box(1.4, 1, .6, mat(0xd86aa8, { roughness: .4 }), .15, KAMERA, 0, 0, 0); cyl(.35, .35, .4, mat(0x1a1a1a, { metalness: .6 }), 16, KAMERA, 0, 0, .45).rotation.x = PI / 2; }
+const COINS = Array.from({ length: 10 }, () => { const c = cyl(.5, .5, .12, mat(0xffd23f, { metalness: .9, roughness: .2, emissive: 0x6a4a00, emissiveIntensity: .3 }), 18, null, 0, 0, 0); c.rotation.x = PI / 2; return P_(c); });
+const KLEID = P_(new THREE.Group()); { const k = mat(0xf6c83a, { roughness: .85 }); const b = box(2.6, .25, 3.2, k, .2, KLEID, 0, .15, 0); b.rotation.y = .3; const s = box(2.2, .3, 1.6, k, .2, KLEID, .6, .3, -1.8); s.rotation.y = -.5; }
+const SILH = P_(new THREE.Group()); // la silueta de Lotte (para el final), con su collar de estrella
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
-const TILES = Array.from({ length: 8 }, () => P_(box(1.6, .3, 1.2, mat(0xb8402a, { roughness: .6 }), .05, null, 0, 0, 0)));
-const HAT = P_(new THREE.Group()); { cyl(1.1, 1.1, 1.4, mat(0xffffff, { roughness: .8 }), 16, HAT, 0, .7, 0); sphere(1.3, mat(0xffffff, { roughness: .8 }), HAT, 0, 1.7, 0, 14, 10).scale.y = .6; }
-const ZZZ = P_(new THREE.Group());
+LG.forEach(L => L.root.userData.castRoot = true);
 // ---------- ambiente ----------
 const AIR = aire(scene, 300);
 let MODE = 'day', SKYK = 'day';
@@ -113,13 +113,12 @@ function inside(h = 1.0, fill = 40) { MODE = 'in'; setSky('day', 0); if (HQ) { s
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.blob.scale.setScalar(1); c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of ST.LAMPS) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; HANDY.userData.sp.intensity = 0; HANDY.userData.cone.visible = false; for (const c of [mama, papa]) unKreatur(c); SP.clear();
-  for (const h of MT.HOUSES) { h.position.y = 0; h.rotation.z = 0; } MD.pv.rotation.y = 0; FL.DOOR.rotation.y = 0; FL.doorL.intensity = 0;
+  SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; for (const l of [...GA.LAMPS, ...MK.LAMPS]) l.userData.lamp.material.emissiveIntensity = .2; PHONE.userData.scr.material.emissiveIntensity = .75; MK.FEST.visible = false; NUBEN.group.visible = false; AUGEN.g.visible = false; HAENG.g.visible = false; LG.forEach(L => { L.root.visible = false; L.root.scale.setScalar(1); }); resetBursts(scene);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; day(); }
 const HIDDEN = [];
 // oculta el mobiliario de la calle (farolas, postes, árboles) cerca de (x, z) en el lado de la cámara (z0..z1)
-function clearNear(x, r, z0 = 8, z1 = 20) { for (const o of ST.g.children) { const p = o.position; if (Math.abs(p.x - x) < r && p.z > z0 && p.z < z1 && o.visible) { o.visible = false; HIDDEN.push(o); } } }
+function clearNear(x, r, z0 = 8, z1 = 20) { for (const o of GA.g.children) { const p = o.position; if (Math.abs(p.x - x) < r && p.z > z0 && p.z < z1 && o.visible) { o.visible = false; HIDDEN.push(o); } } }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -166,7 +165,7 @@ const sitPose = (extra = {}) => ({ lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...ex
 const sitY = (c, seat) => seat + .1 - 2.05 * (c.spec.scale || 1);
 function sit(c, x, seat, z, ry, L, pose = {}) { put(c, x, sitY(c, seat), z, ry); actuar(c, 0, [[0, sitPose(pose)]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
 // ---------- gente ----------
-const CR = NB;
+const CR = EX;
 function crowdAt(L, cx, cz, n, r0, r1, seed = 1, o = {}) { POST.push(() => { const list = (o.list || CR).filter(c => !c.root.visible).slice(o.from || 0, (o.from || 0) + n); const r = RNG(seed); const ac = Math.atan2(camera.position.z - cz, camera.position.x - cx); const arc_ = o.full ? [0, 6.283] : [ac + (o.gap ?? 1.2), ac + 6.283 - (o.gap ?? 1.2)];
   const placed = o.avoid ? [...o.avoid] : [];
   list.forEach((c, i) => { let x, z, tries = 0; do { const a = arc_[0] + (i + r() * .8) / list.length * (arc_[1] - arc_[0]); const d = r0 + r() * (r1 - r0); x = cx + Math.cos(a) * d; z = cz + Math.sin(a) * d; tries++; } while (tries < 10 && placed.some(p => Math.hypot(p[0] - x, p[1] - z) < 3.6));
@@ -193,16 +192,16 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 // escenarios por plano. t: 'day' | 'noon' | 'dawn' | 'dusk' | 'night' | 'storm'
 function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'dawn') dawn(); else if (t === 'dusk') dusk(); else if (t === 'storm') storm(); else day(t); }
-function strasse(L, t = 'day', o = {}) { use('ST'); sky_(t, o.fill); if (t === 'night' || t === 'dusk') ST.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
-// Mondtal de noche: farolas encendidas, ventanas con luz (o todas apagadas si o.dark)
-function mondS(L, o = {}) { use('MT'); POST.push(() => { const c = camera.position, t = CAMT, dx = t.x - c.x, dz = t.z - c.z, L2 = dx * dx + dz * dz || 1; for (const l of MT.LAMPS) { const p = hW(l); const u = clamp(((p.x - c.x) * dx + (p.z - c.z) * dz) / L2); const d = Math.hypot(c.x + dx * u - p.x, c.z + dz * u - p.z); if ((d < 3.2 && u < 1) && l.visible) { l.visible = false; HIDDEN.push(l); } } }); night(o.fill ?? 26); scene.fog.density = .0016; MT.NIGHTW.forEach((w, i) => w.material.emissiveIntensity = o.dark ? .05 : (i % 3 ? .1 : 1.4)); }
-function kzS(L, o = {}) { use('KZ'); inside(.55, 18); FILL.color.setRGB(1, .82, .6); KZ.WN.p.material.map = KZ.WN.night; KZ.CLOCK.userData.set('1:00', '#ff4a3a'); lp(0, KZX + 22, 14, 2, 30, 0xffd890, 40); lp(1, KZX - 1, 8, -8, o.lamp ?? 18, 0xffc870, 20); lp(2, KZX + 4, 9, -9, 40, 0x8aa8ff, 30); }
-function treppeS(L) { use('TR'); inside(.35, 10); }
-function flurS(L, o = {}) { use('FL'); inside(o.h ?? .35, o.fill ?? 12); FL.doorL.intensity = o.door ?? 40; }
-function kuecheS(L) { use('KU'); inside(.8, 30); }
-function friedhofS(L, o = {}) { use('FH'); night(o.fill ?? 18); scene.fog.density = o.fog ?? .0042; scene.fog.color.setRGB(.08, .11, .2); FH.CAND.forEach((c, i) => c.scale.y = 1.4 + Math.sin(L.T * 9 + i) * .3); }
-function randS(L, o = {}) { use('RD'); night(o.fill ?? 20); scene.fog.density = .0026; const f = Math.sin(L.T * 37) > .2 || Math.sin(L.T * 3.1) > .6; RD.TUBES.forEach((t, i) => t.visible = i !== 1 || f); RD.RED.visible = Math.sin(L.T * 6) > 0; }
-function waldS(L, o = {}) { use('KW'); night(o.fill ?? 14); scene.fog.density = o.fog ?? .0055; scene.fog.color.setRGB(.05, .08, .16); hemi.intensity = .42; }
+// sombra suave bajo las lonas: menos sol directo y un poco más de luz de cielo
+function bajoLona(k = 1) { sun.intensity *= lerp(1, .55, k); hemi.intensity *= lerp(1, 1.15, k); }
+function gasseS(L, t = 'day', o = {}) { use('GA'); sky_(t, o.fill); if (o.nubes !== false && t !== 'night') NUBEN.group.visible = true; if (t === 'night' || t === 'dusk') GA.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
+function marktS(L, t = 'day', o = {}) { use('MK'); sky_(t, o.fill); if (o.fest) { MK.FEST.visible = true; } if (o.nubes !== false && t !== 'night') NUBEN.group.visible = true; if (t === 'night' || t === 'dusk') MK.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3);
+  MK.LONAS.forEach(l => { l.g.visible = o.lonas !== false; l.g.position.y = 0; l.g.rotation.set(0, 0, 0); }); }
+function spielS(L, t = 'day') { use('SP'); sky_(t); NUBEN.group.visible = true; }
+function hausS(L, t = 'day', o = {}) { use('UH'); sky_(t, o.fill); if (t !== 'night') NUBEN.group.visible = true; }
+function lzS(L, o = {}) { use('LZ'); inside(.6, 20); if (HQ) { scene.environment = ENV.apartment; scene.environmentIntensity = .4; } FILL.color.setRGB(1, .86, .66); lp(0, LZX - 6, 9, -4, o.lamp ?? 30, 0xffc878, 26); }
+function omaS(L) { use('OS'); inside(.7, 26); if (HQ) { scene.environment = ENV.apartment; scene.environmentIntensity = .45; } FILL.color.setRGB(1, .84, .62); lp(0, OSX + 8, 9, -4, 30, 0xffb860, 30); }
+function klasseS(L) { use('KL'); inside(.85, 28); if (HQ) { scene.environment = ENV.lobby; scene.environmentIntensity = .4; } }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
@@ -218,7 +217,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|leuchten|Fußspuren|Farbe|wirklich|Menschen|blaue|Spuren|Tiere|Hunde|Katzen|grüne|weiße|Nichts|gestorben|Angst|Rot|rote|Abendessen|fünf|Eltern|Regel|renn|niemals|Fünfzehn|Jahre|Nacht|ein|Uhr|Haus|Nachtschicht|Fabrik|Thema|warum|Haustür|Handy|Taschenlampe|Herz|Zwei|leuchtend|roten|Fußabdrücken|Wahrheit|Gassen|Tankstelle|Bahngleise|Kiefernwald|größer|Stimmen|Baumstamm|Mutter|Vater|Zeit|los|Körper|Arme|länger|Boden|Beine|riesig|Kreaturen|vier|langen|Ast|stehen|Licht|Mund|totenstill|atmete|Stimme|Schatz|sehen)$/i;
+const KEY = /^(Stadt|verboten|Himmel|Himmels|Kopf|Langen|Wolken|Arme|Augen|verschwindet|Planen|grau|sechs|Fußball|geschlossen|Himmelswächter|fünfzig|Euro|Namen|Dicke|Schläfer|Herbert|Lotte|sieben|Sterne|Mond|Unglaubliches|zeige|Zufall|Garten|ersten|Fünfzehn|Minuten|Schule|Schlange|fünf|Minute|geweint|vierzig|Jahren|Bürgermeister|Fest|Nacht|Oma|Seltsames|Angst|danach|Antwort|siebenhundert|Lieblingskleid|Foto|Countdown|Zehn|Neun|Acht|Fünf|Vier|Drei|Zwei|Eins|Geräusch|Bergen|still|Hand|Augen|Tausende|verstanden|antworten|verraten|Menschen|recht|Lichter|spät|leer|Kleid|Schuhen|Außer|mich|Gestalten|Kette|Geburtstag|Schwester)$/i;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -249,7 +248,8 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); BAD_.length = 0; s.fn(L); while (POST.length) POST.shift()(); SP.commit();
+  hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()(); NUBEN.update(T);
+  { const corte = i !== LASTI; LASTI = i; for (const c of MAIN) if (c.root.visible) suavizar(c, T, corte); } 
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1); grade.uniforms.sharp.value = +(QS.get('sharp') ?? .55); grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .38); bloom.strength = Math.min(bloom.strength, BLOOMMAX); ao.enabled = QS.get('ao') !== '0'; }
   if (BW > 0) { grade.uniforms.sat.value *= 1 - BW; grade.uniforms.sharp.value += BW * .6; }
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .82, e); }
@@ -267,9 +267,10 @@ function renderShot(i, T, tr, a) {
   AIR.update(T, ctr, MODE === 'night' ? 'noche' : 'polvo', MODE === 'in' ? .3 : .25);
   sun.castShadow = sun.intensity >= .45; SKY.position.copy(camera.position); SKY.material.uniforms.time.value = T;
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
+  desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
   composer.render(); BLUR = 0; SHR = 70; SHC = null;
 }
-let BLUR = 0;
+let BLUR = 0, LASTI = -1;
 function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;
   if (s.tr && fO < TRW[s.tr] && i + 1 < S.length) { tr = s.tr; a = 1 - fO / TRW[s.tr]; ph = -1; } else if (i > 0 && S[i - 1].tr && fI < TRW[S[i - 1].tr]) { tr = S[i - 1].tr; a = 1 - fI / TRW[S[i - 1].tr]; ph = 1; }
@@ -292,7 +293,8 @@ function renderAt(T) {
   if (DARK > 0) { octx.fillStyle = `rgba(0,0,0,${DARK})`; octx.fillRect(0, 0, W, H); }
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
+antiParpadeo(scene, o => !!o.userData.castRoot);
 console.log('ready', performance.now()|0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, ich, SP, mama, papa, cam, renderer, composer, bloom, sun, grade, scene, camera, ST, MT, FL };
+window.DBG = { THREE, applyPose, hp, ich, lotte, oma, cam, renderer, composer, bloom, sun, grade, scene, camera, GA, MK, UH, LG };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

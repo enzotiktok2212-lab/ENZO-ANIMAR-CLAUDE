@@ -39,12 +39,12 @@ const curtainT = (col, lit) => T(128, 128, (c, w, h) => { const g = c.createRadi
 
 // materiales compartidos (para que bake una casas enteras)
 const M = {};
-const PCOLS = ['#e8dcc0', '#b8c8b0', '#a8bccc', '#c4bccc', '#d8c08a', '#eeeae2', '#9fb4a8', '#c8d0d8', '#d8ccb4', '#b4b0c4'];
+const PCOLS = ['#f0b8a8', '#f4d890', '#b8dca8', '#a8cce8', '#f4c8a0', '#f2eee4', '#dcc0e8', '#e8a088', '#c0e4dc', '#f6e6b8'];
 const SHUT = [0x2a4a3a, 0x24384e, 0x3a4a5a, 0x2a3a2a, 0x4a4a5a, 0x1e3a4a];
 function mats() { if (M.ok) return M; M.ok = 1;
   M.pl = PCOLS.map((c, i) => new THREE.MeshStandardMaterial({ map: rep(plaster(c, i + 1), 2, 2), roughness: .92 }));
   M.trim = mat(0xf2efe6, { roughness: .7 }); M.trimD = mat(0xd8d2c2, { roughness: .75 }); M.stone = new THREE.MeshStandardMaterial({ map: rep(STONE, 3, 1), roughness: .9 });
-  M.slate = new THREE.MeshStandardMaterial({ map: rep(SLATE, 3, 3), roughness: .55, metalness: .1, color: 0xb8c0d0 });
+  M.slate = new THREE.MeshStandardMaterial({ map: rep(SLATE, 3, 3), roughness: .6, metalness: .05, color: 0xff9a78 });
   M.shut = SHUT.map(c => mat(c, { roughness: .6 })); M.iron = mat(0x1a1c22, { metalness: .6, roughness: .45 }); M.copper = mat(0x4a9a84, { roughness: .5, metalness: .3 });
   M.glassD = new THREE.MeshStandardMaterial({ color: 0x1a2438, roughness: .08, metalness: .6, emissive: 0x0a1020, emissiveIntensity: .5 });
   M.lit = [['#3a5a7a', 1], ['#6a6a3a', 1], ['#4a3a6a', 1], ['#2a5a4a', 1]].map(([c]) => new THREE.MeshStandardMaterial({ map: curtainT(c, true), emissive: 0xffffff, emissiveMap: curtainT(c, true), emissiveIntensity: 1.25, roughness: .3 }));
@@ -164,7 +164,7 @@ export function rathaus(p, x, z) { const m = mats(); const g = G(p, x, 0, z); co
   for (let i = 0; i < 6; i++) { const Dm = G(g, -W_ / 2 + 8 + i * (W_ - 16) / 5, H_ + 2.4, -2.6); box(3.2, 3.4, 3, pm, .05, Dm); const rr = box(4, .4, 3.8, m.slate, .04, Dm, 0, 2.1, -.2); rr.rotation.x = -.1; windowW(Dm, 0, 0, 1.55, 1.6, 2.2, { lit: i % 2 === 0, li: i }); }
   // portal y escalinata
   for (let k = 0; k < 4; k++) box(16 - k * 1.2, .5, 3 - k * .5, m.stone, .05, g, 0, .25 + k * .5, 3 - k * .7); const pd = box(5, 7.6, .3, m.doors[1], .05, g, 0, 5.2, .1); box(6.4, .8, 1.2, m.trim, .05, g, 0, 9.4, .5);
-  const sg = textPlane(14, 2, 840, 120, (c, w, h) => { c.fillStyle = '#1e2a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d9b860'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); tx(c, 'RATHAUS GRAUWALD', w / 2, h / 2 + 4, 76, '#f2d890'); }, .3); sg.position.set(0, 10.8, .9); g.add(sg);
+  const sg = textPlane(14, 2, 840, 120, (c, w, h) => { c.fillStyle = '#1e2a3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d9b860'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); tx(c, 'RATHAUS WOLKENAU', w / 2, h / 2 + 4, 76, '#f2d890'); }, .3); sg.position.set(0, 10.8, .9); g.add(sg);
   // torre del reloj
   const TW = G(g, 0, H_, -D / 2); box(12, 22, 12, pm, 0, TW, 0, 11, 0); box(13, 1, 13, m.trim, .1, TW, 0, 22.4, 0); for (const s of [-1, 1]) for (const t of [-1, 1]) box(.8, 22, .8, m.trimD, .03, TW, s * 5.8, 11, t * 5.8);
   const cv = document.createElement('canvas'); cv.width = cv.height = 256; const ct = new THREE.CanvasTexture(cv); ct.colorSpace = THREE.SRGBColorSpace;
