@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 98.5
+DUR = 76.6
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -82,7 +82,7 @@ POOL = {
     'thud':   ['impacts-hits/soft-thud-impact', 'impacts-hits/wood-knock-hit', 'impacts-hits/light-hit-tap'],
     'boing':  ['cartoon-funny/cartoon-boing-short', 'cartoon-funny/boing-jump-short', 'cartoon-funny/slinky-spring-bounce'],
 }
-POOL = {k: [n for n in v if os.path.exists('sfx/' + n.replace('meta:', 'meta-').replace('/', '--') + '.flac')] for k, v in POOL.items()}
+POOL = {k: [n for n in v if os.path.exists('sfx/' + n.replace('meta:', 'meta-').replace('/', '--') + '.flac') or (not n.startswith('meta:') and LIB and os.path.exists(os.path.join(LIB, n + '.wav')))] for k, v in POOL.items()}
 POOL = {k: v for k, v in POOL.items() if v}
 BY_TYPE = {'whipL': ['whip', 'slide'], 'whipR': ['whip', 'slide'], 'slideUp': ['slide', 'whip'], 'slideDown': ['slide', 'thud'], 'zoom': ['zoom', 'whip'],
            'zoomOut': ['zoomOut', 'thud'], 'spin': ['spin', 'whip'], 'flash': ['flash', 'sparkle'], 'glitch': ['glitch', 'flash'], 'iris': ['pop', 'slide'],
@@ -110,82 +110,99 @@ def END(sc, k=0):
     i = [j for j, b in enumerate(BEATS) if b['sc'] == sc][k]
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
-# 1 the hook: the zoom whoosh, the newborn's cry in sync with the mouth (CRY_ENV_M = this exact part of the take), each UÉÉ pops
-place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15)
-for t0, pn in [(0.2, -0.35), (0.75, 0.35), (1.6, -0.35), (2.1, 0.35)]: place('pops/pluck-pop', t0, -18, pan=pn)
-place(H + 'baby-crying', 0.03, -1, start=1.80, dur=2.45, fade_out=0.3)
-place(N + 'small-hand-bell', 2.3, -22, dur=0.8)
-# 2 born on the 20th: a giggle, the calendar ding
-place(C + 'baby-giggle', B('born20') + 0.4, -15, dur=1.0); place(N + 'success-chime', W('born20', '20') - 0.05, -17)
-# 3 everybody says…: tiptoe whisper; the FÉRIAS stamp
-place(C + 'cartoon-tiptoe-woodblock', B('vacSay') + 0.05, -18, dur=0.8); place(L + 'busy-room-walla', B('vacSay') + 0.1, -28, dur=2.0, fade_in=0.3, fade_out=0.5)
-place('impacts-hits/wood-knock-hit', W('vacCalendar', 'férias') - 0.02, -11); place('typing-paper/page-turn', B('vacCalendar') + 0.05, -17)
-# 4 the friends leave (footsteps, a door), the empty party (crickets, a sigh)
-place('meta:FEETHmn_ShoeWoodRun_OS_01', B('friendsAway') + 0.2, -19, dur=1.2); place('meta:DOORWood_FrontDoorOpen_OS_01', B('friendsAway') + 0.05, -20, dur=1.0)
-place(C + 'crickets-awkward-silence', B('emptyParty') + 0.1, -16, dur=END('emptyParty') - B('emptyParty') + 0.2, fade_out=0.4); place(H + 'nose-sigh', W('emptyParty', 'festa') + 0.1, -15)
-# 5 the storm: rain bed, thunder crack on "tempestade"; then the fireworks bloom
-bed(NW + 'heavy-summer-rain', B('stormNight'), END('babyWindow'), -27)
-place(NW + 'thunder-clap-single', W('stormNight', 'tempestade') - 0.05, -14, dur=2.4, fade_out=0.8); place(NW + 'rolling-thunder', B('stormNight') + 0.2, -24, dur=1.8, fade_out=0.6)
-place(NW + 'distant-thunder-rumble', B('babyWindow') + 0.05, -22, dur=1.6, fade_out=0.5)
-for k in range(6): place('pops/cork-pop-single' if k % 2 else 'pops/bubble-wrap-pop', B('fireworksSky') + 0.1 + k * 0.38, -16 + (k % 2) * 2, pan=(-0.4, 0.4)[k % 2])
-place(L + 'outdoor-show-applause', B('fireworksSky') + 0.4, -24, dur=1.6, fade_out=0.5)
-# 7 the first present: the box opens, sparkle, giggle
-place(N + 'magic-chime-sparkle', B('firstGift') + 0.3, -14, dur=1.3); place(L + 'baby-amused-giggle', W('firstGift', 'presente') - 0.1, -17, dur=0.9)
-# age cards
-ages = [b['t'] for b in BEATS if b['sc'] == 'ageCard']
-for k, a in enumerate(ages): place('pops/pluck-pop', a + 0.06, -14, pan=(-0.3, 0.3)[k % 2])
-place(N + 'small-hand-bell', ages[0] + 0.05, -16, dur=1.0); place(C + 'party-horn-short', ages[1] + 0.08, -17); place(NW + 'small-water-splash', ages[2] + 0.1, -16)
-place(N + 'wind-chime-sparkle', ages[3] + 0.05, -17, dur=1.0); place('vehicles-horns/car-horn-short-beep', ages[4] + 0.15, -22); coin(ages[5] + 0.1, -16)
-# 6: the school bell + kids cheering, the report card stamps, grandma's notes (cash register), R$ 100, the calendar, the backpack flies
-place(N + 'counter-bell-ding', B('lastDay') + 0.05, -17); place(L + 'teens-cheering-yeah', B('lastDay') + 0.3, -22, dur=1.2, fade_out=0.3); place('typing-paper/paper-tear', W('lastDay', 'boletim') - 0.1, -18)
-for k in range(5): place('impacts-hits/wood-knock-hit', W('grandma', 'dez') - 0.55 + k * 0.16, -20)
-place(M + 'cash-register-beep', W('grandma', 'vinte') - 0.05, -14); place('typing-paper/map-paper-rustle', W('grandma', 'vinte') + 0.2, -18)
-for k in range(5): place('typing-paper/page-turn', W('hundred', 'cinco') - 0.2 + k * 0.15, -20, dur=0.25)
-place(M + 'cash-register-scan-beep', W('hundred', 'Cem') - 0.05, -13); place(C + 'crowd-cheer-yeah', W('hundred', 'Cem') + 0.2, -22, dur=1.0)
-for k in range(6): place('ui-clicks/ui-scroll-tick', B('calendarSoon') + 0.05 + k * 0.22, -20)
-place(N + 'success-chime', B('calendarSoon') + 1.35, -15)
-place(WH + 'air-whoosh', B('vacParty') + 0.1, -16, dur=0.8); place(C + 'party-horn-blower', B('vacParty') + 0.35, -17, dur=1.0); place(C + 'party-rattle-noisemaker', B('vacParty') + 0.6, -21, dur=1.0)
-# 8: the car arrives (engine, horn, doors), the uncle's R$ 50 (paper, register), shh, seven days of cake
-place('vehicles-horns/car-engine-start', B('cousinsArrive') + 0.05, -20, dur=1.0, fade_out=0.3); place('vehicles-horns/car-horn-short-beep', B('cousinsArrive') + 0.85, -17); place(L + 'toddler-giggle', B('cousinsArrive') + 1.1, -18, dur=0.9)
-place('typing-paper/map-paper-rustle', W('uncleTip', 'cinquenta') - 0.3, -16); place(M + 'cash-register-beep', W('uncleTip', 'cinquenta') + 0.1, -16)
-place(C + 'cartoon-tiptoe-woodblock', B('uncleSneak') + 0.05, -17, dur=0.8); place('meta:CLOTHMvmt_ClothingMovement_OS_01', W('uncleSneak', 'escondido') + 0.1, -16)
-for k in range(7): place('pops/drop-pop' if k % 2 else 'pops/pluck-pop', B('sevenDays') + 0.1 + k * 0.14, -18, pan=-0.45 + k * 0.15)
-place(C + 'party-horn-short', W('sevenDays', 'sete') - 0.02, -15); place(L + 'small-audience-applause', W('sevenDays', 'sete') + 0.1, -22, dur=1.2, fade_out=0.4)
-# 11: the pool (splash, bubbles), the popsicle (Kibon: a crisp bite + ding), the bike (spokes ticking, a bell, wind)
-place(C + 'big-water-splash', B('poolKibon') + 0.1, -16, dur=1.0); place(NW + 'water-bubbles', B('poolKibon') + 0.6, -22, dur=1.6, fade_out=0.5); place(WH + 'soft-sheet-whoosh', B('poolKibon') + 0.4, -17)
-place('pops/suction-cup-release', W('poolKibon', 'picolé') - 0.05, -15); place(N + 'confirmation-ding', W('poolKibon', 'Kibon') - 0.05, -16)
-place(NW + 'strong-wind', B('caloi'), -26, dur=END('caloi') - B('caloi'), fade_in=0.3, fade_out=0.4)
-for k in range(int((END('caloi') - B('caloi')) / 0.12)): place('ui-clicks/ui-scroll-tick', B('caloi') + k * 0.12, -27)
-place(N + 'small-hand-bell', W('caloi', 'Caloi') - 0.05, -14, dur=0.9); place('typing-paper/map-paper-rustle', W('caloi', 'notas') - 0.05, -18)
-# 15: the frozen South (wind, teeth chattering), the beach party (waves, cheers), cutting the cake (cheer)
-place(NW + 'strong-wind', B('southFreeze'), -20, dur=END('southFreeze') - B('southFreeze') + 0.2, fade_out=0.4); place(H + 'teeth-chattering-cold', W('southFreeze', 'congela') - 0.1, -14, dur=1.2)
-place('meta:FEETHmn_ShoeSnowWalk_OS_01', B('southFreeze') + 0.1, -20, dur=1.0)
-bed(NW + 'rain-on-puddles', B('beachParty'), END('cakeSea'), -32)   # the sea's hiss under the beach
-place(L + 'teens-cheering-yeah', W('beachParty', 'Nordeste') + 0.05, -19, dur=1.2, fade_out=0.3); place(C + 'party-horn-blower', B('beachParty') + 0.2, -21, dur=1.0)
-place('doors-household/glass-clink-cheers', B('cakeSea') + 0.15, -17); place(C + 'crowd-applause', W('cakeSea', 'bolo') + 0.2, -21, dur=1.4, fade_out=0.4)
-# 18: the salary (notification + register), the Azul deal (ping, whoosh of a plane), the plane flight (whoosh), the city (cheer)
-place(N + 'notification-ping-2', W('firstSalary', 'salário') - 0.05, -15); place(M + 'coins-jingle', W('firstSalary', 'salário') + 0.2, -19)
-place(N + 'notification-ping-2', W('ticketDeal', 'Azul') - 0.05, -17); place(M + 'cash-register-scan-beep', W('ticketDeal', 'duzentos') - 0.05, -14); place(WH + 'air-whoosh', B('ticketDeal') + 0.2, -20, dur=1.2, fade_out=0.4)
-place(WH + 'metal-tube-whoosh-deep', B('planeFly') + 0.05, -15, dur=1.4, fade_out=0.5); place(NW + 'strong-wind', B('planeFly'), -24, dur=END('planeFly') - B('planeFly'), fade_out=0.3)
-place(N + 'doorbell-ding-dong', B('cityWake') + 0.05, -19, dur=1.0); place(L + 'teens-cheering-yeah', W('cityWake', 'amigos') - 0.05, -19, dur=1.2, fade_out=0.3); place(C + 'party-horn-short', W('cityWake', 'amigos') + 0.1, -18)
-# the curious fact: a page, a ding; the gossip; THE MILLION (register + coins + cheer); the piggy bank (coins dropping in)
-place('typing-paper/map-paper-rustle', B('curiousFact') + 0.05, -17); place(N + 'idea-ding', B('curiousFact') + 0.2, -14)
-place(C + 'cartoon-tiptoe-woodblock', B('gossipBR') + 0.05, -19, dur=0.8)
-place(M + 'cash-register-beep', W('million', 'milhão') - 0.05, -12); place(L + 'big-crowd-applause', W('million', 'milhão') + 0.05, -19, dur=1.8, fade_out=0.5)
-for k in range(7): coin(W('million', 'milhão') + k * 0.16, -16, -0.45 + k * 0.15)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('million', 'milhão') + 0.1, -18, dur=1.0, fade_out=0.3)
-for k in range(4): place(M + 'coin-drop-in-cup', B('piggy') + 0.3 + k * 0.83, -16)
-# 25: the request (paper), APPROVED (stamp), R$ 1.500 (bank ping + register + coins), the countdown (ticks), the hammock (waves, sigh), the question
-place('typing-paper/paper-tear', W('vacRequest', 'férias') - 0.15, -19); place('meta:OBJBook_BookOpen_OS_01', B('vacRequest') + 0.1, -18)
-place('impacts-hits/soft-thud-impact', B('bossOk') + 0.5, -10); place(N + 'success-confirmation', B('bossOk') + 0.6, -16); place('meta:VOXLaff_Female01Laugh_OS_01', W('bossOk', 'não') + 0.1, -24, dur=1.0)
-place(N + 'notification-ping-2', W('bankNotif', 'terço') - 0.1, -14); place(M + 'cash-register-scan-beep', W('bankNotif', 'mil') - 0.05, -13)
-for k in range(5): coin(W('bankNotif', 'mil') + 0.1 + k * 0.2, -18, -0.4 + k * 0.2)
-for k in range(int((END('countdown') - B('countdown')) / 0.11)): place('ui-clicks/ui-scroll-tick', B('countdown') + k * 0.11, -24)
-place(H + 'nose-sigh', B('countdown') + 0.4, -17)
-place(N + 'wind-chime-sparkle', B('bornInThem') + 0.05, -15, dur=1.2); place(L + 'baby-amused-giggle', W('bornInThem', 'nelas') + 0.1, -20, dur=0.9)
-t = B('question')
-for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.05, -20, pan=-0.3 + (k % 3) * 0.3)
-place(N + 'notification-ping-2', t + 1.25, -14)
+S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicles-horns/'; I = 'impacts-hits/'; P = 'pops/'; A = 'animals/'; T = 'typing-paper/'; U = 'ui-clicks/'; CS = 'camera-shutters/'
+reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
+# 1 the hook: a riser + the zoom whoosh, the globe spinning past, the titles pop, the pin slams on Rio
+place(WH + 'metal-tube-whoosh-bright', 0.0, -12, dur=0.6, fade_in=0.002, fade_out=0.15)
+place(WH + 'spinning-fly-by-whoosh', 0.15, -17, dur=1.0, fade_out=0.3)
+place(P + 'pluck-pop', 0.02, -15); place(P + 'pluck-pop', 0.57, -15, pan=0.2)
+place(I + 'soft-thud-impact', 1.3, -9); place(P + 'drop-pop', 1.28, -14); place(N + 'magic-chime-sparkle', 1.35, -20, dur=0.8)
+# 2 zoom into Brazil, the flash, the pin drops on the hill; the favela's life underneath (kids playing, birds)
+place(R_ + 'spaceship-rise-pass', B('zoomRio'), -20, dur=1.0, fade_out=0.2)
+place(CS + 'dslr-shutter-click', B('zoomRio') + 0.85, -15)
+place(P + 'suction-cup-release', B('zoomRio', 0) + (B('ticketBaby') - B('zoomRio')) / 2 + 0.05, -14)
+bed(L + 'kids-screaming-playing', B('zoomRio') + 1.0, B('oneInFour'), -33)
+bed(NW + 'forest-birds-ambience', B('zoomRio') + 1.0, B('rocinha'), -32)
+# 3 the newborn cries in the tub; the ticket flaps in; each BUÁ pops
+place(H + 'baby-crying', B('ticketBaby') + 0.03, -6, start=1.8, dur=B('kaua') - B('ticketBaby') - 0.05, fade_out=0.3)
+place(T + 'page-turn', B('ticketBaby') + 0.05, -14)
+for t0, pn in [(0.15, -0.35), (0.8, 0.35), (1.5, -0.35), (2.1, 0.35)]: place(P + 'pluck-pop', B('ticketBaby') + t0, -19, pan=pn)
+# 4 Kauã jumps (boing, landing), his name card dings
+place(C + 'boing-jump-short', B('kaua') + 0.02, -16); place(I + 'light-hit-tap', B('kaua') + 0.62, -16); place(N + 'success-chime', W('kaua', 'Kauã') - 0.05, -16)
+# 5 the house falls (whistle down, a heavy thud, dust), the neighbour gasps
+tc = W('stacked', 'cima') - 0.35
+place(C + 'spooky-ghost-whistle', tc - 0.25, -22, dur=0.6, fade_out=0.1); place(I + 'heavy-body-hit', tc + 0.35, -8); place(I + 'body-drop-on-floor', tc + 0.37, -14)
+place(H + 'surprised-wah-exclamation', tc + 0.55, -16, dur=0.9)
+place(P + 'pluck-pop', tc + 0.3, -18); place(P + 'drop-pop', W('stacked', 'vizinho') - 0.1, -17)
+# 6 one in four: four toggles as the icons light up
+for k in range(4): place(U + 'ui-toggle', B('oneInFour') + 0.35 + k * 0.28, -14, pan=-0.3 + k * 0.2)
+place(P + 'pluck-pop', B('oneInFour') + 0.05, -16)
+# 7 more than a thousand: a fast rattle of little pops while the map fills, a ding at the end
+for k in range(14): place(P + ('bubble-wrap-pop' if k % 2 else 'mouth-pop'), B('thousand') + 0.05 + k * 0.075, -22, pan=-0.4 + (k % 5) * 0.2)
+place(N + 'confirmation-ding', B('thousand') + 1.1, -16)
+# 8 the old hill, the plant rustles, the OUCH
+place(T + 'map-paper-rustle', B('plant') + 0.05, -18); place(N + 'small-hand-bell', B('plant') + 0.15, -22, dur=0.8)
+place(H + 'cry-of-pain-argh', W('plant', 'queima') - 0.08, -12, dur=1.0); place(C + 'cartoon-boing', W('plant', 'queima') + 0.1, -18)
+# 9 Rocinha: the cheer, the medal swings in with a bell
+place(L + 'teens-cheering-yeah', B('rocinha') + 0.1, -20, dur=1.3, fade_out=0.3); place(I + 'bell-impact-heavy', W('rocinha', 'maior') - 0.05, -18, dur=1.2, fade_out=0.4)
+# 10 the census: counter ticking, the stamp
+for k in range(10): place(U + 'ui-scroll-tick', W('census', '72') - 0.3 + k * 0.08, -20)
+place(M + 'cash-register-scan-beep', W('census', '72') + 0.5, -16); place(I + 'wood-knock-hit', W('census', 'papel') - 0.05, -11)
+# 11 the neighbours: windows open, a crowd shouting, the x2 stamp, a record scratch on "dobro"
+for k in range(5): place('doors-household/window-open-close', B('neighbors') + 0.1 + k * 0.15, -21, dur=0.4, pan=-0.4 + k * 0.2)
+place(L + 'protest-crowd-shouting', B('neighbors') + 0.3, -24, dur=1.6, fade_out=0.4)
+place(C + 'record-scratch-short', W('neighbors', 'dobro') - 0.1, -15); place(I + 'wood-knock-hit', W('neighbors', 'dobro') + 0.0, -12)
+# 12 the alley: the engine, the squeeze (squeak), the stuck car honks
+place(V + 'car-engine-start', B('alley') + 0.05, -19, dur=1.0, fade_out=0.3)
+place(C + 'rubber-toy-squeak-honk', W('alley', 'carro') + 0.3, -18); place(V + 'car-horn-honks-triple', W('alley', 'carro') + 0.42, -15, dur=1.2)
+# 13 the moto-táxi: rev up, the wind, the R$ 5 coin and the register
+place(R_ + 'motorcycle-rev-up', B('motoTaxi') + 0.02, -13, dur=END('motoTaxi') - B('motoTaxi'), fade_out=0.4)
+place(NW + 'strong-wind', B('motoTaxi'), -27, dur=END('motoTaxi') - B('motoTaxi'), fade_out=0.3)
+place(M + 'coin-drop-clink', W('motoTaxi', 'cinco') - 0.05, -13); reg(W('motoTaxi', 'reais') - 0.02, -15)
+# 14 the Honda on the turntable: a rev, sparkle, the trophy (stadium horn)
+place(R_ + 'motorcycle-rev-up', B('hondaCG') + 0.05, -20, start=0.8, dur=1.0, fade_out=0.3); place(N + 'wind-chime-sparkle', B('hondaCG') + 0.1, -19, dur=1.0)
+place(C + 'stadium-air-horn-blast', W('hondaCG', 'mais') - 0.05, -22, dur=0.9, fade_out=0.3); place(N + 'success-confirmation', W('hondaCG', 'vendida') - 0.05, -16)
+# 15 the "gato": the cat meows on the wire, a hum, the new wire pulled (swish) and the sparks crackle
+place(G + 'neon-buzz-hum', B('gato'), -30, dur=END('gato') - B('gato'), fade_in=0.3, fade_out=0.3)
+place(A + 'cat-meow', W('gato', 'gato') - 0.1, -13); place(WH + 'rope-slide-swish', W('gato', 'fio') - 0.15, -16)
+place(G + 'amp-connection-crackle', W('gato', 'fio') + 0.3, -15, dur=1.0, fade_out=0.3)
+# 16 R$ 200 billion: the register, coins, notes flutter, a cheer
+reg(W('money', '200') - 0.05, -12); place(M + 'coins-falling', W('money', '200') + 0.1, -16, dur=1.5, fade_out=0.4)
+for k in range(5): place(T + 'map-paper-rustle', W('money', '200') + 0.2 + k * 0.3, -22, dur=0.4)
+place(L + 'small-audience-applause', W('money', 'bilhões') + 0.1, -22, dur=1.4, fade_out=0.4); place('meta:MUSCStngr_VictoryMallet_OS_01', W('money', 'bilhões'), -18, dur=1.0)
+# 17 iFood: the order notification, steps up the stairs, a knock, the hand-off
+place(N + 'notification-ping-3', B('ifood') + 0.05, -14)
+for k in range(8): place('meta:FEETHmn_ShoeWoodWalk_OS_01', B('ifood') + 0.15 + k * 0.17, -22, dur=0.2, pan=-0.3 + k * 0.08)
+place('doors-household/door-knock-three-times', B('ifood') + 1.35, -18, dur=0.9); place(N + 'success-chime', W('ifood', 'todo') - 0.05, -18)
+# 18 between the rich: sea and seagull-free waves, the tags tick, $$$ registers
+place(NW + 'small-waves-on-beach', B('between'), -28, dur=END('between') - B('between'), fade_in=0.3, fade_out=0.4)
+place(U + 'ui-select', W('between', 'São') - 0.05, -15); place(U + 'ui-select', W('between', 'Gávea') - 0.05, -15, pan=0.3)
+reg(W('between', 'caros') - 0.05, -14); place(M + 'coins-jingle', W('between', 'caros') + 0.15, -19)
+# 19 the view of millions: the counter, the stack of money; then the laje: waves, birds, a relaxed sigh
+place(M + 'cash-register-scan-beep', W('laje', 'milhões') - 0.05, -13); place(M + 'coins-handful', W('laje', 'milhões') + 0.1, -18)
+place(NW + 'small-waves-on-beach', W('laje', 'você') - 0.05, -26, dur=END('laje') - W('laje', 'você') + 0.1, fade_out=0.3); place(H + 'tired-sigh', W('laje', 'você') + 0.2, -16)
+place(N + 'wind-chime-sparkle', W('laje', 'laje') - 0.1, -19, dur=1.0)
+# 20 the baile funk: the air horns, the crowd going off
+place(C + 'air-horn-double', W('baile', 'baile') - 0.1, -14, dur=1.0); place(C + 'air-horn-honk', W('baile', 'funk') + 0.05, -17, dur=0.8, pan=0.3)
+place(L + 'bar-concert-applause', B('baile') + 0.1, -22, dur=END('baile') - B('baile'), fade_out=0.3); place(L + 'teens-cheering-yeah', W('baile', 'funk') + 0.1, -18, dur=1.2)
+# 21 the sound goes round the world: whoosh into space, a phone notification, sparkles
+place(WH + 'spaceship-pass-whoosh', W('spotify', 'hoje') - 0.1, -16, dur=1.2, fade_out=0.3); place(N + 'message-received-tone', W('spotify', 'Spotify') - 0.1, -15)
+place(N + 'magic-chime-sparkle', W('spotify', 'mundo') - 0.05, -19, dur=1.0)
+# 22 1996: the calendar pages flip back, the film camera rolls, a clap
+for k in range(6): place(T + 'page-turn', B('mj') + 0.05 + k * 0.13, -20, dur=0.25)
+place(CS + '8mm-movie-camera-rolling', W('mj', 'Michael') - 0.1, -20, dur=END('mj') - W('mj', 'Michael') + 0.1, fade_out=0.3)
+place(C + 'cartoon-woodblock-knock', W('mj', 'clipe') - 0.05, -14); place(L + 'outdoor-show-applause', W('mj', 'lado') + 0.1, -24, dur=1.0, fade_out=0.3)
+# 23 tourists: shutters clicking, chatter, the R$ 150 register
+place(CS + 'paparazzi-shutters-short', B('tourists') + 0.2, -20, dur=1.2); place(L + 'crowd-chatter-walla', B('tourists') + 0.05, -28, dur=END('tourists') - B('tourists'), fade_out=0.3)
+reg(W('tourists', '150') - 0.05, -12); place(T + 'map-paper-rustle', W('tourists', '150') + 0.1, -17)
+# 24 you walk for free: the ball kicked and bouncing, the GRÁTIS stamp + a cheer
+place(S + 'soccer-ball-kick', B('free') + 0.05, -14)
+for k in range(2): place(S + 'ball-bounce', B('free') + 0.5 + k * 0.83, -18)
+place(I + 'wood-knock-hit', W('free', 'graça') - 0.15, -10); place(C + 'crowd-cheer-yeah', W('free', 'graça') + 0.05, -20, dur=1.0)
+# 25 outro: the globe whooshes, the question pops, a final ping
+t = B('outro')
+place(WH + 'spinning-fly-by-whoosh', t + 0.05, -15, dur=1.0); place(P + 'pluck-pop', t + 0.02, -15); place(P + 'pluck-pop', t + 0.37, -15, pan=0.2)
+place(N + 'notification-ping-2', t + 1.3, -14)
 
 
 y = out[:int(DUR * SR)]
