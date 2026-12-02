@@ -99,3 +99,11 @@ pieces/spuren/*.log
 pieces/spuren/entrega/
 pieces/spuren/node_modules
 pieces/spuren/src/index.js
+pieces/himmel/rv*/
+pieces/himmel/review*/
+pieces/himmel/renders/
+pieces/himmel/*.log
+pieces/himmel/entrega/
+pieces/himmel/node_modules
+pieces/himmel/src/index.js
+pieces/himmel/src/index_cover.js
