@@ -25,9 +25,9 @@ export function makeWaechter(scene) { const root = G(scene); const cm = new THRE
   const tip = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.6, 12), cm); tip.position.set(0, 3.6, -.5); tip.rotation.x = -.4; head.add(tip);
   const face = sphere(1.12, mat(0x020206, { roughness: 1 }), head, 0, 1.25, .42, 16, 12); face.scale.set(.9, 1.2, .7);
   const crown = G(head, 0, 2.6, -.2); for (let i = 0; i < 9; i++) { const a = -1.2 + i * .3; const sp = new THREE.Mesh(new THREE.ConeGeometry(.12, 1.6 + (i % 3) * .7, 5), bone); sp.position.set(Math.sin(a) * 1.3, .3, Math.cos(a) * .6); sp.rotation.set(Math.cos(a) * .3, 0, -Math.sin(a) * .5); crown.add(sp); }
-  const eyeM = glowB(0xff1a08, 4.5); const EYES = [-1, 1].map(s => { const e = sphere(.24, eyeM, head, s * .42, 1.45, 1.1, 12, 8); e.scale.set(1.3, .6, .6); e.userData.noOutline = true; return e; });
+  const eyeM = glowB(0xff1a08, 4.5); const EYES = [-1, 1].map(s => { const e = sphere(.26, eyeM, head, s * .5, 1.45, 1.12, 12, 8); e.scale.set(1.4, .55, .6); e.userData.noOutline = true; return e; });
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.2), new THREE.MeshBasicMaterial({ map: T(128, 64, (c, w, h) => { for (const x of [.34, .66]) { const g = c.createRadialGradient(w * x, h / 2, 0, w * x, h / 2, h * .5); g.addColorStop(0, 'rgba(255,60,30,.9)'); g.addColorStop(1, 'rgba(255,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); } }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-  halo.position.set(0, 1.45, 1.2); halo.scale.setScalar(.75); halo.userData.noOutline = true; head.add(halo); const EL = new THREE.PointLight(0xff2a10, 6, 10, 1.6); EL.position.set(0, 1.4, 2); head.add(EL);
+  halo.position.set(0, 1.45, 1.2); halo.scale.set(1.2, .6, 1); halo.material.opacity = .55; halo.userData.noOutline = true; head.add(halo); const EL = new THREE.PointLight(0xff2a10, 6, 10, 1.6); EL.position.set(0, 1.4, 2); head.add(EL);
   // brazos larguísimos: hombro → codo → muñeca → 4 dedos-garra (3 falanges)
   const arm = s => { const sh = G(chest, s * 2.6, .9, 0); const up = box(.8, 6.2, .8, cm, .3, sh, 0, -3.1, 0); const sl = box(1.3, 2.4, 1.3, cm, .4, sh, 0, -1, 0);
     const el = G(sh, 0, -6.2, 0); box(.6, 5.8, .6, dk, .25, el, 0, -2.9, 0); const sleeve = G(el); for (let k = 0; k < 5; k++) { const st = box(.4, 2.2 + k * .3, .06, cm, .02, sleeve, Math.cos(k * 1.3) * .45, -1.4 - k * .2, Math.sin(k * 1.3) * .45); st.rotation.y = k; }
@@ -42,7 +42,7 @@ export function makeWaechter(scene) { const root = G(scene); const cm = new THRE
     for (const [A, p, s] of [[aL, o.aL || [], -1], [aR, o.aR || [], 1]]) { const sw = Math.sin(T * (v > 1.5 ? 9 : 4) + (s > 0 ? PI : 0)) * v * .35; A.sh.rotation.set(-(p[0] ?? .1) + sw, 0, s * (p[1] ?? .12)); A.el.rotation.set(-(p[2] ?? .25), 0, 0); A.wr.rotation.set(-(p[4] ?? 0), 0, 0);
       const cu = p[3] ?? .3; A.F.forEach((ph, f) => ph.forEach((n, j) => { n.rotation.x = cu * (j === 0 ? .6 : 1.1) + Math.sin(T * 3 + f + j) * .05; })); }
     RIB.forEach((b, i) => { const t = T * (1.6 + (i % 5) * .2) + b.ph; b.pv.rotation.x = Math.sin(t) * .14 + v * .55 + (o.wind ?? 0); b.pv.rotation.z = Math.sin(t * .8 + 1) * .1; });
-    const ek = o.eyes ?? 1; EYES.forEach(e => e.scale.set(1.3 * ek + .01, .6 * ek + .01, .6)); halo.material.opacity = ek; EL.intensity = 6 * ek; };
+    const ek = o.eyes ?? 1; EYES.forEach(e => e.scale.set(1.3 * ek + .01, .6 * ek + .01, .6)); halo.material.opacity = .55 * Math.min(1, ek); EL.intensity = 6 * ek; };
   W.set(0); return W; }
 
 // ---------- BESTIE ----------

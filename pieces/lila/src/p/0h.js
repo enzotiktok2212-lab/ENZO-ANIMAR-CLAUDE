@@ -17,7 +17,7 @@ const hair = (k = 0) => ich.hairGlow(k);
 const hoodOn = (on = true) => { ich.hood.visible = on; ich.head.children.forEach(o => { if (o !== ich.hood && ich.hairMats.includes(o.material)) o.visible = !on; }); };
 // gorra y olla en la cabeza
 function kappeAuf(ch) { attach(KAPPE, ch.head, [0, 1.02, .02], [0, 0, 0], 1.02); }
-function topfAuf(ch, tilt = 0) { attach(TOPF, ch.head, [0, 1.35, 0], [PI + tilt, 0, 0], 1); }
+function topfAuf(ch, tilt = 0) { attach(TOPF, ch.head, [0, 1.85, 0], [PI + tilt, 0, 0], .95); }
 // móvil con linterna en la mano derecha
 function handy(ch, on = 1) { attach(HANDY, ch.aR.hand, [0, -.45, .3], [-PI / 2, 0, 0], .9); HANDY.userData.sp.intensity = on * 320; HANDY.userData.cone.visible = on > 0; HANDY.userData.led.visible = on > 0; }
 const HANDP = { aRx: 1.45, aRe: .25, aRz: .05 };

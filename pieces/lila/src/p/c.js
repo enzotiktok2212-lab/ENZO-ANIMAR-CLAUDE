@@ -3,11 +3,11 @@
 shot(59.00, 'F', null, L => { stadtS(L, { t: 'dawn' }); GW.RH.drawClock(7, 0); const b = SH_baecker(); const c = pose(EX[11], b.x - 6, 0, b.z + 3, -PI / 2 - .3, L, { aRx: 2.6 - L.k * .6, aLx: 2.6 - L.k * .6, aRe: .3, aLe: .3, headX: -.2 }, 'tired', { eyes: 'half', mouth: 'yawn' });
   const cp = GW.RH.clockPos; cm([30, 10, 40, cp.x, cp.y - 6, cp.z, 48], [26, 10, 34, cp.x, cp.y - 5, cp.z, 46], L.k); pop2('big', '07:00', W / 2, H * .16, L, .1, .85); }, [[0, 'rooster', .5], [.3, 'bells7', .6], [.6, 'yawn_big', .4]]);
 // 47 «fing genau dieser Brunnen»: la gente pasa junto al pozo… y del agua sale un resplandor rojo
-shot(60.52, 'Z', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(clamp(L.k * 1.5), L); gentio(L, -16, 16, -14, 18, 8, 31, { mode: 'walk' }); cm([10, 9, 22, 0, 2.6, 0, 46], [8, 8, 18, 0, 2.6, 0, 44], L.k); }, [[0, 'hum_low', .5], [.6, 'power_on', .5]]);
+shot(60.52, 'Z', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(clamp(L.k * 1.5), L); crowdAt(L, 0, 0, 7, 9, 15, 31, { mode: 'walk' }); cm([10, 9, 22, 0, 2.6, 0, 46], [8, 8, 18, 0, 2.6, 0, 44], L.k); }, [[0, 'hum_low', .5], [.6, 'power_on', .5]]);
 // 48 «an zu glühen.»: dentro del pozo, el agua hierve en rojo; la gente se gira asustada (zoom lento)
 shot(61.54, 'R', 'slow', L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crowdAt(L, 0, 0, 7, 9, 13, 33, { mode: 'shock', face: V(0, 2, 0) }); cm([0, 13, 9, 0, 0, 0, 52], [0, 10.5, 6.5, 0, 0, 0, 50], L.k); }, [[.1, 'steam', .5], [.4, 'gasp', .5]]);
 // 49 «Rote Risse krochen»: a ras de suelo: las grietas salen del pie del pozo y avanzan hacia cámara
-shot(62.99, 'C', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 4, 16); cm([0, 1.6, 26, 0, 1, 6, 44], [0, 1.4, 24, 0, .8, 8, 42], L.k); }, [[0, 'glass_crack', .7], [.4, 'rubble', .4]]);
+shot(62.99, 'C', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 4, 16); cm([7, 1.8, 26, 0, 1, 6, 44], [6, 1.6, 24, 0, .8, 8, 42], L.k); }, [[0, 'glass_crack', .7], [.4, 'rubble', .4]]);
 // 50 «aus ihm heraus,»: plano alto: las grietas rojas se abren en estrella desde el pozo
 shot(63.99, 'F', null, L => { stadtS(L, { t: 'dawn' }); brunnenGlow(1, L); crecer(L, 0, 0, 14, 28); crowdAt(L, 0, 0, 8, 16, 22, 35, { mode: 'shock', face: V(0, 2, 0) }); cm([0, 48, 14, 0, 0, 0, 50], [0, 44, 12, 0, 0, 0, 48], L.k); }, [[0, 'glass_crack', .6], [.5, 'crowd_run', .4]]);
 // 51 «über das Pflaster»: las grietas corren bajo los pies de la gente, que salta
@@ -66,23 +66,23 @@ shot(89.16, 'F', null, L => { stadtS(L, { t: 'day' }); grietas(0, 0, 215); const
   cm([f.x + 26, 7, f.z + 10, f.x, 6, f.z, 46], [f.x + 24, 7, f.z + 8, f.x, 6, f.z, 44], L.k); pop2('tag', 'FRISEUR', W / 2, H * .16, L, .2, .8); }, [[.3, 'door_bell', .6]]);
 // 73 «Der nahm seine teuerste Farbe,»: el peluquero saca el bote negro de lujo de la estantería; la lista de precios
 shot(90.08, 'S', null, L => { salonS(L); const c = pose(friseur, FX - 6, 0, -8, PI * .9, L, [[0, { aRx: 2.4, aRe: .4 }], [.5, { aRx: 1.1, aRe: 1.3, headY: .3 }]], 'smug', { mouth: 'smirk' }); attach(BRUSH, c.aR.hand, [0, -.6, .3], [-1.2, 0, 0], 1.3);
-  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX + 4, 8, 6, FX - 4, 6, -7, 46], [FX + 3, 7.6, 4.6, FX - 4, 6, -7, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
+  sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(ich, L.T, { expr: 'worried', mouth: 'frown' }); cm([FX - 4, 7.5, 5, FX - 6, 5.5, -8, 46], [FX - 4.2, 7.3, 4, FX - 6, 5.5, -8, 44], L.k); pop2('gold', 'DIE TEUERSTE', W / 2, H * .16, L, .3, .7); }, [[.1, 'glass_rattle', .5], [.5, 'pour', .5]]);
 // 74 «120 Euro»: la lista de precios: «Schwarz 120 €»; caja registradora + lluvia de billetes
-shot(91.83, 'I', 'punch', L => { salonS(L); cm([FX - 9, 8.6, -3, FX - 15.7, 8.4, -3, 40], [FX - 10.5, 8.6, -3, FX - 15.7, 8.4, -3, 36], L.k); pop2('gold', '120 €', W / 2, H * .22, L, .05, 1.2); geld(L, .1); }, [[0, 'cash_reg', .8], [.1, 'money_rain', .6]]);
+shot(91.83, 'I', 'punch', L => { salonS(L); cm([FX - 1, 8.6, -3, FX - 15.7, 8.4, -3, 34], [FX - 2.4, 8.6, -3, FX - 15.7, 8.4, -3, 32], L.k); pop2('gold', '120 €', W / 2, H * .22, L, .05, 1.2); geld(L, .1); }, [[0, 'cash_reg', .8], [.1, 'money_rain', .6]]);
 // 75 «für Schwarz.»: me pinta el pelo de negro con la brocha: el rojo desaparece
 shot(93.09, 'R', null, L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(c, L.T, { expr: 'worried', mouth: 'frown' }); ich.paintHair(0x101014, easeInOut(clamp(L.k * 1.3)));
   const f = pose(friseur, FX + 1.6, 0, -.6, PI + .6, L, { aRx: 2.2 + Math.sin(L.T * 12) * .2, aRe: 1.2, aRz: -.3, aLx: .8, aLe: 1.2 }, 'smug', { mouth: 'smile' }); attach(BRUSH, f.aR.hand, [0, -.6, .3], [-1.2, 0, 0], 1.2);
-  cm([FX, 9, 3, FX, 6.4, -3.4, 40], [FX, 8.6, 2, FX, 6.4, -3.4, 38], L.k); }, [[.1, 'brush', .6], [.6, 'brush', .5]]);
+  cm([FX + 1.5, 8.6, -10, FX, 6.6, -3.2, 40], [FX + 1.2, 8.4, -9.2, FX, 6.6, -3.2, 38], L.k); }, [[.1, 'brush', .6], [.6, 'brush', .5]]);
 // 76 «Aber nach zwei Minuten»: un reloj de arena / temporizador «2:00»; los dos nos miramos en el espejo
 shot(94.05, 'B', null, L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .3, aRx: .3 }); cara(c, L.T, { expr: 'smile', mouth: 'smile' }); ich.paintHair(0x101014, 1); pose(friseur, FX + 2.4, 0, -1, PI + .3, L, { aRx: .9, aRe: 1.6, aLx: .9, aLe: 1.6 }, 'smug', { mouth: 'smile' });
-  cm([FX - 3, 7.4, 6, FX, 6, -4, 44], [FX - 2.4, 7.2, 5, FX, 6, -4, 42], L.k); pop2('big', '2 MINUTEN', W / 2, H * .16, L, .1, .8); }, [[.1, 'clock_tick', .6]]);
+  cm([FX - 2.5, 7.6, -9.6, FX + .5, 6.2, -2, 44], [FX - 2.2, 7.4, -9.2, FX + .5, 6.2, -2, 42], L.k); pop2('big', '2 MINUTEN', W / 2, H * .16, L, .1, .8); }, [[.1, 'clock_tick', .6]]);
 // 77 «lief sie mir einfach übers Gesicht.»: el tinte negro chorrea por mi cara; el rojo vuelve a brillar; el peluquero suelta la brocha
 shot(94.92, 'C', 'punch', L => { salonS(L); const c = sit(ich, FX, 3.4, -3, PI, L, { aLx: .4, aRx: .4, headX: -.1 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); ich.paintHair(0x101014, 1 - easeOut(clamp(L.k * 1.4))); hair(L.k * .4);
-  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.1 + i * .09) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .55, h.y + 1.4 - t * 2.4, h.z - .6 - Math.cos(i) * .05); });
+  DRIP.visible = true; const h = hp(c); DRIP.userData.D.forEach((d, i) => { const t = (L.T * 1.1 + i * .09) % 1; d.position.set(h.x + Math.sin(i * 2.3) * .55, h.y + 1.4 - t * 2.4, h.z - .64 - Math.cos(i) * .05); d.scale.set(.35, .6, .35); });
   pose(friseur, FX + 2.4, 0, -1, PI + .3, L, { aRx: .8, aLx: .8, aLe: 1.9, aRe: 1.9, lean: -.1 }, 'shock', { mouth: 'o' }); onFace(c, 3.6, .2, .4, 40, L.k, 3); }, [[0, 'drip', .6], [.3, 'drip', .5], [.6, 'gasp', .5]]);
 // 78 «Deshalb sperrten sie mich»: me empujan dentro del despacho del Rathaus; la puerta se cierra de golpe
 shot(96.66, 'S', null, L => { amtS(L, { h: .5, fill: 20 }); const o = 1 - easeIn(clamp(L.k * 1.6)); AM.DOOR.rotation.y = o * 1.4; const c = put(ich, AX + 6 - L.k * 3, 0, 2, -PI / 2 - .4); actuar(c, 0, [[0, { lean: .35, aLx: 1.2, aRx: 1.2, lLx: .5, lRx: -.3 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); hair(.2);
-  cm([AX - 6, 8, 12, AX + 6, 5, 2, 46], [AX - 5, 7.6, 10, AX + 6, 5, 2, 44], L.k); }, [[.6, 'slam', .7], [.8, 'keys', .5]]);
+  cm([AX - 10, 9, 14, AX + 5, 4, 1, 48], [AX - 9, 8.6, 12.6, AX + 5, 4, 1, 46], L.k); }, [[.6, 'slam', .7], [.8, 'keys', .5]]);
 // 79 «bis Mitternacht ins Rathaus.»: fuera: el Rathaus con el reloj en las 11 de la noche, la plaza roja vacía
 shot(97.60, 'Z', null, L => { stadtS(L); grietas(0, 0, 330, 1, 2.6); GW.RH.drawClock(23, 5 + L.k * 3); cm([-24, 8, 30, 0, 14, -86, 50], [-20, 8, 24, 0, 15, -86, 48], L.k); pop2('big', 'BIS 00:00', W / 2, H * .16, L, .3, .8); }, [[.1, 'wind', .5], [.5, 'owl', .4]]);
 // 80 «Dort hörte ich in der Nacht»: solo en el despacho, sentado contra la pared; levanto la cabeza
@@ -90,15 +90,15 @@ shot(99.09, 'F', null, L => { amtS(L); const c = sit(ich, AX - 8, .9, -5, PI / 4
 // 81 «etwas unter dem Boden.»: los tablones del suelo crujen; anillos de sonido salen del suelo
 shot(100.24, 'R', null, L => { amtS(L); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: .6, aRx: .6, headX: .45, headY: .3 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); rings(V(AX, .4, 0), L.T, 3, .9); cm([AX + 4, 5, 9, AX - 2, 1, -2, 46], [AX + 3, 4.6, 8, AX - 2, 1, -2, 44], L.k); }, [[0, 'wood_creak', .6], [.5, 'growl', .4]]);
 // 82 «Die roten Risse hatten das Rathaus erreicht,»: las grietas rojas entran por debajo de la puerta y trepan por las paredes
-shot(101.48, 'W', null, L => { amtS(L); crecer(L, AX + 12, 6, 2, 16); cm([AX - 4, 6, 12, AX + 8, 2, 2, 48], [AX - 3, 5.6, 10, AX + 8, 2, 2, 46], L.k); }, [[0, 'glass_crack', .7], [.5, 'rubble', .4]]);
+shot(101.48, 'W', null, L => { amtS(L); crecer(L, AX + 12, 6, 8, 26); cm([AX - 4, 6, 12, AX + 8, 2, 2, 48], [AX - 3, 5.6, 10, AX + 8, 2, 2, 46], L.k); }, [[0, 'glass_crack', .7], [.5, 'rubble', .4]]);
 // 83 «erreicht,»: dron dentro: el suelo del despacho entero cubierto de venas rojas que laten
-shot(102.44, 'G', null, L => { amtS(L, { lamp: 14 }); grietas(AX + 10, 6, 24 + L.k * 10, 1, 2.4); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.8, aRe: 1.8 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); cm([AX + 2, 15, 6, AX - 1, 0, -2, 54], [AX + 2, 14.4, 5, AX - 1, 0, -2, 52], L.k); }, [[0, 'hum_low', .5]]);
+shot(102.44, 'G', null, L => { amtS(L, { lamp: 14 }); grietas(AX + 10, 6, 24 + L.k * 10, .55, 2.4); const c = sit(ich, AX - 8, .9, -5, PI / 4, L, { aLx: 1.2, aRx: 1.2, aLe: 1.8, aRe: 1.8 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); cm([AX + 2, 15, 6, AX - 6, 0, -4, 54], [AX + 1.6, 14.4, 5, AX - 6, 0, -4, 52], L.k); }, [[0, 'hum_low', .5]]);
 // 84 «und in ihnen bewegte sich etwas.»: a ras de suelo: dentro de las grietas, una sombra se desliza (la luz se mueve)
-shot(103.42, 'Z', 'slow', L => { amtS(L, { lamp: 10 }); grietas(AX + 10, 6, 40, 1, 1.8 + 1.4 * Math.max(0, Math.sin(L.T * 3))); lp(2, AX - 4 + L.k * 8, -.5, 0, 60, 0xff2010, 8); cm([AX - 5, .8, 5, AX + 2, 0, -1, 40], [AX - 4, .7, 4, AX + 2, 0, -1, 38], L.k); }, [[.1, 'crawl', .6], [.6, 'growl', .4]]);
-// 85 «Ich legte mein Ohr auf die Dielen.»: me tumbo en el suelo y pego la oreja
-shot(105.57, 'S', null, L => { amtS(L, { lamp: 12 }); grietas(AX + 10, 6, 40, 1, 2); const k = easeInOut(clamp(L.k * 1.5)); const c = put(ich, AX, lerp(0, .6, k), -1, -PI / 2); c.root.rotation.z = lerp(0, PI / 2 - .05, k); c.blob.visible = false; actuar(c, 0, [[0, { aLx: 1.6 * k, aRx: 1.6 * k, aLe: 1, aRe: 1, headY: k * 1.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'worried', mouth: 'flat' });
-  cm([AX + 2, 3.6, 6, AX - 1.4, .8, -1, 40], [AX + 1.4, 3, 5, AX - 1.4, .8, -1, 38], L.k); }, [[.1, 'cloth', .5], [.5, 'wood_creak', .4]]);
+shot(103.42, 'Z', 'slow', L => { amtS(L, { lamp: 10 }); grietas(AX + 10, 6, 40, .55, 1.8 + 1.4 * Math.max(0, Math.sin(L.T * 3))); lp(2, AX - 4 + L.k * 8, -.5, 0, 60, 0xff2010, 8); cm([AX - 5, .8, 5, AX + 2, 0, -1, 40], [AX - 4, .7, 4, AX + 2, 0, -1, 38], L.k); }, [[.1, 'crawl', .6], [.6, 'growl', .4]]);
+// 85 «Ich legte mein Ohr auf die Dielen.»: me tumbo de lado en el suelo y pego la oreja
+shot(105.57, 'S', null, L => { amtS(L, { lamp: 12 }); grietas(AX + 10, 6, 40, .55, 2); const k = easeInOut(clamp(L.k * 1.5)); const c = put(ich, AX - 1, lerp(0, .75, k), -1, 0); c.root.rotation.z = lerp(0, PI / 2, k); c.blob.visible = false; actuar(c, 0, [[0, { aLx: .4 * k, aRx: 1.2 * k, aLe: .6, aRe: 1.4 * k, headZ: -.2 * k }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'worried', mouth: 'flat' });
+  cm([AX - 1.5, 4.6, 9, AX - 3, 1.2, -1, 42], [AX - 2, 4.2, 8, AX - 3.2, 1, -1, 40], L.k); }, [[.1, 'cloth', .5], [.5, 'wood_creak', .4]]);
 // 86 «Und es atmete.»: el suelo sube y baja con la respiración; las grietas laten; mis ojos se abren mucho (zoom lento + golpe)
-shot(107.27, 'C', 'slow', L => { amtS(L, { lamp: 10 }); const br = .5 + .5 * Math.sin(L.T * 3.2); grietas(AX + 10, 6, 40, 1, 1.4 + br * 2.6); AM.g.children[0].position.y = -.2 + br * .25; POST.push(() => AM.g.children[0].position.y = -.2);
-  const c = put(ich, AX, .6 + br * .25, -1, -PI / 2); c.root.rotation.z = PI / 2 - .05; c.blob.visible = false; actuar(c, 0, [[0, { aLx: 1.6, aRx: 1.6, aLe: 1, aRe: 1, headY: 1.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
-  const h = hp(c); cm([h.x + 3, h.y + 1.4, h.z + 2, h.x, h.y + .3, h.z, 36], [h.x + 2.4, h.y + 1.1, h.z + 1.6, h.x, h.y + .3, h.z, 34], L.k); pop2('red', 'ES ATMETE', W / 2, H * .16, L, .3, .8); }, [[0, 'breath', .8], [.5, 'breath', .7]]);
+shot(107.27, 'C', 'slow', L => { amtS(L, { lamp: 10 }); const br = .5 + .5 * Math.sin(L.T * 3.2); grietas(AX + 10, 6, 40, .55, 1.4 + br * 2.6); AM.g.children[0].position.y = -.2 + br * .25; POST.push(() => AM.g.children[0].position.y = -.2);
+  const c = put(ich, AX - 1, .75 + br * .25, -1, 0); c.root.rotation.z = PI / 2; c.blob.visible = false; actuar(c, 0, [[0, { aLx: .4, aRx: 1.2, aLe: .6, aRe: 1.4, headZ: -.2 }]], { T: L.T, weight: false }); cara(c, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
+  const h = hp(c); cm([h.x + 1, h.y + 2.4, h.z + 7.4, h.x, h.y + .2, h.z, 38], [h.x + .8, h.y + 2, h.z + 6.2, h.x, h.y + .2, h.z, 36], L.k); pop2('red', 'ES ATMETE', W / 2, H * .16, L, .3, .8); }, [[0, 'breath', .8], [.5, 'breath', .7]]);

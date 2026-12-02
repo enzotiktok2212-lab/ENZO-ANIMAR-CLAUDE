@@ -100,7 +100,7 @@ function hideAll() {
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   WA.root.visible = false; WA.root.scale.setScalar(1); WA.root.rotation.set(0, 0, 0); BE.root.visible = false; BE.root.scale.setScalar(1); BE.root.rotation.set(0, 0, 0);
   REGEN.visible = false; SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; PHONE.userData.scr.material.emissiveIntensity = .75; HANDY.userData.sp.intensity = 0; HANDY.userData.cone.visible = false;
-  GW.BR.GL.material.opacity = 0; GW.BR.bucket.position.y = 3.6; GW.MYW.userData.curt.forEach((c, i) => c.position.x = (i ? 1 : -1) * 2.6); MZ.DL.rotation.y = 0; MZ.DR.rotation.y = 0; AM.DOOR.rotation.y = 0; SC.EYES.scale.setScalar(1); SC.EL.intensity = 0; SC.eyes.forEach(e => e.scale.set(1.2, .5, 1.2));
+  GW.BR.GL.material.opacity = 0; GW.BR.bucket.position.y = 3.6; GW.MYW.userData.curt.forEach((c, i) => c.position.x = (i ? 1 : -1) * 2.6); MZ.DL.rotation.y = 0; MZ.DR.rotation.y = 0; AM.DOOR.rotation.y = 0; SC.EYES.scale.setScalar(1); SC.EL.intensity = 0; SC.eyes.forEach(e => e.scale.set(1.3, .5, .6));
   for (const o of [...GW.CARS, GW.TRUCK]) { o.position.copy(o.userData.p0[0]); o.rotation.y = o.userData.p0[1]; } GW.AMP.forEach(a => { a.userData.lights[1].material.emissiveIntensity = 1.6; a.userData.lights[2].material.emissiveIntensity = 2.2; }); CRK.uR.value = 0; CRK.uC.value.set(0, 0); CRK.uTint.value = 1; CRK.uGlow.value = 2.2; GW.RH.drawClock(0, 0);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .35; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.12); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .3; day(); }
@@ -188,7 +188,7 @@ function grietas(x, z, R, tint = 1, glow = 2.2) { CRK.uC.value.set(x, z); CRK.uR
 function zimmerS(L, o = {}) { use('MZ'); inside(o.h ?? .4, o.fill ?? 16); FILL.color.setRGB(1, .82, .62); lp(0, ZX + 7, 9, -9, 26, 0xffc870, 22); lp(1, ZX - 2, 9, -14, 22, 0x7a9aff, 30); scene.fog.density = .0001; }
 function salonS(L) { use('SA'); inside(.95, 36); FILL.color.setRGB(1, .95, .9); lp(0, FX, 13, -8, 40, 0xfff0e0, 30); }
 function amtS(L, o = {}) { use('AM'); inside(o.h ?? .32, o.fill ?? 12); FILL.color.setRGB(1, .84, .66); lp(0, AX, 13, 0, o.lamp ?? 30, 0xffc070, 30); lp(1, AX - 6, 10, -16, 18, 0x6a8aff, 26); CRK.uTime.value = L.T; }
-function schachtS(L) { use('SC'); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
+function schachtS(L) { use('SC'); SC.eyes.forEach(e => e.scale.set(1.3, .5, .03)); inside(.15, 4); SKY.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(0, 0, 0); }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });

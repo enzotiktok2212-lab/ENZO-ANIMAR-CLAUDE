@@ -240,7 +240,7 @@ export function grauwald(scene) { const m = mats(); const g = G(scene); const r 
   const road = plane(22, 900, new THREE.MeshStandardMaterial({ map: rep(COBBLE, 2, 80), roughness: .4, color: 0x9a9aa4 }), g, 0, .025, 920, -PI / 2);
   for (let k = 0; k < 60; k++) { const s = k % 2 ? 1 : -1, z = 490 + k * 14; const t = G(g, s * (30 + (k * 37) % 40), 0, z); cyl(.5, .8, 6, mat(0x2a2018), 6, t, 0, 3, 0); for (let j = 0; j < 4; j++) { const c = new THREE.Mesh(new THREE.ConeGeometry(4.4 - j * .9, 5, 8), mat(0x1a3424, { roughness: 1 })); c.position.y = 6 + j * 3.2; t.add(c); } }
   // montañas lejanas y siluetas
-  for (let k = 0; k < 14; k++) { const a = k / 14 * PI * 2, R = 900 + (k % 3) * 120; const mt = new THREE.Mesh(new THREE.ConeGeometry(220 + (k % 4) * 50, 180 + (k % 5) * 50, 6), mat(0x18202e, { roughness: 1, flatShading: true })); mt.position.set(Math.cos(a) * R, 50, Math.sin(a) * R); g.add(mt); }
+  for (let k = 0; k < 22; k++) { const a = k / 22 * PI * 2, R = 1100 + (k % 3) * 160; const mt = new THREE.Mesh(new THREE.SphereGeometry(260 + (k % 4) * 60, 18, 10, 0, PI * 2, 0, PI / 2), mat(0x1a2a24, { roughness: 1 })); mt.scale.y = .32 + (k % 3) * .08; mt.position.set(Math.cos(a) * R, -10, Math.sin(a) * R); g.add(mt); }
   shade(g);
   return { g, BR, RH, KI, HOUSES, MY, MYW, LAMPS, CARS, AMP, TRUCK, CRATES, TONNE, MUD, ORT, SHOPS, TREES, plaza, street }; }
 
@@ -293,7 +293,7 @@ export function amtszimmer(scene, X) { const m = mats(); const wall = new THREE.
 // el pozo por dentro (X): tubo de piedra mirando hacia abajo; ojos rojos en el fondo
 export function schacht(scene, X) { const g = G(scene, X); const tube = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 120, 28, 1, true), new THREE.MeshStandardMaterial({ map: rep(STONE, 5, 14), roughness: .95, side: THREE.BackSide, color: 0x8a8a90 })); tube.position.y = -60; g.add(tube);
   const water = cyl(5.9, 5.9, .2, new THREE.MeshStandardMaterial({ color: 0x050a10, roughness: .02, metalness: .9 }), 28, g, 0, -110, 0);
-  const EYES = G(g, 0, -108, 0); const em = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff2a10).multiplyScalar(4), toneMapped: false }); const eyes = [-1, 1].map(s => { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), em); e.position.set(s * 1.9, 0, 0); e.scale.set(1.2, .5, 1.2); EYES.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(.45, 12, 8), new THREE.MeshBasicMaterial({ color: 0x1a0000 })); p.position.set(s * 1.9, .35, .2); p.scale.set(.5, 1, .5); EYES.add(p); return e; });
+  const EYES = G(g, 0, -108, 0); const em = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff2a10).multiplyScalar(4), toneMapped: false }); const eyes = [-1, 1].map(s => { const e = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), em); e.position.set(s * 2.1, 0, 0); e.scale.set(1.3, .5, .6); EYES.add(e); const p = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: 0x140000 })); p.position.set(0, .7, 0); p.scale.set(.16, .5, .8); e.add(p); return e; });
   const EL = new THREE.PointLight(0xff2010, 0, 60, 1.4); EL.position.set(0, -100, 0); g.add(EL);
   return { g: shade(g), EYES, eyes, EL, water }; }
 

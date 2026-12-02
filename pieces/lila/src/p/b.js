@@ -12,7 +12,7 @@ shot(36.83, 'C', 'punch', L => { zimmerS(L, { h: .15, fill: 4 }); const c = pose
   lp(0, ZX + 7, 5, -1, 16, 0xffc870, 8); onFace(c, 3.2, .1, .3, 40, L.k, 2.8); pop2('tag', 'KOCHTOPF', W / 2, H * .17, L, .2); }, [[0, 'boing_metal', .6], [.3, 'shiver', .5]]);
 // 30 «Denn ich wusste,»: recuerdo: Herr Krämer pasea por la calle de noche, silbando, con su gorra roja
 shot(38.41, 'W', null, L => { stadtS(L); recuerdo(.5); const c = walk(kraemer, L, 4, 190, 0, 2.2, 0, { expr: 'happy', mouth: 'o' }); kappeAuf(c); const p = c.root.position;
-  cm([p.x + 7, 5, p.z + 14, p.x, 3.6, p.z, 46], [p.x + 6, 4.8, p.z + 12, p.x, 3.6, p.z + 1, 44], L.k); pop3('tag', 'HERR KRÄMER', hp(c).add(V(0, 2.6, 0)), L, .2, .7); }, [[0, 'whistle', .5], [.3, 'steps', .4]]);
+  cm([p.x - 6, 5, p.z + 14, p.x, 3.6, p.z, 46], [p.x - 5, 4.8, p.z + 12, p.x, 3.6, p.z + 1, 44], L.k); pop3('tag', 'HERR KRÄMER', hp(c).add(V(0, 2.6, 0)), L, .2, .7); }, [[0, 'whistle', .5], [.3, 'steps', .4]]);
 // 31 «was mit Herrn Krämer passiert war.»: ¡clang! una farola parpadea encima de él; él no se da cuenta
 shot(39.05, 'F', null, L => { stadtS(L); recuerdo(.5); const c = walk(kraemer, L, 4, 192, -.2, 2.2, 0, { expr: 'happy', mouth: 'smile' }); kappeAuf(c); onBody(c, 9, .5, .2, 40, L.k, 7.5); }, [[.2, 'hum', .4]]);
 // 32 «Er hatte vergessen,»: primer plano de la gorra roja de Ferrari brillando en la noche gris
@@ -55,4 +55,4 @@ shot(56.02, 'Z', null, L => { stadtS(L, { t: 'dawn' }); gentio(L, -30, 30, -30, 
 shot(56.92, 'W', null, L => { stadtS(L, { t: 'dawn' }); gentio(L, -40, 40, -40, 30, 12, 23, { mode: 'walk' }); cm([-30, 14, 74, 0, 10, -40, 50], [-24, 14, 70, 0, 10, -40, 48], L.k); pop2('big', 'MARKTPLATZ', W / 2, H * .16, L, .15, .7); }, [[0, 'city_amb', .4]]);
 // 45 «darf niemand anfassen.»: un niño alarga la mano hacia la cadena… su madre tira de él; cartel BETRETEN VERBOTEN
 shot(57.54, 'C', null, L => { stadtS(L, { t: 'dawn' }); const k = easeInOut(clamp(L.k * 1.6)); const kid = pose(EX[9], 0, 0, 11.2 + k * 1.6, PI, L, { aRx: lerp(1.6, .4, k), aRe: .2 }, 'shock', { mouth: 'o' }); kid.root.scale.setScalar(.6);
-  const m = pose(EX[10], 2, 0, 13.6, PI + .5, L, { aLx: 1.4, aLz: -.3, aLe: .4, lean: -.1 }, 'angry', { mouth: 'shout' }); cm([5, 4, 25, 0, 3, 9.6, 44], [4.2, 3.8, 23, 0, 3, 9.6, 42], L.k); pop2('red', 'NIEMALS ANFASSEN!', W / 2, H * .16, L, .3, .6); }, [[.2, 'chain_rattle', .6], [.5, 'shout_m', .4]]);
+  const m = pose(EX[10], 3.8, 0, 13.6, PI + .5, L, { aLx: 1.4, aLz: -.3, aLe: .4, lean: -.1 }, 'angry', { mouth: 'shout' }); cm([5, 4, 25, 0, 3, 9.6, 44], [4.2, 3.8, 23, 0, 3, 9.6, 42], L.k); pop2('red', 'NIEMALS ANFASSEN!', W / 2, H * .16, L, .3, .6); }, [[.2, 'chain_rattle', .6], [.5, 'shout_m', .4]]);
