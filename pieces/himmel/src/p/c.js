@@ -5,41 +5,41 @@ shot(110.49, 'W', null, L => { gasseS(L); bajoLona(); for (let i = 0; i < 10; i+
   cm([0, 9, 30, 0, 6, 80, 52], [0, 9, 34, 0, 6.4, 84, 50], L.k); },
   [[0, 'crowd_cheer', .5]]);
 // 82 «Nur meine Oma nicht»: la Oma en su sillón niega con la cabeza, brazos cruzados
-shot(112.05, 'S', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.7, aRe: 1.7 }); ponGesto(oma, 'negar', L.lt - .1, sitPose({ aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.7, aRe: 1.7 })); oma.root.position.y = sitY(oma, 3.9); cara(oma, L.T, { expr: 'sus', mouth: 'flat' });
+shot(112.05, 'S', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.7, aRe: 1.7 }); ponGesto(oma, 'negar', L.lt - .1, sitPose({ aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.7, aRe: 1.7 })); oma.root.position.y = sitY(oma, 3.9); cara(oma, L.T, { expr: 'sus', mouth: 'flat' });
   onFace(oma, 5, -.2, .4, 42, L.k, 4.2); },
   [[.1, 'clock_tick', .4]]);
 // 83 «Stattdessen hat sie mich etwas Seltsames gefragt»: yo entro en el salón; ella me mira por encima de las gafas
-shot(113.21, 'C', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { aLx: .4, aRx: .4 }); cara(oma, L.T, { expr: 'sus', mouth: 'flat' }); walk(ich, L, OSX + 6, 6, -PI / 2 - .4, 1.8, 0, { expr: 'happy', mouth: 'smile' });
-  cm([OSX + 2, 7, 18, OSX - 2, 4.5, 0, 46], [OSX + 1, 6.6, 16, OSX - 2, 4.5, 0, 44], L.k); },
+shot(113.21, 'C', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { aLx: .4, aRx: .4 }); cara(oma, L.T, { expr: 'sus', mouth: 'flat' }); walk(ich, L, OSX + 2.6, 3, 2.8, 1.8, 0, { expr: 'happy', mouth: 'smile' });
+  cm([OSX - 4, 7, 10, OSX + 6, 4.5, -4, 46], [OSX - 3, 6.6, 9, OSX + 6, 4.5, -4, 44], L.k); },
   [[0, 'footsteps_wood', .5]]);
 // 84 «Seltsames gefragt»: primer plano de la Oma inclinándose hacia delante
-shot(114.35, 'I', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .2 + easeOut(clamp(L.lt / .6)) * .15, aLx: .4, aRx: .4 }); talk(oma, L.T, L.t0, L.t1, 'sus');
+shot(114.35, 'I', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .2 + easeOut(clamp(L.lt / .6)) * .15, aLx: .4, aRx: .4 }); talk(oma, L.T, L.t0, L.t1, 'sus');
   onFace(oma, 3.6, 0, -.4, 40, L.k, 3.1); },
   [[.1, 'chair_creak', .4]]);
 // 85 «Woher weißt du»: la Oma habla, seria, con un dedo levantado
-shot(115.83, 'W', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .3, aRx: 1.8, aRe: 1.2, aRz: .1 }); talk(oma, L.T, L.t0, L.t1, 'sus');
+shot(115.83, 'W', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .3, aRx: 1.8, aRe: 1.2, aRz: .1 }); talk(oma, L.T, L.t0, L.t1, 'sus');
   onFace(oma, 4.4, -.4, .8, 40, L.k, 3.8); },
   [[0, 'talk_soft', .3]]);
 // 86 «dass sie die Augen aus Angst vor dir schließen?»: plano sobre su hombro hacia mí; luego sus ojos tras las gafas
-shot(117.29, 'R', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .3 }); talk(oma, L.T, L.t0, L.t1, 'sus'); pose(ich, OSX + 1, 0, 3.4, -PI / 2 - .5, L, {}, 'confused');
-  const h = hp(oma); cm([h.x - 2.6, h.y + 1.2, h.z - 2.6, OSX + 1, 5.6, 3.4, 42], [h.x - 2.4, h.y + 1, h.z - 2.2, OSX + 1, 5.6, 3.4, 40], L.k); },
+shot(117.29, 'R', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .3 }); talk(oma, L.T, L.t0, L.t1, 'sus'); pose(ich, OSX + 4.4, 0, -1.6, 2.8, L, {}, 'confused');
+  const h = hp(oma); cm([h.x + 2.2, h.y + 1.4, h.z - 2.2, OSX + 4.4, 5.2, -1.6, 42], [h.x + 2, h.y + 1.2, h.z - 1.9, OSX + 4.4, 5.2, -1.6, 40], L.k); },
   [[.1, 'clock_tick', .4]]);
 // 87 «Angst vor dir schließen?»: ella frunce el ceño (zoom suave a la cara)
-shot(118.49, 'F', null, L => { omaS(L); sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .32 }); talk(oma, L.T, L.t0, L.t1, 'sus', { brows: .4 }); onFace(oma, 3.4, -.2, 0, 38, L.k, 3.0); });
+shot(118.49, 'F', null, L => { omaS(L); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .32 }); talk(oma, L.T, L.t0, L.t1, 'sus', { brows: .4 }); onFace(oma, 3.4, -.2, 0, 38, L.k, 3.0); });
 // 88 «Weil sie es jedes Mal tun»: yo respondo seguro, sonrisa chula, mano en la cadera
-shot(119.59, 'C', null, L => { omaS(L); ges(ich, OSX + 1, 0, 3.4, -PI / 2 - .5, L, 'encoger', 0, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }); onBody(ich, 11, .1, .1, 42, L.k, 9.6); },
+shot(119.59, 'C', null, L => { omaS(L); ges(ich, OSX + 4.4, 0, -1.6, 2.8, L, 'encoger', 0, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }); onBody(ich, 11, .1, .1, 42, L.k, 9.6); },
   [[.1, 'talk_soft', .3]]);
 // 89 «wenn ich zeige»: hago el gesto de señalar hacia arriba
-shot(120.67, 'S', null, L => { omaS(L); ges(ich, OSX + 1, 0, 3.4, -PI / 2 - .5, L, 'senalar', 0, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }, { aRx: 0 }); actuar(ich, L.lt, [[0, { ...UPP, headX: -.2 }]], { T: L.T }); onBody(ich, 10, -.3, .15, 44, L.k, 9); },
+shot(120.67, 'S', null, L => { omaS(L); ges(ich, OSX + 4.4, 0, -1.6, 2.8, L, 'senalar', 0, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }, { aRx: 0 }); actuar(ich, L.lt, [[0, { ...UPP, headX: -.2 }]], { T: L.T }); onBody(ich, 10, -.3, .15, 44, L.k, 9); },
   [[.05, 'whoosh_soft', .4]]);
 // 90 «Und was machen sie danach?»: la Oma, muy cerca, los ojos entornados; zoom lento
-shot(121.90, 'Z', 'slow', L => { omaS(L); DARK = .1; sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .35 }); talk(oma, L.T, L.t0, L.t1, 'sus', { brows: .5 }); onFace(oma, 3.4, -.1, .2, 38, L.k, 2.5); });
+shot(121.90, 'Z', 'slow', L => { omaS(L); DARK = .1; sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .35 }); talk(oma, L.T, L.t0, L.t1, 'sus', { brows: .5 }); onFace(oma, 3.4, -.1, .2, 38, L.k, 2.5); });
 // 91 «Darauf hatte ich keine Antwort»: yo con la boca abierta, sin palabras
-shot(123.64, 'F', null, L => { omaS(L); pose(ich, OSX + 1, 0, 3.4, -PI / 2 - .5, L, { aLx: .3, aRx: .3, headX: .1 }, 'shock', { mouth: 'o' }); onFace(ich, 4, 0, .3, 40, L.k, 3.4); },
+shot(123.64, 'F', null, L => { omaS(L); pose(ich, OSX + 4.4, 0, -1.6, 2.8, L, { aLx: .3, aRx: .3, headX: .1 }, 'shock', { mouth: 'o' }); onFace(ich, 4, 0, .3, 40, L.k, 3.4); },
   [[.05, 'gasp', .4]]);
 // 92 «denn ich hatte nie lange genug hingeschaut»: bajo la mirada, preocupado; el reloj de pared hace tic-tac
-shot(125.40, 'W', null, L => { omaS(L); pose(ich, OSX + 1, 0, 3.4, -PI / 2 - .5, L, { headX: .45, aRx: .9, aRe: 1.6, aRz: .2 }, 'worried', { eyes: 'down' }); sit(oma, OSX - 6, 3.9, -3, .5, L, { lean: .2 }); cara(oma, L.T, { expr: 'sad' });
-  cm([OSX + 8, 9, 14, OSX - 2, 4, 0, 50], [OSX + 7, 8.6, 12.5, OSX - 2, 4, 0, 48], L.k); },
+shot(125.40, 'W', null, L => { omaS(L); pose(ich, OSX + 4.4, 0, -1.6, 2.8, L, { headX: .45, aRx: .9, aRe: 1.6, aRz: .2 }, 'worried', { eyes: 'down' }); sit(oma, OSX + 8, 3.9, -8.4, 0, L, { lean: .2 }); cara(oma, L.T, { expr: 'sad' });
+  cm([OSX - 2, 9, 12, OSX + 6, 4, -5, 50], [OSX - 1.5, 8.6, 11, OSX + 6, 4, -5, 48], L.k); },
   [[.1, 'clock_tick', .5]]);
 // 93 «Am Abend des Fests»: la plaza de noche sin lonas: guirnaldas, escenario, globos; muchísima gente
 shot(127.29, 'S', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 26 }); crowdBox(L, MKX - 50, MKX + 50, -30, 40, 36, 3, { mode: i => ['look', 'cheer', 'talk', 'clap'][i % 4], face: V(MKX, 0, -52) });
@@ -110,7 +110,7 @@ shot(148.32, 'Z', 'punch', L => { marktS(L, 'night', { fest: true, lonas: false,
   [[0, 'boom', .7]]);
 // 110 «Die Planen fielen»: las últimas lonas de la plaza caen y se arrugan en el suelo
 shot(149.15, 'S', null, L => { marktS(L, 'night', { fest: true, fill: 30 }); const k = easeIn(clamp(L.lt / .9)); MK.LONAS.forEach((l, i) => { const ph = clamp(k * 1.3 - (i % 5) * .06); l.g.position.y = -ph * 21; l.g.rotation.z = ph * (i % 2 ? .3 : -.3); l.g.rotation.x = ph * ((i % 3) - 1) * .2; });
-  crowdBox(L, MKX - 30, MKX + 30, 0, 30, 18, 13, { mode: 'shock' }); cm([MKX + 40, 26, 60, MKX, 10, 0, 54], [MKX + 38, 24, 56, MKX, 8, 0, 52], L.k); },
+  crowdBox(L, MKX - 30, MKX + 30, 0, 30, 18, 13, { mode: 'shock' }); cm([MKX + 30, 14, 55, MKX, 8, 0, 54], [MKX + 28, 13, 52, MKX, 7, 0, 52], L.k); },
   [[0, 'tarp_fall', .8], [.6, 'thud', .5]]);
 // 111 «alle hoben den Kopf»: la multitud, todos con la cabeza hacia arriba (desde arriba)
 shot(150.25, 'R', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); crowdBox(L, MKX - 22, MKX + 22, -8, 24, 26, 15, { mode: 'look', expr: 'shock', mouth: 'o' });
@@ -137,7 +137,7 @@ shot(159.32, 'Z', 'punch', L => { marktS(L, 'night', { lonas: false, fill: 10 })
   [[.05, 'eyes_open', .8], [.1, 'braam', .6]]);
 // 118 «Tausende»: los ojos sobre el pueblo; desde lejos, la plaza iluminada bajo un cielo lleno de ojos
 shot(160.63, 'C', null, L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); lila(.5); AUGEN.set(L.T, 1, .1, V(MKX, 0, 0), 2600); crowdBox(L, MKX - 30, MKX + 30, -10, 30, 24, 19, { mode: 'shock' });
-  cm([MKX + 70, 30, 120, MKX, 40, -40, 56], [MKX + 66, 30, 114, MKX, 42, -40, 54], L.k); },
+  cm([MKX + 40, 20, 60, MKX, 40, -40, 56], [MKX + 37, 20, 56, MKX, 42, -40, 54], L.k); },
   [[.1, 'crowd_gasp', .5]]);
 // 119 «und sie kamen langsam näher»: el cielo de ojos baja despacio
 shot(161.37, 'W', 'slow', L => { marktS(L, 'night', { fest: true, lonas: false, fill: 30 }); lila(.6); AUGEN.set(L.T, 1, easeIn(L.k) * .6 + .1, V(MKX, 0, 0), 2600); cm([MKX, 4, 30, MKX, 60, -60, 58], [MKX, 4, 30, MKX, 54, -60, 54], L.k); });

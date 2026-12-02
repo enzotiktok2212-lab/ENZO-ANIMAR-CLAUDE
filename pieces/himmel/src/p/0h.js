@@ -21,3 +21,4 @@ function fernglas(ch) { const g = KAMERA; attach(g, ch.aR.hand, [ -.9, -.3, .6],
 function regenAn(L, c, r = 22, h = 40) { REGEN.visible = true; REGEN.userData.set(c, L.T, { r, h }); }
 // la lona rota de la Gasse (z = 185): 0 = casi entera, 1 = con agujero
 function rotaLona(i) { RIPL.forEach(l => { l.visible = false; HIDDEN.push(l); }); RIP[i].visible = true; }
+function lie(ch, x, zP, top = 4.15, L = null, p = {}) { const s = ch.spec.scale || 1; put(ch, x, top + .55 * s, zP + 4.6 * s, 0); ch.root.rotation.x = -PI / 2; ch.blob.visible = false; actuar(ch, 0, [[0, { aLz: .12, aRz: .12, ...p }]], { T: L ? L.T : 0, weight: false }); return ch; }

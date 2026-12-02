@@ -16,7 +16,7 @@ import { makeExtra } from './ecast.js';
 import { phoneProp } from './props.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
 import { loadEnv, relieve, conRelieve, cloudLayer, ocultarEnAO, loadPelos, ponPelo } from '../recursos/recursos.js';
-import { usarMotor, gesto, ponGesto, reaccionEn, pop, aterrizar, suavizar, movCam, curva, impacto, desenfoqueMov, burstAt, loopFx, resetBursts } from '../recursos/anim.js';
+import { usarMotor, quitarEstorbos, gesto, ponGesto, reaccionEn, pop, aterrizar, suavizar, movCam, curva, impacto, desenfoqueMov, burstAt, loopFx, resetBursts } from '../recursos/anim.js';
 import { antiParpadeo } from '../recursos/estabilidad.js';
 usarMotor({ applyPose });
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
@@ -65,6 +65,9 @@ console.log('sets', performance.now()|0);
 { const ad = await relieve('adoquin', 1), ye = await relieve('yeso', 2), te = await relieve('tela', 3);
   for (const k of ['GA', 'MK', 'UH']) { conRelieve(SETS[k], ye, .45, (o, m) => m.map && m.roughness > .9 && !m.side); conRelieve(SETS[k], ad, .7, (o, m) => m.map && m.roughness === .75); conRelieve(SETS[k], te, .5, (o, m) => m.side === THREE.DoubleSide && m.roughness > .9); } }
 for (const k in SETS) outline(SETS[k], OS);
+// estorbos: postes de lonas, farolas, globos y árboles se ocultan solos si tapan lo que mira la cámara
+for (const k of ['GA', 'MK', 'SP', 'UH']) SETS[k].traverse(o => { if (!o.isMesh) return; const p = o.geometry.parameters || {}; if (o.geometry.type === 'CylinderGeometry' && p.radiusTop < .45 && p.height > 6) o.userData.estorbo = true; });
+for (const grp of [...GA.LAMPS, ...MK.LAMPS, ...MK.BALL, ...MK.TREES]) grp.traverse(o => { if (o.isMesh) o.userData.estorbo = true; });
 const ENV = await loadEnv(renderer, ['apartment', 'lobby', 'hall']);
 const hW = o => { o.updateMatrixWorld(true); return o.getWorldPosition(V(0, 0, 0)); };
 // ---------- los Langen ----------
@@ -76,8 +79,9 @@ LG.forEach(L => { L.root.visible = false; outline(L.root, OC * .8); });
 const ich = makeIch(scene), kid = makeIch(scene), lotte = makeLotte(scene), oma = makeOma(scene), bm = makeBuergermeister(scene), herbert = makeHerbert(scene);
 kid.spec.scale = .56;
 kitFace(ich, 'hero'); kitFace(kid, 'kid'); kitFace(lotte, 'girl'); kitFace(oma, 'girl'); kitFace(bm, 'mustache'); kitFace(herbert, 'mustache');
-await loadPelos(['12401269941', '15394571184']);
-for (const c of [ich, kid]) { ponPelo(c, '12401269941', { y: -.05 }); }
+await loadPelos(['12342594369', '12340233084']);
+for (const c of [ich, kid]) { if (c.props.muetze) c.props.muetze.visible = false; c.head.children.forEach(o => { if (o.isMesh && o.position.y > .7 && o.material?.color?.getHex?.() === 0xd8b060) o.visible = false; }); ponPelo(c, '12342594369', { y: -.02 }); }
+ponPelo(lotte, '12340233084', { y: 0 }); lotte.head.children.forEach(o => { if (o.isMesh && o.material?.color?.getHex?.() === 0x7a4a24) o.visible = false; });
 const EX = Array.from({ length: 40 }, (_, i) => { const c = makeExtra(scene, i); kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); return c; });
 const KIDS = Array.from({ length: 9 }, (_, i) => { const c = makeExtra(scene, i + 50); c.spec.scale = .6; kitFace(c, ['kid', 'girl', 'kid'][i % 3]); return c; });
 console.log('cast', performance.now()|0); const MAIN = [ich, kid, lotte, oma, bm, herbert];
@@ -200,11 +204,11 @@ function sky_(t, fill) { if (t === 'night') night(fill ?? 26); else if (t === 'd
 function bajoLona(k = 1) { sun.intensity *= lerp(1, .55, k); hemi.intensity *= lerp(1, 1.15, k); }
 function gasseS(L, t = 'day', o = {}) { use('GA'); sky_(t, o.fill); if (o.nubes !== false && t !== 'night') NUBEN.group.visible = true; if (t === 'night' || t === 'dusk') GA.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3); }
 function marktS(L, t = 'day', o = {}) { use('MK'); sky_(t, o.fill); if (o.fest) { MK.FEST.visible = true; } if (o.nubes !== false && t !== 'night') NUBEN.group.visible = true; if (t === 'night' || t === 'dusk') MK.LAMPS.forEach(l => l.userData.lamp.material.emissiveIntensity = 3);
-  MK.LONAS.forEach(l => { l.g.visible = o.lonas !== false; l.g.position.y = 0; l.g.rotation.set(0, 0, 0); }); }
+  MK.LONAS.forEach(l => { l.g.visible = o.lonas !== false; l.g.position.y = 0; l.g.rotation.set(0, 0, 0); }); MK.LONAS.poles.visible = o.lonas !== false || !!o.poles; }
 function spielS(L, t = 'day') { use('SP'); sky_(t); NUBEN.group.visible = true; }
 function hausS(L, t = 'day', o = {}) { use('UH'); sky_(t, o.fill); if (t !== 'night') NUBEN.group.visible = true; }
 function lzS(L, o = {}) { use('LZ'); inside(.6, 20); if (HQ) { scene.environment = ENV.apartment; scene.environmentIntensity = .4; } FILL.color.setRGB(1, .86, .66); lp(0, LZX - 6, 9, -4, o.lamp ?? 30, 0xffc878, 26); }
-function omaS(L) { use('OS'); inside(.7, 26); if (HQ) { scene.environment = ENV.apartment; scene.environmentIntensity = .45; } FILL.color.setRGB(1, .84, .62); lp(0, OSX + 8, 9, -4, 30, 0xffb860, 30); }
+function omaS(L) { use('OS'); OST.cat.visible = false; inside(.7, 26); if (HQ) { scene.environment = ENV.apartment; scene.environmentIntensity = .45; } FILL.color.setRGB(1, .84, .62); lp(0, OSX + 8, 9, -4, 30, 0xffb860, 30); }
 function klasseS(L) { use('KL'); inside(.85, 28); if (HQ) { scene.environment = ENV.lobby; scene.environmentIntensity = .4; } }
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
@@ -272,7 +276,8 @@ function renderShot(i, T, tr, a) {
   sun.castShadow = sun.intensity >= .45; SKY.position.copy(camera.position); SKY.material.uniforms.time.value = T;
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
   desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
-  composer.render(); BLUR = 0; SHR = 70; SHC = null;
+  const _rest = quitarEstorbos(scene, camera, [CAMT, CAMT.clone().add(V(0, 2.5, 0)), CAMT.clone().add(V(0, -2, 0))], { margen: 1, filtro: o => !!o.userData.estorbo });
+  composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
 }
 let BLUR = 0, LASTI = -1;
 function renderAt(T) {

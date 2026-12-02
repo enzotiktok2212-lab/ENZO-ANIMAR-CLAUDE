@@ -80,7 +80,7 @@ shot(84.65, 'C', 'slow', L => { hausS(L, 'night', { fill: 18 }); put(lotte, HSX 
 // 63 «Am nächsten Tag wusste es die ganze Schule»: en clase, Lotte de pie lo cuenta con los brazos; los niños boquiabiertos
 shot(86.06, 'S', null, L => { klasseS(L); ges(lotte, KLX, 0, -6, 0, L, 'discutir', 0, 'happy', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'open_smile', eyes: 'happy' });
   KL.desks.forEach((d, i) => { if (i < 3 || i > 8) return; const p = hW(d); const c = KIDS[i - 3]; put(c, p.x, sitY(c, 2.7), p.z + 2.4, PI); actuar(c, 0, [[0, sitPose({ headX: -.1 })]], { T: L.T, weight: false }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); });
-  cm([KLX + 3, 10, 22, KLX, 4, -4, 48], [KLX + 2, 9, 19, KLX, 4, -4, 46], L.k); },
+  cm([KLX + 17, 9, 4, KLX, 4, -3, 50], [KLX + 16, 8.6, 3, KLX, 4, -3, 48], L.k); },
   [[0, 'class_amb', .5], [.4, 'kids_wow', .5]]);
 // 64 «und nach einer Woche»: delante de nuestra valla, la gente hace cola por la calle
 shot(88.33, 'W', null, L => { hausS(L); bajoLona(.3); for (let i = 0; i < 12; i++) { const c = EX[i], x = HSX + 3 + i * 3.4; pose(c, x, 0, 42 + (i % 2) * .6, -PI / 2, L, { headY: Math.sin(L.T + i) * .2 }, i % 3 ? 'happy' : 'neutral'); }
@@ -88,7 +88,7 @@ shot(88.33, 'W', null, L => { hausS(L); bajoLona(.3); for (let i = 0; i < 12; i+
   [[.1, 'pop', .4], [.2, 'crowd_murmur', .5]]);
 // 65 «stand eine Schlange vor unserem Haus»: la cola larguísima vista desde arriba, hasta la puerta del jardín
 shot(89.70, 'R', null, L => { hausS(L); for (let i = 0; i < 20; i++) { const c = EX[i]; const x = HSX + 1 + i * 3.2; pose(c, x, 0, 42 + Math.sin(i) * .5, -PI / 2, L, {}, 'neutral'); } walk(EX[20], L, HSX + .8, 39, PI, 1.6, 0, { expr: 'happy' });
-  cm([HSX + 30, 40, 70, HSX + 30, 0, 38, 50], [HSX + 26, 42, 66, HSX + 28, 0, 38, 48], L.k); },
+  cm([HSX - 6, 6, 47, HSX + 30, 4, 42, 50], [HSX - 4, 6, 47.5, HSX + 30, 4, 42, 48], L.k); },
   [[.2, 'crowd_murmur', .5]]);
 // 66 «Für fünf Euro»: yo en una mesita con la caja: 5 € / 1 MIN; un señor me da una moneda
 shot(91.08, 'C', null, L => { hausS(L); show(KASSE, HSX + 2.4, 0, 33, 0, 1); ges(ich, HSX + 2.4, 0, 30.4, 0, L, 'coger', .1, 'happy', { mouth: 'smile' }); ges(EX[0], HSX + 2.6, 0, 37.6, PI, L, 'dar', 0, 'happy', { mouth: 'smile' });
@@ -104,7 +104,7 @@ shot(93.88, 'S', null, L => { hausS(L, 'night', { fill: 18 }); const c = pose(EX
   onFace(c, 3.6, 1, -.4, 40, L.k, 3.1); },
   [[.1, 'sob', .6]]);
 // 69 «weil sie seit über vierzig Jahren keine Sterne»: una pareja mayor abrazada mirando las estrellas; «40 JAHRE»
-shot(95.33, 'W', null, L => { hausS(L, 'night', { fill: 18 }); pose(EX[29], HSX - 1.5, 0, 20, PI, L, { ...LOOKUP, aRx: .6, aRz: -.4 }, 'happy', { mouth: 'smile', eyes: 'happy' }); pose(EX[30], HSX + 1.5, 0, 20, PI, L, { ...LOOKUP, aLx: .6, aLz: -.4 }, 'cry', { mouth: 'smile' }); tears(EX[30], L.T);
+shot(95.33, 'W', null, L => { hausS(L, 'night', { fill: 18 }); pose(EX[29], HSX - 1.5, 0, 20, 0, L, { ...LOOKUP, aRx: .6, aRz: -.4 }, 'happy', { mouth: 'smile', eyes: 'happy' }); pose(EX[30], HSX + 1.5, 0, 20, 0, L, { ...LOOKUP, aLx: .6, aLz: -.4 }, 'cry', { mouth: 'smile' }); tears(EX[30], L.T);
   pop3('red', '40 JAHRE', V(HSX, 9, 20), L, .5, 1); cm([HSX, 2, 31, HSX, 8, 20, 48], [HSX, 2.4, 29, HSX, 8.4, 20, 46], L.k); },
   [[.5, 'pop', .5], [.2, 'sob', .4]]);
 // 70 «keine Sterne gesehen hatten»: el cielo nocturno lleno de estrellas sobre las lonas (que están quitadas sobre el jardín)

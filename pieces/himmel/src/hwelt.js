@@ -62,8 +62,8 @@ export function lonasCalle(p, x0, x1, z0, z1, y = 17, step = 14, o = {}) { const
 export function lonasPlaza(p, cx, cz, nx, nz, s = 22, y = 22) { const m = M(); const out = [];
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = cx + (i - (nx - 1) / 2) * s, z = cz + (j - (nz - 1) / 2) * s; const grp = G(p, x, 0, z);
     const me = plane_(grp, 0, y, 0, s - .8, s - .8, { ci: i + j, seed: i * 7 + j * 3, sag: 1.6 }); out.push({ me, g: grp, x, z }); }
-  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) { const x = cx + (i - nx / 2) * s, z = cz + (j - nz / 2) * s; cyl(.22, .3, y + .6, m.pole, 8, p, x, (y + .6) / 2, z); sphere(.34, m.pole, p, x, y + .7, z, 8, 6); }
-  return out; }
+  const P = G(p); for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) { const x = cx + (i - nx / 2) * s, z = cz + (j - nz / 2) * s; cyl(.22, .3, y + .6, m.pole, 8, P, x, (y + .6) / 2, z); sphere(.34, m.pole, P, x, y + .7, z, 8, 6); }
+  out.poles = P; return out; }
 
 // ---------- piezas ----------
 export function verbotsschild(p, x, z, ry = 0, s = 1) { const g = G(p, x, 0, z, ry); g.scale.setScalar(s); for (const sx of [-3.2, 3.2]) cyl(.16, .18, 9, mat(0x2a2a2e, { metalness: .5 }), 8, g, sx, 4.5, 0);

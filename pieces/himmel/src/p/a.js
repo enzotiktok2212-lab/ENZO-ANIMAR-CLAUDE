@@ -12,7 +12,7 @@ shot(1.06, 'W', null, L => { gasseS(L); bajoLona();
   cm([5, 6.6, 42, 8.4, 5.8, 18, 46], [5.6, 6.4, 38, 8.4, 5.8, 18, 44], L.k); },
   [[.1, 'footsteps', .5]]);
 // 3 «Egal, ob es regnet»: lluvia sobre las lonas al final de la calle; debajo, un hombre seco con la cabeza gacha
-shot(2.30, 'S', null, L => { gasseS(L, 'storm'); regenAn(L, V(0, 0, -75), 24, 40); walk(EX[7], L, -1, -62, 0, 1.6, 0, { expr: 'worried', pose: { headX: .4 } });
+shot(2.30, 'S', null, L => { gasseS(L, 'storm'); regenAn(L, V(0, 0, -75), 24, 40); walk(EX[7], L, -1, -54, PI, 1.6, 0, { expr: 'worried', pose: { headX: .4 } });
   cm([3, 6, -80, -1, 6, -58, 44], [2.5, 6, -77, -1, 6, -57, 42], L.k); },
   [[0, 'rain', .7], [.4, 'rain_tarp', .5]]);
 // 4 «ob du ein Flugzeug hörst»: un niño oye un avión arriba y aprieta los ojos sin levantar la cabeza
@@ -27,7 +27,7 @@ shot(5.30, 'C', null, L => { gasseS(L); bajoLona(); ges(EX[8], -2.4, 0, 100, .5,
 shot(6.60, 'F', null, L => { gasseS(L); bajoLona(); const k = easeOut(clamp(L.lt / .5));
   pose(KIDS[1], 0, 0, 150, PI, L, { headX: lerp(-.5, .4, k) }, k < .5 ? 'happy' : 'sad', { mouth: k < .5 ? 'open_smile' : 'frown' });
   pose(EX[10], 1.6, 0, 151.4, PI - .5, L, { aLx: 2.2, aLz: -.3, aLe: 1.2, lean: .2 }, 'angry', { mouth: 'talk' });
-  cm([-4, 5.5, 137, .6, 4, 150.6, 44], [-3.4, 5.2, 139, .6, 4, 150.6, 42], L.k); },
+  cm([-2, 4.6, 141.5, .6, 3.6, 150.8, 42], [-1.6, 4.4, 143, .6, 3.6, 150.8, 40], L.k); },
   [[.1, 'gasp', .4], [.4, 'cloth', .4]]);
 // 7 «Heb niemals den Kopf»: primer plano, la mano empuja la cabeza hacia abajo; zoom lento
 shot(7.75, 'I', 'slow', L => { gasseS(L); bajoLona(); pose(KIDS[1], 0, 0, 150, PI, L, { headX: .45 }, 'sad', { mouth: 'frown', eyes: 'down' });
@@ -67,7 +67,7 @@ shot(19.50, 'F', null, L => { gasseS(L); bajoLona(); const k = easeOut(clamp(L.l
   [[.2, 'gasp', .5]]);
 // 16 «schaut»: los ojos del Langen lo miran a él (pupilas abajo)
 shot(20.80, 'Z', 'punch', L => { marktS(L, 'day', { lonas: false }); lang(HERB, L, MKX, 70, -30, 0, 1, { look: [0, -.9], brow: .5 }); const f = faceOf(HERB);
-  cm([f.x, f.y - 4, f.z + 17, f.x, f.y + .5, f.z, 36], [f.x, f.y - 4, f.z + 15, f.x, f.y + .5, f.z, 34], L.k); });
+  cm([f.x, f.y - 4, f.z + 26, f.x, f.y + .5, f.z, 38], [f.x, f.y - 4, f.z + 23, f.x, f.y + .5, f.z, 36], L.k); });
 // 17 «verschwindet»: puf: el hombre desaparece en una nube; su gorra cae al suelo
 shot(21.45, 'I', null, L => { gasseS(L); bajoLona(); const t = L.lt; if (t < .12) pose(EX[14], 0, 0, 180, PI, L, { headX: -.7 }, 'shock', { mouth: 'o' }); burstAt(scene, 'poof', t - .1, [0, 4, 180], { size: 3 });
   cm([-6, 7, 166, 0, 3.5, 180, 44], [-5, 6.5, 168, 0, 3.5, 180, 42], L.k); },
@@ -77,25 +77,25 @@ shot(22.24, 'W', null, L => { gasseS(L); bajoLona(); for (let i = 0; i < 8; i++)
   cm([0, 9, 10, 0, 9, 80, 52], [0, 9, 20, 0, 9.5, 90, 50], L.k); },
   [[0, 'crowd_steps', .5], [.4, 'chatter', .4]]);
 // 19 «Planen überdacht»: un vecino tensa la cuerda de una lona desde una escalera
-shot(23.60, 'R', null, L => { gasseS(L); bajoLona(); const j = Math.sin(L.T * 6); pose(EX[23], -10.6, 0, 70, PI / 2, L, { aLx: 2.7 + j * .2, aRx: 2.4 - j * .2, aLe: .5, aRe: .7, headX: -.5, lean: -.1 }, 'determined');
+shot(23.60, 'R', null, L => { gasseS(L); bajoLona(); const j = Math.sin(L.T * 6); pose(EX[23], -10.6, 0, 96, PI / 2, L, { aLx: 2.7 + j * .2, aRx: 2.4 - j * .2, aLe: .5, aRe: .7, headX: -.5, lean: -.1 }, 'determined');
   onBody(EX[23], 15, .6, .05, 42, L.k, 13, .4); },
   [[.1, 'rope_pull', .6], [.6, 'rope_pull', .5]]);
 // 20 «sogar die Spielplätze»: el parque infantil bajo su tejado de lona; niños en los columpios
 shot(24.68, 'S', null, L => { spielS(L); bajoLona(); SPL.SWINGS.forEach((s, i) => { s.rotation.x = Math.sin(L.T * 2.6 + i * 1.7) * .5; });
   for (let i = 0; i < 2; i++) { const sw = SPL.SWINGS[i]; sw.updateMatrixWorld(true); const p = new THREE.Vector3(0, -6.4, 0).applyMatrix4(sw.matrixWorld); put(KIDS[2 + i], p.x, p.y - 2.4 * .6, p.z, 0); KIDS[2 + i].root.rotation.x = sw.rotation.x; actuar(KIDS[2 + i], 0, [[0, { ...sitPose(), aLx: 2.6, aRx: 2.6, aLe: .2, aRe: .2 }]], { T: L.T, weight: false }); cara(KIDS[2 + i], L.T, { expr: 'happy', mouth: 'open_smile' }); }
-  walk(KIDS[4], L, 8, 8, -PI / 2, 2, 0, { expr: 'happy' }); cm([SPX - 4, 8, 28, SPX - 6, 6, -2, 46], [SPX - 2, 9, 24, SPX - 6, 6, -2, 44], L.k); },
+  walk(KIDS[4], L, 8, 8, -PI / 2, 2, 0, { expr: 'happy' }); cm([SPX - 10, 6, 16, SPX - 12, 4.5, -2, 46], [SPX - 9, 6.4, 14, SPX - 12, 4.5, -2, 44], L.k); },
   [[0, 'kids_play', .5], [.3, 'swing_creak', .5]]);
 // 21 «Und weil niemand weiß, welche Farbe der Himmel wirklich hat»: la clase: niños dibujando en sus pupitres
 shot(25.59, 'C', null, L => { klasseS(L); KL.desks.forEach((d, i) => { if (i > 5) return; const p = hW(d); const c = KIDS[i]; const j = Math.sin(L.T * 8 + i); put(c, p.x, sitY(c, 2.7), p.z + 2.4, PI); actuar(c, 0, [[0, sitPose({ aRx: 1.3 + j * .1, aRz: -.1, aRe: 1, headX: .4 })]], { T: L.T, weight: false }); cara(c, L.T + i, { expr: 'neutral', eyes: 'down' }); });
-  cm([KLX + 2, 14, 20, KLX, 3, 0, 48], [KLX + 1, 13, 17, KLX, 3, 0, 46], L.k); },
+  cm([KLX + 2, 9, -12, KLX, 3.5, 6, 50], [KLX + 1.5, 8.6, -11, KLX, 3.5, 6, 48], L.k); },
   [[0, 'pencil', .6], [.5, 'class_amb', .4]]);
 // 22 «der Himmel wirklich hat»: el dibujo: casa, niños y un cielo GRIS; la ceras pinta gris
 shot(27.40, 'F', null, L => { klasseS(L); const d = KL.desks[1], p = hW(d); const c = KIDS[1]; put(c, p.x, sitY(c, 2.7), p.z + 2.4, PI); const j = Math.sin(L.T * 10); actuar(c, 0, [[0, sitPose({ aRx: 1.35 + j * .12, aRz: -.15 + j * .1, aRe: 1, headX: .45 })]], { T: L.T, weight: false });
   cm([p.x - 1, 9, p.z + 3.5, p.x - 1, 3.9, p.z, 34], [p.x - 1, 8.2, p.z + 3, p.x - 1, 3.9, p.z, 32], L.k); },
   [[.1, 'crayon', .6]]);
 // 23 «malen ihn die Kinder grau»: una niña enseña su dibujo gris, orgullosa
-shot(28.85, 'Z', null, L => { klasseS(L); const c = KIDS[2]; ges(c, KLX + 0, 0, 4, PI + .1, L, 'levantar', 0, 'happy', { mouth: 'open_smile', eyes: 'happy' }); pop(c, L.lt);
-  const b = KL.desks[2].children.find(o => o.isMesh && o.geometry.type === 'PlaneGeometry' && o.position.y > 3.9); onBody(c, 11, 0, .08, 40, L.k, 9.5); },
+shot(28.85, 'Z', null, L => { klasseS(L); const c = KIDS[2]; ges(c, KLX + 5.5, 0, -9, 0, L, 'levantar', 0, 'happy', { mouth: 'open_smile', eyes: 'happy' }); pop(c, L.lt); attach(MONDB2, c.aR.hand, [0, -1.2, .4], [0, 0, 0], .5);
+  cm([KLX + 5.5, 3.6, -1.5, KLX + 5.5, 3.4, -9, 42], [KLX + 5.5, 3.6, -2.5, KLX + 5.5, 3.4, -9, 40], L.k); },
   [[.05, 'paper', .6], [.3, 'giggle', .4]]);
 // 24 «Ich aber kann sie ansehen»: yo, con la cabeza alta y una sonrisa; zoom lento
 shot(30.15, 'W', 'slow', L => { marktS(L); bajoLona(.5); pose(ich, MKX - 4, 0, 30, PI * .9, L, { headX: -.35 }, 'smug', { mouth: 'smile' }); onFace(ich, 4.6, -.6, .4, 40, L.k, 3.2); });
@@ -120,7 +120,7 @@ shot(35.05, 'Z', null, L => { gasseS(L); recuerdo(.7); const k = easeOut(clamp(L
   [[.2, 'gasp', .5]]);
 // 29 «und direkt über mir hing einer»: contrapicado desde los ojos del niño: por el agujero de la lona, un Langen justo encima
 shot(36.83, 'S', null, L => { gasseS(L); recuerdo(.7); rotaLona(1);
-  lang(LANG, L, 0, 46, 186, PI, .9, { look: [0, .6] }); cm([0, 3, 190, 0, 40, 186, 52], [0, 3.2, 189, 0, 42, 186, 48], L.k); },
+  lang(LANG, L, 0, 46, 177, PI, .9, { look: [0, .6] }); cm([0, 3, 190, 0, 40, 186, 52], [0, 3.2, 189, 0, 42, 186, 48], L.k); },
   [[0, 'low_drone', .6], [.3, 'heartbeat', .5]]);
 // 30 «Er hat mich ein paar Sekunden angestarrt»: la cara del Langen, quieta, mirando; zoom lento
 shot(38.68, 'I', 'slow', L => { marktS(L, 'day', { lonas: false }); recuerdo(.6); lang(LANG, L, MKX, 70, -30, 0, 1, { look: [0, .3], sway: .3 }); const f = faceOf(LANG); cm([f.x, f.y - 3, f.z + 24, f.x, f.y + .5, f.z, 38], [f.x, f.y - 2, f.z + 18, f.x, f.y + .5, f.z, 36], L.k); });
@@ -134,7 +134,7 @@ shot(42.07, 'W', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); s
 // 33 «Für fünfzig Euro am Tag»: el alcalde me da un billete; 50 € salta
 shot(44.31, 'C', null, L => { marktS(L); bajoLona(.5); const t = L.lt; ges(bm, MKX - 20, 0, 13, PI * .85, L, 'dar', 0, 'happy', { mouth: 'smile' }); ges(ich, MKX - 22.5, 0, 9, .35, L, 'coger', .15, 'happy', { mouth: 'open_smile', eyes: 'happy' });
   pop3('gold', '50 €', V(MKX - 21, 8.5, 11), L, .15, 1.1); COINS.slice(0, 5).forEach((c, i) => { const tt = Math.max(0, t - .2 - i * .05); show(c, MKX - 21 + (i - 2) * .6, 6 + tt * 6 - 9 * tt * tt, 11 + i * .2, 0, 1).rotation.set(PI / 2 + tt * 8, tt * 5, 0); if (c.position.y < .2) c.position.y = .2; });
-  cm([MKX - 13, 6, 24, MKX - 21, 4.5, 11, 42], [MKX - 14, 6, 22, MKX - 21, 4.5, 11, 40], L.k); },
+  cm([MKX - 31, 6, 6, MKX - 21, 4.5, 11, 42], [MKX - 30, 6, 6.5, MKX - 21, 4.5, 11, 40], L.k); },
   [[.15, 'cash', .7], [.3, 'coins', .6]]);
 // 34 «sitze ich auf dem Marktplatz»: plano general de la plaza cubierta de lonas, yo arriba en el Hochsitz
 shot(45.49, 'S', null, L => { marktS(L); bajoLona(.5); const S_ = hW(MK.SITZ); sit(ich, S_.x, S_.y + 7.4, S_.z + .4, .35, L, { headX: -.2 }); cara(ich, L.T, { expr: 'neutral' });
