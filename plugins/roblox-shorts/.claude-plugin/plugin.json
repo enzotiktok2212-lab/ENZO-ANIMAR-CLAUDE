@@ -1,0 +1,8 @@
+{
+  "name": "roblox-shorts",
+  "displayName": "Roblox Shorts",
+  "description": "Vertical Roblox-style story shorts (YouTube Shorts, TikTok, Reels): blocky avatars with lip-synced pixel faces, a fresh game world each time, word captions, kid voice, music and sound effects. Rendered in code with three.js.",
+  "version": "3.8.0",
+  "license": "MIT",
+  "keywords": ["roblox", "shorts", "tiktok", "video", "animation", "three.js"]
+}
