@@ -2,26 +2,27 @@
 [warmly] Você nasce num 20 de julho.
 [sighs] Todo mundo diz que o seu aniversário vai cair sempre nas férias.
 [annoyed] E que os seus amigos da escola [dramatically] nunca vão aparecer na sua festa.
-[mischievously] Mas, naquela noite, [amazed] cai uma tempestade enorme.
-[tender] E, da janela do hospital, até os relâmpagos parecem fogos de artifício [short pause] só pra você.
-[happy] Aos 6, no último dia de aula, você recebe o boletim.
+[mischievously] Mas, na noite em que você nasce, [amazed] cai uma tempestade.
+[tender] E da janela do hospital, os relâmpagos parecem fogos de artifício.
+[whispers] E esse foi só o seu primeiro presente.
+[happy] Aos 6, no último dia de aula, sai o boletim.
 [warmly] Sua vó te dá vinte reais [short pause] por cada nota dez.
 [excited] Você tirou cinco. [laughs] Cem reais no bolso.
-[curious] E poucos dias depois, [happy] é o seu aniversário.
+[curious] E na semana seguinte, [happy] é o seu aniversário.
 [excited] Você entra de férias e de festa ao mesmo tempo.
-[warmly] Aos 8, como não tem aula, seus primos vêm passar a semana inteira na sua casa.
-[whispers] Cada tio que chega te dá uma nota de cinquenta escondido.
-[mischievously] E o seu aniversário não dura um dia. [excited] Dura sete.
-[happy] Aos 11, em vez de dever de casa, você tem piscina, picolé da Kibon…
-[proudly] E uma Caloi novinha, comprada com o dinheiro que você juntou, pra pedalar até escurecer.
-[warmly] Aos 15, a sua festa é na praia.
-[mischievously] Enquanto todo mundo tá na sala de aula, [happy] você tá cortando o bolo de frente pro mar.
-[proudly] Aos 18, você junta o dinheiro do estágio [amazed] e acha uma passagem da Azul por duzentos reais.
+[warmly] Aos 8, sem aula, seus primos vêm passar a semana inteira na sua casa.
+[whispers] E cada tio que chega te dá uma nota de cinquenta, [giggles] escondido da sua mãe.
+[mischievously] O seu aniversário não dura um dia. [excited] Dura sete.
+[happy] Aos 11, em vez de dever de casa, você tem piscina e picolé da Kibon.
+[proudly] E com as notas dos tios, você compra uma Caloi novinha.
+[mischievously] Aos 15, enquanto o Sul congela, [happy] a sua festa é numa praia do Nordeste.
+[warmly] Você corta o bolo de frente pro mar.
+[proudly] Aos 18, com o primeiro salário do estágio, [amazed] você acha uma passagem da Azul por duzentos reais.
 [happy] E acorda no seu aniversário em outra cidade, com os seus amigos.
 [curious] E um dado curioso: [short pause] dizem que, no Brasil, quem nasce nas férias [amazed] junta o primeiro milhão mais cedo.
-[mischievously] É que, desde pequeno, você aprende a guardar todo o dinheiro que a família te dá.
-[mischievously] Aos 25, todo ano você pede férias bem no seu aniversário.
-[laughs] Nem o seu chefe pode dizer não… [excited] e ainda cai o terço de férias: mil e quinhentos reais a mais na conta.
+[mischievously] Porque, desde pequeno, aprende a guardar cada nota que a família dá.
+[mischievously] Aos 25, todo ano você tira férias bem no seu aniversário.
+[laughs] Nem o seu chefe pode dizer não… [excited] e ainda cai o terço de férias: mil e quinhentos reais na conta.
 [sighs] Enquanto todo mundo conta os dias pras férias…
 [tender] Você nasceu nelas.
 [curious] E você, nasceu em qual mês?
