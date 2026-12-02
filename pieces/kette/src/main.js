@@ -46,13 +46,13 @@ const TOPY = C.P[1].y, BOTY = C.P[NCH].y, NEBY = BOTY - 46, WIESEY = BOTY - 120;
 const FAR = chainFar(scene, C);
 const INS = insel(scene, V(-1, 40, -8));
 const CLOUDT = await new THREE.TextureLoader().loadAsync('./recursos/texturas/nube.webp'); CLOUDT.colorSpace = THREE.SRGBColorSpace;
-const NEBEL = nebelMeer(scene, NEBY, CLOUDT);
+const NEBEL = nebelMeer(scene, NEBY, CLOUDT); NEBEL.g.position.z = C.P[NCH].z;
 const GRAS = await pbr('leafy_grass', 260);
-const WIESE = wiese(scene, WIESEY, { map: GRAS.map, normalMap: GRAS.normalMap, roughnessMap: GRAS.roughnessMap }); WIESE.g.visible = false;
+const WIESE = wiese(scene, WIESEY, { map: GRAS.map, normalMap: GRAS.normalMap, roughnessMap: GRAS.roughnessMap }); WIESE.g.visible = false; WIESE.g.position.z = C.P[NCH].z;
 const STARS = sterne(scene); STARS.visible = false;
 const NUBEN = await cloudLayer({ n: 30, y: 0, r: 520, size: [120, 240], spread: 60 }); scene.add(NUBEN.group);
 const NUBEN2 = await cloudLayer({ n: 26, y: 0, r: 600, size: [140, 280], spread: 50, seed: 19, shade: 0xc8b0d0 }); scene.add(NUBEN2.group);
-const LEITER = leiter(BOTY - WIESEY + 4); scene.add(LEITER); LEITER.position.set(4, BOTY + 2, 1); LEITER.visible = false;
+const LEITER = leiter(BOTY - WIESEY + 4); scene.add(LEITER); LEITER.position.set(4, BOTY + 2, C.P[NCH].z + 1); LEITER.visible = false;
 const SETS = { INS: INS.g, FAR: FAR.g, NEB: NEBEL.g, WI: WIESE.g };
 outline(INS.g, 2.2);
 const ENV = await loadEnv(renderer, ['qwantani_dusk_2_puresky', 'kloofendal_48d_partly_cloudy_puresky', 'qwantani_night_puresky', 'farm_field']);
@@ -62,7 +62,7 @@ console.log('sets', performance.now()|0);
 const ich = makeIch(scene), mama = makeMama(scene), alte = makeAlter(scene), akk = makeAkk(scene), rolexM = makeRolexMann(scene), fotoOpa = makeFotoOpa(scene), frau9 = makeFrau900(scene), mann5 = makeMann500(scene);
 kitFace(ich, 'kid'); kitFace(mama, 'girl'); kitFace(alte, 'mustache'); kitFace(akk, 'mustache'); kitFace(rolexM, 'hero'); kitFace(fotoOpa, 'plain'); kitFace(frau9, 'girl'); kitFace(mann5, 'hero');
 await loadPelos([...new Set([...Object.values(PELO).filter(Boolean), ...PELOS_EXTRA])]);
-ponPelo(ich, PELO.ich, { y: -.02 }); ponPelo(mama, PELO.mama, { y: 0 }); ponPelo(akk, PELO.akk, { y: -.05, scale: .95 }); ponPelo(rolexM, PELO.rolex, { tint: 0x9a9aa0 }); ponPelo(mann5, PELO.mann500, { tint: 0xc8541e });
+ponPelo(ich, PELO.ich, { y: .14 }); ponPelo(mama, PELO.mama, { y: 0 }); ponPelo(akk, PELO.akk, { y: -.05, scale: .95 }); ponPelo(rolexM, PELO.rolex, { tint: 0x9a9aa0 }); ponPelo(mann5, PELO.mann500, { tint: 0xc8541e });
 for (const c of [mama, alte, akk, rolexM, fotoOpa, frau9, mann5]) c.spec.scale = .9;
 const EX = Array.from({ length: 30 }, (_, i) => { const c = makeVolk(scene, i); c.spec.scale = .9; kitFace(c, ['plain', 'hero', 'kid', 'girl', 'mustache', 'girl'][i % 6]); ponPelo(c, PELOS_EXTRA[i % PELOS_EXTRA.length], { tint: [null, 0x6a3a1a, null, 0xd8b060, null, 0x2a1a10][i % 6] ?? undefined }); return c; });
 console.log('cast', performance.now()|0); const MAIN = [ich, mama, alte, akk, rolexM, fotoOpa, frau9, mann5];
@@ -102,16 +102,16 @@ function amb(t = 'rosa', o = {}) { MODE = t === 'nacht' ? 'night' : 'day'; setSk
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = false; c.blob.scale.setScalar(1); c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; resetBursts(scene); STARS.visible = false; LEITER.visible = false; FARH = [0, -1];
+  SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; resetBursts(scene); STARS.visible = false; LEITER.visible = false; FARH = [0, -1]; NOWAT = {}; for (const sp of NEBEL.sprites) sp.material.opacity = .9; NEBEL.plano.material.opacity = 1;
   for (const k in SETS) SETS[k].visible = false; SETS.INS.visible = SETS.FAR.visible = SETS.NEB.visible = true; FX2D.length = 0; for (const l of LP) l.intensity = 0; FILL.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .42; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.14); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .24; amb('rosa'); }
-const HIDDEN = []; let FARH = [0, -1];
+const HIDDEN = []; let FARH = [0, -1]; let NOWAT = {};
 
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const attach = (obj, parent, p = [0, 0, 0], r = [0, 0, 0], s = 1) => { parent.add(obj); obj.position.set(...p); obj.rotation.set(...r); obj.scale.setScalar(s); obj.visible = true; return obj; };
-function cam(p, t, fov = 50) { CAMT.set(...t); camera.position.set(...p); camera.up.set(0, 1, 0); camera.lookAt(...t); camera.fov = fov; }
+function cam(p, t, fov = 50) { if (p.length === 7) { fov = p[6]; t = p.slice(3, 6); p = p.slice(0, 3); } CAMT.set(...t); camera.position.set(...p); camera.up.set(0, 1, 0); camera.lookAt(...t); camera.fov = fov; }
 function cm(a, b, k, e = easeInOut) { const q = e(clamp(k)), L = i => lerp(a[i], b[i], q); cam([L(0), L(1), L(2)], [L(3), L(4), L(5)], lerp(a[6] ?? 50, b[6] ?? 50, q)); }
 function orbit(c, d, yaw = 0, pitch = .15, fov = 44) { const t = Math.tan(fov * Math.PI / 360) * d * .16; cam([c.x + Math.sin(yaw) * Math.cos(pitch) * d, c.y + Math.sin(pitch) * d, c.z + Math.cos(yaw) * Math.cos(pitch) * d], [c.x, c.y - t, c.z], fov); }
 const orb = (k, c0, c1, a, b, e = easeInOut) => { const q = e(clamp(k)); orbit(c0.clone().lerp(c1 ?? c0, q), lerp(a[0], b[0], q), lerp(a[1], b[1], q), lerp(a[2], b[2], q), lerp(a[3] ?? 44, b[3] ?? 44, q)); };
@@ -179,16 +179,16 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 function lp(i, x, y, z, k = 40, col = 0xffb060, d = 60) { const l = LP[i]; l.position.set(x, y, z); l.intensity = k; l.color.setHex(col); l.distance = d; }
 // cuelga a c en el puesto n de la cadena (pose de colgado + cara); o: { expr, mouth, pose (encima), libre (sin brazo de abajo) }
-function hang(c, n, L, o = {}) { const p = C.P[n]; put(c, p.x + (o.dx ?? 0), p.y + (o.dy ?? 0), p.z, o.ry ?? 0); c.root.scale.setScalar(C.S[n]);
+function hang(c, n, L, o = {}) { NOWAT[n] = c; const p = C.P[n]; put(c, p.x + (o.dx ?? 0), p.y + (o.dy ?? 0), p.z, o.ry ?? 0); c.root.scale.setScalar(C.S[n]);
   const b = hangPose(C, n, L.T, o); actuar(c, 0, [[0, { ...b, ...(o.pose || {}) }]], { T: L.T, weight: false }); cara(c, L.T + n * .37, { expr: o.expr || 'neutral', mouth: o.mouth, ...(o.face || {}) }); return c; }
 // tramo de la cadena con personajes de verdad entre n0 y n1 (el resto, figuras lejanas). o.skip: números que pone el plano; o.expr / o.mode por número
-function tramo(L, n0, n1, o = {}) { n0 = Math.max(1, n0); n1 = Math.min(NCH, n1); FARH = [n0, n1]; const used = new Set();
+function tramo(L, n0, n1, o = {}) { n0 = Math.max(1, n0); n1 = Math.min(NCH, n1); if (n1 - n0 > 26) { const m = Math.round((n0 + n1) / 2); n0 = m - 13; n1 = m + 13; } FARH = [n0, n1]; const used = new Set();
   for (let n = n0; n <= n1; n++) { if (o.skip && o.skip.includes(n)) continue; let c = WHO[n]; if (!c || (o.noWho && o.noWho.includes(n))) { let k = (n * 7) % EX.length; while (used.has(k)) k = (k + 1) % EX.length; used.add(k); c = EX[k]; }
     const e = typeof o.expr === 'function' ? o.expr(n) : o.expr; const m = typeof o.mouth === 'function' ? o.mouth(n) : o.mouth; const ps = typeof o.pose === 'function' ? o.pose(n) : o.pose;
     hang(c, n, L, { expr: e || ['neutral', 'tired', 'neutral', 'worried'][n % 4], mouth: m, pose: ps }); } }
 const CP = n => C.P[n].clone().add(V(0, 3.4 * C.S[n], 0));   // centro del cuerpo de n
 // cámara mirando a la persona n (de frente), a distancia d, con yaw/pitch
-function onN(n, d, yaw = 0, pitch = .05, fov = 42, dy = 0) { orbit(CP(n).add(V(0, dy, 0)), d, yaw, pitch, fov); }
+function onN(n, d, yaw = 0, pitch = .05, fov = 42, dy = 0) { const c = NOWAT[n]; if (c && d <= 9.5) { const s = c.root.scale.x; orbit(hp(c).add(V(0, .62 * s, 0)), d * .9, yaw, Math.min(pitch, 0) - .03, fov); return; } orbit(CP(n).add(V(0, dy, 0)), d, yaw, pitch, fov); }
 // vista lejana de la cadena: centrada en y, desde distancia d
 function lejos(y, d, yaw = 0, pitch = .02, fov = 40) { orbit(V(0, y, 0), d, yaw, pitch, fov); }
 const nY = n => C.P[n].y + 3.4 * C.S[n];
@@ -240,7 +240,7 @@ let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
   hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()(); FAR.setAll(FARH[0], FARH[1], T);
-  NUBEN.group.position.y = CAMT.y + 120; NUBEN2.group.position.y = Math.max(NEBY + 40, CAMT.y - 130); NUBEN.update(T); NUBEN2.update(T);
+  NUBEN.group.position.y = CAMT.y + 120; NUBEN2.group.position.y = CAMT.y - 130; NUBEN2.group.visible = NUBEN2.group.visible && CAMT.y - 130 > NEBY + 30; NUBEN.group.position.z = NUBEN2.group.position.z = CAMT.z; NUBEN.update(T); NUBEN2.update(T);
   { const corte = i !== LASTI; LASTI = i; for (const c of MAIN) if (c.root.visible) suavizar(c, T, corte); } 
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1); grade.uniforms.sharp.value = +(QS.get('sharp') ?? .55); grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .38); bloom.strength = Math.min(bloom.strength, BLOOMMAX); ao.enabled = QS.get('ao') !== '0'; }
   if (BW > 0) { grade.uniforms.sat.value *= 1 - BW; grade.uniforms.sharp.value += BW * .6; }

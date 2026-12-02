@@ -10,10 +10,9 @@ shot(1.10, 'S', null, L => { amb('rosa'); tramo(L, 1186, 1200); const y = nY(119
 // 3 «Wir alle hängen an der Hand»: tres personas colgando, balanceándose, las manos agarradas
 shot(2.45, 'F', null, L => { amb('rosa'); tramo(L, 700, 712); onN(705, lerp(22, 18, easeOut(L.k)), .35, .05, 40, 2); },
   [[.1, 'rope_creak', .5], [.5, 'tela', .4]]);
-// 4 «von jemandem»: primer plano de dos manos que se agarran (la de arriba y la de abajo)
-shot(3.43, 'R', null, L => { amb('rosa'); tramo(L, 700, 712); const n = 706, p = C.P[n], s = C.S[n]; const hy = p.y + (3.87 + 2.1) * s;
-  cm([p.x + C.U[n] * 1.4 + 3, hy + .6, p.z + 7, p.x + C.U[n] * 1.4, hy, p.z + .6, 34], [p.x + C.U[n] * 1.4 + 2.4, hy + .3, p.z + 6, p.x + C.U[n] * 1.4, hy, p.z + .6, 32], L.k); },
-  [[.1, 'grab', .6]]);
+// 4 «von jemandem»: primer plano de dos manos que se agarran (la de arriba y la de abajo), con la cadena detrás
+shot(3.43, 'R', null, L => { amb('rosa'); const b = manos(L, [3.9]); cm([b.x + 3.2, b.y + 1, b.z + 7, b.x, b.y + .3, b.z, 36], [b.x + 2.6, b.y + .6, b.z + 6.2, b.x, b.y + .3, b.z, 34], L.k); },
+  [[.1, 'grab', .6], [.4, 'rope_creak', .4]]);
 // 5 «Wir sind 1.200»: plano medio-lejano de la cadena con el número
 shot(4.39, 'W', null, L => { amb('rosa'); tramo(L, 590, 640); lejos(nY(615), lerp(150, 120, L.k), .25, .05, 42); NB('1.200', L, .2, 'gold', .28, 1.3); },
   [[.25, 'pling', .7], [.4, 'gente', .3]]);
@@ -81,15 +80,14 @@ shot(23.37, 'Z', 'punch', L => { amb('rosa'); tramo(L, 1194, 1199); ichAt(1200, 
 shot(24.88, 'W', null, L => { amb('rosa'); tramo(L, 840, 852, { expr: 'relief' }); onN(846, lerp(17, 14, L.k), .35, .04, 40, 1); },
   [[.2, 'sigh_happy', .5]]);
 // 25 «dass niemand losgelassen hat»: las manos aprietan fuerte (primer plano)
-shot(25.89, 'C', null, L => { amb('rosa'); tramo(L, 840, 852); const n = 846, p = C.P[n], s = C.S[n]; const hy = p.y + (3.87 + 2.1) * s, hx = p.x + C.U[n] * 1.4;
-  cm([hx - 3, hy + .2, p.z + 6, hx, hy, p.z + .6, 32], [hx - 2.4, hy, p.z + 5.4, hx, hy, p.z + .6, 30], L.k); NB('0', L, .5, 'green', .25, 1.2); },
+shot(25.89, 'C', null, L => { amb('rosa'); const b = manos(L, [26.3, 26.7]); cm([b.x - 3, b.y + .6, b.z + 6.5, b.x, b.y + .3, b.z, 34], [b.x - 2.4, b.y + .4, b.z + 5.8, b.x, b.y + .3, b.z, 32], L.k); NB('0', L, .5, 'green', .25, 1.2); },
   [[.1, 'grab', .6], [.5, 'pling', .4]]);
 // 26 «Es gibt nur eine Regel»: zoom lento al viejo en la raíz, con la isla encima
-shot(27.13, 'B', 'slow', L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'determined' : 'neutral' }); onN(1, lerp(26, 16, L.k), .15, .2, 42, 3); NB('1 REGEL', L, .5, 'red', .24, 1); },
+shot(27.13, 'B', 'slow', L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'determined' : 'neutral' }); onN(1, lerp(14, 8.5, L.k), .15, .05, 40, 1.3); NB('1 REGEL', L, .5, 'red', .24, 1); },
   []);
 // 27 «Was oben gesagt wird»: el viejo agacha la cabeza y le dice algo al de abajo
 shot(28.68, 'I', null, L => { amb('rosa'); tramo(L, 1, 8, { expr: n => n === 1 ? 'talk' : n === 2 ? 'neutral' : 'neutral', mouth: n => n === 1 ? lips(L, 28.68, 29.8, 'talk') : undefined, pose: n => n === 1 ? WHISPER : n === 2 ? { headX: -.4 } : {} });
-  onN(1, 9, .7, -.05, 38, -1.5); bubble(alte, '…', (L.lt - .2) / .3); },
+  orbit(CP(1).add(V(0, -1.5, 0)), 13, .9, .02, 40); bubble(alte, '…', (L.lt - .2) / .3); },
   [[.1, 'whisper', .6]]);
 // 28 «wird nach unten weitergesagt»: la cámara baja: cada uno se lo dice al de abajo (bocadillos en cadena)
 shot(29.86, 'S', null, L => { amb('rosa'); const n = Math.round(lerp(3, 14, L.k)); tramo(L, 1, 18, { expr: m => m === n ? 'talk' : 'neutral', mouth: m => m === n ? (Math.sin(L.T * 20) > 0 ? 'talk' : 'o') : undefined, pose: m => m === n ? WHISPER : {} });

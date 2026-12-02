@@ -19,12 +19,12 @@ export const N = 1200;
 const SH = 1.47, SHY = 3.87, ARM = 2.25;           // hombro (x, y) y largo del brazo (sin escala)
 export function chainLayout(scaleOf = n => .9) {
   const P = [], U = [], S = [], A = [];             // posición, lado del brazo de arriba (−1 izq, 1 der), escala, ángulos
-  const dz = 1.6;
+  const dz = 1.8;
   P[1] = V(0, 0, 0); U[1] = 1; S[1] = scaleOf(1);
   for (let n = 2; n <= N; n++) {
     S[n] = scaleOf(n); U[n] = -U[n - 1];
     const sA = S[n - 1], s = S[n];
-    const x = P[n - 1].x + U[n] * SH * (sA - s), z = n % 2 ? 0 : dz;
+    const x = P[n - 1].x + U[n] * SH * (sA - s), z = P[n - 1].z + dz;   // el de arriba siempre detrás (no tapa la cara del de abajo)
     const reach = ARM * (sA + s) * .96, ddz = P[n - 1].z - z, dy = Math.sqrt(Math.max(1, reach * reach - ddz * ddz));
     // mi hombro de arriba a dy por debajo del hombro de abajo del de arriba
     const y = P[n - 1].y + SHY * sA - dy - SHY * s;
