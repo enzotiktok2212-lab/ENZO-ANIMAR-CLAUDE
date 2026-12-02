@@ -43,14 +43,23 @@ function tvDraw(kind, T) { const c = TVC.getContext('2d'), w = TVC.width, h = TV
   if (kind === 'netflix') { c.fillStyle = '#0a0606'; c.fillRect(0, 0, w, h); const g = c.createRadialGradient(w * .5, h * .55, 10, w * .5, h * .55, w * .6); g.addColorStop(0, '#5a1010'); g.addColorStop(1, '#0a0202'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.fillStyle = '#000'; const s = 1 + Math.sin(T * 3) * .03; c.beginPath(); c.ellipse(w * .5, h * .62, 70 * s, 95 * s, 0, 0, 7); c.fill(); for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(w * .5 + sx * 40, h * .4); c.lineTo(w * .5 + sx * 75, h * .18); c.lineTo(w * .5 + sx * 25, h * .36); c.fill(); }
     c.fillStyle = '#ffec3a'; for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(w * .5 + sx * 24, h * .5, 12, 7, sx * .3, 0, 7); c.fill(); } c.fillStyle = '#fff'; for (let k = 0; k < 6; k++) { c.beginPath(); c.moveTo(w * .5 - 36 + k * 14, h * .66); c.lineTo(w * .5 - 29 + k * 14, h * .74); c.lineTo(w * .5 - 22 + k * 14, h * .66); c.fill(); }
-    c.fillStyle = '#e50914'; c.font = `700 46px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('NETFLIX', 18, 12); }
+    c.fillStyle = '#e50914'; c.font = `700 50px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('NETFLIX', w / 2, 12); }
   else { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3a8ae8'); g.addColorStop(.5, '#bfe2ff'); g.addColorStop(.5, '#4a4a52'); g.addColorStop(1, '#2a2a30'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.fillStyle = '#fff'; for (let k = 0; k < 6; k++) { const y = h * .5 + ((T * 260 + k * 60) % (h * .5)); c.fillRect(w / 2 - 4, y, 8, 26); }
     c.fillStyle = '#e8203a'; c.fillRect(w / 2 - 40 + Math.sin(T * 3) * 30, h * .72, 80, 44); c.fillStyle = '#1a1a1a'; c.fillRect(w / 2 - 34 + Math.sin(T * 3) * 30, h * .72 + 8, 68, 14);
     c.fillStyle = '#2a6ad8'; c.fillRect(w / 2 + 60 + Math.sin(T * 2.2) * 40, h * .62, 60, 34);
-    c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(0, 0, w, 64); c.fillStyle = '#fff'; c.font = `700 40px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('PlayStation', 16, 34); c.textAlign = 'right'; c.fillStyle = '#ffd23f'; c.fillText('1.', w - 16, 34); }
+    c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(0, 0, w, 64); c.fillStyle = '#fff'; c.font = `700 44px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PlayStation', w / 2, 34); }
   TVT.needsUpdate = true; }
 // sofá del Wohnzimmer: asiento y ≈ 1,6, en (WZX + x, 3,2) mirando -z (hacia la tele)
 const SOFA = (x) => V(WZX + x, 0, 3.4);
 // tumbado boca arriba en el balancín (cabeza hacia +z): Leon con el edredón
-function lieOnWippe(ch, L, tilt) { const w = hW(SP.WP); SP.WP.rotation.x = tilt; const s = ch.spec.scale || 1; put(ch, w.x, w.y + .55 + .5 * s, w.z - 2.2 * s, 0); ch.root.rotation.x = -PI / 2 - tilt; ch.blob.visible = false; actuar(ch, 0, [[0, { aLz: .12, aRz: .12 }]], { T: L.T, weight: false }); return ch; }
+function lieOnWippe(ch, L, tilt) { const w = hW(SP.WP); SP.WP.rotation.x = tilt; const s = ch.spec.scale || 1; put(ch, w.x, w.y + .55 + .5 * s, w.z + 2.6, 0); ch.root.rotation.x = -PI / 2 - tilt; ch.blob.visible = false; actuar(ch, 0, [[0, { aLz: .12, aRz: .12 }]], { T: L.T, weight: false }); return ch; }
+// pensar sin taparse la cara: rascarse la cabeza / dedo en la sien
+const PENSAR = { aRx: 2.55, aRz: .55, aRe: 1.75, aLx: .5, aLz: -.2, aLe: 1.1, headZ: .16, headX: -.12 };
+const PENSAR2 = { aLx: 2.55, aLz: .55, aLe: 1.75, aRx: .5, aRz: -.2, aRe: 1.1, headZ: -.16, headX: -.12 };
+// pasillo de casa (FL): un niño ante la puerta de los padres, con la mano en el picaporte; cámara junto a la bisagra mirándole a la cara
+function anDerTuer(ch, L, reach = 1, o = {}) { const z = o.z ?? -27.3; const c = pose(ch, FLX + 1.9, 0, z, PI + .75, L, { aRx: lerp(.4, 1.5, reach), aRe: lerp(.3, .25, reach), aRz: lerp(.1, -.05, reach), lean: .08 * reach, headY: o.headY ?? .35, ...(o.pose || {}) }, o.expr || 'determined', o.ex || { mouth: 'flat' }); if (c.teddy) c.teddy.visible = false; return c; }
+function flCam(L, ch, d0 = 1, d1 = .85, dy = 0) { const h = hp(ch); const a = V(FLX - 4.6, h.y + .9 + dy, -28.9), b = V(h.x - .3, h.y - .5, h.z); b.y -= .2; const p0 = b.clone().lerp(a, d0), p1 = b.clone().lerp(a, d1); cm([p0.x, p0.y, p0.z, b.x, b.y, b.z, 50], [p1.x, p1.y, p1.z, b.x, b.y, b.z, 48], L.k); sh(V(FLX, 0, -27), 12); }
+
+// objeto sujeto en la mano (en el mundo), de cara a la cámara (se coloca en POST, cuando la cámara ya está puesta)
+function enMano(obj, hand, s = .8, dy = -.5) { obj.visible = true; obj.scale.setScalar(s); POST.push(() => { const p = wpos(hand); obj.position.set(p.x, p.y + dy, p.z); obj.lookAt(camera.position.x, p.y + dy, camera.position.z); }); }

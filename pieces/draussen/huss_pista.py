@@ -1,16 +1,14 @@
-# Pista de palmadas del usuario (audio/klatsch-sonido.mp3) AL MISMO NIVEL QUE LA VOZ (−16 LUFS en los tramos activos):
-# suena desde el primer «KLATSCH» hasta el último de cada ráfaga, y mientras la casa tiembla («Dann ging es wieder los. Schneller!»).
-# uso: python3 klatsch_pista.py mezcla.wav salida.wav
+# draussen: el audio de palmadas de «klatschen» (audio/klatsch-sonido.mp3) AL MISMO NIVEL QUE LA VOZ (−16 LUFS en los tramos activos)
+# durante cada ráfaga de «HUSS!» (mientras las casas tiemblan): del primer HUSS al último de la ráfaga.
+# uso: python3 huss_pista.py mezcla.wav salida.wav
 import json, sys, subprocess, numpy as np
 mix, out = sys.argv[1:3]; SR = 44100
-W = json.load(open('audio/words.json')); ks = [w for w in W if 'KLATSCH' in w[2]]
+W = json.load(open('audio/words.json')); ks = [w for w in W if 'HUSS' in w[2]]
 B = []
 for w in ks:
     if B and w[0] - B[-1][1] < .9: B[-1][1] = w[1]
     else: B.append([w[0], w[1]])
 B = [[a - .03, b + .12] for a, b in B]
-sw = [w for w in W if w[2].startswith('Dann') and w[0] > 54]; sc = [w for w in W if w[2].startswith('Schneller')]
-B.append([sw[0][0], min(sc[0][1] + .3, [w for w in W if w[0] > sc[0][0]][0][0] - .05)])   # la casa tiembla
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mix], capture_output=True, text=True).stdout)
 k = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'audio/klatsch-sonido.mp3', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 k = k[int(.18 * SR):]   # quita el silencio del principio
