@@ -15,46 +15,66 @@ Also verlangst du Schadensersatz, § 823 BGB. Der Held muss dir ein neues Blatt 
 ## Guion (DE)
 
 Dein super Kumpel kritzelt in der Schule auf dein Blatt. Und zwar mit deinem Kuli.
-Das ist Sachbeschädigung. Paragraf 303 StGB.
-Denn er hat das Aussehen deines Blattes dauerhaft verändert. Dafür drohen bis zu zwei Jahre Freiheitsstrafe.
-Hätte der Held nämlich einen Bleistift genommen, wäre alles wegradierbar. Ein Staedtler für 50 Cent, und keine Straftat.
-Aber er nahm deinen Pelikan-Kuli für zwölf Euro. Und den kriegt kein Radiergummi weg.
-Deshalb stellst du einen Strafantrag. Paragraf 303c StGB.
-Doch die Staatsanwaltschaft stellt das Verfahren ein. Wegen Geringfügigkeit.
+Klingt harmlos? Ist es aber nicht. Das ist Sachbeschädigung, Paragraf 303 StGB.
+Denn er hat das Aussehen deines Blattes dauerhaft verändert. Und genau diesen Satz gibt es eigentlich wegen Graffiti. Sprayer kosten die Deutsche Bahn nämlich jedes Jahr Millionen.
+Dafür drohen bis zu zwei Jahre Freiheitsstrafe. Oder eine Geldstrafe, und die richtet sich nach deinem Gehalt: Wer 1.500 Euro netto verdient, zahlt 50 Euro pro Tagessatz.
+Hätte der Held dagegen einen Bleistift genommen, wäre alles wegradierbar. Ein Staedtler für 50 Cent, und schon keine Straftat.
+Aber er nahm deinen Kuli für zwölf Euro. Und Kuli-Tinte kriegt nicht mal ein Tintenkiller weg.
+Deshalb stellst du einen Strafantrag. Paragraf 303c StGB. Ohne ihn passiert nämlich meistens gar nichts.
+Doch zwei Wochen später kommt Post von der Staatsanwaltschaft: Verfahren eingestellt. Wegen Geringfügigkeit.
 Also verlangst du Schadensersatz. Paragraf 823 BGB.
-Der Held muss dir jetzt ein neues Blatt bezahlen.
-Dein Block ist von Aldi: 100 Blatt für einen Euro. Dein Blatt ist also genau einen Cent wert.
-Und er zahlt nicht.
+Zahlt das nicht seine Haftpflichtversicherung? Leider nein. Denn wer absichtlich etwas kaputt macht, ist nicht versichert.
+Folglich muss der Held selbst blechen: ein neues Blatt.
+Dein Block ist von Aldi, 100 Blatt für einen Euro. Dein Blatt ist also genau einen Cent wert.
+Und einklagen? Allein der Mahnbescheid kostet dich über 30 Euro.
+Das weiß er natürlich. Und deshalb zahlt er nicht.
 
-(~125 palabras, ~42-45 s; la referencia dura 35 s)
+(~205 palabras, ~68-72 s)
 
 ## Traducción (español)
 
 Tu súper colega garabatea en tu hoja en el colegio. Y encima con tu boli.
-Eso es daño material. Artículo 303 del Código Penal.
-Porque ha cambiado el aspecto de tu hoja de forma permanente. Y eso se castiga con hasta dos años de cárcel.
-Si el héroe hubiera usado un lápiz, todo se podría borrar. Un Staedtler de 50 céntimos, y no habría delito.
-Pero cogió tu boli Pelikan de doce euros. Y eso no lo quita ninguna goma.
-Por eso pones una denuncia. Artículo 303c del Código Penal.
-Pero la fiscalía archiva el caso. Por insignificante.
+¿Parece una tontería? Pues no lo es. Eso es daño material, artículo 303 del Código Penal.
+Porque ha cambiado el aspecto de tu hoja para siempre. Y justo esa frase de la ley existe en realidad por los grafitis: los grafiteros le cuestan a la Deutsche Bahn millones cada año.
+Se castiga con hasta dos años de cárcel. O con una multa que depende de tu sueldo: quien gana 1.500 euros netos paga 50 euros por cada día-multa.
+En cambio, si el héroe hubiera cogido un lápiz, todo se podría borrar. Un Staedtler de 50 céntimos y ya no hay delito.
+Pero cogió tu boli de doce euros. Y la tinta de boli no la quita ni un borrador de tinta.
+Por eso pones una denuncia. Artículo 303c. Porque sin ella casi nunca pasa nada.
+Pero dos semanas después llega una carta de la fiscalía: caso archivado. Por insignificante.
 Así que pides una indemnización. Artículo 823 del Código Civil.
-El héroe ahora tiene que pagarte una hoja nueva.
-Tu bloc es del Aldi: 100 hojas por un euro. O sea, tu hoja vale justo un céntimo.
-Y no paga.
+¿Y no la paga su seguro de responsabilidad civil? Pues no. Porque si rompes algo a propósito, no estás asegurado.
+En consecuencia, el héroe tiene que soltar la pasta él mismo: una hoja nueva.
+Tu bloc es del Aldi, 100 hojas por un euro. O sea, tu hoja vale justo un céntimo.
+¿Y demandarle? Solo el requerimiento de pago te cuesta más de 30 euros.
+Eso él lo sabe, claro. Y por eso no paga.
 
 ## Versión para ElevenLabs v3 (con tags)
 
 [curious, building up] Dein super Kumpel kritzelt in der Schule auf dein Blatt. [slightly dramatic] Und zwar mit deinem Kuli.
-[serious] Das ist Sachbeschädigung. [pause] Paragraf 303 StGB.
-[explaining] Denn er hat das Aussehen deines Blattes dauerhaft verändert. [dramatic] Dafür drohen bis zu zwei Jahre Freiheitsstrafe.
-[matter-of-fact] Hätte der Held nämlich einen Bleistift genommen, wäre alles wegradierbar. [light] Ein Staedtler für 50 Cent, und keine Straftat.
-[dramatic] Aber er nahm deinen Pelikan-Kuli für zwölf Euro. [slightly amused] Und den kriegt kein Radiergummi weg.
-[determined] Deshalb stellst du einen Strafantrag. Paragraf 303c StGB.
-[suspenseful] Doch die Staatsanwaltschaft stellt das Verfahren ein. [deadpan] Wegen Geringfügigkeit.
+[playful] Klingt harmlos? [serious] Ist es aber nicht. Das ist Sachbeschädigung, [pause] Paragraf 303 StGB.
+[explaining] Denn er hat das Aussehen deines Blattes dauerhaft verändert. [intrigued] Und genau diesen Satz gibt es eigentlich wegen Graffiti. Sprayer kosten die Deutsche Bahn nämlich jedes Jahr Millionen.
+[dramatic] Dafür drohen bis zu zwei Jahre Freiheitsstrafe. [beat] Oder eine Geldstrafe, und die richtet sich nach deinem Gehalt: [matter-of-fact] Wer 1.500 Euro netto verdient, zahlt 50 Euro pro Tagessatz.
+[light] Hätte der Held dagegen einen Bleistift genommen, wäre alles wegradierbar. Ein Staedtler für 50 Cent, und schon keine Straftat.
+[dramatic] Aber er nahm deinen Kuli für zwölf Euro. [slightly amused] Und Kuli-Tinte kriegt nicht mal ein Tintenkiller weg.
+[determined] Deshalb stellst du einen Strafantrag. Paragraf 303c StGB. [explaining] Ohne ihn passiert nämlich meistens gar nichts.
+[suspenseful] Doch zwei Wochen später kommt Post von der Staatsanwaltschaft: [pause] Verfahren eingestellt. [deadpan] Wegen Geringfügigkeit.
 [energetic] Also verlangst du Schadensersatz. Paragraf 823 BGB.
-[satisfied] Der Held muss dir jetzt ein neues Blatt bezahlen.
-[building up] Dein Block ist von Aldi: 100 Blatt für einen Euro. [pause] Dein Blatt ist also [beat] genau einen Cent wert.
-[pause] [deadpan] Und er zahlt nicht.
+[curious] Zahlt das nicht seine Haftpflichtversicherung? [sighs] Leider nein. [explaining] Denn wer absichtlich etwas kaputt macht, ist nicht versichert.
+[satisfied] Folglich muss der Held selbst blechen: [beat] ein neues Blatt.
+[building up] Dein Block ist von Aldi, 100 Blatt für einen Euro. [pause] Dein Blatt ist also [beat] genau einen Cent wert.
+[sarcastic] Und einklagen? Allein der Mahnbescheid kostet dich über 30 Euro.
+[pause] [deadpan] Das weiß er natürlich. [beat] Und deshalb zahlt er nicht.
+
+## Datos añadidos (para que no haya errores)
+
+- § 303 Abs. 2 StGB («alterar el aspecto de forma no solo pasajera») se añadió en 2005 pensando en los grafitis.
+- La multa se calcula en días-multa (Tagessätze, § 40 StGB): cada uno equivale al ingreso neto de un día
+  (1.500 € al mes / 30 = 50 €).
+- El seguro de responsabilidad civil no cubre los daños hechos a propósito (§ 103 VVG).
+- La tinta de boli es de base aceitosa; el borrador de tinta (Tintenkiller) solo funciona con la tinta azul de pluma.
+- «Millionen» de la Deutsche Bahn por los grafitis y «über 30 Euro» del Mahnbescheid, sin cifra exacta a propósito.
+- Ojo: un alumno de menos de 14 años no es imputable, y de 14 a 17 se le aplica el derecho penal juvenil.
+  Se mantiene «in der Schule» porque así es la referencia.
 
 ## Descripción
 
@@ -62,11 +82,11 @@ Dein Kumpel kritzelt mit deinem Kuli auf dein Blatt … und plötzlich geht's um
 Strafantrag, Staatsanwaltschaft, Schadensersatz – und am Ende geht's um genau 1 Cent.
 Hättest du den Cent eingefordert? 👇
 
-#recht #jura #sachbeschädigung #stgb #schule #wusstestdu #geld #fyp #fürdich
+#recht #jura #haftpflicht #geldstrafe #sachbeschädigung #stgb #schule #wusstestdu #geld #fyp #fürdich
 
 ## Comentario fijado
 
-Mit Bleistift wär's keine Straftat gewesen, weil man ihn wegradieren kann 😅 Und das Blatt? Ungefähr 1 Cent wert. Wer hätte trotzdem geklagt? ⚖️
+Mit Bleistift wär's keine Straftat gewesen, weil man ihn wegradieren kann 😅 Und seine Haftpflicht zahlt nicht, weil es Absicht war. Wer hätte für 1 Cent trotzdem geklagt? ⚖️
 
 ## Idea de portada
 
