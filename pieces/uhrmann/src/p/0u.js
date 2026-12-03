@@ -32,3 +32,13 @@ function klick(c, L, t, o = {}) { const on = at(L, t); alt(c, o.back ? !on : on)
 const zettelIn = (c, o = {}) => attach(ZETTEL, c.aR.hand, [0, -.9, .5], [o.rx ?? -1.2, o.ry ?? 0, o.rz ?? 0], o.s ?? 1);
 // pregunta de ich (bocadillo) y respuesta del Uhrmann
 const frage = (L, txt, t0 = 0, c = ich, dy = 2.0) => { if (at(L, t0)) bubble(c, txt, (L.lt - t0) * 3, dy); };
+// caja de juguetes para subirse a la ventana del cuarto
+const HOCKER = P_(new THREE.Group()); { box(3.4, 3.2, 2.6, mat(0x2a7ac8, { roughness: .6 }), .15, HOCKER, 0, 1.6, 0); box(3.5, .3, 2.7, mat(0xffd23f, { roughness: .5 }), .05, HOCKER, 0, 3.15, 0); }
+// el cuarto de noche: luna por la ventana + lamparita de la mesilla
+function kzNacht(moon = 34, lamp = 12) { inside(.22, 8); use('KZ'); KZ.WN.p.material.map = KZ.WN.night; lp(0, KZX + 4, 9, -10.6, moon, 0x9ab8ff, 22); lp(1, KZX - 3.4, 6.4, -8, lamp, 0xffc070, 16); }
+// el Uhrmann bajo la Laterne
+function uhrLat(L, ry = PI, o = {}) { const u = put(uhr, LAT.x + (o.dx ?? 0), 0, LAT.z + (o.dz ?? 0), ry); uhrFace(L, o); return u; }
+// lluvia de «KATZE?» en 2D
+function katzeRain(L, n = 16, t0 = 0) { const r = RNG(7); for (let i = 0; i < n; i++) { const x = 140 + r() * (W - 280), y = H * (.14 + r() * .5), d = t0 + i * .045; if (L.lt > d) badge('tag', 'KATZE?', x, y, (L.lt - d) * 3, 1, .55 + r() * .3); } }
+// cocina de día (ventana con cielo)
+function kuTag() { inside(1, 36); use('KU'); KU.W.p.material.map = KU.W.day; }

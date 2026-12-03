@@ -88,8 +88,8 @@ shot(23.0, 'Z', null, L => { strasse_(); const t = put(EX[7], 9.5, 0, -1, -1.2);
   if (at(L, .35)) badge('green', 'JA! JA! JA!', W / 2, H * .24, (L.lt - .35) * 3); cm([4.6, 4.2, 9.6, 5.4, 2.6, -2, 46], [4.8, 4, 8.4, 5.4, 2.6, -2, 44], L.k); },
   [[.35, 'cheer', .5], [.4, 'pop', .7]]);
 // 20 «Sogar zu Spinat»: en la cocina: ich, con cara de asco, dice JA y se come las espinacas
-shot(24.18, 'F', null, L => { inside(1, 36); use('KU'); const c = sit(ich, KUX - 2, 3.9, 4.2, PI, L, { aRx: 1.3 + Math.sin(L.T * 6) * .3, aRe: 1.4, headX: .15 }); cara(c, L.T, { expr: 'sus', mouth: Math.sin(L.T * 8) > 0 ? 'grimace' : 'wavy' }); nein(c, 0, 1);
-  show(SPINAT, KUX - .6, 4.78, 3.2); if (at(L, .3)) badge3('green', 'JA…', hp(c).add(V(1.6, .8, 0)), (L.lt - .3) * 3, .7); cm([KUX - 3.8, 6.2, -4.2, KUX - 1.6, 5.4, 4.0, 42], [KUX - 3.4, 6.0, -3.2, KUX - 1.6, 5.4, 4.0, 40], L.k); },
+shot(24.18, 'F', null, L => { kuTag(); const c = sit(ich, KUX - 3.4, 3.9, -5.6, 0, L, { aRx: 1.3 + Math.sin(L.T * 6) * .3, aRe: 1.4, headX: .15 }); cara(c, L.T, { expr: 'sus', mouth: Math.sin(L.T * 8) > 0 ? 'grimace' : 'wavy' }); nein(c, 0, 1);
+  show(SPINAT, KUX - 2.2, 4.78, -3.2); if (at(L, .3)) badge3('green', 'JA…', hp(c).add(V(1.6, .8, 0)), (L.lt - .3) * 3, .7); cm([KUX - 4.6, 7.4, 5.4, KUX - 3, 5.6, -5, 44], [KUX - 4.4, 7.2, 4.4, KUX - 3, 5.6, -5, 42], L.k); },
   [[.2, 'spoon', .6], [.6, 'chew', .6], [.9, 'gulp', .5]]);
 // 21 «Die Erwachsenen dagegen hüten»: los adultos con el contador dorado, abrazándolo, mirando de reojo
 shot(25.44, 'W', null, L => { strasse_(); [EX[9], EX[10], EX[11]].forEach((c, i) => { put(c, 1 + i * 3.6, 0, -2.6 - (i % 2), (1 - i) * .3); act(c, L, [[0, 'hug_self']]); cara(c, L.T + i, { expr: 'sus' }); nein(c, [10, 9, 10][i], 1, { gold: true, small: i !== 1 }); });
