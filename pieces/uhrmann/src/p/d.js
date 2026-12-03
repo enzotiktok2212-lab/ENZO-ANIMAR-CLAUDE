@@ -7,10 +7,10 @@ const PAPA_ = (L, o = {}) => { const p = put(papa, o.x ?? -2.2, 0, o.z ?? -10.3,
 const POVU = (L, a = .8, b = .5, fov = 50) => cm([a, 3.2, -9.4, 0, 7.6, -3.8, fov], [b, 3.6, -9.2, 0, 7.6, -3.8, fov - 4], L.k);   // contrapicado desde ich
 const ICHCAM = (L, fov = 46) => cm([3.6, 4.6, -3.2, 0, 3.2, -9.2, fov], [3.4, 4.4, -4, 0, 3.2, -9.2, fov - 4], L.k);
 const GEHEN = 'GEHEN SIE WIEDER, OHNE ETWAS ZU NEHMEN?';
-const askP = (L, c = ich) => act(c, L, [[0, { aRx: 2.5, aRz: -.1, aRe: .2, headX: -.3, lean: -.05 }]]);
+const askP = (L, c = ich) => act(c, L, [[0, { aLx: 2.6, aLz: .2, aLe: .2, headX: -.3, lean: -.05 }]]);
 // 111 «„Gehen Sie wieder, ohne etwas zu nehmen?"»: de perfil: la niña, diminuta, frente al gigante (zoom lento)
-shot(130.41, 'I', 'slow', L => { DU(L); const c = ICH_(L), u = U_(L), p = PAPA_(L); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 130.41, 132.07, 'flat') }); act(p, L, [[0, 'cower']]); cara(p, L.T, { expr: 'shock' }); nein(uhr, 10, 1, { small: true });
-  act(u, L, [[0, { aRx: .3, aLx: .3, headX: .35 }]]); if (at(L, .05)) bubble(c, GEHEN, (L.lt - .05) * 3, .9); cm([11, 4.6, -6.4, 0, 4.6, -6.6, 58], [9, 4.4, -6.6, 0, 4.4, -6.6, 54], L.k); },
+shot(130.41, 'I', 'slow', L => { DU(L); const c = ICH_(L, { ry: .5 }), u = U_(L, { z: -5, ry: 2.5 }), p = PAPA_(L, { x: -3.4, ry: .7 }); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 130.41, 132.07, 'flat') }); act(p, L, [[0, 'cower']]); cara(p, L.T, { expr: 'shock' }); nein(uhr, 10, 1, { small: true });
+  act(u, L, [[0, { aRx: .3, aLx: .3, headX: .35 }]]); if (at(L, .05)) bubble(c, GEHEN, (L.lt - .05) * 3, 2.6); cm([16, 6.4, -2.6, 0, 6, -7.4, 60], [15, 6.2, -3.2, 0, 6, -7.4, 58], L.k); },
   [[.05, 'bubble', .5], [0, 'heartbeat', .5]]);
 // 112 «Sein Lächeln zuckte.»: la sonrisa del Uhrmann tiembla
 shot(132.07, 'C', null, L => { DU(L); const u = U_(L, { f: { twitch: true } }); act(u, L, [[0, { headX: .35, headZ: Math.sin(L.T * 30) * .03 }]]); nein(uhr, 10, 1); POVU(L, .6, .3, 46); },
@@ -29,18 +29,18 @@ shot(136.19, 'W', null, L => { DU(L); const p = PAPA_(L); act(p, L, [[0, 'cower'
   const u = U_(L, { ry: PI + .25, f: { eyes: 'side_l' } }); act(u, L, [[0, { headY: -.35, headX: .25 }]]); cm([2.2, 3.4, -5.8, -2, 3.6, -10.3, 50], [1.8, 3.4, -6.4, -2, 3.6, -10.3, 46], L.k); },
   [[0, 'creepy_tone', .5], [.5, 'whimper', .4]]);
 // 117 «Aber ich hatte zuerst gefragt.»: ich se interpone, dedo en alto: «ZUERST!»
-shot(137.84, 'B', null, L => { DU(L); const c = ICH_(L, { x: -.6, ry: -.15 }); act(c, L, [[0, { aRx: 2.8, aRz: -.15, aRe: .1, aLx: .5, aLz: .6, headX: -.3 }]]); cara(c, L.T, { expr: 'determined', mouth: lips(L, 137.84, 139.45, 'flat') });
+shot(137.84, 'B', null, L => { DU(L); const c = ICH_(L, { x: -.6, ry: -.15 }); act(c, L, [[0, { aLx: 2.9, aLz: .3, aLe: .1, aRx: .5, aRz: .6, headX: -.3 }]]); cara(c, L.T, { expr: 'determined', mouth: lips(L, 137.84, 139.45, 'flat') });
   NB('ZUERST!', L, .5, 'gold', .2, 1); ICHCAM(L, 48); },
   [[0, 'whoosh', .5], [.5, 'pop', .6]]);
 // 118 «„Gehen Sie wieder…?" – „Nein."»: pregunta y respuesta en el mismo plano, de perfil: 7
-shot(139.45, 'R', null, L => { DU(L); const c = ICH_(L), u = U_(L, { f: { mouth: at(L, 1.6) ? 'talk' : 'grin' } }); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 139.45, 141.06, 'flat') }); act(u, L, [[0, { headX: .35 }]]);
-  if (at(L, .05) && L.lt < 1.55) bubble(c, GEHEN, (L.lt - .05) * 3, .9); neinTo(uhr, 8, 7, L, 1.62, { sc: 1.1 }); cm([9.4, 4.8, -5.4, 0, 4.8, -6.6, 56], [8.4, 4.6, -5.8, 0, 4.8, -6.6, 54], L.k); },
+shot(139.45, 'R', null, L => { DU(L); const c = ICH_(L, { ry: .5 }), u = U_(L, { z: -5, ry: 2.5, f: { mouth: at(L, 1.6) ? 'talk' : 'grin' } }); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 139.45, 141.06, 'flat') }); act(u, L, [[0, { headX: .35 }]]);
+  if (at(L, .05) && L.lt < 1.55) bubble(c, GEHEN, (L.lt - .05) * 3, 2.6); neinTo(uhr, 8, 7, L, 1.62, { sc: 1.1 }); cm([16, 6.4, -2.6, 0, 6, -7.4, 60], [15, 6.2, -3.2, 0, 6, -7.4, 58], L.k); },
   [[.05, 'bubble', .4], [1.62, 'pop', .7], [1.63, 'impact', .4]]);
 // 119 «Noch sieben.»: primer plano del contador morado: 7
 shot(141.59, 'G', null, L => { DU(L); const u = U_(L); act(u, L, [[0, { headX: .3 }]]); sweat(u, L.T); nein(uhr, 7, 1, { sc: 1.5 }); cm([.8, 6.4, -9.4, 0, 10.4, -3.8, 50], [.6, 7, -9.2, 0, 10.6, -3.8, 44], L.k); },
   [[0, 'tick', .6], [.4, 'tick', .6]]);
 // 120 «Ich hörte nicht auf.»: ráfaga de preguntas: bocadillos por todas partes
-shot(142.41, 'P', null, L => { DU(L); const c = ICH_(L); act(c, L, [[0, { aRx: 2.5 + Math.sin(L.T * 14) * .2, aRe: .2, headX: -.3, lean: -.06 }]]); cara(c, L.T, { expr: 'determined', mouth: Math.sin(L.T * 22) > 0 ? 'talk_wide' : 'o' });
+shot(142.41, 'P', null, L => { DU(L); const c = ICH_(L); act(c, L, [[0, { aLx: 2.5 + Math.sin(L.T * 14) * .2, aLz: .2, aLe: .2, headX: -.3, lean: -.06 }]]); cara(c, L.T, { expr: 'determined', mouth: Math.sin(L.T * 22) > 0 ? 'talk_wide' : 'o' });
   for (let i = 0; i < 6; i++) { const d = i * .16; if (L.lt > d) badge('tag', 'GEHEN SIE…?', W * (.24 + (i % 3) * .26), H * (.16 + Math.floor(i / 3) * .12), (L.lt - d) * 3, 1, .6); } ICHCAM(L, 44); },
   [[0, 'pop_multi', .6], [.5, 'pop_multi', .5], [.9, 'pop_multi', .5]]);
 // 121 «Fünf.»: 5
@@ -53,7 +53,7 @@ shot(144.80, 'S', null, L => { DU(L); const u = U_(L, { f: { mouth: 'frown', eye
 // 124 «Drei.»: 3
 shot(145.86, 'F', 'punch', L => { DU(L); const u = U_(L, { f: { mouth: 'grimace', eyes: 'wide' } }); act(u, L, [[0, { headX: .3, lean: -.1 }]]); sweat(u, L.T); neinTo(uhr, 4, 3, L, .02, { sc: 1.3 }); POVU(L, .2, 0, 44); }, [[.02, 'pop', .8], [.03, 'impact', .5]]);
 // 125 «Zwei.»: 2: el Uhrmann retrocede un paso
-shot(146.49, 'W', 'punch', L => { DU(L); const u = U_(L, { z: -3.8 + L.k * .8, f: { mouth: 'grimace', eyes: 'wide' } }); act(u, L, [[0, { headX: .2, lean: -.15, aLx: .8, aRx: .8 }]]); sweat(u, L.T); neinTo(uhr, 3, 2, L, .02, { sc: 1.3 }); cm([10, 5, -5.6, 0, 5.6, -5.6, 56], [9.2, 5, -5.8, 0, 5.6, -5.6, 54], L.k); }, [[.02, 'pop', .8], [.03, 'impact', .5], [.2, 'step', .4]]);
+shot(146.49, 'W', 'punch', L => { DU(L); const u = U_(L, { z: -3.8 + L.k * .8, f: { mouth: 'grimace', eyes: 'wide' } }); act(u, L, [[0, { headX: .2, lean: -.15, aLx: .8, aRx: .8 }]]); sweat(u, L.T); neinTo(uhr, 3, 2, L, .02, { sc: 1.3 }); cm([15, 5, -5.6, 0, 5.4, -5.6, 58], [14, 5, -5.8, 0, 5.4, -5.6, 56], L.k); }, [[.02, 'pop', .8], [.03, 'impact', .5], [.2, 'step', .4]]);
 // 126 «Seine Uhr fing an zu rasen.»: las agujas de la Taschenuhr giran como locas, humo
 shot(147.14, 'R', null, L => { DU(L); const w = uhrAt(L, V(0, 6, -5), .9, { ry: PI, s: 1.3, spin: 40, rz: Math.sin(L.T * 40) * .08 }); loopFx(scene, 'smoke', L.T, [0, 6.4, -5.2], { size: .7, n: 5 }); burstAt(scene, 'sparkle', L.lt % .4, [0, 6.6, -5.6], { size: .7 });
   cm([.6, 6.4, -9.4, 0, 6, -5, 40], [.4, 6.3, -9.2, 0, 6, -5, 34], L.k); },
@@ -64,7 +64,7 @@ shot(148.60, 'B', 'punch', L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'w
 shot(149.23, 'I', null, L => { DU(L); const u = U_(L, { z: -3, f: { mouth: Math.sin(L.T * 20) > 0 ? 'o' : 'flat', eyes: 'half' } }); act(u, L, [[0, { headX: .45, lean: .05 }]]); neinTo(uhr, 1, 0, L, .15, { sc: 1.3 }); cm([.6, 5.6, -9.4, 0, 7.6, -3, 40], [.5, 5.7, -9.3, 0, 7.6, -3, 34], L.k); },
   [[.05, 'whisper', .6], [.15, 'pop_soft', .6]]);
 // 129 «Sein letztes.»: el 0 gris, enorme, sobre la chistera
-shot(150.67, 'Z', 'punch', L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'frown', eyes: 'wide' } }); act(u, L, [[0, { headX: .3 }]]); nein(uhr, 0, 1, { sc: 1.7, hit: Math.sin(L.T * 14) > .8 ? .2 : 0 }); cm([.8, 7, -9.4, 0, 10.6, -3, 50], [.6, 7.6, -9.3, 0, 10.8, -3, 42], L.k); },
+shot(150.67, 'Z', 'punch', L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'frown', eyes: 'wide' } }); act(u, L, [[0, { headX: .3 }]]); nein(uhr, 0, 1, { sc: 1.7, hit: Math.sin(L.T * 14) > .8 ? .2 : 0 }); cm([.8, 5.4, -9.4, 0, 8.8, -3, 56], [.6, 5.8, -9.3, 0, 9, -3, 50], L.k); },
   [[0, 'impact', .7], [.1, 'boom_low', .5]]);
 // 130 «„Gehen Sie wieder, ohne etwas zu nehmen?"»: la última pregunta (zoom lento a ich)
 shot(151.54, 'S', 'slow', L => { DU(L); const c = ICH_(L, { z: -8.6 }); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 151.54, 153.36, 'flat') }); if (at(L, .05)) bubble(c, GEHEN, (L.lt - .05) * 3, .9); cm([3.4, 4.2, -3, 0, 3.4, -8.6, 46], [2.6, 3.8, -4.6, 0, 3.4, -8.6, 40], L.k); },
@@ -76,8 +76,8 @@ shot(153.36, 'C', null, L => { DU(L); const u = U_(L, { z: -3, f: { mouth: Math.
 shot(154.38, 'F', 'punch', L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'o', eyes: 'wide' } }); act(u, L, [[0, { headX: .3, lean: -.08 }]]); nein(uhr, 0, 1); if (at(L, .05)) badge3('green', '…JA.', hp(u).add(V(-2.4, .6, 0)), (L.lt - .05) * 3, 1.1); POVU(L, -.4, -.3, 46); },
   [[.05, 'pop', .9], [.06, 'impact', .5]]);
 // 133 «„Geben Sie allen ihre Jahre zurück?" – „Ja."»
-shot(155.04, 'W', null, L => { DU(L); const c = ICH_(L, { z: -8.6 }), u = U_(L, { z: -3, f: { mouth: at(L, 1.46) ? 'talk' : 'grimace' } }); askP(L, c); cara(c, L.T, { expr: 'joy', mouth: lips(L, 155.04, 156.5, 'smile') }); act(u, L, [[0, { headX: .3 }]]);
-  if (at(L, .05) && L.lt < 1.4) bubble(c, 'GEBEN SIE ALLEN IHRE JAHRE ZURÜCK?', (L.lt - .05) * 3, .9); if (at(L, 1.46)) badge3('green', 'JA.', hp(u).add(V(0, 2.6, 0)), (L.lt - 1.46) * 3, .9); cm([9.4, 4.8, -5.2, 0, 4.8, -6, 56], [8.6, 4.6, -5.6, 0, 4.8, -6, 54], L.k); },
+shot(155.04, 'W', null, L => { DU(L); const c = ICH_(L, { z: -8.6, ry: .5 }), u = U_(L, { z: -5, ry: 2.5, f: { mouth: at(L, 1.46) ? 'talk' : 'grimace' } }); askP(L, c); cara(c, L.T, { expr: 'joy', mouth: lips(L, 155.04, 156.5, 'smile') }); act(u, L, [[0, { headX: .3 }]]);
+  if (at(L, .05) && L.lt < 1.4) bubble(c, 'GEBEN SIE ALLEN IHRE JAHRE ZURÜCK?', (L.lt - .05) * 3, 2.6); if (at(L, 1.46)) badge3('green', 'JA.', hp(u).add(V(0, 2.6, 0)), (L.lt - 1.46) * 3, .9); cm([16, 6.4, -2.6, 0, 6, -7.4, 60], [15, 6.2, -3.2, 0, 6, -7.4, 58], L.k); },
   [[.05, 'bubble', .4], [1.46, 'pop', .8]]);
 // 134 «„Kommen Sie nie wieder in diese Stadt?"»
 shot(157.25, 'G', null, L => { DU(L); const c = ICH_(L, { z: -8.6 }); askP(L, c); cara(c, L.T, { expr: 'determined', mouth: lips(L, 157.25, 158.81, 'smirk') }); if (at(L, .05)) bubble(c, 'KOMMEN SIE NIE WIEDER IN DIESE STADT?', (L.lt - .05) * 3, .9); ICHCAM(L, 44); },
@@ -86,16 +86,16 @@ shot(157.25, 'G', null, L => { DU(L); const c = ICH_(L, { z: -8.6 }); askP(L, c)
 shot(158.81, 'P', 'punch', L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'talk', eyes: 'down' } }); act(u, L, [[0, { headX: .55, lean: .1 }]]); nein(uhr, 0, 1); if (at(L, .2)) badge3('green', 'JA.', hp(u).add(V(-2.2, .4, 0)), (L.lt - .2) * 3, 1); POVU(L, 1, .8, 46); },
   [[.2, 'pop', .8], [.25, 'sigh_deep', .5]]);
 // 136 «Er öffnete seine Uhr,»: abre la Taschenuhr: rayos dorados
-shot(159.55, 'I', null, L => { DU(L); const u = U_(L, { z: -3, f: { mouth: 'flat', eyes: 'half' } }); act(u, L, [[0, { aRx: 1.4, aRe: 1.2 }]]); const w = uhrInHand(L, kk(L, .2, .5), { s: 1.1, spin: -6 }); if (at(L, .4)) { burstAt(scene, 'sparkle', (L.lt - .4) % .5, wpos(w).toArray(), { size: 1.4 }); grade.uniforms.flash.value = Math.max(0, .35 - (L.lt - .4)); }
-  onBody(u, 5.6, -.5, .02, 48, L.k, 5, -.6, 3.4); },
+shot(159.55, 'I', null, L => { DU(L); const u = U_(L, { z: -3, ry: 2.4, f: { mouth: 'flat', eyes: 'half' } }); act(u, L, [[0, { aRx: 1.4, aRe: 1.2 }]]); const w = uhrInHand(L, kk(L, .2, .5), { s: 1.1, spin: -6 }); if (at(L, .4)) { burstAt(scene, 'sparkle', (L.lt - .4) % .5, wpos(w).toArray(), { size: 1.4 }); grade.uniforms.flash.value = Math.max(0, .35 - (L.lt - .4)); }
+  onBody(u, 14, -.4, .06, 56, L.k, 13, -.5, 4.4); },
   [[.2, 'klick', .8], [.4, 'shimmer', .8]]);
 // 137 «und die ganze Straße entlang»: plano general: chispas doradas recorren la calle
 shot(160.61, 'Z', null, L => { DU(L); const u = U_(L, { z: -3, ry: PI / 2 }); act(u, L, [[0, { aRx: 2.2, aRe: .4 }]]); const w = uhrInHand(L, 1, { s: 1.1 }); const o = wpos(w);
   for (let k = 0; k < 6; k++) funkArc(L, o, V(-30 + k * 12, 8, k % 2 ? 11.2 : -11.2), k * .12, 18, { i0: k * 20 }); cm([-14, 12, 8, 6, 5, -2, 56], [-10, 10, 9, 6, 5, -2, 54], L.k); },
   [[0, 'whoosh_magic', .8], [.4, 'sparkle', .6]]);
 // 138 «flogen goldene Funken»: las chispas entran por las ventanas, que se encienden doradas
-shot(161.81, 'S', null, L => { strasse_(true); for (let k = 0; k < 8; k++) funkArc(L, V(-40 + k * 3, 14, 0), V(-36 + k * 9, 8 + (k % 2) * 4, -11.2), k * .1, 20, { i0: k * 22 }); burstAt(scene, 'sparkle', L.lt % .6, [-20 + L.lt * 20, 9, -10.8], { size: 1.6 });
-  cm([-30, 6, 6, -22, 8, -11, 52], [-14, 6, 6, -6, 8, -11, 52], L.k); },
+shot(161.81, 'S', null, L => { strasse_(true); for (let k = 0; k < 8; k++) funkArc(L, V(-40 + k * 3, 14, 0), V(-36 + k * 9, 8 + (k % 2) * 4, -11.2), k * .1, 20, { i0: k * 22 }); for (let k = 0; k < 8; k++) { const q = clamp((L.lt - k * .1) / .5); if (q > 0 && q < 1) { const a = V(-40 + k * 3, 14, 0), b = V(-36 + k * 9, 8 + (k % 2) * 4, -11.2), m = a.clone().lerp(b, q); m.y += Math.sin(q * PI) * 4; burstAt(scene, 'sparkle', .25, m.toArray(), { size: 4.5 }); } } for (let k = 0; k < 8; k++) if (at(L, k * .1 + .5)) burstAt(scene, 'sparkle', L.lt - k * .1 - .5, [-36 + k * 9, 8 + (k % 2) * 4, -10.6], { size: 2.2 });
+  cm([-30, 7, 8, -24, 9, -8, 56], [-16, 7, 8, -10, 9, -8, 56], L.k); },
   [[0, 'sparkle', .7], [.5, 'chimes', .6]]);
 // 139 «in die Häuser.»: las ventanas de la otra acera brillan una tras otra
 shot(163.15, 'R', null, L => { strasse_(true); for (let k = 0; k < 6; k++) { const x = -20 + k * 9; if (at(L, k * .15)) burstAt(scene, 'sparkle', L.lt - k * .15, [x, 8, 10.6], { size: 1.8 }); } cm([-8, 4, -9, 2, 7, 11, 54], [6, 4, -9, 14, 7, 11, 54], L.k); },
@@ -131,13 +131,13 @@ shot(171.50, 'Z', null, L => { night(); use('MK'); OLD.slice(0, 6).forEach((c, i
   cm([MX - 34, 5, 16, MX - 44, 3.6, 4, 50], [MX - 33, 5, 14, MX - 43, 3.6, 4, 48], L.k); },
   [[0, 'run_cobble', .6], [.2, 'poof', .4], [.4, 'laugh_old', .4]]);
 // 148 «Fußball spielte.»: Bolzplatz: un abuelo chuta, el balón entra: ¡gol!
-shot(172.69, 'S', null, L => { night(); use('MK'); const k = put(OLD[1], MX - 32, 0, 18, PI); act(k, L, [[0, { lLx: -.6, lRx: .2, aLx: .6, aRx: -.4, lean: -.1 }], [.25, { lLx: 1.4, lRx: -.2, aLx: -.4, aRx: .8, lean: .1 }, { anti: 1 }]]); laughF(k, L.T);
-  const bz = clamp((L.lt - .25) / .7); show(BALL, MX - 32 + Math.sin(bz * 3) * .4, .8 + Math.sin(bz * PI) * 2.4, 17 - bz * 15, 0, 1).rotation.x = L.T * 10;
-  crowdBox(L, MX - 42, MX - 22, 8, 22, 5, 148, { mode: 'cheer', list: OLD.slice(2) }); cm([MX - 32, 5.4, 4.6, MX - 32, 2.4, 14, 54], [MX - 32, 5, 5.6, MX - 32, 2.4, 14, 52], L.k); },
+shot(172.69, 'S', null, L => { night(); use('MK'); const k = put(OLD[1], MX - 32, 0, 18, .5); act(k, L, [[0, { lLx: -.6, lRx: .2, aLx: .6, aRx: -.4, lean: -.1 }], [.25, { lLx: 1.4, lRx: -.2, aLx: -.4, aRx: .8, lean: .1 }, { anti: 1 }]]); laughF(k, L.T);
+  const bz = clamp((L.lt - .25) / .7); show(BALL, MX - 32 + Math.sin(bz * 3) * .4, .8 + Math.sin(bz * PI) * 2.4, 19 + bz * 9, 0, 1).rotation.x = L.T * 10;
+  crowdBox(L, MX - 42, MX - 22, 8, 22, 5, 148, { mode: 'cheer', list: OLD.slice(2) }); cm([MX - 21, 5, 15, MX - 31, 2.6, 21, 54], [MX - 21.6, 4.8, 15.6, MX - 31, 2.6, 21, 52], L.k); },
   [[.25, 'kick', .8], [.9, 'net', .5], [.9, 'cheer', .6]]);
 // 149 «Der Uhrmann lief in die Dunkelheit.»: se aleja por la calle, de perfil, y la niebla se lo traga
 shot(173.75, 'R', null, L => { strasse_(true); const x = 6 + L.lt * 3.2; const u = put(uhr, x, 0, 0, PI / 2); uhrFace(L, { mouth: 'flat', eyes: 'down' }); act(u, L, [[0, walkP(L.T * .6, 0)]]); DARK = kk(L, .4, 1.8) * .45; loopFx(scene, 'smoke', L.T, [x + 2, .4, 0], { size: 2, n: 6 });
-  cm([x - 3, 4.4, 9.8, x + 1, 5, 0, 50], [x - 1, 4.4, 9.8, x + 2, 5, 0, 48], L.k); },
+  cm([x + 13, 6, 10.2, x, 6, 0, 56], [x + 13.6, 6, 10.2, x + .6, 6, 0, 54], L.k); },
   [[0, 'steps_heavy', .5], [.8, 'wind_night', .6]]);
 // 150 «Seitdem hat ihn niemand mehr gesehen.»: la Laterne vacía; solo unas hojas que vuela el viento
 shot(175.63, 'W', null, L => { strasse_(true); loopFx(scene, 'smoke', L.T, [LAT.x, .3, LAT.z - 1], { size: 1.6, n: 4 }); cm([LAT.x - 1.6, 4.4, -2.6, LAT.x, 4.6, LAT.z, 50], [LAT.x - 1, 4.8, -1.6, LAT.x, 5.4, LAT.z, 46], L.k); },
@@ -155,11 +155,11 @@ shot(179.46, 'B', null, L => { strasse_(true); const a = put(albers, 2.6, 0, -3,
   [[.05, 'pop', .7], [.2, 'pop', .7]]);
 // 154 «Papa hob mich hoch»: Papa levanta a ich por los aires delante de casa
 shot(180.43, 'S', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: 0 }); act(p, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: -.1, aRz: -.1, aLe: .3, aRe: .3 }]]); laughF(p, L.T); nein(papa, 10, 1, { small: true });
-  const c = put(ich, 0, 2.8 + Math.sin(kk(L, 0, .6) * PI / 2) * 2.6, -5.4, 0); act(c, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5, lLk: .8, lRk: .4 }]]); laughF(c, L.T); cm([2.6, 5, 2.6, 0, 5.2, -6, 50], [2, 5.2, 1.6, 0, 5.6, -6, 48], L.k); },
+  const c = put(ich, 0, 2.8 + Math.sin(kk(L, 0, .6) * PI / 2) * 2.6, -5.4, 0); act(c, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5, lLk: .8, lRk: .4 }]]); laughF(c, L.T); cm([2.4, 5.6, 5, 0, 6.2, -6, 54], [2, 5.8, 4.2, 0, 6.6, -6, 52], L.k); },
   [[0, 'whoosh', .6], [.2, 'kid_laugh', .7]]);
 // 155 «und drückte mich ganz fest,»: el abrazo, corazones
 shot(181.53, 'F', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: 0 }); act(p, L, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.5, aRz: -.5, aLe: 1.8, aRe: 1.8, headY: .3 }]]); cara(p, L.T, { expr: 'warm', eyes: 'closed', mouth: 'smile' });
-  const c = put(ich, .3, 2.2, -5.1, -.3); act(c, L, [[0, { aLx: 1.8, aRx: 1.8, aLz: -.6, aRz: -.6, aLe: 1.4, aRe: 1.4, headY: -.3 }]]); cara(c, L.T, { eyes: 'closed', mouth: 'smile' }); burstAt(scene, 'hearts', L.lt, [0, 7.4, -5], { size: 1.2 }); onFace(p, 4.6, .4, .3, 44, L.k, 3.8); },
+  const c = put(ich, 1.3, 2.2, -5.4, -.5); act(c, L, [[0, { aLx: .5, aRx: .4, aLz: .3, aRz: -.3, aLe: .4, aRe: .4, headY: -.5 }]]); cara(c, L.T, { eyes: 'closed', mouth: 'smile' }); burstAt(scene, 'hearts', L.lt, [.6, 7.4, -5], { size: 1.2 }); onFace(p, 8.6, .6, -2.6, 50, L.k, 7.8); },
   [[0, 'cloth', .5], [.3, 'aww', .5]]);
 // 156 «und Socke schnurrte.»: Socke en el hombro de Papa, ojos cerrados, ronroneando
 shot(182.63, 'Z', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: 0 }); act(p, L, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.5, aRz: -.5, aLe: 1.8, aRe: 1.8 }]]); cara(p, L.T, { expr: 'warm', eyes: 'closed', mouth: 'smile' });
@@ -167,9 +167,9 @@ shot(182.63, 'Z', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: 0 })
   [[0, 'purr', .9], [.4, 'hearts', .4]]);
 // 157 «„Papa? Bekomme ich ein Pony?"»: ich, en brazos de Papa, pone ojitos; a su lado, un poni de sueño
 shot(183.87, 'R', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: .2 }); act(p, L, [[0, { aLx: 1.4, aLe: 1.8, aLz: -.4, aRx: .3 }]]); cara(p, L.T, { expr: 'warm', mouth: 'smile' }); nein(papa, 10, 1, { small: true });
-  const c = put(ich, -.9, 2.4, -5.1, .3); act(c, L, [[0, { aRx: 1.2, aLx: 1.2, aRz: -.2, aLz: -.2, aRe: 1.6, aLe: 1.6, headZ: .2 }]]); cara(c, L.T, { expr: 'happy', eyes: 'happy', mouth: lips(L, 183.87, 185.48, 'smile') });
-  if (at(L, .05)) bubble(c, 'PAPA? BEKOMME ICH EIN PONY?', (L.lt - .05) * 3, .9); show(PONY, 4.4, 0, -4, -.5, 1.3); burstAt(scene, 'sparkle', L.lt % .7, [4.4, 3.6, -4], { size: 1.4 });
-  cm([2.4, 5, 4.6, 1.2, 4.4, -5, 50], [2, 5, 3.8, 1.2, 4.4, -5, 48], L.k); },
+  const c = put(ich, -2.3, 2.6, -5.4, .4); act(c, L, [[0, { aRx: .7, aLx: .5, aRz: .4, aLz: -.3, aRe: .8, aLe: .5, headZ: .15 }]]); cara(c, L.T, { expr: 'happy', eyes: 'happy', mouth: lips(L, 183.87, 185.48, 'smile') });
+  if (at(L, .05)) bubble(c, 'PAPA? BEKOMME ICH EIN PONY?', (L.lt - .05) * 3, .9); show(PONY, 3.6, 0, -9, -.9, 1.3); burstAt(scene, 'sparkle', L.lt % .7, [3.6, 3.6, -9], { size: 1.4 });
+  cm([-.6, 6.4, 8.6, .2, 5.2, -6.4, 60], [-.8, 6.4, 7.8, .2, 5.2, -6.4, 58], L.k); },
   [[.05, 'bubble', .5], [.6, 'neigh', .5], [.3, 'sparkle', .4]]);
 // 158 «Papa grinste.»: Papa sonríe de lado; su contador: 10
 shot(185.48, 'C', null, L => { DU(L); const p = PAPA_(L, { x: 0, z: -6, ry: 0 }); act(p, L, [[0, { headZ: .1, aLx: 1.4, aLe: 1.8, aLz: -.4 }]]); grin(p, L.T); nein(papa, 10, 1); onFace(p, 4.2, .3, .6, 44, L.k, 3.6); },
