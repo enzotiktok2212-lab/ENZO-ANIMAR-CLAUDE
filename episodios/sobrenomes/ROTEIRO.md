@@ -115,3 +115,9 @@ tinham MEDO de atravessar 😳
 Procura o seu aqui 👇
 
 #sobrenome #curiosidades #historia #portugal #brasil #silva #animacao #fyp
+
+## Versão 3 proposta (2026-12-03): gancho e fecho da v1 (Silva) + corpo da v2
+
+A voz que chegou primeiro (`pieces/sobrenomes/voice/narracao-original.mp3`) é da versão 1. Proposta ao usuário: Silva no
+gancho e no fecho («moram no mato»), e no meio Ferreira/Tramontina, Monteiro, Coelho/Bezerra, Cabral, Machado, Reis, Lima,
+Lopes, Santos/Nascimento → «E os grandes?» → Rodrigues/Fernandes/Gonçalves → «-es = filho de». Sem Almeida e Martins.
