@@ -7,4 +7,4 @@ Cambios frente a `zehn-neins`: Silvester/nieve → noche antes del primer día d
 - [x] Planos a–d (160 planos, src/p/a–d.js); revisión rv4→rv4e de 111–160 (planos a dos girados hacia cámara, bocadillos en dos líneas y dentro del cuadro).
 - [x] Mezcla: 47 alias de efectos nuevos en sfx.py, campanitas en 21 inicios de frase (marca.py), -12,7 LUFS → renders/mezcla-final.wav.
 - [x] Portadas (escena 46,0 s y 151,4 s; portadas.py) y entrega/descripcion.md.
-- [ ] Revisión completa rvA (todos los planos), render final (render.sh), finish.sh, entrega.
+- [x] Revisión completa rvA (corregidos 55, 57, 69, 86, 108, 143). Render final con ss=1 repartido en 4 (aquí 0–1600 y 2276–2950; 3 sesiones en la nube 1600–2276, 2950–4300, 4300–5667), unido con concat + mezcla-final.wav (fundido 1 s) → entrega/uhrmann.mp4 (crf 18, 237 MB). Entregado 03-12 con portadas y descripción.
