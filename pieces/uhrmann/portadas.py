@@ -26,12 +26,20 @@ def circulo(im, cx, cy, rx, ry, w=14):
     d = ImageDraw.Draw(im)
     for k in range(w): d.ellipse((cx - rx - k / 2, cy - ry - k / 2, cx + rx + k / 2, cy + ry + k / 2), outline=(240, 20, 30))
 
+def badge(im, cx, cy, n, sc=1.0):
+    d = ImageDraw.Draw(im); w, h = 440 * sc, 184 * sc; bg, ed = (110, 30, 120), (255, 255, 255)
+    d.rounded_rectangle((cx - w / 2 + 10, cy - h / 2 + 14, cx + w / 2 + 10, cy + h / 2 + 14), 60 * sc, fill=(0, 0, 0))
+    d.rounded_rectangle((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 60 * sc, fill=bg, outline=ed, width=int(14 * sc))
+    f1 = ImageFont.truetype(F, int(72 * sc)); f2 = ImageFont.truetype(F, int(140 * sc))
+    d.text((cx - 95 * sc, cy), 'NEIN', font=f1, fill=(255, 255, 255), anchor='mm')
+    d.text((cx + 110 * sc, cy), n, font=f2, fill=(255, 255, 255), anchor='mm', stroke_width=int(10 * sc), stroke_fill=(60, 10, 70))
+
 p1 = base('entrega/escena-1.png', 1.0, 540, 960)
-circulo(p1, 545, 1240, 210, 250)
-p1 = texto(p1, ['IN DIESER STADT', 'GIBT ES KEINEN BODEN'], 300, [(255, 255, 255), (226, 253, 7)], [120, 120])
+p1 = texto(p1, ['IN DIESER STADT', 'DARFST DU NUR', '10× NEIN SAGEN'], 1270, [(255, 255, 255), (255, 255, 255), (226, 253, 7)], [118, 118, 150])
 p1.save('entrega/portada-1.png'); p1.convert('RGB').save('entrega/portada-1.jpg', quality=94)
 
-p2 = base('entrega/escena-2.png', 1.0, 540, 960)
-p2 = texto(p2, ['SIE HAT FÜR MICH', 'LOSGELASSEN'], 1430, [(255, 255, 255), (255, 70, 80)], [112, 145])
+p2 = base('entrega/escena-2.png', 1.0, 540, 1000)
+badge(p2, 540, 300, '0', 1.2)
+p2 = texto(p2, ['ER HATTE', 'KEIN NEIN MEHR'], 1590, [(255, 255, 255), (255, 70, 80)], [130, 140])
 p2.save('entrega/portada-2.png'); p2.convert('RGB').save('entrega/portada-2.jpg', quality=94)
 print('ok')

@@ -4,5 +4,7 @@ Cambios frente a `zehn-neins`: Silvester/nieve → noche antes del primer día d
 - [x] Guion v1 (gancho: 1.ª frase igual al original, 2.ª reescrita, pedido del usuario): skript.txt (604 palabras), skript_elevenlabs.txt (Eleven v3 con etiquetas), skript_es.txt.
 - [x] Voz (03-12): audio/voz-original.mp3 (204,1 s) → prep_audio .055 → voz-sin-silencios.wav (188,9 s), words.json (610). DUR = 188.9. Música: la de kette (musica-fondo.wav).
 - [x] Plantilla de kette (scripts; recursos y node_modules enlazados). Mundo nuevo `src/uwelt.js`: SONNWEILER, pueblo BARROCO de verano (frontones curvos schweif/bogen/stufen, pasteles, estuco blanco, jardineras, farolas de hierro, tilos, guirnaldas), MARKT con Rathaus y torre del reloj, Bäckerei, Seniorenheim + Bolzplatz, GARTEN con barbacoa, AUTOHAUS con Porsche; Taschenuhr con tapa, gata Socke, Zettel, Goldbarren, chispas doradas. Reparto `src/uvolk.js` (ich con camiseta «?», Papa, Uhrmann ×1,55 con chistera, Frau Albers, Bäcker viejo/joven, Onkel, Verkäufer, extras, abuelos). `src/main.js`: contador NEIN 2D sobre las cabezas (nein/neinTo), pelo joven/blanco (alt), noche con ventanas y farolas encendidas.
-- [ ] Planos a–d.
-- [ ] Mundo (pueblo nuevo de verano, noche cálida, otro estilo de casas), reparto, planos, revisión, mezcla, render, portadas, descripción.
+- [x] Planos a–d (160 planos, src/p/a–d.js); revisión rv4→rv4e de 111–160 (planos a dos girados hacia cámara, bocadillos en dos líneas y dentro del cuadro).
+- [x] Mezcla: 47 alias de efectos nuevos en sfx.py, campanitas en 21 inicios de frase (marca.py), -12,7 LUFS → renders/mezcla-final.wav.
+- [x] Portadas (escena 46,0 s y 151,4 s; portadas.py) y entrega/descripcion.md.
+- [ ] Revisión completa rvA (todos los planos), render final (render.sh), finish.sh, entrega.
