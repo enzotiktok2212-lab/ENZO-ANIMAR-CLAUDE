@@ -88,11 +88,12 @@ Hättest du den Cent eingefordert? 👇
 
 Mit Bleistift wär's keine Straftat gewesen, weil man ihn wegradieren kann 😅 Und seine Haftpflicht zahlt nicht, weil es Absicht war. Wer hätte für 1 Cent trotzdem geklagt? ⚖️
 
-## Idea de portada
+## Portada (hecha: `tools/cover.mjs` → `renders/kuli-cover.png`)
 
-Primer plano de la hoja garabateada con el boli encima; a un lado el colega con sonrisa pícara, al otro «tú» en shock.
-Arriba, en grande: «2 JAHRE GEFÄNGNIS?». Abajo, una moneda de 1 céntimo con «für 1 Cent?».
-Todo lo importante dentro de la franja segura 3:4 (y = 320–2240 en 1440×2560).
+Fondo del aula desenfocado; arriba y abajo quedan franjas oscuras vacías (para la interfaz de TikTok).
+En el centro, la hoja garabateada con el boli; a la izquierda el colega con sonrisa pícara, a la derecha «tú» en shock.
+Textos: «2 JAHRE KNAST?» (rojo), «WEGEN EINEM KULI 🖊️», «§ 303 StGB» y abajo «ES GEHT UM 1 CENT».
+Todo dentro de la franja 3:4 (comprobado con `renders/kuli-cover-3x4.png`).
 
 ## Imagen (nuestro estilo, mejorado)
 

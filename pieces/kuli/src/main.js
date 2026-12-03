@@ -117,11 +117,12 @@ function captions(g) {   // stunde: the whole chunk pops in at once; the spoken 
   for (let i = c.a; i <= c.b; i++) ws.push({ ...WORDS[i], txt: WORDS[i].w.toUpperCase().replace(/[,;:]$/, '') });
   const who = (SPEAK.find(([, a, b]) => TT >= a - 0.05 && TT <= b + 0.1) || ['nar'])[0];
   const box = who === 'kevin' ? KC : who === 'toni' ? TCD : '#ffe14d', boxTxt = who === 'nar' ? '#141026' : '#ffffff';
-  const sp = size * 0.32, wid = ws.map((w) => textW(w.txt, size, 900));
+  const sp = size * 0.44, wid = ws.map((w) => textW(w.txt, size, 900));
   let lines = [[0, ws.length]], total = wid.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
   if (total > 900 && ws.length > 1) { let acc = 0, cut = 1; for (let i = 0; i < ws.length; i++) { acc += wid[i] + sp; if (acc > total / 2) { cut = Math.max(1, i); break; } } lines = [[0, cut], [cut, ws.length]]; }
   const lh = size * 1.3, k = springEase(TT - c.t0, 420, 15);
-  ctx.save(); ctx.translate(W / 2, y0); ctx.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k); ctx.rotate(-0.025);
+  const maxLw = Math.max(...lines.map(([a, b]) => wid.slice(a, b).reduce((p, q) => p + q, 0) + sp * (b - a - 1))), fit = Math.min(1, 940 / maxLw);
+  ctx.save(); ctx.translate(W / 2, y0); ctx.scale((0.85 + 0.15 * k) * fit, (0.85 + 0.15 * k) * fit); ctx.rotate(-0.025);
   lines.forEach(([a, b], li) => {
     const lw = wid.slice(a, b).reduce((p, q) => p + q, 0) + sp * (b - a - 1);
     let x = -lw / 2; const y = (li - (lines.length - 1) / 2) * lh;

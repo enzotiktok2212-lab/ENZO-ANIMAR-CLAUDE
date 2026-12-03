@@ -1,21 +1,22 @@
 {
-  "name": "stunde",
-  "title": "100 € pro Stunde oder 1 Cent pro Sekunde (DE)",
+  "name": "kuli",
+  "title": "Dein Kumpel kritzelt mit deinem Kuli (DE)",
   "format": {
     "width": 1440,
     "height": 2560,
     "fps": 30,
-    "duration": 82.4,
-    "frames": 2472
+    "duration": 76.2,
+    "frames": 2286
   },
-  "storyFormat": "beat-cut character comedy, a cut every ~2 s, voice-over clock",
-  "style": "flat-toon (in src/toon.js)",
+  "storyFormat": "law explainer, 2nd person, a cut every ~1.5 s",
+  "style": "flat-toon HQ (src/hq.js + src/kuli.js)",
   "build": [
     "src/head.html",
     "src/data.js",
     "kit/core.js",
     "src/toon.js",
     "src/rig.js",
+    "src/hq.js",
     "src/props.js",
     "src/sets.js",
     "src/props2.js",
@@ -38,6 +39,7 @@
     "src/props19.js",
     "src/props20.js",
     "src/props21.js",
+    "src/kuli.js",
     "src/main.js",
     "src/shots.js",
     "src/timeline.js",

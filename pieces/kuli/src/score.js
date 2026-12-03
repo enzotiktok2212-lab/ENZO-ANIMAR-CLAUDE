@@ -155,6 +155,14 @@
     cough: (t) => { for (const dt of [0, 0.18]) { noiseHit(t + dt, 0.12, 'bandpass', 700, 1.2, 0.18, 0, 0.1, 400); lowTone(t + dt, 'sawtooth', 180, 120, 0.08, 0.06, 900); } },
     whistle: (t) => { const o = tone(t, 'sine', 2900, 0, 0.5, 0.05); const l = osc('sine', 28, t, t + 0.5), lg = ac.createGain(); lg.gain.value = 140; l.connect(lg); lg.connect(o.frequency); },
   });
+  Object.assign(SFX, {
+    spray: (t, d = 1) => { for (let x = 0; x < d; x += 0.02) noiseHit(t + x, 0.04, 'highpass', 4500 + RS.f() * 2500, 0.7, 0.03); bp(t, d, 3000, 6000, 0.6, 0.05); for (let i = 0; i < 4; i++) metal(t - 0.25 + i * 0.06, 3200, 0.03, 0.15); },
+    eraser: (t, d = 1) => { for (let x = 0; x < d; x += 0.09) { bp(t + x, 0.07, 700, 1600, 2.5, 0.06, Math.sin(x * 20) * 0.4); } },
+    tapeRewind: (t) => { sweep(t, t + 0.5, 0.05, 4000, 800); for (let i = 0; i < 12; i++) tone(t + i * 0.035, 'square', 900 + i * 120, 0, 0.02, 0.015); },
+    snore: (t) => { for (let k = 0; k < 2; k++) { noiseHit(t + k * 1.0, 0.6, 'lowpass', 500, 2, 0.06, 0, 0, 200); lowTone(t + k * 1.0, 'sawtooth', 70, 60, 0.55, 0.05, 300); } },
+    glassCrack: (t) => { for (let i = 0; i < 9; i++) metal(t + RS.f() * 0.12, 3000 + RS.f() * 3000, 0.04, 0.2, RS.n(0.6)); noiseHit(t, 0.25, 'highpass', 2500, 0.7, 0.15); sub(t, 0.3); },
+    whistle: (t) => { [['G5', 0, 0.18], ['C6', 0.2, 0.18], ['E6', 0.4, 0.3], ['D6', 0.72, 0.25]].forEach(([n, dt, d]) => { const o = tone(t + dt, 'sine', nz(n), 0, d, 0.05, 0.2, 0.3, 0.02); }); },
+  });
   const play = (t, name, ...a) => { if (SFX[name]) SFX[name](t, ...a); };
 
   Object.assign(SFX, {
@@ -244,20 +252,22 @@
       if (o.lead && st === 0 && bar % 2 === 0) pluck(t, nz(['A5', 'C6', 'G5', 'F5'][Math.floor(bar / 2) % 4]), 0.05, -0.2, 0.3, 3200, 0.3);
     }
   }
-  trap(0.25, 5.3, { roots: ['F1', 'F1', 'Db2', 'Eb2'], lead: true });
-  bounce(5.37, 14.0, { prog: FMAJ, lead: true });
-  groove(14.03, 19.0, { prog: CMAJ, hat16: true, clapV: 1.1 });
-  bounce(19.01, 29.7, { prog: CMAJ, lead: true, clapV: 1.0 });
-  groove(29.78, 34.95, { prog: AMIN, hat16: true });
-  drone(35.09, 41.7, 49, 0.05, { att: 0.15, rel: 0.05 }); for (let t = 35.2; t < 41.6; t += 0.43) pizz(t, ['E4', 'G4', 'B4', 'G4'][Math.round((t - 35.2) / 0.43) % 4], 0.5);
-  pad(41.78, 46.0, ['A2', 'E3', 'C4'], 0.022, { cut: 900 }); for (let t = 41.8; t < 46.0; t += 0.5) noiseHit(t, 0.01, 'highpass', 4000, 0.7, 0.06);
-  for (let t = 45.4; t < 46.1; t += 0.43 / 4) hat(t, 0.6);
-  trap(46.15, 50.0, { roots: ['A1', 'A1', 'F1', 'E1'], snV: 1.0 });
-  bounce(50.06, 53.0, { prog: FMAJ, kick: false, clapV: 1.1 });
-  trap(53.04, 63.2, { roots: ['D2', 'D2', 'Bb1', 'C2'], lead: true });
-  pad(63.27, 70.4, ['D3', 'A3', 'F4'], 0.022, { cut: 800 }); groove(66.31, 70.4, { prog: AMIN, kick: false, clapV: 0.6, pizzV: 0.6 });
-  bounce(70.53, 80.2, { prog: FMAJ, stabV: 0.8, clapV: 0.8 });
-  trap(80.28, 82.4, { roots: ['F1', 'F1', 'Db2', 'C2'], lead: true, snV: 0.9 });
+  // kuli: a cheeky school-bounce bed, darker trap for the law/penalty parts, a light groove for the pencil, tension for the letters
+  trap(0.25, 5.98, { roots: ['F1', 'F1', 'Db2', 'Eb2'], lead: true });
+  bounce(5.98, 13.95, { prog: FMAJ, lead: true });
+  trap(13.95, 21.13, { roots: ['A1', 'A1', 'F1', 'E1'], lead: true, snV: 1.0 });
+  groove(21.13, 28.47, { prog: CMAJ, hat16: true, clapV: 1.0 });
+  bounce(28.47, 34.84, { prog: FMAJ, lead: true, clapV: 0.9 });
+  trap(34.84, 39.98, { roots: ['D2', 'D2', 'Bb1', 'C2'], snV: 1.0 });
+  groove(39.98, 44.32, { prog: AMIN, clapV: 0.8 });
+  pad(44.32, 46.53, ['A2', 'E3', 'C4'], 0.02, { cut: 800 });
+  drone(46.53, 51.97, 49, 0.05, { att: 0.15, rel: 0.05 }); for (let t = 46.6; t < 51.9; t += 0.43) pizz(t, ['E4', 'G4', 'B4', 'G4'][Math.round((t - 46.6) / 0.43) % 4], 0.5);
+  bounce(51.97, 58.08, { prog: CMAJ, lead: true });
+  trap(58.08, 63.44, { roots: ['A1', 'A1', 'F1', 'E1'], snV: 0.9 });
+  pad(63.44, 64.39, ['F3', 'A3', 'C4'], 0.02, { cut: 1200 });
+  groove(64.39, 69.48, { prog: FMAJ, hat16: true });
+  trap(69.48, 74.29, { roots: ['D2', 'D2', 'Bb1', 'A1'], lead: true });
+  bounce(74.29, 76.2, { prog: FMAJ, stabV: 0.8, clapV: 0.8 });
   // ---- risers into dramatic hits on the key / reveal moments
   to = 's';
   // a cinematic "braam": a low detuned saw chord through a closing filter, a sub drop and a reverb burst
@@ -270,7 +280,7 @@
   // a rising build that ends exactly on the hit
   function build(t1, d, v = 1) { const t0 = t1 - d; riser(t0, t1 - 0.02, 0.06 * v); for (let x = 0; x < d - 0.05; x += Math.max(0.05, 0.25 * (1 - x / d))) noiseHit(t0 + x, 0.03, 'bandpass', 600 + 2400 * (x / d), 3, 0.03 * v * (0.4 + x / d)); }
   const KEYS = [
-    [0.22, 0, 1.1], [15.45, 0.9, 0.95], [34.0, 1.0, 1.05], [46.15, 1.2, 1.1], [61.9, 1.0, 1.05], [68.0, 0.6, 0.85], [73.2, 0, 0.8],
+    [0.22, 0, 1.1], [6.45, 0.8, 1.0], [8.35, 0.7, 0.95], [17.5, 0.9, 1.0], [19.77, 0.9, 1.1], [34.9, 0.8, 1.0], [43.05, 0.7, 0.9], [49.65, 1.0, 1.05], [58.3, 0.8, 1.0], [69.03, 0.7, 0.95], [75.3, 0.9, 1.1],
   ];
   for (const [t, d, v] of KEYS) { if (d > 0) build(t, d, v); dramaHit(t, v); }
   // every sticker, pop-text and price tag that springs in gets its own sound (unless the shot already has one there)
@@ -284,7 +294,7 @@
     }
   }
   // dramatic accents where the picture had room to breathe
-  for (const [t, name, ...a] of [[5.37, 'dun'], [19.01, 'bassDrop'], [35.09, 'dun'], [41.78, 'dun'], [53.04, 'bassDrop'], [63.27, 'dun'], [70.53, 'bassDrop'], [80.28, 'bassDrop']]) play(t, name, ...a);
+  for (const [t, name, ...a] of [[5.09, 'dun'], [13.95, 'bassDrop'], [28.47, 'dun'], [39.98, 'bassDrop'], [46.53, 'dun'], [61.71, 'dun'], [64.39, 'bassDrop']]) play(t, name, ...a);
   // the hook: a fast zoom on the first frame with its swoosh (the riser starts right under it)
   SFX.whooshDown(0.0, 1.4); SFX.whoosh(0.02, 1.2, 0);
   {
