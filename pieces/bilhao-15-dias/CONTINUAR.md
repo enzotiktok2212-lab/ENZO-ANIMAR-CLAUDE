@@ -15,7 +15,7 @@ planos seguidos distintos; estilo **más serio, nítido y claro, personajes más
 - Música trap sintetizada (`src/score.js`).
 
 ## Falta
-- Efectos de sonido (`tools/sfx.py` reescrito para esta pieza), mezcla, export, portadas, descripción.
+- HECHO: efectos (438, tools/sfx.py), mezcla -14 LUFS, vídeo final bilhao-15-dias.mp4 (125,6 s), portadas, descripción.
 
 ## Reconstruir
 node plugins/animate/skills/animate/tools/build.mjs pieces/bilhao-15-dias ; (cd pieces/bilhao-15-dias && node tools/check.mjs --stills)
