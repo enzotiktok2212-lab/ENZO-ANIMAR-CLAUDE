@@ -1,0 +1,36 @@
+en
+  0.0-  2.4  If your last name is Smith, your family name means
+  2.4-  5.8  the guy who bangs all day on metal with a hammer.
+  5.8-  8.8  Walker, the name meant a man who stomped wet wool all day
+  8.8- 10.7  in a tub often full of old pee.
+ 10.7- 12.8  Campbell, it meant crooked mouth.
+ 12.8- 14.3  Cameron, crooked nose.
+ 14.3- 16.4  Somebody in Scotland was not being nice.
+ 16.4- 18.8  Kennedy is often translated as ugly head.
+ 18.8- 20.1  Yes, that Kennedy.
+ 20.1- 21.7  Clark, it meant priest.
+ 21.7- 23.6  He was the one guy in the village who could read.
+ 23.6- 25.7  Miller, Millers ground everyone's grain
+ 25.7- 28.2  and in old stories they always kept a little extra.
+ 28.2- 29.8  King, sorry, not royal.
+ 29.8- 32.6  Just a guy who acted like one or played one in the village play.
+ 32.6- 34.4  Black, it meant dark hair.
+ 34.4- 36.4  Or from an old word that sounds almost the same,
+ 36.4- 37.5  the exact opposite.
+ 37.5- 40.5  Pale, moody, not grumpy, it meant brave.
+ 40.5- 42.2  Thomas comes from a word for twin,
+ 42.2- 43.7  so somewhere there was another one.
+ 43.7- 45.7  Stuart, he ran the Lord's house.
+ 45.7- 48.2  Then one Stuart family ended up running Scotland.
+ 48.2- 49.6  Russell, little red one.
+ 49.6- 51.0  Reed, also red.
+ 51.0- 52.9  People back then really noticed red hair.
+ 52.9- 55.3  Collins, for the Irish ones, it meant puppy.
+ 55.3- 57.8  Knight, the old word first meant a boy servant.
+ 57.8- 58.9  The armor came later.
+ 59.0- 59.8  And the big ones?
+ 59.8- 61.2  Johnson, son of John.
+ 61.2- 62.6  Jones, son of John.
+ 62.6- 64.8  Jackson, Jack was a nickname for John.
+ 64.8- 67.2  So millions of Americans are just sons of John.
+ 67.2- 69.8  And millions more are named after a guy who hit things.
