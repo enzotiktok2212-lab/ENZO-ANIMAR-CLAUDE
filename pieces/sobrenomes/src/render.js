@@ -97,6 +97,7 @@ function glitch(src, amt, key) {   // RGB split + shifted slices
 // ---- the screen-space layer
 const TAG = 'ONDE VOCÊ VAI NASCER?';
 function drawTag() {
+  return;   // no series tag in this piece
   const size = 34, w = cbTextW(TAG, size) + 60, x = (W - w) / 2, y = 228;
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = CB.coral; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.fill(); ctx.restore();
   ctx.save(); ctx.lineWidth = 5; ctx.strokeStyle = CB.line; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.stroke(); ctx.restore();
@@ -127,7 +128,7 @@ function drawCaption(t) {
   if (i < 0) { const nx = words.findIndex((w) => w.t0 > t); i = nx > 0 && words[nx].t0 - t < 0.35 ? nx - 1 : -1; }   // hold the last group across short gaps
   if (i < 0) return;
   const G = words[i].g, grp = words.filter((w) => w.g === G), size = 96;
-  const parts = grp.map((w) => w.w.toUpperCase()), gap = 26, ws = parts.map((p) => cbTextW(p, size));
+  const parts = grp.map((w) => w.w.toUpperCase()), gap = 42, ws = parts.map((p) => cbTextW(p, size));
   const total = ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1);
   const fit = Math.min(1, 900 / total), pop = EZ.back(clamp((t - grp[0].t0 + 0.05) / 0.16)), k = fit * (0.8 + 0.2 * pop);
   let x = (W - total) / 2;
