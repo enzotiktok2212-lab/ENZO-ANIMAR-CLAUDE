@@ -9,4 +9,4 @@ Você conseguiria gastar tudo? Comenta QUERO pra parte 2 👇
 #desafio #1bilhao #dinheiro #milionario #historia #animacao #curiosidades #brasil #fyp
 
 ---
-Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt).
+Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt) e "Oculus Audio Pack 01" by Oculus VR, LLC (CC BY 4.0).
