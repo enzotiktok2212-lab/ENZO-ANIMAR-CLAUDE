@@ -101,8 +101,8 @@ shot(66.31, 'Z', null, L => { strasse_(); const c = put(ich, 3.2, 0, -2.4, .7), 
   [[.1, 'bubble', .5], [.3, 'cloth', .5]]);
 // 55 «Und frage.»: en la cocina, mientras Papa bebe café: «BITTE?»
 shot(67.95, 'P', null, L => { kuTag(); const p = sit(papa, KUX + 3.4, 3.0, -5.6, .2, L, { aRx: 1.4, aRe: 1.7, headX: .1 }); cara(p, L.T, { expr: 'tired' }); nein(p, 2, 1, { small: true });
-  const c = put(ich, KUX + 7.6, 0, -4.4, -.6); act(c, L, [[0, { aRx: 2.4, aRz: .2, aRe: .4, crouch: Math.abs(Math.sin(L.T * 9)) * .06 }]]); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' }); if (at(L, .05)) bubble(c, 'BITTE?', (L.lt - .05) * 3, 1.0);
-  cm([KUX + 7.8, 7.2, 10, KUX + 5.8, 4.4, -4.8, 46], [KUX + 7.6, 7, 9, KUX + 5.8, 4.4, -4.8, 44], L.k); },
+  const c = put(ich, KUX + 9, 0, 0, -.9); act(c, L, [[0, { aRx: 1.5, aRz: .5, aRe: .4, crouch: Math.abs(Math.sin(L.T * 9)) * .06 }]]); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' }); if (at(L, .05)) bubble(c, 'BITTE?', (L.lt - .05) * 3, 2.3);
+  cm([KUX + 10.4, 7, 12.6, KUX + 6.2, 5, -2.8, 54], [KUX + 10, 6.8, 11.8, KUX + 6.2, 5, -2.8, 52], L.k); },
   [[.05, 'bubble', .5], [.3, 'cup_clink', .5]]);
 // 56 «Und frage.»: en el baño, Papa con el cepillo de dientes: «BITTEEE!»
 shot(68.78, 'S', null, L => { inside(1, 36); use('BA'); const p = put(papa, BAX - 1, 0, -6.6, .55); act(p, L, [[0, { aRx: 1.9, aRz: -.2, aRe: 2.1, headX: .05 }]]); attach(BUERSTE, p.aR.hand, [0, -.9, .3], [1.2, Math.sin(L.T * 20) * .3, 0], 1.1); cara(p, L.T, { expr: 'tired', mouth: 'o' }); nein(p, 1, 1, { small: true });
@@ -111,8 +111,8 @@ shot(68.78, 'S', null, L => { inside(1, 36); use('BA'); const p = put(papa, BAX 
   [[0, 'brush_teeth', .6], [.05, 'bubble', .5]]);
 // 57 «Dieses Jahr habe ich Papa»: Papa intenta leer en la cocina; ich asoma por encima del cuaderno: «KATZE?»
 shot(69.62, 'B', null, L => { kuTag(); const p = sit(papa, KUX + 3.4, 3.0, -5.6, 0, L, { aRx: 1.5, aLx: 1.5, aRe: 1.3, aLe: 1.3, aRz: -.2, aLz: -.2 }); attach(HEFT, p.aR.hand, [.9, -.9, .6], [-1.1, 0, 0], 1.6); cara(p, L.T, { expr: 'tired', eyes: 'half' }); nein(p, 5, 1, { small: true });
-  const c = put(ich, KUX + 8.4, 0, -1.6, -1.1); act(c, L, [[0, { aLx: 1.4, aRx: 1.4, aLe: 1.2, aRe: 1.2, lean: .08 }]]); cara(c, L.T, { expr: 'happy', mouth: 'smile' }); if (at(L, .15)) bubble(c, 'KATZE?', (L.lt - .15) * 3, 1.0);
-  cm([KUX + 8.2, 7.6, 10.4, KUX + 6.4, 4.6, -3.6, 48], [KUX + 8, 7.4, 9.6, KUX + 6.4, 4.6, -3.6, 46], L.k); },
+  const c = put(ich, KUX + 9, 0, -.4, -.9); act(c, L, [[0, { aLx: .7, aRx: .7, aLe: 1.4, aRe: 1.4, aLz: .3, aRz: -.3, lean: .08 }]]); cara(c, L.T, { expr: 'happy', mouth: 'smile' }); if (at(L, .15)) bubble(c, 'KATZE?', (L.lt - .15) * 3, 2.3);
+  cm([KUX + 10.4, 7.2, 12.6, KUX + 6.2, 5.2, -2.8, 54], [KUX + 10, 7, 11.8, KUX + 6.2, 5.2, -2.8, 52], L.k); },
   [[0, 'page', .5], [.15, 'bubble', .5]]);
 // 58 «viertausendmal»: «4000×» y una lluvia de «KATZE?» alrededor de Papa
 shot(70.68, 'R', 'punch', L => { kuTag(); const p = sit(papa, KUX + 3.4, 3.0, -5.6, 0, L, { aRx: 2.5, aLx: 2.5, aRe: 2.2, aLe: 2.2, aRz: -.3, aLz: -.3 }); cara(p, L.T, { expr: 'tired', mouth: 'grimace' }); sweat(p, L.T);
@@ -159,7 +159,7 @@ shot(82.31, 'W', null, L => { strasse_(true); const u = uhrLat(L, PI - .2); act(
   [[0, 'lamp_buzz', .5], [.4, 'sparkle', .5]]);
 // 69 «Papa sah ihn und wurde»: Papa se asoma junto a ich: se le congela la cara
 shot(83.63, 'P', null, L => { kzNacht(); show(HOCKER, KZX + 3, 0, -8); const c = put(ich, KZX + 3, 3.2, -8, PI - .6); cara(c, L.T, { expr: 'worried', mouth: 'o' }); act(c, L, [[0, { aLx: 1, aRx: 1, aLe: .8, aRe: .8 }]]);
-  const p = put(papa, KZX + 5.4, 0, -6.6, PI - .7); act(p, L, [[0, { aLx: .4, aRx: .4 }], [.4, { aLx: 1.2, aLe: 1.8, aRx: .4, lean: -.08, headX: -.05 }, { anti: 1 }]]); cara(p, L.T, { expr: at(L, .4) ? 'shock' : 'worried', mouth: at(L, .4) ? 'o' : 'flat' });
+  const p = put(papa, KZX + 5.6, 0, -6, 1.3); act(p, L, [[0, { aLx: .4, aRx: .4 }], [.4, { aLx: 1.2, aLe: 1.8, aRx: .4, lean: -.08, headX: -.05 }, { anti: 1 }]]); cara(p, L.T, { expr: at(L, .4) ? 'shock' : 'worried', mouth: at(L, .4) ? 'o' : 'flat' });
   cm([KZX + 14, 7.4, -3.6, KZX + 4.2, 5.4, -7.4, 44], [KZX + 13.6, 7.2, -3.9, KZX + 4.2, 5.4, -7.4, 42], L.k); },
   [[.4, 'gasp', .7], [.4, 'hit_soft', .4]]);
 // 70 «kreidebleich.»: la cara de Papa pierde el color (golpe de zoom)

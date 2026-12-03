@@ -113,7 +113,7 @@ shot(166.32, 'W', null, L => { strasse_(true); const j = Math.sin(L.T * 8); cons
   [[0, 'dance_music', .4], [.2, 'laugh_f', .6], [.6, 'steps', .4]]);
 // 143 «auf der Straße.»: toda la calle baila con ella; confeti
 shot(167.72, 'C', null, L => { strasse_(true); const j = Math.sin(L.T * 8); const a = put(albers, -8, 0, -2, .1); a.root.position.y = Math.abs(j) * .4; act(a, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5 + j * .3, aRz: .5 - j * .3, twist: j * .4 }]]); laughF(a, L.T);
-  crowdBox(L, -18, 2, -6, 2, 6, 143, { mode: 'dance', nein: 0 }); burstAt(scene, 'confetti', L.lt % 1, [-8, 8, -1], { size: 2 }); cm([-8, 7, 9.6, -8, 3.4, -2, 54], [-8, 6.6, 9, -8, 3.4, -2, 52], L.k); },
+  crowdBox(L, -18, 2, -6, 2, 6, 143, { mode: 'dance', nein: 0 }); burstAt(scene, 'confetti', L.lt % 1, [-8, 8, -1], { size: 2 }); cm([-4.4, 6.8, 6.4, -8, 3.8, -2, 56], [-4.8, 6.6, 5.8, -8, 3.8, -2, 54], L.k); },
   [[0, 'cheer', .5], [.1, 'confetti', .5]]);
 // 144 «Dann wurde der Bäcker»: el panadero viejo, de pelo blanco, en la puerta de la BÄCKEREI SONNTAG; llegan las chispas
 shot(168.60, 'G', null, L => { night(); use('MK'); const b = put(baeckA, MX + 40.6, 0, 6, -PI / 2); act(b, L, [[0, { lean: .2, crouch: .1, headX: .2 }]]); cara(b, L.T, { expr: 'tired', mouth: 'o' }); funkArc(L, V(MX + 20, 14, 2), hp(b), 0, 28, {});

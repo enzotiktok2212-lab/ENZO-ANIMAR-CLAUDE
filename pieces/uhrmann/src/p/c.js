@@ -50,7 +50,7 @@ shot(100.51, 'F', 'punch', L => { strasse_(true); const a = ALB_(L, .3, { n: at(
   if (at(L, .05)) badge3('red', 'NEIN!', hp(a).add(V(-1.6, .8, 0)), (L.lt - .05) * 3, 1); onFace(a, 4.8, .2, .4, 46, L.k, 4); },
   [[.05, 'shout_f', .6], [.08, 'impact', .6], [.2, 'pop', .6]]);
 // 86 «rief Frau Albers.»: brazos cruzados, triunfante, frente al Uhrmann
-shot(101.20, 'S', null, L => { strasse_(true); const a = ALB_(L, .5, { n: 0, small: true }); act(a, L, [[0, 'cross']]); cara(a, L.T, { expr: 'smug', mouth: 'smirk' });
+shot(101.20, 'S', null, L => { strasse_(true); const a = ALB_(L, -.5, { n: 0, small: true }); act(a, L, [[0, 'cross']]); cara(a, L.T, { expr: 'smug', mouth: 'smirk' });
   const u = put(uhr, -7.4, 0, -5, -2.7); uhrFace(L); cm([-17.4, 5.2, -2.4, -10.6, 4.4, -9.4, 56], [-17, 5.1, -2.9, -10.6, 4.4, -9.4, 54], L.k); },
   [[0, 'hmph', .5], [.3, 'cloth', .4]]);
 // 87 «Dann wurde sie blass.»: se da cuenta; el color se le va de la cara
@@ -140,8 +140,8 @@ shot(125.87, 'Z', null, L => { kzNacht(36, 20); const c = put(ich, KZX + 1.2, 0,
   cm([KZX + 1.6, .8, 4.4, KZX + 1.2, 3, -2, 54], [KZX + 1.4, 1, 3.6, KZX + 1.2, 3.2, -2, 50], L.k); },
   [[.2, 'pop', .5], [.45, 'pop', .5], [.7, 'pop', .5], [0, 'hero_swell', .5]]);
 // 108 «Also riss ich die Tür auf,»: ¡PUM! nuestra puerta se abre de golpe: ich en el umbral, Papa detrás, el Uhrmann con el puño en alto
-shot(127.22, 'R', 'punch', L => { strasse_(true); openDoor(DOOR_U(), kk(L, 0, .18)); const c = put(ich, 0, 0, -10.1, .3), p = put(papa, -1.8, 0, -10.6, .4); act(c, L, [[0, { aRx: 1.2, aRz: .5, aRe: .2, lean: -.08 }]]); cara(c, L.T, { expr: 'determined', mouth: 'flat' }); act(p, L, [[0, 'cower']]); cara(p, L.T, { expr: 'shock', mouth: 'o' });
-  const u = put(uhr, 3.8, 0, -6, -2.4); uhrFace(L, { eyes: 'wide' }); act(u, L, [[0, { aRx: 1.8, aRe: 1.4, lean: .1 }]]); cm([-1, 4.4, -2.6, .2, 4, -9.6, 56], [-.9, 4.3, -3.2, .2, 4, -9.6, 54], L.k); },
+shot(127.22, 'R', 'punch', L => { strasse_(true); openDoor(DOOR_U(), kk(L, 0, .18)); const c = put(ich, 0, 0, -10.1, .1), p = put(papa, -3.2, 0, -10.6, .5); act(c, L, [[0, { aRx: 1.2, aRz: .5, aRe: .2, lean: -.08 }]]); cara(c, L.T, { expr: 'determined', mouth: 'flat' }); act(p, L, [[0, 'cower']]); cara(p, L.T, { expr: 'shock', mouth: 'o' });
+  const u = put(uhr, 3.8, 0, -6, -2.4); uhrFace(L, { eyes: 'wide' }); act(u, L, [[0, { aRx: 1.8, aRe: 1.4, lean: .1 }]]); cm([1.2, 5.4, -2.6, -1.4, 5, -10, 60], [1, 5.3, -3.2, -1.4, 5, -10, 58], L.k); },
   [[0, 'door_bang', 1], [.02, 'impact', .6]]);
 // 109 «bevor er klopfen konnte,»: el puño del Uhrmann se queda en el aire
 shot(128.46, 'C', null, L => { strasse_(true); openDoor(DOOR_U(), 1); const u = put(uhr, 2.8, 0, -6.6, -2.6); uhrFace(L, { eyes: 'wide', mouth: 'grin' }); act(u, L, [[0, { aRx: 1.8, aRe: 1.4, lean: .05, headX: .2 }]]); onFace(u, 6.6, .6, 1.6, 44, L.k, 5.8); },
