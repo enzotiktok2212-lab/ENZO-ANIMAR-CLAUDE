@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 76.6
+DUR = 125.6
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -34,6 +34,7 @@ def load(name):
 
 out = np.zeros((int(DUR * SR) + SR, 2))
 USED = []
+ONS = []
 def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False):
     """put a sample at time t (s). start/dur cut a part of it; pan -1..1; peak_at: align the loudest 50 ms to t"""
     x = load(name)
@@ -50,7 +51,7 @@ def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, 
     i = int(t * SR)
     if i < 0: seg = seg[-i:]; i = 0
     j = min(len(out), i + len(seg)); out[i:j] += seg[:j - i]
-    USED.append(name)
+    USED.append(name); ONS.append(max(0, t))
 
 meta = json.load(open('renders/cuts.json'))
 words = json.load(open('voice/words.json'))
@@ -101,130 +102,176 @@ for i, c in enumerate(meta['cuts']):
 
 # ---------------------------------------------------------------- scene sounds
 H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
+S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicles-horns/'; I = 'impacts-hits/'; P = 'pops/'; T = 'typing-paper/'; U = 'ui-clicks/'
+CS = 'camera-shutters/'; BX = 'booms-explosions/'; HS = 'horror-suspense/'; D = 'doors-household/'
 def bed(name, t0, t1, db, fade=0.4):
-    """a looped ambience between t0 and t1 (6 s takes, crossfaded)"""
     t = t0; k = 0
     while t < t1 - 0.2:
         d = min(6.0, t1 - t + 0.3); place(name, t, db, start=0.0 if k % 2 == 0 else 0.5, dur=d, fade_in=fade if k == 0 else 0.3, fade_out=0.3 if t + d < t1 else fade); t += 5.6; k += 1
 def END(sc, k=0):
     i = [j for j, b in enumerate(BEATS) if b['sc'] == sc][k]
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
-coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
-S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicles-horns/'; I = 'impacts-hits/'; P = 'pops/'; A = 'animals/'; T = 'typing-paper/'; U = 'ui-clicks/'; CS = 'camera-shutters/'
-reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
-# 1 the series opening: the fast zoom-in, the globe-roulette ticking on every notch (the pin flicks), the thud as it
-#   stops on Brazil, BRASIL pops, the flag flaps up, two zooms (Brazil, Rio), a pop, the flash and a chime on the city
-def wt(w, after=0.0):
-    import unicodedata
-    n = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum())
-    return next(x['t0'] for x in words if x['t0'] >= after - 0.02 and n(x['w']).startswith(n(w)))
-tStop = wt('Numa') - 0.05; tStick = tStop + 0.02; tZ1 = tStop + 0.25; tZ2 = tStop + 0.6; tPan = wt('Rio', 2) - 0.06
-def ticks(th, t_end, gap=0.04):
-    r, last, lt, t = [], np.floor(th(0) / 30), -1, 0.0
-    while t <= t_end:
-        c = np.floor(th(t) / 30)
-        if c != last:
-            last = c
-            if t - lt > gap: r.append(t); lt = t
-        t += 1 / 600
-    return r
-k3 = lambda t: 1 - (1 - min(1, max(0, t / tStop))) ** 3
-for i, t in enumerate(ticks(lambda t: -720 * (1 - k3(t)), tStop)): place(U + 'ui-scroll-tick', t, -15 + 2 * (t / tStop), pan=0.15 if i % 2 else -0.15)
-place(WH + 'metal-tube-whoosh-bright', 0.0, -12, dur=0.6, fade_in=0.002, fade_out=0.15)
-place(WH + 'slow-motion-whoosh', 0.4, -24, dur=tStop - 0.4, fade_out=0.3)
-place(I + 'soft-thud-impact', tStick + 0.05, -8); place(I + 'light-hit-tap', tStick + 0.08, -12)
-place(P + 'pluck-pop', tStick + 0.1, -15); place(T + 'map-paper-rustle', tStick + 0.2, -15, dur=0.5, fade_out=0.15)
-place(WH + 'mega-swoosh', tZ1, -15, dur=0.7, fade_out=0.15); place(WH + 'air-whoosh', tZ2, -14, dur=0.7, fade_out=0.15)
-place(P + 'drop-pop', tZ2 + 0.15, -15)
-place(CS + 'dslr-shutter-click', tPan - 0.03, -13); place(N + 'magic-chime-sparkle', tPan + 0.1, -18, dur=0.9)
-bed(L + 'kids-screaming-playing', tPan + 0.2, B('oneInFour'), -33)
-bed(NW + 'forest-birds-ambience', tPan + 0.2, B('rocinha'), -32)
-# 3 the newborn cries in the tub; the ticket flaps in; each BUÁ pops
-place(H + 'baby-crying', B('ticketBaby') + 0.03, -6, start=1.8, dur=B('kaua') - B('ticketBaby') - 0.05, fade_out=0.3)
-place(T + 'page-turn', B('ticketBaby') + 0.05, -14)
-for t0, pn in [(0.15, -0.35), (0.8, 0.35), (1.5, -0.35), (2.1, 0.35)]: place(P + 'pluck-pop', B('ticketBaby') + t0, -19, pan=pn)
-# 4 Kauã jumps (boing, landing), his name card dings
-place(C + 'boing-jump-short', B('kaua') + 0.02, -16); place(I + 'light-hit-tap', B('kaua') + 0.62, -16); place(N + 'success-chime', W('kaua', 'Kauã') - 0.05, -16)
-# 5 the house falls (whistle down, a heavy thud, dust), the neighbour gasps
-tc = W('stacked', 'cima') - 0.35
-place(C + 'spooky-ghost-whistle', tc - 0.25, -22, dur=0.6, fade_out=0.1); place(I + 'heavy-body-hit', tc + 0.35, -8); place(I + 'body-drop-on-floor', tc + 0.37, -14)
-place(H + 'surprised-wah-exclamation', tc + 0.55, -16, dur=0.9)
-place(P + 'pluck-pop', tc + 0.3, -18); place(P + 'drop-pop', W('stacked', 'vizinho') - 0.1, -17)
-# 6 one in four: four toggles as the icons light up
-for k in range(4): place(U + 'ui-toggle', B('oneInFour') + 0.35 + k * 0.28, -14, pan=-0.3 + k * 0.2)
-place(P + 'pluck-pop', B('oneInFour') + 0.05, -16)
-# 7 more than a thousand: a fast rattle of little pops while the map fills, a ding at the end
-for k in range(14): place(P + ('bubble-wrap-pop' if k % 2 else 'mouth-pop'), B('thousand') + 0.05 + k * 0.075, -22, pan=-0.4 + (k % 5) * 0.2)
-place(N + 'confirmation-ding', B('thousand') + 1.1, -16)
-# 8 the old hill, the plant rustles, the OUCH
-place(T + 'map-paper-rustle', B('plant') + 0.05, -18); place(N + 'small-hand-bell', B('plant') + 0.15, -22, dur=0.8)
-place(H + 'cry-of-pain-argh', W('plant', 'queima') - 0.08, -12, dur=1.0); place(C + 'cartoon-boing', W('plant', 'queima') + 0.1, -18)
-# 9 Rocinha: the cheer, the medal swings in with a bell
-place(L + 'teens-cheering-yeah', B('rocinha') + 0.1, -20, dur=1.3, fade_out=0.3); place(I + 'bell-impact-heavy', W('rocinha', 'maior') - 0.05, -18, dur=1.2, fade_out=0.4)
-# 10 the census: counter ticking, the stamp
-for k in range(10): place(U + 'ui-scroll-tick', W('census', '72') - 0.3 + k * 0.08, -20)
-place(M + 'cash-register-scan-beep', W('census', '72') + 0.5, -16); place(I + 'wood-knock-hit', W('census', 'papel') - 0.05, -11)
-# 11 the neighbours: windows open, a crowd shouting, the x2 stamp, a record scratch on "dobro"
-for k in range(5): place('doors-household/window-open-close', B('neighbors') + 0.1 + k * 0.15, -21, dur=0.4, pan=-0.4 + k * 0.2)
-place(L + 'protest-crowd-shouting', B('neighbors') + 0.3, -24, dur=1.6, fade_out=0.4)
-place(C + 'record-scratch-short', W('neighbors', 'dobro') - 0.1, -15); place(I + 'wood-knock-hit', W('neighbors', 'dobro') + 0.0, -12)
-# 12 the alley: the engine, the squeeze (squeak), the stuck car honks
-place(V + 'car-engine-start', B('alley') + 0.05, -19, dur=1.0, fade_out=0.3)
-place(C + 'rubber-toy-squeak-honk', W('alley', 'carro') + 0.3, -18); place(V + 'car-horn-honks-triple', W('alley', 'carro') + 0.42, -15, dur=1.2)
-# 13 the moto-táxi: rev up, the wind, the R$ 5 coin and the register
-place(R_ + 'motorcycle-rev-up', B('motoTaxi') + 0.02, -13, dur=END('motoTaxi') - B('motoTaxi'), fade_out=0.4)
-place(NW + 'strong-wind', B('motoTaxi'), -27, dur=END('motoTaxi') - B('motoTaxi'), fade_out=0.3)
-place(M + 'coin-drop-clink', W('motoTaxi', 'cinco') - 0.05, -13); reg(W('motoTaxi', 'reais') - 0.02, -15)
-# 14 the Honda on the turntable: a rev, sparkle, the trophy (stadium horn)
-place(R_ + 'motorcycle-rev-up', B('hondaCG') + 0.05, -20, start=0.8, dur=1.0, fade_out=0.3); place(N + 'wind-chime-sparkle', B('hondaCG') + 0.1, -19, dur=1.0)
-place(C + 'stadium-air-horn-blast', W('hondaCG', 'mais') - 0.05, -22, dur=0.9, fade_out=0.3); place(N + 'success-confirmation', W('hondaCG', 'vendida') - 0.05, -16)
-# 15 the "gato": the cat meows on the wire, a hum, the new wire pulled (swish) and the sparks crackle
-place(G + 'neon-buzz-hum', B('gato'), -30, dur=END('gato') - B('gato'), fade_in=0.3, fade_out=0.3)
-place(A + 'cat-meow', W('gato', 'gato') - 0.1, -13); place(WH + 'rope-slide-swish', W('gato', 'fio') - 0.15, -16)
-place(G + 'amp-connection-crackle', W('gato', 'fio') + 0.3, -15, dur=1.0, fade_out=0.3)
-# 16 R$ 200 billion: the register, coins, notes flutter, a cheer
-reg(W('money', '200') - 0.05, -12); place(M + 'coins-falling', W('money', '200') + 0.1, -16, dur=1.5, fade_out=0.4)
-for k in range(5): place(T + 'map-paper-rustle', W('money', '200') + 0.2 + k * 0.3, -22, dur=0.4)
-place(L + 'small-audience-applause', W('money', 'bilhões') + 0.1, -22, dur=1.4, fade_out=0.4); place('meta:MUSCStngr_VictoryMallet_OS_01', W('money', 'bilhões'), -18, dur=1.0)
-# 17 iFood: the order notification, steps up the stairs, a knock, the hand-off
-place(N + 'notification-ping-3', B('ifood') + 0.05, -14)
-for k in range(8): place('meta:FEETHmn_ShoeWoodWalk_OS_01', B('ifood') + 0.15 + k * 0.17, -22, dur=0.2, pan=-0.3 + k * 0.08)
-place('doors-household/door-knock-three-times', B('ifood') + 1.35, -18, dur=0.9); place(N + 'success-chime', W('ifood', 'todo') - 0.05, -18)
-# 18 between the rich: sea and seagull-free waves, the tags tick, $$$ registers
-place(NW + 'small-waves-on-beach', B('between'), -28, dur=END('between') - B('between'), fade_in=0.3, fade_out=0.4)
-place(U + 'ui-select', W('between', 'São') - 0.05, -15); place(U + 'ui-select', W('between', 'Gávea') - 0.05, -15, pan=0.3)
-reg(W('between', 'caros') - 0.05, -14); place(M + 'coins-jingle', W('between', 'caros') + 0.15, -19)
-# 19 the view of millions: the counter, the stack of money; then the laje: waves, birds, a relaxed sigh
-place(M + 'cash-register-scan-beep', W('laje', 'milhões') - 0.05, -13); place(M + 'coins-handful', W('laje', 'milhões') + 0.1, -18)
-place(NW + 'small-waves-on-beach', W('laje', 'você') - 0.05, -26, dur=END('laje') - W('laje', 'você') + 0.1, fade_out=0.3); place(H + 'tired-sigh', W('laje', 'você') + 0.2, -16)
-place(N + 'wind-chime-sparkle', W('laje', 'laje') - 0.1, -19, dur=1.0)
-# 20 the baile funk: the air horns, the crowd going off
-place(C + 'air-horn-double', W('baile', 'baile') - 0.1, -14, dur=1.0); place(C + 'air-horn-honk', W('baile', 'funk') + 0.05, -17, dur=0.8, pan=0.3)
-place(L + 'bar-concert-applause', B('baile') + 0.1, -22, dur=END('baile') - B('baile'), fade_out=0.3); place(L + 'teens-cheering-yeah', W('baile', 'funk') + 0.1, -18, dur=1.2)
-# 21 the sound goes round the world: whoosh into space, a phone notification, sparkles
-place(WH + 'spaceship-pass-whoosh', W('spotify', 'hoje') - 0.1, -16, dur=1.2, fade_out=0.3); place(N + 'message-received-tone', W('spotify', 'Spotify') - 0.1, -15)
-place(N + 'magic-chime-sparkle', W('spotify', 'mundo') - 0.05, -19, dur=1.0)
-# 22 1996: the calendar pages flip back, the film camera rolls, a clap
-for k in range(6): place(T + 'page-turn', B('mj') + 0.05 + k * 0.13, -20, dur=0.25)
-place(CS + '8mm-movie-camera-rolling', W('mj', 'Michael') - 0.1, -20, dur=END('mj') - W('mj', 'Michael') + 0.1, fade_out=0.3)
-place(C + 'cartoon-woodblock-knock', W('mj', 'clipe') - 0.05, -14); place(L + 'outdoor-show-applause', W('mj', 'lado') + 0.1, -24, dur=1.0, fade_out=0.3)
-# 23 tourists: shutters clicking, chatter, the R$ 150 register
-place(CS + 'paparazzi-shutters-short', B('tourists') + 0.2, -20, dur=1.2); place(L + 'crowd-chatter-walla', B('tourists') + 0.05, -28, dur=END('tourists') - B('tourists'), fade_out=0.3)
-reg(W('tourists', '150') - 0.05, -12); place(T + 'map-paper-rustle', W('tourists', '150') + 0.1, -17)
-# 24 you walk for free: the ball kicked and bouncing, the GRÁTIS stamp + a cheer
-place(S + 'soccer-ball-kick', B('free') + 0.05, -14)
-for k in range(2): place(S + 'ball-bounce', B('free') + 0.5 + k * 0.83, -18)
-place(I + 'wood-knock-hit', W('free', 'graça') - 0.15, -10); place(C + 'crowd-cheer-yeah', W('free', 'graça') + 0.05, -20, dur=1.0)
-# 25 outro: the same globe-roulette again (zoom-in whoosh, a tick on every notch), the question; a final ping
-t = B('outro')
-place(WH + 'metal-tube-whoosh-bright', t, -13, dur=0.6, fade_in=0.002, fade_out=0.15)
-for i, x in enumerate(ticks(lambda u: -900 * (u / 3.2), DUR - t - 0.1, 0.0)): place(U + 'ui-scroll-tick', t + x, -17, pan=0.15 if i % 2 else -0.15)
-place(N + 'notification-ping-2', t + 1.3, -16)
+reg = lambda t, db=-11: place(M + 'cash-register-beep', t, db)
+coins = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), dur=1.2, fade_out=0.3, pan=pan)
+notes = lambda t, n=4, db=-20: [place(T + 'map-paper-rustle', t + k * 0.22, db, dur=0.35, pan=-0.4 + k * 0.25) for k in range(n)]
+pop = lambda t, db=-16, pan=0.0: place(P + rng.choice(['pluck-pop', 'drop-pop', 'mouth-pop', 'bubble-wrap-pop']), t, db, pan=pan)
+ding = lambda t, db=-15: place(N + rng.choice(['confirmation-ding', 'success-chime']), t, db)
+nope = lambda t, db=-15: place(N + rng.choice(['error-buzz', 'error-alert']), t, db, dur=0.6)
+stamp = lambda t, db=-10: (place(I + 'wood-knock-hit', t, db), place(I + 'soft-thud-impact', t + 0.01, db - 4))
+def money(t, big=True):   # the money moment: register + coins + notes (+ a bass hit)
+    reg(t - 0.02); coins(t + 0.08); notes(t + 0.1, 3)
+    if big: place(BX + 'sub-boom-short', t, -16)
+def drop(t): place(N + 'error-buzz', t - 0.02, -22, dur=0.4); money(t)
+x = lambda sc, w, k=0: W(sc, w, k)
+# 1 hook: a loud swoosh + boom into the first frame, notes raining, a cheer on "bilhão"
+place(WH + 'mega-swoosh', 0.0, -7, dur=0.8, fade_in=0.002, fade_out=0.2); place(BX + 'deep-bass-boom', 0.02, -10, dur=1.2, fade_out=0.4)
+place(M + 'cash-register-beep', 0.25, -10); coins(0.3, -12); notes(0.4, 6, -18)
+place(L + 'teens-cheering-yeah', x('hook', 'bilhão') + 0.05, -20, dur=1.3, fade_out=0.3); place(N + 'magic-chime-sparkle', x('hook', 'bilhão'), -17, dur=1.0)
+place(M + 'coins-falling', x('hook', 'conta'), -17, dur=1.0, fade_out=0.3)
+# 2 the countdown: fast ticking, the calendar pages tear, the meter drains
+place(HS + 'clock-ticking-tension', B('clock15'), -15, dur=W('clock15', 'só') - B('clock15') + 0.1, fade_out=0.15); place(N + 'digital-watch-beep', B('clock15') + 0.05, -16)
+for k in range(8): place(T + 'paper-tear' if k % 2 else T + 'page-turn', x('clock15', 'só') + 0.02 + k * 0.11, -20, dur=0.2, pan=0.3)
+place(R_ + 'downer-sweep', x('clock15', 'torrar'), -16, dur=1.0, fade_out=0.3); notes(x('clock15', 'torrar'), 4); place(M + 'coin-spin', x('clock15', 'último'), -14, dur=1.0)
+place(N + 'error-buzz', x('clock15', 'centavo') + 0.2, -19, dur=0.4)
+# 3 win: a gold stinger, coins, cheer; the orbiting icons pop
+place(N + 'success-confirmation', x('win', 'Ganha') - 0.05, -13); place(M + 'coins-falling', x('win', 'Ganha'), -14, dur=1.5, fade_out=0.3)
+place(L + 'crowd-cheer-yeah' if os.path.exists(os.path.join(LIB, L + 'crowd-cheer-yeah.wav')) else C + 'crowd-cheer-yeah', x('win', 'bilhão') + 0.1, -19, dur=1.0)
+for k in range(6): pop(x('win', 'pra') + 0.05 + k * 0.08, -18, -0.5 + k * 0.2)
+# 4 lose: a sub drop and a buzzer; the money pile puffs away; X slams (glass hit) on house, car, phone
+place(BX + 'sub-boom-short', x('lose', 'Perde') - 0.03, -9); place(C + 'fail-buzzer-toy' if os.path.exists(os.path.join(LIB, C + 'fail-buzzer-toy.wav')) else N + 'error-buzz', x('lose', 'Perde'), -14, dur=0.8)
+place(BX + 'flash-powder-poof', x('lose', 'Perde') + 0.02, -16); place(R_ + 'falling-shepard-tone', x('lose', 'Falhou'), -24, dur=1.6, fade_out=0.3)
+for w in ['bilhão', 'casa', 'carro']: place(I + 'glass-hit', x('lose', w) + 0.02, -15); place(I + 'heavy-punch-impact', x('lose', w), -14)
+place(V + 'car-engine-start', x('lose', 'carro') + 0.1, -16, dur=0.8, fade_out=0.2); place(WH + 'fast-car-pass-by', x('lose', 'carro') + 0.25, -14, dur=0.9)
+place(WH + 'air-swipe-whoosh', x('lose', 'celular') - 0.05, -14); place(I + 'glass-shatter', x('lose', 'celular') + 0.6, -20, dur=0.7); nope(x('lose', 'desafio') - 0.1, -18)
+# 5 easy: a cool "ahh" sigh, then the REGRAS board slams with a gong
+place(H + 'nose-sigh', B('easy') + 0.15, -14); place(C + 'record-scratch-short', x('easy', 'Calma') - 0.1, -14)
+place(I + 'heavy-metal-impact', x('easy', 'regras') - 0.03, -12); place(I + 'gong-strike', x('easy', 'regras'), -20, dur=1.2, fade_out=0.4)
+# 6 the rules: each icon pops and gets the buzzer; the trade (two swishes and a ding); a handshake (clap) and a check
+pop(x('rulesNo', 'investir') - 0.25); nope(x('rulesNo', 'investir') + 0.25)
+pop(x('rulesNo', 'doar') - 0.2, -16, -0.3); nope(x('rulesNo', 'doar') + 0.2, -17); pop(x('rulesNo', 'PIX') - 0.25, -16, 0.3); nope(x('rulesNo', 'PIX') + 0.15, -17)
+place(WH + 'quick-game-swish-1', x('rulesNo', 'sem') + 0.1, -15, pan=-0.3); place(WH + 'quick-game-swish-2', x('rulesNo', 'sem') + 0.45, -15, pan=0.3); ding(x('rulesNo', 'produto'))
+place(H + 'finger-snap', x('rulesNo', 'serviço') - 0.1, -14); place(N + 'success-chime', x('rulesNo', 'serviço') + 0.05, -15)
+# 7 fire + fake shop: ignition, crackle, the stamps; the cardboard front falls flat
+place(BX + 'fire-ignition-whoomp', B('rulesFire') + 0.02, -12); place(NW + 'fireplace-crackling', B('rulesFire'), -20, dur=x('rulesFire', 'Compra') - B('rulesFire'), fade_out=0.2)
+stamp(x('rulesFire', 'Proibido') - 0.02); nope(x('rulesFire', 'Proibido') + 0.05, -18)
+place(D + 'door-slam-hard', x('rulesFire', 'Também') - 0.1, -12); place(T + 'paper-crumple', x('rulesFire', 'Também') - 0.3, -16); stamp(x('rulesFire', 'Também') + 0.02)
+# 8 deadline: the box hand-off (paper), two dings; the clock ticks fast; the coin spins and the ACABOU hit
+place(T + 'gift-wrap-unwrap', x('rulesDeadline', 'entregue') - 0.2, -16, dur=0.7); ding(x('rulesDeadline', 'pago'), -16); ding(x('rulesDeadline', 'entregue') + 0.05, -16)
+place(HS + 'bomb-timer-ticking', x('rulesDeadline', 'dentro'), -15, dur=1.0, fade_out=0.15); place(N + 'alarm-clock-ringing', x('rulesDeadline', 'prazo') + 0.25, -22, dur=0.5)
+place(M + 'coin-spin', x('rulesDeadline', 'e', 0) + 0.05 if False else x('rulesDeadline', 'sobrar'), -12, dur=1.2)
+place(I + 'big-gong-hit', x('rulesDeadline', 'acabou') - 0.03, -15, dur=1.0, fade_out=0.4); place(BX + 'sub-boom-short', x('rulesDeadline', 'acabou') - 0.03, -12)
+# 9 accept: a tap, the button press, the phone buzzing
+place(U + 'button-click', x('accept', 'aceitar') + 0.02, -9); place(N + 'success-confirmation', x('accept', 'aceitar') + 0.15, -18)
+place(HS + 'knife-blade-vibrate', x('accept', 'vibra') - 0.05, -14, dur=1.0, fade_out=0.2); place(N + 'pager-ringtone', x('accept', 'vibra'), -24, dur=0.8)
+# 10 PIX: the notification ping, the big money moment
+place(N + 'notification-ping-3', B('pix') + 0.02, -10); money(x('pix', 'bilhão'))
+place(L + 'teens-cheering-yeah', x('pix', 'reais'), -20, dur=1.2, fade_out=0.3)
+# 11 quit: the voice message (whatsapp-like ping, typing); the boss spits coffee; the outfit spin; the Uber arrives
+place(N + 'message-received-tone', x('quit', 'áudio') - 0.05, -14); place(U + 'ui-open', B('quit') + 0.1, -18)
+place(N + 'notification-ping-1', x('quit', 'demissão') - 0.15, -15); place(H + 'man-cough', x('quit', 'demissão') + 0.05, -12); stamp(x('quit', 'demissão') + 0.02, -12)
+place(WH + 'spinning-fly-by-whoosh', x('quit', 'roupa') - 0.35, -12); place(N + 'magic-chime-sparkle', x('quit', 'roupa') + 0.05, -16, dur=0.9)
+place(V + 'car-engine-start', x('quit', 'Uber') - 0.4, -17, dur=0.9); place(V + 'tire-screech', x('quit', 'Uber') + 0.1, -18, dur=0.6); place(V + 'car-door-open-close', x('quit', 'Black') + 0.15, -16)
+# 12 easy money: footsteps (heels), a swagger whistle; the "?" pops
+for k in range(6): place('meta:FEETHmn_ShoeWoodWalk_OS_01' if os.path.exists('sfx/meta-FEETHmn_ShoeWoodWalk_OS_01.flac') else U + 'ui-click-soft', B('easyMoney') + 0.05 + k * 0.33, -20, dur=0.2, pan=-0.2 + (k % 2) * 0.4)
+place(M + 'card-shuffle', x('easyMoney', 'qual') + 0.05, -16); place(N + 'question-prompt', x('easyMoney', 'dificuldade') - 0.05, -14)
+# 13 dealer: shop door chime + sliding glass; the covers fly off (three swooshes) with a reveal sparkle
+place(N + 'shop-door-chime', B('dealer') + 0.1, -14); place(WH + 'soft-sheet-whoosh', B('dealer') + 0.05, -16)
+for k in range(3): place(WH + 'bamboo-swoosh-light', x('dealer', 'uma') + 0.2 + k * 0.25, -15, pan=-0.4 + k * 0.4)
+place(N + 'wind-chime-sparkle', x('dealer', 'luxo'), -17, dur=1.0)
+# 14-16 the three cars: a V12 rev, a skid in, "EMBRULHA" (stamp + register); Bugatti: card beep + approved
+for sc in ['ferrari', 'lamborghini']:
+    place(R_ + 'motorcycle-rev-up', B(sc) + 0.02, -14, dur=0.8, fade_out=0.2); place(V + 'long-tire-skid', B(sc) + 0.2, -19, dur=0.5)
+    stamp(x(sc, 'Embrulha') - 0.02, -11); reg(x(sc, 'Embrulha') + 0.15, -14); coins(x(sc, 'Embrulha') + 0.2, -19)
+place(V + 'car-lock-beep-honk', B('bugatti') + 0.05, -16); place(M + 'cash-register-scan-beep', x('bugatti', 'Põe') - 0.05, -13)
+place(N + 'success-confirmation', x('bugatti', 'conta'), -14); stamp(x('bugatti', 'Põe') - 0.02, -12)
+# 17 twelve: twelve pops as the cars appear, keys jingle, the big money moment
+for k in range(12): pop(B('twelve') + 0.05 + k * 0.07, -20, -0.5 + (k % 5) * 0.25)
+place(M + 'coins-jingle', x('twelve', 'sessenta') - 0.4, -16); money(x('twelve', 'sessenta'))
+# 18 mansion: birds and a fountain; the sign swings (creak), keys, the money moment
+bed(NW + 'forest-birds-ambience', B('mansion'), END('mansion'), -30)
+place(HS + 'creaking-door-slow', x('mansion', 'mansão'), -20, dur=0.8); place(N + 'counter-bell-ding', x('mansion', 'mansão') + 0.3, -15)
+place(D + 'door-lock-key', x('mansion', 'por') + 0.05, -14); money(x('mansion', 'setenta'))
+# 19 the tour: cinema (projector + popcorn), pool (splash), tennis (racket + bounces), garage (echo hit + engine)
+place(CS + '8mm-movie-camera-rolling', B('tour'), -21, dur=x('tour', 'piscina') - B('tour'), fade_out=0.2); place(P + 'popcorn-popping', B('tour') + 0.2, -19, dur=1.0)
+place(WH + 'air-whoosh', x('tour', 'piscina'), -15); place(C + 'big-water-splash', x('tour', 'piscina') + 0.7, -10, dur=1.2, fade_out=0.3)
+place(S + 'badminton-racket-hit', x('tour', 'quadra') + 0.25, -12); place(S + 'tennis-ball-bounce', x('tour', 'quadra') + 0.7, -15); place(S + 'tennis-ball-bounce', x('tour', 'quadra') + 1.0, -18)
+place(I + 'metal-gate-slam', x('tour', 'garagem') - 0.03, -15); place(V + 'car-engine-start', x('tour', 'garagem') + 0.2, -20, dur=1.0); pop(x('tour', 'prédio') - 0.2, -14)
+# 20 shopping: the watch box (click + ticking + sparkle), hangers sliding, phones dropping (taps), shopping bags rustle
+place(D + 'wooden-drawer-open', B('shopping') + 0.05, -15); place(N + 'magic-chime-sparkle', B('shopping') + 0.3, -16, dur=1.0); place(HS + 'clock-ticking-tension', B('shopping') + 0.4, -24, dur=0.6)
+drop(x('shopping', 'Rolex') + 0.3)
+place(WH + 'rope-slide-swish', x('shopping', 'roupa') + 0.02, -15); place(WH + 'rope-slide-swish', x('shopping', 'roupa') + 0.5, -17); place(H + 'finger-snap', x('shopping', 'grife'), -15)
+for k in range(7): place(I + 'light-hit-tap', x('shopping', 'iPhone') + 0.15 + k * 0.08, -16, pan=-0.6 + k * 0.2)
+place(N + 'notification-ping-2', x('shopping', 'cores') - 0.05, -17)
+for k in range(5): place(T + 'map-paper-rustle', x('shopping', 'tudo') + k * 0.14, -17, dur=0.3)
+place(M + 'cash-register-scan-beep', x('shopping', 'quis') - 0.05, -14)
+# 21 day two: crickets at dusk, the calendar flips, the gauge fills (riser) and dings
+place(NW + 'night-crickets-ambience', B('day2'), -24, dur=x('day2', 'cento') - B('day2'), fade_in=0.3, fade_out=0.2); place(T + 'book-page-flip', x('day2', 'segundo') - 0.05, -13)
+place(R_ + 'power-up-sweep', x('day2', 'cento'), -18, dur=0.9); reg(x('day2', 'gastos') - 0.05, -13)
+# 22 bed: the jump (boing on the mattress), a satisfied sigh, the app opening
+place(WH + 'wooden-stick-whoosh', B('bed') + 0.05, -15); place(C + 'cartoon-boing-bounce', B('bed') + 0.55, -14); place(I + 'body-drop-on-floor', B('bed') + 0.55, -18)
+place(H + 'tired-sigh', x('bed', 'satisfeito') - 0.1, -12); place(U + 'ui-open', x('bed', 'abre') + 0.05, -14); place(N + 'notification-ping-4', x('bed', 'aplicativo') + 0.2, -16)
+# 23 still 850: a heavy hit + heartbeat, a gasp
+place(BX + 'sub-boom-short', x('still850', 'oitocentos') - 0.05, -10); place(HS + 'heartbeat-fast', x('still850', 'milhões'), -14, dur=END('still850') - x('still850', 'milhões'), fade_out=0.3)
+place(H + 'surprised-wah-exclamation', x('still850', 'milhões') + 0.05, -14, dur=0.8)
+# 24 not even 20 %: four pops with dings; the bar fills slowly (tick), a buzzer at 15 %; sweat
+for k in range(4): pop(B('not20') + 0.05 + k * 0.15, -16, -0.4 + k * 0.25)
+for k in range(8): place(U + 'ui-scroll-tick', x('not20', 'e') + 0.05 + k * 0.09, -19)
+nope(x('not20', 'vinte') - 0.1, -13); place(H + 'out-of-breath-panting', x('not20', 'vinte') + 0.3, -20, dur=1.2, fade_out=0.3)
+# 25 serious: a gong + dark boom
+place(I + 'big-gong-hit', x('serious', 'sério') - 0.05, -11, dur=1.6, fade_out=0.5); place(BX + 'deep-bass-boom', B('serious'), -12, dur=1.2); place(HS + 'heartbeat-slow', B('serious') + 0.1, -16, dur=1.6)
+# 26 think big: the bubble crumples; keys and watch drop into the jar (clinks); TROCO stamp
+place(T + 'paper-ball-crumple', x('thinkBig', 'comum') - 0.05, -12)
+place(M + 'coin-drop-in-cup', x('thinkBig', 'Carro') + 0.35, -12); place(M + 'coin-drop-in-cup', x('thinkBig', 'relógio') + 0.35, -13); stamp(x('thinkBig', 'troco') - 0.02, -12)
+# 27 absurd: tags falling (paper swishes), a rising sweep, a cha-ching
+for k in range(6): place(WH + 'quick-game-swish-3', B('absurd') + 0.1 + k * 0.4, -21, pan=-0.5 + k * 0.2)
+place(R_ + 'power-up-rise', B('absurd') + 0.3, -18, dur=1.6, fade_out=0.3); reg(x('absurd', 'caras') - 0.05, -13)
+# 28 jet: the turbine spools, the carpet rolls (whoosh), the money moment
+place(WH + 'spaceship-pass-whoosh', B('jet'), -14, dur=1.6, fade_out=0.4); place(R_ + 'sci-fi-charge-up-whistle', B('jet') + 0.2, -22, dur=1.2, fade_out=0.3)
+place(WH + 'soft-sheet-whoosh', x('jet', 'trezentos') - 0.1, -15); drop(x('jet', 'trezentos'))
+# 29 yacht: waves, the ship horn, a gull-free sea; the tape measure zips; the money moment
+bed(NW + 'ocean-waves', B('yacht'), END('yacht'), -24)
+place(V + 'ship-horn', B('yacht') + 0.2, -12, dur=1.6, fade_out=0.4); place(U + 'ui-switch-on', x('yacht', 'oitenta') - 0.1, -15); place(WH + 'rope-whoosh-long', x('yacht', 'oitenta'), -16)
+drop(x('yacht', 'duzentos'))
+# 30 crew: salutes (a stomp + whistle), the crew pops in, the fuel pump, the money vortex sucking
+place(S + 'coach-whistle-short', B('crew') + 0.2, -16); place(I + 'body-punch', B('crew') + 0.3, -20)
+for k in range(4): pop(x('crew', 'tripulação') + k * 0.15, -16, -0.5 + k * 0.33)
+place(D + 'water-pour-into-mug', x('crew', 'combustível'), -14, dur=1.2, fade_out=0.3); place(R_ + 'power-up-sweep', x('crew', 'combustível') + 0.1, -20, dur=1.0)
+place(R_ + 'falling-shepard-tone', x('crew', 'mais') - 0.05, -18, dur=1.4, fade_out=0.3); drop(x('crew', 'vinte'))
+# 31 agora sim: party horns, cheer, fireworks; the gauge fills with a riser and a ding
+place(C + 'party-horn-blower' if os.path.exists(os.path.join(LIB, C + 'party-horn-blower.wav')) else C + 'air-horn-double', B('agoraSim') + 0.02, -15)
+place(L + 'big-crowd-applause', B('agoraSim') + 0.1, -22, dur=1.6, fade_out=0.4); place(BX + 'firework-burst', B('agoraSim') + 0.3, -18)
+place(R_ + 'power-up-rise', x('agoraSim', 'Em') + 0.05, -17, dur=1.0); ding(x('agoraSim', 'foram'), -13)
+# 32 dream: a dreamy chime, the jet pass, waves and a glass clink at sunset
+place(N + 'wind-chime-sparkle', B('dream') + 0.05, -15, dur=1.2); place(WH + 'spaceship-pass-whoosh', x('dream', 'voando'), -15, dur=1.4, fade_out=0.3)
+place(NW + 'small-waves-on-beach', x('dream', 'passando') - 0.05, -22, dur=END('dream') - x('dream', 'passando') + 0.1, fade_out=0.3); place(D + 'glass-clink-cheers', x('dream', 'iate') - 0.1, -14)
+# 33 the call: party noise, then a record scratch, the ringtone, the answer click
+place(L + 'busy-room-walla', B('call'), -22, dur=x('call', 'toca') - B('call'), fade_out=0.1); place(D + 'champagne-glass-toast', B('call') + 0.3, -16); place(P + 'champagne-cork-pop', B('call') + 0.1, -14)
+place(C + 'record-scratch-short', x('call', 'toca') - 0.2, -11); place(N + 'pager-ringtone', x('call', 'toca') + 0.05, -12, dur=x('call', 'É') - x('call', 'toca') + 0.3, fade_out=0.15)
+place(HS + 'knife-blade-vibrate', x('call', 'celular'), -18, dur=0.9); place(U + 'button-click', x('call', 'É') + 0.02, -13); place(HS + 'heartbeat-slow', x('call', 'advogado'), -15, dur=1.6)
+# 34 cliffhanger: paper shuffle, a glass crack on "muda tudo", a dark boom, the PARTE 2 hit and the comment pop
+place(T + 'page-turn', B('cliff') + 0.1, -15); place(HS + 'clock-ticking-tension', B('cliff'), -22, dur=x('cliff', 'muda') - B('cliff'), fade_out=0.1)
+place(I + 'glass-shatter', x('cliff', 'muda') - 0.03, -10); place(BX + 'deep-bass-boom', x('cliff', 'muda'), -9, dur=1.5, fade_out=0.4)
+place(I + 'heavy-metal-impact', x('cliff', 'Parte') - 0.03, -12); place(N + 'message-received-tone', x('cliff', 'comentar') - 0.1, -13); pop(x('cliff', 'quero'), -14)
 
+# fillers: no second without a meaningful sound
+place(WH + 'soft-sheet-whoosh', x('rulesFire', 'Compra') + 0.02, -15); pop(x('rulesFire', 'fachada'), -15)
+place(M + 'cash-register-scan-beep', x('rulesDeadline', 'Tudo') + 0.05, -16); pop(x('rulesDeadline', 'ser'), -18)
+reg(x('day2', 'milhões'), -14); coins(x('day2', 'milhões') + 0.1, -18); notes(x('day2', 'milhões') + 0.2, 3)
+place(T + 'map-paper-rustle', x('bed', 'cama') + 0.1, -16, dur=0.5); place(C + 'cartoon-boing-bounce', x('bed', 'king') + 0.1, -18)
+place(M + 'cash-register-scan-beep', x('still850', 'cinquenta') - 0.05, -15); place(M + 'coin-drop-clink', x('still850', 'milhões') + 0.6, -17)
+place(N + 'magic-chime-sparkle', x('not20', 'sonhou') - 0.05, -17, dur=1.0); pop(x('not20', 'criança'), -16)
+place(H + 'finger-snap', x('thinkBig', 'Chega') + 0.02, -13); place(WH + 'air-swipe-whoosh', x('thinkBig', 'gente') - 0.1, -17)
+place(N + 'counter-bell-ding', x('yacht', 'metros') + 0.05, -15)
+pop(x('crew', 'marinheiros'), -14, 0.3); place(S + 'coach-whistle-short', x('crew', 'marinheiros') + 0.3, -20)
+place(T + 'book-page-flip', x('agoraSim', 'cinco') - 0.05, -14); money(x('agoraSim', 'setecentos'), big=False); coins(x('agoraSim', 'milhões') + 0.1, -17); notes(x('agoraSim', 'milhões') + 0.5, 3)
+place(P + 'champagne-cork-pop', x('call', 'comemoração') + 0.1, -15); place(L + 'teens-cheering-yeah', x('call', 'meio'), -22, dur=1.0, fade_out=0.3)
+place(WH + 'metal-tube-whoosh-bright', x('cliff', 'só') - 0.05, -16); place(BX + 'sub-boom-short', x('cliff', 'quero') + 0.3, -14)
 
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
 if pk > 0.98: y = y * 0.98 / pk
 sf.write('renders/stem-sfx.wav', y.astype(np.float32), SR, subtype='PCM_16')
+o = sorted(ONS); gaps = [(round(a, 2), round(b - a, 2)) for a, b in zip(o, o[1:] + [DUR]) if b - a > 1.0]
+print('gaps > 1 s:', gaps)
 print(f'stem-sfx.wav: {len(USED)} sounds placed, {len(set(USED))} different recordings, peak {20*np.log10(pk+1e-9):.1f} dBFS')
 json.dump(sorted(set(USED)), open('sfx/used.json', 'w'), indent=0)
