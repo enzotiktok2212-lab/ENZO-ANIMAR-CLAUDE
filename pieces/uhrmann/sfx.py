@@ -588,6 +588,9 @@ import sfxlib; sfxlib.registrar(LIB, SR)
 # kette: alias
 for _a, _b in [('shoe_squeak', 'r_k_footstep')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+# uhrmann: alias de los efectos nuevos
+for _a, _b in [('aww', 'sigh_happy'), ('boom_low', 'boom_grave'), ('breath_in', 'inhale_deep'), ('brush_teeth', 'brush'), ('bubble', 'r_bubble'), ('chain', 'chain_rattle'), ('chimes', 'magic_chime'), ('cough_old', 'cough'), ('creepy_laugh', 'evil_laugh'), ('creepy_tone', 'mystery_tone'), ('cup_clink', 'glass_clink'), ('dance_music', 'music_party'), ('door_bang', 'door_crash'), ('drain', 'water_drain'), ('drone_dark', 'low_drone'), ('freeze_hit', 'freeze'), ('hearts', 'chime_soft'), ('hero_swell', 'music_swell'), ('hmm_f', 'hmm'), ('hmm_m', 'hmm'), ('hmph', 'hmm'), ('horn', 'car_horn'), ('ice_crackle', 'ice_crack'), ('kiss', 'cork_pop'), ('klick', 'click_metal'), ('lamp_buzz', 'neon_buzz'), ('magic_up', 'magic_rise'), ('meow_soft', 'cat_meow'), ('neigh', 'whinny'), ('page', 'page_turn'), ('pen_write', 'pencil'), ('pop_multi', 'confetti_pop'), ('pop_soft', 'boing_soft'), ('purr', 'hum_low'), ('r_car_door', 'door_close'), ('r_showroom', 'murmur'), ('reveal_hit', 'ding_reveal'), ('sigh_deep', 'sigh'), ('sleigh_bells', 'bells'), ('spring_boing', 'boing'), ('step', 'footsteps'), ('trap_snap', 'snap'), ('twitch', 'boing_soft'), ('voice_low', 'growl_low'), ('whimper', 'sob'), ('whoosh_rev', 'memory_whoosh')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 188.9
