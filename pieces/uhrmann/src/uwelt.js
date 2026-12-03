@@ -146,7 +146,7 @@ export function strasse(scene) { const g = new THREE.Group(); scene.add(g); cons
       if (o === SPEC.unser) HS.unser = h; if (o === SPEC.albers) HS.albers = h;
       x += ww; i++; } }
   // farolas, tilos, bancos, guirnaldas
-  for (let x = -144; x <= 144; x += 18) { const l = laterne(g, x, -7.4); LAMPS.push(l); const l2 = laterne(g, x + 9, 7.4, PI); LAMPS.push(l2); }
+  for (let x = -144; x <= 144; x += 18) { if (x !== 0) { const l = laterne(g, x, -7.4); LAMPS.push(l); } const l2 = laterne(g, x + 9, 7.4, PI); LAMPS.push(l2); }
   for (let x = -135; x <= 135; x += 36) { linde(g, x, -9.3, .62, x); linde(g, x + 18, 9.3, .62, x + 7); }
   for (let x = -126; x <= 126; x += 18) g.add(lichterkette(g, V(x, 10, -7.4), V(x + 9, 10, 7.4), 1.4, 14, x));
   bank(g, -27, -8.6, 0); bank(g, 22, 8.6, PI); hydrant(g, 5.5, -7); fahrrad(g, -4.6, -8.3, 0, 0xd8323a); fahrrad(g, 31, 8.2, PI, 0x2a8ad8); for (const x of [-34, 13, 40]) blumenkuebel(g, x, -8.2, x); for (const x of [-20, 27]) blumenkuebel(g, x, 8.2, x);
@@ -231,15 +231,16 @@ export function garten(scene) { const g = new THREE.Group(); g.position.x = GX; 
   shade(g); return { g, GR }; }
 
 // ---------- AUTOHAUS (x = AX): el Porsche ----------
-export function sportwagen(col = 0xc8ccd2) { const g = new THREE.Group(); const b = new THREE.MeshPhysicalMaterial({ color: col, metalness: .6, roughness: .25, clearcoat: 1, clearcoatRoughness: .08 }), dk = mat(0x141418, { roughness: .5 }), gl = new THREE.MeshPhysicalMaterial({ color: 0x18222e, metalness: .3, roughness: .04, clearcoat: 1 });
+export function sportwagen(col = 0xc8ccd2, o = {}) { const g = new THREE.Group(); const b = new THREE.MeshPhysicalMaterial({ color: col, metalness: .6, roughness: .25, clearcoat: 1, clearcoatRoughness: .08 }), dk = mat(0x141418, { roughness: .5 }), gl = new THREE.MeshPhysicalMaterial({ color: 0x18222e, metalness: .3, roughness: .04, clearcoat: 1 });
   // silueta lateral de deportivo clásico (capó bajo, techo en caída, culata redonda), extruida a lo ancho
-  const p = new THREE.Shape(); p.moveTo(-5.3, .55); p.lineTo(5.0, .55); p.bezierCurveTo(5.5, .6, 5.6, 1.3, 5.2, 1.55); p.bezierCurveTo(4.0, 1.85, 2.4, 1.9, 1.3, 2.05);
-  p.bezierCurveTo(.6, 3.0, -.4, 3.15, -1.3, 3.0); p.bezierCurveTo(-2.8, 2.7, -4.6, 2.2, -5.3, 1.6); p.bezierCurveTo(-5.6, 1.2, -5.5, .7, -5.3, .55);
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth: 4.4, bevelEnabled: true, bevelThickness: .35, bevelSize: .3, bevelSegments: 4, curveSegments: 20 }), b); body.rotation.y = -PI / 2; body.position.x = -2.2; g.add(body);
+  const p = new THREE.Shape(); if (o.cabrio) { p.moveTo(-5.3, .55); p.lineTo(5.0, .55); p.bezierCurveTo(5.5, .6, 5.6, 1.3, 5.2, 1.55); p.bezierCurveTo(4.0, 1.85, 2.4, 1.9, 1.3, 2.0); p.lineTo(-4.4, 2.05); p.bezierCurveTo(-5.0, 2.0, -5.6, 1.2, -5.3, .55); } else { p.moveTo(-5.3, .55); p.lineTo(5.0, .55); p.bezierCurveTo(5.5, .6, 5.6, 1.3, 5.2, 1.55); p.bezierCurveTo(4.0, 1.85, 2.4, 1.9, 1.3, 2.05);
+  p.bezierCurveTo(.6, 3.0, -.4, 3.15, -1.3, 3.0); p.bezierCurveTo(-2.8, 2.7, -4.6, 2.2, -5.3, 1.6); p.bezierCurveTo(-5.6, 1.2, -5.5, .7, -5.3, .55); }
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth: 4.4, bevelEnabled: true, bevelThickness: .35, bevelSize: .3, bevelSegments: 4, curveSegments: 20 }), b); body.rotation.y = -PI / 2; body.position.x = 2.2; g.add(body);
   const w = new THREE.Shape(); w.moveTo(1.15, 2.1); w.bezierCurveTo(.55, 2.85, -.35, 2.98, -1.2, 2.86); w.bezierCurveTo(-2.3, 2.62, -3.4, 2.3, -3.9, 2.0); w.lineTo(1.15, 2.1);
-  const win = new THREE.Mesh(new THREE.ExtrudeGeometry(w, { depth: 4.0, bevelEnabled: true, bevelThickness: .4, bevelSize: .12, bevelSegments: 2, curveSegments: 16 }), gl); win.rotation.y = -PI / 2; win.position.x = -2.0; g.add(win);
+  if (!o.cabrio) { const win = new THREE.Mesh(new THREE.ExtrudeGeometry(w, { depth: 4.0, bevelEnabled: true, bevelThickness: .4, bevelSize: .12, bevelSegments: 2, curveSegments: 16 }), gl); win.rotation.y = -PI / 2; win.position.x = 2.0; g.add(win); }
   for (const sx of [-1, 1]) { const hl = sphere(.5, glowM(0xfff6e0, 1.6), g, sx * 1.55, 1.55, 5.15, 16, 12); hl.scale.z = .45; box(1.3, .22, .2, glowM(0xd8101a, 1.1), .06, g, sx * 1.35, 1.75, -5.55);
     for (const sz of [-1, 1]) { const wh = cyl(.95, .95, .7, dk, 20, g, sx * 2.3, .95, sz * 3.35); wh.rotation.z = PI / 2; const rim = cyl(.6, .6, .74, mat(0xd8d8de, { metalness: 1, roughness: .2 }), 5, g, sx * 2.32, .95, sz * 3.35); rim.rotation.z = PI / 2; } }
+  if (o.cabrio) { const sm = mat(0x7a2a1a, { roughness: .6 }); for (const sx of [-1, 1]) { box(1.6, .5, 1.8, sm, .2, g, sx * .95, 2.0, -.6); box(1.6, 1.7, .5, sm, .2, g, sx * .95, 2.8, -1.6); } const ws = box(4.2, 1.2, .1, gl, .05, g, 0, 2.6, 1.4); ws.rotation.x = -.5; box(4.4, .12, .14, mat(0xd8d8de, { metalness: 1, roughness: .2 }), .04, g, 0, 3.2, 1.1); cyl(.5, .5, .1, mat(0x1a1a1a), 16, g, -.9, 2.7, .7).rotation.x = -1.1; }
   box(3.4, .2, .3, mat(0x2a2a2e), .05, g, 0, .85, 5.3); box(2.6, .12, .6, b, .05, g, 0, 2.05, -5.0);   // rejilla y alerón
   const plate = textPlane(1.8, .45, 140, 34, (c, w_, h) => { c.fillStyle = '#f4f4f4'; c.fillRect(0, 0, w_, h); c.fillStyle = '#1a4ab8'; c.fillRect(0, 0, 12, h); c.fillStyle = '#111'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('S·W 911', w_ / 2 + 6, h / 2 + 1); }); plate.position.set(0, 1.05, 5.62); g.add(plate);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; }
