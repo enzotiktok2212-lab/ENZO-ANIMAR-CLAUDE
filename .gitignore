@@ -115,3 +115,11 @@ pieces/kette/entrega/
 pieces/kette/node_modules
 pieces/kette/src/index.js
 pieces/kette/src/index_cover.js
+pieces/uhrmann/rv*/
+pieces/uhrmann/review*/
+pieces/uhrmann/renders/
+pieces/uhrmann/*.log
+pieces/uhrmann/entrega/
+pieces/uhrmann/node_modules
+pieces/uhrmann/src/index.js
+pieces/uhrmann/src/index_cover.js
