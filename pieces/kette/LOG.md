@@ -14,3 +14,6 @@ Rama `claude/trusting-heisenberg-s91urs`. Skill `.claude/skills/in-dieser-stadt/
 
 ## 02-12-2026 22:35 — Entregado
 Render a calidad máxima (ss, AO, sin DOF): 5799 fotogramas, 1080×1920, 193,3 s, −12,9 LUFS. Enviados vídeo + portada-1/2 + descripcion.md.
+
+## 03-12-2026 — Portadas rehechas
+El usuario: «esa portada está horrible». Nuevas con escenas propias (cover.mjs, ss=2, AO, sin DOF), centradas y nítidas: 1) «IN DIESER STADT / GIBT ES KEINEN BODEN», cadena desde abajo, círculo en ich; 2) noche, mamá colgada del pie de ich: «SIE HAT FÜR MICH / LOSGELASSEN».
