@@ -62,7 +62,7 @@ function vorgarten(p, x, z, ry, seed, o = {}) { const g = G(p, x, 0, z); g.rotat
   for (const yy of [.45, 1.1]) { box(7.6 - 1.6 - .2, .14, .08, pk, 0, g, -(7.6 + 1.6) / 2 + (o.dx ?? 0) / 2, yy, 2.32); box(7.6 - 1.6 - .2, .14, .08, pk, 0, g, (7.6 + 1.6) / 2 + (o.dx ?? 0) / 2, yy, 2.32); }
   // seto, arbusto con flores, buzón, cubos
   for (let i = 0; i < 6; i++) { const b = sphere(.9 + r() * .4, mat(0x3a7a32, { roughness: .95 }), g, -7 + i * .7 + (i > 2 ? 9.5 : 0), .8, -1.5 + r() * .5, 10, 8); b.scale.y = .8; if (i % 2) sphere(.18, mat(0xff5a8a), g, b.position.x + .3, 1.5, b.position.z + .7, 6, 5); }
-  const mb = G(g, (o.dx ?? 0) + 2.2, 0, 2.1); cyl(.08, .08, 2.4, mat(0x2a2a2a), 6, mb, 0, 1.2, 0); box(.8, .7, 1.1, mat(o.mbc ?? 0x2a5ad8, { roughness: .4, metalness: .2 }), .2, mb, 0, 2.6, 0); box(.5, .1, .1, mat(0xf4f4f4), 0, mb, 0, 2.75, .57);
+  const mb = G(g, (o.dx ?? 0) + 2.2, 0, 2.1); cyl(.08, .08, 2.4, mat(0x2a2a2a), 6, mb, 0, 1.2, 0); box(.8, .7, 1.1, mat(o.mbc ?? 0x2a5ad8, { roughness: .4, metalness: .2 }), .2, mb, 0, 2.6, 0); box(.5, .1, .1, mat(0xf4f4f4), 0, mb, 0, 2.75, .57); mb.traverse(o => { if (o.isMesh) o.userData.estorbo = true; });
   const bins = [0x3a3a42, 0x2a5ad8, 0x6a4a2a, 0xf8d020]; for (let i = 0; i < 2; i++) { const b = G(g, -6 + i * 1.5, 0, 1.3); box(1.2, 2, 1.2, mat(bins[(seed + i) % 4], { roughness: .55 }), .12, b, 0, 1, 0); box(1.3, .2, 1.35, mat(bins[(seed + i) % 4], { roughness: .5 }), .08, b, 0, 2.05, -.05); for (const s of [-1, 1]) cyl(.22, .22, .15, mat(0x1a1a1a), 10, b, s * .5, .22, -.6).rotation.z = PI / 2; }
   return shade(g); }
 function baum(p, x, z, s = 1, seed = 1) { const g = G(p, x, 0, z); const r = RNG(seed); cyl(.35 * s, .5 * s, 5 * s, M_.wood ? mat(0x6a4a30, { roughness: 1 }) : mat(0x6a4a30), 8, g, 0, 2.5 * s, 0);
@@ -90,7 +90,7 @@ export function strasse(scene) { const g = G(scene); const LAMPS = [];
   // enfrente (z = +12.5, miran a -z): vecinos y LA CASA ABANDONADA en x = 0
   [-54, -36, -18, 18, 36, 54].forEach((x, i) => { klinkerHaus(g, x, 12.5, PI, { wm: WM[i % 4], rm: RM[(i + 1) % 2], nr: 4 + i * 2, door: [0x2a3a6a, 0x6a2a2a, 0x2a5a3a][i % 3], cur: 0xf4f4f4, flw: i % 2 }); vorgarten(g, x, 9.8, PI, i + 9, { mbc: [0xd82a2a, 0x2a5ad8][i % 2] }); });
   const SPUK = spukhaus(g, 0, 12.5);
-  for (let x = -63; x <= 63; x += 18) { LAMPS.push(laterne(g, x + 9, -5, PI)); }
+  for (let x = -63; x <= 63; x += 18) { LAMPS.push(laterne(g, x, -5, PI)); }
   for (const [x, z, s] of [[-27, -9, 1.1], [27, -9, 1], [-9, 9.5, 1.05], [45, 9.5, 1.1], [-45, 9.3, .95], [63, -9, 1]]) baum(g, x, z, s, x | 0);
   // al fondo: más tejados y árboles (que no quede vacío)
   for (let i = 0; i < 16; i++) { const x = -150 + i * 20; klinkerHaus(g, x, -38, 0, { wm: WM[i % 4], rm: RM[i % 2], nr: 40 + i, h: 11 }); klinkerHaus(g, x + 10, 40, PI, { wm: WM[(i + 2) % 4], rm: RM[(i + 1) % 2], nr: 80 + i, h: 11 }); }

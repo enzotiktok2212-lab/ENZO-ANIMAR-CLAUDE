@@ -107,7 +107,7 @@ function hideAll() {
   FUNK.hide(); ST.HS.unser.userData.door.rotation.y = 0; spukLicht(ST.SPUK, false, 0); PW.lb.material.emissiveIntensity = 2;
   for (const c of [bernd, oma, ...HASEN]) orejas(c, 0, 'idle');
   SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; resetBursts(scene);
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0; FILL.intensity = 0;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0; FILL.intensity = 0; EZ.T.visible = true; EZ.CH.forEach(c => c.visible = true); SZ.duv.position.y = 2.9;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .34; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.16); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .3; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }

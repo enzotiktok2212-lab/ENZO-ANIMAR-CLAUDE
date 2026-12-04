@@ -9,20 +9,20 @@ shot(46.55, 'P', null, L => { strasse_(); const t = heinz(L, 2.6, 1.55, -7.4, -.
 shot(48.10, 'W', null, L => { strasse_(); const x = 14 + L.lt * 2.2; const t = heinz(L, x, .2, -6.6, PI / 2, { walk: 1, s: .8 }); crowdBox(L, 2, 30, 3, 5, 2, 8, { mode: 'walk' });
   const e = easeInOut(L.k); cam([x + 2, 2.6, -1.6], [x + .5, 1.6, -6.8], 46); }, [[0, 'pigeon_steps', .6]]);
 // 45 «der Stadt geklopft»: montaje: Heinz delante de tres puertas distintas (cortes rápidos dentro del plano)
-shot(49.10, 'F', null, L => { strasse_(); const k = Math.min(2, Math.floor(L.lt / .35)); const xs = [18, 36, -36]; const x = xs[k]; const t = heinz(L, x, .5, -8.6, PI, { s: .8, look: -.4 }); t.userData.H.rotation.x = -.5 + Math.abs(Math.sin(L.T * 20)) * .4;
-  if (k === 2) { openDoor(ST.HS.unser.userData.door, 0); } cam([x + 1.2, 2.8, -3.4], [x, 2.2, -9], 44); NB('ALLE TÜREN', L, .05, 'gold', .17, .85); }, [[0, 'knock_peck', .7], [.35, 'knock_peck', .7], [.7, 'knock_peck', .7]]);
+shot(49.10, 'F', null, L => { strasse_(); const k = Math.min(2, Math.floor(L.lt / .35)); const xs = [18, 36, -36]; const x = xs[k]; const t = heinz(L, x, .5, -8.6, PI * .75, { s: .8, look: -.4 }); t.userData.H.rotation.x = -.5 + Math.abs(Math.sin(L.T * 20)) * .4;
+  if (k === 2) { openDoor(ST.HS.unser.userData.door, 0); } cam([x + 3, 2.4, -5.4 + L.lt * .6], [x - .2, 1.9, -8.8], 44); NB('ALLE TÜREN', L, .05, 'gold', .17, .85); }, [[0, 'knock_peck', .7], [.35, 'knock_peck', .7], [.7, 'knock_peck', .7]]);
 // 46 «Heinz kann nicht klopfen»: primer plano: aletea contra la puerta… sin manos, no suena nada
-shot(50.15, 'R', null, L => { strasse_(); const t = heinz(L, .2, .5, -8.8, PI, { s: .9 }); t.userData.LG.forEach(l => l.rotation.x = 0); t.rotation.z = Math.sin(L.T * 18) * .08; HEINZ.children.forEach(o => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth === 1.8) o.rotation.x = .2 + Math.sin(L.T * 30) * .6; });
-  NB('KEINE HÄNDE', L, .2, 'red', .18, .9); const p = wpos(t); cam([p.x + 2.4, p.y + 2.2, p.z + 3.6], [p.x, p.y + 1.6, p.z - .4], 42); }, [[0, 'wings_flap', .7]]);
+shot(50.15, 'R', null, L => { strasse_(); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9 }); t.userData.LG.forEach(l => l.rotation.x = 0); t.rotation.z = Math.sin(L.T * 18) * .08; HEINZ.children.forEach(o => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth === 1.8) o.rotation.x = .2 + Math.sin(L.T * 30) * .6; });
+  NB('KEINE HÄNDE', L, .2, 'red', .18, .9); const p = wpos(t); cam([p.x + 3.4 - L.k * .5, p.y + 1.9, p.z + 1.4], [p.x, p.y + 1.4, p.z - .2], 42); }, [[0, 'wings_flap', .7]]);
 // 47 «Er steht einfach nur da»: Heinz quieto ante la puerta; el sol pasa (sombra larga)
-shot(51.45, 'S', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI, { s: .9, look: -.3 }); const e = easeInOut(L.k); cam([lerp(5, 3, e), 3.4, -2.4], [0, 2, -9], 46); }, [[0, 'clock_tick', .6]]);
+shot(51.45, 'S', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9, look: -.3 }); const e = easeInOut(L.k); cam([lerp(4.6, 3.4, e), 3, lerp(-5.4, -6, e)], [0, 1.7, -8.9], 46); }, [[0, 'clock_tick', .6]]);
 // 48 «und wartet»: reloj en pantalla gira rápido: WARTET…
-shot(52.40, 'I', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI, { s: .9 }); t.userData.H.rotation.y = Math.sin(L.T * 3) * .5; NB('WARTET…', L, .1, 'big', .17, .9);
-  const p = wpos(t); cam([p.x - 2.4, p.y + 1.6, p.z + lerp(4.6, 3.6, L.k)], [p.x, p.y + 1.4, p.z], 42); }, [[0, 'clock_tick', .6], [.4, 'cricket', .5]]);
+shot(52.40, 'I', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9 }); t.userData.H.rotation.y = Math.sin(L.T * 3) * .5; NB('WARTET…', L, .1, 'big', .17, .9);
+  const p = wpos(t); cam([p.x + 3, p.y + 1.5, p.z + lerp(2.6, 1.8, L.k)], [p.x, p.y + 1.3, p.z], 42); }, [[0, 'clock_tick', .6], [.4, 'cricket', .5]]);
 // 49 «Niemand hat aufgemacht»: ya es de noche; la puerta sigue cerrada, Heinz dormido delante; GEÖFFNET: 0
-shot(53.30, 'B', null, L => { strasse_(true); const t = heinz(L, .2, .5, -8.8, PI, { s: .9, look: .5 }); t.userData.H.position.y = 2.1; NB('GEÖFFNET: 0', L, .2, 'red', .17, .9); const e = easeInOut(L.k); cam([lerp(-4, -2, e), 4, lerp(-1, -2.4, e)], [0, 2.4, -9], 46); }, [[0, 'cricket', .6], [.2, 'buzzer_wrong', .5]]);
+shot(53.30, 'B', null, L => { strasse_(true); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9, look: .5 }); NB('GEÖFFNET: 0', L, .2, 'red', .17, .9); const e = easeInOut(L.k); cam([lerp(4.4, 3.2, e), 3.4, lerp(-4.6, -5.6, e)], [0, 1.8, -8.9], 46); }, [[0, 'cricket', .6], [.2, 'buzzer_wrong', .5]]);
 // 50 «Dann habe ich am letzten Freitag gedacht»: yo, en mi cuarto de día, pensando (mano en la barbilla); bocadillo con la escalera
-shot(54.65, 'Z', null, L => { inside(1, 30); use('SZ'); const k = put(ich, SX + 2, 0, -2, -.3); act(k, L, [[0, { aRx: 1.9, aRe: 2.2, aRz: -.3, headX: -.1, headY: Math.sin(L.T * 2) * .2 }]]); cara(k, L.T, { expr: 'confused', mouth: lips(L, 54.65, 56.6, 'flat') });
+shot(54.65, 'Z', null, L => { inside(1, 30); use('SZ'); const k = put(ich, SX + 7.4, 0, 3, -.3); act(k, L, [[0, { aRx: 1.9, aRe: 2.2, aRz: -.3, headX: -.1, headY: Math.sin(L.T * 2) * .2 }]]); cara(k, L.T, { expr: 'confused', mouth: lips(L, 54.65, 56.6, 'flat') });
   if (at(L, .3)) bubble(k, 'FREITAG…', (L.lt - .3) * 3, 1.6); const e = easeInOut(L.k); caraHase(k, 6, .4, .6, 42, L.k, 5); }, [[.3, 'bubble', .5]]);
 // 51 «gedacht» (2): flash de recuerdo: la escalera apoyada en la casa, en sepia
 shot(55.50, 'F', null, L => { strasse_(); BW = .8; show(LEITER, 5, 0, -9.4, 0).rotation.x = -.24; const e = easeInOut(L.k); cam([lerp(10, 8, e), 5, lerp(2, 0, e)], [5, 5, -10], 46); NB('LETZTER FREITAG', L, .05, 'big', .17, .8); }, [[0, 'flashback', .7]]);

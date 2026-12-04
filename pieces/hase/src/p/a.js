@@ -9,7 +9,7 @@ shot(0, 'Z', 'hook', L => { day('residential_garden'); use('FH'); const gr = FH.
 // 2 «kommst du nach deinem Tod»: primer plano de la tumba: la tierra se abre y asoma un conejo gris claro (orejas primero)
 shot(.90, 'W', null, L => { day('residential_garden'); use('FH'); const g0 = FH.GR[4]; const up = easeOut(kk(L, .05, .7)); const c = hase(H_(6), L, g0.x, lerp(-3.2, -.2, up), g0.z + .2, 0, { ears: up < .9 ? 'up' : 'flap' });
   act(c, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .3, aRz: .3 }], [.7, { aLx: .4, aRx: 1.4, aRz: -.2, aRe: 1.4 }]]); cara(c, L.T, { expr: at(L, .7) ? 'happy' : 'shock', mouth: at(L, .7) ? 'open_smile' : 'o' });
-  dust(V(g0.x, 0, g0.z + .5), .05, L.lt + .05, 18, 1); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(8.5, 7.5, e)], [g0.x, 2.2, g0.z], 44); },
+  dust(V(g0.x, 0, g0.z + .5), .03, L.lt + .05, 7, .6); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(11.5, 10, e)], [g0.x, 2, g0.z], 44); },
   [[.05, 'dirt', .8], [.7, 'boing', .5]]);
 // 3 «als Hase zurück»: en la calle, un abuelo con bastón se convierte en conejo con una nube mágica
 shot(1.97, 'F', 'punch', L => { strasse_(); const p = V(-8, 0, 2); const t = .32; if (!at(L, t)) { const o = put(OLD[0], p.x, 0, p.z, .3); act(o, L, [[0, walkP(L.T, 0)]]); cara(o, L.T, { expr: 'happy' }); }
@@ -55,10 +55,10 @@ shot(10.40, 'C', 'punch', L => { day('residential_garden'); use('FH'); const g =
 shot(11.20, 'I', null, L => { day('residential_garden'); use('FH'); const g = FH.GR[5]; const c = hase(bernd, L, g.x, 0, g.z + 2, 0, { ears: 'idle' }); act(c, L, [[0, { headZ: Math.sin(L.T * 5) * .12, headY: Math.sin(L.T * 2.5) * .15 }]]); cara(c, L.T, { expr: 'angry', mouth: Math.sin(L.T * 10) > 0 ? 'frown' : 'flat' });
   const hh = hp(c); cam([hh.x + lerp(.6, -.4, L.k), hh.y + .55, hh.z + lerp(3.4, 2.8, L.k)], [hh.x, hh.y + .35, hh.z], 40); NB('DERSELBE SCHNURRBART', L, .05, 'big', .18, .75); }, [[.1, 'boing', .4]]);
 // 12 comparación: foto enmarcada de Bernd en vida junto al conejo (los dos con el mismo bigote)
-shot(12.05, 'W', null, L => { inside(1, 34); use('EZ'); const c = hase(bernd, L, EZX - 2.2, 0, -6, .25, { ears: 'grumpy' }); act(c, L, [[0, { aLx: 1.4, aLe: 1.8, aLz: -.3, aRx: .2 }]]); cara(c, L.T, { expr: 'angry', mouth: 'frown' });
+shot(12.05, 'W', null, L => { inside(1, 34); use('EZ'); sinTisch(); const c = hase(bernd, L, EZX - 2.2, 0, -6, .25, { ears: 'grumpy' }); act(c, L, [[0, { aLx: 1.4, aLe: 1.8, aLz: -.3, aRx: .2 }]]); cara(c, L.T, { expr: 'angry', mouth: 'frown' });
   const m = put(berndM, EZX + 2.6, 0, -6.6, -.25); act(m, L, [[0, { aLx: 1.3, aLe: 1.8, aLz: -.3, aRx: .2 }]]); cara(m, L.T, { expr: 'angry', mouth: 'frown' }); m.root.scale.setScalar(.85);
   if (at(L, .1)) badge3('tag', 'FRÜHER', hp(m).add(V(0, 2.8, 0)), (L.lt - .1) * 3, .8); if (at(L, .25)) badge3('tag', 'JETZT', hp(c).add(V(0, 2.6, 0)), (L.lt - .25) * 3, .8);
-  const e = easeInOut(L.k); cam([EZX + lerp(-1, .6, e), 4.6, lerp(4, 3, e)], [EZX + .2, 3.6, -6.2], 46); }, [[.1, 'pop', .6], [.25, 'pop', .6]]);
+  const e = easeInOut(L.k); cam([EZX + lerp(-1, .6, e), 4.6, lerp(7, 6, e)], [EZX + .2, 3.4, -6.2], 46); }, [[.1, 'pop', .6], [.25, 'pop', .6]]);
 // 13 «Derselbe grimmige Blick»: cara gruñona en primer plano, una oreja doblada, ceño que baja
 shot(12.80, 'R', null, L => { day('residential_garden'); use('FH'); const g = FH.GR[5]; const c = hase(bernd, L, g.x, 0, g.z + 2, -.15, { ears: 'grumpy' }); act(c, L, [[0, { headX: .08, aLx: 1.3, aRx: 1.3, aLz: -.55, aRz: -.55, aLe: 1.6, aRe: 1.6 }], [.5, { headX: .18, headY: -.15, aLx: 1.3, aRx: 1.3, aLz: -.55, aRz: -.55, aLe: 1.6, aRe: 1.6 }]]);
   cara(c, L.T, { eyes: at(L, .5) ? 'squint' : 'angry', mouth: 'frown', noBlink: true }); NB('DERSELBE BLICK', L, .15, 'red', .19, .85); caraHase(c, 3.6, .1, -.4, 40, L.k, 3.0); }, [[.5, 'grumble', .6]]);
@@ -73,10 +73,10 @@ shot(15.30, 'P', 'punch', L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i)
 // 16 «Jetzt ist sie ein Hase»: Oma salta entre las mesas, los abuelos sonríen y le hacen sitio
 shot(16.30, 'S', null, L => { inside(1, 30); use('BI'); const c = hase(oma, L, BX - 4 + L.lt * 3.4, 0, 1.8, PI / 2, { ears: 'flap' }); hop(c, L, 0, .8, 2.6); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' });
   [[0, -11, -.2], [1, -7, -.2], [2, 7, -.2], [3, 11, -.2]].forEach(([i, x]) => { const o = sit(OLD[i], BX + x, 2.4, -.6, 0, L, { aLx: .9, aRx: .9, aLe: 1.2, aRe: 1.2 }); cara(o, L.T, { expr: 'happy', mouth: 'open_smile' }); });
-  const e = easeInOut(L.k); cam([BX + lerp(-3, 1, e), 4.6, 10], [BX - 2 + L.lt * 3.4, 2.6, 1.8], 46); }, [[.1, 'boing', .4], [.5, 'boing', .4]]);
+  const e = easeInOut(L.k); cam([BX - 4 + L.lt * 3.4 + lerp(-1, 1, e), 4.6, 11], [BX - 4 + L.lt * 3.4, 2.4, 1.8], 46); }, [[.1, 'boing', .4], [.5, 'boing', .4]]);
 // 17 «im Bingosaal»: plano general de la sala llena, bombo girando, bombillas
 shot(17.30, 'G', null, L => { inside(1, 30); use('BI'); BI.cage.rotation.y = L.T * 3; BI.cage.rotation.x = L.T * 1.3; BI.BALLS.forEach((b, i) => b.position.set(Math.sin(L.T * 4 + i * 2) * 1, 3.6 + Math.cos(L.T * 5 + i) * 1, Math.cos(L.T * 3 + i * 1.7) * 1)); BI.BUL.forEach((b, i) => b.material.emissiveIntensity = 1 + (Math.sin(L.T * 10 + i * .7) > 0 ? 1.8 : 0));
-  OLD.forEach((o, i) => { if (i > 6) return; sit(o, BX + [-14, -10, -6, 6, 10, 14, -12][i], 2.4, [-.6, -.6, -.6, -.6, -.6, -.6, 7.4][i], [0, 0, 0, 0, 0, 0, PI][i], L, { aLx: .9, aRx: 1 + Math.sin(L.T * 3 + i) * .2, aLe: 1.2, aRe: 1.2 }); cara(o, L.T, { expr: 'happy' }); });
+  OLD.forEach((o, i) => { if (i > 3) return; sit(o, BX + [-5.5, -3, 3, 5.5][i], 2.4, 1, 0, L, { aLx: .9, aRx: 1 + Math.sin(L.T * 3 + i) * .2, aLe: 1.2, aRe: 1.2 }); cara(o, L.T, { expr: 'happy' }); });
   const c = hase(oma, L, BX - 1, 0, -2.8, 0); act(c, L, [[0, { aRx: 1.3, aRe: 1 }]]); cara(c, L.T, { expr: 'happy' }); NB('BINGOSAAL', L, .15, 'gold', .16, .9);
   const e = easeInOut(L.k); cam([BX + lerp(-6, 6, e), 9, 15], [BX, 4, -6], 52); }, [[0, 'crowd_murmur', .5], [.2, 'bingo_balls', .6]]);
 // 18 «und gewinnt trotzdem»: Oma de pie sobre la mesa con el cartón lleno; las bombillas se vuelven locas
@@ -85,6 +85,6 @@ shot(18.15, 'F', null, L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i) =>
   [[0, 7.5], [1, 14.5]].forEach(([i, x]) => { const o = sit(OLD[i + 2], BX + x, 2.4, 7.6, PI, L, { aLx: 1.3, aRx: 1.3, aLz: -.2, aRz: -.2, aLe: 1.3, aRe: 1.3 }); o.root.rotation.y = 0; o.root.position.z = 4.2; cara(o, L.T, { expr: 'shock', mouth: 'o' }); });
   funk(L, V(BX + 11, 7, 6), .15); NB('GEWINNT!', L, .2, 'green', .17, 1); const e = easeOut(L.k); cam([BX + 11 + lerp(-2, 0, e), lerp(5, 6.5, e), 6 + lerp(11, 9, e)], [BX + 11, 5.4, 6], 46); }, [[.15, 'win', .8], [.2, 'cheer', .5]]);
 // 19 «jeden Sonntag»: lluvia de confeti, todos aplauden; calendario con los domingos marcados
-shot(19.05, 'I', null, L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i) => b.material.emissiveIntensity = (Math.sin(L.T * 16 + i) > 0 ? 2.6 : .6)); const c = hase(oma, L, BX, 3.4, -2, 0, { ears: 'flap' }); act(c, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5 }]]); hop(c, L, 3.4, .5, 3.2); cara(c, L.T, { eyes: 'happy', mouth: 'laugh' });
-  [-8, -4, 4, 8].forEach((x, i) => { const o = put(OLD[i], BX + x, 0, 1.5, -Math.sign(x) * .4); const j = Math.sin(L.T * 14 + i); act(o, L, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.2 - j * .25, aRz: -.2 - j * .25, aLe: 1.3, aRe: 1.3 }]]); cara(o, L.T, { expr: 'joy' }); });
-  funk(L, V(BX - 3, 8, -2), 0); funk(L, V(BX + 3, 8, -2), .15); NB('JEDEN SONNTAG', L, .1, 'gold', .17, .9); const e = easeInOut(L.k); cam([BX, lerp(6, 6.6, e), lerp(13, 11, e)], [BX, 4.6, -2], 48); }, [[0, 'clap', .6], [.1, 'confetti', .6]]);
+shot(19.05, 'I', null, L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i) => b.material.emissiveIntensity = (Math.sin(L.T * 16 + i) > 0 ? 2.6 : .6)); const c = hase(oma, L, BX + 11, 3.4, -2, 0, { ears: 'flap' }); act(c, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5 }]]); hop(c, L, 3.4, .5, 3.2); cara(c, L.T, { eyes: 'happy', mouth: 'laugh' });
+  [-8, -4, 4, 8].forEach((x, i) => { const o = put(OLD[i], BX + 11 + x * .75, 0, 1.5, -Math.sign(x) * .4); const j = Math.sin(L.T * 14 + i); act(o, L, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.2 - j * .25, aRz: -.2 - j * .25, aLe: 1.3, aRe: 1.3 }]]); cara(o, L.T, { expr: 'joy' }); });
+  funk(L, V(BX + 8, 8, -2), 0); funk(L, V(BX + 14, 8, -2), .15); NB('JEDEN SONNTAG', L, .1, 'gold', .17, .9); const e = easeInOut(L.k); cam([BX + 11, lerp(6, 6.6, e), lerp(13, 11, e)], [BX + 11, 4.6, -2], 48); }, [[0, 'clap', .6], [.1, 'confetti', .6]]);
