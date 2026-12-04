@@ -17,7 +17,42 @@ Aplicado aqui: mesmo formato de uma frase por nome, gancho «seus antepassados�
 mais comuns do Brasil pedidos pelo usuário. Para ~60–65 s: **17 sobrenomes** (ritmo da referência ≈ 3,5 s por nome),
 168 palavras.
 
-## v4 (vigente) — texto pra colar no ElevenLabs (v3, com tags)
+## v5 (vigente, 2026-12-04) — as MESMAS 6 situações da referência, cada uma com uma polêmica (menos o gancho)
+
+Pedido do usuário: manter as situações do vídeo de referência na mesma ordem; o sobrenome pode mudar; acrescentar uma
+polêmica em cada situação, menos no gancho; ~1 min. 167 palavras → ~60 s.
+
+[curious] Se o seu sobrenome é Correia… [short pause] seus antepassados podem ter pisado couro em xixi. [disgusted] É sério: o xixi amolecia o couro… e alguém tinha que entrar na tina.
+
+[deadpan] Carneiro e Cordeiro? O couro vinha deles… mesmo trabalho fedido. [dramatic] E o fedor era tanto que muita cidade mandava os curtumes pra fora dos muros. [amused] Ou seja: tem família que foi expulsa… pelo cheiro.
+
+[mysterious] Barbeiro? Parece que só cortava cabelo… [short pause] mas era o cirurgião da vila: arrancava dente, fazia sangria e ainda fazia a barba. [deadpan] E o médico estudado? Muitas vezes nem encostava no paciente.
+
+[impressed] Copeiro? Cuidava do vinho do rei. [dramatic] E tinha que provar antes dele… pra ver se não estava envenenado. [playful] Melhor emprego do castelo… ou o pior?
+
+[dramatic] Marechal? Hoje é o posto mais alto do Exército… mas começou como o criado que cuidava dos cavalos. [amused] Então o Marechal Deodoro, que proclamou a República… tinha título de cavalariço.
+
+[playful] E Bezerra? Nem era o bezerro. Era a bezerra… a fêmea. [deadpan] Ou seja: muito cabra macho do Nordeste tem sobrenome de… vaquinha.
+
+### Situação por situação
+
+| # | Referência | Aqui | Polêmica acrescentada | Cena | Placa |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Walker: pisava pano em xixi | Correia: pisava couro em xixi (gancho, sem polêmica) | — | Homem dentro da tina de madeira pisando couro, fumacinha verde; vizinha vira o penico, «ECA!», seta «XIXI!» | CORREIA = COURO |
+| 2 | Fuller e Tucker: mesmo trabalho fedido | Carneiro e Cordeiro: o couro vinha deles, mesmo fedor | curtumes expulsos pra fora dos muros «pelo cheiro» | Os três na mesma tina; guarda aponta pra porta da muralha, todos saem tampando o nariz | CARNEIRO / CORREIA / CORDEIRO |
+| 3 | Leach: parecia ruim, era médico | Barbeiro: parecia só cabelo, era cirurgião | o médico estudado nem encostava no paciente | Barbeiro com navalha e alicate tirando dente; médico de toga lendo livro de longe | BARBEIRO = CIRURGIÃO |
+| 4 | Butler: cuidava do vinho | Copeiro: cuidava do vinho do rei | provava antes por causa de veneno: melhor ou pior emprego? | Copeiro serve o rei, prova, faz careta… e sorri | COPEIRO = VINHO DO REI |
+| 5 | Marshall: começou cuidando de cavalo | Marechal: hoje posto mais alto, começou cuidando de cavalo | Marechal Deodoro tinha «título de cavalariço» | Estábulo, cavalo «IIIRRÍ!» → estátua de general com quepe e cavalo | MARECHAL = CRIADO DOS CAVALOS |
+| 6 | Baxter: era a padeira (virada de gênero) | Bezerra: era a bezerra, a fêmea (virada de gênero) | cabra macho do Nordeste com sobrenome de «vaquinha» | Vaqueiro de chapéu de couro todo machão; bezerrinha com laço lambe a cara dele | BEZERRA = A BEZERRA |
+
+Fontes: urina usada para amolecer/depilar couro e curtumes afastados das cidades pelo cheiro; barbeiros-cirurgiões
+medievais (dentes, sangria) enquanto o físico universitário diagnosticava sem operar; copeiro(-mor), ofício da corte
+que servia e provava o vinho do rei; marechal < franco *marhskalk* «criado dos cavalos», Deodoro da Fonseca era
+marechal; bezerra = feminino de bezerro.
+
+---
+
+## v4 (substituída) — texto pra colar no ElevenLabs (v3, com tags)
 
 [curious] Se o seu sobrenome é Santos… [short pause] seus antepassados talvez nem tivessem sobrenome. Ganharam no batismo.
 
