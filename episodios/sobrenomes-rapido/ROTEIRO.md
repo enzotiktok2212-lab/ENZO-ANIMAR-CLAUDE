@@ -1,11 +1,63 @@
 # Roteiro — «Sobrenomes em 20 segundos» (PT-BR, remake curto)
 
-Remake PT-BR da referência curta (21,5 s, @mud.and.crowns; transcrição em `referencia-en.txt`): 6 sobrenomes, um por
-cena, selo «NOME #n», legenda grande com a palavra-chave em amarelo e placa de madeira com o nome + faixa «= significado».
-Sobrenomes NOVOS (nenhum da parte longa `episodios/sobrenomes/`). Gancho nojento no #1 como a referência (xixi), par
-«mesmo trabalho» no #2, «parece ruim mas não é» no #3, ofício no #4 e #5, virada engraçada no #6. Duração-alvo ~21 s.
-Voz: Will (ElevenLabs), gerada pelo usuário.
+Remake PT-BR da referência curta (21,5 s, @mud.and.crowns; transcrição em `referencia-en.txt`) com a estrutura da
+parte longa: selo «NOME #n», legenda grande com a palavra-chave em amarelo, placa de madeira com o nome + faixa
+«= significado». Pedido do usuário (2026-12-04): só os sobrenomes **mais comuns do Brasil** e, em cada um, uma
+situação **polêmica** que faça a pessoa querer comentar (defender o próprio sobrenome, discutir S ou Z, mito ou
+verdade). Duração-alvo ~22–25 s. Voz: Will (ElevenLabs), gerada pelo usuário.
 
+## v2 — texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se o seu sobrenome é Silva… [short pause] ele quer dizer selva. [deadpan] O sobrenome mais comum do Brasil é literalmente "família do mato".
+
+[mysterious] Oliveira e Pereira? Dizem que eram judeus fugindo da Inquisição… [short pause] mas muito historiador jura que é lenda.
+
+[deadpan] Souza? Em Portugal hoje se escreve com S. O Z… ficou no Brasil.
+
+[impressed] Almeida vem do árabe. Quer dizer… a mesa.
+
+[dramatic] Martins? Vem de Marte… o deus romano da guerra.
+
+[amused] No fim, o Brasil se divide em dois: os Silva, que vieram do mato… [short pause] e os Santos, que só nasceram num feriado.
+
+## v2 — na tela
+
+| # | Legenda (amarelo = destaque) | Cena | Placa |
+| --- | --- | --- | --- |
+| 1 | SE O SEU SOBRENOME É **SILVA**… → «**FAMÍLIA DO MATO**» | Família saindo do mato fechado com folhas na cabeça; contador «Nº 1 DO BRASIL» | SILVA = SELVA |
+| 2 | **OLIVEIRA** E **PEREIRA**? **MITO** OU VERDADE? | Família com malas fugindo à noite entre oliveiras e pereiras, tochas ao longe → selo «LENDA?» carimbado | OLIVEIRA / PEREIRA |
+| 3 | **SOUZA**? COM **S** OU COM **Z**? | Escrivão português escreve «SOUSA»; navio cruza o mar e o S vira Z na placa, dois vizinhos discutindo | SOUZA ≠ SOUSA |
+| 4 | **ALMEIDA** VEM DO **ÁRABE** | Mercador árabe com mesa enorme cheia de comida, família Almeida se senta | ALMEIDA = A MESA |
+| 5 | **MARTINS**? DE **MARTE**, O DEUS DA GUERRA | Céu vermelho, guerreiro romano com elmo, trovão, planeta Marte atrás | MARTINS = MARTE |
+| 6 | O BRASIL SE DIVIDE EM DOIS: **SILVA** × **SANTOS** | Praça dividida ao meio: Silvas com folhas × Santos com auréola e calendário «1º DE NOVEMBRO», placar «VS» | SILVA × SANTOS |
+
+Polêmica em cada nome (pra gerar comentário sem pedir): orgulho ferido (Silva «do mato»), mito ou verdade (judeus
+da Inquisição), S ou Z (Souza), «sou árabe?» (Almeida), deus pagão (Martins), e o fecho «Silva × Santos» que faz
+cada um escolher um lado.
+
+## v2 — fontes (aproximadas)
+
+- Silva < latim *silva* «floresta, selva»; o mais comum do Brasil. Santos: Dia de Todos os Santos (1º de novembro);
+  2º mais comum.
+- Oliveira, Pereira (e Carvalho…): a tese de que sobrenomes de árvores eram de cristãos-novos (judeus convertidos à
+  força em 1497) é popular, mas genealogistas e historiadores a consideram um mito/generalização: o vídeo diz isso.
+- Sousa: grafia atual em Portugal; «Souza» é a grafia antiga que se manteve no Brasil.
+- Almeida < árabe *al-mā'ida* «a mesa» (planalto).
+- Martins: patronímico de Martinho < latim *Martinus*, de Marte.
+
+## Descrição (rascunho v2)
+
+Seu sobrenome tem uma origem… polêmica 😳🌳⚔️
+
+Silva é do mato, Souza era com S, Almeida é árabe… e Martins vem de um deus da guerra.
+
+Time Silva ou time Santos? 👇
+
+#sobrenome #silva #santos #souza #curiosidades #historia #brasil #fyp
+
+---
+
+# v1 (substituída) — sobrenomes menos comuns
 ## Texto pra colar no ElevenLabs (v3, com tags)
 
 [curious] Se o seu sobrenome é Correia… [short pause] seus antepassados podem ter amolecido couro em xixi.
