@@ -328,7 +328,7 @@ shot(15.30, 'P', 'punch', L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i)
   attach(DAUBER, c.aR.hand, [0, -.6, .3], [PI, 0, 0], .9); act(c, L, [[0, { aRx: .5, aLx: .5 }], [.2, { aRx: 2.8, aRz: -.2, aLx: 1.6, aLe: .6, headX: -.15 }, { anti: 1 }]]); cara(c, L.T, { eyes: 'happy', mouth: 'open_smile' });
   if (at(L, .25)) bubble(c, 'BINGO!', (L.lt - .25) * 3, 1.6); caraHase(c, 4.8, .3, .5, 42, L.k, 4.2); }, [[.25, 'ding', .8], [.3, 'bubble', .5]]);
 // 16 «Jetzt ist sie ein Hase»: Oma salta entre las mesas, los abuelos sonríen y le hacen sitio
-shot(16.30, 'S', null, L => { inside(1, 30); use('BI'); const c = hase(oma, L, BX - 4 + L.lt * 3.4, 0, 1.8, PI / 2, { ears: 'flap' }); hop(c, L, 0, .8, 2.6); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' });
+shot(16.30, 'S', null, L => { inside(1, 30); use('BI'); const c = hase(oma, L, BX - 4 + L.lt * 3.4, 0, 1.8, PI / 2 - .7, { ears: 'flap' }); hop(c, L, 0, .8, 2.6); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' });
   [[0, -11, -.2], [1, -7, -.2], [2, 7, -.2], [3, 11, -.2]].forEach(([i, x]) => { const o = sit(OLD[i], BX + x, 2.4, -.6, 0, L, { aLx: .9, aRx: .9, aLe: 1.2, aRe: 1.2 }); cara(o, L.T, { expr: 'happy', mouth: 'open_smile' }); });
   const e = easeInOut(L.k); cam([BX - 4 + L.lt * 3.4 + lerp(-1, 1, e), 4.6, 11], [BX - 4 + L.lt * 3.4, 2.4, 1.8], 46); }, [[.1, 'boing', .4], [.5, 'boing', .4]]);
 // 17 «im Bingosaal»: plano general de la sala llena, bombo girando, bombillas
@@ -441,15 +441,15 @@ shot(48.10, 'W', null, L => { strasse_(); const x = 14 + L.lt * 2.2; const t = h
 shot(49.10, 'F', null, L => { strasse_(); const k = Math.min(2, Math.floor(L.lt / .35)); const xs = [18, 36, -36]; const x = xs[k]; const t = heinz(L, x, .5, -8.6, PI * .75, { s: .8, look: -.4 }); t.userData.H.rotation.x = -.5 + Math.abs(Math.sin(L.T * 20)) * .4;
   if (k === 2) { openDoor(ST.HS.unser.userData.door, 0); } cam([x + 3, 2.4, -5.4 + L.lt * .6], [x - .2, 1.9, -8.8], 44); NB('ALLE TÜREN', L, .05, 'gold', .17, .85); }, [[0, 'knock_peck', .7], [.35, 'knock_peck', .7], [.7, 'knock_peck', .7]]);
 // 46 «Heinz kann nicht klopfen»: primer plano: aletea contra la puerta… sin manos, no suena nada
-shot(50.15, 'R', null, L => { strasse_(); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9 }); t.userData.LG.forEach(l => l.rotation.x = 0); t.rotation.z = Math.sin(L.T * 18) * .08; HEINZ.children.forEach(o => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth === 1.8) o.rotation.x = .2 + Math.sin(L.T * 30) * .6; });
-  NB('KEINE HÄNDE', L, .2, 'red', .18, .9); const p = wpos(t); cam([p.x + 3.4 - L.k * .5, p.y + 1.9, p.z + 1.4], [p.x, p.y + 1.4, p.z - .2], 42); }, [[0, 'wings_flap', .7]]);
+shot(50.15, 'R', null, L => { strasse_(); const t = heinz(L, .2, .5, -8.8, PI * 1.25, { s: .9 }); t.userData.LG.forEach(l => l.rotation.x = 0); t.rotation.z = Math.sin(L.T * 18) * .08; HEINZ.children.forEach(o => { if (o.isMesh && o.geometry.parameters && o.geometry.parameters.depth === 1.8) o.rotation.x = .2 + Math.sin(L.T * 30) * .6; });
+  NB('KEINE HÄNDE', L, .2, 'red', .18, .9); const p = wpos(t); cam([p.x - 4.2 + L.k * .6, p.y + 2, p.z + 2], [p.x, p.y + 1.3, p.z - .2], 44); }, [[0, 'wings_flap', .7]]);
 // 47 «Er steht einfach nur da»: Heinz quieto ante la puerta; el sol pasa (sombra larga)
-shot(51.45, 'S', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9, look: -.3 }); const e = easeInOut(L.k); cam([lerp(4.6, 3.4, e), 3, lerp(-5.4, -6, e)], [0, 1.7, -8.9], 46); }, [[0, 'clock_tick', .6]]);
+shot(51.45, 'S', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * 1.25, { s: .9, look: -.3 }); const e = easeInOut(L.k); cam([lerp(-5.4, -4.2, e), 3, lerp(-4.8, -5.6, e)], [0, 1.7, -8.9], 46); }, [[0, 'clock_tick', .6]]);
 // 48 «und wartet»: reloj en pantalla gira rápido: WARTET…
-shot(52.40, 'I', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9 }); t.userData.H.rotation.y = Math.sin(L.T * 3) * .5; NB('WARTET…', L, .1, 'big', .17, .9);
-  const p = wpos(t); cam([p.x + 3, p.y + 1.5, p.z + lerp(2.6, 1.8, L.k)], [p.x, p.y + 1.3, p.z], 42); }, [[0, 'clock_tick', .6], [.4, 'cricket', .5]]);
+shot(52.40, 'I', null, L => { gold(); use('ST'); const t = heinz(L, .2, .5, -8.8, PI * 1.25, { s: .9 }); t.userData.H.rotation.y = Math.sin(L.T * 3) * .5; NB('WARTET…', L, .1, 'big', .17, .9);
+  const p = wpos(t); cam([p.x - 3.8, p.y + 1.6, p.z + lerp(3.2, 2.4, L.k)], [p.x, p.y + 1.3, p.z], 44); }, [[0, 'clock_tick', .6], [.4, 'cricket', .5]]);
 // 49 «Niemand hat aufgemacht»: ya es de noche; la puerta sigue cerrada, Heinz dormido delante; GEÖFFNET: 0
-shot(53.30, 'B', null, L => { strasse_(true); const t = heinz(L, .2, .5, -8.8, PI * .75, { s: .9, look: .5 }); NB('GEÖFFNET: 0', L, .2, 'red', .17, .9); const e = easeInOut(L.k); cam([lerp(4.4, 3.2, e), 3.4, lerp(-4.6, -5.6, e)], [0, 1.8, -8.9], 46); }, [[0, 'cricket', .6], [.2, 'buzzer_wrong', .5]]);
+shot(53.30, 'B', null, L => { strasse_(true); const t = heinz(L, .2, .5, -8.8, PI * 1.25, { s: .9, look: .5 }); NB('GEÖFFNET: 0', L, .2, 'red', .17, .9); const e = easeInOut(L.k); cam([lerp(-5, -3.8, e), 3.4, lerp(-4.2, -5.2, e)], [0, 1.8, -8.9], 46); }, [[0, 'cricket', .6], [.2, 'buzzer_wrong', .5]]);
 // 50 «Dann habe ich am letzten Freitag gedacht»: yo, en mi cuarto de día, pensando (mano en la barbilla); bocadillo con la escalera
 shot(54.65, 'Z', null, L => { inside(1, 30); use('SZ'); const k = put(ich, SX + 7.4, 0, 3, -.3); act(k, L, [[0, { aRx: 1.9, aRe: 2.2, aRz: -.3, headX: -.1, headY: Math.sin(L.T * 2) * .2 }]]); cara(k, L.T, { expr: 'confused', mouth: lips(L, 54.65, 56.6, 'flat') });
   if (at(L, .3)) bubble(k, 'FREITAG…', (L.lt - .3) * 3, 1.6); const e = easeInOut(L.k); caraHase(k, 6, .4, .6, 42, L.k, 5); }, [[.3, 'bubble', .5]]);
@@ -458,16 +458,16 @@ shot(55.50, 'F', null, L => { strasse_(); BW = .8; show(LEITER, 5, 0, -9.4, 0).r
 // 52 «Bernd ist von der Leiter gefallen»: (sepia) se cae otra vez, en cámara lenta
 shot(56.60, 'G', null, L => { strasse_(); BW = .8; const lad = show(LEITER, 5, 0, -9.4, 0); lad.rotation.x = -.24; const ft = clamp(L.lt * .55, 0, .62); const b = put(berndM, 5, 0, -9); const y = Math.max(.5, 6 - 9.8 * ft * ft * 1.7);
   b.root.position.set(5 + ft * 2.2, y, -9 + ft * 3.4); b.root.rotation.set(-ft * 2.4, PI, ft * 1.4); act(b, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .8, aRz: .8, lLx: .8 }]]); cara(b, L.T, { expr: 'shock', mouth: 'o' });
-  cam([14, 4.8, 4], [6, lerp(5, 3, L.k), -8.4], 50); }, [[0, 'whoosh_down', .7]]);
+  cam([12.5, 4.8, 5], [6, lerp(5, 3, L.k), -8.4], 50); }, [[0, 'whoosh_down', .7]]);
 // 53 «Die Leiter war top – nagelneu»: la escalera Hailo brilla, destellos
-shot(57.95, 'I', null, L => { day(); use('ST'); const lad = show(LEITER, 3, 0, -9.4, 0); lad.rotation.x = -.24; lad.rotation.y = Math.sin(L.T) * .05; funk(L, wpos(lad).add(V(0, 6, 1)), .1); NB('NAGELNEU', L, .2, 'cyan', .17, 1);
-  const e = easeInOut(L.k); cam([3 + lerp(4, 2, e), lerp(3, 7, e), -2], [3, lerp(3, 6, e), -10], 48); }, [[.1, 'sparkle', .8]]);
+shot(57.95, 'I', null, L => { day(); use('ST'); const lad = show(LEITER, 5, 0, -9.4, 0); lad.rotation.x = -.24; lad.rotation.y = Math.sin(L.T) * .05; funk(L, wpos(lad).add(V(0, 6, 1)), .1); NB('NAGELNEU', L, .2, 'cyan', .17, 1);
+  const e = easeInOut(L.k); cam([5 + lerp(4, 2, e), lerp(3, 7, e), -2], [5, lerp(3, 6, e), -10], 48); }, [[.1, 'sparkle', .8]]);
 // 54 «nagelneu» (2): Papa la sacude con fuerza: ni se mueve; pulgar arriba
-shot(59.00, 'W', null, L => { day(); use('ST'); const lad = show(LEITER, 3, 0, -9.4, 0); lad.rotation.x = -.24; const p = put(papa, 5.2, 0, -7.6, -.6); act(p, L, [[0, { aLx: 1.8, aRx: 1.6, aLe: .4, aRe: .4, lean: Math.sin(L.T * 18) * .08 }], [.6, { aRx: 1.6, aRe: 1.6, aRz: -.3, aLx: .3 }]]);
+shot(59.00, 'W', null, L => { day(); use('ST'); const lad = show(LEITER, 5, 0, -9.4, 0); lad.rotation.x = -.24; const p = put(papa, 7.2, 0, -7.6, -.6); act(p, L, [[0, { aLx: 1.8, aRx: 1.6, aLe: .4, aRe: .4, lean: Math.sin(L.T * 18) * .08 }], [.6, { aRx: 1.6, aRe: 1.6, aRz: -.3, aLx: .3 }]]);
   cara(p, L.T, { expr: at(L, .6) ? 'happy' : 'determined', mouth: at(L, .6) ? 'grin' : 'grimace' }); if (at(L, .6)) badge3('tag', 'STABIL ✓', hp(p).add(V(-1, 2.4, 0)), (L.lt - .6) * 3, .8);
-  const e = easeInOut(L.k); cam([4.4 + lerp(3, 1, e), 4.8, -1], [4, 4, -8.6], 48); }, [[.1, 'metal_rattle', .6], [.6, 'ding', .6]]);
+  const e = easeInOut(L.k); cam([6.4 + lerp(3, 1, e), 4.8, -1], [6, 4, -8.6], 48); }, [[.1, 'metal_rattle', .6], [.6, 'ding', .6]]);
 // 55 «von Hailo, die halten ewig»: primer plano de la etiqueta HAILO; ∞
-shot(60.10, 'Z', 'punch', L => { day(); use('ST'); const lad = show(LEITER, 3, 0, -9.4, 0); lad.rotation.x = -.24; const lp_ = wpos(lad).add(V(-1, 3.35, .9)); NB('HAILO = ∞', L, .3, 'gold', .2, 1);
+shot(60.10, 'Z', 'punch', L => { day(); use('ST'); const lad = show(LEITER, 5, 0, -9.4, 0); lad.rotation.x = -.24; const lp_ = wpos(lad).add(V(-1, 3.35, .9)); NB('HAILO = ∞', L, .3, 'gold', .2, 1);
   cam([lp_.x + lerp(1.2, .4, L.k), lp_.y + .6, lp_.z + lerp(4.2, 3.2, L.k)], [lp_.x, lp_.y, lp_.z], 40); }, [[.3, 'sparkle', .6]]);
 // 56 «Das Wetter war auch gut»: cielo azul, sol, pájaros sobre los tejados
 shot(61.85, 'P', null, L => { day(); use('ST'); const e = easeInOut(L.k); cam([0, lerp(4, 6, e), 2], [0, lerp(14, 22, e), -40], 54); NB('WETTER: GUT ☀', L, .2, 'green', .26, .9); }, [[0, 'birds', .7]]);
@@ -481,16 +481,16 @@ shot(65.30, 'R', 'slow', L => { strasse_(); const k = put(ich, -2, 0, -6.4, .2);
 // ---------- d: la ventana de enfrente, la casa abandonada, la luz y la cortina (66,90 – 88,74 s) ----------
 // 60 «Bernd sagt es gar nicht zu uns»: la familia en el porche; Bernd-Hase de espaldas a ellos, mirando a la calle
 shot(66.90, 'W', null, L => { strasse_(); [[mama, -2.4], [papa, 0], [ich, 2.2]].forEach(([c, x], i) => { put(c, x, .4, -8.4, 0); act(c, L, [[0, { aLx: .4, aRx: .4, headY: .2 }]]); cara(c, L.T, { expr: 'confused' }); });
-  const c = hase(bernd, L, .4, 0, -4.4, PI * .9, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
-  const e = easeInOut(L.k); cam([lerp(5, 3, e), 4.4, lerp(4.5, 3, e)], [0, 3.2, -6.6], 50); }, []);
+  const c = hase(bernd, L, 3.6, 0, -4.6, -.35, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
+  const e = easeInOut(L.k); cam([lerp(2.4, 1.2, e), 4.4, lerp(6, 4.6, e)], [.8, 3.2, -6.4], 50); }, []);
 // 61 «Er sagt es immer zum selben Fenster»: por encima del hombro de Bernd: al otro lado de la calle, la ventana de arriba
-shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, 1.6, 0, -4.4, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(.6, 1, e), 4.4, -9], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
+shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, -1.8, 0, -5.4, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
 // 62 «zum selben Fenster» (2): la ventana tapiada se acerca; cartel IMMER DASSELBE FENSTER
 shot(69.50, 'I', 'slow', L => { gold(); use('ST'); spukFill(); const f = FENSTER(); NB('IMMER DIESES FENSTER', L, .1, 'big', .16, .75); cam([f.x - 1, f.y - 1.4, f.z - lerp(12, 8, L.k)], [f.x, f.y, f.z], 44); }, []);
 // 63 «Zum Haus gegenüber»: plano general de la casa abandonada, atardecer, hojas volando
 shot(70.65, 'G', null, L => { gold(); use('ST'); spukFill(); const e = easeInOut(L.k); cam([lerp(-6, 4, e), 5, -8], [0, 7, 14], 56); NB('GEGENÜBER', L, .2, 'big', .16, .85); }, [[0, 'wind', .6], [.1, 'crow', .5]]);
 // 64 «Da wohnt seit elf Jahren»: el porche hundido y el cartel BETRETEN VERBOTEN
-shot(71.85, 'S', null, L => { gold(); use('ST'); spukFill(); const e = easeInOut(L.k); cam([lerp(-6, -4, e), 2.6, lerp(3, 4.6, e)], [-4.5, 2.4, 9], 48); NB('LEER: 11 JAHRE', L, .2, 'red', .17, .9); }, [[0, 'creak', .6]]);
+shot(71.85, 'S', null, L => { gold(); use('ST'); spukFill(); const e = easeInOut(L.k); cam([lerp(3, 4.2, e), 3, lerp(1, 2.6, e)], [5.5, 2.2, 7.3], 46); NB('LEER: 11 JAHRE', L, .2, 'red', .17, .9); }, [[0, 'creak', .6]]);
 // 65 «niemand mehr»: telarañas, polvo, la puerta tapiada con tablas en X
 shot(72.80, 'Z', null, L => { gold(); use('ST'); spukFill(); const e = easeInOut(L.k); cam([lerp(1.5, .4, e), 3.4, lerp(3, 5, e)], [0, 3, 12.5], 46); }, [[0, 'wind', .5]]);
 // 66 «Die Fenster sind mit Brettern vernagelt»: primer plano de las tablas
@@ -498,10 +498,10 @@ shot(73.75, 'R', null, L => { gold(); use('ST'); spukFill(); const e = easeInOut
 // 67 «vernagelt» (2): la ventana de arriba tapiada, la cámara sube
 shot(74.70, 'W', null, L => { gold(); use('ST'); spukFill(); const f = FENSTER(); cam([f.x + 1, lerp(4, 7, L.k), 5.5], [f.x, f.y, f.z], 46); }, [[0, 'creak', .5]]);
 // 68 «Die Kinder sagen»: dos niños en la valla rota señalando la casa, asustados
-shot(75.65, 'S', null, L => { gold(); use('ST'); spukFill(); const a = put(KIDS[0], -1.6, 0, 6.2, PI + .3), b = put(KIDS[1], 1.4, 0, 6.4, PI - .3); act(a, L, [[0, { aRx: 2.2, aRe: .2, aRz: -.1 }]]); act(b, L, [[0, 'cower']]); cara(a, L.T, { expr: 'scared', mouth: 'o' }); cara(b, L.T, { expr: 'scared', mouth: 'grimace' });
-  const e = easeInOut(L.k); cam([lerp(-1, 1, e), 2.6, lerp(-.6, .4, e)], [0, 3.2, 6.3], 50); }, [[0, 'kids_whisper', .5]]);
+shot(75.65, 'S', null, L => { gold(); use('ST'); spukFill(); const a = put(KIDS[0], -1.3, 0, 6.2, PI + .3), b = put(KIDS[1], 1.3, 0, 6.4, PI - .3); act(a, L, [[0, { aRx: 2.2, aRe: .2, aRz: -.1 }]]); act(b, L, [[0, 'cower']]); cara(a, L.T, { expr: 'scared', mouth: 'o' }); cara(b, L.T, { expr: 'scared', mouth: 'grimace' });
+  const e = easeInOut(L.k); cam([lerp(-1, 1, e), 3.4, lerp(-4.4, -3.4, e)], [0, 3.6, 6.3], 50); }, [[0, 'kids_whisper', .5]]);
 // 69 «da spukt es»: los niños huyen corriendo; SPUKHAUS
-shot(76.60, 'F', null, L => { gold(); use('ST'); spukFill(); const a = put(KIDS[0], -1.6 - L.lt * 2.2, 0, 6.2 - L.lt * 6, -.35), b = put(KIDS[1], 1.4 + L.lt * 2.2, 0, 6.4 - L.lt * 6, .35); [a, b].forEach((c, i) => { act(c, L, [[0, runP(L.T, i)]]); cara(c, L.T, { expr: 'shock', mouth: 'o' }); });
+shot(76.60, 'F', null, L => { gold(); use('ST'); spukFill(); const a = put(KIDS[0], -1.3 - L.lt * 1.4, 0, 6.2 - L.lt * 6, PI + .25), b = put(KIDS[1], 1.3 + L.lt * 1.4, 0, 6.4 - L.lt * 6, PI - .25); [a, b].forEach((c, i) => { act(c, L, [[0, runP(L.T, i)]]); cara(c, L.T, { expr: 'shock', mouth: 'o' }); });
   NB('SPUKHAUS!', L, .1, 'red', .17, 1); cam([0, 4, -6.5 - L.k], [0, 4.2, 6], 54); }, [[0, 'run', .5], [.1, 'kids_scream', .4]]);
 // 70 «Aber letzte Nacht»: la calle de noche, luna, farolas; la casa a oscuras
 shot(77.55, 'B', null, L => { strasse_(true); spukFill(true); lp(0, 0, 30, 30, 0, 0x9ab8ff, 1); const e = easeInOut(L.k); cam([lerp(-4, -2, e), 5, -7], [0, 7, 14], 52); NB('LETZTE NACHT', L, .15, 'big', .16, .85); }, [[0, 'owl', .5], [.1, 'cricket', .5]]);
@@ -511,10 +511,10 @@ shot(78.50, 'Z', 'slow', L => { strasse_(true); spukFill(true); spukLicht(ST.SPU
 shot(79.40, 'I', null, L => { strasse_(true); spukFill(true); spukLicht(ST.SPUK, Math.sin(L.T * 9) > -.7, 0); const f = FENSTER(); lp(1, f.x, f.y, f.z + .8, 24, 0xffb050, 12); cam([f.x + lerp(.8, -.2, L.k), f.y - .6, f.z - lerp(6, 5, L.k)], [f.x, f.y, f.z], 42); }, [[0, 'buzz_light', .6]]);
 // 73 «Onkel Bernd ist aufs Fensterbrett gesprungen»: Bernd salta al alféizar de nuestra ventana (de noche)
 shot(80.45, 'W', null, L => { strasse_(true); const up = easeOut(kk(L, .1, .6)); const c = hase(bernd, L, 4.8, lerp(0, 2.3, up) + Math.sin(up * PI) * 1.4, lerp(-6, -12.2, up * 0 + 1) + lerp(4.6, 0, up), PI, { ears: 'up' }); act(c, L, [[0, { aLx: 2.4, aRx: 2.4, lLx: -.6, lRx: -.6 }]]); cara(c, L.T, { expr: 'determined' });
-  lp(1, 4.8, 4, -9, 14, 0xffc070, 12); cam([lerp(10.8, 10, L.k), 3.8, -9.2], [4.8, 3.4, -10.8], 48); }, [[.1, 'jump', .6], [.6, 'thud', .5]]);
+  lp(1, 4.8, 4, -9, 14, 0xffc070, 12); cam([lerp(12.6, 11.6, L.k), 5, -8.6], [4.8, 4.6, -10.8], 48); }, [[.1, 'jump', .6], [.6, 'thud', .5]]);
 // 74 «gesprungen» (2): Bernd en el alféizar, de perfil, mirando al otro lado; la ventana de enfrente encendida al fondo
 shot(81.40, 'G', null, L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.7, PI * .02, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); lp(1, f.x, f.y, f.z + .8, 24, 0xffb050, 14);
-  cam([lerp(8.6, 7.6, L.k), 4.6, -6.4], [4.8, 3.8, -11.4], 48); }, [[0, 'wind', .5]]);
+  cam([lerp(9.2, 8.2, L.k), 6, -5.4], [4.8, 5.2, -11.4], 48); }, [[0, 'wind', .5]]);
 // 75 «Er hat es angestarrt»: primer plano de Bernd, la luz de enfrente en los ojos; zoom lento
 shot(82.50, 'Z', 'slow', L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.3, 0, { ears: 'up' }); act(c, L, [[0, { headX: -.15 }]]); cara(c, L.T, { eyes: 'squint', mouth: 'frown', noBlink: true }); lp(1, 4.8, 5, -6, 18, 0xffb050, 14); caraHase(c, 3.6, .2, 0, 40, L.k, 2.6); }, []);
 // 76 «und geschrien»: toma aire, se le hincha el pecho, orejas que suben despacio
@@ -576,8 +576,16 @@ function renderShot(i, T, tr, a) {
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
   desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
   const _rest = quitarEstorbos(scene, camera, [CAMT, CAMT.clone().add(V(0, 2.5, 0)), CAMT.clone().add(V(0, -2, 0))], { margen: 1, filtro: o => !!o.userData.estorbo });
-  if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
+  const _rest2 = quitarDelante(); if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); _rest2(); BLUR = 0; SHR = 70; SHC = null;
 }
+// postes, farolas y buzones entre la cámara y lo principal: fuera si caen en el encuadre central y por delante
+let ESTORBOS = null; const _v = V(0, 0, 0), _f = V(0, 0, 0);
+function quitarDelante() { scene.updateMatrixWorld(); if (!ESTORBOS) { ESTORBOS = []; scene.traverse(o => { if (o.isMesh && o.userData.estorbo) ESTORBOS.push(o); }); }
+  const off = []; camera.getWorldDirection(_f); const dT = camera.position.distanceTo(CAMT) - 1.5;
+  for (const o of ESTORBOS) { let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
+    if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldPosition(_v); const d = _v.clone().sub(camera.position).dot(_f); if (d <= 0 || d > dT) continue;
+    _v.project(camera); if (Math.abs(_v.x) < .8) { o.visible = false; off.push(o); } }
+  return () => { for (const o of off) o.visible = true; }; }
 let BLUR = 0, LASTI = -1;
 function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;

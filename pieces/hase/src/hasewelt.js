@@ -102,7 +102,7 @@ function spukhaus(p, x, z) { const g = G(p, x, 0, z); g.rotation.y = PI; const w
   const rm = tint(M_.roof, 0x6a6470); for (const s of [-1, 1]) { const r = box(w + 1.4, .45, 9.6, rm, .1, g, 0, h + 3.5, -d / 2 + s * 3.2); r.rotation.x = s * .86; }
   const gab = new THREE.Shape(); gab.moveTo(-d / 2, 0); gab.lineTo(0, 7); gab.lineTo(d / 2, 0); gab.lineTo(-d / 2, 0); for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.ShapeGeometry(gab), pl); m.position.set(s * w / 2, h, -d / 2); m.rotation.y = PI / 2 * s; g.add(m); }
   // porche hundido y valla rota
-  box(w * .7, .3, 3, M_.plank2, .02, g, 0, .5, 1.5).rotation.z = .04; for (const s of [-1, 1]) cyl(.2, .2, 5.2, M_.plank2, 8, g, s * 4.5, 2.8, 2.8).rotation.z = s * .05;
+  box(w * .7, .3, 3, M_.plank2, .02, g, 0, .5, 1.5).rotation.z = .04; for (const s of [-1, 1]) { const po = cyl(.2, .2, 5.2, M_.plank2, 8, g, s * 4.5, 2.8, 2.8); po.rotation.z = s * .05; po.userData.estorbo = true; }
   box(w * .72, .3, 3.3, M_.plank2, .04, g, 0, 5.4, 1.5).rotation.z = -.05;
   const board = (pg, x0, y0, wi, he, seed) => { const r = RNG(seed); for (let i = 0; i < 3; i++) { const b = box(wi + .9, .42, .14, M_.plank2, .02, pg, x0, y0 + (i - 1) * he * .32, .4); b.rotation.z = (r() - .5) * .5; } };
   const darkWin = mat(0x0a0a10, { roughness: .2 });

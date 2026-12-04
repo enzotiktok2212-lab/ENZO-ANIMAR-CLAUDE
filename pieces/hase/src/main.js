@@ -262,8 +262,16 @@ function renderShot(i, T, tr, a) {
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((40 - fd) / 24 + .25); bokeh.uniforms.maxblur.value = .012; bokeh.enabled = HQ && QS.get('dof') !== '0' && DOF > 0; }
   desenfoqueMov(camera, grade, T, { base: grade.uniforms.blurAmt.value });
   const _rest = quitarEstorbos(scene, camera, [CAMT, CAMT.clone().add(V(0, 2.5, 0)), CAMT.clone().add(V(0, -2, 0))], { margen: 1, filtro: o => !!o.userData.estorbo });
-  if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); BLUR = 0; SHR = 70; SHC = null;
+  const _rest2 = quitarDelante(); if (window.__HOOK) window.__HOOK(); composer.render(); _rest(); _rest2(); BLUR = 0; SHR = 70; SHC = null;
 }
+// postes, farolas y buzones entre la cámara y lo principal: fuera si caen en el encuadre central y por delante
+let ESTORBOS = null; const _v = V(0, 0, 0), _f = V(0, 0, 0);
+function quitarDelante() { scene.updateMatrixWorld(); if (!ESTORBOS) { ESTORBOS = []; scene.traverse(o => { if (o.isMesh && o.userData.estorbo) ESTORBOS.push(o); }); }
+  const off = []; camera.getWorldDirection(_f); const dT = camera.position.distanceTo(CAMT) - 1.5;
+  for (const o of ESTORBOS) { let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) { vis = false; break; } if (!vis) continue;
+    if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldPosition(_v); const d = _v.clone().sub(camera.position).dot(_f); if (d <= 0 || d > dT) continue;
+    _v.project(camera); if (Math.abs(_v.x) < .8) { o.visible = false; off.push(o); } }
+  return () => { for (const o of off) o.visible = true; }; }
 let BLUR = 0, LASTI = -1;
 function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;

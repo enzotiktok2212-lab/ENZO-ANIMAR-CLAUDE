@@ -71,7 +71,7 @@ shot(15.30, 'P', 'punch', L => { inside(1, 30); use('BI'); BI.BUL.forEach((b, i)
   attach(DAUBER, c.aR.hand, [0, -.6, .3], [PI, 0, 0], .9); act(c, L, [[0, { aRx: .5, aLx: .5 }], [.2, { aRx: 2.8, aRz: -.2, aLx: 1.6, aLe: .6, headX: -.15 }, { anti: 1 }]]); cara(c, L.T, { eyes: 'happy', mouth: 'open_smile' });
   if (at(L, .25)) bubble(c, 'BINGO!', (L.lt - .25) * 3, 1.6); caraHase(c, 4.8, .3, .5, 42, L.k, 4.2); }, [[.25, 'ding', .8], [.3, 'bubble', .5]]);
 // 16 «Jetzt ist sie ein Hase»: Oma salta entre las mesas, los abuelos sonríen y le hacen sitio
-shot(16.30, 'S', null, L => { inside(1, 30); use('BI'); const c = hase(oma, L, BX - 4 + L.lt * 3.4, 0, 1.8, PI / 2, { ears: 'flap' }); hop(c, L, 0, .8, 2.6); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' });
+shot(16.30, 'S', null, L => { inside(1, 30); use('BI'); const c = hase(oma, L, BX - 4 + L.lt * 3.4, 0, 1.8, PI / 2 - .7, { ears: 'flap' }); hop(c, L, 0, .8, 2.6); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' });
   [[0, -11, -.2], [1, -7, -.2], [2, 7, -.2], [3, 11, -.2]].forEach(([i, x]) => { const o = sit(OLD[i], BX + x, 2.4, -.6, 0, L, { aLx: .9, aRx: .9, aLe: 1.2, aRe: 1.2 }); cara(o, L.T, { expr: 'happy', mouth: 'open_smile' }); });
   const e = easeInOut(L.k); cam([BX - 4 + L.lt * 3.4 + lerp(-1, 1, e), 4.6, 11], [BX - 4 + L.lt * 3.4, 2.4, 1.8], 46); }, [[.1, 'boing', .4], [.5, 'boing', .4]]);
 // 17 «im Bingosaal»: plano general de la sala llena, bombo girando, bombillas
