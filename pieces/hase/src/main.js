@@ -240,7 +240,7 @@ function renderShot(i, T, tr, a) {
   if (MODE === 'night' && LP.every(l => !l.intensity)) { const lamps = [...(ST.g.visible ? ST.LAMPS : [])].filter(l => l.visible).map(l => [l, wpos(l.userData.lamp).distanceTo(CAMT)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
     lamps.forEach(([l], k) => { const p = wpos(l.userData.lamp); lp(k, p.x, p.y - .6, p.z, k ? 10 : 16, 0xffb466, 26); }); }
   { const p = camera.position; let lim = null; const vis = k => SETS[k].visible;
-    if (vis('ST')) lim = [-1e9, 1e9, -9.6, 9.6, 40]; else if (vis('BI')) lim = [BX - 19, BX + 19, -16, 16.4, 15]; else if (vis('EZ')) lim = [EX - 14, EX + 14, -11.4, 11.6, 13]; else if (vis('SZ')) lim = [SX - 12.4, SX + 12.4, -11.4, 11.6, 12.4]; else if (vis('AM')) lim = [AMX - 16.4, AMX + 16.4, -12.4, 30, 12.4];
+    if (vis('ST')) lim = [-1e9, 1e9, -9.6, 9.6, 40]; else if (vis('BI')) lim = [BX - 19, BX + 19, -16, 16.4, 15]; else if (vis('EZ')) lim = [EZX - 14, EZX + 14, -11.4, 11.6, 13]; else if (vis('SZ')) lim = [SX - 12.4, SX + 12.4, -11.4, 11.6, 12.4]; else if (vis('AM')) lim = [AMX - 16.4, AMX + 16.4, -12.4, 30, 12.4];
     if (lim) { const q = p.clone(); p.x = clamp(p.x, lim[0], lim[1]); p.z = clamp(p.z, lim[2], lim[3]); p.y = Math.min(p.y, lim[4]); if (!q.equals(p)) camera.lookAt(CAMT); } }
   { const corte = i !== LASTI; LASTI = i; for (const c of MAIN) if (c.root.visible) suavizar(c, T, corte); }
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1); grade.uniforms.sharp.value = +(QS.get('sharp') ?? .6); grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .38); bloom.strength = Math.min(bloom.strength, BLOOMMAX); ao.enabled = QS.get('ao') !== '0'; }
