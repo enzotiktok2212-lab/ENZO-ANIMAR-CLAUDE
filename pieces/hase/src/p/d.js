@@ -38,7 +38,7 @@ shot(81.40, 'G', null, L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const
 // 75 «Er hat es angestarrt»: primer plano de Bernd, la luz de enfrente en los ojos; zoom lento
 shot(82.50, 'Z', 'slow', L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.3, 0, { ears: 'up' }); act(c, L, [[0, { headX: -.15 }]]); cara(c, L.T, { eyes: 'squint', mouth: 'frown', noBlink: true }); lp(1, 4.8, 5, -6, 18, 0xffb050, 14); caraHase(c, 3.6, .2, 0, 40, L.k, 2.6); }, []);
 // 76 «und geschrien»: toma aire, se le hincha el pecho, orejas que suben despacio
-shot(83.80, 'C', null, L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.3, 0); orejas(c, L.T, 'up', kk(L, 0, .6)); const s = 1 + kk(L, 0, .6) * .12; c.spine.scale.set(s, s, s); act(c, L, [[0, { lean: .1, headX: .15 }]]); cara(c, L.T, { eyes: 'angry', mouth: 'o', noBlink: true }); lp(1, 4.8, 5, -6, 18, 0xffb050, 14);
+shot(83.80, 'C', null, L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.3, 0); orejas(c, L.T, 'up', kk(L, 0, .6)); const s = 1 + kk(L, 0, .6) * .12; c.spine.scale.set(s, s, s); act(c, L, [[0, { lean: .1, headX: .15 }]]); cara(c, L.T, { eyes: 'angry', mouth: 'o', noBlink: true }); lp(1, 4.8, 5, -6, 18, 0xffb050, 14); boca(c, .45 * kk(L, 0, .6), L);
   caraHase(c, 4.2, .2, 0, 42, L.k, 3.6); }, [[0, 'inhale', .7]]);
 // 77 PATRICK! (de noche): rayos y la calle tiembla
 shot(84.45, 'C', 'punch', L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.3, PI * .03); grita(c, L); lp(1, 4.8, 5, -6, 22, 0xffb050, 14); caraHase(c, 5, .3, .4, 46, L.k, 4.2); }, [[0, 'whoosh_up', .4], [.1, 'dogs_bark', .4]]);

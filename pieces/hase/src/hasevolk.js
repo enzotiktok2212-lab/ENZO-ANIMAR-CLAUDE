@@ -11,6 +11,7 @@ const fin = o => { o.root.traverse(m => { if (m.isMesh) m.castShadow = true; });
 const check = (a, b, n = 8) => canvasTex(128, 128, (c, w, h) => { c.fillStyle = a; c.fillRect(0, 0, w, h); c.fillStyle = b; c.globalAlpha = .55; for (let i = 0; i < n; i += 2) { c.fillRect(i * w / n, 0, w / n, h); c.fillRect(0, i * h / n, w, h / n); } c.globalAlpha = .25; c.fillStyle = '#000'; for (let i = 0; i < n; i++) c.fillRect(i * w / n + w / n / 2 - 1, 0, 2, h); }, [2, 2]);
 
 // ---------- conejos ----------
+const G0 = (p, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
 export function makeHase(scene, o = {}) { const fur = o.fur ?? 0x8a8a94, belly = o.belly ?? 0xe8e4e0, inner = 0xf4a0b4;
   const furM = mat(fur, { roughness: .95 });
   const tors = sp => { box(2.04, 2.02, 1.08, furM, .3, sp, 0, 1.02, 0); const bl = box(1.3, 1.5, .1, mat(belly, { roughness: 1 }), .05, sp, 0, .95, .54); bl.scale.z = 1;
@@ -22,7 +23,8 @@ export function makeHase(scene, o = {}) { const fur = o.fur ?? 0x8a8a94, belly =
     for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * .36, 1.2, -.05); H.add(e); const ou = box(.5, 2.2, .3, furM, .2, e, 0, 1.05, 0); const inn = box(.3, 1.8, .06, mat(inner, { roughness: .9 }), .1, e, 0, 1.05, .15); e.rotation.z = s * -.12; ears.push(e); }
     const nose = sphere(.13, mat(0xf07a94, { roughness: .35 }), H, 0, .58, .69, 10, 8); nose.scale.set(1.3, .9, .8);
     for (const s of [-1, 1]) for (const k of [-1, 1]) { const w = box(.7, .025, .025, mat(0x2a2a2a), 0, H, s * .55, .52 + k * .06, .66); w.rotation.z = s * k * .15; }
-    box(.24, .18, .05, mat(0xffffff, { roughness: .3 }), .02, H, 0, .31, .665);
+    const mo = G0(H, 0, .4, .655); const bk = box(.62, .5, .05, mat(0x4a0a16, { roughness: .6 }), .12, mo, 0, -.25, 0); box(.4, .14, .03, mat(0xe8607a, { roughness: .5 }), .06, mo, 0, -.42, .02); mo.scale.y = .01; mo.visible = false;
+    const th = box(.24, .18, .05, mat(0xffffff, { roughness: .3 }), .02, H, 0, .31, .665); h.props.boca = mo; h.props.diente = th;
     if (o.stache) { for (const s of [-1, 1]) { const m = box(.62, .2, .16, mat(o.stache, { roughness: .9 }), .08, H, s * .3, .44, .68); m.rotation.z = s * -.22; } }
     if (o.glasses) glasses(H);
     h.props.ears = ears; }]));
