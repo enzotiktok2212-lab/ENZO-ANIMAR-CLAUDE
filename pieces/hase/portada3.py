@@ -14,7 +14,7 @@ for y in range(H):
 im = Image.composite(Image.new('RGB', (W, H), (8, 6, 16)), im, sh)
 o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
 # anillo fino alrededor de la silueta y etiqueta con línea
-cx, cy, r = 552, 712, 168
+cx, cy, r = 552, 700, 156
 d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(235, 40, 40, 255), width=9)
 lx0, ly0 = cx + r * .72, cy - r * .7; lx1, ly1 = 800, 470
 d.line((lx0, ly0, lx1, ly1, 905, ly1), fill=(255, 255, 255, 235), width=4)
@@ -28,8 +28,8 @@ f1 = ImageFont.truetype(FS, 64); f2 = ImageFont.truetype(FB, 150)
 sd = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(sd)
 def lay(dd, off=0, c1=(255, 255, 255), c2=(255, 196, 80)):
     w1 = dd.textlength(t1, font=f1) + 18 * (len(t1) - 1); x = (W - w1) / 2
-    for ch in t1: dd.text((x + off, 1280 + off), ch, font=f1, fill=c1); x += dd.textlength(ch, font=f1) + 18
-    w2 = dd.textlength(t2, font=f2); dd.text(((W - w2) / 2 + off, 1332 + off), t2, font=f2, fill=c2)
+    for ch in t1: dd.text((x + off, 1225 + off), ch, font=f1, fill=c1); x += dd.textlength(ch, font=f1) + 18
+    w2 = dd.textlength(t2, font=f2); dd.text(((W - w2) / 2 + off, 1277 + off), t2, font=f2, fill=c2)
 lay(d, 0, (0, 0, 0, 230), (0, 0, 0, 230)); sd = sd.filter(ImageFilter.GaussianBlur(14))
 im = Image.alpha_composite(im, sd); im = Image.alpha_composite(im, sd)
 tx = Image.new('RGBA', (W, H), (0, 0, 0, 0)); lay(ImageDraw.Draw(tx)); im = Image.alpha_composite(im, tx).convert('RGB')
