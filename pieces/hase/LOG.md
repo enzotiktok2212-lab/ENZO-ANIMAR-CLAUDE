@@ -9,5 +9,5 @@ Referencia del 04-12-2026 (inglés, 61,9 s): al morir vuelves como conejo y solo
 - [x] Planos a–d (80), revisión al 15 % y al 50 % corregida (salón sin mesa, cama, paloma de perfil, farolas fuera de x=0, quitarDelante() oculta postes/buzones delante, luz sobre la casa abandonada, boca del conejo al gritar).
 - [x] Mezcla: `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav` → `marca.py` (11 campanitas) → fundido 1 s → renders/mezcla-final.wav (−12,7 LUFS).
 - [x] Portadas: `python3 portadas.py` (escena-1 = t 10.75, escena-2 = t 0.5 con cover.mjs ss=1.5). Descripción: descripcion.md (copia de entrega/).
-- [ ] Render: `P=4 ./render.sh` (ss=1.25 sin AO: a ss=1.5 con AO salía ~10 fotogramas/min ≈ 4,5 h). Idempotente: si se corta, relanzar. Luego `./finish.sh` → renders/hase.mp4.
-- [ ] Entrega: vídeo + portadas + descripción (SendUserFile attach); desactivar las tareas programadas trig_01N1ZMgKoUzLcEUCmbNo9MjB y trig_01CYYeUvK5Pi1c2TjawWYwyv.
+- [x] Render: `P=4 ./render.sh` (ss=1.25 sin AO: a ss=1.5 con AO salía ~10 fotogramas/min ≈ 4,5 h). Idempotente: si se corta, relanzar. Luego `./finish.sh` → renders/hase.mp4.
+- [x] (04-12, 03:27) Entrega hecha y tareas programadas desactivadas: vídeo + portadas + descripción (SendUserFile attach); desactivar las tareas programadas trig_01N1ZMgKoUzLcEUCmbNo9MjB y trig_01CYYeUvK5Pi1c2TjawWYwyv.
