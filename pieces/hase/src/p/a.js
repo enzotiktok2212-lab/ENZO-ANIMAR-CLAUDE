@@ -9,7 +9,7 @@ shot(0, 'Z', 'hook', L => { day('residential_garden'); use('FH'); const gr = FH.
 // 2 «kommst du nach deinem Tod»: primer plano de la tumba: la tierra se abre y asoma un conejo gris claro (orejas primero)
 shot(.90, 'W', null, L => { day('residential_garden'); use('FH'); const g0 = FH.GR[4]; const up = easeOut(kk(L, .05, .7)); const c = hase(H_(6), L, g0.x, lerp(-3.2, -.2, up), g0.z + .2, 0, { ears: up < .9 ? 'up' : 'flap' });
   act(c, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .3, aRz: .3 }], [.7, { aLx: .4, aRx: 1.4, aRz: -.2, aRe: 1.4 }]]); cara(c, L.T, { expr: at(L, .7) ? 'happy' : 'shock', mouth: at(L, .7) ? 'open_smile' : 'o' });
-  dust(V(g0.x, 0, g0.z + .5), .03, L.lt + .05, 7, .6); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(11.5, 10, e)], [g0.x, 2, g0.z], 44); },
+  dust(V(g0.x, 0, g0.z + .5), .03, L.lt + .05, 7, .6); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(10.2, 9, e)], [g0.x, 2, g0.z], 44); },
   [[.05, 'dirt', .8], [.7, 'boing', .5]]);
 // 3 «als Hase zurück»: en la calle, un abuelo con bastón se convierte en conejo con una nube mágica
 shot(1.97, 'F', 'punch', L => { strasse_(); const p = V(-8, 0, 2); const t = .32; if (!at(L, t)) { const o = put(OLD[0], p.x, 0, p.z, .3); act(o, L, [[0, walkP(L.T, 0)]]); cara(o, L.T, { expr: 'happy' }); }

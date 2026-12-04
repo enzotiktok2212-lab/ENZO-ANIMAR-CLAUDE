@@ -4,7 +4,7 @@ shot(66.90, 'W', null, L => { strasse_(); [[mama, -2.4], [papa, 0], [ich, 2.2]].
   const c = hase(bernd, L, 2.5, 0, -4.4, -.3, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
   const e = easeInOut(L.k); cam([lerp(2.4, 1.2, e), 4.4, lerp(6, 4.6, e)], [.8, 3.2, -6.4], 50); }, []);
 // 61 «Er sagt es immer zum selben Fenster»: por encima del hombro de Bernd: al otro lado de la calle, la ventana de arriba
-shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, .2, 0, -6.2, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
+shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, -1.4, 0, -4, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
 // 62 «zum selben Fenster» (2): la ventana tapiada se acerca; cartel IMMER DASSELBE FENSTER
 shot(69.50, 'I', 'slow', L => { gold(); use('ST'); spukFill(); const f = FENSTER(); NB('IMMER DIESES FENSTER', L, .1, 'big', .16, .75); cam([f.x - 1, f.y - 1.4, f.z - lerp(12, 8, L.k)], [f.x, f.y, f.z], 44); }, []);
 // 63 «Zum Haus gegenüber»: plano general de la casa abandonada, atardecer, hojas volando

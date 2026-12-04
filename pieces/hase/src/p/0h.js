@@ -32,7 +32,7 @@ const funk = (L, p, t0 = 0, n = 30) => { if (at(L, t0)) burstAt(scene, 'sparkle'
 function familieAmTisch(L, o = {}) { inside(1, 34); use('EZ'); const s = [[mama, -3, 3.8, PI], [papa, 1.5, 3.8, PI], [ich, -1.5, -3.8, 0], [OLD[1], 3, -3.8, 0]];
   for (const [c, dx, dz, ry] of s) { sit(c, EZX + dx, 2.4, dz * .95, ry, L, { aLx: .6, aRx: .7, aLe: 1.2, aRe: 1.0 }); } return s; }
 // luz de relleno sobre la fachada de la casa abandonada (atardecer cálido / luna fría)
-const spukFill = (n = false) => { if (n) { lp(2, 0, 9, 4, 60, 0x9ab8ff, 30); lp(3, 6, 4, 7, 30, 0x7a9aff, 18); } else { lp(2, 0, 9, 4, 140, 0xffc890, 30); lp(3, 6, 4, 7, 70, 0xffa060, 20); } };
+const spukFill = (n = false) => { if (n) { lp(2, 0, 9, 4, 120, 0x9ab8ff, 30); lp(3, 6, 4, 7, 60, 0x7a9aff, 18); } else { lp(2, 0, 9, 4, 140, 0xffc890, 30); lp(3, 6, 4, 7, 70, 0xffa060, 20); } };
 // acostado boca arriba con la cabeza sobre la almohada (zHead) y la manta por encima del cuerpo
 function acostado(c, x, y, zHead, L) { put(c, x, 0, 0, 0); act(c, L, [[0, { aLx: .1, aRx: .1 }]]); const h = hp(c).y; c.root.rotation.x = -PI / 2; c.root.position.set(x, y, zHead + h); SZ.duv.position.y = 3.7; return c; }
 // salón sin la mesa (para planos de grupo de pie)

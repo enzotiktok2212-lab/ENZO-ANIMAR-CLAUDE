@@ -250,7 +250,7 @@ const funk = (L, p, t0 = 0, n = 30) => { if (at(L, t0)) burstAt(scene, 'sparkle'
 function familieAmTisch(L, o = {}) { inside(1, 34); use('EZ'); const s = [[mama, -3, 3.8, PI], [papa, 1.5, 3.8, PI], [ich, -1.5, -3.8, 0], [OLD[1], 3, -3.8, 0]];
   for (const [c, dx, dz, ry] of s) { sit(c, EZX + dx, 2.4, dz * .95, ry, L, { aLx: .6, aRx: .7, aLe: 1.2, aRe: 1.0 }); } return s; }
 // luz de relleno sobre la fachada de la casa abandonada (atardecer cálido / luna fría)
-const spukFill = (n = false) => { if (n) { lp(2, 0, 9, 4, 60, 0x9ab8ff, 30); lp(3, 6, 4, 7, 30, 0x7a9aff, 18); } else { lp(2, 0, 9, 4, 140, 0xffc890, 30); lp(3, 6, 4, 7, 70, 0xffa060, 20); } };
+const spukFill = (n = false) => { if (n) { lp(2, 0, 9, 4, 120, 0x9ab8ff, 30); lp(3, 6, 4, 7, 60, 0x7a9aff, 18); } else { lp(2, 0, 9, 4, 140, 0xffc890, 30); lp(3, 6, 4, 7, 70, 0xffa060, 20); } };
 // acostado boca arriba con la cabeza sobre la almohada (zHead) y la manta por encima del cuerpo
 function acostado(c, x, y, zHead, L) { put(c, x, 0, 0, 0); act(c, L, [[0, { aLx: .1, aRx: .1 }]]); const h = hp(c).y; c.root.rotation.x = -PI / 2; c.root.position.set(x, y, zHead + h); SZ.duv.position.y = 3.7; return c; }
 // salón sin la mesa (para planos de grupo de pie)
@@ -266,7 +266,7 @@ shot(0, 'Z', 'hook', L => { day('residential_garden'); use('FH'); const gr = FH.
 // 2 «kommst du nach deinem Tod»: primer plano de la tumba: la tierra se abre y asoma un conejo gris claro (orejas primero)
 shot(.90, 'W', null, L => { day('residential_garden'); use('FH'); const g0 = FH.GR[4]; const up = easeOut(kk(L, .05, .7)); const c = hase(H_(6), L, g0.x, lerp(-3.2, -.2, up), g0.z + .2, 0, { ears: up < .9 ? 'up' : 'flap' });
   act(c, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .3, aRz: .3 }], [.7, { aLx: .4, aRx: 1.4, aRz: -.2, aRe: 1.4 }]]); cara(c, L.T, { expr: at(L, .7) ? 'happy' : 'shock', mouth: at(L, .7) ? 'open_smile' : 'o' });
-  dust(V(g0.x, 0, g0.z + .5), .03, L.lt + .05, 7, .6); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(11.5, 10, e)], [g0.x, 2, g0.z], 44); },
+  dust(V(g0.x, 0, g0.z + .5), .03, L.lt + .05, 7, .6); const e = easeInOut(L.k); cam([g0.x + lerp(-2, 1, e), lerp(2.2, 3.4, e), g0.z + lerp(10.2, 9, e)], [g0.x, 2, g0.z], 44); },
   [[.05, 'dirt', .8], [.7, 'boing', .5]]);
 // 3 «als Hase zurück»: en la calle, un abuelo con bastón se convierte en conejo con una nube mágica
 shot(1.97, 'F', 'punch', L => { strasse_(); const p = V(-8, 0, 2); const t = .32; if (!at(L, t)) { const o = put(OLD[0], p.x, 0, p.z, .3); act(o, L, [[0, walkP(L.T, 0)]]); cara(o, L.T, { expr: 'happy' }); }
@@ -484,7 +484,7 @@ shot(66.90, 'W', null, L => { strasse_(); [[mama, -2.4], [papa, 0], [ich, 2.2]].
   const c = hase(bernd, L, 2.5, 0, -4.4, -.3, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
   const e = easeInOut(L.k); cam([lerp(2.4, 1.2, e), 4.4, lerp(6, 4.6, e)], [.8, 3.2, -6.4], 50); }, []);
 // 61 «Er sagt es immer zum selben Fenster»: por encima del hombro de Bernd: al otro lado de la calle, la ventana de arriba
-shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, .2, 0, -6.2, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
+shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, -1.4, 0, -4, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
 // 62 «zum selben Fenster» (2): la ventana tapiada se acerca; cartel IMMER DASSELBE FENSTER
 shot(69.50, 'I', 'slow', L => { gold(); use('ST'); spukFill(); const f = FENSTER(); NB('IMMER DIESES FENSTER', L, .1, 'big', .16, .75); cam([f.x - 1, f.y - 1.4, f.z - lerp(12, 8, L.k)], [f.x, f.y, f.z], 44); }, []);
 // 63 «Zum Haus gegenüber»: plano general de la casa abandonada, atardecer, hojas volando
