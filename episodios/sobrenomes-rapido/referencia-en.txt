@@ -1,0 +1,10 @@
+Referência (TikTok @mud.and.crowns, 21,5 s, 576x1024). Texto lido das legendas na tela (uma por nome):
+NAME #1  If your last name is WALKER... your ancestors may have stomped cloth in PEE.   (tina de madeira, vizinha joga balde, «EWW!», seta «PEE!»)
+NAME #2  FULLER and TUCKER? Same stinky job.                                          (os três na mesma tina, placas FULLER / WALKER / TUCKER)
+NAME #3  LEACH? Your family name meant DOCTOR.                                         (médico com pote de sanguessugas, placa «= DOCTOR»)
+NAME #4  BUTLER? In charge of the WINE.                                                (serve vinho ao nobre, placa «= WINE KEEPER»)
+NAME #5  MARSHALL started as a HORSE servant.                                          (estábulo, cavalo «NEIGH!», placa «= HORSE SERVANT»)
+NAME #6  BAXTER? It first meant a FEMALE baker.                                        (padeira no forno a lenha, placa «= FEMALE BAKER»)
+Estilo: cartoon 2D plano, vila medieval enxaimel, selo «NAME #n» no topo, legenda grande branca com a palavra-chave em
+amarelo, placa de madeira pendurada com o nome e uma faixa «= significado» que aparece depois; corte por nome (~3,5 s),
+transições com zoom/blur.
