@@ -3,7 +3,7 @@
 shot(0, 'Z', 'hook', L => { day('residential_garden'); use('FH'); const gr = FH.GR;
   [[gr[5 + 11], 0], [gr[4 + 11], 1], [gr[6 + 11], 2], [gr[3 + 22], 3], [gr[7 + 22], 5], [gr[5 + 22], 6]].forEach(([g, i]) => { const c = hase(H_(i), L, g.x, g.top - .2, g.z - 1.6, Math.sin(i) * .3, { ears: i % 2 ? 'flap' : 'idle' }); act(c, L, [[0, sitPose({ aLx: .8, aRx: .8 })]]); c.root.position.y = g.top - .2 - 2.05 * .75 + .1; cara(c, L.T, { expr: 'happy', mouth: i % 2 ? 'smile' : 'o' }); });
   const g0 = gr[5]; const up = easeOut(kk(L, .15, .5)); const c = hase(H_(7), L, g0.x, lerp(-2.6, 0, up), g0.z, 0, { ears: at(L, .45) ? 'flap' : 'up' }); act(c, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5 }]]); cara(c, L.T, { expr: 'shock', mouth: 'o' });
-  dust(V(g0.x, 0, g0.z), .15, L.lt + .15, 14, 1.2); if (at(L, .2)) burstAt(scene, 'poof', L.lt - .2, [g0.x, .4, g0.z + 1.2], { size: 1.3 });
+  dust(V(g0.x, 0, g0.z), .15, L.lt + .15, 7, .55); if (at(L, .2)) burstAt(scene, 'poof', L.lt - .2, [g0.x, .2, g0.z - .4], { size: .55 });
   NB('TOT = HASE', L, .25, 'gold', .16, .9); const e = easeOut(L.k); cam([FX + lerp(4, 1.5, e), lerp(9, 5.2, e), g0.z + lerp(17, 11, e)], [g0.x, 2.6, g0.z - 2], 50); },
   [[0, 'birds', .5], [.2, 'dirt', .9], [.25, 'pop', .8]]);
 // 2 «kommst du nach deinem Tod»: primer plano de la tumba: la tierra se abre y asoma un conejo gris claro (orejas primero)
