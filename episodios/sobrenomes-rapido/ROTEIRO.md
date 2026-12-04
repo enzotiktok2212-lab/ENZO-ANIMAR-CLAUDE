@@ -17,7 +17,36 @@ Aplicado aqui: mesmo formato de uma frase por nome, gancho «seus antepassados�
 mais comuns do Brasil pedidos pelo usuário. Para ~60–65 s: **17 sobrenomes** (ritmo da referência ≈ 3,5 s por nome),
 168 palavras.
 
-## v5 (vigente, 2026-12-04) — as MESMAS 6 situações da referência, cada uma com uma polêmica (menos o gancho)
+## v6 (vigente, 2026-12-04) — os sobrenomes do usuário nas 6 situações da referência
+
+Sobrenomes pedidos: Oliveira, Santos, Souza, Rodrigues, Ferreira, Alves, Pereira, Costa, Ribeiro. Gancho com o mais
+comum deles (Santos, 2º do Brasil). Mesma ordem de situações da referência; polêmica em todas menos no gancho.
+152 palavras → ~55–60 s.
+
+[curious] Se o seu sobrenome é Santos… [short pause] seus antepassados talvez nem tivessem sobrenome. Ganharam ele no batismo… [disgusted] e muitos fizeram xixi na pia, na frente do padre.
+
+[deadpan] Oliveira e Pereira? Mesmo trabalho: catar fruta da árvore. [dramatic] Só que a árvore nem era deles… era do dono da terra. [amused] Eles só moravam do lado.
+
+[mysterious] Souza? Parece sobrenome de qualquer um… [short pause] mas foi uma das famílias mais poderosas de Portugal. [deadpan] E era com S. O Z… é coisa nossa.
+
+[impressed] Ferreira? Cuidava do ferro do senhor: espada, ferradura, panela. [playful] Ou seja: enquanto os Souza mandavam… os Ferreira trabalhavam pra eles.
+
+[dramatic] Costa e Ribeiro começaram como endereço de pobre: o morro e a beira do riacho, onde a vila lavava roupa. [amused] Hoje é nome de condomínio de luxo.
+
+[playful] E Rodrigues e Alves? Nem eram nome de família: era só "filho do Rodrigo" e "filho do Álvaro". [deadpan] O neto já ganhava outro sobrenome… [short pause] e Rodrigues é o mesmo que Rodríguez. Meio espanhol.
+
+| # | Situação da referência | Aqui | Polêmica | Cena |
+| --- | --- | --- | --- | --- |
+| 1 | Walker: tina com xixi (gancho) | Santos: batismo na pia/tina, bebê faz xixi, «ECA!» | — | Padre segurando bebê sobre a pia batismal de pedra, jato de xixi, padre molhado, seta «XIXI!» |
+| 2 | Fuller e Tucker: mesmo trabalho | Oliveira e Pereira: mesmo trabalho (catar fruta) | a árvore nem era deles | Os dois colhendo; dono gordo da terra aparece, toma o cesto |
+| 3 | Leach: parece ruim → era médico | Souza: parece comum → família poderosa | S ou Z | Fila de banco cheia de «SOUZA» → castelo com brasão; S vira Z na placa |
+| 4 | Butler: servia o vinho ao senhor | Ferreira: fazia o ferro do senhor | Ferreira trabalhava pros Souza | Ferreiro entrega espada ao nobre Souza, que nem olha |
+| 5 | Marshall: começo humilde → cargo alto | Costa e Ribeiro: endereço de pobre → condomínio de luxo | «nome de condomínio» | Casinha no morro + mulheres lavando roupa no riacho → portaria «RESIDENCIAL COSTA RIBEIRO» |
+| 6 | Baxter: virada no fim | Rodrigues e Alves: nem era nome de família | o neto mudava; «meio espanhol» | Árvore genealógica com placas trocando a cada geração; placa RODRIGUES vira RODRÍGUEZ |
+
+---
+
+## v5 (substituída, 2026-12-04) — as MESMAS 6 situações da referência, cada uma com uma polêmica (menos o gancho)
 
 Pedido do usuário: manter as situações do vídeo de referência na mesma ordem; o sobrenome pode mudar; acrescentar uma
 polêmica em cada situação, menos no gancho; ~1 min. 167 palavras → ~60 s.
