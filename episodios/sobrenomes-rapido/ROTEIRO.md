@@ -4,7 +4,59 @@ Remake PT-BR da referência curta (21,5 s, @mud.and.crowns; transcrição em `re
 parte longa: selo «NOME #n», legenda grande com a palavra-chave em amarelo, placa de madeira com o nome + faixa
 «= significado». Pedido do usuário (2026-12-04): só os sobrenomes **mais comuns do Brasil** e, em cada um, uma
 situação **polêmica** que faça a pessoa querer comentar (defender o próprio sobrenome, discutir S ou Z, mito ou
-verdade). Duração-alvo ~22–25 s. Voz: Will (ElevenLabs), gerada pelo usuário.
+verdade). Duração-alvo: v2 ~22–25 s; **v3 ~65–70 s** (a vigente). Voz: Will (ElevenLabs), gerada pelo usuário.
+
+## v3 (2026-12-04) — mesmos temas da v2 + mais sobrenomes para ~65–70 s
+
+Pedido do usuário: manter as polêmicas da v2 e acrescentar sobrenomes para durar ~1 min–1 min 10 s, com os mais
+comuns do Brasil (Oliveira, Santos, Souza, Rodrigues, Ferreira, Alves, Pereira, Costa, Ribeiro). 12 sobrenomes,
+194 palavras (a parte longa tinha 191 palavras = 67,6 s com a voz Will) → ~68 s.
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se o seu sobrenome é Silva… [short pause] ele quer dizer selva. [deadpan] O sobrenome mais comum do Brasil é literalmente "família do mato".
+
+[mysterious] Oliveira e Pereira? Dizem que eram judeus fugindo da Inquisição… [short pause] mas muito historiador jura que é lenda.
+
+[deadpan] Souza? Em Portugal hoje se escreve com S. O Z… ficou no Brasil.
+
+Ferreira: o lugar onde se batia ferro. [amused] Então aquela tia Ferreira que se acha de família tradicional… [short pause] vinha da oficina.
+
+Costa: quem morava na encosta ou na beira do mar. [deadpan] Ou seja: os Costa já nasceram com vista pro mar… e os Silva, no mato.
+
+[playful] Ribeiro: quem morava na beira do riacho. Hoje parece chique… mas era ali que a vila inteira lavava a roupa suja.
+
+[impressed] Almeida vem do árabe. Quer dizer… a mesa.
+
+[dramatic] E Rodrigues? Filho do Rodrigo. E o Rodrigo mais famoso da história foi o rei que perdeu a Península Ibérica inteira… [short pause] pros árabes.
+
+[curious] Alves: filho do Álvaro. Só que antigamente o neto já ganhava outro sobrenome. [deadpan] Ninguém ficava Alves pra sempre.
+
+[dramatic] Martins? Vem de Marte… o deus romano da guerra.
+
+[amused] No fim, o Brasil se divide em dois: os Silva, que vieram do mato… [short pause] e os Santos, que só nasceram num feriado.
+
+### Na tela (v3)
+
+| # | Sobrenome | Polêmica | Cena | Placa |
+| --- | --- | --- | --- | --- |
+| 1 | Silva | «família do mato» | Família saindo do mato com folhas na cabeça, selo «Nº 1 DO BRASIL» | SILVA = SELVA |
+| 2 | Oliveira / Pereira | mito ou verdade | Fuga à noite entre oliveiras e pereiras, tochas → carimbo «LENDA?» | OLIVEIRA / PEREIRA |
+| 3 | Souza | S ou Z | Escrivão escreve SOUSA, navio cruza o mar, o S vira Z; dois vizinhos discutindo | SOUZA ≠ SOUSA |
+| 4 | Ferreira | «família tradicional» | Tia chique de leque e colar → corte pra bigorna, faíscas, cara suja de carvão | FERREIRA = FERRO |
+| 5 | Costa | Costa × Silva | Split: Costa na rede com vista pro mar / Silva no mato com mosquito | COSTA = ENCOSTA |
+| 6 | Ribeiro | «chique» × roupa suja | Casinha linda no riacho → vila inteira batendo roupa na pedra, espuma, meia voando | RIBEIRO = RIACHO |
+| 7 | Almeida | «sou árabe?» | Mercador árabe com mesa enorme, família Almeida senta | ALMEIDA = A MESA |
+| 8 | Rodrigues | rei que perdeu tudo | Rei Rodrigo de coroa torta, mapa da Península ficando verde 711 | RODRIGUES = FILHO DO RODRIGO |
+| 9 | Alves | sobrenome que mudava | Árvore genealógica: Álvaro → Alves → neto com placa nova, placa velha cai | ALVES = FILHO DO ÁLVARO |
+| 10 | Martins | deus pagão | Céu vermelho, guerreiro romano, trovão, Marte | MARTINS = MARTE |
+| 11 | Silva × Santos | escolher um lado | Praça dividida: Silvas com folhas × Santos com auréola e calendário «1º NOV», placar «VS» | SILVA × SANTOS |
+
+Fontes novas: Ferreira = lugar de ferro/ferraria; Costa = costa/encosta; Ribeiro = riacho; Rodrigues = patronímico de
+Rodrigo (Rodrigo/Roderico, último rei visigodo, derrotado em 711 no início da conquista muçulmana da Península);
+Alves = patronímico de Álvaro, e os patronímicos medievais não eram fixos (mudavam a cada geração).
+
+---
 
 ## v2 — texto pra colar no ElevenLabs (v3, com tags)
 
