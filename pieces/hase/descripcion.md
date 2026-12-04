@@ -11,4 +11,4 @@ En esta ciudad, cuando mueres vuelves como conejo, y solo puedes decir tu últim
 Die Taube Heinz hat wirklich an jeder Tür geklopft. 🕊️
 *(La paloma Heinz llamó de verdad a todas las puertas. 🕊️)*
 
-**Portadas:** `entrega/portada-1.png` (Bernd-conejo gritando, «Sein letztes Wort: PATRICK!») · `entrega/portada-2.png` (conejo saliendo de la tumba en el cementerio, «In dieser Stadt kommst du als Hase zurück»).
+**Portadas:** `entrega/portada-3.png` (nueva: casa tapiada de noche, silueta en la ventana, «WER IST PATRICK?») · `entrega/portada-1.png` (Bernd-conejo gritando, «Sein letztes Wort: PATRICK!») · `entrega/portada-2.png` (conejo saliendo de la tumba en el cementerio, «In dieser Stadt kommst du als Hase zurück»).
