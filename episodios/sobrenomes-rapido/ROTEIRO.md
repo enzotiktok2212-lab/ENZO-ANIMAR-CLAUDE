@@ -17,7 +17,78 @@ Aplicado aqui: mesmo formato de uma frase por nome, gancho «seus antepassados�
 mais comuns do Brasil pedidos pelo usuário. Para ~60–65 s: **17 sobrenomes** (ritmo da referência ≈ 3,5 s por nome),
 168 palavras.
 
-## v6 (vigente, 2026-12-04) — os sobrenomes do usuário nas 6 situações da referência
+## v7 (vigente, 2026-12-04) — transcrição da referência → paráfrase com sobrenomes brasileiros → padrão repetido
+
+Como o usuário explicou: (1) transcrever a referência; (2) trocar os sobrenomes pelos mais usados do Brasil (Santos
+primeiro) e parafrasear cada frase; (3) repetir o mesmo padrão com outros sobrenomes brasileiros, com polêmica, até
+~1 min–1 min 10 s. 18 frases (ritmo da referência ≈ 3,5 s por frase) → ~63 s; 164 palavras.
+
+### Transcrição da referência → paráfrase (bloco 1)
+
+| # | Referência (EN) | Paráfrase PT-BR |
+| --- | --- | --- |
+| 1 | If your last name is Walker… your ancestors may have stomped cloth in pee. | Se o seu sobrenome é Santos… seus antepassados podem ter sido bebês deixados na porta da igreja. |
+| 2 | Fuller and Tucker? Same stinky job. | Nascimento e de Jesus? Mesma história. |
+| 3 | Leach? Your family name meant doctor. | Pinto? Calma… era só um pintinho. |
+| 4 | Butler? In charge of the wine. | Ferreira? Cuidava de todo o ferro da vila. |
+| 5 | Marshall started as a horse servant. | Souza começou como o nome de um rio… e virou uma das famílias mais poderosas de Portugal. |
+| 6 | Baxter? It first meant a female baker. | Bezerra? No começo era a bezerra… a fêmea. |
+
+Bloco 2 repete o padrão (gancho → par «mesma coisa» → parece uma coisa e é outra → ofício → começo humilde/virada):
+Oliveira, Pereira e Carvalho, Cardoso, Correia, Costa. Bloco 3, frases de uma linha com polêmica: Rodrigues
+(«meio espanhol»), Alves, Ribeiro, Gomes, Martins, Almeida («é árabe»), fecho Silva («quer dizer mato»).
+
+O gancho não pode ser o xixi com Santos (não é verdade para esse sobrenome): mantém a forma «seus antepassados podem
+ter…» com um fato real e chocante — bebês abandonados na roda dos expostos recebiam sobrenomes religiosos como Santos,
+Nascimento, de Jesus.
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se o seu sobrenome é Santos… [short pause] seus antepassados podem ter sido bebês deixados na porta da igreja.
+
+[deadpan] Nascimento e de Jesus? Mesma história.
+
+[amused] Pinto? Calma… [short pause] era só um pintinho.
+
+[impressed] Ferreira? Cuidava de todo o ferro da vila.
+
+[dramatic] Souza começou como o nome de um rio… e virou uma das famílias mais poderosas de Portugal.
+
+[playful] Bezerra? No começo era a bezerra… [short pause] a fêmea.
+
+[mysterious] Oliveira? Sua família nem era dona da oliveira. Só morava do lado.
+
+[deadpan] Pereira e Carvalho? Mesma coisa.
+
+[amused] Cardoso? Parece nome de doutor… mas era um terreno cheio de espinho.
+
+[impressed] Correia? Fazia as correias de couro dos cavalos do senhor.
+
+[dramatic] Costa começou como o morro… e virou sobrenome de condomínio na praia.
+
+[playful] Rodrigues? É o mesmo que Rodríguez. [deadpan] Meio espanhol.
+
+[curious] Alves? Filho do Álvaro… e ninguém sabe o que Álvaro quer dizer.
+
+[playful] Ribeiro? Primeiro a ter água… e primeiro a alagar.
+
+[impressed] Gomes? Queria dizer… homem.
+
+[dramatic] Martins? Vem de Marte, o deus da guerra.
+
+[mysterious] Almeida? É árabe.
+
+[deadpan] E Silva, o mais comum de todos? [short pause] Quer dizer… mato.
+
+Fontes: sobrenomes religiosos (Santos, Nascimento, de Jesus) dados no batismo, inclusive a expostos; Pinto = pintinho/
+pintado; Ferreira = ferraria; Sousa = rio Sousa e Casa de Sousa; bezerra = feminino de bezerro; Oliveira/Pereira/
+Carvalho toponímicos de árvores; Cardoso = lugar de cardos; Correia = correia de couro; Costa = encosta; Rodrigues =
+Rodríguez; Álvaro de etimologia discutida; Ribeiro = riacho; Gomes < gótico *guma* «homem»; Martins < Martinus, de
+Marte; Almeida < árabe *al-mā'ida*; Silva < latim *silva*.
+
+---
+
+## v6 (substituída, 2026-12-04) — os sobrenomes do usuário nas 6 situações da referência
 
 Sobrenomes pedidos: Oliveira, Santos, Souza, Rodrigues, Ferreira, Alves, Pereira, Costa, Ribeiro. Gancho com o mais
 comum deles (Santos, 2º do Brasil). Mesma ordem de situações da referência; polêmica em todas menos no gancho.
