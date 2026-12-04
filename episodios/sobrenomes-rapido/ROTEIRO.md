@@ -17,7 +17,61 @@ Aplicado aqui: mesmo formato de uma frase por nome, gancho «seus antepassados�
 mais comuns do Brasil pedidos pelo usuário. Para ~60–65 s: **17 sobrenomes** (ritmo da referência ≈ 3,5 s por nome),
 168 palavras.
 
-## v7 (vigente, 2026-12-04) — transcrição da referência → paráfrase com sobrenomes brasileiros → padrão repetido
+## v8 (vigente, 2026-12-04) — as 6 frases da referência ditas de outro jeito, gancho Ferreira, Santos em 3º
+
+| # | Referência | v8 |
+| --- | --- | --- |
+| 1 | Walker… ancestors may have stomped cloth in pee | Ferreira… antepassados podem ter esfriado ferro quente em xixi (receitas medievais de têmpera usavam urina) |
+| 2 | Fuller and Tucker? Same stinky job | Ferraz e Caldeira? Mesmo trabalho fedido (ofícios do metal) |
+| 3 | Leach? Meant doctor (parece uma coisa, é outra) | Santos? Nada de santo: nascido no Dia de Todos os Santos |
+| 4 | Butler? In charge of the wine | Oliveira? A família das oliveiras… e do azeite |
+| 5 | Marshall started as a horse servant | Souza começou como nome de rio → família poderosa |
+| 6 | Baxter first meant a female baker | Bezerra era a bezerra, a fêmea |
+
+Depois, o mesmo padrão repetido com polêmica (Pereira, Carvalho e Moreira, Cardoso, Correia, Costa, Rodrigues, Alves,
+Ribeiro, Gomes, Martins, Almeida, fecho Silva). 18 frases, 170 palavras → ~63–65 s.
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se o seu sobrenome é Ferreira… [short pause] seus antepassados podem ter esfriado ferro quente… em xixi.
+
+[disgusted] Ferraz e Caldeira? Mesmo trabalho fedido.
+
+[playful] Santos? Nada de santo: era só quem nascia no Dia de Todos os Santos.
+
+[impressed] Oliveira? A família das oliveiras… e do azeite.
+
+[dramatic] Souza começou como o nome de um rio… e virou uma das famílias mais poderosas de Portugal.
+
+[playful] Bezerra? No começo era a bezerra… [short pause] a fêmea.
+
+[mysterious] Pereira? Sua família nem era dona da pereira. Só morava do lado.
+
+[deadpan] Carvalho e Moreira? Mesma coisa.
+
+[amused] Cardoso? Parece nome de doutor… mas era um terreno cheio de espinho.
+
+[impressed] Correia? Fazia as correias de couro dos cavalos do senhor.
+
+[dramatic] Costa começou como o morro… e virou sobrenome de condomínio na praia.
+
+[playful] Rodrigues? É o mesmo que Rodríguez. [deadpan] Meio espanhol.
+
+[curious] Alves? Filho do Álvaro… e ninguém sabe o que Álvaro quer dizer.
+
+[playful] Ribeiro? Primeiro a ter água… e primeiro a alagar.
+
+[impressed] Gomes? Queria dizer… homem.
+
+[dramatic] Martins? Vem de Marte, o deus da guerra.
+
+[mysterious] Almeida? É árabe.
+
+[deadpan] E Silva, o mais comum de todos? [short pause] Quer dizer… mato.
+
+---
+
+## v7 (substituída, 2026-12-04) — transcrição da referência → paráfrase com sobrenomes brasileiros → padrão repetido
 
 Como o usuário explicou: (1) transcrever a referência; (2) trocar os sobrenomes pelos mais usados do Brasil (Santos
 primeiro) e parafrasear cada frase; (3) repetir o mesmo padrão com outros sobrenomes brasileiros, com polêmica, até
