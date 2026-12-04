@@ -1,10 +1,10 @@
 // ---------- d: la ventana de enfrente, la casa abandonada, la luz y la cortina (66,90 – 88,74 s) ----------
 // 60 «Bernd sagt es gar nicht zu uns»: la familia en el porche; Bernd-Hase de espaldas a ellos, mirando a la calle
 shot(66.90, 'W', null, L => { strasse_(); [[mama, -2.4], [papa, 0], [ich, 2.2]].forEach(([c, x], i) => { put(c, x, .4, -8.4, 0); act(c, L, [[0, { aLx: .4, aRx: .4, headY: .2 }]]); cara(c, L.T, { expr: 'confused' }); });
-  const c = hase(bernd, L, 3.6, 0, -4.6, -.35, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
+  const c = hase(bernd, L, 2.5, 0, -4.4, -.3, { ears: 'up' }); act(c, L, [[0, { headX: -.2 }]]); cara(c, L.T, { expr: 'angry' }); NB('NICHT ZU UNS', L, .2, 'red', .16, .85);
   const e = easeInOut(L.k); cam([lerp(2.4, 1.2, e), 4.4, lerp(6, 4.6, e)], [.8, 3.2, -6.4], 50); }, []);
 // 61 «Er sagt es immer zum selben Fenster»: por encima del hombro de Bernd: al otro lado de la calle, la ventana de arriba
-shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, -1.8, 0, -5.4, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
+shot(68.50, 'Z', null, L => { gold(); use('ST'); spukFill(); const c = hase(bernd, L, .2, 0, -6.2, PI * .08, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); const e = easeInOut(L.k); cam([lerp(1, 1.6, e), 4.2, -9.2], [f.x, lerp(6, 8.6, e), f.z], 50); }, [[0, 'wind', .5]]);
 // 62 «zum selben Fenster» (2): la ventana tapiada se acerca; cartel IMMER DASSELBE FENSTER
 shot(69.50, 'I', 'slow', L => { gold(); use('ST'); spukFill(); const f = FENSTER(); NB('IMMER DIESES FENSTER', L, .1, 'big', .16, .75); cam([f.x - 1, f.y - 1.4, f.z - lerp(12, 8, L.k)], [f.x, f.y, f.z], 44); }, []);
 // 63 «Zum Haus gegenüber»: plano general de la casa abandonada, atardecer, hojas volando
@@ -30,8 +30,8 @@ shot(78.50, 'Z', 'slow', L => { strasse_(true); spukFill(true); spukLicht(ST.SPU
 // 72 «Licht» (2): plano más cerca: la luz parpadea, sombra detrás de las tablas
 shot(79.40, 'I', null, L => { strasse_(true); spukFill(true); spukLicht(ST.SPUK, Math.sin(L.T * 9) > -.7, 0); const f = FENSTER(); lp(1, f.x, f.y, f.z + .8, 24, 0xffb050, 12); cam([f.x + lerp(.8, -.2, L.k), f.y - .6, f.z - lerp(6, 5, L.k)], [f.x, f.y, f.z], 42); }, [[0, 'buzz_light', .6]]);
 // 73 «Onkel Bernd ist aufs Fensterbrett gesprungen»: Bernd salta al alféizar de nuestra ventana (de noche)
-shot(80.45, 'W', null, L => { strasse_(true); const up = easeOut(kk(L, .1, .6)); const c = hase(bernd, L, 4.8, lerp(0, 2.3, up) + Math.sin(up * PI) * 1.4, lerp(-6, -12.2, up * 0 + 1) + lerp(4.6, 0, up), PI, { ears: 'up' }); act(c, L, [[0, { aLx: 2.4, aRx: 2.4, lLx: -.6, lRx: -.6 }]]); cara(c, L.T, { expr: 'determined' });
-  lp(1, 4.8, 4, -9, 14, 0xffc070, 12); cam([lerp(12.6, 11.6, L.k), 5, -8.6], [4.8, 4.6, -10.8], 48); }, [[.1, 'jump', .6], [.6, 'thud', .5]]);
+shot(80.45, 'W', null, L => { strasse_(true); const up = easeOut(kk(L, .1, .6)); const c = hase(bernd, L, 4.8, lerp(0, 2.3, up) + Math.sin(up * PI) * 1.4, -11.4 + lerp(4.4, 0, up), PI / 2 + .3, { ears: 'up' }); act(c, L, [[0, { aLx: -.9, aRx: -.9, aLz: .3, aRz: .3, lLx: -.6, lRx: -.6 }]]); cara(c, L.T, { expr: 'determined' });
+  lp(1, 4.8, 4, -9, 14, 0xffc070, 12); const cp_ = c.root.position; cam([lerp(13.4, 12.4, L.k), 5.6, cp_.z + 6], [cp_.x, cp_.y + 2.8, cp_.z], 50); }, [[.1, 'jump', .6], [.6, 'thud', .5]]);
 // 74 «gesprungen» (2): Bernd en el alféizar, de perfil, mirando al otro lado; la ventana de enfrente encendida al fondo
 shot(81.40, 'G', null, L => { strasse_(true); spukLicht(ST.SPUK, true, 0); const c = hase(bernd, L, 4.8, 2.3, -11.7, PI * .02, { ears: 'up' }); cara(c, L.T, { expr: 'angry' }); const f = FENSTER(); lp(1, f.x, f.y, f.z + .8, 24, 0xffb050, 14);
   cam([lerp(9.2, 8.2, L.k), 6, -5.4], [4.8, 5.2, -11.4], 48); }, [[0, 'wind', .5]]);
