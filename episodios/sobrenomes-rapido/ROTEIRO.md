@@ -1,3 +1,91 @@
+# Roteiro — «Sobrenomes» (PT-BR, remake da referência @mud.and.crowns)
+
+## Análise do roteiro da referência (`referencia-en.txt`, 21,5 s, 6 nomes)
+
+1. **Uma frase por nome, ~3,5 s cada**, no formato «NOME? + significado-surpresa». Sem explicação, sem piada extra:
+   o significado já é a piada.
+2. **Gancho falando com o espectador e a família dele**: «If your last name is Walker… your ancestors may have…» +
+   uma imagem chocante (pisar pano em xixi). Quem tem o sobrenome se sente atingido e comenta.
+3. **#2 é um par que reaproveita o gancho** («Fuller and Tucker? Same stinky job»): mais gente incluída no mesmo choque.
+4. **Inversões de status** em todo o resto, que é o que gera comentário e contradição:
+   parece ruim → era prestígio (Leach = médico); parece chique → era serviço (Butler = cuidava do vinho);
+   hoje é alto cargo → começou cuidando de cavalo (Marshall); virada de gênero no fim (Baxter = padeira).
+5. Na tela: selo «NAME #n», legenda grande com a palavra-chave em amarelo, placa com o nome e faixa «= significado».
+
+Aplicado aqui: mesmo formato de uma frase por nome, gancho «seus antepassados…», par logo em seguida e uma inversão
+(orgulho ferido, «sou meio espanhol?», «nem é português», «era venenoso», virada final do frade) em cada nome, com os
+mais comuns do Brasil pedidos pelo usuário. Para ~60–65 s: **17 sobrenomes** (ritmo da referência ≈ 3,5 s por nome),
+168 palavras.
+
+## v4 (vigente) — texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se o seu sobrenome é Santos… [short pause] seus antepassados talvez nem tivessem sobrenome. Ganharam no batismo.
+
+[deadpan] Oliveira e Pereira? Nem eram donos da árvore. Só moravam do lado.
+
+[impressed] Souza? Já foi uma das famílias mais poderosas de Portugal.
+
+[amused] Ferreira? Passava o dia no fogo, batendo ferro pros Souza.
+
+[playful] Rodrigues? É o mesmo que Rodríguez. Ou seja… meio espanhol.
+
+[curious] Alves? Filho do Álvaro. E o que Álvaro quer dizer… nem os linguistas sabem.
+
+[deadpan] Costa? Nem sempre era praia. Muitas vezes era o morro.
+
+[playful] Ribeiro? Morava no riacho. Primeiro a ter água… e primeiro a alagar.
+
+[amused] Pinto? Calma… [short pause] era só um pintinho.
+
+[impressed] Gomes? Vem de uma palavra antiga que queria dizer… homem.
+
+[amused] Carvalho? A madeira mais dura da floresta. [deadpan] Explica muita coisa.
+
+[mysterious] Teixeira? Vem do teixo… uma árvore venenosa.
+
+[deadpan] Cardoso? Um terreno cheio de espinho. Combina, né?
+
+[impressed] Moreira? A amoreira. E sim… o Ronaldinho é Moreira.
+
+[dramatic] Soares? Filho de um tal Suero… nome dos bárbaros germânicos.
+
+[mysterious] Cavalcanti? Nem é português. É italiano, de Florença.
+
+[deadpan] E Freire? Vinha de frade… [short pause] que, em tese, não podia ter filho.
+
+### Na tela (v4)
+
+| # | Sobrenome | Inversão / polêmica | Cena | Placa |
+| --- | --- | --- | --- | --- |
+| 1 | Santos | «nem tinham sobrenome» | Padre batizando fila de gente, carimbando «SANTOS» em todos | SANTOS = BATISMO |
+| 2 | Oliveira / Pereira | não eram donos, só vizinhos | Dono rico expulsa as duas famílias de baixo das árvores; elas apontam «a gente mora ali» | OLIVEIRA / PEREIRA |
+| 3 | Souza | comum hoje, elite antes | Castelo, brasão, nobre de capa | SOUZA = NOBREZA |
+| 4 | Ferreira | trabalhava pros Souza | Ferreiro suado entregando espada ao nobre Souza | FERREIRA = FERRO |
+| 5 | Rodrigues | meio espanhol | Placa RODRIGUES vira RODRÍGUEZ, bandeira e sombrero de toureiro | RODRIGUES = RODRÍGUEZ |
+| 6 | Alves | ninguém sabe | Linguistas brigando com livros, «?» gigante | ALVES = FILHO DO ÁLVARO |
+| 7 | Costa | praia → morro | Turista de boia chega na praia → corte pra casa no alto do morro | COSTA = ENCOSTA |
+| 8 | Ribeiro | água → enchente | Casinha no riacho → água sobe, família no telhado | RIBEIRO = RIACHO |
+| 9 | Pinto | susto → pintinho | Cara assustado, placa balança → pintinho «PIU!» | PINTO = PINTINHO |
+| 10 | Gomes | «homem» | Pai musculoso fazendo pose, filho imita | GOMES = HOMEM |
+| 11 | Carvalho | cabeça dura | Machado quica no tronco, lenhador cai | CARVALHO = MADEIRA DURA |
+| 12 | Teixeira | venenosa | Árvore escura, cabra cheira e desmaia | TEIXEIRA = TEIXO |
+| 13 | Cardoso | espinho | Camponês pulando num campo de cardos | CARDOSO = ESPINHOS |
+| 14 | Moreira | Ronaldinho | Garoto genérico fazendo embaixadinha com amora sob a amoreira | MOREIRA = AMOREIRA |
+| 15 | Soares | bárbaros | Guerreiro germânico com elmo de chifre (cartoon) | SOARES = FILHO DO SUERO |
+| 16 | Cavalcanti | nem é português | Gôndola de Florença chegando no canavial de Pernambuco | CAVALCANTI = ITÁLIA |
+| 17 | Freire | frade com filho | Frade de batina olhando de lado; fila de criancinhas carecas atrás, «?!» | FREIRE = FRADE |
+
+Fontes (aproximadas): Santos e outros sobrenomes religiosos dados no batismo a quem não tinha sobrenome; Oliveira/Pereira/
+Carvalho/Teixeira/Moreira/Cardoso toponímicos de plantas (teixo é tóxico; cardo é espinhoso; carvalho é madeira dura);
+Casa de Sousa, uma das grandes linhagens nobres medievais de Portugal; Rodrigues = Rodríguez, patronímico ibérico de
+Rodrigo; etimologia de Álvaro discutida (germânica, «guerreiro»/«elfo»); Costa = costa/encosta; Ribeiro = riacho;
+Gomes < gótico *guma* «homem»; Soares < Suero/Suarius (germânico); Cavalcanti: família florentina, Filippo Cavalcanti
+em Pernambuco no séc. XVI; Ronaldinho = Ronaldo de Assis Moreira; Freire = frade/membro de ordem religiosa.
+
+---
+
+# Versões anteriores (substituídas)
+
 # Roteiro — «Sobrenomes em 20 segundos» (PT-BR, remake curto)
 
 Remake PT-BR da referência curta (21,5 s, @mud.and.crowns; transcrição em `referencia-en.txt`) com a estrutura da
