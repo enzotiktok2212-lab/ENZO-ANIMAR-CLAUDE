@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 68.4
+DUR = 66.0
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -114,120 +114,77 @@ S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicle
 reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
 A2 = 'animals/'; HH = 'horror-suspense/'; GW = 'guns-weapons/'; DH = 'doors-household/'; BE = 'booms-explosions/'
 wt = lambda sc, w: W(sc, w)
-# 1 SILVA (hook): a bright swoosh on frame 0, birds, leaves rustling as the father bursts out, a boing, the sign clatters in
+# 1 FERREIRA (hook): the forge, hammer hits, steam hiss on the dip, the chamber pot pours, "ECA!"
 place(WH + 'metal-tube-whoosh-bright', 0.0, -10, dur=0.6, fade_in=0.002, fade_out=0.15)
-place('meta:SWSH_Swoosh_OS_01', 0.05, -12)
-bed(NW + 'forest-birds-ambience', 0.0, B('latim'), -26)
-place(T + 'map-paper-rustle', 0.12, -12, dur=0.7); place(C + 'boing-jump-short', 0.15, -15); place(H + 'surprised-wah-exclamation', 0.3, -16, dur=0.8)
-place(I + 'wood-knock-hit', W('silva', 'Silva') - 0.05, -10); place(DH + 'wooden-drawer-close', W('silva', 'Silva') + 0.05, -16)
-place(A2 + 'songbird-chirp', W('silva', 'família') - 0.1, -16, dur=1.0); place(T + 'map-paper-rustle', W('silva', 'pessoal'), -16, dur=0.5)
-place(C + 'cartoon-boing', W('silva', 'mato') - 0.1, -17); place(A2 + 'blackbird-song', W('silva', 'meio') - 0.2, -20, dur=1.4)
-# 2 latim: the scroll unrolls, the arrow pops, SELVA pops with a chime
-place(T + 'book-page-flip', B('latim') + 0.1, -11); place(T + 'page-turn', B('latim') + 0.35, -15)
-place(P + 'pluck-pop', W('latim', 'selva') - 0.4, -14); place(N + 'success-chime', W('latim', 'selva') - 0.08, -13)
-# 3 FERREIRA: the forge fire, a hammer hit on every downstroke, sparks; the clock "de sol a sol"
-bed(NW + 'fireplace-crackling', B('ferreira'), B('monteiro'), -24)
-for k in range(1, 30):
-    t = B('ferreira') + k / 2.6
-    if t >= B('tramontina'): break
-    place(I + ('hammer-nail-hit' if k % 2 else 'pickaxe-mining-hit'), t, -12 + (k % 3) * -1.5, pan=0.25)
-place(I + 'heavy-metal-impact', W('ferreira', 'Ferreira') - 0.02, -13); place(I + 'wood-knock-hit', W('ferreira', 'Ferreira') - 0.1, -12)
-place(N + 'small-hand-bell', W('ferreira', 'sol') - 0.05, -17, dur=0.8)
-# 4 TRAMONTINA: each hit drops a pan on the shelf (pop + clank), the box reveal sparkles, the big hit at "marretada"
-for k in range(1, 8):
-    t = B('tramontina') + k / 2.6
-    if t >= W('tramontina', 'Tramontina') - 0.2: break
-    place(I + 'hammer-nail-hit', t, -13, pan=0.25); place(P + rng.choice(['pluck-pop', 'drop-pop']), t + 0.08, -17, pan=-0.3)
-place(N + 'magic-chime-sparkle', W('tramontina', 'Tramontina') - 0.15, -12, dur=1.0); place(M + 'cash-register-beep', W('tramontina', 'Tramontina') + 0.1, -14)
-place(I + 'heavy-metal-impact', W('tramontina', 'marretada') - 0.02, -8); place(I + 'metal-gate-slam', W('tramontina', 'marretada'), -16, dur=0.6)
-place(I + 'hammer-nail-hit', W('tramontina', 'faziam') - 0.02, -13)
-# 5 MONTEIRO: wind on the hill, the hunting horn, running steps, the boar grunts
-bed(NW + 'strong-wind', B('monteiro'), B('coelho'), -32)
-place(GW + 'sword-unsheathe', W('monteiro', 'Monteiro') - 0.05, -16); place(I + 'wood-knock-hit', W('monteiro', 'Monteiro') + 0.05, -12)
-place(C + 'party-horn-long-blow', W('monteiro', 'nobre') - 0.3, -24, dur=0.9)
-place('vehicles-horns/ship-horn', W('monteiro', 'caçar') - 0.1, -26, dur=0.8, fade_out=0.3)
-for k in range(10): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('monteiro', 'Passava') + k * 0.2, -19, dur=0.2, pan=-0.3 + (k % 2) * 0.6)
-place(C + 'pig-grunt-impression', W('monteiro', 'javali') - 0.05, -13, dur=0.9)
-# 6 the boar turns: record scratch, an angry grunt, the guard screams, running
-place(C + 'record-scratch-short', B('javali') + 0.4, -12); place(C + 'pig-grunt-impression', B('javali') + 0.55, -10, dur=1.0)
-place(H + 'boy-scream', W('javali', 'fugia') - 0.25, -14, dur=0.9)
-for k in range(6): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('javali', 'nem') + k * 0.13, -16, dur=0.2)
-# 7 COELHO: boings for every hop, a giggle
-for k in range(3): place(C + 'cartoon-boing-short', B('coelho') + 0.05 + k * 0.33, -17, pan=-0.3 + k * 0.3)
-place('human-reactions/surprised-wah-exclamation', B('coelho') + 0.2, -22, dur=0.5)
-place(C + 'kids-laughing', B('coelho') + 0.3, -22, dur=0.9, fade_out=0.3)
-# 8 BEZERRA: the calf moos on the word
-place(A2 + 'cow-moo', W('bezerra', 'bezerro') - 0.1, -9, dur=1.3, fade_out=0.3); place(P + 'pluck-pop', B('bezerra') + 0.05, -15)
-# 9 the scribe: a stamp on every name, the grumbling crowd, an offended gasp
-for t0 in [0.25, 0.75, 1.25, 1.75, 2.2]: place(I + 'wood-knock-hit', B('apelido') + t0, -11, pan=-0.2); place(T + 'page-turn', B('apelido') + t0 + 0.1, -21)
-place(L + 'crowd-chatter-walla', B('apelido'), -26, dur=B('cabral') - B('apelido'), fade_out=0.3)
-place(H + 'surprised-wah-exclamation', W('apelido', 'apelido') - 0.1, -14, dur=0.8)
-# 10 CABRAL: goats bleat, the bell of the herd
-place(A2 + 'goat-bleat', B('cabral') + 0.1, -12, dur=1.0); place(A2 + 'goat-bleat', W('cabral', 'cabras') - 0.05, -10, dur=1.1, pan=0.3)
-place(N + 'small-hand-bell', B('cabral') + 0.4, -20, dur=0.9)
-# 11 the caravel: waves, a ship horn, the 1500 tag, a fanfare hit
-place(NW + 'ocean-waves', B('caravela'), -22, dur=B('machado') - B('caravela') + 0.2, fade_out=0.3)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('caravela', 'Cabral') - 0.1, -13, dur=1.0); place(P + 'cork-pop-single', B('caravela') + 0.15, -15)
-place(C + 'crowd-cheer-yeah', W('caravela', 'aquele') - 0.05, -22, dur=1.0, fade_out=0.3)
-# 12 MACHADO: chops on every swing, wood chips, the tree creaks and crashes, TIMBER
-tf = W('machado', 'derrubava')
-for k in range(1, 12):
-    t = B('machado') + k / 2.2
-    if t >= tf: break
-    place(I + rng.choice(['wood-knock-hit', 'paintball-shot-wood-hit' if False else 'wood-knock-hit']), t, -9, pan=0.2); place(GW + 'paintball-shot-wood-hit', t + 0.01, -16, pan=0.2)
-place(DH + 'wooden-drawer-open', tf + 0.1, -12, dur=0.6); place(WH + 'slow-motion-whoosh', tf + 0.2, -16, dur=0.6)
-place(I + 'heavy-body-hit', tf + 0.7, -6); place(I + 'body-drop-on-floor', tf + 0.72, -12); place(C + 'crowd-cheer-yeah', tf + 0.85, -22, dur=0.8)
-# 13 REIS: a fanfare for the "king", a sad trombone feel (record scratch + sigh) on "desculpa", night bells for the Day of Kings
-place(C + 'party-horn-blower', B('reis') + 0.05, -18); place(L + 'small-audience-applause', B('reis') + 0.1, -24, dur=0.8)
-place(C + 'record-scratch-short', W('reis', 'Desculpa') - 0.1, -11); place(H + 'tired-sigh', W('reis', 'rei') - 0.05, -14)
-place(I + 'soft-thud-impact', W('reis', 'rei') + 0.4, -14)
-place(HH + 'church-bell-ringing', W('reis', 'Era', ) if False else W('reis', 'nascia') - 0.3, -24, dur=1.6, fade_out=0.5)
-place(N + 'wind-chime-sparkle', W('reis', 'Dia') - 0.1, -16, dur=1.0); place(T + 'page-turn', W('reis', 'Dia') - 0.1, -14)
-# 14 LIMA não é a fruta: a juicy pop, the red X buzzer
-place(P + 'suction-cup-release', B('lima') + 0.08, -14); place(C + 'cartoon-woodblock-knock', B('lima') + 0.4, -16)
-place(G + 'digital-static-burst', W('lima', 'fruta') - 0.15, -18, dur=0.4); place(I + 'wood-knock-hit', W('lima', 'fruta') - 0.12, -10)
-# 15 the river: water, mist, a ghostly flute for "esquecer"
-place(NW + 'mountain-stream', B('rio'), -22, dur=B('lopes') - B('rio') + 0.2, fade_in=0.3, fade_out=0.4)
-place('horror-suspense/ghost-flute-howl' if os.path.exists(os.path.join(LIB, 'horror-suspense/ghost-flute-howl.wav')) else C + 'spooky-ghost-whistle', W('rio', 'esquecer') - 0.3, -20, dur=1.4, fade_out=0.4)
-for k in range(4): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('rio', 'soldados') + k * 0.18, -22, dur=0.2)
-place(GW + 'sword-unsheathe', W('rio', 'romanos') - 0.05, -18)
-# 16 NÃO!: a shout, the shield drops with a metallic crash, steps backwards
-place(H + 'surprised-wah-exclamation', B('recusa') + 0.05, -12, dur=0.8)
-place(I + 'heavy-metal-impact', W('recusa', 'atravessar') - 0.1, -10); place(I + 'metal-gate-slam', W('recusa', 'atravessar'), -18, dur=0.5)
-for k in range(5): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('recusa', 'a', ) + k * 0.15 if False else W('recusa', 'recusaram') + k * 0.15, -19, dur=0.2)
-# 17 LOPES: a wolf howl on "lobo", the son howls too (boing)
-place(A2 + 'dog-howling-singing', W('lopes', 'lobo') - 0.15, -11, dur=1.4, fade_out=0.4)
-place(NW + 'night-crickets-ambience', W('lopes', 'lobo') - 0.2, -26, dur=B('santos') - W('lopes', 'lobo') + 0.2, fade_out=0.3)
-place(C + 'cartoon-boing', B('lopes') + 0.1, -18); place(P + 'pluck-pop', W('lopes', 'Lopo') - 0.05, -15)
-# 18 SANTOS: a choir-like chime for the halo, a baby giggle, the calendar
-place(N + 'magic-chime-sparkle', B('santos') + 0.1, -13, dur=1.0); place(H + 'baby-crying' if False else 'human-reactions/surprised-wah-exclamation', B('santos') + 0.5, -26, dur=0.3)
-place(HH + 'church-bell-ringing', W('santos', 'Todos') - 0.1, -22, dur=1.4, fade_out=0.4); place(T + 'page-turn', W('santos', 'Dia') - 0.1, -14)
-# 19 NASCIMENTO: night, bells, sparkles, a baby giggle
-place(NW + 'night-crickets-ambience', B('natal'), -26, dur=B('grandes') - B('natal'), fade_out=0.2)
-place(N + 'wind-chime-sparkle', B('natal') + 0.05, -13, dur=1.2); place('cartoon-funny/kids-laughing', W('natal', 'Natal') - 0.05, -26, dur=0.6)
-place(N + 'small-hand-bell', W('natal', 'Natal') - 0.05, -15, dur=1.0)
-# 20 E os grandes?: a big swoosh out, the three signs clunk in, the crowd
-place(WH + 'mega-swoosh-reverse', B('grandes') - 0.1, -12, dur=0.8); for_t = [0.1, 0.25, 0.4]
-for k, t0 in enumerate(for_t): place(I + 'wood-knock-hit', B('grandes') + t0 + 0.2, -12, pan=-0.4 + k * 0.4)
-place(L + 'crowd-chatter-walla', B('grandes'), -24, dur=1.0, fade_out=0.3)
-# 21-23 father and son: a pop on the dad's tag, a ding on "filho", the arrow swish, a heart
-for sc in ['rodrigues', 'fernandes', 'goncalves']:
-    place(I + 'wood-knock-hit', B(sc) + 0.05, -12); place(P + 'pluck-pop', B(sc) + 0.12, -15)
-    place(WH + 'rope-slide-swish', W(sc, 'filho') - 0.05, -15); place(N + 'success-chime', W(sc, 'filho') + 0.35, -16)
-    place(C + 'boing-jump-short', B(sc) + 0.3, -20)
-# 24 -ES: three ticks as the endings glow, the big stamp
-for k in range(3): place(U + 'ui-switch-on', W('es', 'es') - 0.1 + k * 0.12, -13, pan=-0.3 + k * 0.3)
-t2 = [c['t'] for c in meta['cuts'] if c['to'] == 'es'][-1] if [c for c in meta['cuts'] if c['to'] == 'es'] else W('es', 'final')
-place(I + 'heavy-body-hit', t2 + 0.12, -9); place(N + 'magic-chime-sparkle', t2 + 0.2, -15, dur=1.0)
-# 25 millions: the crowd cheering, the counter
-place(L + 'teens-cheering-yeah', B('milhoes') + 0.1, -18, dur=B('mato') - B('milhoes') - 0.1, fade_out=0.4)
-place(BE + 'firecracker-pop', W('milhoes', 'brasileiros') - 0.05, -18); place(N + 'confirmation-ding', W('milhoes', 'alguém') - 0.05, -14)
-# 26 back to the woods: birds, the family pops out of the bush, the final chime
-bed(NW + 'forest-birds-ambience', B('mato'), DUR, -24)
-for k, t0 in enumerate([0.3, 0.45, 0.6]): place(C + 'boing-jump-short', B('mato') + t0, -16, pan=-0.3 + k * 0.3)
-place(T + 'map-paper-rustle', B('mato') + 0.3, -13, dur=0.6); place(A2 + 'songbird-chirp', W('mato', 'mato') - 0.2, -14, dur=1.0)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('mato', 'mato') - 0.05, -12, dur=1.2)
-
+bed(NW + 'fireplace-crackling', 0.0, B('santos'), -24)
+place(I + 'wood-knock-hit', W('ferreira', 'Ferreira') - 0.05, -10); place(DH + 'wooden-drawer-close', W('ferreira', 'Ferreira') + 0.05, -16)
+for k in range(1, 6): place(I + ('hammer-nail-hit' if k % 2 else 'pickaxe-mining-hit'), k / 2.6, -12, pan=0.25)
+place(G + 'amp-connection-crackle', W('ferreira', 'esfriado') - 0.05, -16, dur=0.9, fade_out=0.3)
+place(NW + 'mountain-stream', W('ferreira', 'xixi') - 0.6, -14, dur=1.0, fade_in=0.05, fade_out=0.3)
+place(H + 'surprised-wah-exclamation', W('ferreira', 'xixi') - 0.02, -10, dur=0.8); place(C + 'record-scratch-short', W('ferreira', 'xixi') + 0.1, -15)
+# 2 FERRAZ e CALDEIRA: pops as each smith appears, a disgusted groan, the stink
+for k, t0 in enumerate([0.0, 0.3, 0.6]): place(P + 'pluck-pop', B('ferraz') + t0 + 0.05, -14, pan=-0.4 + k * 0.4)
+place(I + 'wood-knock-hit', W('ferraz', 'Caldeira') - 0.05, -12); place(H + 'tired-sigh', W('ferraz', 'fedido') - 0.2, -11)
+place(C + 'rubber-toy-squeak-honk', W('ferraz', 'fedido') + 0.05, -16)
+# 3 SANTOS: the halo chime, the X buzzer on "Nada", the church bell for All Saints
+place(N + 'magic-chime-sparkle', B('santos') + 0.05, -13, dur=1.0); place(I + 'wood-knock-hit', B('santos') + 0.02, -12)
+place(G + 'digital-static-burst', W('santos', 'Nada') - 0.1, -18, dur=0.4); place(C + 'cartoon-woodblock-knock', W('santos', 'santo') - 0.05, -14)
+place(HH + 'church-bell-ringing', W('santos', 'Todos') - 0.2, -22, dur=1.4, fade_out=0.4); place(T + 'page-turn', W('santos', 'Dia') - 0.1, -14)
+place(H + 'baby-crying', W('santos', 'Santos', 1) if False else W('santos', 'os') , -28, dur=0.6, fade_out=0.3)
+# 4 OLIVEIRA: birds in the grove, olives dropping (pops), the oil jar sparkles
+bed(NW + 'forest-birds-ambience', B('oliveira'), B('souza'), -26)
+place(I + 'wood-knock-hit', B('oliveira') + 0.02, -12)
+for k in range(4): place(P + 'drop-pop', B('oliveira') + 0.3 + k * 0.7, -18, pan=-0.3 + k * 0.2)
+place(N + 'wind-chime-sparkle', W('oliveira', 'azeite') - 0.15, -13, dur=1.0)
+# 5 SOUZA: the river, then a fanfare for the castle, an applause
+place(NW + 'mountain-stream', B('souza'), -22, dur=1.5, fade_out=0.4); place(I + 'wood-knock-hit', B('souza') + 0.02, -12)
+place('meta:MUSCStngr_VictoryMallet_OS_01', W('souza', 'virou') - 0.05, -12, dur=1.2)
+place(L + 'small-audience-applause', W('souza', 'poderosas') - 0.1, -22, dur=1.2, fade_out=0.4)
+# 6 BEZERRA: moo, then a sparkle for the bow
+place(A2 + 'cow-moo', B('bezerra') + 0.2, -10, dur=1.2, fade_out=0.3); place(I + 'wood-knock-hit', B('bezerra') + 0.02, -12)
+place(N + 'magic-chime-sparkle', W('bezerra', 'fêmea') - 0.2, -13, dur=1.0); place(C + 'cartoon-boing-short', W('bezerra', 'fêmea') - 0.05, -16)
+# 7 PEREIRA: a bite, the lord's angry "hm", a pop on "A GENTE MORA ALI"
+place(I + 'wood-knock-hit', B('pereira') + 0.02, -12); place(P + 'suction-cup-release', B('pereira') + 0.3, -16)
+place(T + 'map-paper-rustle', W('pereira', 'nem') - 0.1, -13, dur=0.6); place(C + 'air-horn-honk', W('pereira', 'dona') - 0.05, -20)
+place(P + 'pluck-pop', W('pereira', 'lado') - 0.2, -14)
+# 8 CARVALHO e MOREIRA: two sign clunks, a shrug "boing"
+place(I + 'wood-knock-hit', W('carvalho', 'Carvalho') - 0.05, -11, pan=-0.3); place(I + 'wood-knock-hit', W('carvalho', 'Moreira') - 0.05, -11, pan=0.3)
+place(C + 'cartoon-boing', W('carvalho', 'Mesma') - 0.05, -16)
+# 9 CARDOSO: the X buzzer on "doutor", ouch hops in the thistles
+place(I + 'wood-knock-hit', B('cardoso') + 0.02, -12); place(G + 'digital-static-burst', W('cardoso', 'doutor') + 0.05, -18, dur=0.4)
+place(C + 'record-scratch-short', W('cardoso', 'mas') - 0.1, -14)
+for k in range(3): place(H + 'cry-of-pain-argh', W('cardoso', 'cheio') + k * 0.45, -17, dur=0.4, pan=-0.3 + k * 0.3)
+# 10 CORREIA: leather work, the horse steps
+place(I + 'wood-knock-hit', B('correia') + 0.02, -12); place(T + 'map-paper-rustle', B('correia') + 0.3, -14, dur=0.8)
+for k in range(8): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('correia', 'cavalos') + k * 0.2, -15, dur=0.2, pan=-0.3 + (k % 2) * 0.6)
+# 11 COSTA: wind on the hill, a sigh "UFA", then waves and a cash register for the condo
+place(NW + 'strong-wind', B('costa'), -30, dur=W('costa', 'virou') - B('costa'), fade_out=0.3); place(H + 'tired-sigh', B('costa') + 0.4, -13)
+place(NW + 'small-waves-on-beach', W('costa', 'virou') - 0.1, -20, dur=END('costa') - W('costa', 'virou') + 0.2, fade_out=0.3)
+place(M + 'cash-register-beep', W('costa', 'condomínio') - 0.05, -13); place(N + 'magic-chime-sparkle', W('costa', 'condomínio') + 0.1, -16, dur=0.8)
+# 12 RODRIGUES: the sign flips (page), a crowd "olé" cheer
+place(I + 'wood-knock-hit', B('rodrigues') + 0.02, -12); place(T + 'book-page-flip', W('rodrigues', 'Rodríguez') - 0.1, -11)
+place(C + 'crowd-cheer-yeah', W('rodrigues', 'espanhol') - 0.1, -16, dur=1.0, fade_out=0.3); place(L + 'small-audience-applause', W('rodrigues', 'espanhol'), -22, dur=0.8)
+# 13 ALVES: a ding for Álvaro, books slam, a "?" woodblock
+place(I + 'wood-knock-hit', B('alves') + 0.02, -12); place(N + 'confirmation-ding', W('alves', 'Álvaro') - 0.05, -14)
+place(I + 'soft-thud-impact', W('alves', 'ninguém') - 0.05, -10); place(C + 'cartoon-woodblock-knock', W('alves', 'sabe') - 0.05, -14)
+place(L + 'protest-crowd-shouting', W('alves', 'ninguém'), -28, dur=1.4, fade_out=0.3)
+# 14 RIBEIRO: the stream, then the flood (waves) and a scream
+place(NW + 'mountain-stream', B('ribeiro'), -20, dur=END('ribeiro') - B('ribeiro'), fade_out=0.3); place(I + 'wood-knock-hit', B('ribeiro') + 0.02, -12)
+place(NW + 'ocean-waves', W('ribeiro', 'alagar') - 0.5, -14, dur=1.2, fade_out=0.4); place(H + 'boy-scream', W('ribeiro', 'alagar') + 0.05, -15, dur=0.8)
+# 15 GOMES: a flex "boing", a stadium horn on "homem"
+place(I + 'wood-knock-hit', B('gomes') + 0.02, -12); place(C + 'stadium-air-horn-blast', W('gomes', 'homem') - 0.05, -16, dur=0.9)
+place(L + 'teens-cheering-yeah', W('gomes', 'homem'), -22, dur=1.0, fade_out=0.3)
+# 16 MARTINS: a deep boom, a sword, the war shout
+place(I + 'bell-impact-heavy', B('martins') + 0.05, -14); place(GW + 'sword-unsheathe', W('martins', 'Marte') - 0.1, -13)
+place(BE + 'firecracker-pop', W('martins', 'guerra') - 0.05, -12); place(L + 'protest-crowd-shouting', W('martins', 'guerra'), -20, dur=1.0, fade_out=0.3)
+# 17 ALMEIDA: plates pop onto the table, a chime
+for k in range(6): place(P + rng.choice(['pluck-pop', 'drop-pop']), B('almeida') + k * 0.12 + 0.05, -16, pan=-0.4 + k * 0.16)
+place(N + 'success-chime', W('almeida', 'árabe') - 0.08, -13)
+# 18 SILVA (close): birds, the family pops out of the bushes, "MATO!", the final stinger
+bed(NW + 'forest-birds-ambience', B('silvaFim'), DUR, -24)
+place(I + 'wood-knock-hit', W('silvaFim', 'Silva') - 0.05, -11); place(N + 'confirmation-ding', W('silvaFim', 'comum') - 0.05, -15)
+for k, t0 in enumerate([-0.3, -0.15, 0.0]): place(C + 'boing-jump-short', W('silvaFim', 'mato') + t0, -16, pan=-0.3 + k * 0.3)
+place(T + 'map-paper-rustle', W('silvaFim', 'mato') - 0.3, -13, dur=0.6); place('meta:MUSCStngr_VictoryMallet_OS_01', W('silvaFim', 'mato') - 0.05, -12, dur=1.2)
 
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
