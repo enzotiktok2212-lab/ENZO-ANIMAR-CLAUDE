@@ -47,7 +47,7 @@
       flute(t, n, len * BEAT * 0.95, (end || big ? 0.07 : 0.05) * (inR(t, S.mist) ? 0.6 : 1)); }
   }
   // the river mist: a soft high pad
-  pad(S.mist[0], S.mist[1], ['G3', 'D4', 'B4'], 0.018, { cut: 1400, att: 0.4, rel: 0.5, type: 'triangle' });
+  if (S.mist[0] >= 0) pad(S.mist[0], S.mist[1], ['G3', 'D4', 'B4'], 0.018, { cut: 1400, att: 0.4, rel: 0.5, type: 'triangle' });
   // the big swell and the final cadence (G – D – G, a bell)
   pad(S.big[0], S.big[1], ['G3', 'B3', 'D4'], 0.02, { cut: 1800, att: 0.2, rel: 0.3 });
   { const tEnd = T.duration - 1.1; chime(tEnd, [nz('G5'), nz('B5'), nz('D6')], 0.06, 0); bass(tEnd, nz('G2'), 0.2); }
