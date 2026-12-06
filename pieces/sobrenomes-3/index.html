@@ -4960,6 +4960,67 @@ function s3ShadowPlay(draw, clipRect, col = 'rgba(45,24,14,0.88)', blur = 4) {  
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = col; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.beginPath(); ctx.rect(...clipRect); ctx.clip(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `blur(${blur}px)`; ctx.drawImage(shCv, 0, 0); ctx.restore();
 }
+// the stonecutter's house at night, as in the original hook: the big lit window with the two shadows (him swinging the
+// hammer, her beside him), the ROCHA plaque, dust off the roof and a puff from the chimney on every bang; o.wake: the
+// neighbours' windows on both sides light up one by one from that time (relative), a neighbour leaning in each.
+function s3RochaHouse(lt, base, o = {}) {
+  const T = lt + base, hitPh = mod(T * 5.2 / Math.PI, 1), hit = hitPh < 0.18, jo = hit ? (o.hard ? 9 : 5) : 0;
+  svSky('night'); cbShape(cbP.ell(170, 230, 60, 60), '#fff6d0', { flat: true, shade: 0, lw: 4 }); cbGlow(170, 230, 260, '#fff6d0', 0.3);
+  svCobbles(1180, { c1: '#5a5470', c2: '#3a3650' });
+  // the neighbours' houses on both sides
+  const cast = [C3.vizNight, C3.chatty(0), C3.english, C3.vizNight2, C3.chatty(2), C3.chatty(3)];
+  let wi = 0;
+  for (const [hx, wall, roof] of [[-600, '#c8bca4', '#6a2a2a'], [1000, '#d2c6ae', '#7a3a2a']]) {
+    cbShape(cbP.poly([[hx - 20, 470], [hx + 340, 300], [hx + 700, 470]]), roof, { bb: [300, 470], shade: 8, lw: 6 });
+    cbShape(cbP.rr(hx, 460, 680, 730, 4), wall, { bb: [460, 1190], shade: 12, lw: 6 });
+    for (const wy of [600, 880]) for (const wx of [hx + 200, hx + 480]) {
+      const i = wi++, t0 = (o.wake ?? 99) + 0.05 + [0, 3, 1, 4, 2, 5, 0, 3][i] * 0.16, on = lt >= t0, k = EZ.back(clamp((lt - t0) / 0.25));
+      cbShape(cbP.rr(wx - 110, wy - 100, 220, 200, 8), on ? '#ffd27a' : '#262a46', { flat: true, shade: 0, lw: 6 });
+      if (on) { cbGlow(wx, wy, 200, '#ffc867', 0.35); ctx.save(); ctx.beginPath(); ctx.rect(wx - 110, wy - 100, 220, 200); ctx.clip();
+        hum(wx, wy + 10 + 660 * 0.56 + (1 - k) * 160, 0.56, P_(cast[i % cast.length], { eyes: i % 2 ? 'wide' : 'open', mouth: 'o', brows: 0.3, arms: i % 2 ? [[2.6, 2.3], 'down'] : ['down', [2.6, -2.3]], noShadow: true })); ctx.restore(); }
+      cbShape(cbP.rr(wx - 124, wy + 96, 248, 24, 6), '#5a4a3a', { flat: true, shade: 0, lw: 4 });
+    }
+  }
+  // HIS house
+  ctx.save(); ctx.translate(hit ? jo : 0, hit ? -jo * 0.4 : 0);
+  cbShape(cbP.rr(760, 250, 90, 200, 4), '#8a5a48', { flat: true, shade: 0, lw: 5 });
+  cbShape(cbP.poly([[90, 520], [540, 260], [990, 520]]), '#7a3a2a', { bb: [260, 520], shade: 10, lw: 6 });
+  cbShape(cbP.rr(130, 500, 820, 690, 6), '#b8b0a0', { bb: [500, 1190], shade: 14, lw: 6 });
+  ctx.save(); ctx.globalAlpha = 0.3; for (let r = 0; r < 9; r++) for (let c = 0; c < 7; c++) { const x = 140 + c * 116 + (r % 2) * 58, y = 510 + r * 76; cbShape(cbP.rr(x, y, 106, 66, 12), '#8a8478', { flat: true, shade: 0, lw: 3 }); } ctx.restore();
+  const WX = 230, WY = 600, WW = 620, WH = 420;
+  s3ShadowWindow(lt, base, WX, WY, WW, WH, 1.0);
+  for (const sd of [-1, 1]) cbShape(cbP.rr(sd < 0 ? WX - 100 : WX + WW + 8, WY - 10, 92, WH + 20, 6), '#3a5a7a', { flat: true, shade: 0, lw: 5 });
+  cbShape(cbP.rr(470, 1065, 140, 125, [60, 60, 0, 0]), '#5a3a26', { flat: true, shade: 0, lw: 5 });
+  // the plaque with the name, over the window
+  ctx.save(); ctx.translate(540, 545); cbShape(cbP.rr(-170, -44, 340, 88, 8), '#d8d0c4', { bb: [-44, 44], shade: 6, lw: 5 }); cbText('ROCHA', 0, 22, 60, { color: '#5a5048', stroke: 0 }); ctx.restore();
+  cbShape(cbP.ell(905, 760, 26, 34), '#ffd27a', { flat: true, shade: 0, lw: 4 }); cbGlow(905, 760, 140, '#ffc867', 0.5);   // the door lamp
+  ctx.restore();
+  if (hit) s3Chips(540, 300, lt, lt - hitPh * Math.PI / 5.2, 6, '#c8b8a8');
+  for (let i = 0; i < 4; i++) { const u = mod(T * 5.2 / Math.PI + i / 4, 1); ctx.save(); ctx.globalAlpha = 0.5 * (1 - u); cbShape(cbP.ell(805 + Math.sin(u * 5) * 20, 230 - u * 220, 30 + u * 40, 26 + u * 30), '#c8c4d0', { flat: true, shade: 0, line: false }); ctx.restore(); }
+  ctx.save(); ctx.fillStyle = 'rgba(20,20,60,0.16)'; ctx.fillRect(-1400, -700, W + 2800, H + 1400); ctx.restore();
+  return hit;
+}
+// the lit curtain with the two shadows — clear, crisp shapes: the light behind the curtain, the folds over the shadows
+function s3ShadowWindow(lt, base, WX, WY, WW, WH, sc, close = false) {
+  const T = lt + base, hitPh = mod(T * 5.2 / Math.PI, 1), hit = hitPh < 0.18;
+  const cg = ctx.createRadialGradient(WX + WW / 2, WY + WH * 0.45, 20, WX + WW / 2, WY + WH * 0.45, Math.max(WW, WH) * 0.7);
+  cg.addColorStop(0, '#fff2cc'); cg.addColorStop(0.6, '#ffd890'); cg.addColorStop(1, '#e8a85a');
+  ctx.fillStyle = cg; ctx.fillRect(WX, WY, WW, WH); cbGlow(WX + WW / 2, WY + WH / 2, Math.max(WW, WH) * 0.8, '#ffc867', 0.4);
+  ctx.save(); ctx.globalAlpha = 0.07; for (let x = WX + 30; x < WX + WW; x += 70) cbLine([[x, WY], [x + 8, WY + WH]], { w: 18, c: '#a86a30' }); ctx.restore();
+  const ang = hit ? lerp(1.2, 1.05, hitPh / 0.18) : lerp(1.2, 3.05, EZ.o3((hitPh - 0.18) / 0.82));
+  const k = WH / 420 * sc, cx = WX + WW / 2, by = WY + WH;   // the figures stand below the sill, their heads in the upper half
+  s3ShadowPlay(() => {
+    ctx.save(); ctx.translate(cx, by); ctx.scale(k, k);
+    hum(-150, 400, 0.95, P_(C3.canteiro, { eyes: 'open', mouth: 'grin', lean: hit ? 0.22 : 0.04, arms: [[1.0, -0.2], [ang, -0.35]], noShadow: true, hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.6, 1.15) }));
+    hum(175, 395, 0.86, P_(C3.canteiraW, { eyes: 'happy', mouth: 'grin', flip: true, arms: [hit ? [2.7, 0.2] : [2.3, 0.5], [0.4, 0.3]], noShadow: true, jump: hit ? -12 : 0 }));
+    ctx.restore();
+  }, [WX, WY, WW, WH], 'rgba(48,22,10,0.94)', 2);
+  if (close) return hit;
+  cbShape(cbP.rr(WX, WY, WW, WH, 6), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 12 });
+  cbLine([[WX + WW / 2, WY], [WX + WW / 2, WY + WH]], { w: 9 }); cbLine([[WX, WY + WH / 2], [WX + WW, WY + WH / 2]], { w: 7 });
+  cbShape(cbP.rr(WX - 30, WY + WH - 6, WW + 60, 34, 8), '#7a5a3a', { flat: true, shade: 0, lw: 5 });
+  return hit;
+}
 scene('rocha', { z1: 1.12, z2: 1.32, ty: 900 }, (p, lt) => {
   const sh = tSh(p);
   // anchors found in word order from the start of the voice (each phrase is its own beat in timeline.js, so the cut lands on its first word)
@@ -4967,37 +5028,12 @@ scene('rocha', { z1: 1.12, z2: 1.32, ty: 900 }, (p, lt) => {
   const tRocha = aw('Rocha…'), tVoce = aw('você'), tCasa = aw('casa'), tCortB = aw('o', 'canteiro,'), tCort = aw('cortador'), tVila = aw('e', 'pedra…'), tQuB = aw('o', 'ouvia'), tNoiteB = aw('a', 'batia,'), tNoite = aw('noite'), tToda = aw('toda…'), tNa = aw('na'), tPedra = aw('pedra,');
   const beat = (t) => Math.abs(Math.sin((t + p.base) * 5.2));   // the rhythm of his hammer (on the global clock)
   const tb = (str, x, y, k, c = '#ffffff') => fx(() => bigText(str, x, y, 74, k, { color: c, rot: (x % 7 - 3) * 0.03 }));
-  // «Se o seu sobrenome é Rocha…»: he carves the name, one letter per hammer blow
-  if (lt < tVoce) {
-    s3Workshop(lt, false);
-    const tL = [0.25, 0.5, 0.75, 1.0, 1.25];
-    s3Block(600, 1260, 470, 300, 'ROCHA', lt, tL);
-    const last = tL.filter((t) => t <= lt).pop() ?? -1, ph = clamp((lt - last) / 0.25), ang = lt < tL[0] - 0.1 ? 2.6 : ph < 0.3 ? lerp(2.8, 1.5, ph / 0.3) : lerp(1.5, 2.8, (ph - 0.3) / 0.7);
-    hum(230, 1330, 0.92, P_(C3.canteiro, { eyes: 'open', mouth: 'grin', brows: -0.2, lean: 0.12, arms: [[1.3, -0.3], [ang, -0.4]], hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.6, 1) }));
-    tL.forEach((t, i) => { if (lt >= t) s3Chips(420 + i * 84, 1110, lt, t, 7); });
-    focusAt(560, 1000, 180, 'bloco');
-    sign('ROCHA', null, lt, tRocha - 0.1, { y: 290 });
-    return;
-  }
-  // «você leva o nome da casa do canteiro»: his stone house, the carved ROCHA over the door, his wife at the window
+  // «Se o seu sobrenome é Rocha… você leva o nome da casa do canteiro,»: his house at night, the shadows banging in the window
   if (lt < tCortB) {
-    svSky('day'); cbClouds(-100 + lt * 20, 150, 600, 110, 'rc1');
-    svHills(880, { c1: '#a8d07a', c2: '#88b860' });
-    svCobbles(1180);
-    cbShape(cbP.poly([[120, 520], [540, 250], [960, 520]]), '#a04a32', { bb: [250, 520], shade: 10, lw: 6 });
-    cbShape(cbP.rr(160, 500, 760, 690, 6), '#c8c0b0', { bb: [500, 1190], shade: 14, lw: 6 });
-    ctx.save(); ctx.globalAlpha = 0.35; for (let r = 0; r < 9; r++) for (let c = 0; c < 6; c++) { const x = 170 + c * 128 + (r % 2) * 64, y = 510 + r * 76; cbShape(cbP.rr(x, y, 118, 66, 12), '#b0a898', { flat: true, shade: 0, lw: 3 }); } ctx.restore();
-    // the window with the wife waving inside
-    cbShape(cbP.rr(220, 640, 240, 220, 8), '#ffe8b0', { flat: true, shade: 0, lw: 7 });
-    ctx.save(); ctx.beginPath(); ctx.rect(220, 640, 240, 220); ctx.clip(); hum(340, 760 + 660 * 0.55, 0.55, P_(C3.canteiraW, { eyes: 'happy', mouth: 'smile', blush: true, arms: ['wave', 'hip'], noShadow: true })); ctx.restore();
-    cbShape(cbP.rr(205, 850, 270, 26, 6), '#7a5a3a', { flat: true, shade: 0, lw: 5 }); cbLine([[340, 640], [340, 860]], { w: 6 });
-    // the door and, over it, the stone with the name he just carved
-    cbShape(cbP.rr(480, 880, 240, 310, [110, 110, 0, 0]), '#6a4228', { bb: [880, 1190], shade: 10, lw: 6 });
-    const pop = EZ.back(clamp((lt - tVoce - 0.3) / 0.3));
-    ctx.save(); ctx.translate(600, 800); ctx.scale(pop, pop); cbShape(cbP.rr(-140, -56, 280, 112, 10), '#d8d0c4', { bb: [-56, 56], shade: 8, lw: 6 }); cbText('ROCHA', 0, 28, 66, { color: '#5a5048', stroke: 0 }); ctx.restore();
-    if (pop > 0.5) sparkRing(600, 800, 190, 8, 16);
-    const g = hum(790, 1400, 0.9, P_(C3.canteiro, { eyes: 'happy', mouth: 'grin', arms: [[2.4, -0.3], 'hip'], flip: true })); focusAt(620, 820, 190, 'casa');
-    fx(() => labelW('CASA DO CANTEIRO', 540, 640, 56, inK(lt, tCasa - 0.1, 0.25), '#ffffff'));
+    s3RochaHouse(lt, p.base, {});
+    if (lt >= tVoce) fx(() => labelW('CASA DO CANTEIRO', 540, 360, 56, inK(lt, tCasa - 0.1, 0.25), '#ffffff'));
+    if (mod((lt + p.base) * 5.2 / Math.PI, 1) < 0.18) tb(['TOC!', 'TÃ!', 'POU!'][Math.floor((lt + p.base) * 5.2 / Math.PI) % 3], 260 + (Math.floor((lt + p.base) * 5.2 / Math.PI) % 3) * 260, 470, 1);
+    focusAt(540, 760, p.setup % 2 ? 200 : 160, 'janela');
     return;
   }
   // «o cortador de pedra…»: in the quarry he splits a big block into neat bricks
@@ -5012,89 +5048,35 @@ scene('rocha', { z1: 1.12, z2: 1.32, ty: 900 }, (p, lt) => {
     focusAt(540, G - 470, 170, 'corte');
     return;
   }
-  // «e a vila inteira ouvia»: night — the windows of the whole street light up one by one, a neighbour leans in each
+  // «e a vila inteira ouvia»: wide — the neighbours' windows light up one by one, a neighbour leaning out in each, listening
   if (lt < tQuB) {
-    svSky('night'); cbShape(cbP.ell(880, 220, 60, 60), '#fff6d0', { flat: true, shade: 0, lw: 4 }); cbGlow(880, 220, 260, '#fff6d0', 0.3);
-    svCobbles(1180, { c1: '#5a5470', c2: '#3a3650' });
-    const cast = [C3.vizNight, C3.chatty(0), C3.english, C3.vizNight2, C3.chatty(2), C3.chatty(3)];
-    const houses = [[-40, '#c8bca4', '#7a3a2a'], [370, '#b8ad98', '#6a2a2a'], [760, '#d2c6ae', '#7a3a2a']];
-    let wi = 0;
-    houses.forEach(([hx, wall, roof]) => {
-      cbShape(cbP.poly([[hx - 20, 470], [hx + 180, 330], [hx + 380, 470]]), roof, { bb: [330, 470], shade: 8, lw: 6 });
-      cbShape(cbP.rr(hx, 460, 360, 730, 4), wall, { bb: [460, 1190], shade: 12, lw: 6 });
-      cbShape(cbP.rr(hx + 120, 1000, 120, 190, [60, 60, 0, 0]), '#5a3a26', { flat: true, shade: 0, lw: 5 });
-      for (const wy of [570, 810]) { const wx = hx + 180, i = wi++, on = lt >= tVila + 0.1 + i * 0.17, k = EZ.back(clamp((lt - tVila - 0.1 - i * 0.17) / 0.25));
-        cbShape(cbP.rr(wx - 120, wy - 100, 240, 210, 8), on ? '#ffd27a' : '#2a2e4a', { flat: true, shade: 0, lw: 6 });
-        if (on) { cbGlow(wx, wy, 200, '#ffc867', 0.35); ctx.save(); ctx.beginPath(); ctx.rect(wx - 120, wy - 100, 240, 210); ctx.clip();
-          hum(wx, wy + 15 + 660 * 0.56 + (1 - k) * 160, 0.56, P_(cast[i % cast.length], { eyes: i % 2 ? 'wide' : 'open', mouth: 'o', brows: 0.3, arms: i % 2 ? [[2.6, 2.3], 'down'] : ['down', [2.6, -2.3]], noShadow: true })); ctx.restore(); }
-        cbShape(cbP.rr(wx - 134, wy + 106, 268, 24, 6), '#5a4a3a', { flat: true, shade: 0, lw: 4 }); }
-    });
-    ctx.save(); ctx.fillStyle = 'rgba(20,20,60,0.2)'; ctx.fillRect(-700, -700, W + 1400, H + 1400); ctx.restore();
-    if (beat(lt) > 0.7) { const n = Math.floor(lt * 5.2 / Math.PI); tb(['TOC!', 'TÃ!', 'POU!'][n % 3], 200 + (n % 3) * 340, 1000 + (n % 2) * 80, 1); }
-    focusAt(540, 680, 200, 'rua');
-    return;
-  }
-  // «o quanto ele batia»: HIS house at night — behind the lit curtain, the big shadows of him swinging the hammer and his
-  // wife beside him; every bang shakes the house, dust falls from the roof, the chimney puffs, TOC! TÃ! POU!
-  if (lt < tNoiteB) {
-    const hitPh = mod((lt + p.base) * 5.2 / Math.PI, 1), hit = hitPh < 0.18, jo = hit ? 5 : 0;
-    svSky('night'); cbShape(cbP.ell(170, 230, 60, 60), '#fff6d0', { flat: true, shade: 0, lw: 4 }); cbGlow(170, 230, 260, '#fff6d0', 0.3);
-    svCobbles(1180, { c1: '#5a5470', c2: '#3a3650' });
-    ctx.save(); ctx.translate(jo * (hit ? 1 : 0), 0);
-    cbShape(cbP.rr(760, 250, 90, 200, 4), '#8a5a48', { flat: true, shade: 0, lw: 5 });
-    cbShape(cbP.poly([[90, 520], [540, 260], [990, 520]]), '#7a3a2a', { bb: [260, 520], shade: 10, lw: 6 });
-    cbShape(cbP.rr(130, 500, 820, 690, 6), '#b8b0a0', { bb: [500, 1190], shade: 14, lw: 6 });
-    ctx.save(); ctx.globalAlpha = 0.3; for (let r = 0; r < 9; r++) for (let c = 0; c < 7; c++) { const x = 140 + c * 116 + (r % 2) * 58, y = 510 + r * 76; cbShape(cbP.rr(x, y, 106, 66, 12), '#8a8478', { flat: true, shade: 0, lw: 3 }); } ctx.restore();
-    // the big window: warm curtain, the shadow play, the frame, the sill
-    const WX = 230, WY = 560, WW = 620, WH = 440;
-    cbGlow(540, 780, 520, '#ffc867', 0.45);
-    const cg = ctx.createLinearGradient(WX, 0, WX + WW, 0); for (let i = 0; i <= 10; i++) cg.addColorStop(i / 10, i % 2 ? '#ffd890' : '#ffe8b0');
-    ctx.fillStyle = cg; ctx.fillRect(WX, WY, WW, WH);
-    const ang = hitPh < 0.18 ? lerp(1.4, 1.2, hitPh / 0.18) : lerp(1.4, 3.0, EZ.o3((hitPh - 0.18) / 0.82));
-    s3ShadowPlay(() => {
-      ctx.save(); ctx.translate(540, 1150); ctx.scale(1.1, 1.1); ctx.translate(-540, -1150);   // shadows are bigger than the people
-      hum(370, 1390, 0.95, P_(C3.canteiro, { eyes: 'open', mouth: 'grin', lean: hit ? 0.2 : 0.05, arms: [[1.3, -0.3], [ang, -0.4]], noShadow: true, hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.6, 1.1) }));
-      hum(790, 1345, 0.88, P_(C3.canteiraW, { eyes: 'happy', mouth: 'grin', flip: true, arms: [hit ? [2.6, 0.3] : [2.2, 0.6], 'hip'], noShadow: true, jump: hit ? -10 : 0 }));
-      ctx.restore();
-    }, [WX, WY, WW, WH], 'rgba(60,30,16,0.9)', 5);
-    cbShape(cbP.rr(WX, WY, WW, WH, 6), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 12 });
-    cbLine([[WX + WW / 2, WY], [WX + WW / 2, WY + WH]], { w: 10 }); cbLine([[WX, WY + WH / 2], [WX + WW, WY + WH / 2]], { w: 8 });
-    cbShape(cbP.rr(WX - 30, WY + WH - 6, WW + 60, 34, 8), '#7a5a3a', { flat: true, shade: 0, lw: 5 });
-    for (const sd of [-1, 1]) cbShape(cbP.rr(sd < 0 ? WX - 110 : WX + WW + 10, WY - 10, 100, WH + 20, 6), '#3a5a7a', { flat: true, shade: 0, lw: 5 });
-    cbShape(cbP.rr(470, 1060, 140, 130, [60, 60, 0, 0]), '#5a3a26', { flat: true, shade: 0, lw: 5 });
-    cbShape(cbP.rr(420, 1012, 240, 56, 8), '#d8d0c4', { flat: true, shade: 0, lw: 5 }); cbText('ROCHA', 540, 1052, 40, { color: '#5a5048', stroke: 0 });
+    ctx.save(); ctx.fillStyle = '#141a3a'; ctx.fillRect(-1400, -1400, W + 2800, H + 2800); ctx.restore();
+    ctx.save(); ctx.translate(540, 1180); ctx.scale(0.62, 0.62); ctx.translate(-540, -1180);
+    s3RochaHouse(lt, p.base, { wake: tVila + 0.1 });
+    focusAt(540, 760, 420, 'vila');
     ctx.restore();
-    // dust off the roof and a puff from the chimney on each bang
-    if (hit) { s3Chips(540, 300, lt, lt - hitPh * Math.PI / 5.2, 6, '#c8b8a8'); }
-    for (let i = 0; i < 4; i++) { const u = mod((lt + p.base) * 5.2 / Math.PI + i / 4, 1); ctx.save(); ctx.globalAlpha = 0.5 * (1 - u); cbShape(cbP.ell(805 + Math.sin(u * 5) * 20, 230 - u * 220, 30 + u * 40, 26 + u * 30), '#c8c4d0', { flat: true, shade: 0, line: false }); ctx.restore(); }
-    ctx.save(); ctx.fillStyle = 'rgba(20,20,60,0.18)'; ctx.fillRect(-700, -700, W + 1400, H + 1400); ctx.restore();
-    if (hit) tb(['TOC!', 'TÃ!', 'POU!'][Math.floor((lt + p.base) * 5.2 / Math.PI) % 3], 300 + (Math.floor((lt + p.base) * 5.2 / Math.PI) % 3) * 240, 470, 1);
-    focusAt(540, 780, 200, 'janela');
+    if (mod((lt + p.base) * 5.2 / Math.PI, 1) < 0.18) tb('TOC!', 540, 600, 1);
     return;
   }
-  // «a noite toda…»: a couple of neighbours in bed — every bang shakes the room; at «noite toda» the clock spins and dawn comes
+  // «o quanto ele batia,»: closer on his window — the bangs get harder, the house shakes
+  if (lt < tNoiteB) {
+    const hit = s3RochaHouse(lt, p.base, { wake: -99, hard: true });
+    if (hit) tb(['TOC!', 'TÃ!', 'POU!'][Math.floor((lt + p.base) * 5.2 / Math.PI) % 3], 300 + (Math.floor((lt + p.base) * 5.2 / Math.PI) % 3) * 240, 470, 1);
+    focusAt(540, 800, 150, 'janela2');
+    return;
+  }
+  // «a noite toda…»: the curtain fills the screen — the two big shadows, crisp; the light flickers; the moonlight fades into dawn
   if (lt < tNa) {
-    const night = clamp((lt - tNoite) / (tNa - tNoite)), hit = beat(lt) > 0.86, jo = hit ? -16 : 0, sky = night < 0.7 ? '#18203f' : '#f0a060';
-    s3Wall('#3a4170', '#525c94', 1180); s3Floor(1180, '#6a5040', '#4a382c', { tiles: true });
-    cbShape(cbP.rr(700, 280, 260, 300, 10), sky, { flat: true, shade: 0, lw: 7 });
-    cbShape(cbP.ell(lerp(900, 760, night), lerp(360, 560, night), 40, 40), night < 0.7 ? '#fff4c8' : '#ffd050', { flat: true, shade: 0, lw: 4 });
-    cbLine([[830, 280], [830, 580]], { w: 7 }); cbLine([[700, 430], [960, 430]], { w: 7 });
-    const sw = hit ? 0.2 : Math.sin(lt * 7) * 0.08; ctx.save(); ctx.translate(250, 330); ctx.rotate(sw); cbLine([[0, -50], [0, 0]], { w: 4 }); cbShape(cbP.rr(-90, 0, 180, 130, 8), '#c8a24a', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(-70, 18, 140, 94, 4), '#7fc48a', { flat: true, shade: 0, lw: 3 }); ctx.restore();
-    const spin = lt > tNoite ? (lt - tNoite) * 14 : 0; cbClock(520, 400 + (hit ? 6 : 0), 0.55, 2 + spin, spin * 12 % 60);
-    // the bed: headboard, pillows, the two of them sitting up, the blanket over their legs, bed legs on the floor
-    cbShape(cbP.rr(110, 780 + jo, 860, 360, [60, 60, 0, 0]), '#8a5a36', { bb: [780, 1140], shade: 10, lw: 6 });
-    for (const px of [330, 690]) cbShape(cbP.rr(px - 130, 900 + jo, 260, 110, 50), '#f6f0e2', { flat: true, shade: 0, lw: 5 });
-    const late = lt >= tNoite - 0.1;
-    const gh = hum(360, 900 + jo + 660 * 0.62, 0.62, P_(C3.vizNight2, { eyes: late ? 'closed' : 'wide', mouth: late ? 'frown' : 'o', red: 0.4, brows: -0.4, arms: late ? [[2.7, 2.2], [2.7, -2.2]] : ['down', 'down'], noShadow: true }));
-    if (late) cbShape(cbP.rr(gh.head[0] - 110, gh.head[1] - gh.r * 1.5, 220, 80, 36), '#f6f0e2', { bb: [gh.head[1] - 120, gh.head[1] - 40], shade: 6, lw: 5 });
-    hum(680, 905 + jo + 660 * 0.6, 0.6, P_(C3.vizNight, { eyes: 'wide', mouth: late ? 'frown' : 'o', red: 0.3, brows: 0.3, arms: ['down', 'down'], noShadow: true }));
-    cbShape(cbP.rr(100, 1240 + jo, 880, 120, 10), '#8a5a36', { bb: [1240, 1360], shade: 8, lw: 6 });
-    cbShape(cbP.rr(80, 1010 + jo, 920, 290, 50), '#6a7fd0', { bb: [1010, 1300], shade: 12, lw: 6 });
-    for (let i = 0; i < 5; i++) cbLine([[160 + i * 180, 1040 + jo], [200 + i * 180, 1280 + jo]], { w: 4, c: 'rgba(255,255,255,0.25)' });
-    for (const lx of [130, 950]) cbShape(cbP.rr(lx - 18, 1355 + jo, 36, 70 - jo, 4), '#6a4228', { flat: true, shade: 0, lw: 4 });
-    focusAt(520, 880, 160, 'quarto');
-    if (hit) tb(['TOC!', 'TÃ!', 'POU!'][Math.floor(lt * 5.2 / Math.PI) % 3], 540, 680, 1);
-    if (night > 0.75) fx(() => bigText('A NOITE TODA!', 540, 820, 80, inK(lt, tToda, 0.25), { color: '#ffd23f', rot: -0.05 }));
+    const dawn = clamp((lt - tToda) / 0.8);
+    s3Wall('#3a3a5a', '#3a3a5a', H + 400);
+    const hit = s3ShadowWindow(lt, p.base, -200, -450, 1480, 1700, 0.42, true);
+    ctx.save(); ctx.globalAlpha = 0.25 * dawn; ctx.fillStyle = '#ff9f6a'; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore();
+    if (hit) tb(['TOC!', 'TÃ!', 'POU!'][Math.floor((lt + p.base) * 5.2 / Math.PI) % 3], 540, 420, 1);
+    // the sill and the stone wall under the window (we are outside, close on the glass)
+    cbShape(cbP.rr(-300, 1250, W + 600, H, 0), '#a8a090', { flat: true, shade: 0, lw: 6 });
+    ctx.save(); ctx.globalAlpha = 0.35; for (let r = 0; r < 8; r++) for (let c = -2; c < 10; c++) cbShape(cbP.rr(c * 150 + (r % 2) * 75, 1310 + r * 90, 140, 80, 14), '#8a8478', { flat: true, shade: 0, lw: 3 }); ctx.restore();
+    cbShape(cbP.rr(-300, 1235, W + 600, 56, 8), '#7a5a3a', { bb: [1235, 1291], shade: 6, lw: 6 });
+    focusAt(540, 1080, 170, 'cortina');
     return;
   }
   // «na pedra, claro.»: his workshop at night — he is banging on the stone, his wife holds the lantern, both grin

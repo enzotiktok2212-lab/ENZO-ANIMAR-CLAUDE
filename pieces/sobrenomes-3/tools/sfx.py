@@ -119,7 +119,7 @@ tNa = W('rocha', 'pedra')
 t = 0.35
 while t < tNa - 0.2:   # the hammer: the scene's rhythm is |sin(5.2 t)| peaking every pi/5.2 s
     place(I + rng.choice(['hammer-nail-hit', 'pickaxe-mining-hit']), t, -17 + rng.uniform(-2, 1), pan=rng.uniform(-0.3, 0.3)); t += 3.14159 / 5.2
-place(H + 'tired-sigh', W('rocha', 'nome') - 0.1, -15); place(A2 + 'cat-meow', W('rocha', 'canteiro') + 0.2, -16, dur=0.8)
+place(H + 'tired-sigh', W('rocha', 'vila') + 0.4, -15)
 place(DH + 'window-open-close', W('rocha', 'vila') - 0.2, -18); place(A2 + 'dog-howling-singing', W('rocha', 'noite') - 0.3, -24, dur=1.2, fade_out=0.4)
 for k in range(5): place(I + 'pickaxe-mining-hit', tNa + 0.05 + k * 0.286, -12, pan=-0.2 + k * 0.1)
 place('meta:MUSCStngr_VictoryMallet_OS_01', tNa + 0.05, -16, dur=1.0)
