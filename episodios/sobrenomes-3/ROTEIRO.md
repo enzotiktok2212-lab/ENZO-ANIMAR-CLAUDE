@@ -1,4 +1,4 @@
-# Sobrenomes 3 — «Silva, Rocha… Fidalgo» (remake @supposedlyhistory, 78 s)
+# Sobrenomes 3 — «Rocha, Dias… Fidalgo» (remake @supposedlyhistory, 78 s)
 
 Referência: `referencia-en.txt` (Herrera → Morales → Flores → Delgado + Calderón → López → Chávez → Zaragoza →
 general Zaragoza → Hidalgo → padre Hidalgo, 1810, sino). Mesmas situações, na mesma ordem; o sobrenome muda
@@ -13,19 +13,21 @@ Gallo, Assis, Barbeiro, Copeiro, Marechal.
 ## Regras do usuário (2026-12-06)
 - Só sobrenomes ainda não usados (Silva pode repetir).
 - Sobrenomes **conhecidos no Brasil, em ordem do mais usado para o menos usado**; Silva pode ir em qualquer lugar
-  desde que antes dos 30 s. Ordem aproximada por frequência no Brasil: Silva (1º) · Rocha · Dias · Barros · Castro ·
-  Teixeira · Chaves · Leão · Fidalgo (este como conceito, igual ao Hidalgo da referência).
+  desde que antes dos 30 s. O gancho não repete ganchos anteriores e segue a estrutura da referência.
 
-## Roteiro v4 — texto pra colar no ElevenLabs (v3, com tags)
+## Roteiro v5 — texto pra colar no ElevenLabs (v3, com tags)
+Segue a estrutura da referência frase por frase. O gancho NÃO repete o da parte 1 (Silva/mato): é o da referência
+(mulher do ferreiro → aqui a casa do canteiro, que batia na pedra). Ordem por frequência: Rocha · Dias · Vieira ·
+(Silva) + Barros · Teixeira · Chaves · Leão · Fidalgo. Silva no par da foto de família (~25 s).
 
-[curious] Se o seu sobrenome é Silva… [short pause] a sua família morava no mato, do lado do lenhador… [mischievously] e a vila inteira ouvia o quanto ele batia, a noite toda… [short pause] [deadpan] na madeira, claro.
-[informative] Silva vem de selva. É primo do Selva espanhol, do Wood inglês… [short pause] [amused] e de Hollywood.
+[curious] Se o seu sobrenome é Rocha… [short pause] você leva o nome da casa do canteiro, o cortador de pedra… [mischievously] e a vila inteira ouvia o quanto ele batia, a noite toda… [short pause] [deadpan] na pedra, claro.
+[informative] Rocha quer dizer rochedo. É primo do Stone inglês… [short pause] [amused] e dos Rolling Stones.
 
-[sarcastic] Rocha parece a família mais durona do Brasil. [short pause] Quer dizer pedra… [deadpan] durona não vem incluído.
+[sarcastic] Dias parece a família mais pontual do Brasil. [short pause] Quer dizer filho do Diogo. [deadpan] Pontualidade nenhuma incluída.
 
-[curious] Dias parece só… dias. [short pause] [mysterious] Mas talvez não. É filho do Diogo, e Diogo vem de Santiago, o santo que os cavaleiros gritavam antes da batalha. [serious] Então não ri de um Dias.
+[curious] Vieira quer dizer concha… [short pause] [mysterious] mas talvez não só. Era a concha de Santiago, o santo que os cavaleiros gritavam antes da batalha. [serious] Então não ri de um Vieira.
 
-[amused] Barros quer dizer barro. Castro quer dizer fortaleza. [short pause] [playful] Põe os dois numa foto de família.
+[amused] Silva quer dizer mato. Barros quer dizer barro. [short pause] [playful] Põe os dois numa foto de família.
 
 [deadpan] Teixeira parece nome de vizinho… [impressed] mas vem do teixo, a árvore mais venenosa da Europa, a madeira dos arcos de guerra. Tem sobrenome que é bem maior do que parece.
 
@@ -42,28 +44,23 @@ Na Espanha antiga, quem tivesse sete filhos homens ganhava a mesma isenção. [l
 [warm] O filho de alguém virou o pai de um país inteiro.
 [softly] E todo setembro, no mesmo mês do nosso Sete de Setembro, o presidente do México ainda toca aquele mesmo sino.
 
-## Correspondência com a referência
+## Correspondência frase a frase
 
-| # | Referência | Remake | Cena (como na referência) |
-|---|---|---|---|
-| 1 | Herrera, mulher do ferreiro, batia a noite toda | Silva, vizinho do lenhador, batia na madeira | vila à noite na beira do mato, lascas voando da cabana, sombras na janela, vizinhos na varanda; placa SILVA |
-| 2 | Herrera = ironworks, primo de Smith e Ferrari | Silva = selva; Selva / Wood / Hollywood | lenhador no toco com lascas; placa «SILVA · SELVA · WOOD» → letreiro HOLLYWOOD no morro |
-| 3 | Morales parece certinha, = amoreiras, sem moral | Rocha parece durona, = pedra, sem dureza | família de cara fechada posando → um chora abraçando a pedra |
-| 4 | Flores = flores, ou senhores de guerra godos | Dias = dias, ou Santiago guerreiro | moça + vizinhos na rua; cavaleiro com estandarte aparece atrás |
-| 5 | Delgado + Calderón, foto de família | Barros (barro) + Castro (fortaleza) | foto de família: casinha de barro ao lado de um forte |
-| 6 | López = filho do lobo, maior do que parece | Teixeira = teixo venenoso, arcos de guerra | vizinho regando o teixo → arqueiros com arcos |
-| 7 | Chávez, termas romanas, Coliseu | Chaves (Aquae Flaviae), Coliseu | termas com gente na água quente, Coliseu ao fundo; barril |
-| 8 | Zaragoza = César Augusto gasto | Leão = León = Legio | marco de pedra «LEGIO» que vai virando «LEÃO» |
-| 9 | general Zaragoza nasceu no Texas | Leão da Receita Federal | leão de terno com carimbo da Receita |
-| 10 | Hidalgo = hijo de algo, sem impostos | Fidalgo = filho de algo | fidalgo humilde rasgando o boleto de imposto |
-| 11 | 7 filhos = sem impostos | igual | pai com 7 meninos pulando em frente à casa |
-| 12 | padre Hidalgo, sem mulher nem filhos | igual | padre na igreja à noite com velas |
-| 13 | 1810, sino, México se levanta | igual | torre da igreja, sino, povo se levantando |
-| 14 | todo setembro o presidente toca o sino | + «mesmo mês do nosso Sete de Setembro» | sacada com o sino, fogos |
+| Referência | Remake |
+|---|---|
+| If your last name is Herrera, you're named after the blacksmith's wife… banged all night, on iron, of course | Rocha, a casa do canteiro… batia a noite toda, na pedra, claro |
+| Herrera means the ironworks, Spanish cousin of Smith, and of Ferrari | Rocha = rochedo, primo do Stone e dos Rolling Stones |
+| Morales sounds like the best-behaved family in Mexico. Mulberry bushes, no morals included | Dias parece a família mais pontual. Filho do Diogo. Pontualidade nenhuma incluída |
+| Flores means flowers, but maybe not… Gothic warlords… don't laugh at a Flores | Vieira = concha, mas talvez não só… Santiago, grito de batalha… não ri de um Vieira |
+| Delgado skinny, Calderón big pot, one family photo | Silva mato, Barros barro, uma foto de família |
+| López son of the wolf, names bigger than they sound | Teixeira, teixo venenoso dos arcos de guerra, bem maior do que parece |
+| Chávez, Roman hot springs, emperor who built the Colosseum | Chaves, igual (Aquae Flaviae) |
+| Zaragoza = Caesar Augustus worn down by 2000 years | Leão = Legio, gasta por 2000 anos |
+| General Zaragoza… born in Texas | O Leão mais temido do Brasil: o da Receita Federal |
+| Hidalgo → priest → 1810 bell → every September | Fidalgo → padre Hidalgo → sino → + Sete de Setembro |
 
-Fatos: Silva < lat. silva (selva, mato); Hollywood = holly + wood (bosque de azevinho); Rocha = rochedo, pedra;
-Dias = filho de Diogo/Diego (uma etimologia liga Diego a Sant Yago, Santiago, grito de guerra «¡Santiago!»);
-Barros < barro/barreiro; Castro < lat. castrum (forte, povoado fortificado); Teixeira = lugar de teixos (Taxus baccata,
-muito venenoso; arcos longos de guerra); Chaves = Aquae Flaviae, dos imperadores Flávios (Vespasiano/Tito, Coliseu);
-León < Legio VII Gemina; fidalgo = «filho d'algo», isento de impostos; «hidalguía de bragueta»: sete filhos homens =
-isenção em Castela; Miguel Hidalgo, Grito de Dolores, 16/9/1810.
+Fatos: Rocha = rochedo; Stone = pedra (inglês); Dias = filho de Diogo; Vieira = concha (vieira), símbolo de
+Santiago (grito de guerra «Santiago!»); Silva < lat. silva (mato); Barros < barro/barreiro; Teixeira = lugar de teixos
+(Taxus baccata, muito venenoso; arcos longos); Chaves = Aquae Flaviae, dos imperadores Flávios (Coliseu); León < Legio VII
+Gemina; fidalgo = «filho d'algo», isento de impostos; «hidalguía de bragueta»: sete filhos homens = isenção em Castela;
+Miguel Hidalgo, Grito de Dolores, 16/9/1810.
