@@ -4940,7 +4940,17 @@ scene('rocha', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
   }
   setNightStreet(lt);
   const tb = (str, x, y, k) => fx(() => bigText(str, x, y, 74, k, { color: '#ffffff', rot: (x % 7 - 3) * 0.03 }));
-  if (S === 1 || S === 3) {   // the house of the stonecutter: two shadows in the lit window, the hammer goes up and down; dust from the chimney
+  if (S === 3) {   // inside the neighbour's bedroom: the bed jumps with every TOC, the frame on the wall swings, he rams the pillow on his head
+    s3Wall('#2a2f52', '#3d4578', 1180); s3Floor(1180, '#5a4a3e', '#3f342b');
+    cbShape(cbP.rr(600, 280, 320, 360, 10), '#18203f', { flat: true, shade: 0, lw: 7 }); cbShape(cbP.ell(800, 400, 56, 56), '#fff4c8', { flat: true, shade: 0, lw: 4 }); cbLine([[760, 280], [760, 640]], { w: 7 }); cbLine([[600, 460], [920, 460]], { w: 7 });
+    const hit = beat(lt) > 0.85, jo = hit ? -22 : 0, sw = Math.sin(lt * 9) * 0.18;
+    ctx.save(); ctx.translate(260, 420); ctx.rotate(sw); cbLine([[0, -60], [0, 0]], { w: 4 }); cbShape(cbP.rr(-90, 0, 180, 140, 8), '#c8a24a', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(-70, 20, 140, 100, 4), '#7fb0d8', { flat: true, shade: 0, lw: 3 }); ctx.restore();
+    cbClock(470, 380 + (hit ? 8 : 0), 0.5, 3, 15);
+    cbShape(cbP.rr(80, 1060 + jo, 880, 120, 14), '#8a5a36', { bb: [1060 + jo, 1180 + jo], shade: 8 }); cbShape(cbP.rr(60, 900 + jo, 60, 300, 10), '#7a4a2c', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(110, 1000 + jo, 840, 80, 30), '#e8e2f2', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(380, 960 + jo, 580, 120, 40), '#6a7fd0', { flat: true, shade: 0, lw: 5 });
+    const g = hum(260, 1080 + jo, 0.78, P_(C3.vizNight2, { focus: 'cama', eyes: 'wide', mouth: 'shout', red: 0.5, brows: -0.5, noShadow: true, arms: [[2.7, 2.2], [2.7, -2.2]] }));
+    cbShape(cbP.rr(g.head[0] - 110, g.head[1] - g.r * 1.5 + (hit ? -14 : 0), 220, 80, 36), '#f6f0e2', { bb: [g.head[1] - 120, g.head[1] - 40], shade: 6, lw: 5 });
+    if (hit) { s3Chips(540, 300, lt, lt - 0.05, 5, '#d8d0c4'); tb(['TOC!', 'TÃ!', 'POU!'][Math.floor(lt * 5.2 / Math.PI) % 3], 700, 780, 1); }
+  } else if (S === 1) {   // the house of the stonecutter: two shadows in the lit window, the hammer goes up and down; dust from the chimney
     const HX = 540, HY = 1150;
     svHouse(HX - 260, HY, 520, 720, { night: true, wall: '#d8ccb2', barra: '#6a5a48', roof: '#7a3a2a', win: 0, door: true, doorX: 360 });
     cbShape(cbP.rr(HX - 200, HY - 560, 300, 260, 8), '#ffd27a', { flat: true, shade: 0, lw: 6 }); cbGlow(HX - 50, HY - 430, 320, '#ffc867', 0.5);
@@ -4949,7 +4959,6 @@ scene('rocha', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
     ctx.save(); ctx.translate(HX + 30, HY - 300); ctx.beginPath(); ctx.ellipse(0, -90, 44, 80, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(0, -190, 32, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(14, -225, 18, 0, TAU); ctx.fill(); ctx.restore(); ctx.restore();
     cbLine([[HX - 50, HY - 560], [HX - 50, HY - 300]], { w: 6, c: '#6a5a48' });
     if (beat(lt) > 0.92) { const t0 = Math.floor(lt * 5.2 / Math.PI) * Math.PI / 5.2; s3Chips(HX + 160, HY - 840, lt, t0, 6, '#d8d0c4'); }
-    ctx.save(); ctx.translate(HX + 90, HY - 230); ctx.rotate(0.04); svBoard('ROCHA', null, 360, 130, {}, 0); ctx.restore();
     focusAt(HX - 40, HY - 470, 220, 'janela');
     const toc = Math.floor(lt * 5.2 / Math.PI); if (beat(lt) > 0.6) tb(['TOC!', 'TÃ!', 'POU!'][toc % 3], 220 + (toc % 3) * 320, 620 + (toc % 2) * 90, 1);
   } else if (S === 2) {   // a neighbour on the balcony: nightcap, pillow pressed on her ears, candle shaking
@@ -4989,6 +4998,13 @@ scene('pedreira', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
     const up = EZ.o3(clamp(sh / 0.6));
     hum(540, G - 470 + (1 - up) * 300, 0.75, P_(C3.canteiro, { focus: 'can', eyes: 'happy', mouth: 'grin', arms: ['hip', [2.9, 0.1]], jump: -hitK(lt, p.st - p.base + 0.6, 0.3) * 40, hold: (hx, hy) => s3Hammer(hx, hy, Math.PI, 1) }));
     sign('ROCHA', '= ROCHEDO', lt, cue(p, 'Rocha') - 0.15);
+  } else if (S === 3) {   // he swings the hammer down on a rock: CRACK, the two halves fall apart, a sparkle inside
+    const hitT = 0.55, k = clamp((sh - hitT) / 0.35), ang = sh < hitT ? lerp(1.4, 3.0, EZ.o3(clamp(sh / 0.4))) - (sh > 0.4 ? (sh - 0.4) / 0.15 * 1.6 : 0) : 1.4;
+    for (const sd of [-1, 1]) { ctx.save(); ctx.translate(620 + sd * EZ.o3(k) * 90, G + 10); ctx.rotate(sd * EZ.o3(k) * 0.35); ctx.beginPath(); ctx.rect(sd < 0 ? -400 : 0, -500, 400, 600); ctx.clip(); s3Boulder(0, 0, 200, 0, { c: '#b0a496' }); ctx.restore(); }
+    if (k > 0) { cbGlow(620, G - 150, 200 * k, '#fff2a8', 0.7); sparkRing(620, G - 150, 120 + 60 * k, 8, 18); s3Chips(620, G - 200, lt, p.st - p.base + hitT, 10); }
+    hum(300, G, 0.92, P_(C3.canteiro, { focus: 'can', eyes: k > 0 ? 'happy' : 'open', mouth: k > 0 ? 'grin' : 'flat', brows: -0.3, lean: sh < hitT ? 0.15 : 0, arms: [[ang, -0.3], [ang, 0.3]], hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.6, 1.1) }));
+    if (k > 0) fx(() => bigText('CRACK!', 700, 760, 92, inK(lt, p.st - p.base + hitT, 0.2), { color: '#ffffff', rot: 0.08 }));
+    sign('ROCHA', '= ROCHEDO', lt, cue(p, 'Rocha') - 0.15);
   } else {   // an English gentleman picks up a stone, polishes it with his handkerchief: «STONE!»; the stonecutter shakes his hand
     s3Boulder(540, G + 20, 140, 0, { c: '#b8aca0' });
     const g1 = hum(300, G, 0.88, P_(C3.english, { focus: 'eng', eyes: 'happy', mouth: 'o', arms: ['hip', [lerp(1.2, 2.5, EZ.o3(clamp(sh / 0.4))), -0.6]], hold: (hx, hy) => s3Boulder(hx + 10, hy - 30, 46, lt * 0.5) }));
@@ -4999,11 +5015,11 @@ scene('pedreira', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
 });
 // ---- 3 DIAS: looks like the most punctual family (stiff pose under the clock tower)… «filho do Diogo»… and they arrive late, running
 scene('dias', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
-  const S = sv3(p, 3), sh = tSh(p), tFilho = cue(p, 'filho'), tPont = cue(p, 'Pontualidade');
+  const S = sv3(p, 2), sh = tSh(p), tFilho = cue(p, 'filho'), tPont = cue(p, 'Pontualidade');
   setClockSquare(lt);
   if (lt >= tPont - 0.1) {   // «Pontualidade nenhuma incluída»: the clock hands spin, the family runs across the square, bread in mouth, dog behind
     const u = lt - tPont + 0.1, k = clamp(u / 2.2);
-    [C3.diasDad, C3.diasMom, C3.diasKid, C3.diasKid2].forEach((c, i) => hum(lerp(-200, 1300, k) - i * 210, G + (i % 2) * 10, i > 1 ? 0.68 : 0.85, P_(c, { focus: i === 0 ? c.key : undefined, eyes: 'wide', mouth: i === 0 ? 'shout' : 'o', red: 0.3, walk: 2.8, run: true, arms: ['up', 'swing'] })));
+    [C3.diasDad, C3.diasMom, C3.diasKid, C3.diasKid2].forEach((c, i) => hum(lerp(-200, 1300, k) - i * 210, G + (i % 2) * 10, i > 1 ? 0.68 : 0.85, P_(c, { eyes: 'wide', mouth: i === 0 ? 'shout' : 'o', red: 0.3, walk: 2.8, run: true, arms: ['up', 'swing'] }))); focusAt(540, G - 300, 420, 'corre');
     cbPuppy(lerp(-200, 1300, k) - 900, G + 10, 0.7, lt, {});
     fx(() => cbStamp('ATRASADOS!', 540, 760, 76, clamp((u - 0.4) / 0.3), '#e0403a', -0.12));
   } else if (lt >= tFilho - 0.1 && S !== 1) {   // «filho do Diogo»: Diogo (dad) puts his hand on the kid's shoulder; tags DIOGO → DIAS with an arrow
@@ -5011,6 +5027,12 @@ scene('dias', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
     const g2 = hum(700, G + 10, 0.72, P_(C3.diasKid, { focus: 'dkid', eyes: 'happy', mouth: 'smile', arms: ['wave', 'hip'] }));
     const k1 = inK(lt, tFilho, 0.25), k2 = inK(lt, tFilho + 0.4, 0.25);
     fx(() => { labelW('DIOGO', 300, 600, 60, k1, '#ffffff'); labelW('→', 540, 640, 64, k2, '#ffd23f'); labelW('DIAS', 790, 700, 60, k2, '#ffd23f'); });
+  } else if (S !== 1) {   // the family marches in perfect step across the square, the dad blows a whistle, TIC-TAC
+    const step = mod(sh * 2.4, 1) < 0.5, x0 = lerp(900, 380, clamp(sh / 1.1));
+    [[C3.diasDad, 0, 0.88], [C3.diasMom, 200, 0.82], [C3.diasKid, 370, 0.64], [C3.diasKid2, 500, 0.58]].forEach(([c, dx, sc], i) => hum(x0 + dx - 120, G + i * 4, sc, P_(c, { flip: true, eyes: 'open', mouth: i === 0 ? 'o' : 'flat', walk: 1.4, arms: i === 0 ? [[2.3, 0.6], 'swing'] : ['swing', 'swing'], jump: step ? -10 : 0 })));
+    focusAt(540, G - 300, 420, 'marcha');
+    fx(() => bigText(step ? 'TIC!' : 'TAC!', 540, 640, 84, 1, { color: '#ffffff', rot: step ? -0.08 : 0.08 }));
+    sign('DIAS', null, lt, cue(p, 'Dias') - 0.15);
   } else {   // the family poses stiff and perfect for the town portrait; the dad checks his pocket watch, everyone nods
     const nod = Math.sin(lt * 4) > 0.7 ? 0.08 : 0;
     const cast = [[C3.diasDad, 330, 0.92], [C3.diasMom, 560, 0.86], [C3.diasKid, 760, 0.66], [C3.diasKid2, 900, 0.6]];
@@ -5094,7 +5116,7 @@ scene('silva', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
   } else {   // «Silva quer dizer mato»: the Silva family bursts out of the bushes, leaves flying
     const pop = EZ.back(clamp(sh / 0.35)), pop2 = EZ.back(clamp((sh - 0.25) / 0.35));
     const g1 = hum(380, G + 40 + (1 - pop) * 500, 0.92, P_(C3.silva, { focus: 'sil', eyes: 'happy', mouth: 'grin', arms: ['cheer', 'wave'] })); leafOn(g1);
-    const g2 = hum(700, G + 40 + (1 - pop2) * 500, 0.84, P_(C3.silvaW, { focus: 'silw', eyes: 'happy', mouth: 'smile', arms: ['wave', 'hip'] })); leafOn(g2);
+    const g2 = hum(700, G + 40 + (1 - pop2) * 500, 0.84, P_(C3.silvaW, { eyes: 'happy', mouth: 'smile', arms: ['wave', 'hip'] })); leafOn(g2);
     for (let i = 0; i < 5; i++) svBush(-60 + i * 280, G + 90, 1.4, ['#4f8f34', '#3f7f2c', '#5f9f3a'][i % 3], 'fr' + i);
     s3Leaves(380, G - 500, lt, p.st - p.base); s3Leaves(700, G - 450, lt, p.st - p.base + 0.25);
     sign('SILVA', '= MATO', lt, cue(p, 'Silva') - 0.15);
@@ -5118,10 +5140,16 @@ scene('teixeira', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
 });
 // ---- 8 TEIXO: …but the name comes from the yew — the most poisonous tree in Europe (a crow eats a berry and faints, the skull sign)
 scene('teixo', { z1: 0.92, z2: 1.15, ty: 880 }, (p, lt) => {
-  const S = sv3(p, 2), sh = tSh(p);
+  const S = sv3(p, 3), sh = tSh(p);
   setYewForest(lt);
-  s3Yew(540, G + 20, 0.95, lt, 1);
-  if (S === 1) {   // a crow pecks a red berry… X eyes, it falls off the branch
+  s3Yew(S === 3 ? 760 : 540, G + 20, 0.95, lt, 1);
+  if (S === 3) {   // a goat trots to the yew to nibble it — the shepherd grabs it by the horns and drags it back: «NÃO!»
+    const pull = clamp((sh - 0.45) / 0.5), gx = lerp(lerp(200, 560, clamp(sh / 0.45)), 380, EZ.io(pull));
+    ctx.save(); ctx.translate(gx, G); cbShape(cbP.ell(0, -110, 110, 70), '#f2ead8', { bb: [-180, -40], shade: 8 }); for (const lx of [-70, -30, 40, 80]) cbLine([[lx, -60], [lx + Math.sin(lt * 14 + lx) * 8, 0]], { w: 12, c: '#6a5a48' }); cbShape(cbP.ell(110, -180, 50, 44), '#f2ead8', { flat: true, shade: 0, lw: 5 }); cbLine([[90, -220], [70, -270]], { w: 9, c: '#8a7a68' }); cbLine([[120, -222], [130, -275]], { w: 9, c: '#8a7a68' }); cbShape(cbP.ell(122, -186, 6, 6), CB.line, { flat: true, shade: 0, line: false }); cbShape(cbP.poly([[140, -150], [150, -110], [126, -140]]), '#d8cbb4', { flat: true, shade: 0, lw: 3 }); ctx.restore();
+    hum(gx - 170, G, 0.82, P_(C3.farmer7, { key: 'past', focus: 'past', eyes: pull > 0 ? 'wide' : 'open', mouth: pull > 0 ? 'shout' : 'o', red: 0.3 * pull, lean: -0.3 * pull, arms: [[1.6, -0.2], [1.5, 0.2]] }));
+    if (pull > 0) say('NÃO!', lt, p.st - p.base + 0.45, { x: 300, y: 560, tx: gx - 170, ty: 900, size: 72 });
+    focusAt(540, G - 520, 300, 'goat');
+  } else if (S === 1) {   // a crow pecks a red berry… X eyes, it falls off the branch
     const fall = clamp((sh - 0.5) / 0.4), bx = 760, by = G - 640 + EZ.i2(fall) * 640;
     ctx.save(); ctx.translate(bx, by); ctx.rotate(fall * 2.8); cbShape(cbP.ell(0, 0, 60, 44), '#2b2b30', { bb: [-44, 44], shade: 6, lw: 4 }); cbShape(cbP.ell(48, -26, 30, 28), '#2b2b30', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.poly([[72, -30], [104, -22], [72, -14]]), '#ffb02e', { flat: true, shade: 0, lw: 3 });
     if (fall > 0) { ctx.lineWidth = 5; ctx.strokeStyle = '#ffffff'; for (const d of [[-8, -8, 8, 8], [8, -8, -8, 8]]) { ctx.beginPath(); ctx.moveTo(52 + d[0], -30 + d[1]); ctx.lineTo(52 + d[2], -30 + d[3]); ctx.stroke(); } } else cbShape(cbP.ell(54, -30, 6, 6), '#ffffff', { flat: true, shade: 0, line: false });
@@ -5140,6 +5168,27 @@ scene('arcos', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
   const S = sv3(p, 3), sh = tSh(p), tTem = cue(p, 'Tem');
   setRange(lt);
   if (lt >= tTem - 0.1) {   // «Tem sobrenome que é bem maior do que parece»: Teixeira, now an archer, grows huge (low angle), sparkles
+    const nT = Math.max(0, Math.round((p.st - p.base - tTem) / 1.0)), ts = Math.max(tTem - 0.1, p.st - p.base);
+    if (nT === 1) {   // he looses one arrow that splits the one already in the bull's-eye (sparks), the kids gasp
+      for (const [r, c] of [[220, '#ffffff'], [170, '#e0403a'], [120, '#ffffff'], [70, '#e0403a'], [28, '#ffd23f']]) cbShape(cbP.ell(820, G - 520, r, r), c, { flat: true, shade: 0, lw: 6 });
+      cbLine([[820, G - 300], [820, G + 20]], { w: 14, c: '#6a4a2a' });
+      const fly = clamp((lt - ts - 0.3) / 0.25);
+      hum(230, G, 0.86, P_(C3.teixeira, { focus: 'tei', hat: 'hood', hatC: '#2f5a2f', eyes: 'open', mouth: fly >= 1 ? 'grin' : 'flat', brows: -0.3, cloth: { type: 'tunic', color: '#3f6b3a', hood: '#2f5a2f', trim: '#c8a24a', belt: '#5a3a26' }, arms: [[1.55, 0], [1.45, fly > 0 ? -0.2 : -1.5]] }));
+      s3Bow(440, G - 560, fly > 0 ? 0 : 1, 0.75);
+      s3Arrow(lerp(500, 690, EZ.i2(fly)), G - 560 + fly * 40, 0.05, 0.9);
+      if (fly >= 1) { sparkBurst(820, G - 520, lt, ts + 0.55); fx(() => bigText('NA MOSCA!', 540, 700, 90, inK(lt, ts + 0.6, 0.2), { color: '#ffd23f', rot: -0.05 })); }
+      return;
+    }
+    if (nT >= 2) {   // low angle: he flexes with the bow over his head, the two kids look up open-mouthed
+      const fl = Math.sin(lt * 6) * 0.15;
+      hum(250, G + 20, 0.6, P_(C3.kidA, { eyes: 'wide', mouth: 'o', lean: -0.2, arms: [[2.6, 2.3], 'down'] }));
+      hum(840, G + 20, 0.58, P_(C3.kidB, { eyes: 'wide', mouth: 'o', lean: -0.2, flip: true, arms: ['down', [2.6, -2.3]] }));
+      const g2 = hum(540, G + 40, 1.15, P_(C3.teixeira, { focus: 'tei', hat: 'hood', hatC: '#2f5a2f', eyes: 'happy', mouth: 'grin', cloth: { type: 'tunic', color: '#3f6b3a', hood: '#2f5a2f', trim: '#c8a24a', belt: '#5a3a26' }, arms: [[2.9 + fl, 0.6], [2.9 - fl, -0.6]] }));
+      s3Bow(540, g2.head[1] - g2.r * 2.2, 0, 0.8);
+      sparkRing(g2.head[0], g2.head[1], 260, 10, 22);
+      fx(() => bigText('BEM MAIOR!', 540, 640, 96, inK(lt, ts + 0.1, 0.25), { color: '#ffd23f', rot: -0.04 }));
+      return;
+    }
     const grow = EZ.back(clamp((lt - tTem) / 0.5));
     const g = hum(540, G + 40, 0.8 + 0.35 * grow, P_(C3.teixeira, { focus: 'tei', hat: 'hood', hatC: '#2f5a2f', eyes: 'open', mouth: 'grin', brows: -0.3, cloth: { type: 'tunic', color: '#3f6b3a', hood: '#2f5a2f', trim: '#c8a24a', belt: '#5a3a26' }, arms: [[1.5, 0], [1.3, -1.2]], hold: (hx, hy) => s3Bow(hx - 40, hy - 20, 0.6, 0.9) }));
     sparkRing(g.head[0], g.head[1], 240, 10, 22);
@@ -5154,7 +5203,7 @@ scene('arcos', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
       if (ph > 0.6) s3Arrow(x + 300 + (ph - 0.6) * 2400, G - 560 - (ph - 0.6) * 300, -0.12, 0.8); }
     fx(() => bigText('ARCOS DE GUERRA', 540, 660, 66, inK(lt, cue(p, 'madeira') - 0.1, 0.25), { color: '#ffffff', rot: -0.03 }));
   } else {   // the target: three arrows thunk into the bull's-eye one after another
-    focusAt(540, 900, 260, 'target');
+    focusAt(540, 820, 240, 'target');
     for (const [r, c] of [[300, '#ffffff'], [230, '#e0403a'], [160, '#ffffff'], [90, '#e0403a'], [36, '#ffd23f']]) cbShape(cbP.ell(540, 900, r, r), c, { flat: true, shade: 0, lw: 6 });
     for (let k = 0; k < 3; k++) { const t0 = 0.15 + k * 0.3; if (sh < t0) { s3Arrow(lerp(-300, 540, clamp((sh - t0 + 0.15) / 0.15)), 900 + k * 30 - 30, 0, 1); continue; } s3Arrow(540 - 150 + Math.sin((sh - t0) * 60) * 6 * Math.exp(-(sh - t0) * 8), 900 + k * 30 - 30, 0.04 * (k - 1), 1); sparkBurst(540, 900 + k * 30 - 30, lt, p.st - p.base + t0); }
   }
@@ -5163,9 +5212,15 @@ scene('arcos', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
 scene('chaves', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
   const sh = tSh(p);
   setVillage(lt, { seed: 'ch3', sky: 'warm' });
+  if (p.setup % 2 === 0) {   // he stands on the barrel holding up a giant golden key — «CHAVE?» — and shrugs
+    s3Barrel(540, G + 20, 1.1, null); const lift = EZ.back(clamp(sh / 0.4));
+    const g = hum(540, G - 360, 0.72, P_(C3.chavesKid, { focus: 'chk', eyes: 'happy', mouth: 'grin', arms: [[lerp(0.6, 2.8, lift), -0.2], sh > 0.6 ? 'shrug' : 'hip'], noShadow: true, hold: (hx, hy) => { ctx.save(); ctx.translate(hx, hy - 40); ctx.rotate(-0.4); cbShape(cbP.ell(0, -90, 60, 60), '#ffd23f', { bb: [-150, -30], shade: 8 }); cbShape(cbP.ell(0, -90, 24, 24), '#c8a24a', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.rr(-14, -40, 28, 200, 6), '#ffd23f', { bb: [-40, 160], shade: 6 }); cbShape(cbP.rr(14, 110, 50, 24, 4), '#ffd23f', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.rr(14, 60, 36, 24, 4), '#ffd23f', { flat: true, shade: 0, lw: 4 }); ctx.restore(); sparkRing(hx, hy - 130, 120, 6, 14); } }));
+    say('CHAVE?', lt, p.st - p.base + 0.3, { x: 780, y: 540, tx: g.head[0] + 40, ty: g.head[1] - 40, size: 64 });
+    sign('CHAVES', null, lt, cue(p, 'Chaves') - 0.15); return;
+  }
   const lid = EZ.back(clamp((sh - 0.2) / 0.35)), up = EZ.o3(clamp((sh - 0.3) / 0.4));
-  hum(540, G - 40 + (1 - up) * 380, 0.8, P_(C3.chavesKid, { focus: 'chk', eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], noShadow: true }));
-  s3Barrel(540, G + 20, 1.1, null); ctx.save(); ctx.translate(540, G + 20); ctx.scale(1.1, 1.1); ctx.translate(-40 * lid, -345 - 160 * lid); ctx.rotate(-0.9 * lid); cbShape(cbP.ell(0, 0, 132, 26), '#8a5a36', { flat: true, shade: 0, lw: 5 }); ctx.restore();
+  focusAt(540, G - 560, 300, 'chk'); hum(540, G - 40 + (1 - up) * 380, 0.8, P_(C3.chavesKid, { eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], noShadow: true }));
+  s3Barrel(540, G + 20, 1.1, null); ctx.save(); ctx.translate(540, G + 20); ctx.scale(1.1, 1.1); ctx.translate(320 * lid, -345 - 520 * lid); ctx.rotate(-2.4 * lid); cbShape(cbP.ell(0, 0, 132, 26), '#8a5a36', { flat: true, shade: 0, lw: 5 }); ctx.restore();
   if (lid > 0.9) fx(() => bigText('PLOC!', 800, 720, 80, inK(lt, p.st - p.base + 0.35, 0.2), { color: '#ffffff', rot: 0.1 }));
   sign('CHAVES', null, lt, cue(p, 'Chaves') - 0.15);
 });
@@ -5209,6 +5264,13 @@ scene('leao', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
     const k = clamp((lt - (tGas - 0.4)) / 1.6), str = k < 0.25 ? 'LEGIO' : k < 0.5 ? 'LEGION' : k < 0.75 ? 'LEON' : 'LEÃO';
     s3Milestone(540, G + 20, 1.0, str, k); focusAt(540, G - 300, 260, 'ms');
     if (lt >= tGas - 0.1) { fx(() => { labelW('2000 ANOS', 540, 640, 60, inK(lt, tGas, 0.25), '#ffffff'); }); for (let i = 0; i < 6; i++) { const u = mod(lt * 0.9 + i / 6, 1); ctx.save(); ctx.globalAlpha = 0.6 * (1 - u); cbShape(cbP.ell(400 + i * 50, G - 300 - u * 200, 16, 12), '#e8dcc0', { flat: true, shade: 0, line: false }); ctx.restore(); } }
+  } else if (S === 3) {   // the centurion hammers the camp sign into the ground — «LEGIO VII» — two soldiers salute stiffly
+    const ph = mod(sh * 2.6, 1), down = ph < 0.3, sy = Math.floor(sh * 2.6) * 18;
+    cbShape(cbP.rr(700, G - 520 + Math.min(sy, 60), 26, 520, 4), '#6a4a2a', { flat: true, shade: 0, lw: 4 }); ctx.save(); ctx.translate(713, G - 600 + Math.min(sy, 60)); ctx.rotate(0.03); cbShape(cbP.rr(-180, -80, 360, 140, 8), '#c4302a', { flat: true, shade: 0, lw: 5 }); cbText('LEGIO VII', 0, 0, 48, { color: '#ffd23f', stroke: 0 }); ctx.restore();
+    hum(480, G, 0.9, P_(CAST.roman(0), { focus: 'cent', eyes: 'open', mouth: down ? 'shout' : 'flat', brows: -0.4, arms: [[down ? 1.3 : 2.9, -0.2], [down ? 1.3 : 2.9, 0.2]], hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.6, 1.1) }));
+    if (down) fx(() => bigText('TUM!', 820, 700, 70, 1, { color: '#ffffff', rot: 0.08 }));
+    for (const [x, i] of [[150, 1], [920, 2]]) hum(x, G + 10, 0.66, P_(CAST.roman(i), { eyes: 'open', mouth: 'flat', flip: x > 540, arms: [[2.6, 2.4], 'down'] }));
+    sign('LEÃO', '= LEGIO', lt, cue(p, 'Leão') - 0.15);
   } else {   // the Roman legion marches along the road, standard «LEGIO VII»
     const off = mod(lt * 120, 260);
     for (let i = 0; i < 5; i++) { const x = -160 + i * 260 + off; hum(x, G + (i % 2) * 10, 0.74, P_(CAST.roman(i), { focus: i === 2 ? 'rom2' : undefined, eyes: 'open', mouth: 'flat', brows: -0.2, walk: 1.6, arms: ['swing', i === 2 ? [2.7, 0] : 'swing'], hold: i === 2 ? (hx, hy) => { cbLine([[hx, hy - 40], [hx, hy - 360]], { w: 10, c: '#6a4a2a' }); cbShape(cbP.rr(hx - 70, hy - 470, 140, 110, 6), '#c4302a', { flat: true, shade: 0, lw: 4 }); cbText('LEGIO', hx, hy - 424, 30, { color: '#ffd23f', stroke: 0 }); cbText('VII', hx, hy - 386, 30, { color: '#ffd23f', stroke: 0 }); } : undefined })); }
@@ -5252,12 +5314,26 @@ scene('fidalgo', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
     if (lt >= tFilho2 - 0.1) { cbGlow(250, 560, 300, '#fff2a8', 0.5); fx(() => labelW('ALGUÉM', 250, 1180, 50, inK(lt, tFilho2, 0.25), '#ffffff')); }
     const g = hum(620, G - 260, 0.55, P_(C3.fidalgo, { focus: 'fid', eyes: 'happy', mouth: 'grin', arms: ['cheer', 'wave'], jump: -Math.abs(Math.sin(lt * 8)) * 20 }));
     sign('FIDALGO', '= FILHO DE ALGO', lt, tFid - 0.15);
+  } else if (lt < tVan - 0.1 && Math.round((p.st - p.base - tEra) / 1.0) === 1) {   // the fidalgo jumps to reach the next step… bonks and falls back on his bottom; the count laughs
+    for (let k = 0; k < 2; k++) cbShape(cbP.rr(160 + k * 420, G - k * 300, 520, 40 + k * 300, 6), '#e8c86a', { bb: [G - k * 300, G + 40], shade: 8, lw: 5 });
+    hum(820, G - 300, 0.8, P_(C3.knight, { key: 'cde', focus: 'cde', eyes: 'closed', mouth: 'grin', arms: ['hip', [2.4, -2.2]] }));
+    const ph = mod(sh * 1.3, 1), jy = ph < 0.45 ? -Math.sin(ph / 0.45 * Math.PI) * 260 : 0, sat = ph > 0.45;
+    hum(380, G + jy, 0.62, P_(C3.fidalgo, { focus: 'fid', eyes: sat ? 'wide' : 'happy', mouth: sat ? 'o' : 'grin', red: sat ? 0.4 : 0, arms: sat ? ['up', 'up'] : [[2.9, 0.2], [2.9, -0.2]], lean: sat ? -0.25 : 0 }));
+    if (sat) fx(() => bigText('TOIM!', 380, 700, 80, inK(lt, p.st - p.base + 0.45 / 1.3, 0.2), { color: '#ffffff', rot: -0.1 }));
+    say('HAHAHA!', lt, p.st - p.base + 0.2, { x: 780, y: 560, tx: 820, ty: 780, size: 56 });
+  } else if (lt < tVan - 0.1 && Math.round((p.st - p.base - tEra) / 1.0) >= 2) {   // the king, from the top of the stairs, looks for him with a spyglass: «ONDE?» — he is tiny, far below, waving
+    s3Floor(G + 40, '#d8b85a', '#b8963a');
+    const g = hum(360, G + 60, 1.05, P_(C3.king, { focus: 'king', eyes: 'open', mouth: 'o', lean: 0.25, arms: [[1.3, -0.5], 'hip'], hold: (hx, hy) => { ctx.save(); ctx.translate(hx, hy); ctx.rotate(0.5); cbShape(cbP.rr(-20, -30, 200, 46, 10), '#c8a24a', { bb: [-30, 16], shade: 6 }); cbShape(cbP.rr(170, -38, 40, 62, 8), '#8a6a2a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); } }));
+    ctx.save(); ctx.globalAlpha = 0.9; cbShape(cbP.ell(800, 1000, 130, 130), '#ffffff', { flat: true, shade: 0, lw: 6 }); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(800, 1000, 124, 0, TAU); ctx.clip(); hum(800, 1090, 0.3, P_(C3.fidalgo, { eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], jump: -Math.abs(Math.sin(lt * 9)) * 10 })); ctx.restore();
+    say('ONDE?', lt, p.st - p.base + 0.15, { x: 360, y: 520, tx: g.head[0], ty: g.head[1] - 60, size: 66 });
+    fx(() => labelW('O MAIS BAIXINHO', 540, 640, 56, 1, '#ffffff'));
   } else if (lt < tVan - 0.1) {   // «o nobre mais baixinho que existia»: the ladder of nobles — king on top, the fidalgo on the lowest step, waving
     for (let k = 0; k < 4; k++) cbShape(cbP.rr(140 + k * 200, G - k * 170, 260, 40 + k * 170, 6), '#e8c86a', { bb: [G - k * 170, G + 40], shade: 8, lw: 5 });
     hum(840, G - 510, 0.55, P_(C3.king, { eyes: 'open', mouth: 'flat', arms: ['cross', 'cross'] }));
     hum(640, G - 340, 0.5, P_(C3.english, { key: 'duq', eyes: 'open', mouth: 'flat', arms: ['hip', 'hip'] }));
     hum(440, G - 170, 0.48, P_(C3.knight, { key: 'cde', eyes: 'open', mouth: 'flat', arms: ['cross', 'cross'] }));
-    const g = hum(250, G, 0.42, P_(C3.fidalgo, { focus: 'fid', eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], jump: -Math.abs(Math.sin(lt * 9)) * 16 }));
+    const g = hum(250, G, 0.42, P_(C3.fidalgo, { eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], jump: -Math.abs(Math.sin(lt * 9)) * 16 })); focusAt(540, G - 450, 300, 'esc');
     fx(() => labelW('O MAIS BAIXINHO', 540, 640, 56, inK(lt, tEra + 0.3, 0.25), '#ffffff'));
   } else {   // «a maior vantagem era não pagar imposto»: the tax collector unrolls the bill — the fidalgo shows «ISENTO», the collector storms off; coins rain
     const u = lt - tVan;
@@ -5278,6 +5354,14 @@ scene('sete', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
     hum(980, G, 0.8, P_(C3.collector, { eyes: 'wide', mouth: 'frown', arms: [[1.3 + rip * 0.6, 0.3], [1.3 + rip * 0.6, -0.3]], flip: true }));
     s3Paper(900 - rip * 50, G - 520, 0.55, -0.3 * rip, 'IMPOSTO'); if (rip > 0) s3Paper(900 + rip * 80, G - 500, 0.5, 0.4 * rip, '');
     fx(() => { bigText('7 MENINOS', 540, 640, 84, inK(lt, tMen - 0.2, 0.25), { color: '#ffffff', rot: -0.04 }); bigText('= 0 IMPOSTO', 540 + shake(lt, tZero, 8), 760, 84, inK(lt, tZero, 0.25), { color: '#9be37a', rot: 0.03 }); });
+  } else if (S === 2) {   // the boys pop out of the haystacks and the barn window one after another, hay flying; the dad counts on his fingers
+    const t0 = p.st - p.base;
+    const spots = [[150, G + 40], [330, G + 60], [520, G + 40], [700, G + 60], [880, G + 40], [690, 840], [900, 840]];
+    spots.forEach(([x, y], i) => { const k = EZ.back(clamp((lt - t0 - 0.05 - i * 0.12) / 0.25)); if (k > 0) hum(x, y + (1 - k) * 200 - k * 60, 0.44, P_(C3.boy(i), { eyes: 'happy', mouth: 'grin', arms: ['cheer', 'wave'], noShadow: true }));
+      if (y > 1000) { cbShape(cbP.smooth([[x - 110, y + 20], [x - 90, y - 90], [x, y - 130], [x + 90, y - 90], [x + 110, y + 20]]), '#e8c860', { bb: [y - 130, y + 20], shade: 10 }); if (k > 0 && k < 1) for (let j = 0; j < 6; j++) cbLine([[x + (j - 3) * 30, y - 130 - k * 80], [x + (j - 3) * 40, y - 150 - k * 120]], { w: 6, c: '#f2d870' }); } });
+    focusAt(540, G - 250, 420, 'feno');
+    fx(() => bigText(String(Math.min(7, Math.max(1, Math.floor((lt - t0 - 0.05) / 0.12) + 1))), 540, 660, 130, 1, { color: '#ffd23f' }));
+    fx(() => labelW('ESPANHA ANTIGA', 540, 520, 50, 1, '#ffffff'));
   } else {   // the boys pop up one by one as the dad counts
     const t0 = Math.max(p.st - p.base, tSete - 0.6);
     hum(200, G - 10, 0.88, P_(C3.farmer7, { focus: 'f7', eyes: 'happy', mouth: 'o', arms: ['point', 'hip'] }));
@@ -5291,7 +5375,21 @@ scene('padre', { z1: 0.95, z2: 1.2, ty: 900 }, (p, lt) => {
   setChurchIn(lt);
   let eyes = 'happy', mouth = 'smile', arms = ['hold', 'hip'];
   if (lt >= tMas - 0.1) { eyes = 'open'; mouth = 'flat'; arms = ['shrug', 'shrug']; }
+  if (S === 2) {   // he walks along the altar lighting the candles one by one with a long lighter
+    const x = lerp(420, 700, clamp(sh / 1.0));
+    for (let i = 0; i < 6; i++) { const cx = 160 + i * 150, lit = x > cx - 40; cbShape(cbP.rr(cx - 14, G - 330, 28, 120, 6), '#f6f0e2', { flat: true, shade: 0, lw: 4 }); if (lit) { cbGlow(cx, G - 350, 90, '#ffd27a', 0.6); cbShape(cbP.ell(cx, G - 352, 10, 18 + Math.sin(lt * 20 + i) * 3), '#ffb02e', { flat: true, shade: 0, lw: 3 }); } }
+    cbShape(cbP.rr(80, G - 210, 920, 30, 6), '#8a5a36', { flat: true, shade: 0, lw: 5 });
+    hum(x - 120, G + 40, 0.9, P_(C3.priest, { focus: 'pri', eyes, mouth, walk: lt < tMas ? 1.2 : 0, arms: [[1.9, 0], 'hip'], hold: (hx, hy) => { cbLine([[hx, hy], [hx + 140, hy - 170]], { w: 7, c: '#c8a24a' }); cbShape(cbP.ell(hx + 144, hy - 182, 7, 12), '#ffb02e', { flat: true, shade: 0, lw: 2 }); } }));
+  } else if (S === 3) {   // dinner for one: a long table, ONE chair, ONE plate of soup; he slurps happily
+    cbShape(cbP.rr(60, G - 300, 960, 40, 8), '#8a5a36', { bb: [G - 300, G - 260], shade: 6 }); for (const lx of [100, 980]) cbShape(cbP.rr(lx - 14, G - 260, 28, 300, 4), '#6a4228', { flat: true, shade: 0, lw: 4 });
+    cbShape(cbP.ell(300, G - 312, 90, 22), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.ell(300, G - 318, 60, 12), '#e8a040', { flat: true, shade: 0, lw: 3 });
+    for (let i = 0; i < 3; i++) { const u = mod(lt * 0.8 + i / 3, 1); ctx.save(); ctx.globalAlpha = 0.5 * (1 - u); cbLine([[290 + i * 14, G - 330 - u * 120], [300 + i * 14 + Math.sin(u * 6) * 14, G - 370 - u * 120]], { w: 6, c: '#ffffff' }); ctx.restore(); }
+    for (let i = 0; i < 4; i++) cbShape(cbP.ell(560 + i * 120, G - 312, 50, 12), 'rgba(255,255,255,0.25)', { flat: true, shade: 0, lw: 2 });
+    hum(300, G + 60, 0.86, P_(C3.priest, { focus: 'pri', eyes, mouth: lt < tMas ? 'o' : mouth, arms: [[1.2 + Math.abs(Math.sin(lt * 5)) * 0.5, -0.9], 'hip'], hold: (hx, hy) => cbLine([[hx, hy], [hx + 40, hy - 50]], { w: 7, c: '#c8c8d0' }) }));
+    if (lt < tMas) fx(() => bigText('SLURP!', 700, 760, 72, inK(lt, p.st - p.base + 0.3, 0.2), { color: '#ffffff', rot: 0.06 }));
+  } else {
   const g = hum(540, G, 0.92, P_(C3.priest, { focus: 'pri', eyes, mouth, arms, hold: arms[0] === 'hold' ? (hx, hy) => { cbShape(cbP.rr(hx - 50, hy - 70, 100, 130, 8), '#2b2b30', { flat: true, shade: 0, lw: 4 }); cbLine([[hx, hy - 50], [hx, hy + 30]], { w: 5, c: '#ffd23f' }); cbLine([[hx - 26, hy - 20], [hx + 26, hy - 20]], { w: 5, c: '#ffd23f' }); } : undefined }));
+  }
   if (lt >= tFam - 0.3 && lt < tMas + 0.4) {   // the dream: a big family in a thought cloud — and then POOF
     const k = inK(lt, tFam - 0.3, 0.3), poof = clamp((lt - tMas) / 0.35);
     fx(() => { if (poof >= 1) return; ctx.save(); ctx.globalAlpha = 1 - poof; ctx.translate(540, 640); ctx.scale(k * (1 + poof * 0.4), k * (1 + poof * 0.4)); for (const [x, y, r] of [[-200, 0, 150], [0, -40, 190], [200, 0, 150], [0, 80, 170]]) cbShape(cbP.ell(x, y, r, r * 0.8), '#ffffff', { flat: true, shade: 0, lw: 5 }); for (let i = 0; i < 7; i++) { const x = -240 + i * 80; cbShape(cbP.ell(x, 20 + (i % 2) * 20, 30, 30), [CB.skin.light, CB.skin.tan][i % 2], { flat: true, shade: 0, lw: 3 }); cbShape(cbP.rr(x - 24, 50 + (i % 2) * 20, 48, 70, 14), ['#e0403a', '#2f6fb3', '#3f8f5a', '#e0a42a'][i % 4], { flat: true, shade: 0, lw: 3 }); } ctx.restore(); if (poof > 0) bigText('PUF!', 540, 640, 110, inK(lt, tMas, 0.2), { color: '#ffd23f' }); });
@@ -5306,8 +5404,8 @@ scene('sino', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
   setTower(lt);
   if (lt >= tLev - 0.2) {   // «e o México inteiro se levantou»: the crowd surges with torches, hats and the green-white-red flag
     for (let i = 0; i < 7; i++) { const x = -40 + i * 190, y = G + 40 + (i % 2) * 30, up = EZ.back(clamp((lt - tLev + 0.2 - i * 0.08) / 0.3));
-      hum(x, y + (1 - up) * 300, 0.62, P_(C3.rebel(i), { focus: i === 3 ? 'reb3' : undefined, eyes: 'happy', mouth: 'shout', arms: ['cheer', [2.7, 0]], hold: i % 2 ? (hx, hy) => s3Torch(hx, hy, lt, i) : undefined })); }
-    s3FlagMX(560, G - 520, 0.8, lt);
+      hum(x, y + (1 - up) * 300, 0.62, P_(C3.rebel(i), { eyes: 'happy', mouth: 'shout', arms: ['cheer', [2.7, 0]], hold: i % 2 ? (hx, hy) => s3Torch(hx, hy, lt, i) : undefined })); }
+    s3FlagMX(560, G - 520, 0.8, lt); focusAt(540, G - 420, 380, 'mx');
     fx(() => bigText('MÉXICO!', 540, 700, 104, inK(lt, tLev, 0.25), { color: '#ffffff', rot: -0.05 }));
   } else if (lt >= tToc - 0.2) {   // he pulls the rope with all his weight — the bell swings, DONG waves
     const sw = Math.sin((lt - tToc) * 7) * 0.45;
@@ -5316,7 +5414,7 @@ scene('sino', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
     hum(540, G + Math.max(0, sw) * 140, 0.9, P_(C3.priest, { focus: 'pri', eyes: 'closed', mouth: 'shout', red: 0.3, arms: [[2.9, 0], [2.9, 0]] }));
     fx(() => bigText('DONG!', 540 + shake(lt, tToc, 10), 760, 110, inK(lt, tToc + 0.1, 0.2), { color: '#ffd23f', rot: 0.05 }));
   } else {   // «Mas em 1810»: the year carved in light over the night tower
-    focusAt(540, 400, 300, 'torre');
+    focusAt(540, 560, 300, 'torre');
     fx(() => bigText('1810', 540, 720, 170, inK(lt, p.st - p.base + 0.1, 0.3), { color: '#ffd23f', rot: -0.03 }));
   }
 });
@@ -5324,22 +5422,59 @@ scene('sino', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
 scene('pai', { z1: 0.92, z2: 1.15, ty: 880 }, (p, lt) => {
   const sh = tSh(p);
   setTower(lt); cbFireworks(lt, 'pai', { n: 5, y0: 160, y1: 520 });
+  const S = sv3(p, 3);
+  const labels = () => fx(() => { labelW('FILHO DE ALGUÉM', 540, 600, 50, inK(lt, cue(p, 'filho') - 0.1, 0.25), '#ffffff'); labelW('PAI DO MÉXICO', 540, 700, 60, inK(lt, cue(p, 'pai') - 0.1, 0.25), '#9be37a'); });
+  if (S === 2) {   // a blanket toss: the crowd throws him up in the air, his hat flies off
+    const ph = mod(sh * 1.4, 1), hy = -Math.sin(ph * Math.PI) * 520;
+    cbShape(cbP.smooth([[120, G - 120], [540, G - 60 + (ph < 0.15 ? 40 : 0)], [960, G - 120], [960, G - 70], [540, G - 10], [120, G - 70]]), '#e8e2d0', { bb: [G - 120, G - 10], shade: 6 });
+    for (let i = 0; i < 4; i++) hum(140 + i * 266, G + 80, 0.62, P_(C3.rebel(i + 1), { eyes: 'happy', mouth: 'shout', arms: [[1.9, 0.2], [1.9, -0.2]] }));
+    hum(540, G - 160 + hy, 0.7, P_(C3.priest, { focus: 'pri', eyes: 'happy', mouth: 'shout', blush: true, arms: ['up', 'up'], noShadow: true }));
+    fx(() => bigText('UPA!', 820, 560, 80, ph > 0.15 && ph < 0.6 ? 1 : 0, { color: '#ffd23f', rot: 0.1 }));
+    labels(); return;
+  }
+  if (S === 3) {   // a huge banner with his portrait unrolls down the tower: «PAI DA PÁTRIA»; he points at it, surprised
+    const un = EZ.o3(clamp(sh / 0.7));
+    ctx.save(); ctx.beginPath(); ctx.rect(240, 140, 600, 820 * un); ctx.clip(); cbShape(cbP.rr(260, 150, 560, 800, 10), '#f2ead8', { flat: true, shade: 0, lw: 7 }); cbShape(cbP.rr(260, 150, 180, 800, 0), '#2f8a4a', { flat: true, shade: 0, line: false }); cbShape(cbP.rr(640, 150, 180, 800, 0), '#c4302a', { flat: true, shade: 0, line: false }); hum(540, 820, 0.6, P_(C3.priest, { eyes: 'happy', mouth: 'smile', arms: ['hip', 'hip'], noShadow: true })); ctx.restore();
+    cbShape(cbP.rr(230, 130, 620, 30, 8), '#8a5a36', { flat: true, shade: 0, lw: 5 });
+    hum(300, G + 40, 0.86, P_(C3.priest, { focus: 'pri', eyes: 'wide', mouth: 'o', arms: [[2.4, -0.3], 'hip'] }));
+    hum(820, G + 40, 0.7, P_(C3.rebel(2), { eyes: 'happy', mouth: 'shout', arms: ['cheer', 'cheer'], jump: -Math.abs(Math.sin(lt * 8)) * 20 }));
+    labels(); return;
+  }
   for (let i = 0; i < 5; i++) hum(140 + i * 200, G + 60 + (i % 2) * 20, 0.66, P_(C3.rebel(i), { eyes: 'happy', mouth: 'shout', arms: ['cheer', 'cheer'], jump: -Math.abs(Math.sin(lt * 8 + i)) * 20 }));
   const bob = Math.sin(lt * 6) * 20;
   hum(540, G - 470 + bob, 0.78, P_(C3.priest, { focus: 'pri', eyes: 'happy', mouth: 'grin', blush: true, arms: ['cheer', 'wave'], noShadow: true }));
-  fx(() => { labelW('FILHO DE ALGUÉM', 540, 600, 50, inK(lt, cue(p, 'filho') - 0.1, 0.25), '#ffffff'); labelW('PAI DO MÉXICO', 540, 700, 60, inK(lt, cue(p, 'pai') - 0.1, 0.25), '#9be37a'); });
+  labels();
 });
 // ---- 19 SETEMBRO: every September — the calendar flips (7 SETEMBRO for Brazil, 16 for Mexico) — the president rings the same bell from the balcony
 scene('setembro', { z1: 0.92, z2: 1.15, ty: 900 }, (p, lt) => {
   const S = sv3(p, 3), sh = tSh(p), tNos = cue(p, 'nosso'), tPres = cue(p, 'presidente'), tSino = cue(p, 'sino', tPres - p.base);
   if (lt < tPres - 0.2) {   // the calendars: a Brazilian «7 SETEMBRO» (flag) and the Mexican «16 SETEMBRO»
     s3Wall('#2f9a5a', '#7fd09a', 1300); cbConfetti('set', 30);
-    svCalendarPage(330, 900, 1.1, 'SETEMBRO', '16', 'MÉXICO', { c: '#2f8a4a', rot: -0.06 });
-    if (lt >= tNos - 0.2) { const k = EZ.back(clamp((lt - tNos + 0.2) / 0.3)); ctx.save(); ctx.translate(760, 980); ctx.scale(k, k); svCalendarPage(0, 0, 1.1, 'SETEMBRO', '7', 'BRASIL', { c: '#e0a42a', rot: 0.07 }); ctx.restore(); cbFlagBR(820, 1300, 0.8); }
-    focusAt(540, 900, 320, 'cal');
+    if (lt < tNos - 0.2) {   // the pages of the Mexican calendar fly off, day after day, until 16
+      const d = Math.min(16, 1 + Math.floor((lt - (p.st - p.base)) * 14));
+      svCalendarPage(540, 900, 1.3, 'SETEMBRO', String(d), 'MÉXICO', { c: '#2f8a4a', rot: -0.03 });
+      for (let i = 0; i < 3; i++) { const u = mod(lt * 14 / 3 + i / 3, 1); if (d >= 16) break; ctx.save(); ctx.globalAlpha = 1 - u; ctx.translate(540 + u * 500, 900 - u * 400); ctx.rotate(u * 3); cbShape(cbP.rr(-120, -140, 240, 280, 10), '#fbf3df', { flat: true, shade: 0, lw: 5 }); ctx.restore(); }
+      if (d >= 16) sparkRing(540, 900, 300, 10, 24);
+      hum(250, G + 80, 0.62, P_(C3.rebel(1), { eyes: 'happy', mouth: d >= 16 ? 'shout' : 'o', arms: d >= 16 ? ['cheer', 'cheer'] : ['point', 'hip'] }));
+      focusAt(540, 1000, 380, 'cal'); return;
+    }
+    // «no mesmo mês do nosso Sete de Setembro»: the two calendars, a Brazilian kid and a Mexican kid run in and high-five
+    svCalendarPage(330, 820, 1.1, 'SETEMBRO', '16', 'MÉXICO', { c: '#2f8a4a', rot: -0.06 });
+    if (lt >= tNos - 0.2) { const k = EZ.back(clamp((lt - tNos + 0.2) / 0.3)); ctx.save(); ctx.translate(760, 880); ctx.scale(k, k); svCalendarPage(0, 0, 1.1, 'SETEMBRO', '7', 'BRASIL', { c: '#e0a42a', rot: 0.07 }); ctx.restore(); cbFlagBR(820, 1300, 0.8); }
+    const hf = clamp((lt - tNos - 0.2) / 0.5);
+    hum(lerp(-120, 420, EZ.o3(hf)), G - 40, 0.6, P_(C3.kidA, { eyes: 'happy', mouth: 'grin', walk: hf < 1 ? 2.4 : 0, arms: [hf >= 1 ? [2.6, -0.2] : 'swing', 'hip'] }));
+    hum(lerp(1200, 660, EZ.o3(hf)), G - 40, 0.6, P_(C3.rebel(3), { flip: true, eyes: 'happy', mouth: 'grin', walk: hf < 1 ? 2.4 : 0, arms: ['hip', hf >= 1 ? [2.6, 0.2] : 'swing'] }));
+    if (hf >= 1) { sparkBurst(540, G - 380, lt, tNos + 0.7); fx(() => bigText('TOCA AQUI!', 540, 640, 76, inK(lt, tNos + 0.7, 0.2), { color: '#ffffff', rot: -0.05 })); }
+    focusAt(540, 740, 250, 'cal');
   } else {   // the president on the balcony swings the bell, the crowd below cheers, fireworks
     setBalcony(lt);
     const sw = Math.sin((lt - tPres) * 6) * 0.4;
+    if (S === 2) {   // from the square: the crowd in the foreground waves flags and hats, the balcony above
+      s3Bell(540, 300, 0.6, sw); hum(540, 980, 0.6, P_(C3.president, { eyes: 'happy', mouth: 'shout', arms: [[2.8, 0.1], 'wave'] }));
+      cbFireworks(lt, 'set2', { n: 4, y0: 120, y1: 400 });
+      for (let i = 0; i < 6; i++) { const x = -20 + i * 220; hum(x, G + 260 + (i % 2) * 30, 0.8, P_(C3.rebel(i), { focus: i === 2 ? 'mul' : undefined, eyes: 'happy', mouth: 'shout', arms: ['cheer', [2.7, 0]], jump: -Math.abs(Math.sin(lt * 9 + i)) * 26, hold: i % 2 ? (hx, hy) => s3FlagMX(hx, hy, 0.35, lt) : undefined })); }
+      fx(() => labelW('O MESMO SINO', 540, 640, 62, 1, '#ffd23f')); cbConfetti('pres2', 30); return;
+    }
     s3Bell(540, 280, 0.85, sw); if (lt >= tSino - 0.3) s3RingWaves(540, 460, lt, tSino - 0.1);
     hum(540, 1150, 0.86, P_(C3.president, { focus: 'pres', eyes: 'happy', mouth: 'shout', arms: [[2.8, 0.1], 'wave'] }));
     s3FlagMX(880, 1150, 0.7, lt);
@@ -5834,32 +5969,23 @@ function transIn(type, A, B, u, k) {
 // bush in the middle with a leaf on his head, the smith on one side and the wolf-hooded Lopes on the other.
 // Title on top: "O QUE SEU SOBRENOME" / "QUERIA DIZER?" Calm sky on top and calm cobbles below for TikTok's UI.
 function drawCover(cv) {
-  // «Sobrenomes» curto: the hook as the cover — Ferreira waist-deep in the tub of pee, the hot iron hissing, the neighbour
-  // pouring her chamber pot; "XIXI!" arrow; three more famous surnames hang around (SANTOS, SOUZA, SILVA).
-  // SAFE ZONES (TikTok): everything that matters in y 280..1480, nothing important at x>940.
+  // «Sobrenomes 3»: the payoff as the cover — the tax lion in a suit (LEÃO) leans over his desk with the bill, the tiny
+  // fidalgo proudly shows his «ISENTO» paper; boards: FIDALGO = FILHO DE ALGO, with ROCHA and VIEIRA hanging aside.
+  // Title: "SEU SOBRENOME / TE LIVRAVA DO IMPOSTO?"  SAFE ZONES (TikTok): what matters in y 280..1480, nothing at x>940.
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
-  ctx.save(); ctx.translate(540, 960); ctx.scale(1.0, 1.0); ctx.translate(-540, -860);
-  setSmithy(0.4);
-  rpTub(470, 1330, 1.05, '#e8d24a', 0.4);
-  const g = svHuman(470, 1200, 1.05, P_(RC.smith, { eyes: 'wide', mouth: 'shout', red: 0.5, arms: ['up', [2.2, -0.3]], brows: -0.2, noShadow: true, hold: (hx, hy) => rpTongs(hx, hy, 2.6, 1) }));
-  rpTubFront(470, 1330, 1.05);
-  rpSteam(640, 1080, 0.3, 0.8); rpStink(470, 1040, 0.4, 3);
-  const gn = svHuman(860, 1390, 0.95, P_(RC.neighbor, { eyes: 'happy', mouth: 'grin', arms: [[-1.5, -0.6], 'hip'] }));
-  rpPot(gn.head[0] - 150, gn.head[1] + 150, 0.85, -1.5); rpPour(gn.head[0] - 210, gn.head[1] + 140, 640, 1100, 1);
+  ctx.save(); ctx.translate(540, 960); ctx.scale(0.95, 0.95); ctx.translate(-540, -700);
+  setOffice(0.4);
+  s3Lion(700, 1330, 0.92, 0.4, { eyes: 'open', mouth: 'smirk', glasses: true, arm: 0.25, hold: (hx, hy) => s3Paper(hx - 20, hy + 20, 0.7, 0.2, 'IMPOSTO', {}) }); s3Desk(700, 1390, 520, 1);
+  const g = svHuman(250, 1420, 0.9, P_(C3.fidalgo, { eyes: 'happy', mouth: 'grin', arms: ['hip', [1.9, -0.2]], hold: (hx, hy) => s3Paper(hx + 40, hy - 80, 0.75, -0.1, 'FIDALGO', { stamp: 'ISENTO', stampK: 1 }) }));
   ctx.restore();
-  cbBubble('ECA!', 250, 640, 400, 760, { size: 92, t: 1 });
-  rpArrowTag('XIXI!', 280, 1130, 1.4, -0.12);
-  // the hanging boards
   const board = (x, y, name, sub, rot, k) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); svBoard(name, sub, Math.max(380, cbTextW(sub || '', 46) + 110), sub ? 180 : 140, {}, 0); ctx.restore(); };
-  for (const x of [380, 680]) cbLine([[x, 0], [x, 270]], { w: 7, c: '#2e2a2a' });
-  board(520, 345, 'FERREIRA', '= FERRO', -0.03, 0.95);
-  board(175, 560, 'SANTOS', null, -0.08, 0.62); board(860, 590, 'SOUZA', null, 0.07, 0.6);
-  // title: Montserrat, middle-low band, on a dark ribbon
-  ctx.save(); ctx.translate(540, 1370); ctx.rotate(-0.025);
+  board(300, 720, 'FIDALGO', '= FILHO DE ALGO', -0.05, 0.72);
+  
+  ctx.save(); ctx.translate(540, 420); ctx.rotate(-0.025);
   ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect(-500, -120, 1000, 230, 30); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 9; ctx.strokeStyle = CB.line; ctx.stroke();
   ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const [str, y, size, col] of [['SEU SOBRENOME', -32, 70, '#2b2b30'], ['VEIO DO XIXI?', 70, 104, '#c4302a']]) { ctx.font = `700 ${size}px Montserrat, Lilita, ${CB.font}`; const m = ctx.measureText(str).width, k = Math.min(1, 920 / m); ctx.save(); ctx.scale(k, k); ctx.fillStyle = col; ctx.fillText(str, 0, y / k); ctx.restore(); }
+  for (const [str, y, size, col] of [['SEU SOBRENOME', -32, 70, '#2b2b30'], ['TE LIVRAVA DO IMPOSTO?', 70, 96, '#c4302a']]) { ctx.font = `700 ${size}px Montserrat, Lilita, ${CB.font}`; const m = ctx.measureText(str).width, k = Math.min(1, 920 / m); ctx.save(); ctx.scale(k, k); ctx.fillStyle = col; ctx.fillText(str, 0, y / k); ctx.restore(); }
   ctx.restore();
   const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1300); v.addColorStop(0, 'rgba(20,10,5,0)'); v.addColorStop(1, 'rgba(20,10,5,0.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   STYLE.post();
