@@ -1,4 +1,4 @@
-# Sobrenomes 3 — «Malheiros, Moraes… Fidalgo» (remake @supposedlyhistory, 78 s)
+# Sobrenomes 3 — «Barros, Moraes… Fidalgo» (remake @supposedlyhistory, 78 s)
 
 Referência: `referencia-en.txt` (Herrera → Morales → Flores → Delgado + Calderón → López → Chávez → Zaragoza →
 general Zaragoza → Hidalgo → padre Hidalgo, 1810, sino). Mesmas situações, na mesma ordem; o sobrenome muda
@@ -10,18 +10,18 @@ Fernandes, Gonçalves. Curto: Ferraz, Caldeira, Oliveira, Souza, Pereira, Carval
 Ribeiro, Gomes, Martins, Almeida, Alves. Rascunhos: Pinto, Carneiro, Cordeiro, Leitão, Calado, Freitas, Nunes, Mendes,
 Gallo, Assis, Barbeiro, Copeiro, Marechal.
 
-## Roteiro v2 (PT-BR, para a voz) — só sobrenomes novos
+## Roteiro v3 (PT-BR, para a voz) — sobrenomes novos e conhecidos no Brasil
 
-Se o seu sobrenome é Malheiros, você leva o nome da mulher do ferreiro… e a vila inteira ouvia o quanto ele malhava, a noite toda… no ferro, claro.
-Malheiros vem de malho, o martelão de bater ferro. É parente de profissão do Herrera espanhol, do Smith inglês… e da Ferrari.
+Se o seu sobrenome é Barros, você leva o nome da mulher do oleiro… e a vila inteira ouvia o quanto ele batia, a noite toda… no barro, claro.
+Barros vem do barreiro, onde se fazia telha e tijolo. É parente de profissão do Potter inglês… sim, do Harry Potter.
 
 Moraes parece a família mais certinha do Brasil. Quer dizer amoreiras. Moral nenhuma incluída.
 
 Guimarães parece nome de cidadezinha tranquila… mas talvez não. Vem de Vímara, um senhor de guerra godo. Então não ri de um Guimarães.
 
-Peixoto quer dizer peixinho. Rocha quer dizer pedra. Põe os dois numa foto de família.
+Rocha quer dizer pedra. Silva quer dizer mato. Põe os dois numa foto de família.
 
-Henriques parece sobrenome de qualquer um… mas foi o do primeiro rei de Portugal, Afonso Henriques. Tem sobrenome que é bem maior do que parece.
+Dias parece só… dias. Mas é filho do Diogo… e foi o sobrenome de Bartolomeu Dias, o primeiro a dobrar o fim da África. Tem sobrenome que é bem maior do que parece.
 
 Chaves não é só o menino do barril: vem de uma cidade romana de águas quentes, batizada em homenagem aos imperadores que construíram o Coliseu.
 
@@ -40,12 +40,12 @@ E todo setembro, no mesmo mês do nosso Sete de Setembro, o presidente do Méxic
 
 | # | Referência | Remake | Cena (como na referência) |
 |---|---|---|---|
-| 1 | Herrera, mulher do ferreiro, batia a noite toda | Malheiros | vila à noite, faíscas na chaminé, sombras na janela, vizinhos na varanda; placa MALHEIROS |
-| 2 | Herrera = ironworks, primo de Smith e Ferrari | Malheiros = malho; Herrera / Smith / Ferrari | forja, ferreiro na bigorna com faíscas, placa «MALHEIROS · HERRERA · SMITH · FERRARI» |
+| 1 | Herrera, mulher do ferreiro, batia a noite toda | Barros (mulher do oleiro) | vila à noite, fumaça e brasa do forno de telha, sombras na janela, vizinhos na varanda; placa BARROS |
+| 2 | Herrera = ironworks, primo de Smith e Ferrari | Barros = barreiro; parente do Potter (Harry Potter) | olaria, oleiro batendo barro na roda, telhas; placa «BARROS · POTTER» + óculos redondos e cicatriz de raio |
 | 3 | Morales parece certinha, = amoreiras | Moraes = amoreiras | família arrumada posando na rua, corte para as amoreiras |
 | 4 | Flores = flores, ou senhores de guerra godos | Guimarães < Vímara, guerreiro godo | moça + vizinhos na rua; guerreiro godo aparece atrás |
-| 5 | Delgado (magro) + Calderón (panelão), foto de família | Peixoto (peixinho) + Rocha (pedra) | foto de família com um peixinho e uma pedra |
-| 6 | López = filho do lobo, maior do que parece | Henriques = primeiro rei de Portugal | Henriques comum → coroa e trono |
+| 5 | Delgado (magro) + Calderón (panelão), foto de família | Rocha (pedra) + Silva (mato) | foto de família: um duro como pedra, outro com folhas na cabeça |
+| 6 | López = filho do lobo, maior do que parece | Dias = filho de Diogo; Bartolomeu Dias | calendário → caravela dobrando o Cabo da Boa Esperança |
 | 7 | Chávez, termas romanas, Coliseu | Chaves (Aquae Flaviae), Coliseu | termas com gente na água quente, Coliseu ao fundo; barril |
 | 8 | Zaragoza = César Augusto gasto | Leão = León = Legio | marco de pedra «LEGIO» que vai virando «LEÃO» |
 | 9 | general Zaragoza nasceu no Texas | Leão da Receita Federal | leão de terno com carimbo da Receita |
@@ -55,7 +55,7 @@ E todo setembro, no mesmo mês do nosso Sete de Setembro, o presidente do Méxic
 | 13 | 1810, sino, México se levanta | igual | torre da igreja, sino, povo se levantando |
 | 14 | todo setembro o presidente toca o sino | + «mesmo mês do nosso Sete de Setembro» | sacada com o sino, fogos |
 
-Fatos: Malheiro(s) < malho (martelo grande; quem malha); Moraes/Morais = amoreiras; Guimarães < Vimaranes, do germânico Wimara (conde Vímara Peres);
-Peixoto < peixe; Rocha = pedra; Henriques = filho de Henrique (Afonso Henriques, 1º rei de Portugal); Chaves = Aquae Flaviae,
+Fatos: Barros < barro/barreiro (lugar de barro, olaria); Potter = oleiro em inglês; Moraes/Morais = amoreiras; Guimarães < Vimaranes, do germânico Wimara (conde Vímara Peres);
+Rocha = pedra; Silva < lat. silva (mato); Dias = filho de Diogo/Diego; Bartolomeu Dias dobrou o Cabo da Boa Esperança (1488); Chaves = Aquae Flaviae,
 dos imperadores Flávios (Vespasiano/Tito, Coliseu); León < Legio VII Gemina; fidalgo = «filho d'algo», isento de
 impostos; «hidalguía de bragueta»: sete filhos homens = isenção em Castela; Miguel Hidalgo, Grito de Dolores, 16/9/1810.
