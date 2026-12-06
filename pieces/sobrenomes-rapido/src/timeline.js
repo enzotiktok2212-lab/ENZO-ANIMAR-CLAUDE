@@ -92,6 +92,6 @@ function shotCam(i, t) {
   else if (mv === 'panL') { z *= 1.06; dx = -50 + 100 * u; }
   else if (mv === 'tilt') { z *= 1.06; dy = 40 - 60 * u; }
   else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.05 + 0.07 * u; }
-  if (i === 0) z *= 1 + 1.2 * (1 - EZ.o3(clamp(t / 0.25)));   // the very first frame: a fast zoom out of a close-up
+  if (i === 0) { const k = EZ.o3(clamp(t / 0.32)); z *= 0.6 + 0.4 * k; rot += 0.08 * (1 - k); }   // the very first frame: a fast punch-in zoom (with a whoosh + hit)
   return { z, p: f, to: [to[0] + dx, to[1] + dy], rot };
 }

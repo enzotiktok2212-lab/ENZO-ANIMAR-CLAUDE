@@ -114,14 +114,17 @@ S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicle
 reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
 A2 = 'animals/'; HH = 'horror-suspense/'; GW = 'guns-weapons/'; DH = 'doors-household/'; BE = 'booms-explosions/'
 wt = lambda sc, w: W(sc, w)
-# 1 FERREIRA (hook): the forge, hammer hits, steam hiss on the dip, the chamber pot pours, "ECA!"
-place(WH + 'metal-tube-whoosh-bright', 0.0, -10, dur=0.6, fade_in=0.002, fade_out=0.15)
-bed(NW + 'fireplace-crackling', 0.0, B('santos'), -24)
+# 1 FERREIRA (hook): the punch-in zoom (whoosh + hit), the forge, sizzling steam on "esfriado", the pour, "ECA!"
+place(WH + 'mega-swoosh', 0.0, -9, dur=0.45, fade_in=0.002, fade_out=0.1); place(I + 'heavy-body-hit', 0.3, -9); place(I + 'wood-knock-hit', 0.32, -12)
+bed(NW + 'fireplace-crackling', 0.0, B('ferraz'), -22)
 place(I + 'wood-knock-hit', W('ferreira', 'Ferreira') - 0.05, -10); place(DH + 'wooden-drawer-close', W('ferreira', 'Ferreira') + 0.05, -16)
-for k in range(1, 6): place(I + ('hammer-nail-hit' if k % 2 else 'pickaxe-mining-hit'), k / 2.6, -12, pan=0.25)
-place(G + 'amp-connection-crackle', W('ferreira', 'esfriado') - 0.05, -16, dur=0.9, fade_out=0.3)
-place(NW + 'mountain-stream', W('ferreira', 'xixi') - 0.6, -14, dur=1.0, fade_in=0.05, fade_out=0.3)
-place(H + 'surprised-wah-exclamation', W('ferreira', 'xixi') - 0.02, -10, dur=0.8); place(C + 'record-scratch-short', W('ferreira', 'xixi') + 0.1, -15)
+place(I + 'heavy-metal-impact', W('ferreira', 'Ferreira') + 0.1, -16, dur=0.5)
+place(WH + 'slow-motion-whoosh', W('ferreira', 'antepassados') - 0.05, -17, dur=0.6)
+place(I + 'heavy-body-hit', W('ferreira', 'esfriado') + 0.28, -12); place(G + 'amp-connection-crackle', W('ferreira', 'esfriado') + 0.3, -11, dur=1.2, fade_out=0.4)
+place(G + 'digital-static-burst', W('ferreira', 'esfriado') + 0.3, -20, dur=0.8, fade_out=0.4)
+place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('ferreira', 'xixi') - 1.2, -17, dur=0.2); place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('ferreira', 'xixi') - 1.0, -17, dur=0.2)
+place(NW + 'mountain-stream', W('ferreira', 'xixi') - 0.75, -13, dur=0.9, fade_in=0.05, fade_out=0.3)
+place(H + 'surprised-wah-exclamation', W('ferreira', 'xixi') - 0.02, -9, dur=0.8); place(C + 'record-scratch-short', W('ferreira', 'xixi') + 0.1, -15)
 # 2 FERRAZ e CALDEIRA: pops as each smith appears, a disgusted groan, the stink
 for k, t0 in enumerate([0.0, 0.3, 0.6]): place(P + 'pluck-pop', B('ferraz') + t0 + 0.05, -14, pan=-0.4 + k * 0.4)
 place(I + 'wood-knock-hit', W('ferraz', 'Caldeira') - 0.05, -12); place(H + 'tired-sigh', W('ferraz', 'fedido') - 0.2, -11)

@@ -108,42 +108,58 @@ const RC = {
 
 // ---- a smithy backdrop (new: darker, with a water barrel and a chimney)
 function setSmithy(lt, seed = 's') {
-  svCached('rp-smithy', -600, -300, W + 1200, 2600, () => {
-    cbShape(cbP.rr(-600, -300, W + 1200, 1500, 0), '#8a7a6a', { flat: true, shade: 0, line: false });
-    const R = RNG('rps'); ctx.save(); ctx.strokeStyle = 'rgba(40,30,25,0.35)'; ctx.lineWidth = 4; for (let r = 0; r < 14; r++) for (let c = -3; c < 11; c++) { ctx.beginPath(); ctx.roundRect(c * 150 + (r % 2) * 75 + R.n(8), 20 + r * 86, 140, 78, 14); ctx.stroke(); } ctx.restore();
+  svCached('rp-smithy', -900, -700, W + 1800, 3200, () => {
+    cbShape(cbP.rr(-900, -700, W + 1800, 1900, 0), '#8a7a6a', { flat: true, shade: 0, line: false });
+    const R = RNG('rps'); ctx.save(); ctx.strokeStyle = 'rgba(40,30,25,0.35)'; ctx.lineWidth = 4; for (let r = -8; r < 14; r++) for (let c = -6; c < 14; c++) { ctx.beginPath(); ctx.roundRect(c * 150 + (r % 2) * 75 + R.n(8), 20 + r * 86, 140, 78, 14); ctx.stroke(); } ctx.restore();
     cbShape(cbP.rr(-60, 260, 360, 420, 10), '#3a4a5a', { flat: true, shade: 0, lw: 6 }); for (let k = 0; k < 3; k++) cbLine([[-60 + k * 120, 260], [-60 + k * 120, 680]], { w: 6 }); cbLine([[-60, 470], [300, 470]], { w: 6 });
     for (let i = 0; i < 7; i++) { const tx = 620 + i * 64; cbLine([[tx, 300], [tx, 470 + (i % 3) * 30]], { w: 10, c: '#4a4e57' }); cbShape(cbP.rr(tx - 16, 450 + (i % 3) * 30, 32, 40, 6), '#4a4e57', { flat: true, shade: 0, lw: 3 }); }
     for (let i = 0; i < 4; i++) cbShape(cbP.ell(700 + i * 90, 640, 34, 40), '#6a6e76', { flat: true, shade: 0, lw: 4 });   // horseshoes
-    cbShape(cbP.rr(-600, 1150, W + 1200, 1150, 0), '#5a4a3a', { flat: true, shade: 0, lw: 5 });
+    cbShape(cbP.rr(-900, 1150, W + 1800, 1350, 0), '#5a4a3a', { flat: true, shade: 0, lw: 5 });
   });
   cbGlow(150, 1000, 520, '#ff8a2a', 0.28 + 0.08 * Math.sin(lt * 9));
   svForge(150, 1160, lt);
 }
 
-// ---------------------------------------------------------------- 1 FERREIRA (hook): cooling the hot iron… in pee
+// ---------------------------------------------------------------- 1 FERREIRA (hook): the smith stands INSIDE a big tub of pee and cools the red-hot
+// iron in it. Clear actions on the words: «Ferreira» he pulls the glowing iron out of the forge; «antepassados» he lifts it
+// over the tub; «esfriado» he plunges it in (steam cloud, bubbles, he flinches); «xixi» the neighbour empties her chamber pot
+// into the tub — "ECA!" + the arrow "XIXI!".
+function rpTubFront(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  cbShape(() => { ctx.moveTo(-300, -230); ctx.lineTo(-270, 0); ctx.quadraticCurveTo(0, 30, 270, 0); ctx.lineTo(300, -230); ctx.quadraticCurveTo(0, -180, -300, -230); }, '#a8743f', { bb: [-230, 20], shade: 12, lw: 6 });
+  for (let i = -3; i <= 3; i++) cbLine([[i * 80, -200 + Math.abs(i) * 2], [i * 74, 14 - Math.abs(i) * 2]], { w: 4, c: 'rgba(70,40,20,0.45)' });
+  for (const yy of [-170, -50]) cbLine([[-292, yy], [0, yy + 40], [292, yy]], { w: 12, c: '#5d5f66', smooth: true });
+  ctx.restore(); }
+function rpTongs(hx, hy, ang, glow) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang); cbShape(cbP.rr(-7, 0, 14, 250, 6), '#3a3a40', { flat: true, shade: 0, lw: 3 }); cbShape(cbP.rr(4, 10, 10, 230, 5), '#4a4e57', { flat: true, shade: 0, lw: 2 });
+  const c = glow > 0.5 ? '#ff6a2a' : glow > 0.05 ? '#c8502a' : '#4a4e57'; if (glow > 0.05) cbGlow(0, 290, 120, '#ff8a2a', 0.5 * glow); cbShape(cbP.rr(-16, 230, 32, 130, 8), c, { flat: true, shade: 0, lw: 3.5 }); ctx.restore(); }
+function rpSteam(x, y, lt, k) { if (k <= 0) return; for (let i = 0; i < 9; i++) { const u = mod(lt * 1.1 + i / 9, 1); ctx.save(); ctx.globalAlpha = (1 - u) * 0.85 * k; cbShape(cbP.ell(x + Math.sin(i * 2.3 + lt) * 90 * (0.5 + u), y - u * 520, 60 + u * 90, 44 + u * 60), '#f4f4f4', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } }
 BADGE.ferreira = 1;
-scene('ferreira', { z1: 0.95, z2: 1.15, ty: 860 }, (p, lt) => {
-  const S = p.setup, sh = TT - p.st;
+scene('ferreira', { z1: 0.92, z2: 1.12, ty: 860 }, (p, lt) => {
+  const tF = cue(p, 'Ferreira'), tA = cue(p, 'antepassados'), tE = cue(p, 'esfriado'), tX = cue(p, 'xixi'), tP = tX - 0.75;
   setSmithy(lt);
-  const tx = cue(p, 'xixi');
-  if (S === 1) {   // hammering, sparks
-    smithAt(470, G, 1.0, lt); svAnvil(760, G - 10, 1.0); svHotIron(790, G - 250, 200, 1); svSparks(780, G - 255, lt, Math.floor(lt * 2.6) / 2.6, 16, 1);
-  } else if (S === 2 || S < p.n - 1) {   // he dips the hot iron in the bucket: steam
-    const dip = EZ.io(clamp(sh / 0.5));
-    const g = hum(430, G, 1.0, P_(RC.smith, { focus: 'smith', eyes: 'open', mouth: 'flat', arms: ['hip', [lerp(1.3, 0.7, dip), -0.3]], hold: (hx, hy, A) => { ctx.save(); ctx.translate(hx, hy); ctx.rotate(0.9); cbShape(cbP.rr(-8, 0, 16, 230, 6), '#3a3a40', { flat: true, shade: 0, lw: 3 }); cbShape(cbP.rr(-14, 200, 28, 90, 8), '#ff6a2a', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } }));
-    rpBucket(720, G + 20, 1.2); void g;
-    for (let i = 0; i < 5; i++) { const u = mod(lt * 1.2 + i / 5, 1); ctx.save(); ctx.globalAlpha = (1 - u) * 0.8; cbShape(cbP.ell(700 + Math.sin(i * 2 + lt) * 60, G - 200 - u * 380, 50 + u * 60, 36 + u * 40), '#f2f2f2', { flat: true, shade: 0, lw: 3 }); ctx.restore(); }
-  } else {   // the neighbour empties the chamber pot in the bucket: "ECA!" + arrow "XIXI!"
-    const pour = clamp((lt - tx + 0.6) / 0.5);
-    hum(380, G, 0.98, P_(RC.smith, { focus: 'smith', eyes: lt > tx ? 'wide' : 'open', mouth: lt > tx ? 'shout' : 'flat', red: lt > tx ? 0.4 : 0.1, arms: ['up', 'hip'] }));
-    const gn = hum(740, G + 10, 0.92, P_(RC.neighbor, { focus: 'viz', eyes: 'happy', mouth: 'grin', arms: [[-0.9 - pour * 0.6, -0.6], 'hip'] }));
-    rpBucket(560, G + 30, 1.0);
+  const TX = 520, TY = G + 60, TS = 1.0;
+  rpTub(TX, TY, TS, '#e8d24a', lt);   // the tub (its liquid surface and back) …
+  // the smith, waist-deep in the tub
+  let arms, ang, glow, eyes = 'open', mouth = 'flat', red = 0.1, jump = 0;
+  if (lt < tF) { arms = ['hip', [1.2, -0.3]]; ang = 1.2; glow = 1; mouth = 'grin'; }                                  // waiting, tongs in the forge
+  else if (lt < tA) { const u = EZ.o3(clamp((lt - tF) / 0.5)); arms = ['hip', [lerp(1.3, 1.9, u), -0.4]]; ang = lerp(1.3, 2.4, u); glow = 1; mouth = 'grin'; eyes = 'happy'; }   // pulls it out of the forge
+  else if (lt < tE) { const u = EZ.o3(clamp((lt - tA) / 0.5)); arms = ['up', [lerp(1.9, 2.8, u), -0.2]]; ang = lerp(2.4, 3.1, u); glow = 1; eyes = 'wide'; mouth = 'o'; }       // lifts it over the tub
+  else { const u = EZ.i3(clamp((lt - tE) / 0.3)); arms = ['up', [lerp(2.8, 1.0, u), -0.3]]; ang = lerp(3.1, 0.25, u); glow = 1 - clamp((lt - tE - 0.3) / 0.8); eyes = 'closed'; mouth = 'grin'; red = 0.3; jump = hitK(lt, tE + 0.3, 0.3) * 40; }   // plunges it in
+  if (lt > tX - 0.05) { eyes = 'wide'; mouth = 'shout'; red = 0.5; arms = ['up', 'up']; jump = hitK(lt, tX, 0.35) * 60; }
+  const g = hum(TX, TY - 120, 1.0, P_(RC.smith, { focus: 'smith', eyes, mouth, red, arms, jump, noShadow: true, brows: lt > tX ? -0.2 : 0.4,
+    hold: lt > tX - 0.05 ? undefined : (hx, hy) => rpTongs(hx, hy, ang, glow) }));
+  rpTubFront(TX, TY, TS);   // … and its front, over his legs
+  if (lt < tF + 0.4) svSparks(200, 1000, lt, Math.floor(lt * 3) / 3, 10, 3);
+  if (lt > tE + 0.25) { rpSteam(TX + 190, TY - 240, lt, 1 - clamp((lt - tE - 1.6) / 0.8)); for (let i = 0; i < 6; i++) { const u = mod(lt * 2 + i / 6, 1); cbShape(cbP.ell(TX - 200 + i * 80, TY - 236 - u * 20, 10 + u * 8, 7 + u * 6), 'rgba(255,255,255,0.75)', { flat: true, shade: 0, lw: 2 }); } }
+  if (lt > tE + 0.3 && lt < tX) fx(() => bigText('TSSSS!', 820, 820, 84, inK(lt, tE + 0.3, 0.2), { color: '#ffffff', rot: 0.08 }));
+  rpStink(TX, TY - 300, lt, 3);
+  if (lt > tP - 0.5) {   // the neighbour comes in and empties her chamber pot into the tub
+    const walk = clamp((lt - tP + 0.5) / 0.5), pour = clamp((lt - tP) / 0.45);
+    const gn = hum(lerp(1180, 880, EZ.o3(walk)), G + 10, 0.9, P_(RC.neighbor, { focus: walk > 0.9 ? 'viz' : undefined, eyes: 'happy', mouth: 'grin', walk: walk < 1 ? 1.4 : 0, arms: [[-0.9 - pour * 0.7, -0.6], 'hip'] }));
     rpPot(gn.head[0] - 150, gn.head[1] + 150, 0.8, -0.4 - pour * 1.2);
-    rpPour(gn.head[0] - 200, gn.head[1] + 140, 570, G - 130, pour);
-    rpStink(560, G - 160, lt, 3);
-    if (lt > tx - 0.05) { say('ECA!', lt, tx - 0.05, { x: 330, y: 640, tx: 360, ty: 820, size: 70 }); label('', 0, 0, 0, 0); fx(() => rpArrowTag('XIXI!', 700, 980, inK(lt, tx, 0.25))); }
+    rpPour(gn.head[0] - 200, gn.head[1] + 140, TX + 180, TY - 240, pour);
   }
-  sign('FERREIRA', '= FERRO', lt, cue(p, 'Ferreira') - 0.1);
+  if (lt > tX - 0.05) { say('ECA!', lt, tX - 0.05, { x: 250, y: 760, tx: g.head[0] - 70, ty: g.head[1] - 20, size: 90 }); fx(() => rpArrowTag('XIXI!', 330, 1180, 1.35 * inK(lt, tX, 0.25), -0.12)); }
+  sign('FERREIRA', '= FERRO', lt, tF - 0.1);
 });
 // ---------------------------------------------------------------- 2 FERRAZ e CALDEIRA: the same stinky job — three smiths around the stinking bucket
 BADGE.ferraz = 2;
