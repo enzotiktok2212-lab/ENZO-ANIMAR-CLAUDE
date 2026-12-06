@@ -1,53 +1,64 @@
-  // SCORE BODY (inside buildScore) for "o que o seu sobrenome queria dizer": a HAPPY folk tune (a medieval village fair):
-  // 118 BPM in G major, a bouncy oom-pah bass, a strummed lute (plucked triads on the off-beats), a tambourine and a
-  // frame drum, and a whistled-flute melody (sine + vibrato) that plays in the gaps between sentences. It drops to a
-  // lighter texture under the Lima river (mist), swells at "E os grandes?" and ends on a bright cadence.
+  // SCORE BODY (inside buildScore) for «Sobrenomes 3»: a NEW happy tune, different from the folk flute of the earlier
+  // pieces — a bright tropical-pop groove at 124 BPM in D major: a syncopated bass (the 3-3-2 "tresillo"), a marimba
+  // (sine + 4th harmonic, fast decay) playing the chords in a bouncing pattern, claps on 2 and 4, a shaker on the 16ths,
+  // a kick on every beat, and a whistled lead (square-ish, soft) that answers the narration in the gaps.
+  // Sections: the night hook is lighter (no kick, pizzicato marimba); a drum roll + riser into «Mas um nome ganha de
+  // todos»; from the bell (1810) on, mariachi-flavoured brass stabs (detuned saws) and a bigger groove; a bright end hit.
   // Every sound effect is a real recording (CC0), placed by tools/sfx.py; tools/mix_dynamic.py keeps the voice on top.
   const T = TIMELINE;
   to = 'm';
-  const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
-  const S = { mist: [-2, -1], big: [BT0('pereira'), BT0('pereira') + 0.01], end: [BT0('silvaFim'), T.duration] };
+  const BT0 = (sc, k = 0) => { const b = BEAT_SRC.filter((x) => x[1] === sc)[k]; return b ? b[0] : T.duration; };
+  const S = { night: [0, BT0('pedreira')], roll: [BT0('fidalgo') - 1.2, BT0('fidalgo')], mex: [BT0('sino'), T.duration] };
   const inR = (t, a) => t >= a[0] && t < a[1];
-  const BPM = 118, BEAT = 60 / BPM, BAR = BEAT * 4;
-  const CH = [['G2', ['G4', 'B4', 'D5']], ['D2', ['F#4', 'A4', 'D5']], ['E2', ['E4', 'G4', 'B4']], ['C2', ['E4', 'G4', 'C5']],
-              ['G2', ['G4', 'B4', 'D5']], ['C2', ['E4', 'G4', 'C5']], ['D2', ['F#4', 'A4', 'D5']], ['G2', ['G4', 'B4', 'D5']]];
-  // the flute: a short sine voice with vibrato, a breathy attack
-  const flute = (t, n, d, vel) => {
-    const f = nz(n), o = osc('sine', f, t, t + d + 0.1), lfo = osc('sine', 5.5, t, t + d + 0.1), lg = ac.createGain(); lg.gain.value = f * 0.008; lfo.connect(lg); lg.connect(o.frequency);
-    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel, t + 0.04); g.gain.setValueAtTime(vel, t + d * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    const o2 = osc('triangle', f * 2, t, t + d + 0.1), g2 = ac.createGain(); g2.gain.value = 0.12; o2.connect(g2); g2.connect(g);
-    o.connect(g); out(g, 0.15, 0.35); noiseHit(t, 0.05, 'bandpass', f * 2, 2, vel * 0.25, 0.15);
+  const BPM = 124, BEAT = 60 / BPM, BAR = BEAT * 4;
+  // I – vi – IV – V in D, then I – iii – IV – V
+  const CH = [['D2', ['D4', 'F#4', 'A4']], ['B1', ['B3', 'D4', 'F#4']], ['G2', ['G3', 'B3', 'D4']], ['A2', ['A3', 'C#4', 'E4']],
+              ['D2', ['D4', 'F#4', 'A4']], ['F#2', ['F#3', 'A3', 'C#4']], ['G2', ['G3', 'B3', 'D4']], ['A2', ['A3', 'C#4', 'E4']]];
+  const marimba = (t, f, vel, pan = 0) => {
+    const o = osc('sine', f, t, t + 0.5), o2 = osc('sine', f * 4, t, t + 0.12), g = ac.createGain(), g2 = ac.createGain();
+    env(g, t, 0.003, vel, 0.32); env(g2, t, 0.002, vel * 0.35, 0.06); o.connect(g); o2.connect(g2); out(g, pan, 0.18); out(g2, pan, 0.1);
   };
-  // the tune (2 bars = 8 beats), notes as [beat, note, length in beats]
-  const TUNE = [[0, 'D5', 0.5], [0.5, 'B4', 0.5], [1, 'G4', 0.5], [1.5, 'B4', 0.5], [2, 'D5', 1], [3, 'E5', 0.5], [3.5, 'D5', 0.5],
-                [4, 'C5', 0.5], [4.5, 'A4', 0.5], [5, 'F#4', 0.5], [5.5, 'A4', 0.5], [6, 'G4', 1.5]];
-  const TUNE2 = [[0, 'G5', 0.5], [0.5, 'F#5', 0.5], [1, 'E5', 0.5], [1.5, 'D5', 0.5], [2, 'E5', 1], [3, 'C5', 1],
-                 [4, 'D5', 0.5], [4.5, 'B4', 0.5], [5, 'A4', 0.5], [5.5, 'B4', 0.5], [6, 'G4', 1.5]];
+  const whistle = (t, n, d, vel) => {
+    const f = nz(n), o = osc('triangle', f, t, t + d + 0.1), lfo = osc('sine', 6, t, t + d + 0.1), lg = ac.createGain(); lg.gain.value = f * 0.01; lfo.connect(lg); lg.connect(o.frequency);
+    o.frequency.setValueAtTime(f * 0.96, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel, t + 0.03); g.gain.setValueAtTime(vel, t + d * 0.65); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); out(g, 0.1, 0.3);
+  };
+  const brass = (t, notes, d, vel) => notes.forEach((n, k) => { for (const dt of [-6, 6]) { const o = osc('sawtooth', nz(n), t, t + d + 0.1); o.detune.value = dt; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(600, t); lp.frequency.exponentialRampToValueAtTime(2600, t + 0.05); lp.frequency.exponentialRampToValueAtTime(900, t + d); const g = ac.createGain(); env(g, t, 0.02, vel, d); o.connect(lp); lp.connect(g); out(g, -0.25 + k * 0.25, 0.25); } });
+  const kick = (t, v) => { const k = osc('sine', 120, t, t + 0.3); k.frequency.exponentialRampToValueAtTime(48, t + 0.12); const g = ac.createGain(); env(g, t, 0.002, v, 0.24); k.connect(g); out(g); };
+  const clap = (t, v) => { for (const dt of [0, 0.012, 0.024]) noiseHit(t + dt, 0.09, 'bandpass', 1500, 0.9, v, 0, 0.25); };
+  const TUNE = [[0, 'F#5', 0.5], [0.75, 'A5', 0.25], [1, 'A5', 0.5], [1.5, 'B5', 0.5], [2, 'A5', 0.75], [3, 'F#5', 0.5], [3.5, 'E5', 0.5],
+                [4, 'D5', 0.5], [4.75, 'E5', 0.25], [5, 'F#5', 0.5], [5.5, 'E5', 0.5], [6, 'D5', 1.5]];
+  const TUNE2 = [[0, 'A5', 0.5], [0.5, 'B5', 0.5], [1, 'C#6', 0.5], [1.5, 'B5', 0.5], [2, 'A5', 1], [3, 'F#5', 1],
+                 [4, 'G5', 0.5], [4.5, 'F#5', 0.5], [5, 'E5', 0.5], [5.5, 'C#5', 0.5], [6, 'D5', 1.5]];
   const spoken = (t) => T.narration.some((n) => t >= n.t0 - 0.05 && t < n.t1 + 0.05);
-  // a quick bright swoosh-riser into the first word
+  const TRES = [0, 0.75, 1.5, 2, 2.75, 3.5];   // the tresillo bass pattern, in beats
   for (let bar = 0; bar * BAR < T.duration - 0.2; bar++) {
-    const t0 = bar * BAR, [root, tri] = CH[bar % 8];
+    const t0 = bar * BAR, [root, tri] = CH[bar % 8], night = inR(t0, S.night), mex = inR(t0, S.mex), roll = inR(t0 + BAR * 0.5, S.roll);
+    const v = night ? 0.6 : mex ? 1.15 : 0.9;
+    // bass (tresillo), fifth on the "and"
+    for (const [i, bt] of TRES.entries()) { const t = t0 + bt * BEAT; if (t > T.duration - 0.25 || roll) continue; bass(t, nz(root) * (i % 3 === 1 ? 1.5 : 1) * (i >= 3 ? 1 : 1), 0.17 * v); }
     for (let b = 0; b < 4; b++) {
       const t = t0 + b * BEAT; if (t > T.duration - 0.25) continue;
-      const mist = inR(t, S.mist), big = inR(t, S.big), end = inR(t, S.end), v = mist ? 0.5 : big ? 1.2 : 0.85;
-      // oom-pah: bass on 1 and 3 (root / fifth), the lute chord on 2 and 4 (+ off-beat 8ths)
-      if (b % 2 === 0) bass(t, nz(b === 0 ? root : root.replace(/\d/, (d) => d)) * (b === 2 ? 1.5 : 1), 0.16 * v);
-      else tri.forEach((n, k) => pluck(t + k * 0.012, nz(n), 0.045 * v, -0.3 + k * 0.3, 0.22, 3600, 0.2));
-      tri.forEach((n, k) => pluck(t + BEAT / 2 + k * 0.01, nz(n) * (k === 2 ? 1 : 1), 0.022 * v, 0.3 - k * 0.3, 0.14, 4200, 0.15));
-      // frame drum on 1, tambourine jingles on every 8th, a clap on 4
-      if (b === 0 && !mist) { const k = osc('sine', 110, t, t + 0.3); k.frequency.exponentialRampToValueAtTime(55, t + 0.15); const g = ac.createGain(); env(g, t, 0.003, 0.26, 0.25 * v); g.gain.value; k.connect(g); out(g); }
-      if (b === 2 && !mist) { const k = osc('sine', 130, t, t + 0.25); k.frequency.exponentialRampToValueAtTime(70, t + 0.12); const g = ac.createGain(); env(g, t, 0.003, 0.14, 0.2); k.connect(g); out(g); }
-      for (const h of [0, 0.5]) noiseHit(t + h * BEAT, 0.07, 'highpass', 7000, 0.8, (h ? 0.028 : 0.04) * v, 0.35, 0.1);
-      if (b === 3 && !mist) noiseHit(t, 0.12, 'bandpass', 1600, 1.0, 0.06 * v, -0.1, 0.25);
+      if (!night && !roll) kick(t, 0.24 * v);
+      if ((b === 1 || b === 3) && !roll) clap(t, (night ? 0.03 : 0.07) * v);
+      for (let s16 = 0; s16 < 4; s16++) noiseHit(t + s16 * BEAT / 4, 0.04, 'highpass', 8000, 0.7, (s16 % 2 ? 0.016 : 0.028) * v, 0.3, 0.05);
+      // marimba: chord tones bouncing 1-3-5-3 on the 8ths
+      if (!roll) [0, 0.5].forEach((h, j) => { const n = tri[[0, 2, 1, 2][(b * 2 + j) % 4]]; marimba(t + h * BEAT, nz(n) * (night ? 2 : 1), (night ? 0.05 : 0.065) * v, j ? 0.3 : -0.3); });
     }
-    // the flute tune: only where nobody speaks (it answers the narration), always in the end and the big swell
+    if (mex) { // mariachi stabs on the offbeats of 2 and 4
+      for (const bt of [1.5, 3.5]) { const t = t0 + bt * BEAT; if (t < T.duration - 0.4) brass(t, tri.map((n) => n.replace(/(\d)/, (d) => String(+d + 1))), 0.22, 0.03); } }
+    // the whistled lead: only in the gaps of the narration (always in the Mexican ending's bars without speech)
     const tune = bar % 4 < 2 ? TUNE : TUNE2, half = bar % 2;
-    for (const [bt, n, len] of tune) { const b2 = bt - half * 4; if (b2 < 0 || b2 >= 4) continue; const t = t0 + b2 * BEAT; if (t > T.duration - 0.4) continue;
-      const end = inR(t, S.end), big = inR(t, S.big); if (!end && !big && spoken(t + 0.05)) continue;
-      flute(t, n, len * BEAT * 0.95, (end || big ? 0.07 : 0.05) * (inR(t, S.mist) ? 0.6 : 1)); }
+    for (const [bt, n, len] of tune) { const b2 = bt - half * 4; if (b2 < 0 || b2 >= 4) continue; const t = t0 + b2 * BEAT; if (t > T.duration - 0.4 || spoken(t + 0.05) || roll) continue;
+      whistle(t, n, len * BEAT * 0.95, (mex ? 0.06 : 0.045) * (night ? 0.7 : 1)); }
   }
-  // the river mist: a soft high pad
-  if (S.mist[0] >= 0) pad(S.mist[0], S.mist[1], ['G3', 'D4', 'B4'], 0.018, { cut: 1400, att: 0.4, rel: 0.5, type: 'triangle' });
-  // the big swell and the final cadence (G – D – G, a bell)
-  pad(S.big[0], S.big[1], ['G3', 'B3', 'D4'], 0.02, { cut: 1800, att: 0.2, rel: 0.3 });
-  { const tEnd = T.duration - 1.1; chime(tEnd, [nz('G5'), nz('B5'), nz('D6')], 0.06, 0); bass(tEnd, nz('G2'), 0.2); }
+  // the night hook: a soft pad under the street
+  pad(0.2, S.night[1], ['D3', 'A3', 'F#4'], 0.014, { cut: 1200, att: 0.6, rel: 0.4, type: 'triangle' });
+  // the drum roll + riser into «Mas um nome ganha de todos»
+  for (let t = S.roll[0]; t < S.roll[1]; t += 0.045) noiseHit(t, 0.05, 'bandpass', 900, 0.8, 0.02 + 0.05 * (t - S.roll[0]) / 1.2, 0, 0.2);
+  riser(S.roll[0], S.roll[1], 0.05); kick(S.roll[1], 0.3); chime(S.roll[1], [nz('D5'), nz('F#5'), nz('A5')], 0.05, 0);
+  // the bell section opens with a big brass chord
+  brass(S.mex[0] + 0.05, ['D4', 'F#4', 'A4', 'D5'], 0.9, 0.035);
+  // the final hit: D major, brass + chime + bass
+  { const tEnd = T.duration - 1.2; brass(tEnd, ['D4', 'F#4', 'A4', 'D5'], 1.0, 0.04); chime(tEnd, [nz('D6'), nz('F#6'), nz('A6')], 0.06, 0); bass(tEnd, nz('D2'), 0.22); kick(tEnd, 0.3); }

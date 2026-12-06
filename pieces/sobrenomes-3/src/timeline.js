@@ -5,13 +5,13 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'ferreira'], ['Ferraz', 'ferraz'], ['Santos', 'santos'], ['Oliveira', 'oliveira'], ['Souza', 'souza'], ['Bezerra', 'bezerra'],
-  ['Pereira', 'pereira'], ['Carvalho', 'carvalho'], ['Cardoso', 'cardoso'], ['Correia', 'correia'], ['Costa', 'costa'], ['Rodrigues', 'rodrigues'],
-  ['Alves', 'alves'], ['Ribeiro', 'ribeiro'], ['Gomes', 'gomes'], ['Martins', 'martins'], ['Almeida', 'almeida'], ['E', 'silvaFim'],
+  ['Se', 'rocha'], ['Rocha', 'pedreira', { after: 'claro.' }], ['Dias', 'dias'], ['Vieira', 'vieira'], ['Era', 'santiago'], ['Silva', 'silva'],
+  ['Teixeira', 'teixeira'], ['mas', 'teixo'], ['madeira', 'arcos'], ['Chaves', 'chaves'], ['vem', 'termas'], ['Leão', 'leao'], ['E', 'receita'],
+  ['Mas', 'fidalgo'], ['Na', 'sete'], ['Então', 'padre'], ['Mas', 'sino', { after: 'filhos' }], ['O', 'pai'], ['E', 'setembro'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
-{ let k = 0; for (const [w, sc, p] of BEAT_WORDS) { while (k < WORDS.length && _n(WORDS[k].w) !== _n(w)) k++; if (k >= WORDS.length) throw new Error('beat word not found: ' + w + ' (' + sc + ')'); BEAT_SRC.push([k === 0 ? 0 : WORDS[k].t0 - 0.04, sc, p || {}]); k++; } }
+{ let k = 0; for (const [w, sc, p] of BEAT_WORDS) { if (p && p.after) { while (k < WORDS.length && _n(WORDS[k].w) !== _n(p.after)) k++; } while (k < WORDS.length && _n(WORDS[k].w) !== _n(w)) k++; if (k >= WORDS.length) throw new Error('beat word not found: ' + w + ' (' + sc + ')'); BEAT_SRC.push([k === 0 ? 0 : WORDS[k].t0 - 0.04, sc, p || {}]); k++; } }
 const SHOT_LEN = 1.1, SHOT_MAX = 1.3;
 const SHOT_LIST = [];
 BEAT_SRC.forEach(([t0, sc, p], i) => {
@@ -27,10 +27,10 @@ BEAT_SRC.forEach(([t0, sc, p], i) => {
 const ERA_LIST = SHOT_LIST.map(([t0, sc, p], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => SCENES[sc](p)]);
 const ERA_BG = SHOT_LIST.map(() => '#fff7ea');
 const BRIDGES = [];
-const TRANS_TYPES = ['zoom', 'whipL', 'flash', 'spin', 'slideUp', 'iris', 'glitch', 'whipR', 'star', 'wipe', 'bounce', 'zoomOut', 'slideDown', 'heart', 'radial', 'flip', 'drop', 'blinds'];
+const TRANS_TYPES = ['curtain', 'doors', 'shatter', 'pixel', 'dots', 'diamond', 'ink', 'diag', 'pushL', 'cube', 'paper', 'card', 'pushUp'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-rapido'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-s3'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -41,9 +41,9 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Referência parafraseada', role: 'setup', t0: 0, t1: BEAT_SRC[6][0] },
-    { name: '2 Padrão repetido', role: 'journey', t0: BEAT_SRC[6][0], t1: BEAT_SRC[17][0] },
-    { name: '3 Fecho Silva', role: 'gift', t0: BEAT_SRC[17][0], t1: DURATION },
+    { name: '1 Gancho Rocha', role: 'setup', t0: 0, t1: BEAT_SRC[2][0] },
+    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[2][0], t1: BEAT_SRC[13][0] },
+    { name: '3 Fidalgo e o sino', role: 'gift', t0: BEAT_SRC[13][0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
