@@ -5,7 +5,8 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'rocha'], ['Rocha', 'pedreira', { after: 'claro.' }], ['Dias', 'dias'], ['Vieira', 'vieira'], ['Era', 'santiago'], ['Silva', 'silva'],
+  ['Se', 'rocha'], ['você', 'rocha'], ['o', 'rocha', { after: 'canteiro,' }], ['e', 'rocha', { after: 'pedra…' }], ['o', 'rocha', { after: 'ouvia' }], ['a', 'rocha', { after: 'batia,' }],
+  ['na', 'rocha'], ['Rocha', 'pedreira', { after: 'claro.' }], ['Dias', 'dias'], ['Vieira', 'vieira'], ['Era', 'santiago'], ['Silva', 'silva'],
   ['Teixeira', 'teixeira'], ['mas', 'teixo'], ['madeira', 'arcos'], ['Chaves', 'chaves'], ['vem', 'termas'], ['Leão', 'leao'], ['E', 'receita'],
   ['Mas', 'fidalgo'], ['Na', 'sete'], ['Então', 'padre'], ['Mas', 'sino', { after: 'filhos' }], ['O', 'pai'], ['E', 'setembro'],
 ];
@@ -41,9 +42,9 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Gancho Rocha', role: 'setup', t0: 0, t1: BEAT_SRC[2][0] },
-    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[2][0], t1: BEAT_SRC[13][0] },
-    { name: '3 Fidalgo e o sino', role: 'gift', t0: BEAT_SRC[13][0], t1: DURATION },
+    { name: '1 Gancho Rocha', role: 'setup', t0: 0, t1: BEAT_SRC[8][0] },
+    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[8][0], t1: BEAT_SRC[19][0] },
+    { name: '3 Fidalgo e o sino', role: 'gift', t0: BEAT_SRC[19][0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),

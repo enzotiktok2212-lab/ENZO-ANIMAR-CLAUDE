@@ -1,28 +1,42 @@
 // ---------------------------------------------------------------- the cover (not part of the timeline)
-// The village square at golden hour; the four best surnames hang on carved boards around the title, each with its
-// "meaning" tag: SILVA = SELVA, FERREIRA = FERRO, LOPES = FILHO DO LOBO, REIS ≠ REI. The Silva father pops out of a
-// bush in the middle with a leaf on his head, the smith on one side and the wolf-hooded Lopes on the other.
-// Title on top: "O QUE SEU SOBRENOME" / "QUERIA DIZER?" Calm sky on top and calm cobbles below for TikTok's UI.
+// Same composition as part 1's cover (the user's favourite): the village square at golden hour, a sunburst behind the
+// hero, the cast big at the bottom, boards with the meaning: FIDALGO = FILHO DE ALGO (the fidalgo pops out of the bush),
+// ROCHA = ROCHEDO (the stonecutter with his hammer), LEÃO = LEGIÃO (the tax lion). Title plaque on ropes on top.
 function drawCover(cv) {
-  // «Sobrenomes 3»: the payoff as the cover — the tax lion in a suit (LEÃO) leans over his desk with the bill, the tiny
-  // fidalgo proudly shows his «ISENTO» paper; boards: FIDALGO = FILHO DE ALGO, with ROCHA and VIEIRA hanging aside.
-  // Title: "SEU SOBRENOME / TE LIVRAVA DO IMPOSTO?"  SAFE ZONES (TikTok): what matters in y 280..1480, nothing at x>940.
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
-  ctx.save(); ctx.translate(540, 960); ctx.scale(0.95, 0.95); ctx.translate(-540, -700);
-  setOffice(0.4);
-  s3Lion(700, 1330, 0.92, 0.4, { eyes: 'open', mouth: 'smirk', glasses: true, arm: 0.25, hold: (hx, hy) => s3Paper(hx - 20, hy + 20, 0.7, 0.2, 'IMPOSTO', {}) }); s3Desk(700, 1390, 520, 1);
-  const g = svHuman(250, 1420, 0.9, P_(C3.fidalgo, { eyes: 'happy', mouth: 'grin', arms: ['hip', [1.9, -0.2]], hold: (hx, hy) => s3Paper(hx + 40, hy - 80, 0.75, -0.1, 'FIDALGO', { stamp: 'ISENTO', stampK: 1 }) }));
+  // SAFE ZONES (TikTok): top ~240 px and bottom ~420 px are covered by the app UI / cut by the 3:4 profile grid
+  // (1080x1440, y 240..1680); the right column x>940 holds the buttons. Everything that matters sits in y 280..1480.
+  svSky('warm'); cbClouds(-80, 120, 600, 120, 'cov1'); cbClouds(620, 170, 520, 100, 'cov2');
+  svHills(820);
+  { const R = RNG('covrow'); let x = -220; while (x < W + 200) { const w = R.r(300, 400); svHouse(x, 1300, w, R.r(480, 580), { tile: R.f() > 0.5 }); x += w + 30; } }
+  svCobbles(1300);
+  // a warm sunburst behind the hero
+  ctx.save(); ctx.translate(540, 1000); for (let i = 0; i < 18; i++) { ctx.rotate(TAU / 18); ctx.fillStyle = i % 2 ? 'rgba(255,224,140,0.22)' : 'rgba(255,200,110,0.10)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-120, -1400); ctx.lineTo(120, -1400); ctx.fill(); } ctx.restore();
+  { const g = ctx.createRadialGradient(540, 1000, 40, 540, 1000, 620); g.addColorStop(0, 'rgba(255,236,170,0.75)'); g.addColorStop(1, 'rgba(255,236,170,0)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1400); }
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; const w2 = ctx.createLinearGradient(0, 500, 0, 1900); w2.addColorStop(0, 'rgba(255,190,120,0.6)'); w2.addColorStop(1, 'rgba(90,50,30,0.35)'); ctx.fillStyle = w2; ctx.fillRect(0, 400, W, 1520); ctx.restore();
+  // the cast, big: waist-up framing, faces in the safe middle
+  svHuman(210, 1830, 0.98, P_(C3.canteiro, { eyes: 'happy', mouth: 'grin', arms: ['hip', [2.3, 1.6]], hold: (hx, hy) => s3Hammer(hx, hy, Math.PI - 0.5, 1.1) }));
+  s3Lion(860, 1880, 0.86, 0.4, { eyes: 'happy', mouth: 'smirk', glasses: true });
+  svBush(540, 1650, 2.4, '#4f8f34', 'covb');
+  const fd = svHuman(540, 1770, 1.1, P_(C3.fidalgo, { eyes: 'wide', mouth: 'grin', arms: ['up', 'up'], blush: 0.6 }));
+  sparkRing(fd.head[0], fd.head[1], fd.r * 2.0, 7, 18);
+  svBush(330, 1800, 2.4, '#3f7f2c', 'covb2'); svBush(760, 1810, 2.5, '#468a30', 'covb3');
+  // the boards: FIDALGO big in the middle, ROCHA and LEÃO over their owners
+  const board = (x, y, name, sub, rot, k) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); svBoard(name, sub, Math.max(380, cbTextW(sub, 46) + 110), 180, {}, 0); ctx.restore(); };
+  board(540, 540, 'FIDALGO', '= FILHO DE ALGO', -0.03, 1.0);
+  board(215, 760, 'ROCHA', '= ROCHEDO', -0.07, 0.78);
+  board(830, 745, 'LEÃO', '= LEGIÃO', 0.06, 0.74);
+  // title
+  ctx.save(); ctx.translate(540, 395); ctx.rotate(-0.02);
+  ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#7a4a2c'; ctx.beginPath(); ctx.roundRect(-500, -125, 1000, 230, 44); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.stroke();
+  ctx.save(); ctx.setLineDash([18, 14]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,231,168,0.7)'; ctx.beginPath(); ctx.roundRect(-472, -98, 944, 176, 32); ctx.stroke(); ctx.restore();
+  ctx.font = `92px Lilita, ${CB.font}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const [str, y, c] of [['O QUE SEU SOBRENOME', -22, '#ffe7a8'], ['QUERIA DIZER?', 68, '#ffd23f']]) { const m = ctx.measureText(str).width, k = Math.min(1, 900 / m); ctx.save(); ctx.scale(k, k); ctx.lineWidth = 16; ctx.strokeStyle = '#3a2214'; ctx.strokeText(str, 0, y / k); ctx.fillStyle = c; ctx.fillText(str, 0, y / k); ctx.restore(); }
   ctx.restore();
-  const board = (x, y, name, sub, rot, k) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); svBoard(name, sub, Math.max(380, cbTextW(sub || '', 46) + 110), sub ? 180 : 140, {}, 0); ctx.restore(); };
-  board(300, 720, 'FIDALGO', '= FILHO DE ALGO', -0.05, 0.72);
-  
-  ctx.save(); ctx.translate(540, 420); ctx.rotate(-0.025);
-  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect(-500, -120, 1000, 230, 30); ctx.fill(); ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 9; ctx.strokeStyle = CB.line; ctx.stroke();
-  ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  for (const [str, y, size, col] of [['SEU SOBRENOME', -32, 70, '#2b2b30'], ['TE LIVRAVA DO IMPOSTO?', 70, 96, '#c4302a']]) { ctx.font = `700 ${size}px Montserrat, Lilita, ${CB.font}`; const m = ctx.measureText(str).width, k = Math.min(1, 920 / m); ctx.save(); ctx.scale(k, k); ctx.fillStyle = col; ctx.fillText(str, 0, y / k); ctx.restore(); }
-  ctx.restore();
-  const v = ctx.createRadialGradient(540, 960, 600, 540, 960, 1300); v.addColorStop(0, 'rgba(20,10,5,0)'); v.addColorStop(1, 'rgba(20,10,5,0.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  // the title plaque hangs on two ropes from the top of the frame
+  for (const x of [120, 960]) cbLine([[x, 0], [x, 290]], { w: 7, c: '#5a3a26' });
+  const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1300); v.addColorStop(0, 'rgba(40,20,10,0)'); v.addColorStop(1, 'rgba(40,20,10,0.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   STYLE.post();
 }
 window.renderCover = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; drawCover(c); return c.toDataURL('image/png'); };
