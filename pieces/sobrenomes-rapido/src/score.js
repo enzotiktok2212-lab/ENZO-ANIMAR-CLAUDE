@@ -6,7 +6,7 @@
   const T = TIMELINE;
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
-  const S = { mist: [BT0('rio'), BT0('lopes')], big: [BT0('grandes'), BT0('es')], end: [BT0('mato'), T.duration] };
+  const S = { mist: [-2, -1], big: [BT0('pereira'), BT0('pereira') + 0.01], end: [BT0('silvaFim'), T.duration] };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 118, BEAT = 60 / BPM, BAR = BEAT * 4;
   const CH = [['G2', ['G4', 'B4', 'D5']], ['D2', ['F#4', 'A4', 'D5']], ['E2', ['E4', 'G4', 'B4']], ['C2', ['E4', 'G4', 'C5']],
