@@ -23,7 +23,7 @@ Marechal, Freire, Malheiros, Moraes, Guimarães, Peixoto, Henriques, Castro.
 Pedido do usuário: o vídeo tem que ter **1 minuto**; depois das situações da referência, inventar mais no estilo do que
 já funcionou (parte 1: uma linha por sobrenome, «parece uma coisa e é outra», «ninguém era rei», cidade/nome famoso,
 virada seca). Bloco 1 = as 6 situações na ordem da referência; bloco 2 = 5 sobrenomes novos, do mais usado pro menos usado.
-~175 palavras → ~60–63 s.
+~180 palavras → ~62–65 s. Fecha com a pergunta pedida pelo usuário: «E o seu sobrenome… qual é?» (cena: todos os personagens do vídeo viram pra câmera, placa em branco balançando com «?»).
 
 [curious] Se o seu sobrenome é Júnior… [short pause] tinha dois Joões na mesma casa. [playful] E você era o mais novo.
 
@@ -46,6 +46,8 @@ virada seca). Bloco 1 = as 6 situações na ordem da referência; bloco 2 = 5 so
 [playful] Marques? Desculpa… ninguém era marquês. Era só o filho do Marcos.
 
 [dramatic] E Campos? Era o roceiro, que morava fora da vila, no meio do mato… [short pause] [impressed] e hoje é o nome da cidade mais chique da serra.
+
+[curious] E o seu sobrenome… [short pause] qual é?
 
 ### Bloco 2 — cenas
 
