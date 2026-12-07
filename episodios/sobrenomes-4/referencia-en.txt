@@ -1,0 +1,12 @@
+Referência: TikTok @mud.and.crowns, 27,3 s, 576×1024, 6 nomes com selo «NAME #n» (transcrição faster-whisper).
+
+0.0  If your last name is Young, there were two Johns.      [velho e moço, ambos John; «JOHN!» → «YES?» «YES?»; seta YOUNG JOHN; faixa = THE YOUNGER ONE]
+3.9  They were the young one.
+5.5  But if it's Thomas, remember?                           [dois gêmeos de roxo, um de cada lado de uma moldura de espelho dourada]
+7.8  It comes from an old word for twin.                      [atravessam o espelho, «CLAP!», setas TWIN!; faixa = TWIN]
+10.7 And if it's Perez, it meant son of Pedro,                [entra filho de amarelo e Pedro de bigode; seta PEDRO]
+13.6 which just meant rock.                                   [poof: Pedro vira estátua de pedra, «CLONK!», filho «OW!»; faixa = SON OF THE ROCK]
+15.5 Is it Taylor? It meant cutter.                           [alfaiate corta a roupa velha do cliente com tesoura]
+17.5 Your family just made clothes.                           [poof: cliente sai com roupa nova roxa e capa; faixa = CUTTER]
+19.4 What about Wright? It meant maker, like a wheelwright.   [campo, cerca, homem martelando roda de carroça, faísca, «HEY!»; faixa = MAKER]
+23.1 And if it's Ward, your ancestor was a guard, a watchman. [noite, muralha do castelo, guarda com lança e lanterna, «WHO GOES THERE?!», gato «MEOW.»; faixa = GUARD]
