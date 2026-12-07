@@ -9,3 +9,10 @@ Referencia del 07-12-2026 (español, 62,2 s, 45 planos, 1,52 s/plano): «en este
 - Pedidos del usuario (07-12): calidad mucho mejor (luces, personajes), puede usar **Blender** (OK dado), hasta ~6 h de trabajo, tareas programadas cada 1 h 30 (trig_012rfR4wwbRzuK3gm8M5ttU7 A :17 cada 3 h, trig_01N1ns7bBmj68H9D9mVpL5Ud B :47 desplazada) — desactivarlas al entregar.
 - [ ] Mundo (dorfwelt.js) + modelos Blender (Hochsitz, Scheune…) + reparto (dorfvolk.js)
 - [ ] Planos (src/p/a–c.js), revisión al 12 % y 60 %, mezcla, render, portadas, descripción, entrega.
+
+## 07-12 · mundo, reparto y planos 1–19
+- Modelos de Blender (`blender/modelos.py` → `modelos/*.glb`): Hochsitz, granero, maíz, prismáticos.
+- `src/dorfwelt.js`: pueblo de entramado LINDENBACH (casa de Linus con la ventana hueca y su cuarto), Freibad, Bolzplatz, cuarto, pasillo, campo con valla/agujero/maizal/Hochsitz.
+- `src/dorfvolk.js`: Linus, Mama, Hanna, Emil (sudadera de dinosaurio), Ben, Mila, Förster, Bäuerin.
+- `main.js` adaptado (focos de linterna con haz visible, subtítulo en Titan One). Planos 1–19 (`src/p/a.js`) escritos y revisados al 12 % y 60 %.
+- Pendiente: planos 20–58 (b.js, c.js), revisión, mezcla, render, portadas, descripción, entrega; desactivar las 2 programaciones.
