@@ -4,3 +4,8 @@ Referencia del 07-12-2026 (español, 62,2 s, 45 planos, 1,52 s/plano): «en este
 - [ ] Voz del usuario (ElevenLabs) → prep_audio .055 → words.json. Plantilla: scripts y src de `hase`.
 - Pendiente de decisión del usuario: usar Blender (modelos/portadas) — el skill lo prohibía.
 - [x] Guion v2 (pedido del usuario 07-12): sin «In dieser Stadt» → «In diesem Dorf»; situaciones cambiadas con la misma estructura y desenlace: Linus, Freibad + Bolzplatz, ordenar el cuarto, Fernglas, «Fenster-Linus», Emil (hermano de Hanna) perdido de noche, búsqueda con linternas, agujero en la valla tras la Scheune → Hochsitz am Waldrand, atajo por el maizal, dormido en el Hochsitz, remate «wenn die Laternen angehen, bin ich zu Hause».
+- [x] Voz (07-12): audio/voz-original.mp3 (66,7 s) → HUSS ×1,2 con ../huss/acelerar_huss.py → audio/voz-huss12.wav → Whisper (raw_huss.json) → prep_audio .055 → audio/voz-sin-silencios.wav **63,48 s** (el usuario quiere >1 min; no recortar más), words.json (205). DUR = 63.5.
+- [x] Plantilla copiada de `hase` (scripts, src/, audio de música y campanita, enlace recursos). Subtítulos con **Titan One** (fuente 'Sub' en index.html; muestra enviada al usuario: fredoka, luckiest, titan, lilita, bangers, baloo, rubik, poppins, chewy, bungee).
+- Pedidos del usuario (07-12): calidad mucho mejor (luces, personajes), puede usar **Blender** (OK dado), hasta ~6 h de trabajo, tareas programadas cada 1 h 30 (trig_012rfR4wwbRzuK3gm8M5ttU7 A :17 cada 3 h, trig_01N1ns7bBmj68H9D9mVpL5Ud B :47 desplazada) — desactivarlas al entregar.
+- [ ] Mundo (dorfwelt.js) + modelos Blender (Hochsitz, Scheune…) + reparto (dorfvolk.js)
+- [ ] Planos (src/p/a–c.js), revisión al 12 % y 60 %, mezcla, render, portadas, descripción, entrega.
