@@ -21,5 +21,7 @@ FEITO:
 node plugins/animate/skills/animate/tools/build.mjs pieces/sobrenomes-5 → (na pasta) node tools/dump_cuts.mjs →
 node plugins/animate/skills/animate/tools/export.mjs pieces/sobrenomes-5 --workers 4 --no-captions →
 SFX_LIB=… python3 tools/sfx.py (o export sobrescreve stem-sfx.wav: rodar depois) → python3 tools/mix_dynamic.py →
-mux vídeo + renders/mix.wav → renders/entrega/sobrenomes-5.mp4.
+mux vídeo + renders/mix.wav → renders/entrega/sobrenomes-5.mp4 (x264 crf 19).
+
+ESTADO 2026-12-07: exportado, mixado e ENTREGUE ao usuário (sobrenomes-5.mp4 + capa-vertical.png). Próximo: só ajustes pedidos.
 Folhas de contato: tools/sets_sheet.mjs (cenários); para planos, renderizar SHOT_LIST no meio de cada plano.
