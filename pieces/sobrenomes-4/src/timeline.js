@@ -5,10 +5,11 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'rocha'], ['você', 'rocha'], ['o', 'rocha', { after: 'canteiro,' }], ['e', 'rocha', { after: 'pedra…' }], ['o', 'rocha', { after: 'ouvia' }], ['a', 'rocha', { after: 'batia,' }],
-  ['na', 'rocha'], ['Rocha', 'pedreira', { after: 'claro.' }], ['Dias', 'dias'], ['Vieira', 'vieira'], ['Era', 'santiago'], ['Silva', 'silva'],
-  ['Teixeira', 'teixeira'], ['mas', 'teixo'], ['madeira', 'arcos'], ['Chaves', 'chaves'], ['vem', 'termas'], ['Leão', 'leao'], ['E', 'receita'],
-  ['Mas', 'fidalgo'], ['Na', 'sete'], ['Então', 'padre'], ['Mas', 'sino', { after: 'filhos' }], ['O', 'pai'], ['E', 'setembro'],
+  ['Se', 'junior'], ['tinha', 'doisJoao'], ['E', 'maisNovo'], ['Jesus', 'espelho'], ['Muitas', 'batismo'], ['Por', 'ruaJesus'],
+  ['Soares', 'soeiro'], ['que', 'porqueiro'], ['Mas', 'barbaro'], ['Barreto', 'chapelaria'], ['Sua', 'cabecas'], ['e', 'bone', { after: 'inteira' }],
+  ['Carreira', 'estrada'], ['sua', 'rodas'], ['Por', 'dirige', { after: 'roda' }], ['E', 'muralha', { after: 'Jura' }], ['E', 'celular', { after: 'inteira' }],
+  ['Araújo', 'araujo'], ['Barbosa', 'barbosa'], ['Batista', 'batista'], ['Marques', 'marques'], ['E', 'campos', { after: 'Marcos' }], ['e', 'serra', { after: 'mato' }],
+  ['E', 'pergunta', { after: 'serra' }],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -28,10 +29,10 @@ BEAT_SRC.forEach(([t0, sc, p], i) => {
 const ERA_LIST = SHOT_LIST.map(([t0, sc, p], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => SCENES[sc](p)]);
 const ERA_BG = SHOT_LIST.map(() => '#fff7ea');
 const BRIDGES = [];
-const TRANS_TYPES = ['curtain', 'doors', 'shatter', 'pixel', 'dots', 'diamond', 'ink', 'diag', 'pushL', 'cube', 'paper', 'card', 'pushUp'];
+const TRANS_TYPES = ['roll90', 'stamp', 'split3', 'polaroid', 'drip', 'checker', 'swing', 'fold', 'cloud', 'tvOff'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-s3'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-s4'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -42,9 +43,9 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Gancho Rocha', role: 'setup', t0: 0, t1: BEAT_SRC[8][0] },
-    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[8][0], t1: BEAT_SRC[19][0] },
-    { name: '3 Fidalgo e o sino', role: 'gift', t0: BEAT_SRC[19][0], t1: DURATION },
+    { name: '1 Gancho Júnior', role: 'setup', t0: 0, t1: BEAT_SRC[3][0] },
+    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[3][0], t1: BEAT_SRC[23][0] },
+    { name: '3 E o seu?', role: 'gift', t0: BEAT_SRC[23][0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
@@ -93,6 +94,6 @@ function shotCam(i, t) {
   else if (mv === 'panL') { z *= 1.06; dx = -50 + 100 * u; }
   else if (mv === 'tilt') { z *= 1.06; dy = 40 - 60 * u; }
   else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.05 + 0.07 * u; }
-  if (i === 0) { const k = EZ.o3(clamp(t / 0.32)); z *= 0.6 + 0.4 * k; rot += 0.08 * (1 - k); }   // the very first frame: a fast punch-in zoom (with a whoosh + hit)
+  if (i === 0) { const k = EZ.o3(clamp(t / 0.26)); z *= 0.42 + 0.58 * k; rot += 0.14 * (1 - k); }   // the very first frame: a fast punch-in zoom (with a whoosh + hit)
   return { z, p: f, to: [to[0] + dx, to[1] + dy], rot };
 }

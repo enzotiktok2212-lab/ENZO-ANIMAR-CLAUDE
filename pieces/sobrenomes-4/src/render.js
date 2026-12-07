@@ -98,7 +98,7 @@ function glitch(src, amt, key) {   // RGB split + shifted slices
 const TAG = 'ONDE VOCÊ VAI NASCER?';
 function drawTag() {
   const sc = SHOT_LIST[shotIdx(TT)][1], n = BADGE[sc]; if (!n) return;
-  const str = 'NOME #' + n, size = 40, w = cbTextW(str, size) + 70, x = (W - w) / 2, y = 250;
+  const str = 'SOBRENOME #' + n, size = 40, w = cbTextW(str, size) + 70, x = (W - w) / 2, y = 250;
   ctx.save(); cbShape(cbP.rr(x, y, w, 66, 33), '#2b2b30', { flat: true, shade: 0, lw: 6 }); cbText(str, W / 2, y + 47, size, { color: '#ffd23f', stroke: 0 }); ctx.restore();
 }
 function drawRuler(t) {

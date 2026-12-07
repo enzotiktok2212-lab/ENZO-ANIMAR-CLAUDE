@@ -1,83 +1,90 @@
 // =====================================================================
-//  TRANSITIONS of «Sobrenomes 3» — a NEW set (none of the earlier pieces' whips, irises, stars, blinds…):
-//  curtain (theatre curtains close and open), doors (the old shot splits into two doors), shatter (the old shot breaks
-//  into tiles that fall), pixel (pixelate out / in), dots (a halftone of growing circles), diamond (a grid of
-//  diamonds), ink (blobs of ink spread), diag (diagonal stripes slide in), pushL / pushUp (the new shot pushes the old
-//  one away), cube (a rotating cube face), paper (a torn-paper edge sweeps across), card (the new shot flies in as a
-//  tilted card with a shadow).  Later declarations replace render.js's transOut / transIn.
+//  TRANSITIONS of «Sobrenomes 4» — a NEW set (none of the earlier pieces' curtains, doors, shatter, pixel, whips, irises…):
+//  roll90 (the frame rolls a quarter turn and the new one rolls in), stamp (the new shot is slammed down like a rubber
+//  stamp with a little shake), split3 (three vertical panels drop in one after the other), polaroid (the new shot arrives
+//  as an instant photo with a white frame that grows to full screen), drip (paint drips down and the new shot is under it),
+//  checker (a chequerboard flips square by square), swing (the new shot swings in from a top hinge like a sign),
+//  fold (the old shot folds in half like paper), cloud (puffy cartoon clouds cover and part), tvOff (old TV switch-off line
+//  then the new shot switches on). Later declarations replace render.js's transOut / transIn.
 // =====================================================================
-const TRANS3 = ['curtain', 'doors', 'shatter', 'pixel', 'dots', 'diamond', 'ink', 'diag', 'pushL', 'cube', 'paper', 'card', 'pushUp'];
-let pixCv = null;
-function pixelate(src, n) { if (!pixCv) { pixCv = document.createElement('canvas'); } const w = Math.max(4, Math.round(W / n)), h = Math.max(6, Math.round(H / n)); pixCv.width = w; pixCv.height = h; const c = pixCv.getContext('2d'); c.imageSmoothingEnabled = true; c.drawImage(src, 0, 0, w, h); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(pixCv, 0, 0, w, h, 0, 0, W, H); ctx.restore(); }
-function curtainPair(k, c = '#b01e2e') {   // k = 0 open … 1 closed
-  for (const sd of [-1, 1]) { const w = W / 2 * k + 40; ctx.save(); const x0 = sd < 0 ? 0 : W - w;
-    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, i % 2 ? c : '#7a1220'); ctx.fillStyle = g;
-    ctx.beginPath(); ctx.moveTo(x0, -10); ctx.lineTo(x0 + w, -10); for (let y = 0; y <= H + 20; y += 80) ctx.lineTo((sd < 0 ? x0 + w : x0) + Math.sin(y * 0.02) * 14 * sd, y); ctx.lineTo(sd < 0 ? x0 : x0 + w, H + 20); ctx.closePath(); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.stroke(); ctx.restore(); }
-  ctx.save(); ctx.fillStyle = '#e8b84a'; ctx.fillRect(0, 0, W, 70 * Math.min(1, k * 3)); ctx.restore();
+const TRANS4 = ['roll90', 'stamp', 'split3', 'polaroid', 'drip', 'checker', 'swing', 'fold', 'cloud', 'tvOff'];
+function cloudPuffs(k, seed) {   // k 0..1: puffy clouds from the edges to the middle
+  const R = RNG('cl' + seed); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = CB.line; ctx.lineWidth = 8;
+  for (let i = 0; i < 16; i++) { const sd = i % 2 ? 1 : -1, y = (i / 16) * (H + 300) - 150 + R.r(-40, 40), r = R.r(180, 300);
+    const x = sd < 0 ? lerp(-r - 40, W * 0.5 + R.r(-60, 60), k) : lerp(W + r + 40, W * 0.5 + R.r(-60, 60), k);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); }
+  const R3 = RNG('cl' + seed);
+  for (let i = 0; i < 16; i++) { const sd = i % 2 ? 1 : -1, y = (i / 16) * (H + 300) - 150 + R3.r(-40, 40), r = R3.r(180, 300);
+    const x = sd < 0 ? lerp(-r - 40, W * 0.5 + R3.r(-60, 60), k) : lerp(W + r + 40, W * 0.5 + R3.r(-60, 60), k);
+    ctx.beginPath(); ctx.arc(x, y, r - 4, 0, TAU); ctx.fill(); }
+  ctx.restore();
 }
-function blobPath(x, y, r, seed) { const R = RNG('blob' + seed); ctx.moveTo(x + r, y); for (let i = 1; i <= 14; i++) { const a = i / 14 * TAU, rr = r * (0.82 + R.r(0, 0.36)); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); }
-function tornEdge(x, seed) { const R = RNG('torn' + seed); ctx.moveTo(-50, -50); ctx.lineTo(x, -50); for (let y = 0; y <= H + 60; y += 60) ctx.lineTo(x + R.r(-40, 40) + y * 0.12, y); ctx.lineTo(-50, H + 60); ctx.closePath(); }
-
 function transOut(type, A, u) {
   const e = EZ.i2(u);
   switch (type) {
-    case 'curtain': blit(A); return curtainPair(e * 0.95);
-    case 'pixel': return pixelate(A, 1 + e * 40);
-    case 'pushL': return blit(A, { dx: -W * 0.08 * e });
-    case 'pushUp': return blit(A, { dy: -H * 0.05 * e });
-    case 'cube': return blit(A, { s: 1 - 0.04 * e });
-    case 'card': return blit(A, { s: 1 - 0.06 * e, rot: -0.02 * e });
+    case 'roll90': return blit(A, { rot: -0.25 * e, s: 1 + 0.1 * e });
+    case 'stamp': return blit(A, { s: 1 - 0.04 * e });
+    case 'fold': return blit(A, { sy: 1 - 0.08 * e, s: 1 });
+    case 'tvOff': { blit(A, { sy: 1 - 0.85 * e, s: 1 + 0.05 * e }); ctx.save(); ctx.fillStyle = `rgba(255,255,255,${0.6 * e})`; ctx.fillRect(0, 0, W, H); ctx.restore(); return; }
+    case 'cloud': blit(A); return cloudPuffs(e * 0.6, 'o');
+    case 'swing': return blit(A, { dy: 30 * e });
     default: return blit(A, { s: 1 + 0.03 * e });
   }
 }
 function transIn(type, A, B, u, k) {
   const e = EZ.o3(u), acc = ACCENTS[k % ACCENTS.length];
   switch (type) {
-    case 'curtain': blit(B); return curtainPair((1 - e) * 0.95);
-    case 'doors': {   // the old shot splits into two doors that swing open
-      blit(B); for (const sd of [-1, 1]) { ctx.save(); ctx.beginPath(); ctx.rect(sd < 0 ? 0 : W / 2, 0, W / 2, H); ctx.clip(); ctx.translate(sd < 0 ? 0 : W, H / 2); ctx.scale(1 - e * 0.98, 1 + 0.05 * e); ctx.translate(sd < 0 ? 0 : -W, -H / 2); ctx.globalAlpha = 1 - e * 0.3; ctx.drawImage(A, 0, 0); ctx.restore(); }
-      ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.25 * (1 - e)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); return;
+    case 'roll90': {   // the old frame keeps rolling out to the left, the new one rolls in from the right around the bottom corner
+      ctx.save(); ctx.fillStyle = acc; ctx.fillRect(0, 0, W, H); ctx.restore();
+      ctx.save(); ctx.translate(0, H); ctx.rotate(-Math.PI / 2 * EZ.i2(u)); ctx.translate(0, -H); blit(A, { rot: -0.25 }); ctx.restore();
+      ctx.save(); ctx.translate(W, H); ctx.rotate(Math.PI / 2 * (1 - e)); ctx.translate(-W, -H); ctx.drawImage(B, 0, 0); ctx.restore(); return;
     }
-    case 'shatter': {   // tiles of the old shot fall and spin away
-      blit(B); const cols = 5, rows = 8, tw = W / cols, th = H / rows, R = RNG('sh' + k);
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const d = R.r(0, 0.35), q = clamp((u - d) / (1 - d)); if (q >= 1) continue; const ee = EZ.i2(q);
-        ctx.save(); ctx.translate(c * tw + tw / 2 + R.n(1) * 80 * ee, r * th + th / 2 + ee * H * 0.9); ctx.rotate(R.n(1) * 1.4 * ee); ctx.scale(1 - 0.3 * ee, 1 - 0.3 * ee); ctx.drawImage(A, c * tw, r * th, tw, th, -tw / 2, -th / 2, tw, th); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.strokeRect(-tw / 2, -th / 2, tw, th); ctx.restore(); }
+    case 'stamp': {   // slammed down from big to normal with a shake and a coloured flash rim
+      blit(A); const s = 1 + 0.5 * (1 - e), sh = u > 0.5 ? Math.sin(u * 60) * 14 * (1 - u) : 0;
+      ctx.save(); ctx.globalAlpha = Math.min(1, u * 3); ctx.translate(W / 2 + sh, H / 2); ctx.scale(s, s); ctx.rotate(-0.06 * (1 - e)); ctx.translate(-W / 2, -H / 2); ctx.drawImage(B, 0, 0); ctx.lineWidth = 30; ctx.strokeStyle = acc; ctx.globalAlpha *= 1 - e; ctx.strokeRect(0, 0, W, H); ctx.restore(); return;
+    }
+    case 'split3': {   // three vertical panels of the new shot fall in one after another, with a bounce
+      blit(A); const w = W / 3;
+      for (let i = 0; i < 3; i++) { const q = clamp(u * 1.6 - i * 0.25), y = -H * (1 - EZ.back(q)); if (q <= 0) continue;
+        ctx.save(); ctx.beginPath(); ctx.rect(i * w, y, w + 1, H); ctx.clip(); ctx.drawImage(B, 0, y); ctx.restore(); ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.strokeRect(i * w, y, w, H); ctx.restore(); }
       return;
     }
-    case 'pixel': return pixelate(B, 1 + (1 - e) * 40);
-    case 'dots': {   // halftone circles grow and reveal the new shot
-      blit(A); ctx.save(); ctx.beginPath(); const n = 7, s = W / n; for (let r = -1; r < H / s + 1; r++) for (let c = -1; c <= n; c++) { const d = (c + r * 0.4) / (n + H / s * 0.4), rr = s * 0.75 * clamp(u * 2.2 - d * 1.2); if (rr <= 0) continue; ctx.moveTo(c * s + s / 2 + rr, r * s + s / 2); ctx.arc(c * s + s / 2, r * s + s / 2, rr, 0, TAU); } ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore(); return;
+    case 'polaroid': {   // an instant photo of the new shot flies in tilted and grows until its white frame leaves the screen
+      blit(A, { s: 1 - 0.05 * e }); ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.35 * Math.min(1, u * 2)})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+      const s = lerp(0.5, 1.12, EZ.io(u)), rot = lerp(0.18, 0, e), m = 40, mb = 160;
+      ctx.save(); ctx.translate(W / 2, H / 2 + (1 - e) * 300); ctx.rotate(rot); ctx.scale(s, s); ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 40; ctx.fillStyle = '#ffffff'; ctx.fillRect(-W / 2 - m, -H / 2 - m, W + 2 * m, H + m + mb); ctx.shadowBlur = 0; ctx.drawImage(B, -W / 2, -H / 2); ctx.restore(); return;
     }
-    case 'diamond': {
-      blit(A); ctx.save(); ctx.beginPath(); const s = 180; for (let r = -1; r < H / s + 1; r++) for (let c = -1; c < W / s + 1; c++) { const d = Math.hypot(c * s - W / 2, r * s - H / 2) / 1100, rr = s * clamp(u * 2 - d); if (rr <= 0) continue; const x = c * s + s / 2, y = r * s + s / 2; ctx.moveTo(x, y - rr); ctx.lineTo(x + rr, y); ctx.lineTo(x, y + rr); ctx.lineTo(x - rr, y); ctx.closePath(); } ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore(); return;
+    case 'drip': {   // paint drips from the top and the new shot shows beneath the paint
+      blit(A); const R = RNG('drip' + k), n = 12, cw = W / n;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(-10, -10); for (let i = 0; i <= n; i++) { const len = (H + 400) * EZ.i2(clamp(u * 1.4 - R.r(0, 0.35))) ; ctx.lineTo(i * cw - cw / 2, len - 60); ctx.quadraticCurveTo(i * cw, len + 80, i * cw + cw / 2, len - 60); } ctx.lineTo(W + 10, -10); ctx.closePath();
+      ctx.fillStyle = acc; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.stroke(); ctx.clip(); ctx.globalAlpha = clamp(u * 2 - 0.4); ctx.drawImage(B, 0, 0); ctx.restore(); return;
     }
-    case 'ink': {   // ink blobs spread from three points
-      blit(A); const pts = [[W * 0.25, H * 0.3], [W * 0.75, H * 0.55], [W * 0.4, H * 0.82]], r = 1500 * EZ.i2(u) + 1;
-      ctx.save(); ctx.beginPath(); pts.forEach(([x, y], i) => blobPath(x, y, r * (0.7 + i * 0.15), k + i)); ctx.fillStyle = acc; ctx.fill(); ctx.restore();
-      ctx.save(); ctx.beginPath(); pts.forEach(([x, y], i) => blobPath(x, y, Math.max(1, r * (0.7 + i * 0.15) - 60), k + i)); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore(); return;
-    }
-    case 'diag': {   // diagonal stripes slide in from alternate sides
-      blit(A); const n = 9, hh = (H + W) / n; for (let i = 0; i < n; i++) { const q = EZ.o3(clamp(u * 1.8 - i * 0.07)); if (q <= 0) continue; const dir = i % 2 ? 1 : -1;
-        const y = -((H + W) / 2) + i * hh; ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.5); ctx.beginPath(); ctx.rect(-1400 + dir * (1 - q) * 2800, y, 2800, hh + 2); ctx.rotate(0.5); ctx.translate(-W / 2, -H / 2); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore(); }
+    case 'checker': {   // a chequerboard: each square flips (squash) from the old shot to the new, in a diagonal wave
+      const s = 180, cols = Math.ceil(W / s), rows = Math.ceil(H / s);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const q = clamp(u * 2.2 - (c + r) / (cols + rows) * 1.2 - ((c + r) % 2) * 0.1), sx = Math.abs(Math.cos(q * Math.PI)), src = q < 0.5 ? A : B;
+        ctx.save(); ctx.translate(c * s + s / 2, r * s + s / 2); ctx.scale(Math.max(0.02, sx), 1); ctx.drawImage(src, c * s, r * s, s, s, -s / 2, -s / 2, s, s); ctx.restore(); }
       return;
     }
-    case 'pushL': blit(A, { dx: -W * (0.08 + 0.92 * e) }); blit(B, { dx: W * (1 - e) }); ctx.save(); ctx.fillStyle = acc; ctx.fillRect(W * (1 - e) - 24, 0, 24, H); ctx.restore(); return;
-    case 'pushUp': blit(A, { dy: -H * (0.05 + 0.95 * e) }); blit(B, { dy: H * (1 - e) }); ctx.save(); ctx.fillStyle = acc; ctx.fillRect(0, H * (1 - e) - 24, W, 24); ctx.restore(); return;
-    case 'cube': {   // the old face turns away to the left, the new one comes from the right
-      fillAll('#1b1714'); const a = e * Math.PI / 2, wa = Math.cos(a) * W, wb = Math.sin(a) * W;
-      ctx.save(); ctx.globalAlpha = 1 - e * 0.5; ctx.drawImage(A, 0, 0, W, H, 0, H * 0.04 * e, wa, H * (1 - 0.08 * e)); ctx.restore();
-      ctx.save(); ctx.drawImage(B, 0, 0, W, H, wa, H * 0.04 * (1 - e), wb, H * (1 - 0.08 * (1 - e))); ctx.restore(); return;
+    case 'swing': {   // the new shot drops on a top hinge and swings like a hanging sign, settling
+      blit(A); const ang = Math.sin(u * 9) * 0.35 * Math.exp(-u * 3.5) + (1 - EZ.o3(Math.min(1, u * 2.2))) * -0.9;
+      ctx.save(); ctx.translate(W / 2, -40); ctx.rotate(ang); ctx.translate(-W / 2, 40 - (1 - EZ.o3(Math.min(1, u * 3))) * H * 0.4); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 40; ctx.drawImage(B, 0, 0); ctx.restore(); return;
     }
-    case 'paper': {   // a torn paper edge sweeps across: the new shot under, a strip of paper colour on the edge
-      blit(A); const x = lerp(-200, W + 300, EZ.io(u));
-      ctx.save(); ctx.beginPath(); tornEdge(x + 30, k); ctx.fillStyle = '#fbf3df'; ctx.fill(); ctx.restore();
-      ctx.save(); ctx.beginPath(); tornEdge(x, k); ctx.clip(); ctx.drawImage(B, 0, 0); ctx.restore(); return;
+    case 'fold': {   // the old shot folds along the middle (top half flips down), the new shot is behind
+      blit(B); const q = EZ.i2(u);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, H / 2, W, H / 2); ctx.clip(); ctx.translate(0, H / 2); ctx.scale(1, 1 - q); ctx.translate(0, -H / 2); ctx.drawImage(A, 0, 0); ctx.restore();
+      const top = Math.cos(q * Math.PI); ctx.save(); ctx.translate(0, H / 2); ctx.scale(1, top); ctx.translate(0, -H / 2);
+      if (top > 0) { ctx.beginPath(); ctx.rect(0, 0, W, H / 2); ctx.clip(); ctx.drawImage(A, 0, 0); } else { ctx.fillStyle = '#f6ecd0'; ctx.fillRect(0, 0, W, H / 2); }
+      ctx.restore(); ctx.save(); ctx.fillStyle = `rgba(0,0,0,${0.3 * Math.sin(q * Math.PI)})`; ctx.fillRect(0, 0, W, H); ctx.restore(); return;
     }
-    case 'card': {   // the new shot flies in as a tilted card with a drop shadow
-      blit(A, { s: 0.94, blur: 6 }); ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      const s = 0.55 + 0.45 * EZ.back(u), rot = 0.35 * (1 - e), dy = H * 0.6 * (1 - e);
-      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 40 * (1 - e); ctx.shadowOffsetY = 30 * (1 - e); ctx.translate(W / 2, H / 2 + dy); ctx.rotate(rot); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); ctx.drawImage(B, 0, 0); ctx.restore(); return;
+    case 'cloud': {   // the clouds close in and then part again over the new shot
+      if (u < 0.45) { blit(A); return cloudPuffs(0.6 + 0.4 * (u / 0.45), 'o'); }
+      blit(B); return cloudPuffs(1 - EZ.o3((u - 0.45) / 0.55), 'i' + k);
     }
-    default: return blit(B);
+    case 'tvOff': {   // the old TV squeezed to a line → dot; the new shot switches on (a line that opens)
+      ctx.save(); ctx.fillStyle = '#0a0a0e'; ctx.fillRect(0, 0, W, H); ctx.restore();
+      if (u < 0.35) { const q = u / 0.35; ctx.save(); ctx.fillStyle = '#ffffff'; const w = W * (1 - q * 0.95); ctx.fillRect((W - w) / 2, H / 2 - 6, w, 12); ctx.restore(); return; }
+      const q = EZ.o3((u - 0.35) / 0.65); blit(B, { sy: Math.max(0.01, q), s: 1 }); ctx.save(); ctx.globalAlpha = 0.5 * (1 - q); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore(); return;
+    }
+    default: blit(A); ctx.save(); ctx.globalAlpha = e; ctx.drawImage(B, 0, 0); ctx.restore();
   }
 }
