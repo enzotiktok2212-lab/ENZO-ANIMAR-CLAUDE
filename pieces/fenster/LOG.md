@@ -21,3 +21,4 @@ Referencia del 07-12-2026 (español, 62,2 s, 45 planos, 1,52 s/plano): «en este
 - Mezcla: `node cues.mjs` → `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav` (222 efectos, hueco máx. 1,09 s) → `marca.py` (7 campanitas: 0, 8,51, 18,26, 28,62, 37,49, 47,53, 56,46) → fundido 0,3 s desde 63,2 → renders/mezcla-final.wav (−12,7 LUFS, 63,5 s).
 - Portadas: escenas propias `src/cover/fenster.js` (t 190,5 día / 200,5 noche) → `PAGE=index_cover.html node cover.mjs …` → `python3 portadas.py` → entrega/portada-1/2. Descripción: entrega/descripcion.md.
 - Render 62 planos (ss 1,25, sin AO) en marcha → finish.sh → renders/fenster.mp4 (no se sube).
+- (07-12, 04:19) Entrega hecha: vídeo (63,5 s) + portadas + descripción (SendUserFile attach). Tareas programadas A y B desactivadas.
