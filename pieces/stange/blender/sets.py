@@ -136,14 +136,14 @@ def house(name, loc, wall=None, roof=None, lights=0.6, night=True, rng=None, hol
         cut.display_type = 'WIRE'; cut.hide_render = True
         slab = slabs[0]
         slab.data = slab.data.copy()
-        mdf = slab.modifiers.new('hole', 'BOOLEAN'); mdf.object = cut; mdf.operation = 'DIFFERENCE'; mdf.solver = 'EXACT'
+        mdf = slab.modifiers.new('hole', 'BOOLEAN'); mdf.object = cut; mdf.operation = 'DIFFERENCE'; mdf.solver = 'MANIFOLD'
         cut.parent = root; cut.matrix_parent_inverse = root.matrix_world.inverted()
         # dark inside of the hole
         rz = HH + roof_z(HOLE[1]) - 0.1
         ring = cyl(name + '_ring', 0.82, 0.12, (0, 0, 0), mat('ringm', (0.25, 0.18, 0.12), rough=0.6), None)
         ring.parent = root; ring.location = (HOLE[0], HOLE[1], rz + 0.04); ring.rotation_euler = (sl, 0, 0)
         ring.modifiers.new('hole', 'BOOLEAN').object = cut
-        ring.modifiers['hole'].solver = 'EXACT'
+        ring.modifiers['hole'].solver = 'MANIFOLD'
     # chimney
     box(name + '_chim', (0.8, 0.8, 2.2), (-HW / 2 + 1.4, 1.3, HH + 1.8), mat('brick', (0.55, 0.22, 0.16), rough=0.9), root, bev=0.04)
     box(name + '_chimtop', (1.0, 1.0, 0.2), (-HW / 2 + 1.4, 1.3, HH + 2.95), mat('bricktop', (0.35, 0.33, 0.32), rough=0.9), root, bev=0.04)
@@ -300,13 +300,12 @@ def bedroom(loc=(300, 0, 0), kind='night', hole=True, birthday=False, lamp=True,
         cl.data = cl.data.copy()
         cut = cyl('br_cut', 0.6, 2, (ox + bx, oy + by, oz + cz), None, None)
         cut.hide_render = True; cut.display_type = 'WIRE'
-        m = cl.modifiers.new('hole', 'BOOLEAN'); m.object = cut; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'
+        m = cl.modifiers.new('hole', 'BOOLEAN'); m.object = cut; m.operation = 'DIFFERENCE'; m.solver = 'MANIFOLD'
         ring = cyl('br_ring', 0.68, 0.06, (ox + bx, oy + by, oz + cz - 0.12), trim, None)
-        r2 = ring.modifiers.new('hole', 'BOOLEAN'); r2.object = cut; r2.solver = 'EXACT'
+        r2 = ring.modifiers.new('hole', 'BOOLEAN'); r2.object = cut; r2.solver = 'MANIFOLD'
         # dark shaft above the hole and the roof hole sky beyond
         shaft = cyl('br_shaft', 0.62, 3.0, (ox + bx, oy + by, oz + cz + 1.6), mat('shaft', (0.2, 0.16, 0.13), rough=0.9), None)
-        shaft.data.polygons.foreach_set('use_smooth', [True] * len(shaft.data.polygons))
-        bpy.context.view_layer.objects.active = shaft
+        shaft.data = shaft.data.copy()
         # remove caps so we see sky through it
         import bmesh
         bm = bmesh.new(); bm.from_mesh(shaft.data)
@@ -324,10 +323,10 @@ def bedroom(loc=(300, 0, 0), kind='night', hole=True, birthday=False, lamp=True,
     box('bed_pillow', (1.0, 0.5, 0.22), (bx, by + 0.85, 0.88), sheet, root, bev=0.1)
     # pole through the bed centre (the bed frame has a sleeve); bracket on the side of the frame
     proot, top = make_pole('bedpole', pole_len, (0, 0, 0), parent=root)
-    proot.location = (bx, by - 0.2, 1.05 - pole_len)  # seat ~1.05 above floor when at rest
+    proot.location = (bx, by - 0.2, 1.35 - pole_len)  # seat ~1.35 above floor when at rest
     sleeve = cyl('bed_sleeve', 0.13, 0.5, (ox + bx, oy + by - 0.2, oz + 0.75), mat('steel', (0.7, 0.72, 0.75), rough=0.3, metal=1.0), None)
-    broot, nut = bracket('bedbr', (bx, by - 0.2, 0.62), root)
-    broot.location = (bx, by - 0.2 - 0.0, 0.62)
+    broot, nut = bracket('bedbr', (bx, by - 0.2, 0.92), root)
+    broot.location = (bx, by - 0.2 - 0.0, 0.92)
     # put the bracket's wing nut on the front side of the pole (toward -y), visible
     broot.rotation_euler = (0, 0, 0)
     # nightstand + lamp

@@ -1,0 +1,165 @@
+03:53:43 01_intro built in 0s, frames 1-48
+03:53:45 01_intro rendered 3 frames in 2s (0.8s/frame)
+03:53:45 02_bedrise built in 0s, frames 49-101
+03:53:47 02_bedrise rendered 3 frames in 2s (0.7s/frame)
+03:53:47 03_sunrise built in 0s, frames 102-173
+03:53:49 03_sunrise rendered 3 frames in 1s (0.4s/frame)
+03:53:49 04_poletilt built in 0s, frames 174-226
+03:53:51 04_poletilt rendered 3 frames in 2s (0.7s/frame)
+03:53:51 05_bracket built in 0s, frames 227-260
+03:53:53 05_bracket rendered 3 frames in 2s (0.7s/frame)
+03:53:53 06_sits built in 0s, frames 261-293
+03:53:55 06_sits rendered 3 frames in 2s (0.7s/frame)
+03:53:55 07_roofhole built in 0s, frames 294-341
+03:53:57 07_roofhole rendered 3 frames in 2s (0.6s/frame)
+03:53:57 08_emerges built in 0s, frames 342-384
+03:53:59 08_emerges rendered 3 frames in 2s (0.5s/frame)
+03:53:59 09_midnight built in 0s, frames 385-463
+03:54:01 09_midnight rendered 3 frames in 2s (0.8s/frame)
+03:54:02 10_snore built in 0s, frames 464-514
+03:54:03 10_snore rendered 3 frames in 2s (0.5s/frame)
+03:54:04 11_balloons built in 1s, frames 515-569
+03:54:06 11_balloons rendered 3 frames in 3s (0.9s/frame)
+03:54:07 12_mayor built in 0s, frames 570-646
+03:54:08 12_mayor rendered 3 frames in 2s (0.5s/frame)
+03:54:09 13_babies built in 0s, frames 647-696
+03:54:10 13_babies rendered 3 frames in 1s (0.5s/frame)
+03:54:10 14_becker built in 0s, frames 697-797
+03:54:12 14_becker rendered 3 frames in 1s (0.5s/frame)
+03:54:12 15_nutloose built in 0s, frames 798-876
+03:54:14 15_nutloose rendered 3 frames in 2s (0.6s/frame)
+03:54:14 16_emptyhole built in 0s, frames 877-938
+03:54:15 16_emptyhole rendered 3 frames in 1s (0.3s/frame)
+03:54:15 17_street built in 0s, frames 939-979
+03:54:16 17_street rendered 3 frames in 1s (0.4s/frame)
+03:54:16 18_nobodyup built in 0s, frames 980-1025
+03:54:17 18_nobodyup rendered 3 frames in 1s (0.3s/frame)
+03:54:17 19_kidintro built in 0s, frames 1026-1066
+03:54:18 19_kidintro rendered 3 frames in 1s (0.4s/frame)
+03:54:18 20_lena built in 0s, frames 1067-1097
+03:54:20 20_lena rendered 3 frames in 1s (0.4s/frame)
+03:54:20 21_kidscrews built in 0s, frames 1098-1181
+03:54:21 21_kidscrews rendered 3 frames in 1s (0.5s/frame)
+03:54:21 22_mamachecks built in 0s, frames 1182-1226
+03:54:24 22_mamachecks rendered 3 frames in 2s (0.7s/frame)
+03:54:24 23_birthday built in 0s, frames 1227-1301
+03:54:26 23_birthday rendered 3 frames in 2s (0.7s/frame)
+03:54:26 24_kitchen built in 0s, frames 1302-1330
+03:54:27 24_kitchen rendered 3 frames in 1s (0.4s/frame)
+03:54:27 25_keks built in 0s, frames 1331-1380
+03:54:29 25_keks rendered 3 frames in 1s (0.5s/frame)
+03:54:29 26_keksceil built in 0s, frames 1381-1476
+03:54:30 26_keksceil rendered 3 frames in 1s (0.4s/frame)
+03:54:30 27_mamalaugh built in 0s, frames 1477-1541
+03:54:31 27_mamalaugh rendered 3 frames in 1s (0.4s/frame)
+03:54:32 28_rattle built in 0s, frames 1542-1642
+03:54:33 28_rattle rendered 3 frames in 2s (0.6s/frame)
+03:54:33 29_ruck1 built in 0s, frames 1643-1661
+03:54:35 29_ruck1 rendered 3 frames in 2s (0.6s/frame)
+03:54:35 30_ruck2 built in 0s, frames 1662-1680
+03:54:37 30_ruck2 rendered 3 frames in 2s (0.6s/frame)
+03:54:37 31_ruck3 built in 0s, frames 1681-1699
+03:54:39 31_ruck3 rendered 3 frames in 1s (0.4s/frame)
+03:54:39 32_screwfloor built in 0s, frames 1700-1771
+03:54:40 32_screwfloor rendered 3 frames in 1s (0.4s/frame)
+03:54:40 33_teeth built in 0s, frames 1772-1831
+03:54:41 33_teeth rendered 3 frames in 1s (0.4s/frame)
+03:54:42 34_scared built in 0s, frames 1832-1906
+03:54:43 34_scared rendered 3 frames in 1s (0.5s/frame)
+03:54:43 35_lena built in 0s, frames 1907-1968
+03:54:45 35_lena rendered 3 frames in 2s (0.8s/frame)
+03:54:46 36_threescrews built in 0s, frames 1969-2016
+03:54:48 36_threescrews rendered 3 frames in 2s (0.7s/frame)
+03:54:48 37_stayawake built in 0s, frames 2017-2066
+03:54:50 37_stayawake rendered 3 frames in 2s (0.7s/frame)
+03:54:50 38_fallsasleep built in 0s, frames 2067-2110
+03:54:52 38_fallsasleep rendered 3 frames in 2s (0.7s/frame)
+03:54:52 39_wakehigh built in 0s, frames 2111-2189
+03:54:55 39_wakehigh rendered 3 frames in 2s (0.8s/frame)
+03:54:55 40_lookdown built in 0s, frames 2190-2263
+03:54:58 40_lookdown rendered 3 frames in 2s (0.8s/frame)
+03:54:58 41_slidesout built in 0s, frames 2264-2328
+03:55:00 41_slidesout rendered 3 frames in 2s (0.7s/frame)
+03:55:00 42_rising built in 0s, frames 2329-2364
+03:55:02 42_rising rendered 3 frames in 2s (0.6s/frame)
+03:55:02 43_pastmayor built in 0s, frames 2365-2424
+03:55:04 43_pastmayor rendered 3 frames in 2s (0.7s/frame)
+03:55:04 44_pastsmoke built in 0s, frames 2425-2465
+03:55:07 44_pastsmoke rendered 3 frames in 2s (0.7s/frame)
+03:55:07 45_pastbecker built in 0s, frames 2466-2534
+03:55:09 45_pastbecker rendered 3 frames in 2s (0.7s/frame)
+03:55:09 46_scream built in 0s, frames 2535-2563
+03:55:11 46_scream rendered 3 frames in 2s (0.5s/frame)
+03:55:11 47_nobodywide built in 0s, frames 2564-2614
+03:55:14 47_nobodywide rendered 3 frames in 3s (0.9s/frame)
+03:55:14 48_polestops built in 0s, frames 2615-2659
+03:55:16 48_polestops rendered 3 frames in 1s (0.5s/frame)
+03:55:16 49_darkbelow built in 0s, frames 2660-2731
+03:55:17 49_darkbelow rendered 3 frames in 2s (0.6s/frame)
+03:55:18 50_ruckA built in 0s, frames 2732-2749
+03:55:19 50_ruckA rendered 3 frames in 2s (0.5s/frame)
+03:55:19 51_ruckB built in 0s, frames 2750-2770
+03:55:21 51_ruckB rendered 3 frames in 2s (0.6s/frame)
+03:55:21 52_pulled built in 0s, frames 2771-2832
+03:55:23 52_pulled rendered 3 frames in 2s (0.5s/frame)
+03:55:23 53_intohole built in 0s, frames 2833-2863
+03:55:25 53_intohole rendered 3 frames in 2s (0.7s/frame)
+03:55:25 54_ontobed built in 0s, frames 2864-2916
+03:55:27 54_ontobed rendered 3 frames in 2s (0.7s/frame)
+03:55:28 55_keksreveal built in 0s, frames 2917-3002
+03:55:29 55_keksreveal rendered 3 frames in 2s (0.6s/frame)
+03:55:30 56_kekslegs built in 0s, frames 3003-3046
+03:55:31 56_kekslegs rendered 3 frames in 1s (0.4s/frame)
+03:55:31 57_kekslook built in 0s, frames 3047-3086
+03:55:33 57_kekslook rendered 3 frames in 2s (0.8s/frame)
+03:55:33 58_realize built in 0s, frames 3087-3134
+03:55:35 58_realize rendered 3 frames in 2s (0.7s/frame)
+03:55:36 59_neverheld built in 0s, frames 3135-3178
+03:55:38 59_neverheld rendered 3 frames in 2s (0.7s/frame)
+03:55:38 60_catch built in 0s, frames 3179-3300
+03:55:40 60_catch rendered 3 frames in 2s (0.7s/frame)
+03:55:40 61_dawn built in 0s, frames 3301-3353
+03:55:41 61_dawn rendered 3 frames in 1s (0.4s/frame)
+03:55:41 62_sleepsday built in 0s, frames 3354-3398
+03:55:43 62_sleepsday rendered 3 frames in 1s (0.5s/frame)
+03:55:43 63_checkagain built in 0s, frames 3399-3470
+03:55:45 63_checkagain rendered 3 frames in 2s (0.7s/frame)
+03:55:45 64_bedside built in 0s, frames 3471-3583
+03:55:47 64_bedside rendered 3 frames in 2s (0.7s/frame)
+03:55:48 65_finalwide built in 0s, frames 3584-3636
+03:55:50 65_finalwide rendered 3 frames in 3s (0.9s/frame)
+03:55:51 66_erschon built in 0s, frames 3637-3686
+03:55:53 66_erschon rendered 3 frames in 2s (0.7s/frame)
+03:56:52 01_intro built in 0s, frames 1-48
+03:56:54 01_intro rendered 3 frames in 2s (0.7s/frame)
+03:56:55 05_bracket built in 0s, frames 227-260
+03:56:57 05_bracket rendered 3 frames in 2s (0.7s/frame)
+03:56:57 10_snore built in 0s, frames 464-514
+03:56:59 10_snore rendered 3 frames in 2s (0.6s/frame)
+03:56:59 13_babies built in 0s, frames 647-696
+03:57:00 13_babies rendered 3 frames in 2s (0.6s/frame)
+03:57:01 14_becker built in 0s, frames 697-797
+03:57:02 14_becker rendered 3 frames in 2s (0.5s/frame)
+03:57:02 15_nutloose built in 0s, frames 798-876
+03:57:04 15_nutloose rendered 3 frames in 2s (0.7s/frame)
+03:57:04 21_kidscrews built in 0s, frames 1098-1181
+03:57:06 21_kidscrews rendered 3 frames in 1s (0.5s/frame)
+03:57:06 22_mamachecks built in 0s, frames 1182-1226
+03:57:08 22_mamachecks rendered 3 frames in 2s (0.8s/frame)
+03:57:08 36_threescrews built in 0s, frames 1969-2016
+03:57:10 36_threescrews rendered 3 frames in 2s (0.7s/frame)
+03:57:11 40_lookdown built in 0s, frames 2190-2263
+03:57:13 40_lookdown rendered 3 frames in 2s (0.8s/frame)
+03:57:13 46_scream built in 0s, frames 2535-2563
+03:57:15 46_scream rendered 3 frames in 2s (0.5s/frame)
+03:57:15 55_keksreveal built in 0s, frames 2917-3002
+03:57:17 55_keksreveal rendered 3 frames in 2s (0.7s/frame)
+03:57:17 56_kekslegs built in 0s, frames 3003-3046
+03:57:19 56_kekslegs rendered 3 frames in 2s (0.7s/frame)
+03:57:19 57_kekslook built in 0s, frames 3047-3086
+03:57:21 57_kekslook rendered 3 frames in 2s (0.7s/frame)
+03:57:22 59_neverheld built in 0s, frames 3135-3178
+03:57:24 59_neverheld rendered 3 frames in 2s (0.7s/frame)
+03:57:24 60_catch built in 0s, frames 3179-3300
+03:57:26 60_catch rendered 3 frames in 2s (0.7s/frame)
+03:57:52 01_intro built in 0s, frames 1-48

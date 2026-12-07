@@ -11,7 +11,7 @@ _mats = {}
 
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    _mats.clear()
+    _mats.clear(); _box_mesh.clear(); _prim.clear()
 
 def mat(name, color, rough=0.55, emit=None, strength=0.0, metal=0.0, alpha=1.0, spec=0.4):
     key = name
@@ -96,35 +96,45 @@ def setmat(o, m):
     o.material_slots[0].link = 'OBJECT'
     o.material_slots[0].material = m
 
-def cyl(name, r, h, loc=(0, 0, 0), m=None, parent=None, rot=(0, 0, 0), verts=24):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=loc, rotation=rot, vertices=verts)
-    o = bpy.context.object
-    o.name = name
-    bpy.ops.object.shade_smooth()
+_prim = {}
+def _prim_mesh(kind, a, b, n):
+    k = (kind, round(a, 4), round(b, 4), n)
+    if k in _prim:
+        return _prim[k]
+    import bmesh
+    me = bpy.data.meshes.new(f'{kind}_{a}_{b}')
+    bm = bmesh.new()
+    if kind == 'cyl':
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=n, radius1=a, radius2=a, depth=b)
+    elif kind == 'cone':
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=n, radius1=a, radius2=0.0, depth=b)
+    else:
+        bmesh.ops.create_uvsphere(bm, u_segments=n, v_segments=max(4, n // 2), radius=a)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    if kind in ('cyl', 'cone'):
+        # keep caps flat-looking: auto smooth by angle is not needed for these sizes
+        pass
+    _prim[k] = me
+    return me
+
+def _prim_obj(name, me, loc, m, parent, rot=(0, 0, 0), scale=(1, 1, 1)):
+    o = bpy.data.objects.new(name, me)
+    o.location = loc; o.rotation_euler = rot; o.scale = scale
+    link(o)
     if m: setmat(o, m)
-    if parent:
-        o.parent = parent; o.location = loc
+    if parent: o.parent = parent
     return o
+
+def cyl(name, r, h, loc=(0, 0, 0), m=None, parent=None, rot=(0, 0, 0), verts=24):
+    return _prim_obj(name, _prim_mesh('cyl', r, h, verts), loc, m, parent, rot)
 
 def sphere(name, r, loc=(0, 0, 0), m=None, parent=None, scale=(1, 1, 1), seg=16):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=seg, ring_count=seg // 2)
-    o = bpy.context.object
-    o.name = name
-    o.scale = scale
-    bpy.ops.object.shade_smooth()
-    if m: setmat(o, m)
-    if parent:
-        o.parent = parent; o.location = loc
-    return o
+    return _prim_obj(name, _prim_mesh('sph', r, 0, seg), loc, m, parent, scale=scale)
 
 def cone(name, r, h, loc=(0, 0, 0), m=None, parent=None, rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cone_add(radius1=r, depth=h, location=loc, rotation=rot, vertices=24)
-    o = bpy.context.object; o.name = name
-    bpy.ops.object.shade_smooth()
-    if m: setmat(o, m)
-    if parent:
-        o.parent = parent; o.location = loc
-    return o
+    return _prim_obj(name, _prim_mesh('cone', r, h, 24), loc, m, parent, rot)
 
 def text(name, s, loc, size=0.5, m=None, rot=(R(90), 0, 0), parent=None, font=None):
     cu = bpy.data.curves.new(name, 'FONT')
