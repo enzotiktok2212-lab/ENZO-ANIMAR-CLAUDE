@@ -1,23 +1,23 @@
-[sad] In dieser Stadt dürfen alle raus. Nur ich nicht.
+[sad] In diesem Dorf darf jedes Kind raus. Nur ich nicht.
 [excited][shouting][very fast] HUSS! HUSS! [very fast] HUSS!
-[cheerfully] Ich bin Malte, [sighs] und meine Mama lässt mich nie raus.
-[wistful] Meine Freunde gehen zum Spielplatz und an den See,
-und ich sehe ihnen von meinem Fenster aus zu.
+[cheerfully] Ich heiße Linus, [sighs] und meine Mama lässt mich keinen Schritt vor die Tür.
+[wistful] Meine Freunde fahren mit dem Rad zum Freibad und kicken auf dem Bolzplatz,
+[sad] und ich drücke mir am Fenster die Nase platt.
 [hopeful] „Darf ich raus?" [firmly] „Nein."
-[pleading] „Und wenn ich ganz brav bin?" [firmly] „Auch nicht."
-[sad] Also saß ich den ganzen Tag am Fenster
-[curious] und sah die ganze Stadt: jede Straße, jede Abkürzung.
-[mocking] Malte, der vom Fenster.
+[pleading] „Und wenn ich mein Zimmer aufräume?" [firmly] „Trotzdem nicht."
+[mischievously] Also hab ich mir ein Fernglas geschnappt
+[curious] und jeden Tag das ganze Dorf beobachtet: jeden Weg, jedes Loch im Zaun.
+[mocking] Im Dorf hieß ich nur noch: Fenster-Linus.
 [excited][shouting][very fast] HUSS! HUSS! [very fast] HUSS!
-[serious] Eines Tages war die kleine Schwester meines Freundes verschwunden.
-[worried] Die ganze Stadt hat sie gesucht, aber niemand hat sie gefunden.
-[gasps] Doch dann fiel es mir ein.
-[excited] Von meinem Fenster aus hatte ich sie immer durch die Gasse hinter der Bäckerei laufen sehen,
-bis zur alten Weide am Bach.
-[pleading] Ich habe Mama angefleht, [surprised] und zum ersten Mal ließ sie mich raus.
-[determined] Ich rannte durch die Abkürzung, die nur ich kannte,
-[relieved] und da war sie: versteckt in der alten Weide.
-[proudly] Seit diesem Tag sagt keiner mehr „der vom Fenster" zu mir.
-Jetzt bin ich der, der die ganze Stadt kennt.
+[serious] Eines Abends war Emil weg, der kleine Bruder von meiner Freundin Hanna.
+[worried] Das ganze Dorf hat mit Taschenlampen gesucht, aber keiner hat ihn gefunden.
+[whispers] Doch ich wusste etwas.
+[excited] Durch mein Fernglas hatte ich ihn immer durch das Loch im Zaun hinter der Scheune kriechen sehen,
+bis zum alten Hochsitz am Waldrand.
+[pleading] Ich hab Mama angebettelt, [surprised] und zum allerersten Mal hat sie Ja gesagt.
+[determined] Ich rannte durch das Maisfeld, den Weg, den nur ich kannte,
+[relieved] und da saß er: eingeschlafen oben auf dem Hochsitz.
+[proudly] Seitdem sagt niemand mehr Fenster-Linus zu mir.
+Jetzt bin ich der, der jeden Winkel im Dorf kennt.
 [happy] Und Mama lässt mich endlich raus.
-[firmly] Aber um Punkt acht: rein!
+[firmly] Aber wenn die Laternen angehen, bin ich zu Hause!
