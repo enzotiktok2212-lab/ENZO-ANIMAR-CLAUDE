@@ -1,4 +1,4 @@
-# Sobrenomes 4 — «Júnior, Jesus, Soares… Castelo» (remake @mud.and.crowns, 27 s)
+# Sobrenomes 4 — «Júnior, Jesus, Soares… Campos» (remake @mud.and.crowns, 27 s)
 
 Referência: `referencia-en.txt` (Young → Thomas → Perez → Taylor → Wright → Ward). Voz: Will (ElevenLabs), o usuário grava.
 
@@ -16,9 +16,54 @@ Fernandes, Gonçalves. Curto: Ferraz, Caldeira, Oliveira, Souza, Pereira, Carval
 Ribeiro, Gomes, Martins, Almeida, Alves. Parte 3: Rocha, Dias, Vieira, Barros, Teixeira, Chaves, Leão, Fidalgo.
 Rascunhos: Pinto, Carneiro, Cordeiro, Leitão, Calado, Freitas, Nunes, Mendes, Gallo, Assis, Barbeiro, Copeiro,
 Marechal, Freire, Malheiros, Moraes, Guimarães, Peixoto, Henriques, Castro.
-**Parte 4 (este, v2): Júnior, Jesus, Soares, Barreto, Carreira, Castelo.** Livres pra um próximo: Araújo, Campos, Neto, Miranda, Pires.
+**Parte 4 (este, v2): Júnior, Jesus, Soares, Barreto, Carreira, Castelo.** v3 soma Araújo, Barbosa, Batista, Marques, Campos. Livres: Neto, Miranda, Pires.
 
-## Roteiro v2 (vigente, 2026-12-07) — com os sobrenomes que o usuário sugeriu
+## Roteiro v3 (vigente, 2026-12-07) — 1 minuto: as 6 situações da referência + 5 inventadas
+
+Pedido do usuário: o vídeo tem que ter **1 minuto**; depois das situações da referência, inventar mais no estilo do que
+já funcionou (parte 1: uma linha por sobrenome, «parece uma coisa e é outra», «ninguém era rei», cidade/nome famoso,
+virada seca). Bloco 1 = as 6 situações na ordem da referência; bloco 2 = 5 sobrenomes novos, do mais usado pro menos usado.
+~175 palavras → ~60–63 s.
+
+[curious] Se o seu sobrenome é Júnior… [short pause] tinha dois Joões na mesma casa. [playful] E você era o mais novo.
+
+[curious] Jesus? Lembra? [short pause] Muitas vezes vinha do batismo, não do pai. [amused] Por isso tem dois «de Jesus» na mesma rua… [deadpan] e nenhum é parente.
+
+[informative] Soares? Filho do Soeiro… [short pause] que, pra muito historiador, queria dizer porqueiro. [mischievously] Mas tem Soares que jura que é nome de guerreiro bárbaro.
+
+[playful] Barreto? Vem de barrete, o gorro. Sua família vestia a cabeça da vila inteira… [amused] e até hoje tem Barreto que não sai de casa sem boné.
+
+[curious] E Carreira? Era o caminho dos carros de boi… [short pause] sua família vivia de fazer e consertar roda. [sarcastic] Por isso todo Carreira jura que dirige bem. [deadpan] Jura.
+
+[mysterious] E se for Castelo… seu antepassado era o vigia da muralha, acordado a noite inteira. [short pause] [amused] E tem Castelo que continua: de madrugada… vigiando a vida dos outros no celular.
+
+[curious] Araújo? Parece nome tupi… [short pause] [deadpan] mas veio de um castelinho na fronteira com a Espanha.
+
+[amused] Barbosa? Queria dizer barbuda. [short pause] [deadpan] A família inteira.
+
+[disgusted] Batista? Homenagem a São João Batista… [short pause] aquele que comia gafanhoto.
+
+[playful] Marques? Desculpa… ninguém era marquês. Era só o filho do Marcos.
+
+[dramatic] E Campos? Era o roceiro, que morava fora da vila, no meio do mato… [short pause] [impressed] e hoje é o nome da cidade mais chique da serra.
+
+### Bloco 2 — cenas
+
+| Sobrenome | Imagem | Placa |
+|---|---|---|
+| Araújo | Cocar e arco caem em cima da placa → «ERRADO» carimbado; zoom out: castelinho de pedra com bandeirinhas de Portugal e Espanha | ARAÚJO = CASTELO DA FRONTEIRA |
+| Barbosa | Família posando pra retrato; poof: todos com barbão, inclusive a avó e o bebê | BARBOSA = BARBUDA |
+| Batista | Santo no deserto pega um gafanhoto, «CROC!»; personagem faz cara de nojo | BATISTA = JOÃO BATISTA |
+| Marques | Rapaz com coroa e capa no trono; coroa cai, aparece o pai Marcos com o avental | MARQUES = FILHO DO MARCOS |
+| Campos | Roceiro com enxada no campo de milho; transição de serra com névoa → praça de chalés com fondue | CAMPOS = O ROCEIRO |
+
+Fatos (bloco 2): Araújo = topônimo, castelo/lugar de Araújo (Lobios, Ourense, fronteira galego-portuguesa). Barbosa =
+alcunha/topônimo ligado a *barba* («barbuda»). Batista = devoção a São João Batista (Mt 3,4: gafanhotos e mel). Marques
+= patronímico de Marcos. Campos = quem morava nos campos; Campos do Jordão (SP), a cidade da serra.
+
+---
+
+## Roteiro v2 (substituída, 2026-12-07) — com os sobrenomes que o usuário sugeriu
 
 O usuário pediu pra conferir Gomes, Júnior, Soares, Lopes, Jesus, Campos, Gonçalves, Reis e Araújo e escolher os
 melhores. Já usados: Gomes, Lopes, Gonçalves, Reis. Dos livres, os que encaixam nas situações da referência:
