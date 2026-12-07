@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------- the cover (not part of the timeline)
 // «Sobrenomes 5» (v2, pedido do usuário: outra fonte e estilo, ~3 sobrenomes na capa): o bispo no caldeirão em primeiro
 // plano, praia desfocada atrás; título em Luckiest Guy inclinado com relevo 3D (SOBRENOME em ouro) e TRÊS etiquetas de
-// sobrenome em Lilita One com ícone (PIMENTA = VALE OURO, LEITE = INTOLERANTE, BISPO = FOI COMIDO). Fontes em fonts/
+// sobrenome em Lilita One com ícone, e os personagens de cada um fazendo sua ação: Pimenta morde a pimenta e solta fogo,
+// Leite bebe leite e fica verde, o Bispo está no caldeirão. Fontes em fonts/
 // (instalar em ~/.fonts antes de tools/cover.mjs). ZONAS SEGURAS (TikTok): título e rosto entre y 280 e 1480, nada em x > 940.
 function drawCover(cv) {
   const main = cv.getContext('2d'); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
@@ -21,6 +22,13 @@ function drawCover(cv) {
   // steam curls
   ctx.save(); ctx.globalAlpha = 0.55; ctx.lineCap = 'round'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 22;
   for (const x of [230, 850]) { ctx.beginPath(); for (let i = 0; i <= 14; i++) { const y = 1330 - i * 22; i ? ctx.lineTo(x + Math.sin(i * 0.5) * 30, y) : ctx.moveTo(x, y); } ctx.stroke(); } ctx.restore();
+  // ---- the two side characters, each doing the action that identifies them (mid-ground, a touch smaller than the bishop)
+  { const p = svHuman(165, 2060, 1.22, P_(C5.pimenta, { eyes: 'closed', mouth: 'o', red: 0.55, brows: 0.3, arms: [[2.9, -0.7], [1.2, 2.2]], hold: (hx, hy) => s5Pepper(hx - 10, hy - 10, 1.3, -0.5) }));
+    { ctx.save(); ctx.translate(p.head[0] + 60, p.head[1] + 80); ctx.rotate(-0.45);   // a cartoon fire breath from his mouth
+      for (const [L, Wd, c] of [[185, 66, '#e0302a'], [148, 45, '#ff8a2a'], [104, 26, '#ffd23f']]) cbShape(cbP.smooth([[0, -Wd * 0.25], [L * 0.45, -Wd], [L * 0.8, -Wd * 0.6], [L, -Wd * 0.9], [L * 0.85, 0], [L, Wd * 0.9], [L * 0.8, Wd * 0.6], [L * 0.45, Wd], [0, Wd * 0.25]]), c, { flat: true, shade: 0, lw: L === 185 ? 7 : 0 });
+      ctx.restore(); } s5Sweat(p, 0.4); }
+  { const l = svHuman(905, 2060, 1.22, P_(C5.leiteNow, { flip: true, eyes: 'wide', mouth: 'wavy', tint: ['#7fd06a', 0.35], brows: 0.4, arms: ['hip', [1.2, 2.2]], hold: (hx, hy) => s5Glass(hx, hy + 20, 1.15, 0.35) }));
+    s5Sweat(l, 0.2); }
   // ---- vignette and the dark bands (top / bottom)
   { const v = ctx.createRadialGradient(540, 980, 480, 540, 980, 1200); v.addColorStop(0, 'rgba(20,5,15,0)'); v.addColorStop(1, 'rgba(20,5,15,0.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
   { const g = ctx.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(12,4,10,0.9)'); g.addColorStop(1, 'rgba(12,4,10,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);
