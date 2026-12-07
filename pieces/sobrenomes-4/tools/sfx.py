@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 101.5
+DUR = 73.4
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -36,7 +36,8 @@ out = np.zeros((int(DUR * SR) + SR, 2))
 USED = []
 def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False):
     """put a sample at time t (s). start/dur cut a part of it; pan -1..1; peak_at: align the loudest 50 ms to t"""
-    x = load(name)
+    try: x = load(name)
+    except Exception as e: print('  (missing, skipped):', name); return
     a = int(start * SR); b = len(x) if dur is None else min(len(x), a + int(dur * SR))
     seg = x[a:b].copy()
     if len(seg) < 10: return
@@ -55,153 +56,128 @@ def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, 
 meta = json.load(open('renders/cuts.json'))
 words = json.load(open('voice/words.json'))
 BEATS = meta['beats']
+import unicodedata
+_n = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum())
 def B(sc, k=0): return [b['t'] for b in BEATS if b['sc'] == sc][k]
-def W(sc, w, k=0):
-    """time of word w (prefix, accents ignored) at or after the k-th beat of scene sc"""
-    import unicodedata
-    n = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalnum())
-    t0 = B(sc, k)
-    for x in words:
-        if x['t0'] >= t0 - 0.05 and n(x['w']).startswith(n(w)): return x['t0']
-    raise KeyError(w)
-
-# ---------------------------------------------------------------- transitions: realistic whooshes, swishes, page turns, shutters…
-WH = 'whooshes-transitions/'
-POOL = {
-    'whip':   [WH + 'air-swipe-whoosh', WH + 'quick-swipe-transition', WH + 'bamboo-swoosh-fast', WH + 'rope-whoosh-short', 'meta:SWSH_Swoosh_OS_01', 'meta:SWSH_Swoosh_OS_03', WH + 'whip-whoosh-snap', WH + 'quick-game-swish-1'],
-    'slide':  [WH + 'soft-sheet-whoosh', 'meta:WHSH_WhooshSmall_OS_01', 'meta:WHSH_WhooshSmall_OS_02', WH + 'rope-slide-swish', WH + 'bamboo-swoosh-light', WH + 'quick-game-swish-2'],
-    'zoom':   [WH + 'metal-tube-whoosh-bright', WH + 'mega-swoosh', 'meta:WHSH_WhooshMedium_OS_01', WH + 'air-whoosh', WH + 'fast-whoosh-sword'],
-    'zoomOut': [WH + 'mega-swoosh-reverse', WH + 'metal-tube-whoosh-deep', 'meta:WHSH_WhooshMedium_OS_02', WH + 'slow-motion-whoosh'],
-    'spin':   [WH + 'spinning-fly-by-whoosh', WH + 'wooden-stick-whoosh', WH + 'bamboo-swoosh-double', WH + 'sword-swish-through-air'],
-    'flash':  ['camera-shutters/dslr-shutter-click', 'camera-shutters/instamatic-film-shutter', 'camera-shutters/vintage-camera-click', 'camera-shutters/nikon-shutter-1'],
-    'glitch': ['glitches-sci-fi/computer-data-glitch-1', 'glitches-sci-fi/digital-static-burst', 'glitches-sci-fi/computer-data-glitch-2'],
-    'pop':    ['pops/pluck-pop', 'pops/drop-pop', 'pops/mouth-pop', 'pops/suction-cup-release', 'pops/cork-pop-single', 'pops/bubble-wrap-pop'],
-    'sparkle': ['notifications-alerts/wind-chime-sparkle', 'notifications-alerts/magic-chime-sparkle', 'meta:UIMisc_BelltreeUp_OS_01'],
-    'page':   ['typing-paper/page-turn', 'typing-paper/book-page-flip', 'typing-paper/map-paper-rustle'],
-    'tick':   ['ui-clicks/ui-scroll-tick', 'ui-clicks/ui-toggle', 'ui-clicks/ui-switch-on', 'ui-clicks/button-click'],
-    'thud':   ['impacts-hits/soft-thud-impact', 'impacts-hits/wood-knock-hit', 'impacts-hits/light-hit-tap'],
-    'boing':  ['cartoon-funny/cartoon-boing-short', 'cartoon-funny/boing-jump-short', 'cartoon-funny/slinky-spring-bounce'],
-}
-POOL = {k: [n for n in v if os.path.exists('sfx/' + n.replace('meta:', 'meta-').replace('/', '--') + '.flac') or (not n.startswith('meta:') and LIB and os.path.exists(os.path.join(LIB, n + '.wav')))] for k, v in POOL.items()}
-POOL = {k: v for k, v in POOL.items() if v}
-BY_TYPE = {'curtain': ['slide', 'zoomOut'], 'doors': ['thud', 'slide'], 'shatter': ['glitch', 'thud'], 'pixel': ['glitch', 'tick'], 'dots': ['pop', 'sparkle'],
-           'diamond': ['sparkle', 'pop'], 'ink': ['slide', 'pop'], 'diag': ['whip', 'slide'], 'pushL': ['whip', 'slide'], 'pushUp': ['zoom', 'whip'],
-           'cube': ['spin', 'zoom'], 'paper': ['page', 'slide'], 'card': ['flash', 'whip']}
-LEVEL = {'whip': -13, 'slide': -14, 'zoom': -14, 'zoomOut': -14, 'spin': -14, 'flash': -12, 'glitch': -17, 'pop': -11, 'sparkle': -15, 'page': -11, 'tick': -11, 'thud': -11, 'boing': -15}
-rng = random.Random(29)
-last = []
-for i, c in enumerate(meta['cuts']):
-    cands = [s for fam in BY_TYPE.get(c['type'], ['whip']) for s in POOL.get(fam, [])] or POOL['whip']
-    fam_of = {s: f for f, L in POOL.items() for s in L}
-    rng.shuffle(cands)
-    pick = next((s for s in cands if s not in last), cands[0])
-    last.append(pick); last[:] = last[-7:]
-    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True)
-
-# ---------------------------------------------------------------- scene sounds
-H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
-def bed(name, t0, t1, db, fade=0.4):
-    """a looped ambience between t0 and t1 (6 s takes, crossfaded)"""
-    t = t0; k = 0
-    while t < t1 - 0.2:
-        d = min(6.0, t1 - t + 0.3); place(name, t, db, start=0.0 if k % 2 == 0 else 0.5, dur=d, fade_in=fade if k == 0 else 0.3, fade_out=0.3 if t + d < t1 else fade); t += 5.6; k += 1
 def END(sc, k=0):
     i = [j for j, b in enumerate(BEATS) if b['sc'] == sc][k]
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
-coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
-S = 'sports-games/'; R_ = 'risers-sweeps/'; G = 'glitches-sci-fi/'; V = 'vehicles-horns/'; I = 'impacts-hits/'; P = 'pops/'; A = 'animals/'; T = 'typing-paper/'; U = 'ui-clicks/'; CS = 'camera-shutters/'
-reg = lambda t, db=-13: place(M + 'cash-register-beep', t, db)
-A2 = 'animals/'; HH = 'horror-suspense/'; GW = 'guns-weapons/'; DH = 'doors-household/'; BE = 'booms-explosions/'
-wt = lambda sc, w: W(sc, w)
-# 1 ROCHA (hook): night crickets, the hammer TOC on every beat of his rhythm, the neighbours' shouts, the shoe, the cat
-bed(NW + 'night-crickets-ambience', 0.0, B('pedreira'), -24)
-tNa = W('rocha', 'pedra')
-t = 0.35
-while t < tNa - 0.2:   # the hammer: the scene's rhythm is |sin(5.2 t)| peaking every pi/5.2 s
-    place(I + rng.choice(['hammer-nail-hit', 'pickaxe-mining-hit']), t, -17 + rng.uniform(-2, 1), pan=rng.uniform(-0.3, 0.3)); t += 3.14159 / 5.2
-place(H + 'tired-sigh', W('rocha', 'vila') + 0.4, -15)
-place(DH + 'window-open-close', W('rocha', 'vila') - 0.2, -18); place(A2 + 'dog-howling-singing', W('rocha', 'noite') - 0.3, -24, dur=1.2, fade_out=0.4)
-for k in range(5): place(I + 'pickaxe-mining-hit', tNa + 0.05 + k * 0.286, -12, pan=-0.2 + k * 0.1)
-place('meta:MUSCStngr_VictoryMallet_OS_01', tNa + 0.05, -16, dur=1.0)
-# 2 PEDREIRA: the hammer planted on the rock, the crack, the English "stone", the rolling boulder with guitar
-place(I + 'wood-knock-hit', B('pedreira') + 0.02, -12); place(I + 'heavy-metal-impact', B('pedreira') + 0.65, -17, dur=0.5)
-place(BE + 'firecracker-pop', W('pedreira', 'quer') + 0.2, -16); place(N + 'magic-chime-sparkle', W('pedreira', 'primo') - 0.1, -17, dur=0.8)
-place(I + 'heavy-body-hit', W('pedreira', 'Rolling') - 0.1, -10); place(NW + 'strong-wind', W('pedreira', 'Rolling'), -22, dur=2.0, fade_out=0.5)
-place(H + 'boy-scream', W('pedreira', 'Rolling') + 0.3, -18, dur=0.8)
-# 3 DIAS: the clock tower ticks, the whistle march, the record scratch and the running feet on "Pontualidade"
-for k in range(10): place(U + 'ui-scroll-tick', B('dias') + 0.1 + k * 0.5, -20, pan=(-0.3 if k % 2 else 0.3))
-place(N + 'small-hand-bell', B('dias') + 0.05, -16, dur=1.0); place(N + 'confirmation-ding', W('dias', 'Diogo') - 0.1, -15)
-place(C + 'record-scratch-short', W('dias', 'Pontualidade') - 0.12, -12)
-for k in range(10): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('dias', 'Pontualidade') + k * 0.16, -14, dur=0.18, pan=-0.4 + k * 0.08)
-# 4 VIEIRA: the beach, the shell sparkles, kids laughing, then the "?" woodblock
-bed(NW + 'small-waves-on-beach', B('vieira'), B('santiago'), -22)
-place(N + 'wind-chime-sparkle', B('vieira') + 0.3, -14, dur=1.0); place(C + 'kids-laughing', W('vieira', 'concha') + 0.1, -17, dur=1.2, fade_out=0.3)
-place(C + 'cartoon-woodblock-knock', W('vieira', 'mas') + 0.05, -13)
-# 5 SANTIAGO: a sword, the charge (crowd shout, hooves), then RESPEITA! stamp on the beach
-place(GW + 'sword-unsheathe', B('santiago') + 0.25, -12); place(L + 'protest-crowd-shouting', W('santiago', 'cavaleiros') - 0.1, -17, dur=1.6, fade_out=0.4)
-for k in range(8): place('meta:FEETHmn_ShoeWoodWalk_OS_01', W('santiago', 'gritavam') + k * 0.13, -15, dur=0.15, pan=-0.3 + (k % 2) * 0.6)
-place(I + 'bell-impact-heavy', W('santiago', 'batalha') - 0.05, -16)
-place(NW + 'small-waves-on-beach', W('santiago', 'Então') - 0.1, -24, dur=END('santiago') - W('santiago', 'Então') + 0.1)
-place(I + 'heavy-body-hit', W('santiago', 'Então') + 0.55, -12); place(GW + 'paintball-shot-wood-hit', W('santiago', 'Então') + 0.6, -15)
-# 6 SILVA + BARROS: rustling leaves and boings, the mud splash, the camera flash
-bed(NW + 'forest-birds-ambience', B('silva'), B('teixeira'), -27)
-place(T + 'map-paper-rustle', B('silva') + 0.05, -12, dur=0.7); place(C + 'boing-jump-short', B('silva') + 0.15, -15); place(C + 'cartoon-boing-short', B('silva') + 0.4, -16)
-place(P + 'suction-cup-release', W('silva', 'Barros') + 0.2, -12); place(NW + 'mountain-stream', W('silva', 'Barros') + 0.6, -20, dur=0.6, fade_out=0.3)
-place(I + 'body-drop-on-floor', W('silva', 'Barros') + 1.05, -12); place(H + 'surprised-wah-exclamation', W('silva', 'Barros') + 0.85, -16, dur=0.6)
-place(CS + 'paparazzi-shutters-short', W('silva', 'foto') - 0.05, -12, dur=0.6); place(CS + 'instamatic-film-shutter', W('silva', 'família') + 0.1, -12)
-# 7 TEIXEIRA: watering can, birds, "bom dia"; the crow falls; PERIGO; the goat bleats
-place(NW + 'mountain-stream', B('teixeira') + 0.1, -24, dur=1.0, fade_out=0.3); place(A2 + 'songbird-chirp', B('teixeira') + 0.4, -18, dur=1.0)
-place(HH + 'ghost-flute-howl', B('teixo'), -24, dur=2.0, fade_out=0.6)
-place(A2 + 'blackbird-song', B('teixo') + 0.2, -20, dur=0.4); place(C + 'spooky-ghost-whistle', B('teixo') + 0.55, -18, dur=0.6); place(I + 'body-drop-on-floor', B('teixo') + 0.9, -16)
-place(GW + 'paintball-shot-wood-hit', W('teixo', 'venenosa') - 0.5, -14)
-place(A2 + 'goat-bleat', W('teixo', 'Europa') - 0.2, -14, dur=1.0); place(H + 'surprised-wah-exclamation', W('teixo', 'Europa') + 0.2, -17, dur=0.6)
-# 8 ARCOS: bows released, arrows thunk into the targets, the "na mosca" chime
-for k in range(3): place(WH + 'sword-swish-through-air', B('arcos') + 0.55 + k * 0.85, -15, dur=0.5); place(GW + 'paintball-shot-wood-hit', B('arcos') + 0.75 + k * 0.85, -13)
-place(GW + 'paintball-shot-wood-hit', W('arcos', 'parece') - 0.6, -11); place(N + 'success-chime', W('arcos', 'parece') - 0.5, -15)
-place(C + 'party-horn-blower', W('arcos', 'maior') - 0.05, -18)
-# 9 CHAVES: the barrel lid pops, the key sparkles
-place(P + 'cork-pop-single', B('chaves') + 0.35, -10); place(C + 'cartoon-boing', B('chaves') + 0.45, -17)
-place(N + 'magic-chime-sparkle', W('chaves', 'menino') - 0.1, -14, dur=1.0)
-# 10 TERMAS: water, "aaah", a jump out — too hot; the Colosseum fanfare
-bed(NW + 'mountain-stream', B('termas'), W('termas', 'imperadores') - 0.2, -24)
-place(H + 'tired-sigh', B('termas') + 0.3, -13); place(H + 'boy-scream', W('termas', 'quentes') - 0.3, -16, dur=0.6); place(NW + 'ocean-waves', W('termas', 'quentes') - 0.25, -20, dur=0.8, fade_out=0.3)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('termas', 'Coliseu') - 0.05, -13, dur=1.2); place(L + 'small-audience-applause', W('termas', 'Coliseu'), -24, dur=1.0, fade_out=0.3)
-# 11 LEÃO: marching feet, the hammer on the sign, the stone wearing (sand), the chatter
-for k in range(16): place('meta:FEETHmn_ShoeWoodWalk_OS_01', B('leao') + 0.05 + k * 0.32, -17, dur=0.2, pan=-0.3 + (k % 2) * 0.6)
-place(I + 'hammer-nail-hit', W('leao', 'Legio') - 0.1, -15); place(I + 'hammer-nail-hit', W('leao', 'Legio') + 0.3, -15)
-place(NW + 'strong-wind', W('leao', 'gasta') - 0.1, -22, dur=1.6, fade_out=0.5)
-place(L + 'crowd-chatter-walla', W('leao', 'falando') - 0.3, -15, dur=1.4, fade_out=0.3)
-# 12 RECEITA: a gulp, the stamp PÁ!, money flying, the cash register
-place(C + 'cartoon-woodblock-knock', B('receita') + 0.3, -15); place(DH + 'door-knock-three-times', B('receita') + 0.05, -20, dur=0.8)
-place(I + 'heavy-body-hit', W('receita', 'Nem') + 0.6, -10); place(T + 'book-page-flip', W('receita', 'Nem') + 0.55, -14)
-place(M + 'coins-falling', W('receita', 'Receita') - 0.1, -15); place(M + 'cash-register-beep', W('receita', 'Federal') + 0.1, -13)
-# 13 FIDALGO: drum roll is in the music; the curtains, a fanfare at "Fidalgo", the boing fall, the laugh; ISENTO stamp and coins
-place(WH + 'soft-sheet-whoosh', B('fidalgo') + 0.2, -14, dur=0.9)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('fidalgo', 'Fidalgo') - 0.05, -12, dur=1.2); place(L + 'small-audience-applause', W('fidalgo', 'Fidalgo'), -22, dur=1.0, fade_out=0.3)
-place(N + 'confirmation-ding', W('fidalgo', 'alguém') - 0.05, -15)
-place(C + 'cartoon-boing', W('fidalgo', 'baixinho') - 0.1, -14); place(C + 'kids-laughing', W('fidalgo', 'existia') - 0.3, -20, dur=0.9, fade_out=0.3)
-place(I + 'heavy-body-hit', W('fidalgo', 'vantagem') + 0.6, -12); place(M + 'coins-handful', W('fidalgo', 'imposto') - 0.1, -14); coin(W('fidalgo', 'imposto') + 0.4)
-# 14 SETE: pops as the boys pop up, kids cheering, the bill tears
-for k in range(7): place(P + rng.choice(['pluck-pop', 'drop-pop', 'mouth-pop']), B('sete') + 0.3 + k * 0.22, -15, pan=-0.45 + k * 0.15)
-place(A2 + 'cow-moo', B('sete') + 0.1, -26, dur=0.8, fade_out=0.3)
-place(L + 'kids-screaming-playing', W('sete', 'meninos') - 0.1, -19, dur=1.4, fade_out=0.4); place(T + 'map-paper-rustle', W('sete', 'zero') - 0.05, -10, dur=0.5)
-place(C + 'party-horn-long-blow', W('sete', 'imposto') + 0.1, -18, dur=0.9)
-# 15 PADRE: church ambience (bell far away), slurp, the POOF, the PADRE stamp
-place(HH + 'church-bell-ringing', B('padre') + 0.1, -26, dur=1.6, fade_out=0.5)
-place(N + 'wind-chime-sparkle', W('padre', 'família') - 0.2, -15, dur=1.0); place(P + 'cork-pop-single', W('padre', 'Mas') + 0.05, -11); place(WH + 'air-whoosh', W('padre', 'Mas') + 0.05, -18, dur=0.5)
-place(I + 'heavy-body-hit', W('padre', 'Era') + 0.05, -12); place(C + 'cartoon-woodblock-knock', W('padre', 'Sem') + 0.05, -15); place(C + 'cartoon-woodblock-knock', W('padre', 'filhos') - 0.2, -15)
-# 16 SINO: the bell — real heavy bell hits on DONG, the town rises (crowd), the fireworks
-place(HH + 'church-bell-ringing', W('sino', 'tocou') - 0.1, -11, dur=2.4, fade_out=0.6); place(I + 'bell-impact-heavy', W('sino', 'sino') - 0.05, -10)
-place(L + 'protest-crowd-shouting', W('sino', 'México') - 0.2, -14, dur=2.0, fade_out=0.5); place(L + 'outdoor-show-applause', W('sino', 'levantou') - 0.2, -20, dur=1.6, fade_out=0.5)
-for k in range(5): place(BE + 'firecracker-pop', B('pai') + 0.2 + k * 0.6, -19, pan=-0.4 + k * 0.2)
-place(L + 'teens-cheering-yeah', B('pai') + 0.2, -19, dur=1.2, fade_out=0.3); place(C + 'boing-jump-short', W('pai', 'virou') - 0.1, -16)
-# 17 SETEMBRO: calendar pages flipping, the high-five, the bell again with the crowd, the final stinger
-for k in range(8): place(T + rng.choice(['page-turn', 'book-page-flip']), B('setembro') + 0.05 + k * 0.1, -18, dur=0.15, pan=0.3)
-place(GW + 'paintball-shot-wood-hit', W('setembro', 'nosso') + 0.5, -13); place(N + 'success-chime', W('setembro', 'Sete') - 0.05, -15)
-place(HH + 'church-bell-ringing', W('setembro', 'presidente') + 0.2, -13, dur=DUR - W('setembro', 'presidente') - 0.3, fade_out=0.8)
-place(L + 'bar-concert-applause', W('setembro', 'presidente'), -20, dur=DUR - W('setembro', 'presidente') - 0.2, fade_out=0.8)
-for k in range(4): place(BE + 'firecracker-pop', W('setembro', 'presidente') + 0.4 + k * 0.7, -21, pan=-0.3 + k * 0.2)
-place(I + 'bell-impact-heavy', W('setembro', 'sino') - 0.05, -9)
+def W(sc, w, nth=0):
+    """time of the nth word starting with w (accents/case ignored) at or after the beat of scene sc"""
+    t0 = B(sc); k = 0
+    for x in words:
+        if x['t0'] >= t0 - 0.05 and _n(x['w']).startswith(_n(w)):
+            if k == nth: return x['t0']
+            k += 1
+    raise KeyError(w)
+
+SCENE_T = []   # every scene sound's time: a transition sound is skipped when one is close (never two hits at once)
+def S_(name, t, db=-14.0, **k):
+    SCENE_T.append(t); place(name, t, db, **k)
+def bed(name, t0, t1, db, fade=0.4):
+    """a looped ambience between t0 and t1 (6 s takes, crossfaded) — not counted as a hit"""
+    t = t0; k = 0
+    while t < t1 - 0.2:
+        d = min(6.0, t1 - t + 0.3); place(name, t, db, start=0.0 if k % 2 == 0 else 0.5, dur=d, fade_in=fade if k == 0 else 0.3, fade_out=0.3 if t + d < t1 else fade); t += 5.6; k += 1
+
+AN = 'animals/'; C = 'cartoon-funny/'; CS = 'camera-shutters/'; DH = 'doors-household/'; HH = 'horror-suspense/'; H = 'human-reactions/'
+I = 'impacts-hits/'; L = 'laughs-applause/'; NA = 'notifications-alerts/'; NW = 'nature-weather/'; P = 'pops/'; R_ = 'risers-sweeps/'; T = 'typing-paper/'; WH = 'whooshes-transitions/'
+
+# ---------------------------------------------------------------- scene sounds (few, spaced, each recording once)
+# the opening punch-in zoom: a fast whoosh into a deep drum hit
+S_(WH + 'mega-swoosh', 0.18, -13, dur=0.6, peak_at=True); S_(I + 'deep-tom-drum-hit', 0.27, -12)
+# 1 JÚNIOR: the kitchen fire; the father pops in; «OI? OI?»; the ruffle sparkle
+bed(NW + 'fireplace-crackling', 0.0, B('espelho'), -29)
+S_(P + 'cork-pop-double', W('doisJoao', 'dois') - 0.05, -13)
+S_(C + 'cartoon-boing-short', W('doisJoao', 'casa') + 0.05, -15)
+S_(NA + 'wind-chime-sparkle', W('maisNovo', 'novo') - 0.1, -17, dur=1.0)
+# 2 JESUS: «Lembra?» question sting; the baptism water; the crossed-out father; the high five; the stamp
+S_(NA + 'question-prompt', W('espelho', 'Lembra') + 0.05, -15)
+S_(DH + 'water-pour-into-mug', W('batismo', 'batismo') - 0.15, -17, dur=1.0, fade_out=0.3)
+S_(C + 'fail-buzzer-toy', W('batismo', 'pai') - 0.02, -17)
+S_(C + 'face-slap', W('ruaJesus', 'nenhum') - 0.05, -12)
+S_(I + 'punch-impact-dry', W('ruaJesus', 'parente') - 0.05, -13)
+# 3 SOARES: rooster at the farm; the historian's book; the poof into the pigsty, the pigs; the barbarian dream roar; the pig steals the helmet
+S_(AN + 'rooster-crowing', B('soeiro') + 0.15, -24, dur=1.4, fade_out=0.4)
+S_(T + 'book-page-flip', W('porqueiro', 'historiador') - 0.1, -14)
+S_(P + 'champagne-cork-pop', W('porqueiro', 'porqueiro') - 0.15, -14); S_(C + 'pig-grunt-impression', W('porqueiro', 'porqueiro') + 0.35, -14, dur=1.0)
+bed(NW + 'strong-wind', W('barbaro', 'guerreiro') - 0.1, B('barbaro') + 0.0 + (W('barbaro', 'bárbaro') - B('barbaro')) + 0.5, -24)
+S_(HH + 'monster-grunt', W('barbaro', 'bárbaro') - 0.05, -15, dur=0.9)
+S_(C + 'squeaky-toy-squeeze', W('barbaro', 'bárbaro') + 0.6, -16)
+# 4 BARRETO: scissors, the cap lands; the shop bell, two soft plops; the tug of war
+S_(T + 'scissors-cut', W('chapelaria', 'barrete') - 0.05, -13)
+S_(P + 'pluck-pop', W('chapelaria', 'gorro') - 0.02, -14)
+S_(NA + 'shop-door-chime', B('cabecas') + 0.15, -18, dur=1.0)
+for k, tt in enumerate([1.2, 2.3]): S_(P + ('mouth-pop' if k == 0 else 'drop-pop'), B('cabecas') + tt, -17, pan=-0.2 + 0.4 * k)
+S_(C + 'cartoon-spring-twang-long', W('bone', 'não') + 0.05, -16, dur=1.0)
+# 5 CARREIRA: the ox and the creaking cart; the wheelwright's hammer (3 hits); TENSION: the clock ticks before the crash; crash; «Jura.» crickets
+S_(AN + 'cow-moo', B('estrada') + 0.2, -22, dur=1.2, fade_out=0.4)
+place(HH + 'creaking-door-slow', B('estrada') + 0.8, -25, dur=1.6, fade_out=0.5)
+for k in range(3): S_(I + 'hammer-nail-hit', B('rodas') + (k + 1) / 2.2, -15 - k, pan=0.15)
+place(HH + 'clock-ticking-tension', B('dirige') + 0.05, -14, dur=W('dirige', 'dirige') + 0.6 - B('dirige') - 0.05, fade_out=0.05)
+S_(I + 'plate-smash-hit', W('dirige', 'dirige') + 0.6, -12); S_(C + 'body-fall-thud', W('dirige', 'dirige') + 0.75, -15)
+S_(C + 'crickets-awkward-silence', W('dirige', 'jura', 1) - 0.05, -18, dur=1.0, fade_out=0.4)
+# 6 CASTELO: TENSION — wind on the wall and a slow heartbeat (louder), it races at «acordado»; the cat; then the 3 a.m. phone and the owl
+bed(HH + 'howling-wind-chimney', B('muralha'), B('celular'), -27)
+place(HH + 'heartbeat-slow', B('muralha') + 0.05, -11, dur=W('muralha', 'acordado') - B('muralha') - 0.05, fade_out=0.1)
+place(HH + 'heartbeat-fast', W('muralha', 'acordado') - 0.05, -11, dur=W('muralha', 'inteira') - W('muralha', 'acordado'), fade_out=0.2)
+S_(AN + 'cat-meow', W('muralha', 'inteira') + 0.1, -14)
+S_(NA + 'notification-ping-3', W('celular', 'vigiando') - 0.05, -17)
+S_(AN + 'owl-hoot', W('celular', 'celular') - 0.05, -18, dur=1.2, fade_out=0.3)
+# 7 ARAÚJO: the feather headdress flaps down; the record scratch on «mas»
+S_(WH + 'wings-flap-whoosh', W('araujo', 'tupi') - 0.25, -16)
+S_(C + 'record-scratch-short', W('araujo', 'mas') - 0.1, -12)
+# 8 BARBOSA: the old flash on «barbuda», another on «família», a toddler giggle
+S_(CS + 'old-flash-camera', W('barbosa', 'barbuda') - 0.05, -13)
+S_(CS + 'instamatic-film-shutter', W('barbosa', 'família') - 0.1, -13); S_(L + 'toddler-giggle', W('barbosa', 'família') + 0.4, -20, dur=1.0, fade_out=0.3)
+# 9 BATISTA: a locust buzzing; CROC!
+place(AN + 'fly-buzzing', B('batista') + 0.2, -26, dur=W('batista', 'gafanhoto') - B('batista') - 0.2, fade_out=0.2)
+S_(H + 'apple-crunch-bite', W('batista', 'gafanhoto') + 0.1, -11)
+# 10 MARQUES: a royal gong; the crown clanks down; ding on «Marcos»
+S_(I + 'gong-strike', B('marques') + 0.05, -20, dur=1.2, fade_out=0.4)
+S_(I + 'tin-can-drop', W('marques', 'ninguém') + 0.5, -14)
+S_(NA + 'idea-ding', W('marques', 'Marcos') - 0.05, -16)
+# 11 CAMPOS: birds in the field; the chic town: chatter, the clink, sparkle
+bed(NW + 'forest-birds-ambience', B('campos'), B('serra'), -27)
+bed(L + 'restaurant-chatter', B('serra'), B('pergunta'), -29)
+S_(DH + 'glass-clink-cheers', W('serra', 'chique') - 0.1, -14)
+# the final question: TENSION riser into it, a cymbal on «é?», the audience
+place(R_ + 'shepard-tone-tension-rise', B('pergunta') - 1.6, -17, dur=1.65, fade_in=0.4, fade_out=0.05)
+S_(I + 'cymbal-crash-hit', W('pergunta', 'qual') - 0.02, -17)
+place(L + 'theatre-applause-300-people', W('pergunta', 'qual') + 0.4, -23, dur=DUR - W('pergunta', 'qual') - 0.4, fade_out=0.6)
+
+# ---------------------------------------------------------------- transitions: a NEW family per new transition type, soft
+POOL = {
+    'roll':  [WH + 'bamboo-swing-whoosh', WH + 'wooden-stick-whoosh', WH + 'rope-whoosh-short', WH + 'bamboo-swoosh-light'],
+    'stamp': [I + 'wood-knock-hit', T + 'office-stapler', I + 'soft-thud-impact', I + 'light-hit-tap'],
+    'drop':  [WH + 'quick-game-swish-1', WH + 'quick-game-swish-2', WH + 'quick-game-swish-3'],
+    'photo': [CS + 'instamatic-shutter-2', CS + 'vintage-camera-click', CS + 'nikon-shutter-2'],
+    'drip':  [NW + 'water-bubbles', P + 'mouth-bubble-pop', C + 'slime-squish', NW + 'small-water-splash'],
+    'tick':  [T + 'typewriter-key', T + 'typewriter-space-bar', 'ui-clicks/ui-click-soft'],
+    'twang': [C + 'cartoon-twang', C + 'cartoon-twang-2', DH + 'wooden-drawer-open'],
+    'paper': [T + 'page-turn', T + 'paper-crumple', T + 'gift-wrap-unwrap', T + 'book-close'],
+    'puff':  [WH + 'soft-sheet-whoosh', WH + 'air-whoosh', WH + 'slow-motion-whoosh'],
+    'tv':    ['glitches-sci-fi/crt-tv-turn-off', 'glitches-sci-fi/amp-connection-crackle', DH + 'light-switch-flip'],
+}
+def have(n): return os.path.exists('sfx/' + n.replace('/', '--') + '.flac') or (LIB and os.path.exists(os.path.join(LIB, n + '.wav')))
+POOL = {k: [n for n in v if have(n)] for k, v in POOL.items()}
+POOL = {k: v for k, v in POOL.items() if v}
+BY_TYPE = {'roll90': ['roll'], 'stamp': ['stamp'], 'split3': ['drop'], 'polaroid': ['photo'], 'drip': ['drip'], 'checker': ['tick'],
+           'swing': ['twang', 'roll'], 'fold': ['paper'], 'cloud': ['puff'], 'tvOff': ['tv']}
+LEVEL = {'roll': -17, 'stamp': -16, 'drop': -18, 'photo': -17, 'drip': -18, 'tick': -16, 'twang': -19, 'paper': -16, 'puff': -18, 'tv': -18}
+rng = random.Random(41)
+last = []; lastT = -9; skipped = 0
+for c in meta['cuts']:
+    t = c['t']
+    if any(abs(t - s) < 0.4 for s in SCENE_T) or t - lastT < 0.75: skipped += 1; continue   # never stacked on a scene hit, never in a rapid string
+    fams = [f for f in BY_TYPE.get(c['type'], ['puff']) if f in POOL] or ['puff']
+    cands = [s for f in fams for s in POOL.get(f, [])]
+    fam_of = {s: f for f, L_ in POOL.items() for s in L_}
+    rng.shuffle(cands)
+    pick = next((s for s in cands if s not in last), cands[0])
+    last.append(pick); last[:] = last[-6:]; lastT = t
+    place(pick, t, LEVEL.get(fam_of[pick], -17) + rng.uniform(-1.0, 0.5), dur=0.8, fade_out=0.15, pan=rng.uniform(-0.3, 0.3), peak_at=True)
+print(f'transitions: {len(meta["cuts"])} cuts, {skipped} left silent')
 
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()

@@ -1,10 +1,12 @@
-# Descrição para publicar — «Sobrenomes 3»
+# Descrição para publicar — «Sobrenomes 4»
 
-Seu sobrenome esconde uma história maior do que parece 🪨🐚🦁
+O que o seu sobrenome esconde? 🐷👑🦗
 
-Rocha é primo dos Rolling Stones, Teixeira vem da árvore mais venenosa da Europa, o Leão mais temido do Brasil é o da Receita… e um fidalgo não pagava imposto. O mais famoso deles virou o pai de um país inteiro 🔔🇲🇽
+Júnior tinha dois Joões em casa, Soares era filho do porqueiro, Barreto vestia a cabeça da vila inteira, Carreira jura que dirige bem… e Marques? Ninguém era marquês, era só o filho do Marcos 😅
 
-#sobrenome #sobrenomes #curiosidades #historia #brasil #portugal #fidalgo #mexico #animacao #fyp
+E o seu sobrenome… qual é? Comenta aqui 👇
+
+#sobrenome #sobrenomes #curiosidades #historia #brasil #portugal #familia #animacao #fyp
 
 ---
-Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt) e "Oculus Audio Pack 01" by Oculus VR, LLC (CC BY 4.0).
+Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download").

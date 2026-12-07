@@ -2,8 +2,12 @@
 
 Roteiro: `episodios/sobrenomes-4/ROTEIRO.md` (v3 + pergunta final). Voz Will: `voice/voice.wav` (72,9 s; take principal +
 pergunta «E o seu sobrenome… qual é?» unidos, pausas cortadas, tempo 1.06), palavras em `voice/words.json` → `src/words.js`.
-Peça copiada de `pieces/sobrenomes-3` (mesmo motor chibi). `src/scenes-4.js` e `src/trans-4.js` ainda são cópias do 3:
-**reescrever**.
+Peça copiada de `pieces/sobrenomes-3`. FEITO: `src/scenes-4.js` (24 cenas novas), `src/s4-props.js` (elenco C4 + objetos),
+`src/trans-4.js` (roll90, stamp, split3, polaroid, drip, checker, swing, fold, cloud, tvOff), `src/score.js` (polka-ska
+150 BPM em Fá, «tiptoe» na muralha, rufo + riser antes da pergunta), `tools/sfx.py` (sons novos, tensão: coração na
+muralha, relógio antes do «Jura», shepard antes da pergunta; transição muda se há som de cena a <0,4 s), capa nova
+(`src/cover.js`: Inter Display Black, fita amarela, praça ao pôr do sol, Soares ergue porco, Batista come gafanhoto,
+coroa do Marques voa), `descricao.md`. FALTA (se não houver renders/final.mp4): export → sfx → mix → mux → capa.
 
 ## Pedidos do usuário (2026-12-07)
 - Zoom rápido no começo. Transições NOVAS (nenhuma das do 1/curto/3: whip, slide, zoom, spin, flash, glitch, radial,
