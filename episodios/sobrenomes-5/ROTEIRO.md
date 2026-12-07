@@ -1,4 +1,4 @@
-# Sobrenomes 5 — «Rabelo, Rolim, Mota… Pires» (remake @supposedlyhistory, 68 s)
+# Sobrenomes 5 — «Farias, Coutinho, Mota… Pires» (remake @supposedlyhistory, 68 s)
 
 Referência: `referencia-en.txt` (Gaylord → Hancock → Cockburn → Sexton → Nutter → Groom → Day → Hog → Bacon → Fisher →
 Beer → Love → Wallace → Scott → Doyle → Holmes → Johnson/Jones/Williams/Davis/Wilson → fecho com comentários).
@@ -14,10 +14,57 @@ Voz: Will (ElevenLabs v3), o usuário grava.
 - Fecha com a pergunta ao espectador, como na parte 4.
 
 ## Usados neste vídeo
-Rabelo, Rolim, Mota, Pimenta, Toledo, Amorim, Leite, Cerqueira, Salgado, Sardinha, Cerveira, Amaral, Xavier, Franco,
-Moura, Macedo, Pires, Simões, Peres, Antunes, Esteves.
+v2: Farias, Coutinho, Mota, Pimenta, Toledo, Amorim, Leite, Cerqueira, Salgado, Bispo, Cunha, Amaral, Xavier, Franco,
+Moura, Macedo, Pires, Simões, Peres, Antunes, Esteves. (Rabelo, Rolim, Sardinha e Cerveira saíram: raros demais.)
 
-## Roteiro v1 (2026-12-07)
+## Roteiro v2 (vigente, 2026-12-07)
+
+Correção do usuário: «Rabelo» é raro demais. Trocados todos os sobrenomes pouco conhecidos: Rabelo → **Farias** (gancho),
+Rolim → **Coutinho**, Sardinha → **Bispo** (mantém a virada do bispo Sardinha), Cerveira → **Cunha**.
+
+[mischievously] Se o seu sobrenome é Farias… seus antepassados passavam a noite inteira acordados com os rapazes. [short pause] [whispers] Mas não do jeito que você tá pensando. [informative] Faria era um castelo lá em Portugal… e eles eram os guardas, de vigia até o sol nascer. [curious] E esse «s» no final? [deadpan] Só quer dizer: a turma dos Faria.
+
+[amused] Coutinho queria dizer… terreninho.
+
+[curious] Mota? [short pause] Relaxa. Ninguém tinha moto. [informative] Era o morrinho de terra onde ficava o castelo. [sarcastic] E até hoje todo Mota acha que é dono da rua.
+
+[playful] Pimenta parece picante… [short pause] mas era só quem vendia especiaria. [impressed] Que valia mais que ouro. [deadpan] Por isso o Pimenta acha que vale ouro até hoje.
+
+[curious] Toledo não era tolo. [short pause] Era a cidade espanhola de onde a família fugiu… [mischievously] e ninguém conta por quê.
+
+[romantic] Amorim? [short pause] [deadpan] Nada de namorado. Vem de amora: sua família vivia no meio do espinheiro… arranhada até o cotovelo.
+
+[playful] Leite era a moça que tirava leite da vaca. [amused] E o Leite de hoje? Intolerante à lactose.
+
+[informative] Cerqueira vem do carvalho-cerquinho, que dava bolota pra engordar os porcos… [short pause] [mischievously] ou pra engordar você.
+
+[curious] Salgado salgava a carne de porco. [deadpan] O colesterol é herança.
+
+[curious] Bispo? [short pause] [deadpan] Bispo. Só isso. [mysterious] Mas o primeiro bispo do Brasil… [dramatic] foi comido.
+
+[excited] Cunha? Tipo cunhado, churrasco no domingo? [short pause] [disappointed] Nem um espetinho. [informative] Cunha era a peça de ferro que racha a lenha.
+
+[romantic] Amaral parece amor… [short pause] [mysterious] mas pode vir de amaro. Amargo.
+
+[dramatic] Xavier, o sobrenome do Tiradentes, o maior herói do Brasil? [short pause] [deadpan] Vem do basco… e quer dizer «casa nova».
+
+[curious] E Franco, um dia, quis dizer… [short pause] alemão.
+
+[mysterious] Moura era a estrangeira de pele escura. [informative] Era assim que os portugueses chamavam os árabes.
+
+[playful] Macedo era o pomar de maçã. [amused] Então a Anitta, Larissa de Macedo, era a menina do pomar.
+
+[curious] Pires, Simões, Peres, Antunes, Esteves? [short pause] [fast] Filho do Pedro. Filho do Simão. Pedro de novo. Filho do Antônio. Filho do Estêvão. [deadpan] Sua família simplesmente ficou sem nome.
+
+[warm] Se o seu sobrenome não apareceu, tem outras partes no perfil. [short pause] [curious] Ainda não achou? [short pause] Então me diz… qual é o seu?
+
+Placas novas: FARIAS = OS GUARDAS (noite, torre do castelo, rapazes de vigia com tochas; escrivão acrescenta o «s») ·
+COUTINHO = TERRENINHO (homenzinho orgulhoso num lote minúsculo cercado) · BISPO = BISPO (bispo de mitra na praia,
+caldeirão ao fundo, cômico, sem gore) · CUNHA = CUNHA DE FERRO (família feliz com espetinho → corte: lenhador batendo a cunha).
+Fatos novos: Faria = topônimo (Castelo de Faria, Barcelos); Coutinho = diminutivo de Couto (terreno coutado/cercado);
+D. Pero Fernandes Sardinha, 1º bispo do Brasil, devorado pelos caetés em 1556; Cunha = topônimo/peça em cunha.
+
+## Roteiro v1 (2026-12-07, substituído)
 
 [mischievously] Se o seu sobrenome é Rabelo… seus antepassados adoravam ficar com os rapazes até tarde da noite. [short pause] [whispers] Mas não do jeito que você tá pensando. [informative] Rebelo queria dizer rebelde… o bagunceiro da festa. [curious] E esse «Ra» no começo? [deadpan] Erro do escrivão.
 
