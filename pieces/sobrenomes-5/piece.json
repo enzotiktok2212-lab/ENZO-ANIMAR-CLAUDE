@@ -1,0 +1,52 @@
+{
+  "name": "sobrenomes-4",
+  "title": "Sobrenomes 4: Júnior, Jesus… Campos",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 73.4,
+    "frames": 2202
+  },
+  "storyFormat": "beat-cut on the voice (a cut every ~1.1s, a different transition + sound on every cut)",
+  "style": "chibi",
+  "build": [
+    "src/head.html",
+    "src/words.js",
+    "kit/core.js",
+    "style",
+    "src/sets-base.js",
+    "src/sets-props.js",
+    "src/sets.js",
+    "src/props-agosto.js",
+    "src/props-janeiro.js",
+    "src/props-marco.js",
+    "src/props-junho.js",
+    "src/props-julho.js",
+    "src/geo-favela.js",
+    "src/props-favela.js",
+    "src/props-sobrenomes.js",
+    "src/scenes.js",
+    "src/scenes-rapido.js",
+    "src/s3-helpers.js",
+    "src/s4-props.js",
+    "src/scenes-4.js",
+    "src/timeline.js",
+    "kit/morph.js",
+    "src/render.js",
+    "src/trans-4.js",
+    "src/cover.js",
+    "kit/board.js",
+    "kit/score-head.js",
+    "src/score.js",
+    "kit/score-tail.js"
+  ],
+  "review": {
+    "safe": {
+      "top": 240,
+      "bottom": 420,
+      "right": 60
+    },
+    "refs": {}
+  }
+}
