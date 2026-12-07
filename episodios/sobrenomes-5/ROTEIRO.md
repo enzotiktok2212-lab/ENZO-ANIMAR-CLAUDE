@@ -19,10 +19,10 @@ Moura, Macedo, Pires, Simões, Peres, Antunes, Esteves. (Rabelo, Rolim, Sardinha
 
 ## Roteiro v2 (vigente, 2026-12-07)
 
-Correção do usuário: «Rabelo» é raro demais. Trocados todos os sobrenomes pouco conhecidos: Rabelo → **Farias** (gancho),
+Correção do usuário: «Rabelo» é raro demais. O usuário pediu «Brasil» em vez de «Portugal» no gancho (o Castelo de Faria real fica em Barcelos, Portugal). Trocados todos os sobrenomes pouco conhecidos: Rabelo → **Farias** (gancho),
 Rolim → **Coutinho**, Sardinha → **Bispo** (mantém a virada do bispo Sardinha), Cerveira → **Cunha**.
 
-[mischievously] Se o seu sobrenome é Farias… seus antepassados passavam a noite inteira acordados com os rapazes. [short pause] [whispers] Mas não do jeito que você tá pensando. [informative] Faria era um castelo lá em Portugal… e eles eram os guardas, de vigia até o sol nascer. [curious] E esse «s» no final? [deadpan] Só quer dizer: a turma dos Faria.
+[mischievously] Se o seu sobrenome é Farias… seus antepassados passavam a noite inteira acordados com os rapazes. [short pause] [whispers] Mas não do jeito que você tá pensando. [informative] Faria era um castelo lá no Brasil… e eles eram os guardas, de vigia até o sol nascer. [curious] E esse «s» no final? [deadpan] Só quer dizer: a turma dos Faria.
 
 [amused] Coutinho queria dizer… terreninho.
 
