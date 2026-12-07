@@ -5,23 +5,28 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'junior'], ['tinha', 'doisJoao'], ['E', 'maisNovo'], ['Jesus', 'espelho'], ['Muitas', 'batismo'], ['Por', 'ruaJesus'],
-  ['Soares', 'soeiro'], ['que', 'porqueiro'], ['Mas', 'barbaro'], ['Barreto', 'chapelaria'], ['Sua', 'cabecas'], ['e', 'bone', { after: 'inteira' }],
-  ['Carreira', 'estrada'], ['sua', 'rodas'], ['Por', 'dirige', { after: 'roda' }], ['E', 'muralha', { after: 'Jura' }], ['E', 'celular', { after: 'inteira' }],
-  ['Araújo', 'araujo'], ['Barbosa', 'barbosa'], ['Batista', 'batista'], ['Marques', 'marques'], ['E', 'campos', { after: 'Marcos' }], ['e', 'serra', { after: 'mato' }],
-  ['E', 'pergunta', { after: 'serra' }],
+  ['Se', 'farias1'], ['Mas', 'farias2'], ['Faria', 'castelo'], ['e', 'guardas', { after: 'Brasil' }], ['E', 'esseS'], ['Só', 'turma'],
+  ['Coutinho', 'coutinho'], ['Mota', 'motaMoto'], ['Era', 'motaMorro'], ['E', 'motaRua', { after: 'castelo' }],
+  ['Pimenta', 'pimentaArde'], ['mas', 'especiaria', { after: 'picante' }], ['Que', 'ouro'], ['Por', 'pimentaHoje'],
+  ['Toledo', 'toledoTolo'], ['Era', 'toledoFuga', { after: 'tolo' }], ['e', 'segredo', { after: 'fugiu' }],
+  ['Amorim', 'amorimNamoro'], ['Vem', 'amora'], ['Leite', 'ordenha'], ['E', 'leiteHoje', { after: 'vaca' }],
+  ['Cerqueira', 'carvalho'], ['ou', 'engordaVoce', { after: 'porcos' }], ['Salgado', 'salgado'], ['O', 'colesterol'],
+  ['Bispo', 'bispo'], ['Mas', 'bispoComido', { after: 'isso' }], ['Cunha', 'cunhado'], ['Nem', 'espetinho'], ['Cunha', 'cunhaFerro', { after: 'espetinho' }],
+  ['Amaral', 'amaralAmor'], ['mas', 'amargo', { after: 'amor' }], ['Xavier', 'tiradentes'], ['Vem', 'casaNova', { after: 'Brasil' }],
+  ['E', 'franco', { after: 'nova' }], ['Moura', 'moura'], ['Era', 'arabes', { after: 'escura' }], ['Macedo', 'pomar'], ['Então', 'anitta'],
+  ['Pires', 'cincoNomes'], ['Filho', 'filhos'], ['Sua', 'semNome'], ['Se', 'outrasPartes', { after: 'nome' }], ['Ainda', 'pergunta'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
 { let k = 0; for (const [w, sc, p] of BEAT_WORDS) { if (p && p.after) { while (k < WORDS.length && _n(WORDS[k].w) !== _n(p.after)) k++; } while (k < WORDS.length && _n(WORDS[k].w) !== _n(w)) k++; if (k >= WORDS.length) throw new Error('beat word not found: ' + w + ' (' + sc + ')'); BEAT_SRC.push([k === 0 ? 0 : WORDS[k].t0 - 0.04, sc, p || {}]); k++; } }
-const SHOT_LEN = 1.1, SHOT_MAX = 1.3;
+const SHOT_LEN = 1.65, SHOT_MAX = 1.95;   // a new scene every 1.5–1.8 s
 const SHOT_LIST = [];
 BEAT_SRC.forEach(([t0, sc, p], i) => {
   const t1 = i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION;
-  const d = t1 - t0, n = d > SHOT_MAX && sc !== 'opening' && sc !== 'outro' ? Math.ceil(d / SHOT_LEN - 0.15) : 1, cuts = [t0];
+  const d = t1 - t0, n = d > SHOT_MAX ? Math.max(1, Math.round(d / SHOT_LEN)) : 1, cuts = [t0];
   for (let k = 1; k < n; k++) {
     const ideal = t0 + d * k / n;
-    const w = WORDS.filter((x) => x.t0 > cuts[cuts.length - 1] + 0.75 && x.t0 < t1 - 0.6 && Math.abs(x.t0 - ideal) < 0.3).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];
+    const w = WORDS.filter((x) => x.t0 > cuts[cuts.length - 1] + 1.3 && x.t0 < t1 - 1.2 && Math.abs(x.t0 - ideal) < 0.35).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];
     cuts.push(w ? w.t0 - 0.04 : ideal);
   }
   cuts.forEach((c, k) => SHOT_LIST.push([c, sc, { ...p, base: t0, st: c, end: t1, setup: k + 1, n }]));
@@ -29,10 +34,10 @@ BEAT_SRC.forEach(([t0, sc, p], i) => {
 const ERA_LIST = SHOT_LIST.map(([t0, sc, p], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => SCENES[sc](p)]);
 const ERA_BG = SHOT_LIST.map(() => '#fff7ea');
 const BRIDGES = [];
-const TRANS_TYPES = ['roll90', 'stamp', 'split3', 'polaroid', 'drip', 'checker', 'swing', 'fold', 'cloud', 'tvOff'];
+const TRANS_TYPES = ['ribbon', 'lens', 'scroll5', 'brush', 'smoke', 'clapper', 'spiral', 'bars', 'shutter5', 'tiles5', 'rain5', 'peel'];   // src/trans-5.js
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-s4'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-s5'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -43,9 +48,9 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Gancho Júnior', role: 'setup', t0: 0, t1: BEAT_SRC[3][0] },
-    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[3][0], t1: BEAT_SRC[23][0] },
-    { name: '3 E o seu?', role: 'gift', t0: BEAT_SRC[23][0], t1: DURATION },
+    { name: '1 Gancho Farias', role: 'setup', t0: 0, t1: BEAT_SRC[6][0] },
+    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[6][0], t1: BEAT_SRC[42][0] },
+    { name: '3 E o seu?', role: 'gift', t0: BEAT_SRC[42][0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
