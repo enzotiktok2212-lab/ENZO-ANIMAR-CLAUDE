@@ -38,7 +38,7 @@ shot(6.66, 'F', 'punch', L => { inside(1, 30); use('FL'); const m = put(mama, KX
 // 9 «vor die Tür»: primer plano de la puerta: la mano de Mama echa la llave; TÜR ZU
 shot(7.55, 'C', null, L => { inside(1, 30); use('FL'); const m = put(mama, KX + 1.2, 0, -8.4, -1.3); act(m, L, [[0, { aRx: 1.5, aRz: -.1, aRe: .4, headY: -.3 }], [.35, { aRx: 1.5, aRz: -.1, aRe: .4, aRy: .8, headY: -.3 }]]); cara(m, L.T, { expr: 'determined', mouth: 'flat' });
   const c = put(linus, KX - 2.4, 0, -3.2, PI - .6); act(c, L, [[0, 'slump']]); cara(c, L.T, { expr: 'sad', mouth: 'wavy' });
-  NB('TÜR ZU', L, .35, 'red', .2, .9); const e = easeInOut(L.k); cam([KX + lerp(4.8, 4.2, e), 4.4, lerp(-2.6, -3.6, e)], [KX + .6, 3.6, -9], 46); },
+  NB('TÜR ZU', L, .35, 'red', .2, .9); const e = easeInOut(L.k); cam([KX + lerp(7, 6.4, e), 4.6, lerp(-.6, -1.6, e)], [KX - .4, 3.4, -7.4], 50); },
   [[.35, 'cerrojo', 1], [.4, 'keys', .6]]);
 // 10 «Meine Freunde fahren mit dem Rad»: Ben, Mila y Hanna en bici por la calle; la cámara viaja con ellos
 shot(8.51, 'W', null, L => { dorf_(); radeln(ben, L, BIKES[0], -14, -1.6, PI / 2, 9, 0); radeln(mila, L, BIKES[1], -19, 1.4, PI / 2, 9, 2); const h = radeln(hanna, L, BIKES[2], -11, 2.6, PI / 2, 9, 4);

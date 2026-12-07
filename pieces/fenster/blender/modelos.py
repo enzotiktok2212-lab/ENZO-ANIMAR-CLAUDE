@@ -82,14 +82,15 @@ def hochsitz():
     for f in range(9):
         z = H + .3 + f * ch / 9 + .2
         for s in (-1, 1):
-            if not (f in (5, 6)):  # tronera delante (y = -) y atrás
+            abierto = f in ((3, 4, 5, 6) if s < 0 else (5, 6))   # tronera grande delante (y = -), pequeña atrás
+            if not abierto:
                 P.append(caja(f'pf{s}{f}', (6.0, .16, ch / 9 - .04), (0, s * 2.95, z), wood, seed=40 + f + s * 9))
             else:
                 for xx in (-2.3, 2.3): P.append(caja(f'pfv{s}{f}{xx}', (1.4, .16, ch / 9 - .04), (xx, s * 2.95, z), wood, seed=60 + f))
             if not (f in (5, 6)) or True:
                 P.append(caja(f'pl{s}{f}', (.16, 5.9, ch / 9 - .04), (s * 2.95, 0, z), wood, seed=80 + f + s * 9))
     # marcos de la tronera
-    for s in (-1, 1): P.append(caja(f'alfeizar{s}', (3.4, .4, .14), (0, s * 3.05, H + .5 + 5 * ch / 9), wood, seed=95))
+    for s in (-1, 1): P.append(caja(f'alfeizar{s}', (3.4, .4, .14), (0, s * 3.05, H + .5 + (3 if s < 0 else 5) * ch / 9), wood, seed=95))
     # techo a un agua con tablas y alero
     for i in range(10):
         o = caja(f'techo{i}', (.72, 7.6, .16), (-3.25 + i * .72, 0, H + ch + 1.0 + (i * .72) * -.18), roofm, rot=(0, math.atan(.18), 0), seed=100 + i)
