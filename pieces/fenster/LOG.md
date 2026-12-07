@@ -22,3 +22,6 @@ Referencia del 07-12-2026 (español, 62,2 s, 45 planos, 1,52 s/plano): «en este
 - Portadas: escenas propias `src/cover/fenster.js` (t 190,5 día / 200,5 noche) → `PAGE=index_cover.html node cover.mjs …` → `python3 portadas.py` → entrega/portada-1/2. Descripción: entrega/descripcion.md.
 - Render 62 planos (ss 1,25, sin AO) en marcha → finish.sh → renders/fenster.mp4 (no se sube).
 - (07-12, 04:19) Entrega hecha: vídeo (63,5 s) + portadas + descripción (SendUserFile attach). Tareas programadas A y B desactivadas.
+
+## 07-12 · portada 3 (pedido del usuario: distinta a todas)
+- Vista POR LOS PRISMÁTICOS: dos lentes con Emil dormido en el Hochsitz (escena `src/cover/fenster.js` t 210,5) sobre el pueblo de noche desenfocado (t 200,5), círculo rojo de rotulador y texto a mano en **Permanent Marker** (nueva; `recursos/roblox/fonts/PermanentMarker-Regular.ttf`): «Ich darf nie raus… / ABER ICH SEHE ALLES.» → `python3 portada3.py [--zonas out.png]` → entrega/portada-3.png. Zonas seguras revisadas.
