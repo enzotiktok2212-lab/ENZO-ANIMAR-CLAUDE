@@ -126,7 +126,7 @@ function s5SpiceRow(y, lt) { const C = ['#c4302a', '#e0a42a', '#ffd23f', '#7a4a2
 // ---------------------------------------------------------------- 7 a modern flat: big mirror, sofa, a window over the city at night with neon
 function setFlatNight(lt) {
   s5Grad(['#2a2450', '#3a2a5a']); cbShape(cbP.rr(560, 260, 460, 560, 8), '#0e1430', { flat: true, shade: 0, lw: 7 }); ctx.save(); ctx.beginPath(); ctx.rect(570, 270, 440, 540); ctx.clip(); s5Stars(30); for (let i = 0; i < 7; i++) { const x = 560 + i * 70, h = 160 + (i * 73) % 220; cbShape(cbP.rr(x, 810 - h, 60, h, 2), '#1a2048', { flat: true, shade: 0, lw: 2 }); for (let k = 0; k < 6; k++) if ((i + k) % 3) cbShape(cbP.rr(x + 10 + (k % 2) * 24, 820 - h + 20 + Math.floor(k / 2) * 40, 14, 18, 2), '#ffd27a', { flat: true, shade: 0, line: false }); } ctx.restore(); cbLine([[790, 260], [790, 820]], { w: 7 });
-  cbGlow(300, 520, 420, '#ff4fd8', 0.25); cbShape(cbP.rr(140, 360, 320, 90, 45), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 10, line: '#ff6fe0' }); cbText('GOLD', 300, 425, 62, { color: '#ffd23f', stroke: 0 });
+  cbGlow(260, 700, 380, '#ff4fd8', 0.25); cbShape(cbP.rr(110, 560, 300, 90, 45), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 10, line: '#ff6fe0' }); cbText('GOLD', 260, 625, 62, { color: '#ffd23f', stroke: 0 });
   s5Ground(1260, '#4a3a6a', '#2a1f40', { planks: true }); cbShape(cbP.ell(540, 1520, 460, 90), '#c4302a', { flat: true, shade: 0, lw: 5 });
 }
 // ---------------------------------------------------------------- 8 Toledo by night: the walled city on its hill, the cathedral spire, the old gate
@@ -353,7 +353,7 @@ function s5Apple(x, y, s = 1, c = '#e0403a') { ctx.save(); ctx.translate(x, y); 
 function setCartorio(lt) {
   s5Grad(['#d8e0c8', '#b8c4a8']); ctx.save(); ctx.globalAlpha = 0.12; for (let i = -10; i < 20; i++) cbShape(cbP.rr(i * 70, -700, 30, 2200, 0), '#5a6a4a', { flat: true, shade: 0, line: false }); ctx.restore();
   for (const x of [-20, 1100]) s4Shelf(x, 1240, 300, 5, (x0, y0, w, k) => { const R = RNG('lg' + x + k); let bx = x0 + 10; while (bx < x0 + w - 40) { s4Book(bx, y0, R.r(120, 150), ['#5a3a2a', '#2f4a6a', '#6a2a2a', '#3a5a3a'][Math.floor(R.r(0, 4))]); bx += 40; } });
-  cbShape(cbP.rr(300, 320, 480, 120, 10), '#2f4a3a', { flat: true, shade: 0, lw: 6 }); cbText('CARTÓRIO', 540, 405, 64, { color: '#f2e6c8', stroke: 0 });
+  cbShape(cbP.rr(40, 440, 300, 84, 10), '#2f4a3a', { flat: true, shade: 0, lw: 6 }); cbText('CARTÓRIO', 190, 498, 44, { color: '#f2e6c8', stroke: 0 });
   ctx.save(); ctx.translate(540, 560); cbShape(cbP.ell(0, 0, 70, 70), '#f8f4e8', { flat: true, shade: 0, lw: 6 }); cbLine([[0, 0], [Math.sin(lt * 0.6) * 46, -Math.cos(lt * 0.6) * 46]], { w: 5 }); ctx.restore();
   s5Ground(1260, '#a88a5a', '#7a6040', { planks: true });
   s5Dust(lt, 300, 800, 500, 1200, 16, '#fffbe0');

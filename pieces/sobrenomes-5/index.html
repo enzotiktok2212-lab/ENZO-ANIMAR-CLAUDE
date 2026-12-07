@@ -5449,7 +5449,7 @@ function s5SpiceRow(y, lt) { const C = ['#c4302a', '#e0a42a', '#ffd23f', '#7a4a2
 // ---------------------------------------------------------------- 7 a modern flat: big mirror, sofa, a window over the city at night with neon
 function setFlatNight(lt) {
   s5Grad(['#2a2450', '#3a2a5a']); cbShape(cbP.rr(560, 260, 460, 560, 8), '#0e1430', { flat: true, shade: 0, lw: 7 }); ctx.save(); ctx.beginPath(); ctx.rect(570, 270, 440, 540); ctx.clip(); s5Stars(30); for (let i = 0; i < 7; i++) { const x = 560 + i * 70, h = 160 + (i * 73) % 220; cbShape(cbP.rr(x, 810 - h, 60, h, 2), '#1a2048', { flat: true, shade: 0, lw: 2 }); for (let k = 0; k < 6; k++) if ((i + k) % 3) cbShape(cbP.rr(x + 10 + (k % 2) * 24, 820 - h + 20 + Math.floor(k / 2) * 40, 14, 18, 2), '#ffd27a', { flat: true, shade: 0, line: false }); } ctx.restore(); cbLine([[790, 260], [790, 820]], { w: 7 });
-  cbGlow(300, 520, 420, '#ff4fd8', 0.25); cbShape(cbP.rr(140, 360, 320, 90, 45), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 10, line: '#ff6fe0' }); cbText('GOLD', 300, 425, 62, { color: '#ffd23f', stroke: 0 });
+  cbGlow(260, 700, 380, '#ff4fd8', 0.25); cbShape(cbP.rr(110, 560, 300, 90, 45), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 10, line: '#ff6fe0' }); cbText('GOLD', 260, 625, 62, { color: '#ffd23f', stroke: 0 });
   s5Ground(1260, '#4a3a6a', '#2a1f40', { planks: true }); cbShape(cbP.ell(540, 1520, 460, 90), '#c4302a', { flat: true, shade: 0, lw: 5 });
 }
 // ---------------------------------------------------------------- 8 Toledo by night: the walled city on its hill, the cathedral spire, the old gate
@@ -5676,7 +5676,7 @@ function s5Apple(x, y, s = 1, c = '#e0403a') { ctx.save(); ctx.translate(x, y); 
 function setCartorio(lt) {
   s5Grad(['#d8e0c8', '#b8c4a8']); ctx.save(); ctx.globalAlpha = 0.12; for (let i = -10; i < 20; i++) cbShape(cbP.rr(i * 70, -700, 30, 2200, 0), '#5a6a4a', { flat: true, shade: 0, line: false }); ctx.restore();
   for (const x of [-20, 1100]) s4Shelf(x, 1240, 300, 5, (x0, y0, w, k) => { const R = RNG('lg' + x + k); let bx = x0 + 10; while (bx < x0 + w - 40) { s4Book(bx, y0, R.r(120, 150), ['#5a3a2a', '#2f4a6a', '#6a2a2a', '#3a5a3a'][Math.floor(R.r(0, 4))]); bx += 40; } });
-  cbShape(cbP.rr(300, 320, 480, 120, 10), '#2f4a3a', { flat: true, shade: 0, lw: 6 }); cbText('CARTÓRIO', 540, 405, 64, { color: '#f2e6c8', stroke: 0 });
+  cbShape(cbP.rr(40, 440, 300, 84, 10), '#2f4a3a', { flat: true, shade: 0, lw: 6 }); cbText('CARTÓRIO', 190, 498, 44, { color: '#f2e6c8', stroke: 0 });
   ctx.save(); ctx.translate(540, 560); cbShape(cbP.ell(0, 0, 70, 70), '#f8f4e8', { flat: true, shade: 0, lw: 6 }); cbLine([[0, 0], [Math.sin(lt * 0.6) * 46, -Math.cos(lt * 0.6) * 46]], { w: 5 }); ctx.restore();
   s5Ground(1260, '#a88a5a', '#7a6040', { planks: true });
   s5Dust(lt, 300, 800, 500, 1200, 16, '#fffbe0');
@@ -5847,7 +5847,7 @@ scene('castelo', { z1: 0.95, z2: 1.2, ty: 980 }, (p, lt) => {
   const u = clamp(lt / 1.8);
   rpHorse(lerp(360, 620, u), lerp(1500, 1260, u), 0.55, lt, { gallop: true, flip: false });
   const g = hum(lerp(360, 620, u) - 10, lerp(1500, 1260, u) - 190, 0.45, P_(C5.guard(1), { focus: 'rider', eyes: 'happy', mouth: 'grin', arms: ['wave', 'hold'] }));
-  s4Tag('CASTELO DE FARIA', 540, 300 + 120, inK(lt, tC, 0.3)); focusAt(540, 760, 260, 'castle');
+  fx(() => s4Tag('CASTELO DE FARIA', 540, 780, inK(lt, tC, 0.3))); focusAt(540, 760, 260, 'castle');
   sign('FARIAS', null, lt, -1);
 });
 // «…e eles eram os guardas, de vigia até o sol nascer.»: the guards patrol with spears; the sun rises; one yawns
@@ -5860,7 +5860,7 @@ scene('guardas', { z1: 0.9, z2: 1.2, ty: 900 }, (p, lt) => {
     hum(x + march * 20 * (k % 2 ? -1 : 1), G, 0.85, P_(C5.guard(i), { focus: 'gd' + k, eyes: yawn ? 'closed' : (lt > tV ? 'open' : 'happy'), mouth: yawn ? 'o' : 'flat', brows: -0.2, walk: lt < tS ? 1.2 : 0, arms: [yawn ? [2.9, -0.5] : 'swing', 'hold'], flip: k === 2,
       hold: (hx, hy) => s5Spear(hx, hy, 0.05, 0.9) }));
   });
-  if (lt > tV) fx(() => s4Band('DE VIGIA', inK(lt, tV, 0.25), 560, '#ffffff', '#2f4f8f'));
+  if (lt > tV) fx(() => s4Band('DE VIGIA', inK(lt, tV, 0.25), 700, '#ffffff', '#2f4f8f'));
   if (dawn > 0.5) fx(() => bigText('BOCEJO…', 540, 700, 64, inK(lt, tS + 0.4, 0.2), { color: '#ffffff', rot: 0.05 }));
   sign('FARIAS', '= OS GUARDAS', lt, cue(p, 'guardas') - 0.1);
 });
@@ -5880,8 +5880,8 @@ scene('turma', { z1: 0.86, z2: 1.1, ty: 920 }, (p, lt) => {
   setTowerTop(lt, 1); const tT = cue(p, 'turma'), tF = cue(p, 'Faria');
   [[170, 3], [370, 0], [710, 1], [910, 2]].forEach(([x, i], k) => hum(x, G + (k % 2) * 16, 0.78, P_(C5.guard(i), { focus: 'tm' + k, eyes: 'happy', mouth: 'grin', arms: [k === 0 ? 'cheer' : [2.0, -2.0], k === 3 ? 'cheer' : [2.0, -2.0]], flip: k > 1, jump: lt > tF ? bob(lt, 18, 8) : 0 })));
   const g = hum(540, G - 10, 0.82, P_(C5.scribe, { focus: 'scr', eyes: 'happy', mouth: 'grin', arms: ['cheer', 'cheer'], jump: lt > tF ? bob(lt, 18, 8) : 0 }));
-  if (lt > tT) fx(() => s4Band('A TURMA DOS FARIA', inK(lt, tT, 0.25), 560, '#ffd23f', '#2b2b30'));
-  flashOver(lt, tF, 0.3, 0.9);
+  if (lt > tT) fx(() => s4Band('A TURMA DOS FARIA', inK(lt, tT, 0.25), 700, '#ffd23f', '#2b2b30'));
+  flashOver(lt, tF, 0.18, 0.45);
   sign('FARIAS', '= A TURMA DOS FARIA', lt, -1);
 });
 
@@ -5933,7 +5933,7 @@ scene('motaRua', { z1: 0.9, z2: 1.2, ty: 900 }, (p, lt) => {
   const g = hum(540, 1560, 0.9, P_(C5.motaNow, { focus: 'mtn', eyes: 'happy', mouth: 'smile', brows: 0.2, arms: ['cross', 'cross'], jump: 0 }));
   s5Shades(g);
   s5Honk(260, 1200, lt, 0.9); s5Honk(860, 1180, lt, tD, 'BIIIII!');
-  if (lt > tD) fx(() => s4Band('DONO DA RUA', inK(lt, tD, 0.25), 560, '#2b2b30', '#ffd23f'));
+  if (lt > tD) fx(() => s4Band('DONO DA RUA', inK(lt, tD, 0.25), 700, '#2b2b30', '#ffd23f'));
   sign('MOTA', '= MORRINHO', lt, -1);
 });
 
@@ -5955,7 +5955,7 @@ scene('especiaria', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   hum(820, G, 0.86, P_(C5.buyer(0), { focus: 'b0', eyes: 'happy', mouth: 'smile', arms: ['hold', 'hip'], flip: true, hold: (hx, hy) => s5Bag(hx, hy + 110, 0.6, '#c8a46a') }));
   s5SpiceRow(1600, lt);
   if (lt > tV) for (let i = 0; i < 4; i++) { const u = clamp((lt - tV - i * 0.15) / 0.4); if (u > 0 && u < 1) s5Coin(lerp(760, 420, u), lerp(1000, 900, u) - Math.sin(u * Math.PI) * 120, 0.8, lt * 8); }
-  if (lt > tE) fx(() => s4Band('ESPECIARIA', inK(lt, tE, 0.25), 560, '#ffffff', '#e86a2a'));
+  if (lt > tE) fx(() => s4Band('ESPECIARIA', inK(lt, tE, 0.25), 700, '#ffffff', '#e86a2a'));
   sign('PIMENTA', '= ESPECIARIA', lt, tE - 0.1);
 });
 // «Que valia mais que ouro.»: a big balance: one pepper on one side outweighs a heap of gold coins — clank!
@@ -6007,7 +6007,7 @@ scene('toledoFuga', { z1: 0.9, z2: 1.2, ty: 900 }, (p, lt) => {
     const g = hum(x + dx, G + i * 10, i === 2 ? 0.7 : 0.88, P_(c, { focus: k, eyes: 'wide', mouth: 'o', walk: 2.4, run: true, flip: true, arms: ['swing', 'hold'], look: 1, hold: (hx, hy) => s5Bag(hx + 20, hy + 60, 0.55, '#a8843a') }));
   });
   if (lt > tF - 0.1) fx(() => bigText('CORRE!', 540, 640, 84, inK(lt, tF - 0.1, 0.2), { color: '#ffd23f', rot: -0.06 }));
-  s4Tag('TOLEDO · ESPANHA', 540, 420, inK(lt, tE - 0.1, 0.25));
+  if (lt < tF - 0.1) fx(() => s4Tag('TOLEDO · ESPANHA', 540, 780, inK(lt, tE - 0.1, 0.25)));
   sign('TOLEDO', '= CIDADE', lt, -1);
 });
 function cbFlagES5(x, y, s, lt) { if (typeof rpFlagES === 'function') rpFlagES(x, y, s, lt); }
@@ -6043,7 +6043,7 @@ scene('amora', { z1: 0.92, z2: 1.18, ty: 900 }, (p, lt) => {
   if (lt < tS - 0.05) {   // the berry: a giant blackberry drops into a basket held by the mum
     s5Bush(540, 1300, 1.3, lt);
     const g = hum(540, G + 40, 0.9, P_(C5.amorimMom, { focus: 'amm', eyes: 'happy', mouth: 'grin', arms: ['hold', [2.6, -0.5]], hold: (hx, hy) => s5Berry(hx, hy - 30, 2.2) }));
-    if (lt > tA - 0.1) fx(() => s4Band('AMORA', inK(lt, tA - 0.1, 0.25), 560, '#ffffff', '#5a1a5a'));
+    if (lt > tA - 0.1) fx(() => s4Band('AMORA', inK(lt, tA - 0.1, 0.25), 700, '#ffffff', '#5a1a5a'));
     sign('AMORIM', '= AMORA', lt, tA - 0.1); return;
   }
   s5Bush(180, 1460, 1.3, lt); s5Bush(900, 1460, 1.3, lt);
@@ -6054,7 +6054,7 @@ scene('amora', { z1: 0.92, z2: 1.18, ty: 900 }, (p, lt) => {
     s5Scratches(g, ouch ? clamp((lt - tR) / 0.4) : 0, 3); });
   s5Bush(540, 1660, 1.0, lt, { noBerries: false });
   if (ouch) fx(() => { bigText('AI!', 260, 700, 80, inK(lt, tR, 0.2), { color: '#ff5f3f', rot: -0.1 }); bigText('UI!', 820, 740, 70, inK(lt, tR + 0.2, 0.2), { color: '#ff5f3f', rot: 0.1 }); });
-  if (lt > tC) fx(() => s4Band('ATÉ O COTOVELO', inK(lt, tC, 0.25), 560, '#ffffff', '#c4302a'));
+  if (lt > tC) fx(() => s4Band('ATÉ O COTOVELO', inK(lt, tC, 0.25), 700, '#ffffff', '#c4302a'));
   sign('AMORIM', '= AMORA', lt, -1);
 });
 
@@ -6083,7 +6083,7 @@ scene('leiteHoje', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
     hold: !sick ? (hx, hy) => s5Glass(hx, hy, 0.9, 1 - drink * 0.8) : undefined }));
   if (sick && runK < 0.3) fx(() => bigText('GLUB… GRRRR', 540, 640, 64, inK(lt, tI - 0.1, 0.2), { color: '#7fd06a', rot: -0.05 }));
   if (runK > 0) for (let i = 0; i < 4; i++) dustPuff(x - 160 - i * 60, G + 40, lt, tL + i * 0.12);
-  if (lt > tL) fx(() => cbStamp('INTOLERANTE', 540, 760, 56, clamp((lt - tL) / 0.25), '#e0403a', -0.1));
+  if (lt > tL) fx(() => cbStamp('INTOLERANTE', 600, 640, 56, clamp((lt - tL) / 0.25), '#e0403a', -0.1));
   sign('LEITE', '= A ORDENHA', lt, -1);
 });
 
@@ -6097,7 +6097,7 @@ scene('carvalho', { z1: 0.9, z2: 1.15, ty: 960 }, (p, lt) => {
   if (lt > tB - 0.2) { const R = RNG('acr'); for (let i = 0; i < 10; i++) { const u = mod((lt - tB) * 1.1 + i / 10, 1); s5Acorn(R.r(380, 800), 500 + u * 900, 1.2, u * 8 + i); } }
   const fat = lt > tP ? clamp((lt - tP) / 0.6) : 0;
   [[700, 1560, 0.55], [900, 1500, 0.5], [560, 1640, 0.5]].forEach(([x, y, s], i) => { ctx.save(); ctx.translate(x, y); ctx.scale(1 + fat * 0.35, 1 + fat * 0.12); s4Pig(0, 0, s, lt + i, { mouth: mod(lt * 3 + i, 1) < 0.4, flip: i === 1 }); ctx.restore(); });
-  if (lt > tC) s4Tag('CARVALHO-CERQUINHO', 540, 330, inK(lt, tC, 0.25));
+  if (lt > tC) fx(() => s4Tag('CARVALHO-CERQUINHO', 540, 780, inK(lt, tC, 0.25)));
   if (lt > tP) fx(() => bigText('NHAC NHAC!', 760, 760, 60, inK(lt, tP, 0.2), { color: '#ffffff', rot: 0.06 }));
   sign('CERQUEIRA', lt > tC ? '= CARVALHO' : null, lt, cue(p, 'Cerqueira') - 0.2);
 });
@@ -6121,7 +6121,7 @@ scene('salgado', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   const th = mod(lt * 1.6, 1) < 0.35;
   const g = hum(420, G, 0.9, P_(C5.salgado, { focus: 'sal', eyes: 'happy', mouth: lt > tC ? 'grin' : 'smile', arms: ['hip', th ? [2.4, 0.3] : [1.4, -1.2]] }));
   if (lt > tS - 0.2) for (let i = 0; i < 16; i++) { const u = mod(lt * 1.6 + i / 16, 1); if (u > 0.5) continue; const R = RNG('salt' + i); cbShape(cbP.rr(lerp(520, R.r(560, 880), u * 2), lerp(900, 1290, u * 2) + R.r(-30, 30), 8, 8, 2), '#ffffff', { flat: true, shade: 0, lw: 2 }); }
-  if (lt > tC) fx(() => s4Band('CARNE SALGADA', inK(lt, tC, 0.25), 560, '#ffffff', '#b8643a'));
+  if (lt > tC) fx(() => s4Band('CARNE SALGADA', inK(lt, tC, 0.25), 700, '#ffffff', '#b8643a'));
   sign('SALGADO', lt > tS ? '= QUEM SALGAVA' : null, lt, cue(p, 'Salgado') - 0.2);
 });
 // «O colesterol é herança.»: at the doctor's, today's Salgado sees his chart shoot up; the doctor hands him the family portrait
@@ -6150,7 +6150,7 @@ scene('bispo', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
 scene('bispoComido', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   setWreckBeach(lt); const tP = cue(p, 'primeiro'), tB = cue(p, 'Brasil'), tC = cue(p, 'comido');
   const inPot = lt > tC - 0.15;
-  if (!inPot) { const g = hum(540, G + 40, 0.92, P_(C5.bispo, { focus: 'bsp', eyes: 'wide', mouth: 'o', walk: 1.4, arms: ['swing', 'wave'] })); s5Mitre(g); s4Tag('1556', 540, 380, inK(lt, tP, 0.25)); if (lt > tB) fx(() => bigText('TERRA À VISTA!', 540, 640, 60, inK(lt, tB - 0.2, 0.2), { color: '#ffffff' })); }
+  if (!inPot) { const g = hum(540, G + 40, 0.92, P_(C5.bispo, { focus: 'bsp', eyes: 'wide', mouth: 'o', walk: 1.4, arms: ['swing', 'wave'] })); s5Mitre(g); fx(() => s4Tag('1556', 540, 780, inK(lt, tP, 0.25))); if (lt > tB) fx(() => bigText('TERRA À VISTA!', 540, 640, 60, inK(lt, tB - 0.2, 0.2), { color: '#ffffff' })); }
   else s5Cauldron(540, 1600, 1.15, lt, { inside: () => { const g = hum(0, -160 + Math.sin(lt * 5) * 10, 0.75, P_(C5.bispo, { focus: 'bsp', eyes: 'wide', mouth: 'wavy', arms: [[2.6 + wob(lt, 0.3, 12), -0.4], [2.6 - wob(lt, 0.3, 12), -0.4]], noShadow: true })); s5Mitre(g); s5Sweat(g, lt);
     for (let i = 0; i < 4; i++) { const a = lt * 2 + i * 1.6; cbShape(cbP.rr(Math.cos(a) * 180 - 14, -360 + Math.sin(a) * 10, 28, 60, 12), i % 2 ? '#ff8a2a' : '#f2e6c8', { flat: true, shade: 0, lw: 3 }); } } });
   if (inPot) fx(() => cbStamp('FOI COMIDO', 540, 620, 66, clamp((lt - tC) / 0.25), '#e0403a', -0.1));
@@ -6201,7 +6201,7 @@ scene('amargo', { z1: 0.95, z2: 1.3, ty: 880 }, (p, lt) => {
   setPicnic(lt); const tA = cue(p, 'amaro'), tB = cue(p, 'Amargo'), bit = lt > tB - 0.15;
   hum(710, G + 80, 0.86, P_(C5.amaralM, { focus: 'amw', eyes: bit ? 'wide' : 'happy', mouth: bit ? 'o' : 'smile', arms: ['hip', bit ? [2.65, -2.5] : [1.5, -0.3]], flip: true, hold: !bit ? (hx, hy) => s5Apple(hx, hy - 10, 1.3, '#9ab83a') : undefined }));
   const g = hum(370, G + 80, 0.92, P_(C5.amaralH, { focus: 'amh', eyes: bit ? 'closed' : 'happy', mouth: bit ? 'wavy' : 'grin', tint: bit ? ['#9ab83a', 0.3] : null, brows: bit ? 0.5 : 0, arms: ['hip', bit ? [2.6, -2.4] : 'hip'], jump: bit ? Math.sin(lt * 40) * 6 : 0, hold: bit ? (hx, hy) => s5Apple(hx, hy - 10, 1.2, '#9ab83a') : undefined }));
-  if (lt > tA) fx(() => s4Band('AMARO', inK(lt, tA, 0.25), 560, '#ffffff', '#6a8a2a'));
+  if (lt > tA && !bit) fx(() => s4Band('AMARO', inK(lt, tA, 0.25), 700, '#ffffff', '#6a8a2a'));
   if (bit) fx(() => cbStamp('AMARGO!', 540, 720, 76, clamp((lt - tB) / 0.25), '#6a8a2a', -0.08));
   sign('AMARAL', lt > tA ? '= AMARGO' : null, lt, -1);
 });
@@ -6223,8 +6223,8 @@ scene('casaNova', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   s5Caserio(560, 1330, 0.85, true, cut ? Math.max(0, 1 - (lt - tC) * 3) : 1);
   const g = hum(300, G + 60, 0.9, P_(C5.basque, { focus: 'bsq', eyes: 'happy', mouth: cut ? 'grin' : 'smile', arms: [cut ? 'cheer' : 'hip', cut ? 'cheer' : [1.7, -0.4]], jump: cut ? bob(lt, 16, 8) : 0, hold: !cut ? (hx, hy) => s4Scissors(hx, hy, 0.8, Math.abs(Math.sin(lt * 12)) * 0.6) : undefined }));
   s5Beret(g);
-  if (lt > tB) s4Tag('BASCO: ETXE BERRI', 540, 380, inK(lt, tB, 0.25));
-  if (cut) { cbConfetti('casa', 40); fx(() => s4Band('CASA NOVA', inK(lt, tC, 0.25), 560, '#ffffff', '#c4302a')); }
+  if (lt > tB && !cut) fx(() => s4Tag('BASCO: ETXE BERRI', 540, 780, inK(lt, tB, 0.25)));
+  if (cut) { cbConfetti('casa', 40); fx(() => s4Band('CASA NOVA', inK(lt, tC, 0.25), 700, '#ffffff', '#c4302a')); }
   sign('XAVIER', cut ? '= CASA NOVA' : null, lt, -1);
 });
 
@@ -6235,7 +6235,6 @@ scene('franco', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   const roar = lt > tA - 0.1;
   const g = hum(560, G, 0.95, P_(C5.franco, { focus: 'frc', eyes: roar ? 'closed' : 'open', mouth: roar ? 'o' : 'flat', brows: -0.5, arms: [[1.2, -1.0], roar ? [2.9, 0.1] : 'hip'], jump: roar ? bob(lt, 10, 12) : 0,
     hold: roar ? (hx, hy) => svAxe(hx, hy, -0.3, 1.1) : undefined, holdL: (hx, hy) => { cbShape(cbP.ell(hx, hy, 110, 110), '#2f6fb3', { bb: [hy - 110, hy + 110], shade: 10, lw: 6 }); cbShape(cbP.ell(hx, hy, 34, 34), '#c9cdd3', { flat: true, shade: 0, lw: 4 }); } }));
-  if (lt > tD) s4Tag('OS FRANCOS', 540, 380, inK(lt, tD, 0.25));
   if (roar) { fx(() => cbStamp('ALEMÃO!', 540, 640, 80, clamp((lt - tA) / 0.25), '#2b2b30', -0.08)); cbFlagDE(880, 1000, 0.5, lt); }
   sign('FRANCO', roar ? '= OS FRANCOS' : null, lt, cue(p, 'Franco') - 0.2);
 });
@@ -6249,7 +6248,6 @@ scene('moura', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   const g = hum(lerp(860, 560, EZ.o3(walk)), G, 0.92, P_(C5.moura, { focus: 'mou', eyes: 'happy', mouth: 'smile', walk: walk < 1 ? 1.3 : 0, flip: true, arms: [[2.9, -0.4], 'swing'] }));
   ctx.save(); ctx.translate(g.head[0], g.top + 10); cbShape(cbP.smooth([[-90, 0], [90, 0], [70, -70], [-70, -70]]), '#c8a46a', { bb: [-70, 0], shade: 6, lw: 5 }); for (let i = 0; i < 4; i++) cbShape(cbP.ell(-50 + i * 34, -78, 22, 22), ['#ff8a2a', '#e0403a', '#ffd23f', '#9be37a'][i], { flat: true, shade: 0, lw: 3 }); ctx.restore();
   [[150, 0], [300, 1], [980, 2]].forEach(([x, i], k) => hum(x, G + 60, 0.72, P_(C5.villager(i), { focus: 'mv' + k, eyes: lt > tE ? 'wide' : 'open', mouth: lt > tE ? 'o' : 'flat', look: x < 540 ? 1 : -1, arms: [lt > tE && k === 1 ? 'point' : 'hip', 'down'], flip: x > 540 })));
-  if (lt > tE) s4Tag('A ESTRANGEIRA', g.head[0], g.top - 110, inK(lt, tE, 0.25));
   sign('MOURA', lt > tE ? '= A ESTRANGEIRA' : null, lt, cue(p, 'Moura') - 0.2);
 });
 // «Era assim que os portugueses chamavam os árabes.»: in a Moorish court, a Portuguese knight points «MOUROS!»; two Arab scholars wave hello
@@ -6259,7 +6257,7 @@ scene('arabes', { z1: 0.9, z2: 1.2, ty: 900 }, (p, lt) => {
   hum(640, G + 40, 0.86, P_(C5.arab(0), { focus: 'ar0', eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], flip: true }));
   hum(880, G + 40, 0.86, P_(C5.arab(1), { focus: 'ar1', eyes: 'happy', mouth: 'smile', arms: ['hip', 'wave'], flip: true, hold: (hx, hy) => { cbShape(cbP.rr(hx - 50, hy - 70, 100, 80, 6), '#2f6fb3', { flat: true, shade: 0, lw: 4 }); } }));
   if (lt > tP) say('MOUROS!', lt, tP, { x: 300, y: 600, tx: 240, ty: G - 760, size: 60 });
-  if (lt > tA) fx(() => s4Band('ÁRABES = MOUROS', inK(lt, tA, 0.25), 520, '#ffffff', '#2f8a8a'));
+  if (lt > tA) fx(() => s4Band('ÁRABES = MOUROS', inK(lt, tA, 0.25), 700, '#ffffff', '#2f8a8a'));
   sign('MOURA', '= A ESTRANGEIRA', lt, -1);
 });
 
@@ -6271,7 +6269,7 @@ scene('pomar', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   const shakeA = Math.sin(lt * 16) * (lt < tM ? 1 : 0);
   const g = hum(540, G + 40, 0.9, P_(C5.macedo, { focus: 'mac', eyes: 'happy', mouth: 'grin', arms: [[2.8 + shakeA * 0.08, -0.2], [2.8 - shakeA * 0.08, -0.2]] }));
   if (lt > tP - 0.2) for (let i = 0; i < 6; i++) { const u = mod((lt - tP) * 1.3 + i / 6, 1); s5Apple(380 + i * 60, 600 + u * 900, 1.3); }
-  if (lt > tM) fx(() => s4Band('POMAR DE MAÇÃ', inK(lt, tM, 0.25), 560, '#ffffff', '#e0403a'));
+  if (lt > tM) fx(() => s4Band('POMAR DE MAÇÃ', inK(lt, tM, 0.25), 700, '#ffffff', '#e0403a'));
   sign('MACEDO', lt > tP ? '= POMAR DE MAÇÃ' : null, lt, cue(p, 'Macedo') - 0.2);
 });
 // «Então a Anitta, Larissa de Macedo, era a menina do pomar.»: the orchard turns into a stage — a pop singer in sparkles
@@ -6282,7 +6280,7 @@ scene('anitta', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   const dance = Math.sin(lt * 8);
   const g = hum(540, G + 40, 0.95, P_(C5.popstar, { focus: 'pop', eyes: 'happy', mouth: talk(lt), arms: [[2.6 + dance * 0.3, -0.4], [2.5, -2.4]], lean: dance * 0.06, jump: bob(lt, 14, 8), hold: (hx, hy) => s5Apple(hx, hy - 10, 1.1) }));
   for (let i = 0; i < 6; i++) cbSparkle(g.head[0] + Math.cos(lt * 2 + i) * 220, g.head[1] + Math.sin(lt * 3 + i) * 200, 16);
-  if (lt > tL) s4Tag('LARISSA DE MACEDO', 540, 380, inK(lt, tL, 0.25));
+  if (lt > tL && lt < tM) fx(() => s4Tag('LARISSA DE MACEDO', 540, 780, inK(lt, tL, 0.25)));
   if (lt > tM) fx(() => bigText('A MENINA DO POMAR', 540, 640, 60, inK(lt, tM, 0.2), { color: '#ffd23f', rot: -0.04 }));
   fx(() => bigText('♪ ♫', 860, 820, 70, inK(lt, 0.3, 0.2), { color: '#ffffff', rot: 0.1 }));
   sign('MACEDO', '= POMAR DE MAÇÃ', lt, -1);
@@ -6300,14 +6298,14 @@ scene('cincoNomes', { z1: 0.86, z2: 1.1, ty: 920 }, (p, lt) => {
 });
 // «Filho do Pedro. Filho do Simão. Pedro de novo. Filho do Antônio. Filho do Estêvão.»: each father pops in behind
 // his son with a hand on his shoulder, card «= FILHO DO X»; «Pedro de novo» — the same Pedro shows up twice and shrugs
-scene('filhos', { z1: 0.86, z2: 1.1, ty: 940 }, (p, lt) => {
+scene('filhos', { z1: 0.8, z2: 0.92, ty: 940 }, (p, lt) => {
   setCartorio(lt);
   const cues = [cue(p, 'Pedro'), cue(p, 'Simão'), cue(p, 'novo') - 0.3, cue(p, 'Antônio'), cue(p, 'Estêvão')];
   PNAMES.forEach(([w, N, F], i) => { const t = cues[i], on = lt > t - 0.15, x = 130 + i * 205;
     if (on) { const k = popK(lt, t - 0.15); ctx.save(); ctx.translate(x + 40, G - 30); ctx.scale(k, k); hum(0, 0, 0.8, P_(C5.dad(i === 2 ? 0 : i), { focus: 'pd' + i, eyes: 'happy', mouth: i === 2 ? 'o' : 'grin', arms: [i === 2 ? 'shrug' : 'wave', 'hip'] })); ctx.restore(); s4Poof(x + 40, G - 400, lt, t - 0.15, 160); }
     const g = hum(x, G + 40, 0.68, P_(C5.son(i), { focus: 'pn' + i, eyes: on ? 'happy' : 'open', mouth: on ? 'grin' : 'smile', arms: ['hip', 'hip'] }));
-    labelW(N, x, 520 + (i % 2) * 70, 34, 1, ['#ffd23f', '#5bc0ff', '#ff9fb5', '#9be37a', '#ffb02e'][i]);
-    if (on) labelW(i === 2 ? 'PEDRO DE NOVO!' : '= ' + F, x, 680 + (i % 2) * 70, 28, inK(lt, t, 0.2), '#ffffff', '#c4302a'); });
+    labelW(N, x, 640 + (i % 2) * 64, 34, 1, ['#ffd23f', '#5bc0ff', '#ff9fb5', '#9be37a', '#ffb02e'][i]);
+    if (on) labelW(i === 2 ? 'PEDRO DE NOVO!' : '= ' + F, x, 790 + (i % 2) * 64, 28, inK(lt, t, 0.2), '#ffffff', '#c4302a'); });
   sign('PIRES…', '= FILHO DE…', lt, -1);
 });
 // «Sua família simplesmente ficou sem nome.»: the notary stamps the register — the name box stays empty; he shrugs, «?»
@@ -6317,7 +6315,7 @@ scene('semNome', { z1: 0.95, z2: 1.25, ty: 900 }, (p, lt) => {
   ctx.save(); ctx.translate(540, 1100); cbShape(cbP.rr(-260, -80, 520, 160, 10), '#f6ecd0', { flat: true, shade: 0, lw: 5 }); cbText('SOBRENOME:', -100, -10, 38, { color: '#5a3a26', stroke: 0 }); cbShape(cbP.rr(30, -46, 200, 60, 6), '#ffffff', { flat: true, shade: 0, lw: 4 }); if (lt > tN) cbText('???', 130, 0, 44, { color: '#c4302a', stroke: 0 }); ctx.restore();
   const st = lt > tS ? Math.max(0, Math.sin((lt - tS) * 9)) : 0;
   const g = hum(540, 1180, 0.8, P_(C5.scribe, { focus: 'scr', eyes: lt > tN ? 'open' : 'closed', mouth: lt > tN ? 'flat' : 'smile', arms: lt > tN + 0.4 ? ['shrug', 'shrug'] : ['hip', [2.2 - st * 0.9, -0.6]], hold: lt < tN + 0.4 ? (hx, hy) => { cbShape(cbP.rr(hx - 30, hy - 10, 60, 70, 10), '#7a4a2a', { flat: true, shade: 0, lw: 4 }); cbShape(cbP.rr(hx - 44, hy + 50, 88, 26, 6), '#c4302a', { flat: true, shade: 0, lw: 4 }); } : undefined }));
-  if (lt > tN) fx(() => { rpBigQ(540, 600, 160 * inK(lt, tN, 0.25), lt); });
+  if (lt > tN) fx(() => { rpBigQ(540, 720, 160 * inK(lt, tN, 0.25), lt); });
   sign('PIRES…', '= FILHO DE…', lt, -1);
 });
 
@@ -6328,15 +6326,15 @@ scene('outrasPartes', { z1: 0.92, z2: 1.2, ty: 900 }, (p, lt) => {
   setNameHall(lt); const tO = cue(p, 'outras'), tP = cue(p, 'perfil');
   const x = lerp(260, 780, EZ.io(clamp(lt / 2.6)));
   const g = hum(x, G + 40, 0.92, P_(C5.host, { focus: 'hst', eyes: 'happy', mouth: talk(lt), walk: lt < 2.6 ? 1.2 : 0, arms: ['point', 'swing'] }));
-  if (lt > tO) ['PARTE 1', 'PARTE 2', 'PARTE 3', 'PARTE 4'].forEach((s, i) => labelW(s, 200 + (i % 2) * 680, 620 + Math.floor(i / 2) * 140, 40, inK(lt, tO + i * 0.15, 0.2), ['#ffd23f', '#5bc0ff', '#ff9fb5', '#9be37a'][i]));
-  if (lt > tP) fx(() => bigText('NO PERFIL!', 540, 1000, 70, inK(lt, tP, 0.2), { color: '#ffffff', rot: -0.04 }));
+  if (lt > tO) ['PARTE 1', 'PARTE 2', 'PARTE 3', 'PARTE 4'].forEach((s, i) => labelW(s, 200 + (i % 2) * 680, 700 + Math.floor(i / 2) * 140, 40, inK(lt, tO + i * 0.15, 0.2), ['#ffd23f', '#5bc0ff', '#ff9fb5', '#9be37a'][i]));
+  if (lt > tP) fx(() => bigText('NO PERFIL!', 540, 1200, 70, inK(lt, tP, 0.2), { color: '#ffffff', rot: -0.04 }));
 });
 // «Ainda não achou? Então me diz… qual é o seu?»: the host holds up a blank plaque and a pen, points at us, a big «?»
 scene('pergunta', { z1: 0.95, z2: 1.3, ty: 880 }, (p, lt) => {
   setNameHall(lt); const tE = cue(p, 'Então'), tQ = cue(p, 'qual');
   const g = hum(540, G + 40, 0.98, P_(C5.host, { focus: 'hst', eyes: lt > tE ? 'happy' : 'open', mouth: talk(lt), arms: [lt > tE ? 'point' : 'shrug', 'hold'], lean: lt > tE ? -0.05 : 0, hold: (hx, hy) => { ctx.save(); ctx.translate(hx - 90, hy - 40); cbShape(cbP.rr(-150, -70, 300, 140, 14), '#8a5a36', { bb: [-70, 70], shade: 8, lw: 5 }); cbShape(cbP.rr(-136, -56, 272, 112, 10), '#a8743f', { flat: true, shade: 0, lw: 3 }); cbText(lt > tQ ? '???' : '…', 0, 18, 56, { color: '#ffe8b0', stroke: 0 }); ctx.restore(); } }));
   if (lt > tQ) { fx(() => rpBigQ(540, 640, 200 * inK(lt, tQ, 0.25), lt)); sparkRing(g.head[0], g.head[1], 180, 8, 18); }
-  fx(() => labelW('COMENTA AQUI!', 540, 1000, 44, inK(lt, tQ + 0.2, 0.25), '#ffd23f'));
+  fx(() => labelW('COMENTA AQUI!', 540, 1270, 44, inK(lt, tQ + 0.2, 0.25), '#ffd23f'));
 });
 // =====================================================================
 //  TIMELINE — every action starts on a word of the voice (found in order in WORDS, so the cut lands exactly on it);
