@@ -7,7 +7,7 @@ Peça copiada de `pieces/sobrenomes-3`. FEITO: `src/scenes-4.js` (24 cenas novas
 150 BPM em Fá, «tiptoe» na muralha, rufo + riser antes da pergunta), `tools/sfx.py` (sons novos, tensão: coração na
 muralha, relógio antes do «Jura», shepard antes da pergunta; transição muda se há som de cena a <0,4 s), capa nova
 (`src/cover.js`: Inter Display Black, fita amarela, praça ao pôr do sol, Soares ergue porco, Batista come gafanhoto,
-coroa do Marques voa), `descricao.md`. FALTA (se não houver renders/final.mp4): export → sfx → mix → mux → capa.
+coroa do Marques voa), `descricao.md`. FEITO TAMBÉM: export, sfx (tensão subida: coração −2 dB, relógio +4, shepard +1), mix, mux → `renders/entrega/sobrenomes-4.mp4` + `capa-vertical.png`, entregues ao usuário. Próximo: só ajustes que o usuário pedir.
 
 ## Pedidos do usuário (2026-12-07)
 - Zoom rápido no começo. Transições NOVAS (nenhuma das do 1/curto/3: whip, slide, zoom, spin, flash, glitch, radial,
