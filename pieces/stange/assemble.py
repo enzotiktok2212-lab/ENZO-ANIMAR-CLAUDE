@@ -16,6 +16,8 @@ T = json.load(open(os.path.join(HERE, 'timing.json')))
 src = open(os.path.join(HERE, 'blender', 'shots.py')).read()
 ends = [float(m) for m in re.findall(r"\('\d\d_\w+',\s*[\d.]+,\s*([\d.]+),", src)]
 last = int(round(max(ends) * FPS))
+if '--test' in sys.argv:
+    last = 8 * FPS
 dur = last / FPS
 
 # ---- frames: make a contiguous sequence (draft fills gaps) ----
@@ -44,8 +46,8 @@ def ts(t):
 ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 2', '',
        '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-       'Style: W,Montserrat,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,4,5,40,40,0,1',
-       'Style: R,Montserrat,128,&H0040D8FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,5,5,40,40,0,1', '',
+       'Style: W,Montserrat,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,5,5,40,40,0,1',
+       'Style: R,Montserrat,190,&H0040D8FF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,6,5,40,40,0,1', '',
        '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
 W = T['words']
 for i, w in enumerate(W):
@@ -72,17 +74,17 @@ inputs = ['-i', os.path.join(HERE, 'audio', 'voice.mp3'), '-stream_loop', '-1', 
 fc = []
 for k, (f, t, g) in enumerate(sfx):
     inputs += ['-i', os.path.join(SFX, f)]
-    fc.append(f'[{k + 2}:a]adelay={int(t * 1000)}|{int(t * 1000)},volume={g}dB,aformat=channel_layouts=stereo[s{k}]')
+    fc.append(f'[{k + 3}:a]adelay={int(t * 1000)}|{int(t * 1000)},volume={g}dB,aformat=channel_layouts=stereo[s{k}]')
 # music: -20 dB, dips to -30 dB for the night of the fall (64-121 s), back up for the ending, fade out
 mv = "volume='if(between(t,64,121),0.03,0.1)':eval=frame"
-fc.append(f'[1:a]atrim=0:{dur:.2f},{mv},afade=t=in:d=1.5,afade=t=out:st={dur - 2.5:.2f}:d=2.5,aformat=channel_layouts=stereo[m]')
-fc.append('[0:a]aformat=channel_layouts=stereo,volume=1.6[v]')
+fc.append(f'[2:a]atrim=0:{dur:.2f},{mv},afade=t=in:d=1.5,afade=t=out:st={dur - 2.5:.2f}:d=2.5,aformat=channel_layouts=stereo[m]')
+fc.append('[1:a]aformat=channel_layouts=stereo,volume=1.6[v]')
 mix = '[v][m]' + ''.join(f'[s{k}]' for k in range(len(sfx)))
 fc.append(f'{mix}amix=inputs={len(sfx) + 2}:normalize=0:duration=longest,atrim=0:{dur:.2f},alimiter=limit=0.93[a]')
 fontsdir = FONTS.replace(':', '\\:')
 vf = (f'scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:5:5:0.0,'
       f"subtitles='{os.path.join(OUT, 'captions.ass')}':fontsdir='{fontsdir}',format=yuv420p")
-name = 'in_diesem_dorf_draft.mp4' if '--draft' in sys.argv else 'in_diesem_dorf.mp4'
+name = 'test.mp4' if '--test' in sys.argv else ('in_diesem_dorf_draft.mp4' if '--draft' in sys.argv else 'in_diesem_dorf.mp4')
 cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-start_number', '1', '-i', f'{seq}/s_%04d.png'] + inputs + [
     '-filter_complex', ';'.join(fc), '-map', '0:v', '-map', '[a]', '-vf', vf,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '192k', '-shortest',
