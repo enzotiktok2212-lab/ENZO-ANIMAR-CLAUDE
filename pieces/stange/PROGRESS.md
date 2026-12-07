@@ -8,3 +8,4 @@
 - After rendering: `python3 pieces/stange/assemble.py` -> out/in_diesem_dorf.mp4 (1080x1920, captions, music, sfx).
   Preview with missing frames: `python3 assemble.py --draft`.
 - If the container restarted: `pip install bpy`, `apt-get install -y libegl1` (only for EEVEE, not needed), re-run the render command.
+- Portada: still de Blender `blender/portada.py <out> 1.0 -4.4 2.2` (como el plano 39, niño en lo alto gritando, manos en la cabeza) → entrega/escena-portada.png → `python3 portada.py` (Titan One, «ICH SCHWEBE / IM SCHLAF / DAVON!», etiqueta «3 UHR NACHTS») → entrega/portada.png. Descripción: entrega/descripcion.md.
