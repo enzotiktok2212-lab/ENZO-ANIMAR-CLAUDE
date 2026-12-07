@@ -29,9 +29,9 @@ for sid, t0, t1 in shots:
 if new:
     root = os.path.abspath(os.path.join(HERE, '..', '..'))
     subprocess.run(['git', '-C', root, 'add', 'pieces/stange/backup'], check=True)
-    subprocess.run(['git', '-C', root, 'commit', '-qm', f'Stange: rendered shots {", ".join(new)}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01URfvwZvYc6d4LQMVoMg6ZF'], check=True)
+    subprocess.run(['git', '-C', root, 'commit', '-qm', f'Stange: rendered shots {", ".join(new)}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_017B1yBpePFznJXVrcEgonJo'], check=True)
     for i in range(4):
-        if subprocess.run(['git', '-C', root, 'push', '-q', 'origin', 'claude/zealous-dirac-f99gf4']).returncode == 0:
+        if subprocess.run(['git', '-C', root, 'push', '-q', 'origin', 'claude/stoic-brahmagupta-fwmhhm']).returncode == 0:
             break
     print('backed up', new)
 else:
