@@ -1,4 +1,4 @@
-# Sobrenomes 4 — «Neto, Miranda… Castelo» (remake @mud.and.crowns, 27 s)
+# Sobrenomes 4 — «Júnior, Jesus, Soares… Castelo» (remake @mud.and.crowns, 27 s)
 
 Referência: `referencia-en.txt` (Young → Thomas → Perez → Taylor → Wright → Ward). Voz: Will (ElevenLabs), o usuário grava.
 
@@ -16,9 +16,42 @@ Fernandes, Gonçalves. Curto: Ferraz, Caldeira, Oliveira, Souza, Pereira, Carval
 Ribeiro, Gomes, Martins, Almeida, Alves. Parte 3: Rocha, Dias, Vieira, Barros, Teixeira, Chaves, Leão, Fidalgo.
 Rascunhos: Pinto, Carneiro, Cordeiro, Leitão, Calado, Freitas, Nunes, Mendes, Gallo, Assis, Barbeiro, Copeiro,
 Marechal, Freire, Malheiros, Moraes, Guimarães, Peixoto, Henriques, Castro.
-**Parte 4 (este): Neto, Miranda, Pires, Barreto, Carreira, Castelo.**
+**Parte 4 (este, v2): Júnior, Jesus, Soares, Barreto, Carreira, Castelo.** Livres pra um próximo: Araújo, Campos, Neto, Miranda, Pires.
 
-## Roteiro v1 — texto pra colar no ElevenLabs (v3, com tags)
+## Roteiro v2 (vigente, 2026-12-07) — com os sobrenomes que o usuário sugeriu
+
+O usuário pediu pra conferir Gomes, Júnior, Soares, Lopes, Jesus, Campos, Gonçalves, Reis e Araújo e escolher os
+melhores. Já usados: Gomes, Lopes, Gonçalves, Reis. Dos livres, os que encaixam nas situações da referência:
+**Júnior** (gancho: dois Joões, o mais novo — é literalmente o Young), **Jesus** (os «gêmeos»: dois «de Jesus» iguais
+que nem são parentes) e **Soares** (filho de X, que queria dizer Y). Araújo e Campos não encaixam em nenhuma das 6
+situações; ficam pra um próximo vídeo. Ordem aproximada por frequência: Júnior · Jesus · Soares · Barreto · Carreira · Castelo.
+
+[curious] Se o seu sobrenome é Júnior… [short pause] tinha dois Joões na mesma casa. [playful] E você era o mais novo.
+
+[curious] Jesus? Lembra? [short pause] Muitas vezes vinha do batismo, não do pai. [amused] Por isso tem dois «de Jesus» na mesma rua… [deadpan] e nenhum é parente.
+
+[informative] Soares? Filho do Soeiro… [short pause] que, pra muito historiador, queria dizer porqueiro. [mischievously] Mas tem Soares que jura que é nome de guerreiro bárbaro.
+
+[playful] Barreto? Vem de barrete, o gorro. Sua família vestia a cabeça da vila inteira… [amused] e até hoje tem Barreto que não sai de casa sem boné.
+
+[curious] E Carreira? Era o caminho dos carros de boi… [short pause] sua família vivia de fazer e consertar roda. [sarcastic] Por isso todo Carreira jura que dirige bem. [deadpan] Jura.
+
+[mysterious] E se for Castelo… seu antepassado era o vigia da muralha, acordado a noite inteira. [short pause] [amused] E tem Castelo que continua: de madrugada… vigiando a vida dos outros no celular.
+
+| # | Referência | v2 | Polêmica | Cena |
+|---|---|---|---|---|
+| 1 | Young: two Johns… the young one | Júnior: dois Joões na casa, o mais novo | — (gancho) | Casa: pai João e filho João; mãe grita «JOÃO!» → «OI?» «OI?»; seta JOÃO JÚNIOR |
+| 2 | Thomas, remember? = twin | Jesus, lembra? vinha do batismo | dois «de Jesus» na rua e nenhum é parente | Dois vizinhos iguais, um de cada lado da moldura de espelho; batem as mãos «CLAP!»; faixa «PARENTES? NÃO» |
+| 3 | Perez = son of Pedro… meant rock | Soares = filho do Soeiro… porqueiro | Soares que jura que é guerreiro bárbaro | Poof: pai Soeiro vira porqueiro com porcos «OINC!»; filho imagina-o de elmo e machado, porco come o elmo |
+| 4–6 | Taylor, Wright, Ward | iguais à v1 (Barreto, Carreira, Castelo) | | |
+
+Fatos (v2): Júnior é agnome (distingue o filho do pai de mesmo nome), usado como sobrenome no registro. «de Jesus» era
+dado por devoção no batismo, sem parentesco entre as famílias. Soares = filho de Soeiro/Suero; a origem de Soeiro é
+discutida: latim *suarius* «porqueiro» ou germânico. Por isso «pra muito historiador».
+
+---
+
+## Roteiro v1 (substituída) — texto pra colar no ElevenLabs (v3, com tags)
 
 [curious] Se o seu sobrenome é Neto… [short pause] tinha dois Joões na vila. [playful] Você era o mais novo… o neto.
 
