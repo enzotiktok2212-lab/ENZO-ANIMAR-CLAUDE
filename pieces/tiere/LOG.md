@@ -11,3 +11,4 @@ Referencia 08-12-2026 (inglés, 176 s, ~0,7 s/plano): espadachín en un mundo do
 - Pendiente: p/c.js (80,4–115,3), p/d.js (115,3–166,5), p/e.js (166,5–213,8) según plan; luego cues/sfx/marca (campanitas cada ≤10 s), render.sh, finish.sh, portada y descripción.
 - Efectos: usar solo nombres de sfx.LIB (no existen: martillo, espada, aplauso… → hammer, golpe_metal, crowd_cheer_small).
 - 03:35 UTC: e.js revisado (vacío 155/156 y cachorros arreglados). Siguiente: audio (cues → sfx → marca → mezcla), render, portada, descripción.
+- 04:38 UTC: mezcla lista (renders/mezcla-final.wav, −12,8 LUFS, 26 campanitas). Render en marcha: ./render.sh && ./finish.sh. Luego portada y descripción.
