@@ -12,7 +12,7 @@ shot(36.30, 'Z', 'punch', L => { lager_(); gold(); const [x, z] = MW(-8, -22.6);
 // 2 «Ich bin der beste»: corto un muñeco de paja de un tajo; vuela por los aires
 shot(36.91, 'C', 'punch', L => { lager_(); const [x, z] = MW(-4, 4); const k = easeOut(kk(L, .1, .3)); const c = yo(L, x, 0, z + 3.4, PI, CUT(k)); cara(c, L.T, { expr: 'angry', mouth: at(L, .2) ? 'grimace' : 'flat' });
   const f = kk(L, .3, 1); show(PUPPE, x + f * 2, f * 7 - f * f * 5, z - f * 3, f * 6); PUPPE.rotation.z = f * 5; spray(FUR_, 20, V(x, 3.6, z), L.lt, { t0: .3, v: 5, up: 6 }); slash(0, V(x, 3.8, z + 1), 6, .7, .25, L.lt);
-  cam([x + 8, 4.4, z + lerp(5, 4, L.k)], [x, 3.4, z + 1.6], 50); },
+  cam([x + 6, 4.6, z - lerp(7, 6, L.k)], [x, 3.4, z + 2.4], 50); },
   [[.22, 'swipe', .8], [.3, 'cortar', 1], [.35, 'thud', .6]]);
 // 3 «Schwertkämpfer»: los soldados aplauden; yo con las espadas cruzadas (NR. 1)
 shot(37.79, 'S', null, L => { lager_(); const [x, z] = MW(0, 6); const c = yo(L, x, 0, z, 0, { aRx: 1.5, aRz: .6, aRe: .9, aLx: 1.5, aLz: -.6, aLe: .9, headX: -.1 }); cara(c, L.T, { expr: 'smug', mouth: 'smile' });
@@ -25,12 +25,12 @@ shot(38.53, 'W', null, L => { lager_(); gold(); const [x, z] = MW(-8, -22.6); yo
   [[0, 'wind', .6], [.3, 'flag_flutter', .5]]);
 // 5 «Zwei Schwerter»: saco las dos espadas de la espalda (2)
 shot(39.45, 'F', null, L => { lager_(); const [x, z] = MW(4, 8); const k = easeOut(kk(L, .05, .35)); const c = yo(L, x, 0, z, 0, k < .5 ? { aRx: 3, aLx: 3, aRe: 1.6, aLe: 1.6 } : GUARD(L.T), { sw: k < .5 ? 'back' : 'up' });
-  NB('2', L, .3, 'num', .2, 1.3); const e = easeOut(L.k); cam([x + lerp(1.5, .8, e), 3.6, z + lerp(6, 5, e)], [x, 3.6, z], 50); },
+  NB('2', L, .3, 'num', .16, 1.3); const e = easeOut(L.k); cam([x + lerp(1.5, .8, e), 4, z + lerp(10, 9, e)], [x, 3.4, z], 50); },
   [[.1, 'whoosh', .7], [.3, 'metal_hit', .7], [.32, 'metal_hit', .5]]);
 // 6 «ein Kampfstil»: giro con las dos espadas: dos arcos de luz
 shot(40.41, 'R', null, L => { lager_(); const [x, z] = MW(4, 8); const c = yo(L, x, 0, z, L.lt * 11, { ...GUARD(L.T), aRz: -1.2, aLz: 1.2, aRx: .4, aLx: .4 }); cara(c, L.T, { expr: 'angry', mouth: 'grimace' });
   slash(0, V(x, 3.6, z), 6, .2, .1, L.lt, 0xbfefff); slash(1, V(x, 3.6, z), 6, 2.4, .4, L.lt, 0xbfefff); dust(V(x, 0, z), L.t0, L.T, 10, .7);
-  orb(L.k, V(x, 3.4, z), null, [9, .6, .1, 52], [9, -.3, .16, 52]); },
+  orb(L.k, V(x, 3.4, z), null, [13, .6, .1, 52], [13, -.3, .16, 52]); },
   [[.1, 'whoosh', .8], [.4, 'whoosh', .8]]);
 // 7 «den sonst niemand kennt»: dos soldados intentan copiarlo y se enredan (?)
 shot(41.17, 'I', null, L => { lager_(); const [x, z] = MW(-14, 4); [EX[3], EX[8]].forEach((s, i) => { const c = put(s, x + (i ? 2.4 : -2.4), 0, z, i ? -.4 : .4); act(c, L, [[0, { aRx: 2.4, aRz: i ? .8 : -.8, aLx: 2.2, aLz: i ? -1.2 : 1.2, twist: Math.sin(L.T * 5 + i) * .5, lean: .1 }]]); attach(SWX[i], c.aR.hand, [0, -.5, .15], [-PI / 2 + .35, 0, 0], .9); cara(c, L.T, { expr: 'worried', mouth: 'wavy' });
@@ -53,8 +53,8 @@ shot(43.63, 'G', 'slow', L => { lager_(); const [x, z] = MW(0, 4); const c = yo(
 shot(44.66, 'P', 'punch', L => { lager_(); const [x, z] = MW(20, 4); const k = easeOut(kk(L, .15, .35)); const c = yo(L, x - 2, 0, z, PI / 2, CUT(k));
   const r = put(EX[10], x + 2.6, 0, z, -PI / 2); act(r, L, [[0, at(L, .35) ? 'recoil' : { aRx: 2.5, aRe: .3, lean: .1 }]]); cara(r, L.T, { expr: at(L, .35) ? 'shock' : 'angry', mouth: at(L, .35) ? 'o' : 'grimace' });
   if (!at(L, .35)) attach(SWX[1], r.aR.hand, [0, -.5, .15], [-PI / 2 + .35, 0, 0], .9); else { const f = L.lt - .35; show(SWX[1], x + 3 + f * 5, 4 + f * 10 - f * f * 12, z - f * 2, 0); SWX[1].rotation.set(0, 0, f * 14); }
-  slash(0, V(x, 4.2, z), 4, .5, .33, L.lt, 0xffe080); FUNK.arc(0, 18, V(x, 4.4, z), V(x + 1, 3, z + 1), (L.lt - .33) * 2.2, { h: 2, w: 3, size: .5 });
-  cam([x + 1, 4.4, z + lerp(8, 7, L.k)], [x + .2, 3.8, z], 50); },
+  slash(0, V(x, 4.2, z), 4, .5, .33, L.lt, 0xffe080); FUNK.arc(0, 18, V(x, 4.4, z), V(x + 1, 3, z + 1), (L.lt - .33) * 2.2, { h: 2, w: 3, size: .22 });
+  cam([x + 1, 4.6, z + lerp(13, 12, L.k)], [x + .2, 3.8, z], 50); },
   [[.3, 'golpe_metal', 1], [.34, 'sparks', .6], [.4, 'whoosh', .5]]);
 // 11 «verloren»: 312 : 0 — los rivales sentados en el suelo frotándose la cabeza, yo en medio
 shot(45.84, 'Z', null, L => { lager_(); const [x, z] = MW(20, 4); const c = yo(L, x, 0, z, 0, { aRx: .4, aLx: .4, aRz: .3, aLz: -.3 }, { sw: 'low', expr: 'smug', mouth: 'smile' });
@@ -64,12 +64,12 @@ shot(45.84, 'Z', null, L => { lager_(); const [x, z] = MW(20, 4); const c = yo(L
 // 12 «und kein einziges Tier»: fuera de la muralla, un lobo se lanza y me aparto de un salto
 shot(46.62, 'W', null, L => { lager_(); gold(); const [x, z] = MW(0, -40); const k = easeInOut(kk(L, .1, .6)); const c = yo(L, x - k * 2.6, 0, z, PI / 2, { ...GUARD(L.T), lean: -.2, crouch: .3 });
   const w = put(WOLF[2], x + 7 - k * 9, Math.sin(k * PI) * 2.2, z + .6, -PI / 2); act(w, L, [[0, { ...PROWL(L.T, 1), aLx: 2.4, aRx: 2.4, lean: .6 }]]); cara(w, L.T, { expr: 'angry', mouth: 'grimace' }); w.jaw(.8);
-  cam([x + 1, 4.2, z - 12], [x, 3.4, z], 52); },
+  cam([x + 1, 4.4, z + 12], [x, 3.4, z], 52); },
   [[.05, 'growl', .9], [.2, 'whoosh', .7], [.5, 'land', .6]]);
 // 13 «hat jemals auch nur»: la garra pasa rozando por encima de mi cabeza (me agacho)
 shot(47.77, 'S', null, L => { lager_(); gold(); const [x, z] = MW(0, -40); const k = kk(L, .15, .55); const c = yo(L, x, 0, z, PI / 2, { ...GUARD(L.T), crouch: .7, lean: .4, headX: .2 }); cara(c, L.T, { expr: 'smug', mouth: 'smile' });
   const w = put(WOLF[2], x + 4.2, 0, z - .4, -PI / 2); act(w, L, [[0, { ...PROWL(L.T, 1), aRx: lerp(2.8, .4, k), aRz: lerp(-.4, .6, k), lean: .5 }]]); cara(w, L.T, { expr: 'angry', mouth: 'grimace' });
-  slash(0, V(x + 1.6, 5, z), 5, 2.6, .3, L.lt, 0xff6060); cam([x - 4, 3.2, z - 7], [x + 1.6, 3.8, z], 48); },
+  slash(0, V(x + 1.6, 5, z), 5, 2.6, .3, L.lt, 0xff6060); cam([x - 4, 3.4, z + 9], [x + 1.6, 3.8, z], 48); },
   [[.28, 'whoosh_dark', .8], [.3, 'growl_low', .6]]);
 // 14 «ein Haar von mir berührt»: primer plano de mi pelo plateado intacto (0 HAARE)
 shot(49.02, 'C', 'punch', L => { lager_(); gold(); const [x, z] = MW(0, -40); const c = yo(L, x, 0, z, PI + .3, null, { sw: 'low', expr: 'smug', mouth: 'smile' });
@@ -78,7 +78,7 @@ shot(49.02, 'C', 'punch', L => { lager_(); gold(); const [x, z] = MW(0, -40); co
 // 15 «Die Leute schauen zu mir auf»: la gente del campamento me mira desde abajo; yo en lo alto de la muralla
 shot(50.17, 'R', null, L => { lager_(); gold(); const [x, z] = MW(-8, -22.6); yo(L, x, WY(), z, 0, { aRx: 2.8, aLx: .3 }, { sw: 'up' });
   [EX[0], EX[4], KIDS[1], EX[7], EX[11], KIDS[2]].forEach((s, i) => { const c = put(s, x - 6 + i * 2.4, 0, -12 - (i % 2) * 2.4, PI); act(c, L, [[0, { headX: -.45, aRx: i % 2 ? 2.8 : .2, aRz: .2 }]]); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' }); });
-  const e = easeInOut(L.k); cam([x + 3, lerp(2.4, 3.6, e), -2], [x, MA.WH + 2, z], 56); },
+  const e = easeInOut(L.k); cam([x + 3, lerp(2.4, 3.4, e), 4], [x, MA.WH * .62, z], 62); },
   [[0, 'crowd_ohh', .6], [.4, 'cheer_kids', .4]]);
 // 16 «Manche bieten mir sogar»: un hombre rico se acerca con un saco de dinero
 shot(51.47, 'I', null, L => { lager_(); const [x, z] = MW(-20, 2); const c = yo(L, x - 2.4, 0, z, PI / 2, CROSS, { sw: 'back', expr: 'sus' });
@@ -120,7 +120,7 @@ shot(59.15, 'C', 'punch', L => { lager_(); const [x, z] = MW(14, 10); const k = 
 // 24 «das muss ich zugeben»: yo, brazos cruzados, asiento a regañadientes; Jonas entrena detrás
 shot(60.21, 'P', null, L => { lager_(); const [x, z] = MW(14, 10); const c = yo(L, x - 3, 0, z + 7, PI + .5, { ...CROSS, headX: Math.max(0, Math.sin(L.T * 7)) * .25 }, { sw: 'back', expr: 'sus', mouth: 'flat' });
   const j = jon(L, x, 0, z, PI + .3, { ...CUT((L.T * 1.4) % 1) }, { sw: 'up', expr: 'determined' });
-  cam([x - 6, 4.6, z + 12], [x - 2.4, 3.6, z + 4.6], 50); },
+  cam([x - 9, 4.6, z - 3], [x - 3, 3.6, z + 7], 50); },
   [[0, 'hmm_m', .6], [.3, 'swipe', .4]]);
 // 25 «Aber eine Sache an ihm»: primer plano: me tiembla un ojo
 shot(61.25, 'R', null, L => { lager_(); const [x, z] = MW(14, 10); const c = yo(L, x - 3, 0, z + 7, PI + .5, CROSS, { sw: 'back', expr: 'angry', mouth: 'grimace' }); cara(c, L.T, { expr: 'angry', mouth: 'grimace', eyes: Math.sin(L.T * 30) > .3 ? 'closed' : undefined });
@@ -129,23 +129,23 @@ shot(61.25, 'R', null, L => { lager_(); const [x, z] = MW(14, 10); const c = yo(
 // 26 «halte ich nicht aus»: me llevo la mano a la cara; detrás Jonas abraza a una oveja de peluche hecha de paja
 shot(62.35, 'I', null, L => { lager_(); const [x, z] = MW(14, 10); const c = yo(L, x - 3, 0, z + 7, PI + .5, 'facepalm', { sw: 'back', expr: 'angry', mouth: 'grimace' });
   const j = jon(L, x + 1, 0, z + 1, PI - .4, { aLx: 1.5, aRx: 1.5, aLz: -.6, aRz: .6, aLe: 1.1, aRe: 1.1, headY: Math.sin(L.T * 3) * .2 }, { expr: 'joy', mouth: 'open_smile' }); show(PUPPE, x + 1.2, 0, z + 2.4, PI);
-  badge3('heart', '', hp(j).add(V(0, 2.4, 0)), kk(L, .3, .6), .5); cam([x - 6.5, 4.4, z + 14], [x - 1.6, 3.6, z + 4], 50); },
+  badge3('heart', '', hp(j).add(V(0, 2.4, 0)), kk(L, .3, .6), .5); cam([x - 10, 4.6, z - 3], [x - 2.4, 3.6, z + 6], 50); },
   [[0, 'sigh_deep', .6], [.3, 'hug', .5]]);
 // 27 «Er hat diesen dummen Traum»: de noche junto a la hoguera: Jonas mira las estrellas, soñando
 shot(63.56, 'F', null, L => { nachtLager_(); const [x, z] = MW(-10, 18); fire(0, 26, V(x, .3, z), L.T, 1.1); const j = sit(jonas, x + 3.2, .1, z, -PI / 2 + .3, L, { headX: -.4, aRx: .4, aLx: .4 }); cara(j, L.T, { expr: 'happy', mouth: 'smile' });
   const c = sit(ich, x - 3.2, .1, z + .6, PI / 2 - .3, L, CROSS); cara(c, L.T, { expr: 'sus', mouth: 'flat' }); espadas(c, 'back');
   for (let i = 0; i < 3; i++) badge3('heart', '', hp(j).add(V(Math.sin(i * 2) * .8, 2.2 + ((L.lt * .7 + i / 3) % 1) * 2.4, 0)), 1, .3);
-  const e = easeInOut(L.k); cam([x + lerp(-1, 1, e), 4.2, z + 10], [x, 3, z], 50); },
+  const e = easeInOut(L.k); cam([x + lerp(-1, 1, e), 6, z + 17], [x, 3, z], 50); },
   [[0, 'fire_crackle', .7], [.2, 'crickets', .5], [.5, 'dream', .5]]);
 // 28 «dass Menschen und Tiere»: EL SUEÑO (dorado): un hombre y un lobo se dan la mano en la plaza
 shot(64.94, 'B', null, L => { traum(); use('D'); const m = put(EX[3], -1.6, 0, 0, PI / 2); const w = put(WOLF[3], 1.6, 0, 0, -PI / 2); const s = Math.sin(L.T * 14) * .12;
   act(m, L, [[0, { aRx: 1.5 + s, aRe: .2, aRz: -.15 }]]); act(w, L, [[0, { aRx: 1.5 + s, aRe: .2, aRz: -.15 }]]); cara(m, L.T, { expr: 'happy', mouth: 'open_smile' }); cara(w, L.T, { expr: 'happy', mouth: 'smile' });
-  badge3('heart', '', V(0, 7.6, 0), kk(L, .2, .5), .5); const e = easeInOut(L.k); cam([lerp(-2, 2, e), 4.4, 8], [0, 3.8, 0], 50); },
+  badge3('heart', '', V(0, 7.6, 0), kk(L, .2, .5), .5); const e = easeInOut(L.k); cam([lerp(-2, 2, e), 4.6, 12], [0, 3.8, 0], 50); },
   [[0, 'dream', .6], [.2, 'handshake', .6]]);
 // 29 «eines Tages wieder»: el sueño: niños montados en un rinoceronte que pasea
 shot(65.90, 'S', null, L => { traum(); use('D'); const x = -10 + L.lt * 3; const r = put(RHINO[0], x, 0, 0, PI / 2); act(r, L, [[0, walkP(L.T, 1)]]); cara(r, L.T, { expr: 'happy', mouth: 'smile' });
-  [KIDS[0], KIDS[2]].forEach((k_, i) => { const c = put(k_, x - .6 - i * 1.6, 5.6, 0, PI / 2); act(c, L, [[0, { aRx: 2.8, aLx: 2.8, aRz: .3, aLz: -.3, lLx: 1.4, lRx: 1.4, lLz: .4, lRz: -.4 }]]); laughF(c, L.T + i); });
-  cam([x + 4, 6, 11], [x, 5.4, 0], 50); },
+  [KIDS[0], KIDS[2]].forEach((k_, i) => { const c = put(k_, x - 1.4 - i * 1.6, 8.2, 0, PI / 2); act(c, L, [[0, { aRx: 2.8, aLx: 2.8, aRz: .3, aLz: -.3, lLx: 1.4, lRx: 1.4, lLz: .4, lRz: -.4 }]]); laughF(c, L.T + i); });
+  cam([x + 13, 10, 8], [x - 1, 5.6, 0], 50); },
   [[0, 'kids_laugh', .6], [.3, 'heavy_step', .5]]);
 // 30 «zusammenleben»: el sueño: humanos y animales comen juntos en una mesa larga
 shot(66.58, 'Z', null, L => { traum(); use('D'); const M_ = [EX[5], BAER[0], EX[7], SCHAF[1], KIDS[3], BIBER[0]];
@@ -162,7 +162,7 @@ shot(67.78, 'P', null, L => { traum(); use('D'); const j = jon(L, 0, Math.abs(Ma
 // 32 «Dann verschwand Jonas»: de noche: la esterilla de Jonas está vacía; me despierto y miro
 shot(69.32, 'G', null, L => { nachtLager_(); const [x, z] = MW(-24, 14); show(ROLL[0], x, 0, z, 0); show(ROLL[1], x + 3.2, 0, z, 0); const c = put(ich, x + 3.2, 0, z + .6, 0); c.root.rotation.x = -PI / 2 + kk(L, .1, .6) * 1.1; c.root.position.y = .6;
   act(c, L, [[0, { headY: -.7, aRx: .3, aLx: .3 }]]); cara(c, L.T, { expr: 'sus', mouth: 'flat' }); badge3('q', '?', V(x, 2.8, z), kk(L, .4, .7));
-  const e = easeInOut(L.k); cam([x + 1.6, lerp(7, 6, e), z + 6.4], [x + 1.4, .8, z], 50); },
+  const e = easeInOut(L.k); cam([x + 1.6, lerp(10, 9, e), z + 10], [x + 1.4, .8, z], 50); },
   [[0, 'crickets', .6], [.3, 'blanket', .5], [.5, 'question', .5]]);
 // 33 «jede Nacht»: Jonas sube a escondidas por la escalera de la muralla, a la luz de la luna
 shot(70.26, 'C', null, L => { nachtLager_(); const [x, z] = MW(24, -19.4); const y = 3 + L.lt * 4; const c = put(jonas, x, y, z + 1.2 - y * .12, PI); const s = Math.sin(L.T * 10);
@@ -182,18 +182,18 @@ shot(73.54, 'F', null, L => { lager_(); const [x, z] = MW(-4, 12); const j = jon
   NB('IDIOT', L, .1, 'red', .2, 1); const e = easeInOut(L.k); cam([x + lerp(4, 3, e), 2.6, z + 5], [x + 2, 4.2, z], 50); },
   [[0, 'boing', .5], [.2, 'laugh_m', .4]]);
 // 37 «und sagte: Eines Tages»: Jonas, mano en el pecho, mira hacia la muralla al atardecer
-shot(74.34, 'I', null, L => { lager_(); gold(); const [x, z] = MW(-4, 12); const j = jon(L, x + 2, 0, z, PI - .3, { aLx: 1.6, aLz: -.9, aLe: 1.6, headX: -.2 }, { expr: 'happy', mouth: 'smile' }); talk(j, L.T, 74.87, 75.51, 'happy');
+shot(74.34, 'I', null, L => { lager_(); gold(); const [x, z] = MW(-4, 12); const j = jon(L, x + 2, 0, z, PI - .3, { aLx: .5, aLz: -.3, headX: -.2 }, { expr: 'happy', mouth: 'smile' }); talk(j, L.T, 74.87, 75.51, 'happy');
   onFace(j, 4.4, -.2, -.3, 44, L.k, 3.8); },
   [[0, 'wind_soft', .5], [.2, 'story_hum', .4]]);
 // 38 «habe ich eine Familie»: FAMILIE: corazones; Jonas sonríe mirando la luna que sale tras la muralla
-shot(75.51, 'B', 'slow', L => { lager_(); gold(); const [x, z] = MW(-4, 12); const j = jon(L, x + 2, 0, z, PI, { aLx: 1.6, aLz: -.9, aLe: 1.6, headX: -.3 }, { expr: 'joy', mouth: 'smile' }); talk(j, L.T, 75.51, 76.5, 'happy');
+shot(75.51, 'B', 'slow', L => { lager_(); gold(); const [x, z] = MW(-4, 12); const j = jon(L, x + 2, 0, z, PI - .5, { aLx: 1.1, aLz: -.7, aLe: 1.3, headX: -.3 }, { expr: 'joy', mouth: 'smile' }); talk(j, L.T, 75.51, 76.5, 'happy');
   for (let i = 0; i < 3; i++) badge3('heart', '', hp(j).add(V(-1 + i, 2.4 + ((L.lt + i / 3) % 1) * 2, 0)), 1, .4);
-  NB('FAMILIE', L, .2, 'heart', .2, .95); const e = easeInOut(L.k); cam([x + 2, lerp(3, 4, e), z + lerp(7, 5.5, e)], [x + 2, lerp(5, 4.4, e), z - 6], 50); },
+  NB('FAMILIE', L, .2, 'heart', .2, .95); const e = easeInOut(L.k); cam([x + lerp(-4, -3, e), 3.4, z - lerp(8, 6.5, e)], [x + 2, 4.4, z], 50); },
   [[0, 'hearts', .6], [.3, 'sparkle', .4]]);
 // 39 «Also folgte ich ihm eines Nachts»: de noche, me asomo tras una tienda: Jonas se escabulle
 shot(76.55, 'P', null, L => { nachtLager_(); const [x, z] = MW(34, 14); const c = put(ich, x - 3.6, 0, z + 3, PI - .6); act(c, L, [[0, { ...GEST.sneak, lean: .3, headY: .3 }]]); cara(c, L.T, { expr: 'sus', mouth: 'flat' }); espadas(c, 'back');
   const j = put(jonas, x + 2 + L.lt * 2.4, 0, z - 6, PI / 2 + .3); act(j, L, [[0, { ...walkP(L.T, 1), ...GEST.sneak }]]); cara(j, L.T, { expr: 'happy', mouth: 'smile' });
-  cam([x - 6.4, 4.6, z + 8], [x, 3, z - 4], 50); },
+  cam([x + 9, 4.6, z - 13], [x, 3.4, z - 1], 52); },
   [[0, 'sneak_steps', .6], [.2, 'crickets', .4]]);
 // 40 «eines Nachts»: le sigo de puntillas, con el sombrero bajo, por el camino a la luz de la luna
 shot(77.50, 'S', null, L => { nachtLager_(); const [x, z] = MW(30, 0); const c = put(ich, x + L.lt * 3, 0, z, PI / 2); act(c, L, [[0, { ...walkP(L.T * .8, 0), ...GEST.sneak }]]); cara(c, L.T, { expr: 'sus', mouth: 'flat' }); espadas(c, 'back');
@@ -202,7 +202,7 @@ shot(77.50, 'S', null, L => { nachtLager_(); const [x, z] = MW(30, 0); const c =
 // 41 «über die Mauer»: los dos saltan al otro lado de la muralla, bajo la luna (vista desde fuera)
 shot(78.28, 'G', null, L => { nachtLager_(); const [x, z] = MW(24, -24); const f = kk(L, 0, .7); const j = put(jonas, x + 3, lerp(MA.WH + .5, 0, f * f), lerp(z - 1, z - 7, f), PI); act(j, L, [[0, { aRx: 2.8, aLx: 2.8, lLx: .6, lRx: -.4 }]]); cara(j, L.T, { expr: 'joy', mouth: 'open_smile' });
   const c = put(ich, x, WY(), z - 1.4, PI); act(c, L, [[0, { ...GEST.sneak, crouch: .5 }]]); cara(c, L.T, { expr: 'sus', mouth: 'flat' }); espadas(c, 'back');
-  cam([x + 6, 6, z - 30], [x + 1.6, MA.WH * .55, z], 54); },
+  cam([x + 9, 13, z - 16], [x + 1.6, MA.WH * .72, z], 56); },
   [[0, 'whoosh_down', .6], [.65, 'land', .7]]);
 // 42 «bis zum alten Steinbruch»: el viejo Steinbruch a la luz de la luna: la grúa oxidada; nosotros dos pequeños
 shot(79.20, 'W', 'slow', L => { bruch_(); const [x, z] = SBW(0, 20); const j = put(jonas, x + 2 + L.lt * 2, 0, z, PI); act(j, L, [[0, walkP(L.T, 1)]]); const c = put(ich, x - 3, 0, z + 6, PI); act(c, L, [[0, GEST.sneak]]); espadas(c, 'back');
