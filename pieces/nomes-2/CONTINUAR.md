@@ -19,6 +19,8 @@ ESTILO (pedido do usuário): o dos SOBRENOMES, não o da câmera viajando do Nom
 - Capa `src/cover.js` (v2, a v1 laranja com «PARTE 2» foi rejeitada): a imagem inteira são cenários — três fatias com o cenário de cada um (Veneza de noite, padaria, sala do tesouro), título em Titan One (`fonts/TitanOne-Regular.ttf`, instalar em
   /usr/share/fonts antes de `node tools/cover.mjs`), três painéis JÉSSICA = LADRA / MARIA = AMARGA / RICARDO = RICO.
 
+ESTADO 2026-12-08: exportado, mixado e ENTREGUE (renders/entrega/nomes-2.mp4, 99 s + capa-vertical.png v2).
+
 ## Pipeline
 node plugins/animate/skills/animate/tools/build.mjs pieces/nomes-2 → (na pasta) node tools/dump_cuts.mjs →
 node plugins/animate/skills/animate/tools/export.mjs pieces/nomes-2 --workers 4 --no-captions →
