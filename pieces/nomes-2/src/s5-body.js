@@ -48,7 +48,7 @@ function s5Hand(x, y, ang, skin, kind, sd, lt) {
   }
   ctx.restore();
 }
-function svHuman(x, y, s, P) {
+function svHumanCore(x, y, s, P) {
   const B = SV_B, lt = TT, key = P.key || 'h', cl = P.cloth || { type: 'tunic', color: '#4f7fc2' };
   const skin = P.skin || CB.skin.tan, pants = P.pants || '#6b5440', boots = P.boots || '#5a3a26';
   const ph = P.walk ? lt * P.walk * TAU : 0, run = P.run ? 1.6 : 1;
@@ -76,7 +76,7 @@ function svHuman(x, y, s, P) {
     cbLine([[ax - 24, ay - 22], [ax + 16, ay - 24]], { w: 3, c: cbTone(boots, 0.35) });
   }
   // ---- cape behind
-  if (cl.cape) { const sw = Math.sin(lt * 3 + key.length) * 10 + (P.walk ? -30 : 0);
+  if (cl.cape) { const sw = Math.sin(lt * 3 + key.length) * 10 + (P.walk ? -30 : 0) + (P._sw || 0) * 70 - (P._lift || 0) * 20;
     cbShape(cbP.smooth([[-B.sh, shY + 10], [B.sh, shY + 10], [B.sh + 40 + sw, hipY + 120], [0 + sw, hipY + 160], [-B.sh - 40 + sw, hipY + 120]]), cl.cape, { bb: [shY, hipY + 160], shade: 10 }); }
   // ---- arms: back arm drawn behind when holding things in front
   const arms = P.arms || ['down', 'down'];
@@ -90,7 +90,7 @@ function svHuman(x, y, s, P) {
   const shortSl = cl.sleeve && cl.sleeve === skin;
   const drawArm = (sd) => {
     const A = armPts(sd), J = [[A.sx - sd * 6, A.sy - 10], [A.ex, A.ey], [A.hx, A.hy]];
-    const pose = arms[sd < 0 ? 0 : 1], fist = pose === 'hold' || pose === 'cross' || (sd > 0 ? !!P.hold : !!P.holdL) || P.fist;
+    const pose = arms[sd < 0 ? 0 : 1], fist = pose === 'hold' || pose === 'cross' || (sd > 0 ? !!P.hold : !!P.holdL) || P.fist || (P._fist && P._fist[sd < 0 ? 0 : 1]);
     // the bare arm: a deltoid at the top, a bicep, a soft elbow, the forearm that thins to the wrist
     s5Shape(s5Limb(J, [B.limb + 6, B.limb - 3, B.limb - 8], { bulge: [3, 4] }), skin, { bb: [A.sy - 30, A.hy + 30], shade: 6 });
     if (cl.type === 'armor') {   // a mail sleeve to the elbow + a leather bracer
@@ -104,17 +104,18 @@ function svHuman(x, y, s, P) {
       if (!shortSl) { const e = s5At(J, 0.5); ctx.save(); ctx.globalAlpha = 0.45; ctx.translate(e.x, e.y); ctx.rotate(e.a); cbLine([[-14, -8], [0, -2], [12, -9]], { w: 3, c: cbTone(sleeve, -0.45), curve: true }); cbLine([[-30, 10], [-14, 14]], { w: 2.5, c: cbTone(sleeve, -0.35) }); ctx.restore(); }
     }
     const wr = s5At(J, 0.995);
-    s5Hand(A.hx, A.hy, wr.a, skin, fist ? 'fist' : (pose === 'wave' || pose === 'cheer' || pose === 'up' ? 'wave' : 'open'), sd > 0 ? -1 : 1, lt);
+    s5Hand(A.hx, A.hy, wr.a, skin, fist ? 'fist' : (P._wave ? (P._wave[sd < 0 ? 0 : 1] ? 'wave' : 'open') : (pose === 'wave' || pose === 'cheer' || pose === 'up' ? 'wave' : 'open')), sd > 0 ? -1 : 1, lt);
     A.hx += Math.cos(wr.a) * 20; A.hy += Math.sin(wr.a) * 20;   // holds sit in the palm
     return A;
   };
-  const front = (sd) => { const p = arms[sd < 0 ? 0 : 1]; return p === 'hold' || p === 'cross' || p === 'hip'; };
+  const front = (sd) => { if (P._front) return P._front[sd < 0 ? 0 : 1]; const p = arms[sd < 0 ? 0 : 1]; return p === 'hold' || p === 'cross' || p === 'hip'; };
   const backSides = [-1, 1].filter((sd) => !front(sd)), frontSides = [-1, 1].filter((sd) => front(sd));
   const hands = {};
   for (const sd of backSides) hands[sd] = drawArm(sd);
   // ---- torso / clothes
   const hem = long ? -20 : hipY + 110, hw = long ? 132 : 104;
-  const body = cbP.smooth([[-B.sh, shY + 14], [-B.sh + 16, shY], [B.sh - 16, shY], [B.sh, shY + 14], [B.sh - 6, hipY - 40], [hw, hem], [0, hem + 10], [-hw, hem], [-B.sh + 6, hipY - 40]]);
+  const HEM_SW = (P._sw || 0) * (long ? 34 : 14) + Math.sin(lt * 2.3 + key.length) * (long ? 6 : 2), HEM_LIFT = (P._lift || 0) * (long ? 22 : 8);
+  const body = cbP.smooth([[-B.sh, shY + 14], [-B.sh + 16, shY], [B.sh - 16, shY], [B.sh, shY + 14], [B.sh - 6, hipY - 40], [hw + HEM_SW, hem - HEM_LIFT], [HEM_SW * 0.7, hem + 10 - HEM_LIFT * 0.5], [-hw + HEM_SW, hem - HEM_LIFT], [-B.sh + 6, hipY - 40]]);
   if (cl.type === 'armor') {
     cbShape(cbP.poly([[-B.sh + 4, hipY - 10], [B.sh - 4, hipY - 10], [hw, hipY + 100], [-hw, hipY + 100]]), cl.under || '#b8323a', { bb: [hipY, hipY + 100], shade: 8 });
     for (let i = -3; i <= 3; i++) cbShape(cbP.rr(i * 30 - 13, hipY - 6, 26, 92, 6), '#8a5a36', { bb: [hipY, hipY + 86], shade: 3, lw: 3.5 });   // pteruges
@@ -155,8 +156,11 @@ function svHuman(x, y, s, P) {
   if (P.hat === 'wolf') svWolfHood(0, headY, B.head, 'back');
   // ---- head
   const head = { ...P, skin, focus: P.focus };
+  HAIR_SW = P._sw || 0; HAIR_LIFT = P._lift || 0;
+  ctx.save(); ctx.translate(0, neckY); ctx.rotate(P._tilt || 0); ctx.translate(0, -neckY);
   cbHead(0, headY, B.head, head);
   svHat(P.hat, 0, headY, B.head, P);
+  ctx.restore(); HAIR_SW = 0; HAIR_LIFT = 0;
   for (const sd of frontSides) hands[sd] = drawArm(sd);
   if (P.hold) { const A = hands[1] || armPts(1); ctx.save(); P.hold(A.hx, A.hy, A); ctx.restore(); }
   if (P.holdL) { const A = hands[-1] || armPts(-1); ctx.save(); P.holdL(A.hx, A.hy, A); ctx.restore(); }
