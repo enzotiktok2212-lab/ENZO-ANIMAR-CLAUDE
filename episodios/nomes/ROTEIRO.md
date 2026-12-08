@@ -12,7 +12,47 @@ frase em cima dela.
 - Duração-alvo: ~1 minuto (≈ 190 palavras).
 - Tags do ElevenLabs v3. Voz: Will, o usuário grava.
 
-## Roteiro v2 (vigente, 2026-12-08) — estrutura do vídeo viral do Silva
+## Roteiro v3 (vigente, 2026-12-08)
+
+Correções do usuário sobre a v2: gancho da Maria direto, sem rodeio (a Maria é «amarga», polêmico); todos os nomes mais
+diretos; a chamada pra compartilhar não é pra um nome só, e sim pra marcar/mandar pra um amigo com **qualquer** nome do
+vídeo, sem soar forçada, por volta dos **15–30 s** (aqui ~16–23 s, logo depois do João).
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[deadpan] Se o seu nome é Maria… [short pause] sinto muito: a teoria mais antiga diz que ele significa «amarga». [mischievously] E isso explica muita coisa.
+
+[amused] José é «Deus vai dar mais um». [deadpan] Ou seja: o José veio de brinde.
+
+[mischievously] João é «Deus perdoou». [short pause] Perdoou o quê… a família nunca contou.
+
+[playful] Aliás, se você tem um amigo com qualquer nome desse vídeo… marca ele aqui. [short pause] [mischievously] Ele precisa saber o que os pais dele fizeram.
+
+[impressed] Agora, São Francisco nem era Francisco: era João. [informative] O pai, um comerciante rico que vivia indo pra França, apelidou o menino de «francesinho». [dramatic] E o francesinho largou a fortuna toda… pra viver pobre.
+
+[dramatic] Carlos, nome de rei… [short pause] [deadpan] queria dizer «homem comum». Sem título, sem terra e sem dinheiro.
+
+[playful] Paulo é pequeno. Pedro é pedra. [deadpan] Batizavam o filho olhando pra cara dele. [amused] Por isso o Paulo de dois metros… tá com o nome errado.
+
+[mysterious] Bruno era «o marrom»… [informative] porque o povo tinha tanto medo do urso que nem falava o nome dele.
+
+[impressed] Eduardo: o guardião da riqueza. [deadpan] Hoje ele guarda o saldo… negativo.
+
+[amused] Felipe: «amigo dos cavalos». [short pause] Só dos cavalos.
+
+[curious] Mateus é «presente de Deus». [mischievously] Só que o Mateus da Bíblia cobrava impostos. [deadpan] O presente era pro governo.
+
+[whispers] Cláudio quer dizer manco. [short pause] Cecília… cega. [informative] Apelidos de Roma que grudaram por dois mil anos.
+
+[impressed] Vanessa nem existia: [informative] um escritor inventou o nome pra uma moça apaixonada por ele… [mischievously] e nunca casou com ela.
+
+[curious] Tiago, Diego, Jaime e Jacó? [short pause] [impressed] É o mesmo nome. [mischievously] E Jacó significa… o que passa a perna. [playful] Cuidado com o seu amigo Tiago.
+
+[excited] E os grandes? [fast] Gabriel: «Deus é a minha força». Rafael: «Deus cura». Daniel: «Deus é meu juiz». Miguel: «quem é como Deus?» [impressed] Esse «el» no final quer dizer Deus. [warm] Então milhões de brasileiros carregam Deus no nome… e nem sabem.
+
+[warm] E Maria, calma: outra teoria diz «amada». [short pause] [curious] Agora escreve o seu nome aqui embaixo… [playful] que eu te conto o que ele queria dizer.
+
+## Roteiro v2 (substituído) — estrutura do vídeo viral do Silva
 
 Pedidos do usuário: mesma estrutura do roteiro viral (Silva), significado diferente em cada nome com polêmica; 1 minuto
 ou mais (quanto mais, melhor); conectivos e palavras de causalidade; cada parágrafo traz um dado novo, nada repetido,
