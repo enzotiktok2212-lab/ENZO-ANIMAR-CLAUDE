@@ -16,7 +16,7 @@ ESTILO (pedido do usuário): o dos SOBRENOMES, não o da câmera viajando do Nom
   Anderson, dinheiro, Rodrigo, Ricardo, pergunta).
 - Música: a mesma do vídeo Silva (`src/score.js` copiado de `pieces/sobrenomes`, seções ajustadas).
 - SFX `tools/sfx.py`: lista nova de sons por cena; usa as gravações já convertidas em `../*/sfx/` (não precisa do clone).
-- Capa `src/cover.js`: sunburst, título em Titan One (`fonts/TitanOne-Regular.ttf`, instalar em
+- Capa `src/cover.js` (v2, a v1 laranja com «PARTE 2» foi rejeitada): a imagem inteira são cenários — três fatias com o cenário de cada um (Veneza de noite, padaria, sala do tesouro), título em Titan One (`fonts/TitanOne-Regular.ttf`, instalar em
   /usr/share/fonts antes de `node tools/cover.mjs`), três painéis JÉSSICA = LADRA / MARIA = AMARGA / RICARDO = RICO.
 
 ## Pipeline
