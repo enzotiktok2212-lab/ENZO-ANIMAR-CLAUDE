@@ -1,6 +1,6 @@
 # Descrição para publicar — «Nomes 2»
 
-O que o seu nome queria dizer? Parte 2 🐒☕👑
+O que o seu nome queria dizer? 🐒☕👑
 
 A primeira Jéssica trocou o anel da mãe por um macaco, Maria é amarga, José veio de brinde, Ana saiu de graça, Pedro amolece rápido, Anderson é o filho do macho… e o rico do Ricardo quem pagou foi o povo 😅
 
