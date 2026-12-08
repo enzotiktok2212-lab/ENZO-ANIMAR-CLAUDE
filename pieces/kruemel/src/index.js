@@ -1,15 +1,16 @@
-// FENSTER — «In diesem Dorf darf jedes Kind raus. Nur ich nicht.» Linus mira el pueblo con prismáticos desde la ventana y encuentra a Emil en el Hochsitz.
-// Motor de hase (supermuestreo, sombras 4096, cielo con nubes, gestos y suavizado de recursos/) + HDRI de Poly Haven, PBR, sfx grabados y modelos de Blender
-// (Hochsitz, granero, maíz, prismáticos). Mundo nuevo: LINDENBACH (dorfwelt.js); reparto nuevo (dorfvolk.js). Subtítulos en Titan One.
+// KRÜMEL — «In dieser Stadt sind alle Krümelsammler.» Je mehr Krümel du annimmst, desto höher dein Level; bei Level 100 holt dich das Monster mit Taubenkopf.
+// Motor de fenster (supermuestreo, sombras 4096, cielo con nubes, HDRI, PBR, sfx grabados). Mundo: SONNWEILER (calle barroca y Markt, uwelt), HASELBACH
+// (casas de ladrillo con buzones, hasewelt), STUBE de Opa y Oma, NEST entre dos montañas, VILLA del alcalde (kruewelt). Reparto nuevo (kvolk). Subtítulos Titan One.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
 import { rimLight } from './roblox.js';
 import { FONT } from './props.js';
 import { skyDome, SKIES, applySky, skyEnvs } from './ebwelt.js';
-import { cargarPBR, nacht, funkenPool } from './uwelt.js';
-import { cargarDorf, dorf, freibad, bolzplatz, fussball, zimmer, flur, feld, fernglas, taschenlampe, dinoMuetze, kuscheltier, spielzeugKiste, SPIELZEUG, FBX, BZX, ZX, KX, FDX } from './dorfwelt.js';
-import { makeLinus, makeMama, makeHanna, makeEmil, makeBen, makeMila, makeFoerster, makeBaeuerin, PELO } from './dorfvolk.js';
+import { cargarPBR, nacht, funkenPool, strasse as uStrasse, markt, sportwagen, taschenuhr, MX } from './uwelt.js';
+import { cargarHase, strasse as hStrasse, schlafzimmer, SX } from './hasewelt.js';
+import { stube, nestSet, villa, brief, briefHalf, tasse, handy, kruemelPool, monster, STX, NX, VX } from './kruewelt.js';
+import { makeIch, makePostbote, makeSchwarm, makeOpa, makeOma, makeBuergermeister, makeLea, PELO } from './kvolk.js';
 import { makeVolk, PELOS_EXTRA } from './uvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, camaraEnMano, shiver } from './vivo.js';
 import { loadEnv, cloudLayer, loadPelos, ponPelo } from '../recursos/recursos.js';
@@ -18,7 +19,7 @@ import { antiParpadeo } from '../recursos/estabilidad.js';
 usarMotor({ applyPose });
 await document.fonts.load('700 40px Cap'); await document.fonts.load('400 40px Sub'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = window.__TESTDUR ?? 63.5, U = W / 720, PI = Math.PI;
+const DUR = window.__TESTDUR ?? 115.2, U = W / 720, PI = Math.PI;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe0f0, .0004);
@@ -46,26 +47,27 @@ let SHR = 70, SHC = null; function sh(p0, s = 40) { SHR = s; const q = 2 * s / S
 const SUND = V(-.35, .62, -.7).normalize();
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF;
 // ---------- escenarios ----------
-// DORF (x = 0): calle a lo largo de x; casa de Linus en (0, -16) mirando a +z, LA VENTANA arriba en el centro (D.HS.unser.userData.win, local); casa de Hanna (16, 16) mirando a -z.
-// FREIBAD (FBX), BOLZPLATZ (BZX), ZIMMER de Linus (ZX, ventana en z = -11), FLUR con la puerta de casa (KX, puerta en z = -10), FELD (FDX: granero, valla con agujero, maizal, Hochsitz).
-await cargarPBR(); await cargarDorf();
-const D = dorf(scene), FB = freibad(scene), BZ = bolzplatz(scene), ZI = zimmer(scene), FL = flur(scene), FD = feld(scene);
+// U = SONNWEILER, calle barroca (x = 0, a lo largo de x; fachadas en z = ±11); M = MARKT (x = MX: Rathaus, fuente); H = HASELBACH (casas de ladrillo con porche y buzón, fila z = -12.5 mirando a +z;
+// comparte origen con U: nunca a la vez). ST = STUBE (STX), SZ = SCHLAFZIMMER (SX, de noche), NE = NEST (NX), VI = VILLA (VX, puerta en VI.door).
+await cargarPBR(); await cargarHase();
+const U_ = uStrasse(scene), M_ = markt(scene), H_ = hStrasse(scene), ST = stube(scene), SZ = schlafzimmer(scene), NE = nestSet(scene), VI = villa(scene);
 const NUBEN = await cloudLayer({ n: 34, y: 190, r: 650, size: [140, 280] }); scene.add(NUBEN.group);
-const SETS = { D: D.g, FB: FB.g, BZ: BZ.g, ZI: ZI.g, FL: FL.g, FD: FD.g };
+const SETS = { U: U_.g, M: M_.g, H: H_.g, ST: ST.g, SZ: SZ.g, NE: NE.g, VI: VI.g };
 for (const k in SETS) outline(SETS[k], OS);
-for (const k of ['D', 'BZ', 'FD']) SETS[k].traverse(o => { if (!o.isMesh) return; const p = o.geometry.parameters || {}; if (o.geometry.type === 'CylinderGeometry' && p.radiusTop < .5 && p.height > 5) o.userData.estorbo = true; });
+for (const k of ['U', 'M', 'H', 'VI']) SETS[k].traverse(o => { if (!o.isMesh) return; const p = o.geometry.parameters || {}; if (o.geometry.type === 'CylinderGeometry' && p.radiusTop < .5 && p.height > 5) o.userData.estorbo = true; });
+if (H_.SPUK && H_.SPUK.g) H_.SPUK.g.visible = false;
 const ENV = await loadEnv(renderer, ['german_town_street', 'blaubeuren_night', 'farm_field', 'small_empty_house', 'misty_pines']);
 // ---------- reparto ----------
-const linus = makeLinus(scene), mama = makeMama(scene), hanna = makeHanna(scene), emil = makeEmil(scene), ben = makeBen(scene), mila = makeMila(scene), foerster = makeFoerster(scene), baeuerin = makeBaeuerin(scene);
-kitFace(linus, 'kid'); kitFace(mama, 'girl'); kitFace(hanna, 'girl'); kitFace(emil, 'kid'); kitFace(ben, 'hero'); kitFace(mila, 'girl'); kitFace(foerster, 'mustache'); kitFace(baeuerin, 'girl');
+const ich = makeIch(scene), post = makePostbote(scene), schwarm = makeSchwarm(scene), opa = makeOpa(scene), oma = makeOma(scene), bm = makeBuergermeister(scene), lea = makeLea(scene);
+kitFace(ich, 'kid'); kitFace(post, 'mustache'); kitFace(schwarm, 'girl'); kitFace(opa, 'mustache'); kitFace(oma, 'girl'); kitFace(bm, 'villain'); kitFace(lea, 'girl');
 await loadPelos([...new Set([...Object.values(PELO).filter(Boolean), ...PELOS_EXTRA])]);
 function pelo(c, id, o = {}) { const p = ponPelo(c, id, o); if (p && o.solid != null) p.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.map = null; m.material.color.setHex(o.solid); m.material.roughness = .7; m.material.needsUpdate = true; } }); return p; }
-pelo(linus, PELO.linus, { tint: 0x6a3a1a }); pelo(mama, PELO.mama, { tint: 0x5a2a14 }); pelo(hanna, PELO.hanna, {}); pelo(ben, PELO.ben, { tint: 0x1a120c }); pelo(mila, PELO.mila, { tint: 0x8a4a1a }); pelo(baeuerin, PELO.baeuerin, { tint: 0xa86a2a });
+pelo(schwarm, PELO.schwarm, { tint: 0x141010 }); pelo(lea, PELO.lea, { tint: 0x6a3a1a }); pelo(opa, PELOS_EXTRA[2], { solid: 0xf4f4f6, scale: 1.05 });
 const EX_ = Array.from({ length: 16 }, (_, i) => { const c = makeVolk(scene, i); kitFace(c, ['plain', 'hero', 'girl', 'mustache', 'girl', 'kid'][i % 6]); pelo(c, PELOS_EXTRA[i % PELOS_EXTRA.length], { scale: 1.05, tint: [null, 0x6a3a1a, null, 0xd8b060, null, 0x2a1a10][i % 6] ?? undefined }); return c; });
 const KIDS = Array.from({ length: 6 }, (_, i) => { const c = makeVolk(scene, i + 40, { kid: true }); kitFace(c, ['kid', 'girl', 'kid', 'hero'][i % 4]); pelo(c, PELOS_EXTRA[(i * 3 + 1) % PELOS_EXTRA.length], { scale: 1.05 }); return c; });
 const OLD = Array.from({ length: 8 }, (_, i) => { const c = makeVolk(scene, i + 60, { old: true }); kitFace(c, ['mustache', 'girl', 'plain', 'girl'][i % 4]); pelo(c, PELOS_EXTRA[(i * 7 + 2) % PELOS_EXTRA.length], { scale: 1.05, solid: [0xf4f4f6, 0xd8d8dc, 0xe8e8ec][i % 3] }); return c; });
 const EX = EX_;
-const MAIN = [linus, mama, hanna, emil, ben, mila, foerster, baeuerin];
+const MAIN = [ich, post, schwarm, opa, oma, bm, lea];
 const POOL = [...MAIN, ...EX, ...KIDS, ...OLD];
 POOL.forEach(c => { outline(c.root, OC); c.root.userData.castRoot = true; c.face.scale.set(1.02, 1, 1.02); });
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.45)'); g.addColorStop(.5, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
@@ -74,21 +76,9 @@ POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), 
 const PROPS = [];
 const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
 function G_(p, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-const FERN = P_(fernglas()), FERN2 = P_(fernglas()), BALL = P_(fussball()), DINO = P_(dinoMuetze()), KUSCHEL = P_(kuscheltier()), KISTE = P_(spielzeugKiste()), TOYS = SPIELZEUG().map(P_);
-const LAMPE = Array.from({ length: 8 }, () => P_(taschenlampe()));
-const FOTO = P_(new THREE.Group()); { box(1.5, 1.9, .06, mat(0xffffff, { roughness: .6 }), .02, FOTO, 0, 0, 0); const t = textPlane(1.3, 1.3, 160, 160, (c, w, h) => { c.fillStyle = '#9fd0f0'; c.fillRect(0, 0, w, h); c.fillStyle = '#3aa84a'; c.fillRect(0, h * .75, w, h * .25); c.fillStyle = '#3aa84a'; c.beginPath(); c.roundRect(w * .3, h * .45, w * .4, h * .4, 12); c.fill(); c.fillStyle = '#fadcc4'; c.fillRect(w * .36, h * .2, w * .28, h * .26); c.fillStyle = '#1a1a1a'; c.fillRect(w * .42, h * .28, 8, 10); c.fillRect(w * .56, h * .28, 8, 10); c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(w * .5, h * .06); c.lineTo(w * .58, h * .2); c.lineTo(w * .42, h * .2); c.fill(); }, .02); t.position.set(0, .15, .04); FOTO.add(t); }
-const BIKES = [0xd8323a, 0x2ab8b8, 0xffd23f].map(c => P_(bikeP(c)));
-function bikeP(c) { const g = new THREE.Group(); const fm = mat(c, { roughness: .35, metalness: .3 }), tm = mat(0x1a1a1a, { roughness: .8 });
-  for (const z of [-1.5, 1.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(.95, .12, 8, 28), tm); w.position.set(0, .95, z); w.rotation.y = PI / 2; g.add(w); const hub = cyl(.12, .12, .3, mat(0xc8c8c8, { metalness: .9 }), 8, g, 0, .95, z); hub.rotation.z = PI / 2; }
-  const bar = (a, b) => { const v = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)); const m = cyl(.08, .08, v.length(), fm, 6, g, 0, 0, 0); m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); m.quaternion.setFromUnitVectors(V(0, 1, 0), v.normalize()); };
-  bar([0, .95, -1.5], [0, 1.0, 0]); bar([0, 1.0, 0], [0, 2.1, -.3]); bar([0, 2.1, -.3], [0, 2.2, 1.1]); bar([0, 1.0, 0], [0, 2.2, 1.1]); bar([0, .95, 1.5], [0, 2.7, 1.2]); bar([0, .95, -1.5], [0, 2.1, -.3]);
-  box(.5, .14, .9, mat(0x1a1a1a), .05, g, 0, 2.35, -.4); const hb = cyl(.06, .06, 1.6, mat(0xc8c8c8, { metalness: .9 }), 6, g, 0, 2.8, 1.2); hb.rotation.z = PI / 2; for (const s of [-1, 1]) cyl(.09, .09, .35, mat(0x1a1a1a), 6, g, s * .8, 2.8, 1.2).rotation.z = PI / 2;
-  g.traverse(m => { if (m.isMesh) m.castShadow = true; }); return g; }
-const BEAMT = canvasTex(64, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,246,210,.55)'); g.addColorStop(1, 'rgba(255,246,210,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
-const BEAMS = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 24, 1, true), new THREE.MeshBasicMaterial({ map: BEAMT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false })); m.geometry.translate(0, -.5, 0); m.geometry.rotateX(-PI / 2); m.userData.noOutline = true; return P_(m); });
-// haz de linterna: i (0–7 cono, 0–3 también foco), desde p hacia q; largo y ancho
-function beam(i, p, q, o = {}) { const b = BEAMS[i]; b.visible = true; b.position.copy(p); b.lookAt(q); const L_ = o.len ?? p.distanceTo(q), r = Math.tan(o.ang ?? .3) * L_; b.scale.set(r, r, L_); b.material.opacity = o.a ?? .8; b.rotateY(PI); b.rotateY(PI);
-  if (i < 4 && o.light !== false) { const l = SPOT[i]; l.position.copy(p); l.target.position.copy(q); l.intensity = o.k ?? 260; l.angle = o.ang ?? .3; } }
+const BR = Array.from({ length: 14 }, () => P_(brief())), BH = [P_(briefHalf(1)), P_(briefHalf(-1)), P_(briefHalf(1)), P_(briefHalf(-1))];
+const TASSE = P_(tasse()), TASSE2 = P_(tasse()), HANDY = P_(handy()), UHR = P_(taschenuhr()), CAR = P_(sportwagen(0xd8101a)), MON = P_(monster());
+const KR = kruemelPool(scene, 260);
 const ZZZ = [];
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
@@ -110,7 +100,7 @@ const HIDDEN = [];
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; c.blob.scale.setScalar(1); c.aR.sh.rotation.y = 0; c.aL.sh.rotation.y = 0; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  FUNK.hide(); CAMFREE = 0; D.HS.unser.userData.mullion.visible = true; D.HS.unser.userData.door.rotation.y = 0; D.HS.hanna.userData.door.rotation.y = 0; FL.door.rotation.y = 0; FD.LOOSE.forEach(p => p.rotation.x = p.rotation.z = 0); if (D.HS.unser.userData.roomLight) D.HS.unser.userData.roomLight.intensity = 18;
+  FUNK.hide(); CAMFREE = 0; KR.hide(); ST.scr.visible = true; ST.OFF.visible = false; MON.userData.BOW.visible = false; VI.DOORL.rotation.y = 0; VI.DOORR.rotation.y = 0; HANDY.userData.set(0); if (H_.HS.unser.userData.door) H_.HS.unser.userData.door.rotation.y = 0;
   SKY.visible = true; for (const o of HIDDEN) o.visible = true; HIDDEN.length = 0; resetBursts(scene);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; for (const l of LP) l.intensity = 0; for (const l of SPOT) l.intensity = 0; FILL.intensity = 0;
   FILL.color.setRGB(1, .96, .91); grade.uniforms.vig.value = .34; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = +(QS.get('sat') ?? 1.16); grade.uniforms.con.value = +(QS.get('con') ?? .22); grade.uniforms.warm.value = +(QS.get('warm') ?? .8); grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; BW = 0; BLOOMMAX = .3; day(); }
@@ -190,11 +180,18 @@ const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spr
 const bubble = (ch, text, k, dy = 2.4) => BAD_.push({ kind: 'bubble', text, w3: hp(ch).add(V(0, dy * (ch.spec.scale || 1) + .6, 0)), s: spring(clamp(k) * 1.6), a: 1, on: k > 0 });
 // contador NEIN sobre la cabeza: n (0–10). o.gold (guarda su Nein), o.small (extras), o.k0 (pop de cambio)
 function nein(ch, n, k = 1, o = {}) { const s = ch.spec.scale || 1; const top = 2.3; BAD_.push({ kind: 'nein', text: String(n), w3: hp(ch).add(V(0, top * s + .4, 0)), s: spring(clamp(k) * 1.6) * (o.small ? .62 : 1) * (o.sc ?? 1) * (1 + (o.hit ?? 0) * .35), a: 1, on: k > 0, gold: o.gold, uhr: false }); }
+// LEVEL sobre la cabeza (n) y cambio en directo de «from» a «to» en tChange (tiempo local)
+function level(ch, n, k = 1, o = {}) { const s = ch.spec.scale || 1; BAD_.push({ kind: 'lvl', text: String(n), w3: hp(ch).add(V(0, (o.top ?? 2.4) * s + .4, 0)), s: spring(clamp(k) * 1.6) * (o.small ? .62 : 1) * (o.sc ?? 1) * (1 + (o.hit ?? 0) * .35), a: 1, on: k > 0 }); }
+function levelTo(ch, from, to, L, tChange, o = {}) { const after = L.lt >= tChange; const h = after ? Math.exp(-(L.lt - tChange) * 7) : 0; level(ch, after ? to : from, 1, { ...o, hit: h }); }
 // cuenta en directo: muestra «from» hasta tChange (tiempo local) y luego «to» con un golpe
 function neinTo(ch, from, to, L, tChange, o = {}) { const after = L.lt >= tChange; const h = after ? Math.exp(-(L.lt - tChange) * 7) : 0; nein(ch, after ? to : from, 1, { ...o, hit: h }); }
 function drawBadge(b) {
   if (!b.on) return; if (b.w3) { const [x, y, z] = proj(b.w3); if (z >= 1) return; if (x < -60 || x > W + 60) return; b.x = clamp(x, 150, W - 150); b.y = clamp(y, 130, H * .64); } if (b.s <= .01 || b.a <= 0) return;
   const c = octx; c.save(); c.globalAlpha = b.a; c.translate(b.x, b.y); c.scale(b.s * U, b.s * U); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  if (b.kind === 'lvl') { const n = +b.text, top = n >= 100, hot = n >= 97; const bg = top ? '#d8203a' : hot ? '#f08a1a' : '#2a8ad8', ed = top ? '#3a0610' : hot ? '#5a2a00' : '#0a2a5a';
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.roundRect(-150, -42, 308, 92, 30); c.fill(); c.fillStyle = bg; c.strokeStyle = ed; c.lineWidth = 8; c.beginPath(); c.roundRect(-156, -48, 312, 92, 30); c.fill(); c.stroke();
+    c.fillStyle = '#fff'; c.font = `700 34px ${FONT}`; c.fillText('LEVEL', -72, 0); c.font = `700 62px ${FONT}`; c.lineWidth = 10; c.strokeStyle = ed; c.strokeText(b.text, 62, 2); c.fillStyle = top ? '#fff6a0' : '#fff'; c.fillText(b.text, 62, 2);
+    c.beginPath(); c.moveTo(-14, 44); c.lineTo(14, 44); c.lineTo(0, 64); c.closePath(); c.fillStyle = bg; c.fill(); c.restore(); return; }
   if (b.kind === 'nein') { const n = +b.text, zero = n === 0; const bg = zero ? '#5a5a62' : b.gold ? '#f0b020' : b.uhr ? '#7a1a5a' : '#d8203a', ed = zero ? '#2a2a30' : b.gold ? '#6a4400' : '#3a0610';
     c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.roundRect(-104, -42, 216, 92, 30); c.fill(); c.fillStyle = bg; c.strokeStyle = ed; c.lineWidth = 8; c.beginPath(); c.roundRect(-110, -48, 220, 92, 30); c.fill(); c.stroke();
     c.fillStyle = '#fff'; c.font = `700 34px ${FONT}`; c.fillText('NEIN', -42, 0); c.font = `700 62px ${FONT}`; c.lineWidth = 10; c.strokeStyle = ed; c.strokeText(b.text, 58, 2); c.fillStyle = b.gold ? '#fffbe0' : '#fff'; c.fillText(b.text, 58, 2);
@@ -210,7 +207,7 @@ function drawBadge(b) {
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   else if (b.kind === 'x') { c.strokeStyle = '#d8203a'; c.lineWidth = 34; c.lineCap = 'round'; c.beginPath(); c.moveTo(-90, -90); c.lineTo(90, 90); c.moveTo(90, -90); c.lineTo(-90, 90); c.stroke(); }
   c.restore(); }
-const KEY = /^(Dorf|Kind|raus|nicht|HUSS|Linus|Mama|Tür|Freunde|Rad|Freibad|Bolzplatz|Fenster|Nase|platt|Nein|Zimmer|Trotzdem|Fernglas|Tag|Weg|Loch|Zaun|Fenster-Linus|Abends|Emil|weg|Bruder|Hanna|Taschenlampen|keiner|wusste|Scheune|kriechen|Hochsitz|Waldrand|angebettelt|allerersten|Ja|rannte|Maisfeld|kannte|eingeschlafen|niemand|Winkel|endlich|Laternen|Hause)$/i;
+const KEY = /^(Stadt|Krümelsammler|meisten|riesig|anlügt|verzeihe|Taube|Krümeln|Krümel|Postbote|Postboten|Schwarm|Brief|Briefe|zerreißt|ungelesen|angefasst|Opa|Oma|Kaffee|Serie|Level|100|99|verschwindet|Monster|Taubenkopf|niemand|Bürgermeister|Bürgermeisters|Villa|Sportwagen|goldene|Uhr|Freundin|Nacht|neun|sofort|Bergen|Nest|Verschwundenen|Brotkrümel|Partner|böse|kaufte|Freunde|Wahrheit|verkaufte|Ware|Tür|ausgemacht|alles|zurückgeschrieben|erwischt|keiner)$/i;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -221,349 +218,103 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur 
 // ---------- planos ----------
 const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 let DARK = 0, TINT = null, SHAKE = 0, BW = 0, BLOOMMAX = .3; const FX2D = [];
-// ---------- ayudas de esta pieza (fenster) ----------
-const dorf_ = (n = false, env) => { if (n) night(); else day(env); use('D'); };
+// ---------- ayudas de esta pieza (kruemel) ----------
+const stadt_ = (n = false, env) => { if (n) night(); else day(env); use("U"); };
+const haus_ = (n = false) => { if (n) night(); else day(); use('H'); };
 const NB = (txt, L, t0 = 0, kind = 'num', y = .3, sc = 1) => { if (L.lt >= t0) badge(kind, txt, W / 2, H * y, (L.lt - t0) / .35, 1, sc); };
 const lips = (L, a, b, def = 'flat') => kitLips(L.T, spoken(a, b)) || def;
 const at = (L, t) => L.lt >= t;
 const kk = (L, a, b) => clamp((L.lt - a) / (b - a));
 const act = (c, L, keys, o = {}) => actuar(c, L.lt, keys, { T: L.T, ...o });
-const frage = (L, txt, t0 = 0, c = linus, dy = 2.0) => { if (at(L, t0)) bubble(c, txt, (L.lt - t0) * 3, dy); };
-const funk = (L, p, t0 = 0) => { if (at(L, t0)) burstAt(scene, 'sparkle', L.lt - t0, p.toArray ? p.toArray() : p, { size: 1.4 }); };
-// la casa de Linus: LA VENTANA (mundo), su puerta y la de Hanna
-const UH = () => D.HS.unser, WIN = () => wpos(UH()).add(UH().userData.win), UDOOR = () => wpos(UH()).add(UH().userData.doorPos);
-const openDoor = (d, k) => { d.rotation.y = lerp(0, -1.9, easeOut(clamp(k))); };
-// Linus detrás de la ventana (en el hueco del cuarto, de cintura para arriba)
-function enVentana(c, L, o = {}) { const w = WIN(); put(c, w.x + (o.dx ?? 0), w.y - 3.25 * (c.spec.scale || 1) + (o.dy ?? .3), w.z - (o.back ?? 1.1), o.ry ?? 0); c.blob.visible = false; UH().userData.mullion.visible = false; return c; }
-// correr / ir en bici en línea recta (dirección ry), fase continua
+const tag = (c, txt, k, dy = 2.6) => badge3('tag', txt, hp(c).add(V(0, dy * (c.spec.scale || 1), 0)), k);
+const frage = (L, txt, t0 = 0, c = ich, dy = 2.0) => { if (at(L, t0)) bubble(c, txt, (L.lt - t0) * 3, dy); };
+const CROSS = { aLx: .75, aLz: -.8, aRx: .75, aRz: -.8, aLe: 1.6, aRe: 1.6, headX: -.08, lean: -.04 };
 function corre(c, L, x, z, ry, v = 9, i = 0, o = {}) { const d = v * L.lt; put(c, x + Math.sin(ry) * d, Math.abs(Math.sin(L.T * 13 + i)) * .3 * (c.spec.scale || 1), z + Math.cos(ry) * d, ry); act(c, L, [[0, runP(L.T, i)]]); cara(c, L.T, { expr: o.expr || 'happy', mouth: o.mouth || 'open_smile' }); return c; }
 function anda(c, L, x, z, ry, v = 2.4, i = 0, o = {}) { const d = v * L.lt; put(c, x + Math.sin(ry) * d, Math.abs(Math.sin(L.T * 9 + i)) * .1, z + Math.cos(ry) * d, ry); act(c, L, [[0, walkP(L.T, i)]]); cara(c, L.T, { expr: o.expr || 'neutral', mouth: o.mouth }); return c; }
-function radeln(c, L, b, x, z, ry, v = 10, i = 0, o = {}) { const d = v * L.lt, px = x + Math.sin(ry) * d, pz = z + Math.cos(ry) * d, bs = .78; show(b, px, 0, pz, ry, bs); b.rotation.z = Math.sin(L.T * 2 + i) * .03;
-  const s = c.spec.scale || 1; put(c, px - Math.sin(ry) * .35, sitY(c, 2.35 * bs + .05), pz - Math.cos(ry) * .35, ry); const p = L.T * 9 + i;
-  act(c, L, [[0, { lLx: 1.15 + Math.sin(p) * .45, lRx: 1.15 - Math.sin(p) * .45, lLk: 1.2 - Math.sin(p) * .5, lRk: 1.2 + Math.sin(p) * .5, aLx: 1.25, aRx: 1.25, aLe: .35, aRe: .35, aLz: -.12, aRz: -.12, lean: .22, headX: -.12 }]]); c.blob.visible = false;
-  cara(c, L.T, { expr: o.expr || 'happy', mouth: o.mouth || 'open_smile' }); return c; }
-// gesto del meme «HUSS»: dedo en los labios, ojos entornados, inclinado hacia la cámara; golpes de zoom en cada HUSS (tiempos locales)
-function huss(c, L, hits) { act(c, L, [[0, { aRx: 1.85, aRe: 2.4, aRz: -.75, lean: .1, headX: .04, aLx: .1, aLz: .15 }]]); cara(c, L.T, { eyes: 'squint', mouth: 'o', expr: 'smug', noBlink: true });
-  let n = 0; for (const h of hits) if (L.lt >= h) n++; const kh = n ? Math.exp(-(L.lt - hits[n - 1]) * 9) : 0; for (let i = 0; i < n; i++) badge('red', 'HUSS!', W / 2 + (i - 1) * 250 * U, H * (.2 + (i % 2) * .05), (L.lt - hits[i]) / .25, 1, .7); return { n, kh }; }
-// prismáticos: máscara 2D de dos círculos
-const PRC = document.createElement('canvas'); PRC.width = W; PRC.height = H; const PRX = PRC.getContext('2d');
-function prisma(L, k = 1) { FX2D.push(c => { const x = PRX; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#05070c'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'destination-out'; const r = W * .36 * (.85 + .15 * k);
-  for (const cx of [W * .3, W * .7]) { const g = x.createRadialGradient(cx, H * .43, r * .8, cx, H * .43, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(cx, H * .43, r, 0, PI * 2); x.fill(); }
-  c.drawImage(PRC, 0, 0); c.save(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(W * .5 - 30, H * .43); c.lineTo(W * .5 + 30, H * .43); c.moveTo(W * .5, H * .43 - 30); c.lineTo(W * .5, H * .43 + 30); c.stroke(); c.restore(); }); }
-const tag = (c, txt, k, dy = 2.6) => badge3('tag', txt, hp(c).add(V(0, dy * (c.spec.scale || 1), 0)), k);
-// Fernglas en las manos, delante de los ojos (k = 1) o en el pecho (k = 0)
-function mitFernglas(c, L, k = 1) { const f = attach(FERN, c.aR.hand, [.75, -.55, .45], [0, 0, 0], .9); act(c, L, [[0, { aRx: lerp(1.0, 2.25, k), aRe: lerp(1.1, 2.1, k), aRz: lerp(-.25, -.55, k), aLx: lerp(1.0, 2.25, k), aLe: lerp(1.1, 2.1, k), aLz: lerp(.25, .55, k), headX: -.05 }]]); return f; }
-// noche con luna
-const mond = (k = 40) => { lp(3, camera.position.x - 30, 60, camera.position.z - 40, k, 0x9ab8ff, 200); };
-// zzz de Emil
-function zzz(c, L) { const h = hp(c); for (let i = 0; i < 3; i++) { const k = (L.lt * .9 + i / 3) % 1; badge3('q', 'z', h.clone().add(V(.8 + k * 1.2, 1.4 + k * 2.4, 0)), 1, .35 + k * .3); } }
-const doorW = h => { h.updateMatrixWorld(true); return h.localToWorld(h.userData.doorPos.clone()); };
-// salpicadura: gotas que salen en abanico y caen
-const DROPS = Array.from({ length: 36 }, () => P_(sphere(.22, mat(0xd8f4ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 8, 6)));
-function splash(L, p, t0, s = 1) { const t = L.lt - t0; if (t < 0 || t > 1.1) return; DROPS.forEach((d, i) => { const r = RNG(i * 3 + 1), a = r() * 6.283, v = (2 + r() * 4) * s, vy = (7 + r() * 7) * s; d.visible = true; d.position.set(p.x + Math.cos(a) * v * t, p.y + vy * t - 14 * t * t, p.z + Math.sin(a) * v * t); d.scale.setScalar((.6 + r() * .8) * s); }); }
-// rayas de velocidad (2D)
-function rayos(L, k = 1) { FX2D.push(c => { const r = RNG(Math.floor(L.T * 15)); c.save(); c.translate(W / 2, H * .42); for (let i = 0; i < 40; i++) { const a = i / 40 * PI * 2 + r() * .05, r0 = 320 + r() * 200, r1 = r0 + 240 + r() * 460; c.strokeStyle = `rgba(255,255,255,${(.2 + r() * .3) * k})`; c.lineWidth = 4 + r() * 8; c.beginPath(); c.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); c.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); c.stroke(); } c.restore(); }); }
-const CROSS = { aLx: .75, aLz: -.8, aRx: .75, aRz: -.8, aLe: 1.6, aRe: 1.6, headX: -.08, lean: -.04 };
-// caminos que se dibujan (discos amarillos en el suelo)
-const PATHD = Array.from({ length: 70 }, () => { const m = cyl(.55, .55, .08, mat(0xffd23f, { emissive: 0xffb020, emissiveIntensity: .8, roughness: .4 }), 12, scene, 0, 0, 0); m.userData.noOutline = true; return P_(m); });
-function camino(L, pts, k, from = 0, step = 2.2) { let n = from; for (let s = 0; s < pts.length - 1; s++) { const a = pts[s], b = pts[s + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d < len && n < PATHD.length; d += step) { const q = (n - from) / 34; if (q > k) return n; PATHD[n].visible = true; PATHD[n].position.set(lerp(a[0], b[0], d / len), .2, lerp(a[1], b[1], d / len)); PATHD[n].scale.setScalar(1); n++; } } return n; }
-// anillo rojo 2D alrededor de un punto del mundo
-function anillo(p, k, r = 120) { FX2D.push(c => { const [x, y, z] = proj(p); if (z >= 1) return; c.save(); c.strokeStyle = '#ff2a3a'; c.lineWidth = 14; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 10; c.beginPath(); c.arc(x, y, r * U, -PI / 2, -PI / 2 + PI * 2 * clamp(k)); c.stroke(); c.restore(); }); }
-// linterna en la mano derecha (brazo al frente), con su haz hacia delante (i: índice de haz)
-function conLampe(c, L, i, o = {}) { const lam = attach(LAMPE[i], c.aR.hand, [0, -.75, .25], [-PI / 2 + .2, 0, 0], 1.1); c.root.updateMatrixWorld(true); const p = wpos(lam), a = c.root.rotation.y + (o.yaw ?? 0) + Math.sin(L.T * 1.7 + i * 2) * (o.sweep ?? .25);
-  const q = p.clone().add(V(Math.sin(a) * 14, -(o.down ?? 3.5), Math.cos(a) * 14)); beam(i, p, q, { ang: .2, a: o.a ?? .38, k: o.k ?? 220, len: 15, light: i < 4 }); return lam; }
-// el Hochsitz (mundo) y su plataforma
-const HSW = () => V(FDX + FD.HS.x, 0, FD.HS.z);
-const gatear = (c, L, x, z, ry, v = 1.2, i = 0) => { const d = v * L.lt; put(c, x + Math.sin(ry) * d, -.55 * (c.spec.scale || 1), z + Math.cos(ry) * d, ry); const p = Math.sin(L.T * 8 + i); act(c, L, [[0, { crouch: .55, lean: 1.15, aLx: 1.5 + p * .3, aRx: 1.5 - p * .3, aLe: .2, aRe: .2, lLx: 1.1 - p * .3, lRx: 1.1 + p * .3, lLk: 1.7, lRk: 1.7, headX: -.6 }]]); return c; };
-const recuerdo = () => { grade.uniforms.sepia.value = .85; grade.uniforms.vig.value = .5; };
-const HOLEW = () => V(FDX + FD.HOLE, 0, -18);
-const HSB = (dx = 0) => { FD.HO.updateMatrixWorld(true); return FD.HO.localToWorld(V(dx, 0, -1.8)); }, SEAT = 8.73, HRY = -.2;
-// ---------- a: gancho, Linus y Mama, los amigos, la nariz en el cristal, «Darf ich raus?» (0 – 18,26 s) ----------
-// 1 «In diesem Dorf darf jedes»: GANCHO. Calle del pueblo: Ben y Mila pasan a toda velocidad en bici hacia la cámara, niños corriendo detrás con un balón
-shot(0, 'Z', 'hook', L => { dorf_(); const b = radeln(ben, L, BIKES[0], -16, 1.6, PI / 2, 11, 0, { mouth: 'laugh' }); radeln(mila, L, BIKES[1], -21, -1.4, PI / 2, 11, 2);
-  corre(KIDS[0], L, -26, 3, PI / 2, 9, 1); corre(KIDS[1], L, -29, -.5, PI / 2, 9, 3); corre(KIDS[2], L, -31, 2, PI / 2, 9, 5); show(BALL, -22 + L.lt * 9, .7 + Math.abs(Math.sin(L.T * 8)) * 1.2, .5).rotation.z = -L.T * 9;
-  const px = b.root.position.x, e = easeOut(L.k); cam([px + lerp(9, 6, e), lerp(2.6, 3.2, e), lerp(9, 7, e)], [px - 1, 2.4, .6], 50); },
-  [[0, 'bell_far', .8], [.1, 'wheels', .7], [.5, 'kids_laugh', .6]]);
-// 2 «Kind raus»: la puerta de Hanna se abre de golpe y sale de un salto, brazos arriba
-shot(.98, 'W', null, L => { dorf_(); const d = doorW(D.HS.hanna); openDoor(D.HS.hanna.userData.door, kk(L, 0, .2)); const k = easeOut(kk(L, .08, .5));
-  const h = put(hanna, d.x, Math.sin(clamp(k) * PI) * .9, d.z - .4 - k * 4.2, PI); act(h, L, [[0, { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5, lLx: -.6, lLk: 1.2 }], [.5, { aLx: 2.9, aRx: 2.9, aLz: .4, aRz: .4 }]]); laughF(h, L.T);
-  NB('RAUS!', L, .2, 'gold', .2, 1.1); const e = easeInOut(L.k); cam([d.x + lerp(4, 2.5, e), lerp(3, 3.6, e), d.z - lerp(11, 9.5, e)], [d.x, 2.6, d.z - 2.5], 46); },
-  [[0, 'door_open', .8], [.15, 'jump', .6], [.4, 'cheer', .5]]);
-// 3 «raus»: la plaza de la fuente: un grupo de niños cruza corriendo y riendo
-shot(1.70, 'S', null, L => { dorf_(); [0, 1, 2, 3, 4].forEach(i => corre(KIDS[i % 6], L, -10 - i * 2.4, 3.5 - (i % 3) * 2.4, PI / 2 + .1, 10, i)); corre(hanna, L, -4, 1, PI / 2, 10, 7);
-  const px = -6 + L.lt * 10; cam([px + 6, 2.2, -5], [px - 1, 2.6, 2.4], 54); },
-  [[0, 'run_cobble', .7], [.2, 'kids_laugh', .5]]);
-// 4 «Nur ich nicht.»: zoom lento a LA VENTANA: Linus detrás del cristal, triste, una mano en el cristal
-shot(2.29, 'I', 'slow', L => { dorf_(); const w = WIN(); const c = enVentana(linus, L); act(c, L, [[0, { aRx: 1.9, aRe: 1.2, aRz: -.1, headX: .12 }]]); cara(c, L.T, { expr: 'sad', mouth: 'wavy' });
-  crowdBox(L, -14, 10, 1, 3, 3, 4, { list: KIDS.slice(3), mode: 'run', ry: PI / 2 });
-  NB('NUR ICH NICHT', L, .2, 'red', .17, .8); const e = easeIn(L.k); cam([w.x + lerp(3, 1, e), lerp(4.4, w.y - .2, e), w.z + lerp(16, 6.2, e)], [w.x, w.y - .5, w.z], 46); },
-  [[.2, 'sad_tone', .7]]);
-// 5 «HUSS! HUSS! HUSS!»: en su cuarto, Linus hace el gesto del meme (dedo en los labios); tres golpes de zoom
-shot(3.20, 'C', 'punch', L => { inside(1, 30); use('ZI'); const c = put(linus, ZX, 0, -4, 0); const { n, kh } = huss(c, L, [.04, .42, .78]); rayos(L, kh);
-  onFace(c, [7.5, 6.4, 5.4, 4.6][n], 0, 0, 40); camera.fov *= 1 - kh * .12; },
-  [[.04, 'chist', 1], [.42, 'chist', 1], [.78, 'chist', 1]]);
-// 6 «Ich heiße Linus»: Linus saluda en su cuarto (la ventana detrás); cartel LINUS
-shot(4.38, 'R', null, L => { inside(1, 30); use('ZI'); const c = put(linus, ZX + 1, 0, -5, -.15); act(c, L, [[0, 'wave']]); talk(c, L.T, 4.38, 5.66, 'happy');
-  tag(c, 'LINUS', kk(L, .3, .7) * 1.4); const e = easeInOut(L.k); cam([ZX + lerp(4, 2, e), lerp(4.6, 4.2, e), lerp(5, 3.4, e)], [ZX + 1, 3.6, -5], 46); },
-  [[.3, 'pop', .7]]);
-// 7 «und meine Mama»: el pasillo: Mama delante de la puerta de casa, brazos cruzados, cara seria; cartel MAMA
-shot(5.66, 'W', null, L => { inside(1, 30); use('FL'); const m = put(mama, KX, 0, -7.4, 0); act(m, L, [[0, CROSS]]); cara(m, L.T, { expr: 'angry', mouth: 'flat' });
-  tag(m, 'MAMA', kk(L, .1, .5) * 1.4); const e = easeOut(L.k); cam([KX + lerp(-3, -1.5, e), lerp(4.6, 4.8, e), lerp(4, 2.4, e)], [KX, 4.2, -7.4], 46); },
-  [[0, 'steps', .5], [.15, 'pop', .6]]);
-// 8 «lässt mich keinen Schritt»: Linus va de puntillas a la puerta… y la mano de Mama lo para en seco: 0 SCHRITTE
-shot(6.66, 'F', 'punch', L => { inside(1, 30); use('FL'); const m = put(mama, KX + .6, 0, -7.6, -.5); act(m, L, [[0, 'cross'], [.25, { aRx: 1.6, aRz: -.3, aRe: .1, lean: .05 }]]); cara(m, L.T, { expr: 'angry', mouth: 'grimace' });
-  const k = easeOut(kk(L, 0, .3)); const c = put(linus, KX - 2.2 + k * .6, 0, -3.6 - k * 1.4, PI - .5); act(c, L, [[0, 'sneak'], [.3, { lean: -.15, aLx: .6, aRx: .6, aLz: .6, aRz: .6 }]]); cara(c, L.T, { expr: at(L, .3) ? 'shock' : 'sus', mouth: at(L, .3) ? 'o' : 'flat' });
-  NB('0 SCHRITTE', L, .3, 'red', .2, .95); cam([KX - 4.5, 4.6, -9.2], [KX - 1.2, 3, -4.4], 50); },
-  [[.05, 'steps', .4], [.3, 'freeze', .8]]);
-// 9 «vor die Tür»: primer plano de la puerta: la mano de Mama echa la llave; TÜR ZU
-shot(7.55, 'C', null, L => { inside(1, 30); use('FL'); const m = put(mama, KX + 1.2, 0, -8.4, -1.3); act(m, L, [[0, { aRx: 1.5, aRz: -.1, aRe: .4, headY: -.3 }], [.35, { aRx: 1.5, aRz: -.1, aRe: .4, aRy: .8, headY: -.3 }]]); cara(m, L.T, { expr: 'determined', mouth: 'flat' });
-  const c = put(linus, KX - 2.4, 0, -3.2, PI - .6); act(c, L, [[0, 'slump']]); cara(c, L.T, { expr: 'sad', mouth: 'wavy' });
-  NB('TÜR ZU', L, .35, 'red', .2, .9); const e = easeInOut(L.k); cam([KX + lerp(7, 6.4, e), 4.6, lerp(-.6, -1.6, e)], [KX - .4, 3.4, -7.4], 50); },
-  [[.35, 'cerrojo', 1], [.4, 'keys', .6]]);
-// 10 «Meine Freunde fahren mit dem Rad»: Ben, Mila y Hanna en bici por la calle; la cámara viaja con ellos
-shot(8.51, 'W', null, L => { dorf_(); radeln(ben, L, BIKES[0], -14, -1.6, PI / 2, 9, 0); radeln(mila, L, BIKES[1], -19, 1.4, PI / 2, 9, 2); const h = radeln(hanna, L, BIKES[2], -11, 2.6, PI / 2, 9, 4);
-  tag(ben, 'MEINE FREUNDE', kk(L, .1, .5) * 1.3, 3.4); const px = -14 + L.lt * 9; cam([px + 1.4, 3.4, 8], [px - 1.4, 2.4, .6], 56); },
-  [[0, 'bell_far', .8], [.1, 'wheels', .7]]);
-// 11 «zum Freibad»: el Freibad: Ben salta en bomba al agua; salpicadura; niños en el agua aplauden
-shot(9.63, 'Z', null, L => { day(); use('FB'); const t = clamp((L.lt - .1) / .6), x0 = FBX - 9, z0 = 13.4; const c = put(ben, x0, t > 0 ? 5.2 * t * (1 - t) * 1.3 - (t > .8 ? (t - .8) * 9 : 0) : .4, z0 - t * 4.5, PI);
-  act(c, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .4, aRz: .4 }], [.3, { lLx: 1.8, lRx: 1.8, lLk: 2.2, lRk: 2.2, aLx: .9, aRx: .9, aLe: 2, aRe: 2, crouch: .1 }]]); laughF(c, L.T); if (t >= 1) c.root.visible = false;
-  splash(L, V(x0, -.2, z0 - 4.5), .7, 1.1); [3, 4].forEach((i, j) => { const k = put(KIDS[i], FBX + 1 + j * 4, -2.6, 6 - j * 2, PI + .5 - j); act(k, L, [[0, { aLx: 2.6, aRx: 2.6, aLz: .6, aRz: .6 }]]); laughF(k, L.T); k.blob.visible = false; });
-  NB('FREIBAD', L, .15, 'cyan', .17, .9); cam([x0 - 8, 4.6, z0 - 15], [x0, 1.6, z0 - 2], 50); },
-  [[.1, 'jump', .7], [.72, 'chapoteo', 1], [.8, 'splash', .7]]);
-// 12 «und kicken auf dem Bolzplatz»: Mila chuta, el balón entra en la portería, la red se hincha; Hanna celebra
-shot(10.73, 'S', null, L => { day(); use('BZ'); const c = put(mila, BZX + 14, 0, 1.4, PI / 2); act(c, L, [[0, { lRx: -.6, aLx: .4, aRx: -.4 }], [.22, { lRx: 1.6, lRk: .2, aLx: -.5, aRx: .7, lean: -.1 }], [.6, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]]); if (at(L, .6)) laughF(c, L.T); else cara(c, L.T, { expr: 'determined', mouth: 'flat' });
-  const t = clamp((L.lt - .22) / .45), bx = lerp(BZX + 15.2, BZX + 29, t), by = .7 + Math.sin(t * PI) * 2.4; show(BALL, bx, by, lerp(1.4, .2, t)).rotation.z = -L.T * 14; BZ.T2.userData.net.position.x = 2.2 + (t >= 1 ? Math.exp(-(L.lt - .67) * 6) * .9 : 0);
-  const h = put(hanna, BZX + 20, 0, -4, -.6); if (at(L, .67)) { crowdGuy(h, BZX + 20, -4, L, 3, { mode: 'cheer' }); } else { act(h, L, [[0, { aLx: .3, aRx: .3 }]]); cara(h, L.T, { expr: 'shock', mouth: 'o' }); }
-  NB('TOR!', L, .7, 'gold', .2, 1.1); cam([BZX + 10.5, 3.6, 9.5], [BZX + 19.5, 2, -.5], 54); },
-  [[.22, 'kick', 1], [.67, 'trash_hit', .5], [.7, 'cheer', .7]]);
-// 13 «und ich drücke mir am Fenster»: desde dentro, detrás de Linus: las manos en el cristal, mirando la calle (zoom lento)
-shot(12.10, 'I', 'slow', L => { inside(1, 30); use('ZI'); const c = put(linus, ZX, .1, ZI.fz + 1.6, PI); act(c, L, [[0, { aLx: 2.3, aRx: 2.3, aLz: .5, aRz: .5, aLe: .8, aRe: .8, lean: .15 }]]); cara(c, L.T, { expr: 'sad', mouth: 'wavy' });
-  const e = easeIn(L.k); cam([ZX + lerp(2.4, 1, e), lerp(3.9, 3.7, e), ZI.fz + lerp(10, 6.4, e)], [ZX, 3.6, ZI.fz - 6], 48); },
-  [[.1, 'sigh', .8]]);
-// 14 «die Nase platt»: desde fuera: la cara aplastada contra el cristal (nariz chafada); golpe de zoom
-shot(13.08, 'C', 'punch', L => { dorf_(); const w = WIN(); const c = enVentana(linus, L, { back: .15, dy: .25 }); act(c, L, [[0, { aLx: 2.4, aRx: 2.4, aLz: .65, aRz: .65, aLe: .7, aRe: .7, lean: .2 }]]); cara(c, L.T, { eyes: 'closed', mouth: 'grimace', noBlink: true });
-  const sq = .72 + Math.sin(L.T * 5) * .02; c.head.scale.set(1.08, .98, sq); NB('PLATT', L, .25, 'big', .18, .9);
-  const hh = hp(c); cam([hh.x + .4, hh.y + .6, w.z + lerp(6.4, 5.4, easeInOut(L.k))], [hh.x, hh.y + .4, w.z], 44); },
-  [[0, 'thud', .8], [.25, 'glass_rattle', .6]]);
-// 15 «„Darf ich raus?"»: en el pasillo, Linus junta las manos con ojos de cachorro
-shot(14.46, 'W', null, L => { inside(1, 30); use('FL'); const c = put(linus, KX - .6, 0, -2.6, PI - .2); act(c, L, [[0, { aLx: 1.05, aRx: 1.05, aLz: -.45, aRz: -.45, aLe: 1.2, aRe: 1.2, headX: -.15, headZ: .12 }]]); talk(c, L.T, 14.46, 15.26, 'worried', { eyes: 'wide' });
-  const m = put(mama, KX + .4, 0, -7.4, .1); act(m, L, [[0, CROSS]]); cara(m, L.T, { expr: 'angry', mouth: 'flat' }); frage(L, 'Darf ich raus?', .05, c, 2.2);
-  const e = easeInOut(L.k); cam([KX + lerp(-5.6, -5, e), 4.4, lerp(-6.4, -5.8, e)], [KX - .4, 3.4, -2.6], 46); },
-  [[.05, 'bubble', .6]]);
-// 16 «„Nein."»: Mama, primer plano: NEIN y el dedo que dice que no
-shot(15.26, 'C', 'punch', L => { inside(1, 30); use('FL'); const m = put(mama, KX, 0, -7, 0); act(m, L, [[0, { aRx: 2.1, aRe: 1.6, aRz: -.25, aRy: Math.sin(L.T * 16) * .35, headY: Math.sin(L.T * 16) * .12 }]]); talk(m, L.T, 15.26, 15.88, 'angry');
-  NB('NEIN', L, .02, 'red', .2, 1.3); onFace(m, 6, 0, .3, 40, L.k, 5.2); },
-  [[.02, 'slam', .6], [.1, 'tick_hollow', .5]]);
-// 17 «„Und wenn ich mein Zimmer aufräume?"»: a toda prisa, Linus tira los juguetes a la caja (rayas de velocidad)
-shot(15.88, 'R', null, L => { inside(1, 30); use('ZI'); const kx = ZX - 2, kz = -1; show(KISTE, kx, 0, kz, 0); const c = put(linus, kx + 2.6, 0, kz + 2.4, -.9 + Math.sin(L.T * 14) * .3);
-  act(c, L, [[0, { aRx: 2.2 + Math.sin(L.T * 20) * .8, aLx: 1.6 - Math.sin(L.T * 20) * .8, aRe: .5, aLe: .5, lean: .2 }]]); cara(c, L.T, { expr: 'determined', mouth: 'grin' });
-  TOYS.forEach((t, i) => { const k = ((L.lt * 2.6 + i / TOYS.length) % 1); const sx = kx + 3.6 + (i % 3) * 1.2, sz = kz + 3.4 - (i % 2) * 1.6; t.visible = true; t.position.set(lerp(sx, kx, k), .5 + Math.sin(k * PI) * 3.2, lerp(sz, kz, k)); t.rotation.set(k * 9, k * 7, 0); });
-  rayos(L, .6); talk(c, L.T, 15.88, 16.68, 'happy'); const e = easeOut(L.k); cam([kx + lerp(9, 8, e), 6, kz + lerp(10, 9, e)], [kx + 1.4, 2.4, kz + 1], 48); },
-  [[0, 'rummage', .8], [.2, 'toy', .6], [.45, 'toy', .5]]);
-// 18 «aufräume?»: el cuarto reluciente (destellos); Linus lo presenta con los brazos abiertos y sonrisa enorme
-shot(16.68, 'F', null, L => { inside(1, 34); use('ZI'); show(KISTE, ZX - 2, 0, -1, 0); const c = put(linus, ZX + 1, 0, 1.6, -.2); act(c, L, [[0, { aLx: 1.2, aRx: 1.2, aLz: 1.1, aRz: 1.1, aLe: .2, aRe: .2, headZ: .1 }]]); grin(c, L.T);
-  funk(L, V(ZX - 2, 3, -1), .05); funk(L, V(ZX + 6, 4, -4), .2); NB('BLITZBLANK', L, .15, 'cyan', .18, .9); const e = easeInOut(L.k); cam([ZX + lerp(3, 4.5, e), 5, lerp(10, 9, e)], [ZX + .5, 3, 0], 50); },
-  [[.05, 'sparkle', .9], [.3, 'ding_soft', .6]]);
-// 19 «„Trotzdem nicht."»: Mama da media vuelta en la puerta del cuarto; TROTZDEM NICHT; a Linus se le cae la mandíbula
-shot(17.40, 'S', 'punch', L => { inside(1, 30); use('ZI'); const m = put(mama, ZX - 4, 0, 6.5, lerp(.6, PI + .6, easeInOut(kk(L, .15, .55)))); act(m, L, [[0, CROSS]]); talk(m, L.T, 17.40, 18.26, 'angry');
-  const c = put(linus, ZX + 1.5, 0, 1.4, -.8); act(c, L, [[0, 'shock']]); cara(c, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' }); c.head.position.y += 0;
-  NB('TROTZDEM NICHT', L, .1, 'red', .18, .85); cam([ZX + 6.4, 4.4, 4], [ZX - 1.2, 3.2, 3.6], 50); },
-  [[.1, 'sad_tone', .6], [.5, 'steps', .4]]);
-// ---------- b: el Fernglas, el pueblo entero, «Fenster-Linus», Emil desaparece, la búsqueda (18,26 – 36,00 s) ----------
-// 20 «Also hab ich mir»: en su cuarto, Linus mira la estantería… y se le ocurre (gesto de pensar, bombilla)
-shot(18.26, 'Z', null, L => { inside(1, 30); use('ZI'); const c = put(linus, ZX + 7.6, 0, -1.6, 1.8); act(c, L, [[0, 'think'], [.55, { aRx: 2.6, aRz: .2, aRe: .3, headX: -.1 }]]); cara(c, L.T, at(L, .55) ? { expr: 'happy', mouth: 'open_smile', eyes: 'wide' } : { expr: 'sus', mouth: 'flat' });
-  if (at(L, .55)) badge3('q', '!', hp(c).add(V(0, 2.4, 0)), (L.lt - .55) * 3, .8); const e = easeInOut(L.k); cam([ZX + lerp(11.6, 11, e), 4.2, lerp(-5, -4.4, e)], [ZX + 7.8, 3.2, -1.6], 50); },
-  [[.55, 'pling', .8]]);
-// 21 «ein Fernglas geschnappt»: lo coge de la estantería y lo levanta como un trofeo; FERNGLAS
-shot(19.22, 'F', 'punch', L => { inside(1, 30); use('ZI'); const c = put(linus, ZX + 8.4, 0, -1.6, PI / 2 + .9); act(c, L, [[0, { aRx: 2.9, aRe: .3, aRz: .15, aLx: .5, aLz: .2, headX: -.15 }]]); grin(c, L.T); attach(FERN, c.aR.hand, [0, -.8, .2], [PI / 2, 0, 0], 1.1);
-  funk(L, hp(c).add(V(0, 2.4, 0)), .05); NB('FERNGLAS', L, .1, 'gold', .2, 1); onBody(c, 15, .1, .12, 42, L.k, 13.5); },
-  [[0, 'cloth', .6], [.1, 'magic_hit', .7]]);
-// 22 «und jeden Tag»: desde la calle, Linus con los prismáticos en la ventana; el cielo pasa de mañana a tarde y noche; TAG 1 → TAG 7
-shot(20.20, 'W', null, L => { const ph = Math.min(2, Math.floor(L.k * 3)); [day, gold, () => night(4)][ph](); use('D'); const w = WIN(); const c = enVentana(linus, L); mitFernglas(c, L, 1); cara(c, L.T, { expr: 'determined', mouth: 'flat' });
-  if (ph === 2) mond(30); const n = 1 + Math.min(6, Math.floor(L.k * 7)); NB('TAG ' + n, L, 0, 'gold', .17, .95); crowdBox(L, -12, 12, -2, 2, 3, 20 + ph, { mode: 'walk', ry: PI / 2, list: EX.slice(ph * 3) });
-  cam([w.x + 2.4, w.y - 2.6, w.z + 12], [w.x, w.y - .6, w.z], 44); },
-  [[0, 'clock_spin', .7], [.3, 'tick', .5], [.6, 'tick', .5]]);
-// 23 «das ganze Dorf»: lo que ve por los prismáticos: la calle, la fuente, la casa de Hanna (barrido)
-shot(21.17, 'I', null, L => { dorf_(); const w = WIN(); prisma(L, kk(L, 0, .3)); crowdBox(L, -16, 16, -3, 4, 6, 31, { mode: i => ['walk', 'talk', 'walk', 'look', 'walk', 'wave'][i] }); put(hanna, 15, 0, 8, PI); act(hanna, L, [[0, 'wave']]); grin(hanna, L.T);
-  const a = lerp(-.5, .45, easeInOut(L.k)); cam([w.x, w.y + .4, w.z + 1.5], [w.x + Math.sin(a) * 30, 2, w.z + 1.5 + Math.cos(a) * 30], 38); },
-  [[0, 'zoom_in', .6], [.3, 'birds', .5]]);
-// 24 «beobachtet»: la fachada: Linus barre el pueblo con los prismáticos de izquierda a derecha
-shot(22.11, 'S', null, L => { dorf_(); const w = WIN(); const c = enVentana(linus, L, { ry: Math.sin(L.T * 3) * .5 }); mitFernglas(c, L, 1); cara(c, L.T, { expr: 'determined', mouth: 'flat' });
-  const e = easeInOut(L.k); cam([w.x - lerp(3, 1.5, e), w.y - .4, w.z + 10.5], [w.x, w.y - .2, w.z], 44); },
-  [[0, 'cloth', .5]]);
-// 25 «jeden Weg»: vista cenital del pueblo: los caminos se dibujan en amarillo
-shot(22.87, 'R', null, L => { dorf_(); const k = easeOut(kk(L, 0, .85)); camino(L, [[-40, 0], [0, 0], [0, 9], [2, 12]], k * 1.6); camino(L, [[0, 0], [16, 0], [16, 8]], k * 1.6 - .5, 26); camino(L, [[0, 0], [30, 0], [36, -6], [40, -30]], k * 1.6 - .2, 40);
-  crowdBox(L, -20, 20, -3, 3, 4, 41, { mode: 'walk', ry: PI / 2 }); cam([2, lerp(62, 54, L.k), 14], [2, 0, -2], 52); camera.up.set(0, 0, -1); camera.lookAt(2, 0, -2); },
-  [[0, 'whoosh_up', .5], [.2, 'chalk', .7]]);
-// 26 «jedes Loch im Zaun»: por los prismáticos: la valla de detrás del granero y su agujero (anillo rojo)
-shot(23.76, 'P', 'punch', L => { day('farm_field'); use('FD'); const h = V(FDX + FD.HOLE, 1.1, -18); prisma(L); anillo(h, kk(L, .2, .8), 150);
-  const e = easeOut(L.k); cam([h.x + 6, 5, h.z + 34], [h.x, 1.4, h.z], lerp(26, 16, e)); NB('LOCH IM ZAUN', L, .3, 'red', .17, .8); },
-  [[.2, 'pencil', .7], [.05, 'zoom_in', .5]]);
-// 27 «Im Dorf hieß ich nur noch»: en la calle, Ben, Mila y otros niños señalan la ventana y se ríen
-shot(24.98, 'W', null, L => { dorf_(); const w = WIN(); [[ben, -3, -2.5], [mila, 1.5, -3.6], [KIDS[0], 4.6, -2], [KIDS[1], -6, -1.4]].forEach(([c, x, z], i) => { put(c, x, 0, z, PI + (x > 0 ? .25 : -.25)); act(c, L, [[0, { aRx: 2.2, aRe: .1, aRz: .1, aLx: .6, aLz: -.5, aLe: 1.5, lean: -.1, headX: -.3 }]]); laughF(c, L.T + i); c.root.position.y = Math.abs(Math.sin(L.T * 9 + i)) * .15; });
-  const v = enVentana(linus, L); act(v, L, [[0, 'slump']]); cara(v, L.T, { expr: 'sad', mouth: 'wavy' });
-  const e = easeOut(L.k); cam([lerp(-5, -3, e), 3, 8.4], [-.5, 5, -6], 54); },
-  [[0, 'kids_laugh', .8], [.5, 'laugh_deep', .4]]);
-// 28 «Fenster-Linus»: el mote se le pega encima: FENSTER-LINUS; Linus se encoge de vergüenza
-shot(26.11, 'C', 'punch', L => { dorf_(); const w = WIN(); const c = enVentana(linus, L); act(c, L, [[0, 'hug_self']]); cara(c, L.T, { expr: 'worried', mouth: 'wavy', blush: 1 });
-  badge3('tag', 'FENSTER-LINUS', w.clone().add(V(0, 2.6, .5)), kk(L, 0, .3) * 1.5, 1.3); crowdBox(L, -6, 6, -2, 0, 3, 44, { mode: 'point', list: KIDS.slice(2), ry: PI });
-  cam([w.x + .8, w.y - 1.2, w.z + 8.5], [w.x, w.y + .3, w.z], 44); },
-  [[0, 'slam', .7], [.3, 'kids_laugh', .6]]);
-// 29 «HUSS! HUSS! HUSS!» (2): en su cuarto, con los prismáticos colgados, el gesto del meme; tres golpes de zoom
-shot(27.17, 'G', 'punch', L => { inside(1, 30); use('ZI'); const c = put(linus, ZX - 1, 0, -3, .2); attach(FERN, c.spine, [0, 1.0, .75], [0, 0, 0], .9); const { n, kh } = huss(c, L, [0, .6, .98]); rayos(L, kh);
-  onFace(c, [7.5, 6.6, 5.6, 4.8][n], 0, -.4, 40); camera.fov *= 1 - kh * .12; },
-  [[0, 'chist', 1], [.6, 'chist', 1], [.98, 'chist', 1]]);
-// 30 «Eines Abends war»: atardecer: el pueblo dorado y las farolas que se van encendiendo
-shot(28.62, 'B', null, L => { gold(); use('D'); const on = Math.floor(kk(L, .1, .8) * 6); D.LAMPS.forEach((l, i) => { const lm = l.userData.lamp; if (lm && lm.material) lm.material.emissiveIntensity = i % 6 < on ? 3 : 0; });
-  crowdBox(L, -20, 10, -2, 3, 3, 50, { mode: 'walk', ry: -PI / 2, list: OLD }); const e = easeInOut(L.k); cam([lerp(24, 20, e), 8, 3.6], [-6, 4, -4], 52); },
-  [[0, 'crickets', .6], [.3, 'switch', .5], [.6, 'switch', .5]]);
-// 31 «Emil weg»: Emil (sudadera de dinosaurio) con su peluche delante de su casa… ¡puf! solo queda el peluche; WEG!
-shot(29.46, 'Z', 'punch', L => { gold(); use('D'); const d = doorW(D.HS.hanna); const p = V(d.x - 1, 0, d.z - 4); const t = .45;
-  if (!at(L, t)) { const c = put(emil, p.x, 0, p.z, PI - .3); act(c, L, [[0, { aLx: .8, aLe: 1.2, aRx: 2.6, aRz: .3, aRe: .4 }]]); grin(c, L.T); attach(KUSCHEL, c.aL.hand, [0, -.7, .5], [0, 0, 0], .6); tag(c, 'EMIL', 1.2, 2.8); }
-  else { show(KUSCHEL, p.x + .3, 0, p.z, .6, .6); KUSCHEL.rotation.z = 1.3; NB('WEG!', L, t + .05, 'red', .2, 1.2); }
-  if (L.lt > t - .1 && L.lt < t + 1) burstAt(scene, 'poof', L.lt - t, [p.x, 1.6, p.z], { size: 1.3 }); cam([p.x + 2, 2.6, p.z - 7.5], [p.x, 1.6, p.z], 46); },
-  [[.45, 'poof', 1], [.5, 'whoosh', .5]]);
-// 32 «der kleine Bruder»: Hanna enseña la foto de Emil, angustiada; KLEINER BRUDER
-shot(30.39, 'S', null, L => { gold(); use('D'); const d = doorW(D.HS.hanna); const h = put(hanna, d.x, 0, d.z - 3, PI); act(h, L, [[0, { aRx: .8, aRe: .5, aRz: -.1, aLx: .8, aLe: .5, aLz: .1, headX: .15 }]]); cara(h, L.T, { expr: 'worried', mouth: 'wavy' });
-  attach(FOTO, h.aR.hand, [-.7, -.9, .5], [-.8, PI, PI], 1.1); NB('KLEINER BRUDER', L, .15, 'big', .18, .85); onBody(h, 15, 0, .05, 42, L.k, 13.5, null, 3.0); },
-  [[0, 'paper', .7]]);
-// 33 «von meiner Freundin Hanna»: primer plano de Hanna llorando; cartel HANNA
-shot(31.30, 'R', null, L => { gold(); use('D'); const d = doorW(D.HS.hanna); const h = put(hanna, d.x, 0, d.z - 3, PI); act(h, L, [[0, 'hands_face'], [.4, { aLx: .5, aRx: .5, headX: .2 }]]); cara(h, L.T, { expr: 'cry', mouth: 'wavy' }); tears(h, L.T);
-  tag(h, 'HANNA', kk(L, .1, .45) * 1.4, 2.5); onFace(h, 6.4, .2, .3, 40, L.k, 5.4); },
-  [[.1, 'pop', .6], [.3, 'cry_girl', .6]]);
-// 34 «Das ganze Dorf hat mit Taschenlampen»: de noche, los vecinos bajan la calle con linternas (haces de luz)
-shot(32.23, 'W', null, L => { night(2); use('D'); mond(25); const G_ = [[foerster, -2, 1], [baeuerin, 2.6, -1.8], [OLD[0], -5.6, -2.4], [EX[1], 5.6, 1.8], [EX[2], -8.6, 2.6], [OLD[2], 8.4, -.6]];
-  G_.forEach(([c, x, z], i) => { anda(c, L, x - 6, z, PI / 2, 2.6, i, { expr: 'worried', mouth: 'o' }); conLampe(c, L, i, { sweep: .4 }); });
-  NB('TASCHENLAMPEN', L, .25, 'gold', .17, .8); const e = easeInOut(L.k); cam([lerp(19, 16, e), 5.2, 5.6], [-3, 2.4, 0], 48); },
-  [[0, 'steps', .6], [.2, 'click_metal', .6], [.5, 'crowd_run', .3]]);
-// 35 «gesucht»: en el campo, los haces barren el maizal y el granero; gritan su nombre
-shot(33.31, 'I', null, L => { night(1); use('FD'); mond(30); [[foerster, -4, 12], [baeuerin, 4, 14], [EX[1], 12, 10], [OLD[0], -12, 16]].forEach(([c, x, z], i) => { put(c, FDX + x, 0, z, PI + (x > 0 ? .3 : -.3)); act(c, L, [[0, { aLx: .4, headX: -.1 }]]); cara(c, L.T, { expr: 'worried', mouth: i % 2 ? 'o' : 'talk_wide' }); conLampe(c, L, i, { sweep: .6, down: 2.6 }); });
-  if (at(L, .3)) bubble(foerster, 'EMIL?!', (L.lt - .3) * 3); const e = easeInOut(L.k); cam([FDX + lerp(-2, 2, e), 5, 30], [FDX, 2.4, 0], 52); },
-  [[0, 'crickets', .6], [.3, 'shout_m', .6], [.6, 'leaves', .5]]);
-// 36 «aber keiner hat ihn gefunden»: bajo una farola, los vecinos se encogen de hombros; Hanna llora; ?
-shot(34.46, 'C', 'punch', L => { night(3); use('D'); const x0 = 9; [[foerster, x0 - 3.4, -1, .3], [baeuerin, x0 + 3.4, -1.2, -.3], [OLD[0], x0 - 6.4, -3, .5], [EX[1], x0 + 6.6, -3.2, -.5]].forEach(([c, x, z, ry]) => { put(c, x, 0, z, ry); act(c, L, [[0, 'shrug']]); cara(c, L.T, { expr: 'sad', mouth: 'wavy' }); });
-  const h = put(hanna, x0, 0, .6, 0); act(h, L, [[0, 'hands_face']]); cara(h, L.T, { expr: 'cry', mouth: 'wavy' }); tears(h, L.T);
-  badge3('q', '?', hp(h).add(V(0, 3, 0)), kk(L, .3, .7) * 1.4); NB('KEINER', L, .05, 'red', .18, .9); cam([x0, 4.4, 13.5], [x0, 2.8, -1], 46); },
-  [[0, 'sad_tone', .8], [.4, 'sigh', .5]]);
-// ---------- c: la pista, el permiso, el rescate y el final (36,00 – 63,50 s) ----------
-// 37 «Doch ich wusste etwas.»: de noche, Linus en la ventana abre mucho los ojos (zoom lento); abajo pasan las linternas
-shot(36.00, 'I', 'slow', L => { night(2); use('D'); const w = WIN(); const c = enVentana(linus, L); attach(FERN, c.spine, [0, 1.0, .75], [0, 0, 0], .9); act(c, L, [[0, { aLx: .3, aRx: .3 }], [.7, { aRx: 2.3, aRe: .2, aRz: .1, headX: -.1 }]]); cara(c, L.T, at(L, .7) ? { expr: 'shock', eyes: 'wide', mouth: 'o' } : { expr: 'worried', mouth: 'flat' });
-  [[EX[1], -6, 2, 0], [OLD[0], 6, 2.6, 1]].forEach(([p, x, z, i]) => { anda(p, L, x, z, i ? -PI / 2 : PI / 2, 2, i, { expr: 'worried' }); conLampe(p, L, i, { sweep: .5 }); }); if (at(L, .8)) badge3('q', '!', hp(c).add(V(0, 2.2, .5)), (L.lt - .8) * 3, .9);
-  const e = easeIn(L.k); cam([w.x + lerp(2, .6, e), lerp(4, w.y - .4, e), w.z + lerp(15, 5.6, e)], [w.x, w.y - .3, w.z], 46); },
-  [[.1, 'heartbeat', .7], [.8, 'pling', .6]]);
-// 38 «Durch mein Fernglas hatte ich ihn»: RECUERDO (sepia), por los prismáticos: Emil camina solo detrás del granero con su peluche
-shot(37.49, 'F', null, L => { day('farm_field'); use('FD'); recuerdo(); prisma(L); const h = HOLEW(); const c = anda(emil, L, h.x - 9, h.z + 5, PI / 2 + .5, 2.4, 0, { expr: 'happy', mouth: 'smile' }); attach(KUSCHEL, c.aL.hand, [0, -.7, .5], [0, 0, 0], .6);
-  NB('FRÜHER', L, .1, 'gold', .14, .7); const p = c.root.position; cam([p.x + 3, 6, p.z + 28], [p.x + 1, 1.6, p.z], 22); },
-  [[0, 'film_roll', .7], [.2, 'steps', .4]]);
-// 39 «immer»: (sepia) Emil llega a la valla y mira a los lados, travieso
-shot(38.83, 'W', null, L => { day('farm_field'); use('FD'); recuerdo(); const h = HOLEW(); const c = put(emil, h.x - .6, 0, h.z + 2.4, PI + Math.sin(L.T * 3) * .5); act(c, L, [[0, 'sneak']]); cara(c, L.T, { expr: 'sus', mouth: 'grin' }); attach(KUSCHEL, c.aL.hand, [0, -.7, .5], [0, 0, 0], .6);
-  const e = easeInOut(L.k); cam([h.x + lerp(5, 4, e), 3, h.z + lerp(9, 8, e)], [h.x - .4, 1.4, h.z], 46); },
-  [[0, 'leaves', .5]]);
-// 40 «durch das Loch im Zaun»: (sepia) se mete gateando por el agujero de la valla
-shot(39.70, 'Z', null, L => { day('farm_field'); use('FD'); recuerdo(); const h = HOLEW(); gatear(emil, L, h.x + .2, h.z + 2.2, PI, 2.6, 0); cara(emil, L.T, { expr: 'happy', mouth: 'smile' });
-  anillo(h.clone().add(V(0, 1, 0)), kk(L, 0, .5), 160); const e = easeOut(L.k); cam([h.x + 3.6, 2.4, h.z + lerp(8, 6.6, e)], [h.x, 1, h.z], 46); },
-  [[0, 'crawl', .8], [.3, 'wood_creak', .5]]);
-// 41 «hinter der Scheune kriechen sehen»: (sepia) plano alto: el granero, la valla y el camino que sale del agujero
-shot(40.51, 'S', null, L => { day('farm_field'); use('FD'); recuerdo(); const h = HOLEW(); const k = easeOut(kk(L, 0, .9)); camino(L, [[h.x - 12, h.z + 8], [h.x, h.z + 2], [h.x, h.z - 4], [h.x + 3, h.z - 30]], k * 1.2);
-  anda(emil, L, h.x, h.z - 3, PI + .1, 3, 0, { expr: 'happy' }); NB('SCHEUNE', L, .2, 'big', .16, .75); cam([h.x - 6, lerp(30, 34, L.k), h.z + 26], [h.x - 2, 0, h.z - 6], 50); },
-  [[0, 'whoosh_up', .5], [.2, 'chalk', .6]]);
-// 42 «bis zum alten Hochsitz»: (sepia) Emil por el camino entre el maíz, que le pasa por encima de la cabeza
-shot(41.57, 'R', null, L => { day('farm_field'); use('FD'); recuerdo(); const t = .32 + L.k * .12, h = HOLEW(), hs = HSW(); const x = lerp(h.x, hs.x, t), z = lerp(-20, hs.z + 8, t); const ry = Math.atan2(hs.x - h.x, hs.z + 8 + 20);
-  anda(emil, L, x, z, ry, 0, 0, { expr: 'happy', mouth: 'smile' }); emil.root.position.y = Math.abs(Math.sin(L.T * 9)) * .1; cam([x - 2.4, 10.5, z + 6], [x, 1.2, z], 50); },
-  [[0, 'leaves', .7], [.4, 'steps', .4]]);
-// 43 «am Waldrand»: (sepia) el Hochsitz al borde del bosque; Emil sube la escalera; HOCHSITZ
-shot(42.60, 'P', 'slow', L => { day('misty_pines'); use('FD'); recuerdo(); const hs = HSW(); const k = kk(L, 0, 1); const c = put(emil, hs.x - .3, k * 3.2, hs.z + 3.6 - k * .6, PI); act(c, L, [[0, { aLx: 2.6 + Math.sin(L.T * 9) * .3, aRx: 2.6 - Math.sin(L.T * 9) * .3, lLx: .9 + Math.sin(L.T * 9) * .4, lRx: .9 - Math.sin(L.T * 9) * .4, lLk: 1, lRk: 1 }]]);
-  NB('HOCHSITZ', L, .15, 'gold', .14, .9); const e = easeIn(L.k); cam([hs.x + lerp(14, 9, e), lerp(5, 6, e), hs.z + lerp(24, 18, e)], [hs.x, 6, hs.z], 50); },
-  [[.1, 'wood_creak', .6], [.5, 'birds', .4]]);
-// 44 «Ich hab Mama angebettelt»: en el pasillo, de noche: Linus de rodillas, manos juntas; Mama con los brazos cruzados
-shot(43.56, 'W', null, L => { inside(.7, 20); use('FL'); const m = put(mama, KX + .6, 0, -7, -.1); act(m, L, [[0, CROSS]]); cara(m, L.T, { expr: 'worried', mouth: 'flat' });
-  const c = put(linus, KX - .6, -.9, -3.2, PI - .15); act(c, L, [[0, { lLx: -.1, lRx: -.1, lLk: 1.6, lRk: 1.6, aLx: 1.2, aRx: 1.2, aLz: -.45, aRz: -.45, aLe: 1.3, aRe: 1.3, headX: -.25 }]]); talk(c, L.T, 43.56, 45.08, 'worried', { eyes: 'wide' });
-  c.root.position.y = -.9 + Math.abs(Math.sin(L.T * 6)) * .06; NB('BITTE!', L, .3, 'big', .18, .85); cam([KX - 5.4, 4, -8.4], [KX - .2, 2.6, -3.6], 48); },
-  [[.1, 'cloth', .5], [.3, 'whisper', .5]]);
-// 45 «und zum allerersten Mal»: la cara de Mama se ablanda (zoom lento); 1. MAL
-shot(45.08, 'R', 'slow', L => { inside(.7, 20); use('FL'); const m = put(mama, KX, 0, -7, 0); act(m, L, [[0, CROSS], [.7, { aLx: .2, aRx: .2, headZ: .12, headX: .05 }]]); cara(m, L.T, at(L, .7) ? { expr: 'warm', mouth: 'smile' } : { expr: 'worried', mouth: 'wavy' });
-  NB('1. MAL', L, .35, 'gold', .2, 1.1); onFace(m, 6.4, 0, .2, 40, L.k, 4.6); },
-  [[.35, 'pling', .7]]);
-// 46 «hat sie Ja gesagt»: Mama asiente: JA! — Linus da un salto de alegría
-shot(46.68, 'F', 'punch', L => { inside(.8, 22); use('FL'); const m = put(mama, KX + 1.4, 0, -7, -.4); act(m, L, [[0, { headX: .25 + Math.sin(L.T * 10) * .15, aLx: .2, aRx: .2 }]]); cara(m, L.T, { expr: 'warm', mouth: 'open_smile' });
-  const j = Math.sin(clamp(L.lt / .6) * PI); const c = put(linus, KX - 1.4, j * 1.6, -3.4, PI - .5); act(c, L, [[0, { aLx: 2.9, aRx: 2.9, aLz: .45, aRz: .45, lLk: j * 1.2, lRk: j * 1.2 }]]); laughF(c, L.T);
-  NB('JA!', L, .02, 'green', .2, 1.4); funk(L, hp(c), .1); cam([KX - 2, 4, 4.4], [KX - .2, 3.4, -5], 50); },
-  [[.02, 'magic_hit', .8], [.15, 'cheer', .5]]);
-// 47 «Ich rannte»: de noche, la puerta de casa se abre de golpe y Linus sale corriendo con la linterna
-shot(47.53, 'C', null, L => { night(3); use('D'); mond(30); const d = UDOOR(); openDoor(UH().userData.door, kk(L, 0, .15)); const c = corre(linus, L, d.x, d.z - .2, 1.0, 9, 0, { expr: 'determined', mouth: 'flat' }); conLampe(c, L, 0, { sweep: .1, down: 2 });
-  const p = c.root.position; cam([d.x - 2, 3.4, d.z + 12], [p.x, 2.6, p.z], 50); },
-  [[0, 'door_crash', .8], [.15, 'run_cobble', .7]]);
-// 48 «durch das Maisfeld»: Linus corre por el camino entre el maíz con la linterna; las plantas se apartan
-shot(48.35, 'S', null, L => { night(1); use('FD'); mond(35); const h = HOLEW(), hs = HSW(); const t = .25 + L.k * .14, x = lerp(h.x, hs.x, t), z = lerp(-20, hs.z + 8, t); const ry = Math.atan2(hs.x - h.x, hs.z + 8 + 20);
-  const c = corre(linus, L, x, z, ry, 0, 0, { expr: 'determined', mouth: 'flat' }); conLampe(c, L, 0, { sweep: .15, down: 2.5 }); FD.LOOSE.forEach((p, i) => { const dz = Math.hypot(p.position.x + FDX - x, p.position.z - z); if (dz < 5) p.rotation.z = Math.sin(L.T * 14 + i) * .25 * (1 - dz / 5); });
-  cam([x - Math.sin(ry) * 5 + 1, 10.5, z - Math.cos(ry) * 5], [x, 1.6, z], 52); },
-  [[0, 'run_grass', .8], [.1, 'leaves', .7]]);
-// 49 «den Weg, den nur ich kannte»: vista cenital del maizal de noche: el camino secreto se ilumina hasta el Hochsitz
-shot(49.04, 'W', null, L => { night(4); use('FD'); mond(60); const h = HOLEW(), hs = HSW(); const k = easeOut(kk(L, 0, .9)); camino(L, [[h.x, h.z], [hs.x, hs.z + 8]], k * 1.4, 0, 2.6); const t = .3 + k * .5;
-  const c = corre(linus, L, lerp(h.x, hs.x, t), lerp(-20, hs.z + 8, t), Math.atan2(hs.x - h.x, hs.z + 28), 0); conLampe(c, L, 0, { sweep: .1 }); NB('NUR ICH', L, .3, 'gold', .17, .85);
-  cam([lerp(h.x, hs.x, .5) + 4, 78, lerp(-20, hs.z, .5) + 20], [lerp(h.x, hs.x, .5), 0, lerp(-20, hs.z, .5) + 4], 50); },
-  [[0, 'whoosh_up', .5], [.2, 'sparkle', .6]]);
-// 50 «und da saß er»: Linus llega al Hochsitz y apunta la linterna hacia arriba
-shot(50.12, 'Z', null, L => { night(2); use('FD'); mond(40); const hs = HSW(); const c = put(linus, hs.x + 1.2, 0, hs.z + 8, PI + .1); act(c, L, [[0, { aRx: 2.4, aRe: .2, aRz: -.1, headX: -.4, aLx: .3 }]]); cara(c, L.T, { expr: 'shock', mouth: 'o', eyes: 'wide' });
-  const lam = attach(LAMPE[0], c.aR.hand, [0, -.75, .25], [-PI / 2 + .2, 0, 0], 1.1); c.root.updateMatrixWorld(true); beam(0, wpos(lam), V(hs.x, 9.2, hs.z), { ang: .2, k: 380 }); lp(0, hs.x, 9, hs.z + 2.5, 30, 0xfff0c0, 10);
-  const e = easeOut(L.k); cam([hs.x + lerp(3.4, 2.6, e), 9.5, hs.z + lerp(14, 13, e)], [hs.x + .8, 4.6, hs.z + 4], 54); },
-  [[0, 'run_grass', .4], [.25, 'click_metal', .7], [.4, 'gasp', .5]]);
-// 51 «eingeschlafen»: arriba, en la cabina del Hochsitz: Emil dormido abrazado a su peluche (Zzz) a la luz de la linterna (zoom lento)
-shot(51.10, 'I', 'slow', L => { night(1); use('FD'); const hs = HSW(); const b = HSB(.4); const c = sit(emil, b.x, SEAT, b.z, HRY, L, { headX: .45, headZ: .3, aLx: 1.1, aRx: 1.1, aLz: -.5, aRz: -.5, aLe: 1.3, aRe: 1.3 }); cara(c, L.T, { eyes: 'closed', mouth: 'smile', noBlink: true }); attach(KUSCHEL, c.spine, [0, .8, 1], [0, 0, 0], .7);
-  zzz(c, L); lp(0, b.x, 10.6, b.z + 2.2, 40, 0xfff0c0, 10); lp(1, b.x, 12, b.z + 5, 12, 0x8aa8ff, 14); NB('ZZZ…', L, .2, 'cyan', .16, .7);
-  const e = easeIn(L.k); cam([b.x + lerp(.8, .2, e), lerp(10.4, 10, e), b.z + lerp(15, 11, e)], [b.x, 9.4, b.z], 40); },
-  [[.1, 'snore', .7], [.6, 'zzz', .6]]);
-// 52 «oben auf dem Hochsitz»: Linus sube la escalera; Emil se despierta y le abraza (plano del Hochsitz)
-shot(52.30, 'S', null, L => { night(2); use('FD'); mond(40); const hs = HSW(); const k = kk(L, 0, .6); const c = put(linus, hs.x - .3, k * 5.4, hs.z + 3.6 - k * .8, PI); act(c, L, [[0, { aLx: 2.6 + Math.sin(L.T * 9) * .3, aRx: 2.6 - Math.sin(L.T * 9) * .3, lLx: .9, lRx: .9, lLk: 1, lRk: 1 }]]); cara(c, L.T, { expr: 'happy', mouth: 'smile' });
-  const b = HSB(.4); const e2 = sit(emil, b.x, SEAT, b.z, HRY, L, at(L, .7) ? { aLx: 2.2, aRx: 2.2, aLz: .4, aRz: .4 } : { headX: .3 }); cara(e2, L.T, at(L, .7) ? { expr: 'joy', mouth: 'open_smile' } : { eyes: 'half', mouth: 'o' }); lp(0, hs.x + 1, 9.5, hs.z + 4, 36, 0xfff0c0, 12);
-  NB('GEFUNDEN!', L, .75, 'green', .18, 1); cam([hs.x + 9, 6.4, hs.z + 16], [hs.x, 7, hs.z], 52); },
-  [[0, 'wood_creak', .6], [.7, 'cheer', .5], [.75, 'hug', .6]]);
-// 53 «Seitdem sagt niemand mehr»: por la mañana, Linus vuelve por la calle con Emil a caballito; Hanna corre a abrazarlos
-shot(53.64, 'W', null, L => { day(); use('D'); const c = anda(linus, L, -6, 1, PI / 2, 2.2, 0, { expr: 'happy', mouth: 'open_smile' }); const p = c.root.position; act(c, L, [[0, { ...walkP(L.T, 0), aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, aLz: .3, aRz: .3 }]]);
-  const e2 = put(emil, p.x - Math.sin(PI / 2) * .6, p.y + 1.7, p.z, PI / 2); act(e2, L, [[0, { lLx: 1.2, lRx: 1.2, lLk: 1, lRk: 1, aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5 }]]); laughF(e2, L.T); e2.blob.visible = false;
-  const h = corre(hanna, L, p.x + 7 - L.lt * 4, 1.4, -PI / 2, 0, 3); crowdBox(L, -14, 14, -4.5, -3, 4, 60, { mode: 'clap', list: EX.slice(3) }); cam([p.x + 2, 3.6, 13], [p.x + 2, 2.6, 0], 50); },
-  [[0, 'birds', .5], [.3, 'cheer', .6], [.5, 'run_cobble', .4]]);
-// 54 «Fenster-Linus»: todo el pueblo lo levanta en hombros, confeti
-shot(54.60, 'C', 'punch', L => { day(); use('D'); const c = put(linus, 0, 1.8 + Math.abs(Math.sin(L.T * 6)) * .5, 2, .1); act(c, L, [[0, { aLx: 2.9, aRx: 2.9, aLz: .45, aRz: .45 }]]); laughF(c, L.T); c.blob.visible = false;
-  [[ben, -1.2, 1.6], [foerster, 1.3, 2.4]].forEach(([p, x, z]) => { put(p, x, 0, z, 0); act(p, L, [[0, { aLx: 2.9, aRx: 2.9, aLz: .1, aRz: .1, aLe: .3, aRe: .3 }]]); laughF(p, L.T); });
-  crowdAt(L, 0, 1, 7, 4, 7, 61, { mode: 'cheer', list: [...KIDS, ...EX], gap: 1.5 }); if (L.lt < 1.2) burstAt(scene, 'confetti', L.lt, [0, 6, 2], { size: 2 }); cam([1.5, 4.4, 14], [0, 4.4, 1], 50); },
-  [[0, 'party_horn', .7], [.1, 'cheer', .8], [.2, 'confetti', .6]]);
-// 55 «zu mir»: el cartel FENSTER-LINUS se tacha con una X roja; Linus sonríe
-shot(55.50, 'R', null, L => { day(); use('D'); const c = put(linus, 0, 0, 2, 0); act(c, L, [[0, { aLx: .4, aRx: .4, aLz: .3, aRz: .3, headZ: .1 }]]); grin(c, L.T); const hp_ = hp(c).add(V(0, 2.3, 0));
-  badge3('tag', 'FENSTER-LINUS', hp_, 1, 1.3); if (at(L, .2)) badge3('x', '', hp_, (L.lt - .2) * 3, .85); onBody(c, 15, .15, .12, 42, L.k, 13); },
-  [[.2, 'rip', .8], [.3, 'glass_crack', .4]]);
-// 56 «Jetzt bin ich der, der jeden»: Linus guía a sus amigos por el pueblo, señalando el camino
-shot(56.46, 'Z', null, L => { day(); use('D'); const c = anda(linus, L, -8, 0, PI / 2 + .1, 3, 0, { expr: 'happy', mouth: 'open_smile' }); act(c, L, [[0, { ...walkP(L.T, 0), aRx: 1.7, aRe: .1, aRz: .1 }]]); talk(c, L.T, 56.46, 57.7, 'happy');
-  anda(ben, L, -11, -1.8, PI / 2, 3, 1, { expr: 'happy', mouth: 'smile' }); anda(mila, L, -12, 1.8, PI / 2, 3, 2, { expr: 'happy', mouth: 'smile' }); anda(hanna, L, -14.5, 0, PI / 2, 3, 3, { expr: 'happy', mouth: 'smile' });
-  const p = c.root.position; cam([p.x + 9, 3.4, 7], [p.x - 1.5, 2.4, 0], 50); },
-  [[0, 'steps', .5], [.4, 'kids_laugh', .4]]);
-// 57 «Winkel im Dorf kennt»: vista cenital del pueblo: estrellitas en cada rincón que Linus conoce
-shot(57.70, 'S', null, L => { day(); use('D'); const k = kk(L, 0, .8); [[-30, 9], [-16, -8], [2, 16], [16, 9], [30, -7], [40, -30], [-6, 17], [-40, -8]].forEach((p, i) => { if (k * 8 > i) badge3('gold', '★', V(p[0], 1, p[1]), (k * 8 - i) * 1.5, .7); });
-  NB('JEDER WINKEL', L, .1, 'gold', .2, .9); cam([2, lerp(70, 62, L.k), 22], [2, 0, -2], 52); camera.up.set(0, 0, -1); camera.lookAt(2, 0, -2); },
-  [[0, 'whoosh_up', .5], [.2, 'sparkle', .5], [.6, 'sparkle', .5]]);
-// 58 «kennt»: en lo alto del Hochsitz, Linus y sus amigos miran el pueblo con el Fernglas
-shot(58.60, 'P', null, L => { day('farm_field'); use('FD'); const hs = HSW(); const B = [-1.6, 0, 1.6].map(HSB); const c = sit(linus, B[0].x, SEAT, B[0].z, HRY, L); mitFernglas(c, L, 1); cara(c, L.T, { expr: 'happy', mouth: 'smile' });
-  const h = sit(hanna, B[1].x, SEAT, B[1].z, HRY, L, { aRx: 2.4, aRe: .1 }); grin(h, L.T); const e = sit(emil, B[2].x, SEAT, B[2].z, HRY, L, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }); laughF(e, L.T);
-  const q = easeInOut(L.k); lp(0, B[1].x, 11, B[1].z + 2.5, 30, 0xfff4e0, 10); cam([B[1].x + lerp(-1.5, 1.5, q), 10.2, B[1].z + 15], [B[1].x, 9.4, B[1].z], 40); },
-  [[0, 'birds', .6], [.3, 'wind', .4]]);
-// 59 «Und Mama lässt mich endlich raus.»: Mama abre la puerta sonriendo y Linus sale disparado; ENDLICH!
-shot(59.35, 'W', null, L => { day(); use('D'); const d = UDOOR(); openDoor(UH().userData.door, kk(L, 0, .2)); const m = put(mama, d.x - 1.6, 0, d.z - .4, .5); act(m, L, [[0, 'wave']]); cara(m, L.T, { expr: 'warm', mouth: 'open_smile' });
-  const c = corre(linus, L, d.x + .4, d.z - .2, .1, 8, 0, { mouth: 'laugh' }); c.root.position.y += Math.sin(clamp(L.lt / .5) * PI) * 1.2; act(c, L, [[0, { ...runP(L.T, 0), aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]]);
-  NB('ENDLICH!', L, .3, 'green', .2, 1.1); cam([d.x + 3, 3.6, d.z + 12], [d.x, 2.8, d.z + 2], 50); },
-  [[0, 'door_open', .8], [.1, 'cheer', .6], [.2, 'run_cobble', .6]]);
-// 60 «raus»: Linus en bici con Ben y Mila por la calle del pueblo, riendo
-shot(60.55, 'R', null, L => { day(); use('D'); const c = radeln(linus, L, BIKES[2], -10, 0, PI / 2, 10, 0, { mouth: 'laugh' }); radeln(ben, L, BIKES[0], -14, -2.4, PI / 2, 10, 2); radeln(mila, L, BIKES[1], -14.5, 2.4, PI / 2, 10, 4);
-  const p = c.root.position; cam([p.x + 9, 3, 2], [p.x - 2, 2.4, 0], 50); },
-  [[0, 'bell_far', .8], [.1, 'wheels', .6]]);
-// 61 «Aber wenn die Laternen angehen»: anochece: primer plano de una farola que se enciende
-shot(61.23, 'B', null, L => { gold(); use('D'); const l = D.LAMPS[9]; const lm = l.userData.lamp, p = wpos(lm ?? l); const on = at(L, .4); if (lm && lm.material) lm.material.emissiveIntensity = on ? 4 : 0; if (on) lp(0, p.x, p.y - .6, p.z, 40 * Math.min(1, (L.lt - .4) * 5), 0xffb466, 20);
-  NB('LATERNEN AN', L, .45, 'gold', .2, .9); const e = easeInOut(L.k); cam([p.x + lerp(4, 3, e), p.y - lerp(3.6, 2.6, e), p.z + 8], [p.x, p.y - 1.2, p.z], 46); },
-  [[.4, 'switch', 1], [.45, 'hum_low', .5]]);
-// 62 «bin ich zu Hause!»: Linus llega corriendo a toda prisa y entra; Mama en la puerta señala la farola; portazo — ZU HAUSE!
-shot(62.13, 'F', 'punch', L => { gold(); use('D'); const d = UDOOR(); openDoor(UH().userData.door, 1 - kk(L, .7, .85)); const m = put(mama, d.x - 1.8, 0, d.z - .6, .3); act(m, L, [[0, { aRx: 2.5, aRz: .4, aRe: .1 }]]); cara(m, L.T, { expr: 'happy', mouth: 'smile' });
-  if (!at(L, .7)) corre(linus, L, d.x + 8, d.z + 2.4, -PI / 2 - .3, 11, 0, { expr: 'shock', mouth: 'o' }); NB('ZU HAUSE!', L, .75, 'gold', .2, 1.2); rayos(L, at(L, .7) ? 0 : .5);
-  cam([d.x + 4, 3.4, d.z + 13], [d.x + 1.2, 3, d.z], 50); },
-  [[0, 'run_cobble', .8], [.72, 'portazo', 1], [.8, 'impact', .6]]);
+// objeto en la mano derecha (o izquierda)
+const enMano = (obj, c, p = [0, -1.0, .3], r = [0, 0, 0], s = 1, left = false) => attach(obj, (left ? c.aL : c.aR).hand, p, r, s);
+// migas: lluvia/puñado de migas que caen en el suelo alrededor de p (k: 0–1 progreso)
+function migas(L, p, n = 30, t0 = 0, o = {}) { const t = L.lt - t0; if (t < 0) return; const r = RNG(o.seed ?? 7); const list = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = r() * (o.r ?? 1.2), y0 = (o.h ?? 3) + r() * 1.5, td = Math.sqrt(2 * y0 / 14) * (.8 + r() * .4), q = Math.min(t, td);
+  list.push([p.x + Math.cos(a) * d * (.3 + q / td), Math.max(.12, p.y + y0 - 7 * q * q), p.z + Math.sin(a) * d * (.3 + q / td)]); } KR.set(list, o.s ?? 1); }
+// migas quietas en el suelo (alfombra de migas)
+function suelo(p, n = 60, R = 4, seed = 3, s = 1) { const r = RNG(seed); const list = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R; list.push([p.x + Math.cos(a) * d, p.y + .12, p.z + Math.sin(a) * d]); } KR.set(list, s); }
+// el monstruo: aleteo (k: intensidad), cabeza que mira, patas colgando al volar
+function monstruo(L, x, y, z, ry, s = 1, o = {}) { const m = show(MON, x, y, z, ry, s); const u = m.userData; const f = o.flap ?? 1; u.WG.forEach(w => { w.rotation.z = w.userData.s * (.15 + (Math.sin(L.T * (o.fs ?? 9)) * .5 + .5) * f * 1.1); w.rotation.x = -f * .3; });
+  u.H.rotation.set(o.hx ?? Math.sin(L.T * 2.3) * .08, o.hy ?? Math.sin(L.T * 1.1) * .25, 0); u.H.position.z = .6 + Math.max(0, Math.sin(L.T * (o.peck ?? 0))) * .8; u.LG.forEach((l, i) => l.rotation.x = o.fly ? .5 + Math.sin(L.T * 3 + i) * .1 : 0);
+  u.BOW.visible = !!o.bow; return m; }
+// la tele de la Oma encendida / apagada
+const tele = (on = true) => { ST.scr.visible = on; ST.OFF.visible = !on; };
+const villa_ = (n = false) => { if (n) night(); else day(); use('VI'); };
+const nest_ = () => { day('misty_pines'); use('NE'); };
+const stube_ = (h = 1, f = 30) => { inside(h, f); use('ST'); };
+const markt_ = (n = false) => { if (n) night(); else day(); use('M'); };
+const schlaf_ = () => { inside(.25, 4); SZ.lmp.visible = true; use('SZ'); MODE = 'night'; renderer.toneMappingExposure = .8; };
+const sitz = (c, x, seatY, z, ry, L, pose = {}) => sit(c, x, seatY, z, ry, L, pose);
+// mirada hacia un punto
+const mira = (c, p) => { c.root.rotation.y = faceTo(c.root.position, p); };
+// poses
+const PICK = (L, i = 0, ph = 0) => { const k = (Math.sin(L.T * 4 + i + ph) * .5 + .5); return { crouch: .25 + k * .25, lean: .35 + k * .35, aRx: .9 + k * .8, aRe: .3, aLx: .4, headX: .3 + k * .2 }; };
+const UP2 = { aLx: 2.8, aRx: 2.8, aLz: .45, aRz: .45, aLe: .3, aRe: .3 };
+const OFFER = { aRx: 1.45, aRe: .25, aRz: -.05, aLx: .2 };
+const HOLD2 = { aLx: 1.2, aRx: 1.2, aLe: 1.1, aRe: 1.1, aLz: -.15, aRz: -.15 };
+const hug = (L, i = 0) => ({ aLx: 1.4, aRx: 1.4, aLz: -.9, aRz: -.9, aLe: 1.3, aRe: 1.3, lean: .1 + Math.sin(L.T * 3 + i) * .03 });
+// corazones que suben sobre la cabeza
+function herz(c, L, t0 = 0, n = 2) { if (!at(L, t0)) return; const h = hp(c), s = c.spec.scale || 1; for (let i = 0; i < n; i++) { const k = ((L.lt - t0) * .8 + i / n) % 1; badge3('heart', '', h.clone().add(V((i - (n - 1) / 2) * 1.2 * s, (1.6 + k * 2.2) * s, 0)), Math.min(1, (L.lt - t0) * 3), .35 * (1 - k * .5)); } }
+// «puf»: desaparecer con polvo y chispas (k0 = tiempo local)
+function puf(c, L, t0) { if (L.lt >= t0) { c.root.visible = false; dust(c.root.position, t0 + L.t0, L.T, 18, 1.4); funkenAt(c.root.position.clone().add(V(0, 2.5, 0)), L, t0); } }
+const funkenAt = (p, L, t0 = 0) => { if (at(L, t0)) burstAt(scene, 'sparkle', L.lt - t0, p.toArray(), { size: 1.6 }); };
+// caras rápidas
+const happy = (c, L) => cara(c, L.T, { expr: 'happy', mouth: 'open_smile' });
+const shock = (c, L) => cara(c, L.T, { expr: 'shock', mouth: 'o' });
+// ---------- a: gancho (0 – 11,33 s) ----------
+// 1 «In dieser Stadt sind alle»: GANCHO. Calle barroca llena: el panadero lanza un puñado de migas desde la puerta y todos se lanzan felices a recogerlas, LEVEL sobre las cabezas
+shot(0, 'Z', 'hook', L => { stadt_(); const bk = put(EX[3], 2, 0, -7.6, 0); act(bk, L, [[0, { aRx: 2.2, aRz: -.3, aRe: .2 }], [.3, { aRx: .6, aRz: .3, aRe: .2 }]]); laughF(bk, L.T); migas(L, V(0, 0, -2), 70, .05, { r: 5, h: 5 });
+  [[-3, -2, 0], [3.2, -1, 1], [-1, 1.5, 2], [1.8, 2.6, 3], [-4.6, 1.2, 4], [4.8, 1.4, 5]].forEach(([x, z, i]) => { const c = put(EX[i + 4], x, 0, z, faceTo(V(x, 0, z), V(0, 0, 8)) + Math.sin(i * 3) * .5); act(c, L, [[0, PICK(L, i)]]); happy(c, L); level(c, [12, 37, 54, 23, 68, 41][i], kk(L, .15 + i * .05, .45), { small: true }); });
+  const e = easeOut(L.k); cam([lerp(3, 1, e), lerp(9, 6.5, e), lerp(16, 12.5, e) - 3], [0, 1.6, -1.5], 50); },
+  [[0, 'bell_far', .5], [.05, 'sprinkle', .9], [.3, 'crowd_run', .5], [.5, 'kids_laugh', .4]]);
+// 2 «Krümelsammler»: primer plano: una vecina levanta una sola miga con las dos manos como si fuera un tesoro; corazones; LEVEL 54
+shot(1.08, 'W', null, L => { stadt_(); suelo(V(0, 0, 0), 60, 3, 4); const c = put(EX[2], 0, 0, 0, 0); act(c, L, [[0, PICK(L, 0)], [.35, UP2]]); const m = enMano(TASSE, c, [0, -1, .2]); m.visible = false;
+  KR.set([...Array(60)].map((_, i) => { const r = RNG(i * 9 + 1); const a = r() * 6.28, d = .8 + r() * 2.6; return [Math.cos(a) * d, .12, Math.sin(a) * d]; }).concat([[0, 0, 0]]), 1); const hnd = wpos(c.aR.hand); KR.im.count = 61; const m4 = new THREE.Matrix4(); m4.compose(hnd.add(V(0, .4, .3)), new THREE.Quaternion(), V(.5, .4, .5)); KR.im.setMatrixAt(60, m4); KR.im.instanceMatrix.needsUpdate = true;
+  cara(c, L.T, { expr: 'happy', mouth: at(L, .35) ? 'open_smile' : 'o' }); herz(c, L, .4, 3); level(c, 54, 1, { sc: .9 }); onBody(c, 9, .25, .1, 42, L.k, 7.5, -.1); },
+  [[.35, 'sparkle', .7], [.4, 'happy_hum', .5]]);
+// 3 «und ich am meisten.»: YO con la sudadera de paloma, los brazos llenos de migas, sonrisa enorme, LEVEL 97 (golpe de zoom)
+shot(2.28, 'C', 'punch', L => { stadt_(); const c = put(ich, 0, 0, 1, .2); act(c, L, [[0, HOLD2]]); laughF(c, L.T); herz(c, L, .2, 2);
+  const h = wpos(c.aR.hand).lerp(wpos(c.aL.hand), .5); const list = []; const r = RNG(5); for (let i = 0; i < 46; i++) list.push([h.x + (r() - .5) * 1.8, h.y + .3 + r() * 1.1, h.z + .4 + (r() - .5) * .8]); for (let i = 0; i < 30; i++) list.push([(r() - .5) * 8, .12, 1 + (r() - .5) * 6]); KR.set(list, 1.1);
+  crowdBox(L, -9, 9, -6, -4, 5, 3, { mode: 'point', expr: 'shock' }); level(c, 97, kk(L, .1, .4), { sc: 1.1 }); tag(c, 'ICH', kk(L, .45, .8) * 1.3, 3.6); onBody(c, 9.5, 0, .08, 42, L.k, 8); },
+  [[0, 'pop', .7], [.15, 'laugh', .6], [.5, 'sprinkle', .5]]);
+// 4 «Mit ganz wenig freue ich mich»: en el Markt alguien me da UNA migaja con dos dedos… y yo salto de alegría
+shot(3.85, 'R', null, L => { markt_(); const g = put(EX[7], MX - 1.8, 0, 6, PI / 2); act(g, L, [[0, OFFER]]); cara(g, L.T, { expr: 'neutral', mouth: 'flat' });
+  const k = kk(L, .5, 1.2), j = Math.sin(clamp(k) * PI) * 1.6; const c = put(ich, MX + 1.8, j, 6, -PI / 2); act(c, L, [[0, { aRx: 1.2, aRe: .3, aLx: .3 }], [.5, UP2]]); cara(c, L.T, { expr: at(L, .5) ? 'happy' : 'shock', mouth: at(L, .5) ? 'laugh' : 'o' });
+  const hp_ = wpos(g.aR.hand); KR.set([[hp_.x + .4, hp_.y - .2, hp_.z]], .8); NB('1 KRÜMEL', L, .1, 'gold', .2, .8); herz(c, L, .55, 3); level(c, 97, 1, { small: true });
+  const e = easeInOut(L.k); cam([MX + lerp(-2, 2, e), 4.2, 6 + lerp(12, 10, e)], [MX, 3, 6], 46); },
+  [[.1, 'pop', .6], [.5, 'jump', .7], [.55, 'cheer', .5]]);
+// 5 «riesig»: plano de abajo: salto enorme con los brazos arriba, confeti de migas
+shot(5.25, 'F', null, L => { markt_(); const k = kk(L, 0, .6), j = Math.sin(clamp(k) * PI) * 2.6; const c = put(ich, MX, j, 6, 0); act(c, L, [[0, { ...UP2, lLk: 1.2, lRk: 1.2, lLx: -.5 }]]); laughF(c, L.T);
+  migas(L, V(MX, 0, 6), 60, 0, { r: 4, h: 9 }); funkenAt(V(MX, 6, 6), L, .05); crowdAt(L, MX, 6, 4, 5, 7, 9, { mode: 'clap' }); const e = easeOut(L.k); cam([MX + 1, lerp(1.2, 1.6, e), 6 + lerp(9, 7, e)], [MX, 4 + j * .5, 6], 52); },
+  [[0, 'firework', .5], [.1, 'kids_laugh', .4]]);
+// 6 «und wenn man mich anlügt»: un chico me dice «Ich mag dich!» con los dedos cruzados a la espalda
+shot(5.93, 'S', null, L => { stadt_(); const g = put(EX[0], -1.6, 0, 2, PI / 2 + .2); act(g, L, [[0, { aLx: -.6, aLz: .2, aLe: .5, aRx: .6, aRe: 1.2, aRz: -.3 }]]); cara(g, L.T, { expr: 'sus', mouth: 'grin' });
+  const c = put(ich, 1.6, 0, 2, -PI / 2 - .2); act(c, L, [[0, { aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.4, aRe: 1.4 }]]); cara(c, L.T, { expr: 'happy', mouth: 'smile' }); herz(c, L, .4, 2);
+  frage(L, 'Ich mag dich! 😇', .1, g, 2.2); const e = easeInOut(L.k); cam([lerp(-5, -3.5, e), 4, 2 - lerp(8.5, 7.5, e)], [-.6, 3, 2], 44); badge3('x', '', wpos(g.aL.hand), kk(L, .7, 1) * 1, .3); },
+  [[.1, 'whisper', .6], [.7, 'creepy_ting', .5]]);
+// 7 «verzeihe ich.»: lo abrazo sonriendo; bocadillo «Schon okay!»
+shot(7.34, 'I', null, L => { stadt_(); const g = put(EX[0], -.9, 0, 2, PI / 2); act(g, L, [[0, { aLx: .3, aRx: .3, lean: -.05 }]]); cara(g, L.T, { expr: 'confused', mouth: 'grimace' });
+  const c = put(ich, .9, 0, 2, -PI / 2); act(c, L, [[0, hug(L)]]); cara(c, L.T, { eyes: 'happy', mouth: 'open_smile' }); herz(c, L, .1, 3); frage(L, 'Schon okay! ❤', .15, ich, 2.4);
+  orbit(V(0, 3.2, 2), lerp(9, 7.5, easeInOut(L.k)), lerp(.25, -.15, L.k), .1, 44); },
+  [[0, 'hug', .7], [.2, 'happy_hum', .5]]);
+// 8 «Deshalb nennen mich alle»: los vecinos me señalan riéndose en la calle
+shot(8.13, 'W', null, L => { stadt_(); const c = put(ich, 0, 0, -2, 0); act(c, L, [[0, { aLx: .3, aRx: .3, headX: .1 }]]); cara(c, L.T, { expr: 'happy', mouth: 'smile' });
+  crowdAt(L, 0, -2, 7, 4.2, 6, 11, { mode: i => i % 3 ? 'point' : 'cheer', face: V(0, 0, -2), gap: 1.3 }); const e = easeOut(L.k); cam([lerp(2, 0, e), lerp(6, 5, e), 9.4], [0, 2.8, -2], 48); },
+  [[0, 'laugh', .6], [.3, 'kids_laugh', .4]]);
+// 9 «„die Taube“»: primer plano de la capucha de paloma; palomas de verdad aterrizan en mis hombros; cartel DIE TAUBE (zoom lento)
+shot(9.09, 'Z', 'slow', L => { stadt_(); const c = put(ich, 0, 0, 0, 0); act(c, L, [[0, { aLx: .2, aRx: .2, headY: Math.sin(L.T * 3) * .2, headX: Math.sin(L.T * 9) * .08 }]]); cara(c, L.T, { expr: 'happy', mouth: 'grin' });
+  tag(c, 'DIE TAUBE', kk(L, .1, .4) * 1.5, 3.8); onFace(c, 6, .2, 0, 40, L.k, 4.5); },
+  [[.1, 'feathers', .7], [.3, 'pop', .5]]);
+// 10 «Ich lebe von Krümeln.»: picoteo migas de mi mano como una paloma, la cabeza adelante y atrás
+shot(10.17, 'C', null, L => { stadt_(); const c = put(ich, 0, 0, 0, .3); const p = Math.max(0, Math.sin(L.T * 14)); act(c, L, [[0, { aLx: 1.3, aLe: 1.5, aLz: -.4, headX: .3 + p * .35, lean: .08 + p * .08 }]]); cara(c, L.T, { eyes: 'happy', mouth: p > .5 ? 'o' : 'smile' });
+  const h = wpos(c.aL.hand); const r = RNG(2); KR.set([...Array(14)].map(() => [h.x + (r() - .5) * .6, h.y + .45, h.z + (r() - .5) * .6]).concat([...Array(20)].map(() => [(r() - .5) * 4, .12, (r() - .5) * 4])), .9);
+  NB('KRÜMEL = ESSEN', L, .3, 'gold', .2, .7); onBody(c, 8, .5, .15, 42, L.k, 6.5, .3); },
+  [[0, 'chew', .6], [.4, 'chew', .6], [.8, 'gulp', .5]]);
 
 
 // ---------- transiciones, sonidos, render ----------
@@ -585,10 +336,10 @@ function renderShot(i, T, tr, a) {
   hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()();
   NUBEN.group.position.set(CAMT.x, 190, CAMT.z); NUBEN.update(T);
   // de noche, las farolas más cercanas a lo que mira la cámara dan luz cálida de verdad (si el plano no ha puesto sus luces)
-  if (MODE === 'night' && LP.every(l => !l.intensity)) { const lamps = [...(D.g.visible ? D.LAMPS : [])].filter(l => l.visible).map(l => [l, wpos(l.userData.lamp).distanceTo(CAMT)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  if (MODE === 'night' && LP.every(l => !l.intensity)) { const lamps = [...(U_.g.visible ? U_.LAMPS : []), ...(H_.g.visible ? H_.LAMPS : [])].filter(l => l.visible).map(l => [l, wpos(l.userData.lamp).distanceTo(CAMT)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
     lamps.forEach(([l], k) => { const p = wpos(l.userData.lamp); lp(k, p.x, p.y - .6, p.z, k ? 10 : 16, 0xffb466, 26); }); }
   { const p = camera.position; let lim = null; const vis = k => SETS[k].visible;
-    if (vis('ZI') && !CAMFREE) lim = [ZX - 12.4, ZX + 12.4, -10.6, 10.6, 12.4]; else if (vis('FL') && !CAMFREE) lim = [KX - 9.4, KX + 9.4, -9.6, 9.6, 11.4];
+    if (vis('ST') && !CAMFREE) lim = [STX - 14.4, STX + 14.4, -11.6, 11.6, 12.4]; else if (vis('SZ') && !CAMFREE) lim = [SX - 12.4, SX + 12.4, -11.4, 11.4, 12.4];
     if (lim) { const q = p.clone(); p.x = clamp(p.x, lim[0], lim[1]); p.z = clamp(p.z, lim[2], lim[3]); p.y = Math.min(p.y, lim[4]); if (!q.equals(p)) camera.lookAt(CAMT); } }
   { const corte = i !== LASTI; LASTI = i; for (const c of MAIN) if (c.root.visible) suavizar(c, T, corte); }
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1); grade.uniforms.sharp.value = +(QS.get('sharp') ?? .6); grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .38); bloom.strength = Math.min(bloom.strength, BLOOMMAX); ao.enabled = QS.get('ao') !== '0'; }
@@ -645,6 +396,6 @@ function renderAt(T) {
 }
 antiParpadeo(scene, o => !!o.userData.castRoot);
 console.log('ready', performance.now() | 0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, applyPose, hp, linus, mama, hanna, emil, cam, renderer, composer, bloom, sun, grade, scene, camera, D, FB, BZ, ZI, FL, FD };
+window.DBG = { THREE, applyPose, hp, ich, post, schwarm, opa, oma, bm, lea, cam, renderer, composer, bloom, sun, grade, scene, camera, U_, M_, H_, ST, SZ, NE, VI, MON };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
