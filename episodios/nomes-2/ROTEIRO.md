@@ -37,12 +37,15 @@ sacerdote), Rita (pedaço de Margarida = pérola), Bárbara (estrangeira que «f
 
 ## Roteiro v3 (vigente, 2026-12-08)
 
+Gancho refeito (o usuário achou o anterior explicativo demais e sem polêmica): saem Shakespeare, namorado e ducados;
+fica só acusação → roubo do pai → macaco, em ~8 s.
+
 Correções do usuário sobre a v2: a história da Jéssica é contada **no mesmo parágrafo do gancho** (sem «já já eu te
 conto» nem fecho na Jéssica), e o final vira só a **chamada pra comentar o nome**, direta.
 
 ### Texto pra colar no ElevenLabs (v3, com tags) — v3
 
-[deadpan] Se o seu nome é Jéssica… [short pause] você tem nome de ladra. [informative] Ele aparece pela primeira vez numa peça de Shakespeare… [mischievously] onde a Jéssica foge com o namorado, leva o baú de ouro e as joias do pai… [impressed] torra oitenta ducados numa noite só… [deadpan] e troca o anel da mãe… por um macaco.
+[deadpan] Se o seu nome é Jéssica… [short pause] você tem nome de ladra. [mischievously] A primeira Jéssica que existiu roubou o ouro do próprio pai… [deadpan] e trocou o anel da mãe… por um macaco.
 
 [amused] Mas calma, que a Maria tá pior: [deadpan] Maria significa «amarga». [short pause] São doze milhões de brasileiras… [amused] todas amargas.
 
