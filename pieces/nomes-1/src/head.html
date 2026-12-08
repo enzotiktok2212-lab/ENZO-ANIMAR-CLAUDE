@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O que o seu sobrenome queria dizer</title>
+<title>O que o seu nome queria dizer</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; }
@@ -15,13 +15,13 @@
 <script>
 "use strict";
 // =====================================================================
-//  O QUE O SEU SOBRENOME QUERIA DIZER — 9:16, 110.9s, 30fps, style "chibi" with a taller cast, a medieval Portuguese village.
+//  O QUE O SEU NOME QUERIA DIZER — 9:16, 106.6s, 30fps, style "chibi" with a taller cast, a medieval Portuguese village.
 //  The voice is the clock: beats start on words of voice/voice.wav (WORDS, src/words.js); every beat is split
 //  into shots of ~1.25s, each with its own camera move; every cut has its own transition and its own sound
 //  (src/render.js + src/score.js). Captions and the series tag are drawn over the transitions.
 // =====================================================================
 const FPS = 30, W = 1080, H = 1920;
-const DURATION = 110.9;   // voice/voice.wav is 110.4 s
+const DURATION = 106.6;   // voice/voice.wav is 106.06 s
 const NFRAMES = Math.round(DURATION * FPS);
 const LOOP_T = NFRAMES / FPS;
 const SAFE = { top: 240, bottom: 420, right: 140 };

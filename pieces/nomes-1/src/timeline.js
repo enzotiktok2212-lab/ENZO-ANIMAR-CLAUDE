@@ -5,41 +5,29 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'farias1'], ['Mas', 'farias2'], ['Faria', 'castelo'], ['e', 'guardas', { after: 'Brasil' }], ['E', 'esseS'], ['Só', 'turma'],
-  ['Coutinho', 'coutinho'], ['Mota', 'motaMoto'], ['Era', 'motaMorro'], ['E', 'motaRua', { after: 'castelo' }],
-  ['Pimenta', 'pimentaArde'], ['mas', 'especiaria', { after: 'picante' }], ['Que', 'ouro'], ['Por', 'pimentaHoje'],
-  ['Toledo', 'toledoTolo'], ['Era', 'toledoFuga', { after: 'tolo' }], ['e', 'segredo', { after: 'fugiu' }],
-  ['Amorim', 'amorimNamoro'], ['Vem', 'amora'], ['Leite', 'ordenha'], ['E', 'leiteHoje', { after: 'vaca' }],
-  ['Cerqueira', 'carvalho'], ['ou', 'engordaVoce', { after: 'porcos' }], ['Salgado', 'salgado'], ['O', 'colesterol'],
-  ['Bispo', 'bispo'], ['Mas', 'bispoComido', { after: 'isso' }], ['Cunha', 'cunhado'], ['Nem', 'espetinho'], ['Cunha', 'cunhaFerro', { after: 'espetinho' }],
-  ['Amaral', 'amaralAmor'], ['mas', 'amargo', { after: 'amor' }], ['Xavier', 'tiradentes'], ['Vem', 'casaNova', { after: 'Brasil' }],
-  ['E', 'franco', { after: 'nova' }], ['Moura', 'moura'], ['Era', 'arabes', { after: 'escura' }], ['Macedo', 'pomar'], ['Então', 'anitta'],
-  ['Pires', 'cincoNomes'], ['Filho', 'filhos'], ['Sua', 'semNome'], ['Se', 'outrasPartes', { after: 'nome' }], ['Ainda', 'pergunta'],
+  ['Se', 'mariaLimao'], ['você', 'mariaAmarga'], ['E', 'naoSouEu'], ['E', 'nemPior', { after: 'significa' }], ['Tem', 'passaPerna'],
+  ['e', 'conheceUm', { after: 'perna' }], ['José', 'jose1'], ['E', 'jose2', { after: 'um' }], ['Ou', 'jose3'], ['João', 'joao1'],
+  ['Perdoou', 'joao2', { after: 'perdoou' }], ['Então', 'cta1'], ['Ele', 'cta2'], ['Porque', 'fran1'], ['O', 'fran2', { after: 'João' }],
+  ['e', 'fran3', { after: 'francesinho' }], ['Carlos', 'carlos1'], ['Queria', 'carlos2'], ['Paulo', 'paulo1'], ['E', 'paulo2', { after: 'pequeno' }],
+  ['dizem', 'paulo3'], ['Então', 'paulo4', { after: 'humildade' }], ['Bruno', 'bruno1'], ['porque', 'bruno2'], ['Eduardo', 'edu1'],
+  ['nome', 'edu2', { after: 'riqueza' }], ['O', 'edu3', { after: 'Inglaterra' }], ['E', 'mat1', { after: 'negativo' }], ['O', 'mat2', { after: 'Deus' }],
+  ['O', 'mat3', { after: 'impostos' }], ['Mas', 'proximo'], ['Cláudio', 'cla1'], ['E', 'cla2', { after: 'manco' }], ['Agora', 'tiago1'],
+  ['Santo', 'tiago2'], ['E', 'tiago3', { after: 'Jacó' }], ['Cuidado', 'tiago4'], ['E', 'maria2', { after: 'Tiago' }], ['Agora', 'pergunta', { after: 'amada' }],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
-{ let k = 0; for (const [w, sc, p] of BEAT_WORDS) { if (p && p.after) { while (k < WORDS.length && _n(WORDS[k].w) !== _n(p.after)) k++; } while (k < WORDS.length && _n(WORDS[k].w) !== _n(w)) k++; if (k >= WORDS.length) throw new Error('beat word not found: ' + w + ' (' + sc + ')'); BEAT_SRC.push([k === 0 ? 0 : WORDS[k].t0 - 0.04, sc, p || {}]); k++; } }
-const SHOT_LEN = 1.65, SHOT_MAX = 1.95;   // a new scene every 1.5–1.8 s
-const SHOT_LIST = [];
-BEAT_SRC.forEach(([t0, sc, p], i) => {
-  const t1 = i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION;
-  const d = t1 - t0, n = d > SHOT_MAX ? Math.max(1, Math.round(d / SHOT_LEN)) : 1, cuts = [t0];
-  for (let k = 1; k < n; k++) {
-    const ideal = t0 + d * k / n;
-    const w = WORDS.filter((x) => x.t0 > cuts[cuts.length - 1] + 1.3 && x.t0 < t1 - 1.2 && Math.abs(x.t0 - ideal) < 0.35).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];
-    cuts.push(w ? w.t0 - 0.04 : ideal);
-  }
-  cuts.forEach((c, k) => SHOT_LIST.push([c, sc, { ...p, base: t0, st: c, end: t1, setup: k + 1, n }]));
-});
+{ let k = 0; for (const [w, sc, p] of BEAT_WORDS) { if (p && p.after) { while (k < WORDS.length && _n(WORDS[k].w) !== _n(p.after)) k++; } while (k < WORDS.length && _n(WORDS[k].w) !== _n(w)) k++; if (k >= WORDS.length) throw new Error('beat word not found: ' + w + ' (' + sc + ')'); BEAT_SRC.push([k === 0 ? 0 : WORDS[k].t0 - 0.06, sc, p || {}]); k++; } }
+// ONE shot per scene: every cut goes to a new place; the camera travels inside the shot (src/n1-cam.js)
+const SHOT_LIST = BEAT_SRC.map(([t0, sc, p], i) => [t0, sc, { ...p, base: t0, st: t0, end: i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION, setup: 1, n: 1 }]);
 const ERA_LIST = SHOT_LIST.map(([t0, sc, p], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => SCENES[sc](p)]);
 const ERA_BG = SHOT_LIST.map(() => '#fff7ea');
 const BRIDGES = [];
-const TRANS_TYPES = ['ribbon', 'lens', 'scroll5', 'brush', 'smoke', 'clapper', 'spiral', 'bars', 'shutter5', 'tiles5', 'rain5', 'peel'];   // src/trans-5.js
-// a seeded shuffle: never the same transition as any of the last 5 cuts
+const TRANS_TYPES = ['glide', 'dissolve', 'zoomThru', 'rise', 'glow', 'glideR', 'tiltSwap', 'iris'];   // src/n1-trans.js
+// a seeded shuffle: never the same transition as any of the last 4 cuts; some scenes ask for their own (SCENE_CAM.tin)
 const CUTS = [];
-{ const R = RNG('cuts-s5'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
-  let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
-  last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
+{ const R = RNG('cuts-n1'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+  let ty = (SCENE_CAM[sc] || {}).tin, guard = 0; if (!ty) do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
+  last.push(ty); if (last.length > 4) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
   width: W, height: H, fps: FPS, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
   format: 'beat-cut',
@@ -48,9 +36,9 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Gancho Farias', role: 'setup', t0: 0, t1: BEAT_SRC[6][0] },
-    { name: '2 Sobrenomes', role: 'journey', t0: BEAT_SRC[6][0], t1: BEAT_SRC[42][0] },
-    { name: '3 E o seu?', role: 'gift', t0: BEAT_SRC[42][0], t1: DURATION },
+    { name: '1 Gancho Maria', role: 'setup', t0: 0, t1: BEAT_SRC[6][0] },
+    { name: '2 Nomes', role: 'journey', t0: BEAT_SRC[6][0], t1: BEAT_SRC[37][0] },
+    { name: '3 E o seu?', role: 'gift', t0: BEAT_SRC[37][0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
