@@ -134,9 +134,9 @@ export function handy() { const g = new THREE.Group(); box(1.5, 2.8, .16, mat(0x
   g.userData = { s, tex, set(k) { s.material.map = s.material.emissiveMap = tex[k]; } }; return g; }
 // migas de pan: pool instanciado (cada una una cajita irregular)
 export function kruemelPool(scene, n = 200) { const geo = new THREE.BoxGeometry(1, 1, 1); const im = new THREE.InstancedMesh(geo, mat(0xffffff, { roughness: .9 }), n); im.castShadow = true; im.frustumCulled = false; scene.add(im); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), r = RNG(3);
-  const SC = Array.from({ length: n }, () => [.38 + r() * .3, .26 + r() * .18, .34 + r() * .26, r() * 6, r() * 6]); const col = new THREE.Color();
+  const SC = Array.from({ length: n }, () => [.2 + r() * .16, .14 + r() * .1, .18 + r() * .14, r() * 6, r() * 6]); const col = new THREE.Color();
   for (let i = 0; i < n; i++) im.setColorAt(i, col.setHex(i % 4 ? 0xf0d498 : 0xb8782a));
-  return { im, hide() { im.count = 0; }, set(list, s = 1) { im.count = Math.min(n, list.length); list.slice(0, n).forEach((p, i) => { const k = SC[i]; e.set(k[3] + p[3] * 0, k[4], 0); q.setFromEuler(e); m4.compose(V(p[0], p[1], p[2]), q, V(k[0] * s, k[1] * s, k[2] * s)); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; } }; }
+  return { im, hide() { im.count = 0; }, set(list, s = 1) { im.count = Math.min(n, list.length); list.slice(0, n).forEach((p, i) => { const k = SC[i]; e.set(k[3], k[4], 0); q.setFromEuler(e); m4.compose(V(p[0], p[1], p[2]), q, V(k[0] * s, k[1] * s, k[2] * s)); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; } }; }
 // el MONSTRUO con cabeza de paloma: cuerpo grande y rechoncho de plumas gris azuladas, cuello tornasol, cabeza de paloma, alas enormes y patas rosas.
 export function monster() { const g = new THREE.Group(); const body = mat(0x9aa6c0, { roughness: .8 }), belly = mat(0xe8ecf4, { roughness: .9 }), dark = mat(0x5a6478, { roughness: .8 }), pink = mat(0xe87a8a, { roughness: .6 });
   const iri = new THREE.MeshStandardMaterial({ color: 0x3aa88a, metalness: .55, roughness: .3, emissive: 0x3a1a6a, emissiveIntensity: .3 });

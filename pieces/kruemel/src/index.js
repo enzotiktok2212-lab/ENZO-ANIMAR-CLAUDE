@@ -78,7 +78,7 @@ const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
 function G_(p, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
 const BR = Array.from({ length: 14 }, () => P_(brief())), BH = [P_(briefHalf(1)), P_(briefHalf(-1)), P_(briefHalf(1)), P_(briefHalf(-1))];
 const TASSE = P_(tasse()), TASSE2 = P_(tasse()), HANDY = P_(handy()), UHR = P_(taschenuhr()), CAR = P_(sportwagen(0xd8101a)), MON = P_(monster());
-const KR = kruemelPool(scene, 260);
+const KR = kruemelPool(scene, 260); window.KR = KR;
 const ZZZ = [];
 const DUST = Array.from({ length: 24 }, () => P_(sphere(1, mat(0xf4ecdc, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 8, 6)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
@@ -278,14 +278,14 @@ shot(1.08, 'W', null, L => { stadt_(); suelo(V(0, 0, 0), 60, 3, 4); const c = pu
   cara(c, L.T, { expr: 'happy', mouth: at(L, .35) ? 'open_smile' : 'o' }); herz(c, L, .4, 3); level(c, 54, 1, { sc: .9 }); onBody(c, 15, .25, .1, 42, L.k, 13, -.1); },
   [[.35, 'sparkle', .7], [.4, 'happy_hum', .5]]);
 // 3 «und ich am meisten.»: YO con la sudadera de paloma, los brazos llenos de migas, sonrisa enorme, LEVEL 97 (golpe de zoom)
-shot(2.28, 'C', 'punch', L => { stadt_(); const c = put(ich, 0, 0, 1, .2); act(c, L, [[0, HOLD2]]); laughF(c, L.T); herz(c, L, .2, 2);
-  const h = wpos(c.aR.hand).lerp(wpos(c.aL.hand), .5); const list = []; const r = RNG(5); for (let i = 0; i < 46; i++) list.push([h.x + (r() - .5) * 1.8, h.y + .3 + r() * 1.1, h.z + .4 + (r() - .5) * .8]); for (let i = 0; i < 30; i++) list.push([(r() - .5) * 8, .12, 1 + (r() - .5) * 6]); KR.set(list, 1.1);
-  crowdBox(L, -9, 9, -6, -4, 5, 3, { mode: 'point', expr: 'shock' }); level(c, 97, kk(L, .1, .4), { sc: 1.1 }); onBody(c, 9.5, 0, .08, 46, L.k, 8.5); },
+shot(2.28, 'C', 'punch', L => { stadt_(); const c = put(ich, 0, 0, -3, .2); act(c, L, [[0, HOLD2]]); laughF(c, L.T); herz(c, L, .2, 2);
+  const h = wpos(c.aR.hand).lerp(wpos(c.aL.hand), .5); const list = []; const r = RNG(5); for (let i = 0; i < 46; i++) list.push([h.x + (r() - .5) * 1.6, h.y - .15 + r() * .35, h.z + .7 + (r() - .5) * .6]); for (let i = 0; i < 30; i++) list.push([(r() - .5) * 8, .12, -3 + (r() - .5) * 6]); KR.set(list, 1.1);
+  crowdBox(L, -9, 9, -10, -8, 5, 3, { mode: 'point', expr: 'shock' }); level(c, 97, kk(L, .1, .4), { sc: 1.1 }); onBody(c, 12.5, 0, .08, 46, L.k, 11); },
   [[0, 'pop', .7], [.15, 'laugh', .6], [.5, 'sprinkle', .5]]);
 // 4 «Mit ganz wenig freue ich mich»: en el Markt alguien me da UNA migaja con dos dedos… y yo salto de alegría
 shot(3.85, 'R', null, L => { markt_(); const g = put(EX[7], MX - 1.8, 0, 6, PI / 2); act(g, L, [[0, OFFER]]); cara(g, L.T, { expr: 'neutral', mouth: 'flat' });
   const k = kk(L, .5, 1.2), j = Math.sin(clamp(k) * PI) * 1.6; const c = put(ich, MX + 1.8, j, 6, -PI / 2); act(c, L, [[0, { aRx: 1.2, aRe: .3, aLx: .3 }], [.5, UP2]]); cara(c, L.T, { expr: at(L, .5) ? 'happy' : 'shock', mouth: at(L, .5) ? 'laugh' : 'o' });
-  const hp_ = wpos(g.aR.hand); KR.set([[hp_.x + .4, hp_.y - .2, hp_.z]], .8); NB('1 KRÜMEL', L, .1, 'gold', .2, .8); herz(c, L, .55, 3); level(c, 97, 1, { small: true });
+  const hp_ = wpos(g.aR.hand); KR.set([[hp_.x + .4, hp_.y - .2, hp_.z]], .8); NB('1 KRÜMEL', L, .1, 'gold', .2, .8); herz(c, L, .55, 3);
   const e = easeInOut(L.k); cam([MX + lerp(-2, 2, e), 4.6, 6 + lerp(17, 15, e)], [MX, 3, 6], 46); },
   [[.1, 'pop', .6], [.5, 'jump', .7], [.55, 'cheer', .5]]);
 // 5 «riesig»: plano de abajo: salto enorme con los brazos arriba, confeti de migas
