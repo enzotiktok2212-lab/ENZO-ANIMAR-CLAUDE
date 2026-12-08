@@ -35,7 +35,40 @@ sacerdote), Rita (pedaço de Margarida = pérola), Bárbara (estrangeira que «f
 | meio (~50 s) | lista cansando | mini-gancho: «os próximos dois têm a ver com dinheiro… e nenhum termina bem» |
 | fim | — | paga a Jéssica (ouro, 80 ducados, macaco), vira o jogo (fica com a herança) e pergunta |
 
-## Roteiro v2 (vigente, 2026-12-08)
+## Roteiro v3 (vigente, 2026-12-08)
+
+Correções do usuário sobre a v2: a história da Jéssica é contada **no mesmo parágrafo do gancho** (sem «já já eu te
+conto» nem fecho na Jéssica), e o final vira só a **chamada pra comentar o nome**, direta.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v3
+
+[deadpan] Se o seu nome é Jéssica… [short pause] você tem nome de ladra. [informative] Ele aparece pela primeira vez numa peça de Shakespeare… [mischievously] onde a Jéssica foge com o namorado, leva o baú de ouro e as joias do pai… [impressed] torra oitenta ducados numa noite só… [deadpan] e troca o anel da mãe… por um macaco.
+
+[amused] Mas calma, que a Maria tá pior: [deadpan] Maria significa «amarga». [short pause] São doze milhões de brasileiras… [amused] todas amargas.
+
+[amused] José é «Deus vai dar mais um». [deadpan] E deu mesmo: o Brasil tem mais de cinco milhões de Josés. [amused] Ou seja… todos vieram de brinde.
+
+[playful] Já a Ana significa «graça». [deadpan] Três milhões de Anas… e nenhuma pagou nada pelo nome. [amused] Saiu de graça.
+
+[mischievously] João é «Deus perdoou». [short pause] Perdoou o quê… a família nunca contou.
+
+[curious] Com o Antônio é ainda pior: [short pause] ninguém sabe o que ele significa. [informative] Nem os romanos sabiam. [mischievously] Por isso o Marco Antônio espalhou que a família dele descendia de Hércules.
+
+[serious] E nem o Pedro escapa. [informative] Ele se chamava Simão, até Jesus dizer: «tu és pedra». [dramatic] Só que, na hora do aperto, a pedra negou ele três vezes. [deadpan] Pedra… mas amolece rápido.
+
+[dramatic] Marcos vem de Marte, o deus da guerra. [amused] Então aquele Marcos que pede desculpa até pra porta… carrega a guerra no nome.
+
+[deadpan] André quer dizer «macho». [short pause] Só isso. [mischievously] E Anderson é «filho do André»… [amused] ou seja, Anderson é, literalmente… o filho do macho.
+
+[serious] Mas os próximos dois têm a ver com dinheiro… [short pause] e nenhum termina bem.
+
+[impressed] Rodrigo significa «famoso e poderoso». [informative] O último rei dos visigodos se chamava Rodrigo… [dramatic] e perdeu a Espanha inteira numa batalha só.
+
+[curious] Ricardo vem da mesma palavra que deu «rico». [informative] Só que o rei Ricardo Coração de Leão foi sequestrado… [dramatic] e a Inglaterra teve que pagar cento e cinquenta mil marcos de prata pra soltar ele. [deadpan] O rico era ele. Quem pagou foi o povo.
+
+[curious] E o seu nome? [playful] Comenta aqui embaixo… [mischievously] que eu te respondo o que ele significa.
+
+## Roteiro v2 (substituído)
 
 Correções do usuário depois da v1: o Nomes 1 não funcionou e a chamada pra mandar o vídeo pra um amigo com certo nome
 foi má ideia → **sai a chamada de compartilhar**. Os nomes do Nomes 1 **podem repetir**: voltam Maria, José e João (os
