@@ -12,7 +12,65 @@ frase em cima dela.
 - Duração-alvo: ~1 minuto (≈ 190 palavras).
 - Tags do ElevenLabs v3. Voz: Will, o usuário grava.
 
-## Texto pra colar no ElevenLabs (v3, com tags) — v1
+## Roteiro v2 (vigente, 2026-12-08) — estrutura do vídeo viral do Silva
+
+Pedidos do usuário: mesma estrutura do roteiro viral (Silva), significado diferente em cada nome com polêmica; 1 minuto
+ou mais (quanto mais, melhor); conectivos e palavras de causalidade; cada parágrafo traz um dado novo, nada repetido,
+e a entrada em cada nome muda («Se o seu nome é…» só no gancho); frase que não segura retenção sai; dinheiro em
+algumas partes; chamada pra comentar o nome e pra mandar o vídeo pra um amigo com um dos nomes, divertida, sem soar
+forçada.
+
+| Viral (Silva) | Aqui |
+|---|---|
+| «Se o seu sobrenome é Silva… morava no mato» | «Se você se chama Maria… doze milhões… amarga» |
+| Ferreira + marca | José «mais um» → brinde |
+| Coelho/Bezerra + «alguém distribuía apelido» | Paulo/Pedro + «alguém batizava pela aparência» |
+| «Sim, aquele Cabral» | São Francisco era João |
+| Reis: ninguém era rei | Carlos: rei que queria dizer homem comum |
+| Lima não é a fruta + história | Bruno: o marrom = o urso que ninguém nomeava |
+| Lopes → Lopo → lobo (duas viradas) | Tiago → Iago → Jacó → passa a perna |
+| «E os grandes?» → «-es = filho de» | «E os grandes?» → «-el = Deus» |
+| «Milhões… filho de alguém» / fecho no Silva | «Milhões têm Deus no nome» / fecho na Maria |
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[curious] Se você se chama Maria… [short pause] divide o nome com quase doze milhões de brasileiras. [mischievously] E mesmo assim ninguém sabe direito o que ele significa. [short pause] [deadpan] Porque a teoria mais antiga diz… amarga.
+
+[amused] Já o José não deixa dúvida nenhuma: «Deus vai dar mais um». [deadpan] Ou seja… o José veio de brinde.
+
+[playful] Aliás, se você tem um amigo José, manda esse vídeo pra ele. [short pause] Ele merece saber que é brinde.
+
+[curious] E o João? «Deus perdoou». [short pause] [mischievously] Só que ninguém conta… perdoou o quê.
+
+[impressed] Agora, o mais curioso: São Francisco nem se chamava Francisco. Era João. [informative] O pai era um comerciante rico, que vivia viajando pra França… [amused] então começou a chamar o menino de «francesinho». [dramatic] E o francesinho largou a fortuna inteira da família… pra viver pobre.
+
+[dramatic] Carlos virou nome de rei, de imperador… [short pause] [deadpan] mas no começo queria dizer só «homem comum». Sem título, sem terra… e sem dinheiro.
+
+[playful] Paulo significa pequeno. Pedro significa pedra. [deadpan] Alguém lá atrás batizava o filho só olhando pra cara dele. [amused] Por isso, se você conhece um Paulo de dois metros… ele tá com o nome errado.
+
+[mysterious] Bruno queria dizer «o marrom». [informative] Porque os povos do norte tinham tanto medo do urso… que nem falavam o nome dele. Chamavam só de «o marrom».
+
+[impressed] Eduardo era o guardião da riqueza: o homem que vigiava o ouro. [deadpan] O Eduardo de hoje vigia o saldo… negativo.
+
+[amused] Felipe: «amigo dos cavalos». [short pause] Só dos cavalos.
+
+[curious] Mateus é «presente de Deus». [mischievously] Só que o Mateus mais famoso da Bíblia era cobrador de impostos. [deadpan] Então o presente… era pro governo.
+
+[whispers] E tem uns que ninguém quer ouvir. Cláudio quer dizer manco. [short pause] Cecília… cega. [informative] Eram apelidos de família lá em Roma… e grudaram por dois mil anos.
+
+[impressed] Vanessa, por outro lado, nem existia. [informative] Um escritor inventou o nome há uns trezentos anos… pra uma moça apaixonada por ele. [mischievously] E nunca casou com ela.
+
+[curious] Mas o maior disfarce é esse: Tiago, Diego, Jaime e Jacó… [short pause] [impressed] são o mesmo nome. [mischievously] E Jacó, na Bíblia, significa… o que passa a perna. [playful] Então fica de olho no seu amigo Tiago.
+
+[excited] E os grandes? [fast] Gabriel: «Deus é a minha força». Rafael: «Deus cura». Daniel: «Deus é meu juiz». Miguel: «quem é como Deus?» [impressed] Esse «el» no final… quer dizer Deus.
+
+[warm] Então milhões de brasileiros carregam Deus no nome… e nem sabem.
+
+[warm] E se você é Maria, calma: outra teoria diz que é «amada». [short pause] [curious] Agora escreve aqui embaixo o seu nome… [playful] que eu te conto o que ele queria dizer.
+
+## Versão 1 (substituída)
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v1
 
 [curious] Se o seu nome é Maria… [short pause] você tem o nome mais comum do Brasil. [mischievously] Mas uma das explicações mais antigas diz que ele quer dizer… [short pause] [deadpan] amarga.
 
@@ -51,17 +109,18 @@ Pedro é pedra. [deadpan] Isso explica a cabeça dura.
 | Maria (gancho) | MARIA = AMARGA? | fila de Marias na praça (contador «nº 1 do Brasil»); uma prova limão e faz careta |
 | José | JOSÉ = «MAIS UM» | família posando; bebê José cai do céu com laço de presente |
 | João | JOÃO = DEUS PERDOOU | padre no confessionário de olhos arregalados; João sai assobiando |
-| Antônio | ANTÔNIO = ??? | santo com bebê e noivas na fila; senadores romanos coçando a cabeça |
-| Francisco | FRANCISCO = FRANCESINHO | pai mercador chega com tecidos e baguete; põe boina no bebê João |
+| Francisco | FRANCISCO = FRANCESINHO | pai mercador rico chega com tecidos e baguete, põe boina no bebê João → jovem tira a roupa cara e deixa as moedas |
 | Carlos | CARLOS = HOMEM COMUM | rei no trono; a coroa cai e ele vira camponês de enxada |
-| Paulo | PAULO = PEQUENO | Paulo gigante batendo a cabeça na porta; placa «nome errado» |
-| Pedro | PEDRO = PEDRA | menino cabeça dura: bola bate na testa e quebra |
+| Paulo / Pedro | PAULO = PEQUENO · PEDRO = PEDRA | padre batiza olhando o bebê: um miudinho, outro de cabeça dura → Paulo gigante batendo a cabeça na porta |
 | Bruno | BRUNO = «O MARROM» | aldeões sussurrando na floresta; urso marrom aparece atrás |
-| Eduardo | EDUARDO = GUARDA DA RIQUEZA | guarda diante do baú de ouro → corte: celular «Pix pra mim?» |
+| Eduardo | EDUARDO = GUARDA DA RIQUEZA | guarda diante do baú de ouro → corte: Eduardo de hoje com extrato vermelho |
 | Felipe | FELIPE = AMIGO DOS CAVALOS | Felipe abraçando cavalo; humanos tentam abraçar, ele foge |
+| Mateus | MATEUS = PRESENTE DE DEUS | caixa de presente aberta: dentro, sacos de moedas indo pro cobrador de impostos |
 | Cláudio / Cecília | CLÁUDIO = MANCO · CECÍLIA = CEGA | romanos de toga: um de muleta, uma de venda tateando |
 | Vanessa | VANESSA = INVENTADO | escritor de peruca com pena; moça suspirando na janela |
+| José (chamada) | JOSÉ = BRINDE | celular: vídeo sendo enviado pro «Zé» |
 | Tiago… Jacó | 4 placas → JACÓ = PASSA A PERNA | quatro personagens se viram e são o mesmo; Jacó dá rasteira no irmão |
+| Gabriel / Rafael / Daniel / Miguel | -EL = DEUS | quatro meninos em fila, auréola acende em cada um; carimbo «-EL» |
 | Fecho | MARIA = AMADA | Maria da gancho sorri; pergaminho em branco «E o seu?» |
 
 ## Fatos (pra conferir)
@@ -77,4 +136,7 @@ Pedro é pedra. [deadpan] Isso explica a cabeça dura.
 - Eduardo: anglo-saxão *ead* (riqueza) + *weard* (guardião). Felipe: grego Philippos, «amigo dos cavalos».
 - Cláudio: latim *claudus*, «manco». Cecília: da família Caecilia, associada a *caecus*, «cego».
 - Vanessa: criado por Jonathan Swift no poema «Cadenus and Vanessa» (1726), para Esther Vanhomrigh.
+- Mateus: hebraico Mattityahu, «presente de Deus»; Mateus era cobrador de impostos (Mt 9:9).
+- Gabriel «Deus é minha força», Rafael «Deus cura», Daniel «Deus é meu juiz», Miguel «quem é como Deus?»; -el = Deus.
+- Maria: ~11,7 milhões no Censo 2010.
 - Tiago (Sant-Iago), Diego, Jaime e Jacó vêm de Ya'aqov; «Jacó» = «o que segura o calcanhar», «o suplantador» (Gênesis 27:36).
