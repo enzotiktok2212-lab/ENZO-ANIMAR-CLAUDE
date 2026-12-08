@@ -93,7 +93,7 @@ export function steinbruch(scene) { const g = G(scene, SBX); const M = getM(); c
   // bloques cortados y escombros
   for (let i = 0; i < 26; i++) { const b = box(2 + r() * 3, 1.2 + r() * 2, 2 + r() * 2.5, M.stone, .15, g, (r() - .5) * 90, .8, -30 + r() * 50); b.rotation.y = r() * 3; b.position.y = b.geometry.parameters.height / 2; }
   // hierba alta en manchas y matorrales (de ahí salen los animales)
-  const GRASS = [hierba(g, 0, 10, 46, 26, 4200, { seed: 3, h: 1.1, l: .34 }), hierba(g, -36, -22, 16, 12, 1600, { seed: 4, h: 2.4, l: .3 }), hierba(g, 36, -20, 16, 12, 1600, { seed: 6, h: 2.4, l: .3 })];
+  const GRASS = [hierba(g, 0, 10, 46, 26, 4200, { seed: 3, h: 1.1, l: .34 }), hierba(g, -50, -2, 12, 10, 1200, { seed: 4, h: 2.4, l: .3 }), hierba(g, 36, -20, 16, 12, 1600, { seed: 6, h: 2.4, l: .3 })];
   const BUSH = []; for (let i = 0; i < 18; i++) { const a = PI * (.1 + i / 17 * .8); BUSH.push(busch(g, Math.cos(a) * 42, -Math.sin(a) * 34 + 6, 1.3 + r() * .6, i + 3)); }
   // el KRAN: torre de celosía oxidada (x = 30, z = -24), pluma hacia -x, gancho con cadena
   const KR = G(g, 30, 0, -24); const rust = new THREE.MeshStandardMaterial({ color: 0xc87a3a, map: RUST, roughness: .7, metalness: .4 }); const KH = 34;
