@@ -18,7 +18,7 @@ shot(26.6, 'C', 'punch', L => { markt_(); const c = put(ich, MX, 0, 14, 0); act(
   [[0, 'coin_drop', .6], [.35, 'coin_drop', .7], [.8, 'coin_drop', .8]]);
 // 25 «Und man sagt,»: dos abuelas en un banco del Markt cuchichean
 shot(27.88, 'S', null, L => { markt_(); const a = sit(OLD[1], MX - 11, 1.6, -24, 0, L, { headY: -.4, lean: .1 }); const b = sit(OLD[3], MX - 9, 1.6, -24, 0, L, { headY: .4, aLx: .9, aLe: 1.5 }); cara(a, L.T, { expr: 'shock', mouth: 'o' }); cara(b, L.T, { expr: 'sus', mouth: lips(L, 27.88, 28.9) });
-  frage(L, 'Psst… 🤫', .2, b, 2.2); orbit(V(MX - 10, 2.6, -24), lerp(11, 9.5, L.k), lerp(-.2, .15, L.k), .12, 44); },
+  frage(L, 'Psst… 🤫', .2, b, 2.2); orbit(V(MX - 10, 4, -24), lerp(13, 11.5, L.k), lerp(-.2, .15, L.k), .12, 44); },
   [[0, 'whisper', .7]]);
 // 26 «wer Level 100 erreicht,»: un vecino en la plaza llega a 99 → 100, el cartel se pone rojo; todos se apartan
 shot(29.01, 'F', null, L => { markt_(); const c = put(EX[9], MX, 0, 12, 0); act(c, L, [[0, HOLD2], [.5, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]]); cara(c, L.T, { expr: at(L, .5) ? 'happy' : 'neutral', mouth: at(L, .5) ? 'laugh' : 'smile' });
@@ -61,12 +61,12 @@ shot(38.8, 'S', null, L => { markt_(); const sg = show(BR[8], MX, 6, 9.6, 0, 4);
   [[0, 'murmur', .5]]);
 // 35 «wo sie sind,»: el sillón vacío de Opa con su taza fría; Oma sola mirando la tele
 shot(39.92, 'B', null, L => { stube_(.8, 16); const o = sit(oma, STX + 2.6, 3.2, 6.2, PI, L, { aLx: .8, aRx: .8, aLe: 1.4, aRe: 1.4 }); cara(o, L.T, { expr: 'neutral', mouth: 'flat' }); show(TASSE, STX - 9.2, 2.5, 3.2, 0, 1.1);
-  NB('?', L, .1, 'q', .25, 1); orbit(V(STX - 6, 3, 3), lerp(13, 11, L.k), .7, .2, 46); },
+  NB('?', L, .1, 'q', .25, 1); cam([STX - lerp(3, 4, L.k), 5.5, -4], [STX - 8.5, 2.4, 3.2], 46); },
   [[0, 'clock_tick', .6]]);
 // 36 «bekommt sein Schwarm immer noch Briefe»: ella abre el buzón y caen montones de cartas
 shot(40.71, 'F', null, L => { haus_(); const c = put(schwarm, 1.4, 0, -6.2, .6); act(c, L, [[0, { aRx: 1.6, aRe: .2 }], [.4, { aLx: .6, aRx: .6, aLz: .6, aRz: .6, aLe: 1.6, aRe: 1.6 }]]); cara(c, L.T, { expr: 'shock', mouth: 'o' });
   for (let i = 0; i < 12; i++) { const t = Math.max(0, L.lt - .3 - i * .04); const b = show(BR[i], 2.2 + Math.sin(i * 3) * .8 * t * 3, Math.max(.15, 2.7 - 6 * t * t), -7.4 + t * 2 + Math.cos(i) * .3, i, 1); b.rotation.set(t * 5 + i, i, 0); }
-  NB('BRIEFE', L, .35, 'gold', .2, .9); orbit(V(1.8, 2.6, -6.8), lerp(12, 10, L.k), .5, .15, 44); },
+  NB('BRIEFE', L, .35, 'gold', .2, .9); orbit(V(1.8, 3.6, -6.8), lerp(15, 13, L.k), .5, .15, 44); },
   [[.3, 'lid_click', .7], [.35, 'paper', .8], [.5, 'gasp_f', .5]]);
 // 37 «vom Postboten.»: las cartas bajan del cielo, firmadas con un corazón; plumas cayendo
 shot(41.89, 'Z', null, L => { haus_(); for (let i = 0; i < 8; i++) { const b = show(BR[i], -3 + i * .9, 12 - ((L.lt * 3 + i * .7) % 10), -7 + Math.sin(i * 2), 0, 1.4); b.rotation.set(Math.sin(L.T * 2 + i) * .6, L.T + i, Math.cos(L.T * 2 + i) * .4); }

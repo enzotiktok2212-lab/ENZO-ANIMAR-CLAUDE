@@ -62,7 +62,7 @@ const ich = makeIch(scene), post = makePostbote(scene), schwarm = makeSchwarm(sc
 kitFace(ich, 'kid'); kitFace(post, 'mustache'); kitFace(schwarm, 'girl'); kitFace(opa, 'mustache'); kitFace(oma, 'girl'); kitFace(bm, 'villain'); kitFace(lea, 'girl');
 await loadPelos([...new Set([...Object.values(PELO).filter(Boolean), ...PELOS_EXTRA])]);
 function pelo(c, id, o = {}) { const p = ponPelo(c, id, o); if (p && o.solid != null) p.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.map = null; m.material.color.setHex(o.solid); m.material.roughness = .7; m.material.needsUpdate = true; } }); return p; }
-pelo(schwarm, PELO.schwarm, { tint: 0x141010 }); pelo(lea, PELO.lea, { tint: 0x6a3a1a }); pelo(opa, PELOS_EXTRA[2], { solid: 0xf4f4f6, scale: 1.05 });
+pelo(schwarm, PELO.schwarm, { tint: 0x141010 }); pelo(lea, PELO.lea, { tint: 0x6a3a1a });
 const EX_ = Array.from({ length: 16 }, (_, i) => { const c = makeVolk(scene, i); kitFace(c, ['plain', 'hero', 'girl', 'mustache', 'girl', 'kid'][i % 6]); pelo(c, PELOS_EXTRA[i % PELOS_EXTRA.length], { scale: 1.05, tint: [null, 0x6a3a1a, null, 0xd8b060, null, 0x2a1a10][i % 6] ?? undefined }); return c; });
 const KIDS = Array.from({ length: 6 }, (_, i) => { const c = makeVolk(scene, i + 40, { kid: true }); kitFace(c, ['kid', 'girl', 'kid', 'hero'][i % 4]); pelo(c, PELOS_EXTRA[(i * 3 + 1) % PELOS_EXTRA.length], { scale: 1.05 }); return c; });
 const OLD = Array.from({ length: 8 }, (_, i) => { const c = makeVolk(scene, i + 60, { old: true }); kitFace(c, ['mustache', 'girl', 'plain', 'girl'][i % 4]); pelo(c, PELOS_EXTRA[(i * 7 + 2) % PELOS_EXTRA.length], { scale: 1.05, solid: [0xf4f4f6, 0xd8d8dc, 0xe8e8ec][i % 3] }); return c; });

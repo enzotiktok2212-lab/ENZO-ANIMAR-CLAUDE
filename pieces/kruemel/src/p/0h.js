@@ -41,7 +41,7 @@ const hug = (L, i = 0) => ({ aLx: 1.4, aRx: 1.4, aLz: -.9, aRz: -.9, aLe: 1.3, a
 // corazones que suben sobre la cabeza
 function herz(c, L, t0 = 0, n = 2) { if (!at(L, t0)) return; const h = hp(c), s = c.spec.scale || 1; for (let i = 0; i < n; i++) { const k = ((L.lt - t0) * .8 + i / n) % 1; badge3('heart', '', h.clone().add(V((i - (n - 1) / 2) * 1.2 * s, (1.6 + k * 2.2) * s, 0)), Math.min(1, (L.lt - t0) * 3), .35 * (1 - k * .5)); } }
 // «puf»: desaparecer con polvo y chispas (k0 = tiempo local)
-function puf(c, L, t0) { if (L.lt >= t0) { c.root.visible = false; dust(c.root.position, t0 + L.t0, L.T, 18, 1.4); funkenAt(c.root.position.clone().add(V(0, 2.5, 0)), L, t0); } }
+function puf(c, L, t0) { if (L.lt >= t0) { c.root.visible = false; dust(c.root.position.clone().add(V(0, 1.5, 0)), t0 + L.t0, L.T, 10, .7); funkenAt(c.root.position.clone().add(V(0, 2.5, 0)), L, t0); } }
 const funkenAt = (p, L, t0 = 0) => { if (at(L, t0)) burstAt(scene, 'sparkle', L.lt - t0, p.toArray(), { size: 1.6 }); };
 // caras rápidas
 const happy = (c, L) => cara(c, L.T, { expr: 'happy', mouth: 'open_smile' });
