@@ -12,7 +12,60 @@ frase em cima dela.
 - Duração-alvo: ~1 minuto (≈ 190 palavras).
 - Tags do ElevenLabs v3. Voz: Will, o usuário grava.
 
-## Roteiro v3 (vigente, 2026-12-08)
+## Roteiro v4 (vigente, 2026-12-08) — revisado pra retenção
+
+Pedido do usuário: analisar onde a pessoa pode sair e deixar o roteiro o mais retentivo possível; o gancho tem que
+prender de uma vez.
+
+### Onde a pessoa saía na v3 e o que mudou
+| Momento | Risco | Mudança |
+|---|---|---|
+| 0–3 s (gancho) | «a teoria mais antiga diz que significa…» demora a chegar no choque | o choque vem na 6ª palavra: «Se o seu nome é Maria… você é amarga.» Mesmo molde do viral («Se o seu sobrenome é Silva… morava no mato»): condição + acusação direta à pessoa |
+| 3–8 s | sem motivo pra ficar até o fim | promessa: «tem um nome aqui que significa o que passa a perna… e você com certeza conhece um» (paga no Tiago/Jacó) |
+| ~16–22 s (chamada) | uma chamada solta faz a pessoa sair | começa com «Então» (consequência da piada do João) e já conecta com o Francisco por «Porque…» |
+| Francisco | história longa | cortada pela metade |
+| Felipe | piada fraca, mesmo molde «X: significado» | saiu |
+| 45–55 s (meio) | lista «X é Y» começa a cansar | entradas variadas (pergunta, contraste) e um mini-gancho: «os próximos dois… ninguém tem coragem de contar pra eles» |
+| E os grandes? | quatro significados seguidos = lista | só os nomes + a regra «-el = Deus» |
+| Fecho | — | volta à Maria (amada) + pedido pra escrever o nome, com a promessa de resposta |
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[deadpan] Se o seu nome é Maria… [short pause] você é amarga. [mischievously] Não sou eu que tô dizendo: é o que o seu nome significa.
+
+[curious] E isso nem é o pior. [mischievously] Tem um nome aqui que significa «o que passa a perna»… [short pause] e você com certeza conhece um.
+
+[amused] José é «Deus vai dar mais um». [deadpan] Ou seja: o José veio de brinde.
+
+[mischievously] João é «Deus perdoou». [short pause] Perdoou o quê… a família nunca contou.
+
+[playful] Então, se você tem um amigo com qualquer nome desse vídeo… marca ele aqui. [short pause] [mischievously] Ele precisa saber o que os pais dele fizeram.
+
+[impressed] Porque nem São Francisco era Francisco: era João. [informative] O pai, um comerciante rico, apelidou ele de «francesinho»… [dramatic] e o francesinho largou a fortuna toda pra viver pobre.
+
+[dramatic] Carlos, nome de rei? [short pause] [deadpan] Queria dizer «homem comum». Sem título, sem terra e sem dinheiro.
+
+[playful] Paulo é pequeno. Pedro é pedra. [deadpan] Batizavam o filho olhando pra cara dele. [amused] Por isso o Paulo de dois metros… tá com o nome errado.
+
+[mysterious] Bruno era «o marrom»… [informative] porque o povo tinha tanto medo do urso que nem falava o nome dele.
+
+[impressed] Eduardo era o guardião da riqueza. [deadpan] Hoje ele guarda o saldo… negativo.
+
+[curious] E Mateus, «presente de Deus»? [mischievously] O Mateus da Bíblia cobrava impostos. [deadpan] O presente era pro governo.
+
+[serious] Mas os próximos dois… [short pause] ninguém tem coragem de contar pra eles.
+
+[whispers] Cláudio quer dizer manco. [short pause] Cecília… cega. [informative] Apelidos de Roma que grudaram por dois mil anos.
+
+[impressed] E Vanessa nem existia: [informative] um escritor inventou o nome pra uma moça apaixonada por ele… [mischievously] e nunca casou com ela.
+
+[curious] Agora, o que passa a perna: Tiago, Diego, Jaime e Jacó… [short pause] [impressed] são o mesmo nome. [mischievously] E Jacó, na Bíblia, significa exatamente isso: o que passa a perna. [playful] Cuidado com o seu amigo Tiago.
+
+[excited] E os grandes? [fast] Gabriel, Rafael, Daniel, Miguel… [impressed] esse «el» no final quer dizer Deus. [warm] Milhões de brasileiros carregam Deus no nome… e nem sabem.
+
+[warm] E Maria, calma: outra teoria diz «amada». [short pause] [curious] Agora escreve o seu nome aqui embaixo… [playful] que eu te conto o que ele queria dizer.
+
+## Roteiro v3 (substituído)
 
 Correções do usuário sobre a v2: gancho da Maria direto, sem rodeio (a Maria é «amarga», polêmico); todos os nomes mais
 diretos; a chamada pra compartilhar não é pra um nome só, e sim pra marcar/mandar pra um amigo com **qualquer** nome do
