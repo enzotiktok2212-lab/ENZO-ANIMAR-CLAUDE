@@ -7242,28 +7242,29 @@ function transIn(type, A, B, u, k) {
   }
 }
 // ---------------------------------------------------------------- the cover (not part of the timeline)
-// «Sobrenomes 5» — a thumbnail-style cover: ONE hero close up (the bishop in the cauldron, eyes wide, sweating, hands up —
-// «Bispo = foi comido»), a soft-focus background (the wreck beach at sunset, palms, the boat) for depth, a hot fire glow
-// from below, a clean three-line title in Inter Display Black with one gold word, one small label, a vignette and dark
+// «Nomes 1» — a thumbnail-style cover: ONE hero close up (Maria biting a lemon, the sourest face, a rain cloud over her —
+// «Maria = amarga»), a soft-focus background (the sunny fruit market) for depth, a warm glow behind her, a clean three-line title in Inter Display Black with one gold word, one small label, a vignette and dark
 // bands top and bottom. SAFE ZONES (TikTok): title and face between y 280 and 1480, nothing important at x > 940.
 function drawCover(cv) {
-  const main = cv.getContext('2d'); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1;
-  // ---- background on its own canvas, then blurred (depth of field)
+  const main = cv.getContext('2d'); TT = 0.4; F = 10; B = 5; DEFER = null; E0 = -1; PLX = PLX0;
+  // ---- background on its own canvas, then blurred (depth of field): the sunny fruit market of scene 1
   const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
   ctx = bg.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.save(); ctx.translate(540, 900); ctx.scale(1.3, 1.3); ctx.translate(-540, -900); setWreckBeach(0.4); ctx.restore();
+  ctx.save(); ctx.translate(540, 900); ctx.scale(1.35, 1.35); ctx.translate(-540, -900);
+  n1Sky('#7ec8f2', '#c8ecff', '#ffe8c8'); s5Sun(860, 300, 70, 0.4, '#fff2b0'); n1Roofs(1000, 9, 'm1', '#f2e2c8', '#d0603a', 0.9);
+  for (const [x, c1, c2] of [[-260, '#ffffff', '#3f8f5a'], [1060, '#ffffff', '#2f6fb3']]) { cbShape(cbP.rr(x, 760, 300, 420, 6), '#c49a6a', { bb: [760, 1180], shade: 8, lw: 5 }); n1Awning(x - 20, 700, 340, c1, c2, 0.4); }
+  s5Ground(1240, '#d8c4a0', '#b8a07a', { stones: '#e8d8b8' }); n1Awning(110, 560, 860, '#ffe14a', '#ffffff', 0.4);
+  cbShape(cbP.rr(140, 1020, 800, 230, 8), '#a8743f', { bb: [1020, 1250], shade: 8, lw: 5 }); n1Crate(300, 1020, 240, 80, '#b07a44', '#ffe14a'); n1Crate(780, 1020, 240, 80, '#b07a44', '#9be37a');
+  ctx.restore();
   ctx = main; ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.save(); ctx.filter = 'blur(10px) saturate(1.2)'; ctx.drawImage(bg, -30, -30, W + 60, H + 60); ctx.restore();
-  // dusk grade + the fire glow from below
-  { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(40,10,60,0.4)'); g.addColorStop(0.55, 'rgba(255,120,40,0.05)'); g.addColorStop(1, 'rgba(60,10,0,0.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  { const g = ctx.createRadialGradient(540, 1250, 80, 540, 1250, 700); g.addColorStop(0, 'rgba(255,200,110,0.7)'); g.addColorStop(0.5, 'rgba(255,130,50,0.25)'); g.addColorStop(1, 'rgba(255,110,40,0)'); ctx.fillStyle = g; ctx.fillRect(0, 400, W, 1520); }
-  // ---- the hero: the bishop in the big cauldron, hands up, steam, carrots and onions floating around him
-  let hero = null;
-  s5Cauldron(540, 1930, 1.75, 0.4, { inside: () => { hero = svHuman(0, 20, 0.78, P_(C5.bispo, { eyes: 'wide', mouth: 'o', brows: -0.4, blush: 0.3, arms: [[2.75, -0.7], [2.75, -0.7]], noShadow: true })); s5Mitre(hero); s5Sweat(hero, 0.4);
-    for (const [x, y, c, r] of [[-200, -380, '#ff8a2a', 0.5], [190, -400, '#f2e6c8', -0.4], [-110, -350, '#9be37a', 0.2], [120, -345, '#ff8a2a', -0.9]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); cbShape(cbP.rr(-16, -36, 32, 72, 14), c, { flat: true, shade: 0, lw: 4 }); ctx.restore(); } } });
-  // steam curls
-  ctx.save(); ctx.globalAlpha = 0.55; ctx.lineCap = 'round'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 22;
-  for (const x of [250, 830]) { ctx.beginPath(); for (let i = 0; i <= 20; i++) { const y = 1250 - i * 22; i ? ctx.lineTo(x + Math.sin(i * 0.5) * 30, y) : ctx.moveTo(x, y); } ctx.stroke(); } ctx.restore();
+  ctx.save(); ctx.filter = 'blur(10px) saturate(1.15)'; ctx.drawImage(bg, -30, -30, W + 60, H + 60); ctx.restore();
+  { const g = ctx.createRadialGradient(540, 1150, 80, 540, 1150, 760); g.addColorStop(0, 'rgba(255,240,140,0.55)'); g.addColorStop(1, 'rgba(255,220,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1620); }
+  // ---- the hero: Maria, big, biting the lemon, the sourest face, a little rain cloud over her head
+  ctx.save(); ctx.translate(540, 1990); ctx.scale(1.42, 1.42); ctx.translate(-540, -G);
+  const hero = hum(540, G, 1, P_(C1.maria, { focus: null, eyes: 'closed', mouth: 'wavy', brows: -0.6, red: 0.3, arms: ['hip', [2.25, -1.85]], hold: (hx, hy) => n1Lemon(hx, hy - 10, 0.85, 1), noShadow: true }));
+  ctx.restore();
+  n1Cloud(540, 815, 0.95, '#5a5a6a'); n1Rain(0.4, 440, 640, 860, 900, 12);
+  for (const [x, y, r] of [[300, 1020, -0.5], [790, 1000, 0.5]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); cbShape(cbP.poly([[0, -40], [10, 0], [0, 40], [-10, 0]]), '#ffe14a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
   // ---- vignette and the dark bands (top / bottom)
   { const v = ctx.createRadialGradient(540, 980, 480, 540, 980, 1200); v.addColorStop(0, 'rgba(20,5,15,0)'); v.addColorStop(1, 'rgba(20,5,15,0.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
   { const g = ctx.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(12,4,10,0.9)'); g.addColorStop(1, 'rgba(12,4,10,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);
@@ -7279,11 +7280,11 @@ function drawCover(cv) {
     ctx.save(); ctx.beginPath(); ctx.rect(-m, -size * 0.75, 2 * m, size * 0.22); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, 0); ctx.restore();
     ctx.restore(); };
   line('O QUE O SEU', 380, 104, '#ffffff', '#e2f4ff', '#1d4f8a');
-  line('SOBRENOME', 540, 168, '#fff6b0', '#ffae00', '#b8420a');
+  line('NOME', 540, 190, '#fff6b0', '#ffae00', '#b8420a');
   line('QUERIA DIZER?', 684, 112, '#ffffff', '#c9f2ff', '#0d7a8a');
   // ---- one small label: the answer for this hero (pink gradient pill, white lettering)
-  { ctx.save(); ctx.translate(540, 1450); ctx.rotate(-0.03); ctx.font = `58px "Inter Display Black", ${CB.font}`; const str = 'BISPO = FOI COMIDO', w = ctx.measureText(str).width + 90;
-    ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; const g = ctx.createLinearGradient(0, -56, 0, 50); g.addColorStop(0, '#ff7a2a'); g.addColorStop(1, '#d0400a'); ctx.fillStyle = g;
+  { ctx.save(); ctx.translate(540, 1450); ctx.rotate(-0.03); ctx.font = `58px "Inter Display Black", ${CB.font}`; const str = 'MARIA = AMARGA', w = ctx.measureText(str).width + 90;
+    ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 12; const g = ctx.createLinearGradient(0, -56, 0, 50); g.addColorStop(0, '#9be37a'); g.addColorStop(1, '#3f9a2a'); ctx.fillStyle = g;
     ctx.beginPath(); ctx.roundRect(-w / 2, -58, w, 104, 52); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 6; ctx.strokeStyle = '#ffffff'; ctx.stroke();
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText(str, 0, 14); ctx.restore(); }
   STYLE.post();

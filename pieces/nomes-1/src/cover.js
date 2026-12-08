@@ -17,11 +17,11 @@ function drawCover(cv) {
   ctx.save(); ctx.filter = 'blur(10px) saturate(1.15)'; ctx.drawImage(bg, -30, -30, W + 60, H + 60); ctx.restore();
   { const g = ctx.createRadialGradient(540, 1150, 80, 540, 1150, 760); g.addColorStop(0, 'rgba(255,240,140,0.55)'); g.addColorStop(1, 'rgba(255,220,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1620); }
   // ---- the hero: Maria, big, biting the lemon, the sourest face, a little rain cloud over her head
-  ctx.save(); ctx.translate(540, 2050); ctx.scale(2.05, 2.05); ctx.translate(-540, -G);
+  ctx.save(); ctx.translate(540, 1990); ctx.scale(1.42, 1.42); ctx.translate(-540, -G);
   const hero = hum(540, G, 1, P_(C1.maria, { focus: null, eyes: 'closed', mouth: 'wavy', brows: -0.6, red: 0.3, arms: ['hip', [2.25, -1.85]], hold: (hx, hy) => n1Lemon(hx, hy - 10, 0.85, 1), noShadow: true }));
   ctx.restore();
-  n1Cloud(540, 850, 1.1, '#5a5a6a'); n1Rain(0.4, 420, 660, 900, 1000, 14);
-  for (const [x, y, r] of [[230, 1060, -0.5], [850, 1040, 0.5]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); cbShape(cbP.poly([[0, -40], [10, 0], [0, 40], [-10, 0]]), '#ffe14a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
+  n1Cloud(540, 815, 0.95, '#5a5a6a'); n1Rain(0.4, 440, 640, 860, 900, 12);
+  for (const [x, y, r] of [[300, 1020, -0.5], [790, 1000, 0.5]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); cbShape(cbP.poly([[0, -40], [10, 0], [0, 40], [-10, 0]]), '#ffe14a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
   // ---- vignette and the dark bands (top / bottom)
   { const v = ctx.createRadialGradient(540, 980, 480, 540, 980, 1200); v.addColorStop(0, 'rgba(20,5,15,0)'); v.addColorStop(1, 'rgba(20,5,15,0.6)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); }
   { const g = ctx.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(12,4,10,0.9)'); g.addColorStop(1, 'rgba(12,4,10,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640);

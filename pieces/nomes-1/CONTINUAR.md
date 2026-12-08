@@ -16,6 +16,7 @@ FEITO:
   whooshes macios nos cortes (≥1,2 s entre eles).
 - Capa `src/cover.js` (Maria mordendo o limão, mercado desfocado, «O QUE O SEU / NOME / QUERIA DIZER?», etiqueta
   «MARIA = AMARGA») → `node tools/cover.mjs`. `descricao.md`.
+ESTADO 2026-12-08: exportado, mixado e ENTREGUE (renders/entrega/nomes-1.mp4 + capa-vertical.png). Próximo: ajustes pedidos.
 - Revisão: `./tools/review.sh <de> <até> <n>` → review/sheet_N.jpg.
 
 ## Pipeline
