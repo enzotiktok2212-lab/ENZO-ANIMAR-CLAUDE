@@ -266,7 +266,7 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()(); tailAll(T);
+  hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()(); tailAll(T); for (const c of POOL) if (c.root.visible && c.blob.visible && (c.root.position.y > .6 || Math.abs(c.root.rotation.x) > .2 || Math.abs(c.root.rotation.z) > .2 || c.root.parent !== scene)) c.blob.visible = false;
   NUBEN.group.position.set(CAMT.x, 190, CAMT.z); NUBEN.update(T);
   // de noche, las farolas más cercanas a lo que mira la cámara dan luz cálida de verdad (si el plano no ha puesto sus luces)
   if (MODE === 'night' && LP.every(l => !l.intensity)) { const lamps = [...(D.g.visible ? D.LAMPS : [])].filter(l => l.visible).map(l => [l, wpos(l.userData.lamp).distanceTo(CAMT)]).sort((a, b) => a[1] - b[1]).slice(0, 3);

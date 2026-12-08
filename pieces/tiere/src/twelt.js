@@ -106,12 +106,12 @@ export function steinbruch(scene) { const g = G(scene, SBX); const M = getM(); c
   const hook = new THREE.Mesh(new THREE.TorusGeometry(.5, .14, 6, 12, PI * 1.4), mat(0x5a4a3a, { metalness: .8 })); hook.position.y = -8.4; CH.add(hook);
   // la guarida: saliente de roca a la izquierda (x = -26, z = -26) con hueco oscuro, paja y hojas dentro
   const DEN = G(g, -26, 0, -26); const ov = rock(DEN, 0, 10, -4, 10, 0xb4ac9e, 99); ov.scale.set(13, 4, 8); rock(DEN, -9, 4, -1, 7, 0xc0b8a8, 98).scale.y *= 1.5; rock(DEN, 9, 4, -1, 7, 0xc0b8a8, 97).scale.y *= 1.5; rock(DEN, 0, 6, -10, 12, 0xa8a090, 96);
-  const nest = cyl(4.5, 5, .6, mat(0xb89a50, { roughness: 1 }), 18, DEN, 0, .3, 1.5); const dark = box(14, 7, .3, mat(0x0a0a0e, { roughness: 1 }), 0, DEN, 0, 3.5, -4); dark.userData.noOutline = true;
+  const nest = cyl(4.5, 5, .6, mat(0xb89a50, { roughness: 1 }), 18, DEN, 0, .3, 1.5); const dark = box(14, 7, .3, mat(0x0a0a0e, { roughness: 1 }), 0, DEN, 0, 3.5, -4); dark.userData.noOutline = true; dark.castShadow = false; dark.receiveShadow = false;
   // luna grande con halo (fuera del grupo de sombras)
   const MOON = G(g, -120, 150, -420); const mm = new THREE.Mesh(new THREE.SphereGeometry(22, 32, 20), new THREE.MeshBasicMaterial({ color: 0xf4f0dc, fog: false })); MOON.add(mm); mm.userData.noOutline = true;
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(128, 128, (c, w, h) => { const q = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); q.addColorStop(0, 'rgba(240,240,220,.7)'); q.addColorStop(.3, 'rgba(180,200,240,.25)'); q.addColorStop(1, 'rgba(120,150,220,0)'); c.fillStyle = q; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, fog: false }));
   halo.scale.setScalar(150); MOON.add(halo); halo.userData.noOutline = true;
-  return { g: shade(g), KR, JIB, KH, CH, hook, DEN, nest, MOON, GRASS, BUSH, KRX: 30, KRZ: -24 }; }
+  shade(g); dark.castShadow = false; return { g, KR, JIB, KH, CH, hook, DEN, nest, MOON, GRASS, BUSH, KRX: 30, KRZ: -24 }; }
 // ---------- WALD (noche): sendero entre abetos ----------
 export function wald(scene) { const g = G(scene, WAX); const M = getM(); const r = RNG(61); plane(g, 500, 500, M.grass, 0, -.02, 0); plane(g, 8, 300, M.dirt, 0, .03, 0);
   for (let i = 0; i < 160; i++) { const s = r() > .5 ? 1 : -1, x = s * (7 + r() * 70), z = 140 - i * 2 + r() * 2; tanne(g, x, z, 1.4 + r() * 1.2, i + 1000); }
