@@ -8,6 +8,12 @@ import { THREE, mat, box, cyl, sphere, canvasTex, textPlane, RNG, V } from './en
 import { FONT } from './props.js';
 import { mountains, pine } from './nsets.js';
 import { shade, glowM } from './uwelt.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+// modelos de Blender (blender/modelos.py → modelos/*.glb)
+const GL = {}; const loader = new GLTFLoader();
+export async function cargarModelos() { for (const k of ['monstruo', 'nido', 'villa', 'deportivo']) GL[k] = await new Promise((ok, ko) => loader.load(`./modelos/${k}.glb`, g => ok(g.scene), undefined, ko));
+  for (const k in GL) GL[k].traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; const m = o.material; if (m) { m.vertexColors = !!o.geometry.attributes.color; m.needsUpdate = true; } } }); }
+const glClone = k => GL[k].clone(true);
 const PI = Math.PI;
 export const STX = 6500, NX = 7500, VX = 8500;
 const G = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); if (p) p.add(g); return g; };
@@ -68,20 +74,7 @@ export function nestSet(scene) { const g = G(scene, NX); const r = RNG(31);
     const sn = new THREE.Mesh(new THREE.ConeGeometry(rad * .36, hgt * .36, 8, 1), snow); sn.position.set(s * 120, hgt - 20 - hgt * .18 + 2, -230); sn.rotation.y = s; g.add(sn); PEAK.push(m); }
   for (let i = 0; i < 40; i++) { const a = r() * 6.283, d = 80 + r() * 120; pine(g, Math.cos(a) * d, Math.sin(a) * d - 40, 2 + r() * 1.5, r() < .5 ? 0x235a32 : 0x2e6e3c); }
   for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 30 + r() * 60; const f = sphere(.35, mat([0xffffff, 0xffd23f, 0xff8ab8, 0xa878e8][i % 4]), g, Math.cos(a) * d, .3, Math.sin(a) * d, 6, 5); }
-  // NIDO: anillo de ramas trenzadas (radio 22, alto 5) y fondo de paja
-  const N = G(g, 0, 0, 0); const twig = [mat(0x8a5a2a, { roughness: .95 }), mat(0x6a4220, { roughness: .95 }), mat(0xa8763a, { roughness: .95 })];
-  const twigG = new THREE.CylinderGeometry(.22, .3, 1, 5); const NT = 1500; const im = new THREE.InstancedMesh(twigG, mat(0xffffff, { roughness: .95 }), NT); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
-  for (let i = 0; i < NT; i++) { const a = r() * 6.283, rr = 19 + r() * 6, y = r() * 5.4 * Math.sin(clamp01((rr - 18) / 7) * PI) + .3, L = 4 + r() * 6; e.set(r() * PI, a + PI / 2 + (r() - .5) * 1.2, PI / 2 + (r() - .5) * .9); q.setFromEuler(e);
-    m4.compose(V(Math.cos(a) * rr, y, Math.sin(a) * rr), q, V(1, L, 1)); im.setMatrixAt(i, m4); im.setColorAt(i, col.setHex([0x8a5a2a, 0x6a4220, 0xa8763a, 0x7a5030][i % 4])); }
-  im.castShadow = im.receiveShadow = true; N.add(im);
-  const strawT = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#c8a050'; c.fillRect(0, 0, w, h); c.lineWidth = 2; for (let i = 0; i < 900; i++) { c.strokeStyle = ['#e8c870', '#a87a30', '#d8b058'][i % 3]; const x = Math.random() * w, y = Math.random() * h, a = Math.random() * 6.3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); c.stroke(); } }, [6, 6]);
-  const bed = new THREE.Mesh(new THREE.CircleGeometry(20, 40), new THREE.MeshStandardMaterial({ map: strawT, roughness: 1 })); bed.rotation.x = -PI / 2; bed.position.y = .9; bed.receiveShadow = true; N.add(bed);
-  // mantas de colores y cojines dentro (los Verschwundenen viven aquí)
-  for (const [x, z, c_] of [[-8, 4, 0xd8323a], [6, 7, 0x2a6ab8], [9, -5, 0xffd23f], [-6, -8, 0xa878c8]]) { const b = box(6, .25, 4, mat(c_, { roughness: 1 }), .1, N, x, 1.05, z); b.rotation.y = x * .1; }
-  // migas grandes de pan (como piedras doradas)
-  const CR = []; const crust = mat(0xc88a3a, { roughness: .85 }), crumb = mat(0xf4dca0, { roughness: 1 }); for (let i = 0; i < 40; i++) { const a = r() * 6.283, d = r() * 15; const c_ = box(.6 + r() * .8, .4 + r() * .5, .6 + r() * .7, i % 3 ? crumb : crust, .15, N, Math.cos(a) * d, 1.2, Math.sin(a) * d); c_.rotation.y = r() * 3; CR.push(c_); }
-  // un pan enorme a medio comer
-  const loaf = G(N, 3, 1, -2); const lb = sphere(2.4, crust, loaf, 0, 1.4, 0, 18, 12); lb.scale.set(1.6, .8, 1); for (let i = 0; i < 4; i++) box(.15, .2, 1.8, mat(0xe8b060), .05, loaf, -2 + i * 1.3, 2.9, 0).rotation.y = .4;
+  const N = G(g, 0, 0, 0); N.add(glClone('nido')); const CR = [], loaf = N;
   return { g: shade(g), N, PEAK, CR, loaf }; }
 function clamp01(x) { return Math.max(0, Math.min(1, x)); }
 
@@ -90,15 +83,8 @@ export function villa(scene) { const g = G(scene, VX); const r = RNG(77);
   const gT = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#5ab84a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1800; i++) { c.fillStyle = ['#4aa83a', '#6ac85a', '#3a9832'][i % 3]; c.fillRect(Math.random() * w, Math.random() * h, 2, 4); } }, [30, 30]);
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: gT, roughness: 1 })); gr.rotation.x = -PI / 2; gr.receiveShadow = true; g.add(gr);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(8, 44), mat(0xe8dcc8, { roughness: .9 })); path.rotation.x = -PI / 2; path.position.set(0, .03, 4); g.add(path);
-  // casa: dos plantas, blanca, tejado de pizarra, pórtico con 4 columnas y frontón
-  const H_ = G(g, 0, 0, -22); const wh = mat(0xf8f6f0, { roughness: .6 }); box(46, 18, 20, wh, .2, H_, 0, 9, 0); const roof = new THREE.Mesh(new THREE.ConeGeometry(34, 9, 4), mat(0x3a4250, { roughness: .6 })); roof.rotation.y = PI / 4; roof.scale.z = .45; roof.position.y = 22.5; H_.add(roof);
-  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) for (const y of [5, 13]) { box(3.4, 4.6, .3, mat(0x7ab8e8, { emissive: 0x6aa8d8, emissiveIntensity: .25, roughness: .1 }), .05, H_, s * (8 + i * 6), y, 10.1); box(4, .4, .5, wh, .05, H_, s * (8 + i * 6), y + 2.6, 10.2); for (const d of [-1, 1]) box(.6, 4.8, .2, mat(0x2a4a3a), .02, H_, s * (8 + i * 6) + d * 2.1, y, 10.15); }
-  const por = G(H_, 0, 0, 10); for (let i = 0; i < 4; i++) { cyl(.8, .9, 15, wh, 16, por, -6 + i * 4, 7.5, 5); box(2, .6, 2, wh, .05, por, -6 + i * 4, .3, 5); box(2, .6, 2, wh, .05, por, -6 + i * 4, 15.2, 5); }
-  box(16, 1.2, 7, wh, .1, por, 0, 16, 3); const ped = new THREE.Mesh(new THREE.ConeGeometry(9, 4, 3), wh); ped.rotation.set(PI / 2, 0, 0); ped.scale.set(1, .25, 1); ped.position.set(0, 18.5, 6.4); por.add(ped);
-  for (let k = 0; k < 4; k++) box(14 - k, .5, 1.2, mat(0xe8e4dc), .05, por, 0, .25 + k * .5, 8 - k * 1.1);
-  // puerta doble con aldaba dorada
-  const DO = G(H_, 0, 0, 10.2); box(5, 8.6, .4, mat(0x5a1a14, { roughness: .4 }), .1, DO, 0, 4.3, 0); for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.TorusGeometry(.4, .08, 6, 16), new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: 1, roughness: .2 })); a.position.set(s * 1.1, 4.4, .3); DO.add(a); }
-  const DOORL = G(DO, -2.5, 0, .25), DOORR = G(DO, 2.5, 0, .25);
+  const H_ = glClone('villa'); H_.position.set(0, 0, -12); g.add(H_); const DO = new THREE.Group(); DO.position.set(0, 0, -11.6); g.add(DO); const DOORL = G(DO, -1.25, 0, 0), DOORR = G(DO, 1.25, 0, 0);
+  const wh = mat(0xf8f6f0, { roughness: .6 });
   // verja dorada y setos
   const gold = new THREE.MeshStandardMaterial({ color: 0xffc83a, metalness: 1, roughness: .25, emissive: 0x6a4a00, emissiveIntensity: .2 });
   for (const s of [-1, 1]) { for (let i = 0; i < 26; i++) { cyl(.12, .12, 5, gold, 6, g, s * (5 + i * 1.3), 2.5, 26); const tip = new THREE.Mesh(new THREE.ConeGeometry(.25, .6, 6), gold); tip.position.set(s * (5 + i * 1.3), 5.2, 26); g.add(tip); } box(34, .3, .3, gold, 0, g, s * 22, 4.2, 26); box(34, .3, .3, gold, 0, g, s * 22, 1, 26); cyl(.9, .9, 7, wh, 12, g, s * 4.5, 3.5, 26); sphere(1.1, gold, g, s * 4.5, 7.6, 26, 12, 10); }
@@ -111,7 +97,7 @@ export function villa(scene) { const g = G(scene, VX); const r = RNG(77);
   for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1, x = s * (30 + r() * 40), z = -40 + r() * 60; cyl(.6, .8, 5, mat(0x5a3a22), 6, g, x, 2.5, z); sphere(4 + r() * 2, mat(0x3a8a3a, { roughness: 1 }), g, x, 8, z, 10, 8); }
   // ciudad de fondo (tejados) para que no quede vacío
   for (let i = 0; i < 18; i++) { const x = -110 + i * 13, z = -70 - (i % 3) * 8, hgt = 14 + (i * 7) % 12; box(11, hgt, 10, mat([0xf4a46a, 0x8ad8c0, 0xf8d878, 0xa8c8f0, 0xf0a0b0][i % 5], { roughness: .9 }), .2, g, x, hgt / 2, z); const rf_ = new THREE.Mesh(new THREE.ConeGeometry(8.5, 6, 4), mat(0xb8402a, { roughness: .8 })); rf_.rotation.y = PI / 4; rf_.scale.z = .7; rf_.position.set(x, hgt + 3, z); g.add(rf_); }
-  return { g: shade(g), H: H_, DO, DOORL, DOORR, FU, ST, door: V(VX, 0, -22 + 10.6) }; }
+  return { g: shade(g), H: H_, DO, DOORL, DOORR, FU, ST, door: V(VX, 0, -11.2) }; }
 
 // ---------- atrezo ----------
 export function brief(col = 0xfaf6ee, heart = true) { const g = new THREE.Group(); box(1.6, 1.05, .06, mat(col, { roughness: .9 }), .02, g, 0, 0, 0);
@@ -138,17 +124,8 @@ export function kruemelPool(scene, n = 200) { const geo = new THREE.BoxGeometry(
   for (let i = 0; i < n; i++) im.setColorAt(i, col.setHex(i % 4 ? 0xf0d498 : 0xb8782a));
   return { im, hide() { im.count = 0; }, set(list, s = 1) { im.count = Math.min(n, list.length); list.slice(0, n).forEach((p, i) => { const k = SC[i]; e.set(k[3] + p[3] * 0, k[4], 0); q.setFromEuler(e); m4.compose(V(p[0], p[1], p[2]), q, V(k[0] * s, k[1] * s, k[2] * s)); im.setMatrixAt(i, m4); }); im.instanceMatrix.needsUpdate = true; } }; }
 // el MONSTRUO con cabeza de paloma: cuerpo grande y rechoncho de plumas gris azuladas, cuello tornasol, cabeza de paloma, alas enormes y patas rosas.
-export function monster() { const g = new THREE.Group(); const body = mat(0x9aa6c0, { roughness: .8 }), belly = mat(0xe8ecf4, { roughness: .9 }), dark = mat(0x5a6478, { roughness: .8 }), pink = mat(0xe87a8a, { roughness: .6 });
-  const iri = new THREE.MeshStandardMaterial({ color: 0x3aa88a, metalness: .55, roughness: .3, emissive: 0x3a1a6a, emissiveIntensity: .3 });
-  const B = sphere(5, body, g, 0, 8, 0, 28, 20); B.scale.set(1, 1.25, .95); const be = sphere(4.2, belly, g, 0, 7.4, 1.3, 24, 16); be.scale.set(.9, 1.15, .8);
-  const NE = sphere(3, iri, g, 0, 13, .4, 20, 14); NE.scale.set(1, .8, 1);
-  const H = new THREE.Group(); H.position.set(0, 15.5, .6); g.add(H); const hd = sphere(2.6, body, H, 0, 0, 0, 24, 18); hd.scale.set(.95, 1, 1.05);
-  const EY = []; for (const s of [-1, 1]) { const e_ = sphere(.85, mat(0xffd23f, { roughness: .25 }), H, s * 1.6, .5, 1.5, 14, 12); const p_ = sphere(.48, mat(0x0a0a0a, { roughness: .1 }), H, s * 1.82, .55, 2.05, 12, 10); sphere(.14, mat(0xffffff), H, s * 1.9, .75, 2.45, 6, 5); EY.push(p_); }
-  const bk = new THREE.Mesh(new THREE.ConeGeometry(.75, 2.4, 10), mat(0x3a3438, { roughness: .4 })); bk.rotation.x = PI / 2; bk.position.set(0, -.2, 3.2); H.add(bk); const cere = sphere(.55, mat(0xf4f0f0, { roughness: .9 }), H, 0, .35, 2.4, 10, 8); cere.scale.set(1.2, .6, 1);
-  const WG = []; for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(s * 4.3, 10.5, -.4); g.add(w); const wm = box(1.2, 8, 6, body, 1, w, s * .6, -3, 0); wm.rotation.x = .1;
-    for (let k = 0; k < 6; k++) { const f = box(.5, 8 + k * .4, 1.6, k % 2 ? dark : body, .4, w, s * (.8 + k * .05), -4.5 - k * .3, -2.6 + k * 1.1); f.rotation.x = .2 - k * .05; } w.userData.s = s; WG.push(w); }
-  const tail = box(5, .8, 5, dark, .4, g, 0, 5, -5.2); tail.rotation.x = -.5;
-  const LG = []; for (const s of [-1, 1]) { const l = new THREE.Group(); l.position.set(s * 2, 2.4, .5); g.add(l); cyl(.45, .45, 2.6, pink, 8, l, 0, -1.2, 0); for (const a of [-.5, 0, .5]) { const t = box(.4, .35, 2, pink, .1, l, Math.sin(a) * .9, -2.45, Math.cos(a) * .9); t.rotation.y = a; } LG.push(l); }
-  // pajarita (se pone al final, cuando es bueno)
-  const BOW = new THREE.Group(); BOW.position.set(0, 12.3, 2.9); g.add(BOW); for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.ConeGeometry(.9, 1.6, 4), mat(0xd8203a, { roughness: .5 })); w.rotation.z = s * PI / 2; w.position.x = s * .8; BOW.add(w); } sphere(.4, mat(0xa81020), BOW, 0, 0, 0, 8, 6); BOW.visible = false;
-  g.userData = { H, WG, LG, EY, BOW, B }; g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; }
+export function monster() { const g = new THREE.Group(); const m = glClone('monstruo'); g.add(m); const n = k => m.getObjectByName(k);
+  const WG = [n('ala_L'), n('ala_R')]; WG[0].userData.s = 1; WG[1].userData.s = -1; const LG = [n('pata_L'), n('pata_R')]; const H = n('cabeza'), BOW = n('pajarita');
+  for (const w of WG) w.userData.r0 = w.rotation.clone(); H.userData.p0 = H.position.clone();
+  g.userData = { H, WG, LG, BOW, B: n('cuerpo'), EY: [] }; return g; }
+export const glCar = () => glClone('deportivo');
