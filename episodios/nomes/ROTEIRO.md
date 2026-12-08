@@ -12,7 +12,58 @@ frase em cima dela.
 - Duração-alvo: ~1 minuto (≈ 190 palavras).
 - Tags do ElevenLabs v3. Voz: Will, o usuário grava.
 
-## Roteiro v4 (vigente, 2026-12-08) — revisado pra retenção
+## Roteiro v5 (vigente, 2026-12-08) — menos nomes, mais episódios
+
+Pedido do usuário: não gastar tantos nomes num episódio só, pra render o máximo de episódios. A v5 usa **11 nomes**
+(a v4 gastava 21) e aprofunda cada um com um dado extra, pra manter ~1 min 30.
+
+**Usados neste episódio:** Maria, José, João, Francisco, Carlos, Paulo, Bruno, Eduardo, Mateus, Cláudio, Tiago (Jacó só
+como explicação).
+
+**Guardados pra outros episódios (já pesquisados):** Pedro (pedra), Ana (graça), Antônio (ninguém sabe), Felipe (amigo
+dos cavalos), Cecília (cega), Vanessa (inventado por um escritor), Diego e Jaime (= Tiago/Jacó), Luís = Clóvis,
+Gabriel / Rafael / Daniel / Miguel (-el = Deus; dá um episódio inteiro de «nomes com Deus escondido»).
+
+### O gancho para o scroll?
+- **Sim, pra quem se chama Maria** (~12 milhões no Brasil): é pessoal, é uma acusação e chega em 1,5 s.
+- **Risco: quem não é Maria.** Por isso a 2ª frase (3–7 s) abre a promessa pra todo mundo: «tem um nome aqui que
+  significa o que passa a perna… e você com certeza conhece um». Quem não é Maria fica pra descobrir qual é (paga no Tiago, no fim).
+- **Na tela, no primeiro quadro:** a Maria mordendo um limão e fazendo careta + placa grande «MARIA = AMARGA?».
+  Movimento e texto desde o quadro 1, sem logo nem introdução.
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[deadpan] Se o seu nome é Maria… [short pause] você é amarga. [mischievously] E não sou eu que tô dizendo: é o que o seu nome significa.
+
+[curious] E isso nem é o pior. [mischievously] Tem um nome aqui que significa «o que passa a perna»… [short pause] e você com certeza conhece um.
+
+[amused] José é «Deus vai dar mais um». [deadpan] E deu mesmo: o Brasil tem mais de cinco milhões de Josés. [amused] Ou seja… todos vieram de brinde.
+
+[mischievously] João é «Deus perdoou». [short pause] Perdoou o quê… a família nunca contou.
+
+[playful] Então, se você tem um amigo com qualquer nome desse vídeo… marca ele aqui. [short pause] [mischievously] Ele precisa saber o que os pais dele fizeram.
+
+[impressed] Porque nem São Francisco era Francisco: era João. [informative] O pai, um comerciante rico, apelidou ele de «francesinho»… [dramatic] e o francesinho largou a fortuna toda pra viver pobre.
+
+[dramatic] Carlos, nome de rei? [short pause] [deadpan] Queria dizer «homem comum». Sem título, sem terra e sem dinheiro.
+
+[playful] Paulo significa pequeno. [informative] E o apóstolo Paulo se chamava Saulo… [impressed] dizem que trocou pra «pequeno» de propósito, por humildade. [amused] Então o Paulo de dois metros… tá com o nome errado.
+
+[mysterious] Bruno era «o marrom»… [informative] porque o povo tinha tanto medo do urso que nem falava o nome dele.
+
+[impressed] Eduardo é o guardião da riqueza: nome de oito reis da Inglaterra. [deadpan] O Eduardo de hoje guarda o saldo… negativo.
+
+[curious] E Mateus, «presente de Deus»? [mischievously] O Mateus da Bíblia cobrava impostos. [deadpan] O presente era pro governo.
+
+[serious] Mas o próximo… [short pause] ninguém tem coragem de contar pra ele.
+
+[whispers] Cláudio quer dizer manco. [informative] E o imperador Cláudio, de Roma… [short pause] [deadpan] mancava de verdade.
+
+[curious] Agora, o que passa a perna: Tiago. [informative] Santo Iago virou Santiago… e Iago vem de Jacó. [mischievously] E Jacó, na Bíblia, significa exatamente isso: o que passa a perna. [playful] Cuidado com o seu amigo Tiago.
+
+[warm] E Maria, calma: outra teoria diz «amada». [short pause] [curious] Agora escreve o seu nome aqui embaixo… [playful] que eu te conto o que ele queria dizer.
+
+## Roteiro v4 (substituído) — revisado pra retenção
 
 Pedido do usuário: analisar onde a pessoa pode sair e deixar o roteiro o mais retentivo possível; o gancho tem que
 prender de uma vez.
