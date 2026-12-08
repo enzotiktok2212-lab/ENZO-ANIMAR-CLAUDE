@@ -25,7 +25,7 @@ const taubHoodie = sp => { const j = mat(0x9aa2b0, { roughness: .85 }); box(2.1,
 export function makeIch(scene) { const o = fin(mk(scene, S({ seed: 7701, scale: .82, skin: 0xf4cfb0, shirt: 0x9aa2b0, shirt2: 0x9aa2b0, cuffs: 0x7a828e, pants: 0x3a5a9a, shoes: 0xf4f4f4, sole: 0xd8d8d8, hairBuild: NOHAIR,
   torsoDetail: taubHoodie, face: { iris: '#6a4a2a', browColor: '#3a2414', blush: .6, freckles: 1 } })));
   // capucha de paloma sobre la cabeza: pico, ojos naranjas, mechón verde
-  const h = new THREE.Group(); h.position.set(0, .55, -.05); o.head.add(h); const hm = mat(0x9aa2b0, { roughness: .85 });
+  const h = new THREE.Group(); h.position.set(0, .85, -.12); h.scale.setScalar(.92); o.head.add(h); const hm = mat(0x9aa2b0, { roughness: .85 });
   const cap = box(1.55, 1.0, 1.55, hm, .35, h, 0, .55, -.05); const brim = box(1.6, .25, .3, mat(0x8a92a0), .1, h, 0, .1, .68);
   const bk = new THREE.Mesh(new THREE.ConeGeometry(.2, .6, 8), mat(0xffa030, { roughness: .4 })); bk.rotation.x = PI / 2; bk.position.set(0, .7, .95); h.add(bk);
   for (const s of [-1, 1]) { sphere(.2, mat(0xff8a1a, { roughness: .3 }), h, s * .42, .85, .72, 10, 8); sphere(.09, mat(0x111111), h, s * .44, .87, .88, 8, 6); }
