@@ -1,0 +1,60 @@
+{
+  "name": "nomes-1",
+  "title": "Nomes 1: Maria, José, João… Tiago",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 106.6,
+    "frames": 3198
+  },
+  "storyFormat": "one place per scene (~2.7 s), the camera travels through it in depth layers; soft transitions only between places",
+  "style": "chibi",
+  "build": [
+    "src/head.html",
+    "src/words.js",
+    "kit/core.js",
+    "style",
+    "src/sets-base.js",
+    "src/sets-props.js",
+    "src/sets.js",
+    "src/props-agosto.js",
+    "src/props-janeiro.js",
+    "src/props-marco.js",
+    "src/props-junho.js",
+    "src/props-julho.js",
+    "src/geo-favela.js",
+    "src/props-favela.js",
+    "src/props-sobrenomes.js",
+    "src/s5-body.js",
+    "src/scenes.js",
+    "src/scenes-rapido.js",
+    "src/s3-helpers.js",
+    "src/s4-props.js",
+    "src/s5-sets.js",
+    "src/s5-cast.js",
+    "src/n1-cast.js",
+    "src/n1-scenes-a.js",
+    "src/n1-scenes-b.js",
+    "src/n1-scenes-c.js",
+    "src/n1-scenes-d.js",
+    "src/timeline.js",
+    "kit/morph.js",
+    "src/render.js",
+    "src/n1-cam.js",
+    "src/n1-trans.js",
+    "src/cover.js",
+    "kit/board.js",
+    "kit/score-head.js",
+    "src/score.js",
+    "kit/score-tail.js"
+  ],
+  "review": {
+    "safe": {
+      "top": 240,
+      "bottom": 420,
+      "right": 60
+    },
+    "refs": {}
+  }
+}
