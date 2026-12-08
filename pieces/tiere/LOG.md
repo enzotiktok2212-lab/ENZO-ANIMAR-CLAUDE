@@ -13,3 +13,4 @@ Referencia 08-12-2026 (inglés, 176 s, ~0,7 s/plano): espadachín en un mundo do
 - 03:35 UTC: e.js revisado (vacío 155/156 y cachorros arreglados). Siguiente: audio (cues → sfx → marca → mezcla), render, portada, descripción.
 - 04:38 UTC: mezcla lista (renders/mezcla-final.wav, −12,8 LUFS, 26 campanitas). Render en marcha: ./render.sh && ./finish.sh. Luego portada y descripción.
 - 04:40 UTC: portada (src/cover/portadas.js, node cover2.mjs 0 → renders/portada-1.png) y descripción (renders/descripcion.txt) hechas. Render en curso; al acabar ./finish.sh → renders/tiere.mp4 y entregar los tres.
+- 05:43 UTC: render terminado (renders/tiere.mp4, 213,8 s) y entregado con portada y descripción. HECHO.
