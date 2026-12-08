@@ -19,8 +19,8 @@ function migas(L, p, n = 30, t0 = 0, o = {}) { const t = L.lt - t0; if (t < 0) r
 // migas quietas en el suelo (alfombra de migas)
 function suelo(p, n = 60, R = 4, seed = 3, s = 1) { const r = RNG(seed); const list = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * R; list.push([p.x + Math.cos(a) * d, p.y + .12, p.z + Math.sin(a) * d]); } KR.set(list, s); }
 // el monstruo: aleteo (k: intensidad), cabeza que mira, patas colgando al volar
-function monstruo(L, x, y, z, ry, s = 1, o = {}) { const m = show(MON, x, y, z, ry, s); const u = m.userData; const f = o.flap ?? 1; u.WG.forEach(w => { w.rotation.set(w.userData.r0.x - f * .2, w.userData.r0.y, w.userData.r0.z + w.userData.s * ((Math.sin(L.T * (o.fs ?? 9)) * .5 + .5) * f * 1.3)); });
-  u.H.rotation.set(o.hx ?? Math.sin(L.T * 2.3) * .08, o.hy ?? Math.sin(L.T * 1.1) * .25, 0); u.H.position.copy(u.H.userData.p0); u.H.position.z += Math.max(0, Math.sin(L.T * (o.peck ?? 0))) * .8; u.LG.forEach((l, i) => l.rotation.x = o.fly ? .5 + Math.sin(L.T * 3 + i) * .1 : 0);
+function monstruo(L, x, y, z, ry, s = 1, o = {}) { const m = show(MON, x, y, z, ry, s); const u = m.userData; const f = o.flap ?? 1; u.WG.forEach(w => { w.rotation.z = w.userData.s * (.15 + (Math.sin(L.T * (o.fs ?? 9)) * .5 + .5) * f * 1.1); w.rotation.x = -f * .3; });
+  u.H.rotation.set(o.hx ?? Math.sin(L.T * 2.3) * .08, o.hy ?? Math.sin(L.T * 1.1) * .25, 0); u.H.position.z = .6 + Math.max(0, Math.sin(L.T * (o.peck ?? 0))) * .8; u.LG.forEach((l, i) => l.rotation.x = o.fly ? .5 + Math.sin(L.T * 3 + i) * .1 : 0);
   u.BOW.visible = !!o.bow; return m; }
 // la tele de la Oma encendida / apagada
 const tele = (on = true) => { ST.scr.visible = on; ST.OFF.visible = !on; };
