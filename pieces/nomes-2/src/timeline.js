@@ -84,7 +84,8 @@ function shotCam(i, t) {
   if (c.fixed) return { z: 1, p: [540, 960], to: [540, 960], rot: 0 };
   const u = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0)));
   const close = p.setup % 2 === 0;
-  let z = close ? (c.z2 ?? (c.z1 ?? 0.9) * 1.32) : (c.z1 ?? 0.9), rot = 0, dx = 0, dy = 0;
+  const z1 = (c.z1 ?? 0.9) * 1.1;   // characters read big, as in sobrenomes
+  let z = close ? (c.z2 ?? z1 * 1.3) : z1, rot = 0, dx = 0, dy = 0;
   const A = aimShot(i);
   let f = [540, 960], to = [540, 960];
   if (A) {

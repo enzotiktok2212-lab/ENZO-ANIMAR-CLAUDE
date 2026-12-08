@@ -78,7 +78,7 @@ scene('joao1', { mv: 'dollyIn', z1: 0.9, ty: 920, amt: 1.1, tin: 'iris' }, (p, l
 // ================================================================ 14 «Perdoou o quê… a family nunca contou.»
 // Sunday lunch at the family table: João asks «o quê?»; grandma whistles, the uncle hides behind the newspaper, the aunt
 // stuffs her mouth; behind them a closet door creaks open and shut on a giant «?»
-scene('joao2', { mv: 'orbitL', z1: 0.85, ty: 930, amt: 1.0 }, (p, lt) => {
+scene('joao2', { mv: 'orbitL', z1: 1.05, ty: 960, amt: 1.0 }, (p, lt) => {
   const tQ = cue(p, 'quê'), tF = cue(p, 'família'), tN = cue(p, 'nunca');
   pl(0.35, () => { s5Grad(['#ffe8c8', '#ffd8b0', '#f2c090']); cbShape(cbP.rr(-300, 260, 1700, 120, 0), '#e8b080', { flat: true, shade: 0, lw: 0, line: false });
     cbShape(cbP.rr(760, 380, 260, 760, 8), '#8a5a3a', { bb: [380, 1140], shade: 10, lw: 6 }); const op = lt > tN ? Math.max(0, Math.sin((lt - tN) * 6)) * 0.6 : 0;
@@ -137,7 +137,7 @@ scene('ant2', { mv: 'trackL', z1: 0.85, ty: 920, amt: 1.1 }, (p, lt) => {
   });
   pl(1.8, () => { cbShape(cbP.rr(1060, 200, 180, 1900, 6), '#f2ead8', { bb: [200, 2100], shade: 10, lw: 6 }); cbShape(cbP.rr(-220, 1700, 500, 300, 10), '#d8ccb0', { flat: true, shade: 0, lw: 6 }); });
   if (lt > tR - 0.1) fx(() => s4Tag('ROMA', 540, 700, inK(lt, tR - 0.1, 0.3), '#ff9f43'));
-  if (lt > tS) fx(() => bigText('¯\\_(ツ)_/¯', 540, 820, 70, inK(lt, tS, 0.22), { color: '#ffffff' }));
+  if (lt > tS) fx(() => bigText('NINGUÉM SABIA!', 540, 820, 78, inK(lt, tS, 0.22), { color: '#ffffff' }));
 });
 // ================================================================ 17 «Por isso o Marco Antônio espalhou que a família dele descendia de Hércules.»
 // a sculptor's courtyard: Marco Antônio poses next to a marble Hércules, copies the flex, and hangs a banner with a
@@ -201,8 +201,8 @@ scene('pedro2', { mv: 'orbitL', z1: 0.85, ty: 920, amt: 1.0, tin: 'dissolve' }, 
     s5Brazier(540, 1250, lt, 0.9);
     n2Rooster(920, 1250, 0.9, lt, tV + 0.1);
     const ns = [tN, tT, tV].filter((t) => lt > t - 0.05).length;
-    hum(250, G, 0.84, P_(C2.maid, { focus: null, eyes: 'open', mouth: lt > tA ? tk(lt) : 'flat', brows: -0.5, arms: ['hip', lt > tA ? 'point' : 'down'] }));
-    hum(700, G, 0.9, P_(C2.simao, { focus: 'sim', eyes: ns ? 'wide' : 'open', mouth: ns ? 'shout' : 'flat', arms: ns ? ['wave', 'wave'] : ['down', 'down'], flip: true, lean: ns ? -0.08 * Math.sin(lt * 14) : 0 }));
+    hum(340, G, 0.84, P_(C2.maid, { focus: null, eyes: 'open', mouth: lt > tA ? tk(lt) : 'flat', brows: -0.5, arms: ['hip', lt > tA ? 'point' : 'down'] }));
+    hum(740, G, 0.9, P_(C2.simao, { focus: 'sim', eyes: ns ? 'wide' : 'open', mouth: ns ? 'shout' : 'flat', arms: ns ? ['wave', 'wave'] : ['down', 'down'], flip: true, lean: ns ? -0.08 * Math.sin(lt * 14) : 0 }));
     if (ns) fx(() => { for (let i = 0; i < ns; i++) bigText('NÃO!', 760, 560 - i * 110, 56, inK(lt, [tN, tT, tV][i] - 0.05, 0.2), { color: '#ffffff', rot: (i - 1) * 0.08 }); });
   });
   pl(1.8, () => { cbShape(cbP.rr(-280, -200, 240, 2400, 8), '#4a3a4a', { bb: [-200, 2200], shade: 10, lw: 6 }); });

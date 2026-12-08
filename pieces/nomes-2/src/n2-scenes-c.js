@@ -13,7 +13,8 @@ scene('marcos1', { mv: 'craneUp', z1: 0.85, ty: 920, amt: 1.1 }, (p, lt) => {
   pl(1, () => {
     s5Ground(1250, '#6a3a2a', '#4a2418', { pebbles: '#8a5a3a' });
     const up = lt > tG - 0.15;
-    hum(540, G, 1.0, P_(C2.mars, { focus: 'mrs', eyes: up ? 'wide' : 'open', mouth: up ? 'shout' : 'flat', brows: -0.7, arms: [up ? 'up' : 'hold', 'hip'], holdL: (hx, hy) => s3Sword(hx, hy, up ? -1.6 : -0.6, 1.2), hold: (hx, hy) => s3Shield(hx + 20, hy - 40, 0.9) }));
+    hum(540, G, 1.0, P_(C2.mars, { focus: 'mrs', eyes: up ? 'wide' : 'open', mouth: up ? 'shout' : 'flat', brows: -0.7, arms: [up ? 'up' : 'hold', 'hip'], holdL: (hx, hy) => s3Sword(hx, hy, up ? -1.6 : -0.6, 1.2), }));
+    s3Shield(790, G - 120, 0.7, 0.25);
     if (up) sparkBurst(540, 520, lt, tG - 0.15, '#ffd23f');
   });
   pl(1.8, () => { for (const [x, r] of [[-40, 0.3], [1120, -0.3]]) s3Sword(x, 1900, r - 1.57, 3.2); });
@@ -78,7 +79,7 @@ scene('anderson1', { mv: 'dollyIn', z1: 0.9, ty: 920, amt: 1.1 }, (p, lt) => {
     if (on > 0) { const x = lerp(1000, 560, EZ.o3(on)), y = lerp(G, G - 560, EZ.io(clamp((on - 0.4) / 0.6)));
       hum(x, y, 0.55, P_(C2.anderson, { focus: 'ads', eyes: 'happy', mouth: 'grin', arms: on > 0.8 ? ['up', 'up'] : ['wave', 'wave'], walk: on < 0.6 ? 1.4 : 0, fist: on > 0.8, noShadow: on > 0.5 })); }
   });
-  pl(1.6, () => { s3Camera(540, 1900, 1.6, lt > tF ? Math.max(0, 1 - (lt - tF) * 3) : 0); });
+  pl(1.6, () => { s3Camera(880, 1960, 0.9, lt > tF ? Math.max(0, 1 - (lt - tF) * 3) : 0); });
   flashOver(lt, tF, 0.2, 0.7);
   sign('ANDERSON', lt > tF ? '= FILHO DO ANDRÉ' : null, lt, tA - 0.1);
 });
@@ -211,7 +212,9 @@ scene('ric2', { mv: 'craneUp', z1: 0.88, ty: 920, amt: 1.1, tin: 'dissolve' }, (
     s5Blocks(240, 300, 600, 1000, '#8a8a98'); s5Merlons(240, 840, 300, '#8a8a98');
     cbShape(cbP.rr(380, 600, 320, 340, [160, 160, 4, 4]), '#1a1a24', { flat: true, shade: 0, lw: 6 });
     const sh = lt > tS - 0.1;
+    ctx.save(); ctx.beginPath(); ctx.rect(380, 560, 320, 380); ctx.clip();
     hum(540, 1180, 0.8, P_(C2.ricardo, { focus: 'ric', eyes: sh ? 'wide' : 'open', mouth: sh ? 'shout' : 'frown', arms: ['up', 'up'], noShadow: true, jump: sh ? Math.sin(lt * 30) * 4 : 0 }));
+    ctx.restore();
     for (let i = 0; i < 5; i++) cbLine([[410 + i * 65, 610], [410 + i * 65, 940]], { w: 12, c: '#3a3a44' }); cbLine([[380, 760], [700, 760]], { w: 10, c: '#3a3a44' });
     cbShape(cbP.rr(200, 1240, 680, 80, 4), '#6a6a78', { flat: true, shade: 0, lw: 5 });
     hum(930, 1500, 0.82, P_(C2.guard(1), { focus: null, eyes: 'happy', mouth: 'grin', arms: ['hip', 'up'], flip: true, hold: (hx, hy) => { for (let k = 0; k < 3; k++) { ctx.save(); ctx.translate(hx, hy + 30); ctx.rotate(Math.sin(lt * 10 + k) * 0.4 + k * 0.3); cbLine([[0, 0], [0, 60]], { w: 6, c: '#c8a24a' }); cbShape(cbP.ell(0, 66, 12, 12), '#c8a24a', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } } }));

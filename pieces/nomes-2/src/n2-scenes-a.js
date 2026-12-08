@@ -169,8 +169,8 @@ scene('mariaMilhoes', { mv: 'craneUp', z1: 0.8, ty: 940, amt: 1.3 }, (p, lt) => 
       const hy = G - (k % 2) * 40 - 300; cbShape(cbP.rr(x - 70, hy - 30, 140, 56, 10), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbText('MARIA', x, hy + 12, 30, { color: '#c4302a', stroke: 0 }); });
     if (am) n1Cloud(540, 420, 1.3, '#5a5a6a');
   });
-  if (lt > tD - 0.1) { const v = Math.round(12000000 * EZ.o3(clamp((lt - tD + 0.1) / 1.0))); fx(() => { const k = inK(lt, tD - 0.1, 0.3); ctx.save(); ctx.translate(540, 640); ctx.scale(k, k); cbShape(cbP.rr(-360, -80, 720, 150, 30), '#2b2b30', { flat: true, shade: 0, lw: 7 }); cbText(v.toLocaleString('pt-BR'), 0, 28, 84, { color: '#ffd23f', stroke: 0 }); ctx.restore(); }); }
-  if (lt > tT) fx(() => cbStamp('TODAS AMARGAS', 540, 830, 64, clamp((lt - tT) / 0.25), '#e0403a', -0.08));
+  if (lt > tD - 0.1 && lt < tT) { const v = Math.round(12000000 * EZ.o3(clamp((lt - tD + 0.1) / 1.0))); fx(() => { const k = inK(lt, tD - 0.1, 0.3); ctx.save(); ctx.translate(540, 640); ctx.scale(k, k); cbShape(cbP.rr(-360, -80, 720, 150, 30), '#2b2b30', { flat: true, shade: 0, lw: 7 }); cbText(v.toLocaleString('pt-BR'), 0, 28, 84, { color: '#ffd23f', stroke: 0 }); ctx.restore(); }); }
+  if (lt > tT) fx(() => cbStamp('TODAS AMARGAS', 540, 660, 70, clamp((lt - tT) / 0.25), '#e0403a', -0.08));
 });
 // ================================================================ 8 «José é "Deus vai dar mais um".»
 // a maternity ward window: the nurse shows baby José to the proud dad behind the glass; on «mais um» a stork flies in
@@ -215,7 +215,7 @@ scene('jose2', { mv: 'orbitL', z1: 0.8, ty: 940, amt: 1.3 }, (p, lt) => {
 scene('jose3', { mv: 'dollyIn', z1: 0.95, ty: 940, amt: 1.2 }, (p, lt) => {
   const tB = cue(p, 'brinde');
   pl(0.4, () => { s5Grad(['#f6f8ff', '#e8eef8', '#d8e0ee']); for (let s = 0; s < 2; s++) s4Shelf(220 + s * 640, 1000, 420, 3, (x, y) => { for (let i = 0; i < 4; i++) cbShape(cbP.rr(-190 + i * 95, y - 120, 80, 120, 6), ACCENTS[(i + s) % 6], { flat: true, shade: 0, lw: 3.5 }); });
-    cbShape(cbP.rr(300, 220, 480, 110, 14), '#e0403a', { flat: true, shade: 0, lw: 5 }); cbText('LEVE 2, PAGUE 1', 540, 292, 50, { color: '#ffffff', stroke: 0 }); });
+    cbShape(cbP.rr(300, 470, 480, 110, 14), '#e0403a', { flat: true, shade: 0, lw: 5 }); cbText('LEVE 2, PAGUE 1', 540, 542, 50, { color: '#ffffff', stroke: 0 }); });
   pl(1, () => {
     s5Ground(1220, '#e8e8f0', '#c8c8d4', { tiles: '#b8b8c8' });
     // the promo box with a baby in the window, a gift bow on top
