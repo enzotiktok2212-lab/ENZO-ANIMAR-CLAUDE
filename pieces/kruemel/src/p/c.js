@@ -61,7 +61,7 @@ shot(38.8, 'S', null, L => { markt_(); const sg = show(BR[8], MX, 6, 9.6, 0, 4);
   [[0, 'murmur', .5]]);
 // 35 «wo sie sind,»: el sillón vacío de Opa con su taza fría; Oma sola mirando la tele
 shot(39.92, 'B', null, L => { stube_(.8, 16); const o = sit(oma, STX + 2.6, 3.2, 6.2, PI, L, { aLx: .8, aRx: .8, aLe: 1.4, aRe: 1.4 }); cara(o, L.T, { expr: 'neutral', mouth: 'flat' }); show(TASSE, STX - 9.2, 2.5, 3.2, 0, 1.1);
-  NB('?', L, .1, 'q', .25, 1); cam([STX - lerp(3, 4, L.k), 5.5, -4], [STX - 8.5, 2.4, 3.2], 46); },
+  NB('?', L, .1, 'q', .25, 1); cam([STX - lerp(12.5, 11.5, L.k), 5.6, 11], [STX - 9, 2.6, 3], 46); },
   [[0, 'clock_tick', .6]]);
 // 36 «bekommt sein Schwarm immer noch Briefe»: ella abre el buzón y caen montones de cartas
 shot(40.71, 'F', null, L => { haus_(); const c = put(schwarm, 1.4, 0, -6.2, .6); act(c, L, [[0, { aRx: 1.6, aRe: .2 }], [.4, { aLx: .6, aRx: .6, aLz: .6, aRz: .6, aLe: 1.6, aRe: 1.6 }]]); cara(c, L.T, { expr: 'shock', mouth: 'o' });

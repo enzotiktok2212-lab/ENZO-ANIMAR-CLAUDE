@@ -33,15 +33,15 @@ shot(52.59, 'W', null, L => { villa_(); const c = put(bm, VX, 0, 14, 0); act(c, 
   [[0, 'cash_reg', .6], [.2, 'cheer', .3]]);
 // 46 «einen Sportwagen,»: un deportivo rojo con un lazo dorado; el alcalde le da palmaditas
 shot(53.45, 'S', null, L => { villa_(); show(CAR, VX + 4, 0, 16, -.5, 1); const c = put(bm, VX - 1.6, 0, 18, .9); act(c, L, [[0, { aRx: 1.4, aRe: .4, aRz: -.2 + Math.sin(L.T * 10) * .1 }]]); cara(c, L.T, { expr: 'smug', mouth: 'grin' });
-  NB('NEU!', L, .1, 'gold', .17, .8); orbit(V(VX + 2, 2.6, 16.5), lerp(16, 14, L.k), lerp(.8, .4, L.k), .14, 46); },
+  NB('NEU!', L, .1, 'gold', .17, .8); orbit(V(VX + 2, 3, 16.5), lerp(15, 13, L.k), lerp(1.45, 1.15, L.k), .14, 46); },
   [[0, 'car', .6], [.4, 'honk', .4]]);
 // 47 «eine goldene Uhr.»: primer plano de la mano con un reloj de bolsillo de oro que brilla
 shot(54.51, 'F', null, L => { villa_(); const c = put(bm, VX, 0, 16, 0); act(c, L, [[0, { aRx: 1.6, aRe: 1.5, aRz: -.3, headX: .2 }]]); cara(c, L.T, { expr: 'happy', mouth: 'grin', eyes: 'happy' });
-  const u = enMano(UHR, c, [0, -1.1, .5], [-.4, 0, 0], 1.4); funkenAt(wpos(u), L, .1); onFace(c, 8, -.4, .6, 40, L.k, 6.5); },
+  const u = enMano(UHR, c, [0, -1.1, .5], [-.4, 0, 0], 1.4); funkenAt(wpos(u), L, .1); onFace(c, 10, -.4, .6, 42, L.k, 8.5); },
   [[0, 'watch_click', .7], [.2, 'sparkle', .6]]);
 // 48 «In dieser Nacht schrieb mir meine Freundin»: de noche en mi cuarto, el móvil vibra en la mesilla y me ilumina la cara
 shot(55.35, 'B', null, L => { schlaf_(); const c = sit(ich, SX, 3.2, -2, 0, L, { aRx: 1.3, aRe: 1.4, aRz: -.2, headX: .25 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); const hd = enMano(HANDY, c, [0, -1, .4], [-1.2, 0, 0], .55); HANDY.userData.set(1);
-  lp(0, wpos(hd).x, wpos(hd).y + .6, wpos(hd).z + 1, 26, 0xbfe0ff, 10); onBody(c, 11, .3, .1, 44, L.k, 9.5, .1, 2.6); },
+  lp(0, wpos(hd).x, wpos(hd).y + .6, wpos(hd).z + 1, 26, 0xbfe0ff, 10); onBody(c, 13, .3, .1, 44, L.k, 11.5, .1, 3.8); },
   [[0, 'phone_vibrate', .8], [.4, 'notif', .6]]);
 // 49 «„Gute Nacht“»: la pantalla del móvil: «Gute Nacht ❤» de Lea
 shot(57.35, 'Z', null, L => { schlaf_(); const c = sit(ich, SX, 3.2, -2, 0, L, { aRx: 1.3, aRe: 1.4, aRz: -.2, headX: .25 }); cara(c, L.T, { expr: 'happy', mouth: 'o' }); const hd = enMano(HANDY, c, [0, -1, .4], [-1.2, 0, 0], .55); HANDY.userData.set(1);
@@ -49,11 +49,11 @@ shot(57.35, 'Z', null, L => { schlaf_(); const c = sit(ich, SX, 3.2, -2, 0, L, {
   [[0, 'notif', .7]]);
 // 50 «nach neun Tagen ohne ein Wort.»: «zuletzt online vor 9 Tagen»: cartel 9 TAGE y un calendario que pasa
 shot(58.23, 'S', null, L => { schlaf_(); const c = sit(ich, SX, 3.2, -2, 0, L, { aRx: 1.3, aRe: 1.4, aRz: -.2, headX: .25 }); cara(c, L.T, { expr: 'sad', mouth: 'wavy' }); enMano(HANDY, c, [0, -1, .4], [-1.2, 0, 0], .55); HANDY.userData.set(1);
-  const n = Math.min(9, 1 + Math.floor(L.lt * 6)); NB(`${n} ${n === 1 ? 'TAG' : 'TAGE'}`, L, 0, 'red', .2, 1); NB('OHNE EIN WORT', L, .6, 'num', .27, .6); onBody(c, 12, -.4, .1, 44, L.k, 10.5, -.2, 2.6); },
+  const n = Math.min(9, 1 + Math.floor(L.lt * 6)); NB(`${n} ${n === 1 ? 'TAG' : 'TAGE'}`, L, 0, 'red', .2, 1); NB('OHNE EIN WORT', L, .6, 'num', .27, .6); onBody(c, 13.5, -.4, .1, 44, L.k, 12, -.2, 3.8); },
   [[0, 'tick', .5], [.3, 'tick', .5], [.6, 'tick', .5], [.9, 'sad_tone', .4]]);
 // 51 «Und ich antwortete sofort.»: me siento de golpe y tecleo a toda velocidad, corazones; el chat «GUTE NACHT!!! ❤❤❤»
 shot(60.15, 'C', 'punch', L => { schlaf_(); const c = sit(ich, SX, 3.2, -2, 0, L, { aRx: 1.4, aRe: 1.5, aRz: -.25, aLx: 1.4, aLe: 1.5, aLz: .25, aRy: Math.sin(L.T * 30) * .15, aLy: Math.cos(L.T * 30) * .15 }); laughF(c, L.T); const hd = enMano(HANDY, c, [0, -1, .4], [-1.2, 0, 0], .55); HANDY.userData.set(at(L, .5) ? 2 : 1);
-  herz(c, L, .3, 4); NB('SOFORT!', L, .1, 'gold', .2, .9); onBody(c, 10, .2, .14, 44, L.k, 8.5, 0, 2.6); },
+  herz(c, L, .3, 4); NB('SOFORT!', L, .1, 'gold', .2, .9); onBody(c, 12, .2, .14, 44, L.k, 10.5, 0, 3.8); },
   [[0, 'typing', .9], [.6, 'notif', .5]]);
 // 52 «Level 100.»: el cartel salta de 99 a 100 en rojo; luz roja, mi cara de pánico; ¡la sombra en la ventana! (zoom lento)
 shot(62.02, 'Z', 'slow', L => { schlaf_(); TINT = `rgba(255,0,30,${(.12 * kk(L, .1, .5)).toFixed(3)})`; const c = sit(ich, SX, 3.2, -2, 0, L, { aLx: .6, aRx: .6, aLz: .6, aRz: .6, aLe: 1.6, aRe: 1.6 }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); enMano(HANDY, c, [0, -1, .4], [-1.2, 0, 0], .55);

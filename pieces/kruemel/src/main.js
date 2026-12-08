@@ -234,6 +234,14 @@ S.forEach((s, i) => { for (const [lt, n, g] of s.sfx) CUES.push({ t: +(s.t0 + lt
 CUES.sort((a, b) => a.t - b.t);
 const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return i; return S.length - 1; };
 let COVER = null;
+// colisión de cámara: si una pared, columna o mueble del decorado tapa lo que mira, la cámara se acerca por delante del obstáculo y abre el ángulo para conservar el encuadre
+const RCC = new THREE.Raycaster(); RCC.params.Line.threshold = 0; RCC.params.Points.threshold = 0;
+const visCh = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+function camCol() { const p = camera.position, dir = p.clone().sub(CAMT), D = dir.length(); if (D < 4) return; dir.normalize(); const st = 2.2;
+  RCC.set(CAMT.clone().addScaledVector(dir, st), dir); RCC.far = D - st; RCC.camera = camera;
+  const hit = RCC.intersectObjects(Object.values(SETS).filter(g => g.visible), true).find(h => h.object.isMesh && !h.object.userData.noCol && visCh(h.object) && !(h.object.material?.transparent && h.object.material.opacity < .6));
+  if (!hit) return; const D2 = Math.max(st + .4, hit.distance + st - .7); p.copy(CAMT).addScaledVector(dir, D2); camera.lookAt(CAMT);
+  camera.fov = Math.min(74, 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * D / D2) * 180 / Math.PI); }
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
   hideAll(); BAD_.length = 0; resetBursts(scene); s.fn(L); while (POST.length) POST.shift()();
@@ -244,6 +252,7 @@ function renderShot(i, T, tr, a) {
   { const p = camera.position; let lim = null; const vis = k => SETS[k].visible;
     if (vis('ST') && !CAMFREE) lim = [STX - 14.4, STX + 14.4, -11.6, 11.6, 12.4]; else if (vis('SZ') && !CAMFREE) lim = [SX - 12.4, SX + 12.4, -11.4, 11.4, 12.4];
     if (lim) { const q = p.clone(); p.x = clamp(p.x, lim[0], lim[1]); p.z = clamp(p.z, lim[2], lim[3]); p.y = Math.min(p.y, lim[4]); if (!q.equals(p)) camera.lookAt(CAMT); } }
+  if (!CAMFREE && COVER == null) camCol();
   { const corte = i !== LASTI; LASTI = i; for (const c of MAIN) if (c.root.visible) suavizar(c, T, corte); }
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1); grade.uniforms.sharp.value = +(QS.get('sharp') ?? .6); grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .38); bloom.strength = Math.min(bloom.strength, BLOOMMAX); ao.enabled = QS.get('ao') !== '0'; }
   if (BW > 0) { grade.uniforms.sat.value *= 1 - BW; grade.uniforms.sharp.value += BW * .6; }
@@ -298,7 +307,7 @@ function renderAt(T) {
   if (!QS.get('nocap')) { for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T); }
 }
 antiParpadeo(scene, o => !!o.userData.castRoot);
-console.log('ready', performance.now() | 0); window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
+console.log('ready', performance.now() | 0); window.CAM = () => [camera.position.toArray().map(v => +v.toFixed(1)), CAMT.toArray().map(v => +v.toFixed(1)), +camera.fov.toFixed(0)]; window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
 window.DBG = { THREE, applyPose, hp, ich, post, schwarm, opa, oma, bm, lea, cam, renderer, composer, bloom, sun, grade, scene, camera, U_, M_, H_, ST, SZ, NE, VI, MON };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

@@ -39,20 +39,20 @@ shot(76.7, 'Z', 'slow', L => { nest_(); const m = monstruo(L, NX, NY - .5, -6, 0
   NB('NICHT BÖSE', L, .2, 'green', .16, .85); const e = easeIn(L.k); cam([NX + 3, lerp(9, 12, e), lerp(26, 18, e)], [NX, 11, -6], 50); },
   [[0, 'happy_hum', .5], [.2, 'feathers', .4]]);
 // 63 «Es kaufte die Krümelsammler beim Bürgermeister,»: RECUERDO (sepia): de noche en la villa, el monstruo da un saco de oro al alcalde
-shot(78.41, 'G', null, L => { villa_(true); grade.uniforms.sepia.value = .8; const m = monstruo(L, VX + 6, 0, 0, -.6, .8, { flap: .2, hy: -.4 }); const c = put(bm, VX - 2, 0, 8, .8); act(c, L, [[0, HOLD2]]); cara(c, L.T, { expr: 'smug', mouth: 'grin' });
-  const u = enMano(UHR, c, [0, -1.1, .5], [0, 0, 0], 3); NB('€€€', L, .2, 'gold', .17, 1); cam([VX - 2, 6, 24], [VX + 2, 6, 4], 52); },
+shot(78.41, 'G', null, L => { villa_(true); grade.uniforms.sepia.value = .8; const m = monstruo(L, VX, 0, 15, 0, .6, { flap: .2, hy: -.4 }); const c = put(bm, VX, 0, 21.5, PI); act(c, L, [[0, HOLD2]]); cara(c, L.T, { expr: 'smug', mouth: 'grin' });
+  const u = enMano(UHR, c, [0, -1.1, .5], [0, 0, 0], 1); NB('€€€', L, .2, 'gold', .17, 1); cam([VX - 18, 6.5, 18.2], [VX, 5.5, 18.2], 54); },
   [[0, 'coins', .8], [.3, 'evil_laugh', .4]]);
 // 64 «weil es nie Freunde wie sie hatte.»: el monstruo solo en la cumbre nevada, triste; luego todos lo abrazan
 shot(80.59, 'B', null, L => { nest_(); const m = monstruo(L, NX, NY - .5, -6, 0, 1, { flap: .1, hx: .35, bow: true }); crowdBox(L, NX - 6, NX + 6, -2, 1, 6, 81, { mode: 'cheer', y: NY, ry: PI });
-  badge3('heart', '', V(NX, 20, -4), kk(L, .3, .6), 1); NB('FREUNDE', L, .3, 'gold', .17, .9); cam([NX, 7, lerp(30, 26, L.k)], [NX, 9, -4], 52); },
+  badge3('heart', '', V(NX, 20, -4), kk(L, .3, .6), 1); NB('FREUNDE', L, .3, 'gold', .17, .9); cam([NX, 8, lerp(16, 14, L.k)], [NX, 9, -4], 58); },
   [[0, 'hug', .6], [.3, 'cheer', .5]]);
 // 65 «Wir kamen alle zurück in die Stadt»: el monstruo aterriza en el Markt con todos en la espalda
 shot(82.01, 'W', null, L => { markt_(); const y = Math.max(0, 14 - L.lt * 14); monstruo(L, MX, y, -2, 0, 1.1, { flap: y > 0 ? 1 : .2, fly: y > 0, bow: true }); crowdAt(L, MX, 10, 8, 10, 14, 91, { mode: 'cheer', full: true });
   cam([MX + 6, 5, 34], [MX, 10, -2], 54); },
   [[0, 'feathers', .7], [.9, 'thud', .7], [1, 'cheer', .6]]);
 // 66 «und erzählten die Wahrheit:»: subido en el borde de la fuente, grito y señalo; la gente escucha
-shot(83.71, 'C', null, L => { markt_(); const c = put(ich, MX, 1.6, 9.4, 0); act(c, L, [[0, 'point']]); talk(c, L.T, 83.71, 85.1, 'angry'); crowdBox(L, MX - 8, MX + 8, 14, 18, 7, 101, { mode: 'shock' });
-  onBody(c, 15, 0, -.12, 46, L.k, 13); },
+shot(83.71, 'C', null, L => { markt_(); const c = put(ich, MX, 1.6, 9.4, 0); act(c, L, [[0, 'point']]); talk(c, L.T, 83.71, 85.1, 'angry'); crowdBox(L, MX - 9, MX + 2, 14, 18, 7, 101, { mode: 'shock', face: V(MX, 0, 9.4) });
+  cam([MX + lerp(10, 9, L.k), 3.6, 16], [MX, 4.6, 10], 50); },
   [[0, 'shout_m', .5], [.3, 'gasp', .5]]);
 // 67 «Der Bürgermeister verkaufte uns»: RECUERDO: el alcalde cuenta billetes en su despacho; cartel VERKAUFT!
 shot(85.15, 'G', null, L => { villa_(); grade.uniforms.sepia.value = .6; const c = put(bm, VX, 0, 14, 0); act(c, L, [[0, { aRx: 1.3, aRe: 1.2 + Math.sin(L.T * 16) * .3, aLx: 1.3, aLe: 1.3 }]]); cara(c, L.T, { expr: 'smug', mouth: 'grin' }); funkenAt(wpos(c.aR.hand), L, 0);
