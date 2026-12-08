@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 110.9
+DUR = 106.6
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -89,136 +89,126 @@ def WT(w, near):
     c = [x['t0'] for x in words if _n(x['w']).startswith(_n(w))]
     return min(c, key=lambda t: abs(t - near))
 
-# ---------------------------------------------------------------- scene sounds (few, spaced, each recording once; NEW ones vs parts 1–4)
-# the opening punch-in zoom: a long rope whoosh into a short sub boom
-S_(WH + 'rope-whoosh-long', 0.2, -14, dur=0.7, peak_at=True); S_(BX + 'sub-boom-short', 0.27, -13)
-# 1 FARIAS: night crickets on the tower; the guards laugh; the mugs clink; record scratch; «NÃO!» buzz; the horse at the castle;
-#   the spears stamp; the yawn at sunrise; the scroll; the giant S lands; the group photo
-bed(NW + 'night-crickets-ambience', 0.0, WT('Faria', 8.3), -30)
-S_(L + 'delirious-laugh', WT('noite', 3.4) - 0.1, -22, dur=1.1, fade_out=0.3)
-S_(DH + 'champagne-glass-toast', WT('rapazes', 5.1) + 0.05, -15)
-S_(C + 'vinyl-scratch-quick', WT('Mas', 5.9) - 0.05, -12)
-S_(NA + 'error-buzz', WT('pensando', 7.6) - 0.1, -19)
-S_(AN + 'horse-neigh', WT('castelo', 9.1) + 0.1, -19, dur=1.4, fade_out=0.4)
-for k in range(2): S_(I + 'wood-knock-hit', WT('guardas', 11.2) + k * 0.42, -17 - k, pan=-0.2 + 0.4 * k)
-S_(H + 'big-yawn', WT('sol', 13.0) - 0.1, -17, dur=1.3, fade_out=0.3)
-S_(T + 'map-paper-rustle', WT('esse', 13.9), -18, dur=0.7)
-S_(I + 'hammer-drop-concrete', WT('final', 14.8) + 0.05, -13)
-S_(CS + 'dslr-double-shutter', WT('Faria', 16.8) - 0.05, -14)
-# 2 COUTINHO: the little plot bounces up
-S_(C + 'cartoon-boing-bounce', WT('terreninho', 18.4) - 0.05, -16)
-# 3 MOTA: the imaginary bike revs; POOF → a donkey; the banner is driven in; tyres screech, the bus honks
-S_(RS + 'motorcycle-rev-up', WT('Mota', 19.4) + 0.1, -19, dur=1.2, fade_out=0.3)
-S_(BX + 'flash-powder-poof', WT('moto', 21.3) - 0.05, -14); S_(AN + 'donkey-bray', WT('moto', 21.3) + 0.4, -18, dur=1.0, fade_out=0.3)
-S_(I + 'pickaxe-mining-hit', WT('castelo', 23.7) - 0.05, -15)
-S_(VH + 'tire-screech', WT('até', 24.4), -19, dur=0.9, fade_out=0.3)
-S_(VH + 'bus-horn-honks', WT('dono', 26.2) - 0.05, -19, dur=1.0)
-# 4 PIMENTA: fire out of his mouth; coins in the cup; the balance clangs; the wolf whistle and the kiss to the mirror
-S_(BX + 'fire-ignition-whoomp', WT('picante', 27.9) - 0.05, -13)
-S_(MC + 'coin-drop-in-cup', WT('especiaria', 29.9) + 0.1, -15)
-S_(I + 'iron-bar-drop-clang', WT('ouro', 31.8) - 0.05, -15)
-S_(C + 'wolf-whistle', WT('vale', 33.5) - 0.1, -17)
-S_(C + 'kiss-smooch', WT('hoje', 34.3) - 0.05, -14)
-# 5 TOLEDO: the jester's bells; the red ✕; TENSION: the family flees — fast heartbeat + panting; «shh»
-S_(NA + 'small-hand-bell', WT('Toledo', 34.8) + 0.05, -19, dur=0.8)
-S_(C + 'wrong-answer-buzzer', WT('tolo', 35.9) - 0.05, -17)
-place(HH + 'heartbeat-fast', WT('cidade', 36.6) - 0.05, -1, dur=WT('e', 38.8) - WT('cidade', 36.6) + 0.05, fade_out=0.15)
-place(H + 'out-of-breath-panting', WT('família', 37.9) - 0.2, -14, dur=0.9, fade_out=0.3)
-S_(H + 'shush-quiet-please', WT('conta', 39.3) + 0.05, -15, dur=1.0, fade_out=0.25)
-# 6 AMORIM: the heart bursts; thorns scratch; «AI! UI!» squeaks
-S_(P + 'balloon-pop', WT('namorado', 41.5), -14)
-S_(GW + 'knife-slice', WT('espinheiro', 44.5), -19)
-S_(C + 'baby-toy-squeak', WT('arranhada', 45.3) + 0.1, -16); S_(C + 'squeaky-dog-toy', WT('cotovelo', 46.2), -17)
-# 7 LEITE: the cow; the stomach rumbles, he slams the WC door
-S_(AN + 'cow-moo', WT('vaca', 49.0) + 0.05, -20, dur=1.3, fade_out=0.4)
-S_(H + 'stomach-growl-hungry', WT('Intolerante', 50.7) - 0.05, -13, dur=0.9, fade_out=0.2)
-S_(DH + 'door-slam-hard', WT('lactose', 51.4) + 0.45, -17)
-# 8 CERQUEIRA: acorns bounce; the pigs; munching, the belt buckle pops, a burp
-S_(SG + 'ping-pong-ball-bounce', WT('bolota', 54.5) - 0.05, -17, dur=0.8)
-S_(C + 'pig-grunt-impression', WT('porcos', 55.7), -17, dur=0.8)
-S_(H + 'chips-crunch-eating', WT('ou', 56.0) + 0.1, -16, dur=0.7)
-S_(P + 'cider-cap-pop', WT('você', 57.1) - 0.05, -14)
-# 9 SALGADO: salt rains on the ham; the chart zaps up; the alert on «herança»
-S_(NW + 'rain-on-umbrella', WT('salgava', 58.5) - 0.1, -22, dur=0.9, fade_in=0.05, fade_out=0.3)
-S_(RS + 'zap-rise-three-tone', WT('colesterol', 60.1) - 0.1, -19)
-S_(NA + 'error-alert', WT('herança', 60.8) + 0.05, -19)
-# 10 BISPO: the cathedral bell; the joke drum on «só isso»; TENSION at the beach: waves, a slow heartbeat until «comido», splash + bubbling
-S_(I + 'big-gong-hit', WT('Bispo', 61.4) + 0.05, -22, dur=1.0, fade_out=0.4)
-S_(C + 'ba-dum-tss-joke-drum', WT('isso', 62.5) + 0.1, -15)
-bed(NW + 'small-waves-on-beach', WT('Mas', 63.0), WT('Cunha', 65.8), -27)
-place(HH + 'heartbeat-slow', WT('Mas', 63.0) + 0.05, -1, dur=WT('comido', 65.0) - WT('Mas', 63.0) - 0.1, fade_out=0.1)
-S_(C + 'big-water-splash', WT('comido', 65.0) - 0.02, -14, dur=1.0, fade_out=0.3); place(NW + 'water-bubbles', WT('comido', 65.0) + 0.3, -20, dur=0.6, fade_out=0.2)
-# 11 CUNHA: the grill sizzles, a rattle cheer; the long record scratch, a sad sigh; the wedge rings, KRAK
-bed(NW + 'big-fire-burning', WT('Cunha', 65.8), WT('Nem', 68.4), -28)
-S_(C + 'party-rattle-noisemaker', WT('churrasco', 67.3), -18, dur=0.8)
-S_(C + 'record-scratch', WT('Nem', 68.4) - 0.1, -13, dur=0.6)
-S_(H + 'nose-sigh', WT('espetinho', 68.8) + 0.5, -15)
-S_(I + 'heavy-metal-impact', WT('ferro', 70.7) - 0.05, -17)
-S_(HH + 'bone-crack', WT('racha', 71.3) - 0.02, -11)
-# 12 AMARAL: a sparkle of love; the bite and a cough
-S_(NA + 'magic-chime-sparkle', WT('amor', 73.0) - 0.1, -18, dur=1.0)
-S_(H + 'apple-crunch-bite', WT('Amargo', 75.2) - 0.1, -13); S_(H + 'man-cough', WT('Amargo', 75.2) + 0.45, -17, dur=0.8)
-# 13 XAVIER: the stadium horn and the crowd cheer for the hero; the ribbon is cut, a party horn
-S_(SG + 'stadium-horn-triple', WT('Tiradentes', 77.2) - 0.05, -21, dur=1.2, fade_out=0.3)
-S_(L + 'big-crowd-applause', WT('herói', 78.4) - 0.1, -20, dur=1.4, fade_out=0.5)
-S_(T + 'scissors-cut', WT('casa', 80.8) - 0.05, -14); S_(C + 'party-horn-short', WT('nova', 81.2) + 0.1, -16)
-# 14 FRANCO: a war drum; the roar on «alemão»
-S_(I + 'deep-tom-drum-hit', WT('Franco', 82.0) + 0.05, -15)
-S_(HH + 'zombie-growl', WT('alemão', 83.8) - 0.05, -16, dur=1.0, fade_out=0.3)
-# 15 MOURA: the market walla, the villagers gasp; the court bell on «árabes»
-bed(L + 'busy-room-walla', WT('Moura', 84.4), WT('Era', 86.9), -29)
-S_(H + 'surprised-wah-exclamation', WT('estrangeira', 85.3) + 0.15, -18)
-S_(NA + 'hotel-bell-ring', WT('árabes', 88.8) - 0.05, -17)
-# 16 MACEDO: the apples bounce; the show — paparazzi flashes and the crowd
-S_(SG + 'tennis-ball-bounce', WT('pomar', 90.3), -16, dur=0.8)
-S_(CS + 'paparazzi-camera-flashes', WT('Anitta', 91.8) - 0.05, -18, dur=1.2, fade_out=0.3)
-S_(L + 'outdoor-show-applause', WT('menina', 93.8) - 0.1, -22, dur=1.0, fade_out=0.4)
-# 17 PIRES…: one pop per name card; the fathers; «Pedro de novo» rimshot; the notary's stamp; «???» error
-for k, (w, near, snd) in enumerate([('Pires', 94.7, 'cork-pop-single'), ('Simões', 95.3, 'wine-stopper-pop'), ('Peres', 96.1, 'toothbrush-suction-pop'), ('Antunes', 96.6, 'suction-cup-pop'), ('Esteves', 97.4, 'mouth-bubble-pop')]):
-    S_(P + snd, WT(w, near) - 0.05, -16, pan=-0.4 + 0.2 * k)
-S_(C + 'boing-jump-short', WT('Pedro', 98.4) - 0.1, -18)
-S_(C + 'rimshot-joke-drum-fill', WT('novo', 99.9) + 0.1, -15)
-for k in range(2): S_(I + 'soft-thud-impact', WT('simplesmente', 102.5) + k * 0.33, -14)
-S_(RG + '8-bit-error', WT('nome', 103.9) - 0.05, -17)
-# the close: the typewriter bell on «perfil»; TENSION riser into the question, a gong on «qual», the small room claps
-S_(T + 'typewriter-bell', WT('perfil', 107.0) + 0.05, -17)
-place(RS + 'shepard-tone-riser', WT('qual', 109.5) - 1.5, -1, dur=1.55, fade_in=0.4, fade_out=0.05)
-S_(I + 'bell-impact-heavy', WT('qual', 109.5) - 0.02, -19)
-place(L + 'small-room-applause', WT('qual', 109.5) + 0.4, -22, dur=DUR - WT('qual', 109.5) - 0.4, fade_out=0.6)
+# ---------------------------------------------------------------- scene sounds «Nomes 1» (few, spaced, soft; each placed on its word)
+S_(WH + 'mega-swoosh', 0.15, -17, dur=0.7, peak_at=True); S_(BX + 'deep-bass-boom', 0.25, -17)
+# 1–2 MARIA: market birds; the bite; the rain cloud; the cat hisses
+bed(AN + 'songbird-chirp', 0.0, WT('você', 1.6), -30)
+S_(H + 'apple-crunch-bite', WT('Maria', 0.9) + 0.05, -15)
+S_(C + 'rubber-toy-squeak-honk', WT('amarga', 2.2) - 0.05, -21)
+bed(NW + 'rain-on-umbrella', WT('você', 1.6), WT('E', 3.0), -30, fade=0.2)
+S_(AN + 'angry-cat-hiss-growl', WT('amarga', 2.2) + 0.5, -24, dur=0.7, fade_out=0.25)
+# 3 the scholar: the heavy book opens
+S_(T + 'book-page-flip', WT('significa', 5.5) - 0.1, -17)
+# 4 the storm: thunder on «pior»
+S_(BX + 'thunder-crack-boom', WT('pior', 7.6) - 0.05, -19, dur=1.5, fade_out=0.6)
+# 5 the trip: whistle-twang, the fall, eggs crack
+S_(C + 'cartoon-twang', WT('perna', 10.8) - 0.15, -19)
+S_(C + 'body-fall-thud', WT('perna', 10.8) + 0.25, -17); S_(I + 'plate-smash-hit', WT('perna', 10.8) + 0.45, -24)
+# 6 the sofa: all point — a comic «ding»
+S_(NA + 'idea-ding', WT('um', 13.1) - 0.05, -20)
+# 7–9 JOSÉ: the light beam sparkle on «mais um»; the counter + crowd; the gift pops, the baby giggles
+S_(NA + 'wind-chime-sparkle', WT('mais', 15.3) - 0.1, -20, dur=1.2)
+S_(L + 'crowd-chatter-walla', WT('Brasil', 17.0) - 0.2, -27, dur=2.2, fade_in=0.3, fade_out=0.5)
+S_(MC + 'cash-register-beep', WT('milhões', 18.3) - 0.05, -21)
+S_(P + 'champagne-cork-pop', WT('brinde', 21.4) - 0.05, -17); S_(C + 'baby-giggle', WT('brinde', 21.4) + 0.35, -21, dur=1.0, fade_out=0.3)
+# 10–11 JOÃO: the chapel bell; the priest gasps; the family whistles, grandma shh
+S_(HH + 'church-bell-ringing', WT('João', 21.9) + 0.05, -26, dur=1.3, fade_out=0.5)
+S_(H + 'surprised-wah-exclamation', WT('perdoou', 23.1) + 0.1, -22)
+S_(H + 'shh-short', WT('contou', 25.8) - 0.05, -18)
+# 12–13 CTA: notification pings on the tags; Zé's phone buzzes, record scratch on «pais»
+for k, t in enumerate([WT('marca', 29.7), WT('aqui', 30.2) + 0.1, WT('Ele', 30.6) - 0.1]): S_(NA + ['notification-ping-1', 'notification-ping-3', 'message-received-tone'][k], t, -22, pan=-0.3 + 0.3 * k)
+S_(C + 'record-scratch-short', WT('fizeram', 32.4) - 0.05, -19)
+# 14–16 FRANCISCO: pigeons + the plaque flips; coins in the shop, a trumpet «oh là là»; the gold bag drops, birds sing
+S_(AN + 'blackbird-song', WT('Porque', 33.0), -29, dur=2.0, fade_out=0.6)
+S_(T + 'page-turn', WT('João', 35.6) - 0.1, -17)
+S_(MC + 'coins-jingle', WT('rico', 37.4) - 0.1, -21, dur=0.8)
+S_(C + 'party-horn-short', WT('francesinho', 38.9) + 0.1, -21)
+S_(MC + 'coins-falling', WT('largou', 40.8) + 0.05, -18, dur=1.0, fade_out=0.3)
+S_(AN + 'parrot-chirp', WT('pobre', 42.8) - 0.1, -24, dur=0.7)
+# 17–18 CARLOS: the herald's fanfare; crown falls, «vendido» hammer, the moth out of the empty pocket
+S_(RG + '8-bit-victory-fanfare', WT('Carlos', 43.4) - 0.05, -25, dur=1.2, fade_out=0.3)
+S_(C + 'frying-pan-bonk', WT('título', 47.0) + 0.05, -20)
+S_(I + 'hammer-nail-hit', WT('terra', 47.9) + 0.05, -20)
+S_(C + 'crickets-awkward-silence', WT('dinheiro', 48.8) + 0.15, -24, dur=1.0, fade_out=0.4)
+# 19–22 PAULO: tiptoe stretch squeak; the horse gallops (neigh); pen scratch; the dunk + buzzer
+S_(C + 'squeaky-toy-squeeze', WT('pequeno', 50.7) - 0.05, -20)
+S_(AN + 'horse-neigh', WT('apóstolo', 51.3) + 0.2, -25, dur=1.2, fade_out=0.4)
+S_(T + 'typewriter-key', WT('trocou', 53.8) + 0.1, -20)
+S_(SG + 'ball-hits-wall', WT('metros', 57.9) - 0.05, -18)
+S_(C + 'fail-buzzer-toy', WT('errado', 59.2) - 0.05, -20)
+# 23–24 BRUNO: the forest at dusk, an owl; the bear roars on «urso», the villagers scream and run
+bed(NW + 'forest-birds-ambience', WT('Bruno', 59.7), WT('Eduardo', 65.3), -32)
+S_(AN + 'owl-hoot', WT('marrom', 60.8) - 0.1, -24, dur=1.0)
+S_(HH + 'monster-grunt', WT('urso', 63.1) - 0.05, -17, dur=1.0, fade_out=0.3)
+S_(H + 'girl-scream', WT('falava', 64.0), -27, dur=0.7, fade_out=0.25)
+# 25–27 EDUARDO: the iron gate creaks open, gold shimmer; the portrait counter ticks; the app error, the empty piggy bank
+S_(I + 'metal-gate-slam', WT('Eduardo', 65.3) - 0.05, -22)
+S_(MC + '8-bit-coin-cluster', WT('riqueza', 66.9) - 0.05, -22)
+for k in range(4): S_(UI + 'ui-scroll-tick', WT('oito', 68.0) + k * 0.2, -22)
+S_(NA + 'error-buzz', WT('negativo', 71.6) - 0.05, -21)
+S_(MC + 'coin-drop-clink', WT('negativo', 71.6) + 0.5, -21)
+# 28–30 MATEUS: the heavenly choir sparkle; coins weighed, the stamp; the official rubs his hands — evil laugh
+S_(NA + 'magic-chime-sparkle', WT('presente', 73.5) - 0.1, -20, dur=1.0)
+S_(MC + 'casino-chips-stack', WT('impostos', 76.1) - 0.1, -20)
+S_(T + 'office-stapler', WT('impostos', 76.1) + 0.45, -20)
+S_(L + 'evil-man-laugh', WT('governo', 78.1) + 0.1, -25, dur=1.0, fade_out=0.3)
+# 31 PRÓXIMO: suspense — a slow heartbeat, the servants whisper
+place(HH + 'heartbeat-slow', WT('próximo', 79.0) - 0.1, -4, dur=WT('Cláudio', 81.7) - WT('próximo', 79.0), fade_out=0.15)
+S_(HH + 'creepy-whisper', WT('coragem', 80.3) - 0.1, -26, dur=0.9, fade_out=0.3)
+# 32–33 CLÁUDIO: the limping step-tock; the dog yips; the fanfare for the emperor, a gasp on «verdade»
+for k in range(3): S_(C + 'cartoon-tiptoe-woodblock', WT('Cláudio', 81.7) + 0.15 + k * 0.62, -24, dur=0.25)
+S_(AN + 'small-dog-bark', WT('manco', 82.7) + 0.2, -26, dur=0.5)
+S_(SG + 'stadium-horn-triple', WT('imperador', 83.7) - 0.05, -28, dur=1.0, fade_out=0.3)
+S_(L + 'small-audience-applause', WT('Roma', 84.8) - 0.1, -29, dur=0.9, fade_out=0.4)
+S_(H + 'surprised-wah-exclamation', WT('verdade', 86.1) - 0.05, -23)
+# 34 TIAGO unmasked: night street; the hood whoosh, a sparkle wink
+S_(WH + 'soft-sheet-whoosh', WT('Tiago', 88.6) - 0.15, -19)
+S_(NA + 'success-chime', WT('Tiago', 88.6) + 0.15, -23)
+# 35 the road to Santiago: the signpost flips twice
+S_(UI + 'ui-switch-on', WT('virou', 89.9) + 0.05, -20); S_(UI + 'ui-switch-off', WT('Jacó', 92.1) - 0.1, -20)
+S_(AN + 'goat-bleat', WT('Santiago', 90.4) + 0.3, -29, dur=0.6)
+# 36 JACÓ trips ESAÚ: the camel; the twang, the fall, the bowl clang
+S_(SG + 'referee-whistle', WT('exatamente', 94.4) - 0.05, -26, dur=0.5)
+S_(C + 'cartoon-twang-2', WT('perna', 96.4) - 0.25, -20)
+S_(I + 'body-drop-on-floor', WT('perna', 96.4) + 0.15, -17); S_(I + 'tin-can-drop', WT('perna', 96.4) + 0.4, -23)
+# 37 the office: the warning bell; the colleague's coffee
+S_(NA + 'counter-bell-ding', WT('Cuidado', 97.1) - 0.05, -20)
+S_(C + 'evil-villain-laugh', WT('Tiago', 98.2) + 0.25, -27, dur=0.8, fade_out=0.3)
+# 38 MARIA amada: garden birds; hearts pop on «amada», a happy «aww» crowd
+S_(AN + 'songbird-chirp', WT('Maria', 99.0), -28, dur=1.5, fade_out=0.5)
+for k in range(3): S_(P + 'pluck-pop', WT('amada', 101.2) + k * 0.18, -21, pan=-0.3 + 0.3 * k)
+S_(L + 'teens-cheering-yeah', WT('amada', 101.2) + 0.5, -27, dur=0.8, fade_out=0.3)
+# 39 the question: the quill scribbles, drum roll is in the music; a final «ding» on «dizer»
+S_(T + 'slow-keyboard-typing', WT('escreve', 102.6) + 0.1, -27, dur=0.9, fade_out=0.3)
+S_(C + 'cartoon-boing', WT('embaixo', 103.7) + 0.1, -22)
+S_(NA + 'question-prompt', WT('dizer', 105.4) + 0.3, -20)
 
-# ---------------------------------------------------------------- transitions: a NEW family per new transition type, soft
+# ---------------------------------------------------------------- transitions: SOFT airy swishes, one family per transition type
 POOL = {
-    'ribbon': [WH + 'rope-slide-swish', WH + 'bamboo-swoosh-fast', WH + 'bamboo-swoosh-deep'],
-    'lens':   [WH + 'metal-tube-whoosh-bright', WH + 'sci-fi-fly-by-whoosh', UI + 'ui-hover-rollover'],
-    'scroll': [UI + 'ui-scroll-tick', UI + 'mouse-double-click', UI + 'trackpad-double-click'],
-    'paper':  [T + 'paper-rip-long', T + 'paper-tear', T + 'paper-ball-crumple'],
-    'puff':   [P + 'juice-bottle-open-hiss', WH + 'air-swipe-whoosh', P + 'beer-bottle-open'],
-    'wood':   [C + 'cartoon-woodblock-knock', C + 'cartoon-tiptoe-woodblock', UI + 'keyboard-key-press'],
-    'spin':   [WH + 'spinning-fly-by-whoosh', MC + 'coin-spin', C + 'slinky-spring-bounce'],
-    'swish':  [WH + 'quick-swipe-transition', WH + 'fast-whoosh-sword', WH + 'whip-whoosh-snap'],
-    'shut':   [CS + 'digital-slr-shutter', CS + 'dslr-shutter-click', CS + 'nikon-shutter-1'],
-    'blip':   [RG + '8-bit-menu-select', UI + 'ui-select', UI + 'ui-toggle', UI + 'ui-open'],
-    'drops':  [P + 'bubble-wrap-pop', NW + 'rain-on-puddles', P + 'popcorn-popping'],
-    'peel':   [T + 'gift-wrap-unwrap', P + 'suction-cup-release', T + 'page-turn'],
+    'air':   [WH + 'air-whoosh', WH + 'air-swipe-whoosh', WH + 'soft-sheet-whoosh'],
+    'wood':  [WH + 'wooden-stick-whoosh', WH + 'bamboo-swoosh-light', WH + 'bamboo-swing-whoosh'],
+    'wing':  [WH + 'wings-flap-whoosh', WH + 'rope-whoosh-short', WH + 'slow-motion-whoosh'],
+    'game':  [WH + 'quick-game-swish-1', WH + 'quick-game-swish-2', WH + 'quick-game-swish-3'],
+    'tube':  [WH + 'metal-tube-whoosh-deep', WH + 'sci-fi-fly-by-whoosh'],
+    'click': [UI + 'ui-click-soft', UI + 'ui-open', UI + 'trackpad-click'],
 }
 def have(n): return os.path.exists('sfx/' + n.replace('/', '--') + '.flac') or (LIB and os.path.exists(os.path.join(LIB, n + '.wav')))
 POOL = {k: [n for n in v if have(n)] for k, v in POOL.items()}
 POOL = {k: v for k, v in POOL.items() if v}
-BY_TYPE = {'ribbon': ['ribbon'], 'lens': ['lens'], 'scroll5': ['scroll', 'swish'], 'brush': ['paper'], 'smoke': ['puff'], 'clapper': ['wood'],
-           'spiral': ['spin'], 'bars': ['swish'], 'shutter5': ['shut'], 'tiles5': ['blip'], 'rain5': ['drops'], 'peel': ['peel']}
-LEVEL = {'ribbon': -18, 'lens': -19, 'scroll': -17, 'paper': -18, 'puff': -19, 'wood': -16, 'spin': -19, 'swish': -18, 'shut': -17, 'blip': -18, 'drops': -20, 'peel': -18}
-rng = random.Random(41)
+BY_TYPE = {'glide': ['air'], 'glideR': ['air'], 'dissolve': ['wing'], 'zoomThru': ['tube'], 'rise': ['wood'], 'glow': ['wing'], 'tiltSwap': ['game'], 'iris': ['click']}
+LEVEL = {'air': -22, 'wood': -23, 'wing': -24, 'game': -24, 'tube': -24, 'click': -23}
+rng = random.Random(51)
 last = []; lastT = -9; skipped = 0
 for c in meta['cuts']:
     t = c['t']
-    if any(abs(t - s) < 0.4 for s in SCENE_T) or t - lastT < 0.75: skipped += 1; continue   # never stacked on a scene hit, never in a rapid string
-    fams = [f for f in BY_TYPE.get(c['type'], ['swish']) if f in POOL] or ['swish']
+    if any(abs(t - s) < 0.4 for s in SCENE_T) or t - lastT < 1.2: skipped += 1; continue
+    fams = [f for f in BY_TYPE.get(c['type'], ['air']) if f in POOL] or ['air']
     cands = [s for f in fams for s in POOL.get(f, [])]
     fam_of = {s: f for f, L_ in POOL.items() for s in L_}
     rng.shuffle(cands)
     pick = next((s for s in cands if s not in last), cands[0])
-    last.append(pick); last[:] = last[-6:]; lastT = t
-    place(pick, t, LEVEL.get(fam_of[pick], -17) + rng.uniform(-1.0, 0.5), dur=0.8, fade_out=0.15, pan=rng.uniform(-0.3, 0.3), peak_at=True)
+    last.append(pick); last[:] = last[-4:]; lastT = t
+    place(pick, t, LEVEL.get(fam_of[pick], -23) + rng.uniform(-1.0, 0.5), dur=0.7, fade_out=0.15, pan=rng.uniform(-0.3, 0.3), peak_at=True)
 print(f'transitions: {len(meta["cuts"])} cuts, {skipped} left silent')
 
 y = out[:int(DUR * SR)]
