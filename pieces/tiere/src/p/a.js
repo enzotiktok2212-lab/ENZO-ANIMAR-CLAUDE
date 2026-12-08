@@ -41,7 +41,7 @@ shot(7.92, 'W', null, L => { stadt_(); show(TAFEL, -2, 0, 9.6, PI); const m = pu
 // 9 «die man niemals brechen darf:»: el cartel de cerca: una mano lo clava (martillazos)
 shot(9.74, 'F', null, L => { stadt_(); show(TAFEL, -2, 0, 9.6, PI); const h = put(EX[7], -4.6, 0, 8, PI - .5); const k = (L.lt * 3.2) % 1; act(h, L, [[0, { aRx: lerp(2.6, 1.6, k < .3 ? k / .3 : 1), aRe: .3, lean: .05 }]]); cara(h, L.T, { expr: 'determined', mouth: 'flat' });
   attach(HAMMER, h.aR.hand, [0, -.6, .2], [-PI / 2, 0, 0], 1); NB('NIEMALS', L, .3, 'red', .2, .9); const e = easeOut(L.k); cam([-2 + lerp(.6, 0, e), 6.4, 9.6 - lerp(13, 11.5, e)], [-2, 6, 9.6], 46); },
-  [[.05, 'martillo', .8], [.36, 'martillo', .8], [.68, 'martillo', .8]]);
+  [[.05, 'hammer', .8], [.36, 'hammer', .8], [.68, 'hammer', .8]]);
 // 10 «Geh nie in die Nähe eines Tiers.»: zoom lento: un niño se acerca a un lobo dormido… y su madre tira de él
 shot(11.41, 'I', 'slow', L => { stadt_(); const w = put(WOLF[4], 2.4, 0, -1.4, -PI / 2 + .5); act(w, L, [[0, { lean: .1, headX: .3, aLx: .2, aRx: .2 }]]); cara(w, L.T, { eyes: at(L, .6) ? 'angry' : 'closed', mouth: 'flat' });
   const k = easeOut(kk(L, .55, .85)); const kd = put(KIDS[3], lerp(-1.2, -1.2, k) + (1 - k) * L.k * 1.6 - k * 2.4, 0, .4, PI / 2 - k * PI); act(kd, L, [[0, walkP(L.T, 1)], [.55, { aRx: 2.2, aRz: .1, lean: -.2 }]]); cara(kd, L.T, { expr: at(L, .6) ? 'shock' : 'happy', mouth: at(L, .6) ? 'o' : 'smile' });
@@ -58,7 +58,7 @@ shot(14.40, 'R', null, L => { recuerdo(); use('D'); const ring = [EX[11], SCHAF[
   ring.forEach((c, i) => { const a = i / ring.length * PI * 2 + L.lt * .9, r = 4.6; put(c, -30 + Math.cos(a) * r, Math.abs(Math.sin(L.T * 7 + i)) * .3, Math.sin(a) * r, a + PI); act(c, L, [[0, { aLx: .4, aRx: .4, aLz: 1.1, aRz: 1.1, aLe: .2, aRe: .2, lLx: Math.max(0, Math.sin(L.T * 7 + i)) * .6 }]]); laughF(c, L.T + i); });
   for (let i = 0; i < 3; i++) badge3('heart', '', V(-30 + Math.sin(i * 2.1) * 3, 8 + ((L.lt * .9 + i / 3) % 1) * 4, Math.cos(i * 2.1) * 3), 1, .35); NB('FRIEDLICH', L, .1, 'gold', .2, .85);
   const e = easeInOut(L.k); cam([lerp(-54, -51, e), 12, lerp(3, 1.5, e)], [-30, 2.6, 0], 52); },
-  [[0, 'risa', .6], [.2, 'aplauso', .5], [.5, 'pajaros', .4]]);
+  [[0, 'risa', .6], [.2, 'crowd_cheer_small', .5], [.5, 'pajaros', .4]]);
 // 13 «Biber bauten unsere Brücken,»: el puente: dos castores llevan un tronco al hombro por el andamio
 shot(16.46, 'W', null, L => { recuerdo(); use('BR'); const x0 = BRX + 9 + L.lt * 2.2; const b1 = put(BIBER[0], x0, 5.8, -1, PI / 2), b2 = put(BIBER[1], x0 - 4, 5.8, -1, PI / 2);
   for (const [b, i] of [[b1, 0], [b2, 2]]) { act(b, L, [[0, { ...walkP(L.T, i), aLx: 2.8, aRx: 2.8, aLe: .3, aRe: .3 }]]); cara(b, L.T, { expr: 'happy', mouth: 'open_smile' }); }
@@ -67,7 +67,7 @@ shot(16.46, 'W', null, L => { recuerdo(); use('BR'); const x0 = BRX + 9 + L.lt *
 // 14 «Brücken,»: un castor encaja la última piedra del arco con un golpe de mazo
 shot(17.36, 'C', 'punch', L => { recuerdo(); use('BR'); const b = put(BIBER[2], BRX + 11, 3.05, 3.6, -PI / 2 + .3); const k = clamp(L.lt / .3); act(b, L, [[0, { aRx: lerp(2.8, 1.2, k), aLx: lerp(2.6, 1.2, k), aRe: .2, aLe: .2, lean: .15 * k }]]); cara(b, L.T, { expr: 'determined', mouth: 'grin' }); attach(HAMMER, b.aR.hand, [0, -.6, .2], [-PI / 2, 0, 0], 1.3);
   if (at(L, .3)) dust(V(BRX + 9.4, 3, 3.6), L.t0 + .3, L.T, 10, .5); NB('BRÜCKEN', L, .15, 'gold', .2, .85); cam([BRX + 5, 7, 16], [BRX + 10, 5, 3], 46); },
-  [[.3, 'martillo', 1], [.35, 'piedra', .6]]);
+  [[.3, 'hammer', 1], [.35, 'piedras', .6]]);
 // 15 «Bären backten Honigkuchen»: el oso panadero saca una bandeja de pasteles de miel; letrero BÄCKEREI
 shot(18.06, 'S', null, L => { recuerdo(); use('D'); show(SCHILD.baeck, -32, 7.8, -9.2, 0); show(HSTAND, -32, 0, -7.2, 0); const b = put(BAER[0], -32, 0, -9.4 + kk(L, 0, .5) * .4, 0);
   act(b, L, [[0, { aLx: 1.5, aRx: 1.5, aLe: .9, aRe: .9, aLz: -.2, aRz: -.2 }]]); cara(b, L.T, { expr: 'joy', mouth: 'open_smile' }); attach(HK[1], b.aR.hand, [-.3, -.9, .6], [0, 0, 0], .7); attach(HK[2], b.aL.hand, [.3, -.9, .6], [0, 0, 0], .7);
@@ -76,7 +76,7 @@ shot(18.06, 'S', null, L => { recuerdo(); use('D'); show(SCHILD.baeck, -32, 7.8,
 // 16 «in der Bäckerei,»: un niño muerde el pastel y sonríe con la boca llena; migas
 shot(19.26, 'C', null, L => { recuerdo(); use('D'); show(SCHILD.baeck, -32, 7.8, -9.2, 0); show(HSTAND, -32, 0, -7.2, 0); const k_ = put(KIDS[0], -31, 0, -2.2, .3); act(k_, L, [[0, { aRx: 2.0, aRe: 1.6, aRz: -.3, headX: .1 }]]); attach(HK[0], k_.aR.hand, [0, -.7, .5], [0, 0, 0], .9);
   cara(k_, L.T, { eyes: 'happy', mouth: Math.sin(L.T * 14) > 0 ? 'grin' : 'o' }); const b = put(BAER[1], -33.4, 0, -9.4, .2); act(b, L, [[0, 'wave']]); cara(b, L.T, { expr: 'happy', mouth: 'open_smile' }); onFace(k_, 4.6, -.2, 0, 44); },
-  [[.1, 'comer', .8]]);
+  [[.1, 'munch', .8]]);
 // 17 «und Schafe strickten jeden Pullover,»: la Strickstube: tres ovejas tejen a toda prisa
 shot(19.92, 'R', null, L => { recuerdo(); use('D'); show(SCHILD.strick, 32, 7.8, -9.2, 0); SCHAF.forEach((s, i) => { const c = sit(s, 28.5 + i * 3.5, 1.4, -6.6, 0, L, { aLx: 1.3, aRx: 1.3, aLe: 1.5 + Math.sin(L.T * 18 + i) * .3, aRe: 1.5 - Math.sin(L.T * 18 + i) * .3, aLz: -.3, aRz: -.3, headX: .25 }); cara(c, L.T, { expr: 'happy', mouth: 'smile' }); if (i < 2) attach(STRICK[i], c.aR.hand, [-.6, -.8, .6], [0, 0, 0], .9); });
   for (const i of [0, 1, 2]) show(STUHL[i], 28.5 + i * 3.5, 0, -6.6 - .6, 0); NB('PULLOVER', L, .3, 'gold', .2, .8); const e = easeInOut(L.k); cam([lerp(29, 35, e), 6, 6.5], [32, 4.4, -6.4], 54); },
@@ -84,7 +84,7 @@ shot(19.92, 'R', null, L => { recuerdo(); use('D'); show(SCHILD.strick, 32, 7.8,
 // 18 «den wir trugen.»: una niña se prueba el jersey de rayas y da una vuelta; la oveja aplaude
 shot(21.42, 'Z', null, L => { recuerdo(); use('D'); const g = put(KIDS[1], 31, 0, -2.4, PI + L.lt * 3.5); act(g, L, [[0, { aLx: .5, aRx: .5, aLz: .9, aRz: .9 }]]); laughF(g, L.T); show(PULLI, 0, 0, 0); attach(PULLI, g.spine, [0, 1.02, 0], [0, 0, 0], 1.04);
   const s = put(SCHAF[0], 34, 0, -4.4, -.8); crowdGuy(s, 34, -4.4, L, 1, { mode: 'clap', ry: -.8 }); const e = easeOut(L.k); cam([31 + lerp(-1, 1, e), 4, 6], [32, 3.4, -3], 46); },
-  [[0, 'tela', .7], [.3, 'aplauso', .6]]);
+  [[0, 'tela', .7], [.3, 'crowd_cheer_small', .6]]);
 // 19 «Aber eines Tages»: se nubla; el gran lobo sube al pozo de la plaza; los animales le miran (zoom lento)
 shot(22.76, 'I', 'slow', L => { stadt_(); setSky('storm', 1.6); hemi.intensity = .5; show(KISTE, 2, 0, 15.4 - 9, 0); const b = put(boss, 2, 2.4, 15.4 - 9, PI / 2); act(b, L, [[0, { aRx: 2.4, aRz: .3, aLx: .4, headX: -.1 }]]); talk(b, L.T, 22.76, 23.6, 'angry'); knurr(b, L, 22.76, 23.6);
   [WOLF[0], ADLER[1], SNAKE[2], BAER[0], SCHAF[1]].forEach((c, i) => { const a = -1.1 + i * .55; put(c, 7 + i * 1.8, 0, 1.6 - (i % 2) * 2, -PI / 2 + .4); act(c, L, [[0, { headX: -.15 }]]); cara(c, L.T, { expr: 'sus' }); });
@@ -117,11 +117,11 @@ shot(28.92, 'R', null, L => { stadt_(); const m = sit(EX[14], -6, 1.3, 12.5, PI,
 shot(30.08, 'C', 'punch', L => { stadt_(); const k = kk(L, 0, .25); const r = put(RHINO[1], lerp(-1, -9, kk(L, 0, .6)), lerp(0, 1.4, Math.sin(k * PI)), 9.8, -PI / 2); act(r, L, [[0, runP(L.T, 2)]]); cara(r, L.T, { expr: 'angry', mouth: 'grimace' });
   const m = put(EX[14], -6, 0, 10.4, PI); m.root.scale.set(1.1, at(L, .25) ? .12 : 1, 1.1); act(m, L, [[0, { aLz: 1.4, aRz: 1.4, lLx: .1 }]]); cara(m, L.T, { eyes: 'closed', mouth: 'wavy', noBlink: true }); m.root.rotation.x = at(L, .25) ? -PI / 2 + .05 : 0; m.root.position.y = .1;
   dust(V(-6, 0, 10.4), L.t0 + .25, L.T, 16, .9); NB('PLATT', L, .3, 'big', .2, 1.1); cam([-2.5, 4.6, 5], [-6, 1.4, 10.4], 50); },
-  [[.22, 'golpe_seco', 1], [.25, 'cae_objeto', .8], [.4, 'dust', .5]]);
+  [[.22, 'thud_heavy', 1], [.25, 'cae_objeto', .8], [.4, 'dust', .5]]);
 // 26 «Also zogen wir in den Krieg,»: la muralla: los soldados desfilan con espadas y estandartes
 shot(31.51, 'W', null, L => { lager_(); const [x, z] = MW(0, 0); [EX[0], EX[1], EX[3], EX[5], EX[7], EX[8], EX[10], EX[12]].forEach((c, i) => { const cx = x - 14 + (i % 4) * 3.4 + L.lt * 2.4, cz = z + 4 + Math.floor(i / 4) * 3.4; put(c, cx, Math.abs(Math.sin(L.T * 9 + i)) * .1, cz, PI / 2); act(c, L, [[0, { ...walkP(L.T, i), aRx: 1.0, aRe: .9 }]]); attach(SWX[i % 4], c.aR.hand, [0, -.5, .15], [-PI / 2 + .9, 0, 0], .9); cara(c, L.T, { expr: 'determined', mouth: 'flat' }); });
   NB('KRIEG', L, .3, 'red', .18, 1); const e = easeInOut(L.k); cam([x + lerp(-4, 2, e), 6, z + 30], [x - 4, 4.4, z + 5], 50); },
-  [[0, 'marcha', .8], [.1, 'tambor', .6]]);
+  [[0, 'footsteps_group', .8], [.1, 'drum_hit', .6]]);
 // 27 «mit der Hoffnung,»: encima de la muralla al atardecer, un soldado mira la ciudad lejana
 shot(33.13, 'P', null, L => { lager_(); gold(); use('MA'); const [x, z] = MW(-8, -24); const c = put(EX[2], x, MA.WH + .25, z + 1, PI); act(c, L, [[0, { headX: -.1, aLx: .2 }]]); cara(c, L.T, { expr: 'sad', mouth: 'flat' });
   const e = easeInOut(L.k); cam([x + lerp(4, 2.6, e), MA.WH + 4.4, z - lerp(7, 5.5, e)], [x, MA.WH + 3.4, z + 1], 46); },
@@ -129,4 +129,4 @@ shot(33.13, 'P', null, L => { lager_(); gold(); use('MA'); const [x, z] = MW(-8,
 // 28 «uns unsere Stadt eines Tages zurückzuholen.»: zoom lento: los soldados levantan las espadas al cielo
 shot(34.29, 'I', 'slow', L => { lager_(); gold(); use('MA'); const [x, z] = MW(0, 8); [EX[0], EX[3], EX[5], EX[8], EX[11]].forEach((c, i) => { put(c, x - 6 + i * 3, 0, z + (i % 2) * 1.6, PI); const k = easeOut(kk(L, .1 + i * .05, .5)); act(c, L, [[0, { aRx: lerp(.3, 3.0, k), aRz: .2, headX: -.25 * k }]]); attach(SWX[i % 4], c.aR.hand, [0, -.5, .15], [-PI / 2 + .3, 0, 0], .9); cara(c, L.T, { expr: k > .5 ? 'determined' : 'neutral', mouth: k > .5 ? 'o' : 'flat' }); });
   NB('UNSERE STADT', L, .4, 'gold', .2, .85); const e = easeIn(L.k); cam([x, lerp(4, 6, e), z - lerp(16, 11, e)], [x, 5, z], 50); },
-  [[.15, 'espada', .8], [.3, 'grito', .5]]);
+  [[.15, 'golpe_metal', .8], [.3, 'grito', .5]]);
