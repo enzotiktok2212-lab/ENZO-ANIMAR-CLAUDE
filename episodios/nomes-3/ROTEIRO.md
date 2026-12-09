@@ -28,7 +28,56 @@ Leandro (homem-leão), Manoel (Deus conosco).
 | meio (~65 s) | lista cansando | mini-gancho: «duas histórias de amor… e nenhuma termina bem» |
 | fim | — | pergunta direta pra comentar o nome |
 
-## Roteiro v3 (vigente, 2026-12-09) — no ritmo do Silva
+## Roteiro v4 (vigente, 2026-12-09) — mais retentivo no meio
+
+Pedido do usuário: nas curvas (Silva e Nomes 2) a gente vai saindo aos poucos o vídeo todo; o roteiro tem que segurar
+também no meio. O que entra (o Silva não tinha nada disso: era só lista):
+
+| Recurso | Onde | Por que segura |
+|---|---|---|
+| Laço aberto no gancho | ~6 s: «duas letrinhas que milhões carregam no nome… e nem sabem o que significam» | quem não é Maria fica pra saber quais letras e se estão no nome dele; paga só no fim |
+| Pergunta antes da resposta | Lucas, Jorge | meio segundo de curiosidade em cada nome, em vez de «X: significado» sempre igual |
+| Fala direta com o espectador | «aquele Lucas que você conhece» | puxa quem conhece alguém com o nome, não só quem tem |
+| Re-gancho a cada ~20 s | ~30 s «o próximo é o mais injusto da lista»; ~50 s «duas histórias de amor… nenhuma termina bem» | promessa nova antes da lista cansar |
+| Paga o laço com virada | ~65 s: «E as duas letrinhas?» → -el = Deus → Miguel é pergunta | a curiosidade aberta no começo fecha, e ainda tem piada |
+| Fecho em loop | «e outras doze milhões… são rebeldes» | volta ao gancho, dá vontade de rever |
+| Mais curto | sai a Cecília (fraca e parecida com o Cláudio do Nomes 1) | ~75 s em vez de 99 s |
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~225 palavras ≈ 75 s
+
+[deadpan] Se o seu nome é Maria, você tem nome de rebelde. [mischievously] A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés… [deadpan] e pegou sete dias de castigo.
+
+[curious] E fica até o final: [mischievously] tem duas letrinhas que milhões de brasileiros carregam no nome… [short pause] e nem sabem o que significam.
+
+[amused] Juliana: a da primeira barba. [deadpan] E o Júlio mais famoso, o César… era careca.
+
+[curious] Sabe aquele Lucas que você conhece? [deadpan] Lucas vem da Lucânia… [amused] ou seja, é o do interior.
+
+[impressed] Luís e Clóvis: o mesmo nome. [dramatic] Dezoito reis Luís na França… [deadpan] e o décimo sexto perdeu a cabeça.
+
+[amused] Felipe: amigo dos cavalos. [short pause] Só dos cavalos.
+
+[serious] Mas o próximo é o mais injusto da lista. [impressed] Patrícia: a elite de Roma. [dramatic] Só que o São Patrício… [deadpan] foi vendido como escravo.
+
+[mischievously] Camila: a ajudante do sacerdote. [amused] A estagiária do templo.
+
+[curious] E Jorge? [deadpan] Lavrador. [short pause] [impressed] Sim, aquele que mata dragão.
+
+Bárbara: a estrangeira. [deadpan] Pros gregos, estrangeiro só falava «bar, bar, bar».
+
+[serious] Agora, duas histórias de amor… [short pause] e nenhuma termina bem.
+
+[mysterious] Vanessa nem existia. [informative] Um escritor inventou o nome pra uma moça apaixonada por ele… [mischievously] e nunca casou com ela.
+
+[warm] Beatriz: a que traz felicidade. [deadpan] O Dante escreveu um livro inteiro pra ela… e ela casou com um banqueiro.
+
+[excited] E as duas letrinhas? [fast] Gabriel, Rafael, Daniel, Manoel… [impressed] esse «el» no final quer dizer Deus. [amused] E o Miguel nem afirma: pergunta. «Quem é como Deus?» [deadpan] Ninguém.
+
+[warm] Milhões de brasileiros carregam Deus no nome… [short pause] [deadpan] e outras doze milhões… são rebeldes.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+## Roteiro v3 (substituído) — no ritmo do Silva
 
 Pedido do usuário: comparar com o roteiro do Silva (o primeiro dos sobrenomes, `pieces/sobrenomes/voice/script.txt`)
 e se apoiar no que for mais dinâmico.
@@ -196,7 +245,7 @@ Júlia/Juliana passa pro 2º lugar.
 - Luís: do franco Hlodowig («famoso na batalha»), a mesma forma que deu Clóvis (Clóvis I, rei dos francos). Houve
   Luís I a Luís XVIII na França; Luís XVI foi guilhotinado em 1793.
 - -el: Gabriel «Deus é a minha força», Rafael «Deus cura», Daniel «Deus é meu juiz»; Miguel (Mi-ka-El) «Quem é como
-  Deus?», pergunta retórica.
+  Deus?», pergunta retórica; Manoel (Emanuel) «Deus conosco».
 - Felipe: grego Philippos, «amigo dos cavalos». Plutarco («Vida de Alexandre», 6): Bucéfalo foi oferecido a Filipe II
   por 13 talentos; ninguém conseguia montar; Alexandre, menino (c. 12–13 anos), domou o cavalo.
 - Patrícia: latim patricius, da classe dos patrícios (a aristocracia romana). São Patrício foi capturado aos 16 anos
