@@ -49,9 +49,21 @@ rever. A v3 copia isso: frase de significado + piada curta, um par rápido, um �
 regra «-el = Deus», fecho que volta à Maria. Do Nomes 2 fica só a chamada curtíssima pra comentar no final.
 Sai o mini-gancho (no Silva o «E os grandes?» já faz esse papel). Entra Cecília; sai Leandro (continua guardado).
 
+### Retenção real (TikTok Studio, prints do usuário, 2026-12-09)
+| | Silva (68 s) | Nomes 2 (99 s) |
+|---|---|---|
+| Onde a maioria sai | 0:01 | 0:01 |
+| Aos 12 s | 36 % | ~33 % |
+| Aos 34 s | ~27 % | 26 % |
+| No fim | ~9 % | ~5 % |
+A curva dos dois é quase igual: o meio segura bem (cai devagar) e a perda grande é no primeiro segundo. A diferença é
+a duração: o Silva acaba antes, então termina com quase o dobro de gente. Por isso a v3 fica curta (~70 s), e o gancho
+perde a pausa («Se o seu nome é Maria, você tem nome de rebelde» de uma vez, acusação antes de 2 s). No vídeo: o
+quadro 0 já com a placa «MARIA = REBELDE?» grande e a Maria em ação, sem zoom de entrada nem quadro vazio.
+
 ### Texto pra colar no ElevenLabs (v3, com tags) — ~215 palavras ≈ 72 s
 
-[deadpan] Se o seu nome é Maria… [short pause] você tem nome de rebelde. [mischievously] A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés… [deadpan] e pegou sete dias de castigo.
+[deadpan] Se o seu nome é Maria, você tem nome de rebelde. [mischievously] A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés… [deadpan] e pegou sete dias de castigo.
 
 [amused] Juliana: a da primeira barba. [deadpan] E o Júlio mais famoso, o César… era careca.
 
