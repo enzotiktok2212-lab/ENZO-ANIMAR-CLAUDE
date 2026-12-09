@@ -10,3 +10,5 @@ plugins/**/review/
 
 # reference media and anything derived from it stays local
 references/
+pieces/**/review/
+pieces/**/index.html

@@ -1,0 +1,9 @@
+{
+  "name": "krakatoa-10s",
+  "title": "Krakatoa 1883 — prueba de 10 s",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "duration": 10.85 },
+  "storyFormat": "lore short: hook + escalation + payoff, hard cuts on the voice",
+  "style": "silueta-neon",
+  "voice": { "file": "voice/voice.wav", "music": -13 },
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+}

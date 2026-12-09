@@ -1,0 +1,4 @@
+{ "lead": 0.3, "tail": 1.0, "lines": [
+  { "id": "hook", "text": "En mil ochocientos ochenta y tres, un volcán explotó tan fuerte, que lo escucharon a casi cinco mil kilómetros.", "file": "hook.wav", "after": 0.3 },
+  { "id": "wave", "text": "Y su onda de choque le dio la vuelta a la Tierra... cuatro veces.", "file": "wave.wav", "after": 0.3 }
+] }
