@@ -28,7 +28,47 @@ Leandro (homem-leão), Manoel (Deus conosco).
 | meio (~65 s) | lista cansando | mini-gancho: «duas histórias de amor… e nenhuma termina bem» |
 | fim | — | pergunta direta pra comentar o nome |
 
-## Roteiro v4 (vigente, 2026-12-09) — mais retentivo no meio
+## Roteiro v5 (vigente, 2026-12-09) — sem anúncios
+
+Correção do usuário sobre a v4: **nunca pedir pra ficar nem insinuar que tem algo no final** («fica até o final»,
+«o próximo é o mais injusto», «duas histórias de amor… nenhuma termina bem»). O público não gosta de ser segurado e
+sai. Regra pra todos os episódios: nada de frases que anunciam; toda frase entrega informação ou piada na hora.
+
+Leitura das curvas: a perda contínua acontece a cada frase que não paga nada. Então: cada nome paga a piada em ≤3 s,
+os nomes mais fortes logo depois do gancho (Juliana, Luís), nenhuma frase de preparação, ~67 s no total.
+«E os grandes?» fica (é uma pergunta que já é respondida na hora, como no Silva).
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~200 palavras ≈ 67 s
+
+[deadpan] Se o seu nome é Maria, você tem nome de rebelde. [mischievously] A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés… [deadpan] e pegou sete dias de castigo.
+
+[amused] Juliana: a da primeira barba. [deadpan] E o Júlio mais famoso, o César… era careca.
+
+[impressed] Luís e Clóvis: o mesmo nome. [dramatic] Dezoito reis Luís na França… [deadpan] e o décimo sexto perdeu a cabeça.
+
+[curious] Sabe aquele Lucas que você conhece? [deadpan] Lucas vem da Lucânia… [amused] ou seja, é o do interior.
+
+[amused] Felipe: amigo dos cavalos. [short pause] Só dos cavalos.
+
+[impressed] Patrícia: a elite de Roma. [dramatic] Só que o São Patrício… [deadpan] foi vendido como escravo.
+
+[mischievously] Camila: a ajudante do sacerdote. [amused] A estagiária do templo.
+
+[curious] E Jorge? [deadpan] Lavrador. [short pause] [impressed] Sim, aquele que mata dragão.
+
+Bárbara: a estrangeira. [deadpan] Pros gregos, estrangeiro só falava «bar, bar, bar».
+
+[mysterious] Vanessa nem existia. [informative] Um escritor inventou o nome pra uma moça apaixonada por ele… [mischievously] e nunca casou com ela.
+
+[warm] Beatriz: a que traz felicidade. [deadpan] O Dante escreveu um livro inteiro pra ela… e ela casou com um banqueiro.
+
+[excited] E os grandes? [fast] Gabriel, Rafael, Daniel, Manoel… [impressed] esse «el» no final quer dizer Deus. [amused] E o Miguel nem afirma: pergunta. «Quem é como Deus?» [deadpan] Ninguém.
+
+[warm] Milhões de brasileiros carregam Deus no nome… [short pause] [deadpan] e outras doze milhões… são rebeldes.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+## Roteiro v4 (rejeitado: anúncios e «fica até o final»)
 
 Pedido do usuário: nas curvas (Silva e Nomes 2) a gente vai saindo aos poucos o vídeo todo; o roteiro tem que segurar
 também no meio. O que entra (o Silva não tinha nada disso: era só lista):
