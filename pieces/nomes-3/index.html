@@ -7278,19 +7278,19 @@ function drawCover(cv) {
   { const R = RNG('sand'); ctx.fillStyle = 'rgba(255,240,200,0.75)'; for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(R.r(0, W), R.r(1100, 1800), R.r(2, 5), 0, TAU); ctx.fill(); } }
   // ---- the boards: MARIA big in the middle, the two others over their owners
   const board = (x, y, name, sub, rot, k) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); svBoard(name, sub, Math.max(380, cbTextW(sub, 46) + 110), 180, {}, 0); ctx.restore(); };
-  for (const [x, y] of [[400, 520], [680, 520]]) cbLine([[x, 470], [x, 545]], { w: 7, c: '#5a3a26' });
-  board(540, 540, 'MARIA', '= REBELDE', 0, 1.08);
-  board(205, 790, 'JULIANA', '= BARBA', -0.06, 0.76);
-  board(860, 780, 'JORGE', '= LAVRADOR', 0.06, 0.74);
+  for (const [x, y] of [[400, 0], [680, 0]]) cbLine([[x, 510], [x, 605]], { w: 7, c: '#5a3a26' });
+  board(540, 600, 'MARIA', '= REBELDE', 0, 1.08);
+  board(200, 870, 'JULIANA', '= BARBA', -0.06, 0.72);
+  board(800, 870, 'JORGE', '= LAVRADOR', 0.05, 0.7);
   // ---- title plaque, level and centred on x = 540
-  ctx.save(); ctx.translate(540, 330);
-  ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#2f5a8a'; ctx.beginPath(); ctx.roundRect(-490, -120, 980, 240, 44); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); ctx.translate(540, 400);
+  ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#2f5a8a'; ctx.beginPath(); ctx.roundRect(-440, -120, 880, 240, 44); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.stroke();
-  ctx.save(); ctx.setLineDash([18, 14]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.roundRect(-462, -92, 924, 184, 32); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.setLineDash([18, 14]); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.roundRect(-412, -92, 824, 184, 32); ctx.stroke(); ctx.restore();
   ctx.font = `104px Lilita, ${CB.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
-  for (const [str, y, c] of [['O QUE O SEU NOME', -14, '#ffffff'], ['QUERIA DIZER?', 86, '#ffd23f']]) { const m = ctx.measureText(str).width, k = Math.min(1, 880 / m); ctx.save(); ctx.scale(k, k); ctx.lineWidth = 18; ctx.strokeStyle = '#14243a'; ctx.strokeText(str, 0, y / k); ctx.fillStyle = c; ctx.fillText(str, 0, y / k); ctx.restore(); }
+  for (const [str, y, c] of [['O QUE O SEU NOME', -14, '#ffffff'], ['QUERIA DIZER?', 86, '#ffd23f']]) { const m = ctx.measureText(str).width, k = Math.min(1, 790 / m); ctx.save(); ctx.scale(k, k); ctx.lineWidth = 18; ctx.strokeStyle = '#14243a'; ctx.strokeText(str, 0, y / k); ctx.fillStyle = c; ctx.fillText(str, 0, y / k); ctx.restore(); }
   ctx.restore();
-  for (const x of [130, 950]) cbLine([[x, 0], [x, 212]], { w: 7, c: '#5a3a26' });
+  for (const x of [170, 910]) cbLine([[x, 0], [x, 282]], { w: 7, c: '#5a3a26' });
   const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1300); v.addColorStop(0, 'rgba(40,20,10,0)'); v.addColorStop(1, 'rgba(40,20,10,0.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   STYLE.post();
 }
