@@ -66,8 +66,8 @@ function may(x, y, h, o = {}) { krFigure(x, y, h, { hair: 'pigtails', brooch: 1,
 function silka(x, y, h, o = {}) { krFigure(x, y, h, { rim: KR.red, hair: 'long', axe: true, axeGlint: true, ...o }); }
 function axeShape(x, y, s, rot, glint = KR.red) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-  ctx.fillStyle = '#0a0c10'; ctx.beginPath(); ctx.roundRect(-4, -70, 8, 140, 4); ctx.fill();
-  krFacets([[2, -70], [52, -92], [64, -40], [2, -34]], '#3a4352', 'axeblade', { cell: 18, edges: false });
+  const hg = ctx.createLinearGradient(-4, 0, 4, 0); hg.addColorStop(0, '#1a110a'); hg.addColorStop(0.4, '#6b4a2e'); hg.addColorStop(1, '#22160c'); ctx.fillStyle = hg; ctx.beginPath(); ctx.roundRect(-4, -70, 8, 140, 4); ctx.fill();
+  krFacets([[2, -70], [52, -92], [64, -40], [2, -34]], '#7d8a9c', 'axeblade', { cell: 18, edges: false, lit: 0.45 });
   ctx.strokeStyle = glint; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(52, -92); ctx.lineTo(64, -40); ctx.stroke();
   ctx.restore(); krGlow(x, y, 90 * s, 'rgba(255,60,60,0.35)');
 }
@@ -144,7 +144,7 @@ SC.kills = (lt, d) => {
   hud('LIVE · 50. HUNGERSPIELE · VICTOR');
 };
 SC.axtDreht = (lt, d) => {
-  fillAll('#06080d'); krGlow(540, 900, 700, 'rgba(160,30,40,0.35)'); krMotes('ax', 60, 'rgba(255,120,120,0.6)', { size: 3 });
+  fillAll('#0b0608'); krGlow(540, 900, 900, 'rgba(200,40,50,0.55)'); krGlow(300, 500, 600, 'rgba(255,200,170,0.25)'); krMotes('ax', 60, 'rgba(255,120,120,0.6)', { size: 3 });
   for (let k = 4; k >= 0; k--) { ctx.save(); ctx.globalAlpha = k ? 0.12 : 1; axeShape(540, 900, 3.2, lt * 2.2 - k * 0.12 + 0.4); ctx.restore(); }
   hud('LIVE · 50. HUNGERSPIELE');
 };

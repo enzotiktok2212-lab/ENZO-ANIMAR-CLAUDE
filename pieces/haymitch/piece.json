@@ -1,10 +1,31 @@
 {
-  "name": "haymitch",
-  "title": "Wie Haymitch die 50. Hungerspiele gewann",
-  "format": { "width": 1080, "height": 1920, "fps": 24, "duration": 106.5 },
-  "storyFormat": "lore short: hook, the world's rule, the discovery, the payoff, the price, the callback; a cut every ~2s on the voice",
-  "style": "cristal",
-  "voice": { "file": "voice/voice.wav", "music": -15 },
-  "music": { "file": "audio/music.wav", "start": 0, "gain": 0, "fade": 1.5 },
-  "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} }
+ "name": "haymitch",
+ "title": "Wie Haymitch die 50. Hungerspiele gewann",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "duration": 106.5
+ },
+ "storyFormat": "lore short: hook, the world's rule, the discovery, the payoff, the price, the callback; a cut every ~2s on the voice",
+ "style": "cristal",
+ "voice": {
+  "file": "voice/voice.wav",
+  "music": -15
+ },
+ "music": {
+  "file": "audio/music.wav",
+  "start": 20,
+  "gain": 0,
+  "fade": 1.5
+ },
+ "review": {
+  "safe": {
+   "top": 240,
+   "bottom": 420,
+   "right": 140
+  },
+  "refs": {}
+ },
+ "credits": "Sound effects: \"Oculus Audio Pack 01\" by Oculus VR, LLC, CC BY 4.0; editin-labs free-sound-effects-for-video, CC0."
 }

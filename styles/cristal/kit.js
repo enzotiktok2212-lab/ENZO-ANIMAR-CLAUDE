@@ -34,7 +34,7 @@ function krGlow(x, y, r, c, a = 1) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
 }
-function krSun(x, y, r, c = '#fff8ec') { krGlow(x, y, r * 6, 'rgba(255,240,220,0.45)'); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+function krSun(x, y, r, c = '#fff8ec') { krLight(x, y); krRays(x, y); krGlow(x, y, r * 6, 'rgba(255,240,220,0.45)'); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
 
 // ---- the faceted crystal fill: a jittered triangle mesh clipped to outline P, each facet shaded by a fake normal
 function krFacets(P, base, key, o = {}) {
@@ -80,33 +80,101 @@ function krMirror(y, fn, a = 0.45, tint = 'rgba(10,20,35,0.35)') {
   ctx.restore();
 }
 
-// ---- silhouettes: one figure with poses. pose: { legL, legR, armL, armR (radians from down), lean, crouch }
+// ---- light: the key light of the frame (set by krSun / krLight). Figures take their rim and shadow from it.
+let KR_LIGHT = null;
+function krLight(x, y, c) { KR_LIGHT = { x, y, c }; }
+// god rays from a light, slowly turning (additive)
+function krRays(x, y, len = 1600, a = 0.07, c = '255,236,205', n = 11) {
+  const R = RNG('rays', Math.round(x + y)); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const ang = R.r(0.2, Math.PI - 0.2) + Math.sin(TT * 0.15 + i) * 0.05, w = R.r(0.03, 0.09), k = a * (0.5 + 0.5 * Math.sin(TT * 0.7 + i * 1.7));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, len); g.addColorStop(0, `rgba(${c},${k})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang - w) * len, y + Math.sin(ang - w) * len); ctx.lineTo(x + Math.cos(ang + w) * len, y + Math.sin(ang + w) * len); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+
+// ---- figures: articulated silhouettes (7.5 heads tall), lit by KR_LIGHT: a warm rim on the light side, a cool
+//      bounce on the other, a soft volume gradient, a contact shadow and a cast shadow on the ground.
+//      pose angles: 0 hangs down, negative swings toward the side the figure faces (+x, or -x with flip).
+//      { legL, legR (thighs), kneeL, kneeR, armL, armR (upper arms), elL, elR (elbows), lean (torso, at the hip),
+//        crouch 0..1, head (tilt) }. The lowest foot is always put on the ground (y).
+function krCap(ax, ay, bx, by, w0, w1) { const g = Math.atan2(by - ay, bx - ax), H = Math.PI / 2; ctx.moveTo(ax + Math.cos(g + H) * w0 / 2, ay + Math.sin(g + H) * w0 / 2); ctx.arc(ax, ay, w0 / 2, g + H, g - H); ctx.arc(bx, by, w1 / 2, g - H, g + H); ctx.closePath(); }
+const krDir = (a) => [-Math.sin(a), Math.cos(a)];
+function krRig(p) {
+  const cr = p.crouch ?? 0, lean = p.lean ?? 0;
+  const hip = [0, -51 + cr * 4];
+  const leg = (side, a, k) => { const h = [hip[0] + side * 3.2, hip[1] + 1], d1 = krDir(a), kn = [h[0] + d1[0] * 24, h[1] + d1[1] * 24], a2 = a + k, d2 = krDir(a2); return { h, kn, an: [kn[0] + d2[0] * 24.5, kn[1] + d2[1] * 24.5], a2 }; };
+  const LL = leg(-1, (p.legL ?? 0.06) - cr * 1.0, p.kneeL ?? (0.06 + cr * 2.0)), LR = leg(1, (p.legR ?? -0.05) - cr * 0.9, p.kneeR ?? (0.05 + cr * 1.9));
+  const rot = ([x, y]) => { const dx = x - hip[0], dy = y - hip[1], c = Math.cos(lean), s = Math.sin(lean); return [hip[0] + dx * c - dy * s, hip[1] + dx * s + dy * c]; };
+  const sh = (side) => rot([side * 2 + 1.5, hip[1] - 31]);
+  const arm = (side, a, e) => { const s0 = sh(side), a1 = a + lean, d1 = krDir(a1), el = [s0[0] + d1[0] * 16.5, s0[1] + d1[1] * 16.5], a2 = a1 - e, d2 = krDir(a2); return { s: s0, el, wr: [el[0] + d2[0] * 15, el[1] + d2[1] * 15], a2 }; };
+  const AL = arm(-1, p.armL ?? 0.12, p.elL ?? 0.25), AR = arm(1, p.armR ?? -0.1, p.elR ?? 0.3);
+  const ground = Math.max(LL.an[1], LR.an[1]) + 3;
+  return { hip, LL, LR, AL, AR, rot, lean, ground, neck: rot([1.8, hip[1] - 35]), head: rot([2.6, hip[1] - 43.5]) };
+}
 function krFigure(x, y, h, o = {}) {
-  const s = h / 100, p = o.pose || {};
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s); ctx.rotate(p.lean ?? 0);
-  const cr = p.crouch ?? 0, hip = -44 + cr * 14;
-  const limb = (px, py, a, len, w) => { ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, len, w / 2); ctx.restore(); };
-  const shape = () => {
-    ctx.beginPath(); ctx.ellipse(0, hip - 44, 8.5, 9.5, 0, 0, TAU); ctx.fill();                       // head
-    ctx.beginPath(); ctx.moveTo(-9, hip - 33); ctx.lineTo(9, hip - 33); ctx.lineTo(10.5, hip + 2); ctx.lineTo(-10.5, hip + 2); ctx.closePath(); ctx.fill();   // torso
-    limb(-5, hip, p.legL ?? 0.04, 46 - cr * 6, 8); ctx.fill(); limb(5, hip, p.legR ?? -0.04, 46 - cr * 6, 8); ctx.fill();
-    limb(-9.5, hip - 30, p.armL ?? 0.18, 33, 6); ctx.fill(); limb(9.5, hip - 30, p.armR ?? -0.18, 33, 6); ctx.fill();
-    if (o.hair === 'messy') { const R = RNG('hair'); ctx.beginPath(); for (let i = 0; i < 9; i++) { const a = -Math.PI + i / 8 * Math.PI; ctx.moveTo(0, hip - 46); ctx.arc(Math.cos(a) * 8, hip - 48 + Math.sin(a) * 6, 4 + R.f() * 2, 0, TAU); } ctx.fill(); }
-    if (o.hair === 'pigtails') { ctx.beginPath(); ctx.ellipse(-11, hip - 40, 3.5, 8, 0.4, 0, TAU); ctx.ellipse(11, hip - 40, 3.5, 8, -0.4, 0, TAU); ctx.fill(); }
-    if (o.hair === 'braid') { limb(0, hip - 40, 0.25, 26, 5); ctx.fill(); }
-    if (o.hair === 'long') { ctx.beginPath(); ctx.roundRect(-10, hip - 50, 20, 24, 8); ctx.fill(); }
+  const p = o.pose || krIdle(TT + x * 0.013), s = h / 100, fl = o.flip ? -1 : 1, J = krRig(p), oy = -J.ground;
+  const L = KR_LIGHT || { x: x - 400, y: y - 900 }, side = Math.sign((L.x - x) * fl) || 1;   // the lit side, in figure space
+  const wind = Math.sin(TT * 2.3 + x * 0.01);
+  const hair = () => {
+    const [hx, hy] = J.head, tilt = (p.head ?? 0) + J.lean * 0.6;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(tilt);
+    ctx.moveTo(7, 0); ctx.ellipse(0, -1.2, 7.2, 7.4, 0, 0, TAU);        // the skull with hair cap
+    if (o.hair === 'messy') { const R = RNG('hairM'); for (let i = 0; i < 12; i++) { const a = -2.9 + i * 0.27, r = 6.6 + R.f() * 1.5, cx = Math.cos(a) * r - 0.8, cy = Math.sin(a) * r - 1.5 + (a > -0.6 ? 0 : 0); ctx.moveTo(cx + 3, cy); ctx.arc(cx, cy, 2.4 + R.f() * 1.4, 0, TAU); } }
+    if (o.hair === 'pigtails') { krCap(-6, -2, -9 + wind * 0.8, 9, 3.6, 2.4); krCap(-3, -6, -5 + wind, 10, 3.4, 2.2); }
+    if (o.hair === 'braid') { let px = -6, py = 0; for (let k = 0; k < 6; k++) { const nx = -7.5 + Math.sin(k * 0.7 + wind) * 0.8, ny = py + 4; ctx.moveTo(nx + 2.4, ny); ctx.arc(nx, ny, 2.4 - k * 0.15, 0, TAU); px = nx; py = ny; } }
+    if (o.hair === 'long') { ctx.moveTo(-6.5, -6); ctx.quadraticCurveTo(-10 + wind, 6, -8 + wind * 1.5, 16); ctx.lineTo(-1, 12); ctx.lineTo(2, -2); ctx.closePath(); }
+    ctx.restore();
   };
-  if (o.rim) { ctx.save(); ctx.translate(1.7, -1); ctx.fillStyle = o.rim; shape(); ctx.restore(); }
-  ctx.fillStyle = o.color || KR.sil; shape();
-  if (o.brooch) { ctx.restore(); krGlow(x + 2 * s, y + (hip - 22) * s, 18 * s, 'rgba(255,215,100,0.9)', o.brooch); ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = KR.gold; ctx.globalAlpha = o.brooch; ctx.beginPath(); ctx.arc(2, hip - 22, 2.6, 0, TAU); ctx.fill(); }
-  if (o.axe) { ctx.save(); ctx.translate(9.5, hip - 30); ctx.rotate(p.armR ?? -0.18); ctx.translate(0, 31); ctx.rotate(o.axeRot ?? 2.6); ctx.fillStyle = KR.sil; ctx.fillRect(-1.5, -30, 3, 34); krPoly([[-1, -30], [13, -36], [15, -20], [-1, -22]]); ctx.fill(); if (o.axeGlint) { ctx.strokeStyle = KR.red; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(13, -36); ctx.lineTo(15, -20); ctx.stroke(); } ctx.restore(); }
-  if (o.bow) { ctx.save(); ctx.translate(-9.5, hip - 30); ctx.rotate(p.armL ?? 0.18); ctx.translate(0, 30); ctx.strokeStyle = KR.sil; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, 24, -1.2, 1.2); ctx.stroke(); ctx.restore(); }
+  const shape = () => {
+    ctx.beginPath();
+    const { LL, LR, AL, AR } = J;
+    // legs (the far leg first is irrelevant for a silhouette), shoes
+    for (const G of [LL, LR]) { krCap(G.h[0], G.h[1], G.kn[0], G.kn[1], 8.2, 6.2); krCap(G.kn[0], G.kn[1], G.an[0], G.an[1], 6.2, 4.2);
+      const f = [Math.cos(G.a2 * 0.6), Math.sin(G.a2 * 0.6)]; krCap(G.an[0] - f[0] * 1.5, G.an[1] + 1, G.an[0] + f[0] * 7, G.an[1] + f[1] * 7 + 1.4, 4.6, 3.2); }
+    // torso (jacket to the hip), neck
+    const [a, b, c, d, e, f2, g] = [[-8.2, -31], [8.6, -31.5], [7.6, -16], [8.6, 2.5], [-8.4, 2.5], [-7.2, -16], [0, -34]].map(([u, v]) => J.rot([u + 1, J.hip[1] + v]));
+    ctx.moveTo(...a); ctx.quadraticCurveTo(g[0], g[1], b[0], b[1]); ctx.quadraticCurveTo(c[0] + 1.5, c[1], d[0], d[1]); ctx.lineTo(e[0], e[1]); ctx.quadraticCurveTo(f2[0] - 1, f2[1], a[0], a[1]); ctx.closePath();
+    krCap(J.neck[0], J.neck[1] + 3, J.head[0], J.head[1] + 2, 5.6, 5.2);
+    // head: skull, jaw and a nose toward the facing side
+    const [hx, hy] = J.head, tilt = (p.head ?? 0) + J.lean * 0.6, R2 = (u, v) => [hx + u * Math.cos(tilt) - v * Math.sin(tilt), hy + u * Math.sin(tilt) + v * Math.cos(tilt)];
+    ctx.moveTo(...R2(6.4, 0)); ctx.ellipse(hx, hy, 6.5, 7.6, tilt, 0, TAU);
+    ctx.moveTo(...R2(5.6, -1)); [R2(8.1, 1.4), R2(6.2, 2.6), R2(6.4, 4.4), R2(4.6, 7.6), R2(0, 7)].forEach((q) => ctx.lineTo(...q)); ctx.closePath();
+    // arms with hands
+    for (const A of [AL, AR]) { krCap(A.s[0], A.s[1], A.el[0], A.el[1], 6.4, 4.8); krCap(A.el[0], A.el[1], A.wr[0], A.wr[1], 4.8, 3.6); const d = krDir(A.a2); ctx.moveTo(A.wr[0] + 2.9, A.wr[1] + d[1] * 2); ctx.ellipse(A.wr[0] + d[0] * 2, A.wr[1] + d[1] * 2, 2.6, 3.1, A.a2, 0, TAU); }
+    hair(); ctx.fill('nonzero');
+  };
+  // ground shadows
+  if (o.shadow !== false && h < 900) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 22); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.save(); ctx.scale(1, 0.18); ctx.beginPath(); ctx.arc(0, 0, 22, 0, TAU); ctx.fill(); ctx.restore();
+    const cast = clamp((x - L.x) / Math.max(150, y - L.y), -2.2, 2.2);
+    ctx.transform(1, 0, -cast, -0.2, 0, 0); ctx.scale(fl, 1); ctx.translate(0, oy);
+    ctx.globalAlpha = 0.32; ctx.fillStyle = '#000'; shape(); ctx.restore();
+  }
+  const base = o.color || KR.sil;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * fl, s); ctx.translate(0, oy);
+  // cool bounce on the shadow side, then the warm rim on the light side
+  ctx.save(); ctx.translate(-side * 0.9, 0.2); ctx.fillStyle = o.bounce || 'rgba(120,160,220,0.35)'; shape(); ctx.restore();
+  ctx.save(); ctx.translate(side * 1.4, -0.6); ctx.fillStyle = o.rim || (L.c ?? 'rgba(255,226,190,0.7)'); shape(); ctx.restore();
+  const gr = ctx.createLinearGradient(side * 12, -90, -side * 12, -10);
+  gr.addColorStop(0, o.color ? krShade(o.color.startsWith('#') ? o.color : '#3a4458', 0.12) : '#141820'); gr.addColorStop(0.55, base); gr.addColorStop(1, o.color ? base : '#000000');
+  ctx.fillStyle = o.color && !o.color.startsWith('#') ? base : gr; shape();
+  const W2 = (q) => [x + q[0] * s * fl, y + (q[1] + oy) * s];
+  if (o.brooch) { ctx.restore(); const q = W2(J.rot([4.5, J.hip[1] - 24])); krGlow(q[0], q[1], 20 * s, 'rgba(255,215,100,0.9)', o.brooch); ctx.save(); ctx.fillStyle = KR.gold; ctx.globalAlpha = o.brooch; ctx.beginPath(); ctx.arc(q[0], q[1], 2.4 * s, 0, TAU); ctx.fill(); ctx.restore(); ctx.save(); ctx.translate(x, y); ctx.scale(s * fl, s); ctx.translate(0, oy); }
+  if (o.axe) { const A = J.AR; ctx.save(); ctx.translate(...A.wr); ctx.rotate(A.a2 + (o.axeRot ?? 2.6) - 2.6 + Math.PI); ctx.fillStyle = '#0b0d12'; ctx.fillRect(-1.3, -6, 2.6, 36); krPoly([[1, 22], [15, 18], [17, 34], [1, 30]]); ctx.fillStyle = '#2a313d'; ctx.fill(); if (o.axeGlint) { ctx.strokeStyle = KR.red; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(15, 18); ctx.lineTo(17, 34); ctx.stroke(); } ctx.restore(); }
+  if (o.bow) { const A = J.AL; ctx.save(); ctx.translate(...A.wr); ctx.rotate(A.a2 + Math.PI / 2); ctx.strokeStyle = '#0b0d12'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 18, 18, -Math.PI / 2 - 1.1, -Math.PI / 2 + 1.1); ctx.stroke(); ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(230,220,200,0.7)'; ctx.beginPath(); ctx.moveTo(Math.cos(-Math.PI / 2 - 1.1) * 18, 18 + Math.sin(-Math.PI / 2 - 1.1) * 18); ctx.lineTo(Math.cos(-Math.PI / 2 + 1.1) * 18, 18 + Math.sin(-Math.PI / 2 + 1.1) * 18); ctx.stroke(); ctx.restore(); }
   ctx.restore();
   if (o.hero) SPARK_AT = toScreen(x, y - h * 0.6);
 }
-// walk / run cycles
-const krWalk = (t, sp = 1, amp = 0.45) => { const a = Math.sin(t * TAU * sp) * amp; return { legL: a, legR: -a, armL: -a * 0.8 + 0.1, armR: a * 0.8 - 0.1 }; };
-const krRun = (t, sp = 1.8) => ({ ...krWalk(t, sp, 0.8), lean: 0.22 });
+// motion: breathing idle, walk and run cycles with knees and elbows (phase-correct, opposite arm/leg)
+const krIdle = (t, k = 1) => { const b = Math.sin(t * 1.7); return { legL: 0.07, legR: -0.06, kneeL: 0.06, kneeR: 0.08, armL: 0.1 + b * 0.025 * k, armR: -0.06 - b * 0.025 * k, elL: 0.2 + b * 0.03, elR: 0.28, head: Math.sin(t * 0.6) * 0.05 * k, lean: 0.02 + b * 0.012 * k }; };
+const krWalk = (t, sp = 1, amp = 0.45) => {
+  const f = t * TAU * sp, L = Math.sin(f), C = Math.cos(f);
+  return { legL: -L * amp, legR: L * amp, kneeL: 0.05 + amp * 1.5 * Math.max(0, C), kneeR: 0.05 + amp * 1.5 * Math.max(0, -C), armL: L * amp * 0.75, armR: -L * amp * 0.75, elL: 0.25 + Math.max(0, -L) * 0.35, elR: 0.25 + Math.max(0, L) * 0.35, lean: 0.05, head: 0.02 };
+};
+const krRun = (t, sp = 1.8) => { const f = t * TAU * sp, L = Math.sin(f), C = Math.cos(f), a = 0.8;
+  return { legL: -L * a - 0.15, legR: L * a - 0.15, kneeL: 0.3 + 1.7 * Math.max(0, C), kneeR: 0.3 + 1.7 * Math.max(0, -C), armL: L * 0.9, armR: -L * 0.9, elL: 1.5, elR: 1.5, lean: 0.3, head: -0.15 }; };
 
 // ---- the force field: invisible, except where it is struck: a ring of cyan triangles from (x, y)
 function krFieldHit(x, y, u, R0 = 520, key = 'fh') {
@@ -160,12 +228,12 @@ function krText(str, x, y, size, color, o = {}) {
   if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.stroke; ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.strokeText(str, x, y); }
   ctx.fillStyle = color; ctx.fillText(str, x, y); const w = ctx.measureText(str).width; ctx.restore(); return w;
 }
-const KR_CX = 490;   // the safe centre (left of the phone's right-side buttons)
+const KR_CX = 540;   // the frame centre (captions and labels are centred on the frame)
 function krCaption(words, t0, y = 1360) {
   const f = () => {
     const size = 88, k = 0.86 + 0.14 * EZ.back(clamp((TT - t0) / 0.13));
     ctx.save(); ctx.font = `900 ${size}px ${KR_FONT}`; const sp = size * 0.25, ws = words.map(([w]) => ctx.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1); ctx.restore();
-    const fit = Math.min(1, 820 / tot);
+    const fit = Math.min(1, 800 / tot);
     ctx.save(); ctx.translate(KR_CX, y); ctx.scale(k * fit, k * fit); let x = -tot / 2;
     words.forEach(([w, key], i) => { krText(w, x + ws[i] / 2, 0, size, key ? KR.yellow : KR.white, { stroke: 12, blur: 20 }); x += ws[i] + sp; });
     ctx.restore();
