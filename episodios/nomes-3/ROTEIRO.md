@@ -28,7 +28,64 @@ Leandro (homem-leão), Manoel (Deus conosco).
 | meio (~65 s) | lista cansando | mini-gancho: «duas histórias de amor… e nenhuma termina bem» |
 | fim | — | pergunta direta pra comentar o nome |
 
-## Roteiro v2 (vigente, 2026-12-09)
+## Roteiro v3 (vigente, 2026-12-09) — no ritmo do Silva
+
+Pedido do usuário: comparar com o roteiro do Silva (o primeiro dos sobrenomes, `pieces/sobrenomes/voice/script.txt`)
+e se apoiar no que for mais dinâmico.
+
+### Comparação
+| | Silva (sobrenomes 1) | Nomes 3 v2 |
+|---|---|---|
+| Duração / palavras | 67 s / 194 palavras | ~105 s / ~330 palavras |
+| Nomes | ~22 (um a cada ~3 s) | 12 (um a cada ~8 s) |
+| Formato de cada nome | «X: significado.» + uma piada de 3–6 palavras | 2–3 frases, minihistória com datas e números |
+| Ritmo | pares rápidos («Coelho: coelho. Bezerra: bezerro.») e «Sim, aquele Cabral» | blocos longos (Felipe = 35 palavras) |
+| Virada no fim | «E os grandes?» → regra «-es = filho de»: todo mundo confere o próprio nome | não tinha |
+| Fecho | volta ao gancho: «e outros milhões… moram no mato» (loop) | pergunta solta |
+
+**Mais dinâmico e mais interessante: o Silva.** Cada nome é uma surpresa e passa antes de cansar; a regra no final
+transforma a lista num padrão que o espectador aplica a si mesmo; o fecho volta ao gancho e o vídeo dá vontade de
+rever. A v3 copia isso: frase de significado + piada curta, um par rápido, um «Sim, aquele…», «E os grandes?» com a
+regra «-el = Deus», fecho que volta à Maria. Do Nomes 2 fica só a chamada curtíssima pra comentar no final.
+Sai o mini-gancho (no Silva o «E os grandes?» já faz esse papel). Entra Cecília; sai Leandro (continua guardado).
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~215 palavras ≈ 72 s
+
+[deadpan] Se o seu nome é Maria… [short pause] você tem nome de rebelde. [mischievously] A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés… [deadpan] e pegou sete dias de castigo.
+
+[amused] Juliana: a da primeira barba. [deadpan] E o Júlio mais famoso, o César… era careca.
+
+Lucas: o da Lucânia. [deadpan] Ou seja… o do interior.
+
+[impressed] Luís e Clóvis: o mesmo nome. [dramatic] Dezoito reis Luís na França… [deadpan] e o décimo sexto perdeu a cabeça.
+
+[amused] Felipe: amigo dos cavalos. [short pause] Só dos cavalos.
+
+Patrícia: a da elite de Roma. [dramatic] E o São Patrício? [deadpan] Foi vendido como escravo.
+
+[mischievously] Camila: a ajudante do sacerdote. [amused] A estagiária do templo.
+
+Jorge: lavrador. [short pause] [impressed] Sim, aquele que mata dragão.
+
+[whispers] Cecília… cega. [informative] Apelido de Roma que grudou por dois mil anos.
+
+Bárbara: a estrangeira. [deadpan] Pros gregos, estrangeiro só falava «bar, bar, bar».
+
+[mysterious] Vanessa nem existia. [informative] Um escritor inventou o nome pra uma moça apaixonada por ele… [mischievously] e nunca casou com ela.
+
+[warm] Beatriz: a que traz felicidade. [deadpan] O Dante escreveu um livro inteiro pra ela… e ela casou com um banqueiro.
+
+[excited] E os grandes?
+
+Gabriel: Deus é a minha força. Rafael: Deus cura. Daniel: Deus é meu juiz. Miguel: quem é como Deus? [deadpan] Ninguém.
+
+[impressed] Esse «el» no final quer dizer Deus.
+
+[warm] Então milhões de brasileiros carregam Deus no nome… [short pause] [deadpan] e outras doze milhões… são rebeldes.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+## Roteiro v2 (substituído)
 
 Pedido do usuário: abrir com Maria (o nome mais comum, ~12 milhões, puxa mais público). «Amarga» já foi usado
 nos Nomes 1 e 2, então o gancho novo é a outra teoria do nome (hebraico mrh, «rebeldia») + Miriam, irmã de Moisés.
@@ -114,6 +171,7 @@ Júlia/Juliana passa pro 2º lugar.
 | Fecho | E O SEU? | pergaminho em branco + caneta de pena esperando |
 
 ## Fatos (pra conferir)
+- Cecília: do nome de família romano Caecilius, tradicionalmente ligado a caecus, «cego».
 - Maria: do hebraico Miryam, de origem incerta; uma das teorias liga à raiz mrh/mry, «rebeldia» (outras: «amarga»,
   «amada», egípcio mry). Miriam, irmã de Moisés, critica o irmão junto com Arão e fica sete dias fora do acampamento
   (Números 12).
