@@ -76,8 +76,9 @@ def W(sc, w, nth=0):
     raise KeyError(w)
 
 SCENE_T = []   # every scene sound's time: a transition sound is skipped when one is close (never two hits at once)
+BOOST = 4.0   # the second cut was judged too quiet: every scene sound +4 dB
 def S_(name, t, db=-14.0, **k):
-    SCENE_T.append(t); place(name, t, db, **k)
+    SCENE_T.append(t); place(name, t, db + BOOST, **k)
 def bed(name, t0, t1, db, fade=0.4):
     """a looped ambience between t0 and t1 (6 s takes, crossfaded) — not counted as a hit"""
     t = t0; k = 0
@@ -205,6 +206,24 @@ S_(I + 'cymbal-crash-hit', WT('rebeldes', 72.8) - 0.05, -23, dur=1.0, fade_out=0
 S_(L + 'protest-crowd-shouting', WT('rebeldes', 72.8) + 0.1, -29, dur=0.7, fade_out=0.3)
 S_(P + 'suction-cup-pop', WT('seu', 73.8) + 0.05, -20)
 S_(NA + 'notification-ping-1', WT('Comenta', 74.1) + 0.05, -20)
+
+
+# ---------------------------------------------------------------- v2: the new actions of the Maria opening
+S_(BX + 'flash-powder-poof', 0.0, -18, dur=0.6)
+S_(I + 'body-drop-on-floor', 0.28, -18)
+S_(I + 'plate-smash-hit', WT('rebelde', 2.6) + 0.0, -15)
+S_(BX + 'thunder-crack-boom', WT('Moisés', 6.6) - 0.08, -15, dur=1.6, fade_out=0.5)
+for k in range(7): S_(WH + 'quick-game-swish-%d' % (1 + k % 3), WT('sete', 7.9) - 0.15 + k * 0.155, -21, pan=-0.5 + 0.16 * k, dur=0.4, peak_at=True)
+# ---------------------------------------------------------------- v2: EVERY entrance and EVERY hit of src/n3-energy.js has its sound
+ENT = {'drop': [(WH + 'spinning-fly-by-whoosh', 0.12, -19, True), (I + 'body-drop-on-floor', 0.34, -17, False)],
+       'slide': [(WH + 'quick-swipe-transition', 0.14, -17, True), (WH + 'fast-whoosh-sword', 0.16, -24, True)],
+       'spring': [(C + 'boing-jump-short', 0.08, -18, False), (P + 'cork-pop-single', 0.22, -20, False)]}
+for e in meta.get('entries', []):
+    for name, dt, db, pk in ENT[e['kind']]: S_(name, e['t'] + dt, db - BOOST, dur=0.9, fade_out=0.15, peak_at=pk)
+HIT = {3: [(BX + 'sub-boom-short', -15), (I + 'punch-impact-dry', -17)], 2: [(I + 'punch-impact-dry', -19), (WH + 'whip-whoosh-snap', -24)], 1: [(P + 'pluck-pop', -22)]}
+for h in meta.get('hits', []):
+    for name, db in HIT[h['k']]: S_(name, h['t'] - 0.01, db - BOOST, dur=1.2, fade_out=0.2, peak_at=(name.startswith(WH)))
+print(f"v2: {len(meta.get('entries', []))} entrances, {len(meta.get('hits', []))} hits with sound")
 
 # ---------------------------------------------------------------- transitions: EVERY transition gets its own sound
 # (the hard cuts inside a name stay dry, so the transitions read as chapter marks). One family per type, never the

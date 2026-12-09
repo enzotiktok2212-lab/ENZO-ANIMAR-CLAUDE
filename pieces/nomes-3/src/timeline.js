@@ -81,6 +81,7 @@ function aimShot(i) {
   try { SCENES[sc](p); } catch (e) { /* real frame shows errors */ }
   let F = globalThis.FOCUS; globalThis.FOCUS = keepF; ctx = saved; TT = keepT; E0 = keepE; DEFER = keepD;
   const ck = (SCENE_CAM[sc] || {}).closeKey; if (ck && p.setup % 2 === 0 && F.some((f) => f.key === ck)) F = F.filter((f) => f.key === ck);
+  else if (p.setup % 2 === 0 && F.length > 1 && !(SCENE_CAM[sc] || {}).wide) { const big = F.reduce((a, f) => (f.r > a.r ? f : a)); F = [big]; }   // even shots: close on the main character
   AIM[i] = F.length ? { x: F.reduce((a, f) => a + f.x, 0) / F.length, y: F.reduce((a, f) => a + f.y, 0) / F.length, r: Math.max(...F.map((f) => f.r)) } : null;
   return AIM[i];
 }
@@ -90,7 +91,7 @@ function shotCam(i, t) {
   if (c.fixed) return { z: 1, p: [540, 960], to: [540, 960], rot: 0 };
   const u = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0)));
   const close = p.setup % 2 === 0;
-  const z1 = (c.z1 ?? 0.9) * 1.1;   // characters read big, as in sobrenomes
+  const z1 = (c.z1 ?? 0.9) * 1.2;   // characters read big, as in sobrenomes
   let z = close ? (c.z2 ?? z1 * 1.3) : z1, rot = 0, dx = 0, dy = 0;
   const A = aimShot(i);
   let f = [540, 960], to = [540, 960];
@@ -102,8 +103,8 @@ function shotCam(i, t) {
     f = [A.x, A.y]; to = [540, ty];
   }
   const mv = MOVES[(i * 5 + p.setup) % MOVES.length];
-  if (mv === 'push') z *= 1 + 0.1 * u;
-  else if (mv === 'pull') z *= 1.1 - 0.1 * u;
+  if (mv === 'push') z *= 1 + 0.16 * u;
+  else if (mv === 'pull') z *= 1.16 - 0.16 * u;
   else if (mv === 'panR') { z *= 1.06; dx = 45 - 90 * u; }
   else if (mv === 'panL') { z *= 1.06; dx = -45 + 90 * u; }
   else if (mv === 'tilt') { z *= 1.06; dy = 35 - 55 * u; }

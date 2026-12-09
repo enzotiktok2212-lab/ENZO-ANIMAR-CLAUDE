@@ -11,62 +11,96 @@ const slideIn = (lt, t0, x0, x1, d = 0.5) => lerp(x0, x1, EZ.o3(clamp((lt - t0) 
 const daySky = () => s5Grad(['#7fc8f8', '#b8e2ff', '#fff2d0']);
 
 // ================================================================ 1 «Se o seu nome é Maria, você tem nome de rebelde.»
-// the desert camp at noon: tents, a camel, Israelites; Maria plants her feet, arms crossed, chin up; on «rebelde» she
-// stomps, the dust flies, the stamp REBELDE slams. The sign MARIA = REBELDE? is up from the very first frame.
-scene('mariaRebelde', { z1: 0.95, ty: 930 }, (p, lt) => {
-  const tR = cue(p, 'rebelde'), tM = cue(p, 'Maria');
+// frame 0 is already ACTION: Maria bursts out of her tent (the flaps fly open, dust) and lands facing us; on «Maria» she
+// plants her fists on her hips; second shot, close: she lifts a clay jar over her head and on «rebelde» SMASHES it on
+// the ground — shards fly, the ground cracks, the camel and the Israelites jump, REBELDE slams in.
+function n3Jar(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  cbShape(cbP.smooth([[-40, -120], [40, -120], [50, -95], [95, -40], [85, 30], [40, 60], [-40, 60], [-85, 30], [-95, -40], [-50, -95]]), '#d8834a', { bb: [-120, 60], shade: 10, lw: 6 });
+  cbShape(cbP.rr(-55, -140, 110, 28, 10), '#c4703a', { flat: true, shade: 0, lw: 5 }); cbLine([[-80, -30], [80, -30]], { w: 6, c: '#a85a2a' }); ctx.restore(); }
+function n3Shards(x, y, q, seed = 'sh') { const R = RNG(seed); for (let i = 0; i < 12; i++) { const a = -Math.PI * R.r(0.05, 0.95), v = R.r(300, 700), px = x + Math.cos(a) * v * q, py = y + Math.sin(a) * v * q + 900 * q * q;
+  ctx.save(); ctx.translate(px, py); ctx.rotate(q * R.r(-12, 12)); cbShape(cbP.poly([[-18, -10], [16, -14], [10, 14], [-12, 10]]), i % 3 ? '#d8834a' : '#a85a2a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); } }
+function n3Crack(x, y, k) { if (k <= 0) return; const R = RNG('cr' + x); for (let j = 0; j < 5; j++) { let px = x, py = y; const pts = [[px, py]]; const a = (j / 4 - 0.5) * 2.6; for (let s = 0; s < 4; s++) { px += Math.cos(a) * 70 * k + R.n(20); py += Math.sin(Math.abs(a)) * 14 * k + R.n(8); pts.push([px, py]); } cbLine(pts, { w: 7, c: '#6a3a1a' }); } }
+scene('mariaRebelde', { z1: 0.95, ty: 930, z2: 1.25 }, (p, lt) => {
+  const tR = cue(p, 'rebelde'), tM = cue(p, 'Maria'), first = p.setup === 1;
+  const smash = lt - tR + 0.06;
   pl(0.2, () => { daySky(); s5Sun(860, 300, 90, lt); n3Dunes(1080, lt); });
   pl(1, () => {
-    n3Tent(160, 1150, 0.9, '#c8a46a'); n3Tent(900, 1120, 0.8, '#c4553a', '#f2c27a'); s4Camel(980, 1300, 0.55, lt);
     s5Ground(1300, '#e8b06a', '#d89448', {});
-    hum(190, G - 40, 0.72, P_(N3.hebrew(0), { focus: null, eyes: lt > tR ? 'wide' : 'open', mouth: lt > tR ? 'o' : 'smile', arms: lt > tR ? ['up', 'down'] : ['hold', 'down'] }));
-    hum(880, G - 40, 0.72, P_(N3.hebrew(1), { focus: null, eyes: lt > tR ? 'wide' : 'happy', mouth: lt > tR ? 'o' : 'smile', arms: lt > tR ? ['down', 'up'] : ['down', 'hip'], flip: true }));
-    const st = lt > tR;
-    hum(540, G + 20, 0.98, P_(N3.maria, { focus: 'mar', eyes: st ? 'happy' : 'open', mouth: st ? 'smirk' : (lt > tM && lt < tM + 0.5 ? 'o' : 'smile'), brows: st ? -0.6 : -0.2,
-      arms: st ? ['cross', 'cross'] : (lt < tM ? ['hip', 'hip'] : ['point', 'hip']), lean: st ? -0.08 : 0, jump: hopAt(lt, tR - 0.25, 70, 0.4) + hop1(lt, 4, 3) }));
-    if (lt > tR) s5Dust(lt - tR, 360, 720, G - 40, G + 20, 14, '#f2d8a8');
+    if (first) {
+      // the tent she bursts out of
+      n3Tent(540, 1230, 1.25, '#c8a46a');
+      const fo = EZ.o3(clamp(lt / 0.25)); for (const sd of [-1, 1]) { ctx.save(); ctx.translate(540 + sd * 40, 900); ctx.rotate(sd * (0.15 + 1.1 * fo) - sd * Math.sin(lt * 9) * 0.08 * fo); cbShape(cbP.poly([[0, 0], [sd * 150, 330], [0, 330]]), '#b8945a', { flat: true, shade: 0, lw: 6 }); ctx.restore(); }
+      s4Camel(940, 1310, 0.6, lt);
+      hum(130, G - 40, 0.74, P_(N3.hebrew(0), { focus: null, eyes: 'wide', mouth: 'o', arms: ['up', 'down'], jump: hopAt(lt, 0.05, 80, 0.4) }));
+      const u = EZ.o3(clamp(lt / 0.28)), land = lt > 0.28;
+      hum(540, lerp(G - 160, G + 30, u), lerp(0.7, 1.05, u), P_(N3.maria, { focus: 'mar', eyes: lt > tM ? 'happy' : 'wide', mouth: lt > tM - 0.1 ? 'smirk' : 'shout', brows: -0.6,
+        arms: lt > tM - 0.05 ? ['hip', 'hip'] : (land ? ['point', 'up'] : ['up', 'up']), lean: land ? 0 : -0.15, jump: hopAt(lt, tM - 0.05, 50, 0.3) }));
+      if (lt < 0.6) n3Puff(540, G + 30, 1.1, clamp(lt / 0.6));
+      if (lt < 0.25) { ctx.save(); ctx.globalAlpha = 0.8; for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; cbLine([[540 + Math.cos(a) * 300, 900 + Math.sin(a) * 300], [540 + Math.cos(a) * 520, 900 + Math.sin(a) * 520]], { w: 12, c: '#ffffff' }); } ctx.restore(); }
+    } else {
+      n3Tent(150, 1150, 0.9, '#c8a46a'); n3Tent(930, 1120, 0.8, '#c4553a', '#f2c27a');
+      s4Camel(960, 1310 + (smash > 0 && smash < 0.4 ? -Math.sin(smash / 0.4 * Math.PI) * 120 : 0), 0.55, lt);
+      for (const [i, x] of [[0, 170], [1, 860]]) hum(x, G - 40, 0.72, P_(N3.hebrew(i), { focus: null, eyes: smash > 0 ? 'wide' : 'happy', mouth: smash > 0 ? 'o' : tk(lt, 0.5, 5 + i),
+        arms: smash > 0 ? ['up', 'up'] : (i ? ['hold', 'hip'] : ['hip', 'hold']), flip: i === 1, lean: smash > 0 ? (i ? 0.15 : -0.15) : 0 }));
+      n3Crack(540, G + 40, clamp(smash / 0.15));
+      const up = smash < 0;
+      const g = hum(540, G + 20, 1.0, P_(N3.maria, { focus: 'mar', eyes: up ? 'open' : 'happy', mouth: up ? 'shout' : 'smirk', brows: -0.8,
+        arms: up ? ['up', 'up'] : (smash < 0.35 ? ['down', 'down'] : ['cross', 'cross']), lean: up ? -0.06 : 0.04, walk: up && lt < 0.6 ? 1.2 : 0, jump: up ? hop1(lt, 8, 5) : hopAt(lt, tR + 0.25, 40, 0.3) }));
+      if (up) n3Jar(540, g.top - 70, 1.0, Math.sin(lt * 6) * 0.08);
+      else if (smash < 0.12) n3Jar(540, lerp(g.top - 70, G - 40, smash / 0.12), 1.0, smash * 6);
+      else { n3Shards(540, G - 40, clamp((smash - 0.12) / 0.9)); s5Dust(lt - tR, 300, 780, G - 140, G + 20, 18, '#f2d8a8'); }
+    }
   });
-  if (lt > tR - 0.05) fx(() => cbStamp('REBELDE', 540, 700, 110, clamp((lt - tR + 0.05) / 0.25), '#e0403a', -0.12));
-  flashOver(lt, tR, 0.18, 0.4);
+  if (!first && smash > 0) fx(() => cbStamp('REBELDE', 540, 560, 120, clamp(smash / 0.2), '#e0403a', -0.12));
+  if (!first) flashOver(lt, tR, 0.18, 0.5);
   sign('MARIA', '= REBELDE?', lt, -1);
 });
 // ================================================================ 2 «A primeira Maria da Bíblia falou mal do próprio irmão, o Moisés…»
-// by the tents: Maria leans to Aarão and whispers behind her hand (blá blá bubbles); Moisés, with the staff and the
-// tablets, has his back to them — on «Moisés» he turns round and catches her
-scene('mariaFofoca', { z1: 0.72, ty: 930 }, (p, lt) => {
-  const tF = cue(p, 'falou'), tMo = cue(p, 'Moisés'), turned = lt > tMo - 0.1;
+// by the tents: Maria gossips into Aarão's ear (blá blá bubbles pour out); on «Moisés» the sky goes dark, a LIGHTNING
+// bolt cracks behind him, he spins round with the tablets up — Maria and Aarão jump into each other's arms
+function n3Bolt(x, y, s, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; cbGlow(x, y + 300 * s, 420 * s, '#fff6a0', 0.7);
+  cbShape(cbP.poly([[x - 30 * s, y], [x + 60 * s, y], [x + 10 * s, y + 220 * s], [x + 80 * s, y + 220 * s], [x - 40 * s, y + 560 * s], [x - 5 * s, y + 300 * s], [x - 70 * s, y + 300 * s]]), '#fff27a', { flat: true, shade: 0, lw: 7 }); ctx.restore(); }
+scene('mariaFofoca', { z1: 0.8, ty: 930, closeKey: 'mar' }, (p, lt) => {
+  const tF = cue(p, 'falou'), tMo = cue(p, 'Moisés'), turned = lt > tMo - 0.1, sk = turned ? clamp(1 - (lt - tMo) / 1.2) : 0;
   pl(0.2, () => { s5Grad(['#ffb46a', '#ffd89a', '#fff2d0']); n3Dunes(1060, lt); });
   pl(1, () => {
     n3Tent(540, 1180, 1.1, '#c8a46a');
+    if (turned) { ctx.save(); ctx.fillStyle = `rgba(40,20,70,${0.55 * sk})`; ctx.fillRect(-1000, -1000, 3200, 2400); ctx.restore(); n3Bolt(880, -40, 1.1, (Math.floor((lt - tMo) * 20) % 2 ? 1 : 0.6) * clamp(1 - (lt - tMo) / 0.7)); }
     s5Ground(1300, '#e8b06a', '#d89448', {});
-    hum(60, G, 0.86, P_(N3.aarao, { focus: 'aar', eyes: turned ? 'wide' : 'happy', mouth: turned ? 'o' : tk(lt, 0.4, 5), arms: turned ? ['up', 'up'] : ['hold', 'down'], lean: turned ? -0.1 : 0.12 }));
-    hum(470, G, 0.9, P_(N3.maria, { focus: 'mar', eyes: turned ? 'wide' : 'happy', mouth: turned ? 'o' : tk(lt), brows: turned ? 0.3 : -0.4, flip: true, lean: turned ? 0.1 : -0.2,
-      arms: turned ? ['down', 'up'] : ['point', [2.3, -2.2]], jump: hopAt(lt, tMo, 50, 0.35) }));
-    hum(900, G, 0.94, P_(N3.moises, { focus: 'moi', eyes: turned ? 'open' : 'closed', mouth: turned ? 'frown' : 'flat', brows: turned ? -0.7 : 0, flip: !turned,
-      arms: ['hold', turned ? 'point' : 'down'], hold: (hx, hy) => n3Staff(hx, hy + 200, 0.9), holdL: (hx, hy) => n3Tablets(hx, hy, 0.8, 0.1) }));
-    if (lt > tF && !turned) for (let i = 0; i < 3; i++) { const u = mod(lt * 1.6 + i / 3, 1); n3Bubble(300 + i * 30, 560 - u * 120, i % 2 ? 'blá' : 'blá blá', 0.7 * Math.sin(u * Math.PI), { size: 46 }); }
-    if (turned) n3Bubble(820, 420, '!!', EZ.back(clamp((lt - tMo) / 0.2)), { size: 80, color: '#e0403a', tail: 1 });
+    const hug = turned ? EZ.o3(clamp((lt - tMo) / 0.25)) : 0;
+    hum(lerp(100, 220, hug), G, 0.86, P_(N3.aarao, { focus: 'aar', eyes: turned ? 'wide' : 'happy', mouth: turned ? 'shout' : tk(lt, 0.4, 5), arms: turned ? ['up', 'up'] : ['hold', 'down'], lean: turned ? -0.1 : 0.12, jump: turned ? Math.sin(lt * 45) * 4 : hop1(lt, 6, 5) }));
+    hum(lerp(470, 360, hug), G, 0.9, P_(N3.maria, { focus: 'mar', eyes: turned ? 'wide' : 'happy', mouth: turned ? 'shout' : tk(lt), brows: turned ? 0.5 : -0.4, flip: true, lean: turned ? 0.1 : -0.2,
+      arms: turned ? ['up', 'up'] : ['point', [2.3, -2.2]], jump: turned ? Math.sin(lt * 45) * 4 : hop1(lt, 10, 6) }));
+    hum(900, G, 0.98, P_(N3.moises, { focus: 'moi', eyes: turned ? 'open' : 'closed', mouth: turned ? 'shout' : 'flat', brows: turned ? -0.9 : 0, flip: !turned, lean: turned ? -0.12 : 0,
+      arms: turned ? ['up', 'hold'] : ['hold', 'down'], hold: (hx, hy) => n3Staff(hx, hy + 200, 0.9), holdL: (hx, hy) => n3Tablets(hx, hy, 0.8, 0.1) }));
+    if (lt > tF - 0.2 && !turned) for (let i = 0; i < 5; i++) { const u = mod(lt * 2.2 + i / 5, 1); n3Bubble(300 + (i % 3) * 60, 600 - u * 220, ['blá', 'blá blá', 'NOSSA!', 'blá', 'sabia?'][i], 0.85 * Math.sin(u * Math.PI), { size: 50 }); }
+    if (turned) n3Bubble(820, 420, '!!', EZ.back(clamp((lt - tMo) / 0.2)), { size: 90, color: '#e0403a', tail: 1 });
   });
   sign('MARIA', '= REBELDE', lt, -1);
 });
 // ================================================================ 3 «…e pegou sete dias de castigo.»
-// outside the camp: Maria sits alone on a rock, arms crossed, sulking; a tally board counts the 7 days stroke by stroke;
-// a tumbleweed rolls past
-scene('mariaCastigo', { z1: 0.95, ty: 940 }, (p, lt) => {
-  const tS = cue(p, 'sete'), tC = cue(p, 'castigo');
-  pl(0.2, () => { s5Grad(['#ff9a5a', '#ffc27a', '#ffe2b0']); n3Dunes(1100, lt); n3Tent(900, 1040, 0.4, '#c8a46a'); n3Tent(1000, 1050, 0.35, '#c4553a'); });
+// outside the camp: Maria on a rock, arms crossed, sulking — and on «sete» the days RACE by: the sky flips day/night
+// seven times, the sun and the moon whip across, a stroke pops on the tally board each day; CASTIGO slams in
+scene('mariaCastigo', { z1: 0.72, ty: 1000, wide: 1 }, (p, lt) => {
+  const tS = cue(p, 'sete'), tC = cue(p, 'castigo'), d0 = tS - 0.15, d1 = tC + 0.1;
+  const days = clamp((lt - d0) / (d1 - d0)) * 7, ph = days >= 7 || days <= 0 ? 0.25 : mod(days, 1), night = days > 0 && days < 7 ? Math.max(0, Math.sin(ph * TAU - Math.PI / 2)) : 0;
+  pl(0.2, () => { s5Grad(['#ff9a5a', '#ffc27a', '#ffe2b0']);
+    if (night > 0) { ctx.save(); ctx.globalAlpha = night; s5Grad(['#0f1440', '#2a2a6a', '#4a3a7a']); ctx.restore(); }
+    if (days > 0 && days < 7) { const a = Math.PI + ph * TAU; const sxp = 540 + Math.cos(a) * 600, syp = 900 + Math.sin(a) * 600; if (syp < 1000) s5Sun(sxp, syp, 80, lt); const mxp = 540 - Math.cos(a) * 600, myp = 900 - Math.sin(a) * 600; if (myp < 1000) cbShape(cbP.ell(mxp, myp, 60, 60), '#f6f2d8', { flat: true, shade: 0, lw: 5 }); }
+    n3Dunes(1100, lt); n3Tent(900, 1040, 0.4, '#c8a46a'); n3Tent(1000, 1050, 0.35, '#c4553a'); });
   pl(1, () => {
     s5Ground(1300, '#e8b06a', '#d89448', {});
     s3Boulder(420, 1330, 130);
-    hum(420, G - 120, 0.9, P_(N3.maria, { focus: 'mar', eyes: lt > tC ? 'teary' : 'open', mouth: 'frown', brows: -0.6, arms: ['cross', 'cross'], lean: 0.06 }));
-    // the tally board
+    const shake = days > 0 && days < 7 ? Math.sin(lt * 50) * 4 : 0;
+    hum(420 + shake, G - 120, 0.95, P_(N3.maria, { focus: 'mar', eyes: lt > tC ? 'teary' : (days > 0 ? 'wide' : 'open'), mouth: lt > tC ? 'wavy' : 'frown', brows: -0.6, arms: ['cross', 'cross'], lean: 0.06 }));
     ctx.save(); ctx.translate(800, 1000); ctx.rotate(0.04); cbLine([[0, 0], [0, 320]], { w: 16, c: '#6a4a2a' }); cbShape(cbP.rr(-150, -200, 300, 230, 10), '#c8a46a', { bb: [-200, 30], shade: 6, lw: 6 });
-    const n = Math.min(7, Math.floor(clamp((lt - tS + 0.1) / 0.9) * 7 + (lt > tS - 0.1 ? 1 : 0)));
-    for (let k = 0; k < n; k++) k < 4 || k === 5 || k === 6 ? cbLine([[-110 + (k % 5) * 40 + (k > 4 ? 0 : 0), -170 + (k > 4 ? 100 : 0)], [-110 + (k % 5) * 40, -90 + (k > 4 ? 100 : 0)]], { w: 9, c: '#2b2b30' }) : cbLine([[-130, -100], [60, -160]], { w: 9, c: '#e0403a' });
+    const n = Math.min(7, Math.ceil(days));
+    for (let k = 0; k < n; k++) { const pk = EZ.back(clamp((days - k) / 0.6)); ctx.save(); ctx.translate(k < 5 ? -100 + k * 40 : -60 + (k - 5) * 40, k < 5 ? -130 : -40); ctx.scale(pk, pk); k === 4 ? cbLine([[-150, 50], [40, -10]], { w: 9, c: '#e0403a' }) : cbLine([[0, -40], [0, 40]], { w: 9, c: '#2b2b30' }); ctx.restore(); }
     if (lt > tC - 0.05) cbText('7 DIAS', 0, 20, 54, { color: '#e0403a', stroke: 0 }); ctx.restore();
-    n3Tumble(lerp(-200, 1300, clamp(lt / 2.0)), 1380, 0.8, lt);
+    n3Tumble(lerp(-200, 1300, clamp(lt / 1.6)), 1380, 0.8, lt);
   });
-  if (lt > tC - 0.05) fx(() => cbStamp('CASTIGO', 540, 680, 96, clamp((lt - tC + 0.05) / 0.25), '#e0403a', -0.1));
+  if (days > 0 && days < 7) fx(() => cbText('DIA ' + Math.ceil(days), 540, 700, 120, { color: '#ffd23f', stroke: 16 }));
+  if (lt > tC - 0.05) fx(() => cbStamp('CASTIGO', 540, 680, 110, clamp((lt - tC + 0.05) / 0.25), '#e0403a', -0.1));
   sign('MARIA', '= REBELDE', lt, -1);
 });
 // ================================================================ 4 «Juliana: a da primeira barba.»
