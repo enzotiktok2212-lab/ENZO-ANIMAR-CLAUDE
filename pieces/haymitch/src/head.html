@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie Haymitch die 50. Hungerspiele gewann</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  HAYMITCH — the 50th Games, told in the cristal style. The voice is the clock: every shot starts on a word.
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 128, BEAT = 60 / BPM;
+const DURATION = VOICE.duration;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"Inter Display", sans-serif';
+const CX = 490;
+const WORDS = VOICE.lines[0].words;
+const wnorm = (w) => w.toLowerCase().replace(/[^a-zäöüß0-9-]/g, '');
+// WD('stein', 2): the start of the 2nd word that begins with "stein"
+function WD(s, n = 1) { let k = 0; for (const w of WORDS) if ((s.endsWith('*') ? wnorm(w.w).startsWith(s.slice(0, -1)) : wnorm(w.w) === s) && ++k === n) return w.t0; throw new Error('no word ' + s + ' #' + n); }
+// ---- captions: chunks of 1–3 words, broken at punctuation; keywords in yellow; numbers as digits
+const KEY = new Set(('haymitch hungerspiele gegnerin töten axt rand arena fünfzigsten jubel-jubiläum doppelt achtundvierzig sechzehnten geburtstag paradies ' +
+  'tötet schön maysilee donner keiner karte klippe stein zurück größeren wieder unsichtbaren unsichtbare wand kraftfeld niemand schrei vogel-mutationen ' +
+  'kapitols spät zwei verletzt silka sharp karriero rennt daneben kanone gewinnt kapitol regeln mutter bruder lenore dove tot gefährliche liebe trick ' +
+  'katniss fünfundzwanzig pfeil eins').split(' '));
+const SHOWAS = { 'fünfzigsten': '50.', 'achtundvierzig': '48', 'sechzehnten': '16.', 'fünfundzwanzig': '25', 'eins.': '1.' };
+const CHUNKS = [];
+{
+  let cur = [];
+  const flush = () => { if (cur.length) CHUNKS.push({ t: cur[0].t0, words: cur.map((w) => [(SHOWAS[w.w.toLowerCase()] || SHOWAS[wnorm(w.w)] || w.w.replace(/[„"…]|\.\.\./g, '')).toUpperCase(), KEY.has(wnorm(w.w)) ? 1 : 0]) }); cur = []; };
+  for (const w of WORDS) {
+    cur.push(w);
+    const len = cur.map((x) => x.w).join(' ').length;
+    if (/[.,:!?…]$|\.\.\.$/.test(w.w) || cur.length >= 3 || len > 16) flush();
+  }
+  flush();
+}
+function captionNow() { let c = null; for (const k of CHUNKS) if (TT >= k.t - 0.03) c = k; return c && TT < WORDS[WORDS.length - 1].t1 + 0.5 ? c : null; }
+// ---- shots: [the word it starts on, the scene]; a hard cut 2 frames before the word
+const SHOT_LIST = [
+  [0, 'titel'], [WD('ohne'), 'kills'], [WD('ihre'), 'axtDreht'], [WD('und'), 'nebelRand'], [WD('der'), 'kuppelBlitz'],
+  [WD('die'), 'karte50'], [WD('das'), 'jubilaeum'], [WD('doppelt'), 'reihe24'], [WD('achtundvierzig'), 'raster48'], [WD('achtundvierzig') + 1.5, 'arena48'],
+  [WD('und', 2), 'urne'], [WD('an'), 'haymitchTag'],
+  [WD('die', 2), 'paradies'], [WD('blumenwiesen'), 'blumen'], [WD('ein'), 'waldBerg'], [WD('aber'), 'giftWiese'], [WD('genau'), 'giftBlume'],
+  [WD('haymitch', 3), 'duo'], [WD('und', 3), 'fuellhorn'], [WD('sie', 2), 'karteRand'], [WD('dort'), 'wiesenEnde'], [WD('an', 2), 'klippeTief'],
+  [WD('maysilee', 2), 'maysileeGeht'], [WD('haymitch', 4), 'kick'], [WD('in', 2), 'steinFaellt'], [WD('und', 5), 'steinStill'], [WD('kommt'), 'steinZurueck'],
+  [WD('er'), 'grosserStein'], [WD('wieder'), 'wiederZurueck'], [WD('jetzt'), 'gesicht'], [WD('von'), 'kuppel'], [WD('ein', 3), 'diagramm'], [WD('und', 6), 'allein'],
+  [WD('dann'), 'schrei'], [WD('vogel-mutationen'), 'voegel'], [WD('vogel-mutationen') + 1.7, 'vogelNah'], [WD('als'), 'brosche'],
+  [WD('am'), 'zwei'], [WD('haymitch', 5), 'verletzt'], [WD('und', 7), 'silka'], [WD('und', 7) + 1.55, 'silkaNah'], [WD('mit', 3), 'axtKlinge'],
+  [WD('haymitch', 6), 'flucht'], [WD('zur'), 'klippeNah'], [WD('silka', 2), 'wurf'], [WD('daneben'), 'ueberRand'], [WD('daneben') + 1.5, 'axtFlug'], [WD('trifft'), 'treffer'], [WD('und', 8), 'zurueckZuIhr'],
+  [WD('die', 8), 'kanone'], [WD('haymitch', 7), 'sieger'],
+  [WD('aber', 2), 'snow'], [WD('wenn'), 'rose'], [WD('kurz'), 'familie'], [WD('und', 9), 'lenore'],
+  [WD('und', 10), 'tv'], [WD('katniss'), 'katniss'], [WD('katniss') + 1.8, 'tvNah'], [WD('und', 11), 'nachtKuppel'], [WD('schießt'), 'pfeil'], [WD('schießt') + 2.6, 'ende'],
+].map(([t, sc]) => [Math.max(0, Math.round((t - 2 / FPS) * FPS) / FPS), sc]);
+const ERA_LIST = SHOT_LIST.map(([t0, sc], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => SC[sc](TT - t0, (i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION) - t0)]);
+// the moments the sound lands on
+const CUE = {
+  fieldFlash: WD('rand') + 0.05, stoneBack: WD('kommt'), bigBack: WD('wieder'), dome: WD('unsichtbaren'),
+  scream: WD('schrei'), cannon1: WD('spät'), axeThrow: WD('wirft'), axeHit: WD('trifft'), axeBack: WD('kommt', 2),
+  cannon2: WD('kanone'), win: WD('gewinnt'), crack1: WD('mutter'), crack2: WD('bruder'), crack3: WD('tot'), arrow: WD('pfeil'),
+};
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, format: 'beat-cut',
+  shots: SHOT_LIST.map(([t0, sc], i) => ({ id: i + 1, key: sc, era: i, t0, t1: ERA_LIST[i][1], title: sc })),
+  cuts: SHOT_LIST.slice(1).map(([t0]) => t0), morphs: [], cues: CUE,
+  acts: [
+    { name: '1 Hook', role: 'build', t0: 0, t1: WD('die') },
+    { name: '2 Welt', role: 'journey', t0: WD('die'), t1: WD('und', 5) },
+    { name: '3 Entdeckung', role: 'peak', t0: WD('und', 5), t1: WD('am') },
+    { name: '4 Finale', role: 'peak', t0: WD('am'), t1: WD('aber', 2) },
+    { name: '5 Preis', role: 'gift', t0: WD('aber', 2), t1: DURATION },
+  ],
+  board: SHOT_LIST.map(([t0, sc], i) => ({ t: (t0 + ERA_LIST[i][1]) / 2, title: sc, sound: '', next: 'cut' })),
+  narration: CHUNKS.map((c, i) => ({ t0: c.t, t1: i + 1 < CHUNKS.length ? CHUNKS[i + 1].t : c.t + 1, text: c.words.map((w) => w[0]).join(' ') })),
+};
+window.TIMELINE = TIMELINE;

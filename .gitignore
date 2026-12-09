@@ -12,3 +12,8 @@ plugins/**/review/
 references/
 pieces/**/review/
 pieces/**/index.html
+
+# haymitch: large audio intermediates and the (copyrighted) music track stay local
+pieces/haymitch/audio/
+pieces/haymitch/voice/raw.wav
+pieces/haymitch/voice/trim.wav
