@@ -29,7 +29,45 @@ atravessava o mar a nado), Heitor (o que segura: segurou Troia e acabou arrastad
 | meio | lista cansando | piadas mais fortes logo depois do gancho (Guilherme, Otávio, Fábio/Cícero); um par rápido; «E os grandes?» é pergunta respondida na hora |
 | fim | — | a regra «-ardo» todo mundo confere no próprio nome + piada do Eduardo + loop no Enzo + pergunta direta |
 
-## Roteiro v3 (vigente, 2026-12-10) — nomes mais usados do Brasil
+## Roteiro v4 (vigente, 2026-12-10) — só homens, em ordem de uso
+
+Pedidos do usuário: tirar a Amanda (só nomes masculinos) e pôr do mais usado ao menos usado.
+Ordem pelo ranking do Censo IBGE 2010 (posições aproximadas): Marcelo (15º), Raimundo (19º), Fernando (~24º),
+Fábio (~25º, com o Cícero de par), Gustavo (~27º), Guilherme (~28º), Sebastião (~35º), Vinícius (~50º), Wesley,
+Arthur. Exceções, iguais às do Silva: o gancho (Enzo) abre e fecha o vídeo, e «E os grandes?» (Bernardo, Leonardo,
+Ricardo) fica no fim porque é a regra. ~183 palavras ≈ 68 s.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~183 palavras ≈ 68 s
+
+[deadpan] Se o seu nome é Enzo, você tem nome de preso. [mischievously] O rei Enzo perdeu uma batalha na Itália… [deadpan] e passou vinte e três anos preso. Até morrer.
+
+[amused] Marcelo: Marquinhos. [deadpan] Nome de diminutivo.
+
+[warm] Raimundo: o protetor sábio. [informative] E o Drummond avisou: se ele se chamasse Raimundo, seria uma rima… [deadpan] não uma solução.
+
+[impressed] Fernando: o ousado. [mischievously] E o Fernando Pessoa… era várias pessoas.
+
+[amused] Fábio: fava. Cícero: grão-de-bico. [deadpan] Os romanos davam nome de feira.
+
+Gustavo: o cajado dos godos. [deadpan] Nome de bengala.
+
+[amused] Guilherme: o do capacete. [deadpan] E o Guilherme, o Conquistador… no enterro, não coube no caixão.
+
+[dramatic] Sebastião: o venerável. [informative] O rei Dom Sebastião sumiu numa batalha… [deadpan] e o povo passou séculos esperando ele voltar.
+
+[warm] Vinícius: o do vinho. [short pause] [impressed] Sim, aquele que casou nove vezes.
+
+[playful] Wesley: desculpa, nem era nome. [deadpan] Era endereço: «o pasto do oeste».
+
+Arthur: o urso. [short pause] [mischievously] E o rei Arthur… talvez nem tenha existido.
+
+[excited] E os grandes? Bernardo: urso forte. Leonardo: leão forte. Ricardo: poderoso e forte. [impressed] Esse «ardo» no final queria dizer «forte».
+
+[warm] Então milhões de brasileiros são… fortes. [short pause] [deadpan] E outros milhares… estão presos.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+## Roteiro v3 (substituído) — nomes mais usados do Brasil
 
 Perguntas do usuário: «dura mais de 1 minuto?» e «tem os nomes mais usados do Brasil?».
 - Duração: o Nomes 3 v5 (~200 palavras) deu 74,9 s com a Will (tempo 1.05, pausas cortadas). Esta v3 tem ~195
