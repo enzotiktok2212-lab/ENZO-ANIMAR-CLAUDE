@@ -11,4 +11,4 @@ Usuario (10-12): motor de `schluck` (cerveza) / `dampf` (vape) / `flaschen` (bot
 - [x] Revisión total (12 % y 50 %) con arreglos; pared delantera en KR/MR; sfxlib + alias; DUR 106.4 en render/mezclar/sfx; marca.py; finish → vergleich.mp4.
 - [x] Audio: cues (305) → sfx.py → marca.py (16 campanitas) → fundido 1 s → renders/mezcla-final.wav (no en git).
 - [x] Portadas (Bangers) portada-1.jpg, portada-2.jpg; descripción tiktok.md.
-- [ ] Render (watchdog.sh en marcha, ~95 min) → finish.sh → renders/vergleich.mp4 → entregar MP4 + portadas + descripción → HECHO.
+- [x] Render 3192 fotogramas HQ → renders/vergleich.mp4 (106,4 s, 121 MB, no en git) entregado con portadas y descripción el 10-12-2026. Tarea programada desactivada. **HECHO**
