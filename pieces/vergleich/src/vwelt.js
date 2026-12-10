@@ -50,7 +50,7 @@ export function sign(text, w, h, bg, fg, border, fs = .6) { return textPlane(w, 
 function glaswand(g, z0, z1, H = 20) { const glass = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, transparent: true, opacity: .3, roughness: .04, metalness: .1, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
   const st = mat(0x9aa2ae, { metalness: .85, roughness: .3 }), con = mat(0xc8c4bc, { roughness: .9 });
   box(2.2, 1.6, z1 - z0, con, .1, g, 0, .8, (z0 + z1) / 2);   // zócalo de hormigón
-  for (let z = z0; z <= z1 + .01; z += 8) { if (z === 8 || z === 16) continue; box(.7, H, .7, st, .08, g, 0, H / 2 + 1.6, z); box(1.2, .5, 1.2, st, .05, g, 0, H + 1.85, z); }
+  for (let z = z0; z <= z1 + .01; z += 8) { if (z === 8 || z === 16 || z === 24) continue; box(.7, H, .7, st, .08, g, 0, H / 2 + 1.6, z); box(1.2, .5, 1.2, st, .05, g, 0, H + 1.85, z); }
   for (let z = z0; z < z1; z += 8) { if (Math.abs(z + 4 - 24) < 8) continue; const p = new THREE.Mesh(new THREE.PlaneGeometry(8, H), glass); p.rotation.y = Math.PI / 2; p.position.set(0, H / 2 + 1.6, z + 4); p.renderOrder = 2; g.add(p);
     // reflejo diagonal del cielo en cada panel
     const rf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, H * .9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide })); rf.rotation.set(0, Math.PI / 2, .35); rf.position.set(.05, H / 2 + 1.6, z + 2.6); g.add(rf); }
@@ -130,7 +130,7 @@ export function grenzstadt(scene, X = 0) { const g = G(scene, X);
   const FL = []; for (let z = -84; z <= 60; z += 24) { FL.push(flag(g, "de", -8, z, { h: 15, ry: Math.PI })); FL.push(flag(g, "at", 8, z + 12, { h: 15 })); }
   for (const H of HS.de) { const p = H.position; flag(g, 'de', p.x + 9.5, p.z + 3, { h: 4, fw: 3.4, fh: 2, y: 11, ry: Math.PI / 2 - .3, amp: .7 }); }
   for (const H of HS.at) { const p = H.position; flag(g, 'at', p.x - 9.5, p.z - 3, { h: 4, fw: 3.4, fh: 2, y: 11, ry: -Math.PI / 2 - .3, amp: .7 }); }
-  for (let z = -70; z <= 50; z += 20) { bunting(g, [-43, 12, z], [-6, 18, z + 6], 'de', 16); bunting(g, [6, 18, z + 6], [43, 12, z], 'at', 16); }
+  const BUNT = []; for (let z = -70; z <= 50; z += 20) { const a = bunting(g, [-43, 12, z], [-6, 18, z + 6], 'de', 16), b = bunting(g, [6, 18, z + 6], [43, 12, z], 'at', 16); a.userData.z = b.userData.z = z; BUNT.push(a, b); }
   // carteles grandes de cada país junto a la barrera
   const SDE = sign('DEUTSCHLAND', 12, 2.4, '#111111', '#ffce00', '#dd0000', .62), SAT = sign('ÖSTERREICH', 12, 2.4, '#ffffff', '#c8102e', '#c8102e', .62);
   for (const [s, x] of [[SDE, -8], [SAT, 8]]) { const gg = G(g, x, 0, 34); for (const q of [-1, 1]) cyl(.2, .2, 12, mat(0x9aa2ae, { metalness: .8 }), 8, gg, q * 5, 6, 0); s.position.set(0, 11, .2); gg.add(s); }
@@ -145,7 +145,7 @@ export function grenzstadt(scene, X = 0) { const g = G(scene, X);
   // pantallas gigantes (una por lado, mirando a la plaza)
   const SCR = []; for (const s of [-1, 1]) { const sg = G(g, s * 24, 0, -46); sg.rotation.y = s * -.35; for (const q of [-1, 1]) cyl(.5, .6, 22, mat(0x3a3e48, { metalness: .6 }), 10, sg, q * 10, 11, -.6); box(22, 12.6, 1.2, mat(0x1a1c22, { metalness: .5, roughness: .4 }), .2, sg, 0, 17, -.6);
     const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 11.6), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); m.position.set(0, 17, .02); sg.add(m); SCR.push({ g: sg, cv, tx, m }); }
-  return { g: shade(g), HS, GLASS, SB, ZH, TR, IMB, SCR, FL }; }
+  return { g: shade(g), HS, GLASS, SB, ZH, TR, IMB, SCR, FL, BUNT, VI }; }
 
 // ---------- Autobahn ----------
 export function autobahn(scene, X) { const g = G(scene, X); plane(3000, 3000, mat(0xffffff, { roughness: 1, map: rep(grassT('#5aa444'), 200, 200) }), g, 0, -.05, 0);
