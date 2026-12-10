@@ -235,7 +235,7 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 // o.night: Silvester (bombillas y ventanas encendidas, reloj cerca de medianoche); o.stage: escenario del alcalde; o.fill: nivel del tarro
 function markt(L, o = {}) { use('MP'); GL.setFill(o.fill ?? .62); MP.BU.g.visible = !!o.stage; GL.bell.rotation.z = 0; GL.bell.rotation.x = 0;
-  if (o.night) { setEnv('night', .35); night(34); renderer.toneMappingExposure = 1.0; TINT = 'rgba(16,20,70,.10)'; setLights(1.6); MP.RH.setClock(11, o.min ?? 55, 1.2); }
+  if (o.night) { setEnv('night', .35); night(34); renderer.toneMappingExposure = 1.0; TINT = 'rgba(14,18,72,.2)'; sun.intensity *= .5; hemi.intensity *= .8; setLights(1.8); MP.RH.setClock(11, o.min ?? 55, 1.2); }
   else { setLights(0); MP.RH.setClock(o.hh ?? 10, o.mm ?? 10); setEnv('day', .45); if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); } }
 // campana del tarro: golpe en t0 (absoluto), oscila y se amortigua
 function ding(T, t0, amp = .55) { const d = T - t0; if (d < 0 || d > 2.5) return 0; const a = Math.sin(d * 22) * Math.exp(-d * 2.2) * amp; GL.bell.rotation.z = a; return Math.exp(-d * 3); }
