@@ -29,7 +29,80 @@ atravessava o mar a nado), Heitor (o que segura: segurou Troia e acabou arrastad
 | meio | lista cansando | piadas mais fortes logo depois do gancho (Guilherme, Otávio, Fábio/Cícero); um par rápido; «E os grandes?» é pergunta respondida na hora |
 | fim | — | a regra «-ardo» todo mundo confere no próprio nome + piada do Eduardo + loop no Enzo + pergunta direta |
 
-## Roteiro v6 (vigente, 2026-12-10) — os mais usados do Brasil, com dados novos
+## Roteiro v7 (vigente, 2026-12-10) — v6 no molde do Silva, fecho «E qual é o teu nome?»
+
+Mudanças sobre a v6: (1) o par rápido do Silva («Coelho: coelho. Bezerra: bezerro.» + comentário) entra com Carlos e
+Paulo, que são vizinhos no ranking (5º e 6º): «Carlos: homem. Paulo: pequeno. Juntando os dois… homenzinho.»;
+(2) o «Sim, aquele Cabral» entra no Pedro; (3) fecho pedido pelo usuário: «E qual é o teu nome?». ~195 palavras ≈ 70 s.
+
+Base: v6
+
+Decisão do usuário: usar os nomes mais usados mesmo que já tenham aparecido nos Nomes 1–3, na ordem do ranking
+(Censo IBGE 2010: 1 José, 2 João, 3 Antônio, 4 Francisco, 5 Carlos, 6 Paulo, 7 Pedro … 14 Daniel, 15 Marcelo,
+19 Raimundo, ~28 Guilherme). Cada um com um dado/piada que NÃO foi contado antes (ex.: José já foi «Deus vai dar mais
+um»; agora é o José vendido pelos irmãos). Ficam de fora os que acabaram de sair no Nomes 3 (Lucas, Luís, Gabriel,
+Rafael). Gancho = o nº 1 (José), fecho volta ao José, como o Silva. Regra do fim: «E os fortes?» (-ardo). Só homens.
+~195 palavras ≈ 70 s.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~195 palavras ≈ 70 s
+
+[deadpan] Se o seu nome é José, você tem nome de vendido. [mischievously] O primeiro José foi vendido pelos próprios irmãos… [deadpan] por vinte moedas de prata.
+
+[amused] João: Deus é generoso. [deadpan] E o João Batista… comia gafanhoto com mel.
+
+[mischievously] Antônio: ninguém sabe o que significa. [amused] Mas o Santo Antônio passa o ano de cabeça pra baixo… até arrumar marido pros outros.
+
+[impressed] Francisco: o francês. [deadpan] E o Papa Francisco… era argentino.
+
+[amused] Carlos: homem. Paulo: pequeno. [deadpan] Juntando os dois… homenzinho.
+
+[amused] Pedro: pedra. [short pause] [impressed] Sim, aquele que proclamou a independência… [deadpan] com dor de barriga.
+
+[dramatic] Daniel: Deus é meu juiz. [informative] Jogaram ele na cova dos leões… [deadpan] e os leões fizeram jejum.
+
+[amused] Marcelo: Marquinhos. [mischievously] E Marcos vem de Marte… [deadpan] ou seja: deus da guerra de bolso.
+
+[warm] Raimundo: o protetor sábio. [informative] E o Drummond avisou: se ele se chamasse Raimundo, seria uma rima… [deadpan] não uma solução.
+
+[amused] Guilherme: o do capacete. [deadpan] E o Guilherme, o Conquistador… no enterro, não coube no caixão.
+
+[excited] E os fortes? Bernardo: urso forte. Leonardo: leão forte. Ricardo: poderoso e forte. [impressed] Esse «ardo» no final queria dizer «forte».
+
+[warm] Então milhões de brasileiros são… fortes. [short pause] [deadpan] E outros cinco milhões… foram vendidos.
+
+[curious] E qual é o teu nome?
+
+### Placas / cenas
+| Nome | Placa | Cena |
+|---|---|---|
+| José (gancho) | JOSÉ = VENDIDO? | quadro 0: José de túnica colorida no poço, os irmãos contando moedas de prata com o mercador |
+| João | JOÃO = GENEROSO | João Batista no deserto, de pele de camelo, mordendo um gafanhoto no espeto com pote de mel |
+| Antônio | ANTÔNIO = ??? | estatueta do Santo Antônio de cabeça pra baixo num copo d'água; moça olhando o celular esperando o noivo |
+| Francisco | FRANCISCO = O FRANCÊS | baguete e boina na placa → corta pro Papa com a camisa da Argentina |
+| Carlos | CARLOS = HOMEM LIVRE | Carlos Magno de coroa tentando escrever, a pena quebra, rabisco torto |
+| Paulo | PAULO = PEQUENO | Paulo baixinho na frente de um mar de prédios de São Paulo |
+| Pedro | PEDRO = PEDRA | Dom Pedro no cavalo com a espada erguida, segurando a barriga; moitas do Ipiranga |
+| Daniel | DANIEL = DEUS É MEU JUIZ | cova com leões deitados de guardanapo no pescoço, cara de quem tá de dieta |
+| Marcelo | MARCELO = MARQUINHOS | Marte de armadura encolhe com um «plim» até caber na mão do Marcelo |
+| Raimundo | RAIMUNDO = PROTETOR SÁBIO | Drummond de óculos na escrivaninha escrevendo «MUNDO / RAIMUNDO» |
+| Guilherme | GUILHERME = CAPACETE | cavaleiro de elmo enorme → caixão pequeno demais, a tampa não fecha |
+| -ardo | BERNARDO · LEONARDO · RICARDO = FORTE | urso e leão levantando peso |
+| Fecho | E O SEU? | volta ao José no poço, acenando |
+
+### Fatos novos da v6
+- José: Gênesis 37:28 — os irmãos vendem José aos ismaelitas por vinte siclos de prata. ~5,7 milhões de Josés (Censo 2010).
+- João: hebraico Yohanan, «Deus é gracioso/generoso». João Batista: «o seu alimento era gafanhotos e mel silvestre» (Mateus 3:4).
+- Antônio: origem do nome de família romano Antonius desconhecida. Santo Antônio é o santo casamenteiro; a simpatia
+  popular põe a imagem de cabeça pra baixo (ou num copo d'água) até conseguir casamento.
+- Francisco: italiano Francesco, «francês». O Papa Francisco (Jorge Mario Bergoglio, m. 2025) era argentino.
+- Carlos: germânico karl, «homem (livre)». Eginhardo («Vida de Carlos Magno», 25): tentou aprender a escrever já
+  adulto, guardava tabuinhas debaixo do travesseiro, «com pouco sucesso».
+- Paulo: latim paulus, «pequeno». São Paulo (cidade): ~11,5 milhões de habitantes (Censo 2022).
+- Pedro: «pedra». Relatos da comitiva (padre Belchior, coronel Marcondes) contam que D. Pedro I estava com disenteria
+  e parou várias vezes no caminho no dia 7 de setembro de 1822.
+- Daniel: «Deus é meu juiz». Daniel 6: lançado na cova dos leões, sai ileso.
+
+## Roteiro v6 (substituído) — os mais usados do Brasil, com dados novos
 
 Decisão do usuário: usar os nomes mais usados mesmo que já tenham aparecido nos Nomes 1–3, na ordem do ranking
 (Censo IBGE 2010: 1 José, 2 João, 3 Antônio, 4 Francisco, 5 Carlos, 6 Paulo, 7 Pedro … 14 Daniel, 15 Marcelo,
