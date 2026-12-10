@@ -47,10 +47,10 @@ export function sign(text, w, h, bg, fg, border, fs = .6) { return textPlane(w, 
   c.fillStyle = fg; let s = H * fs; c.font = `700 ${s}px ${FONT}`; while (c.measureText(text).width > W * .9) { s -= 2; c.font = `700 ${s}px ${FONT}`; } c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2 + 2); }); }
 
 // ---------- muro de cristal, barrera y aduana ----------
-function glaswand(g, z0, z1, H = 20) { const glass = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, transparent: true, opacity: .22, roughness: .04, metalness: .1, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
+function glaswand(g, z0, z1, H = 20) { const glass = new THREE.MeshPhysicalMaterial({ color: 0xcfe8ff, transparent: true, opacity: .3, roughness: .04, metalness: .1, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
   const st = mat(0x9aa2ae, { metalness: .85, roughness: .3 }), con = mat(0xc8c4bc, { roughness: .9 });
   box(2.2, 1.6, z1 - z0, con, .1, g, 0, .8, (z0 + z1) / 2);   // zócalo de hormigón
-  for (let z = z0; z <= z1 + .01; z += 8) { box(.7, H, .7, st, .08, g, 0, H / 2 + 1.6, z); box(1.2, .5, 1.2, st, .05, g, 0, H + 1.85, z); }
+  for (let z = z0; z <= z1 + .01; z += 8) { if (z === 8 || z === 16) continue; box(.7, H, .7, st, .08, g, 0, H / 2 + 1.6, z); box(1.2, .5, 1.2, st, .05, g, 0, H + 1.85, z); }
   for (let z = z0; z < z1; z += 8) { if (Math.abs(z + 4 - 24) < 8) continue; const p = new THREE.Mesh(new THREE.PlaneGeometry(8, H), glass); p.rotation.y = Math.PI / 2; p.position.set(0, H / 2 + 1.6, z + 4); p.renderOrder = 2; g.add(p);
     // reflejo diagonal del cielo en cada panel
     const rf = new THREE.Mesh(new THREE.PlaneGeometry(1.2, H * .9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide })); rf.rotation.set(0, Math.PI / 2, .35); rf.position.set(.05, H / 2 + 1.6, z + 2.6); g.add(rf); }
@@ -96,7 +96,7 @@ export function currywurst(parent) { const g = G(parent); const tr = mat(0xf4f0e
   for (let k = 0; k < 7; k++) { const s = cyl(.22, .22, .2, mat(0xa8502a, { roughness: .5 }), 12, g, -.8 + k * .27, .22, Math.sin(k) * .08); s.rotation.z = Math.PI / 2; }
   const sauce = box(1.9, .08, .8, mat(0xd8401a, { roughness: .2 }), .3, g, 0, .32, 0); for (let k = 0; k < 14; k++) sphere(.04, mat(0xc8902a), g, -.8 + (k % 7) * .27, .38, (k > 6 ? .2 : -.2), 5, 4);
   const fk = box(.08, .04, .8, mat(0xd8202a), .02, g, .7, .45, .1); fk.rotation.y = .6; return g; }
-export function redbull(parent) { const g = G(parent); const t = canvasTex(256, 128, (c, w, h) => { const half = w / 2; c.fillStyle = '#1a3a8a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2; i++) { const o = i * half; c.fillStyle = '#c8ccd4'; c.fillRect(o + half * .5, 0, half * .5, h); c.fillStyle = '#d8202a'; c.beginPath(); c.arc(o + half * .75, h * .42, 16, 0, 7); c.fill(); c.fillStyle = '#ffd23f'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.fillText('RED BULL', o + half * .3, h * .72); } });
+export function redbull(parent) { const g = G(parent); const t = canvasTex(384, 128, (c, w, h) => { const half = w / 3; c.fillStyle = '#1a3a8a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 3; i++) { const o = i * half; c.fillStyle = '#c8ccd4'; c.fillRect(o + half * .5, 0, half * .5, h); c.fillStyle = '#d8202a'; c.beginPath(); c.arc(o + half * .75, h * .42, 16, 0, 7); c.fill(); c.fillStyle = '#ffd23f'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.fillText('RED BULL', o + half * .3, h * .72); } });
   cyl(.42, .42, 1.6, new THREE.MeshStandardMaterial({ map: t, metalness: .7, roughness: .3 }), 24, g, 0, .8, 0); cyl(.38, .42, .1, mat(0xc8ccd4, { metalness: .9, roughness: .2 }), 24, g, 0, 1.65, 0); box(.24, .04, .14, mat(0xd8dce4, { metalness: .9 }), .02, g, .1, 1.71, 0); return g; }
 export function manner(parent) { const g = G(parent); const t = canvasTex(256, 96, (c, w, h) => { c.fillStyle = '#f29ab8'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(w * .18, h * .2, w * .64, h * .6, 12); c.fill(); c.fillStyle = '#d81a5a'; c.font = `700 40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MANNER', w / 2, h / 2 + 2); });
   box(2.4, .9, 1.1, new THREE.MeshStandardMaterial({ map: t, roughness: .6 }), .06, g, 0, .45, 0); // waffeln asomando
@@ -125,7 +125,7 @@ export function grenzstadt(scene, X = 0) { const g = G(scene, X);
   for (let q = 0; q < 14; q++) { const a = q / 14 * 6.283; alpHaus(g, Math.cos(a) * 160, Math.sin(a) * 160 - 20, 16, 2, ci++, -a - Math.PI / 2); }
   mountains(g, 0, -40, 640, 4);
   // muro, barrera, aduana
-  const GLASS = glaswand(g, -96, 72); const SB = schlagbaum(g, -1.2, 24 + 4, 7); SB.rotation.y = 0; const ZH = zollhaus(g, 12, 24, -Math.PI / 2);
+  const GLASS = glaswand(g, -96, 72); const SB = schlagbaum(g, 0, 16.6, 14); const ZH = zollhaus(g, 12, 24, -Math.PI / 2);
   // banderas a lo largo del muro (DE a la izquierda, AT a la derecha) y en las fachadas
   const FL = []; for (let z = -84; z <= 60; z += 24) { FL.push(flag(g, "de", -8, z, { h: 15, ry: Math.PI })); FL.push(flag(g, "at", 8, z + 12, { h: 15 })); }
   for (const H of HS.de) { const p = H.position; flag(g, 'de', p.x + 9.5, p.z + 3, { h: 4, fw: 3.4, fh: 2, y: 11, ry: Math.PI / 2 - .3, amp: .7 }); }

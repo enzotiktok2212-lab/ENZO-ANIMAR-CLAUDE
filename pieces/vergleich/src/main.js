@@ -15,7 +15,7 @@ import { sportsCar } from './pech.js';
 import { mass, bottle, crate, deckel, fass, goldKrug, neckMeter, drawHUD, money, euro, nBier } from './bier.js';
 import { biergarten, bierzelt, bueroLeer, regal, kloster, sudhaus, seeVilla, amtsstube, ministerium, gericht, altBrauerei, brauKeller, zimmerF, bankBuero, flood, sign, glowM, lights } from './bwelt.js';
 import { makeFelix, makeHuber, makeResi, makeBrandl, makeKranzl, makeSchummler, makeMoench, makeBanker, makeBeamter, makeRichterin, makeTracht } from './bvolk.js';
-import { grenzstadt, autobahn, kaffeehaus, stadion, kontrollraum, kartenraum, maxZimmer, updFlags, flag, bunting, tonne, currywurst, redbull, manner, tasse, bmw, glowM as glowV, sign as signV, FLAGS } from './vwelt.js';
+import { grenzstadt, autobahn, kaffeehaus, stadion, kontrollraum, kartenraum, maxZimmer, updFlags, flagTex, flag, bunting, tonne, currywurst, redbull, manner, tasse, bmw, glowM as glowV, sign as signV, FLAGS } from './vwelt.js';
 import { cap } from './props.js';
 import { makeMaxK, makeJonas, makeKrause, makeGruber, makeWache } from './vvolk.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
@@ -64,7 +64,8 @@ for (const k in SETS) outline(SETS[k], OS);
 await loadPelos(['10644617308', '16878193624', '12401269941', '15394571184', '4829021752', '9602709944']);
 const max = makeMaxK(scene), jonas = makeJonas(scene), krause = makeKrause(scene), gruber = makeGruber(scene);
 const WA = [0, 1, 2, 3].map(i => makeWache(scene, i));
-ponPelo(max, '10644617308', { tint: 0x8a5a32, scale: 1.05 }); ponPelo(jonas, '16878193624', { tint: 0xe8c070 }); cap(jonas.head, 0xc8102e, 0xffffff); if (jonas.head.children.length) { const cp = jonas.head.children[jonas.head.children.length - 1]; cp.rotation.y = Math.PI; }
+const pelo = (c, id, o = {}) => { const p = ponPelo(c, id, o); if (p && o.solid != null) p.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.map = null; m.material.color.setHex(o.solid); m.material.roughness = .7; m.material.needsUpdate = true; } }); return p; };
+pelo(max, '10644617308', { solid: 0x7a4a26, scale: 1.05 }); pelo(jonas, '16878193624', { solid: 0xe0b860 }); cap(jonas.head, 0xc8102e, 0xffffff); if (jonas.head.children.length) { const cp = jonas.head.children[jonas.head.children.length - 1]; cp.rotation.y = Math.PI; }
 kitFace(max, 'hero'); kitFace(jonas, 'kid'); kitFace(krause, 'mustache'); kitFace(gruber, 'girl'); WA.forEach(c => kitFace(c, 'plain'));
 const felix = max;
 const EX = Array.from({ length: 22 }, (_, i) => makeExtra(scene, i + 40)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
@@ -85,12 +86,12 @@ const BW = P_(bottle(scene, 'WEIHENSTEPHANER')), BW2 = P_(bottle(scene, 'WEIHENS
 // Apfelschorle: botella verde clara con etiqueta de manzana; lata de cerveza barata
 const APF = P_(new THREE.Group()); { const gm = mat(0x9ad86a, { roughness: .08, transparent: true, opacity: .8 }); cyl(.38, .38, 1.6, gm, 20, APF, 0, .8, 0); cyl(.14, .38, .5, gm, 20, APF, 0, 1.85, 0); cyl(.14, .14, .5, gm, 14, APF, 0, 2.3, 0); cyl(.16, .16, .1, mat(0x2a8a2a), 14, APF, 0, 2.6, 0);
   const lab = textPlane(.9, .8, 180, 160, (c, w, h) => { c.fillStyle = '#fff8e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#d8202a'; c.beginPath(); c.arc(w / 2, 62, 34, 0, 7); c.fill(); c.fillStyle = '#3a8a2a'; c.fillRect(w / 2 - 3, 20, 6, 16); c.fillStyle = '#2a6a1a'; c.font = `700 26px ${FONT}`; c.textAlign = 'center'; c.fillText('APFEL-', w / 2, 122); c.fillText('SCHORLE', w / 2, 148); }); lab.position.set(0, .85, .39); APF.add(lab); }
-const CAN = P_(new THREE.Group()); { cyl(.42, .42, 1.3, mat(0xb8bcc4, { metalness: .9, roughness: .3 }), 20, CAN, 0, .65, 0); const lab = textPlane(.8, .7, 160, 140, (c, w, h) => { c.fillStyle = '#c8c8c0'; c.fillRect(0, 0, w, h); c.fillStyle = '#6a6a6a'; c.font = `700 30px ${FONT}`; c.textAlign = 'center'; c.fillText('BILLIG', w / 2, 60); c.fillText('BIER', w / 2, 100); }); lab.position.set(0, .65, .43); CAN.add(lab); }
+const CANB = P_(new THREE.Group()); { cyl(.42, .42, 1.3, mat(0xb8bcc4, { metalness: .9, roughness: .3 }), 20, CANB, 0, .65, 0); const lab = textPlane(.8, .7, 160, 140, (c, w, h) => { c.fillStyle = '#c8c8c0'; c.fillRect(0, 0, w, h); c.fillStyle = '#6a6a6a'; c.font = `700 30px ${FONT}`; c.textAlign = 'center'; c.fillText('BILLIG', w / 2, 60); c.fillText('BIER', w / 2, 100); }); lab.position.set(0, .65, .43); CANB.add(lab); }
 const DECK = P_(deckel(scene, { s: 1.6, text: 'PROST!' })), DECK2 = P_(deckel(scene, { s: 1.6, text: 'PROST!', col: '#c8202a' }));
 const KRUG = Array.from({ length: 12 }, () => P_(mass(scene)));   // jarras sueltas (mesas, torres, bandejas)
 const FASS = Array.from({ length: 4 }, () => P_(fass(scene, { s: .8, open: true })));
 const PADDLE = Array.from({ length: 4 }, () => { const g = P_(new THREE.Group()); scene.add(g); cyl(.1, .1, 5, mat(0x8a5a32), 6, g, 0, 0, 0); box(.9, 1.4, .12, mat(0x8a5a32), .05, g, 0, -2.6, 0); return g; });
-const CAR1 = P_(taxi(scene)), CAR2 = P_(sportsCar(scene)), POL = P_(polizei(scene));
+const CAR1 = P_(taxi(scene)), POL = P_(polizei(scene));
 // pizarra de la regla en la plaza (pantalla grande con marco de madera y tejadillo)
 const TAFEL = new THREE.Group(); scene.add(TAFEL); { const wd = mat(0x6a4224, { roughness: .7 }); for (const s of [-1, 1]) cyl(.5, .6, 22, wd, 10, TAFEL, s * 11, 11, 0); box(24, 14, 1, wd, .2, TAFEL, 0, 15, 0); const rf = box(26, .8, 3, mat(0x8a2a2a), .1, TAFEL, 0, 22.6, 0); }
 const TCV = document.createElement('canvas'); TCV.width = 1024; TCV.height = 576; const TTX = new THREE.CanvasTexture(TCV); TTX.colorSpace = THREE.SRGBColorSpace; { const s = new THREE.Mesh(new THREE.PlaneGeometry(22, 12.4), new THREE.MeshBasicMaterial({ map: TTX, toneMapped: false })); s.position.set(0, 15, .55); TAFEL.add(s); }
@@ -227,7 +228,7 @@ function onBody(ch, dist, yaw = 0, pitch = .12, fov = 42, k = 0, dist2 = null, y
 const _hb = new THREE.Box3(); function heightTo(ch, m) { ch.root.updateMatrixWorld(true); _hb.makeEmpty(); ch.root.traverseVisible(o => { if (o.isMesh && o !== ch.blob) _hb.expandByObject(o, false); }); const t = _hb.max.y - ch.root.position.y; ch.root.scale.multiplyScalar(m * M2U / t); return ch; }
 const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); };
 // ---------- escenarios por plano ----------
-function town(L, o = {}) { use('GS'); setEnv(o.night ? 'night' : 'day', o.night ? .3 : .45); if (o.night) { night(30); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.16)'; } else if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); }
+function town(L, o = {}) { use('GS'); if (!o.noScreens) GS.SCR.forEach((q, i) => { drawFlagScreen2(q.cv.getContext('2d'), 800, 450, i); q.tx.needsUpdate = true; }); setEnv(o.night ? 'night' : 'day', o.night ? .3 : .45); if (o.night) { night(30); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.16)'; } else if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); }
 function autobahnS(L) { use('AB'); setEnv('open', .45); day(); }
 function cafeS(L) { use('KH'); setEnv('cafe', .5); inside(.9, 40); FILL.color.setRGB(1, .9, .74); }
 function stadionS(L) { use('ST'); setEnv('open', .45); dusk(); sun.intensity = 2.6; }
