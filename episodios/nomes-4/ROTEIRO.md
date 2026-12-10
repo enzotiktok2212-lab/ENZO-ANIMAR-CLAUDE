@@ -29,7 +29,50 @@ atravessava o mar a nado), Heitor (o que segura: segurou Troia e acabou arrastad
 | meio | lista cansando | piadas mais fortes logo depois do gancho (Guilherme, Otávio, Fábio/Cícero); um par rápido; «E os grandes?» é pergunta respondida na hora |
 | fim | — | a regra «-ardo» todo mundo confere no próprio nome + piada do Eduardo + loop no Enzo + pergunta direta |
 
-## Roteiro v4 (vigente, 2026-12-10) — só homens, em ordem de uso
+## Roteiro v5 (vigente, 2026-12-10) — gancho com o mais usado (Marcelo)
+
+Pedido do usuário: o primeiro tem que ser o mais usado, como o Silva. O gancho passa a ser **Marcelo** (15º do Censo
+2010, ~690 mil, o mais usado que sobrou); o Enzo vira um nome comum da lista, no lugar dele pela ordem (o último:
+em 2010 quase não tinha Enzo adulto). O fecho volta ao Marcelo. Só homens. ~185 palavras ≈ 68 s.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~185 palavras ≈ 68 s
+
+[deadpan] Se o seu nome é Marcelo, você tem nome de diminutivo. [mischievously] Marcelo é Marquinhos… e Marcos vem de Marte, o deus da guerra. [deadpan] Ou seja: deus da guerra… de bolso.
+
+[warm] Raimundo: o protetor sábio. [informative] E o Drummond avisou: se ele se chamasse Raimundo, seria uma rima… [deadpan] não uma solução.
+
+[impressed] Fernando: o ousado. [mischievously] E o Fernando Pessoa… era várias pessoas.
+
+[amused] Fábio: fava. Cícero: grão-de-bico. [deadpan] Os romanos davam nome de feira.
+
+Gustavo: o cajado dos godos. [deadpan] Nome de bengala.
+
+[amused] Guilherme: o do capacete. [deadpan] E o Guilherme, o Conquistador… no enterro, não coube no caixão.
+
+[dramatic] Sebastião: o venerável. [informative] O rei Dom Sebastião sumiu numa batalha… [deadpan] e o povo passou séculos esperando ele voltar.
+
+[warm] Vinícius: o do vinho. [short pause] [impressed] Sim, aquele que casou nove vezes.
+
+[playful] Wesley: desculpa, nem era nome. [deadpan] Era endereço: «o pasto do oeste».
+
+Arthur: o urso. [short pause] [mischievously] E o rei Arthur… talvez nem tenha existido.
+
+[dramatic] Enzo: nome de preso. [deadpan] O rei Enzo perdeu uma batalha… e passou vinte e três anos na cadeia.
+
+[excited] E os grandes? Bernardo: urso forte. Leonardo: leão forte. Ricardo: poderoso e forte. [impressed] Esse «ardo» no final queria dizer «forte».
+
+[warm] Então milhões de brasileiros são… fortes. [short pause] [deadpan] E outros setecentos mil… são Marquinhos.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+### Placas novas
+| Nome | Placa | Cena |
+|---|---|---|
+| Marcelo (gancho) | MARCELO = MARQUINHOS? | quadro 0: Marte, deus da guerra de armadura e lança, encolhe com um «plim» até caber na palma da mão do Marcelo |
+| Enzo | ENZO = PRESO | rei Enzo de coroa nas grades, riscando 23 anos de risquinhos na parede |
+| Fecho | E O SEU? | volta ao Marcelo com o Martezinho no bolso da camisa |
+
+## Roteiro v4 (substituído) — só homens, em ordem de uso
 
 Pedidos do usuário: tirar a Amanda (só nomes masculinos) e pôr do mais usado ao menos usado.
 Ordem pelo ranking do Censo IBGE 2010 (posições aproximadas): Marcelo (15º), Raimundo (19º), Fernando (~24º),
