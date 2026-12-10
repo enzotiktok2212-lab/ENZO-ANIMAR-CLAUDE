@@ -29,7 +29,52 @@ atravessava o mar a nado), Heitor (o que segura: segurou Troia e acabou arrastad
 | meio | lista cansando | piadas mais fortes logo depois do gancho (Guilherme, Otávio, Fábio/Cícero); um par rápido; «E os grandes?» é pergunta respondida na hora |
 | fim | — | a regra «-ardo» todo mundo confere no próprio nome + piada do Eduardo + loop no Enzo + pergunta direta |
 
-## Roteiro v1 (vigente, 2026-12-10)
+## Roteiro v2 (vigente, 2026-12-10) — colado na estrutura do Silva
+
+Pergunta do usuário: «está seguindo a estrutura do Silva?». Comparação com `pieces/sobrenomes/voice/script.txt`:
+
+| Silva | v1 | v2 |
+|---|---|---|
+| gancho: condição + acusação + por quê, 2 frases | igual | igual |
+| todo nome abre com «X: significado.» | variava («quer dizer», «E o Arthur?», «Caio é») | todos «X: significado.» |
+| par rápido + comentário («Coelho: coelho. Bezerra: bezerro. Alguém… distribuindo apelido») | Fábio/Cícero | igual |
+| «Sim, aquele Cabral» | faltava | «Vinícius… Sim, aquele que casou nove vezes» |
+| «Reis: desculpa, ninguém era rei» | Wesley sem o «desculpa» | «Wesley: desculpa, nem era nome» |
+| «E os grandes?» → três exemplos no mesmo molde → a regra | regra antes dos exemplos + piada do Eduardo depois | três exemplos «X: significado» → regra, sem piada extra |
+| «Então milhões… E outros milhões… moram no mato» | «Ou seja: tem muito menino forte…» | «Então milhões… E outros milhares… estão presos» |
+| sem chamada no fim | «E o seu? Comenta aqui.» | mantida (única coisa fora do Silva; vem do Nomes 3) |
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~200 palavras ≈ 67 s
+
+[deadpan] Se o seu nome é Enzo, você tem nome de preso. [mischievously] O rei Enzo perdeu uma batalha na Itália… [deadpan] e passou vinte e três anos preso. Até morrer.
+
+[amused] Guilherme: o do capacete. [deadpan] E o Guilherme, o Conquistador… no enterro, não coube no caixão.
+
+Arthur: o urso. [short pause] [mischievously] E o rei Arthur… talvez nem tenha existido.
+
+[impressed] Otávio: o oitavo. [deadpan] Os pais tavam contando.
+
+[amused] Fábio: fava. Cícero: grão-de-bico. [deadpan] Os romanos davam nome de feira.
+
+[warm] Vinícius: o do vinho. [short pause] [impressed] Sim, aquele que casou nove vezes.
+
+[playful] Amanda: a que tem que ser amada. [deadpan] Não é pedido. É obrigação.
+
+[amused] Caio: o alegre. [deadpan] O Calígula também era Caio… e queria dar um cargo no governo pro cavalo.
+
+[dramatic] Sebastião: o venerável. [informative] O rei Dom Sebastião sumiu numa batalha… [deadpan] e o povo passou séculos esperando ele voltar.
+
+[mischievously] Rita: o pedaço que sobrou da Margarida. [amused] Meia pérola.
+
+[playful] Wesley: desculpa, nem era nome. [deadpan] Era endereço: «o pasto do oeste».
+
+[excited] E os grandes? Bernardo: urso forte. Leonardo: leão forte. Ricardo: poderoso e forte. [impressed] Esse «ardo» no final queria dizer «forte».
+
+[warm] Então milhões de brasileiros são… fortes. [short pause] [deadpan] E outros milhares… estão presos.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+## Roteiro v1 (substituído)
 
 ### Texto pra colar no ElevenLabs (v3, com tags) — ~215 palavras ≈ 70 s
 
