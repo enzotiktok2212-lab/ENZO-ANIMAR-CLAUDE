@@ -16,5 +16,5 @@ VENDIDO), `src/n4-scenes-a.js` (José → Carlos/Paulo), `src/n4-scenes-b.js` (P
 ## Pipeline
 node plugins/animate/skills/animate/tools/build.mjs pieces/nomes-4 → (na pasta) node tools/dump_cuts.mjs →
 node plugins/animate/skills/animate/tools/export.mjs pieces/nomes-4 --workers 4 --no-captions →
-python3 tools/sfx.py → python3 tools/mix_dynamic.py → mux vídeo + renders/mix.wav → renders/entrega/nomes-4.mp4.
+python3 tools/sfx.py → python3 tools/mix_dynamic.py (2 -10 4) → mux vídeo + renders/mix.wav → renders/entrega/nomes-4.mp4.
 Capa: node tools/cover.mjs.
