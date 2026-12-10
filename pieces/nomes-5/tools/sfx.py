@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 73.0
+DUR = 74.6
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -94,124 +94,155 @@ def WT(w, near):
     c = [x['t0'] for x in words if _n(x['w']).startswith(_n(w))]
     return min(c, key=lambda t: abs(t - near))
 
-# ---------------------------------------------------------------- scene sounds «Nomes 4»
+# ---------------------------------------------------------------- scene sounds «Nomes 5»
 # three kinds: REAL sounds of what happens (wind, coins, crunch, gavel, lions, helmet…), CARTOON accents on the jokes,
 # and DRAMA (risers into a hit, booms) on the big moments. Each is placed on its word.
 def riser(t_hit, d, db=-22, name=RS + 'shepard-tone-tension-rise'):
     """a riser that ENDS on t_hit (its last d seconds), fading in"""
     x = load(name); L = len(x) / SR; st = max(0.0, L - d - 0.05)
     place(name, t_hit - (L - st), db, start=st, fade_in=min(0.6, d * 0.6), fade_out=0.05)
-# 1–3 JOSÉ — desert wind; he pops out of the well; the VENDIDO slap; the deal; 20 coins; the camel leaves
-bed(NW + 'strong-wind', 0.0, B('joao1'), -34)
-S_(BX + 'flash-powder-poof', 0.0, -18, dur=0.6)
-# v2 hook (more dynamic first 8 s): a launch whoosh out of the well, a fanfare on «José», a pop on «você», a whoosh on
-# EVERY hard cut of the hook, the coins flipped one by one (20 clinks) and a register + coin shower on «prata»
+def WX(sc, w, nth=0):
+    """like W, but the whole word must match (so «vó» is not «você»)"""
+    t0 = B(sc); k = 0
+    for x in words:
+        if x['t0'] >= t0 - 0.05 and _n(x['w']) == _n(w):
+            if k == nth: return x['t0']
+            k += 1
+    raise KeyError(w)
+# 1–2 ANA — the selfie shutter, a fanfare on «Ana», the pop on «você», then the POOF into a granny (old-lady chime,
+# a knitting rocking chair creak), the crowd «awww»; Santa Ana: kids giggle, the hug with hearts
 S_(WH + 'mega-swoosh', 0.02, -18, dur=0.6)
-S_('retro-game-8bit/8-bit-victory-fanfare', W('jose1', 'José') - 0.03, -22, dur=1.0, fade_out=0.3)
-S_(NA + 'idea-ding', W('jose1', 'José') + 0.02, -20)
-S_(P + 'balloon-pop', W('jose1', 'você') - 0.02, -20)
-S_(C + 'cartoon-boing-bounce', W('jose1', 'você') + 0.1, -22)
-S_(WH + 'quick-swipe-transition', W('jose1', 'nome', 1) - 0.2, -22, peak_at=True)
-S_(MC + 'coins-falling', W('jose1', 'vendido') + 0.1, -20, dur=1.2, fade_out=0.3)
-S_(NA + 'confirmation-ding', W('jose2', 'primeiro') + 0.02, -18)
-S_(L + 'small-room-applause', W('jose2', 'primeiro') + 0.1, -28, dur=1.0, fade_out=0.3)
-S_(WH + 'fast-whoosh-sword', W('jose2', 'vendido') - 0.05, -20, peak_at=True)
-S_(MC + 'coins-falling', W('jose2', 'irmãos') + 0.05, -22, dur=1.0, fade_out=0.3)
+S_(CS + 'dslr-shutter-click', 0.25, -18)
+S_(CS + 'dslr-double-shutter', 0.9, -20)
+S_('retro-game-8bit/8-bit-victory-fanfare', W('ana1', 'Ana') - 0.03, -22, dur=1.0, fade_out=0.3)
+S_(NA + 'idea-ding', W('ana1', 'Ana') + 0.02, -20)
+S_(P + 'balloon-pop', W('ana1', 'você') - 0.02, -20)
+S_(C + 'record-scratch-short', W('ana1', 'nome', 1) - 0.05, -22)
 for c in meta['cuts']:
-    if c['type'] == 'cut' and c['t'] < B('joao1') - 0.1: S_(WH + 'quick-game-swish-%d' % (1 + int(c['t'] * 10) % 3), c['t'], -22, dur=0.5, peak_at=True)
-S_(C + 'boing-jump-short', 0.05, -20)
-S_(I + 'hammer-drop-concrete', W('jose1', 'vendido') + 0.02, -17)
-S_(CS + 'paparazzi-shutters-short', W('jose1', 'vendido') + 0.05, -26, dur=0.4)
-S_(H + 'surprised-wah-exclamation', W('jose1', 'vendido') + 0.25, -23, dur=0.8)
-S_(L + 'evil-man-laugh', W('jose2', 'irmãos') - 0.1, -27, dur=1.0, fade_out=0.3)
-for k in range(20): S_(MC + 'coin-drop-clink', W('jose3', 'vinte') - 0.15 + k * 0.055 + 0.2, -24, dur=0.25, pan=-0.3 + 0.03 * k)
-S_(MC + 'coins-falling', W('jose3', 'prata') + 0.05, -21, dur=1.0, fade_out=0.3)
-S_(MC + 'cash-register-beep', W('jose3', 'prata') + 0.05, -20)
-S_(AN + 'goat-bleat', W('jose3', 'prata') + 0.5, -30, dur=0.8)
-# 4–5 JOÃO — presents unwrap, the hearts chime; the locust CRUNCH and the gag
-S_(T + 'gift-wrap-unwrap', B('joao1') + 0.3, -24, dur=0.8)
-S_(NA + 'magic-chime-sparkle', W('joao1', 'generoso') + 0.05, -21, dur=0.9)
-S_(L + 'teens-cheering-yeah', W('joao1', 'generoso') + 0.15, -28, dur=0.8, fade_out=0.3)
-S_(NW + 'mountain-stream', B('joao2'), -32, dur=END('joao2') - B('joao2'), fade_in=0.2, fade_out=0.3)
-S_(H + 'chips-crunch-eating', W('joao2', 'gafanhoto') - 0.02, -16, dur=0.9)
-S_(H + 'apple-crunch-bite', W('joao2', 'comia'), -18)
-S_(P + 'mouth-bubble-pop', W('joao2', 'mel') + 0.05, -20)
-# 6–8 ANTÔNIO — pages flip, crickets of «ninguém sabe»; the saint SPLASHES into the glass; doorbell, kiss, applause
-S_(T + 'book-page-flip', B('antonio1') + 0.05, -20)
-S_(C + 'crickets-awkward-silence', W('antonio1', 'ninguém') + 0.1, -24, dur=1.6, fade_out=0.4)
-S_(WH + 'spinning-fly-by-whoosh', W('antonio2', 'cabeça') - 0.2, -22, dur=0.5, peak_at=True)
-S_(C + 'big-water-splash', W('antonio2', 'cabeça') + 0.05, -17)
-S_(NA + 'doorbell-ding-dong', W('antonio3', 'marido') - 0.45, -20)
-S_(C + 'kiss-smooch', W('antonio3', 'marido') + 0.1, -21)
-S_(L + 'small-room-applause', W('antonio3', 'outros') - 0.05, -27, dur=1.0, fade_out=0.3)
-# 9–10 FRANCISCO — the beret plop, a bell; the Pope's crowd and the stadium horn on «argentino»
-S_(P + 'cork-pop-single', W('francisco1', 'francês') - 0.08, -20)
-S_(NA + 'small-hand-bell', W('francisco1', 'francês') + 0.1, -24)
-S_(HH + 'church-bell-ringing', B('francisco2'), -30, dur=1.2, fade_out=0.4)
-S_(L + 'big-crowd-applause', B('francisco2') + 0.1, -30, dur=1.2, fade_out=0.4)
-S_(SG + 'stadium-horn-triple', W('francisco2', 'argentino') - 0.05, -21, dur=1.2, fade_out=0.3)
-S_(L + 'protest-crowd-shouting', W('francisco2', 'argentino') + 0.25, -30, dur=0.7, fade_out=0.3)
-# 11–12 CARLOS / PAULO — a deep tom for the big man, a squeaky boing for the small one; POOF and the drum joke
-S_(I + 'deep-tom-drum-hit', W('carlosPaulo', 'homem'), -17)
-S_(C + 'cartoon-boing', W('carlosPaulo', 'pequeno'), -20)
-riser(W('homenzinho', 'homenzinho'), 1.0, -22, RS + 'zap-rise-three-tone')
-S_(BX + 'flash-powder-poof', W('homenzinho', 'homenzinho') - 0.15, -17, dur=0.6)
-S_(C + 'ba-dum-tss-joke-drum', W('homenzinho', 'homenzinho') + 0.6, -22)
-# 13–15 PEDRO — the rock thud; the horse neighs, the sword, the cheer; then the STOMACH and the run to the bush
-S_(I + 'hammer-drop-concrete', W('pedro1', 'pedra') + 0.02, -17)
-S_(AN + 'horse-neigh', W('pedro2', 'proclamou') - 0.1, -20, dur=1.4, fade_out=0.3)
-S_(GW + 'sword-unsheathe', W('pedro2', 'proclamou') + 0.15, -21)
-S_(L + 'teens-cheering-yeah', W('pedro2', 'independência') + 0.1, -26, dur=1.0, fade_out=0.3)
-S_(H + 'stomach-growl-hungry', W('pedro3', 'dor') - 0.1, -14, dur=1.0)
-S_(C + 'record-scratch-short', W('pedro3', 'com') - 0.05, -21)
-S_(WH + 'rope-whoosh-short', W('pedro3', 'barriga') + 0.2, -20, peak_at=True)
-# 16–18 DANIEL — the GAVEL; the fall and the lions growl; then the crickets of the fast
-S_(I + 'wood-knock-hit', W('daniel1', 'juiz') + 0.0, -15)
-S_(C + 'cartoon-woodblock-knock', W('daniel1', 'juiz') + 0.12, -20)
-S_(H + 'boy-scream', W('daniel2', 'Jogaram') + 0.15, -25, dur=0.9, fade_out=0.3)
-S_(I + 'body-drop-on-floor', W('daniel2', 'Jogaram') + 0.9, -18)
-S_(HH + 'zombie-growl', W('daniel2', 'leões') - 0.1, -20, dur=1.2, fade_out=0.3)
-S_(AN + 'angry-cat-hiss-growl', W('daniel2', 'leões') + 0.1, -26, dur=0.8)
-S_(C + 'crickets-awkward-silence', W('daniel3', 'jejum') + 0.1, -24, dur=1.2, fade_out=0.4)
-S_(C + 'wrong-answer-buzzer', W('daniel3', 'jejum') - 0.02, -24, dur=0.6)
-# 19–21 MARCELO — kids laugh at MARQUINHOS; Mars: thunder and boom; the shrink (reverse swoosh) and the pocket pop
-S_(C + 'kids-laughing', W('marcelo1', 'Marquinhos') + 0.1, -26, dur=1.2, fade_out=0.3)
-riser(W('marcelo2', 'Marte'), 1.2, -21)
-S_(BX + 'thunder-crack-boom', W('marcelo2', 'Marte') - 0.05, -16, dur=1.4, fade_out=0.5)
-S_(BX + 'deep-bass-boom', W('marcelo2', 'Marte') - 0.03, -17)
-S_(WH + 'mega-swoosh-reverse', B('marcelo3') + 0.1, -21, dur=1.2)
-S_(NA + 'magic-chime-sparkle', W('marcelo3', 'guerra') - 0.1, -24, dur=0.8)
-S_(P + 'mouth-pop', W('marcelo3', 'bolso') + 0.05, -18)
-# 22–24 RAIMUNDO — the idea ding; the typewriter of the poem and its bell on «rima»; the paper crumple on «solução»
-S_(NA + 'idea-ding', W('raimundo1', 'sábio') + 0.02, -20)
-for k in range(9): S_(T + 'typewriter-key', B('raimundo2') + 0.15 + k * 0.11, -24, pan=-0.2 + 0.05 * k)
-for k in range(6): S_(T + 'typewriter-key', W('raimundo2', 'chamasse') + k * 0.11, -24, pan=0.1 - 0.05 * k)
-S_(T + 'typewriter-bell', W('raimundo2', 'rima') + 0.02, -20)
-S_(T + 'paper-crumple', W('raimundo3', 'solução') - 0.1, -19, dur=0.8)
-S_(C + 'wrong-answer-buzzer', W('raimundo3', 'solução') + 0.1, -25, dur=0.6)
-# 25–26 GUILHERME — the falling whistle and the helmet CLANG; the church bell, the lid springing, the monks
-S_(WH + 'slow-motion-whoosh', W('guilherme1', 'capacete') - 0.5, -24, dur=0.5)
-S_(I + 'heavy-metal-impact', W('guilherme1', 'capacete') - 0.02, -15)
-S_(I + 'iron-bar-drop-clang', W('guilherme1', 'capacete') + 0.1, -22)
-S_(HH + 'church-bell-ringing', W('guilherme2', 'enterro') - 0.1, -26, dur=1.4, fade_out=0.4)
-for k in range(4): S_(I + 'wood-knock-hit', W('guilherme2', 'coube') + k * 0.33, -21 - k, pan=-0.3 + 0.2 * k)
-S_(C + 'cartoon-boing-bounce', W('guilherme2', 'caixão') + 0.05, -19)
-# 27–29 OS FORTES — the stadium horn, the barbell clank, the roar, the fanfare; the ARDOs fly to a gong
-S_(SG + 'stadium-horn-triple', W('fortes', 'fortes') - 0.1, -22, dur=1.0, fade_out=0.3)
-S_(I + 'iron-bar-drop-clang', W('ardo1', 'urso') + 0.1, -21)
-S_(HH + 'zombie-growl', W('ardo1', 'leão') + 0.05, -23, dur=0.9, fade_out=0.3)
-S_(RG + '8-bit-victory-fanfare', W('ardo1', 'poderoso') - 0.05, -27, dur=0.9, fade_out=0.3)
-riser(W('ardo2', 'forte'), 1.6, -20)
-S_(I + 'big-gong-hit', W('ardo2', 'forte') - 0.03, -18, dur=1.6, fade_out=0.5)
-# 30–32 FECHO — the crowd cheers, then the callback: VENDIDOS slam (boom, cymbal, register), and the question
-S_(L + 'big-crowd-applause', W('milhoes4', 'milhões') - 0.1, -28, dur=2.0, fade_out=0.6)
-riser(W('vendidos', 'vendidos'), 1.8, -20)
-S_(I + 'hammer-drop-concrete', W('vendidos', 'vendidos') - 0.05, -17)
-S_(BX + 'deep-bass-boom', W('vendidos', 'vendidos') - 0.05, -17)
-S_(I + 'cymbal-crash-hit', W('vendidos', 'vendidos') - 0.05, -23, dur=1.0, fade_out=0.4)
-S_(MC + 'cash-register-beep', W('vendidos', 'vendidos') + 0.2, -22)
-S_(P + 'suction-cup-pop', W('pergunta4', 'qual') + 0.05, -20)
-S_(NA + 'notification-ping-1', W('pergunta4', 'nome') + 0.05, -20)
+    if c['type'] == 'cut' and c['t'] < B('lucas1') - 0.1: S_(WH + 'quick-game-swish-%d' % (1 + int(c['t'] * 10) % 3), c['t'], -22, dur=0.5, peak_at=True)
+S_(BX + 'flash-powder-poof', WX('ana1', 'vó') - 0.04, -15, dur=0.8)
+S_(NA + 'magic-chime-sparkle', WX('ana1', 'vó') + 0.05, -20, dur=0.9)
+S_(H + 'surprised-wah-exclamation', WX('ana1', 'vó') + 0.3, -24, dur=0.8)
+S_(HH + 'creaking-door-slow', WX('ana1', 'vó') + 0.4, -30, dur=0.9, fade_out=0.3)
+S_(NA + 'counter-bell-ding', W('ana2', 'famosa') + 0.02, -20)
+S_(L + 'toddler-giggle', W('ana2', 'avó') - 0.2, -24, dur=1.0, fade_out=0.3)
+S_(C + 'kiss-smooch', W('ana2', 'avó') + 0.2, -20)
+S_(NA + 'success-chime', W('ana2', 'Jesus') + 0.05, -22, dur=1.0)
+# 3–5 LUCAS — the elephant drops (thud + trumpet-like horn), the trunk spray; the legion marches, helmets clang off;
+# «BOI?» moo
+S_(WH + 'spinning-fly-by-whoosh', W('lucas1', 'elefante') - 0.25, -20, peak_at=True)
+S_(I + 'heavy-body-hit', W('lucas1', 'elefante') + 0.05, -15)
+S_(VH + 'ship-horn', W('lucas1', 'elefante') + 0.15, -24, dur=0.9, fade_out=0.3)
+S_(NW + 'small-water-splash', W('lucas1', 'elefante') + 0.4, -20)
+for k in range(5): S_('meta:FEETHmn_ShoeWoodWalk_OS_01', B('lucas2') + 0.1 + k * 0.32, -24, dur=0.3)
+S_(I + 'metal-gate-slam', W('lucas2', 'viram') + 0.02, -19, dur=0.6)
+S_(I + 'tin-can-drop', W('lucas2', 'viram') + 0.35, -20)
+S_(H + 'surprised-wah-exclamation', W('lucas2', 'viram') + 0.1, -24, dur=0.7)
+S_(I + 'deep-tom-drum-hit', W('lucas2', 'elefante') + 0.05, -20)
+S_(NA + 'question-prompt', W('lucas3', 'chamaram') + 0.05, -20)
+S_(AN + 'cow-moo', W('lucas3', 'boi') + 0.05, -18, dur=1.0, fade_out=0.3)
+S_(C + 'rimshot-joke-drum-fill', W('lucas3', 'lucano') + 0.3, -22, dur=1.0)
+# 6–7 MÁRCIA — Mars thunder, the war cry; then the husband's argument, the flip-flop WHIP, he runs off (feet), SLAP
+S_(NW + 'thunder-clap-single', W('marcia1', 'guerreira') - 0.02, -20, dur=1.0, fade_out=0.3)
+S_(GW + 'sword-unsheathe', W('marcia1', 'guerreira') + 0.05, -20)
+S_(BX + 'deep-bass-boom', W('marcia1', 'Marte') - 0.02, -18)
+S_(H + 'cry-of-pain-argh', W('marcia2', 'Ou') + 0.1, -30, dur=0.6)
+S_(WH + 'whip-whoosh-snap', W('marcia2', 'nunca') - 0.05, -17, peak_at=True)
+S_(H + 'boy-scream', W('marcia2', 'nunca') + 0.15, -24, dur=0.8, fade_out=0.3)
+S_('meta:FEETHmn_ShoeWoodRun_OS_01', W('marcia2', 'nunca') + 0.2, -20, dur=0.9)
+S_(C + 'face-slap', W('marcia2', 'Márcia') + 0.05, -17)
+# 8–9 LUÍS — sword, battle cheer, paparazzi on «famoso»; the throne room: trumpets (party horn), «quatro anos»: party
+S_(GW + 'sword-unsheathe', W('luis1', 'guerreiro') - 0.05, -18)
+S_(L + 'teens-cheering-yeah', W('luis1', 'guerreiro') + 0.2, -28, dur=0.8, fade_out=0.3)
+S_(CS + 'paparazzi-camera-flashes', W('luis1', 'famoso') + 0.02, -21, dur=1.0, fade_out=0.3)
+S_(I + 'bell-impact-heavy', W('luis2', 'rei') + 0.02, -21, dur=1.0, fade_out=0.3)
+S_(L + 'small-room-applause', W('luis2', 'França') + 0.05, -28, dur=1.0, fade_out=0.3)
+S_(C + 'party-horn-blower', W('luis2', 'quatro') + 0.02, -19, dur=0.8)
+S_(L + 'baby-amused-giggle', W('luis2', 'anos') + 0.1, -22, dur=1.0, fade_out=0.3)
+# 10–12 FERNANDA — run, jump whoosh, BIG SPLASH; the gift box and the island pop; the drawer closes, crickets
+S_('meta:FEETHmn_ShoeWoodRun_OS_01', B('fernanda1') + 0.05, -24, dur=0.6)
+S_(WH + 'slow-motion-whoosh', W('fernanda1', 'ousada') - 0.1, -18, peak_at=True)
+S_(C + 'big-water-splash', W('fernanda1', 'ousada') + 0.5, -15, dur=1.2, fade_out=0.3)
+S_(L + 'teens-cheering-yeah', W('fernanda1', 'ousada') + 0.8, -27, dur=0.8, fade_out=0.3)
+S_(T + 'gift-wrap-unwrap', W('fernanda2', 'ganhou') - 0.05, -22, dur=0.7)
+S_(P + 'champagne-cork-pop', W('fernanda2', 'ilha') - 0.05, -17)
+S_(NW + 'small-waves-on-beach', W('fernanda2', 'ilha') + 0.1, -28, dur=1.2, fade_out=0.4)
+S_(NA + 'success-chime', W('fernanda2', 'ilha') + 0.1, -22)
+S_(DH + 'wooden-drawer-close', W('fernanda3', 'nunca') + 0.05, -17)
+S_(C + 'crickets-awkward-silence', W('fernanda3', 'pisou') + 0.05, -24, dur=1.0, fade_out=0.3)
+# 13–15 MARCOS — Mars boom; night: tiptoe woodblock, owl, the «roubado» stinger; the harbour: the pig grunts, coughing guard
+S_(BX + 'thunder-crack-boom', W('marcos1', 'Marte') - 0.03, -20, dur=1.0, fade_out=0.4)
+S_(AN + 'owl-hoot', B('marcos2') + 0.15, -26, dur=1.0)
+S_(C + 'cartoon-tiptoe-woodblock', B('marcos2') + 0.3, -20, dur=1.2, fade_out=0.3)
+S_(HH + 'heartbeat-fast', W('marcos2', 'corpo') + 0.05, -26, dur=1.0, fade_out=0.3)
+S_(C + 'record-scratch', W('marcos2', 'roubado') - 0.02, -19, dur=0.8)
+S_(NA + 'error-alert', W('marcos2', 'Egito') + 0.05, -24)
+S_(T + 'map-paper-rustle', B('marcos3') + 0.05, -22, dur=0.6)
+S_(C + 'pig-grunt-impression', W('marcos3', 'porco') + 0.02, -17, dur=1.0)
+S_(H + 'man-cough', W('marcos3', 'carne') + 0.25, -22)
+# 16–17 GABRIEL / RAFAEL — wings, a heavenly choir chime; the dumbbell clank; the heal sparkle; the card ding + register
+S_(WH + 'wings-flap-whoosh', B('anjos') + 0.05, -22)
+S_(I + 'iron-bar-drop-clang', W('anjos', 'forte') + 0.05, -20)
+S_(WH + 'wings-flap-whoosh', W('anjos', 'Rafael') - 0.1, -22)
+S_(NA + 'wind-chime-sparkle', W('anjos', 'cura') + 0.02, -20, dur=1.0)
+S_(C + 'crowd-cheer-yeah', W('anjos', 'cura') + 0.3, -28, dur=0.6)
+S_(C + 'face-slap', W('saude', 'dois') - 0.02, -20)
+S_(MC + 'cash-register-scan-beep', W('saude', 'plano') + 0.05, -19)
+S_(NA + 'success-confirmation', W('saude', 'saúde') + 0.05, -21)
+# 18–19 BRUNO / BRUNA — waves, two pops; the salon hairdryer (wind), «loira»: sparkle + record scratch + wolf whistle
+S_(NW + 'ocean-waves', B('brunos'), -32, dur=END('brunos') - B('brunos'), fade_in=0.2, fade_out=0.3)
+S_(P + 'pluck-pop', W('brunos', 'moreno') + 0.02, -20)
+S_(P + 'drop-pop', W('brunos', 'morena') + 0.02, -20)
+S_(NW + 'strong-wind', B('loira'), -32, dur=W('loira', 'loira') - B('loira'), fade_in=0.2, fade_out=0.1)
+S_(C + 'record-scratch-short', W('loira', 'loira') - 0.1, -19)
+S_(NA + 'magic-chime-sparkle', W('loira', 'loira') + 0.05, -19, dur=0.9)
+S_(C + 'wolf-whistle', W('loira', 'loira') + 0.35, -22)
+# 20–22 EDUARDO — torches, coins, the chest creak; the crown CLANG on the cushion, the butler faints; wedding bells
+S_(NW + 'fireplace-crackling', B('eduardo1'), -32, dur=END('eduardo1') - B('eduardo1'), fade_in=0.2, fade_out=0.3)
+S_(HH + 'creaking-door-slow', W('eduardo1', 'riqueza') - 0.1, -24, dur=0.8)
+S_(MC + 'coins-falling', W('eduardo1', 'riqueza') + 0.05, -20, dur=1.0, fade_out=0.3)
+S_(WH + 'rope-whoosh-short', W('eduardo2', 'largou') - 0.1, -22, peak_at=True)
+S_(I + 'iron-bar-drop-clang', W('eduardo2', 'largou') + 0.3, -17)
+S_(H + 'surprised-wah-exclamation', W('eduardo2', 'coroa') + 0.05, -24, dur=0.8)
+S_(I + 'body-drop-on-floor', W('eduardo2', 'inteira') + 0.1, -21)
+S_(HH + 'church-bell-ringing', W('eduardo3', 'casar') - 0.05, -26, dur=1.2, fade_out=0.4)
+S_(C + 'kiss-smooch', W('eduardo3', 'casar') + 0.3, -20)
+S_(C + 'record-scratch', W('eduardo3', 'divorciada') - 0.03, -20, dur=0.6)
+S_(L + 'delirious-laugh', W('eduardo3', 'divorciada') + 0.4, -27, dur=0.8, fade_out=0.3)
+# 23–24 LARISSA — seagulls / waves, the map rustle and the pin drop; the postman's bell, the letter slap on her head
+S_(NW + 'small-waves-on-beach', B('larissa1'), -32, dur=END('larissa1') - B('larissa1'), fade_in=0.2, fade_out=0.3)
+S_(T + 'map-paper-rustle', W('larissa1', 'cidade') - 0.1, -21, dur=0.6)
+S_(I + 'light-hit-tap', W('larissa1', 'cidade') + 0.25, -18)
+S_(NA + 'notification-ping-2', W('larissa1', 'grega') + 0.05, -21)
+S_(NA + 'small-hand-bell', W('larissa2', 'Desculpa') + 0.02, -22)
+S_(T + 'paper-tear', W('larissa2', 'endereço') - 0.05, -22)
+S_(C + 'frying-pan-bonk', W('larissa2', 'endereço') + 0.25, -21)
+S_(NA + 'message-received-tone', W('larissa2', 'endereço') + 0.45, -22)
+# 25–27 FELIPE — the horse neighs, hooves; the globe spins, the ship horn; «Filipinas»: party + crowd
+S_(AN + 'horse-neigh', W('felipe1', 'amigo') + 0.05, -20, dur=1.2, fade_out=0.3)
+S_(C + 'kiss-smooch', W('felipe1', 'cavalos') + 0.1, -21)
+S_(MC + 'coin-spin', B('felipe2') + 0.1, -24, dur=1.0)
+S_(VH + 'ship-horn', W('felipe2', 'país') + 0.05, -24, dur=1.0, fade_out=0.3)
+S_(C + 'party-horn-long-blow', W('felipe3', 'Filipinas') + 0.05, -20, dur=1.0)
+S_(L + 'outdoor-show-applause', W('felipe3', 'Filipinas') + 0.1, -26, dur=1.0, fade_out=0.3)
+# 28–30 AS ANAS — party rattle, three pops; Júlio/Lúcio slide in with a «ding»; MARIA + ANA, the X buzzer, Mário's horn
+S_(C + 'party-rattle-noisemaker', W('anas', 'anas') - 0.1, -22, dur=0.8)
+for k in range(3): S_(P + 'cork-pop-single', B('anas') + 0.05 + k * 0.12, -21)
+S_(NA + 'counter-bell-ding', W('anas2', 'Júlio') + 0.05, -20)
+S_(NA + 'counter-bell-ding', W('anas2', 'Lúcio') + 0.05, -21, pan=0.2)
+S_(P + 'pluck-pop', WX('mariana', 'Maria') + 0.02, -20)
+S_(P + 'drop-pop', WX('mariana', 'Ana') + 0.02, -20)
+S_(C + 'wrong-answer-buzzer', WX('mariana', 'Ana') + 0.3, -21, dur=0.7)
+S_(C + 'air-horn-honk', W('mariana', 'Mário') + 0.02, -20, dur=0.7)
+S_(L + 'small-audience-applause', W('mariana', 'Mário') + 0.3, -28, dur=0.8, fade_out=0.3)
+# 31–33 FECHO — the crowd of women cheers; the grannies' callback: rocking creaks, a gong on «vó»; the question
+S_(L + 'big-crowd-applause', W('milhoes5', 'milhões') - 0.1, -28, dur=2.0, fade_out=0.6)
+S_(C + 'rimshot-joke-drum-fill', W('milhoes5', 'fulano') + 0.2, -22, dur=1.0)
+riser(WX('avos', 'vó'), 1.6, -21)
+S_(I + 'big-gong-hit', WX('avos', 'vó') - 0.03, -18, dur=1.4, fade_out=0.5)
+S_(laughs := L + 'toddler-giggle', WX('avos', 'vó') + 0.3, -28, dur=0.8, fade_out=0.3)
+S_(P + 'suction-cup-pop', W('pergunta5', 'qual') + 0.05, -20)
+S_(NA + 'notification-ping-1', W('pergunta5', 'nome') + 0.05, -20)
 # ---------------------------------------------------------------- EVERY entrance and EVERY hit of src/n3-energy.js has its sound
 ENT = {'drop': [(WH + 'spinning-fly-by-whoosh', 0.12, -19, True), (I + 'body-drop-on-floor', 0.34, -17, False)],
        'slide': [(WH + 'quick-swipe-transition', 0.14, -17, True), (WH + 'fast-whoosh-sword', 0.16, -24, True)],

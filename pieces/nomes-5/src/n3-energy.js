@@ -8,20 +8,21 @@
 //   • the same lists go to tools/sfx.py (renders/cuts.json) so every entrance and every hit has its sound.
 // =====================================================================
 const N3_HIT_WORDS = {
-  jose1: [['nome', 1], ['José', 3], ['você', 2], ['nome', 1, 1], ['vendido', 3]], jose2: [['primeiro', 2], ['José', 1], ['vendido', 3], ['próprios', 1], ['irmãos', 3]], jose3: [['vinte', 3], ['moedas', 2], ['prata', 3]],
-  joao1: [['João', 1], ['generoso', 3]], joao2: [['Batista', 1], ['gafanhoto', 3], ['mel', 2]],
-  antonio1: [['ninguém', 3], ['significa', 1]], antonio2: [['Santo', 1], ['cabeça', 2], ['baixo', 2]], antonio3: [['marido', 3], ['outros', 2]],
-  francisco1: [['francês', 3]], francisco2: [['Papa', 1], ['argentino', 3]],
-  carlosPaulo: [['homem', 2], ['pequeno', 3]], homenzinho: [['dois', 1], ['homenzinho', 3]],
-  pedro1: [['pedra', 3]], pedro2: [['proclamou', 2], ['independência', 2]], pedro3: [['dor', 2], ['barriga', 3]],
-  daniel1: [['Deus', 1], ['juiz', 3]], daniel2: [['Jogaram', 2], ['leões', 3]], daniel3: [['fizeram', 1], ['jejum', 3]],
-  marcelo1: [['Marquinhos', 3]], marcelo2: [['Marcos', 1], ['Marte', 3]], marcelo3: [['guerra', 2], ['bolso', 3]],
-  raimundo1: [['protetor', 1], ['sábio', 3]], raimundo2: [['Drummond', 1], ['Raimundo', 2], ['rima', 2]], raimundo3: [['solução', 3]],
-  guilherme1: [['capacete', 3]], guilherme2: [['Conquistador', 1], ['enterro', 2], ['coube', 2], ['caixão', 3]],
-  fortes: [['fortes', 3]], ardo1: [['urso', 2], ['leão', 2], ['poderoso', 2], ['forte', 3, 2]], ardo2: [['ardo', 2], ['forte', 3]],
-  milhoes4: [['milhões', 2], ['fortes', 3]], vendidos: [['cinco', 2], ['vendidos', 3]], pergunta4: [['qual', 2], ['nome', 2]],
+  ana1: [['nome', 1], ['Ana', 3], ['você', 2], ['vó', 3]], ana2: [['famosa', 2], ['avó', 3], ['Jesus', 2]],
+  lucas1: [['Lucas', 1], ['elefante', 3]], lucas2: [['viram', 2], ['elefante', 2], ['Lucânia', 2]], lucas3: [['boi', 3], ['lucano', 2]],
+  marcia1: [['guerreira', 2], ['Marte', 3]], marcia2: [['nunca', 3], ['Márcia', 2]],
+  luis1: [['guerreiro', 2], ['famoso', 3]], luis2: [['rei', 2], ['quatro', 3]],
+  fernanda1: [['ousada', 3]], fernanda2: [['ganhou', 1], ['ilha', 3], ['rei', 1]], fernanda3: [['nunca', 3], ['pisou', 2]],
+  marcos1: [['Marte', 3]], marcos2: [['roubado', 3], ['Egito', 2]], marcos3: [['carne', 2], ['porco', 3]],
+  anjos: [['forte', 3], ['cura', 3]], saude: [['dois', 1], ['plano', 3], ['saúde', 2]],
+  brunos: [['moreno', 2], ['morena', 2]], loira: [['metade', 1], ['loira', 3]],
+  eduardo1: [['guardião', 2], ['riqueza', 3]], eduardo2: [['largou', 3], ['coroa', 2]], eduardo3: [['casar', 1], ['divorciada', 3]],
+  larissa1: [['cidade', 2], ['grega', 3]], larissa2: [['Desculpa', 1], ['endereço', 3]],
+  felipe1: [['amigo', 2], ['cavalos', 3]], felipe2: [['país', 2], ['nome', 1]], felipe3: [['Filipinas', 3]],
+  anas: [['anas', 3]], anas2: [['Júlio', 2], ['Lúcio', 2]], mariana: [['nem', 1], ['Ana', 2], ['Mário', 3]],
+  milhoes5: [['milhões', 2], ['fulano', 3]], avos: [['três', 2], ['vó', 3]], pergunta5: [['qual', 2], ['nome', 2]],
 };
-const N3_NO_ENTRY = { jose1: 1, milhoes4: 1, vendidos: 1, pergunta4: 1, ardo1: 1, ardo2: 1, fortes: 1, carlosPaulo: 1, homenzinho: 1, daniel2: 1, marcelo3: 1 };   // these stage their own arrivals
+const N3_NO_ENTRY = { ana1: 1, milhoes5: 1, avos: 1, pergunta5: 1, anas: 1, anjos: 1, saude: 1, fernanda1: 1, lucas1: 1, mariana: 1 };   // these stage their own arrivals
 const _nk = (s) => s.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const N3HITS = [];
 BEAT_SRC.forEach(([t0, sc], b) => {

@@ -21,12 +21,12 @@
 //  (src/render.js + src/score.js). Captions and the series tag are drawn over the transitions.
 // =====================================================================
 const FPS = 30, W = 1080, H = 1920;
-const DURATION = 73.0;   // voice/voice.wav is 71.78 s
+const DURATION = 74.6;   // voice/voice.wav is 74.01 s
 const NFRAMES = Math.round(DURATION * FPS);
 const LOOP_T = NFRAMES / FPS;
 const SAFE = { top: 240, bottom: 420, right: 140 };
 const CX = 540, CAP_Y = 1440;
-const WORDS = [{"w": "Se", "t0": 0.0, "t1": 0.24, "g": 0}, {"w": "o", "t0": 0.24, "t1": 0.36, "g": 0}, {"w": "seu", "t0": 0.32, "t1": 0.48, "g": 0}, {"w": "nome", "t0": 0.48, "t1": 0.72, "g": 1}, {"w": "é", "t0": 0.72, "t1": 0.88, "g": 1}, {"w": "José,", "t0": 0.88, "t1": 1.33, "g": 1}, {"w": "você", "t0": 1.6, "t1": 1.84, "g": 2}, {"w": "tem", "t0": 1.84, "t1": 2.16, "g": 2}, {"w": "nome", "t0": 2.16, "t1": 2.48, "g": 2}, {"w": "de", "t0": 2.48, "t1": 2.64, "g": 3}, {"w": "vendido.", "t0": 2.64, "t1": 3.315, "g": 3}, {"w": "O", "t0": 3.36, "t1": 3.52, "g": 4}, {"w": "primeiro", "t0": 3.52, "t1": 3.92, "g": 4}, {"w": "José", "t0": 3.92, "t1": 4.37, "g": 4}, {"w": "foi", "t0": 4.48, "t1": 4.72, "g": 5}, {"w": "vendido", "t0": 4.72, "t1": 5.12, "g": 5}, {"w": "pelos", "t0": 5.12, "t1": 5.44, "g": 5}, {"w": "próprios", "t0": 5.44, "t1": 5.92, "g": 6}, {"w": "irmãos…", "t0": 5.92, "t1": 6.52, "g": 6}, {"w": "por", "t0": 7.12, "t1": 7.36, "g": 7}, {"w": "vinte", "t0": 7.36, "t1": 7.76, "g": 7}, {"w": "moedas", "t0": 7.76, "t1": 8.24, "g": 7}, {"w": "de", "t0": 8.24, "t1": 8.4, "g": 8}, {"w": "prata.", "t0": 8.4, "t1": 8.925, "g": 8}, {"w": "João:", "t0": 8.96, "t1": 9.41, "g": 9}, {"w": "Deus", "t0": 9.52, "t1": 9.84, "g": 10}, {"w": "é", "t0": 9.84, "t1": 10.0, "g": 10}, {"w": "generoso.", "t0": 10.0, "t1": 10.64, "g": 10}, {"w": "E", "t0": 10.64, "t1": 10.8, "g": 11}, {"w": "o", "t0": 10.8, "t1": 10.92, "g": 11}, {"w": "João", "t0": 10.88, "t1": 11.2, "g": 11}, {"w": "Batista…", "t0": 11.2, "t1": 11.76, "g": 12}, {"w": "comia", "t0": 11.76, "t1": 12.24, "g": 12}, {"w": "gafanhoto", "t0": 12.24, "t1": 12.96, "g": 12}, {"w": "com", "t0": 12.96, "t1": 13.12, "g": 13}, {"w": "mel.", "t0": 13.12, "t1": 13.409, "g": 13}, {"w": "Antônio:", "t0": 13.409, "t1": 14.084, "g": 14}, {"w": "ninguém", "t0": 14.209, "t1": 14.609, "g": 15}, {"w": "sabe", "t0": 14.609, "t1": 14.929, "g": 15}, {"w": "o", "t0": 14.929, "t1": 15.049, "g": 15}, {"w": "que", "t0": 15.009, "t1": 15.249, "g": 16}, {"w": "significa.", "t0": 15.249, "t1": 15.809, "g": 16}, {"w": "Mas", "t0": 15.809, "t1": 15.969, "g": 17}, {"w": "o", "t0": 15.969, "t1": 16.129, "g": 17}, {"w": "Santo", "t0": 16.129, "t1": 16.369, "g": 17}, {"w": "Antônio", "t0": 16.369, "t1": 16.849, "g": 18}, {"w": "passa", "t0": 16.849, "t1": 17.169, "g": 18}, {"w": "o", "t0": 17.169, "t1": 17.394, "g": 18}, {"w": "ano", "t0": 17.409, "t1": 17.569, "g": 19}, {"w": "de", "t0": 17.569, "t1": 17.729, "g": 19}, {"w": "cabeça", "t0": 17.729, "t1": 18.049, "g": 19}, {"w": "pra", "t0": 18.049, "t1": 18.209, "g": 20}, {"w": "baixo…", "t0": 18.209, "t1": 18.609, "g": 20}, {"w": "até", "t0": 18.609, "t1": 18.929, "g": 20}, {"w": "arrumar", "t0": 18.929, "t1": 19.489, "g": 21}, {"w": "marido", "t0": 19.489, "t1": 19.809, "g": 21}, {"w": "pros", "t0": 19.809, "t1": 20.049, "g": 21}, {"w": "outros.", "t0": 20.049, "t1": 20.529, "g": 22}, {"w": "Francisco:", "t0": 20.529, "t1": 21.329, "g": 23}, {"w": "o", "t0": 21.329, "t1": 21.489, "g": 24}, {"w": "francês.", "t0": 21.489, "t1": 22.164, "g": 24}, {"w": "E", "t0": 22.209, "t1": 22.369, "g": 25}, {"w": "o", "t0": 22.369, "t1": 22.529, "g": 25}, {"w": "Papa", "t0": 22.529, "t1": 22.929, "g": 25}, {"w": "Francisco…", "t0": 22.929, "t1": 23.569, "g": 26}, {"w": "era", "t0": 23.569, "t1": 23.809, "g": 27}, {"w": "argentino.", "t0": 23.809, "t1": 24.609, "g": 27}, {"w": "Carlos:", "t0": 24.609, "t1": 25.169, "g": 28}, {"w": "homem.", "t0": 25.169, "t1": 25.694, "g": 29}, {"w": "Paulo:", "t0": 25.695, "t1": 26.22, "g": 30}, {"w": "pequeno.", "t0": 26.255, "t1": 26.735, "g": 31}, {"w": "Juntando", "t0": 26.735, "t1": 27.295, "g": 32}, {"w": "os", "t0": 27.295, "t1": 27.415, "g": 32}, {"w": "dois…", "t0": 27.375, "t1": 27.825, "g": 32}, {"w": "homenzinho.", "t0": 27.855, "t1": 28.655, "g": 33}, {"w": "Pedro:", "t0": 28.655, "t1": 29.055, "g": 34}, {"w": "pedra.", "t0": 29.055, "t1": 29.58, "g": 35}, {"w": "Sim,", "t0": 29.695, "t1": 30.07, "g": 36}, {"w": "aquele", "t0": 30.175, "t1": 30.575, "g": 37}, {"w": "que", "t0": 30.575, "t1": 30.735, "g": 37}, {"w": "proclamou", "t0": 30.735, "t1": 31.295, "g": 37}, {"w": "a", "t0": 31.295, "t1": 31.455, "g": 38}, {"w": "independência…", "t0": 31.455, "t1": 32.175, "g": 38}, {"w": "com", "t0": 32.175, "t1": 32.415, "g": 39}, {"w": "dor", "t0": 32.415, "t1": 32.655, "g": 39}, {"w": "de", "t0": 32.655, "t1": 32.815, "g": 39}, {"w": "barriga.", "t0": 32.815, "t1": 33.375, "g": 40}, {"w": "Daniel:", "t0": 33.375, "t1": 33.975, "g": 41}, {"w": "Deus", "t0": 34.095, "t1": 34.415, "g": 42}, {"w": "é", "t0": 34.415, "t1": 34.575, "g": 42}, {"w": "meu", "t0": 34.575, "t1": 34.815, "g": 42}, {"w": "juiz.", "t0": 34.815, "t1": 35.265, "g": 43}, {"w": "Jogaram", "t0": 35.455, "t1": 35.935, "g": 44}, {"w": "ele", "t0": 35.935, "t1": 36.095, "g": 44}, {"w": "na", "t0": 36.095, "t1": 36.255, "g": 44}, {"w": "cova", "t0": 36.255, "t1": 36.575, "g": 45}, {"w": "dos", "t0": 36.575, "t1": 36.735, "g": 45}, {"w": "leões…", "t0": 36.735, "t1": 37.215, "g": 45}, {"w": "e", "t0": 37.215, "t1": 37.375, "g": 46}, {"w": "os", "t0": 37.375, "t1": 37.495, "g": 46}, {"w": "leões", "t0": 37.455, "t1": 37.855, "g": 46}, {"w": "fizeram", "t0": 37.855, "t1": 38.255, "g": 47}, {"w": "jejum.", "t0": 38.255, "t1": 38.78, "g": 47}, {"w": "Marcelo:", "t0": 38.81, "t1": 39.485, "g": 48}, {"w": "Marquinhos.", "t0": 39.61, "t1": 40.33, "g": 49}, {"w": "E", "t0": 40.33, "t1": 40.555, "g": 50}, {"w": "Marcos", "t0": 40.57, "t1": 41.05, "g": 50}, {"w": "vem", "t0": 41.05, "t1": 41.29, "g": 50}, {"w": "de", "t0": 41.29, "t1": 41.45, "g": 51}, {"w": "Marte…", "t0": 41.45, "t1": 41.975, "g": 51}, {"w": "ou", "t0": 42.17, "t1": 42.29, "g": 52}, {"w": "seja:", "t0": 42.25, "t1": 42.7, "g": 52}, {"w": "deus", "t0": 42.73, "t1": 43.13, "g": 53}, {"w": "da", "t0": 43.13, "t1": 43.25, "g": 53}, {"w": "guerra", "t0": 43.21, "t1": 43.53, "g": 53}, {"w": "de", "t0": 43.53, "t1": 43.69, "g": 54}, {"w": "bolso.", "t0": 43.69, "t1": 44.215, "g": 54}, {"w": "Raimundo:", "t0": 44.25, "t1": 44.97, "g": 55}, {"w": "o", "t0": 44.97, "t1": 45.13, "g": 56}, {"w": "protetor", "t0": 45.13, "t1": 45.69, "g": 56}, {"w": "sábio.", "t0": 45.69, "t1": 46.17, "g": 56}, {"w": "E", "t0": 46.17, "t1": 46.33, "g": 57}, {"w": "o", "t0": 46.33, "t1": 46.45, "g": 57}, {"w": "Drummond", "t0": 46.41, "t1": 46.89, "g": 57}, {"w": "avisou:", "t0": 46.89, "t1": 47.37, "g": 58}, {"w": "se", "t0": 47.37, "t1": 47.53, "g": 59}, {"w": "ele", "t0": 47.53, "t1": 47.69, "g": 59}, {"w": "se", "t0": 47.69, "t1": 47.81, "g": 59}, {"w": "chamasse", "t0": 47.77, "t1": 48.25, "g": 60}, {"w": "Raimundo,", "t0": 48.25, "t1": 48.89, "g": 60}, {"w": "seria", "t0": 48.89, "t1": 49.21, "g": 61}, {"w": "uma", "t0": 49.21, "t1": 49.37, "g": 61}, {"w": "rima…", "t0": 49.37, "t1": 49.82, "g": 61}, {"w": "não", "t0": 49.93, "t1": 50.09, "g": 62}, {"w": "uma", "t0": 50.09, "t1": 50.33, "g": 62}, {"w": "solução.", "t0": 50.33, "t1": 50.92, "g": 62}, {"w": "Guilherme:", "t0": 50.92, "t1": 51.56, "g": 63}, {"w": "o", "t0": 51.56, "t1": 51.68, "g": 64}, {"w": "do", "t0": 51.64, "t1": 51.8, "g": 64}, {"w": "capacete.", "t0": 51.8, "t1": 52.55, "g": 64}, {"w": "E", "t0": 52.6, "t1": 52.76, "g": 65}, {"w": "o", "t0": 52.76, "t1": 52.88, "g": 65}, {"w": "Guilherme,", "t0": 52.84, "t1": 53.32, "g": 65}, {"w": "o", "t0": 53.32, "t1": 53.44, "g": 66}, {"w": "Conquistador…", "t0": 53.4, "t1": 54.12, "g": 66}, {"w": "no", "t0": 54.12, "t1": 54.36, "g": 67}, {"w": "enterro,", "t0": 54.36, "t1": 54.84, "g": 67}, {"w": "não", "t0": 54.84, "t1": 55.0, "g": 68}, {"w": "coube", "t0": 55.0, "t1": 55.48, "g": 68}, {"w": "no", "t0": 55.48, "t1": 55.6, "g": 68}, {"w": "caixão.", "t0": 55.56, "t1": 56.04, "g": 69}, {"w": "E", "t0": 56.04, "t1": 56.2, "g": 70}, {"w": "os", "t0": 56.2, "t1": 56.36, "g": 70}, {"w": "fortes?", "t0": 56.36, "t1": 56.96, "g": 70}, {"w": "Bernardo:", "t0": 57.0, "t1": 57.72, "g": 71}, {"w": "urso", "t0": 57.72, "t1": 58.17, "g": 72}, {"w": "forte.", "t0": 58.2, "t1": 58.68, "g": 72}, {"w": "Leonardo:", "t0": 58.68, "t1": 59.4, "g": 73}, {"w": "leão", "t0": 59.4, "t1": 59.85, "g": 74}, {"w": "forte.", "t0": 59.88, "t1": 60.36, "g": 74}, {"w": "Ricardo:", "t0": 60.36, "t1": 61.035, "g": 75}, {"w": "poderoso", "t0": 61.08, "t1": 61.8, "g": 76}, {"w": "e", "t0": 61.8, "t1": 61.96, "g": 77}, {"w": "forte.", "t0": 61.96, "t1": 62.36, "g": 77}, {"w": "Esse", "t0": 62.36, "t1": 62.81, "g": 78}, {"w": "«ardo»", "t0": 63.044, "t1": 63.494, "g": 79}, {"w": "no", "t0": 63.604, "t1": 63.724, "g": 79}, {"w": "final", "t0": 63.684, "t1": 64.084, "g": 79}, {"w": "queria", "t0": 64.084, "t1": 64.404, "g": 80}, {"w": "dizer", "t0": 64.404, "t1": 64.724, "g": 80}, {"w": "«forte».", "t0": 64.724, "t1": 65.249, "g": 80}, {"w": "Então", "t0": 65.364, "t1": 65.764, "g": 81}, {"w": "milhões", "t0": 65.764, "t1": 66.164, "g": 81}, {"w": "de", "t0": 66.164, "t1": 66.324, "g": 81}, {"w": "brasileiros", "t0": 66.324, "t1": 67.124, "g": 82}, {"w": "são…", "t0": 67.124, "t1": 67.364, "g": 83}, {"w": "fortes.", "t0": 67.364, "t1": 67.964, "g": 83}, {"w": "E", "t0": 68.084, "t1": 68.309, "g": 84}, {"w": "outros", "t0": 68.324, "t1": 68.724, "g": 84}, {"w": "cinco", "t0": 68.724, "t1": 69.044, "g": 84}, {"w": "milhões…", "t0": 69.044, "t1": 69.604, "g": 85}, {"w": "foram", "t0": 69.604, "t1": 70.004, "g": 85}, {"w": "vendidos.", "t0": 70.004, "t1": 70.644, "g": 85}, {"w": "E", "t0": 70.644, "t1": 70.804, "g": 86}, {"w": "qual", "t0": 70.804, "t1": 70.964, "g": 86}, {"w": "é", "t0": 70.964, "t1": 71.124, "g": 86}, {"w": "o", "t0": 71.124, "t1": 71.244, "g": 87}, {"w": "teu", "t0": 71.204, "t1": 71.364, "g": 87}, {"w": "nome?", "t0": 71.364, "t1": 71.814, "g": 87}];
+const WORDS = [{"w": "Se", "t0": 0.0, "t1": 0.24, "g": 0}, {"w": "o", "t0": 0.24, "t1": 0.36, "g": 0}, {"w": "seu", "t0": 0.32, "t1": 0.48, "g": 0}, {"w": "nome", "t0": 0.48, "t1": 0.72, "g": 1}, {"w": "é", "t0": 0.72, "t1": 0.88, "g": 1}, {"w": "Ana,", "t0": 0.88, "t1": 1.255, "g": 1}, {"w": "você", "t0": 1.36, "t1": 1.6, "g": 2}, {"w": "tem", "t0": 1.6, "t1": 1.92, "g": 2}, {"w": "nome", "t0": 1.92, "t1": 2.16, "g": 2}, {"w": "de", "t0": 2.16, "t1": 2.32, "g": 3}, {"w": "vó.", "t0": 2.32, "t1": 2.62, "g": 3}, {"w": "A", "t0": 2.8, "t1": 3.025, "g": 4}, {"w": "Ana", "t0": 3.04, "t1": 3.415, "g": 4}, {"w": "mais", "t0": 3.44, "t1": 3.68, "g": 4}, {"w": "famosa", "t0": 3.68, "t1": 4.24, "g": 5}, {"w": "da", "t0": 4.24, "t1": 4.4, "g": 5}, {"w": "história…", "t0": 4.4, "t1": 4.88, "g": 5}, {"w": "é", "t0": 4.88, "t1": 5.105, "g": 6}, {"w": "a", "t0": 5.12, "t1": 5.28, "g": 6}, {"w": "avó", "t0": 5.28, "t1": 5.6, "g": 6}, {"w": "de", "t0": 5.6, "t1": 5.76, "g": 7}, {"w": "Jesus.", "t0": 5.76, "t1": 6.285, "g": 7}, {"w": "Lucas:", "t0": 6.4, "t1": 6.925, "g": 8}, {"w": "elefante.", "t0": 7.12, "t1": 7.87, "g": 9}, {"w": "Os", "t0": 7.92, "t1": 8.08, "g": 10}, {"w": "romanos", "t0": 8.08, "t1": 8.56, "g": 10}, {"w": "viram", "t0": 8.56, "t1": 8.96, "g": 10}, {"w": "o", "t0": 8.96, "t1": 9.12, "g": 11}, {"w": "primeiro", "t0": 9.12, "t1": 9.44, "g": 11}, {"w": "elefante", "t0": 9.44, "t1": 10.0, "g": 11}, {"w": "na", "t0": 10.0, "t1": 10.16, "g": 12}, {"w": "Lucânia…", "t0": 10.16, "t1": 10.8, "g": 12}, {"w": "e", "t0": 10.8, "t1": 10.96, "g": 13}, {"w": "chamaram", "t0": 10.96, "t1": 11.44, "g": 13}, {"w": "de", "t0": 11.44, "t1": 11.6, "g": 13}, {"w": "«boi", "t0": 11.6, "t1": 11.975, "g": 14}, {"w": "lucano».", "t0": 12.0, "t1": 12.6, "g": 14}, {"w": "Márcia:", "t0": 12.707, "t1": 13.307, "g": 15}, {"w": "a", "t0": 13.347, "t1": 13.507, "g": 16}, {"w": "guerreira", "t0": 13.507, "t1": 14.147, "g": 16}, {"w": "de", "t0": 14.147, "t1": 14.267, "g": 17}, {"w": "Marte.", "t0": 14.227, "t1": 14.752, "g": 17}, {"w": "Ou", "t0": 14.947, "t1": 15.107, "g": 18}, {"w": "seja…", "t0": 15.107, "t1": 15.557, "g": 18}, {"w": "nunca", "t0": 15.587, "t1": 15.987, "g": 18}, {"w": "discuta", "t0": 15.987, "t1": 16.467, "g": 19}, {"w": "com", "t0": 16.467, "t1": 16.707, "g": 19}, {"w": "uma", "t0": 16.707, "t1": 16.867, "g": 19}, {"w": "Márcia.", "t0": 16.867, "t1": 17.427, "g": 20}, {"w": "Luís:", "t0": 17.427, "t1": 17.877, "g": 21}, {"w": "guerreiro", "t0": 18.067, "t1": 18.707, "g": 22}, {"w": "famoso.", "t0": 18.707, "t1": 19.267, "g": 23}, {"w": "E", "t0": 19.267, "t1": 19.427, "g": 24}, {"w": "o", "t0": 19.427, "t1": 19.547, "g": 24}, {"w": "Luís", "t0": 19.507, "t1": 19.827, "g": 24}, {"w": "Quatorze", "t0": 19.827, "t1": 20.307, "g": 25}, {"w": "virou", "t0": 20.307, "t1": 20.707, "g": 25}, {"w": "rei", "t0": 20.707, "t1": 20.947, "g": 25}, {"w": "da", "t0": 20.947, "t1": 21.107, "g": 26}, {"w": "França…", "t0": 21.107, "t1": 21.587, "g": 26}, {"w": "com", "t0": 21.587, "t1": 21.827, "g": 26}, {"w": "quatro", "t0": 21.827, "t1": 22.227, "g": 27}, {"w": "anos.", "t0": 22.227, "t1": 22.677, "g": 27}, {"w": "Fernanda:", "t0": 22.787, "t1": 23.507, "g": 28}, {"w": "a", "t0": 23.507, "t1": 23.667, "g": 29}, {"w": "ousada.", "t0": 23.667, "t1": 24.267, "g": 29}, {"w": "Sim,", "t0": 24.467, "t1": 24.842, "g": 30}, {"w": "igual", "t0": 24.904, "t1": 25.304, "g": 31}, {"w": "aquele", "t0": 25.304, "t1": 25.624, "g": 31}, {"w": "Fernando", "t0": 25.624, "t1": 26.104, "g": 31}, {"w": "que", "t0": 26.104, "t1": 26.264, "g": 32}, {"w": "ganhou", "t0": 26.264, "t1": 26.664, "g": 32}, {"w": "uma", "t0": 26.664, "t1": 26.824, "g": 32}, {"w": "ilha", "t0": 26.824, "t1": 27.064, "g": 33}, {"w": "do", "t0": 27.064, "t1": 27.224, "g": 33}, {"w": "rei…", "t0": 27.224, "t1": 27.599, "g": 33}, {"w": "e", "t0": 27.624, "t1": 27.784, "g": 34}, {"w": "nunca", "t0": 27.784, "t1": 28.024, "g": 34}, {"w": "pisou", "t0": 28.024, "t1": 28.504, "g": 34}, {"w": "lá.", "t0": 28.504, "t1": 28.804, "g": 35}, {"w": "Marcos:", "t0": 28.904, "t1": 29.464, "g": 36}, {"w": "o", "t0": 29.464, "t1": 29.624, "g": 37}, {"w": "de", "t0": 29.624, "t1": 29.784, "g": 37}, {"w": "Marte.", "t0": 29.784, "t1": 30.309, "g": 37}, {"w": "E", "t0": 30.344, "t1": 30.504, "g": 38}, {"w": "o", "t0": 30.504, "t1": 30.624, "g": 38}, {"w": "corpo", "t0": 30.584, "t1": 30.824, "g": 38}, {"w": "do", "t0": 30.824, "t1": 30.984, "g": 39}, {"w": "São", "t0": 30.984, "t1": 31.224, "g": 39}, {"w": "Marcos", "t0": 31.224, "t1": 31.704, "g": 39}, {"w": "foi", "t0": 31.704, "t1": 31.944, "g": 40}, {"w": "roubado", "t0": 31.944, "t1": 32.424, "g": 40}, {"w": "do", "t0": 32.424, "t1": 32.544, "g": 40}, {"w": "Egito…", "t0": 32.504, "t1": 33.029, "g": 41}, {"w": "escondido", "t0": 33.064, "t1": 33.704, "g": 41}, {"w": "debaixo", "t0": 33.704, "t1": 34.024, "g": 42}, {"w": "de", "t0": 34.024, "t1": 34.184, "g": 42}, {"w": "carne", "t0": 34.184, "t1": 34.584, "g": 42}, {"w": "de", "t0": 34.584, "t1": 34.704, "g": 43}, {"w": "porco.", "t0": 34.664, "t1": 35.189, "g": 43}, {"w": "Gabriel:", "t0": 35.224, "t1": 35.864, "g": 44}, {"w": "Deus", "t0": 35.864, "t1": 36.184, "g": 45}, {"w": "é", "t0": 36.184, "t1": 36.344, "g": 45}, {"w": "forte.", "t0": 36.344, "t1": 36.744, "g": 45}, {"w": "Rafael:", "t0": 36.744, "t1": 37.344, "g": 46}, {"w": "Deus", "t0": 37.492, "t1": 37.812, "g": 47}, {"w": "cura.", "t0": 37.812, "t1": 38.262, "g": 47}, {"w": "Juntando", "t0": 38.292, "t1": 38.852, "g": 48}, {"w": "os", "t0": 38.852, "t1": 38.972, "g": 48}, {"w": "dois…", "t0": 38.932, "t1": 39.332, "g": 48}, {"w": "plano", "t0": 39.332, "t1": 39.652, "g": 49}, {"w": "de", "t0": 39.652, "t1": 39.812, "g": 49}, {"w": "saúde.", "t0": 39.812, "t1": 40.292, "g": 49}, {"w": "Bruno:", "t0": 40.292, "t1": 40.772, "g": 50}, {"w": "o", "t0": 40.772, "t1": 40.932, "g": 51}, {"w": "moreno.", "t0": 40.932, "t1": 41.532, "g": 51}, {"w": "Bruna:", "t0": 41.572, "t1": 42.052, "g": 52}, {"w": "a", "t0": 42.052, "t1": 42.172, "g": 53}, {"w": "morena.", "t0": 42.132, "t1": 42.732, "g": 53}, {"w": "E", "t0": 42.772, "t1": 42.932, "g": 54}, {"w": "metade", "t0": 42.932, "t1": 43.332, "g": 54}, {"w": "das", "t0": 43.332, "t1": 43.492, "g": 54}, {"w": "Brunas…", "t0": 43.492, "t1": 44.052, "g": 55}, {"w": "é", "t0": 44.052, "t1": 44.212, "g": 55}, {"w": "loira.", "t0": 44.212, "t1": 44.737, "g": 55}, {"w": "Eduardo:", "t0": 44.852, "t1": 45.492, "g": 56}, {"w": "o", "t0": 45.492, "t1": 45.652, "g": 57}, {"w": "guardião", "t0": 45.652, "t1": 46.212, "g": 57}, {"w": "da", "t0": 46.212, "t1": 46.332, "g": 57}, {"w": "riqueza.", "t0": 46.292, "t1": 46.852, "g": 58}, {"w": "E", "t0": 46.852, "t1": 47.012, "g": 59}, {"w": "o", "t0": 47.012, "t1": 47.132, "g": 59}, {"w": "rei", "t0": 47.092, "t1": 47.332, "g": 59}, {"w": "Eduardo", "t0": 47.332, "t1": 47.732, "g": 60}, {"w": "Oito", "t0": 47.732, "t1": 48.052, "g": 60}, {"w": "largou", "t0": 48.052, "t1": 48.452, "g": 60}, {"w": "a", "t0": 48.452, "t1": 48.572, "g": 61}, {"w": "coroa", "t0": 48.532, "t1": 49.012, "g": 61}, {"w": "inteira…", "t0": 49.012, "t1": 49.477, "g": 61}, {"w": "pra", "t0": 49.477, "t1": 49.797, "g": 62}, {"w": "casar", "t0": 49.797, "t1": 50.037, "g": 62}, {"w": "com", "t0": 50.037, "t1": 50.197, "g": 62}, {"w": "uma", "t0": 50.197, "t1": 50.357, "g": 63}, {"w": "divorciada.", "t0": 50.357, "t1": 51.157, "g": 63}, {"w": "Larissa:", "t0": 51.157, "t1": 51.832, "g": 64}, {"w": "uma", "t0": 51.877, "t1": 52.117, "g": 65}, {"w": "cidade", "t0": 52.117, "t1": 52.437, "g": 65}, {"w": "grega.", "t0": 52.437, "t1": 52.962, "g": 65}, {"w": "Desculpa…", "t0": 52.997, "t1": 53.637, "g": 66}, {"w": "você", "t0": 53.637, "t1": 53.877, "g": 67}, {"w": "tem", "t0": 53.877, "t1": 54.117, "g": 67}, {"w": "nome", "t0": 54.117, "t1": 54.357, "g": 67}, {"w": "de", "t0": 54.357, "t1": 54.517, "g": 68}, {"w": "endereço.", "t0": 54.517, "t1": 55.157, "g": 68}, {"w": "Felipe:", "t0": 55.157, "t1": 55.757, "g": 69}, {"w": "amigo", "t0": 55.797, "t1": 56.197, "g": 70}, {"w": "dos", "t0": 56.197, "t1": 56.357, "g": 70}, {"w": "cavalos.", "t0": 56.357, "t1": 57.032, "g": 70}, {"w": "E", "t0": 57.077, "t1": 57.237, "g": 71}, {"w": "tem", "t0": 57.237, "t1": 57.477, "g": 71}, {"w": "um", "t0": 57.477, "t1": 57.597, "g": 71}, {"w": "país", "t0": 57.557, "t1": 57.877, "g": 72}, {"w": "inteiro", "t0": 57.877, "t1": 58.357, "g": 72}, {"w": "com", "t0": 58.357, "t1": 58.517, "g": 72}, {"w": "o", "t0": 58.517, "t1": 58.637, "g": 73}, {"w": "nome", "t0": 58.597, "t1": 58.837, "g": 73}, {"w": "dele…", "t0": 58.837, "t1": 59.237, "g": 73}, {"w": "as", "t0": 59.237, "t1": 59.477, "g": 74}, {"w": "Filipinas.", "t0": 59.477, "t1": 60.277, "g": 74}, {"w": "E", "t0": 60.277, "t1": 60.437, "g": 75}, {"w": "as", "t0": 60.437, "t1": 60.677, "g": 75}, {"w": "«anas»?", "t0": 60.677, "t1": 61.127, "g": 75}, {"w": "Juliana:", "t0": 61.237, "t1": 61.848, "g": 76}, {"w": "a", "t0": 61.848, "t1": 62.073, "g": 77}, {"w": "do", "t0": 62.088, "t1": 62.248, "g": 77}, {"w": "Júlio.", "t0": 62.248, "t1": 62.648, "g": 77}, {"w": "Luciana:", "t0": 62.648, "t1": 63.288, "g": 78}, {"w": "a", "t0": 63.288, "t1": 63.448, "g": 79}, {"w": "do", "t0": 63.448, "t1": 63.608, "g": 79}, {"w": "Lúcio.", "t0": 63.608, "t1": 64.088, "g": 79}, {"w": "E", "t0": 64.088, "t1": 64.248, "g": 80}, {"w": "Mariana", "t0": 64.248, "t1": 64.888, "g": 80}, {"w": "nem", "t0": 64.888, "t1": 65.128, "g": 81}, {"w": "é", "t0": 65.128, "t1": 65.288, "g": 81}, {"w": "Maria", "t0": 65.288, "t1": 65.688, "g": 81}, {"w": "mais", "t0": 65.688, "t1": 65.928, "g": 82}, {"w": "Ana…", "t0": 65.928, "t1": 66.303, "g": 82}, {"w": "é", "t0": 66.328, "t1": 66.488, "g": 82}, {"w": "a", "t0": 66.488, "t1": 66.608, "g": 83}, {"w": "do", "t0": 66.568, "t1": 66.728, "g": 83}, {"w": "Mário.", "t0": 66.728, "t1": 67.253, "g": 83}, {"w": "Então", "t0": 67.288, "t1": 67.688, "g": 84}, {"w": "milhões", "t0": 67.688, "t1": 68.088, "g": 84}, {"w": "de", "t0": 68.088, "t1": 68.248, "g": 84}, {"w": "brasileiras", "t0": 68.248, "t1": 68.888, "g": 85}, {"w": "são…", "t0": 68.888, "t1": 69.128, "g": 86}, {"w": "«a", "t0": 69.128, "t1": 69.353, "g": 86}, {"w": "do", "t0": 69.368, "t1": 69.528, "g": 86}, {"w": "fulano».", "t0": 69.528, "t1": 70.128, "g": 87}, {"w": "E", "t0": 70.168, "t1": 70.393, "g": 88}, {"w": "mais", "t0": 70.408, "t1": 70.648, "g": 88}, {"w": "de", "t0": 70.648, "t1": 70.808, "g": 88}, {"w": "três", "t0": 70.808, "t1": 71.048, "g": 89}, {"w": "milhões…", "t0": 71.048, "t1": 71.608, "g": 89}, {"w": "têm", "t0": 71.608, "t1": 71.928, "g": 89}, {"w": "nome", "t0": 71.928, "t1": 72.168, "g": 90}, {"w": "de", "t0": 72.168, "t1": 72.328, "g": 90}, {"w": "vó.", "t0": 72.328, "t1": 72.628, "g": 90}, {"w": "E", "t0": 72.728, "t1": 72.953, "g": 91}, {"w": "qual", "t0": 72.968, "t1": 73.128, "g": 91}, {"w": "é", "t0": 73.128, "t1": 73.288, "g": 91}, {"w": "o", "t0": 73.288, "t1": 73.408, "g": 92}, {"w": "teu", "t0": 73.368, "t1": 73.528, "g": 92}, {"w": "nome?", "t0": 73.528, "t1": 73.978, "g": 92}];
 // =====================================================================
 //  kit/core.js — seeded RNG, math, easing, palette, geometry, the hand-drawn drawing kit
 //  (wobble on the boil, ink, paint, hatch, pencil, stipple, grain), cameras, mono text.
@@ -7468,25 +7468,731 @@ scene('pergunta4', { z1: 1.0, ty: 940 }, (p, lt) => {
   if (lt > tN - 0.1) fx(() => bigText('E QUAL É O TEU NOME?', 540, 520, 76, inK(lt, tN - 0.1, 0.22), { color: '#ffffff', rot: -0.03 }));
 });
 // =====================================================================
-//  TIMELINE of «Nomes 4» — the sobrenomes style: every action (scene) starts on a word of the voice; an action is split
+//  CAST and PROPS of «Nomes 5» — half men, half women: Ana (hook, «nome de vó»), Lucas, Márcia, Luís, Fernanda,
+//  Marcos, Gabriel + Rafael, Bruno + Bruna, Eduardo, Larissa, Felipe and the «-ana» rule (Juliana, Luciana, Mariana).
+// =====================================================================
+const N5 = {
+  ana: { skin: SK.brown, hair: { style: 'long', color: HR.black }, cloth: { type: 'dress', color: '#ff7fa8', trim: '#ffffff' }, key: 'ana' },
+  anaVo: { skin: SK.brown, hair: { style: 'grey-bun', color: HR.grey }, glasses: true, cloth: { type: 'dress', color: '#9a7ac8', trim: '#ffffff', apron: '#f6ecd8' }, key: 'ana' },
+  santaAna: { skin: SK.tan, hair: { style: 'bun', color: HR.grey }, cloth: { type: 'robe', color: '#3f6fb8', trim: '#e8c14a', sash: '#e8dcc0' }, hat: 'kerchief', hatC: '#f2ead8', key: 'sta' },
+  maria: { skin: SK.tan, hair: { style: 'long', color: HR.brown }, cloth: { type: 'robe', color: '#7fb8e8', trim: '#ffffff', sash: '#ffffff' }, hat: 'kerchief', hatC: '#ffffff', key: 'mav' },
+  jesus: { skin: SK.tan, hair: { style: 'curly', color: HR.brown }, cloth: { type: 'tunic', color: '#ffffff', trim: '#e8c14a', belt: false }, pants: '#f2ead8', boots: '#a8743f', hat: 'halo', key: 'jes' },
+  lucas: { skin: SK.light, hair: { style: 'tuft', color: HR.brown }, cloth: { type: 'tunic', color: '#2fb3a8', trim: '#ffffff', belt: false }, pants: '#2b3a5a', boots: '#ffffff', key: 'luc' },
+  legion: (i) => ({ skin: [SK.tan, SK.light, SK.brown][i % 3], hair: { style: 'short', color: HR.black }, cloth: { type: 'armor', under: '#c4302a', cape: '#c4302a' }, hat: 'helmet', pants: '#c4302a', boots: '#6a4a2a', key: 'lg' + i }),
+  marcia: { skin: SK.tan, hair: { style: 'curly', color: HR.black }, cloth: { type: 'dress', color: '#e0403a', trim: '#ffd23f' }, key: 'mca' },
+  marido: { skin: SK.light, hair: { style: 'short', color: HR.brown }, cloth: { type: 'tunic', color: '#5bc0ff', trim: '#ffffff', belt: false }, pants: '#2b3a5a', boots: '#2b2b30', key: 'mrd' },
+  luis: { skin: SK.light, hair: { style: 'long', color: HR.brown }, cloth: { type: 'armor', under: '#1f3a8a', cape: '#1f3a8a' }, pants: '#7a7a84', boots: '#3a2a1e', key: 'lui' },
+  luisKid: { skin: SK.light, hair: { style: 'curly', color: '#5a3a1e' }, cloth: { type: 'robe', color: '#1f3a8a', trim: '#ffd23f', sash: '#ffffff' }, hat: 'crown', key: 'lk' },
+  courtier: (i) => [{ skin: SK.light, hair: { style: 'curly', color: '#f2ead8' }, cloth: { type: 'tunic', color: '#c46a9a', trim: '#ffffff', belt: '#e8c14a' }, pants: '#f2ead8', boots: '#2b2b30', key: 'ct0' },
+    { skin: SK.tan, hair: { style: 'bun', color: HR.auburn }, cloth: { type: 'gown', color: '#ffd23f', trim: '#ffffff' }, key: 'ct1' },
+    { skin: SK.light, hair: { style: 'curly', color: '#f2ead8' }, cloth: { type: 'tunic', color: '#3f8f6a', trim: '#ffffff', belt: '#e8c14a' }, pants: '#f2ead8', boots: '#2b2b30', key: 'ct2' }][i % 3],
+  fernanda: { skin: SK.tan, hair: { style: 'long', color: HR.brown }, cloth: { type: 'dress', color: '#18b8c8', trim: '#ffffff' }, key: 'fer' },
+  fernando: { skin: SK.light, hair: { style: 'short', color: HR.grey }, beard: HR.grey, cloth: { type: 'robe', color: '#7a4a2a', trim: '#e8c14a', sash: '#e8c14a' }, key: 'fdo' },
+  manuel: { skin: SK.light, hair: { style: 'short', color: HR.brown }, beard: HR.brown, cloth: { type: 'robe', color: '#c4302a', trim: '#e8c14a', sash: '#ffffff' }, hat: 'crown', key: 'man' },
+  marcos: { skin: SK.brown, hair: { style: 'short', color: HR.black }, cloth: { type: 'tunic', color: '#c4302a', trim: '#ffd23f', belt: '#5a3a26' }, pants: '#3a3a48', boots: '#5a3a26', key: 'mco' },
+  venez: (i) => [{ skin: SK.light, hair: { style: 'short', color: HR.auburn }, beard: HR.auburn, cloth: { type: 'tunic', color: '#7a1f4a', trim: '#e8c14a', belt: '#2b2b30' }, pants: '#2b2b30', boots: '#5a3a26', hat: 'cap', hatC: '#2b2b30', key: 'vz0' },
+    { skin: SK.tan, hair: { style: 'curly', color: HR.black }, cloth: { type: 'tunic', color: '#3f6f4a', trim: '#e8c14a', belt: '#2b2b30' }, pants: '#5a3a26', boots: '#2b2b30', hat: 'cap', hatC: '#c4302a', key: 'vz1' }][i % 2],
+  fiscal: { skin: SK.brown, hair: { style: 'short', color: HR.black }, beard: HR.black, cloth: { type: 'robe', color: '#f2ead8', trim: '#3f6fb8', sash: '#3f6fb8' }, hat: 'kerchief', hatC: '#ffffff', key: 'fis' },
+  gabriel: { skin: SK.tan, hair: { style: 'curly', color: HR.blond }, cloth: { type: 'robe', color: '#ffffff', trim: '#ffd23f', sash: '#ffd23f' }, hat: 'halo', key: 'gab' },
+  rafael: { skin: SK.brown, hair: { style: 'short', color: HR.black }, cloth: { type: 'robe', color: '#bfe3ff', trim: '#ffffff', sash: '#e0403a' }, hat: 'halo', key: 'raf' },
+  bruno: { skin: SK.tan, hair: { style: 'short', color: '#4a2a1a' }, cloth: { type: 'tunic', color: '#ff9f43', trim: '#2b2b30', belt: false }, pants: '#2b3a5a', boots: '#ffffff', key: 'bru' },
+  bruna: { skin: SK.tan, hair: { style: 'long', color: '#4a2a1a' }, cloth: { type: 'dress', color: '#b89cff', trim: '#ffffff' }, key: 'brn' },
+  brunaLoira: { skin: SK.tan, hair: { style: 'long', color: '#ffd86a' }, cloth: { type: 'dress', color: '#b89cff', trim: '#ffffff' }, key: 'brn' },
+  guardiao: { skin: SK.brown, hair: { style: 'short', color: HR.black }, beard: HR.black, cloth: { type: 'armor', under: '#7a1f4a', cape: '#7a1f4a' }, hat: 'helmet', pants: '#7a7a84', boots: '#3a2a1e', key: 'edu' },
+  eduardo8: { skin: SK.light, hair: { style: 'short', color: HR.blond }, cloth: { type: 'tunic', color: '#1f2f5a', trim: '#e8c14a', belt: '#e8c14a', cape: '#c4302a' }, pants: '#1f2f5a', boots: '#2b2b30', key: 'ed8' },
+  wallis: { skin: SK.light, hair: { style: 'bun', color: '#2b2018' }, cloth: { type: 'gown', color: '#5b8fd8', trim: '#ffffff' }, key: 'wal' },
+  mordomo: { skin: SK.light, hair: { style: 'short', color: HR.grey }, cloth: { type: 'tunic', color: '#2b2b30', trim: '#ffffff', belt: false }, pants: '#2b2b30', boots: '#2b2b30', key: 'mor' },
+  larissa: { skin: SK.light, hair: { style: 'long', color: HR.black }, cloth: { type: 'dress', color: '#ffffff', trim: '#3f6fb8', sash: '#3f6fb8' }, key: 'lar' },
+  carteiro: { skin: SK.brown, hair: { style: 'short', color: HR.black }, cloth: { type: 'tunic', color: '#ffd23f', trim: '#1f3a8a', belt: '#1f3a8a' }, pants: '#1f3a8a', boots: '#2b2b30', hat: 'cap', hatC: '#1f3a8a', key: 'cat' },
+  felipe: { skin: SK.light, hair: { style: 'messy', color: HR.brown }, cloth: { type: 'tunic', color: '#4aa84a', trim: '#ffffff', belt: false }, pants: '#5a4a3a', boots: '#ffffff', key: 'fel' },
+  felipe2: { skin: SK.light, hair: { style: 'short', color: HR.blond }, beard: HR.blond, cloth: { type: 'tunic', color: '#2b2b30', trim: '#e8c14a', belt: '#e8c14a', cape: '#2b2b30' }, pants: '#2b2b30', boots: '#2b2b30', hat: 'crown', key: 'fe2' },
+  juliana: { skin: SK.tan, hair: { style: 'long', color: HR.auburn }, cloth: { type: 'dress', color: '#ffb02e', trim: '#ffffff' }, key: 'jul' },
+  julio: { skin: SK.light, hair: { style: 'short', color: HR.brown }, cloth: { type: 'robe', color: '#ffffff', trim: '#7a1f4a', sash: '#7a1f4a' }, key: 'jlo' },
+  luciana: { skin: SK.brown, hair: { style: 'puffs', color: HR.black }, cloth: { type: 'dress', color: '#ff6a5a', trim: '#ffffff' }, key: 'lcn' },
+  lucio: { skin: SK.brown, hair: { style: 'short', color: HR.black }, cloth: { type: 'robe', color: '#f2ead8', trim: '#3f6fb8', sash: '#3f6fb8' }, key: 'lco' },
+  mariana: { skin: SK.light, hair: { style: 'bun', color: HR.brown }, cloth: { type: 'dress', color: '#9be37a', trim: '#ffffff' }, key: 'mri' },
+  mario: { skin: SK.tan, hair: { style: 'short', color: HR.black }, beard: HR.black, cloth: { type: 'tunic', color: '#3f6fb8', trim: '#ffffff', belt: '#5a3a26' }, pants: '#5a4a3a', boots: '#2b2b30', key: 'mro' },
+  moca: (i) => [{ skin: SK.light, hair: { style: 'long', color: HR.blond }, cloth: { type: 'dress', color: '#ff9fb5', trim: '#ffffff' }, key: 'mc0' },
+    { skin: SK.brown, hair: { style: 'puffs', color: HR.black }, cloth: { type: 'dress', color: '#ffd23f', trim: '#ffffff' }, key: 'mc1' },
+    { skin: SK.tan, hair: { style: 'bun', color: HR.brown }, cloth: { type: 'dress', color: '#5bc0ff', trim: '#ffffff' }, key: 'mc2' },
+    { skin: SK.dark, hair: { style: 'long', color: HR.black }, cloth: { type: 'dress', color: '#9be37a', trim: '#ffffff' }, key: 'mc3' },
+    { skin: SK.light, hair: { style: 'curly', color: HR.auburn }, cloth: { type: 'dress', color: '#b89cff', trim: '#ffffff' }, key: 'mc4' }][i % 5],
+  vo: (i) => ({ skin: [SK.tan, SK.light, SK.brown, SK.dark][i % 4], hair: { style: 'grey-bun', color: HR.grey }, glasses: i % 2 === 0, cloth: { type: 'dress', color: ['#9a7ac8', '#e07a8a', '#5aa8a8', '#c8a040'][i % 4], trim: '#ffffff', apron: '#f6ecd8' }, key: 'vo' + i }),
+};
+
+// ---------------------------------------------------------------- props
+// an elephant seen from the side (faces left; o.flip faces right), o.tower: a war tower on its back, o.trunk 0..1 raises it
+function n5Elephant(x, y, s, lt, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(o.flip ? -s : s, s); cbFloorShadow(0, 0, 330, 40, 0.3); const c = '#9aa0ae', d = cbTone(c, -0.18);
+  const st = Math.sin(lt * 5) * (o.walk ? 18 : 3);
+  for (const [lx, ph] of [[-170, 0], [-60, 1], [80, 1], [190, 0]]) cbShape(cbP.rr(lx - 46 + (ph ? st : -st) * 0.4, -230, 92, 230, 30), ph ? d : c, { bb: [-230, 0], shade: 6, lw: 6 });
+  cbShape(cbP.smooth([[-260, -160], [-270, -330], [-170, -460], [80, -480], [250, -400], [290, -240], [240, -150], [-200, -130]]), c, { bb: [-480, -130], shade: 12, lw: 6 });
+  cbLine([[280, -300], [330, -230], [320, -170]], { w: 12, c, curve: true });
+  if (o.tower) { cbShape(cbP.rr(-150, -720, 300, 250, 10), '#a8743f', { bb: [-720, -470], shade: 8, lw: 6 }); for (let k = 0; k < 4; k++) cbShape(cbP.rr(-150 + k * 80, -770, 50, 60, 4), '#a8743f', { flat: true, shade: 0, lw: 5 });
+    cbShape(cbP.rr(-120, -680, 240, 70, 8), '#c4302a', { flat: true, shade: 0, lw: 4 }); for (let k = 0; k < 3; k++) cbShape(cbP.ell(-80 + k * 80, -645, 18, 18), '#ffd23f', { flat: true, shade: 0, lw: 3 }); }
+  // head, ear, trunk, tusk
+  ctx.save(); ctx.translate(-290, -360 + Math.sin(lt * 3) * 6);
+  cbShape(cbP.ell(0, 0, 150, 140), c, { bb: [-140, 140], shade: 10, lw: 6 });
+  cbShape(cbP.smooth([[40, -120], [190, -150], [230, 0], [170, 130], [60, 90]]), d, { bb: [-150, 130], shade: 8, lw: 6 });
+  const tr = o.trunk ?? 0.2, ta = lt * 2.2;
+  const tp = [[-110, 40], [-170, 140 - tr * 120], [-200 + Math.sin(ta) * 20, 260 - tr * 420], [-160 + Math.sin(ta + 1) * 30, 330 - tr * 560]];
+  cbLine(tp, { w: 70 - tr * 10, c, curve: true }); cbLine(tp, { w: 54 - tr * 10, c: cbTone(c, 0.05), curve: true });
+  cbShape(cbP.smooth([[-90, 70], [-150, 120], [-200, 110], [-140, 90]]), '#f6f0e0', { flat: true, shade: 0, lw: 4 });
+  cbShape(cbP.ell(-40, -40, 16, o.wide ? 20 : 16), '#2b2b30', { flat: true, shade: 0, line: false }); cbShape(cbP.ell(-45, -47, 5, 6), '#ffffff', { flat: true, shade: 0, line: false });
+  ctx.restore(); focusAt(0, -300, 300, 'ele'); ctx.restore(); }
+// a small ox (for «boi»), faces left
+function n5Ox(x, y, s, lt) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbFloorShadow(0, 0, 170, 22, 0.3); const c = '#c89060';
+  for (const lx of [-100, -40, 60, 110]) cbShape(cbP.rr(lx - 18, -120, 36, 120, 12), c, { flat: true, shade: 0, lw: 5 });
+  cbShape(cbP.rr(-150, -230, 300, 130, 60), c, { bb: [-230, -100], shade: 8, lw: 5 }); cbShape(cbP.ell(40, -180, 50, 30), '#f2ead8', { flat: true, shade: 0, line: false });
+  ctx.save(); ctx.translate(-160, -210 + Math.sin(lt * 4) * 4); cbShape(cbP.ell(0, 0, 70, 60), c, { bb: [-60, 60], shade: 6, lw: 5 }); cbShape(cbP.ell(-30, 30, 40, 26), '#f2c8a0', { flat: true, shade: 0, lw: 4 });
+  for (const sd of [-1, 1]) cbLine([[sd * 30 + 10, -50], [sd * 70 + 10, -90]], { w: 12, c: '#f6f0e0' }); cbShape(cbP.ell(-10, -14, 9, 10), '#2b2b30', { flat: true, shade: 0, line: false }); ctx.restore(); ctx.restore(); }
+// a flip-flop (chinelo) — the Brazilian weapon
+function n5Chinelo(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  cbShape(cbP.smooth([[0, -170], [50, -150], [56, -40], [50, 120], [0, 160], [-50, 120], [-56, -40], [-50, -150]]), '#ffd23f', { bb: [-170, 160], shade: 8, lw: 6 });
+  cbShape(cbP.smooth([[0, -150], [38, -130], [42, 110], [0, 140], [-42, 110], [-38, -130]]), '#3fa84a', { flat: true, shade: 0, line: false });
+  cbLine([[0, -110], [-50, 10]], { w: 12, c: '#3f6fb8' }); cbLine([[0, -110], [50, 10]], { w: 12, c: '#3f6fb8' }); ctx.restore(); }
+// a ball of yarn with two needles
+function n5Yarn(x, y, r, c = '#ff7fa8') { cbShape(cbP.ell(x, y, r, r), c, { bb: [y - r, y + r], shade: 10, lw: 5 }); for (let k = -2; k <= 2; k++) cbLine([[x - r * 0.8, y + k * r * 0.3 - r * 0.2], [x + r * 0.8, y + k * r * 0.3 + r * 0.2]], { w: 3, c: cbTone(c, -0.25), curve: true });
+  cbLine([[x - r * 0.4, y - r * 1.4], [x + r * 0.2, y + r * 0.2]], { w: 6, c: '#c8a46a' }); cbLine([[x + r * 0.5, y - r * 1.4], [x - r * 0.1, y + r * 0.2]], { w: 6, c: '#c8a46a' }); }
+// a rocking chair (faces right), rk = rock angle
+function n5Rocker(x, y, s, rk = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rk); ctx.scale(s, s); const c = '#a8643a';
+  cbLine([[-200, -10], [0, 20], [200, -10]], { w: 16, c, curve: true }); for (const lx of [-120, 120]) cbLine([[lx, 0], [lx, -200]], { w: 16, c });
+  cbShape(cbP.rr(-150, -220, 300, 36, 10), c, { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(-160, -560, 40, 360, 12), c, { flat: true, shade: 0, lw: 5 });
+  for (let k = 0; k < 4; k++) cbLine([[-140, -260 - k * 70], [-80, -280 - k * 70]], { w: 8, c: cbTone(c, 0.1) }); cbShape(cbP.rr(-130, -260, 240, 40, 16), '#ff9fb5', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
+// angel wings (behind a character: draw before it), flap 0..1
+function n5Wings(x, y, s, lt, flap = 1) { const f = Math.sin(lt * 7) * 0.25 * flap; for (const sd of [-1, 1]) { ctx.save(); ctx.translate(x + sd * 50 * s, y); ctx.rotate(sd * (0.25 + f)); ctx.scale(sd * s, s);
+  cbShape(cbP.smooth([[0, 0], [160, -170], [330, -200], [300, -80], [250, 20], [160, 90], [40, 60]]), '#ffffff', { bb: [-200, 90], shade: 6, lw: 5 });
+  for (let k = 0; k < 3; k++) cbLine([[60 + k * 60, 30 - k * 10], [180 + k * 50, -110 - k * 20]], { w: 4, c: '#d8e2f0' }); ctx.restore(); } }
+// the health-insurance card with a winged logo
+function n5HealthCard(x, y, s, k, lt) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.06 + Math.sin(lt * 2) * 0.03); ctx.scale(s * k, s * k);
+  cbShape(cbP.rr(-330, -200, 660, 400, 40), '#2fb3a8', { bb: [-200, 200], shade: 10, lw: 7 }); cbShape(cbP.rr(-330, 60, 660, 80, 0), '#1f8a80', { flat: true, shade: 0, line: false });
+  n5Wings(-200, -60, 0.3, lt, 0.6); cbShape(cbP.rr(-232, -110, 64, 64, 10), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbLine([[-200, -100], [-200, -56]], { w: 14, c: '#e0403a' }); cbLine([[-222, -78], [-178, -78]], { w: 14, c: '#e0403a' });
+  cbText('PLANO', 80, -80, 64, { color: '#ffffff', stroke: 0 }); cbText('DE SAÚDE', 80, 0, 64, { color: '#ffffff', stroke: 0 }); cbText('GABRIEL & RAFAEL', 0, 118, 34, { color: '#e8fff8', stroke: 0 });
+  cbShape(cbP.rr(-290, 150, 120, 30, 6), '#ffd23f', { flat: true, shade: 0, lw: 3 }); ctx.restore(); }
+// a bottle of hair dye
+function n5Dye(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  cbShape(cbP.rr(-60, -240, 120, 240, 22), '#ffffff', { bb: [-240, 0], shade: 8, lw: 5 }); cbShape(cbP.rr(-30, -300, 60, 70, 10), '#ff7fa8', { flat: true, shade: 0, lw: 4 });
+  cbShape(cbP.rr(-50, -190, 100, 120, 10), '#ffd86a', { flat: true, shade: 0, lw: 4 }); cbText('LOIRO', 0, -120, 26, { color: '#a8743f', stroke: 0 }); cbText('10', 0, -84, 30, { color: '#a8743f', stroke: 0 }); ctx.restore(); }
+// a tropical island with the twin-peak hill (Fernando de Noronha) and a palm; k grows it
+function n5Island(x, y, s, lt, k = 1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s * k, s * k);
+  cbShape(cbP.ell(0, 0, 330, 60), '#f2d89a', { bb: [-60, 60], shade: 6, lw: 6 });
+  cbShape(cbP.smooth([[-200, -10], [-150, -200], [-90, -360], [-40, -240], [20, -170], [110, -200], [200, -10]]), '#5a9a4a', { bb: [-360, 0], shade: 10, lw: 6 });
+  cbShape(cbP.poly([[-120, -250], [-90, -360], [-60, -260]]), '#8a7a6a', { flat: true, shade: 0, lw: 5 });
+  cbPalm(240, 10, 0.55, lt); ctx.restore(); }
+// a map card (sea with land shapes): kind 'gr' (Greece with a LARISSA pin) or 'ph' (the Philippine islands lighting up)
+function n5Map(x, y, s, k, lt, kind = 'gr', glow = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.04); ctx.scale(s * k, s * k);
+  cbShape(cbP.rr(-360, -300, 720, 600, 26), '#f2e6c8', { bb: [-300, 300], shade: 8, lw: 7 }); cbShape(cbP.rr(-330, -270, 660, 540, 16), '#8fd0f0', { flat: true, shade: 0, lw: 4 });
+  const land = glow ? '#ffd23f' : '#9be37a';
+  if (kind === 'gr') { cbShape(cbP.smooth([[-330, -270], [200, -270], [180, -150], [40, -120], [80, -20], [-40, 40], [20, 150], [-80, 230], [-160, 120], [-200, -20], [-330, -60]]), '#9be37a', { bb: [-270, 230], shade: 4, lw: 5 });
+    for (const [ix, iy] of [[170, 60], [230, 150], [120, 210]]) cbShape(cbP.ell(ix, iy, 26, 16), '#9be37a', { flat: true, shade: 0, lw: 3 });
+    cbText('GRÉCIA', -120, -170, 40, { color: '#3f6f4a', stroke: 0 }); }
+  else { const R = RNG('ph'); for (let i = 0; i < 11; i++) { const ix = R.r(-120, 140), iy = -230 + i * 44, rx = R.r(30, 80); cbShape(cbP.ell(ix, iy, rx, 20), land, { flat: true, shade: 0, lw: 3 }); }
+    if (glow) cbGlow(0, 0, 300, '#ffd23f', 0.35 * glow); }
+  ctx.restore(); }
+// an envelope with an address
+function n5Letter(x, y, s, rot, line1, line2) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  cbShape(cbP.rr(-190, -120, 380, 240, 14), '#ffffff', { bb: [-120, 120], shade: 6, lw: 6 }); cbLine([[-190, -120], [0, 10], [190, -120]], { w: 5, c: '#c8c0b0' });
+  cbShape(cbP.rr(110, -100, 60, 70, 4), '#e0403a', { flat: true, shade: 0, lw: 3 }); cbText(line1, -10, 60, 38, { color: '#2b2b30', stroke: 0 }); if (line2) cbText(line2, -10, 100, 28, { color: '#5a5a64', stroke: 0 }); ctx.restore(); }
+// a ham leg
+function n5Ham(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  cbShape(cbP.smooth([[-110, -40], [-60, -110], [60, -80], [120, 0], [60, 80], [-60, 70], [-120, 20]]), '#e07a6a', { bb: [-110, 80], shade: 10, lw: 5 }); cbShape(cbP.ell(-20, -10, 50, 36), '#f6b8a8', { flat: true, shade: 0, line: false });
+  cbShape(cbP.rr(110, -14, 90, 28, 12), '#f6f0e0', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
+// a big wicker basket (front), fill drawn by the caller before
+function n5Basket(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbFloorShadow(0, 0, 220, 26, 0.3);
+  cbShape(cbP.poly([[-220, -260], [220, -260], [180, 0], [-180, 0]]), '#c8964a', { bb: [-260, 0], shade: 10, lw: 6 });
+  for (let k = 0; k < 5; k++) cbLine([[-210 + k * 4, -220 + k * 50], [210 - k * 4, -220 + k * 50]], { w: 5, c: '#a8743f' }); for (let k = -3; k <= 3; k++) cbLine([[k * 60, -260], [k * 50, 0]], { w: 4, c: '#a8743f' });
+  cbShape(cbP.rr(-240, -280, 480, 40, 18), '#a8743f', { flat: true, shade: 0, lw: 5 }); ctx.restore(); }
+// a name badge «OLÁ … DO JÚLIO» pinned on a character (k pops it)
+function n5Badge(x, y, top, txt, k, c = '#e0403a', rot = 0.06) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); const w = Math.max(220, cbTextW(txt, 40) + 50);
+  cbShape(cbP.rr(-w / 2, -70, w, 140, 18), '#ffffff', { bb: [-70, 70], shade: 6, lw: 5 }); cbShape(cbP.rr(-w / 2, -70, w, 50, [18, 18, 0, 0]), c, { flat: true, shade: 0, lw: 5 });
+  cbText(top, 0, -34, 26, { color: '#ffffff', stroke: 0 }); cbText(txt, 0, 46, 40, { color: '#2b2b30', stroke: 0 }); ctx.restore(); }
+// a fleur-de-lis banner (France)
+function n5Fleur(x, y, s, lt) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbLine([[0, 0], [0, -600]], { w: 12, c: '#6a4a2a' });
+  const wv = Math.sin(lt * 3) * 14; cbShape(cbP.smooth([[0, -580], [260, -570 + wv], [270, -200 + wv], [130, -150], [0, -200]]), '#1f3a8a', { bb: [-580, -150], shade: 6, lw: 5 });
+  ctx.save(); ctx.translate(130, -380 + wv * 0.5); cbShape(cbP.smooth([[0, -90], [26, -40], [10, 20], [-10, 20], [-26, -40]]), '#ffd23f', { flat: true, shade: 0, lw: 3 });
+  for (const sd of [-1, 1]) cbShape(cbP.smooth([[sd * 14, 0], [sd * 70, -50], [sd * 60, 10], [sd * 20, 30]]), '#ffd23f', { flat: true, shade: 0, lw: 3 }); cbShape(cbP.rr(-40, 20, 80, 18, 6), '#ffd23f', { flat: true, shade: 0, lw: 3 }); ctx.restore(); ctx.restore(); }
+// a birthday cake with n candles
+function n5Cake(x, y, s, n, lt, lit = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  cbShape(cbP.rr(-170, -150, 340, 150, 20), '#ff9fb5', { bb: [-150, 0], shade: 8, lw: 6 }); cbShape(cbP.smooth([[-170, -150], [170, -150], [170, -110], [110, -90], [50, -120], [-20, -90], [-90, -120], [-170, -100]]), '#ffffff', { flat: true, shade: 0, lw: 5 });
+  cbShape(cbP.rr(-200, -10, 400, 24, 10), '#e8dcc0', { flat: true, shade: 0, lw: 5 });
+  for (let k = 0; k < n; k++) { const cx = -105 + k * 70; cbShape(cbP.rr(cx - 10, -240, 20, 90, 6), ['#5bc0ff', '#ffd23f', '#9be37a', '#b89cff'][k % 4], { flat: true, shade: 0, lw: 3 }); if (lit) cbFlame(cx, -248, 0.5, 1, Math.sin(lt * 9 + k) * 0.2, k); } ctx.restore(); }
+// a Greek temple front (columns, pediment)
+function n5Temple(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbShape(cbP.rr(-360, -40, 720, 40, 6), '#e8e0d0', { flat: true, shade: 0, lw: 5 });
+  for (let k = 0; k < 5; k++) { const cx = -280 + k * 140; cbShape(cbP.rr(cx - 34, -500, 68, 460, 8), '#f6f0e0', { bb: [-500, -40], shade: 8, lw: 5 }); for (const d of [-14, 0, 14]) cbLine([[cx + d, -480], [cx + d, -60]], { w: 3, c: '#d8d0c0' }); }
+  cbShape(cbP.rr(-380, -560, 760, 60, 6), '#e8e0d0', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.poly([[-380, -560], [0, -720], [380, -560]]), '#f6f0e0', { flat: true, shade: 0, lw: 5 }); ctx.restore(); }
+// the big «nem é» red X
+function n5Cross(x, y, r, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); for (const a of [0.8, -0.8]) { ctx.save(); ctx.rotate(a); cbShape(cbP.rr(-r, -26, r * 2, 52, 22), '#e0403a', { flat: true, shade: 0, lw: 6 }); ctx.restore(); } ctx.restore(); }
+// an Egyptian pyramid (smooth, sand-coloured, lit side and shaded side)
+function n5Pyr(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbShape(cbP.poly([[-330, 0], [0, -360], [330, 0]]), '#e8c88a', { flat: true, shade: 0, lw: 6 }); cbShape(cbP.poly([[0, -360], [330, 0], [60, 0]]), '#c8a46a', { flat: true, shade: 0, line: false });
+  for (let k = 1; k < 6; k++) cbLine([[-330 + k * 55, -k * 60], [330 - k * 55, -k * 60]], { w: 3, c: '#b8945a' }); ctx.restore(); }
+// =====================================================================
+//  SCENES «Nomes 5» — part A: Ana (hook) → Lucas → Márcia → Luís → Fernanda.
+//  Silva pace: every action is cut into 1.2–2 s shots (src/timeline.js); everyone MOVES on the word the voice says.
+//  Helpers tk4/hop4/hopAt4/slide4/sunburst4/pow4 come from n4-scenes-a.js.
+// =====================================================================
+Object.assign(BADGE, { ana1: 1, ana2: 1, lucas1: 2, lucas2: 2, lucas3: 2, marcia1: 3, marcia2: 3, luis1: 4, luis2: 4, fernanda1: 5, fernanda2: 5, fernanda3: 5 });
+const cueX = (p, w, from = 0) => { const x = WORDS.find((q) => q.t0 >= p.base + from - 0.02 && nrm(q.w) === nrm(w)); return x ? x.t0 - p.base : 0; };
+const living5 = (lt) => { s4Wall('#ffe2c8', '#f6c8a8'); cbShape(cbP.rr(700, 300, 300, 380, 12), '#bfe3ff', { bb: [300, 680], shade: 4, lw: 8 }); cbLine([[850, 300], [850, 680]], { w: 8 }); cbLine([[700, 490], [1000, 490]], { w: 8 });
+  cbShape(cbP.rr(80, 380, 220, 180, 10), '#ffffff', { flat: true, shade: 0, lw: 6 }); cbShape(cbP.rr(100, 400, 180, 140, 6), '#ffb46a', { flat: true, shade: 0, line: false }); cbShape(cbP.ell(190, 470, 40, 44), '#f2c8a0', { flat: true, shade: 0, lw: 3 }); };
+const rome5 = (lt) => { s5Grad(['#ffcf8a', '#ffe8b8', '#fff6e0']); s5Sun(880, 300, 80, lt); n3Hills(1120, lt); for (const [x, h] of [[90, 360], [300, 300], [800, 340], [1000, 280]]) { cbShape(cbP.rr(x - 100, 1130 - h, 200, h, 6), '#f2dcc0', { bb: [1130 - h, 1130], shade: 6, lw: 5 }); cbShape(cbP.poly([[x - 120, 1130 - h], [x, 1050 - h], [x + 120, 1130 - h]]), '#c4553a', { flat: true, shade: 0, lw: 5 }); } };
+
+// ================================================================ 1 «Se o seu nome é Ana, você tem nome de vó.»
+// 4 fast shots cut ON the words: (1) frame 0 young Ana takes a selfie over a spinning sunburst; (2) «Ana»: name slam,
+// confetti; (3) «você tem nome de…»: she freezes, the phone shows her own face; (4) «vó»: POOF — she turns into a granny
+// with a grey bun, glasses and knitting, the rocking chair slides in under her, VÓ stamp
+scene('ana1', { z1: 0.95, ty: 930 }, (p, lt) => {
+  const tA = cue(p, 'Ana'), tC = cue(p, 'você'), tV = cueX(p, 'vó'), old = lt > tV - 0.05, sh = p.setup, st = p.st - p.base;
+  pl(0.2, () => { if (sh <= 2) sunburst4(540, 760, lt, sh === 1 ? ['#ffb8d0', '#ff8fb5'] : ['#ffe07a', '#ffc94a']); else if (old) sunburst4(540, 700, lt, ['#c8b0ff', '#a88cf0']); else living5(lt); });
+  pl(1, () => {
+    s3Floor(1300, '#e8c8a0', '#c8a47a', { tiles: true });
+    if (old) {
+      const u = clamp((lt - tV) / 0.45);
+      n5Rocker(560, 1300, 1.1, Math.sin(lt * 3) * 0.05);
+      hum(540, G + 30, 1.0, P_(N5.anaVo, { focus: 'ana', eyes: 'wide', mouth: 'o', brows: 0.5, arms: ['hold', 'hold'], jump: hopAt4(lt, tV, 60, 0.3), hold: (hx, hy) => (hx < 540 ? n5Yarn(hx + 40, hy + 30, 42) : 0) }));
+      n4SoldTag(760, 760, 1.0, EZ.back(clamp((lt - tV) / 0.25)), 'VÓ', 0.15);
+      if (u < 1) n3Puff(540, G - 300, 1.6, u);
+      pow4(540, G - 420, lt, tV, 1.3, '#f2e6ff');
+    } else {
+      const sel = sh <= 2, freeze = lt > tC - 0.05 && sh === 3;
+      for (let i = 0; i < 2; i++) hum(slide4(lt, st + 0.05 + i * 0.1, [-260, 1340][i], [160, 920][i], 0.35), G, 0.72, P_(N5.moca(i), { focus: null, eyes: freeze ? 'wide' : 'happy', mouth: freeze ? 'o' : tk4(lt, 0.4, 5 + i), arms: freeze ? ['up', 'up'] : (i ? ['hip', 'point'] : ['point', 'hip']), flip: i === 1, jump: freeze ? 0 : hop4(lt, 8, 8 + i) }));
+      const g = hum(540, G + 30, 1.0, P_(N5.ana, { focus: 'ana', eyes: freeze ? 'wide' : 'happy', mouth: freeze ? 'o' : (sel ? 'grin' : tk4(lt)), arms: [sel ? 'wave' : 'point', [2.5, -0.5]], jump: sh === 2 ? hop4(lt, 16, 9) : hopAt4(lt, tC, 30, 0.25), lean: sh === 1 ? Math.sin(lt * 6) * 0.08 : 0,
+        hold: (hx, hy) => cbPhone(hx, hy - 40, 0.55, {}) }));
+      if (sh === 1 && lt < 0.5) n3Puff(540, G - 200, 1.2, clamp(lt / 0.5));
+      if (sh === 1) { const q = mod(lt, 0.5) / 0.5; if (q < 0.25) { ctx.save(); ctx.globalAlpha = 1 - q * 4; cbGlow(g.head[0] + 160, g.head[1] - 60, 160, '#ffffff', 0.8); ctx.restore(); } }
+      pow4(540, G - 420, lt, tA, 1.1);
+    }
+  });
+  if (sh === 2) fx(() => bigText('ANA', 540, 1180, 210, EZ.back(clamp((lt - tA + 0.05) / 0.25)) * (1 + 0.04 * Math.sin(lt * 12)), { rot: -0.06, color: '#ff8fb5' }));
+  if (sh === 2 && lt > tA) fx(() => cbConfetti('a1', 40, -400));
+  if (sh === 3 && lt > tC - 0.05) fx(() => bigText('VOCÊ...', 540, 1150, 150, EZ.back(clamp((lt - tC + 0.05) / 0.22)), { rot: 0.06, color: '#7fd6ff' }));
+  if (old) fx(() => cbStamp('NOME DE VÓ', 540, 640, 110, clamp((lt - tV + 0.05) / 0.2), '#8a5ab8', -0.12));
+  if (sh === 4) flashOver(lt, tV, 0.18, 0.6);
+  sign('ANA', '= NOME DE VÓ?', lt, -1);
+});
+// ================================================================ 2 «A Ana mais famosa da história… é a avó de Jesus.»
+// Nazareth: a dusty courtyard with a carpenter's bench; Santa Ana knits, Maria brings the little Jesus; on «avó» he runs
+// into his grandma's arms, hearts, a gold frame «AVÓ Nº1»
+scene('ana2', { z1: 0.88, ty: 930, closeKey: 'sta' }, (p, lt) => {
+  const tF = cue(p, 'famosa'), tH = cue(p, 'história'), tA = cue(p, 'avó'), tJ = cue(p, 'Jesus'), hug = lt > tA - 0.05;
+  pl(0.2, () => { s5Grad(['#ffd89a', '#ffeccc', '#fff8e8']); s5Sun(860, 320, 80, lt); for (const [x, h] of [[120, 420], [960, 380]]) { cbShape(cbP.rr(x - 150, 1140 - h, 300, h, 8), '#f2dcb8', { bb: [1140 - h, 1140], shade: 8, lw: 6 }); cbShape(cbP.rr(x - 50, 1140 - 170, 100, 170, [50, 50, 0, 0]), '#8a5a3a', { flat: true, shade: 0, lw: 5 }); } cbPalm(780, 1150, 0.9, lt); });
+  pl(1, () => {
+    s5Ground(1300, '#e8c48a', '#c8a46a', {});
+    if (lt > tF - 0.1 && !hug) fx(() => { const k = EZ.back(clamp((lt - tF + 0.1) / 0.3)); ctx.save(); ctx.translate(540, 560); ctx.scale(k, k); cbShape(cbP.rr(-250, -60, 500, 120, 20), '#ffd23f', { flat: true, shade: 0, lw: 6 }); cbText('A MAIS FAMOSA', 0, 22, 54, { color: '#7a3a1e', stroke: 0 }); ctx.restore(); });
+    const ax = 380;
+    const g = hum(ax, G + 30, 1.0, P_(N5.santaAna, { focus: 'sta', eyes: 'happy', mouth: hug ? 'grin' : tk4(lt, 0.4, 4), arms: hug ? [[2.0, 0.6], [2.0, 0.6]] : ['hold', 'hold'], hold: (hx, hy) => (!hug && hx < ax ? n5Yarn(hx + 40, hy + 30, 40, '#7fd6ff') : 0) }));
+    const run = hug ? EZ.o3(clamp((lt - tA + 0.05) / 0.35)) : 0;
+    hum(lerp(820, ax + 150, run), G + 30 - run * 260, 0.5, P_(N5.jesus, { focus: hug ? null : 'jes', eyes: 'happy', mouth: 'grin', arms: ['up', 'up'], walk: run > 0 && run < 1 ? 2.6 : 0, jump: hug ? 0 : hop4(lt, 14, 8) }));
+    hum(900, G + 30, 0.86, P_(N5.maria, { focus: null, eyes: 'happy', mouth: 'smile', arms: hug ? ['wave', 'hip'] : ['point', 'hip'], flip: true }));
+    if (hug) { s5Hearts(ax + 60, g.head[1] - 100, lt - tA, 6); n1Spark(ax + 80, g.head[1], lt, 8, 220); }
+    if (lt > tH - 0.05 && !hug) { const k = inK(lt, tH - 0.05, 0.3); n3Book(220, 1240, 0.7 * k, 0.25, -0.1, '#7a1f2a'); }
+  });
+  if (hug) fx(() => cbStamp('AVÓ', 540, 640, 140, clamp((lt - tA + 0.05) / 0.22), '#e0403a', -0.1));
+  if (lt > tJ - 0.05) fx(() => bigText('DE JESUS', 540, 800, 90, inK(lt, tJ - 0.05, 0.22), { color: '#ffd23f', rot: 0.05 }));
+  sign('SANTA ANA', '= AVÓ DE JESUS', lt, 0);
+});
+// ================================================================ 3 «Lucas: elefante.»
+// Lucas proud in a sunny square; on «elefante» an elephant DROPS behind him, its trunk sprays him with water
+scene('lucas1', { z1: 0.9, ty: 930 }, (p, lt) => {
+  const tE = cue(p, 'elefante'), on = lt > tE - 0.08;
+  pl(0.2, () => { s5Grad(['#7fc8f8', '#b8e2ff', '#fff2d0']); for (let k = 0; k < 5; k++) s5Blocks(-160 + k * 280, 540 + (k % 2) * 80, 240, 900, ['#ffd23f', '#ff9f8a', '#9be37a', '#5bc0ff', '#b89cff'][k], { bh: 80, bw: 70 }); });
+  pl(1, () => {
+    s5Ground(1300, '#c8c8d0', '#a8a8b0', { stones: '#d8d8e0' });
+    if (on) { const d = EZ.back(clamp((lt - tE + 0.08) / 0.3)); n5Elephant(760, lerp(-200, 1300, d), 0.95, lt, { trunk: 0.9, wide: true }); if (lt - tE < 0.4) n3Puff(760, 1300, 1.4, clamp((lt - tE) / 0.4)); }
+    const wet = on && lt > tE + 0.3;
+    hum(on ? 330 : 540, G + 30, 1.0, P_(N5.lucas, { focus: 'luc', eyes: on ? 'wide' : 'happy', mouth: on ? 'shout' : 'grin', arms: on ? ['up', 'up'] : ['hip', 'wave'], jump: hopAt4(lt, tE, 80, 0.35), lean: on ? -0.12 : 0 }));
+    if (wet) { ctx.save(); ctx.globalAlpha = 0.8; for (let k = 0; k < 14; k++) { const q = mod(lt * 2 + k / 14, 1); cbShape(cbP.ell(lerp(560, 340, q) + Math.sin(k) * 30, lerp(560, 640, q) - Math.sin(q * Math.PI) * 120, 16, 20), '#7fd6ff', { flat: true, shade: 0, lw: 3 }); } ctx.restore(); }
+  });
+  if (on) fx(() => cbStamp('ELEFANTE', 540, 680, 110, clamp((lt - tE + 0.05) / 0.25), '#7a8a9a', -0.1));
+  sign('LUCAS', '= ELEFANTE?', lt, 0);
+});
+// ================================================================ 4 «Os romanos viram o primeiro elefante na Lucânia…»
+// a Roman village in the south: legionaries on patrol; on «viram» they FREEZE, helmets pop off; the war elephant with its
+// tower walks in; «Lucânia»: a wooden road sign LUCÂNIA
+scene('lucas2', { z1: 0.82, ty: 930 }, (p, lt) => {
+  const tV = cue(p, 'viram'), tP = cue(p, 'primeiro'), tL = cue(p, 'Lucânia'), saw = lt > tV - 0.05;
+  pl(0.2, () => rome5(lt));
+  pl(1, () => {
+    s5Ground(1300, '#d8c08a', '#b8a06a', {});
+    s3Milestone(150, 1300, 0.9, 'LUCÂNIA', 0); if (lt > tL - 0.05) pow4(150, 1100, lt, tL, 0.6);
+    const ex = lerp(1450, 760, EZ.o3(clamp((lt - tP + 0.3) / 1.2)));
+    n5Elephant(ex, 1290, 0.75, lt, { tower: true, walk: ex > 770, trunk: saw ? 0.6 + 0.3 * Math.sin(lt * 3) : 0.2 });
+    for (let i = 0; i < 3; i++) { const x = [260, 420, 560][i]; const g = hum(x, G + 20, 0.78, P_({ ...N5.legion(i), hat: saw && i !== 1 ? null : 'helmet' }, { focus: i === 1 ? 'lg' : null, eyes: saw ? 'wide' : 'open', mouth: saw ? 'o' : 'flat', arms: saw ? ['up', 'up'] : ['hold', 'down'], walk: saw ? 0 : 1.2, jump: saw ? hopAt4(lt, tV + i * 0.05, 60, 0.3) : 0, hold: saw ? undefined : (hx, hy) => s4Spear(hx, hy, -0.1, 0.8) }));
+      if (saw && i !== 1) { const q = clamp((lt - tV) / 0.6); cbHelmet({ head: [g.head[0] + q * 80 * (i - 1), g.head[1] - 120 - 300 * q + 500 * q * q], r: g.r }, '#c9cdd3'); } }
+  });
+  if (saw) fx(() => cbStamp('O PRIMEIRO!', 540, 640, 100, clamp((lt - tV + 0.05) / 0.25), '#c4302a', -0.08));
+  sign('LUCAS', '= DA LUCÂNIA', lt, 0);
+});
+// ================================================================ 5 «…e chamaram de «boi lucano».»
+// the legionary scratches his head, looks at a little ox, then at the elephant: a speech bubble «BOI?»; on «lucano» the
+// ox and the elephant side by side with a = sign
+scene('lucas3', { z1: 0.84, ty: 930, closeKey: 'lg' }, (p, lt) => {
+  const tC = cue(p, 'chamaram'), tB = cue(p, 'boi'), tL = cue(p, 'lucano'), on = lt > tB - 0.05;
+  pl(0.2, () => rome5(lt));
+  pl(1, () => {
+    s5Ground(1300, '#d8c08a', '#b8a06a', {});
+    n5Elephant(800, 1290, 0.7, lt, { tower: true, trunk: on ? 0.9 : 0.3 });
+    n5Ox(470, 1300, 0.85, lt);
+    const g = hum(200, G + 20, 0.9, P_(N5.legion(1), { focus: 'lg', eyes: on ? 'happy' : 'squint', mouth: on ? 'grin' : 'wavy', arms: on ? ['point', 'hip'] : [[2.6, 1.4], 'hip'], jump: hopAt4(lt, tB, 40, 0.3) }));
+    if (lt > tC - 0.05) n3Bubble(g.head[0] + 210, g.head[1] - 150, on ? 'BOI?' : '...', inK(lt, tC - 0.05, 0.25), {});
+    if (lt > tL - 0.05) { const k = inK(lt, tL - 0.05, 0.25); cbText('=', 640, 1060, 140 * k, { color: '#ffffff', stroke: 12 }); }
+  });
+  if (lt > tL - 0.05) fx(() => cbStamp('BOI LUCANO', 540, 660, 110, clamp((lt - tL + 0.05) / 0.25), '#a8643a', -0.08));
+  sign('LUCAS', '= BOI LUCANO', lt, 0);
+});
+// ================================================================ 6 «Márcia: a guerreira de Marte.»
+// Mars glowing red in the sky; Márcia puts on a Roman helmet and raises a flip-flop like a sword
+scene('marcia1', { z1: 0.9, ty: 930 }, (p, lt) => {
+  const tG = cue(p, 'guerreira'), tM = cue(p, 'Marte'), on = lt > tG - 0.05;
+  pl(0.2, () => { s5Grad(['#5a2a4a', '#b8443a', '#ff9a5a']); n4Mars(800, 420, 150, lt); cbRays(540, 900, 1600, 1600, lt * 0.15, on ? 0.12 : 0.05); });
+  pl(1, () => {
+    s5Ground(1300, '#b8643a', '#8a4a2a', {});
+    hum(540, G + 30, 1.0, P_({ ...N5.marcia, hat: on ? 'helmet' : null }, { focus: 'mca', eyes: on ? 'squint' : 'happy', mouth: on ? 'shout' : 'smile', brows: on ? -0.5 : 0, arms: on ? ['hip', [2.7, 0.3]] : ['hip', 'wave'], jump: hopAt4(lt, tG, 50, 0.3),
+      hold: on ? (hx, hy) => n5Chinelo(hx, hy - 90, 0.75, 0.2 + Math.sin(lt * 10) * 0.1) : undefined }));
+    if (lt > tM - 0.05) { cbGlow(800, 420, 260, '#ff6a3a', 0.4 + 0.2 * Math.sin(lt * 8)); pow4(800, 420, lt, tM, 0.7, '#ffd0a0'); }
+  });
+  if (on) fx(() => cbStamp('GUERREIRA', 540, 700, 100, clamp((lt - tG + 0.05) / 0.25), '#c4302a', -0.1));
+  sign('MÁRCIA', '= GUERREIRA DE MARTE', lt, 0);
+});
+// ================================================================ 7 «Ou seja… nunca discuta com uma Márcia.»
+// a kitchen: the husband wags his finger, arguing; Márcia turns slowly, the flip-flop rises; on «nunca» he RUNS off, the
+// flip-flop spins after him
+scene('marcia2', { z1: 0.86, ty: 930, closeKey: 'mca' }, (p, lt) => {
+  const tN = cue(p, 'nunca'), tD = cue(p, 'discuta'), tM = cue(p, 'Márcia', 0.3), run = lt > tN - 0.05;
+  pl(0.2, () => { s4Wall('#bfe8d8', '#9fd0c0'); for (let k = 0; k < 4; k++) cbShape(cbP.rr(80 + k * 240, 380, 200, 160, 10), '#ffffff', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.rr(0, 980, 1080, 40, 0), '#c8a46a', { flat: true, shade: 0, lw: 5 }); });
+  pl(1, () => {
+    s3Floor(1300, '#f2e6c8', '#d8c8a0', { tiles: true });
+    const u = run ? EZ.i2(clamp((lt - tN) / 0.7)) : 0;
+    hum(lerp(780, 1350, u), G + 30, 0.9, P_(N5.marido, { focus: run ? null : 'mrd', eyes: run ? 'wide' : 'squint', mouth: run ? 'shout' : tk4(lt, 0.5, 8), arms: run ? ['up', 'up'] : ['point', 'hip'], flip: !run, walk: run ? 3 : 0, lean: run ? 0.25 : -0.05, jump: run ? hop4(lt, 20, 12) : 0 }));
+    const turn = clamp(lt / 0.6);
+    hum(330, G + 30, 1.0, P_(N5.marcia, { focus: 'mca', eyes: lt > tD - 0.05 ? 'squint' : 'closed', mouth: lt > tD - 0.05 ? 'smirk' : 'flat', brows: -0.6, arms: ['hip', [lerp(0.4, 2.6, EZ.o3(turn)), 0.3]], hold: (hx, hy) => (run && lt > tM - 0.1 ? 0 : n5Chinelo(hx, hy - 80, 0.7, 0.3)) }));
+    if (run && lt > tM - 0.1) { const q = clamp((lt - tM + 0.1) / 0.6); n5Chinelo(lerp(420, 1000, q), lerp(700, 860, q) - Math.sin(q * Math.PI) * 200, 0.7, lt * 18); }
+    if (run) for (let k = 0; k < 3; k++) cbLine([[lerp(780, 1350, u) - 200 - k * 40, G - 300 - k * 140], [lerp(780, 1350, u) - 420 - k * 60, G - 300 - k * 140]], { w: 9, c: '#ffffff' });
+  });
+  if (run) fx(() => cbStamp('NUNCA!', 540, 660, 120, clamp((lt - tN + 0.05) / 0.22), '#e0403a', -0.1));
+  sign('MÁRCIA', '= NÃO DISCUTA', lt, 0);
+});
+// ================================================================ 8 «Luís: guerreiro famoso.»
+// a battlefield at sunrise: Luís in armour under the fleur-de-lis banner raises his sword; on «famoso» paparazzi flashes
+scene('luis1', { z1: 0.9, ty: 930 }, (p, lt) => {
+  const tG = cue(p, 'guerreiro'), tF = cue(p, 'famoso'), fam = lt > tF - 0.05;
+  pl(0.2, () => { s5Grad(['#ffb46a', '#ffd89a', '#fff2d0']); s5Sun(540, 760, 130, lt); n3Hills(1120, lt); n5Fleur(140, 1150, 1.0, lt); n5Fleur(940, 1150, 1.0, lt + 1); });
+  pl(1, () => {
+    s5Ground(1300, '#8fc04a', '#6fa03a', {});
+    hum(540, G + 30, 1.0, P_(N5.luis, { focus: 'lui', eyes: fam ? 'happy' : 'open', mouth: fam ? 'grin' : 'shout', arms: ['hip', lt > tG - 0.05 ? [2.8, 0.2] : 'hold'], jump: hopAt4(lt, tG, 40, 0.3), hold: (hx, hy) => s3Sword(hx, hy, lt > tG - 0.05 ? -0.1 : 0.8, 1.1) }));
+    if (fam) for (let i = 0; i < 3; i++) { const x = [150, 900, 260][i], y = [1100, 1080, 1250][i]; const fl = mod(lt * 3 + i * 0.33, 1) < 0.15; s3Camera(x, y, 0.8, fl ? 1 : 0); if (fl) cbGlow(x, y - 40, 260, '#ffffff', 0.7); }
+  });
+  if (lt > tG - 0.05) fx(() => cbStamp('GUERREIRO', 540, 640, 96, clamp((lt - tG + 0.05) / 0.25), '#1f3a8a', -0.08));
+  if (fam) fx(() => cbStamp('FAMOSO', 540, 780, 110, clamp((lt - tF + 0.05) / 0.25), '#e0a000', 0.06));
+  sign('LUÍS', '= GUERREIRO FAMOSO', lt, 0);
+});
+// ================================================================ 9 «E o Luís Quatorze virou rei da França… com quatro anos.»
+// the throne room: a tiny Luís XIV in a huge crown on a giant throne, feet dangling; courtiers bow; «quatro anos»: a
+// birthday cake with 4 candles, balloons; he blows them out
+scene('luis2', { z1: 0.84, ty: 930, closeKey: 'lk' }, (p, lt) => {
+  const tR = cue(p, 'rei'), tQ = cue(p, 'quatro'), tA = cue(p, 'anos'), cake = lt > tQ - 0.05;
+  pl(0.2, () => { s4Wall('#2f4f9a', '#1f3a7a'); for (let k = 0; k < 6; k++) { const x = 90 + k * 180; cbShape(cbP.ell(x, 420, 26, 30), '#ffd23f', { flat: true, shade: 0, lw: 3 }); } cbShape(cbP.rr(340, 300, 400, 700, [200, 200, 0, 0]), '#c4302a', { bb: [300, 1000], shade: 8, lw: 6 }); });
+  pl(1, () => {
+    s3Floor(1300, '#e8c14a', '#c8a03a', { tiles: true });
+    s3Throne(540, 1300, 1.25);
+    const kid = hum(540, G - 250, 0.68, P_(N5.luisKid, { focus: 'lk', eyes: cake ? 'happy' : 'open', mouth: cake ? (lt > tA ? 'o' : 'grin') : 'smile', arms: cake ? ['cheer', 'cheer'] : ['hold', 'down'], noShadow: true, jump: hopAt4(lt, tR, 40, 0.3) + (cake ? hop4(lt, 10, 9) : 0), hold: cake ? undefined : (hx, hy) => n2Crown(hx, hy - 30, 0.35, 0.2) }));
+    for (const sd of [-1, 1]) cbLine([[kid.head[0] + sd * 20, G - 260], [kid.head[0] + sd * 24, G - 200 + Math.sin(lt * 8 + sd) * 14]], { w: 14, c: '#ffffff' });
+    for (let i = 0; i < 3; i++) { const x = [120, 960, 870][i]; hum(x, G + 60, 0.6, P_(N5.courtier(i), { focus: null, eyes: 'closed', mouth: 'smile', arms: [[1.2, 0.4], 'hip'], lean: (x < 540 ? 1 : -1) * (0.3 + 0.1 * Math.sin(lt * 3)), flip: x > 540 })); }
+    if (cake) { const k = inK(lt, tQ - 0.05, 0.3); n5Cake(540, 1300, 0.9 * k, 4, lt, lt < tA + 0.3 ? 1 : 0); for (let b = 0; b < 4; b++) cbBalloon(150 + b * 260, 700 - mod(lt * 80 + b * 50, 200), ['#ff5f8f', '#ffd23f', '#5bc0ff', '#9be37a'][b], 0.9); }
+  });
+  if (lt > tR - 0.05 && !cake) fx(() => cbStamp('REI DA FRANÇA', 540, 640, 92, clamp((lt - tR + 0.05) / 0.25), '#1f3a8a', -0.08));
+  if (cake) fx(() => bigText('4 ANOS', 540, 620, 150, inK(lt, tQ - 0.05, 0.22) * (1 + 0.04 * Math.sin(lt * 12)), { color: '#ffd23f', rot: -0.05 }));
+  sign('LUÍS XIV', '= REI COM 4 ANOS', lt, 0);
+});
+// ================================================================ 10 «Fernanda: a ousada.»
+// a cliff by the sea: Fernanda in sunglasses runs and does a backflip into the water — big splash
+scene('fernanda1', { fixed: true }, (p, lt) => {
+  const tO = cue(p, 'ousada'), jump = clamp((lt - tO + 0.3) / 0.75);
+  pl(0.2, () => { s5Grad(['#5bc0ff', '#9fdcff', '#e8f8ff']); s5Sun(880, 420, 80, lt); cbSea(1150, 400); });
+  pl(1, () => {
+    cbShape(cbP.smooth([[-200, 1600], [-200, 1260], [300, 1240], [440, 1290], [480, 1600]]), '#a8907a', { bb: [1240, 1600], shade: 10, lw: 6 }); cbShape(cbP.rr(-200, 1240, 660, 40, 14), '#7ab04a', { flat: true, shade: 0, lw: 5 });
+    cbSea(1430, 700);
+    let x = 250, y = 1250, rot = 0;
+    if (jump > 0) { x = lerp(380, 760, jump); y = 1250 - Math.sin(jump * Math.PI) * 300 + jump * jump * 150; rot = -jump * TAU; }
+    if (jump < 1) { ctx.save(); ctx.translate(x, y - 270); ctx.rotate(rot); hum(0, 270, 0.85, P_(N5.fernanda, { focus: 'fer', glasses: true, eyes: 'happy', mouth: jump > 0 ? 'shout' : 'grin', arms: jump > 0 ? ['up', 'up'] : ['hip', 'wave'], walk: jump <= 0 && lt > tO - 0.8 ? 2.4 : 0, noShadow: jump > 0 })); ctx.restore(); }
+    if (jump >= 1) { const q = clamp((lt - tO - 0.45) / 0.7); cbSplash(760, 1440, 2.2, q); for (let k = 0; k < 12; k++) { const a = Math.PI + k / 11 * Math.PI, d = 300 * EZ.o3(q); cbShape(cbP.ell(760 + Math.cos(a) * d, 1430 + Math.sin(a) * d * 1.4 + q * q * 200, 16, 22), '#bfeaff', { flat: true, shade: 0, lw: 3 }); }
+      if (q > 0.35) { const u = EZ.back(clamp((q - 0.35) / 0.4)); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1440); ctx.clip(); hum(760, lerp(1900, 1650, u), 0.85, P_(N5.fernanda, { focus: 'fer', glasses: true, eyes: 'happy', mouth: 'grin', arms: ['cheer', 'wave'], noShadow: true })); ctx.restore(); } }
+  });
+  if (lt > tO - 0.05) fx(() => cbStamp('OUSADA', 540, 680, 120, clamp((lt - tO + 0.05) / 0.25), '#18b8c8', -0.1));
+  sign('FERNANDA', '= A OUSADA', lt, 0);
+});
+// ================================================================ 11 «Sim, igual aquele Fernando que ganhou uma ilha do rei…»
+// the Lisbon palace: King Manuel hands Fernando a gift box; it opens and an ISLAND pops out with its palm tree
+scene('fernanda2', { z1: 0.86, ty: 930, closeKey: 'fdo' }, (p, lt) => {
+  const tF = cue(p, 'Fernando'), tG = cue(p, 'ganhou'), tI = cue(p, 'ilha'), tR = cue(p, 'rei'), open = lt > tI - 0.1;
+  pl(0.2, () => { s4Wall('#f2dcb8', '#d8c098'); s4StainedGlass(540, 520, 280, 340, lt); s3Banner(160, 1100, 0.9, lt, '#c4302a'); s3Banner(920, 1100, 0.9, lt, '#1f3a8a'); });
+  pl(1, () => {
+    s3Floor(1300, '#c8a46a', '#a8843a', { tiles: true });
+    hum(780, G + 30, 0.92, P_(N5.manuel, { focus: lt > tR - 0.1 ? 'man' : null, eyes: 'happy', mouth: tk4(lt, 0.4, 5), arms: lt > tG - 0.1 ? ['point', 'hip'] : ['hold', 'hip'], flip: true }));
+    const k = EZ.o3(clamp((lt - tG + 0.2) / 0.5)), bx = lerp(640, 420, k);
+    const g = hum(300, G + 30, 0.95, P_(N5.fernando, { focus: 'fdo', eyes: open ? 'wide' : 'happy', mouth: open ? 'o' : 'grin', arms: open ? ['up', 'up'] : ['hold', 'hold'], jump: hopAt4(lt, tF, 40, 0.3) + hopAt4(lt, tI, 50, 0.3) }));
+    cbGiftBox(bx, G - 280, 0.9, open ? 1 : 0, '#ffd23f');
+    if (open) { n5Island(bx, G - 420 - 120 * EZ.back(clamp((lt - tI + 0.1) / 0.4)), 0.55, lt, EZ.back(clamp((lt - tI + 0.1) / 0.4))); n1Spark(bx, G - 520, lt, 8, 220); }
+  });
+  if (open) fx(() => cbStamp('UMA ILHA!', 540, 640, 110, clamp((lt - tI + 0.05) / 0.25), '#2f9a4a', -0.1));
+  sign('FERNANDO', 'DE NORONHA', lt, 0);
+});
+// ================================================================ 12 «…e nunca pisou lá.»
+// split: the island far away in the sea, an empty beach chair; Fernando in Lisbon in pyjamas puts the map in a drawer
+scene('fernanda3', { z1: 0.86, ty: 930, wide: 1 }, (p, lt) => {
+  const tN = cue(p, 'nunca'), tP = cue(p, 'pisou'), on = lt > tN - 0.05;
+  pl(0.2, () => { s5Grad(['#5bc0ff', '#9fdcff', '#e8f8ff']); cbSea(1000, 600); n5Island(800, 980, 0.7, lt); cbShape(cbP.rr(860, 930, 70, 20, 6), '#e0403a', { flat: true, shade: 0, lw: 3 }); });
+  pl(1, () => {
+    cbShape(cbP.rr(-100, 1040, 640, 300, 0), '#e8d8b8', { flat: true, shade: 0, lw: 6 }); cbShape(cbP.rr(40, 1080, 360, 40, 10), '#a8643a', { flat: true, shade: 0, lw: 5 });
+    s3Desk(220, 1300, 360, 1);
+    hum(320, G + 30, 0.9, P_({ ...N5.fernando, cloth: { type: 'robe', color: '#7fb8e8', trim: '#ffffff', sash: '#ffffff' }, hat: 'kerchief', hatC: '#5bc0ff' }, { focus: 'fdo', eyes: on ? 'closed' : 'happy', mouth: on ? 'smile' : tk4(lt), arms: on ? [[1.6, 0.4], 'hip'] : ['hold', 'hip'], lean: on ? 0.1 : 0, hold: (hx, hy) => (on ? 0 : s3Paper(hx, hy - 60, 0.5, 0.1, 'ILHA')) }));
+    if (lt > tP - 0.05) { ctx.save(); ctx.translate(820, 880); cbNoSign(0, 0, 90, inK(lt, tP - 0.05, 0.25), () => { cbShape(cbP.ell(0, 10, 30, 44), '#a8643a', { flat: true, shade: 0, lw: 4 }); }); ctx.restore(); }
+  });
+  if (on) fx(() => cbStamp('NUNCA FOI', 540, 640, 110, clamp((lt - tN + 0.05) / 0.25), '#e0403a', -0.1));
+  sign('FERNANDO', 'NUNCA PISOU LÁ', lt, 0);
+});
+// =====================================================================
+//  SCENES «Nomes 5» — part B: Marcos → Gabriel/Rafael → Bruno/Bruna → Eduardo → Larissa → Felipe → «-ana» → fecho.
+// =====================================================================
+Object.assign(BADGE, { marcos1: 6, marcos2: 6, marcos3: 6, anjos: 7, saude: 7, brunos: 8, loira: 8, eduardo1: 9, eduardo2: 9, eduardo3: 9, larissa1: 10, larissa2: 10, felipe1: 11, felipe2: 11, felipe3: 11, anas: 12, anas2: 12, mariana: 12 });
+const egypt5 = (lt, night) => { s5Grad(night ? ['#1a2050', '#3a3a7a', '#7a5a8a'] : ['#ffcf8a', '#ffe8b8', '#fff6e0']); if (night) { for (let k = 0; k < 18; k++) cbSparkle(60 + (k * 137) % 980, 120 + (k * 71) % 500, 10 + (k % 3) * 4, '#fff6c0'); cbShape(cbP.ell(860, 300, 70, 70), '#fff2c0', { flat: true, shade: 0, lw: 4 }); } else s5Sun(860, 300, 80, lt);
+  n5Pyr(260, 1130, 1.0); n5Pyr(640, 1140, 0.65); cbPalm(980, 1150, 0.9, lt); };
+
+// ================================================================ 13 «Marcos: o de Marte.»
+// Marcos with a spear and shield; on «Marte» the red planet zooms in behind him and he strikes a hero pose
+scene('marcos1', { z1: 0.9, ty: 930 }, (p, lt) => {
+  const tM = cue(p, 'Marte'), on = lt > tM - 0.05;
+  pl(0.2, () => { s5Grad(['#2a1a3a', '#5a2a4a', '#b8443a']); for (let k = 0; k < 14; k++) cbSparkle(60 + (k * 173) % 980, 120 + (k * 97) % 600, 12, '#fff6c0'); n4Mars(540, 560, on ? lerp(60, 230, EZ.back(clamp((lt - tM) / 0.4))) : 60, lt); });
+  pl(1, () => {
+    s5Ground(1300, '#b8643a', '#8a4a2a', {});
+    hum(540, G + 30, 1.0, P_(N5.marcos, { focus: 'mco', eyes: on ? 'squint' : 'happy', mouth: on ? 'shout' : 'grin', arms: [on ? [2.7, 0.3] : 'hold', 'hold'], jump: hopAt4(lt, tM, 50, 0.3), hold: (hx, hy) => (hx < 540 ? s4Spear(hx, hy, -0.05, 1.0) : s3Shield(hx, hy, 0.9, 0)) }));
+  });
+  if (on) fx(() => cbStamp('MARTE', 540, 700, 120, clamp((lt - tM + 0.05) / 0.25), '#c4302a', -0.1));
+  sign('MARCOS', '= O DE MARTE', lt, 0);
+});
+// ================================================================ 14 «E o corpo do São Marcos foi roubado do Egito…»
+// Alexandria at night: two Venetian merchants tiptoe out of a church carrying a big basket; on «roubado» a lamp flicks on
+scene('marcos2', { z1: 0.84, ty: 930 }, (p, lt) => {
+  const tC = cue(p, 'corpo'), tR = cue(p, 'roubado'), tE = cue(p, 'Egito'), on = lt > tR - 0.05;
+  pl(0.2, () => egypt5(lt, true));
+  pl(1, () => {
+    s5Ground(1300, '#c8a46a', '#a8843a', {});
+    const x0 = lerp(380, 640, EZ.io(clamp(lt / 2.6)));
+    for (let i = 0; i < 2; i++) hum(x0 + (i ? 240 : -240), G + 30, 0.82, P_(N5.venez(i), { focus: i ? 'vz' : null, eyes: on ? 'wide' : 'squint', mouth: on ? 'o' : 'smirk', arms: [[1.5, 0.3], [1.5, 0.3]], flip: i === 0, walk: on ? 0 : 1.1, jump: on ? hopAt4(lt, tR + i * 0.05, 50, 0.3) : 0 }));
+    n5Basket(x0, G - 140, 0.85); if (lt > tC - 0.05) { ctx.save(); ctx.translate(x0, G - 400); cbShape(cbP.ell(0, 0, 150, 40), '#e8dcc0', { flat: true, shade: 0, lw: 4 }); ctx.restore(); ctx.lineWidth = 8; ctx.strokeStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(x0 + 120, G - 450, 50, 16, 0, 0, TAU); ctx.stroke(); }
+    if (on) { cbGlow(x0, G - 400, 420, '#fff2a0', 0.4); }
+  });
+  if (on) fx(() => cbStamp('ROUBADO!', 540, 640, 120, clamp((lt - tR + 0.05) / 0.22), '#e0403a', -0.1));
+  if (lt > tE - 0.05) fx(() => bigText('DO EGITO', 540, 800, 90, inK(lt, tE - 0.05, 0.22), { color: '#ffd23f', rot: 0.05 }));
+  sign('SÃO MARCOS', '= ROUBADO', lt, 0);
+});
+// ================================================================ 15 «…escondido debaixo de carne de porco.»
+// the harbour check: the guard lifts the cloth — the basket is FULL of hams; he holds his nose and waves them through;
+// a pig pokes its head out; the saint's halo glints underneath
+scene('marcos3', { z1: 0.84, ty: 930, closeKey: 'fis' }, (p, lt) => {
+  const tD = cue(p, 'debaixo'), tC = cue(p, 'carne'), tP = cue(p, 'porco'), open = lt > tC - 0.1;
+  pl(0.2, () => { egypt5(lt, false); n3Ship(880, 1150, 0.7, lt); });
+  pl(1, () => {
+    s5Ground(1300, '#c8a46a', '#a8843a', {});
+    n5Basket(540, G - 120, 0.95);
+    if (open) { for (let k = 0; k < 4; k++) { const q = EZ.back(clamp((lt - tC + 0.1 - k * 0.06) / 0.3)); n5Ham(400 + k * 90, G - 380 - q * 120 - (k % 2) * 30, 0.8 * q, -0.4 + k * 0.25); } }
+    if (lt > tP - 0.05) s4Pig(540, G - 330 - 60 * EZ.back(clamp((lt - tP) / 0.3)), 0.45, lt, {});
+    if (lt > tD - 0.05 && !open) { ctx.save(); ctx.lineWidth = 8; ctx.strokeStyle = '#ffd23f'; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(lt * 10); ctx.beginPath(); ctx.ellipse(560, G - 400, 60, 18, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+    hum(180, G + 30, 0.92, P_(N5.fiscal, { focus: 'fis', eyes: open ? 'squint' : 'open', mouth: open ? 'wavy' : 'flat', arms: open ? [[2.6, 1.5], 'wave'] : ['point', 'hip'], lean: open ? -0.15 : 0, jump: hopAt4(lt, tP, 40, 0.3) }));
+    if (open) { ctx.save(); ctx.globalAlpha = 0.7; for (let k = 0; k < 3; k++) { const q = mod(lt * 1.2 + k / 3, 1); cbLine([[460 + k * 60, G - 450 - q * 200], [480 + k * 60 + Math.sin(q * 9) * 20, G - 520 - q * 200]], { w: 8, c: '#9be37a', curve: true }); } ctx.restore(); }
+    hum(900, G + 30, 0.8, P_(N5.venez(0), { focus: null, eyes: 'happy', mouth: 'smirk', arms: ['hip', 'wave'], flip: true }));
+  });
+  if (lt > tP - 0.05) fx(() => cbStamp('PORCO!', 540, 660, 130, clamp((lt - tP + 0.05) / 0.22), '#ff7f9f', -0.1));
+  sign('SÃO MARCOS', 'DEBAIXO DO PORCO', lt, 0);
+});
+// ================================================================ 16 «Gabriel: Deus é forte. Rafael: Deus cura.»
+// the clouds: angel Gabriel lifts a dumbbell (FORTE), then angel Rafael heals a man's bandaged arm with a sparkle (CURA)
+scene('anjos', { z1: 0.84, ty: 930 }, (p, lt) => {
+  const tG = cue(p, 'Gabriel'), tF = cue(p, 'forte'), tR = cue(p, 'Rafael'), tC = cue(p, 'cura'), raf = lt > tR - 0.1;
+  pl(0.2, () => { s5Grad(['#9fd8ff', '#cfeaff', '#fff6e8']); cbRays(540, 300, 1600, 1600, lt * 0.15, 0.12); for (let k = 0; k < 5; k++) n1Cloud(100 + k * 230, 1180 + (k % 2) * 40, 1.4, '#ffffff'); });
+  pl(1, () => {
+    const gx = raf ? 260 : 540;
+    n5Wings(gx, G - 420, 0.9, lt); hum(gx, G + 10, raf ? 0.82 : 1.0, P_(N5.gabriel, { focus: raf ? null : 'gab', noShadow: true, eyes: 'happy', mouth: lt > tF - 0.05 ? 'grin' : 'smile', arms: lt > tF - 0.05 ? [[2.7, 2.2], [2.7, 2.2]] : ['hip', 'wave'], jump: hopAt4(lt, tF, 40, 0.3), hold: lt > tF - 0.05 ? (hx, hy) => (hx < gx ? n2Dumbbell(gx, hy - 40, 0.9, 0) : 0) : undefined }));
+    if (raf) { const k = EZ.back(clamp((lt - tR + 0.1) / 0.3)); n5Wings(800, G - 420 - (1 - k) * 600, 0.9, lt); hum(800, G + 10 - (1 - k) * 600, 0.9, P_(N5.rafael, { focus: 'raf', noShadow: true, eyes: 'happy', mouth: 'smile', arms: ['point', 'hip'], flip: true }));
+      const cured = lt > tC - 0.05; hum(560, G + 30, 0.7, P_(C2.viewer(2), { focus: null, eyes: cured ? 'happy' : 'teary', mouth: cured ? 'grin' : 'wavy', arms: cured ? ['cheer', 'cheer'] : ['hold', 'down'], jump: cured ? hop4(lt, 14, 9) : 0, noShadow: true }));
+      if (cured) n1Spark(560, G - 300, lt, 10, 200); }
+  });
+  if (lt > tF - 0.05 && !raf) fx(() => cbStamp('FORTE', 540, 700, 120, clamp((lt - tF + 0.05) / 0.25), '#e0a000', -0.1));
+  if (lt > tC - 0.05) fx(() => cbStamp('CURA', 540, 700, 120, clamp((lt - tC + 0.05) / 0.25), '#2fb3a8', 0.08));
+  sign(raf ? 'RAFAEL' : 'GABRIEL', raf ? '= DEUS CURA' : '= DEUS É FORTE', lt, 0);
+});
+// ================================================================ 17 «Juntando os dois… plano de saúde.»
+// the two angels high-five; FLASH — the health-insurance card appears between them, a crowd of patients cheers
+scene('saude', { z1: 0.86, ty: 930 }, (p, lt) => {
+  const tJ = cue(p, 'Juntando'), tD = cue(p, 'dois'), tP = cue(p, 'plano'), card = lt > tP - 0.05;
+  pl(0.2, () => { s5Grad(['#9fd8ff', '#cfeaff', '#fff6e8']); cbRays(540, 700, 1800, 1800, lt * 0.2, card ? 0.18 : 0.08); for (let k = 0; k < 5; k++) n1Cloud(100 + k * 230, 1180 + (k % 2) * 40, 1.4, '#ffffff'); });
+  pl(1, () => {
+    const m = EZ.io(clamp((lt - tJ) / Math.max(0.3, tD - tJ + 0.2)));
+    for (let i = 0; i < 2; i++) { const x = lerp([160, 920][i], [400, 680][i], m); n5Wings(x, G - 420, 0.8, lt); hum(x, G + 10, 0.85, P_(i ? N5.rafael : N5.gabriel, { focus: card ? null : (i ? 'raf' : 'gab'), noShadow: true, eyes: 'happy', mouth: 'grin', arms: i ? ['up', 'hip'] : ['hip', 'up'], flip: i === 1, jump: card ? hop4(lt, 12, 8 + i) : 0 })); }
+    if (lt > tD - 0.05 && lt < tP) pow4(540, G - 560, lt, tD, 0.8);
+    if (card) { n5HealthCard(540, 700, 0.95, EZ.back(clamp((lt - tP + 0.05) / 0.3)), lt); focusAt(540, 700, 330, 'card'); }
+  });
+  if (card) flashOver(lt, tP - 0.05, 0.18, 0.5);
+  sign('GABRIEL + RAFAEL', '= PLANO DE SAÚDE', lt, 0);
+});
+// ================================================================ 18 «Bruno: o moreno. Bruna: a morena.»
+// a beach boardwalk: Bruno and Bruna, both dark-haired, pop in one after the other with their tags
+scene('brunos', { z1: 0.86, ty: 930 }, (p, lt) => {
+  const tB = cue(p, 'Bruno'), tM = cue(p, 'moreno'), tA = cue(p, 'Bruna'), tN = cue(p, 'morena'), two = lt > tA - 0.1;
+  pl(0.2, () => { s5Grad(['#ffb46a', '#ffd89a', '#fff2d0']); s5Sun(540, 760, 120, lt); cbSea(1050, 300); cbPalm(100, 1150, 1.0, lt); cbPalm(980, 1150, 1.0, lt + 1, true); });
+  pl(1, () => {
+    s5Ground(1300, '#f2d89a', '#d8b878', {});
+    const gb = hum(two ? 330 : 540, G + 30, 1.0, P_(N5.bruno, { focus: 'bru', eyes: 'happy', mouth: lt > tM - 0.05 ? 'grin' : 'smile', arms: lt > tM - 0.05 ? ['point', 'hip'] : ['wave', 'hip'], jump: hopAt4(lt, tM, 40, 0.3) }));
+    let ga = null; if (two) ga = hum(slide4(lt, tA - 0.1, 1350, 770, 0.35), G + 30, 0.98, P_(N5.bruna, { focus: 'brn', eyes: 'happy', mouth: lt > tN - 0.05 ? 'grin' : 'smile', arms: ['hip', 'wave'], flip: true, jump: hopAt4(lt, tN, 40, 0.3) }));
+    if (lt > tM - 0.05) n5Badge(gb.head[0] + 10, gb.head[1] + 260, 'BRUNO', 'MORENO', inK(lt, tM - 0.05, 0.25), '#ff9f43');
+    if (ga && lt > tN - 0.05) n5Badge(ga.head[0] + 10, ga.head[1] + 260, 'BRUNA', 'MORENA', inK(lt, tN - 0.05, 0.25), '#8a5ab8', -0.06);
+  });
+  sign(two ? 'BRUNO + BRUNA' : 'BRUNO', two ? '= MORENO E MORENA' : '= O MORENO', lt, 0);
+});
+// ================================================================ 19 «E metade das Brunas… é loira.»
+// a beauty salon: a row of Brunas under the dryers; on «loira» the towels come off — BLONDE, every one; Bruno gasps
+scene('loira', { z1: 0.84, ty: 930, closeKey: 'brn' }, (p, lt) => {
+  const tM = cue(p, 'metade'), tL = cue(p, 'loira'), on = lt > tL - 0.05;
+  pl(0.2, () => { s4Wall('#ffd0e0', '#ffb0c8'); for (let k = 0; k < 3; k++) { cbShape(cbP.rr(80 + k * 330, 360, 260, 320, 130), '#ffffff', { flat: true, shade: 0, lw: 6 }); s4Mirror(210 + k * 330, 520, 200, 260, 1); } });
+  pl(1, () => {
+    s3Floor(1300, '#f2e6f0', '#d8c8d8', { tiles: true });
+    n5Dye(980, 1260, 0.9, 0.1); n5Dye(900, 1280, 0.75, -0.1);
+    for (let i = 0; i < 2; i++) { const x = [300, 680][i], bl = on && i === 1; const g = hum(x, G + 30, 0.95, P_(bl ? N5.brunaLoira : N5.bruna, { key: 'bn' + i, focus: i === 1 ? 'brn' : null, eyes: on ? 'happy' : 'closed', mouth: on ? 'grin' : 'smile', arms: on ? (bl ? [[2.6, 1.2], 'hip'] : ['hip', 'wave']) : ['hip', 'hip'], hat: !on ? 'kerchief' : null, hatC: '#ffffff', jump: bl ? hopAt4(lt, tL, 50, 0.3) : 0, flip: i === 1 }));
+      if (bl) { n1Spark(g.head[0], g.head[1] - 60, lt, 8, 180); } }
+    if (lt > tM - 0.05) { const k = inK(lt, tM - 0.05, 0.25); ctx.save(); ctx.translate(540, 1460); ctx.scale(k, k); cbShape(cbP.rr(-140, -50, 280, 100, 20), '#ffffff', { flat: true, shade: 0, lw: 5 }); cbText('1/2', 0, 30, 70, { color: '#e0403a', stroke: 0 }); ctx.restore(); }
+  });
+  if (on) fx(() => cbStamp('LOIRA!', 540, 660, 130, clamp((lt - tL + 0.05) / 0.22), '#e0a000', -0.1));
+  if (on) flashOver(lt, tL - 0.05, 0.16, 0.5);
+  sign('BRUNA', '= A MORENA... LOIRA', lt, 0);
+});
+// ================================================================ 20 «Eduardo: o guardião da riqueza.»
+// the treasury: Eduardo the guard stands in front of a gold chest, crossing his spear; coins glitter
+scene('eduardo1', { z1: 0.9, ty: 930 }, (p, lt) => {
+  const tG = cue(p, 'guardião'), tR = cue(p, 'riqueza'), on = lt > tR - 0.05;
+  pl(0.2, () => { s4Wall('#5a4a3a', '#3a2e24'); for (const x of [180, 900]) s3Torch(x, 700, lt, x); cbMoneyStack(160, 1180, 1.0, 5, 1); cbMoneyStack(920, 1180, 1.0, 4, 1); });
+  pl(1, () => {
+    s3Floor(1300, '#8a7a6a', '#6a5a4a', { tiles: true });
+    n2Chest(760, 1290, 1.0, on ? 1 : 0.3, lt); if (on) { cbGlow(760, 1100, 300, '#ffd23f', 0.5); n1Spark(760, 1050, lt, 8, 200); }
+    hum(380, G + 30, 1.0, P_(N5.guardiao, { focus: 'edu', eyes: lt > tG - 0.05 ? 'squint' : 'open', mouth: 'smirk', brows: -0.5, arms: ['hold', 'hip'], jump: hopAt4(lt, tG, 30, 0.3), hold: (hx, hy) => s4Spear(hx, hy, lt > tG - 0.05 ? 0.35 : 0, 1.1) }));
+    if (on) n1CoinRain(lt, tR, 12, 600, 1000, 'e1');
+  });
+  if (lt > tG - 0.05) fx(() => cbStamp('GUARDIÃO', 540, 640, 100, clamp((lt - tG + 0.05) / 0.25), '#7a1f4a', -0.08));
+  if (on) fx(() => cbStamp('DA RIQUEZA', 540, 780, 100, clamp((lt - tR + 0.05) / 0.25), '#e0a000', 0.06));
+  sign('EDUARDO', '= GUARDIÃO DA RIQUEZA', lt, 0);
+});
+// ================================================================ 21 «E o rei Eduardo Oito largou a coroa inteira…»
+// Buckingham hall: King Edward VIII lifts the crown off his head and DROPS it on the cushion — CLANG; the butler faints
+scene('eduardo2', { z1: 0.86, ty: 930, closeKey: 'ed8' }, (p, lt) => {
+  const tO = cue(p, 'Oito'), tL = cue(p, 'largou'), tC = cue(p, 'coroa'), drop = clamp((lt - tL + 0.1) / 0.4);
+  pl(0.2, () => { s4Wall('#c4302a', '#8a1f1a'); for (let k = 0; k < 3; k++) cbShape(cbP.rr(140 + k * 300, 320, 200, 520, [100, 100, 0, 0]), '#ffd8a0', { flat: true, shade: 0, lw: 6 }); });
+  pl(1, () => {
+    s3Floor(1300, '#e8c14a', '#c8a03a', { tiles: true });
+    cbShape(cbP.rr(700, 1150, 260, 150, 10), '#5a3a26', { flat: true, shade: 0, lw: 5 }); cbShape(cbP.ell(830, 1140, 140, 40), '#c4302a', { flat: true, shade: 0, lw: 5 });
+    const g = hum(420, G + 30, 1.0, P_(N5.eduardo8, { focus: 'ed8', eyes: drop > 0 ? 'happy' : 'open', mouth: drop > 0 ? 'grin' : 'smile', arms: drop > 0 ? ['wave', 'hip'] : [[2.6, 0.4], 'hip'], jump: hopAt4(lt, tO, 30, 0.3) }));
+    const cx = lerp(g.head[0], 830, EZ.i2(drop)), cy = drop > 0 ? lerp(g.head[1] - 110, 1100, EZ.i2(drop)) - Math.sin(drop * Math.PI) * 200 : g.head[1] - 110;
+    n2Crown(cx, cy, 1.0, drop * 3);
+    const faint = clamp((lt - tC) / 0.4);
+    hum(960, G + 30, 0.78, P_(N5.mordomo, { focus: null, eyes: faint > 0 ? 'closed' : 'wide', mouth: faint > 0 ? 'o' : 'flat', arms: faint > 0 ? ['up', 'up'] : ['hold', 'hold'], flip: true, lean: -faint * 0.9 }));
+    if (drop >= 1 && lt - tL < 1.0) s3RingWaves(830, 1100, lt, tL + 0.3, 3, '#ffd23f');
+  });
+  if (drop > 0) fx(() => cbStamp('LARGOU!', 540, 640, 120, clamp((lt - tL + 0.05) / 0.22), '#e0403a', -0.1));
+  sign('EDUARDO VIII', 'LARGOU A COROA', lt, 0);
+});
+// ================================================================ 22 «…pra casar com uma divorciada.»
+// a wedding: Edward and the American Wallis under a flower arch; her tag «DIVORCIADA ×2»; rice and hearts fly
+scene('eduardo3', { z1: 0.86, ty: 930, closeKey: 'wal' }, (p, lt) => {
+  const tC = cue(p, 'casar'), tD = cue(p, 'divorciada'), on = lt > tD - 0.05;
+  pl(0.2, () => { s5Grad(['#ffd0e0', '#ffe8f0', '#fff8fa']); cbFlowerArch(540, 1250, 1.2, lt); });
+  pl(1, () => {
+    s5Ground(1300, '#bfe8a0', '#9fd080', {});
+    hum(380, G + 30, 0.95, P_(N5.eduardo8, { focus: 'ed8', eyes: 'happy', mouth: 'grin', arms: ['hip', [1.8, 0.5]], jump: hopAt4(lt, tC, 30, 0.3) }));
+    const g = hum(700, G + 30, 0.95, P_(N5.wallis, { focus: 'wal', eyes: on ? 'happy' : 'open', mouth: on ? 'smirk' : 'smile', arms: [[1.8, 0.5], on ? 'wave' : 'hip'], flip: true }));
+    cbFlagUS(900, 1050, 0.55);
+    if (lt > tC - 0.05) { s5Hearts(540, 700, lt - tC, 6); cbPetals(lt, 30, 'w5', {}); }
+    if (on) n4SoldTag(g.head[0] + 120, g.head[1] + 200, 1.0, EZ.back(clamp((lt - tD + 0.05) / 0.25)), 'DIVORCIADA', 0.12);
+  });
+  if (on) fx(() => cbStamp('DIVORCIADA', 540, 640, 100, clamp((lt - tD + 0.05) / 0.25), '#8a5ab8', -0.1));
+  sign('EDUARDO VIII', '+ WALLIS', lt, 0);
+});
+// ================================================================ 23 «Larissa: uma cidade grega.»
+// a Greek hill with a temple: Larissa stands on a giant map of Greece; on «cidade» a pin with her name drops on it
+scene('larissa1', { z1: 0.88, ty: 930 }, (p, lt) => {
+  const tC = cue(p, 'cidade'), tG = cue(p, 'grega'), on = lt > tC - 0.05;
+  pl(0.2, () => { s5Grad(['#3f8fd8', '#8fc8f8', '#f2f8ff']); s5Sun(880, 300, 80, lt); cbSea(1100, 300); n5Temple(300, 1120, 0.8); });
+  pl(1, () => {
+    s5Ground(1300, '#f2e6c8', '#d8c8a0', {});
+    if (on) { n5Map(780, 1000, 0.7, inK(lt, tC - 0.05, 0.3), lt, 'gr'); const py = lerp(500, 960, EZ.back(clamp((lt - tC) / 0.3))); cbPin(760, py, 1.4, '#e0403a'); n4TagHi(760, py - 150, 'LARISSA', '', 1, 0, 34); }
+    hum(on ? 330 : 540, G + 30, 1.0, P_(N5.larissa, { focus: 'lar', eyes: on ? 'wide' : 'happy', mouth: on ? 'o' : 'grin', arms: on ? ['point', 'hip'] : ['wave', 'hip'], jump: hopAt4(lt, tC, 40, 0.3) }));
+  });
+  if (lt > tG - 0.05) fx(() => cbStamp('CIDADE GREGA', 540, 640, 96, clamp((lt - tG + 0.05) / 0.25), '#1f5aa8', -0.08));
+  sign('LARISSA', '= CIDADE GREGA', lt, 0);
+});
+// ================================================================ 24 «Desculpa… você tem nome de endereço.»
+// a mailbox street: the postman reads an envelope «LARISSA, GRÉCIA», looks at Larissa, then at the map — and drops the
+// letter on her head; a GPS pin bobs over her
+scene('larissa2', { z1: 0.86, ty: 930, closeKey: 'lar' }, (p, lt) => {
+  const tD = cue(p, 'Desculpa'), tE = cue(p, 'endereço'), on = lt > tE - 0.05;
+  pl(0.2, () => { s5Grad(['#7fc8f8', '#b8e2ff', '#fff2d0']); for (let k = 0; k < 5; k++) s5Blocks(-160 + k * 280, 520 + (k % 2) * 80, 240, 900, ['#ffffff', '#bfe3ff', '#ffffff', '#ffe2a0', '#ffffff'][k], { bh: 80, bw: 70 }); });
+  pl(1, () => {
+    s5Ground(1300, '#c8c8d0', '#a8a8b0', { stones: '#d8d8e0' });
+    const g = hum(720, G + 30, 1.0, P_(N5.larissa, { focus: 'lar', eyes: on ? 'wide' : 'open', mouth: on ? 'shout' : 'smile', arms: on ? ['up', 'up'] : ['hip', 'hip'], flip: true, jump: hopAt4(lt, tE, 40, 0.3) }));
+    hum(300, G + 30, 0.92, P_(N5.carteiro, { focus: on ? null : 'cat', eyes: lt > tD - 0.05 ? 'squint' : 'open', mouth: tk4(lt, 0.4, 6), arms: [lt > tD - 0.05 ? 'point' : 'hold', 'hold'], hold: (hx, hy) => (hx > 300 && !on ? n5Letter(hx + 60, hy - 60, 0.6, 0.05, 'LARISSA', 'GRÉCIA') : 0) }));
+    if (on) { const q = EZ.back(clamp((lt - tE) / 0.35)); n5Letter(g.head[0], lerp(g.head[1] - 500, g.head[1] - 150, q), 0.7, -0.1, 'LARISSA', 'GRÉCIA'); cbPin(g.head[0] + 150, g.head[1] - 260 + Math.sin(lt * 6) * 14, 1.2, '#e0403a'); }
+  });
+  if (on) fx(() => cbStamp('ENDEREÇO', 540, 660, 110, clamp((lt - tE + 0.05) / 0.25), '#e0403a', -0.1));
+  if (lt > tD - 0.05 && !on) fx(() => bigText('DESCULPA...', 540, 640, 100, inK(lt, tD - 0.05, 0.22), { color: '#ffffff', rot: -0.04 }));
+  sign('LARISSA', '= ENDEREÇO', lt, 0);
+});
+// ================================================================ 25 «Felipe: amigo dos cavalos.»
+// a farm: Felipe hugs a horse, hearts; a second horse nuzzles him from behind
+scene('felipe1', { z1: 0.88, ty: 930 }, (p, lt) => {
+  const tA = cue(p, 'amigo'), tC = cue(p, 'cavalos'), on = lt > tA - 0.05;
+  pl(0.2, () => { s5Grad(['#9fd0f0', '#cfe8ff', '#f2f6e0']); n3Hills(1120, lt); cbFence(1180); });
+  pl(1, () => {
+    s5Ground(1300, '#8fc04a', '#6fa03a', {});
+    n3Horse(800, 1300, 0.9, lt, {}); if (lt > tC - 0.05) n3Horse(slide4(lt, tC - 0.05, -500, 150, 0.4), 1330, 0.6, lt, { flip: true });
+    hum(420, G + 30, 1.0, P_(N5.felipe, { focus: 'fel', eyes: 'happy', mouth: on ? 'grin' : 'smile', arms: on ? [[1.9, 0.6], [1.9, 0.6]] : ['wave', 'hip'], lean: on ? -0.1 : 0, jump: hopAt4(lt, tA, 30, 0.3) }));
+    if (on) s5Hearts(640, 700, lt - tA, 6);
+  });
+  if (lt > tC - 0.05) fx(() => cbStamp('AMIGO DOS CAVALOS', 540, 660, 80, clamp((lt - tC + 0.05) / 0.25), '#a8643a', -0.08));
+  sign('FELIPE', '= AMIGO DOS CAVALOS', lt, 0);
+});
+// ================================================================ 26 «E tem um país inteiro com o nome dele…»
+// the map room: King Felipe II in black points at the globe; ships sail across to a group of islands
+scene('felipe2', { z1: 0.86, ty: 930, closeKey: 'fe2' }, (p, lt) => {
+  const tP = cue(p, 'país'), tN = cue(p, 'nome'), on = lt > tP - 0.05;
+  pl(0.2, () => { s4Wall('#e8d8b8', '#c8b898'); cbShape(cbP.rr(140, 300, 800, 560, 20), '#8a5a3a', { flat: true, shade: 0, lw: 6 }); n5Map(540, 580, 0.95, 1, lt, 'ph', on ? 0.5 + 0.5 * Math.sin(lt * 6) : 0); n3Ship(lerp(250, 560, clamp(lt / 2)), 620, 0.25, lt); });
+  pl(1, () => {
+    s3Floor(1300, '#a8843a', '#8a6a2a', { tiles: true });
+    cbGlobe(820, 1150, 130, lt * 0.5, 0.2, {});
+    hum(380, G + 30, 1.0, P_(N5.felipe2, { focus: 'fe2', eyes: on ? 'happy' : 'open', mouth: lt > tN - 0.05 ? 'grin' : 'smile', arms: ['point', 'hip'], jump: hopAt4(lt, tN, 40, 0.3) }));
+  });
+  if (on) fx(() => cbStamp('UM PAÍS INTEIRO', 540, 700, 84, clamp((lt - tP + 0.05) / 0.25), '#c4302a', -0.06));
+  sign('FELIPE II', 'DA ESPANHA', lt, 0);
+});
+// ================================================================ 27 «…as Filipinas.»
+// the islands light up gold with the name FILIPINAS and a crowd of islanders waving at Felipe
+scene('felipe3', { z1: 0.86, ty: 930 }, (p, lt) => {
+  const tF = cue(p, 'Filipinas'), on = lt > tF - 0.05;
+  pl(0.2, () => { s5Grad(['#3fb8e8', '#8fd8f8', '#e8f8ff']); s5Sun(860, 300, 90, lt); cbSea(1050, 400); n5Island(280, 1080, 0.5, lt); n5Island(800, 1060, 0.45, lt + 1); });
+  pl(1, () => {
+    s5Ground(1300, '#f2d89a', '#d8b878', {});
+    for (let i = 0; i < 4; i++) { const x = 130 + i * 270; hum(x, G + 30, 0.72, P_(N5.moca(i + 1), { key: 'ph' + i, focus: i === 1 ? 'ph' : null, eyes: 'happy', mouth: on ? 'grin' : 'smile', arms: on ? ['cheer', 'cheer'] : ['wave', 'hip'], flip: i > 1, jump: on ? hopAt4(lt, tF + i * 0.05, 50, 0.3) : 0 })); }
+    if (on) cbConfetti('ph', 30, -300);
+  });
+  if (on) fx(() => bigText('FILIPINAS', 540, 640, 140, inK(lt, tF - 0.05, 0.25) * (1 + 0.03 * Math.sin(lt * 10)), { color: '#ffd23f', rot: -0.04 }));
+  sign('FILIPINAS', '= TERRA DO FELIPE', lt, 0);
+});
+// ================================================================ 28 «E as «anas»?»
+// a party: three women stand up one after another; their name tags highlight the ANA at the end
+scene('anas', { z1: 0.86, ty: 930, fixed: true }, (p, lt) => {
+  const tA = cue(p, 'anas');
+  pl(0.2, () => { s4Wall('#ff9fb5', '#ff7f9f'); cbRays(540, 900, 1600, 1600, lt * 0.2, 0.12); cbBunting(540, 360, 1100, 'party'); });
+  pl(1, () => {
+    s3Floor(1300, '#c86a8a', '#a84a6a', {});
+    ctx.save(); ctx.translate(540, 900); ctx.scale(1.15, 1.15); ctx.translate(-540, -900);
+    const who = [N5.juliana, N5.luciana, N5.mariana], nm = ['JULI', 'LUCI', 'MARI'];
+    for (let i = 0; i < 3; i++) { const x = [240, 540, 840][i], k = EZ.back(clamp((lt - i * 0.12) / 0.3)); hum(x, G + 40 - (1 - k) * 300, 0.8, P_(who[i], { focus: i === 1 ? 'lcn' : null, eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], jump: hopAt4(lt, tA + i * 0.06, 40, 0.3) }));
+      n4TagHi(x, 1450, nm[i], 'ANA', k, lt > tA - 0.05 ? 0.6 + 0.4 * Math.sin(lt * 8 + i) : 0, 40); }
+    ctx.restore();
+  });
+  fx(() => bigText('E AS «ANAS»?', 540, 560, 110, inK(lt, 0, 0.2), { color: '#ffffff', rot: -0.03 }));
+});
+// ================================================================ 29 «Juliana: a do Júlio. Luciana: a do Lúcio.»
+// Juliana links arms with Júlio in a toga (badge DO JÚLIO); then Luciana with Lúcio (badge DO LÚCIO)
+scene('anas2', { z1: 0.86, ty: 930 }, (p, lt) => {
+  const tJ = cue(p, 'Júlio'), tL = cue(p, 'Luciana'), tU = cue(p, 'Lúcio'), sec = lt > tL - 0.1;
+  pl(0.2, () => { rome5(lt); });
+  pl(1, () => {
+    s5Ground(1300, '#d8c08a', '#b8a06a', {});
+    const woman = sec ? N5.luciana : N5.juliana, man = sec ? N5.lucio : N5.julio, tM = sec ? tU : tJ, st = sec ? tL - 0.1 : 0;
+    const g = hum(380, G + 30, 1.0, P_(woman, { focus: sec ? 'lcn' : 'jul', eyes: 'happy', mouth: 'grin', arms: ['wave', lt > tM - 0.05 ? [1.7, 0.5] : 'hip'], jump: sec && lt - st < 0.4 ? hop4(lt, 30, 8) : 0 }));
+    hum(slide4(lt, tM - 0.25, 1350, 720, 0.3), G + 30, 1.0, P_(man, { focus: sec ? 'lco' : 'jlo', eyes: 'happy', mouth: 'smirk', arms: [[1.7, 0.5], 'hip'], flip: true, hold: undefined }));
+    if (lt > tM - 0.05) { n3Laurel(720, G - 690, 0.6, 0); n5Badge(g.head[0] + 20, g.head[1] + 260, 'OLÁ, EU SOU', sec ? 'DO LÚCIO' : 'DO JÚLIO', EZ.back(clamp((lt - tM + 0.05) / 0.25)), sec ? '#3f6fb8' : '#7a1f4a'); }
+  });
+  sign(sec ? 'LUCIANA' : 'JULIANA', sec ? '= A DO LÚCIO' : '= A DO JÚLIO', lt, 0);
+});
+// ================================================================ 30 «E Mariana nem é Maria mais Ana… é a do Mário.»
+// the tags MARIA + ANA fly together — a big red X smashes them; on «Mário» a moustached Mário pops up next to Mariana and
+// she gets the badge DO MÁRIO
+scene('mariana', { z1: 0.86, ty: 930 }, (p, lt) => {
+  const tN = cue(p, 'nem'), tM = cueX(p, 'Maria'), tA = cueX(p, 'Ana'), tR = cue(p, 'Mário'), mario = lt > tR - 0.1;
+  pl(0.2, () => { s4Wall('#c8f0b0', '#a8d890'); cbRays(540, 700, 1600, 1600, lt * 0.15, 0.1); });
+  pl(1, () => {
+    s3Floor(1300, '#7ab04a', '#5a903a', {});
+    const g = hum(mario ? 360 : 540, G + 30, 1.0, P_(N5.mariana, { focus: 'mri', eyes: mario ? 'wide' : 'happy', mouth: mario ? 'o' : 'grin', arms: mario ? ['up', 'up'] : ['wave', 'hip'], jump: hopAt4(lt, tR, 50, 0.3) }));
+    if (mario) { hum(slide4(lt, tR - 0.1, -350, 760, 0.3), G + 30, 1.0, P_(N5.mario, { focus: 'mro', eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], flip: true, jump: hop4(lt, 10, 7) }));
+      n5Badge(g.head[0] + 20, g.head[1] + 260, 'OLÁ, EU SOU', 'DO MÁRIO', EZ.back(clamp((lt - tR) / 0.25)), '#3f6fb8'); }
+  });
+  if (lt > tN - 0.05 && !mario) fx(() => bigText('NEM É...', 540, 500, 100, inK(lt, tN - 0.05, 0.22), { color: '#ffffff', rot: -0.04 }));
+  if (!mario) fx(() => { const km = inK(lt, tM - 0.05, 0.25), ka = inK(lt, tA - 0.05, 0.25); if (lt > tM - 0.05) n4TagHi(290, 680, 'MARIA', '', km, 0, 54); if (lt > tA - 0.05) { cbText('+', 540, 704, 90 * ka, { color: '#ffffff', stroke: 10 }); n4TagHi(790, 680, 'ANA', '', ka, 0, 54); }
+    if (lt > tA + 0.2) n5Cross(540, 680, 320, EZ.back(clamp((lt - tA - 0.2) / 0.2))); });
+  if (mario) fx(() => cbStamp('A DO MÁRIO', 540, 640, 110, clamp((lt - tR + 0.05) / 0.25), '#3f6fb8', -0.1));
+  sign('MARIANA', mario ? '= A DO MÁRIO' : '= MARIA + ANA?', lt, 0);
+});
+// ================================================================ 31 «Então milhões de brasileiras são… «a do fulano».»
+// a huge crowd of women with name badges; on «fulano» every badge flips to «DO FULANO»
+scene('milhoes5', { z1: 0.75, ty: 930 }, (p, lt) => {
+  const tF = cue(p, 'fulano'), on = lt > tF - 0.1;
+  pl(0.2, () => { s5Grad(['#ffd27a', '#ffe8b0', '#fff6dc']); cbRays(540, 600, 1800, 1800, lt * 0.12, 0.12); s5Flag(900, 760, 1.0, lt, { c: '#3f9a4a' }); });
+  pl(1, () => {
+    s5Ground(1300, '#c8c8d0', '#a8a8b0', {});
+    let k = 0; for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = 70 + i * 190 + (r % 2) * 95, y = G - 220 + r * 140, front = r === 2 && i === 2;
+      const g = hum(x, y, 0.5 + r * 0.06, P_(N5.moca(k), { key: 'm' + k, focus: front ? 'mc' : null, eyes: on ? 'happy' : 'open', mouth: on ? 'grin' : 'smile', arms: on ? ['cheer', 'hip'] : ['wave', 'down'], flip: i % 2 === 0, jump: on ? hopAt4(lt, tF + k * 0.02, 30, 0.3) : 0 }));
+      if (r === 2) n5Badge(g.head[0], g.head[1] + 200, 'OLÁ', on ? 'DO FULANO' : '...', 0.6, '#e0403a', 0.05); k++; }
+  });
+  fx(() => bigText('MILHÕES', 540, 520, 120, inK(lt, 0, 0.25), { color: '#ffd23f', rot: -0.03 }));
+  if (on) fx(() => cbStamp('A DO FULANO', 540, 700, 100, clamp((lt - tF + 0.1) / 0.25), '#e0403a', -0.1));
+});
+// ================================================================ 32 «E mais de três milhões… têm nome de vó.»
+// the callback: a crowd of grannies in rocking chairs knitting, all with ANA badges; the hook's Ana winks
+scene('avos', { z1: 0.8, ty: 930 }, (p, lt) => {
+  const tT = cue(p, 'três'), tV = cue(p, 'vó'), on = lt > tV - 0.1;
+  pl(0.2, () => { living5(lt); });
+  pl(1, () => {
+    s3Floor(1300, '#e8c8a0', '#c8a47a', { tiles: true });
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { const x = 150 + i * 260 + r * 80 - 40, y = G - 140 + r * 170, front = r === 1 && i === 1;
+      n5Rocker(x + 20, y, 0.6 + r * 0.1, Math.sin(lt * 3 + i) * 0.06);
+      const g = hum(x, y, front ? 0.86 : 0.62 + r * 0.06, P_(front ? N5.anaVo : N5.vo(i + r * 4), { key: 'v' + r + i, focus: front ? 'ana' : null, eyes: on && front ? 'happy' : 'closed', mouth: 'smile', arms: ['hold', 'hold'], jump: on ? hopAt4(lt, tV + i * 0.04, 30, 0.3) : 0, hold: (hx, hy) => (hx < x ? n5Yarn(hx + 30, hy + 20, 30, ['#ff7fa8', '#7fd6ff', '#9be37a', '#ffd23f'][i]) : 0) }));
+      ctx.save(); ctx.translate(g.head[0], g.head[1] + (front ? 300 : 220)); const s = front ? 1 : 0.7; ctx.scale(s, s); cbShape(cbP.rr(-60, -22, 120, 44, 10), '#ffffff', { flat: true, shade: 0, lw: 4 }); cbText('ANA', 0, 10, 28, { color: '#8a5ab8', stroke: 0 }); ctx.restore(); }
+  });
+  if (lt > tT - 0.05) fx(() => bigText('+3 MILHÕES', 540, 520, 110, inK(lt, tT - 0.05, 0.25), { color: '#ffffff', rot: -0.03 }));
+  if (on) fx(() => cbStamp('NOME DE VÓ', 540, 720, 110, clamp((lt - tV + 0.1) / 0.25), '#8a5ab8', -0.1));
+});
+// ================================================================ 33 «E qual é o teu nome?»
+scene('pergunta5', { z1: 1.0, ty: 940 }, (p, lt) => {
+  const tQ = cue(p, 'qual'), tN = cue(p, 'nome');
+  pl(0.3, () => { s5Grad(['#ff9fd0', '#ff7fb0', '#ff5f8f']); cbRays(540, 900, 1600, 1600, 0.3 + lt * 0.05, 0.12); });
+  pl(1, () => {
+    s5Ground(1300, '#e04a7a', '#c03a6a', {});
+    ctx.save(); ctx.translate(540, 900); ctx.rotate(-0.04 + Math.sin(lt * 2) * 0.01); const k = inK(lt, 0, 0.35); ctx.scale(k, k);
+    cbShape(cbP.rr(-360, -230, 720, 460, 34), '#ffffff', { bb: [-230, 230], shade: 8, lw: 8 }); cbShape(cbP.rr(-360, -230, 720, 160, [34, 34, 0, 0]), '#8a5ab8', { flat: true, shade: 0, lw: 8 });
+    cbText('OLÁ, MEU NOME É', 0, -130, 50, { color: '#ffffff', stroke: 0 }); cbLine([[-280, 140], [280, 140]], { w: 6, c: '#c8c8d0' });
+    const n = Math.floor(clamp((lt - tQ) / 0.6) * 4); if (n > 0) cbText('?'.repeat(Math.min(3, n)), 0, 110, 110, { color: '#2b2b30', stroke: 0 }); focusAt(0, 0, 220, 'tag'); ctx.restore();
+    hum(140, G + 40, 0.72, P_(N5.anaVo, { focus: null, eyes: 'happy', mouth: 'grin', arms: ['wave', 'hip'], jump: hop4(lt, 10, 6) }));
+    hum(950, G + 40, 0.72, P_(N5.lucas, { focus: null, eyes: 'happy', mouth: 'smile', arms: ['hip', 'wave'], flip: true }));
+  });
+  if (lt > tN - 0.1) fx(() => bigText('E QUAL É O TEU NOME?', 540, 520, 76, inK(lt, tN - 0.1, 0.22), { color: '#ffffff', rot: -0.03 }));
+});
+// =====================================================================
+//  TIMELINE of «Nomes 5» — the sobrenomes style: every action (scene) starts on a word of the voice; an action is split
 //  into shots of 1.5 s or more (never less), cut on the nearest word; each shot has its own framing (wide / closer)
 //  and its own camera move; every cut has a transition (src/render.js) and a sound (tools/sfx.py).
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'jose1', { at: ['José', 'você', 'vendido'] }], ['O', 'jose2', { after: 'vendido', at: ['vendido', 'irmãos'] }], ['por', 'jose3', { at: ['moedas'] }],
-  ['João', 'joao1'], ['E', 'joao2', { after: 'generoso' }],
-  ['Antônio', 'antonio1'], ['Mas', 'antonio2'], ['até', 'antonio3'],
-  ['Francisco', 'francisco1'], ['E', 'francisco2', { after: 'francês' }],
-  ['Carlos', 'carlosPaulo'], ['Juntando', 'homenzinho'],
-  ['Pedro', 'pedro1'], ['Sim', 'pedro2'], ['com', 'pedro3', { after: 'independência' }],
-  ['Daniel', 'daniel1'], ['Jogaram', 'daniel2'], ['e', 'daniel3', { after: 'leões' }],
-  ['Marcelo', 'marcelo1'], ['E', 'marcelo2', { after: 'Marquinhos' }], ['ou', 'marcelo3', { after: 'Marte' }],
-  ['Raimundo', 'raimundo1'], ['E', 'raimundo2', { after: 'sábio' }], ['não', 'raimundo3', { after: 'rima' }],
-  ['Guilherme', 'guilherme1'], ['E', 'guilherme2', { after: 'capacete' }],
-  ['E', 'fortes', { after: 'caixão' }], ['Bernardo', 'ardo1'], ['Esse', 'ardo2'],
-  ['Então', 'milhoes4'], ['E', 'vendidos', { after: 'fortes' }],
-  ['E', 'pergunta4', { after: 'vendidos' }],
+  ['Se', 'ana1', { at: ['Ana', 'você', 'vó'] }], ['A', 'ana2', { after: 'vó' }],
+  ['Lucas', 'lucas1'], ['Os', 'lucas2'], ['e', 'lucas3', { after: 'Lucânia' }],
+  ['Márcia', 'marcia1'], ['Ou', 'marcia2'],
+  ['Luís', 'luis1'], ['E', 'luis2', { after: 'famoso' }],
+  ['Fernanda', 'fernanda1'], ['Sim', 'fernanda2'], ['e', 'fernanda3', { after: 'rei' }],
+  ['Marcos', 'marcos1'], ['E', 'marcos2', { after: 'Marte' }], ['escondido', 'marcos3'],
+  ['Gabriel', 'anjos'], ['Juntando', 'saude'],
+  ['Bruno', 'brunos'], ['E', 'loira', { after: 'morena' }],
+  ['Eduardo', 'eduardo1'], ['E', 'eduardo2', { after: 'riqueza' }], ['pra', 'eduardo3'],
+  ['Larissa', 'larissa1'], ['Desculpa', 'larissa2'],
+  ['Felipe', 'felipe1'], ['E', 'felipe2', { after: 'cavalos' }], ['as', 'felipe3', { after: 'dele' }],
+  ['E', 'anas', { after: 'Filipinas' }], ['Juliana', 'anas2'], ['E', 'mariana', { after: 'Lúcio' }],
+  ['Então', 'milhoes5'], ['E', 'avos', { after: 'fulano' }],
+  ['E', 'pergunta5', { after: 'vó' }],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -7512,9 +8218,9 @@ const BRIDGES = [];
 // TRANSITIONS ONLY WHEN THE NAME CHANGES (or a scene is flagged tr: true); every other cut is a hard cut (type 'cut'),
 // so the transitions read as chapter marks and never pile up. Every transition gets its sound (tools/sfx.py).
 const TRANS_TYPES = ['zoom', 'whipL', 'slideUp', 'iris', 'wipe', 'whipR', 'zoomOut', 'slideDown', 'radial', 'flip', 'blinds', 'bounce', 'drop'];
-const CHAP = (sc) => BADGE[sc] || ({ fortes: 'ardo', ardo1: 'ardo', ardo2: 'ardo', milhoes4: 'fim', vendidos: 'fim' })[sc] || sc;
+const CHAP = (sc) => BADGE[sc] || ({ milhoes5: 'fim', avos: 'fim' })[sc] || sc;
 const CUTS = [];
-{ const R = RNG('cuts-nomes4'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
+{ const R = RNG('cuts-nomes5'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
   const prev = SHOT_LIST[k][1], chap = p.setup === 1 && (CHAP(sc) !== CHAP(prev) || p.tr);
   if (!chap) { CUTS.push({ tc: t0, type: 'cut', to: sc }); return; }
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
@@ -7527,8 +8233,8 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.0 },
   acts: [
-    { name: '1 Gancho José', role: 'setup', t0: 0, t1: BEAT_SRC[3][0] },
-    { name: '2 Nomes', role: 'journey', t0: BEAT_SRC[3][0], t1: BEAT_SRC[BEAT_SRC.length - 1][0] },
+    { name: '1 Gancho Ana', role: 'setup', t0: 0, t1: BEAT_SRC[2][0] },
+    { name: '2 Nomes', role: 'journey', t0: BEAT_SRC[2][0], t1: BEAT_SRC[BEAT_SRC.length - 1][0] },
     { name: '3 E qual é o teu nome?', role: 'gift', t0: BEAT_SRC[BEAT_SRC.length - 1][0], t1: DURATION },
   ],
   board: [],
@@ -7975,20 +8681,21 @@ function drawTag() {
 //   • the same lists go to tools/sfx.py (renders/cuts.json) so every entrance and every hit has its sound.
 // =====================================================================
 const N3_HIT_WORDS = {
-  jose1: [['nome', 1], ['José', 3], ['você', 2], ['nome', 1, 1], ['vendido', 3]], jose2: [['primeiro', 2], ['José', 1], ['vendido', 3], ['próprios', 1], ['irmãos', 3]], jose3: [['vinte', 3], ['moedas', 2], ['prata', 3]],
-  joao1: [['João', 1], ['generoso', 3]], joao2: [['Batista', 1], ['gafanhoto', 3], ['mel', 2]],
-  antonio1: [['ninguém', 3], ['significa', 1]], antonio2: [['Santo', 1], ['cabeça', 2], ['baixo', 2]], antonio3: [['marido', 3], ['outros', 2]],
-  francisco1: [['francês', 3]], francisco2: [['Papa', 1], ['argentino', 3]],
-  carlosPaulo: [['homem', 2], ['pequeno', 3]], homenzinho: [['dois', 1], ['homenzinho', 3]],
-  pedro1: [['pedra', 3]], pedro2: [['proclamou', 2], ['independência', 2]], pedro3: [['dor', 2], ['barriga', 3]],
-  daniel1: [['Deus', 1], ['juiz', 3]], daniel2: [['Jogaram', 2], ['leões', 3]], daniel3: [['fizeram', 1], ['jejum', 3]],
-  marcelo1: [['Marquinhos', 3]], marcelo2: [['Marcos', 1], ['Marte', 3]], marcelo3: [['guerra', 2], ['bolso', 3]],
-  raimundo1: [['protetor', 1], ['sábio', 3]], raimundo2: [['Drummond', 1], ['Raimundo', 2], ['rima', 2]], raimundo3: [['solução', 3]],
-  guilherme1: [['capacete', 3]], guilherme2: [['Conquistador', 1], ['enterro', 2], ['coube', 2], ['caixão', 3]],
-  fortes: [['fortes', 3]], ardo1: [['urso', 2], ['leão', 2], ['poderoso', 2], ['forte', 3, 2]], ardo2: [['ardo', 2], ['forte', 3]],
-  milhoes4: [['milhões', 2], ['fortes', 3]], vendidos: [['cinco', 2], ['vendidos', 3]], pergunta4: [['qual', 2], ['nome', 2]],
+  ana1: [['nome', 1], ['Ana', 3], ['você', 2], ['vó', 3]], ana2: [['famosa', 2], ['avó', 3], ['Jesus', 2]],
+  lucas1: [['Lucas', 1], ['elefante', 3]], lucas2: [['viram', 2], ['elefante', 2], ['Lucânia', 2]], lucas3: [['boi', 3], ['lucano', 2]],
+  marcia1: [['guerreira', 2], ['Marte', 3]], marcia2: [['nunca', 3], ['Márcia', 2]],
+  luis1: [['guerreiro', 2], ['famoso', 3]], luis2: [['rei', 2], ['quatro', 3]],
+  fernanda1: [['ousada', 3]], fernanda2: [['ganhou', 1], ['ilha', 3], ['rei', 1]], fernanda3: [['nunca', 3], ['pisou', 2]],
+  marcos1: [['Marte', 3]], marcos2: [['roubado', 3], ['Egito', 2]], marcos3: [['carne', 2], ['porco', 3]],
+  anjos: [['forte', 3], ['cura', 3]], saude: [['dois', 1], ['plano', 3], ['saúde', 2]],
+  brunos: [['moreno', 2], ['morena', 2]], loira: [['metade', 1], ['loira', 3]],
+  eduardo1: [['guardião', 2], ['riqueza', 3]], eduardo2: [['largou', 3], ['coroa', 2]], eduardo3: [['casar', 1], ['divorciada', 3]],
+  larissa1: [['cidade', 2], ['grega', 3]], larissa2: [['Desculpa', 1], ['endereço', 3]],
+  felipe1: [['amigo', 2], ['cavalos', 3]], felipe2: [['país', 2], ['nome', 1]], felipe3: [['Filipinas', 3]],
+  anas: [['anas', 3]], anas2: [['Júlio', 2], ['Lúcio', 2]], mariana: [['nem', 1], ['Ana', 2], ['Mário', 3]],
+  milhoes5: [['milhões', 2], ['fulano', 3]], avos: [['três', 2], ['vó', 3]], pergunta5: [['qual', 2], ['nome', 2]],
 };
-const N3_NO_ENTRY = { jose1: 1, milhoes4: 1, vendidos: 1, pergunta4: 1, ardo1: 1, ardo2: 1, fortes: 1, carlosPaulo: 1, homenzinho: 1, daniel2: 1, marcelo3: 1 };   // these stage their own arrivals
+const N3_NO_ENTRY = { ana1: 1, milhoes5: 1, avos: 1, pergunta5: 1, anas: 1, anjos: 1, saude: 1, fernanda1: 1, lucas1: 1, mariana: 1 };   // these stage their own arrivals
 const _nk = (s) => s.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const N3HITS = [];
 BEAT_SRC.forEach(([t0, sc], b) => {

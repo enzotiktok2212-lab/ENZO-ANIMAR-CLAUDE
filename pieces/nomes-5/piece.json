@@ -1,12 +1,12 @@
 {
-  "name": "nomes-4",
-  "title": "Nomes 4: José, João, Antônio… Guilherme",
+  "name": "nomes-5",
+  "title": "Nomes 5: Ana, Lucas, Márcia… Mariana",
   "format": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 73.0,
-    "frames": 2190
+    "duration": 74.6,
+    "frames": 2238
   },
   "storyFormat": "Silva pace: a new framing every 1.2–2 s cut on the words (hard cuts), a transition with its sound only when the name changes; characters with pose easing and secondary motion (src/n2-engine.js)",
   "style": "chibi",
@@ -42,6 +42,9 @@
     "src/n4-props.js",
     "src/n4-scenes-a.js",
     "src/n4-scenes-b.js",
+    "src/n5-props.js",
+    "src/n5-scenes-a.js",
+    "src/n5-scenes-b.js",
     "src/timeline.js",
     "kit/morph.js",
     "src/render.js",

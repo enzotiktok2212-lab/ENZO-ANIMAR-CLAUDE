@@ -1,23 +1,24 @@
 // =====================================================================
-//  TIMELINE of «Nomes 4» — the sobrenomes style: every action (scene) starts on a word of the voice; an action is split
+//  TIMELINE of «Nomes 5» — the sobrenomes style: every action (scene) starts on a word of the voice; an action is split
 //  into shots of 1.5 s or more (never less), cut on the nearest word; each shot has its own framing (wide / closer)
 //  and its own camera move; every cut has a transition (src/render.js) and a sound (tools/sfx.py).
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'jose1', { at: ['José', 'você', 'vendido'] }], ['O', 'jose2', { after: 'vendido', at: ['vendido', 'irmãos'] }], ['por', 'jose3', { at: ['moedas'] }],
-  ['João', 'joao1'], ['E', 'joao2', { after: 'generoso' }],
-  ['Antônio', 'antonio1'], ['Mas', 'antonio2'], ['até', 'antonio3'],
-  ['Francisco', 'francisco1'], ['E', 'francisco2', { after: 'francês' }],
-  ['Carlos', 'carlosPaulo'], ['Juntando', 'homenzinho'],
-  ['Pedro', 'pedro1'], ['Sim', 'pedro2'], ['com', 'pedro3', { after: 'independência' }],
-  ['Daniel', 'daniel1'], ['Jogaram', 'daniel2'], ['e', 'daniel3', { after: 'leões' }],
-  ['Marcelo', 'marcelo1'], ['E', 'marcelo2', { after: 'Marquinhos' }], ['ou', 'marcelo3', { after: 'Marte' }],
-  ['Raimundo', 'raimundo1'], ['E', 'raimundo2', { after: 'sábio' }], ['não', 'raimundo3', { after: 'rima' }],
-  ['Guilherme', 'guilherme1'], ['E', 'guilherme2', { after: 'capacete' }],
-  ['E', 'fortes', { after: 'caixão' }], ['Bernardo', 'ardo1'], ['Esse', 'ardo2'],
-  ['Então', 'milhoes4'], ['E', 'vendidos', { after: 'fortes' }],
-  ['E', 'pergunta4', { after: 'vendidos' }],
+  ['Se', 'ana1', { at: ['Ana', 'você', 'vó'] }], ['A', 'ana2', { after: 'vó' }],
+  ['Lucas', 'lucas1'], ['Os', 'lucas2'], ['e', 'lucas3', { after: 'Lucânia' }],
+  ['Márcia', 'marcia1'], ['Ou', 'marcia2'],
+  ['Luís', 'luis1'], ['E', 'luis2', { after: 'famoso' }],
+  ['Fernanda', 'fernanda1'], ['Sim', 'fernanda2'], ['e', 'fernanda3', { after: 'rei' }],
+  ['Marcos', 'marcos1'], ['E', 'marcos2', { after: 'Marte' }], ['escondido', 'marcos3'],
+  ['Gabriel', 'anjos'], ['Juntando', 'saude'],
+  ['Bruno', 'brunos'], ['E', 'loira', { after: 'morena' }],
+  ['Eduardo', 'eduardo1'], ['E', 'eduardo2', { after: 'riqueza' }], ['pra', 'eduardo3'],
+  ['Larissa', 'larissa1'], ['Desculpa', 'larissa2'],
+  ['Felipe', 'felipe1'], ['E', 'felipe2', { after: 'cavalos' }], ['as', 'felipe3', { after: 'dele' }],
+  ['E', 'anas', { after: 'Filipinas' }], ['Juliana', 'anas2'], ['E', 'mariana', { after: 'Lúcio' }],
+  ['Então', 'milhoes5'], ['E', 'avos', { after: 'fulano' }],
+  ['E', 'pergunta5', { after: 'vó' }],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -43,9 +44,9 @@ const BRIDGES = [];
 // TRANSITIONS ONLY WHEN THE NAME CHANGES (or a scene is flagged tr: true); every other cut is a hard cut (type 'cut'),
 // so the transitions read as chapter marks and never pile up. Every transition gets its sound (tools/sfx.py).
 const TRANS_TYPES = ['zoom', 'whipL', 'slideUp', 'iris', 'wipe', 'whipR', 'zoomOut', 'slideDown', 'radial', 'flip', 'blinds', 'bounce', 'drop'];
-const CHAP = (sc) => BADGE[sc] || ({ fortes: 'ardo', ardo1: 'ardo', ardo2: 'ardo', milhoes4: 'fim', vendidos: 'fim' })[sc] || sc;
+const CHAP = (sc) => BADGE[sc] || ({ milhoes5: 'fim', avos: 'fim' })[sc] || sc;
 const CUTS = [];
-{ const R = RNG('cuts-nomes4'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
+{ const R = RNG('cuts-nomes5'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
   const prev = SHOT_LIST[k][1], chap = p.setup === 1 && (CHAP(sc) !== CHAP(prev) || p.tr);
   if (!chap) { CUTS.push({ tc: t0, type: 'cut', to: sc }); return; }
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
@@ -58,8 +59,8 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.0 },
   acts: [
-    { name: '1 Gancho José', role: 'setup', t0: 0, t1: BEAT_SRC[3][0] },
-    { name: '2 Nomes', role: 'journey', t0: BEAT_SRC[3][0], t1: BEAT_SRC[BEAT_SRC.length - 1][0] },
+    { name: '1 Gancho Ana', role: 'setup', t0: 0, t1: BEAT_SRC[2][0] },
+    { name: '2 Nomes', role: 'journey', t0: BEAT_SRC[2][0], t1: BEAT_SRC[BEAT_SRC.length - 1][0] },
     { name: '3 E qual é o teu nome?', role: 'gift', t0: BEAT_SRC[BEAT_SRC.length - 1][0], t1: DURATION },
   ],
   board: [],
