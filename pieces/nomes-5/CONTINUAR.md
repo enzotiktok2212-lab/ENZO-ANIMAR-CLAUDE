@@ -19,3 +19,9 @@ node plugins/animate/skills/animate/tools/build.mjs pieces/nomes-5 → (na pasta
 node plugins/animate/skills/animate/tools/export.mjs pieces/nomes-5 --workers 4 --no-captions →
 python3 tools/sfx.py → python3 tools/mix_dynamic.py 2 -10 4 → mux vídeo + renders/mix.wav → renders/entrega/nomes-5.mp4.
 Capa: node tools/cover.mjs. Revisão: node tools/stills.mjs 1 99 1 (review/st).
+
+## Estado (2026-12-10)
+- ENTREGADO: renders/entrega/nomes-5.mp4 (74,6 s, −14 LUFS) + capa-vertical.jpg (copia na raiz da peça).
+- Nota: o export completo leva ~40 min (as stems da música levam ~24 min). Se cair no áudio, os frames ficam em frames/:
+  rodar `export.mjs pieces/nomes-5 --only-audio --no-mux --no-captions`, depois `tools/sfx.py`, `tools/mix_dynamic.py 2 -10 4`
+  e juntar com ffmpeg (frames → video-only.mp4 + renders/mix.wav).
