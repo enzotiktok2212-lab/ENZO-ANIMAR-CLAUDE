@@ -4,7 +4,7 @@ const armDrop = k => { GS.SB.userData.arm.rotation.x = -PI / 2 * (1 - k); };
 
 // 19 «Dazwischen steht eine riesige Glaswand»: grúa que sube pegada al muro de cristal: banderas DE a la izquierda y AT a la derecha; zoom lento
 shot(21.28, 'Z', 'slow', L => { town(L); armDrop(0); flagRow(L, -1, 4, -30, 6, 2, 7, { expr: 'angry' }); flagRow(L, 1, 4, -30, 6, 2, 7, { expr: 'angry' });
-  cm([2.5, 3, 40, 0, 10, -20, 52], [2.5, 22, 46, 0, 16, -30, 50], L.k, easeInOut); sh(V(0, 0, 0), 70); }, [[0, 'wind', .35], [.2, 'glass_ring', .4]]);
+  cm([3, 24, 72, 0, 8, -10, 52], [1, 32, 62, 0, 4, -20, 52], L.k, easeInOut); sh(V(0, 0, 0), 70); }, [[0, 'wind', .35], [.2, 'glass_ring', .4]]);
 // 20 «mit einem Schlagbaum,»: el brazo rojo y blanco baja de golpe y rebota; un guardia austriaco pulsa el botón de la caseta
 shot(23.03, 'W', 'punch', L => { town(L); const k = clamp(L.lt / .3); armDrop(k < 1 ? easeIn(k) : 1); GS.SB.userData.arm.rotation.x += k >= 1 ? Math.sin((L.lt - .3) * 26) * Math.exp(-(L.lt - .3) * 8) * .05 : 0;
   const w = put(WA[1], 5.4, 0, 21, -PI / 2 + .9); actuar(w, L.lt, [[0, { aRx: 1.4, aRz: -.2, aRe: .3 }], [.1, { aRx: 1.2, aRz: -.1, aRe: .6, lean: .1 }, { dur: .15 }]], { T: L.T }); cara(w, L.T, { expr: 'determined', mouth: 'flat' });

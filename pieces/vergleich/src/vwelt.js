@@ -194,6 +194,7 @@ export function stadion(scene, X) { const g = G(scene, X); const gt = canvasTex(
 
 // ---------- sala de control (Zollhaus por dentro) y sala del mapa ----------
 export function kontrollraum(scene, X) { const g = room(scene, X, 50, 36, 22, mat(0x1a2232, { roughness: .7 }), mat(0x2a3040, { roughness: .4 }), 0x141a26);
+  box(50, 22, .4, mat(0x1a2232, { roughness: .7 }), 0, g, 0, 11, 18);   // pared delantera (los primeros planos miran hacia aquí)
   const MON = []; const COLS = 7, ROWS = 4; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const cv = document.createElement('canvas'); cv.width = 240; cv.height = 150; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
     const x = (c - (COLS - 1) / 2) * 6.4, y = 4.2 + r * 4.1; box(6.2, 3.9, .6, mat(0x0a0a0c, { metalness: .5 }), .1, g, x, y, -17.4); const m = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 3.5), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); m.position.set(x, y, -17.08); g.add(m); MON.push({ cv, tx, m, i: r * COLS + c }); }
   const desk = G(g, 0, 0, -9); box(36, 3.4, 5, mat(0x2a3446, { metalness: .4, roughness: .4 }), .2, desk, 0, 1.7, 0); box(36, .3, 5.4, mat(0x3a4a62, { metalness: .5 }), .05, desk, 0, 3.5, 0);
@@ -205,6 +206,7 @@ export function kontrollraum(scene, X) { const g = room(scene, X, 50, 36, 22, ma
   const ceil = []; for (let k = -1; k <= 1; k++) ceil.push(box(14, .3, 1.6, glowM(0xd8e8ff, 1.2), .05, g, k * 16, 21.7, 0));
   return { g: shade(g), MON, red, DOORS, ceil }; }
 export function kartenraum(scene, X) { const g = room(scene, X, 46, 34, 24, mat(0x0e1626, { roughness: .6 }), mat(0x1a2232, { roughness: .3 }), 0x0a0e18);
+  box(46, 24, .4, mat(0x0e1626, { roughness: .6 }), 0, g, 0, 12, 17);
   const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; box(38, 22, .8, mat(0x0a0a0e, { metalness: .5 }), .2, g, 0, 12.5, -16.6); const m = new THREE.Mesh(new THREE.PlaneGeometry(36.4, 20.5), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); m.position.set(0, 12.5, -16.15); g.add(m);
   const SPK = []; for (const s of [-1, 1]) { const sp = G(g, s * 21, 20, -14); box(3, 4, 2, mat(0x1a1a1e), .3, sp, 0, 0, 0); for (let k = 0; k < 3; k++) cyl(.7 - k * .2, .7 - k * .2, .1, mat(0x3a3a42), 16, sp, 0, -.5 + k * 0, 1.05).rotation.x = Math.PI / 2; const led = sphere(.25, glowM(0xff2020, .2), sp, 0, 1.4, 1.05, 8, 6); SPK.push({ sp, led }); }
   box(30, 3, 6, mat(0x1e2838, { metalness: .4 }), .3, g, 0, 1.5, 0); for (let k = 0; k < 30; k++) box(.4, .1, .4, glowM([0x3ab8ff, 0x3aff9a][k % 2], 1.6), .02, g, -13 + k * .9, 3.06, (k % 3 - 1) * 1.6);

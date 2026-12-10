@@ -527,9 +527,22 @@ for _a, _b in [('cash_reg', 'cash'), ('money_rain', 'coins'), ('money_burst', 'c
   ('crickets', 'crickets'), ('steps', 'steps'), ('drip', 'tick_hollow'), ('birds', 'chirps'), ('gong', 'bell_far'), ('steam', 'steam'), ('bubbling', 'steam'), ('shimmer', 'sparkle'), ('slowmo', 'whoosh'), ('heartbeat', 'heartbeat')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# librería de efectos grabados (recursos/sfxlib.py)
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '../../recursos'))
+import sfxlib; sfxlib.registrar(LIB, SR)
+# alias para vergleich
+for _a, _b in [('ahem', 'cough'), ('applause', 'clap'), ('barrier_slam', 'metal_hit'), ('bell', 'door_bell'), ('bottle_drop', 'glass_thud'), ('buzzer_no', 'buzzer'),
+               ('cafe_ambience', 'cafe'), ('chain', 'chain_rattle'), ('confused', 'question'), ('crowd_angry', 'shout_crowd'), ('crowd_panic', 'screams'), ('crunch', 'munch'),
+               ('cup_set', 'cup'), ('engine_rev', 'engine'), ('fist_bump', 'fist'), ('flag_flap', 'flag_flutter'), ('glass_knock', 'hand_glass'), ('glass_ring', 'glass_clink'),
+               ('grab', 'glove_grab'), ('hello', 'hey'), ('hmph', 'tsk'), ('ladder', 'metal_creak'), ('laugh', 'laugh_m'), ('lock_click', 'lock'), ('marker', 'pen'),
+               ('megaphone', 'shout_m'), ('plastic_bag', 'sheet_rustle'), ('point', 'swipe'), ('robot_voice', 'glitch'), ('rope_creak', 'wood_creak'), ('servo', 'gears'),
+               ('sneak_steps', 'steps_soft'), ('speaker_crackle', 'tv_static'), ('spin', 'whirl'), ('stadium_roar', 'goal_crowd'), ('tap_foot', 'stone_step'), ('trash', 'trash_hit'),
+               ('wave', 'whoosh_soft'), ('whistle_ref', 'whistle')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 168.0
+    cues = json.load(open(cues_f)); DUR = 106.4
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)

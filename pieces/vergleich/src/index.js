@@ -502,7 +502,7 @@ const armDrop = k => { GS.SB.userData.arm.rotation.x = -PI / 2 * (1 - k); };
 
 // 19 «Dazwischen steht eine riesige Glaswand»: grúa que sube pegada al muro de cristal: banderas DE a la izquierda y AT a la derecha; zoom lento
 shot(21.28, 'Z', 'slow', L => { town(L); armDrop(0); flagRow(L, -1, 4, -30, 6, 2, 7, { expr: 'angry' }); flagRow(L, 1, 4, -30, 6, 2, 7, { expr: 'angry' });
-  cm([2.5, 3, 40, 0, 10, -20, 52], [2.5, 22, 46, 0, 16, -30, 50], L.k, easeInOut); sh(V(0, 0, 0), 70); }, [[0, 'wind', .35], [.2, 'glass_ring', .4]]);
+  cm([3, 24, 72, 0, 8, -10, 52], [1, 32, 62, 0, 4, -20, 52], L.k, easeInOut); sh(V(0, 0, 0), 70); }, [[0, 'wind', .35], [.2, 'glass_ring', .4]]);
 // 20 «mit einem Schlagbaum,»: el brazo rojo y blanco baja de golpe y rebota; un guardia austriaco pulsa el botón de la caseta
 shot(23.03, 'W', 'punch', L => { town(L); const k = clamp(L.lt / .3); armDrop(k < 1 ? easeIn(k) : 1); GS.SB.userData.arm.rotation.x += k >= 1 ? Math.sin((L.lt - .3) * 26) * Math.exp(-(L.lt - .3) * 8) * .05 : 0;
   const w = put(WA[1], 5.4, 0, 21, -PI / 2 + .9); actuar(w, L.lt, [[0, { aRx: 1.4, aRz: -.2, aRe: .3 }], [.1, { aRx: 1.2, aRz: -.1, aRe: .6, lean: .1 }, { dur: .15 }]], { T: L.T }); cara(w, L.T, { expr: 'determined', mouth: 'flat' });
@@ -590,7 +590,7 @@ shot(46.59, 'W', null, L => { town(L); const c = put(max, 34, 0, 16, PI / 2 - .6
   actuar(c, L.lt, [[0, GEST.wave]], { T: L.T }); grin(c, L.T); actuar(g, L.lt, [[0, { aRx: 2.4, aRz: -.3, aRe: .5 + Math.sin(L.T * 9) * .3 }]], { T: L.T + 1 }); talk(g, L.T, 46.59, 47.89, 'happy');
   bubble(g, 'SERVUS, MAX!', clamp((L.lt - .2) / .15)); flagRow(L, 1, 3, 6, 6, 10, 46, { face: -.5, expr: 'joy' }); cm([30, 7, 30, 36.5, 4.6, 15, 44], [32, 6.8, 28, 36.5, 4.6, 15, 42], L.k); sh(V(36, 0, 15), 22); }, [[0, 'bell', .35], [.2, 'cheer_small', .3]]);
 // 42 «Bis ich eines Tages aus Versehen»: en el patio junto al muro, Max chuta el balón con todas sus fuerzas
-shot(47.89, 'S', 'slow', L => { town(L); const c = put(max, 7.5, 0, -27.4, -PI / 2 - .35); const kt = .85;
+shot(47.89, 'S', 'slow', L => { town(L); const c = put(max, 7.5, 0, -27.4, -.8); const kt = .85;
   actuar(c, L.lt, [[0, { lRx: .2, aLx: .3, aRx: .3 }], [kt - .3, { lRx: -1.0, aLx: .8, aRx: -.5, lean: -.12 }, { dur: .25 }], [kt, { lRx: 1.5, lLk: .15, aLx: -.4, aRx: .8, lean: .12 }, { dur: .1 }]], { T: L.T });
   cara(c, L.T, { expr: L.lt > kt ? 'shock' : 'determined', mouth: L.lt > kt ? 'o' : 'flat' });
   const k = clamp((L.lt - kt) / .5); const b = k > 0 ? arc([6.6, .75, -27], [3, 14, -28.5], 3, k) : V(6.4, .75, -26.8); show(BALL, b.x, b.y, b.z); BALL.rotation.set(L.T * 14, 0, 0);
@@ -631,8 +631,8 @@ shot(60.03, 'W', 'punch', L => { town(L); const c = put(max, -4.4, 0, -28.4, -PI
   POST.push(() => { c.root.updateMatrixWorld(true); const hw = wpos(c.aR.hand); show(SEMMEL, hw.x - .3, hw.y + .55, hw.z + .2, c.root.rotation.y, 1.2); });
   bubble(c, 'SEMMEL!', clamp((L.lt - .6) / .15)); onBody(c, 9, -.35, .1, 40, L.k, 8, -.2, 3.6); sh(V(-4, 0, -28), 20); }, [[0, 'whoosh', .3], [.6, 'pop', .45]]);
 // 52 «Sackerl und Servus.»: Max enseña su bolsa (Sackerl) y saluda: SERVUS!; Jonas, al fondo, no entiende nada
-shot(61.29, 'R', null, L => { town(L); const c = put(max, -4.2, 0, -28, -PI / 2 + .8), j = put(jonas, -9.6, 0, -30, PI / 2 - .2); attach(TUETE, c.aL.hand, [0, -.2, .3], [0, 0, 0], .9);
-  actuar(c, 0, [[0, { aLx: 1.5, aLz: .1, aLe: .3, aRx: 2.6, aRz: -.4, aRe: .6 + Math.sin(L.T * 12) * .35 }]], { T: L.T }); talk(c, L.T, 61.29, 62.34, 'happy');
+shot(61.29, 'R', null, L => { town(L); const c = put(max, -4.2, 0, -28, -PI / 2 + 1.3), j = put(jonas, -9.6, 0, -30, PI / 2 - .2); attach(TUETE, c.aL.hand, [0, -.2, .3], [0, 0, 0], .9);
+  actuar(c, 0, [[0, { aLx: .5, aLz: -.3, aLe: .2, aRx: 2.6, aRz: -.4, aRe: .6 + Math.sin(L.T * 12) * .35 }]], { T: L.T }); talk(c, L.T, 61.29, 62.34, 'happy');
   actuar(j, 0, [[0, GEST.shrug]], { T: L.T }); cara(j, L.T, { expr: 'sus', mouth: 'frown' });
   bubble(c, L.lt < .5 ? 'SACKERL!' : 'SERVUS!', clamp(L.lt / .12)); bubble(j, '???', clamp((L.lt - .45) / .15)); cm([-1, 6.4, -16, -6.6, 4.6, -29, 46], [-1.8, 6.2, -17.4, -6.6, 4.6, -29, 44], L.k); sh(V(-6, 0, -29), 22); }, [[0, 'plastic_bag', .45], [.5, 'pop', .4]]);
 // 53 «Aber irgendwann wurden wir Freunde.»: atardecer: los dos sentados en un banco, chocan los puños y se ríen; FREUNDE
@@ -712,7 +712,7 @@ shot(81.61, 'S', null, L => { kontrollS(L); const [c, j] = pairKR(L); cara(c, L.
 shot(83.19, 'R', null, L => { kontrollS(L); const [c, j] = pairKR(L); actuar(j, 0, [[0, { aRx: 2.7, aRz: -.6, aRe: 1.9, headZ: Math.sin(L.T * 6) * .1 }]], { T: L.T }); cara(j, L.T, { expr: 'sus', mouth: 'frown' }); cara(c, L.T, { expr: 'shock', mouth: 'o' });
   bubble(j, '?!', clamp((L.lt - .2) / .15)); badge('tag', 'KEINEN SINN', W / 2, H * .62, clamp((L.lt - .4) / .2), 1, .9); j.root.rotation.y = PI - 1.3; onFace(j, 5.6, 0, .3, 42, L.k, 4.6); sh(V(KRX + 2, 0, -2), 20); }, [[0, 'confused', .4]]);
 // 70 «Da waren Kameras in jeder Straße,»: barrido por la fila de monitores con calles
-shot(84.38, 'W', null, L => { kontrollS(L); feeds(L.T); const x = lerp(-14, -2, L.k); cm([KRX + x, 6.2, -11.5, KRX + x, 6.2, -17.4, 40], [KRX + x + 1, 6.2, -11.8, KRX + x + 1, 6.2, -17.4, 38], L.k); sh(V(KRX, 0, -10), 30); badge('tag', 'JEDE STRASSE', W / 2, H * .62, clamp((L.lt - .2) / .2), 1, .9); }, [[0, 'whoosh', .4], [.3, 'camera_shutter', .4]]);
+shot(84.38, 'W', null, L => { kontrollS(L); feeds(L.T); const x = lerp(-14, -2, L.k); cm([KRX + x, 6.6, -8, KRX + x, 6.4, -17.4, 44], [KRX + x + 1, 6.6, -8.4, KRX + x + 1, 6.4, -17.4, 42], L.k); sh(V(KRX, 0, -10), 30); badge('tag', 'JEDE STRASSE', W / 2, H * .62, clamp((L.lt - .2) / .2), 1, .9); }, [[0, 'whoosh', .4], [.3, 'camera_shutter', .4]]);
 // 71 «in jedem Haus»: subida por los monitores con interiores de casas
 shot(85.97, 'S', 'punch', L => { kontrollS(L); feeds(L.T); cm([KRX + 6.4, 8, -12, KRX + 6.4, 10.3, -17.4, 38], [KRX + 6.4, 10, -12.4, KRX + 6.4, 12.3, -17.4, 36], L.k); sh(V(KRX, 0, -10), 30); badge('tag', 'JEDES HAUS', W / 2, H * .62, clamp((L.lt - .1) / .15), 1, .9); }, [[0, 'camera_shutter', .5]]);
 // 72 «und sogar in unseren Kinderzimmern.»: el cuarto de Max: zoom a una cámara escondida en la esquina con el piloto rojo
@@ -723,7 +723,7 @@ shot(87.92, 'F', 'slow', L => { kontrollS(L); const [c, j] = pairKR(L); const t 
   onFace(c, 5.6, 0, -.3, 40, L.k, 4.4); sh(V(KRX, 0, -2), 20); }, [[0, 'riser', .5], [.9, 'impact', .5]]);
 // 74 «Ein riesiger Bildschirm»: la sala del mapa: pantalla gigante y los dos, pequeños, delante
 shot(89.76, 'I', 'punch', L => { kartenS(L); mapK(L, 0, 1);
-  cm([MRX + 16, 8, 24, MRX, 11, -10, 52], [MRX + 12, 9, 22, MRX, 12, -12, 50], L.k); sh(V(MRX, 0, 0), 40); }, [[0, 'whoosh', .4], [.2, 'power_on', .5]]);
+  cm([MRX + 15, 8, 15.5, MRX, 11, -10, 54], [MRX + 11, 9, 14.5, MRX, 12, -12, 52], L.k); sh(V(MRX, 0, 0), 40); }, [[0, 'whoosh', .4], [.2, 'power_on', .5]]);
 // 75 «zeigte eine Karte unserer Stadt,»: el mapa: el muro en medio, DEUTSCHLAND y ÖSTERREICH
 shot(91.16, 'S', null, L => { kartenS(L); mapK(L, 0, 1); cm([MRX - 4, 11, 6, MRX, 12.5, -16, 50], [MRX - 2, 12, 2, MRX, 12.5, -16, 48], L.k); sh(V(MRX, 0, -10), 40); }, [[0, 'beep', .4]]);
 // 76 «aber da stand nicht Deutschland und Österreich.»: los nombres se tachan en rojo; Max retrocede
@@ -743,14 +743,14 @@ shot(99.13, 'Z', 'slow', L => { kartenS(L); mapK(L, 4, clamp((L.lt - .7) / .4), 
 shot(100.44, 'S', 'punch', L => { kartenS(L, 1); mapK(L, 4, 1, 1); const s = wpos(MR.SPK[1].sp); cm([s.x - 6, s.y - 4, s.z + 9, s.x, s.y, s.z, 44], [s.x - 4.6, s.y - 3, s.z + 7, s.x, s.y, s.z, 42], L.k); sh(V(MRX, 0, -10), 40); }, [[0, 'alarm', .5], [.4, 'speaker_crackle', .5]]);
 // 82 «„Subjekt Max hat die dritte Zone entdeckt.“»: la pantalla gigante cambia a la ficha de Max: SUBJEKT MAX; Max se da la vuelta, en shock
 shot(102.36, 'C', 'slow', L => { kartenS(L, 1); drawSubject(MR.cv.getContext('2d'), 1280, 720, L.T, clamp(L.lt / .8)); MR.tx.needsUpdate = true; const [c, j] = pairMR(L); const tr = easeInOut(clamp((L.lt - .2) / .5)); c.root.rotation.y = lerp(PI + .3, .35, tr); j.root.rotation.y = lerp(PI - .3, -.35, tr); lightFace(c, j, L.T); actuar(c, 0, [[0, GEST.shock]], { T: L.T }); actuar(j, 0, [[0, GEST.shock]], { T: L.T + 1 });
-  cm([MRX + 4, 6.5, 22, MRX, 10, -10, 52], [MRX + 3, 7, 18, MRX, 10.5, -12, 48], L.k); sh(V(MRX, 0, 4), 30); }, [[0, 'riser', .5], [.2, 'robot_voice', .5], [1.5, 'impact', .7]]);
+  cm([MRX + 4, 6.5, 16, MRX, 9, -10, 54], [MRX + 3, 7, 15, MRX, 9.5, -12, 52], L.k); sh(V(MRX, 0, 4), 30); }, [[0, 'riser', .5], [.2, 'robot_voice', .5], [1.5, 'impact', .7]]);
 // 83 «Und dann verriegelten sich alle Türen»: la puerta blindada se cierra de golpe y el piloto pasa de verde a rojo
 shot(104.32, 'Z', 'punch', L => { kartenS(L, 1); drawSubject(MR.cv.getContext('2d'), 1280, 720, L.T, 1); MR.tx.needsUpdate = true; const D = MR.DOORS[0]; const k = clamp(L.lt / .3); D.lk.material.color.setHex(k >= 1 ? 0xff2020 : 0x3aff6a); D.lk.material.emissive?.setHex(k >= 1 ? 0xff2020 : 0x3aff6a);
   if (k >= 1 && L.lt < .55) SHAKE = .6; badge('red', 'VERRIEGELT', W / 2, H * .19, clamp((L.lt - .3) / .15), 1, 1); const p = wpos(D.lk); cm([MRX - 6, 8, p.z + 8, p.x, 6, p.z, 54], [MRX - 9, 7.6, p.z + 6, p.x, 6, p.z, 50], L.k); sh(V(MRX - 20, 0, 4), 20); }, [[0, 'door_slam', .9], [.3, 'lock_click', .7], [.5, 'alarm', .4]]);
 // 84 «im Raum.»: Max y Jonas espalda con espalda en la sala roja; la cámara se aleja hasta el final
 shot(105.85, 'F', null, L => { kartenS(L, 1); drawSubject(MR.cv.getContext('2d'), 1280, 720, L.T, 1); MR.tx.needsUpdate = true; for (const D of MR.DOORS) { D.lk.material.color.setHex(0xff2020); D.lk.material.emissive?.setHex(0xff2020); }
-  const c = put(max, MRX - 1.2, 0, 8, -PI / 2 + .9), j = put(jonas, MRX + 1.2, 0, 8, PI / 2 - .9); for (const ch of [c, j]) actuar(ch, 0, [[0, GEST.brace]], { T: L.T }); lightFace(c, j, L.T);
-  cm([MRX, 6.4, 18, MRX, 5, 8, 44], [MRX, 9, 26, MRX, 6, 6, 48], L.k, easeOut); sh(V(MRX, 0, 8), 20); }, [[0, 'heartbeat', .6], [.2, 'alarm', .4]]);
+  const c = put(max, MRX - .3, 0, 8, -PI / 2 + .9), j = put(jonas, MRX + 2.1, 0, 8, PI / 2 - .9); for (const ch of [c, j]) actuar(ch, 0, [[0, GEST.brace]], { T: L.T }); lightFace(c, j, L.T);
+  cm([MRX + .9, 5, 15, MRX + .9, 3.4, 8, 56], [MRX + .9, 7.5, 16.4, MRX + .9, 3.8, 6, 66], L.k, easeOut); sh(V(MRX, 0, 8), 20); }, [[0, 'heartbeat', .6], [.2, 'alarm', .4]]);
 
 
 // ---------- transiciones, sonidos, render ----------

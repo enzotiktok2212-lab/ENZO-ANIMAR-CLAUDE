@@ -8,4 +8,5 @@ Usuario (10-12): motor de `schluck` (cerveza) / `dampf` (vape) / `flaschen` (bot
 - [x] Bloque b (planos 19–36, 21,28–42,98 s) revisado: postes del muro fuera de encuadre (z=8/16/24 sin poste), cartel Vignette ocultable (noVI), banderines ocultables ante pantallas (noBunt).
 - [x] Bloque c (37–53) revisado.
 - [x] Bloque d (54–84) revisado.
-- [ ] Revisión total, revisión total, audio (cues/sfx/marca/mezcla, DUR 106.4), render, portada, descripción.
+- [x] Revisión total (12 % y 50 %) con arreglos; pared delantera en KR/MR; sfxlib + alias; DUR 106.4 en render/mezclar/sfx; marca.py; finish → vergleich.mp4.
+- [ ] Audio, render, revisión total, audio (cues/sfx/marca/mezcla, DUR 106.4), render, portada, descripción.

@@ -22,7 +22,7 @@ shot(46.59, 'W', null, L => { town(L); const c = put(max, 34, 0, 16, PI / 2 - .6
   actuar(c, L.lt, [[0, GEST.wave]], { T: L.T }); grin(c, L.T); actuar(g, L.lt, [[0, { aRx: 2.4, aRz: -.3, aRe: .5 + Math.sin(L.T * 9) * .3 }]], { T: L.T + 1 }); talk(g, L.T, 46.59, 47.89, 'happy');
   bubble(g, 'SERVUS, MAX!', clamp((L.lt - .2) / .15)); flagRow(L, 1, 3, 6, 6, 10, 46, { face: -.5, expr: 'joy' }); cm([30, 7, 30, 36.5, 4.6, 15, 44], [32, 6.8, 28, 36.5, 4.6, 15, 42], L.k); sh(V(36, 0, 15), 22); }, [[0, 'bell', .35], [.2, 'cheer_small', .3]]);
 // 42 «Bis ich eines Tages aus Versehen»: en el patio junto al muro, Max chuta el balón con todas sus fuerzas
-shot(47.89, 'S', 'slow', L => { town(L); const c = put(max, 7.5, 0, -27.4, -PI / 2 - .35); const kt = .85;
+shot(47.89, 'S', 'slow', L => { town(L); const c = put(max, 7.5, 0, -27.4, -.8); const kt = .85;
   actuar(c, L.lt, [[0, { lRx: .2, aLx: .3, aRx: .3 }], [kt - .3, { lRx: -1.0, aLx: .8, aRx: -.5, lean: -.12 }, { dur: .25 }], [kt, { lRx: 1.5, lLk: .15, aLx: -.4, aRx: .8, lean: .12 }, { dur: .1 }]], { T: L.T });
   cara(c, L.T, { expr: L.lt > kt ? 'shock' : 'determined', mouth: L.lt > kt ? 'o' : 'flat' });
   const k = clamp((L.lt - kt) / .5); const b = k > 0 ? arc([6.6, .75, -27], [3, 14, -28.5], 3, k) : V(6.4, .75, -26.8); show(BALL, b.x, b.y, b.z); BALL.rotation.set(L.T * 14, 0, 0);
@@ -63,8 +63,8 @@ shot(60.03, 'W', 'punch', L => { town(L); const c = put(max, -4.4, 0, -28.4, -PI
   POST.push(() => { c.root.updateMatrixWorld(true); const hw = wpos(c.aR.hand); show(SEMMEL, hw.x - .3, hw.y + .55, hw.z + .2, c.root.rotation.y, 1.2); });
   bubble(c, 'SEMMEL!', clamp((L.lt - .6) / .15)); onBody(c, 9, -.35, .1, 40, L.k, 8, -.2, 3.6); sh(V(-4, 0, -28), 20); }, [[0, 'whoosh', .3], [.6, 'pop', .45]]);
 // 52 «Sackerl und Servus.»: Max enseña su bolsa (Sackerl) y saluda: SERVUS!; Jonas, al fondo, no entiende nada
-shot(61.29, 'R', null, L => { town(L); const c = put(max, -4.2, 0, -28, -PI / 2 + .8), j = put(jonas, -9.6, 0, -30, PI / 2 - .2); attach(TUETE, c.aL.hand, [0, -.2, .3], [0, 0, 0], .9);
-  actuar(c, 0, [[0, { aLx: 1.5, aLz: .1, aLe: .3, aRx: 2.6, aRz: -.4, aRe: .6 + Math.sin(L.T * 12) * .35 }]], { T: L.T }); talk(c, L.T, 61.29, 62.34, 'happy');
+shot(61.29, 'R', null, L => { town(L); const c = put(max, -4.2, 0, -28, -PI / 2 + 1.3), j = put(jonas, -9.6, 0, -30, PI / 2 - .2); attach(TUETE, c.aL.hand, [0, -.2, .3], [0, 0, 0], .9);
+  actuar(c, 0, [[0, { aLx: .5, aLz: -.3, aLe: .2, aRx: 2.6, aRz: -.4, aRe: .6 + Math.sin(L.T * 12) * .35 }]], { T: L.T }); talk(c, L.T, 61.29, 62.34, 'happy');
   actuar(j, 0, [[0, GEST.shrug]], { T: L.T }); cara(j, L.T, { expr: 'sus', mouth: 'frown' });
   bubble(c, L.lt < .5 ? 'SACKERL!' : 'SERVUS!', clamp(L.lt / .12)); bubble(j, '???', clamp((L.lt - .45) / .15)); cm([-1, 6.4, -16, -6.6, 4.6, -29, 46], [-1.8, 6.2, -17.4, -6.6, 4.6, -29, 44], L.k); sh(V(-6, 0, -29), 22); }, [[0, 'plastic_bag', .45], [.5, 'pop', .4]]);
 // 53 «Aber irgendwann wurden wir Freunde.»: atardecer: los dos sentados en un banco, chocan los puños y se ríen; FREUNDE
