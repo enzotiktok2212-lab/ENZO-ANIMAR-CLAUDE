@@ -1,6 +1,6 @@
-// VERGLEICH — «In dieser Stadt ist die linke Seite deutsch und die rechte Seite österreichisch.» Ciudad partida por un muro de cristal,
-// Max (alemán criado en el lado austriaco) conoce a Jonas; la frontera se cierra; sala de cámaras; Versuch A, B… y C.
-// Motor de SCHLUCK (cerveza) + recursos de realismo (HDRI, nubes de verdad, pelo 3D). Planos en src/p/*.js; armar.py → src/index.js.
+// EXGLAS — «In dieser Stadt musst du jedes Mal, wenn du über deinen Ex redest, einen Euro in das riesige Ex-Glas mitten in der Stadt werfen.»
+// Tim jura no decir nunca más el nombre de Lena… y en Silvester, al abrir el tarro, Lena ha pagado 1 € más que él.
+// Motor de SCHLUCK/VERGLEICH (HDRI, nubes de verdad, pelo 3D, PBR). Mundo propio en xwelt.js, reparto en xvolk.js. Planos en src/p/*.js; armar.py → src/index.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
@@ -19,12 +19,17 @@ import { grenzstadt, autobahn, kaffeehaus, stadion, kontrollraum, kartenraum, ma
 import { cap } from './props.js';
 import { makeMaxK, makeJonas, makeKrause, makeGruber, makeWache } from './vvolk.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
+import { marktplatz, friseur, doenerLaden, omaKueche, zimmerX, wohnung, haustuer, exGlas, setLights, sparschwein, hamsterKaefig, apfelkuchen, sossenFlasche, doenerTasche, konsole, kartenFoto, kleinesGlas, liste } from './xwelt.js';
+import { makeTim, makeLenaX, makeBrandt, makeTwin, makeFriseur, makeDoener, makeOmaX, makeMatsX, makeKrueger, makeMamaL } from './xvolk.js';
+import { makePostbote } from './zcast.js';
+import { bike } from './asets.js';
+import { controller } from './zsets.js';
 import { makeCop } from './gcast.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 106.4, U = W / 720;
+const DUR = 113.0, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -46,34 +51,34 @@ const _ol = outline;
 const M2U = 3.95;
 // nubes de verdad y luz de HDRI (calle alemana de día, café por dentro, noche)
 const NUBEN = await cloudLayer({ n: 36, y: 210, r: 760, size: [150, 300], opacity: .9 }); scene.add(NUBEN.group); ocultarEnAO(ao, () => NUBEN.sprites);
-const ENV = await loadEnv(renderer, ['german_town_street', 'comfy_cafe', 'blaubeuren_night', 'kloofendal_48d_partly_cloudy_puresky', 'small_empty_house']);
-const ENVK = { day: ENV.german_town_street, cafe: ENV.comfy_cafe, night: ENV.blaubeuren_night, open: ENV.kloofendal_48d_partly_cloudy_puresky, room: ENV.small_empty_house };
+const ENV = await loadEnv(renderer, ['dresden_square', 'comfy_cafe', 'zwinger_night', 'kloofendal_48d_partly_cloudy_puresky', 'small_empty_house', 'warm_restaurant_night', 'winter_evening']);
+const ENVK = { day: ENV.dresden_square, cafe: ENV.comfy_cafe, night: ENV.zwinger_night, open: ENV.kloofendal_48d_partly_cloudy_puresky, room: ENV.small_empty_house, warm: ENV.warm_restaurant_night, eve: ENV.winter_evening };
 const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] || ENVK.day; scene.environmentIntensity = i; };
 // ---------- escenarios ----------
-// Grenzstadt (x = 0): plaza z ∈ [-96, 72]; muro de cristal en x = 0; Schlagbaum en (-1.2, 28) (brazo hacia +z), Zollhaus (12, 24);
-// lado DE x < 0: casas en x = -52 (fachadas -43), contenedores en (-30, -6) mirando +x, Currywurst (-32, 30) mirando +x;
-// lado AT x > 0: casas en x = 52, terraza del café en x = 36, z ∈ [-40, -18]; pantallas gigantes en (±24, -46).
-const GS = grenzstadt(scene, 0);
+// Marktplatz (X = 0): Ex-Glas en (0, 0) (pedestal 3,2, tarro r 6 × 17, tapa a y ≈ 23); Rathaus z = -80; fuente (-28, 24); escenario (0, -52).
+// Casas oeste x = -66 (fachada +x), este x = 66 (fachada -x), sur z = 64 (fachada -z).
+const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pbrMat('medieval_red_brick', 3, { color: 0xe0b8a8 })],
+  plaster: [0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0].map(c => mat(c, { roughness: .85 })), stone: mat(0xa8a49c, { roughness: .85 }),
+  roof: await pbrMat('red_slate_roof_tiles_01', 4), roofCu: mat(0x5aa08a, { roughness: .6, metalness: .3 }), cobble: await pbrMat('cobblestone_square', 30), pavers: await pbrMat('square_pavers', 12) };
+const MP = await marktplatz(scene, 0, XM); const GL = MP.GL.userData;
 const BG = { g: new THREE.Group() }, RG = { SPOT: { intensity: 0 } }, GE = { GAV: new THREE.Group() };
-const AUX = 1600, KHX = 2600, STX = 3600, KRX = 4600, MRX = 5600, MZX = 6600;
-const AB = autobahn(scene, AUX), KH = kaffeehaus(scene, KHX), ST = stadion(scene, STX), KR = kontrollraum(scene, KRX), MR = kartenraum(scene, MRX), MZ = maxZimmer(scene, MZX);
-const SETS = { GS: GS.g, AB: AB, KH: KH.g, ST: ST.g, KR: KR.g, MR: MR.g, MZ: MZ.g };
+const FRX = 2000, DOX = 3000, OKX = 4000, ZLX = 5000, ZTX = 6000, WOX = 7000, HTX = 8000;
+const FR = friseur(scene, FRX, XM), DO = doenerLaden(scene, DOX), OK = omaKueche(scene, OKX), ZL = zimmerX(scene, ZLX, '#f4d8e0', '#ecc8d4'), ZT = zimmerX(scene, ZTX, '#c8d8e8', '#b8cadc', { duvet: 0x3a5a8a }), WO = wohnung(scene, WOX), HT = haustuer(scene, HTX, XM);
+const SETS = { MP: MP.g, FR: FR.g, DO: DO.g, OK: OK.g, ZL: ZL.g, ZT: ZT.g, WO: WO.g, HT: HT.g };
 for (const k in SETS) outline(SETS[k], OS);
-{ const cob = await pbrMat('cobblestone_square', 26); GS.g.children[1].material = cob; }
 // ---------- reparto ----------
-await loadPelos(['10644617308', '16878193624', '12401269941', '15394571184', '4829021752', '9602709944']);
-const max = makeMaxK(scene), jonas = makeJonas(scene), krause = makeKrause(scene), gruber = makeGruber(scene);
-const WA = [0, 1, 2, 3].map(i => makeWache(scene, i));
+await loadPelos(['12254154663', '17266891295', '16081537394', '11268431947', '2283903158', '12340233084', '4829021752']);
+const tim = makeTim(scene), lena = makeLenaX(scene), brandt = makeBrandt(scene), tw1 = makeTwin(scene, 0), tw2 = makeTwin(scene, 1), enzo = makeFriseur(scene), murat = makeDoener(scene), oma = makeOmaX(scene), mats = makeMatsX(scene), kruger = makeKrueger(scene), mama = makeMamaL(scene), post = makePostbote(scene);
+const WA = [];
 const pelo = (c, id, o = {}) => { const p = ponPelo(c, id, o); if (p && o.solid != null) p.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.map = null; m.material.color.setHex(o.solid); m.material.roughness = .7; m.material.needsUpdate = true; } }); return p; };
-pelo(max, '10644617308', { solid: 0x7a4a26, scale: 1.05 }); pelo(jonas, '16878193624', { solid: 0xe0b860 }); cap(jonas.head, 0xc8102e, 0xffffff); if (jonas.head.children.length) { const cp = jonas.head.children[jonas.head.children.length - 1]; cp.rotation.y = Math.PI; }
-kitFace(max, 'hero'); kitFace(jonas, 'kid'); kitFace(krause, 'mustache'); kitFace(gruber, 'girl'); WA.forEach(c => kitFace(c, 'plain'));
-const felix = max;
-const EX = Array.from({ length: 22 }, (_, i) => makeExtra(scene, i + 40)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
-const TR = Array.from({ length: 20 }, (_, i) => makeTracht(scene, i)); TR.forEach((c, i) => kitFace(c, i % 2 ? 'girl' : ['plain', 'mustache', 'hero'][(i / 2 | 0) % 3]));
-const CR = []; for (let i = 0; i < 22; i++) { if (TR[i]) CR.push(TR[i]); CR.push(EX[i]); }
-const MAIN = [max, jonas, krause, gruber, ...WA];
+pelo(tim, '12254154663', { scale: 1.06 }); pelo(lena, '17266891295', { scale: 1.08 }); pelo(mats, '11268431947', { solid: 0x1a1008, scale: 1.0, y: -.15 }); pelo(mama, '2283903158', { solid: 0x6a3a1a });
+kitFace(tim, 'hero'); kitFace(lena, 'girl'); kitFace(brandt, 'mustache'); kitFace(tw1, 'kid'); kitFace(tw2, 'kid'); kitFace(enzo, 'mustache'); kitFace(murat, 'plain'); kitFace(oma, 'girl'); kitFace(mats, 'kid'); kitFace(kruger, 'plain'); kitFace(mama, 'girl'); kitFace(post, 'plain');
+const felix = tim;
+const EX = Array.from({ length: 28 }, (_, i) => makeExtra(scene, i + 40)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
+const TR = Array.from({ length: 16 }, (_, i) => makeTracht(scene, i)); TR.forEach((c, i) => kitFace(c, i % 2 ? 'girl' : ['plain', 'mustache', 'hero'][(i / 2 | 0) % 3]));
+const CR = []; for (let i = 0; i < 28; i++) { CR.push(EX[i]); if (TR[i] && i % 2) CR.push(TR[i]); }
+const MAIN = [tim, lena, brandt, tw1, tw2, enzo, murat, oma, mats, kruger, mama, post];
 const POOL = [...MAIN, ...EX, ...TR];
-POOL.forEach(c => outline(c.root, OC));
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
@@ -228,13 +233,20 @@ function onBody(ch, dist, yaw = 0, pitch = .12, fov = 42, k = 0, dist2 = null, y
 const _hb = new THREE.Box3(); function heightTo(ch, m) { ch.root.updateMatrixWorld(true); _hb.makeEmpty(); ch.root.traverseVisible(o => { if (o.isMesh && o !== ch.blob) _hb.expandByObject(o, false); }); const t = _hb.max.y - ch.root.position.y; ch.root.scale.multiplyScalar(m * M2U / t); return ch; }
 const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); };
 // ---------- escenarios por plano ----------
-function town(L, o = {}) { use('GS'); GS.SB.userData.arm.rotation.x = 0; GS.VI.visible = !o.noVI; GS.BUNT.forEach(b => b.visible = !(o.noBunt && b.userData.z > -40 && b.userData.z < -5)); if (!o.noScreens) GS.SCR.forEach((q, i) => { drawFlagScreen2(q.cv.getContext('2d'), 800, 450, i); q.tx.needsUpdate = true; }); setEnv(o.night ? 'night' : 'day', o.night ? .3 : .45); if (o.night) { night(30); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.16)'; } else if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); }
-function autobahnS(L) { use('AB'); setEnv('open', .45); day(); }
-function cafeS(L) { use('KH'); setEnv('cafe', .5); inside(.9, 40); FILL.color.setRGB(1, .9, .74); }
-function stadionS(L) { use('ST'); setEnv('open', .45); dusk(); sun.intensity = 2.6; }
-function kontrollS(L, alarm = 0) { use('KR'); setEnv('room', .25); inside(.55, 26); FILL.color.setRGB(.7, .8, 1); renderer.toneMappingExposure = .9; KR.red.forEach(r => r.material.emissiveIntensity = alarm ? (Math.sin(L.T * 12) > 0 ? 4 : .3) : .2); if (alarm) TINT = `rgba(120,0,0,${(.12 + .08 * Math.sin(L.T * 12)).toFixed(3)})`; }
-function kartenS(L, alarm = 0) { use('MR'); setEnv('room', .2); inside(.5, 22); FILL.color.setRGB(.6, .8, 1); renderer.toneMappingExposure = .9; MR.SPK.forEach(s => s.led.material.emissiveIntensity = alarm ? (Math.sin(L.T * 10) > 0 ? 4 : .3) : .2); if (alarm) TINT = `rgba(140,0,0,${(.14 + .1 * Math.sin(L.T * 10)).toFixed(3)})`; }
-function zimmerS(L, o = {}) { use('MZ'); setEnv('room', .4); inside(.95, 36); }
+// o.night: Silvester (bombillas y ventanas encendidas, reloj cerca de medianoche); o.stage: escenario del alcalde; o.fill: nivel del tarro
+function markt(L, o = {}) { use('MP'); GL.setFill(o.fill ?? .62); MP.BU.g.visible = !!o.stage; GL.bell.rotation.z = 0; GL.bell.rotation.x = 0;
+  if (o.night) { setEnv('night', .35); night(34); renderer.toneMappingExposure = 1.0; TINT = 'rgba(16,20,70,.10)'; setLights(1.6); MP.RH.setClock(11, o.min ?? 55, 1.2); }
+  else { setLights(0); MP.RH.setClock(o.hh ?? 10, o.mm ?? 10); setEnv('day', .45); if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); } }
+// campana del tarro: golpe en t0 (absoluto), oscila y se amortigua
+function ding(T, t0, amp = .55) { const d = T - t0; if (d < 0 || d > 2.5) return 0; const a = Math.sin(d * 22) * Math.exp(-d * 2.2) * amp; GL.bell.rotation.z = a; return Math.exp(-d * 3); }
+const glasTop = () => MP.GL.localToWorld(GL.slot.clone());
+function friseurS(L) { use('FR'); setEnv('warm', .45); inside(.95, 44); FILL.color.setRGB(1, .92, .8); }
+function doenerS(L) { use('DO'); setEnv('warm', .45); inside(1.0, 44); FILL.color.setRGB(1, .9, .76); DO.meat.rotation.y = L.T * 1.4; }
+function omaS(L) { use('OK'); setEnv('cafe', .5); inside(1.0, 42); FILL.color.setRGB(1, .9, .78); }
+function zimmerL(L) { use('ZL'); setEnv('room', .45); inside(.95, 38); }
+function zimmerT(L, o = {}) { use('ZT'); setEnv('room', .4); inside(o.dark ? .55 : .95, o.dark ? 20 : 36); if (o.dark) { FILL.color.setRGB(.7, .78, 1); TINT = 'rgba(10,16,60,.18)'; } }
+function wohnS(L) { use('WO'); setEnv('warm', .5); inside(.95, 40); FILL.color.setRGB(1, .88, .72); }
+function haustuerS(L) { use('HT'); setEnv('day', .45); day(); }
 // ---------- beber ----------
 // poses del brazo derecho (ajustadas con lab/fit.js: el borde de la jarra toca la boca, la mano no entra en la cabeza)
 const HOLD = { aRx: .35, aRz: .42, aRe: 1.22 }, HOLDY = .5, CHUG = { aRx: 2.83, aRz: -.323, aRe: .414 }, CHUGY = -.581, SIPP = { aRx: 2.3, aRz: -.38, aRe: .407 }, SIPY = -.362, PRO = { aRx: 2.6, aRz: .25, aRe: .35 };
@@ -324,7 +336,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|deutsch|österreichisch|ausstehen|Müll|sieben|Tonnen|BMW|Tempolimit|Autobahn|Currywurst|Frühstück|Grüß|Gott|Red|Bull|Manner-Schnitten|Kaffee|Piefke|Glaswand|Schlagbaum|verboten|Vignette|Besseren|langsam|laut|besserwisserisch|1978|Córdoba|drei|zwei|Fußball|Beethoven|Bonn|Wien|Max|Deutscher|Geburt|Wand|Jonas|Brötchen|Tüte|Tschüss|Semmel|Sackerl|Servus|Freunde|Bildschirm|Grenze|geschlossen|Panik|fest|Zollhaus|Kameras|Sinn|Kinderzimmern|Seltsameres|Karte|Deutschland|Österreich|A|B|C|riesiger|nie|Lautsprechern|Subjekt|dritte|Zone|entdeckt|Türen|Raum)$/;
+const KEY = /^(Stadt|Ex|Euro|Ex-Glas|Ding|Straße|Brandt|35|1979|Kowalski-Zwillinge|Sparschwein|Silvester|Party|Lena|Februar|Schluss|nie|vier|Minuten|Friseur|Haare|kurz|Dönermann|Knoblauchsoße|Oma|Apfelkuchen|dreimal|Mai|pleite|Fahrrad|PlayStation|Fußballkarte|Glas|Mats|traurig|Marktplatz|öffnen|Bürgermeister|Berg|Geld|größte|Jahr|umgedreht|Boden|Liste|meisten|Platz|zwei|eins|3650|3651|still|Brunnen|Hand|knallrot|jeden|Tag|Mama|Hamster|Postboten|extra|hier|Namen|gejubelt|Feuerwerk|beste|Hause|kleines|Liebes|voll)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
