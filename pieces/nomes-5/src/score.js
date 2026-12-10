@@ -1,13 +1,13 @@
-  // SCORE BODY (inside buildScore) for «Nomes 4»: a VERY HAPPY, bouncy tune (a cartoon / kids-show bop).
+  // SCORE BODY (inside buildScore) for «Nomes 5»: a VERY HAPPY, bouncy tune (a cartoon / kids-show bop).
   // 132 BPM in C major, I–V–vi–IV with a turnaround; a jumpy staccato bass (root–octave), a ukulele strumming
   // 8ths, a kick on every beat + claps on 2 and 4 + a shaker on the 16ths, a bright glockenspiel riff that never stops
-  // (softer while the voice speaks) and a whistle melody in the gaps. Lighter under the Raimundo poem (mist), a big
-  // swell at «E os fortes?», and a «ta-da» at the end.
+  // (softer while the voice speaks) and a whistle melody in the gaps. Lighter under «Então milhões de brasileiras…» (mist), a big
+  // swell at «E as anas?», and a «ta-da» at the end.
   // Every sound effect is a real recording (CC0), placed by tools/sfx.py; tools/mix_dynamic.py keeps the voice on top.
   const T = TIMELINE;
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
-  const S = { mist: [BT0('raimundo2'), BT0('raimundo3')], big: [BT0('fortes'), BT0('ardo2')], end: [BT0('vendidos'), T.duration] };
+  const S = { mist: [BT0('milhoes5'), BT0('avos')], big: [BT0('anas'), BT0('anas2')], end: [BT0('pergunta5'), T.duration] };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 132, BEAT = 60 / BPM, BAR = BEAT * 4;
   const CH = [['C2', ['C4', 'E4', 'G4', 'C5']], ['G2', ['B3', 'D4', 'G4', 'B4']], ['A2', ['A3', 'C4', 'E4', 'A4']], ['F2', ['A3', 'C4', 'F4', 'A4']],

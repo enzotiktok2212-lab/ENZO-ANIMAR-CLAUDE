@@ -50,6 +50,7 @@
     "src/render.js",
     "src/n2-engine.js",
     "src/n3-energy.js",
+    "src/n5-font.js",
     "src/cover.js",
     "kit/board.js",
     "kit/score-head.js",

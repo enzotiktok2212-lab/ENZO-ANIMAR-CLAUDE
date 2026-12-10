@@ -1,8 +1,8 @@
-# Descrição para publicar — «Nomes 4»
+# Descrição para publicar — «Nomes 5»
 
-O que o seu nome queria dizer? 🐪🦁🪖
+O que o seu nome queria dizer? 👵🐘🩴
 
-José tem nome de vendido, o Dom Pedro proclamou a independência com dor de barriga, os leões do Daniel fizeram jejum… e o Marcelo é o deus da guerra de bolso 😅
+Ana tem nome de vó, Lucas é um elefante, nunca discuta com uma Márcia… e metade das Brunas é loira 😅
 
 E qual é o teu nome? 👇
 
@@ -10,4 +10,4 @@ E qual é o teu nome? 👇
 
 ---
 Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
-Fonte da capa: Titan One (SIL Open Font License).
+Fonte da capa: Luckiest Guy (SIL Open Font License).
