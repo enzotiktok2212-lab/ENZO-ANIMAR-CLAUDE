@@ -1,6 +1,6 @@
-// SCHLUCK — «In dieser Stadt bekommst du jedes Mal Geld, wenn du ein Bier trinkst»: 1 Bier = 20 €, 5 = 600 €, 20 = Millionär, 500 = Trillionär.
-// Felix (el estómago más pequeño de la ciudad) encuentra un goldener Krug que se rellena solo… y el Schluckauf acaba siendo la nueva moneda.
-// Ciudad propia: Brauheim (pueblo alpino de entramado con Biergarten en la plaza). Planos en src/p/*.js; armar.py los une en src/index.js.
+// VERGLEICH — «In dieser Stadt ist die linke Seite deutsch und die rechte Seite österreichisch.» Ciudad partida por un muro de cristal,
+// Max (alemán criado en el lado austriaco) conoce a Jonas; la frontera se cierra; sala de cámaras; Versuch A, B… y C.
+// Motor de SCHLUCK (cerveza) + recursos de realismo (HDRI, nubes de verdad, pelo 3D). Planos en src/p/*.js; armar.py → src/index.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
@@ -15,12 +15,16 @@ import { sportsCar } from './pech.js';
 import { mass, bottle, crate, deckel, fass, goldKrug, neckMeter, drawHUD, money, euro, nBier } from './bier.js';
 import { biergarten, bierzelt, bueroLeer, regal, kloster, sudhaus, seeVilla, amtsstube, ministerium, gericht, altBrauerei, brauKeller, zimmerF, bankBuero, flood, sign, glowM, lights } from './bwelt.js';
 import { makeFelix, makeHuber, makeResi, makeBrandl, makeKranzl, makeSchummler, makeMoench, makeBanker, makeBeamter, makeRichterin, makeTracht } from './bvolk.js';
+import { grenzstadt, autobahn, kaffeehaus, stadion, kontrollraum, kartenraum, maxZimmer, updFlags, flag, bunting, tonne, currywurst, redbull, manner, tasse, bmw, glowM as glowV, sign as signV, FLAGS } from './vwelt.js';
+import { cap } from './props.js';
+import { makeMaxK, makeJonas, makeKrause, makeGruber, makeWache } from './vvolk.js';
+import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
 import { makeCop } from './gcast.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 168.0, U = W / 720;
+const DUR = 106.4, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -40,28 +44,33 @@ function sh(p0, s = 30) { const q = 2 * s / 2048 * 4, p = V(Math.round(p0.x / q)
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 const _ol = outline; 
 const M2U = 3.95;
+// nubes de verdad y luz de HDRI (calle alemana de día, café por dentro, noche)
+const NUBEN = await cloudLayer({ n: 36, y: 210, r: 760, size: [150, 300], opacity: .9 }); scene.add(NUBEN.group); ocultarEnAO(ao, () => NUBEN.sprites);
+const ENV = await loadEnv(renderer, ['german_town_street', 'comfy_cafe', 'blaubeuren_night', 'kloofendal_48d_partly_cloudy_puresky', 'small_empty_house']);
+const ENVK = { day: ENV.german_town_street, cafe: ENV.comfy_cafe, night: ENV.blaubeuren_night, open: ENV.kloofendal_48d_partly_cloudy_puresky, room: ENV.small_empty_house };
+const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] || ENVK.day; scene.environmentIntensity = i; };
 // ---------- escenarios ----------
-// Brauheim (x = 0): plaza adoquinada z ∈ [-85, 65], casas a x = ±52 (fachadas en x = ±43), carretera hacia +z, iglesia z = -120, Maibaum (18,-14), fuente (-14,-26).
-// Biergarten centrado en (0, 0, 22): Ausschank en (0, -12) mirando +z, mesas en z ∈ {2, 15, 28} y x = ±14 (largo 12, bancos a z ± 2,3), castaños.
-const LT = lindenthal(scene, { name: 'BRAUHEIM', shops: { 2: 'GETRÄNKEMARKT', 5: 'GASTHOF ADLER', 9: 'BANK', 12: 'METZGEREI' } });
-const BG = biergarten(scene, 0, 22); BG.g.visible = false;
-const BZX = 1400, BUX = 2200, RGX = 3000, KLX = 3800, SUX = 4600, SVX = 5400, AMX = 6200, MIX = 7000, GEX = 7800, ABX = 8600, KEX = 9400, ZIX = 10200, BKX = 11000, SPX = 11800, ZEX = 12600;
-const BZ = bierzelt(scene, BZX), BU = bueroLeer(scene, BUX), RG = regal(scene, RGX), KL = kloster(scene, KLX), SU = sudhaus(scene, SUX), SV = seeVilla(scene, SVX), AM = amtsstube(scene, AMX), MI = ministerium(scene, MIX), GE = gericht(scene, GEX), AB = altBrauerei(scene, ABX), KE = brauKeller(scene, KEX), ZI = zimmerF(scene, ZIX), BK = bankBuero(scene, BKX), SP = sportplatz(scene, SPX), ZE = zelle(scene, ZEX);
-const SETS = { LT: LT.g, BZ: BZ.g, BU: BU.g, RG: RG.g, KL: KL.g, SU: SU.g, SV: SV.g, AM: AM.g, MI: MI.g, GE: GE.g, AB: AB.g, KE: KE.g, ZI: ZI.g, BK: BK.g, SP: SP.g, ZE: ZE.g };
-for (const k in SETS) outline(SETS[k], OS); outline(BG.g, OS);
-const GMP = LT.HS[2].position.clone(), BANKP = LT.HS[9].position.clone();   // Getränkemarkt (x = -52) y banco (x = +52)
-// cajas apiladas delante del Getränkemarkt
-const STACK = new THREE.Group(); scene.add(STACK); for (let i = 0; i < 9; i++) { const c = crate(STACK, ['WEIHENSTEPHANER', 'PAULANER'][i % 2], { bottles: i > 5 }); c.position.set((i % 3) * 3.8 - 3.8, Math.floor(i / 3) * 1.65, 0); }
-STACK.position.set(GMP.x + 12, 0, GMP.z + 11); STACK.rotation.y = Math.PI / 2;
-{ const s = sign('GETRÄNKEMARKT', 16, 2.6, '#d8202a', '#ffffff', '#ffffff', .62); s.position.set(GMP.x + 9.4, 9.6, GMP.z); s.rotation.y = Math.PI / 2; scene.add(s); }
+// Grenzstadt (x = 0): plaza z ∈ [-96, 72]; muro de cristal en x = 0; Schlagbaum en (-1.2, 28) (brazo hacia +z), Zollhaus (12, 24);
+// lado DE x < 0: casas en x = -52 (fachadas -43), contenedores en (-30, -6) mirando +x, Currywurst (-32, 30) mirando +x;
+// lado AT x > 0: casas en x = 52, terraza del café en x = 36, z ∈ [-40, -18]; pantallas gigantes en (±24, -46).
+const GS = grenzstadt(scene, 0);
+const BG = { g: new THREE.Group() }, RG = { SPOT: { intensity: 0 } }, GE = { GAV: new THREE.Group() };
+const AUX = 1600, KHX = 2600, STX = 3600, KRX = 4600, MRX = 5600, MZX = 6600;
+const AB = autobahn(scene, AUX), KH = kaffeehaus(scene, KHX), ST = stadion(scene, STX), KR = kontrollraum(scene, KRX), MR = kartenraum(scene, MRX), MZ = maxZimmer(scene, MZX);
+const SETS = { GS: GS.g, AB: AB, KH: KH.g, ST: ST.g, KR: KR.g, MR: MR.g, MZ: MZ.g };
+for (const k in SETS) outline(SETS[k], OS);
+{ const cob = await pbrMat('cobblestone_square', 26); GS.g.children[1].material = cob; }
 // ---------- reparto ----------
-const felix = makeFelix(scene), huber = makeHuber(scene), resi = makeResi(scene), brandl = makeBrandl(scene), kranzl = makeKranzl(scene), schum = makeSchummler(scene), moench = makeMoench(scene), banker = makeBanker(scene), rich = makeRichterin(scene);
-const BEA = [0, 1, 2].map(i => makeBeamter(scene, i)), COPS = [0, 1].map(i => makeCop(scene, i));
-kitFace(felix, 'hero'); [huber, resi, rich].forEach(c => kitFace(c, 'girl')); [brandl, kranzl].forEach(c => kitFace(c, 'mustache')); [schum, moench, banker, ...BEA, ...COPS].forEach(c => kitFace(c, 'plain'));
+await loadPelos(['10644617308', '16878193624', '12401269941', '15394571184', '4829021752', '9602709944']);
+const max = makeMaxK(scene), jonas = makeJonas(scene), krause = makeKrause(scene), gruber = makeGruber(scene);
+const WA = [0, 1, 2, 3].map(i => makeWache(scene, i));
+ponPelo(max, '10644617308', { tint: 0x8a5a32, scale: 1.05 }); ponPelo(jonas, '16878193624', { tint: 0xe8c070 }); cap(jonas.head, 0xc8102e, 0xffffff); if (jonas.head.children.length) { const cp = jonas.head.children[jonas.head.children.length - 1]; cp.rotation.y = Math.PI; }
+kitFace(max, 'hero'); kitFace(jonas, 'kid'); kitFace(krause, 'mustache'); kitFace(gruber, 'girl'); WA.forEach(c => kitFace(c, 'plain'));
+const felix = max;
 const EX = Array.from({ length: 22 }, (_, i) => makeExtra(scene, i + 40)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
 const TR = Array.from({ length: 20 }, (_, i) => makeTracht(scene, i)); TR.forEach((c, i) => kitFace(c, i % 2 ? 'girl' : ['plain', 'mustache', 'hero'][(i / 2 | 0) % 3]));
 const CR = []; for (let i = 0; i < 22; i++) { if (TR[i]) CR.push(TR[i]); CR.push(EX[i]); }
-const MAIN = [felix, huber, resi, brandl, kranzl, schum, moench, banker, rich, ...BEA, ...COPS];
+const MAIN = [max, jonas, krause, gruber, ...WA];
 const POOL = [...MAIN, ...EX, ...TR];
 POOL.forEach(c => outline(c.root, OC));
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
@@ -130,19 +139,18 @@ const CUFFS = P_(new THREE.Group()); scene.add(CUFFS); for (const s of [-1, 1]) 
 const KEYS = P_(new THREE.Group()); scene.add(KEYS); { const r = new THREE.Mesh(new THREE.TorusGeometry(.3, .06, 6, 16), mat(0xd8a020, { metalness: .9 })); KEYS.add(r); for (let k = 0; k < 2; k++) { const b = box(.14, .9, .06, mat(0xd8a020, { metalness: .9 }), .02, KEYS, -.2 + k * .4, -.6, 0); b.rotation.z = (k - .5) * .5; } }
 const FLASH = P_(new THREE.Group()); scene.add(FLASH); { cyl(.22, .26, 1.4, mat(0x2a2a30, { metalness: .6 }), 12, FLASH, 0, 0, 0); const lens = cyl(.3, .3, .1, glowM(0xfff4c0, 3), 14, FLASH, 0, .75, 0); }
 const FLASHL = new THREE.SpotLight(0xfff0c8, 0, 70, .38, .5, 1.2); scene.add(FLASHL, FLASHL.target);
-const GAVEL = GE.GAV;
-const SBAN = sign('NEUER BESITZER: HERR BRANDL', 26, 3.2, '#ffd23f', '#1a3a8a', '#1a3a8a', .55); scene.add(SBAN); P_(SBAN);
 
+const GAVEL = GE.GAV; const SBAN = new THREE.Group();
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
 let MODE = 'day', BIRDSON = 1;
-function day() { MODE = 'day'; renderer.toneMappingExposure = .98; setSky([.16, .44, .96], [.45, .72, 1], [.86, .94, 1]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = 1; sky.sky.material.uniforms.starK.value = 0; hemi.intensity = 1.0; hemi.color.setRGB(.82, .9, 1); hemi.groundColor.setRGB(.6, .55, .42); sun.intensity = 3.0; sun.color.setRGB(1, .9, .76); rim.intensity = 1.9; rim.color.setRGB(1, .93, .82);
+function day() { MODE = 'day'; NUBEN.group.visible = true; renderer.toneMappingExposure = .98; setSky([.16, .44, .96], [.45, .72, 1], [.86, .94, 1]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = 1; sky.sky.material.uniforms.starK.value = 0; hemi.intensity = 1.0; hemi.color.setRGB(.82, .9, 1); hemi.groundColor.setRGB(.6, .55, .42); sun.intensity = 3.0; sun.color.setRGB(1, .9, .76); rim.intensity = 1.9; rim.color.setRGB(1, .93, .82);
   scene.fog.color.setRGB(.82, .9, 1); scene.fog.density = .0006; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; }
 function dusk() { day(); sun.color.setRGB(1, .66, .42); sun.intensity = 2.3; setSky([.14, .18, .52], [.74, .42, .56], [1, .6, .34]); hemi.color.setRGB(.9, .74, .8); scene.fog.color.setRGB(.9, .66, .6); rim.color.setRGB(1, .6, .4); }
-function night(fill = 40) { MODE = 'night'; renderer.toneMappingExposure = 1.05; setSky([.04, .05, .2], [.12, .12, .38], [.3, .22, .48]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = true; sky.moon.position.set(-500, 700, -1200); hemi.intensity = 1.1; hemi.color.setRGB(.7, .74, 1); hemi.groundColor.setRGB(.3, .28, .4); sun.intensity = 1.1; sun.color.setRGB(.78, .78, 1); rim.intensity = 1.8;
+function night(fill = 40) { MODE = 'night'; NUBEN.group.visible = false; renderer.toneMappingExposure = 1.05; setSky([.04, .05, .2], [.12, .12, .38], [.3, .22, .48]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = true; sky.moon.position.set(-500, 700, -1200); hemi.intensity = 1.1; hemi.color.setRGB(.7, .74, 1); hemi.groundColor.setRGB(.3, .28, .4); sun.intensity = 1.1; sun.color.setRGB(.78, .78, 1); rim.intensity = 1.8;
   scene.fog.color.setRGB(.12, .12, .3); scene.fog.density = .0009; bloom.strength = .32; bloom.threshold = .82; FILL.intensity = fill; BIRDSON = 0; }
-function inside(h = 1.0, fill = 50) { MODE = 'in'; renderer.toneMappingExposure = .95; hemi.intensity = h; hemi.color.setRGB(1, .97, .92); hemi.groundColor.setRGB(.55, .48, .42); sun.intensity = 0; rim.intensity = .6; bloom.strength = .22; bloom.threshold = .86; scene.fog.density = .0002; FILL.intensity = fill; BIRDSON = 0; }
+function inside(h = 1.0, fill = 50) { MODE = 'in'; NUBEN.group.visible = false; renderer.toneMappingExposure = .95; hemi.intensity = h; hemi.color.setRGB(1, .97, .92); hemi.groundColor.setRGB(.55, .48, .42); sun.intensity = 0; rim.intensity = .6; bloom.strength = .22; bloom.threshold = .86; scene.fog.density = .0002; FILL.intensity = fill; BIRDSON = 0; }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
@@ -219,22 +227,13 @@ function onBody(ch, dist, yaw = 0, pitch = .12, fov = 42, k = 0, dist2 = null, y
 const _hb = new THREE.Box3(); function heightTo(ch, m) { ch.root.updateMatrixWorld(true); _hb.makeEmpty(); ch.root.traverseVisible(o => { if (o.isMesh && o !== ch.blob) _hb.expandByObject(o, false); }); const t = _hb.max.y - ch.root.position.y; ch.root.scale.multiplyScalar(m * M2U / t); return ch; }
 const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); };
 // ---------- escenarios por plano ----------
-function town(L, o = {}) { use('LT'); if (o.night) { night(30); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.18)'; } else if (o.dusk) dusk(); else day(); if (o.bg !== false) BG.g.visible = true; }
-function zelt(L) { use('BZ'); inside(1.05, 45); FILL.color.setRGB(1, .9, .76); }
-function bueroS(L) { use('BU'); inside(.95, 34); }
-function regalS(L, spot = 0) { use('RG'); inside(1.0, 40); RG.SPOT.intensity = spot; }
-function klosterS(L) { use('KL'); day(); }
-function sudS(L) { use('SU'); inside(1.0, 42); FILL.color.setRGB(1, .9, .78); }
-function seeS(L) { use('SV'); day(); }
-function amtS(L) { use('AM'); inside(.95, 38); FILL.color.setRGB(1, .92, .82); }
-function minS(L) { use('MI'); inside(1.0, 40); }
-function gerS(L) { use('GE'); inside(1.0, 40); }
-function altS(L) { use('AB'); night(22); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.2)'; }
-function kellerS(L, lamp = 1) { use('KE'); inside(.3, 6); FILL.color.setRGB(1, .82, .56); renderer.toneMappingExposure = .78; FLASHL.intensity = 0; bloom.strength = .3; }
-function zimmerS(L, o = {}) { use('ZI'); if (o.night) { inside(.6, 22); ZI.WP.material.color.setRGB(.06, .08, .22); FILL.color.setRGB(1, .86, .66); } else { inside(.95, 36); ZI.WP.material.color.setRGB(.55, .8, 1); } }
-function bankS(L) { use('BK'); inside(1.0, 40); }
-function sportS(L) { use('SP'); day(); }
-function zelleS(L) { use('ZE'); inside(.85, 30); renderer.toneMappingExposure = .85; }
+function town(L, o = {}) { use('GS'); setEnv(o.night ? 'night' : 'day', o.night ? .3 : .45); if (o.night) { night(30); renderer.toneMappingExposure = .9; TINT = 'rgba(10,16,60,.16)'; } else if (o.dusk) dusk(); else if (o.morning) { day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else day(); }
+function autobahnS(L) { use('AB'); setEnv('open', .45); day(); }
+function cafeS(L) { use('KH'); setEnv('cafe', .5); inside(.9, 40); FILL.color.setRGB(1, .9, .74); }
+function stadionS(L) { use('ST'); setEnv('open', .45); dusk(); sun.intensity = 2.6; }
+function kontrollS(L, alarm = 0) { use('KR'); setEnv('room', .25); inside(.55, 26); FILL.color.setRGB(.7, .8, 1); renderer.toneMappingExposure = .9; KR.red.forEach(r => r.material.emissiveIntensity = alarm ? (Math.sin(L.T * 12) > 0 ? 4 : .3) : .2); if (alarm) TINT = `rgba(120,0,0,${(.12 + .08 * Math.sin(L.T * 12)).toFixed(3)})`; }
+function kartenS(L, alarm = 0) { use('MR'); setEnv('room', .2); inside(.5, 22); FILL.color.setRGB(.6, .8, 1); renderer.toneMappingExposure = .9; MR.SPK.forEach(s => s.led.material.emissiveIntensity = alarm ? (Math.sin(L.T * 10) > 0 ? 4 : .3) : .2); if (alarm) TINT = `rgba(140,0,0,${(.14 + .1 * Math.sin(L.T * 10)).toFixed(3)})`; }
+function zimmerS(L, o = {}) { use('MZ'); setEnv('room', .4); inside(.95, 36); }
 // ---------- beber ----------
 // poses del brazo derecho (ajustadas con lab/fit.js: el borde de la jarra toca la boca, la mano no entra en la cabeza)
 const HOLD = { aRx: .35, aRz: .42, aRe: 1.22 }, HOLDY = .5, CHUG = { aRx: 2.83, aRz: -.323, aRe: .414 }, CHUGY = -.581, SIPP = { aRx: 2.3, aRz: -.38, aRe: .407 }, SIPY = -.362, PRO = { aRx: 2.6, aRz: .25, aRe: .35 };
@@ -324,7 +323,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Geld|Bier|Euro|Millionär|Glückwunsch|Legende|500|Trillionär|nie|verdient|Beruf|Büros|leer|Biergarten|Konto|zählt|echtes|gutes|allerbeste|Weihenstephaner|ältesten|Brauerei|1040|doppelt|Schlange|Oktoberfest|Villa|Geheimtipp|Paulaner|süffig|reich|Sportlehrer|Fußballverein|Bürgermeister|12|Wasser|halbe|Vorsicht|Regierung|Bierzähler|Gefängnis|Apfelschorle|30|ich|Cent|Magen|Maß|einziges|20|Schluckauf|Keller|Spinnweben|goldenen|Krug|Warnung|Niemals|Rand|leer|nichts|warm|rattern|5|600|aufhören|100|200|300|Schaum|Stadt|Autos|Brunnen|Fässern|stieg|Tränen|Ruhe|Zähler|reichste|Welt|Telefon|Bank|zusammengebrochen|Bierdeckel|Zahlungsmittel|Ununterbrochen|Moment|wieder)$/;
+const KEY = /^(Stadt|deutsch|österreichisch|ausstehen|Müll|sieben|Tonnen|BMW|Tempolimit|Autobahn|Currywurst|Frühstück|Grüß|Gott|Red|Bull|Manner-Schnitten|Kaffee|Piefke|Glaswand|Schlagbaum|verboten|Vignette|Besseren|langsam|laut|besserwisserisch|1978|Córdoba|drei|zwei|Fußball|Beethoven|Bonn|Wien|Max|Deutscher|Geburt|Wand|Jonas|Brötchen|Tüte|Tschüss|Semmel|Sackerl|Servus|Freunde|Bildschirm|Grenze|geschlossen|Panik|fest|Zollhaus|Kameras|Sinn|Kinderzimmern|Seltsameres|Karte|Deutschland|Österreich|A|B|C|riesiger|nie|Lautsprechern|Subjekt|dritte|Zone|entdeckt|Türen|Raum)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -354,7 +353,7 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); BAD_.length = 0; s.fn(L); while (POST.length) POST.shift()(); clearFaces();
+  hideAll(); BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces();
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.max(bloom.strength, .22); bloom.threshold = .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
   if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e)); }

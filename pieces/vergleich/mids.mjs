@@ -5,7 +5,7 @@ const [url, out, list, frac = '.6'] = process.argv.slice(2); fs.mkdirSync(out, {
 const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd());
 p.on('pageerror', e => console.log('pageerror:', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()); });
-await p.goto(url); await p.waitForFunction('window.__ready === true', null, { timeout: 120000 });
+await p.goto(url); await p.waitForFunction('window.__ready === true', null, { timeout: 40000 });
 const shots = await p.evaluate('window.SHOTS'); console.log('shots', shots.length);
 const ns = list === 'all' ? shots.map((_, i) => i + 1) : list.split(',').map(Number);
 const el = await p.$('#stage');
