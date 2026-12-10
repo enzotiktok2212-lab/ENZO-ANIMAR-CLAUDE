@@ -104,12 +104,28 @@ def riser(t_hit, d, db=-22, name=RS + 'shepard-tone-tension-rise'):
 # 1–3 JOSÉ — desert wind; he pops out of the well; the VENDIDO slap; the deal; 20 coins; the camel leaves
 bed(NW + 'strong-wind', 0.0, B('joao1'), -34)
 S_(BX + 'flash-powder-poof', 0.0, -18, dur=0.6)
+# v2 hook (more dynamic first 8 s): a launch whoosh out of the well, a fanfare on «José», a pop on «você», a whoosh on
+# EVERY hard cut of the hook, the coins flipped one by one (20 clinks) and a register + coin shower on «prata»
+S_(WH + 'mega-swoosh', 0.02, -18, dur=0.6)
+S_('retro-game-8bit/8-bit-victory-fanfare', W('jose1', 'José') - 0.03, -22, dur=1.0, fade_out=0.3)
+S_(NA + 'idea-ding', W('jose1', 'José') + 0.02, -20)
+S_(P + 'balloon-pop', W('jose1', 'você') - 0.02, -20)
+S_(C + 'cartoon-boing-bounce', W('jose1', 'você') + 0.1, -22)
+S_(WH + 'quick-swipe-transition', W('jose1', 'nome', 1) - 0.2, -22, peak_at=True)
+S_(MC + 'coins-falling', W('jose1', 'vendido') + 0.1, -20, dur=1.2, fade_out=0.3)
+S_(NA + 'confirmation-ding', W('jose2', 'primeiro') + 0.02, -18)
+S_(L + 'small-room-applause', W('jose2', 'primeiro') + 0.1, -28, dur=1.0, fade_out=0.3)
+S_(WH + 'fast-whoosh-sword', W('jose2', 'vendido') - 0.05, -20, peak_at=True)
+S_(MC + 'coins-falling', W('jose2', 'irmãos') + 0.05, -22, dur=1.0, fade_out=0.3)
+for c in meta['cuts']:
+    if c['type'] == 'cut' and c['t'] < B('joao1') - 0.1: S_(WH + 'quick-game-swish-%d' % (1 + int(c['t'] * 10) % 3), c['t'], -22, dur=0.5, peak_at=True)
 S_(C + 'boing-jump-short', 0.05, -20)
 S_(I + 'hammer-drop-concrete', W('jose1', 'vendido') + 0.02, -17)
 S_(CS + 'paparazzi-shutters-short', W('jose1', 'vendido') + 0.05, -26, dur=0.4)
 S_(H + 'surprised-wah-exclamation', W('jose1', 'vendido') + 0.25, -23, dur=0.8)
 S_(L + 'evil-man-laugh', W('jose2', 'irmãos') - 0.1, -27, dur=1.0, fade_out=0.3)
-for k in range(10): S_(MC + 'coin-drop-clink', W('jose3', 'vinte') - 0.1 + k * 0.09, -24, pan=-0.3 + 0.06 * k)
+for k in range(20): S_(MC + 'coin-drop-clink', W('jose3', 'vinte') - 0.15 + k * 0.055 + 0.2, -24, dur=0.25, pan=-0.3 + 0.03 * k)
+S_(MC + 'coins-falling', W('jose3', 'prata') + 0.05, -21, dur=1.0, fade_out=0.3)
 S_(MC + 'cash-register-beep', W('jose3', 'prata') + 0.05, -20)
 S_(AN + 'goat-bleat', W('jose3', 'prata') + 0.5, -30, dur=0.8)
 # 4–5 JOÃO — presents unwrap, the hearts chime; the locust CRUNCH and the gag

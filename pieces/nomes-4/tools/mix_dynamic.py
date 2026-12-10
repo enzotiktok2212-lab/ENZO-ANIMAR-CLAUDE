@@ -14,8 +14,8 @@ import numpy as np
 
 SR = 48000
 VOICE_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
-MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 else -8.0
-SFX_DB = float(sys.argv[3]) if len(sys.argv) > 3 else -10.0
+MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 else -10.0
+SFX_DB = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
 DUR = 73.0
 
 
@@ -71,9 +71,14 @@ speaking = smooth((env > 10 ** (-40 / 20)).astype(float), 0.25)
 duck = -3.5 * speaking
 
 g = lambda x: 10 ** (x / 20)
+# v2 (the sfx were judged inaudible): the sfx barely step back under the voice, and the MUSIC dips under every sfx
+# (sidechain from the sfx envelope, up to -6 dB) so each sound pops out of the bed
+sfx_env = smooth(np.abs(sfx.mean(axis=1)) * g(SFX_DB), 0.04)
+sfx_on = np.clip((db(sfx_env) + 42) / 18, 0, 1)              # 0 below -42 dBFS, 1 above -24 dBFS
+sc_duck = -6.0 * smooth(sfx_on, 0.08)
 out = (voice * g(VOICE_DB + vg)[:, None]
-       + music * g(MUSIC_DB + fxg * 0.7 + duck)[:, None]
-       + sfx * g(SFX_DB + fxg + duck * 0.85)[:, None])   # the sfx also step back ~3 dB while the voice speaks
+       + music * g(MUSIC_DB + fxg * 0.7 + duck + sc_duck)[:, None]
+       + sfx * g(SFX_DB + fxg * 0.5 + duck * 0.25)[:, None])
 
 tmp = 'renders/mix-pre.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', tmp],

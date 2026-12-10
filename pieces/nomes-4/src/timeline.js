@@ -5,7 +5,7 @@
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
 const BEAT_WORDS = [
-  ['Se', 'jose1'], ['O', 'jose2', { after: 'vendido' }], ['por', 'jose3'],
+  ['Se', 'jose1', { at: ['José', 'você', 'vendido'] }], ['O', 'jose2', { after: 'vendido', at: ['vendido', 'irmãos'] }], ['por', 'jose3', { at: ['moedas'] }],
   ['João', 'joao1'], ['E', 'joao2', { after: 'generoso' }],
   ['Antônio', 'antonio1'], ['Mas', 'antonio2'], ['até', 'antonio3'],
   ['Francisco', 'francisco1'], ['E', 'francisco2', { after: 'francês' }],
@@ -27,7 +27,9 @@ const SHOT_MIN = 1.2;   // the Silva pace: a new framing every ~1.2–2 s
 const SHOT_LIST = [];
 BEAT_SRC.forEach(([t0, sc, p], i) => {
   const t1 = i + 1 < BEAT_SRC.length ? BEAT_SRC[i + 1][0] : DURATION;
-  const d = t1 - t0, n = Math.max(1, Math.floor(d / SHOT_MIN)), cuts = [t0];
+  const d = t1 - t0, n = p.at ? 1 : Math.max(1, Math.floor(d / SHOT_MIN)), cuts = [t0];
+  // the hook: explicit cuts ON the given words (a faster pace than SHOT_MIN)
+  if (p.at) for (const aw of p.at) { const x = WORDS.find((q) => q.t0 - 0.05 > cuts[cuts.length - 1] + 0.3 && q.t0 < t1 && _n(q.w) === _n(aw)); if (x) cuts.push(x.t0 - 0.05); }
   for (let k = 1; k < n; k++) {
     const ideal = t0 + d * k / n;
     const w = WORDS.filter((x) => x.t0 - 0.05 >= cuts[cuts.length - 1] + SHOT_MIN - 0.02 && x.t0 - 0.05 <= t1 - SHOT_MIN + 0.02 && Math.abs(x.t0 - ideal) < 0.35).sort((a, b) => Math.abs(a.t0 - ideal) - Math.abs(b.t0 - ideal))[0];

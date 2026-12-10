@@ -9,62 +9,95 @@ const hopAt4 = (lt, t0, a = 60, d = 0.45) => (lt > t0 && lt < t0 + d ? -Math.sin
 const slide4 = (lt, t0, x0, x1, d = 0.5) => lerp(x0, x1, EZ.o3(clamp((lt - t0) / d)));
 const desert4 = (lt, c = ['#ffb46a', '#ffd89a', '#fff2d0']) => { s5Grad(c); s5Sun(860, 300, 90, lt); n3Dunes(1080, lt); };
 
+// the hook's energy: a rotating two-tone sunburst behind the hero, a ring of impact lines + sparkles on a word
+const sunburst4 = (x, y, lt, c = ['#ffd27a', '#ffb45a'], n = 14) => { cbShape(cbP.rr(-600, -600, 2400, 3000, 0), c[0], { flat: true, shade: 0, line: false }); ctx.save(); ctx.fillStyle = c[1]; for (let i = 0; i < n; i++) { const a = i / n * TAU + lt * 0.9; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 2600, y + Math.sin(a) * 2600); ctx.lineTo(x + Math.cos(a + TAU / n / 2) * 2600, y + Math.sin(a + TAU / n / 2) * 2600); ctx.closePath(); ctx.fill(); } ctx.restore(); };
+const pow4 = (x, y, lt, t0, r = 1, c = '#ffffff') => { const u = (lt - t0) / 0.4; if (u < 0 || u >= 1) return; ctx.save(); ctx.globalAlpha = 1 - u; cbBurst(x, y, (120 + 260 * EZ.o3(u)) * r, (200 + 420 * EZ.o3(u)) * r, 16, c, 12); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + 0.4; cbSparkle(x + Math.cos(a) * (180 + 300 * u) * r, y + Math.sin(a) * (180 + 300 * u) * r, 34 * (1 - u) + 8, '#fff6a0'); } ctx.restore(); };
+// a coin flying in an arc from (x0,y0) to (x1,y1) between t0 and t0+d
+const coinArc4 = (lt, t0, d, x0, y0, x1, y1, s = 0.7) => { const u = clamp((lt - t0) / d); if (lt < t0) return false; n1Coin(lerp(x0, x1, u), lerp(y0, y1, u) - Math.sin(u * Math.PI) * 260, s, u < 1 ? u * 9 : 0); return u >= 1; };
+
 // ================================================================ 1 «Se o seu nome é José, você tem nome de vendido.»
-// frame 0 is ACTION: José in his coloured robe pops up out of the well and waves; on «vendido» the three brothers slap
-// a big VENDIDO tag on him, he freezes, the merchant's camel peeks in
+// 4 fast shots, cut ON the words: (1) frame 0 José ROCKETS out of the well over a spinning sunburst; (2) «José»: big
+// name slam, confetti, he waves; (3) «você tem nome de…»: he points at YOU while the brothers tiptoe in with a tag;
+// (4) «vendido»: SLAP — the VENDIDO tag, flash, coin rain, the camel bursts in
 scene('jose1', { z1: 0.95, ty: 930 }, (p, lt) => {
-  const tJ = cue(p, 'José'), tV = cue(p, 'vendido'), sold = lt > tV - 0.05, first = p.setup === 1;
-  pl(0.2, () => desert4(lt));
+  const tJ = cue(p, 'José'), tC = cue(p, 'você'), tV = cue(p, 'vendido'), sold = lt > tV - 0.05, sh = p.setup, first = sh <= 2, st = p.st - p.base;
+  pl(0.2, () => { if (first) sunburst4(540, 760, lt, sh === 1 ? ['#ffd27a', '#ffb45a'] : ['#7fd6ff', '#5bb8f0']); else if (sold) sunburst4(540, 700, lt, ['#ff8a7a', '#ff6a5a']); else desert4(lt); });
   pl(1, () => {
     s5Ground(1300, '#e8b06a', '#d89448', {});
     if (first) {
       n4Well(540, 1290, 1.25);
-      const u = EZ.back(clamp(lt / 0.35));
-      hum(540, lerp(G + 120, G - 210, u), 0.95, P_(N4.jose, { focus: 'jos', eyes: lt > tJ ? 'happy' : 'wide', mouth: lt > tJ ? 'grin' : 'shout', arms: lt > tJ ? ['wave', 'hip'] : ['up', 'up'], jump: hopAt4(lt, tJ, 40, 0.3) }));
-      for (let i = 0; i < 2; i++) hum([150, 930][i], G, 0.72, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: tk4(lt, 0.4, 5 + i), arms: i ? ['hip', 'point'] : ['point', 'hip'], flip: i === 1 }));
-      if (lt < 0.5) n3Puff(540, G - 260, 1.0, clamp(lt / 0.5));
+      const u = EZ.back(clamp(lt / 0.3)), spin = sh === 1 ? (1 - clamp(lt / 0.45)) * 0.6 * Math.sin(lt * 30) : 0;
+      hum(540, lerp(G + 120, G - 230, u) + (sh === 2 ? hop4(lt, 18, 9) : 0), 0.95 + (sh === 2 ? 0.08 : 0), P_(N4.jose, { focus: 'jos', eyes: lt > tJ ? 'happy' : 'wide', mouth: lt > tJ ? 'grin' : 'shout', arms: lt > tJ ? ['wave', 'cheer'] : ['up', 'up'], lean: spin }));
+      for (let i = 0; i < 2; i++) hum(slide4(lt, st + 0.05 + i * 0.08, [-300, 1380][i], [150, 930][i], 0.3), G, 0.72, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: tk4(lt, 0.4, 5 + i), arms: i ? ['hip', 'point'] : ['point', 'hip'], flip: i === 1, jump: hop4(lt, 8, 9 + i) }));
+      if (lt < 0.5) n3Puff(540, G - 260, 1.2, clamp(lt / 0.5));
+      if (sh === 1) for (let k = 0; k < 6; k++) { const q = clamp((lt - k * 0.05) / 0.5); if (q > 0 && q < 1) { ctx.save(); ctx.globalAlpha = 1 - q; cbSparkle(540 + Math.cos(k * 1.1) * 300 * q, G - 300 - 500 * q + Math.sin(k) * 60, 30, '#fff6a0'); ctx.restore(); } }
+      pow4(540, G - 420, lt, tJ, 1.1);
     } else {
-      s4Camel(lerp(1300, 980, EZ.o3(clamp(lt / 0.6))), 1310, 0.6, lt);
-      for (let i = 0; i < 3; i++) hum([140, 300, 860][i], G - 10, 0.76, P_(N4.bro(i), { focus: null, eyes: sold ? 'happy' : 'open', mouth: sold ? 'grin' : 'smirk', arms: sold ? (i === 2 ? ['hip', 'cheer'] : ['cheer', 'hip']) : ['hold', 'hip'], flip: i === 2, jump: sold ? hop4(lt, 10, 8 + i) : 0 }));
-      const g = hum(540, G + 30, 1.0, P_(N4.jose, { focus: 'jos', eyes: sold ? 'wide' : 'happy', mouth: sold ? 'o' : 'smile', brows: sold ? 0.5 : 0, arms: sold ? ['up', 'up'] : ['wave', 'down'], jump: hopAt4(lt, tV, 50, 0.3) }));
+      s4Camel(sold ? lerp(1500, 980, EZ.back(clamp((lt - tV) / 0.35))) : 1500, 1310, 0.6, lt);
+      const tip = sold ? 1 : EZ.o3(clamp((lt - st) / 0.7));
+      for (let i = 0; i < 3; i++) hum(sold ? [140, 300, 860][i] : lerp([-200, -60, 1300][i], [180, 330, 830][i], tip), G - 10, 0.76, P_(N4.bro(i), { focus: null, eyes: sold ? 'happy' : 'squint', mouth: sold ? 'grin' : 'smirk', arms: sold ? (i === 2 ? ['hip', 'cheer'] : ['cheer', 'hip']) : ['hold', 'hip'], flip: i === 2, walk: !sold && tip < 1 ? 1.4 : 0, jump: sold ? hop4(lt, 14, 8 + i) : 0, hold: !sold && i === 1 ? (hx, hy) => n4SoldTag(hx, hy, 0.6, 1) : undefined }));
+      const g = hum(540, G + 30, 1.0, P_(N4.jose, { focus: 'jos', eyes: sold ? 'wide' : 'happy', mouth: sold ? 'o' : tk4(lt, 0.5, 8), brows: sold ? 0.5 : 0, arms: sold ? ['up', 'up'] : [lt > tC - 0.05 ? 'point' : 'wave', 'hip'], jump: hopAt4(lt, tV, 60, 0.3) + (sold ? 0 : hopAt4(lt, tC, 30, 0.25)) }));
       n4SoldTag(g.head[0] + 120, g.head[1] + 180, 1.3, EZ.back(clamp((lt - tV + 0.05) / 0.25)));
+      if (sold) { n1CoinRain(lt, tV, 22, 80, 1000, 'j1'); pow4(540, G - 420, lt, tV, 1.3, '#fff2a0'); }
     }
   });
+  if (sh === 2) fx(() => bigText('JOSÉ', 540, 1180, 190, EZ.back(clamp((lt - tJ + 0.05) / 0.25)) * (1 + 0.04 * Math.sin(lt * 12)), { rot: -0.06 }));
+  if (sh === 2 && lt > tJ) fx(() => cbConfetti('j1', 40, -400));
+  if (sh === 3 && lt > tC - 0.05) fx(() => bigText('VOCÊ!', 540, 1150, 150, EZ.back(clamp((lt - tC + 0.05) / 0.22)), { rot: 0.06, color: '#7fd6ff' }));
   if (sold) fx(() => cbStamp('VENDIDO', 540, 640, 120, clamp((lt - tV + 0.05) / 0.2), '#e0403a', -0.12));
-  if (!first) flashOver(lt, tV, 0.18, 0.5);
+  if (sh === 4) flashOver(lt, tV, 0.18, 0.6);
   sign('JOSÉ', '= VENDIDO?', lt, -1);
 });
 // ================================================================ 2 «O primeiro José foi vendido pelos próprios irmãos…»
-// the camel caravan: the brothers push José toward the merchant; on «irmãos» they shake hands with him behind José
+// 3 shots: (1) «primeiro»: a gold Nº1 medal drops on José, the crowd of brothers cheers; (2) «vendido»: they SHOVE him
+// toward the merchant (speed lines, the bag of coins tossed); (3) «irmãos»: close on the handshake, coins spray
 scene('jose2', { z1: 0.85, ty: 930, closeKey: 'jos' }, (p, lt) => {
-  const tV = cue(p, 'vendido'), tI = cue(p, 'irmãos'), deal = lt > tI - 0.1;
-  pl(0.2, () => desert4(lt, ['#ff9a5a', '#ffc27a', '#ffe2b0']));
+  const tP = cue(p, 'primeiro'), tV = cue(p, 'vendido'), tI = cue(p, 'irmãos'), deal = lt > tI - 0.1, sh = p.setup;
+  pl(0.2, () => { if (sh === 1) sunburst4(540, 760, lt, ['#ffe07a', '#ffc94a'], 16); else desert4(lt, ['#ff9a5a', '#ffc27a', '#ffe2b0']); });
   pl(1, () => {
     s5Ground(1300, '#e8b06a', '#d89448', {});
-    s4Camel(930, 1300, 0.7, lt);
-    hum(820, G - 20, 0.86, P_(C2.trader, { focus: 'mer', key: 'mer', eyes: 'happy', mouth: tk4(lt, 0.4, 4), arms: deal ? ['point', 'hold'] : ['hip', 'hold'], flip: true, hold: (hx, hy) => s5Bag(hx, hy + 80, 0.7, '#e8c14a', '$') }));
-    const push = EZ.o3(clamp((lt - tV + 0.2) / 0.6));
-    hum(lerp(420, 600, push), G + 20, 0.92, P_(N4.jose, { focus: 'jos', eyes: 'wide', mouth: lt > tV ? 'shout' : 'o', arms: ['up', 'up'], lean: 0.12 * push, walk: push > 0 && push < 1 ? 1.6 : 0 }));
-    for (let i = 0; i < 2; i++) hum([160, 300][i] + push * 80, G, 0.8, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: 'grin', arms: deal && i === 1 ? ['point', 'point'] : ['point', 'hold'], lean: 0.15 }));
+    if (sh === 1) {
+      const g = hum(540, G + 20, 1.0, P_(N4.jose, { focus: 'jos', eyes: 'happy', mouth: 'grin', arms: ['cheer', 'cheer'], jump: hop4(lt, 16, 8) }));
+      const m = EZ.back(clamp((lt - tP) / 0.3)); if (lt > tP) { const my = lerp(-200, g.head[1] + 150, m); cbLine([[g.head[0] - 60, my - 120], [g.head[0], my - 30], [g.head[0] + 60, my - 120]], { w: 10, c: '#e0403a' }); cbShape(cbP.ell(g.head[0], my, 62, 62), '#ffcf3a', { bb: [my - 62, my + 62], shade: 6, lw: 6 }); cbText('1º', g.head[0], my + 22, 64, { color: '#a8743f', stroke: 0 }); }
+      for (let i = 0; i < 2; i++) hum([170, 910][i], G + 40, 0.78, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: tk4(lt, 0.5, 6 + i), arms: ['cheer', 'hip'], flip: i === 1, jump: hop4(lt, 12, 7 + i * 2) }));
+      pow4(540, G - 520, lt, tP, 0.8);
+    } else {
+      s4Camel(930, 1300, 0.7, lt);
+      const toss = sh === 2 ? -Math.abs(Math.sin(lt * 7)) * 90 : 0;
+      hum(820, G - 20, 0.86, P_(C2.trader, { focus: 'mer', key: 'mer', eyes: 'happy', mouth: tk4(lt, 0.4, 4), arms: deal ? ['point', 'hold'] : ['hip', 'hold'], flip: true, hold: (hx, hy) => s5Bag(hx, hy + 80 + toss, 0.7, '#e8c14a', '$') }));
+      const push = EZ.o3(clamp((lt - tV + 0.1) / 0.35));
+      const jx = lerp(360, 600, push);
+      if (push > 0 && push < 1) { ctx.save(); ctx.globalAlpha = 0.8; for (let k = 0; k < 4; k++) cbLine([[jx - 180 - k * 30, G - 200 - k * 150], [jx - 480 - k * 50, G - 200 - k * 150]], { w: 10, c: '#ffffff' }); ctx.restore(); }
+      hum(jx, G + 20, 0.92, P_(N4.jose, { focus: 'jos', eyes: 'wide', mouth: lt > tV ? 'shout' : 'o', arms: ['up', 'up'], lean: 0.22 * push * (1 - push) * 4 + 0.1, walk: push > 0 && push < 1 ? 2.4 : 0 }));
+      for (let i = 0; i < 2; i++) hum([120, 270][i] + push * 120, G, 0.8, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: 'grin', arms: deal && i === 1 ? ['point', 'point'] : ['point', 'hold'], lean: 0.25, jump: deal ? hop4(lt, 14, 8 + i) : 0 }));
+      if (deal) { const R = RNG('j2c'); for (let k = 0; k < 12; k++) { const d = R.r(0, 0.4), u = lt - tI - d; if (u < 0 || u > 1.2) continue; n1Coin(700 + R.r(-1, 1) * 420 * u, G - 420 - 900 * u + 1300 * u * u, 0.6, u * 8 + k); } pow4(720, G - 420, lt, tI, 0.8, '#fff2a0'); }
+    }
   });
+  if (sh === 1 && lt > tP) fx(() => cbConfetti('j2', 30, -300));
+  if (deal) fx(() => bigText('IRMÃOS!', 540, 1150, 140, EZ.back(clamp((lt - tI + 0.1) / 0.25)), { rot: -0.05, color: '#ff8a7a' }));
   sign('JOSÉ', '= VENDIDO', lt, -1);
 });
 // ================================================================ 3 «…por vinte moedas de prata.»
-// a table: the merchant stacks the silver coins one by one, a counter races to 20; José rides off on the camel waving
+// 2 shots: the merchant FLIPS the coins one by one in arcs onto the table, the counter bounces at each one up to 20;
+// «prata»: silver flash, coin rain, José rides off on the camel waving
 scene('jose3', { z1: 0.85, ty: 950 }, (p, lt) => {
-  const tV = cue(p, 'vinte'), tP = cue(p, 'prata'), n = Math.min(20, Math.floor(clamp((lt - tV + 0.2) / 0.9) * 20));
-  pl(0.2, () => desert4(lt, ['#ff9a5a', '#ffc27a', '#ffe2b0']));
+  const tV = cue(p, 'vinte'), tP = cue(p, 'prata'), N = 20, dt = 0.055;
+  let n = 0; for (let k = 0; k < N; k++) if (lt > tV - 0.15 + k * dt + 0.2) n++;
+  pl(0.2, () => { if (lt > tP - 0.05) sunburst4(540, 760, lt, ['#dfe8f2', '#b8c8da'], 16); else desert4(lt, ['#ff9a5a', '#ffc27a', '#ffe2b0']); });
   pl(1, () => {
     s5Ground(1300, '#e8b06a', '#d89448', {});
-    const cx = lerp(900, 1250, EZ.i2(clamp((lt - tP) / 1.2)));
-    s4Camel(cx, 1180, 0.5, lt); hum(cx - 10, 980, 0.5, P_(N4.jose, { focus: null, eyes: 'teary', mouth: 'wavy', arms: ['wave', 'down'], noShadow: true }));
+    const cx = lerp(900, 1250, EZ.i2(clamp((lt - tP) / 1.0)));
+    s4Camel(cx, 1180, 0.5, lt); hum(cx - 10, 980, 0.5, P_(N4.jose, { focus: null, eyes: 'teary', mouth: 'wavy', arms: ['wave', 'down'], noShadow: true, jump: hop4(lt, 8, 10) }));
     cbShape(cbP.rr(160, 1120, 560, 40, 8), '#a8743f', { bb: [1120, 1160], shade: 6, lw: 5 }); for (const lx of [200, 680]) cbLine([[lx, 1160], [lx, 1300]], { w: 18, c: '#6a4a2a' });
-    for (let k = 0; k < n; k++) { const col = k % 4, row = Math.floor(k / 4); n1Coin(260 + col * 110, 1110 - row * 24, 0.7, 0); }
-    hum(440, G - 160, 0.7, P_(C2.trader, { focus: 'mer', key: 'mer', eyes: 'happy', mouth: tk4(lt, 0.5, 6), arms: [[1.0 + Math.sin(lt * 12) * 0.2, -0.4], 'hip'] }));
-    for (let i = 0; i < 2; i++) hum([110, 800][i], G + 60, 0.84, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: 'grin', arms: ['cheer', 'cheer'], flip: i === 1, jump: lt > tP ? hop4(lt, 12, 8 + i) : 0 }));
+    for (let k = 0; k < N; k++) { const col = k % 4, row = Math.floor(k / 4); coinArc4(lt, tV - 0.15 + k * dt, 0.2, 470, 880, 260 + col * 110, 1110 - row * 24, 0.7); }
+    hum(440, G - 160, 0.7, P_(C2.trader, { focus: 'mer', key: 'mer', eyes: 'happy', mouth: tk4(lt, 0.5, 6), arms: [[1.0 + Math.sin(lt * 24) * 0.35, -0.4], 'hip'] }));
+    for (let i = 0; i < 2; i++) hum([110, 800][i], G + 60, 0.84, P_(N4.bro(i), { focus: null, eyes: 'happy', mouth: 'grin', arms: ['cheer', 'cheer'], flip: i === 1, jump: hop4(lt, 12, 8 + i) }));
+    if (lt > tP) { n1CoinRain(lt, tP, 20, 80, 1000, 'j3'); pow4(440, 1000, lt, tP, 1.0, '#ffffff'); }
   });
-  if (n > 0) fx(() => cbText(n + ' MOEDAS', 540, 700, 110, { color: '#e8eef6', stroke: 16 }));
+  const bump = n > 0 && n < N ? 1 + 0.12 * (1 - mod((lt - tV + 0.05) / dt, 1)) : 1;
+  if (n > 0) fx(() => bigText(n + ' MOEDAS', 540, 690, 110 * bump, 1, { color: '#ffe27a' }));
   if (lt > tP - 0.05) fx(() => cbStamp('DE PRATA', 540, 840, 90, clamp((lt - tP + 0.05) / 0.25), '#7a8a9a', -0.1));
+  if (lt > tP - 0.05) flashOver(lt, tP - 0.05, 0.2, 0.5);
   sign('JOSÉ', '= VENDIDO', lt, -1);
 });
 // ================================================================ 4 «João: Deus é generoso.»

@@ -8,7 +8,7 @@
 //   • the same lists go to tools/sfx.py (renders/cuts.json) so every entrance and every hit has its sound.
 // =====================================================================
 const N3_HIT_WORDS = {
-  jose1: [['José', 2], ['vendido', 3]], jose2: [['vendido', 2], ['irmãos', 3]], jose3: [['vinte', 2], ['prata', 3]],
+  jose1: [['nome', 1], ['José', 3], ['você', 2], ['nome', 1, 1], ['vendido', 3]], jose2: [['primeiro', 2], ['José', 1], ['vendido', 3], ['próprios', 1], ['irmãos', 3]], jose3: [['vinte', 3], ['moedas', 2], ['prata', 3]],
   joao1: [['João', 1], ['generoso', 3]], joao2: [['Batista', 1], ['gafanhoto', 3], ['mel', 2]],
   antonio1: [['ninguém', 3], ['significa', 1]], antonio2: [['Santo', 1], ['cabeça', 2], ['baixo', 2]], antonio3: [['marido', 3], ['outros', 2]],
   francisco1: [['francês', 3]], francisco2: [['Papa', 1], ['argentino', 3]],
