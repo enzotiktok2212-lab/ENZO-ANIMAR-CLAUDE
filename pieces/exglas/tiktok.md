@@ -13,5 +13,5 @@ Herr Brandt zahlt übrigens immer noch jede Woche. 🫙
 (ES: Por cierto, el señor Brandt sigue pagando cada semana.)
 
 ## Portadas
-- `portada-1.jpg`: Tim delante del tarro gigante lleno de monedas, la campana sonando: «IN DIESER STADT · 1 € PRO EX».
-- `portada-2.jpg`: la lista del alcalde en la pantalla: Tim 3.650 € / ??? — «IN DIESER STADT · WER ZAHLT MEHR?».
+- `portada-1.jpg`: Tim con una moneda gigante delante del Ex-Glas lleno, burbuja DING!: «IN DIESER STADT · 1 € PRO EX · …und alle hören es» (…y todos lo oyen).
+- `portada-2.jpg`: noche en la fuente, Lena sonrojada con la moneda (+1 €) y Tim boquiabierto: «IN DIESER STADT · 3.650 € · …UND SIE?» (…¿y ella?). Fuente Titan One.
