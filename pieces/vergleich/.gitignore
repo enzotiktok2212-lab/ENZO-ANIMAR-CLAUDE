@@ -5,3 +5,8 @@ renders/
 partes-render/
 entrega/*.mp4
 node_modules
+node_modules/
+renders/
+review/
+review60/
+src/index.js
