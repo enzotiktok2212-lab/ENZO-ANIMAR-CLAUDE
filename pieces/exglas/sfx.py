@@ -540,9 +540,18 @@ for _a, _b in [('ahem', 'cough'), ('applause', 'clap'), ('barrier_slam', 'metal_
                ('wave', 'whoosh_soft'), ('whistle_ref', 'whistle')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# alias para exglas
+for _a, _b in [('aww', 'sigh'), ('bike_bell', 'door_bell'), ('breath_in', 'breath'), ('car_door', 'door_slam'), ('chatter', 'kids_chatter'), ('clock_cuckoo', 'cuckoo'),
+               ('counter_tick', 'r_tick'), ('crane_up', 'whoosh_up'), ('cutlery', 'dishes'), ('cymbal', 'bass_hit'), ('door_knock', 'knock'), ('fireplace', 'fire_crackle'),
+               ('footsteps_snow', 'steps_snow'), ('giggle', 'kids_laugh'), ('hairdryer', 'microwave'), ('hamster_wheel', 'squeak'), ('knife_chop', 'r_k_chop'), ('laugh_girl', 'laugh_f'),
+               ('letter', 'paper'), ('mic_feedback', 'ding_soft'), ('mic_tap', 'knock'), ('paper_crumple', 'r_paper'), ('paper_flutter', 'r_paper_sketchbook_page_flips'),
+               ('paper_unroll', 'r_paper_02'), ('party_music', 'party_horn'), ('plate_set', 'plate'), ('pop_cork', 'cork_pop'), ('scissors', 'r_k_knifeslice'), ('shout_name', 'shout_f'),
+               ('sigh_happy', 'sigh'), ('spotlight', 'bass_hit'), ('squeeze', 'hand_squeeze'), ('squirt', 'r_splash_01'), ('trash_can', 'trash_hit'), ('water_fountain', 'fountain'), ('zipper', 'jacket_zip')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 106.4
+    cues = json.load(open(cues_f)); DUR = 113.0
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)

@@ -8,7 +8,7 @@ shot(69.98, 'F', null, L => { markt(L, { night: true, stage: true }); put(kruger
   scrDraw('liste0', (c, w, h) => { txt(c, 'DIE LISTE', w / 2, h / 2 + 20, 120, '#ffd23f'); }); onBody(kruger, 14, .2, .1, 42, L.k, 11.5, .05); sh(V(-3, 0, -50), 18); ringFolk(L, 8, 4, 14, 58, { mode: 'talk' }); }, [[0, 'mic_tap', .4], [.4, 'crowd_murmur', .3]]);
 // 59 «die Liste vorgelesen,»: desenrolla un pergamino larguísimo que cae hasta el suelo del escenario
 shot(71.14, 'S', null, L => { markt(L, { night: true, stage: true }); put(kruger, -3.6, 2.6, -50.6, .25); actuar(kruger, 0, [[0, { aRx: 1.6, aRe: .5, aLx: 1.6, aLe: .5 }]], { T: L.T }); cara(kruger, L.T, { expr: 'determined', mouth: 'flat' });
-  POST.push(() => { kruger.root.updateMatrixWorld(true); const a = wpos(kruger.aR.hand), b = wpos(kruger.aL.hand); show(LISTE, (a.x + b.x) / 2, (a.y + b.y) / 2 - 1.6 - easeOut(clamp(L.lt / .5)) * .6, (a.z + b.z) / 2 + .6, .25, 1.1); });
+  POST.push(() => { kruger.root.updateMatrixWorld(true); const a = wpos(kruger.aR.hand), b = wpos(kruger.aL.hand); show(LISTE, (a.x + b.x) / 2, (a.y + b.y) / 2 - 2.4 - easeOut(clamp(L.lt / .5)) * .6, (a.z + b.z) / 2 + .6, .25, 1.1); });
   orb(L.k, V(-3.2, 7.6, -49.4), null, [9.5, .2, .05, 40], [8, .3, .04, 40]); sh(V(-3, 0, -50), 14); }, [[0, 'paper_unroll', .5], [.3, 'drumroll', .4]]);
 // 60 «wer am meisten bezahlt hat.»: la pantalla gigante: TOP-ZAHLER con un podio; la plaza murmura
 shot(72.10, 'Z', null, L => { markt(L, { night: true, stage: true }); put(kruger, -3.6, 2.6, -50.6, .25); actuar(kruger, 0, [[0, { aRx: 1.6, aRe: .5, aLx: 1.6, aLe: .5 }]], { T: L.T }); talk(kruger, L.T, 72.1, 73.2, 'talk');
@@ -53,11 +53,11 @@ shot(83.99, 'I', 'punch', L => { markt(L, { night: true }); lenaFuente(L); actua
   onFace(lena, 4.8, 0, 0, 38, L.k, 4.0); TINT = 'rgba(255,40,60,.10)'; }, [[0, 'boing', .4], [.2, 'steam', .45]]);
 // 71 «Sie hat gesagt,»: Lena habla con la mirada baja, retorciendo la bufanda
 shot(85.30, 'C', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .5 }); actuar(lena, 0, [[0, { aLx: 1.1, aLe: 1.6, aRx: 1.1, aRe: 1.6, aRz: .2 + Math.sin(L.T * 4) * .1, headX: .18 }]], { T: L.T }); talk(lena, L.T, 85.3, 87.3, 'shy');
-  bubble(lena, 'ICH HAB…', clamp((L.lt - .1) / .2), 2.4); onBody(lena, 10, -.2, .1, 42, L.k, 8.6, .1); sh(V(LX, 0, LZ), 12); }, [[0, 'cloth', .35], [.3, 'water_fountain', .25]]);
+  bubble(lena, 'ICH HAB…', clamp((L.lt - .1) / .2), 2.4); onBody(lena, 11, -.2, .1, 42, L.k, 9.6, .1, 4.4); sh(V(LX, 0, LZ), 12); }, [[0, 'cloth', .35], [.3, 'water_fountain', .25]]);
 // 72 «jeden einzelnen Tag von mir geredet.»: hojas de calendario que vuelan a su alrededor; JEDEN TAG
 shot(86.02, 'S', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .5 }); actuar(lena, 0, [[0, { aLx: 1.1, aLe: 1.6, aRx: 1.6, aRe: .6, aRz: -.3 }]], { T: L.T }); talk(lena, L.T, 86, 87.3, 'shy'); const h = hp(lena);
-  for (let i = 0; i < 6; i++) { const a = L.T * 1.6 + i * 1.05, y = ((L.lt * .9 + i * .17) % 1) * 4; badge3('tag', String(((Math.floor(L.lt * 12) + i * 47) % 31) + 1) + '.', h.clone().add(V(Math.cos(a) * 2.8, y - 1.6, Math.sin(a) * 1.4)), 1, .55); }
-  badge('big', 'JEDEN TAG', W / 2, H * .17, clamp((L.lt - .3) / .15), 1, 1); onBody(lena, 12, .1, .12, 44, L.k, 10, -.1); sh(V(LX, 0, LZ), 14); }, [[0, 'paper_flutter', .5], [.6, 'pop', .3]]);
+  for (let i = 0; i < 6; i++) { const a = L.T * 1.6 + i * 1.05, y = ((L.lt * .9 + i * .17) % 1) * 4; badge3('tag', String(((Math.floor(L.lt * 12) + i * 47) % 31) + 1) + '.', h.clone().add(V(Math.cos(a) * 3.8, y - 3.2, Math.sin(a) * 1.4)), 1, .5); }
+  badge('big', 'JEDEN TAG', W / 2, H * .17, clamp((L.lt - .3) / .15), 1, 1); onBody(lena, 14, .1, .12, 44, L.k, 12, -.1, 4.2); sh(V(LX, 0, LZ), 14); }, [[0, 'paper_flutter', .5], [.6, 'pop', .3]]);
 // 73 «Mit ihrer Mama,»: en su cuarto rosa, Lena le habla a su mamá, que pone los ojos en blanco con una taza de té
 shot(87.83, 'W', null, L => { zimmerL(L); put(lena, ZLX - 1.9, 0, -1, .5); put(mama, ZLX + 1.9, 0, -1.4, -.5); talk(lena, L.T, 87.8, 88.7, 'happy'); actuar(lena, 0, [[0, { aRx: 1.3, aRe: 1, aRz: -.2 + Math.sin(L.T * 6) * .15 }]], { T: L.T });
   actuar(mama, 0, [[0, { aLx: 1.2, aLe: 1.4, aRx: .5, headX: -.15 }]], { T: L.T }); cara(mama, L.T, { expr: 'tired', mouth: 'flat', eyes: 'up' }); nameTag(mama, 'MAMA', clamp((L.lt - .1) / .2));
@@ -71,7 +71,7 @@ shot(89.36, 'R', null, L => { haustuerS(L); put(lena, HTX - 1.6, 0, 3.4, .45); p
   orb(L.k, V(HTX + .4, 3.6, 4.2), null, [16, .1, .1, 44], [13.5, -.05, .1, 44]); sh(V(HTX, 0, 4), 16); }, [[0, 'yawn', .45], [.3, 'letter', .35]]);
 // 76 «Ich bin zu ihr rüber und habe gefragt,»: atravieso la multitud, que se aparta, hacia Lena en la fuente
 shot(90.48, 'S', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .9 }); cara(lena, L.T, { expr: 'shy', mouth: 'tight', blush: .7 }); const r = caminar(tim, L.lt, { x: lerp(-16, -23.8, easeInOut(clamp(L.lt / 1.3))), z: LZ + .6, ry: -PI / 2 + .3, speed: 1.4, T: L.T }); cara(tim, L.T, { expr: 'determined', mouth: 'flat' });
-  crowdAt(L, -20, 26, 10, 6, 13, 76, { mode: 'idle' }); spotOn(-22, 0, LZ, 800); orb(L.k, V(-21, 3.8, LZ), null, [22, .15, .14, 46], [19, .05, .12, 46]); sh(V(-22, 0, LZ), 18); }, [[0, 'footsteps_snow', .45], [.5, 'crowd_murmur', .3]]);
+  crowdAt(L, -20, 26, 10, 6, 13, 76, { mode: 'idle' }); spotOn(-22, 0, LZ, 800); const tx = lerp(-16, -23.8, easeInOut(clamp(L.lt / 1.3))); orb(L.k, V(tx - 1.6, 3.8, LZ), V(tx - 1.6, 3.8, LZ), [18, .15, .14, 46], [16, .05, .12, 46]); sh(V(-22, 0, LZ), 18); }, [[0, 'footsteps_snow', .45], [.5, 'crowd_murmur', .3]]);
 // 77 «wofür der eine Euro extra ist.»: frente a frente: yo señalo su moneda: WOFÜR +1 €?
 shot(92.02, 'C', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .75 }); put(tim, LX + 4, 0, LZ + .8, -1.15); cara(lena, L.T, { expr: 'shy', mouth: 'tight', blush: .7 }); actuar(lena, 0, [[0, { aRx: 1.3, aRe: 1.1 }]], { T: L.T });
   actuar(tim, 0, [[0, { aRx: 1.3, aRe: .3, aRz: .1 }]], { T: L.T }); talk(tim, L.T, 92, 93.1, 'talk'); bubble(tim, 'WOFÜR DER +1 €?', clamp((L.lt - .1) / .2), 2.4);
@@ -79,7 +79,7 @@ shot(92.02, 'C', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .75
   orb(L.k, V(LX + 2, 3.8, LZ + .4), null, [14, -.05, .1, 44], [12, .1, .1, 44]); sh(V(LX + 2, 0, LZ), 14); }, [[0, 'whoosh_soft', .3], [.3, 'coin_flip', .35]]);
 // 78 «Sie hat gesagt: Für das hier.»: ella sonríe tímida y me mira a los ojos: FÜR DAS HIER.
 shot(93.44, 'I', 'slow', L => { markt(L, { night: true }); lenaFuente(L, { ry: .75 }); put(tim, LX + 4, 0, LZ + .8, -1.15); talk(lena, L.T, 93.4, 94.7, 'shy', { blush: .9 }); actuar(lena, 0, [[0, { aRx: 1.3, aRe: 1.1, headX: -.05 }]], { T: L.T });
-  bubble(lena, 'FÜR DAS HIER.', clamp((L.lt - .7) / .2), 2.4); onFace(lena, 6, 0, 1.6, 40, L.k, 5); spotOn(LX + 2, 0, LZ, 700); }, [[0, 'heartbeat', .5], [.7, 'pop', .3]]);
+  bubble(lena, 'FÜR DAS HIER.', clamp((L.lt - .7) / .2), 2.4); onFace(lena, 6.6, -.4, 1.6, 40, L.k, 5.6); spotOn(LX + 2, 0, LZ, 700); }, [[0, 'heartbeat', .5], [.7, 'pop', .3]]);
 // 79 «Und dann hat sie vor allen laut»: se gira hacia la plaza y se pone las manos alrededor de la boca
 shot(95.00, 'W', null, L => { markt(L, { night: true }); lenaFuente(L, { ry: .1 }); put(tim, LX + 4, 0, LZ + .8, -1.15); actuar(lena, L.lt, [[0, {}], [.3, { aLx: 2.3, aLz: -.3, aLe: 1.9, aRx: 2.3, aRz: -.3, aRe: 1.9, lean: -.06, headX: -.1 }, { dur: .25 }]], { T: L.T }); cara(lena, L.T, { expr: 'determined', mouth: 'o' });
   cara(tim, L.T, { expr: 'shock', mouth: 'o' }); crowdAt(L, LX + 2, LZ - 4, 12, 9, 18, 79, { mode: 'idle' }); orb(L.k, V(LX + 2, 4, LZ), null, [20, .2, .12, 46], [17, .05, .1, 46]); sh(V(LX + 2, 0, LZ), 18); }, [[0, 'breath_in', .5], [.5, 'crowd_murmur', .3]]);
@@ -90,7 +90,7 @@ shot(96.15, 'Z', 'punch', L => { markt(L, { night: true }); lenaFuente(L, { ry: 
 shot(97.36, 'Z', 'punch', L => { markt(L, { night: true }); const d = ding(L.T, 97.36, 1.0); dingFX(d * 1.5, W / 2, H * .26, 1.2); orb(L.k, V(0, 16, 0), null, [30, .1, .25, 48], [36, .15, .3, 48], easeOut); sh(V(0, 0, 0), 30);
   badge('gold', '+1 €', W / 2, H * .62, clamp(L.lt / .1), 1, 1.1); }, [[0, 'ding_reveal', 1], [.03, 'bell_big', .8]]);
 // 82 «Die ganze Stadt hat gejubelt,»: la plaza estalla: todos saltan; en el centro Lena y yo abrazados
-shot(97.79, 'F', null, L => { markt(L, { night: true }); put(lena, LX + 1, 0, LZ, .35); put(tim, LX + 3, 0, LZ, -.35); for (const [c, s] of [[lena, 1], [tim, -1]]) { actuar(c, 0, [[0, { aLx: 1.6, aLz: s * -.4, aLe: .9, aRx: 1.6, aRz: s * .4, aRe: .9, headY: s * -.2 }]], { T: L.T }); cara(c, L.T, { expr: 'joy', mouth: 'smile', blush: .6 }); }
+shot(97.79, 'F', null, L => { markt(L, { night: true }); put(lena, LX + 1, 0, LZ, .35); put(tim, LX + 3, 0, LZ, -.35); for (const [c, s] of [[lena, 1], [tim, -1]]) { actuar(c, 0, [[0, { ...GEST.cheer, aLz: s > 0 ? .5 : -.1, aRz: s > 0 ? -.1 : .5, headY: s * .15, crouch: .04 + Math.sin(L.T * 12 + s) * .04 }]], { T: L.T }); cara(c, L.T, { expr: 'joy', mouth: 'open_smile', blush: .6 }); }
   crowdAt(L, LX + 2, LZ, 16, 5, 16, 82, { mode: 'cheer' }); confRain(V(LX + 2, 0, LZ), L.T, 60, 24, 20, 20); orb(L.k, V(LX + 2, 3.6, LZ), null, [14, 0, .15, 46], [17, .15, .2, 46]); sh(V(LX + 2, 0, LZ), 18); }, [[0, 'crowd_cheer', .65], [.2, 'confetti_pop', .45]]);
 // 83 «und über dem Marktplatz»: grúa: de nosotros hacia el cielo nocturno sobre la plaza
 shot(99.05, 'R', null, L => { markt(L, { night: true }); put(lena, LX + 1, 0, LZ, .35); put(tim, LX + 3, 0, LZ, -.35); for (const c of [lena, tim]) { actuar(c, 0, [[0, 'cheer']], { T: L.T }); cara(c, L.T, { expr: 'joy', mouth: 'open_smile' }); }
@@ -112,20 +112,20 @@ shot(104.48, 'Z', null, L => { markt(L, { night: true }); crowdAt(L, 0, 0, 34, 1
   badge('big', 'BESTE PARTY', W / 2, H * .17, clamp(L.lt / .15), 1, 1); orb(L.k, V(0, 8, 0), null, [56, -.3, .32, 50], [62, -.15, .36, 50]); sh(V(0, 0, 0), 60); }, [[0, 'fireworks', .6], [.3, 'crowd_cheer', .5]]);
 // 89 «Und jetzt haben Lena und ich zu Hause»: nuestro salón, de noche: Lena y yo acurrucados en el sofá con una manta
 shot(105.39, 'B', null, L => { wohnS(L); const a = sit(lena, WOX - 5.2, 2.8, -3.4, .15, L, { aRx: .8, aRe: 1.2, aRz: .3, headZ: -.15 }), b = sit(tim, WOX - 2.6, 2.8, -3.4, -.15, L, { aLx: .15, aLz: -.1, aLe: .2, headZ: .1 });
-  cara(lena, L.T, { expr: 'joy', mouth: 'smile', blush: .5 }); cara(tim, L.T, { expr: 'joy', mouth: 'smile' }); orb(L.k, V(WOX - 3.9, 3.4, -3), null, [15, .1, .1, 44], [12.5, -.05, .08, 44]); sh(V(WOX - 4, 0, -3), 14); }, [[0, 'fireplace', .4], [.4, 'cloth', .3]]);
+  cara(lena, L.T, { expr: 'joy', mouth: 'smile', blush: .5 }); cara(tim, L.T, { expr: 'joy', mouth: 'smile' }); orb(L.k, V(WOX - 3.9, 5.2, -3), null, [15, .1, .1, 44], [12.5, -.05, .08, 44]); sh(V(WOX - 4, 0, -3), 14); }, [[0, 'fireplace', .4], [.4, 'cloth', .3]]);
 // 90 «unser eigenes kleines Glas.»: en la estantería, nuestro tarrito con el lazo: UNSER GLAS
 shot(106.77, 'I', 'slow', L => { wohnS(L); show(KGLAS, WOX + 10, 7.6, -11.2, 0, 1.3); KGLAS.userData.setFill(.25); orb(L.k, V(WOX + 10, 9.2, -11.2), null, [9, -.1, .06, 40], [6.6, .05, .04, 40]); sh(V(WOX + 10, 0, -11), 10);
   badge('tag', 'UNSER GLAS', W / 2, H * .17, clamp((L.lt - .3) / .2), 1, .95); }, [[0, 'sparkle', .4], [.6, 'riser', .35]]);
 // 91 «Jedes Mal, wenn einer»: Lena me susurra algo bonito; me pongo rojo
 shot(108.31, 'W', null, L => { wohnS(L); sit(lena, WOX - 5.2, 2.8, -3.4, .45, L, { aRx: 1.8, aRe: 2, aRz: -.4, headY: .2 }); sit(tim, WOX - 2.6, 2.8, -3.4, -.2, L, {}); talk(lena, L.T, 108.3, 109.4, 'happy'); cara(tim, L.T, { expr: 'shy', mouth: 'smile', blush: 1.2 });
-  bubble(lena, 'DU BIST SÜSS.', clamp((L.lt - .2) / .2), 2.2); orb(L.k, V(WOX - 3.9, 3.8, -3.2), null, [14.5, .15, .08, 44], [13, .25, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'whisper', .45], [.5, 'aww', .35]]);
+  bubble(lena, 'DU BIST SÜSS.', clamp((L.lt - .2) / .2), 2.2); orb(L.k, V(WOX - 3.9, 5.4, -3.2), null, [14.5, .15, .08, 44], [13, .25, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'whisper', .45], [.5, 'aww', .35]]);
 // 92 «was Liebes über den anderen sagt,»: le contesto yo con un corazón; ella se ríe
 shot(109.44, 'S', null, L => { wohnS(L); sit(lena, WOX - 5.2, 2.8, -3.4, .2, L, {}); sit(tim, WOX - 2.6, 2.8, -3.4, -.45, L, { aRx: 1.2, aRe: .6 }); talk(tim, L.T, 109.4, 110.5, 'happy'); cara(lena, L.T, { expr: 'joy', mouth: 'open_smile', blush: .8 });
-  bubble(tim, 'DU AUCH. ♥', clamp((L.lt - .2) / .2), 2.2); badge3('heart', '♥', hp(lena).add(V(-1, 1.6 + (L.lt % 1) * 1.5, 0)), clamp(L.lt / .2), .6); orb(L.k, V(WOX - 3.9, 3.8, -3.2), null, [14.5, -.2, .08, 44], [13, -.3, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'laugh_girl', .4], [.4, 'pop', .3]]);
+  bubble(tim, 'DU AUCH. ♥', clamp((L.lt - .2) / .2), 2.2); badge3('heart', '♥', hp(lena).add(V(-1, 1.6 + (L.lt % 1) * 1.5, 0)), clamp(L.lt / .2), .6); orb(L.k, V(WOX - 3.9, 5.4, -3.2), null, [14.5, -.2, .08, 44], [13, -.3, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'laugh_girl', .4], [.4, 'pop', .3]]);
 // 93 «kommt ein Euro rein.»: una moneda cae dentro del tarrito, tintín; +1 €
 shot(111.02, 'Z', 'punch', L => { wohnS(L); show(KGLAS, WOX + 10, 7.6, -11.2, 0, 1.3); KGLAS.userData.setFill(.25 + clamp((L.lt - .4) / .4) * .5); const top = V(WOX + 10, 7.6 + 3.9, -11.2); coinArc(BIGCOIN, top.clone().add(V(-2.2, 2.4, 2)), top, 1.4, clamp(L.lt / .45)); BIGCOIN.scale.setScalar(.6);
   badge('gold', '+1 €', W / 2, H * .17, clamp((L.lt - .45) / .12), 1, 1); orb(L.k, V(WOX + 10, 9.4, -11.2), null, [8, .15, .06, 40], [7, .05, .05, 40]); sh(V(WOX + 10, 0, -11), 10); }, [[.4, 'coin_drop', .6], [.45, 'ding', .5]]);
 // 94 «Und es ist schon voll.»: el tarrito rebosa de monedas, nosotros dos detrás riéndonos; un último DING
 shot(111.94, 'F', null, L => { wohnS(L); show(KGLAS, WOX - 3.9, 1.2, .6, 0, 1.0); KGLAS.userData.setFill(1); sit(lena, WOX - 5.2, 2.8, -3.4, .25, L, { aRx: 1.4, aRz: -.5, aRe: .4 }); sit(tim, WOX - 2.6, 2.8, -3.4, -.25, L, { aLx: 1.4, aLz: -.5, aLe: .4 });
-  for (const c of [lena, tim]) cara(c, L.T, { expr: 'joy', mouth: 'open_smile', blush: .6 }); badge('gold', 'VOLL!', W / 2, H * .17, clamp((L.lt - .3) / .15), 1, 1.1);
-  orb(L.k, V(WOX - 3.9, 3.4, -2), null, [15, 0, .1, 44], [13.5, 0, .1, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'coins', .5], [.3, 'laugh_kid', .35], [.5, 'ding', .5]]);
+  for (const c of [lena, tim]) cara(c, L.T, { expr: 'joy', mouth: 'open_smile', blush: .6 }); badge('gold', 'VOLL!', W / 2, H * .13, clamp((L.lt - .3) / .15), 1, 1.1);
+  orb(L.k, V(WOX - 3.9, 4.6, -2), null, [16, 0, .1, 44], [14.5, 0, .1, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'coins', .5], [.3, 'laugh_kid', .35], [.5, 'ding', .5]]);

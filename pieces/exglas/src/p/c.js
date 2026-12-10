@@ -8,13 +8,13 @@ shot(44.91, 'Z', 'punch', L => { zimmerT(L); put(tim, ZTX + 2, 0, -1, -.2); actu
 // 41 «Ich habe mein Fahrrad verkauft,»: en la plaza le entrego mi bici azul a un chico; billetes; VERKAUFT
 shot(46.16, 'S', null, L => { markt(L); const b = EX[16]; put(tim, -24, 0, 16, .9); put(b, -19.6, 0, 16.8, -1.3); const k = clamp(L.lt / .8); show(RAD, lerp(-22.6, -20.6, k), 0, 17.6, PI / 2, 1);
   actuar(tim, L.lt, [[0, { aRx: 1.2, aRe: .3 }], [.7, { aRx: .3, headX: .2 }, { dur: .3 }]], { T: L.T }); cara(tim, L.T, { expr: 'sad', mouth: 'frown' }); actuar(b, L.lt, [[0, { aLx: 1.3, aLe: .4 }], [.5, { aRx: 1.6, aRe: .3, aLx: 1.2 }, { dur: .2 }]], { T: L.T }); grin(b, L.T);
-  billBurst(V(-21.8, 4.4, 16.6), 46.16 + .5, L.T, 10, .6); badge('green', 'VERKAUFT', W / 2, H * .17, clamp((L.lt - .4) / .15), 1, 1); orb(L.k, V(-21.8, 3.4, 16.6), null, [15, -.15, .1, 44], [13, .05, .1, 44]); sh(V(-22, 0, 16), 16); }, [[0, 'bike_bell', .5], [.5, 'cash_reg', .5], [.55, 'money_rain', .35]]);
+  billBurst(V(-21.8, 4.4, 16.6), 46.16 + .5, L.T, 10, .6); badge('green', 'VERKAUFT', W / 2, H * .17, clamp((L.lt - .4) / .15), 1, 1); orb(L.k, V(-22, 3.6, 16.4), null, [16, -.05, .12, 46], [14, .1, .1, 46]); sh(V(-22, 0, 16), 16); }, [[0, 'bike_bell', .5], [.5, 'cash_reg', .5], [.55, 'money_rain', .35]]);
 // 42 «meine geliebte PlayStation»: abrazo la consola llorando a moco tendido en mi cuarto
 shot(47.57, 'W', null, L => { zimmerT(L); put(tim, ZTX + 2, 0, -1, .1); actuar(tim, 0, [[0, { aLx: .9, aLz: .4, aLe: 1.5, aRx: .9, aRz: .4, aRe: 1.5, lean: .04, headZ: Math.sin(L.T * 6) * .08 }]], { T: L.T }); cara(tim, L.T, { expr: 'cry', mouth: 'wail' }); tears(tim, L.T);
   show(PS, ZTX + 2.1, .3, .9, PI / 2 - .2, .62); badge3('heart', '♥', hp(tim).add(V(1.6, 1.4 + (L.lt % .8), 0)), clamp(L.lt / .2), .6); onBody(tim, 11, .15, .14, 42, L.k, 9.4, -.05, 3.2); sh(V(ZTX + 2, 0, -1), 12); }, [[0, 'sob', .5], [.6, 'sniff', .4]]);
 // 43 «und sogar meine signierte Fußballkarte,»: primer plano de la carta dorada firmada que brilla; dedos que no la quieren soltar
-shot(48.91, 'F', 'slow', L => { zimmerT(L); put(tim, ZTX + 2, 0, -1, -.1); actuar(tim, 0, [[0, { aRx: 1.25, aRe: .9, aRz: -.4 }]], { T: L.T }); cara(tim, L.T, { expr: 'sad', mouth: 'frown' });
-  POST.push(() => { tim.root.updateMatrixWorld(true); attach(KARTE, tim.aR.hand, [0, -.95, .35], [-PI / 2 + .1, PI, 0], 1.1); });
+shot(48.91, 'F', 'slow', L => { zimmerT(L); put(tim, ZTX + 2, 0, -1, -.1); actuar(tim, 0, [[0, { aRx: .9, aRe: .9, aRz: -.5, aLx: .9, aLe: .9, aLz: -.5 }]], { T: L.T }); cara(tim, L.T, { expr: 'sad', mouth: 'frown' });
+  show(KARTE, ZTX + 2 - .2, 2.6, -1 + 1.6, -.1, 1.0);
   const h = hp(tim); for (let i = 0; i < 3; i++) badge3('gold', '✦', h.clone().add(V(-1.4 + i * 1.4, -1 + Math.sin(L.T * 4 + i) * .3, 1.4)), clamp((L.lt - i * .12) / .2), .5);
   badge('gold', 'SIGNIERT', W / 2, H * .17, clamp((L.lt - .3) / .2), 1, .9); onBody(tim, 9, -.15, .08, 40, L.k, 7.6, -.05, 3.6); sh(V(ZTX + 2, 0, -1), 12); }, [[0, 'sparkle', .5], [.5, 'paper', .35]]);
 // 44 «nur um das Glas weiter zu bezahlen.»: subido a una escalera meto un fajo de billetes por la ranura del tarro

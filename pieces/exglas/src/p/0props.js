@@ -13,7 +13,7 @@ const COINS2 = Array.from({ length: 40 }, () => { const m = cyl(.42, .42, .1, ma
 // monedas que salen de una mano y caen en arco hasta un punto (la ranura del tarro): k ∈ [0,1]
 function coinArc(m, a, b, h, k, spin = 12) { m.visible = k > 0 && k < 1; m.position.copy(arc(a, b, h, clamp(k))); m.rotation.set(k * spin, k * spin * .7, 0); }
 // destello «DING!» sobre el tarro + anillo de onda (2D)
-function dingFX(k, x = W / 2, y = H * .2, sc = 1) { if (k <= 0) return; FX2D.push(c => { const s = spring(clamp(1 - k) * 1.6 + .2) * sc * U; c.save(); c.translate(x, y); c.globalAlpha = Math.min(1, k * 2.2);
+function dingFX(k, x = W / 2, y = H * .2, sc = 1) { if (k <= 0) return; k = Math.min(k, 1); FX2D.push(c => { const s = spring(clamp(1 - k) * 1.6 + .2) * sc * U; c.save(); c.translate(x, y); c.globalAlpha = Math.min(1, k * 2.2);
   c.strokeStyle = '#fff6c0'; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, (1 - k) * 380 * U + 40, 0, 7); c.stroke(); c.scale(s, s); c.rotate(-.08);
   c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283, rr = i % 2 ? 100 : 150; c.lineTo(Math.cos(a) * rr * 1.3, Math.sin(a) * rr * .8); } c.closePath(); c.fillStyle = '#ffd23f'; c.fill(); c.lineWidth = 10; c.strokeStyle = '#1a1a1a'; c.stroke();
   c.font = `700 84px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 16; c.strokeStyle = '#1a1a1a'; c.strokeText('DING!', 0, 4); c.fillStyle = '#ff3a3a'; c.fillText('DING!', 0, 4); c.restore(); }); }

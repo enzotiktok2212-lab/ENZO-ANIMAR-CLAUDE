@@ -2,7 +2,7 @@
 # python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-final.wav
 import sys, subprocess
 mix, snd, out = sys.argv[1:4]
-T = [0.0, 9.18, 17.37, 23.03, 33.06, 42.98, 49.16, 56.21, 63.97, 67.90, 76.97, 84.38, 89.76, 94.07, 99.13, 102.36]
+T = [0.0, 9.11, 17.93, 24.80, 34.87, 42.77, 52.46, 61.63, 69.98, 76.55, 85.30, 93.44, 101.28, 108.31]
 gaps = [b - a for a, b in zip(T, T[1:])]; assert max(gaps) <= 11, gaps
 f = ';'.join(f'[1:a]adelay={int(t*1000)}|{int(t*1000)},volume=-4.5dB[m{i}]' for i, t in enumerate(T))
 f += ';' + ''.join(f'[m{i}]' for i in range(len(T))) + f'amix=inputs={len(T)}:normalize=0[mk];[0:a][mk]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8,volume=-1.4dB[o]'
