@@ -19,3 +19,17 @@ function dingFX(k, x = W / 2, y = H * .2, sc = 1) { if (k <= 0) return; FX2D.pus
   c.font = `700 84px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 16; c.strokeStyle = '#1a1a1a'; c.strokeText('DING!', 0, 4); c.fillStyle = '#ff3a3a'; c.fillText('DING!', 0, 4); c.restore(); }); }
 // rótulo de nombre (cinta)
 const nameTag = (ch, t, k, dy = 2.9) => badge3('tag', t, hp(ch).add(V(0, dy * (ch.spec.scale || 1), 0)), k, .9);
+// lanzar una moneda al tarro: t0 = instante (abs) en que sale de la mano; dur = vuelo. Pose de lanzamiento con anticipación.
+function throwPose(ch, L, t0, extra = {}) { actuar(ch, L.T - t0, [[-9, { aRx: .35, aRz: .1, aRe: .7, ...extra }], [-.32, { aRx: -.7, aRz: .2, aRe: 1.5, lean: -.12, twist: .25, headX: -.15, ...extra }, { dur: .26 }], [0, { aRx: 2.5, aRz: -.1, aRe: .15, lean: .14, twist: -.2, headX: -.25, ...extra }, { dur: .14 }], [.45, { aRx: 1.2, aRz: .1, aRe: .5, lean: .04, headX: -.2, ...extra }, { dur: .4 }]], { T: L.T }); }
+function throwCoin(ch, L, t0, dur = .8, h = 6, o = {}) { const lt = L.T - t0; throwPose(ch, L, t0, o.extra || {}); const m = o.m || BIGCOIN;
+  POST.push(() => { ch.root.updateMatrixWorld(true); if (lt < 0) { attach(m, ch.aR.hand, [0, -.75, .2], [0, 0, 0], o.s ?? 1.3); return; } const a = o.from || hp(ch).add(V(0, 1.2, 0)), b = o.to || glasTop(); if (m.parent !== scene) { m.parent.remove(m); scene.add(m); } m.scale.setScalar(o.s ?? 1.3); coinArc(m, a, b, h, lt / dur, 14); });
+  return clamp(lt / dur); }
+// varias monedas en chorro de a → b (k global), n monedas desfasadas
+function coinStream(a, b, k0, n = 12, h = 4, from = 0, sp = .5) { for (let i = 0; i < n; i++) { const m = COINS2[(from + i) % COINS2.length]; const k = (k0 - i * .06) / sp; if (k <= 0 || k >= 1) continue; m.scale.setScalar(1); coinArc(m, a.clone().add(V(Math.sin(i * 2.1) * .4, 0, Math.cos(i * 1.7) * .4)), b, h, k, 10 + i); } }
+// gente alrededor del tarro (anillo), mirando hacia él o hacia cámara
+const ringFolk = (L, n = 10, r0 = 13, r1 = 22, seed = 1, o = {}) => crowdAt(L, 0, 0, n, r0, r1, seed, { mode: 'walk', ...o });
+// fuegos artificiales: ráfagas esféricas de chispas que se abren, caen y se apagan; cada centro se repite cada `per` s
+const FWC = [0xff4a5a, 0xffd23f, 0x5ad8ff, 0x8aff6a, 0xff7ad8, 0xffffff];
+const FWP = Array.from({ length: 4 }, (_, b) => Array.from({ length: 46 }, (_, i) => P_(sphere(.6, new THREE.MeshBasicMaterial({ color: FWC[(b * 2 + (i % 3)) % FWC.length], toneMapped: false }), scene, 0, 0, 0, 6, 4))));
+function fireworks(L, centers, t0 = 0, per = 1.3) { centers.forEach((c, b) => { const t = ((L.T - t0 - b * .45) % per + per) % per; const R = 26 + b * 4; FWP[b % 4].forEach((s, i) => { const r = RNG(i * 7 + b * 31); const th = r() * 6.283, ph = Math.acos(2 * r() - 1); const v = R * (.85 + r() * .3);
+  const e = 1 - Math.exp(-t * 3.2); s.visible = t < per * .95; s.position.set(c[0] + Math.sin(ph) * Math.cos(th) * v * e, c[1] + Math.cos(ph) * v * e - t * t * 6, c[2] + Math.sin(ph) * Math.sin(th) * v * e); s.scale.setScalar(Math.max(.05, (1 - t / per) * 1.4)); }); }); }
