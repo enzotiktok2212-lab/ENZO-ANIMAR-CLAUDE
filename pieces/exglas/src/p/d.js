@@ -112,20 +112,20 @@ shot(104.48, 'Z', null, L => { markt(L, { night: true }); crowdAt(L, 0, 0, 34, 1
   badge('big', 'BESTE PARTY', W / 2, H * .17, clamp(L.lt / .15), 1, 1); orb(L.k, V(0, 8, 0), null, [56, -.3, .32, 50], [62, -.15, .36, 50]); sh(V(0, 0, 0), 60); }, [[0, 'fireworks', .6], [.3, 'crowd_cheer', .5]]);
 // 89 «Und jetzt haben Lena und ich zu Hause»: nuestro salón, de noche: Lena y yo acurrucados en el sofá con una manta
 shot(105.39, 'B', null, L => { wohnS(L); const a = sit(lena, WOX - 5.2, 2.8, -3.4, .15, L, { aRx: .8, aRe: 1.2, aRz: .3, headZ: -.15 }), b = sit(tim, WOX - 2.6, 2.8, -3.4, -.15, L, { aLx: .15, aLz: -.1, aLe: .2, headZ: .1 });
-  cara(lena, L.T, { expr: 'joy', mouth: 'smile', blush: .5 }); cara(tim, L.T, { expr: 'joy', mouth: 'smile' }); orb(L.k, V(WOX - 3.9, 5.2, -3), null, [15, .1, .1, 44], [12.5, -.05, .08, 44]); sh(V(WOX - 4, 0, -3), 14); }, [[0, 'fireplace', .4], [.4, 'cloth', .3]]);
+  cara(lena, L.T, { expr: 'joy', mouth: 'smile', blush: .5 }); cara(tim, L.T, { expr: 'joy', mouth: 'smile' }); orb(L.k, V(WOX - 3.9, 6.6, -3), null, [14, .1, .02, 44], [12, -.05, .02, 44]); sh(V(WOX - 4, 0, -3), 14); }, [[0, 'fireplace', .4], [.4, 'cloth', .3]]);
 // 90 «unser eigenes kleines Glas.»: en la estantería, nuestro tarrito con el lazo: UNSER GLAS
 shot(106.77, 'I', 'slow', L => { wohnS(L); show(KGLAS, WOX + 10, 7.6, -11.2, 0, 1.3); KGLAS.userData.setFill(.25); orb(L.k, V(WOX + 10, 9.2, -11.2), null, [9, -.1, .06, 40], [6.6, .05, .04, 40]); sh(V(WOX + 10, 0, -11), 10);
   badge('tag', 'UNSER GLAS', W / 2, H * .17, clamp((L.lt - .3) / .2), 1, .95); }, [[0, 'sparkle', .4], [.6, 'riser', .35]]);
 // 91 «Jedes Mal, wenn einer»: Lena me susurra algo bonito; me pongo rojo
 shot(108.31, 'W', null, L => { wohnS(L); sit(lena, WOX - 5.2, 2.8, -3.4, .45, L, { aRx: 1.8, aRe: 2, aRz: -.4, headY: .2 }); sit(tim, WOX - 2.6, 2.8, -3.4, -.2, L, {}); talk(lena, L.T, 108.3, 109.4, 'happy'); cara(tim, L.T, { expr: 'shy', mouth: 'smile', blush: 1.2 });
-  bubble(lena, 'DU BIST SÜSS.', clamp((L.lt - .2) / .2), 2.2); orb(L.k, V(WOX - 3.9, 5.4, -3.2), null, [14.5, .15, .08, 44], [13, .25, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'whisper', .45], [.5, 'aww', .35]]);
+  bubble(lena, 'DU BIST SÜSS.', clamp((L.lt - .2) / .2), 2.2); orb(L.k, V(WOX - 3.9, 6.6, -3.2), null, [14, .15, .02, 44], [12.5, .25, .02, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'whisper', .45], [.5, 'aww', .35]]);
 // 92 «was Liebes über den anderen sagt,»: le contesto yo con un corazón; ella se ríe
 shot(109.44, 'S', null, L => { wohnS(L); sit(lena, WOX - 5.2, 2.8, -3.4, .2, L, {}); sit(tim, WOX - 2.6, 2.8, -3.4, -.45, L, { aRx: 1.2, aRe: .6 }); talk(tim, L.T, 109.4, 110.5, 'happy'); cara(lena, L.T, { expr: 'joy', mouth: 'open_smile', blush: .8 });
-  bubble(tim, 'DU AUCH. ♥', clamp((L.lt - .2) / .2), 2.2); badge3('heart', '♥', hp(lena).add(V(-1, 1.6 + (L.lt % 1) * 1.5, 0)), clamp(L.lt / .2), .6); orb(L.k, V(WOX - 3.9, 5.4, -3.2), null, [14.5, -.2, .08, 44], [13, -.3, .06, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'laugh_girl', .4], [.4, 'pop', .3]]);
+  bubble(tim, 'DU AUCH. ♥', clamp((L.lt - .2) / .2), 2.2); badge3('heart', '♥', hp(lena).add(V(-1, 1.6 + (L.lt % 1) * 1.5, 0)), clamp(L.lt / .2), .6); orb(L.k, V(WOX - 3.9, 6.6, -3.2), null, [14, -.2, .02, 44], [12.5, -.3, .02, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'laugh_girl', .4], [.4, 'pop', .3]]);
 // 93 «kommt ein Euro rein.»: una moneda cae dentro del tarrito, tintín; +1 €
 shot(111.02, 'Z', 'punch', L => { wohnS(L); show(KGLAS, WOX + 10, 7.6, -11.2, 0, 1.3); KGLAS.userData.setFill(.25 + clamp((L.lt - .4) / .4) * .5); const top = V(WOX + 10, 7.6 + 3.9, -11.2); coinArc(BIGCOIN, top.clone().add(V(-2.2, 2.4, 2)), top, 1.4, clamp(L.lt / .45)); BIGCOIN.scale.setScalar(.6);
   badge('gold', '+1 €', W / 2, H * .17, clamp((L.lt - .45) / .12), 1, 1); orb(L.k, V(WOX + 10, 9.4, -11.2), null, [8, .15, .06, 40], [7, .05, .05, 40]); sh(V(WOX + 10, 0, -11), 10); }, [[.4, 'coin_drop', .6], [.45, 'ding', .5]]);
 // 94 «Und es ist schon voll.»: el tarrito rebosa de monedas, nosotros dos detrás riéndonos; un último DING
 shot(111.94, 'F', null, L => { wohnS(L); show(KGLAS, WOX - 3.9, 1.2, .6, 0, 1.0); KGLAS.userData.setFill(1); sit(lena, WOX - 5.2, 2.8, -3.4, .25, L, { aRx: 1.4, aRz: -.5, aRe: .4 }); sit(tim, WOX - 2.6, 2.8, -3.4, -.25, L, { aLx: 1.4, aLz: -.5, aLe: .4 });
   for (const c of [lena, tim]) cara(c, L.T, { expr: 'joy', mouth: 'open_smile', blush: .6 }); badge('gold', 'VOLL!', W / 2, H * .13, clamp((L.lt - .3) / .15), 1, 1.1);
-  orb(L.k, V(WOX - 3.9, 4.6, -2), null, [16, 0, .1, 44], [14.5, 0, .1, 44]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'coins', .5], [.3, 'laugh_kid', .35], [.5, 'ding', .5]]);
+  orb(L.k, V(WOX - 3.9, 5.6, -2), null, [12.6, 0, .04, 46], [11.4, 0, .04, 46]); sh(V(WOX - 4, 0, -3), 12); }, [[0, 'coins', .5], [.3, 'laugh_kid', .35], [.5, 'ding', .5]]);
