@@ -25,7 +25,73 @@ regra que o espectador confere no próprio nome → fecho que volta ao gancho �
 | meio | lista cansando | piadas fortes logo depois do gancho (Luís rei com 4 anos, São Marcos debaixo do porco), par rápido «plano de saúde» |
 | fim | — | a regra «-berto» todo mundo confere no próprio nome/no do pai + loop no elefante + pergunta direta |
 
-## Roteiro v1 (vigente, 2026-12-10)
+## Roteiro v2 (vigente, 2026-12-10) — metade homens, metade mulheres
+
+Correção do usuário sobre a v1: não gostou; tem que ter **metade nomes de homens e metade de mulheres**, com **dados
+interessantes que façam a pessoa dizer «sim, é verdade / eu também»** (coisas que o espectador reconhece na vida real:
+a Márcia brava, a Bruna loira, a Ana com nome de vó). 8 masculinos (Lucas, Luís, Marcos, Gabriel, Rafael, Bruno,
+Eduardo, Felipe) e 8 femininos (Ana, Márcia, Fernanda, Bruna, Larissa, Juliana, Luciana, Mariana), alternando.
+Regra do fim trocada: «E as -anas?» (Mariana não é Maria + Ana: é «a do Mário»). Gancho novo: Ana = nome de vó.
+
+### Texto pra colar no ElevenLabs (v3, com tags)
+
+[deadpan] Se o seu nome é Ana, você tem nome de vó. [mischievously] A Ana mais famosa da história… [deadpan] é a avó de Jesus.
+
+[amused] Lucas: elefante. [informative] Os romanos viram o primeiro elefante na Lucânia… [deadpan] e chamaram de «boi lucano».
+
+[dramatic] Márcia: a guerreira de Marte. [deadpan] Ou seja… nunca discuta com uma Márcia.
+
+[amused] Luís: guerreiro famoso. [deadpan] E o Luís Quatorze virou rei da França… com quatro anos.
+
+[impressed] Fernanda: a ousada. [short pause] [mischievously] Sim, igual aquele Fernando que ganhou uma ilha do rei… [deadpan] e nunca pisou lá.
+
+[mischievously] Marcos: o de Marte. [informative] E o corpo do São Marcos foi roubado do Egito… [deadpan] escondido debaixo de carne de porco.
+
+[amused] Gabriel: Deus é forte. Rafael: Deus cura. [deadpan] Juntando os dois… plano de saúde.
+
+[amused] Bruno: o moreno. Bruna: a morena. [deadpan] E metade das Brunas… é loira.
+
+[warm] Eduardo: o guardião da riqueza. [deadpan] E o rei Eduardo Oito largou a coroa inteira… pra casar com uma divorciada.
+
+[playful] Larissa: uma cidade grega. [deadpan] Desculpa… você tem nome de endereço.
+
+[amused] Felipe: amigo dos cavalos. [impressed] E tem um país inteiro com o nome dele… [deadpan] as Filipinas.
+
+[excited] E as «anas»? Juliana: a do Júlio. Luciana: a do Lúcio. [impressed] E Mariana nem é Maria mais Ana… [deadpan] é a do Mário.
+
+[warm] Então milhões de brasileiras são… «a do fulano». [short pause] [deadpan] E mais de três milhões… têm nome de vó.
+
+[curious] E qual é o teu nome?
+
+### Placas / cenas (v2)
+| Nome | Placa | Cena |
+|---|---|---|
+| Ana (gancho) | ANA = NOME DE VÓ? | quadro 0: vovó Ana de coque e tricô na cadeira de balanço, o netinho com auréola no colo |
+| Lucas | LUCAS = ELEFANTE | elefante de guerra entra na aldeia romana; legionário aponta: «BOI?» |
+| Márcia | MÁRCIA = GUERREIRA DE MARTE | Márcia de capacete romano e chinelo na mão; o marido recua |
+| Luís | LUÍS = GUERREIRO FAMOSO | menino de 4 anos de coroa e peruca no trono, pés balançando |
+| Fernanda | FERNANDA = A OUSADA | Fernanda de óculos escuros; atrás, Fernando de pijama guardando o mapa da ilha na gaveta |
+| Marcos | MARCOS = O DE MARTE | mercadores venezianos passam com cesto de presunto; o guarda tapa o nariz |
+| Gabriel + Rafael | DEUS É FORTE · DEUS CURA | dois anjos → cartão «PLANO DE SAÚDE» com asas no logo |
+| Bruno + Bruna | O MORENO · A MORENA | casal moreno → Bruna tira a touca: loiríssima, com tinta na pia |
+| Eduardo | EDUARDO = GUARDIÃO DA RIQUEZA | rei larga a coroa na almofada e sai de braço com a noiva americana |
+| Larissa | LARISSA = CIDADE GREGA | Larissa olhando o mapa da Grécia com um alfinete no nome dela; carteiro entregando carta pra «Larissa» cidade |
+| Felipe | FELIPE = AMIGO DOS CAVALOS | Felipe abraçado ao cavalo → mapa com «FILIPINAS» acendendo |
+| -ana | JULIANA · LUCIANA · MARIANA = «A DO FULANO» | três moças com crachá: «DO JÚLIO», «DO LÚCIO», «DO MÁRIO»; Mário acenando todo orgulhoso |
+| Fecho | E O SEU? | volta à vovó Ana tricotando, piscando pra câmera |
+
+### Fatos novos da v2
+- Ana: hebraico Hannah, «graça». Santa Ana é, pela tradição (Protoevangelho de Tiago), a mãe de Maria, ou seja, avó de
+  Jesus. Ana: ~3,1 milhões no Censo 2010 (2º feminino).
+- Márcia: feminino de Márcio/Marcos, ligado a Marte, deus da guerra.
+- Fernanda: feminino de Fernando, germânico com nanth, «ousadia». Fernão de Loronha recebeu a ilha (1504) e, pelos
+  relatos, nunca foi lá.
+- Bruna: feminino de Bruno, germânico brun, «marrom/moreno».
+- Larissa: nome de cidade da Tessália (Grécia); larissa = «fortaleza/cidadela» em grego antigo pré-helênico.
+- -ana: sufixo latino -ianus/-iana, «pertencente a»: Juliana (Iuliana, da família de Júlio), Luciana (Luciana, de
+  Lúcio), Mariana (Mariana, de Mário). Fora Ana e Larissa/Márcia/Fernanda, os outros fatos estão na lista da v1.
+
+## Roteiro v1 (substituído)
 
 ### Texto pra colar no ElevenLabs (v3, com tags) — ~215 palavras ≈ 73 s
 
