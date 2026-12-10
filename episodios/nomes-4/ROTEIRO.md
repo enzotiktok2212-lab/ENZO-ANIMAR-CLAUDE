@@ -29,7 +29,60 @@ atravessava o mar a nado), Heitor (o que segura: segurou Troia e acabou arrastad
 | meio | lista cansando | piadas mais fortes logo depois do gancho (Guilherme, Otávio, Fábio/Cícero); um par rápido; «E os grandes?» é pergunta respondida na hora |
 | fim | — | a regra «-ardo» todo mundo confere no próprio nome + piada do Eduardo + loop no Enzo + pergunta direta |
 
-## Roteiro v2 (vigente, 2026-12-10) — colado na estrutura do Silva
+## Roteiro v3 (vigente, 2026-12-10) — nomes mais usados do Brasil
+
+Perguntas do usuário: «dura mais de 1 minuto?» e «tem os nomes mais usados do Brasil?».
+- Duração: o Nomes 3 v5 (~200 palavras) deu 74,9 s com a Will (tempo 1.05, pausas cortadas). Esta v3 tem ~195
+  palavras → ~70 s.
+- Os 20 masculinos mais comuns do Censo IBGE 2010 (José, João, Antônio, Francisco, Carlos, Paulo, Pedro, Lucas, Luiz,
+  Marcos, Luís, Gabriel, Rafael, Daniel, Marcelo, Bruno, Eduardo, Felipe, Raimundo, Rodrigo) já foram usados nos
+  Nomes 1–3, menos **Marcelo** e **Raimundo**. A v2 tinha muito nome de frequência média (Otávio, Caio, Cícero,
+  Wesley). A v3 entra com os mais comuns que sobraram — Marcelo, Raimundo, Fernando, Guilherme, Gustavo, Fábio,
+  Sebastião, Vinícius, Leonardo — e com os que mais se registram em bebês nos últimos anos (Enzo, Arthur, Bernardo),
+  que é a idade de quem assiste. Saem Otávio, Caio e Rita (guardados). Ordem: do mais usado ao menos usado depois do
+  gancho; 1 nome feminino (Amanda).
+
+### Texto pra colar no ElevenLabs (v3, com tags) — ~195 palavras ≈ 70 s
+
+[deadpan] Se o seu nome é Enzo, você tem nome de preso. [mischievously] O rei Enzo perdeu uma batalha na Itália… [deadpan] e passou vinte e três anos preso. Até morrer.
+
+[amused] Marcelo: Marquinhos. [deadpan] Nome de diminutivo.
+
+[warm] Raimundo: o protetor sábio. [informative] E o Drummond avisou: se ele se chamasse Raimundo, seria uma rima… [deadpan] não uma solução.
+
+[impressed] Fernando: o ousado. [mischievously] E o Fernando Pessoa… era várias pessoas.
+
+[amused] Guilherme: o do capacete. [deadpan] E o Guilherme, o Conquistador… no enterro, não coube no caixão.
+
+Gustavo: o cajado dos godos. [deadpan] Nome de bengala.
+
+[amused] Fábio: fava. Cícero: grão-de-bico. [deadpan] Os romanos davam nome de feira.
+
+[dramatic] Sebastião: o venerável. [informative] O rei Dom Sebastião sumiu numa batalha… [deadpan] e o povo passou séculos esperando ele voltar.
+
+[warm] Vinícius: o do vinho. [short pause] [impressed] Sim, aquele que casou nove vezes.
+
+[playful] Amanda: a que tem que ser amada. [deadpan] Não é pedido. É obrigação.
+
+Arthur: o urso. [short pause] [mischievously] E o rei Arthur… talvez nem tenha existido.
+
+[playful] Wesley: desculpa, nem era nome. [deadpan] Era endereço: «o pasto do oeste».
+
+[excited] E os grandes? Bernardo: urso forte. Leonardo: leão forte. Ricardo: poderoso e forte. [impressed] Esse «ardo» no final queria dizer «forte».
+
+[warm] Então milhões de brasileiros são… fortes. [short pause] [deadpan] E outros milhares… estão presos.
+
+[curious] E o seu? [playful] Comenta aqui.
+
+### Fatos novos da v3
+- Marcelo: latim Marcellus, diminutivo de Marcus («Marquinho»).
+- Raimundo: germânico Raginmund, ragin («conselho») + mund («proteção»). Drummond, «Poema de sete faces»: «Mundo
+  mundo vasto mundo, / se eu me chamasse Raimundo / seria uma rima, não seria uma solução.»
+- Fernando: germânico (visigodo) Fredenand, com nanth, «ousadia» (o primeiro elemento é discutido: «paz» ou
+  «viagem»). Fernando Pessoa escreveu com dezenas de heterônimos (Caeiro, Reis, Campos…).
+- Gustavo: sueco Gustav, provavelmente Gautr («gauta/godo») + stafr («cajado, bastão»).
+
+## Roteiro v2 (substituído) — colado na estrutura do Silva
 
 Pergunta do usuário: «está seguindo a estrutura do Silva?». Comparação com `pieces/sobrenomes/voice/script.txt`:
 
