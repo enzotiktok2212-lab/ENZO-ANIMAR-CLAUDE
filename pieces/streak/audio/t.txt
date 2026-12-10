@@ -1,26 +1,28 @@
-[  0.00-  2.86] In dieser Stadt haben alle schon Snapchat-Streaks außer uns.
-[  3.04-  4.70] Huss, huss, huss, huss, huss!
-[  4.94-  7.88] Denn hier wirst du sogar dafür bezahlt, deinen Snapchat-Streak zu halten.
-[  8.14- 11.38] Aber mein bester Freund tut so, als würde ihn jede Nachricht Geld kosten.
-[ 11.58- 12.90] Deshalb muss ich ihm immer zuerst schreiben.
-[ 13.18- 14.60] Und heute hat er mir nicht mal geantwortet.
-[ 14.78- 18.48] Hier bekommst du nämlich 2.000 Euro für jeden einzelnen Tag Snapchat-Streak.
-[ 18.64- 21.30] Und genau deshalb sind die mit den meisten Tagen längst millionär.
-[ 21.92- 25.34] Meine Oma und mein Opa zum Beispiel sind schon bei 1.480 Tagen.
-[ 25.68- 27.52] Und trotzdem schicken sie sich jeden Abend Videos,
-[ 27.76- 29.70] obwohl sie direkt nebeneinander auf dem Sofa sitzen.
-[ 29.70- 33.40] Sogar unser Papa Guy Rudi hat einen Snapchat-Streak mit dem Hund vom Nachbarn.
-[ 33.64- 37.28] Aber Vorsicht, wenn der Snapchat-Streak reißt, auch nur für einen einzigen Tag,
-[ 37.60- 39.74] dann nehmen sie dir alles weg, was du jemals verdient hast.
-[ 40.08- 41.44] Also bin ich sofort zu ihm gelaufen.
-[ 41.96- 43.02] Aber bei ihm zu Hause war niemand.
-[ 43.82- 45.66] Nur sein Handy lag auf der Treppe vor der Tür.
-[ 45.94- 47.56] Und auf dem Bildschirm stand eine Nachricht.
-[ 47.88- 50.64] Wenn du ihn wiedersehen willst, bricht deinen Snapchat-Streak.
-[ 50.90- 53.56] Das heißt, wenn ich ihn breche, verliere ich mein ganzes Geld.
-[ 53.88- 55.84] Aber wenn nicht, verliere ich meinen besten Freund.
-[ 55.84- 59.56] Einen Moment lang habe ich gezögert, denn ich wusste wirklich nicht, was ich wählen soll.
-[ 59.96- 62.06] Aber am Ende habe ich, glaube ich, das Richtige getan.
-[ 62.64- 65.64] Denn jetzt halte ich den Snapchat-Streak einfach selbst von seinem Handy aus.
-[ 66.36- 68.90] Und dadurch bin ich inzwischen einer der Reichsten der ganzen Stadt.
-[ 69.26- 71.54] Und mein Freund, der ist bis heute nicht aufgetaucht.
+[  0.00-  2.84] In dieser Stadt haben alle schon Snapchat-Streaks, außer uns.
+[  3.04-  4.42] Huss, huss, huss, huss, huss!
+[  4.68-  7.64] Denn hier wirst du sogar dafür bezahlt, deinen Snapchat-Streak zu halten.
+[  7.90- 11.14] Aber mein bester Freund tut so, als würde ihn jede Nachricht Geld kosten.
+[ 11.30- 12.64] Deshalb muss ich ihm immer zuerst schreiben.
+[ 12.92- 14.34] Und heute hat er mir nicht mal geantwortet.
+[ 14.52- 18.24] Hier bekommst du nämlich 2.000 Euro für jeden einzelnen Tag Snapchat-Streak.
+[ 18.40- 21.06] Und genau deshalb sind die mit den meisten Tagen längst Millionär.
+[ 21.62- 25.08] Meine Oma und mein Opa zum Beispiel sind schon bei 1.480 Tagen.
+[ 25.44- 27.26] Und trotzdem schicken sie sich jeden Abend Videos,
+[ 27.50- 29.44] obwohl sie direkt nebeneinander auf dem Sofa sitzen.
+[ 29.44- 33.14] Sogar unser Papa Guy Rudi hat einen Snapchat-Streak mit dem Hund vom Nachbarn.
+[ 33.38- 34.02] Aber Vorsicht!
+[ 34.40- 37.02] Wenn der Snapchat-Streak reist, auch nur für einen einzigen Tag,
+[ 37.32- 39.48] dann nehmen sie dir alles weg, was du jemals verdient hast.
+[ 39.82- 41.18] Also bin ich sofort zu ihm gelaufen.
+[ 41.70- 42.76] Aber bei ihm zu Hause war niemand.
+[ 43.64- 45.40] Nur sein Handy lag auf der Treppe vor der Tür.
+[ 45.68- 47.30] Und auf dem Bildschirm stand eine Nachricht.
+[ 47.60- 50.40] Wenn du ihn wiedersehen willst, bricht einen Snapchat-Streak.
+[ 50.62- 53.30] Das heißt, wenn ich ihn breche, verliere ich mein ganzes Geld.
+[ 53.62- 55.60] Aber wenn nicht, verliere ich meinen besten Freund.
+[ 55.92- 57.36] Einen Moment lang habe ich gezögert,
+[ 57.36- 59.32] denn ich wusste wirklich nicht, was ich wählen soll.
+[ 59.68- 61.80] Aber am Ende habe ich, glaube ich, das Richtige getan.
+[ 62.36- 65.42] Denn jetzt halte ich den Snapchat-Streak einfach selbst von seinem Handy aus.
+[ 66.04- 68.64] Und dadurch bin ich inzwischen einer der Reichsten der ganzen Stadt.
+[ 69.02- 71.28] Und mein Freund, der ist bis heute nicht aufgetaucht.
