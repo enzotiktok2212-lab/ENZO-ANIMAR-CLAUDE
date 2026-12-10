@@ -71,7 +71,7 @@ await loadPelos(['12254154663', '17266891295', '16081537394', '11268431947', '22
 const tim = makeTim(scene), lena = makeLenaX(scene), brandt = makeBrandt(scene), tw1 = makeTwin(scene, 0), tw2 = makeTwin(scene, 1), enzo = makeFriseur(scene), murat = makeDoener(scene), oma = makeOmaX(scene), mats = makeMatsX(scene), kruger = makeKrueger(scene), mama = makeMamaL(scene), post = makePostbote(scene);
 const WA = [];
 const pelo = (c, id, o = {}) => { const p = ponPelo(c, id, o); if (p && o.solid != null) p.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.map = null; m.material.color.setHex(o.solid); m.material.roughness = .7; m.material.needsUpdate = true; } }); return p; };
-pelo(tim, '12254154663', { scale: 1.06 }); pelo(lena, '17266891295', { scale: 1.08 }); pelo(mats, '11268431947', { solid: 0x1a1008, scale: 1.0, y: -.15 }); pelo(mama, '2283903158', { solid: 0x6a3a1a });
+pelo(tim, '12254154663', { scale: 1.06 }); { const pl = pelo(lena, '17266891295', { scale: 1.02, y: .32 }); if (pl) pl.position.z -= .14; } pelo(mats, '11268431947', { solid: 0x1a1008, scale: 1.0, y: -.15 }); pelo(mama, '2283903158', { solid: 0x6a3a1a });
 kitFace(tim, 'hero'); kitFace(lena, 'girl'); kitFace(brandt, 'mustache'); kitFace(tw1, 'kid'); kitFace(tw2, 'kid'); kitFace(enzo, 'mustache'); kitFace(murat, 'plain'); kitFace(oma, 'girl'); kitFace(mats, 'kid'); kitFace(kruger, 'plain'); kitFace(mama, 'girl'); kitFace(post, 'plain');
 const felix = tim;
 const EX = Array.from({ length: 28 }, (_, i) => makeExtra(scene, i + 40)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
