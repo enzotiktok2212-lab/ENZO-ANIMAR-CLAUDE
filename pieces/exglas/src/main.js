@@ -240,7 +240,7 @@ function markt(L, o = {}) { use('MP'); GL.setFill(o.fill ?? .62); MP.BU.g.visibl
 // campana del tarro: golpe en t0 (absoluto), oscila y se amortigua
 function ding(T, t0, amp = .55) { const d = T - t0; if (d < 0 || d > 2.5) return 0; const a = Math.sin(d * 22) * Math.exp(-d * 2.2) * amp; GL.bell.rotation.z = a; return Math.exp(-d * 3); }
 const glasTop = () => MP.GL.localToWorld(GL.slot.clone());
-function friseurS(L) { use('FR'); setEnv('warm', .45); inside(.95, 44); FILL.color.setRGB(1, .92, .8); }
+function friseurS(L) { use('FR'); setEnv('warm', .45); inside(1.3, 64); FILL.color.setRGB(1, .92, .8); }
 function doenerS(L) { use('DO'); setEnv('warm', .45); inside(1.0, 44); FILL.color.setRGB(1, .9, .76); DO.meat.rotation.y = L.T * 1.4; }
 function omaS(L) { use('OK'); setEnv('cafe', .5); inside(1.0, 42); FILL.color.setRGB(1, .9, .78); }
 function zimmerL(L) { use('ZL'); setEnv('room', .45); inside(.95, 38); }
@@ -405,6 +405,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { applyPose, hp, felix, renderer, composer, bloom, sun, grade, scene, camera };
+window.DBG = { oma, tim, applyPose, hp, felix, renderer, composer, bloom, sun, grade, scene, camera };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
