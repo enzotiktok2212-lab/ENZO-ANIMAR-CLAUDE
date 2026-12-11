@@ -2,6 +2,24 @@
 
 Portada: `pieces/haymitch/cover/portada.png` (1080×1920). Texto: "DIE ARENA HATTE EINE WAND · SO GEWANN HAYMITCH".
 
+## Descripción corta (formato de la referencia, recomendada para TikTok)
+
+Igual que el vídeo de referencia (Allegedly Canon): "La historia de Wiress en Los Juegos del Hambre #hungergames #canon #fanficedit #wiress".
+
+**Alemán (para tu vídeo):**
+
+Die Geschichte von Haymitch in den Hungerspielen #hungergames #canon #fanficedit #haymitch
+
+**Variante con palabra clave de búsqueda** (TikTok sugiere "wiress 49th hunger games" a partir del texto):
+
+Die Geschichte von Haymitch bei den 50. Hungerspielen #hungergames #canon #fanficedit #haymitch #50thhungergames
+
+**En inglés, por si lo subes también en inglés:**
+
+The story of Haymitch in the Hunger Games #hungergames #canon #fanficedit #haymitch
+
+(Crédito de sonidos en un comentario fijado: Sound effects: "Oculus Audio Pack 01" by Oculus VR, LLC, licensed under CC BY 4.0.)
+
 ## Títulos (elige uno)
 
 1. Die Arena hatte eine unsichtbare Wand… und Haymitch hat sie benutzt 😳
