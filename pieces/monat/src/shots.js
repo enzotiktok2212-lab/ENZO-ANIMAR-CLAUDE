@@ -11,7 +11,7 @@ function Sx(t0, o) { S(t0, { raise: 0, lift: 0, ...o }); }
 const WIDEC = (t0, t1, x = 540) => [[t0, x, 1262, 1.04], [t1, x, 1250, 1.1]];
 const MID = (t0, t1, x = 540) => [[t0, x, 1150, 1.55], [t1, x, 1140, 1.64]];
 const CU = (t0, t1, x = 540) => [[t0, x, 1065, 2.25], [t1, x, 1058, 2.38]];
-const XCU = (t0, t1, x = 540) => [[t0, x, 1020, 3.0], [t1, x, 1014, 3.15]];
+const XCU = (t0, t1, x = 540) => [[t0, x, 1050, 2.6], [t1, x, 1046, 2.72]];
 const PROP = (t0, t1, x = 540, y = 960, z0 = 1.0, z1 = 1.08) => [[t0, x, y, z0], [t1, x, y - 6, z1]];
 function popText(str, x, y, t0, size, col, rot = 0, rise = 0) { if (TT < t0) return; const k = springEase(TT - t0, 320, 12); ctx.save(); ctx.translate(x, y - (TT - t0) * rise); ctx.rotate(rot); ctx.scale(k, k); tText(str, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: size * 0.2, maxW: 980 }); ctx.restore(); }
 function info(str, t0, o = {}) { sticker(str, o.x ?? 540, o.y ?? 400, t0, { bg: o.bg ?? '#141026', fg: o.fg, size: o.size ?? 54, rot: o.rot ?? -0.03 }); }
@@ -87,8 +87,8 @@ const PED_J = (x, s = 1) => pedestal(x, FY + 20, s, () => euroCoinBig(0, -110, 9
 // 1 · "Drei Millionen Euro sofort." — the hook written big on frame one; the cash pallet on its pedestal, slam zoom
 Sx(0.0, { tr: 'cut', cam: [[0, 540, 1180, 2.6], [0.2, 540, 1180, 1.25], [1.56, 540, 1170, 1.32]], shake: [[0.2, 18, 0.35]],
   draw() { lounge(); pedestal(540, FY + 40, 1.25, () => cashPallet(0, 0, 1.25)); glow(540, 1200, 700, '#ffd77a', 0.25); cash('h1', 0.25, 26); },
-  ui() { const k = springEase(TT, 260, 12); ctx.save(); ctx.translate(540, 470); ctx.scale(k, k); ctx.rotate(-0.03);
-    fillRR(-480, -150, 960, 300, 36, 'rgba(10,14,30,0.94)'); tText('3 MILLIONEN SOFORT', 0, -58, 78, { color: '#5dffa0', shadow: false, maxW: 880 }); tText('ODER 1 € PRO SEKUNDE?', 0, 52, 70, { color: '#ffd23f', shadow: false, maxW: 880 }); ctx.restore(); },
+  ui() { const k = 1 + 0.04 * Math.sin(TT * 6); ctx.save(); ctx.translate(540, 500); ctx.scale(k, k); ctx.rotate(-0.03);
+    fillRR(-500, -190, 1000, 380, 40, 'rgba(10,14,30,0.94)'); tText('3 MILLIONEN SOFORT', 0, -78, 100, { color: '#5dffa0', shadow: false, maxW: 920 }); tText('ODER 1 € PRO SEKUNDE?', 0, 70, 92, { color: '#ffd23f', shadow: false, maxW: 920 }); ctx.restore(); },
   sfx: [[0.05, 'impact'], [0.25, 'cashCannon']] });
 // 2 · "Oder ein Euro pro Sekunde," — the coin on the other pedestal, spinning, +1 € ticks
 Sx(1.56, { tr: 'whipR', cam: PROP(1.56, 3.64, 540, 1300, 1.35, 1.48),
@@ -122,7 +122,7 @@ Sx(12.18, { tr: 'push', cam: PROP(12.18, 13.56, 540, 1080, 1.0, 1.06),
     const k = sprK(12.25, 300, 12); ctx.save(); ctx.translate(700, 1060); ctx.scale(k, k); octCal(0, 0, 0.72, 0); ctx.restore(); },
   ui() { stampMark('OKTOBER', 12.5, 540, 420, '#e8762f', 96, -0.1); }, sfx: [[12.28, 'thud'], [12.5, 'stamp']] });
 // 9 · "Warum ausgerechnet Oktober?" — Kevin, puzzled shrug, head tilted
-Sx(13.56, { tr: 'whipL', cam: CU(13.56, 15.26),
+Sx(13.56, { tr: 'whipL', cam: [[13.56, 540, 1120, 2.15], [15.26, 540, 1112, 2.25]],
   draw() { lounge(); kv(540, FY, 1.0, { pose: [[13.56, 'idle'], [13.75, 'shrug']], emo: [[13.56, 'confused']], tilt: 0.06 }); },
   ui() { popText('WARUM OKTOBER?', 540, 400, 13.7, 74, '#ffd23f', -0.03); }, sfx: [[13.7, 'boing']] });
 // 10 · "Wirst du schon sehen." — Jonas, sly: taps the side of his nose, eyes narrow
@@ -154,8 +154,8 @@ Sx(21.26, { tr: 'whipU', cam: PROP(21.26, 22.6, 540, 950, 1.0, 1.08), shake: [[2
   ui() { info('BZZZ!', 21.4, { y: 360, bg: '#ff3b4a' }); }, sfx: [[21.35, 'buzzPhone'], [21.85, 'buzzPhone'], [22.35, 'buzzPhone']] });
 // 16 · "jeden einzelnen." — Jonas holds up the wrist, notifications pile up beside him
 Sx(22.6, { tr: 'cut', cam: MID(22.6, 24.07),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[22.6, 'watchLook'], [23.4, { la: [1.1, -1.75], ra: [0.12, -0.14], hl: 'fist', tilt: -0.1 }]], emo: [[22.6, 'happy'], [23.4, 'laugh']], extras: { watchGlow: Math.abs(Math.sin(TT * 12)) } }); notifStack(780, 1100, 0.7, 8, 22.7); },
-  ui() { monthBar('1.', Math.floor(TT - 18.58) + 1, TT); }, sfx: [[22.7, 'notify'], [23.1, 'notify'], [23.5, 'notify']] });
+  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[22.6, 'watchLook'], [23.4, { la: [1.1, -1.75], ra: [0.12, -0.14], hl: 'fist', tilt: -0.1 }]], emo: [[22.6, 'happy'], [23.4, 'laugh']], extras: { watchGlow: Math.abs(Math.sin(TT * 12)) } }); },
+  ui() { monthBar('1.', Math.floor(TT - 18.58) + 1, TT); notifStack(740, 1180, 0.75, 8, 22.7); }, sfx: [[22.7, 'notify'], [23.1, 'notify'], [23.5, 'notify']] });
 // 17 · "Nach einer Stunde" — the wall clock: one o'clock
 Sx(24.07, { tr: 'spin', cam: PROP(24.07, 25.58, 540, 920, 1.0, 1.08),
   draw() { setJonasNight(); const u = clamp((TT - 24.07) / 1.2); dstClock(540, 920, 300, 0, u * 60); },
@@ -176,7 +176,7 @@ Sx(28.3, { tr: 'blinds', cam: WIDEC(28.3, 29.48),
   ui() { info('WÄHRENDDESSEN …', 28.4, { y: 380, bg: '#2c8a5a' }); }, sfx: [[28.35, 'footsteps'], [28.95, 'ding']] });
 // 21 · "im Porsche Zentrum." — the car under the spots, Kevin behind it, mouth open
 Sx(29.48, { tr: 'push', cam: PROP(29.48, 30.78, 540, 1180, 1.0, 1.06),
-  draw() { setPorsche(); kv(680, FY - 40, 0.9, { pose: [[29.48, 'headGrab']], emo: [[29.48, 'shock']], turn: -0.2 }); car911(520, FY + 60, 1.0, { col: '#c9ced8' }); sparkle(260, 1460, 1 + 0.2 * Math.sin(TT * 8)); },
+  draw() { setPorsche(); kv(540, FY - 60, 0.85, { pose: [[29.48, 'headGrab']], emo: [[29.48, 'shock']], turn: 0 }); car911(540, FY + 40, 1.25, { col: '#c9ced8' }); sparkle(260, 1460, 1 + 0.2 * Math.sin(TT * 8)); },
   ui() { info('PORSCHE ZENTRUM', 29.6, { y: 380, bg: '#111318' }); }, sfx: [[29.55, 'bling'], [29.7, 'gasp']] });
 // 22 · "Ein 911 Turbo S," — hero side view of the car, spots switching on one by one
 Sx(30.78, { tr: 'flash', cam: PROP(30.78, 31.9, 540, 1300, 1.12, 1.2),
@@ -187,13 +187,13 @@ Sx(31.9, { tr: 'zoomIn', cam: [[31.9, 340, 1600, 2.4], [33.58, 340, 1590, 2.6]],
   draw() { setPorsche(); car911(540, FY - 40, 1.15, { col: '#c9ced8', spin: (TT - 31.9) * 1.5 }); },
   ui() { info('VOLL AUSGESTATTET ✨', 32.0, { y: 380, bg: '#ffd23f', fg: '#121216' }); }, sfx: [[32.0, 'ratchet'], [32.6, 'sparkle']] });
 // 24 · "300.000 Euro." — Kevin leans on the car, the price flag slams, bills burst
-Sx(33.58, { tr: 'cut', cam: MID(33.58, 35.2, 560), punch: [[33.7, 0.1]], shake: [[33.7, 12, 0.3]],
-  draw() { setPorsche(); car911(560, FY + 120, 1.0, { col: '#c9ced8' }); kv(560, FY - 20, 0.98, { pose: [[33.58, 'leanCar'], [34.3, { la: [0.12, -0.14], ra: [1.3, -0.9], hr: 'hold' }]], emo: [[33.58, 'proud']], holdR: TT > 34.3 ? holdKey : null, turn: 0.1 }); cash('k24', 33.75, 18); },
+Sx(33.58, { tr: 'cut', cam: [[33.58, 540, 1250, 1.15], [35.2, 540, 1240, 1.22]], punch: [[33.7, 0.1]], shake: [[33.7, 12, 0.3]],
+  draw() { setPorsche(); kv(560, FY - 60, 0.95, { pose: [[33.58, 'leanCar'], [34.3, { la: [0.12, -0.14], ra: [1.3, -0.9], hr: 'hold' }]], emo: [[33.58, 'proud']], holdR: TT > 34.3 ? holdKey : null, turn: 0.1 }); car911(540, FY + 40, 1.1, { col: '#c9ced8' }); cash('k24', 33.75, 18); },
   ui() { priceFlag(540, 430, 1.0, '300.000 €', 33.7, { bg: '#ffffff' }); monthBar('1.', 6000, TT); }, sfx: [[33.7, 'cashReg'], [34.35, 'keys']] });
 // 25 · "In unter drei Sekunden auf hundert!" — inside the car: Kevin at the wheel, the speedo flies to 100
 Sx(35.2, { tr: 'whipR', cam: [[35.2, 540, 1080, 1.35], [37.26, 540, 1070, 1.42]], shake: [[35.3, 8, 1.8]],
-  draw() { carInterior(); kv(540, FY - 120, 1.0, { pose: [[35.2, 'wheel']], emo: [[35.2, 'grin']], noLegs: true, noShadow: true, lean: [[35.2, -0.1], [35.5, 0.02, 0.6]] }); steering(540, 1480, 1.0, Math.sin(TT * 3) * 0.08); speedo(820, 640, 0.6, clamp((TT - 35.35) / 2.7) * 100); },
-  ui() { popText('0 → 100 IN < 3 SEK.', 540, 360, 35.4, 64, '#ff3b3b', -0.03); }, sfx: [[35.25, 'engine'], [35.35, 'screech'], [36.2, 'whoosh']] });
+  draw() { carInterior(); kv(540, FY - 120, 1.0, { pose: [[35.2, 'wheel']], emo: [[35.2, 'grin']], noLegs: true, noShadow: true, lean: [[35.2, -0.1], [35.5, 0.02, 0.6]] }); steering(540, 1480, 1.0, Math.sin(TT * 3) * 0.08); },
+  ui() { speedo(790, 720, 0.55, clamp((TT - 35.35) / 2.7) * 100); popText('0 → 100 IN < 3 SEK.', 540, 360, 35.4, 64, '#ff3b3b', -0.03); }, sfx: [[35.25, 'engine'], [35.35, 'screech'], [36.2, 'whoosh']] });
 // 26 · "Und du brauchst dreieinhalb Tage," — Kevin on the phone to Jonas, mocking
 Sx(37.26, { tr: 'slash', cam: CU(37.26, 39.02),
   draw() { setPorsche(); car911(540, FY + 140, 0.9, { col: '#c9ced8' }); kv(540, FY, 1.0, { pose: [[37.26, 'phoneEar'], [38.2, { la: [0.6, -1.4], ra: [1.95, -3.95], hl: 'open', hr: 'hold', tilt: 0.1 }]], emo: [[37.26, 'laugh'], [38.2, 'smug']], holdR: holdPhone }); },
@@ -208,7 +208,7 @@ Sx(39.02, { tr: 'push', cam: MID(39.02, 40.7),
 // 28 · "Doch Jonas gibt keinen Cent aus." — Jonas closes a shop page on his laptop and leans back, arms behind head
 Sx(40.7, { tr: 'cut', cam: MID(40.7, 42.66),
   draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[40.7, { la: [0.6, -1.3], ra: [0.6, -1.3], hl: 'open', hr: 'open' }], [41.4, 'stretch']], emo: [[40.7, 'calm'], [41.4, 'happy']] }); },
-  ui() { stampMark('0 € AUSGEGEBEN', 41.0, 540, 420, '#2bff88', 80, -0.08); monthBar('2.', 140000, TT); }, sfx: [[41.0, 'stamp'], [41.45, 'breath']] });
+  ui() { stampMark('0 € AUSGEGEBEN', 41.0, 540, 480, '#2bff88', 80, -0.08); monthBar('2.', 140000, TT); }, sfx: [[41.0, 'stamp'], [41.45, 'breath']] });
 // 29 · "Er verdient einfach weiter." — the counter rolling on his monitor, Jonas sits relaxed (coins stream)
 Sx(42.66, { tr: 'zoomOut', cam: WIDEC(42.66, 43.9),
   draw() { setJonasNight({ wx: 160 }); jn(540, FY, 1.0, { pose: [[42.66, 'calm']], emo: [[42.66, 'smug']], turn: 0.1 }); for (let i = 0; i < 6; i++) { const tt = 42.7 + i * 0.2; if (TT > tt) coin(300 + i * 100, 900 - (TT - tt) * 300, 22, { sx: Math.cos((TT - tt) * 8) }); } },
@@ -226,9 +226,9 @@ Sx(46.78, { tr: 'push', cam: PROP(46.78, 47.94, 540, 960, 1.0, 1.06),
   draw() { setJonasNight(); octCal(540, 960, 1.05, Math.floor(clamp((TT - 46.8) / 1.0) * 7), { hi: 7 }); },
   ui() { info('NACH 1 WOCHE', 46.9, { y: 330, bg: '#e8762f' }); }, sfx: [[46.85, 'pencil'], [47.2, 'pencil'], [47.55, 'pencil']] });
 // 33 · "hat er schon über 600.000 Euro." — Jonas dancing with the watch up, big counter, bill rain
-Sx(47.94, { tr: 'flash', cam: WIDEC(47.94, 50.0),
+Sx(47.94, { tr: 'flash', cam: [[47.94, 540, 1180, 1.3], [50.0, 540, 1170, 1.38]],
   draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[47.94, 'cheer'], [48.5, { la: [2.3, 0.5], ra: [0.6, -1.6], hl: 'fist', hr: 'fist', crouch: 0.12 }], [48.9, 'cheer'], [49.3, { la: [0.6, -1.6], ra: [2.3, 0.5], hl: 'fist', hr: 'fist', crouch: 0.12 }]], emo: [[47.94, 'proud']], extras: { watchGlow: 1 } }); cash('j33', 48.1, 26); },
-  ui() { moneyCounter(540, 450, 0.95, fmtEur(lerp(86400, 604800, EZ.o3(clamp((TT - 48.0) / 1.4)))), 'JONAS · NACH 7 TAGEN'); }, sfx: [[48.1, 'moneyRain', 1.6], [49.4, 'cashReg']] });
+  ui() { moneyCounter(540, 470, 0.95, fmtEur(lerp(86400, 604800, EZ.o3(clamp((TT - 48.0) / 1.4)))), 'JONAS · NACH 7 TAGEN'); }, sfx: [[48.1, 'moneyRain', 1.6], [49.4, 'cashReg']] });
 
 // =====================================================================  KEVIN at the Adlon
 // 34 · "Kevin feiert trotzdem:" — champagne pops in the suite, Kevin raises the glass
@@ -236,7 +236,7 @@ Sx(50.0, { tr: 'ink', cam: MID(50.0, 51.4),
   draw() { setAdlon(); kv(540, FY, 1.0, { pose: [[50.0, 'idle'], [50.3, 'toast']], emo: [[50.0, 'proud']], holdR: holdGlass }); if (TT > 50.3) confetti('k34', 50.3, 30); },
   ui() { popText('PARTY!', 540, 400, 50.3, 90, '#ffd23f', -0.05); }, sfx: [[50.25, 'canOpen'], [50.4, 'glassClink']] });
 // 35 · "ein Wochenende in der" — the 911 pulls up in front of the Brandenburg Gate at night
-Sx(51.4, { tr: 'whipR', cam: PROP(51.4, 53.0, 540, 1240, 1.0, 1.06),
+Sx(51.4, { tr: 'whipR', cam: PROP(51.4, 53.0, 540, 1330, 1.1, 1.16),
   draw() { setBerlinNight(); const u = EZ.o3(clamp((TT - 51.4) / 1.1)); car911(lerp(-400, 540, u), FY + 40, 0.95, { col: '#c9ced8', lights: 1, spin: (1 - u) * 20, flip: 0 }); },
   ui() { info('BERLIN 🌙', 51.5, { y: 380, bg: '#141026' }); }, sfx: [[51.45, 'engine'], [52.4, 'skid']] });
 // 36 · "Präsidentensuite im Hotel Adlon in Berlin." — the suite: Kevin throws his arms open at the window
@@ -258,7 +258,7 @@ Sx(56.66, { tr: 'push', cam: PROP(56.66, 58.9, 540, 960, 1.0, 1.06),
 // 40 · "Das sind nur" — the sum: 31 × 86.400 =
 Sx(58.9, { tr: 'cut', cam: PROP(58.9, 60.7, 540, 960, 1.0, 1.04),
   draw() { setLounge(); dim(0.35); },
-  ui() { mathLine(59.0, [['31', '#e8762f'], ['×', '#ffffff'], ['86.400 €', '#5dffa0']], 760); popText('(1 Tag = 86.400 Sekunden)', 540, 900, 59.9, 40, '#cfd8ea'); }, sfx: [[59.0, 'pop'], [59.28, 'pop', 1.1], [59.56, 'pop', 1.2]] });
+  ui() { mathLine(59.0, [['31', '#e8762f', 120], ['×', '#ffffff', 100], ['86.400 €', '#5dffa0', 110]], 800); popText('(1 Tag = 86.400 Sekunden)', 540, 900, 59.9, 40, '#cfd8ea'); }, sfx: [[59.0, 'pop'], [59.28, 'pop', 1.1], [59.56, 'pop', 1.2]] });
 // 41 · "2.678.400 Euro." — the result, and Kevin's account beside it (still ahead)
 Sx(60.7, { tr: 'zoomIn', cam: PROP(60.7, 62.6, 540, 960, 1.0, 1.05), punch: [[60.85, 0.06]],
   draw() { setLounge(); dim(0.35); },
@@ -276,12 +276,12 @@ Sx(63.72, { tr: 'ink', cam: PROP(63.72, 65.0, 540, 960, 1.0, 1.06),
   draw() { setJonasNight(); octCal(540, 1000, 1.0, 24, { hi: 25 }); circ(840, 520, 60, '#f6f2dc'); },
   ui() { info('25. OKTOBER 🌙', 63.85, { y: 360, bg: '#141026' }); }, sfx: [[63.8, 'dun']] });
 // 44 · "…Oktober." — the city at night, the Adlon window lit, crickets
-Sx(65.0, { tr: 'cut', cam: PROP(65.0, 66.26, 540, 1100, 1.0, 1.05),
-  draw() { setBerlinNight(); car911(540, FY + 60, 0.8, { col: '#c9ced8' }); },
+Sx(65.0, { tr: 'cut', cam: PROP(65.0, 66.26, 540, 1330, 1.1, 1.16),
+  draw() { setBerlinNight(); car911(540, FY - 40, 1.0, { col: '#c9ced8' }); },
   sfx: [[65.05, 'crickets']] });
 // 45 · "Kevin schläft." — Kevin asleep in the big bed, hugging the pillow, Zzz
-Sx(66.26, { tr: 'cut', cam: PROP(66.26, 67.3, 480, 1300, 1.25, 1.32),
-  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 110, 0.9, { pose: [[66.26, 'sleep']], emo: [[66.26, 'calm']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 66.3); },
+Sx(66.26, { tr: 'cut', cam: PROP(66.26, 67.3, 500, 1470, 1.25, 1.32),
+  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 135, 0.9, { pose: [[66.26, 'sleep']], emo: [[66.26, 'calm']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 66.3); },
   sfx: [[66.3, 'snore']] });
 // 46 · "Und um drei Uhr" — the clock: 2:59 -> 3:00
 Sx(67.3, { tr: 'zoomIn', cam: PROP(67.3, 68.54, 540, 920, 1.0, 1.08),
@@ -296,8 +296,8 @@ Sx(70.28, { tr: 'flash', cam: PROP(70.28, 71.62, 540, 960, 1.0, 1.06), punch: [[
   draw() { setJonasNight(); dim(0.4); dstClock(540, 1000, 220, 2, 0); },
   ui() { bigNumber('+1 STUNDE', 540, 520, 70.35, 120, '#ffd23f'); }, sfx: [[70.35, 'impact']] });
 // 49 · "Für Kevin: eine Stunde mehr Schlaf." — Kevin turns over in bed, smiling in his sleep
-Sx(71.62, { tr: 'whipL', cam: PROP(71.62, 73.76, 480, 1300, 1.3, 1.38),
-  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 110, 0.9, { pose: [[71.62, 'sleep'], [72.4, { la: [1.2, -2.2], ra: [0.2, -0.3] }]], emo: [[71.62, 'calm'], [72.4, 'happy']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 71.7); },
+Sx(71.62, { tr: 'whipL', cam: PROP(71.62, 73.76, 500, 1470, 1.3, 1.38),
+  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 135, 0.9, { pose: [[71.62, 'sleep'], [72.4, { la: [1.2, -2.2], ra: [0.2, -0.3] }]], emo: [[71.62, 'calm'], [72.4, 'happy']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 71.7); },
   ui() { info('KEVIN: +1 STUNDE SCHLAF 😴', 71.7, { y: 380, bg: '#2c8a5a', size: 46 }); }, sfx: [[71.7, 'snore']] });
 // 50 · "Für Jonas:" — Jonas wide awake at his desk at 2 a.m., grinning in the monitor glow
 Sx(73.76, { tr: 'whipR', cam: MID(73.76, 75.1),
@@ -319,11 +319,11 @@ Sx(77.58, { tr: 'flash', cam: PROP(77.58, 79.0, 540, 1050, 1.0, 1.06),
   ui() { digitalClock(540, 520, 0.8, '00:00', '#ffd23f'); info('1. NOVEMBER', 77.7, { y: 340, bg: '#141026' }); }, sfx: [[77.7, 'boom'], [78.2, 'boom']] });
 // 54 · "vergleichen sie ihre Konten." — both meet in front of the 911, face to face
 Sx(79.0, { tr: 'zoomOut', cam: WIDEC(79.0, 80.36),
-  draw() { setBerlinNight({ fireworks: 78.6 }); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY + 80, 1.0, { pose: [[79.0, 'hips']], emo: [[79.0, 'smug']], turn: 0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); jn(750, FY + 80, 1.0, { pose: [[79.0, 'idle'], [79.6, 'watchLook']], emo: [[79.0, 'calm']], turn: -0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); },
+  draw() { setBerlinNight({ fireworks: 78.6 }); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[79.0, 'hips']], emo: [[79.0, 'smug']], turn: 0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); jn(750, FY, 1.0, { pose: [[79.0, 'idle'], [79.6, 'watchLook']], emo: [[79.0, 'calm']], turn: -0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); },
   ui() { info('ABRECHNUNG ⚖️', 79.1, { y: 360, bg: '#e8762f' }); }, sfx: [[79.05, 'footsteps']] });
 // 55 · "Jonas hält ihm die Apple Watch hin:" — Jonas holds his wrist out to Kevin
 Sx(80.36, { tr: 'cut', cam: MID(80.36, 82.04),
-  draw() { setBerlinNight(); kv(320, FY + 80, 1.0, { pose: [[80.36, 'hips'], [81.2, 'armsCross']], emo: [[80.36, 'smug']], turn: 0.45 }); jn(760, FY + 80, 1.0, { pose: [[80.36, 'idle'], [80.6, { la: [1.62, -0.5], ra: [0.12, -0.14], hl: 'fist', lean: 0.05 }]], emo: [[80.36, 'proud']], turn: -0.45, extras: { watchGlow: 1 } }); },
+  draw() { setBerlinNight(); kv(320, FY, 1.0, { pose: [[80.36, 'hips'], [81.2, 'armsCross']], emo: [[80.36, 'smug']], turn: 0.45 }); jn(760, FY, 1.0, { pose: [[80.36, 'idle'], [80.6, { la: [1.62, -0.5], ra: [0.12, -0.14], hl: 'fist', lean: 0.05 }]], emo: [[80.36, 'proud']], turn: -0.45, extras: { watchGlow: 1 } }); },
   sfx: [[80.65, 'whoosh'], [80.9, 'notify']] });
 // 56 · "2.682.000 Euro." — the watch face fills the screen: 2.682.000 €
 Sx(82.04, { tr: 'zoomIn', cam: PROP(82.04, 83.5, 540, 960, 1.05, 1.16), punch: [[82.15, 0.1]],
@@ -331,27 +331,27 @@ Sx(82.04, { tr: 'zoomIn', cam: PROP(82.04, 83.5, 540, 960, 1.05, 1.16), punch: [
   ui() { info('JONAS', 82.15, { y: 330, bg: '#3b6fd4' }); }, sfx: [[82.15, 'cashReg'], [82.3, 'sparkle']] });
 // 57 · "…Euro." — Jonas, proud, the total on his card
 Sx(83.5, { tr: 'cut', cam: CU(83.5, 85.0, 540),
-  draw() { setBerlinNight(); jn(540, FY + 80, 1.0, { pose: [[83.5, 'watchShow'], [84.2, 'hips']], emo: [[83.5, 'proud']], turn: -0.2 }); },
+  draw() { setBerlinNight(); jn(540, FY, 1.0, { pose: [[83.5, 'watchShow'], [84.2, 'hips']], emo: [[83.5, 'proud']], turn: -0.2 }); },
   ui() { kontoCard(540, 430, 0.95, 'JONAS', '2.682.000 €', '#3b6fd4'); }, sfx: [[83.6, 'cardIn']] });
 // 58 · "Kevin lacht." — Kevin bursts out laughing, bending over
 Sx(85.0, { tr: 'whipL', cam: CU(85.0, 85.78),
-  draw() { setBerlinNight(); kv(540, FY + 80, 1.0, { pose: [[85.0, 'laugh']], emo: [[85.0, 'laugh']], tilt: [[85.0, 0], [85.3, 0.12, 0.2]] }); },
+  draw() { setBerlinNight(); kv(540, FY, 1.0, { pose: [[85.0, 'laugh']], emo: [[85.0, 'laugh']], tilt: [[85.0, 0], [85.3, 0.12, 0.2]] }); },
   sfx: [[85.05, 'pat']] });
 // 59 · "Und ich hab immer noch fast 2,7 Millionen!" — Kevin points at himself, his card pops up
 Sx(85.78, { tr: 'push', cam: MID(85.78, 87.14),
-  draw() { setBerlinNight(); kv(540, FY + 80, 1.0, { pose: [[85.78, { la: [0.75, -2.15], ra: [0.55, -2.6], hl: 'fist', hr: 'point', lean: -0.04 }], [86.6, 'hips']], emo: [[85.78, 'proud']] }); },
+  draw() { setBerlinNight(); kv(540, FY, 1.0, { pose: [[85.78, { la: [0.75, -2.15], ra: [0.55, -2.6], hl: 'fist', hr: 'point', lean: -0.04 }], [86.6, 'hips']], emo: [[85.78, 'proud']] }); },
   ui() { kontoCard(540, 430, 0.95, 'KEVIN', 'FAST 2,7 MIO.', '#2c8a5a'); }, sfx: [[85.9, 'cardIn']] });
 // 60 · "…Millionen!" — both cards side by side
 Sx(87.14, { tr: 'cut', cam: WIDEC(87.14, 88.76),
-  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY + 80, 1.0, { pose: [[87.14, 'cheer']], emo: [[87.14, 'laugh']], turn: 0.3 }); jn(750, FY + 80, 1.0, { pose: [[87.14, 'armsCross']], emo: [[87.14, 'calm']], turn: -0.4 }); },
+  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[87.14, 'cheer']], emo: [[87.14, 'laugh']], turn: 0.3 }); jn(750, FY, 1.0, { pose: [[87.14, 'armsCross']], emo: [[87.14, 'calm']], turn: -0.4 }); },
   ui() { kontoCard(300, 420, 0.62, 'KEVIN', 'FAST 2,7 MIO.', '#2c8a5a', { rot: -0.04 }); kontoCard(780, 420, 0.62, 'JONAS', '2.682.000 €', '#3b6fd4', { rot: 0.04 }); }, sfx: [[87.2, 'buzzerWin']] });
 // 61 · "Fast." — Jonas, deadpan, one eyebrow up: hard punch-in
 Sx(88.76, { tr: 'cut', cam: XCU(88.76, 89.42), punch: [[88.8, 0.14]],
-  draw() { setBerlinNight(); jn(540, FY + 80, 1.0, { pose: [[88.76, 'armsCross']], emo: [[88.76, 'smug']], tilt: -0.05 }); },
+  draw() { setBerlinNight(); jn(540, FY, 1.0, { pose: [[88.76, 'armsCross']], emo: [[88.76, 'smug']], tilt: -0.05 }); },
   ui() { popText('FAST.', 540, 420, 88.82, 130, '#ff3b4a', -0.04); }, sfx: [[88.8, 'dun'], [88.82, 'recordScratch']] });
 // 62 · "Wer hat am Ende mehr?" — both cards with a big question mark between them
 Sx(89.42, { tr: 'zoomOut', cam: WIDEC(89.42, 91.3),
-  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY + 80, 1.0, { pose: [[89.42, 'headGrab']], emo: [[89.42, 'realize']], turn: 0.35 }); jn(750, FY + 80, 1.0, { pose: [[89.42, 'keys']], emo: [[89.42, 'sly']], turn: -0.4, holdR: holdKey }); },
+  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[89.42, 'headGrab']], emo: [[89.42, 'realize']], turn: 0.35 }); jn(750, FY, 1.0, { pose: [[89.42, 'keys']], emo: [[89.42, 'sly']], turn: -0.4, holdR: holdKey }); },
   ui() { kontoCard(300, 420, 0.62, 'KEVIN', '3 MIO. − 320.000', '#2c8a5a', { rot: -0.04, size: 54 }); kontoCard(780, 420, 0.62, 'JONAS', '2.682.000 €', '#3b6fd4', { rot: 0.04 }); popText('?', 540, 640, 89.55, 180, '#ffd23f'); },
   sfx: [[89.5, 'sting']] });
 

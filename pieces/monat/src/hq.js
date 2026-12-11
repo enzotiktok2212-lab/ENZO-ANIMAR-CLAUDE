@@ -137,7 +137,7 @@ function head(L, id, E, T, ex) {
     ctx.beginPath(); ctx.moveTo(-R * 0.97, -10); ctx.quadraticCurveTo(-R * 1.08, -R * 1.12, -R * 0.05, -R * 1.18); ctx.quadraticCurveTo(R * 1.02, -R * 1.16, R * 0.98, -6);
     ctx.quadraticCurveTo(R * 0.86, -R * 0.55, R * 0.4, -R * 0.62); ctx.quadraticCurveTo(-R * 0.15, -R * 0.42, -R * 0.62, -R * 0.66); ctx.quadraticCurveTo(-R * 0.85, -R * 0.5, -R * 0.97, -10);
     ctx.fillStyle = lin(-R, -R * 1.2, R, -R * 0.2, [[0, L.hairL], [0.4, L.hair], [1, L.hairD]]); ctx.fill();
-    for (let i = 0; i < 9; i++) { const x = -R * 0.8 + i * R * 0.2; ctx.beginPath(); ctx.moveTo(x, -R * 1.05 + Math.abs(i - 4) * 6); ctx.quadraticCurveTo(x + 40, -R * 0.9, x + 58 + Math.sin(TT * 2 + i) * 2, -R * 0.6 + (i % 3) * 6); ctx.lineWidth = 7; ctx.strokeStyle = i % 2 ? L.hairD : L.hairL; ctx.lineCap = 'round'; ctx.stroke(); }
+    if (!L.beanie) for (let i = 0; i < 9; i++) { const x = -R * 0.8 + i * R * 0.2; ctx.beginPath(); ctx.moveTo(x, -R * 1.05 + Math.abs(i - 4) * 6); ctx.quadraticCurveTo(x + 40, -R * 0.9, x + 58 + Math.sin(TT * 2 + i) * 2, -R * 0.6 + (i % 3) * 6); ctx.lineWidth = 7; ctx.strokeStyle = i % 2 ? L.hairD : L.hairL; ctx.lineCap = 'round'; ctx.stroke(); }
     ctx.save(); ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(-R * 0.6, -R * 1.0); ctx.quadraticCurveTo(-R * 0.1, -R * 1.12, R * 0.4, -R * 1.02); ctx.lineWidth = 10; ctx.strokeStyle = '#a98466'; ctx.stroke(); ctx.restore();
     ell(-R * 0.9, -28, 12, 26, L.hair); ell(R * 0.9, -28, 12, 26, L.hairD);
   } else if (L.kind === 'bomber') {   // auburn curls on top, darker underneath, highlights on each curl
