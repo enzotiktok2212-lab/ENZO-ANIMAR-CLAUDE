@@ -252,9 +252,9 @@ let DARK = 0, TINT = null, SHAKE = 0; let HUD = null; const FX2D = [];
 // yo en la línea delante de mi casa
 const ME = V(0, 0, -126);
 // 1 «Petryk! In dieser Stadt»: golpe de zoom desde lo alto de la calle: la línea roja hasta mi casa; Petryk grita a la izquierda (anillos), Papa Frita baila a la derecha; conejos y patatas a cada lado
-shot(0, 'Z', null, L => { strasse(L, { shoutAlways: L.T < .6 }); herds(L, { z0: 40, z1: -118, hMode: 'jump' }); shoutRings(PET, L.T < .6 ? 1 : shoutK(L.T));
+shot(0, 'Z', null, L => { strasse(L, { shoutAlways: L.T < .6, pet: [-21, 0, -168], petS: GS * .6, petRy: .3, pf: [21, 0, -168], pfS: GS * .6, pfRy: -.3 }); herds(L, { z0: 40, z1: -118, hMode: 'jump' }); shoutRings(PET, L.T < .6 ? 1 : shoutK(L.T));
   put(ich, 0, 0, -120, 0); actuar(ich, L.lt, [[0, 'shrug']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
-  orb(L.k, V(0, 30, -150), V(0, 28, -158), [175, 0, .2, 50], [140, 0, .17, 48], easeOut); sh(V(0, 0, -130), 120); }, [[0, 'whoosh_up', .5], [.1, 'crowd_cheer', .4]]);
+  orb(L.k, V(0, 23, -142), V(0, 22, -144), [170, 0, .13, 48], [138, 0, .12, 48], easeOut); sh(V(0, 0, -130), 120); }, [[0, 'whoosh_up', .5], [.1, 'crowd_cheer', .4]]);
 // 2 «wohne ich genau zwischen»: yo en la línea, señalo a un lado y al otro; detrás mi casa partida
 shot(wt('wohne'), 'W', null, L => { strasse(L); hasenAt(L, grid(4, -16, -112, 3.4, 4, 2, PI / 2 + .3), 'clasp'); kartsAt(L, grid(4, 12, -112, 3.6, 4, 2, -PI / 2 - .3), 'dance');
   put(ich, 0, 0, -126, 0); actuar(ich, L.lt, [[0, 'point_l'], [.55, 'point', { dur: .25 }]], { T: L.T }); talk(ich, L.T, wt('wohne'), wt('Petryk', 2), 'worried');
