@@ -95,7 +95,7 @@ const DUST = Array.from({ length: 20 }, () => P_(sphere(1, mat(0xd8c8a8, { rough
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
 // luces de fiesta (pista de baile final): focos de colores sobre postes
-const DISCO = P_(new THREE.Group()); { for (let i = 0; i < 8; i++) { const z = 90 - i * 30; for (const s of [-1, 1]) { const b = sphere(.9, glowM([0xff4a8a, 0x3ad8ff, 0xffd23f, 0x8aff4a][(i + (s > 0 ? 2 : 0)) % 4], 2.6), DISCO, s * 18, 21, z, 12, 8); } } const ball = sphere(3, mat(0xd8dce4, { metalness: 1, roughness: .15 }), DISCO, 0, 30, 0, 24, 16); DISCO.userData.ball = ball; }
+const DISCO = P_(new THREE.Group()); { for (let i = 0; i < 8; i++) { const z = 90 - i * 30; for (const s of [-1, 1]) { const b = sphere(.9, glowM([0xff4a8a, 0x3ad8ff, 0xffd23f, 0x8aff4a][(i + (s > 0 ? 2 : 0)) % 4], 2.6), DISCO, s * 18, 21, z, 12, 8); } } const ball = sphere(3, mat(0xe8ecf4, { metalness: .6, roughness: .2, emissive: 0x6a6a80, emissiveIntensity: .6 }), DISCO, 0, 40, -40, 24, 16); DISCO.userData.ball = ball; }
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }

@@ -47,10 +47,10 @@ shot(wt('und', 1, 74.4), 'C', null, L => { strasse(L, { morning: true, petRy: PI
 shot(wt('Stattdessen'), 'S', null, L => { strasse(L, { morning: true, noGiants: true }); put(ich, 0, 0, -112, 0); const up = easeOut(clamp((L.T - wt('JBL')) / .5));
   actuar(ich, 0, [[0, { aRx: lerp(.3, 1.6, up), aRe: lerp(1.2, .3, up), aLz: .15 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug', eyes: 'half', mouth: 'smirk' }); jblEnMano(L.T, 0, .45);
   onBody(ich, 13, .25, .1, 42, L.k, 10.5, .15, 3.4); sh(V(0, 0, -112), 20); }, [[0, 'zip', .4], [1.0, 'cloth', .4], [1.3, 'swipe', .3]]);
-// 65 «klein,»: el altavoz de cerca en mi mano, diminuto al lado de los gigantes
-shot(wt('klein'), 'I', null, L => { strasse(L, { morning: true, petRy: PI / 2 - .2, petMode: 'lean', petPose: { k: 1 }, pfRy: -PI / 2 + .2, pfMode: 'lean', pfPose: { k: 1 } }); put(ich, 0, 0, -112, 0); actuar(ich, 0, [[0, { aRx: 1.1, aRe: .5, aRz: .2 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug' }); jblEnMano(L.T, 0, .45);
-  badge('gold', 'KLEIN', W * .5, H * .22, clamp(L.lt / .15), 1, .8);
-  POST.push(() => { const p = JBL.getWorldPosition(V(0, 0, 0)); cam([p.x + .6, p.y + .3, p.z + 6.2 - L.k * .8], [p.x - .4, p.y - 1.1, p.z], 44); }); sh(V(0, 0, -112), 20); }, [[0, 'pop', .5]]);
+// 65 «klein,»: el altavoz de cerca, en mis dos manos, diminuto
+shot(wt('klein'), 'I', null, L => { strasse(L, { morning: true, noGiants: true }); put(ich, 0, 0, -112, 0); actuar(ich, 0, [[0, { aLx: 1.25, aRx: 1.25, aLz: -.32, aRz: -.32, aLe: .4, aRe: .4 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug', eyes: 'half', mouth: 'smirk' });
+  show(JBL, 0, 3.7, -109.9, 0, .5); badge('gold', 'KLEIN', W * .5, H * .17, clamp(L.lt / .15), 1, .8);
+  orb(L.k, V(0, 4.1, -111), null, [8.5, .15, .06, 44], [7, .05, .04, 44]); sh(V(0, 0, -112), 20); }, [[0, 'pop', .5]]);
 // 66 «aber unfassbar laut,»: subo la JBL, revienta: anillos de sonido, todos se tapan las orejas
 shot(wt('aber', 1, 78.5), 'Z', 'punch', L => { strasse(L, { morning: true, noGiants: true }); put(ich, 0, 0, -112, 0); actuar(ich, 0, [[0, { aRx: 2.9, aRe: .1, aLz: .4 }]], { T: L.T }); cara(ich, L.T, { expr: 'grin', eyes: 'happy', mouth: 'grin' }); jblEnMano(L.T, 1, .5); SHAKE = .6;
   hasenAt(L, [[-6, -104, .7], [-8, -109, .9]], 'shock'); kartsAt(L, [[6, -104, -.6], [8, -109, -.9]], 'shock');
