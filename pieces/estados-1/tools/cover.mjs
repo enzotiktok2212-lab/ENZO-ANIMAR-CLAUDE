@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; import fs from 'node:fs'; import pa
 const require = createRequire(import.meta.url); const pw = require('playwright');
 const b = await pw.chromium.launch(); const pg = await b.newPage();
 await pg.goto('file://' + path.resolve('index.html')); await pg.waitForFunction('typeof window.renderCover === "function"');
-const url = await pg.evaluate(() => window.renderCover());
 fs.mkdirSync('renders/entrega', { recursive: true });
-fs.writeFileSync('renders/entrega/capa-vertical.png', Buffer.from(url.split(',')[1], 'base64'));
+for (const kind of ['card', 'wood']) { const url = await pg.evaluate((k) => window.renderCover(k), kind);
+  fs.writeFileSync(`renders/entrega/capa-vertical-${kind}.png`, Buffer.from(url.split(',')[1], 'base64')); }
 await b.close();
