@@ -12,3 +12,7 @@ Tiempos en la referencia (s), para recortar con Demucs y meter tras los «…» 
 10. 50.04–50.62 hielt sie hoch und rief …
 11. 61.30–61.74 Auf …
 Narrado (lo dice ElevenLabs): 14.36 «nicht aus wie ein Patrick».
+
+## Recorte final (v3)
+Límites exactos (s en la referencia), desde el arranque de «Pa-» hasta la caída de «-trick»: 1.34–1.96, 3.08–3.68, 4.47–5.07, 6.03–6.66, 15.93–16.54, 19.66–20.28, 24.17–24.77, 25.64–26.32, 50.19–50.8, 61.37–61.97
+→ `audio/patrick/src1..10.wav` (Demucs sobre el vídeo + segunda pasada solo sobre los trozos, paso alto 110 Hz, afftdn, fundidos 5/30 ms). `python3 patrick_insert.py` los mete en la voz.
