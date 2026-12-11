@@ -29,26 +29,45 @@ function drawCover(cv, kind = 'card') {
   // sunny scene, the cast big at the bottom DOING the thing: the carioca's Pinocchio nose grows, the mineiro hugs his
   // sock of money, the capixaba runs off with the sack and the neighbour's Wi-Fi. SAFE ZONES: y 280..1480, x < 940.
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.6; F = 18; B = 5; DEFER = null; E0 = -1; PLX = PLX0; PH_HIST = null; PH_MODE = 0;
-  // ---- Rio beach on a sunny day (sharp, like the series' covers)
-  s5Grad(['#5fb6ee', '#9fd6f6', '#dff3fc']); cbRioMountains({}); svSea(1180); s5Ground(1300, '#f2dca8', '#e0c890', {}); cbFlagBR(540, 1060, 1.3);
-  // sun burst behind the hero
-  ctx.save(); ctx.translate(540, 1150); for (let i = 0; i < 18; i++) { ctx.rotate(TAU / 18); ctx.fillStyle = i % 2 ? 'rgba(255,240,170,0.28)' : 'rgba(255,220,120,0.08)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-120, -1400); ctx.lineTo(120, -1400); ctx.fill(); } ctx.restore();
-  { const g = ctx.createRadialGradient(540, 1150, 40, 540, 1150, 620); g.addColorStop(0, 'rgba(255,240,180,0.55)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1500); }
-  // ---- left: the mineiro hugs the sock full of money and looks around (mão de vaca)
-  const m = hum(185, 1900, 0.98, P_(E1.mg, { focus: null, eyes: 'open', mouth: 'smirk', brows: -0.5, look: 1, arms: ['hold', 'hold'], noShadow: true }));
-  if (m && m.head) e1Sock(m.head[0] + 10, m.head[1] + m.r * 3.4, 1.05, 0.15);
-  // ---- right: the capixaba thief: mask, sack of money, the stolen Wi-Fi over his head
-  const e = hum(890, 1900, 0.98, P_(E1.es, { focus: null, eyes: 'happy', mouth: 'grin', arms: [[0.8, -1.6], [1.4, -0.6]], lean: 0.1, noShadow: true }));
-  if (e && e.head) { e1Mask(e); e1Sack(e.hand(1)[0] + 20, e.hand(1)[1] + 130, 0.95); e1Wifi(e.head[0] + 10, e.head[1] - e.r * 1.6, 0.9, 0, 0.1); }
-  // ---- the hero in the middle: the carioca, shocked, the nose growing (mentiroso)
-  const r = hum(540, 1840, 1.08, P_(E1.rj, { focus: null, eyes: 'wide', mouth: 'o', arms: ['up', 'up'], noShadow: true }));
-  if (r && r.head) { e1Nose(r, 0.55); sparkRing(r.head[0], r.head[1], r.r * 2.0, 7, 18); }
+  // ---- Copacabana at golden hour: warm sky, low sun, Sugarloaf, waves, beach umbrellas, people, palms, the wavy calçadão
+  s5Grad(['#ff8a5a', '#ffb878', '#ffe6b8']); s5Sun(800, 860, 85, 0.6, '#fff0a0'); s5Clouds(0.6, 300, 4, 0.8);
+  cbRioMountains({}); svSea(1150);
+  for (let k = 0; k < 6; k++) { ctx.globalAlpha = 0.55; cbLine([[ -40 + k * 210, 1175 + (k % 2) * 30], [60 + k * 210, 1175 + (k % 2) * 30]], { w: 5, c: '#ffffff' }); ctx.globalAlpha = 1; }
+  s5Ground(1270, '#f6d49a', '#e8c082', {});
+  const umb = (x, y, s, c1, c2) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); cbLine([[0, 0], [8, -260]], { w: 10, c: '#f2f2f2' });
+    for (let i = 0; i < 6; i++) { const a0 = Math.PI + i * Math.PI / 6, a1 = a0 + Math.PI / 6; cbShape(() => { ctx.moveTo(8, -260); ctx.lineTo(8 + Math.cos(a0) * 190, -250 + Math.sin(a0) * 80); ctx.lineTo(8 + Math.cos(a1) * 190, -250 + Math.sin(a1) * 80); ctx.closePath(); }, i % 2 ? c1 : c2, { flat: true, shade: 0, lw: 4 }); }
+    ctx.restore(); };
+  umb(110, 1330, 0.8, '#e0302a', '#ffffff'); umb(380, 1310, 0.6, '#2a8ad8', '#ffd23f'); umb(700, 1315, 0.65, '#3cc46a', '#ffffff'); umb(990, 1335, 0.8, '#ff8a2a', '#ffd23f');
+  // background people having fun (small, soft)
+  { ctx.save(); ctx.globalAlpha = 0.9; const R = RNG('covx');
+    [[250, 1340, 0], [470, 1330, 1], [610, 1345, 2], [830, 1335, 3]].forEach(([x, y, i]) => hum(x, y, 0.42, P_(extra(i + 4), { focus: null, eyes: 'happy', mouth: 'grin', arms: i % 2 ? ['up', 'up'] : ['wave', 'hip'], flip: i % 2 === 1, noShadow: true })));
+    ctx.restore(); }
+  cbFlagBR(180, 1080, 0.9);
+  // the calçadão: white stone with the black waves
+  { const y0 = 1640; ctx.fillStyle = '#f4efe6'; ctx.fillRect(0, y0, W, H - y0); ctx.strokeStyle = '#2b2b30'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+    for (let r = 0; r < 4; r++) { ctx.beginPath(); for (let x = -40; x <= W + 40; x += 10) { const y = y0 + 50 + r * 75 + Math.sin(x / 70 + r * Math.PI) * 22; x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+    cbLine([[0, y0], [W, y0]], { w: 8, c: '#c8b898' }); }
+  cbPalm(20, 1660, 0.85, 0.6); cbPalm(1060, 1660, 0.85, 0.6, true);
+  // warm light behind the hero
+  { const g = ctx.createRadialGradient(540, 1200, 40, 540, 1200, 600); g.addColorStop(0, 'rgba(255,240,180,0.5)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(0, 400, W, 1500); }
+  // ---- left: the mineiro stuffs money into his sock, sweating, eyes to the side — «TÔ LISO!»
+  const m = hum(185, 1900, 0.98, P_(E1.mg, { focus: null, eyes: 'open', mouth: 'wavy', brows: -0.5, look: 1, arms: ['hold', 'hold'], noShadow: true }));
+  if (m && m.head) { e1Sock(m.head[0] + 10, m.head[1] + m.r * 3.4, 1.05, 0.15); cbSweat(m.head, m.r, 0.3); }
+  // ---- right: the capixaba runs off with the neighbour's router (Wi-Fi still beaming) and the sack of money
+  const e = hum(880, 1900, 0.98, P_(E1.es, { focus: null, eyes: 'happy', mouth: 'grin', arms: ['hold', 'hold'], lean: 0.1, noShadow: true }));
+  if (e && e.head) { e1Mask(e); const h = e.hand(1), h0 = e.hand(-1), cx = (h[0] + h0[0]) / 2, cy = (h[1] + h0[1]) / 2; e1Sack(e.head[0] - 10, e.head[1] + e.r * 6.2, 0.7); e1Router(cx, cy + 25, 0.8, 0.3); e1Wifi(cx + 10, cy - 30, 0.55, 0, 0.1); }
+  // ---- the hero: the carioca, foam still in the hair, on the phone «TÔ CHEGANDO!» — and the nose grows
+  const r = hum(540, 1840, 1.08, P_(E1.rj, { focus: null, eyes: 'wide', mouth: 'grin', arms: ['hip', [1.95, 2.35]], noShadow: true }));
+  if (r && r.head) { e1Foam(r, 0.3); cbPhone(r.head[0] + r.r * 1.05, r.head[1] + r.r * 0.15, 0.4, { rot: 0.25 }); e1Nose(r, 0.6); sparkRing(r.head[0], r.head[1], r.r * 2.0, 7, 18); }
+  // ---- speech bubbles (inside the safe zone)
+  if (r && r.head) n3Bubble(r.head[0] + 230, r.head[1] - r.r * 0.95, 'TÔ CHEGANDO!', 1, { size: 50, tail: -1 });
+  if (m && m.head) n3Bubble(240, m.head[1] - m.r * 1.6, 'TÔ LISO!', 1, { size: 46, tail: -1 });
   if (kind === 'wood') {
   // ---- the boards: CARIOCA big in the middle, MINEIRO and CAPIXABA over their owners
   const board = (x, y, name, sub, rot, k) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); svBoard(name, sub, Math.max(380, cbTextW(sub, 46) + 110), 180, {}, 0); ctx.restore(); };
   board(540, 600, 'CARIOCA', '= MENTIROSO', -0.03, 0.98);
-  board(205, 830, 'MINEIRO', '= MÃO DE VACA', -0.07, 0.72);
-  board(850, 820, 'CAPIXABA', '= LADRÃO', 0.06, 0.72);
+  board(205, 800, 'MINEIRO', '= MÃO DE VACA', -0.07, 0.72);
+  board(860, 770, 'CAPIXABA', '= LADRÃO', 0.06, 0.72);
   // ---- title plaque on ropes (the series' look)
   ctx.save(); ctx.translate(540, 395); ctx.rotate(-0.02);
   ctx.shadowColor = 'rgba(40,20,10,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#7a4a2c'; ctx.beginPath(); ctx.roundRect(-500, -125, 1000, 230, 44); ctx.fill(); ctx.shadowColor = 'transparent';
