@@ -530,22 +530,9 @@ for _a, _b in [('cash_reg', 'cash'), ('money_rain', 'coins'), ('money_burst', 'c
 # --- SCHUTZENGEL: alias ---
 LIB['crack'] = LIB['back_crack']
 
-if __name__ == '__main__':
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 144.1
-    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
-    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
-    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
-    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
-    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
-        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
-    sfx_f = out_f.replace('.wav', '-sfx.wav')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
-    import os
-    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
-    print('ok', out_f)
-
+# --- PATRICK: alias ---
+for _a, _b in [('crowd_turn', 'cloth'), ('kids_cheer', 'cheer'), ('stamp', 'thud')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 # --- EBBE: mar, ola, caracola, conchas que cantan, gaviotas ---
 def surf_f(s, d=2.0, lo=150, hi=3000, a=.3, r=.6, swell=0.0):   # rumor de agua (olas/escurrir)
     t = T(d); n = bp(noise(d, s), lo, hi) * (.65 + .35 * np.sin(2 * np.pi * (.6 + swell) * t + s)); return norm(n * adsr(d, a, r))
@@ -579,3 +566,19 @@ for _a, _b in [('birds_dawn', 'birds_morning'), ('bone_knock', 'wood_knock'), ('
   ('wind_strong', 'wind_howl'), ('shell_clink', 'porcelain'), ('wood_clack', 'wood_knock'), ('crowd_cheer', 'cheer')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['room_hall'] = LIB.get('hum_low', LIB['murmur'])
+if __name__ == '__main__':
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
+    cues = json.load(open(cues_f)); DUR = 78.9
+    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
+    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
+    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
+    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
+    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
+        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
+    sfx_f = out_f.replace('.wav', '-sfx.wav')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
+    import os
+    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
+    print('ok', out_f)
+
