@@ -6,7 +6,7 @@ Voz Will (enviada pelo usuário, sem a última frase): `voice/voice.wav` (78,36 
 
 Motor = Nomes 5 (copiado). Novo: `src/t1-props.js` (kits, torcedores, estádio, raposa, galo, papagaio, moinho…),
 `src/t1-scenes.js` (29 cenas, 13 capítulos + escudos reais por cima: `drawLogos`), `src/t1-logos.js` (escudos em
-base64, gerado de `logos/*.png`), `src/t1-font.js` (Titan One da capa), camisas listradas em `src/s5-body.js`.
+base64, gerado de `logos/*.png`), `src/t1-font.js` (Anton da capa), camisas listradas em `src/s5-body.js`.
 
 ## Escudos
 Tem: pal, san, fla, bot, gre, int, cru, cfc, flu (Wikimedia Commons, 500 px).

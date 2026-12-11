@@ -11,4 +11,4 @@ Comenta o seu time 👇
 ---
 Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
 Escudos: Wikimedia Commons (marcas dos clubes, uso ilustrativo).
-Fonte da capa: Titan One (SIL Open Font License).
+Fonte da capa: Anton (SIL Open Font License).
