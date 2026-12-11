@@ -115,9 +115,9 @@ function splitEven(top, bottom) {
 // a table top seen from above, used for the reckoning
 function tableTop() { ctx.fillStyle = lin(0, 0, 0, 1920, [[0, '#5a3418'], [1, '#3a200e']]); ctx.fillRect(-600, -400, 2300, 2700); for (let i = 0; i < 14; i++) line(-600, i * 160 - 100, 1700, i * 160 - 60, 5, 'rgba(0,0,0,0.18)'); glow(540, 900, 700, '#ffd9a0', 0.25); }
 // a big calendar page that flips in: opens each year
-function yearCard(n, t0, bg = ['#3a1696', '#5a2bd6']) { rays(bg[0], bg[1], { cy: 940, spin: 0.25 }); const k = springEase(TT - t0, 260, 12), fl = clamp((TT - t0) / 0.25);
+function yearCard(n, t0, bg = ['#3a1696', '#5a2bd6'], prev = '') { rays(bg[0], bg[1], { cy: 940, spin: 0.25 }); const k = springEase(TT - t0, 260, 12), fl = clamp((TT - t0) / 0.25);
   ctx.save(); ctx.translate(540, 980); ctx.scale(k * 1.5, k * 1.5); ctx.rotate(-0.04 * (1 - fl)); calendarPage(0, 0, 1, 'JAHR', n); ctx.restore();
-  if (TT - t0 < 0.3) { ctx.save(); ctx.globalAlpha = 1 - (TT - t0) / 0.3; calendarPage(540, 980 - (TT - t0) * 1600, 1.5, 'JAHR', n - 1 > 0 ? n - 1 : ''); ctx.restore(); } }
+  if (TT - t0 < 0.3) { ctx.save(); ctx.globalAlpha = 1 - (TT - t0) / 0.3; if (prev !== '') calendarPage(540, 980 - (TT - t0) * 1600, 1.5, 'JAHR', prev); ctx.restore(); } }
 
 // =====================================================================  THE HOOK
 // ---- 1 · "10 Millionen sofort?" — a mountain of cash slams in (hard punch on frame one); the hook is written big from frame one
@@ -311,7 +311,7 @@ S(43.9, { tr: 'zoomIn', lift: 0, raise: 0, cam: FLAT(43.9, 45.8, 1.0, 1.08), pun
 // =====================================================================  THE CRASH
 // ---- 34 · "Jahr drei:" — the page, storm colours
 S(45.8, { tr: 'blinds', lift: 0, raise: 0, cam: FLAT(45.8, 46.55, 1.0, 1.06),
-  draw() { yearCard(3, 45.85, ['#3a0a1a', '#7a1f35']); },
+  draw() { yearCard(3, 45.85, ['#3a0a1a', '#7a1f35'], 1); },
   sfx: [[45.85, 'flip'], [45.9, 'thunder', 0.6]] });
 // ---- 35 · "Der große Crash." — the coaster plunges
 S(46.55, { tr: 'glitch', tense: 1, lift: 0, raise: 0, cam: [[46.55, 400, 800, 1.3], [47.75, 480, 1080, 1.3]], shake: [[47.4, 22, 0.6]],
@@ -335,7 +335,7 @@ S(49.35, { tr: 'cut', tense: 1, cam: CL(49.35, 51.05, 540, 1.55),
 // =====================================================================  THE LAMBO
 // ---- 38 · "Jahr fünf:" — the page
 S(51.05, { tr: 'blinds', lift: 0, raise: 0, cam: FLAT(51.05, 51.9, 1.0, 1.06),
-  draw() { yearCard(5, 51.1, ['#3a2a0a', '#8a6400']); },
+  draw() { yearCard(5, 51.1, ['#3a2a0a', '#8a6400'], 3); },
   sfx: [[51.1, 'flip'], [51.15, 'stamp', 0.8]] });
 // ---- 39 · "Jonas muss den Lambo verkaufen." — a "ZU VERKAUFEN" sign on the yellow car, Jonas hugs the bonnet
 S(51.9, { tr: 'whipL', cam: WD(51.9, 53.75, 1080, 1.06, 1.16),
@@ -359,7 +359,7 @@ S(54.48, { tr: 'flash', cam: CL(54.48, 55.0, 540, 1.6), punch: [[54.51, 0.1]],
   sfx: [[54.51, 'recordScratch'], [54.6, 'keys']] });
 // ---- 42 · "Jahr acht:" — the page
 S(55.0, { tr: 'blinds', lift: 0, raise: 0, cam: FLAT(55.0, 55.82, 1.0, 1.06),
-  draw() { yearCard(8, 55.05, ['#0a2a3a', '#1d6fa8']); },
+  draw() { yearCard(8, 55.05, ['#0a2a3a', '#1d6fa8'], 5); },
   sfx: [[55.05, 'flip'], [55.1, 'stamp', 0.8]] });
 // ---- 43 · "Krypto ist zurück." — the coaster climbs back up, green
 S(55.82, { tr: 'whipU', lift: 0, raise: 0, cam: [[55.82, 660, 1080, 1.3], [57.0, 840, 920, 1.3]],
@@ -377,7 +377,7 @@ S(57.0, { tr: 'cut', cam: CL(57.0, 58.2, 540, 1.65),
 // =====================================================================  THE RECKONING
 // ---- 45 · "Jahr zehn: Die Abrechnung." — the last page, gold, a dramatic hit
 S(58.2, { tr: 'zoomIn', tense: 1, lift: 0, raise: 0, cam: FLAT(58.2, 59.95, 1.0, 1.12), shake: [[59.08, 16, 0.5]],
-  draw() { yearCard(10, 58.25, ['#6a4a00', '#e8b400']); },
+  draw() { yearCard(10, 58.25, ['#6a4a00', '#e8b400'], 8); },
   ui() { fact('DIE ABRECHNUNG ⚖️', 59.08, 540, 380, { size: 76, bg: '#1b1530' }); },
   sfx: [[58.25, 'flip'], [58.3, 'stamp']] });
 // ---- 46 · "Jonas knallt sein Konto auf den Tisch." — the statement slaps down on the table
