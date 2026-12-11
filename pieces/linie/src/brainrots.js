@@ -7,7 +7,7 @@ const G = () => new THREE.Group();
 const add = (p, o, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); p.add(o); return o; };
 // cara de dibujo animado en un plano (ojos grandes con brillo, cejas, boca)
 const FACE = new Map();
-function faceTex(kind, st = {}) { const k = kind + JSON.stringify(st); if (FACE.has(k)) return FACE.get(k);
+export function faceTex(kind, st = {}) { const k = kind + JSON.stringify(st); if (FACE.has(k)) return FACE.get(k);
   const t = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); const e = st.eyes ?? 'open', m = st.mouth ?? 'smile', ec = st.eye ?? '#1a1208', ew = st.ew ?? 34, ey = st.ey ?? 100, ex = st.ex ?? 58;
     for (const s of [-1, 1]) { const x = w / 2 + s * ex; c.lineCap = 'round';
       if (e === 'closed' || e === 'sleep') { c.strokeStyle = ec; c.lineWidth = 9; c.beginPath(); c.arc(x, ey - 6, ew * .7, .3, Math.PI - .3); c.stroke(); }
@@ -24,12 +24,12 @@ function faceTex(kind, st = {}) { const k = kind + JSON.stringify(st); if (FACE.
     else if (m === 'teeth') { c.fillStyle = '#4a0a0a'; c.beginPath(); c.roundRect(w / 2 - 62, my - 22, 124, 44, 18); c.fill(); c.fillStyle = '#fff'; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(w / 2 - 56 + i * 16, my - 22); c.lineTo(w / 2 - 48 + i * 16, my - 6); c.lineTo(w / 2 - 40 + i * 16, my - 22); c.fill(); c.beginPath(); c.moveTo(w / 2 - 56 + i * 16, my + 22); c.lineTo(w / 2 - 48 + i * 16, my + 6); c.lineTo(w / 2 - 40 + i * 16, my + 22); c.fill(); } }
     if (st.blush) { c.fillStyle = 'rgba(255,90,110,.35)'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(w / 2 + s * 92, my - 30, 22, 13, 0, 0, 7); c.fill(); } } });
   FACE.set(k, t); return t; }
-function facePlane(w, h, kind, st) { const m = new THREE.MeshStandardMaterial({ map: faceTex(kind, st), transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
+export function facePlane(w, h, kind, st) { const m = new THREE.MeshStandardMaterial({ map: faceTex(kind, st), transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
   const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.userData.kind = kind; p.userData.base = st; p.renderOrder = 2;
   p.userData.set = (o = {}) => { const t = faceTex(kind, { ...st, ...o }); if (m.map !== t) { m.map = t; m.needsUpdate = true; } }; return p; }
 // pierna articulada: cadera (grupo) -> rodilla (grupo) -> pie
-function legJ(par, x, y, len, r, m, foot) { const hp = add(par, G(), x, y, 0); const u = cyl(r, r * .9, len / 2, m, 10, hp, 0, -len / 4, 0); const kn = add(hp, G(), 0, -len / 2, 0); cyl(r * .9, r * .8, len / 2, m, 10, kn, 0, -len / 4, 0); if (foot) foot(kn, -len / 2); return { hp, kn }; }
-function armJ(par, x, y, len, r, m, hand) { const sh = add(par, G(), x, y, 0); cyl(r, r * .9, len / 2, m, 10, sh, 0, -len / 4, 0); const el = add(sh, G(), 0, -len / 2, 0); cyl(r * .9, r * .85, len / 2, m, 10, el, 0, -len / 4, 0); const hd = add(el, G(), 0, -len / 2, 0); if (hand) hand(hd); return { sh, el, hd }; }
+export function legJ(par, x, y, len, r, m, foot) { const hp = add(par, G(), x, y, 0); const u = cyl(r, r * .9, len / 2, m, 10, hp, 0, -len / 4, 0); const kn = add(hp, G(), 0, -len / 2, 0); cyl(r * .9, r * .8, len / 2, m, 10, kn, 0, -len / 4, 0); if (foot) foot(kn, -len / 2); return { hp, kn }; }
+export function armJ(par, x, y, len, r, m, hand) { const sh = add(par, G(), x, y, 0); cyl(r, r * .9, len / 2, m, 10, sh, 0, -len / 4, 0); const el = add(sh, G(), 0, -len / 2, 0); cyl(r * .9, r * .85, len / 2, m, 10, el, 0, -len / 4, 0); const hd = add(el, G(), 0, -len / 2, 0); if (hand) hand(hd); return { sh, el, hd }; }
 // ciclo de paso genérico para piernas {hp, kn}
 function stepLegs(legs, ph, amp = .5) { legs.forEach((L, i) => { const s = Math.sin(ph + i * Math.PI); L.hp.rotation.x = s * amp; L.kn.rotation.x = Math.max(0, -Math.cos(ph + i * Math.PI)) * amp * 1.4; }); }
 const glossy = (c, o = {}) => mat(c, { roughness: .35, ...o });
