@@ -1,4 +1,4 @@
-# Análisis de la referencia (kevin) — «en esta ciudad todos se llaman Petryk»
+# Análisis de la referencia (patrick) — «en esta ciudad todos se llaman Petryk»
 
 - 62,2 s, 576×1024, 24 fps. Doblaje automático al alemán de un original inglés (subtítulos en inglés, palabra a palabra). Universo HUSS (prota con cinta roja «H» y camiseta «HUSS»).
 - 62 cortes → plano medio **≈1,0 s**. Ráfagas de 0,4 s en los «PETRYK!» y en los gritos.
@@ -37,4 +37,4 @@ so / because / then / but / for the first time / until → deshalb, denn, dann, 
 Comedia absurda de normas, sin magia ni héroe con familia, 1:02 → franja **$1,5–2**. Vistas altas probables (regla clarísima, nombre-meme).
 
 ## Cambios para nuestra versión
-Petryk → **Kevin** (nombre-meme en Alemania); conejo → **macho cabrío**; coles → **girasoles**; A+/F → **notas alemanas 1 / 6**; 400 → 312 niños; 67 → 43 veces; 2.000 → 3.500 personas; 3 → 5 días; camión → autobús; bici → patinete.
+Petryk → **Patrick** (se mantiene: los «Patrick» gritados son el audio original insertado); conejo → **macho cabrío**; coles → **girasoles**; A+/F → **notas alemanas 1 / 6**; 400 → 312 niños; 67 → 43 veces; 2.000 → 3.500 personas; 3 → 5 días; camión → autobús; bici → patinete.
