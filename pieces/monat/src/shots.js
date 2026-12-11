@@ -8,19 +8,49 @@ const kv = (x, y, s, T = {}) => char('kevin', x, y, s, T);
 const jn = (x, y, s, T = {}) => char('jonas', x, y, s, T);
 function Sx(t0, o) { S(t0, { raise: 0, lift: 0, ...o }); }
 // cameras (world point at screen centre, zoom). Characters stand on FY (s = 1): head ≈ FY - 645, hips ≈ FY - 330
-const WIDEC = (t0, t1, x = 540) => [[t0, x, 1262, 1.04], [t1, x, 1250, 1.1]];
-const MID = (t0, t1, x = 540) => [[t0, x, 1150, 1.55], [t1, x, 1140, 1.64]];
-const CU = (t0, t1, x = 540) => [[t0, x, 1065, 2.25], [t1, x, 1058, 2.38]];
+const WIDEC = (t0, t1, x = 540) => [[t0, x, 1262, 1.02], [t1, x, 1246, 1.16]];
+const MID = (t0, t1, x = 540) => [[t0, x, 1150, 1.5], [t1, x, 1136, 1.7]];
+const CU = (t0, t1, x = 540) => [[t0, x, 1068, 2.2], [t1, x, 1056, 2.44]];
 const XCU = (t0, t1, x = 540) => [[t0, x, 1050, 2.6], [t1, x, 1046, 2.72]];
-const PROP = (t0, t1, x = 540, y = 960, z0 = 1.0, z1 = 1.08) => [[t0, x, y, z0], [t1, x, y - 6, z1]];
+const PROP = (t0, t1, x = 540, y = 960, z0 = 1.0, z1 = 1.08) => [[t0, x, y, z0], [t1, x, y - 10, z1 + (z1 - z0) * 0.8 + 0.04]];
 function popText(str, x, y, t0, size, col, rot = 0, rise = 0) { if (TT < t0) return; const k = springEase(TT - t0, 320, 12); ctx.save(); ctx.translate(x, y - (TT - t0) * rise); ctx.rotate(rot); ctx.scale(k, k); tText(str, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: size * 0.2, maxW: 980 }); ctx.restore(); }
 function info(str, t0, o = {}) { sticker(str, o.x ?? 540, o.y ?? 400, t0, { bg: o.bg ?? '#141026', fg: o.fg, size: o.size ?? 54, rot: o.rot ?? -0.03 }); }
 function bigNumber(str, x, y, t0, size, col, sub) { if (TT < t0) return; const k = sprK(t0, 300, 12); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); glow(0, 0, size * 3, col, 0.35); tText(str, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: size * 0.14, maxW: 980 }); if (sub) tText(sub, 0, size * 0.85, size * 0.36, { color: '#ffffff', stroke: '#0b0912', strokeW: 10, maxW: 900 }); ctx.restore(); }
-const cash = (seed, t0, n = 22, o = {}) => { if (TT > t0) billRain(seed, t0, n, { spread: 1.4, ...o }); };
+const cash = (seed, t0, n = 22, o = {}) => { if (TT > t0) billRain(seed, t0, n, { spread: 2.2, ...o }); };   // bills arrive bit by bit, not all at once
 const holdCoin = () => euroCoinBig(4, 26, 34, { spin: TT * 3 });
 const holdPhone = (side) => { ctx.save(); ctx.rotate(-0.15 * side); fillRR(-30, -10, 60, 110, 12, '#111'); fillRR(-25, -4, 50, 96, 8, '#1f6fff'); ctx.restore(); };
 const holdGlass = () => champGlass(0, 70, 0.45, 0.8, -0.1);
 const holdKey = () => { ctx.save(); ctx.rotate(0.3 + Math.sin(TT * 9) * 0.15); line(0, 10, 0, 40, 4, '#c9ced8'); fillRR(-22, 40, 44, 64, 14, '#16161c'); fillRR(-14, 50, 28, 10, 4, '#ffd23f'); ctx.restore(); };
+// ---- entrance animations: every prop below enters its shot (staggered 0.1 s, in drawing order) with its own move; score.js gives each a sound
+const ENT_KIND = { octCal: 'drop', watchUI: 'rise', phoneShot: 'rise', dstClock: 'spin', digitalClock: 'pop', kontoCard: 'swing', moneyCounter: 'pop', speedo: 'spin', stopwatch2: 'pop', pedestal: 'rise', car911: 'drive', sideBed: 'rise', sinkFG: 'rise', suiteBed: 'rise' };
+const ENT_AT = (i) => E0 + 0.04 + i * 0.1;
+function entWrap(fn, kind) {
+  return function (x, y, ...a) {
+    const i = ENT_N++, t = TT - ENT_AT(i); if (t < 0) return;
+    const u = EZ.o3(clamp(t / 0.38)), k = springEase(t, 300, 12), side = i % 2 ? 1 : -1;
+    ctx.save(); ctx.translate(x, y);
+    if (kind === 'drop') { ctx.translate(0, -(1 - u) * 700); const sq = t > 0.3 ? Math.exp(-(t - 0.3) * 10) * Math.sin((t - 0.3) * 30) * 0.06 : 0; ctx.scale(1 + sq, 1 - sq); }
+    else if (kind === 'rise') { ctx.translate(0, (1 - u) * 800); ctx.rotate((1 - u) * 0.15 * side); }
+    else if (kind === 'pop') ctx.scale(k, k);
+    else if (kind === 'spin') { ctx.rotate((1 - u) * -1.4); ctx.scale(k, k); }
+    else if (kind === 'swing') { ctx.translate(side * (1 - u) * 900, 0); ctx.rotate(side * (1 - u) * 0.35); }
+    else if (kind === 'drive') { const ud = EZ.o3(clamp(t / 0.5)); ctx.translate(-(1 - ud) * 260, 0); }
+    ctx.translate(-x, -y); fn(x, y, ...a); ctx.restore();
+  };
+}
+octCal = entWrap(octCal, 'drop'); watchUI = entWrap(watchUI, 'rise'); phoneShot = entWrap(phoneShot, 'rise'); dstClock = entWrap(dstClock, 'spin'); digitalClock = entWrap(digitalClock, 'pop');
+kontoCard = entWrap(kontoCard, 'swing'); moneyCounter = entWrap(moneyCounter, 'pop'); speedo = entWrap(speedo, 'spin'); stopwatch2 = entWrap(stopwatch2, 'pop'); pedestal = entWrap(pedestal, 'rise');
+car911 = entWrap(car911, 'drive'); sideBed = entWrap(sideBed, 'rise'); sinkFG = entWrap(sinkFG, 'rise'); suiteBed = entWrap(suiteBed, 'rise');
+// the 3 Mio. pallet built stack by stack (bills arriving bit by bit)
+function palletBuild(x, y, s, t0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  fillRR(-150, -20, 300, 24, 4, '#a8783f'); for (const xx of [-130, -10, 110]) fillRR(xx, -2, 24, 24, 2, '#7f5527');
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const j = r * 4 + c, tt = t0 + j * 0.045; if (TT < tt) continue;
+    const u = EZ.o3(clamp((TT - tt) / 0.22)), bx = -140 + c * 70 + (r % 2) * 4, by = -20 - (r + 1) * 34 - (1 - u) * 600;
+    ctx.save(); ctx.translate(bx + 33, by + 17); ctx.rotate((1 - u) * (c % 2 ? 0.8 : -0.8)); ctx.translate(-33, -17);
+    fillRR(0, 0, 66, 34, 4, '#2e8a4a'); fillRR(2, 2, 62, 14, 3, '#63d17e'); fillRR(26, 0, 14, 34, 2, '#f2e9d0'); line(4, 22, 62, 22, 2, 'rgba(0,0,0,0.15)'); ctx.restore(); }
+  ctx.restore();
+}
 // story values (Jonas earns 1 €/s from 1 Oct 00:00; Kevin 3 Mio. − Porsche − Adlon)
 const KEV = (t) => (t < 33.6 ? 3000000 : t < 54.6 ? 2700000 : 2680000);
 function monthBar(day, jVal, t) {   // the HUD: slim bar at the top (inside the safe area)
@@ -86,10 +116,10 @@ const PED_J = (x, s = 1) => pedestal(x, FY + 20, s, () => euroCoinBig(0, -110, 9
 // =====================================================================  HOOK: the offer
 // 1 · "Drei Millionen Euro sofort." — the hook written big on frame one; the cash pallet on its pedestal, slam zoom
 Sx(0.0, { tr: 'cut', cam: [[0, 540, 1180, 2.6], [0.2, 540, 1180, 1.25], [1.56, 540, 1170, 1.32]], shake: [[0.2, 18, 0.35]],
-  draw() { lounge(); pedestal(540, FY + 40, 1.25, () => cashPallet(0, 0, 1.25)); glow(540, 1200, 700, '#ffd77a', 0.25); cash('h1', 0.25, 26); },
+  draw() { lounge(); pedestal(540, FY + 40, 1.25, () => palletBuild(0, 0, 1.25, 0.15)); glow(540, 1200, 700, '#ffd77a', 0.25); cash('h1', 1.0, 18); },
   ui() { const k = 1 + 0.04 * Math.sin(TT * 6); ctx.save(); ctx.translate(540, 500); ctx.scale(k, k); ctx.rotate(-0.03);
     fillRR(-500, -190, 1000, 380, 40, 'rgba(10,14,30,0.94)'); tText('3 MILLIONEN SOFORT', 0, -78, 100, { color: '#5dffa0', shadow: false, maxW: 920 }); tText('ODER 1 € PRO SEKUNDE?', 0, 70, 92, { color: '#ffd23f', shadow: false, maxW: 920 }); ctx.restore(); },
-  sfx: [[0.05, 'impact'], [0.25, 'cashCannon']] });
+  sfx: [[0.05, 'impact'], [0.2, 'pat'], [0.35, 'pat', 1.1], [0.5, 'pat', 1.2], [0.65, 'pat', 1.3], [0.8, 'pat', 1.4], [0.98, 'cashReg'], [1.05, 'moneyRain']] });
 // 2 · "Oder ein Euro pro Sekunde," — the coin on the other pedestal, spinning, +1 € ticks
 Sx(1.56, { tr: 'whipR', cam: PROP(1.56, 3.64, 540, 1300, 1.35, 1.48),
   draw() { lounge(); pedestal(540, FY + 40, 1.25, () => euroCoinBig(0, -150, 130, { spin: TT * 2.4 })); for (let i = 0; i < 3; i++) popText('+1 €', 540 + (i - 1) * 220, 1020 - ((TT - 1.9 - i * 0.55) * 120), 1.9 + i * 0.55, 64, '#5dffa0'); },
@@ -179,7 +209,7 @@ Sx(29.48, { tr: 'push', cam: PROP(29.48, 30.78, 540, 1180, 1.0, 1.06),
   draw() { setPorsche(); kv(540, FY - 60, 0.85, { pose: [[29.48, 'headGrab']], emo: [[29.48, 'shock']], turn: 0 }); car911(540, FY + 40, 1.25, { col: '#c9ced8' }); sparkle(260, 1460, 1 + 0.2 * Math.sin(TT * 8)); },
   ui() { info('PORSCHE ZENTRUM', 29.6, { y: 380, bg: '#111318' }); }, sfx: [[29.55, 'bling'], [29.7, 'gasp']] });
 // 22 · "Ein 911 Turbo S," — hero side view of the car, spots switching on one by one
-Sx(30.78, { tr: 'flash', cam: PROP(30.78, 31.9, 540, 1300, 1.12, 1.2),
+Sx(30.78, { tr: 'flash', cam: PROP(30.78, 31.9, 540, 1480, 1.05, 1.12),
   draw() { setPorsche(); for (let i = 0; i < 3; i++) if (TT > 30.9 + i * 0.2) glow(300 + i * 240, 1100, 300, '#ffffff', 0.35); car911(540, FY - 40, 1.15, { col: '#c9ced8', lights: TT > 31.2 ? 1 : 0 }); },
   ui() { popText('911 TURBO S', 540, 420, 30.9, 96, '#ffffff', -0.03); }, sfx: [[30.9, 'powerOn'], [31.1, 'powerOn'], [31.3, 'engine']] });
 // 23 · "voll ausgestattet:" — close on the wheel: yellow brake caliper, then the interior stitching

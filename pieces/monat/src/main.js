@@ -42,7 +42,14 @@ function drawShot(s, c) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#120e22'; ctx.fillRect(0, 0, PW, PH);
   const cm = camAt(s);
-  ctx.setTransform(cm.z * SC, 0, 0, cm.z * SC, (W / 2 - cm.x * cm.z + cm.sx) * SC, (H / 2 - cm.y * cm.z + cm.sy) * SC);
+  ENT_N = 0;
+  // scene entrance (varied per shot) + a light handheld drift, so no shot sits still
+  const eu = s.i ? 1 - EZ.o3(clamp((TT - s.t0) / 0.5)) : 0, kind = s.enter ?? ['settle', 'rise', 'driftL', 'pull', 'driftR', 'tilt'][s.i % 6];
+  let ek = 1, ex = 0, ey = 0, er = 0;
+  if (kind === 'settle') ek = 1 + 0.12 * eu; else if (kind === 'pull') ek = 1 - 0.08 * eu; else if (kind === 'rise') { ey = 90 * eu; ek = 1 + 0.04 * eu; } else if (kind === 'driftL') ex = 110 * eu; else if (kind === 'driftR') ex = -110 * eu; else if (kind === 'tilt') { er = 0.05 * eu; ek = 1 + 0.06 * eu; }
+  ex += Math.sin(TT * 1.3 + s.i) * 5; ey += Math.cos(TT * 1.05 + s.i * 2) * 4; er += Math.sin(TT * 0.9 + s.i) * 0.004;
+  ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.translate(W / 2 + ex, H / 2 + ey); ctx.rotate(er); ctx.scale(ek, ek); ctx.translate(-W / 2, -H / 2);
+  ctx.transform(cm.z, 0, 0, cm.z, W / 2 - cm.x * cm.z + cm.sx, H / 2 - cm.y * cm.z + cm.sy);
   ctx.save(); s.draw && s.draw(); ctx.restore();
   ctx.setTransform(SC, 0, 0, SC, cm.sx * 0.5 * SC, cm.sy * 0.5 * SC);
   ctx.save(); s.ui && s.ui(); ctx.restore();
@@ -143,6 +150,7 @@ function captions(g) {   // monat: words appear one by one as spoken; the spoken
 
 // ---------------------------------------------------------------- grade: saturation, contrast, vignette, grain
 let GRAIN = null;
+let ENT_N = 0;   // index of the next entering element in the shot being drawn
 function grainTile() {
   if (GRAIN) return GRAIN; GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256;
   const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256), R = RNG('grain');

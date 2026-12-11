@@ -266,16 +266,7 @@
       if (o.lead && st === 0 && bar % 2 === 1) pluck(t, nz(['C6', 'A5', 'G5', 'E5'][Math.floor(bar / 2) % 4]), 0.05, 0.2, 0.35, 3400, 0.35);
     }
   }
-  trap(0.25, 16.2, { roots: ['A1', 'A1', 'F1', 'E1'], lead: true });
-  lux(16.2, 28.3, { prog: FMAJ, lead: true });
-  trap(28.3, 40.7, { roots: ['D2', 'D2', 'Bb1', 'C2'], lead: true, snV: 1.0 });
-  bounce(40.7, 50.0, { prog: CMAJ, lead: true, clapV: 0.9 });
-  lux(50.0, 58.9, { prog: CMAJ, lead: true });
-  groove(58.9, 63.72, { prog: AMIN, clapV: 0.7, pizzV: 0.6 });
-  drone(63.72, 70.28, 49, 0.05, { att: 0.2, rel: 0.05 }); for (let t = 63.8; t < 70.2; t += 0.43) pizz(t, ['E4', 'G4', 'B4', 'G4'][Math.round((t - 63.8) / 0.43) % 4], 0.5);
-  lux(70.28, 77.58, { prog: FMAJ, lead: true, stabV: 1.1 });
-  trap(77.58, 88.7, { roots: ['A1', 'A1', 'F1', 'G1'], lead: true });
-  pad(89.42, 91.3, ['A2', 'E3', 'C4'], 0.025, { cut: 1100 });
+  // monat: the background music is the user's song (music/voyage.mp3), mixed in by tools/finish.sh from 16 s on; no synth bed here.
   // ---- risers into dramatic hits on the key / reveal moments
   to = 's';
   // a cinematic "braam": a low detuned saw chord through a closing filter, a sub drop and a reverb burst
@@ -288,9 +279,24 @@
   // a rising build that ends exactly on the hit
   function build(t1, d, v = 1) { const t0 = t1 - d; riser(t0, t1 - 0.02, 0.06 * v); for (let x = 0; x < d - 0.05; x += Math.max(0.05, 0.25 * (1 - x / d))) noiseHit(t0 + x, 0.03, 'bandpass', 600 + 2400 * (x / d), 3, 0.03 * v * (0.4 + x / d)); }
   const KEYS = [
-    [0.22, 0, 1.1], [7.88, 0.8, 1.0], [16.95, 0.9, 1.0], [26.85, 0.8, 1.0], [33.7, 0.9, 1.05], [47.94, 0.8, 1.0], [60.8, 0.8, 0.95], [68.6, 0.9, 1.0], [70.35, 0.6, 1.1], [82.15, 0.9, 1.1], [88.8, 0.5, 0.9],
+    [0.22, 0, 1.1], [7.88, 0.8, 1.0], [12.28, 0.7, 0.9], [16.95, 0.9, 1.0], [26.85, 0.8, 1.0], [30.9, 0.7, 0.95], [33.7, 0.9, 1.05], [41.0, 0.6, 0.85], [47.94, 0.8, 1.0], [54.75, 0.6, 0.9], [60.8, 0.8, 0.95],
+    [63.8, 0.6, 0.9], [68.6, 0.9, 1.0], [70.35, 0.6, 1.1], [82.15, 0.9, 1.1], [88.8, 0.5, 0.9],
   ];
   for (const [t, d, v] of KEYS) { if (d > 0) build(t, d, v); dramaHit(t, v); }
+  // tension beds (a low pulsing drone + heartbeat) that build under the suspense, and a "release" (filter sweep down, airy swell) when it resolves
+  function tensionBed(t0, t1, v = 1) { const d = t1 - t0;
+    for (const [n, det] of [['A1', -7], ['A1', 7], ['E2', 0]]) { const o = osc('sawtooth', nz(n), t0, t1 + 0.1); o.detune.value = det; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(180, t0); lp.frequency.linearRampToValueAtTime(900, t1);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05 * v, t0 + Math.min(0.6, d / 2)); g.gain.setValueAtTime(0.05 * v, t1 - 0.05); g.gain.linearRampToValueAtTime(0, t1 + 0.1); o.connect(lp); lp.connect(g); out(g); }
+    for (let t = t0 + 0.2, i = 0; t < t1 - 0.1; t += Math.max(0.32, 0.7 - i * 0.04), i++) SFX.heartbeat(t, 0.1); }
+  function release(t, v = 1) { SFX.whooshDown(t, 1.2); noiseHit(t, 1.4, 'lowpass', 3000, 0.7, 0.08 * v, 0, 1.2, 200);
+    for (const [n, i] of [['C4', 0], ['E4', 1], ['G4', 2], ['C5', 3]]) { const o = osc('sine', nz(n), t + i * 0.04, t + 1.8); const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03 * v, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + 1.7); o.connect(g); out(g, (i - 1.5) * 0.3, 0.5); } }
+  for (const [a, b] of [[12.6, 16.1], [24.1, 26.8], [37.3, 40.6], [58.9, 60.75], [63.8, 68.5], [79.0, 82.0], [88.9, 89.5]]) tensionBed(a, b);
+  for (const t of [16.2, 26.9, 40.75, 62.6, 70.3, 82.1, 89.45]) release(t);
+  // every prop that enters its shot (see entWrap in shots.js) gets a sound timed to its move
+  { const ENTS = { octCal: 'thud', watchUI: 'whooshUp', phoneShot: 'whooshUp', dstClock: 'swish', digitalClock: 'popHi', kontoCard: 'cardIn', moneyCounter: 'pop', speedo: 'swish', stopwatch2: 'pop', pedestal: 'whooshUp', PED_K: 'whooshUp', PED_J: 'whooshUp', car911: 'whoosh', sideBed: 'whooshUp', sinkFG: 'whooshUp', suiteBed: 'whooshUp' };
+    const re = new RegExp('\\b(' + Object.keys(ENTS).join('|') + ')\\(', 'g');
+    for (const sh of SHOTS) { const src = String(sh.draw || '') + String(sh.ui || ''); let m, i = 0; const seen = new Set();
+      while ((m = re.exec(src))) { const nm = m[1], t = sh.t0 + 0.04 + i * 0.1 + (nm === 'octCal' ? 0.3 : 0.02); i++; if (seen.has(nm) || t >= sh.t1) continue; seen.add(nm); play(t, ENTS[nm], 1 + (i % 3) * 0.08); } } }
   // every sticker, pop-text and price tag that springs in gets its own sound (unless the shot already has one there)
   {
     const POPS = ['pop', 'popHi', 'swish'];

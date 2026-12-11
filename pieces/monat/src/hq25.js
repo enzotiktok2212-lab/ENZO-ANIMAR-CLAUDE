@@ -85,6 +85,14 @@ function skel(id, T) {
     if (T.lean != null) v[8] += typeof T.lean === 'number' ? T.lean : trackAt(T.lean, t);
     return v; };
   let x = tgt(t0), v = x.map(() => 0);
+  // entrance: unless the shot says otherwise, every cut starts from a gathered, relaxed stance (knees bent, arms low, head down)
+  // and the springs carry the body into the shot's action with a little overshoot — no frame starts frozen in a pose
+  if (T.enter !== false && T.lie == null && !T.noLegs && !T.sit && t0 <= E0 + 0.01) {
+    const base = poseVec(POSES.idle), ph = (hash(id, Math.floor(E0 * 10)) % 1000) / 1000;
+    x = x.map((g, i) => (i < 4 ? lerp(g, base[i], 0.55) : g));
+    x[12] += 0.22; x[11] += 0.12; x[8] -= 0.04 * (ph > 0.5 ? 1 : -1); x[13] -= 0.3;
+    v[0] = v[2] = -0.6; v[9] = (ph - 0.5) * 0.8;
+  }
   for (let t = t0; t < TT - 1e-9; t += dt) {
     const g = tgt(t);
     for (let i = 0; i < x.length; i++) { const [k, z] = SPR[CH[i]]; const a = k * (g[i] - x[i]) - 2 * Math.sqrt(k) * z * v[i]; v[i] += a * dt; x[i] += v[i] * dt; }
