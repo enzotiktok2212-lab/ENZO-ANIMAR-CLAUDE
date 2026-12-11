@@ -1,73 +1,75 @@
-// ---------- a: gancho y la regla (0 – 24,8 s) ----------
-// 1 «In dieser Stadt»: golpe de zoom desde lo alto sobre el Marktplatz: el tarro gigante en el centro, una chica lanza una moneda que entra con un destello
-shot(0, 'Z', null, L => { markt(L); const c = put(EX[2], 4.4, 0, 13.2, faceTo(V(4.4, 0, 13.2), V(0, 0, 0)) + .5); throwCoin(c, L, .18, .5, 5); const d = ding(L.T, .68); dingFX(d * 1.2, W / 2, H * .26, .8);
-  ringFolk(L, 12, 14, 26, 3, { avoid: [[4.4, 13.2]] }); orb(L.k, V(0, 11, 0), V(1, 12, 2), [92, .35, .62, 46], [64, .3, .5, 46], easeOut); sh(V(0, 0, 0), 60); }, [[.18, 'whoosh_soft', .5], [.6, 'coin_drop', .7], [.66, 'ding', 1]]);
-// 2 «musst du jedes Mal,»: dos amigas en la terraza del eiscafé; una cuenta algo con las manos y la otra señala el tarro con cara de «ojo»
-shot(.72, 'W', null, L => { markt(L); const a = put(EX[4], 36, 0, 12, -2.1), b = put(lena, 33.4, 0, 9.6, -.4 + PI * .1); b.root.visible = false; const b2 = put(EX[6], 33, 0, 10.2, .9);
-  actuar(a, L.lt, [[0, { aRx: 1.2, aRz: -.2, aRe: 1.4, aLx: 1.0, aLe: 1.5 }], [.4, { aRx: 1.6, aRz: .3, aRe: .8, aLx: 1.4, aLz: .3, aLe: .6 }, { dur: .3 }]], { T: L.T }); talk(a, L.T, 0, 99, 'happy');
-  actuar(b2, L.lt, [[0, {}], [.35, 'point_l', { dur: .3, anti: 1 }]], { T: L.T }); cara(b2, L.T, { expr: 'sus', mouth: 'smirk' });
-  orb(L.k, V(34.6, 4.2, 11), null, [17, -.2, .12, 42], [14.5, -.05, .1, 42]); sh(V(34, 0, 11), 22); }, [[0, 'cafe_ambience', .4], [.4, 'cloth', .3]]);
-// 3 «wenn du über deinen Ex redest,»: un chico en un banco se queja de su ex mirando el móvil (foto con corazón roto); bocadillo MEIN EX…
-shot(1.91, 'S', null, L => { markt(L); const c = put(EX[3], -14, 0, 20, .5); actuar(c, L.lt, [[0, 'phone_look'], [.6, { aRx: 1.0, aRz: .5, aRe: 1.2, aLx: 1.0, aLz: .5, aLe: 1.2, headX: -.1 }, { dur: .3 }]], { T: L.T }); cara(c, L.T, { expr: 'sad', mouth: Math.sin(L.T * 12) > 0 ? 'talk' : 'frown' });
-  POST.push(() => { c.root.updateMatrixWorld(true); attach(PHONE, c.aR.hand, [0, -.5, .3], [-.4, 0, 0], .9); PHONE.userData.draw((cc, w, h) => { cc.fillStyle = '#fff'; cc.font = `700 34px ${FONT}`; cc.textAlign = 'center'; cc.fillText('MEIN EX', w / 2, 90); cc.save(); cc.translate(w / 2, 260); cc.fillStyle = '#e83a5a'; cc.beginPath(); cc.moveTo(0, 60); cc.bezierCurveTo(-110, -20, -60, -110, 0, -40); cc.bezierCurveTo(60, -110, 110, -20, 0, 60); cc.fill(); cc.strokeStyle = '#0e1420'; cc.lineWidth = 10; cc.beginPath(); cc.moveTo(-6, -40); cc.lineTo(12, 0); cc.lineTo(-10, 20); cc.lineTo(6, 58); cc.stroke(); cc.restore(); }); });
-  bubble(c, 'MEIN EX…', clamp((L.lt - .3) / .2)); badge3('red', '1 €', hp(c).add(V(2.6, .6, 0)), clamp((L.lt - .8) / .2), .7);
-  onBody(c, 9.5, .3, .1, 40, L.k, 8.2, .15); sh(V(-14, 0, 20), 20); }, [[0, 'sigh', .4], [.3, 'pop', .4], [.8, 'cash_reg', .6]]);
-// 4 «einen Euro in das riesige»: el chico lanza la moneda; la cámara la sigue en su arco hacia el tarro
-shot(3.28, 'Z', null, L => { markt(L); const p = V(-9.5, 0, 2.5); const c = put(EX[3], p.x, 0, p.z, faceTo(p, V(0, 0, 7))); const k = throwCoin(c, L, 3.62, .95, 9); cara(c, L.T, { expr: 'sad', mouth: 'frown' });
-  ringFolk(L, 8, 15, 24, 5, { avoid: [[p.x, p.z]] }); orb(L.k, V(-10.8, 4, 3), V(-8.6, 7.5, 2.4), [17, .25, .1, 46], [22, .1, .2, 46]); sh(V(-3, 0, 6), 30);
-  badge('num', '1 €', W / 2, H * .18, clamp((L.lt - .1) / .2), 1, .9); }, [[.3, 'whoosh_up', .5], [.35, 'coin_flip', .6]]);
-// 5 «Ex-Glas mitten in der Stadt werfen.»: grúa ascendente: el tarro gigante con su placa EX-GLAS en medio de la plaza; la moneda entra por la ranura, DING
-shot(4.60, 'R', null, L => { markt(L); const k = clamp((L.T - 4.6) / .9); coinArc(BIGCOIN, V(-3, 16, 6), glasTop(), 3, k); BIGCOIN.scale.setScalar(1.3); const d = ding(L.T, 5.5); dingFX(d, W / 2, H * .2, .9);
-  ringFolk(L, 14, 14, 28, 7, { mode: i => i % 3 ? 'walk' : 'idle' }); orb(L.k, V(0, 12, 0), V(0, 14, 0), [44, .15, .02, 50], [58, .1, .3, 50]); sh(V(0, 0, 0), 60); badge('tag', 'MITTEN IN DER STADT', W / 2, H * .64, clamp((L.lt - .3) / .2), 1, .8); }, [[0, 'crane_up', .3], [.85, 'coin_drop', .7], [.9, 'ding', 1]]);
-// 6 «Und keiner kommt drum herum,»: un señor con gafas de sol intenta escabullirse de puntillas por detrás del tarro; dos vecinas lo señalan
-shot(6.33, 'C', null, L => { markt(L); const x = 9 - L.lt * 2.6; const c = put(EX[5], x, 0, -12, -PI / 2); actuar(c, 0, [[0, { ...GEST.sneak, lLx: .65 * Math.sin(L.T * 7), lRx: -.4 * Math.sin(L.T * 7) }]], { T: L.T }); cara(c, L.T, { expr: 'worried', eyes: 'side_r', mouth: 'grimace' });
-  const a = put(EX[8], 2, 0, -18.5, .9), b = put(EX[9], -2.4, 0, -19.4, .5); for (const q of [a, b]) { actuar(q, L.lt, [[0, {}], [.2, 'point', { dur: .25, anti: 1 }]], { T: L.T }); cara(q, L.T + q.seed, { expr: 'angry', mouth: 'o' }); }
-  orb(L.k, V(3, 4.2, -14), V(2, 4.2, -14), [20, -1.2, .14, 44], [17.5, -1.1, .12, 44]); sh(V(4, 0, -13), 24); badge('red', '1 € PRO EX', W / 2, H * .17, clamp((L.lt - .5) / .2), 1, .7); }, [[0, 'sneak', .35], [.3, 'hey', .5]]);
-// 7 «denn das Glas macht so laut»: primer plano de la campana de latón en la tapa: empieza a balancearse
-shot(7.47, 'F', null, L => { markt(L); const a = Math.sin(L.lt * 9) * .25 * clamp(L.lt / .6); GL.bell.rotation.z = a; const b = MP.GL.localToWorld(V(0, GL.top + 2.4, -1.4)); orb(L.k, b, null, [9, .5, .05, 40], [7.4, .4, .02, 40]); sh(b, 14); }, [[0, 'bell', .4], [.6, 'metal_creak', .3]]);
-// 8 «„Ding!“»: ¡DING! golpe: la campana suena, una onda dorada recorre la plaza y las palomas salen volando
-shot(8.49, 'Z', 'punch', L => { markt(L); const d = ding(L.T, 8.5, .8); dingFX(d * 1.3, W / 2, H * .3, 1.1); orb(L.k, V(0, 18, 0), null, [34, .2, .35, 50], [40, .25, .4, 52], easeOut); sh(V(0, 0, 0), 40); ringFolk(L, 10, 13, 24, 9, { mode: 'shock' }); }, [[0, 'ding_reveal', 1], [.05, 'bell_big', .7], [.2, 'birds', .5]]);
-// 9 «dass es die ganze Straße hört.»: la calle: un panadero en la puerta, una señora en la ventana y un ciclista se giran a la vez hacia el tarro
-shot(9.11, 'W', null, L => { markt(L); const ppl = [[EX[10], 54, 6], [EX[11], 50, -4], [EX[12], 47, 14], [EX[13], 44, -12], [EX[14], 52, 22]]; const tk = clamp((L.lt - .2) / .3);
-  ppl.forEach(([c, x, z], i) => { put(c, x, 0, z, lerp(-PI / 2 + 1.2, faceTo(V(x, 0, z), V(0, 0, 0)), easeOut(clamp(tk * 1.2 - i * .1)))); actuar(c, L.lt, [[0, {}], [.25 + i * .06, 'shock', { dur: .3, anti: 1 }]], { T: L.T }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); });
-  orb(L.k, V(50, 5, 5), V(50, 5, 3), [30, -1.25, .12, 46], [26, -1.15, .1, 46]); sh(V(50, 0, 5), 30); for (let i = 0; i < 3; i++) badge3('q', '!', V(ppl[i][1], 9.5, ppl[i][2]), clamp((L.lt - .35 - i * .08) / .15), .6); }, [[.2, 'gasp_crowd', .5], [.4, 'pop', .3]]);
-// 10 «Herr Brandt zahlt»: Herr Brandt, con su gorra y su bastón, se acerca al tarro con la mano llena de monedas
-shot(10.78, 'S', null, L => { markt(L); const r = caminar(brandt, L.lt, { x: 7.5, z: 14.5, ry: faceTo(V(7.5, 0, 14.5), V(0, 0, 0)), speed: 1.6, stopAt: .8, accel: .3, T: L.T, extra: { aLx: .7, aLe: 1.1, aLz: -.25 } }); cara(brandt, L.T, { expr: 'sad', mouth: 'flat' });
-  POST.push(() => { brandt.root.updateMatrixWorld(true); const hw = wpos(brandt.aL.hand); for (let i = 0; i < 6; i++) { const m = COINS2[i]; m.visible = true; m.position.copy(hw).add(V(Math.sin(i) * .25, -.55 + i * .08, Math.cos(i * 2) * .25)); m.rotation.set(PI / 2 + i * .2, i, 0); } });
-  nameTag(brandt, 'HERR BRANDT', clamp((L.lt - .15) / .2)); onBody(brandt, 10, -.15, .14, 44, L.k, 8.6, .1); sh(V(6, 0, 12), 20); }, [[0, 'cane_tap', .4], [.5, 'cane_tap', .4], [.2, 'coins', .4]]);
-// 11 «jede Woche 35 Euro,»: calendario con las semanas tachadas y 35 € cayendo moneda a moneda por la ranura
-shot(11.92, 'I', null, L => { markt(L); const b = glasTop(); put(brandt, 1.2, GL.top - 2.6 + 0, 3.6, PI); brandt.root.visible = false;
-  coinStream(b.clone().add(V(2.4, 3.2, 2.6)), b, L.lt * 1.6, 14, 1.5, 0, .35); const n = Math.min(35, Math.floor(L.lt / (L.d * .8) * 35)); badge('gold', n + ' €', W / 2, H * .2, clamp(L.lt / .15), 1, 1);
-  badge('tag', 'JEDE WOCHE', W / 2, H * .62, clamp((L.lt - .2) / .2), 1, .8); orb(L.k, b.clone().add(V(0, -3, 0)), null, [24, .6, .3, 42], [20, .5, .26, 42]); sh(b, 14); ding(L.T, 12.3, .3); }, [[0, 'coins', .6], [.5, 'coin_drop', .5], [1.0, 'cash_reg', .6]]);
-// 12 «weil er immer noch von der Frau erzählt,»: Brandt sentado en un banco enseña una foto vieja a una vecina con cara de «otra vez no»
-shot(13.48, 'W', null, L => { markt(L); const c = sit(brandt, -19.6, 1.45, 8, PI / 2 - .5, L, { aRx: 1.3, aRz: -.3, aRe: 1.2 + Math.sin(L.T * 3) * .1, aLx: .9, aLe: 1.6, headY: .2 }); talk(c, L.T, 13.48, 15.17, 'warm');
-  POST.push(() => { c.root.updateMatrixWorld(true); attach(FOTO, c.aR.hand, [0, -.8, .3], [-.3, PI, 0], 1); });
-  const v = sit(EX[15], -19.8, 1.45, 11.6, PI / 2 + .4, L, { aLx: 1.2, aLz: -.6, aRx: 1.2, aRz: -.6, aLe: 1.9, aRe: 1.9, headZ: -.15 }); cara(v, L.T, { expr: 'tired', mouth: 'flat' });
-  orb(L.k, V(-19, 3.8, 9.6), null, [15, 1.1, .1, 42], [13, .95, .08, 42]); sh(V(-19, 0, 10), 18); bubble(c, 'MEINE ERIKA…', clamp((L.lt - .4) / .2), 2.6); }, [[0, 'bench_creak', .3], [.5, 'murmur', .3]]);
-// 13 «die ihn 1979»: recuerdo en sepia: Brandt joven en la estación, ella se aleja con la maleta; 1979
-shot(15.17, 'B', null, L => { markt(L, { hh: 4, mm: 30 }); grade.uniforms.sepia.value = .85; grade.uniforms.vig.value = .6; const a = put(brandt, 10, 0, 30, -.5); actuar(a, 0, [[0, { aRx: 1.3, aRz: -.2, aRe: .3, lean: .05 }]], { T: L.T }); cara(a, L.T, { expr: 'sad', mouth: 'frown' }); a.props.cane && (a.props.cane.visible = false);
-  const r = caminar(mama, L.lt, { x: 5, z: 26, ry: -PI / 2 - .3, speed: 2.4, T: L.T, extra: { aRx: .1, aRe: .2 } }); cara(mama, L.T, { expr: 'sad', mouth: 'frown' }); POST.push(() => { mama.root.updateMatrixWorld(true); attach(KOFFER, mama.aR.hand, [0, -1.4, 0], [0, PI / 2, 0], 1); });
-  orb(L.k, V(6, 4, 27), V(4, 4, 26), [16, .15, .1, 44], [14, .1, .1, 44]); sh(V(6, 0, 27), 24); badge('gold', '1979', W / 2, H * .2, clamp(L.lt / .2), 1, 1.1); }, [[0, 'memory_whoosh', .5], [.3, 'heel_steps', .4]]);
-// 14 «verlassen hat.»: ella sube a un taxi antiguo y se va; él se queda diciendo adiós con la mano, solo
-shot(16.37, 'B', null, L => { markt(L, { hh: 4, mm: 30 }); grade.uniforms.sepia.value = .85; grade.uniforms.vig.value = .6; const a = put(brandt, -2, 0, 30, -1.1); a.props.cane && (a.props.cane.visible = false); actuar(a, 0, [[0, { ...GEST.wave, aRz: .4 + Math.sin(L.T * 5) * .3, headX: .1 }]], { T: L.T }); cara(a, L.T, { expr: 'cry', mouth: 'frown' }); tears(a, L.T);
-  show(CAR1, -12 - L.lt * 9, 0, 34, -PI / 2, 1); orb(L.k, V(-4.5, 3.6, 31), null, [19, .15, .12, 46], [22, .25, .14, 46]); sh(V(-6, 0, 31), 26); }, [[0, 'car_door', .4], [.3, 'engine', .4], [.8, 'sad_trombone', .3]]);
-// 15 «Die Kowalski-Zwillinge»: dos gemelos idénticos con chubasquero amarillo saltan a la vez y saludan
-shot(17.93, 'Z', 'punch', L => { markt(L); const tws = [[tw1, -2.4], [tw2, 2.4]]; for (const [c, x] of tws) { put(c, x + 20, 0, 22, -.5); saltar(c, L.lt, .1, { h: 1.6, dur: .45, base: [x + 20, 0, 22] }); if (L.lt > .7) actuar(c, 0, [[0, 'wave']], { T: L.T }); grin(c, L.T); }
-  orb(L.k, V(20, 3.4, 22), null, [16, -.5, .1, 44], [13.5, -.45, .08, 44]); sh(V(20, 0, 22), 18); badge('tag', 'KOWALSKI-ZWILLINGE', W / 2, H * .2, clamp((L.lt - .1) / .2), 1, .85); }, [[.1, 'jump_small', .5], [.3, 'laugh_kid', .5]]);
-// 16 «teilen sich sogar ein Sparschwein,»: entre los dos sostienen UNA hucha rosa y la agitan; suenan las monedas
-shot(18.89, 'C', null, L => { markt(L); const sx = Math.sin(L.T * 16) * .12; put(tw1, 18.2, 0, 22, .6); put(tw2, 21.8, 0, 22, -.6); for (const [c, s] of [[tw1, 1], [tw2, -1]]) { actuar(c, 0, [[0, { aLx: 1.1, aRx: 1.1, aLz: s * -.1, aRz: s * .1, aLe: .7 + sx, aRe: .7 + sx, lean: .05 }]], { T: L.T }); cara(c, L.T + s, { expr: 'joy', mouth: 'open_smile' }); }
-  show(SPAR, 20 + sx * 2, 2.5 + Math.abs(sx) * 1.2, 23.6, 0, .75); orb(L.k, V(20, 3.6, 22.6), null, [11, 0, .08, 42], [9.6, .1, .05, 42]); sh(V(20, 0, 22), 16); }, [[0, 'coins', .6], [.5, 'coins', .5], [.9, 'giggle', .4]]);
-// 17 «nur um mitzuhalten.»: los gemelos vacían la hucha hacia el tarro; chorro de monedas
-shot(20.32, 'S', null, L => { markt(L); put(tw1, 5.6, 0, 11.4, -2.6); put(tw2, 8.6, 0, 11.6, -2.9); for (const c of [tw1, tw2]) { actuar(c, 0, [[0, { aLx: 2.4, aRx: 2.4, aLe: .4, aRe: .4, lean: -.1, headX: -.3 }]], { T: L.T }); cara(c, L.T, { expr: 'determined', mouth: 'grin' }); }
-  const sp = V(7.1, 9.2, 10.6); show(SPAR, sp.x, sp.y, sp.z, 0, .9); SPAR.rotation.z = -1.4; coinStream(sp, glasTop(), L.lt * 1.2, 16, 4, 0, .5);
-  orb(L.k, V(4, 9, 6), null, [26, .6, .18, 46], [23, .45, .2, 46]); sh(V(4, 0, 8), 24); ding(L.T, 20.65, .4); }, [[0, 'coins', .7], [.3, 'coin_drop', .5]]);
-// 18 «Und an Silvester nimmt die Stadt»: de noche, nieve y el reloj del Rathaus casi a medianoche; SILVESTER 31.12.
-shot(21.07, 'F', null, L => { markt(L, { night: true, min: 50 }); ringFolk(L, 14, 14, 30, 11, { mode: 'cheer' }); orb(L.k, V(0, 30, -76), V(0, 34, -76), [70, .05, .05, 46], [60, .05, .02, 44]); sh(V(0, 0, -40), 60); confRain(V(0, 0, -20), L.T, 50, 60, 40, 40);
-  badge('gold', 'SILVESTER', W / 2, H * .18, clamp(L.lt / .2), 1, 1); badge('tag', '31.12.', W / 2, H * .62, clamp((L.lt - .2) / .2), 1, .9); }, [[0, 'church_bell', .4], [.2, 'crowd_murmur', .4]]);
-// 19 «das ganze Geld und»: unos operarios abren el grifo del tarro y el dinero cae a carretillas
-shot(22.20, 'W', null, L => { markt(L, { night: true, fill: .62 - L.k * .1 }); const p = V(0, 3.6, 7); coinStream(p, V(0, 1, 11), L.lt * 1.4, 30, 1, 0, .35); show(LEITER, -7, 0, 6, .2);
-  const w = [WA[0], WA[1]]; for (const [c, x] of [[EX[16], -3], [EX[17], 3.4]]) { put(c, x, 0, 11.4, x < 0 ? .9 : -.9); actuar(c, 0, [[0, { aLx: 1.2, aRx: 1.2, aLe: 1, aRe: 1, lean: .2, crouch: .2 }]], { T: L.T }); cara(c, L.T + x, { expr: 'shock', mouth: 'o' }); }
-  billFall(V(0, 0, 11), 22.3, L.T, 30, 8, 5, 8); orb(L.k, V(0, 3.5, 9), null, [17, .3, .22, 44], [14, .2, .2, 44]); sh(V(0, 0, 9), 18); }, [[0, 'money_rain', .6], [.2, 'coins', .7]]);
-// 20 «schmeißt davon eine riesige Party.»: fuegos artificiales sobre el Rathaus y la plaza llena de gente bailando; confeti
-shot(23.18, 'Z', 'punch', L => { markt(L, { night: true }); ringFolk(L, 22, 12, 32, 13, { mode: 'cheer' }); confRain(V(0, 0, 10), L.T, 70, 50, 40, 30); fireworks(L, [[-30, 60, -90], [20, 70, -100], [0, 80, -120]], 23.1);
-  orb(L.k, V(0, 22, -30), null, [70, .05, .12, 52], [58, .02, .2, 52]); sh(V(0, 0, 0), 60); badge('gold', 'RIESIGE PARTY', W / 2, H * .62, clamp((L.lt - .2) / .2), 1, .9); }, [[0, 'firework', .6], [.4, 'fireworks', .6], [.2, 'crowd_cheer', .6]]);
+// ---------- a: gancho y la regla (0 – 24,5 s) ----------
+// yo en la línea delante de mi casa
+const ME = V(0, 0, -126);
+// 1 «Petryk! In dieser Stadt»: golpe de zoom desde lo alto de la calle: la línea roja hasta mi casa; Petryk grita a la izquierda (anillos), Papa Frita baila a la derecha; conejos y patatas a cada lado
+shot(0, 'Z', null, L => { strasse(L, { shoutAlways: L.T < .6 }); herds(L, { z0: 40, z1: -118, hMode: 'jump' }); shoutRings(PET, L.T < .6 ? 1 : shoutK(L.T));
+  put(ich, 0, 0, -120, 0); actuar(ich, L.lt, [[0, 'shrug']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
+  orb(L.k, V(0, 30, -150), V(0, 28, -158), [175, 0, .2, 50], [140, 0, .17, 48], easeOut); sh(V(0, 0, -130), 120); }, [[0, 'whoosh_up', .5], [.1, 'crowd_cheer', .4]]);
+// 2 «wohne ich genau zwischen»: yo en la línea, señalo a un lado y al otro; detrás mi casa partida
+shot(wt('wohne'), 'W', null, L => { strasse(L); hasenAt(L, grid(4, -16, -112, 3.4, 4, 2, PI / 2 + .3), 'clasp'); kartsAt(L, grid(4, 12, -112, 3.6, 4, 2, -PI / 2 - .3), 'dance');
+  put(ich, 0, 0, -126, 0); actuar(ich, L.lt, [[0, 'point_l'], [.55, 'point', { dur: .25 }]], { T: L.T }); talk(ich, L.T, wt('wohne'), wt('Petryk', 2), 'worried');
+  orb(L.k, V(0, 4.5, -128), null, [24, .05, .08, 42], [19, -.04, .06, 42]); sh(V(0, 0, -128), 40); }, [[.1, 'cloth', .4], [.5, 'whoosh_soft', .3]]);
+// 3 «Petryk»: Petryk de cerca, patas juntas bajo la barbilla, mirada chulesca; la cámara sube por él
+shot(wt('Petryk', 2), 'S', null, L => { strasse(L, { noPF: true }); PET.pose(L.T, { mode: 'clasp' });
+  orb(L.k, V(-58, 48, -190), V(-58, 54, -190), [64, .35, .05, 40], [56, .3, .02, 40]); sh(V(-58, 0, -190), 90); }, [[0, 'boing_metal', .3]]);
+// 4 «und Papa Frita.»: Papa Frita saluda con la mano y sonríe
+shot(wt('und', 1, 2), 'C', null, L => { strasse(L, { noPet: true, pfMode: 'wave' });
+  orb(L.k, V(58, 40, -190), V(58, 44, -190), [92, -.35, .06, 46], [80, -.3, .05, 46]); sh(V(58, 0, -190), 90); }, [[0, 'pop', .4], [.3, 'cartoon_wave', .3]]);
+// 5 «Ah, Papa Frita,»: Papa Frita baila (botes, brazos arriba), cámara baja desde el suelo; cae sal brillante
+shot(wt('Ah'), 'R', null, L => { strasse(L, { noPet: true }); herds(L, { z0: -60, z1: -125, hide: false }); confRain(V(30, 0, -160), L.T, 40, 40, 30, 40);
+  cm([8, 64, -88, 56, 34, -190, 50], [14, 58, -100, 58, 36, -190, 50], L.k); sh(V(58, 0, -190), 90); }, [[0, 'sparkle', .4], [.4, 'thud', .3]]);
+// 6 «bien saladita!»: las patatas de la acera derecha bailan igual que él delante de la Pommesbude
+shot(wt('bien'), 'F', null, L => { strasse(L, { noGiants: true }); kartsAt(L, [[22, 58, -PI / 2 - .4], [19, 54, -PI / 2 - .2], [21.5, 49.5, -PI / 2], [17, 50, -PI / 2 - .5], [16, 57, -PI / 2 - .6]], 'dance', { sync: true });
+  orb(L.k, V(19, 3.6, 53.5), null, [20, -1.05, .1, 44], [16, -1.25, .08, 44]); sh(V(20, 0, 53), 30); }, [[0, 'steps', .3], [.5, 'sprinkle', .5]]);
+// 7 «Petryk!»: Petryk grita a cámara desde abajo (anillos de sonido, sacudida)
+shot(wt('Petryk', 3), 'C', 'punch', L => { strasse(L, { noPF: true, shoutAlways: true }); shoutRings(PET, 1);
+  orb(L.k, V(-58, 52, -190), null, [44, .45, -.05, 46], [38, .42, -.08, 46]); sh(V(-58, 0, -190), 90); }, [[0, 'scream_m', .5]]);
+// 8 «Und beide Seiten wollen,»: desde detrás de mí: a la izquierda los conejos, a la derecha las patatas; todos me miran y me señalan
+shot(wt('Und', 1, 7), 'W', null, L => { strasse(L); hasenAt(L, grid(10, -18, -100, 3.6, 4.6, 5, PI / 2 + .25, .5, 3), 'point'); kartsAt(L, grid(10, 5, -100, 3.6, 4.6, 5, -PI / 2 - .25, .5, 4), 'wave');
+  put(ich, 0, 0, -112, PI); actuar(ich, L.lt, [[0, 'shrug']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
+  orb(L.k, V(0, 5, -104), V(0, 5, -102), [30, PI, .25, 46], [26, PI, .22, 46]); sh(V(0, 0, -104), 40); }, [[0, 'murmur', .4]]);
+// 9 «dass ich mich entscheide.»: primer plano de mí, sudando, miro a izquierda y derecha; carteles LINKS? / RECHTS?
+shot(wt('dass', 1, 8), 'Z', null, L => { strasse(L, { noGiants: true }); put(ich, 0, 0, -126, 0); const lk = Math.sin(L.lt * 6); actuar(ich, L.lt, [[0, { aLx: .4, aRx: .4, headY: lk * .5 }]], { T: L.T }); cara(ich, L.T, { expr: 'worried', mouth: 'grimace' }); sweat(ich, L.T, 2);
+  badge('red', 'LINKS?', W * .25, H * .2, clamp((L.lt - .05) / .2), 1, .7); badge('gold', 'RECHTS?', W * .75, H * .2, clamp((L.lt - .35) / .2), 1, .7);
+  onFace(ich, 4.6, .2, 0, 38, L.k, 3.8); sh(V(0, 0, -126), 20); }, [[0, 'gulp_nervous', .5], [.1, 'pop', .4], [.4, 'pop', .4]]);
+// 10 «Denn mitten durch unsere Straße»: grúa desde lo alto a lo largo de la calle: la línea roja la parte en dos
+shot(wt('Denn'), 'S', null, L => { strasse(L); herds(L, { z0: 40, z1: -118 });
+  cm([0, 95, 80, 0, 0, -40, 44], [0, 70, 30, 0, 0, -80, 44], L.k); sh(V(0, 0, -50), 130); }, [[0, 'wind', .3]]);
+// 11 «läuft eine rote Linie.»: cámara a ras de suelo, encima de la línea, avanza deprisa entre los pies de los dos bandos
+shot(wt('läuft'), 'F', null, L => { strasse(L); hasenAt(L, grid(8, -9, 10, 3, 6, 2, PI / 2, .6, 5), 'clasp'); kartsAt(L, grid(8, 5, 10, 3, 6, 2, -PI / 2, .6, 6), 'dance');
+  cm([0, 1.4, 62, 0, 1, 0, 50], [0, 1.4, 44, 0, .8, -20, 50], L.k, easeOut); sh(V(0, 0, 30), 40); }, [[0, 'zoom_in', .4], [.2, 'brush', .4]]);
+// 12 «Links wohnt Petryk,»: giro hacia la izquierda: Petryk asoma por encima de los tejados de su lado
+shot(wt('Links'), 'R', null, L => { strasse(L, { noPF: true }); hasenAt(L, grid(6, -20, -60, 3.4, 4, 3, PI / 2 + .2, .5, 7), 'clasp');
+  cm([6, 6, -20, -40, 40, -170, 48], [0, 4, -40, -55, 46, -185, 48], L.k); sh(V(-40, 0, -120), 100); }, [[0, 'whoosh', .4]]);
+// 13 «ein riesiger Hase.»: plano de abajo arriba desde sus pies: un vecino humano a su lado le llega por el tobillo
+shot(wt('ein', 1, 12), 'Z', 'slow', L => { strasse(L, { noPF: true }); const c = put(EX[0], -38, 0, -180, 1.1); actuar(c, L.lt, [[0, 'shock']], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' });
+  cm([-14, 40, -112, -58, 30, -192, 58], [-18, 44, -122, -58, 58, -192, 58], L.k); sh(V(-55, 0, -185), 80); }, [[0, 'steps_heavy', .5]]);
+// 14 «Deshalb sagen dort alle»: la acera izquierda: familias de conejos y vecinos, todos con las patas juntas
+shot(wt('Deshalb'), 'W', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-24, 36, PI / 2 + .4], [-21, 32, PI / 2 + .2], [-24.5, 28, PI / 2 + .5], [-19, 38, PI / 2], [-22, 24, PI / 2 + .3]], 'clasp');
+  orb(L.k, V(-22, 3.6, 31), null, [22, .9, .12, 44], [19, 1.1, .1, 44]); sh(V(-22, 0, 31), 30); }, [[0, 'birds', .3]]);
+// 15 «den ganzen Tag nur:»: un conejo panadero, una conejita en el banco y uno en la ventana… reloj que gira (todo el día)
+shot(wt('den', 1, 14), 'I', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-26, 30.5, PI / 2 + .1], [-23.5, 35, PI / 2 + .6], [-20, 27, PI / 2 + .9]], i => ['idle', 'clasp', 'clasp'][i], { from: 5 });
+  badge('big', '24/7', W / 2, H * .2, clamp(L.lt / .2), 1, .9); FX2D.push(c => { c.save(); c.translate(W / 2, H * .34); c.fillStyle = '#fff'; c.strokeStyle = '#1a1a1a'; c.lineWidth = 12; c.beginPath(); c.arc(0, 0, 90, 0, 7); c.fill(); c.stroke(); c.rotate(L.T * 9); c.fillStyle = '#1a1a1a'; c.fillRect(-5, -70, 10, 75); c.rotate(-L.T * 8.2); c.fillRect(-6, -50, 12, 55); c.restore(); });
+  orb(L.k, V(-23, 3.4, 31), null, [16, 1.2, .1, 44], [14, 1.0, .1, 44]); sh(V(-23, 0, 31), 30); }, [[0, 'clock_spin', .5]]);
+// 16 «Petryk,»: tres conejos gritan a la vez
+shot(wt('Petryk', 1, 16), 'C', 'punch', L => { strasse(L, { noGiants: true }); hasenAt(L, [[-21, 30, PI / 2 + .3], [-23.5, 27, PI / 2 + .5], [-18.6, 26.5, PI / 2 + .2]], 'shout', { sync: true }); HASEN.slice(0, 3).forEach(h => shoutRings(h, shoutK(L.T) * .6));
+  orb(L.k, V(-21, 3.6, 28), null, [15, 1.15, .06, 44], [13, 1.15, .06, 44]); sh(V(-21, 0, 28), 25); }, []);
+// 17 «Petryk,»: otros conejos (niños, con gafas) en la ventana y en la puerta, gritando
+shot(wt('Petryk', 2, 16), 'W', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-26, 12, PI / 2 + .2], [-23, 9, PI / 2 + .5], [-24.5, 15, PI / 2]], 'shout', { sync: true, from: 8 }); HASEN.slice(8, 11).forEach(h => shoutRings(h, shoutK(L.T) * .5));
+  orb(L.k, V(-24, 3.6, 12), null, [14, .95, .1, 44], [12.5, 1.1, .1, 44]); sh(V(-24, 0, 12), 25); }, []);
+// 18 «Petryk!»: plano general del lado izquierdo: todos los conejos y Petryk gritan a la vez
+shot(wt('Petryk', 3, 16), 'Z', null, L => { strasse(L, { noPF: true }); herds(L, { z0: 40, z1: -118 }); shoutRings(PET, shoutK(L.T));
+  orb(L.k, V(-30, 24, -120), V(-34, 30, -140), [130, .5, .14, 50], [110, .42, .14, 50]); sh(V(-30, 0, -110), 120); }, [[0, 'shout_crowd', .5]]);
+// 19 «Rechts wohnt Papa Frita,»: giro a la derecha: Papa Frita baila por encima de los tejados amarillos
+shot(wt('Rechts'), 'R', null, L => { strasse(L, { noPet: true }); kartsAt(L, grid(6, 14, -60, 3.6, 4, 3, -PI / 2 - .2, .5, 8), 'dance');
+  cm([-6, 46, -20, 46, 40, -180, 48], [0, 42, -40, 56, 40, -188, 48], L.k); sh(V(40, 0, -120), 100); }, [[0, 'whoosh', .4]]);
+// 20 «eine riesige Kartoffel.»: de abajo arriba: su zapatilla gigante junto a una vecina que se aparta
+shot(wt('eine', 1, 19), 'Z', 'slow', L => { strasse(L, { noPet: true, pfMode: 'idle' }); const c = put(EX[1], 38, 0, -180, -1.1); actuar(c, L.lt, [[0, 'recoil']], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' });
+  cm([14, 40, -112, 58, 22, -192, 58], [18, 44, -122, 58, 40, -192, 58], L.k); sh(V(55, 0, -185), 80); }, [[0, 'thud', .5]]);
+// 21 «Und dort tanzen alle,»: en la acera derecha todos bailan: patatas, Luca y vecinos, en la Pommesbude
+shot(wt('Und', 1, 21.9), 'S', null, L => { strasse(L, { noGiants: true }); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1], [17.5, 44, -PI / 2 - .7]], 'dance', { from: 6 });
+  const c = put(EX[2], 20, 0, 40.5, -PI / 2 - .9); actuar(c, 0, [[0, { aLx: 2.6 + Math.sin(L.T * 6.6) * .4, aRx: 2.6 - Math.sin(L.T * 6.6) * .4, aLz: .5, aRz: .5, crouch: Math.abs(Math.sin(L.T * 6.6)) * .1 }]], { T: L.T }); laughF(c, L.T);
+  orb(L.k, V(20, 3.6, 47), null, [20, -1.0, .12, 44], [17, -1.3, .1, 44]); sh(V(20, 0, 47), 30); }, [[0, 'steps', .3], [.5, 'clap', .3]]);
+// 22 «von morgens bis abends.»: el mismo baile al atardecer: farolas y ventanas encendidas, el cielo naranja
+shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 }); herds(L, { z0: 30, z1: -100, hide: false });
+  orb(L.k, V(12, 10, 10), V(14, 14, -10), [70, -.6, .14, 48], [62, -.8, .16, 48]); sh(V(16, 0, 10), 90); }, [[0, 'crickets', .3]]);

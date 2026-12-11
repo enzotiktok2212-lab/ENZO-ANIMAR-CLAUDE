@@ -22,7 +22,7 @@ const BRICK = [0x9a3a26, 0x7a2e22, 0xa8502e, 0x8a3420];
 const PASTEL = [0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0];
 const SHOP = { 0: ['BÄCKEREI', 0xd8a020], 2: ['FRISEUR', 0x1a1a1a], 4: ['DÖNER', 0xd81a2a], 6: ['APOTHEKE', 0x1a8a4a], 8: ['EISCAFÉ', 0x3a8ad8], 10: ['BUCHHANDLUNG', 0x5a2a6a], 12: ['BLUMEN', 0xd84a8a] };
 // casa con frontón: estilo 'step' (ladrillo, escalonado) o 'curve' (barroca pastel). Fachada mirando a +z local.
-function giebelHaus(parent, x, z, wid, floors, style, ci, ry, M) {
+export function giebelHaus(parent, x, z, wid, floors, style, ci, ry, M) {
   const g = G(parent, x, 0, z); g.rotation.y = ry; const fh = 7.2, base = 8, h = base + floors * fh, d = 16, fz = d / 2;
   const brick = style === 'step'; const wallM = brick ? M.brick[ci % M.brick.length] : M.plaster[ci % M.plaster.length];
   box(wid, h, d, wallM, 0, g, 0, h / 2, 0);

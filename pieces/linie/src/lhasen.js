@@ -171,6 +171,6 @@ export function herde(scene, kind, n, cols) { const g = G(scene); const o = new 
   // place(i, x, z, ry, T, mode): mode 'bob' | 'dance' | 'jump' | 'still'
   g.userData = { n, P, set(list, T, mode = 'bob') { const d = new THREE.Object3D(); for (let i = 0; i < n; i++) { const q = list[i]; const p = P[i]; const ph = p.ph + T * (mode === 'dance' ? 6.6 : mode === 'jump' ? 7 : 2.5);
       const y = !q ? -999 : mode === 'still' ? 0 : mode === 'bob' ? Math.abs(Math.sin(ph)) * .15 : Math.abs(Math.sin(ph)) * (mode === 'dance' ? .7 : 1.1); const rz = mode === 'dance' ? Math.sin(ph) * .2 : 0;
-      IM.forEach(pt => { if (!q) { d.position.set(0, -999, 0); d.scale.setScalar(.001); } else { d.position.set(q[0], y, q[1]); d.rotation.set(0, q[2] ?? 0, rz); d.scale.setScalar(p.s); d.updateMatrix(); const m = d.matrix.clone(); const l = new THREE.Object3D(); l.position.set(pt.x, pt.y, pt.z); l.scale.set(...pt.s); l.updateMatrix(); m.multiply(l); pt.im.setMatrixAt(i, m); return; } d.updateMatrix(); pt.im.setMatrixAt(i, d.matrix); }); }
+      IM.forEach(pt => { if (!q) { d.position.set(0, -999, 0); d.scale.setScalar(.001); } else { d.position.set(q[0], y, q[1]); d.rotation.set(0, q[2] ?? 0, rz); d.scale.setScalar(p.s); d.updateMatrix(); const m = d.matrix.clone(); const l = new THREE.Object3D(); l.position.set(pt.x, pt.y, pt.z); l.scale.set(...pt.s); l.updateMatrix(); m.multiply(l.matrix); pt.im.setMatrixAt(i, m); return; } d.updateMatrix(); pt.im.setMatrixAt(i, d.matrix); }); }
     IM.forEach(pt => pt.im.instanceMatrix.needsUpdate = true); } };
   return g; }
