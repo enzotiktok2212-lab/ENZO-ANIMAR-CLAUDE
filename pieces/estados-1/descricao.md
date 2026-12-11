@@ -10,4 +10,4 @@ Comenta o seu estado e diz se eu acertei 👇 Se o seu não apareceu, ele vem na
 
 ---
 Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
-Fonte da capa: Anton (SIL Open Font License).
+Fonte da capa: Lilita One (SIL Open Font License).
