@@ -30,7 +30,12 @@ function bunting(par, a, b, n, cols, sag = 2.5) { const g = G(par); const p = k 
 // ---------- mi casa: mitad zanahoria / mitad patata, sobre la línea (centro en x = 0, fachada a +z) ----------
 function meinHaus(par, x, z, M) { const g = G(par, x, 0, z); const wid = 30, d = 18, h = 18, fz = d / 2;
   const L = mat(0xf08a3a, { roughness: .85 }), R = mat(0xf6d04a, { roughness: .85 });
-  box(wid / 2, h, d, L, 0, g, -wid / 4, h / 2, 0); box(wid / 2, h, d, R, 0, g, wid / 4, h / 2, 0);
+  box(wid / 2, h, d, L, 0, g, -wid / 4, h / 2, 0);
+  // mitad derecha hueca (se ve por dentro cuando cae la pared): fachada, fondo, techo, suelo y muebles
+  { const IN = mat(0xfff0b8, { roughness: .9 }); box(wid / 2, h, .6, R, 0, g, wid / 4, h / 2, fz - .3); box(wid / 2, h, .6, IN, 0, g, wid / 4, h / 2, -fz + .3); box(wid / 2, .6, d, R, 0, g, wid / 4, h - .3, 0); box(.4, h, d, IN, 0, g, .2, h / 2, 0);
+    box(wid / 2 - .6, .3, d - 1.2, mat(0xb08458, { roughness: .7 }), 0, g, wid / 4, 1.5, 0); box(wid / 2 - .6, .2, d - 1.2, IN, 0, g, wid / 4, 9.2, 0);
+    box(5, 2.2, 2.4, mat(0xd82a2a, { roughness: .8 }), .2, g, 8, 2.7, -6.5); box(5, 2.4, .8, mat(0xd82a2a, { roughness: .8 }), .2, g, 8, 4.4, -7.6); box(3, .3, 2, mat(0x8a5a32), .05, g, 8, 3.2, -2.4);
+    box(3.6, 2.4, .3, mat(0x1a1a1a, { roughness: .3 }), .05, g, 8, 6.5, -8.5); box(.3, 3, .3, mat(0x8a5a32), 0, g, 11.5, 3, -2); box(4, 1.6, 1.6, mat(0xf6d04a), .1, g, 4, 2.3, 4); }
   box(wid + .4, 1.4, d + .4, mat(0xa8a49c, { roughness: .85 }), .05, g, 0, .7, 0);
   // tejado a dos aguas, mitad teja roja y mitad marrón; la línea roja lo cruza
   const roofG = G(g, 0, h, 0); for (const s of [-1, 1]) { const rf = box(wid / 2 + .8, .7, d * .72, s < 0 ? M.roof : mat(0x8a5a32, { roughness: .7 }), .05, roofG, s * (wid / 4 + .2), 0, 0); }
