@@ -11,11 +11,11 @@ shot(wt('Alle', 1, 59.5), 'S', null, L => { strasse(L, { morning: true }); hasen
 // 54 «Zweitausend Hasen.»: la mitad izquierda desde arriba: un mar de conejos
 shot(wt('Zweitausend'), 'W', null, L => { strasse(L, { morning: true }); herds(L, { z0: 40, z1: -110, gap: 3 });
   badge('gold', '2.000', W * .5, H * .25, clamp(L.lt / .2), 1, 1.3);
-  cm([-30, 40, 30, -10, 0, -40, 48], [-26, 34, 10, -10, 0, -50, 48], L.k); sh(V(-10, 0, -30), 90); }, [[0, 'whoosh', .4], [.1, 'cash_reg', .35]]);
+  cm([-16, 46, 30, -10, 0, -40, 48], [-14, 40, 10, -10, 0, -50, 48], L.k); sh(V(-10, 0, -30), 90); }, [[0, 'whoosh', .4], [.1, 'cash_reg', .35]]);
 // 55 «Zweitausend Kartoffeln.»: la mitad derecha: un mar de patatas
 shot(wt('Zweitausend', 2), 'R', null, L => { strasse(L, { morning: true }); herds(L, { z0: 40, z1: -110, gap: 3 });
   badge('red', '2.000', W * .5, H * .25, clamp(L.lt / .2), 1, 1.3);
-  cm([30, 40, 30, 10, 0, -40, 48], [26, 34, 10, 10, 0, -50, 48], L.k); sh(V(10, 0, -30), 90); }, [[0, 'whoosh_soft', .4], [.1, 'cash_reg', .35]]);
+  cm([16, 46, 30, 10, 0, -40, 48], [14, 40, 10, 10, 0, -50, 48], L.k); sh(V(10, 0, -30), 90); }, [[0, 'whoosh_soft', .4], [.1, 'cash_reg', .35]]);
 // 56 «Petryk!» (audio original): Petryk grita a cámara, las orejas de los conejos se doblan
 shot(wt('Petryk', 1, 64), 'C', 'punch', L => { strasse(L, { morning: true, noPF: true }); shoutRings(PET, shoutK(L.T));
   orb(L.k, V(-58, 54, -190), null, [46, .4, -.05, 48], [40, .42, -.08, 48]); sh(V(-58, 0, -190), 90); }, [[0, 'impact', .4]]);
@@ -92,7 +92,7 @@ shot(wt('Meine', 1, 90), 'I', null, L => { strasse(L, { morning: true, noGiants:
 // 76 «ihre Karotte fallen lassen.»: cámara lenta: la zanahoria cae y rebota en la línea
 shot(wt('ihre'), 'Z', 'slow', L => { strasse(L, { morning: true, noGiants: true }); put(oma, -5, 0, -104, .5); actuar(oma, 0, [[0, { aLx: .9, aLe: .2, aRx: .4 }]], { T: L.T }); cara(oma, L.T, { expr: 'shock', mouth: 'o' });
   const f = clamp(L.lt / (L.d * .8)), y = Math.max(.35, lerp(3.3, .35, f * f) + (f > .92 ? Math.sin((f - .92) * 40) * .2 : 0)); show(KAR, lerp(-4.2, -3.2, f), y, lerp(-103, -102.6, f), 0, 1.1); KAR.rotation.set(f * 3.5, 0, f * 1.4);
-  cm([-1, 2, -96, -3.6, 1.8, -103, 44], [-1.5, 1.3, -97, -3.4, 1.2, -103, 44], L.k); sh(V(-4, 0, -103), 16); }, [[0, 'riser', .35], [.9, 'thud', .5]]);
+  cm([-1, 1.3, -96, -3.6, .9, -103, 44], [-1.5, 1.1, -97, -3.4, .7, -103, 44], L.k); sh(V(-4, 0, -103), 16); }, [[0, 'riser', .35], [.9, 'thud', .5]]);
 // 77 «Petryk!» (original): un conejito pequeño grita «Petryk!»
 shot(wt('Petryk', 1, 93), 'C', 'punch', L => { strasse(L, { morning: true, noGiants: true }); hasenAt(L, [[-4, -100, .4]], 'shout', { sync: true, from: 5, s: .6 }); shoutRings(HASEN[5], shoutK(L.T));
   orb(L.k, V(-4, 3.6, -100), null, [9, .4, .05, 44], [7.5, .45, .03, 44]); sh(V(-4, 0, -100), 14); }, [[0, 'pop', .4]]);

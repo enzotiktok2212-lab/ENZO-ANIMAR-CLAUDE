@@ -106,5 +106,5 @@ shot(wt('Und', 1, 53.6), 'S', null, L => { strasse(L, { noGiants: true }); put(l
 shot(wt('In', 1, 55.7), 'C', null, L => { zimmer(L, { night: true }); enBett(L); cara(ich, L.T, { expr: 'worried', eyes: 'wide', mouth: 'flat' });
   cm([ZIX + 3, 12, 6, ZIX, 3.8, -8, 44], [ZIX + 2, 10, 1, ZIX, 3.8, -8.5, 44], L.k); sh(V(ZIX, 0, -6), 16); }, [[0, 'crickets', .4], [.3, 'clock_tick', .3]]);
 // 51 «denn die halbe Stadt würde verschwinden.»: la calle de noche desde lo alto: la mitad izquierda se apaga ventana a ventana
-shot(wt('denn', 1, 57.4), 'F', null, L => { strasse(L, { night: true }); herds(L, { z0: 40, z1: -118, hMode: 'still', kMode: 'still' }); setLights(1.6 * (1 - .6 * L.k));
+shot(wt('denn', 1, 57.4), 'F', null, L => { strasse(L, { night: true }); sun.intensity = .35; hemi.intensity = .45; TINT = 'rgba(10,14,60,.38)'; herds(L, { z0: 40, z1: -118, hMode: 'still', kMode: 'still' }); setLights(1.6 * (1 - .6 * L.k));
   cm([0, 80, 60, 0, 0, -60, 46], [0, 72, 30, 0, 0, -80, 46], L.k); sh(V(0, 0, -40), 120); }, [[0, 'wind', .4], [.4, 'owl', .3]]);

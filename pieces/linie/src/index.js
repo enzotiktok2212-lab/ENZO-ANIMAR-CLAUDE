@@ -321,8 +321,8 @@ shot(wt('Und', 1, 21.9), 'S', null, L => { strasse(L, { noGiants: true }); karts
   const c = put(EX[2], 20, 0, 40.5, -PI / 2 - .9); actuar(c, 0, [[0, { aLx: 2.6 + Math.sin(L.T * 6.6) * .4, aRx: 2.6 - Math.sin(L.T * 6.6) * .4, aLz: .5, aRz: .5, crouch: Math.abs(Math.sin(L.T * 6.6)) * .1 }]], { T: L.T }); laughF(c, L.T);
   orb(L.k, V(20, 3.6, 47), null, [20, -1.0, .12, 44], [17, -1.3, .1, 44]); sh(V(20, 0, 47), 30); }, [[0, 'steps', .3], [.5, 'clap', .3]]);
 // 22 «von morgens bis abends.»: el mismo baile al atardecer: farolas y ventanas encendidas, el cielo naranja
-shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 }); herds(L, { z0: 30, z1: -100, hide: false });
-  orb(L.k, V(12, 10, 10), V(14, 14, -10), [70, -.6, .14, 48], [62, -.8, .16, 48]); sh(V(16, 0, 10), 90); }, [[0, 'crickets', .3]]);
+shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 });
+  orb(L.k, V(20.5, 3.6, 50), null, [19, -1.0, .16, 46], [15, -1.25, .12, 46]); sh(V(20, 0, 50), 30); }, [[0, 'crickets', .3]]);
 // ---------- b: mi casa en la línea y la semana (24,5 – 59 s) ----------
 // yo tumbado en la cama partida (boca arriba, cabeza en la almohada)
 function enBett(L, o = {}) { const c = put(ich, ZIX + (o.x ?? 0), 4.05, -2.6, 0); c.root.rotation.x = -PI / 2; actuar(c, 0, [[0, { aLx: o.aLx ?? .1, aRx: o.aRx ?? .1, aLz: o.aLz ?? .15, aRz: o.aRz ?? .15, aLe: o.aLe ?? 0, aRe: o.aRe ?? 0, headY: o.headY ?? 0 }]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
@@ -431,7 +431,7 @@ shot(wt('Und', 1, 53.6), 'S', null, L => { strasse(L, { noGiants: true }); put(l
 shot(wt('In', 1, 55.7), 'C', null, L => { zimmer(L, { night: true }); enBett(L); cara(ich, L.T, { expr: 'worried', eyes: 'wide', mouth: 'flat' });
   cm([ZIX + 3, 12, 6, ZIX, 3.8, -8, 44], [ZIX + 2, 10, 1, ZIX, 3.8, -8.5, 44], L.k); sh(V(ZIX, 0, -6), 16); }, [[0, 'crickets', .4], [.3, 'clock_tick', .3]]);
 // 51 «denn die halbe Stadt würde verschwinden.»: la calle de noche desde lo alto: la mitad izquierda se apaga ventana a ventana
-shot(wt('denn', 1, 57.4), 'F', null, L => { strasse(L, { night: true }); herds(L, { z0: 40, z1: -118, hMode: 'still', kMode: 'still' }); setLights(1.6 * (1 - .6 * L.k));
+shot(wt('denn', 1, 57.4), 'F', null, L => { strasse(L, { night: true }); sun.intensity = .35; hemi.intensity = .45; TINT = 'rgba(10,14,60,.38)'; herds(L, { z0: 40, z1: -118, hMode: 'still', kMode: 'still' }); setLights(1.6 * (1 - .6 * L.k));
   cm([0, 80, 60, 0, 0, -60, 46], [0, 72, 30, 0, 0, -80, 46], L.k); sh(V(0, 0, -40), 120); }, [[0, 'wind', .4], [.4, 'owl', .3]]);
 // ---------- c: el viernes en la línea y la JBL (59 – 94 s) ----------
 // JBL en mi mano derecha; los radiadores laten
@@ -446,11 +446,11 @@ shot(wt('Alle', 1, 59.5), 'S', null, L => { strasse(L, { morning: true }); hasen
 // 54 «Zweitausend Hasen.»: la mitad izquierda desde arriba: un mar de conejos
 shot(wt('Zweitausend'), 'W', null, L => { strasse(L, { morning: true }); herds(L, { z0: 40, z1: -110, gap: 3 });
   badge('gold', '2.000', W * .5, H * .25, clamp(L.lt / .2), 1, 1.3);
-  cm([-30, 40, 30, -10, 0, -40, 48], [-26, 34, 10, -10, 0, -50, 48], L.k); sh(V(-10, 0, -30), 90); }, [[0, 'whoosh', .4], [.1, 'cash_reg', .35]]);
+  cm([-16, 46, 30, -10, 0, -40, 48], [-14, 40, 10, -10, 0, -50, 48], L.k); sh(V(-10, 0, -30), 90); }, [[0, 'whoosh', .4], [.1, 'cash_reg', .35]]);
 // 55 «Zweitausend Kartoffeln.»: la mitad derecha: un mar de patatas
 shot(wt('Zweitausend', 2), 'R', null, L => { strasse(L, { morning: true }); herds(L, { z0: 40, z1: -110, gap: 3 });
   badge('red', '2.000', W * .5, H * .25, clamp(L.lt / .2), 1, 1.3);
-  cm([30, 40, 30, 10, 0, -40, 48], [26, 34, 10, 10, 0, -50, 48], L.k); sh(V(10, 0, -30), 90); }, [[0, 'whoosh_soft', .4], [.1, 'cash_reg', .35]]);
+  cm([16, 46, 30, 10, 0, -40, 48], [14, 40, 10, 10, 0, -50, 48], L.k); sh(V(10, 0, -30), 90); }, [[0, 'whoosh_soft', .4], [.1, 'cash_reg', .35]]);
 // 56 «Petryk!» (audio original): Petryk grita a cámara, las orejas de los conejos se doblan
 shot(wt('Petryk', 1, 64), 'C', 'punch', L => { strasse(L, { morning: true, noPF: true }); shoutRings(PET, shoutK(L.T));
   orb(L.k, V(-58, 54, -190), null, [46, .4, -.05, 48], [40, .42, -.08, 48]); sh(V(-58, 0, -190), 90); }, [[0, 'impact', .4]]);
@@ -527,7 +527,7 @@ shot(wt('Meine', 1, 90), 'I', null, L => { strasse(L, { morning: true, noGiants:
 // 76 «ihre Karotte fallen lassen.»: cámara lenta: la zanahoria cae y rebota en la línea
 shot(wt('ihre'), 'Z', 'slow', L => { strasse(L, { morning: true, noGiants: true }); put(oma, -5, 0, -104, .5); actuar(oma, 0, [[0, { aLx: .9, aLe: .2, aRx: .4 }]], { T: L.T }); cara(oma, L.T, { expr: 'shock', mouth: 'o' });
   const f = clamp(L.lt / (L.d * .8)), y = Math.max(.35, lerp(3.3, .35, f * f) + (f > .92 ? Math.sin((f - .92) * 40) * .2 : 0)); show(KAR, lerp(-4.2, -3.2, f), y, lerp(-103, -102.6, f), 0, 1.1); KAR.rotation.set(f * 3.5, 0, f * 1.4);
-  cm([-1, 2, -96, -3.6, 1.8, -103, 44], [-1.5, 1.3, -97, -3.4, 1.2, -103, 44], L.k); sh(V(-4, 0, -103), 16); }, [[0, 'riser', .35], [.9, 'thud', .5]]);
+  cm([-1, 1.3, -96, -3.6, .9, -103, 44], [-1.5, 1.1, -97, -3.4, .7, -103, 44], L.k); sh(V(-4, 0, -103), 16); }, [[0, 'riser', .35], [.9, 'thud', .5]]);
 // 77 «Petryk!» (original): un conejito pequeño grita «Petryk!»
 shot(wt('Petryk', 1, 93), 'C', 'punch', L => { strasse(L, { morning: true, noGiants: true }); hasenAt(L, [[-4, -100, .4]], 'shout', { sync: true, from: 5, s: .6 }); shoutRings(HASEN[5], shoutK(L.T));
   orb(L.k, V(-4, 3.6, -100), null, [9, .4, .05, 44], [7.5, .45, .03, 44]); sh(V(-4, 0, -100), 14); }, [[0, 'pop', .4]]);

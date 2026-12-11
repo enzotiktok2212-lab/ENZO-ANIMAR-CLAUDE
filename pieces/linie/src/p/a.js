@@ -71,5 +71,5 @@ shot(wt('Und', 1, 21.9), 'S', null, L => { strasse(L, { noGiants: true }); karts
   const c = put(EX[2], 20, 0, 40.5, -PI / 2 - .9); actuar(c, 0, [[0, { aLx: 2.6 + Math.sin(L.T * 6.6) * .4, aRx: 2.6 - Math.sin(L.T * 6.6) * .4, aLz: .5, aRz: .5, crouch: Math.abs(Math.sin(L.T * 6.6)) * .1 }]], { T: L.T }); laughF(c, L.T);
   orb(L.k, V(20, 3.6, 47), null, [20, -1.0, .12, 44], [17, -1.3, .1, 44]); sh(V(20, 0, 47), 30); }, [[0, 'steps', .3], [.5, 'clap', .3]]);
 // 22 «von morgens bis abends.»: el mismo baile al atardecer: farolas y ventanas encendidas, el cielo naranja
-shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 }); herds(L, { z0: 30, z1: -100, hide: false });
-  orb(L.k, V(12, 10, 10), V(14, 14, -10), [70, -.6, .14, 48], [62, -.8, .16, 48]); sh(V(16, 0, 10), 90); }, [[0, 'crickets', .3]]);
+shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 });
+  orb(L.k, V(20.5, 3.6, 50), null, [19, -1.0, .16, 46], [15, -1.25, .12, 46]); sh(V(20, 0, 50), 30); }, [[0, 'crickets', .3]]);
