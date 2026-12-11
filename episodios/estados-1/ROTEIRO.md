@@ -23,7 +23,54 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 | meio | lista cansando | par literal (Mato Grosso/Alagoas) logo depois do gancho; «bico de tucano»; o Acre da encomenda errada |
 | fim | — | regra «pará» que todo mundo confere + loop no rio que não existe + pedido de cidade nos comentários |
 
-## Roteiro v5 (vigente, 2026-12-11) — coisas que muita gente faz («eu faço isso!» / «mentira!»), mais detalhe
+## Roteiro v6 (vigente, 2026-12-11) — «você é [tipo de pessoa]» + a prova
+
+Correção do usuário sobre a v5: só dizia situações; faltava dizer **QUEM a pessoa é**. Fórmula da v6, igual
+«Maria… você é amarga»: **«Se você nasceu em / é de X… você é [rótulo]»** (viciado em trabalho, mentiroso, mão de
+vaca, teimoso, orgulhoso, exagerado, palhaço, ciumento, ladrão, metido, romântico, invisível; elogio: o mais alegre,
+o mais bonito) **+ uma frase de prova** que todo mundo reconhece. O rótulo é o que a pessoa comenta («eu sou mesmo» /
+«mentira!»); a prova é o «como ele sabe?».
+Rótulos de zoeira, nunca preconceito pesado nem orientação sexual.
+~260 palavras ≈ 80 s com o Will (tempo 1.05).
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v6
+
+```
+[curious] Se você nasceu em São Paulo… [short pause] [deadpan] você é viciado em trabalho. [mischievously] Tira férias… e responde e-mail da praia.
+[amused] Se você é do Rio de Janeiro… você é mentiroso. [deadpan] Daqueles que diz “tô chegando”… ainda no banho.
+[mischievously] Se você nasceu em Minas… você é mão de vaca. [deadpan] Tem dinheiro escondido numa meia… e jura que tá liso.
+[warm] Se você é da Bahia… você é a pessoa mais alegre do Brasil. [impressed] Chega numa festa morta… e em cinco minutos tá todo mundo dançando.
+[playful] Se você nasceu no Paraná… você é teimoso. [deadpan] Fala “leite quente” do seu jeito… e jura que o resto do Brasil é que fala errado.
+[mischievously] Se você é gaúcho… você é orgulhoso. [deadpan] Sabe o hino do seu estado… melhor que o do Brasil.
+[dramatic] Se você nasceu em Pernambuco… você é exagerado. [deadpan] Tudo lá é “o maior do mundo”… e você vai brigar com a Paraíba aqui nos comentários.
+[amused] Se você é do Ceará… você é palhaço. [deadpan] Ri na hora mais séria… até em velório.
+[playful] Se você nasceu no Pará… você é ciumento. [deadpan] Do seu açaí. Se alguém botar granola… acabou a amizade.
+[mischievously] Se você é do Espírito Santo… você é ladrão. [deadpan] Ladrão do Wi-Fi do vizinho… e ainda reclama que tá lento.
+[amused] Se você nasceu em Santa Catarina… você é metido. [deadpan] Acha que mora na Europa… só porque tem uma casinha alemã na sua rua.
+[warm] Se você é de Goiás… você é romântico. [deadpan] Chora ouvindo sertanejo… sem estar sofrendo por ninguém.
+[mischievously] Se você é do Acre… você é invisível. [playful] Manda um “oi” nos comentários, que eu ainda não acredito que você existe.
+[warm] E se o seu estado não apareceu… [short pause] [deadpan] você é o mais bonito. Eu guardei pro próximo.
+[curious] Comenta o seu estado… [mischievously] e diz se eu acertei quem você é.
+```
+
+| # | Estado | Você é… | Prova |
+|---|---|---|---|
+| 1 | SP | viciado em trabalho | responde e-mail da praia |
+| 2 | RJ | mentiroso | «tô chegando» ainda no banho |
+| 3 | MG | mão de vaca | dinheiro na meia, jura que tá liso |
+| 4 | BA | o mais alegre do Brasil | festa morta → todo mundo dançando |
+| 5 | PR | teimoso | «leite quente» e o resto fala errado |
+| 6 | RS | orgulhoso | sabe o hino do estado melhor que o do Brasil |
+| 7 | PE | exagerado | tudo é «o maior do mundo»; briga com a PB |
+| 8 | CE | palhaço | ri até em velório |
+| 9 | PA | ciumento (do açaí) | granola acaba a amizade |
+| 10 | ES | ladrão | do Wi-Fi do vizinho |
+| 11 | SC | metido | «mora na Europa» por causa de uma casinha alemã |
+| 12 | GO | romântico | chora com sertanejo sem sofrer |
+| 13 | AC | invisível | «manda um oi, que eu não acredito» |
+| fim | os que faltaram | o mais bonito | guardado pro próximo |
+
+## Roteiro v5 (substituído: só situações, não dizia quem a pessoa é) — coisas que muita gente faz («eu faço isso!» / «mentira!»), mais detalhe
 
 Pedido do usuário sobre a v4: aprovada a direção; agora **coisas que muitas pessoas fazem**, pra se identificarem
 («eu faço isso») ou negarem («é mentira»), e **acusações** tipo «você é ladrão» — com mais detalhe e mais emoção.
