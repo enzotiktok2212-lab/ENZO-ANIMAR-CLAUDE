@@ -1,4 +1,4 @@
-# Estados 1 — «O que o nome do seu estado queria dizer» (PT-BR)
+# Estados 1 — «O que o seu estado diz sobre você» (PT-BR)
 
 Tema novo, mesmo molde dos Sobrenomes/Nomes/Times (ritmo do Silva): gancho «Se você é de X… [acusação absurda]» com a
 história fechada no mesmo parágrafo → «X: significado.» + dado/piada em ≤3 s → par rápido literal («Mato Grosso: mato
@@ -23,7 +23,56 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 | meio | lista cansando | par literal (Mato Grosso/Alagoas) logo depois do gancho; «bico de tucano»; o Acre da encomenda errada |
 | fim | — | regra «pará» que todo mundo confere + loop no rio que não existe + pedido de cidade nos comentários |
 
-## Roteiro v3 (vigente, 2026-12-11) — o nome do estado diz COMO VOCÊ É
+## Roteiro v4 (vigente, 2026-12-11) — «O que o seu estado diz sobre você»: só a pessoa, nada de significado
+
+Correção do usuário sobre a v3: ninguém liga pro que o nome do estado significa («rio que não existe» não causa nada).
+O que interessa é **o que se afirma sobre a pessoa que nasceu ali, ou sobre o ambiente em que ela vive**, dito com
+certeza, como uma acusação ou um elogio, pra ela comentar «é verdade» ou «mentira!». Regras da v4:
+- Fórmula: **«Se você nasceu em / é de X…» + uma afirmação sobre VOCÊ** (o que você já fez, como você é, a sua casa,
+  a sua família) + uma segunda frase que aperta mais ou vira.
+- Zero etimologia e zero história.
+- Mistura provocação e elogio, pra todo estado ter motivo de comentar.
+- Limite: provoca sem ofender. Nada de orientação sexual como «acusação» (vira ofensa, gera denúncia e o TikTok derruba
+  o alcance) e nada dos preconceitos pesados (nordestino pobre/ignorante, baiano preguiçoso, carioca bandido).
+- O primeiro estado é o mais populoso (SP), como o Silva era o sobrenome mais comum.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v4
+
+```
+[curious] Se você nasceu em São Paulo… [short pause] [deadpan] você já chorou no trânsito… [mischievously] e no dia seguinte disse que ama essa cidade.
+[amused] Se você é do Rio de Janeiro… você já disse “passa lá em casa”… [deadpan] e nunca deu o endereço.
+[mischievously] Se você nasceu em Minas… você tem um dinheiro guardado que nem a sua mãe sabe. [deadpan] E ainda diz que tá sem um trem.
+[warm] Se você é da Bahia… você é a pessoa mais animada de qualquer lugar que entra. [impressed] E a sua avó cozinha melhor que a de todo mundo nesse vídeo.
+[playful] Se você nasceu no Paraná… você fala “leite quente” diferente… [deadpan] e jura que quem fala errado é o resto do Brasil.
+[mischievously] Se você é gaúcho… você já falou “bah” hoje. [deadpan] E vai brigar comigo nos comentários.
+[dramatic] Se você nasceu em Pernambuco… você acha que tudo foi inventado em Pernambuco. [deadpan] E vai comentar que foi mesmo.
+[amused] Se você é do Ceará… você é o mais engraçado da família. [deadpan] Faz piada até em velório.
+[playful] Se você nasceu no Amazonas… alguém já te perguntou se você mora numa árvore. [mischievously] E você disse que sim… só pra ver a cara.
+[warm] Se você é de Goiás… você já chorou ouvindo sertanejo… [deadpan] sem estar sofrendo por ninguém.
+[amused] Se você nasceu no Espírito Santo… alguém já achou que você era mineiro. [deadpan] E você ficou bravo.
+[mischievously] Se você é do Acre… você já teve que provar que existe. [playful] Manda um “oi” nos comentários, que eu ainda não acredito.
+[warm] E se o seu estado não apareceu… [short pause] [deadpan] é porque o mais bonito eu guardei pro próximo.
+[curious] Comenta o seu estado… [mischievously] e diz se eu acertei.
+```
+
+### A emoção de cada linha
+| # | Estado | Afirmação | Emoção |
+|---|---|---|---|
+| 1 | SP | chora no trânsito e diz que ama a cidade | «sou eu!»; ironia carinhosa |
+| 2 | RJ | «passa lá em casa» sem endereço | meme nacional; todo mundo marca um carioca |
+| 3 | MG | dinheiro escondido + «tá sem um trem» | acusação gostosa; mineiro ri e nega |
+| 4 | BA | o mais animado + a avó que cozinha melhor | orgulho; briga de avós nos comentários |
+| 5 | PR | «leite quente» e o resto do Brasil fala errado | sotaque; paranaense defende |
+| 6 | RS | falou «bah» e vai brigar comigo | provocação que pede o comentário |
+| 7 | PE | acha que tudo foi inventado lá | meme; pernambucano confirma |
+| 8 | CE | o mais engraçado, piada até em velório | orgulho e riso |
+| 9 | AM | «mora numa árvore?» e diz que sim | vira o preconceito do Sudeste contra quem pergunta |
+| 10 | GO | chora com sertanejo sem sofrer | «sou eu!» |
+| 11 | ES | confundido com mineiro e fica bravo | rivalidade e reconhecimento |
+| 12 | AC | precisa provar que existe | meme + pedido direto de comentário |
+| fim | — | o mais bonito ficou pro próximo | cada estado que faltou comenta pedindo a parte 2 |
+
+## Roteiro v3 (substituído: ainda falava do significado do nome) — o nome do estado diz COMO VOCÊ É
 
 Correção do usuário sobre a v2: «você mora num rio que não existe» não gera emoção nenhuma, e «os portugueses viram a
 baía» menos ainda. Tem que dizer **como a pessoa é**, igual «Se o seu nome é Maria… você é amarga».
