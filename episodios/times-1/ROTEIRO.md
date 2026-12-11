@@ -5,6 +5,37 @@ mas com algo que é **do espectador**: o time dele. Metade **SP/RJ** (Palmeiras,
 Flamengo, Vasco, Botafogo) e metade **resto do Brasil** (Cruzeiro, Grêmio, Internacional, Atlético-MG,
 Coritiba, Ceará). Rivais juntos para gerar comentários. ~240 palavras → ~70 s com a voz Will.
 
+## Versão 3 — significado + polêmica (origem só curta ou no fim)
+
+Pedido do usuário: o que mais prende o espectador é **o que o nome significa** e **uma polêmica** que pique a torcida;
+de onde veio, só curto ou no fim. Cada time: «TIME: significado.» + a zoeira que a torcida rival repete.
+SP/RJ: Palmeiras, São Paulo, Corinthians, Santos, Flamengo, Vasco, Botafogo, Fluminense.
+Resto do Brasil: Grêmio, Internacional, Atlético-MG, Cruzeiro, Coritiba, Ceará.
+
+```
+[curious] Se o seu time é o Palmeiras… você torce pra uma árvore. [deadpan] E árvore… não sai do lugar. Igual o Mundial.
+[amused] São Paulo: Paulo quer dizer “pequeno”. [deadpan] O São Pequeno… que se chama de Soberano.
+[informative] Corinthians: em inglês, era o riquinho que jogava de graça. [deadpan] Hoje é o contrário: joga caro… e deve pra todo mundo.
+[playful] Santos: todos os santos. [deadpan] E mesmo com todos eles… só lembram de um: o Pelé.
+[mysterious] Flamengo não é o pássaro: quer dizer holandês. [mischievously] A maior torcida do Brasil… torce pra um gringo.
+[amused] Vasco quer dizer “o basco”. [deadpan] Mas o Brasil inteiro jura que quer dizer “vice”.
+[dramatic] Botafogo: bota fogo. [deadpan] E em 2023… botou fogo na própria liderança.
+[amused] Grêmio: em latim, colo. [deadpan] Gremista… torce pro colinho.
+[mischievously] Internacional: o time de todas as nações. [deadpan] Em 2016 conheceu uma nação nova… a Série B.
+[amused] Atlético é o Galo. Cruzeiro é a Raposa. [deadpan] Em Minas, o clássico é a raposa… contra o almoço.
+[informative] Coritiba: em tupi, muito pinheiro. [deadpan] E coxa-branca era xingamento… a torcida adorou.
+[warm] Ceará: o canto do papagaio. [deadpan] E o apelido do time… é Vovô.
+[excited] E o Fluminense? [deadpan] Fluminense quer dizer “o do Rio”… como se fosse o único.
+[warm] Então tem gente torcendo pra árvore, pra holandês, pra papagaio… [short pause] [deadpan] e pra um pequeno que se acha soberano.
+[curious] Comenta o seu time… [mischievously] se ele não apareceu aqui, ele vem no próximo.
+```
+
+Polêmicas usadas (zoeiras conhecidas): Palmeiras «não tem Mundial»; São Paulo «Soberano»; dívida do Corinthians;
+Vasco «vice»; Botafogo perdeu o Brasileirão de 2023 liderando com folga; Inter rebaixado em 2016; Galo × Raposa;
+Coritiba «coxa-branca». Significados: Paulo = pequeno; *Corinthian* (inglês) = esportista amador rico; Santos = todos
+os santos; flamengo = de Flandres (holandês); Vasco = basco; *gremium* = colo; Curitiba (tupi) = muitos pinheiros;
+Ceará (tupi) = canto da jandaia; fluminense = do rio.
+
 ## O que o roteiro do Silva fazia (e o que copiamos)
 
 O Silva **não contava a história** de onde veio cada sobrenome. Cada linha dizia **o que o nome quer dizer
