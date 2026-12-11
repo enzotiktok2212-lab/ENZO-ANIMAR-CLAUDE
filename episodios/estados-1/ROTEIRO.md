@@ -23,7 +23,67 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 | meio | lista cansando | par literal (Mato Grosso/Alagoas) logo depois do gancho; «bico de tucano»; o Acre da encomenda errada |
 | fim | — | regra «pará» que todo mundo confere + loop no rio que não existe + pedido de cidade nos comentários |
 
-## Texto pra colar no ElevenLabs (v3, com tags) — v1
+## Roteiro v2 (vigente, 2026-12-11) — emoção em cada estado, quase nada de história
+
+Correção do usuário sobre a v1: contava história demais. Tem que ser como o Silva: **cada frase mexe com quem é
+daquele estado** (orgulho ferido, «é verdade!», ofendido → elogiado, rivalidade com o vizinho, um meme que todo mundo
+conhece). Regras da v2:
+- Fala com o espectador pelo **gentílico** («Paulista?», «Mineiro?»): quem é de lá se sente chamado na hora.
+- Uma frase por estado, ~3,5–5 s: «significado-surpresa» + a virada emocional. Sem «em 1535», sem nome de explorador.
+- Os estados mais populosos entram (SP, MG, RJ, BA, PR, RS, PE): mais gente se reconhece.
+- Saem os que só tinham história (Rondônia, Maranhão, Espírito Santo/Pentecostes, Mato Grosso/Alagoas).
+- «E os grandes?» vira **«E os apelidos?»** (carioca, potiguar, capixaba): cada um confere o próprio.
+
+### A emoção de cada linha
+| # | Estado | Significado | Emoção no espectador |
+|---|---|---|---|
+| 1 | Rio (gancho) | rio que não existe | orgulho ferido: a Cidade Maravilhosa nasceu de um erro |
+| 2 | São Paulo | Paulo = pequeno | inversão: o maior estado é o «São Pequeno»; paulista se ofende, o resto do Brasil ri |
+| 3 | Minas Gerais | um monte de mina | ofendido («buraco no chão») → orgulho («cheio de ouro») |
+| 4 | Bahia | baía, com H | identificação/orgulho: o H que só a Bahia manteve |
+| 5 | Paraná | parecido com o mar | «é verdade!»: paranaense desce pra praia de Santa Catarina; rivalidade PR × SC |
+| 6 | Rio Grande do Sul | é uma lagoa | provocação ao orgulho gaúcho + convite direto a comentar bravo |
+| 7 | Pernambuco | buraco no mar | choque + reconhecimento (tubarões de Boa Viagem) |
+| 8 | Sergipe + Piauí | rio dos siris / dos piaus | riso: dois estados batizados pelo cardápio |
+| 9 | Amazonas | guerreiras | orgulho puro |
+| 10 | Santa Catarina | a esposa do navegador | surpresa/romance (versão popular → «dizem que») |
+| 11 | Tocantins | bico de tucano | riso leve |
+| 12 | Acre | letra mal escrita | meme «o Acre não existe»: todo brasileiro reconhece |
+| 13 | Paraíba | rio ruim | ofendido → elogiado («o povo é que é bom») |
+| 14 | apelidos | carioca / potiguar / capixaba | cada um confere o seu; carioca leva a segunda alfinetada |
+| fim | — | volta ao gancho | loop no rio que não existe + «o próximo é o seu estado» |
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v2
+
+```
+[curious] Se você é carioca… [short pause] [deadpan] você mora num rio que não existe. Os portugueses viram a baía… e acharam que era um rio.
+[amused] Paulista? Paulo quer dizer pequeno. [deadpan] O maior estado do Brasil… é o São Pequeno.
+[mischievously] Mineiro? Minas Gerais é literalmente um monte de buraco no chão. [impressed] Só que cheio de ouro.
+[playful] Baiano? Bahia é só… baía. [deadpan] Mas com H, porque a Bahia não abre mão do charme.
+[amused] Paranaense? Paraná quer dizer “parecido com o mar”. [deadpan] Por isso no verão vocês vão todos pra praia de Santa Catarina.
+[mischievously] Gaúcho? O seu Rio Grande… [deadpan] é uma lagoa. [short pause] Pode comentar bravo, eu espero.
+[dramatic] Pernambucano? Você mora num buraco no mar. [deadpan] Pergunta pros tubarões de Boa Viagem.
+[amused] Sergipano e piauiense? Rio dos siris e rio dos piaus. [deadpan] Dois estados batizados… pelo cardápio.
+[impressed] Amazonense? O seu estado tem nome de mulher guerreira. [deadpan] E não é à toa.
+[mischievously] Catarinense? Dizem que Santa Catarina nem era a santa… [warm] era a esposa do navegador.
+[amused] Tocantinense? Você mora num bico de tucano. [deadpan] O estado inteiro… é um bico.
+[deadpan] Acre? Dizem que o nome nasceu de uma letra mal escrita… [mischievously] e até hoje tem gente que jura que o Acre não existe.
+[amused] Paraibano? Paraíba quer dizer “rio ruim”. [warm] Ruim pra barco… porque o povo de lá é bom demais.
+[excited] E os apelidos? Potiguar: comedor de camarão. Capixaba: roça. [mischievously] E carioca… casa do homem branco.
+[warm] Então tem brasileiro morando num buraco no mar, num bico de tucano, numa lagoa… [short pause] [deadpan] e milhões… num rio que não existe.
+[curious] Comenta o seu estado… [mischievously] se ele não apareceu, o próximo é dele.
+```
+
+Fatos novos da v2: Paulo (latim *Paulus*) = pequeno; Minas Gerais = as «minas gerais» (de ouro e pedras) da
+capitania; Bahia manteve a grafia antiga com H por tradição; paranaenses no litoral de SC é fato conhecido (Balneário
+Camboriú, Itapema); incidentes com tubarão em Boa Viagem (Recife) são famosos; Santa Catarina = esposa de Caboto
+(Catarina Medrano) é a versão popular, contestada pela da santa Catarina de Alexandria → «dizem que»; «o Acre não
+existe» é meme nacional; potiguar (tupi) = comedor de camarão; carioca (tupi *kari'oka*) = casa do homem branco;
+capixaba = roça/terra de plantar (explicação popular).
+
+## Roteiro v1 (substituído: história demais, pouca emoção)
+
+### Texto v1
 
 ```
 [curious] Se você é do Rio de Janeiro… [short pause] [deadpan] você mora num rio que não existe. [informative] Os portugueses chegaram em janeiro, viram a baía… [deadpan] e acharam que era um rio.
@@ -42,7 +102,7 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 [curious] Comenta a sua cidade… [mischievously] que no próximo eu conto o que ela queria dizer.
 ```
 
-## Placas / cenas
+## Placas / cenas (da v1; refazer pra v2 no storyboard)
 | # | Estado | Placa | Cena |
 |---|---|---|---|
 | 1 | Rio de Janeiro (gancho) | RIO DE JANEIRO = RIO QUE NÃO EXISTE? | caravela entra na baía; marinheiro de luneta grita «UM RIO!»; calendário «JANEIRO 1502» |
