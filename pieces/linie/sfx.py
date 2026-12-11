@@ -549,9 +549,14 @@ for _a, _b in [('aww', 'sigh'), ('bike_bell', 'door_bell'), ('breath_in', 'breat
                ('sigh_happy', 'sigh'), ('spotlight', 'bass_hit'), ('squeeze', 'hand_squeeze'), ('squirt', 'r_splash_01'), ('trash_can', 'trash_hit'), ('water_fountain', 'fountain'), ('zipper', 'jacket_zip')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# alias para linie
+for _a, _b in [('awww', 'aww'), ('bass_drop', 'bass_hit'), ('cartoon_wave', 'whoosh_soft'), ('crowd_gasp', 'gasp_crowd'), ('flash_pop', 'pop_big'), ('iris_in', 'iris_pop'),
+               ('music_box', 'musicbox2'), ('scream', 'scream_m')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 113.0
+    cues = json.load(open(cues_f)); DUR = 119.8
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
