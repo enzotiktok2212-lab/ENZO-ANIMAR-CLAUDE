@@ -8,4 +8,4 @@ Referencia 11-12-2026 (inglés, 97,1 s, ~110 cortes ~0,9 s/plano): calle con lí
 - [x] 11-12: mundo (lwelt.js: Lindenstraße con línea, casa partida con mitad derecha hueca, habitación), reparto (lvolk.js, lhasen.js: Petryk, Papa Frita, conejos, patatas, rebaños, nuevo vecino morado). 94 planos en src/p/a–d.js, revisados plano a plano (al 50 %) y corregidos.
 - [x] Mezcla: `node cues.mjs` → alias nuevos en sfx.py («alias para linie») → `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-bucle.wav renders/mezcla.wav` → `python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-final.wav` (14 campanitas).
 - [x] Portadas (Bungee + Chewy): src/p/z_cover.js, `node cover.mjs` → renders/portada-1/2.png. Descripción: tiktok.md.
-- [ ] Revisión completa al 12 % y 60 % (review/, review60/) → render `./render.sh` (≈ 3600 fotogramas) → `./finish.sh` → renders/linie.mp4.
+- [x] Revisión completa al 12 % y 60 % → render `./render.sh` (3594 fotogramas) → `./finish.sh` → renders/linie.mp4 (119,8 s, 1080×1920, entregado 11-12-2026; no va al repo).
