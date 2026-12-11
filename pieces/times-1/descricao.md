@@ -1,13 +1,14 @@
-# Descrição para publicar — «Nomes 5»
+# Descrição para publicar — «Times 1»
 
-O que o seu nome queria dizer? 👵🐘🩴
+O que o nome do seu time queria dizer? 🌴⚽🇳🇱
 
-Ana tem nome de vó, Lucas é um elefante, nunca discuta com uma Márcia… e metade das Brunas é loira 😅
+Palmeirense torce pra uma árvore, gremista torce pro colinho, a maior torcida do Brasil torce pra um holandês… e o Fluminense acha que é o único do Rio 😅
 
-E qual é o teu nome? 👇
+Comenta o seu time 👇
 
-#nome #nomes #significadodosnomes #curiosidades #historia #brasil #animacao #fyp
+#futebol #brasileirao #palmeiras #flamengo #corinthians #saopaulo #vasco #gremio #inter #fluminense #curiosidades #fyp
 
 ---
 Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
-Fonte da capa: Luckiest Guy (SIL Open Font License).
+Escudos: Wikimedia Commons (marcas dos clubes, uso ilustrativo).
+Fonte da capa: Titan One (SIL Open Font License).
