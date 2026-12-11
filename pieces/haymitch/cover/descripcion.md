@@ -6,13 +6,13 @@ Portada: `pieces/haymitch/cover/portada.png` (1080×1920). Texto: "DIE ARENA HAT
 
 Igual que el vídeo de referencia (Allegedly Canon): "La historia de Wiress en Los Juegos del Hambre #hungergames #canon #fanficedit #wiress".
 
-**Alemán (para tu vídeo):**
+**Alemán (para tu vídeo, recomendada):** hashtags casi todos en alemán + #hungergames (el más grande, también lo usan los fans alemanes)
 
-Die Geschichte von Haymitch in den Hungerspielen #hungergames #canon #fanficedit #haymitch
+Die Geschichte von Haymitch in den Hungerspielen #tributevonpanem #panem #haymitch #hungergames #fürdich
 
 **Variante con palabra clave de búsqueda** (TikTok sugiere "wiress 49th hunger games" a partir del texto):
 
-Die Geschichte von Haymitch bei den 50. Hungerspielen #hungergames #canon #fanficedit #haymitch #50thhungergames
+Die Geschichte von Haymitch bei den 50. Hungerspielen #tributevonpanem #panem #haymitch #hungergames #fürdich
 
 **En inglés, por si lo subes también en inglés:**
 
