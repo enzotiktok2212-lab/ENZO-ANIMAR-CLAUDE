@@ -1,130 +1,85 @@
-// ---------- c: el Gründerfest, Graf con Leben y Tod, la guadaña, Elias ríe, las alas, Mira arde, los nombres (70,28 – 118,79 s) ----------
-// Plaza: escenario z = -64 (tablado y = 4.25), atril (0, 4.25, -60); Graf detrás del atril en (0, 4.25, -62.4) mirando +z; Leben (x = -9) y Tod (x = 9) en el escenario.
-// Jonas (0, 0, -34) mirando al escenario (ry = PI), Elias (-3.4, 0, -33.4), Mira (3.4, 0, -33.4).
-const SY = 4.25, JZ = -34;
-function trio(L, o = {}) { const j = pose(jonas, 0, 0, JZ, PI, L, o.j || {}, o.je || 'worried'); const e = pose(elias, -3.4, 0, JZ + .6, PI + .15, L, o.e || { aLx: -.2, aRx: -.2, aLe: .5, aRe: .5 }, o.ee || 'smug'); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, o.m || {}, o.me || 'happy'); return [j, e, m]; }
-function crowdF(L, n = 16, o = {}) { crowdAt(L, o.x ?? 0, o.z ?? -30, n, o.r0 ?? 8, o.r1 ?? 20, o.seed ?? 5, { mode: o.mode || 'cheer', expr: o.expr, gap: o.gap ?? 1.1, face: o.face, avoid: [[0, JZ], [-3.4, JZ + .6], [3.4, JZ + .6]] }); POST.push(() => DX.forEach((c, i) => { if (c.root.visible) engel(c, ...NP[i % 8], L.T, { s: .75 }); })); }
-function grafAt(L, p = {}, expr = 'happy', ex = {}) { return pose(graf, 0, SY, -62.4, 0, L, p, expr, ex); }
-function todOn(x, y, z, ry, L, p = {}, s = 1) { TOD.root.visible = true; TOD.root.position.set(x, y, z); TOD.root.rotation.y = ry; TOD.root.scale.setScalar(s); TOD.pose(L.T, p); return TOD; }
-function lebenOn(x, y, z, ry, L, p = {}, s = 1) { LEBEN.root.visible = true; LEBEN.root.position.set(x, y, z); LEBEN.root.rotation.y = ry; LEBEN.root.scale.setScalar(s); LEBEN.pose(L.T, p); return LEBEN; }
-function title(name, sub, k, col) { badge(col, name, W / 2, H * .17, k, 1, 1.25); if (sub) badge('tag', sub, W / 2, H * .255, clamp(k * 1.4 - .3), 1, .9); }
-
-// 65 «Denn dann kam das Gründerfest.»: atardecer: fuegos artificiales sobre la plaza, la pancarta GRÜNDERFEST se ilumina; grúa bajando hacia la fiesta
-shot(70.28, 'Z', 'punch', L => { festS(L); crowdF(L, 18, { mode: 'cheer' }); confetti(V(0, 14, -40), L.t0 + .2, L.T, 40, 1.4);
-  EMB.burst(V(-14, 34, -70), L.t0 + .15, L.T, 0xff4a8a, 22, 14); EMB.L2 = 0;
-  cm([0, 40, 30, 0, 16, -60, 52], [0, 16, 14, 0, 10, -60, 50], L.k, easeOut); sh(V(0, 0, -40), 50); }, [[0, 'impact', .4], [.1, 'firework', .7], [.35, 'cheer', .5], [.6, 'party_horn', .4]]);
-// 66 «Die ganze Stadt»: la multitud bailando con sus ángeles revoloteando por encima: lluvia de confeti, guirnaldas
-shot(71.99, 'W', null, L => { festS(L); crowdF(L, 22, { mode: i => ['cheer', 'clap', 'wave', 'talk'][i % 4], r0: 4, r1: 22, z: -24 }); confRain(V(0, 0, -24), L.T, 40, 40, 30, 18);
-  cm([-18, 14, 4, 0, 4, -26, 50], [18, 12, 6, 0, 4, -26, 50], L.k); sh(V(0, 0, -24), 44); }, [[0, 'swipe', .4], [.1, 'crowd_run', .3], [.3, 'cheer', .5], [.6, 'clap', .4]]);
-// 67 «auf dem Marktplatz.»: picado general de la plaza con el escenario al fondo, la fuente y los puestos encendidos
-shot(73.05, 'F', null, L => { festS(L); crowdF(L, 22, { mode: 'cheer', r0: 6, r1: 26, z: -26 });
-  cm([30, 34, 26, 0, 4, -40, 50], [22, 26, 16, 0, 4, -42, 50], L.k); sh(V(0, 0, -36), 60); }, [[0, 'flash', .3], [.1, 'bells', .4], [.5, 'cheer', .4]]);
-// 68 «Und oben auf der Bühne:»: travelling ascendente por la escalera del escenario hasta el atril vacío con el micrófono; foco que se enciende
-shot(73.78, 'S', null, L => { festS(L); lp(3, 0, 16, -52, 160, 0xfff0d0, 40); cm([-9, 2, -48, 0, 5, -60, 46], [-4, 8, -50, 0, 7, -60, 44], L.k); sh(V(0, 4, -60), 20); }, [[0, 'swipe', .4], [.2, 'switch', .5], [.4, 'drone', .3]]);
-// 69 «Bürgermeister Graf.»: Graf (levita, cadena dorada, monóculo, sombrero tirolés) llega al atril, saluda con la mano a la multitud, sonrisa de político
-shot(75.00, 'C', 'punch', L => { festS(L); lp(3, 0, 16, -52, 140, 0xfff0d0, 40); const g = grafAt(L, { aRx: 2.7, aRz: .4 + Math.sin(L.T * 8) * .25, aRe: .3, aLx: .4 }, 'happy', { mouth: 'grin' });
-  badge('tag', 'BÜRGERMEISTER GRAF', W / 2, H * .2, clamp((L.lt - .2) / .25)); onBody(g, 20, .3, .05, 42, L.k, 14, -.1, 4); sh(V(0, 4, -62), 20); }, [[0, 'impact', .5], [.1, 'cheer', .5], [.3, 'clap', .5]]);
-// 70 «Mit den stärksten Schutzengeln»: zoom lento: detrás de Graf se elevan dos sombras gigantes desde el suelo del escenario; la multitud se calla
-shot(76.02, 'Z', 'slow', L => { festS(L); grafAt(L, { aLx: 1.0, aRx: 1.0, aLe: .3, aRe: .3, aLz: .5, aRz: .5 }, 'smug', { mouth: 'grin' }); const up = easeOut(clamp(L.lt / 1.2));
-  lebenOn(-9, SY - 13 + up * 13, -65, .15, L, { eyes: up * 4 }); todOn(9, SY - 13 + up * 13, -65, -.15, L, { eyes: up * 4 });
-  EMB.rise(V(0, SY, -65), L.T, 0xfff0c0, 24, 10, 30); orb(L.k, V(0, 12, -63), null, [44, 0, .05, 50], [34, 0, .02, 48]); sh(V(0, 4, -62), 30); }, [[0, 'zoom_in', .3], [.1, 'rubble', .5], [.4, 'choir', .5], [.8, 'hum_low', .5]]);
-// 71 «der ganzen Welt.»: plano bajo desde la multitud: los tres sobre el escenario: Graf en el centro y los dos colosos detrás, ojos encendidos
-shot(77.51, 'F', null, L => { festS(L); grafAt(L, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5, aLe: .3, aRe: .3 }, 'smug', { mouth: 'grin' }); lebenOn(-9, SY, -65, .2, L); todOn(9, SY, -65, -.2, L);
-  crowdF(L, 10, { mode: 'shock', r0: 10, r1: 16, z: -30, gap: 2.2 }); cm([-6, 3, -24, 0, 12, -64, 52], [4, 3, -26, 0, 12, -64, 52], L.k); sh(V(0, 4, -62), 30); }, [[0, 'flash', .4], [.1, 'braam_short', .6], [.4, 'gasp', .5]]);
-// 72 «Leben»: primer plano del Leben: ojos verdes que se encienden, flores que brotan de su corona
-shot(78.62, 'C', 'punch', L => { festS(L); const l = lebenOn(-9, SY, -65, .2, L, { eyes: 2 + L.k * 4, orb: 4 }); EMB.rise(V(-9, 14, -64), L.T, 0x8aff6a, 6, 6, 16);
-  const h = l.head.getWorldPosition(V(0, 0, 0)); cm([h.x + 2, h.y, h.z + 12, h.x, h.y - 1, h.z, 40], [h.x + 1, h.y - .4, h.z + 8, h.x, h.y - 1, h.z, 38], L.k); sh(V(-9, 4, -65), 16); }, [[0, 'impact', .4], [.1, 'leaves', .6], [.3, 'hum_glow', .5]]);
-// 73 «und Tod.»: primer plano del Tod: la calavera bajo la capucha, ojos azules que se encienden
-shot(79.32, 'Z', null, L => { festS(L); const t = todOn(9, SY, -65, -.2, L, { eyes: 2 + L.k * 5 }); TINT = 'rgba(10,20,60,.2)';
-  const h = t.head.getWorldPosition(V(0, 0, 0)); cm([h.x - 2, h.y - 1, h.z + 11, h.x, h.y - .6, h.z, 40], [h.x - 1, h.y - .4, h.z + 7.5, h.x, h.y - .6, h.z, 38], L.k); sh(V(9, 4, -65), 16); }, [[0, 'zoom_in', .4], [.1, 'creepy_ting', .7], [.3, 'wind', .5]]);
-// 74 «Plötzlich zeigte»: Graf se inclina sobre el atril y señala con el dedo hacia la multitud
-shot(79.94, 'W', null, L => { festS(L); const g = grafAt(L, { ...POINT, lean: .25, aRx: 1.4 }, 'angry', { mouth: 'grimace' }); lebenOn(-9, SY, -65, .2, L); todOn(9, SY, -65, -.2, L);
-  cm([3, 9, -48, 0, 8, -62, 44], [1.5, 8.6, -51, 0, 8, -62, 42], L.k); sh(V(0, 4, -62), 24); }, [[0, 'swipe', .4], [.15, 'gasp', .5], [.4, 'tick', .4]]);
-// 75 «der Bürgermeister auf mich.»: contraplano: la multitud se gira hacia Jonas, que se señala a sí mismo («¿yo?»), con Elias y Mira a los lados
-shot(80.68, 'C', null, L => { festS(L); trio(L, { j: { aRx: 1.4, aRe: 1.9, aRz: -.3 } }); cara(jonas, L.T, { expr: 'shock', mouth: 'o' }); crowdF(L, 12, { mode: 'point', expr: 'sus', x: 0, z: JZ, r0: 7, r1: 14, gap: 1.3 });
-  orb(L.k, V(0, 4.5, JZ), null, [22, PI + .4, .1, 46], [15, PI + .1, .08, 44]); sh(V(0, 0, JZ), 24); }, [[0, 'impact', .4], [.1, 'whisper', .5], [.5, 'heartbeat', .5]]);
-// 76 «Dieser Junge hat keine Engel.»: Graf gritando al micrófono, con la cara roja; el micro silba
-shot(81.93, 'R', null, L => { festS(L); const g = grafAt(L, { ...POINT, lean: .2 }, 'angry', { mouth: Math.sin(L.T * 14) > 0 ? 'scream' : 'talk_wide' }); talk(g, L.T, 81.93, 83.5, 'angry');
-  onFace(g, 8, .2, -1, 40, L.k, 6); sh(V(0, 4, -62), 16); }, [[0, 'whirl', .4], [.05, 'shout_m', .5], [.2, 'radio', .3]]);
-// 77 «Er bringt unserer Stadt nur Pech.»: la gente se aparta de Jonas formando un círculo vacío a su alrededor; sólo Elias y Mira se quedan
-shot(83.52, 'S', null, L => { festS(L); trio(L); const k = easeOut(clamp(L.lt / 1)); crowdF(L, 16, { mode: 'walk', expr: 'sus', x: 0, z: JZ, r0: 6 + k * 8, r1: 10 + k * 10, gap: .2 }); POST.push(() => DX.forEach(c => { if (c.root.visible) { const p = c.root.position; c.root.rotation.y = Math.atan2(p.x, p.z - JZ); } }));
-  orb(L.k, V(0, 3, JZ), null, [26, PI, 1.0, 50], [30, PI + .5, 1.1, 50]); sh(V(0, 0, JZ), 34); }, [[0, 'swipe', .4], [.1, 'crowd_run', .5], [.5, 'sad_tone', .4]]);
-// 78 «Tod, erledige das.»: Graf chasquea los dedos sin mirar atrás; el Tod gira la cabeza y sus ojos se encienden al máximo
-shot(85.19, 'C', 'punch', L => { festS(L); grafAt(L, { aRx: 1.6, aRz: .5, aRe: .8, headY: .3 }, 'smug', { mouth: 'smirk' }); const t = todOn(9, SY, -65, lerp(-.2, -.7, easeOut(clamp(L.lt / .4))), L, { eyes: 7 }); lebenOn(-9, SY, -65, .2, L);
-  cm([-6, 10, -46, 4, 11, -64, 46], [-4, 9.5, -50, 5, 11, -64, 44], L.k); sh(V(0, 4, -62), 24); }, [[0, 'impact', .5], [.05, 'clack', .6], [.2, 'creepy_ting', .6], [.4, 'evil_laugh', .3]]);
-// 79 «Und der Tod hob seine Sense.»: zoom lento en contrapicado: el Tod baja flotando del escenario hasta Jonas y alza la guadaña por encima de su cabeza
-shot(86.66, 'Z', 'slow', L => { festS(L); trio(L, { j: { aLx: 1.4, aRx: 1.4, aLe: 1.9, aRe: 1.9, lean: -.25, headX: -.3 } }); cara(jonas, L.T, { expr: 'shock', eyes: 'terror', mouth: 'scream' }); sweat(jonas, L.T, 2);
-  const k = easeInOut(clamp(L.lt / 1.2)); todOn(lerp(9, 0, k), lerp(SY, 0, k), lerp(-65, JZ - 9, k), 0, L, { rx: lerp(-.3, -2.8, clamp((L.lt - .8) / .6)), sx: lerp(1.5, .4, clamp((L.lt - .8) / .6)), eyes: 7 }); TINT = 'rgba(10,10,50,.18)';
-  cm([3, 1.4, JZ + 9, 0, 9, JZ - 6, 54], [2, 1.2, JZ + 6, 0, 10, JZ - 6, 50], L.k); sh(V(0, 0, JZ), 24); }, [[0, 'zoom_in', .3], [.1, 'wind', .6], [.9, 'metal_rip', .5], [1.3, 'heartbeat', .6]]);
-// 80 «Ich schloss die Augen.»: primer plano de Jonas: aprieta los ojos, se encoge; la sombra de la guadaña le cruza la cara
-shot(88.48, 'F', null, L => { festS(L); const [j] = trio(L, { j: { aLx: 1.6, aRx: 1.6, aLe: 2, aRe: 2, crouch: .2, headX: .2 } }); cara(j, L.T, { eyes: 'closed', mouth: 'grimace_wide' }); todOn(0, 0, JZ - 9, 0, L, { rx: -2.8, sx: .4, eyes: 6 }); DARK = .15;
-  const h = hp(j); cm([h.x + 3.5, h.y + 2.6, h.z - 6.5, h.x, h.y - .3, h.z, 42], [h.x + 2.6, h.y + 2, h.z - 5, h.x, h.y - .3, h.z, 40], L.k); sh(V(0, 0, JZ), 16); }, [[0, 'flash', .3], [.1, 'gasp', .6], [.5, 'heartbeat', .6]]);
-// 81 «Doch dann hörte ich Elias lachen.»: casi a oscuras: Elias, con la cabeza gacha, empieza a reírse, los hombros le tiemblan
-shot(89.63, 'B', null, L => { festS(L); const e = pose(elias, -3.4, 0, JZ + .6, PI + .3, L, { headX: lerp(.4, -.2, L.k), lean: .1 + Math.sin(L.T * 18) * .03, aLx: -.2, aRx: -.2, aLe: .5, aRe: .5 }, 'smug'); laughF(e, L.T); DARK = .3; TINT = 'rgba(30,0,40,.25)';
-  pose(jonas, 0, 0, JZ, PI, L, { crouch: .2 }, 'worried'); onFace(e, 9, .4, 1.4, 40, L.k, 6.5); sh(V(0, 0, JZ), 16); }, [[0, 'evil_laugh', .6], [.5, 'laugh_deep', .5]]);
-// 82 «Fünfzehn Jahre, sagte er.»: Elias levanta la cabeza, sonrisa ladeada; un «15» morado gira a su lado
-shot(91.37, 'C', 'punch', L => { festS(L); const e = pose(elias, -3.4, 0, JZ + .6, PI + .3, L, { aLx: -.2, aRx: -.2, aLe: .5, aRe: .5, headX: -.1 }, 'smug'); talk(e, L.T, 91.37, 93.2, 'smug'); TINT = 'rgba(30,0,40,.15)';
-  badge('big', '15 JAHRE', W / 2, H * .2, clamp(L.lt / .2)); onFace(e, 8, .3, -1, 40, L.k, 6); sh(V(-3, 0, JZ), 16); }, [[0, 'impact', .5], [.1, 'magic_hit', .4]]);
-// 83 «Fünfzehn Jahre warte ich schon darauf,»: Elias camina despacio hacia el Tod, haciendo crujir los nudillos
-shot(93.43, 'W', null, L => { festS(L); const e = walk(elias, L, -3.4, JZ - .4, PI + .3, 1.2, 0, { expr: 'smug', pose: { aLx: 1.0, aRx: 1.0, aLe: 1.6, aRe: 1.6, aLz: -.5, aRz: -.5 } }); talk(e, L.T, 93.43, 95.5, 'smug'); todOn(0, 0, JZ - 9, 0, L, { rx: -2.8, sx: .4, eyes: 6 }); pose(jonas, 0, 0, JZ, PI, L, { crouch: .2 }, 'worried'); pose(mira, 3.4, 0, JZ + .6, PI - .15, L, {}, 'smug');
-  cm([-10, 4, JZ - 12, -2, 5, JZ, 46], [-8, 4.4, JZ - 8, -2.5, 5, JZ, 44], L.k); sh(V(0, 0, JZ), 22); }, [[0, 'swipe', .4], [.2, 'crack', .5], [.4, 'back_crack', .6], [.7, 'steps', .4]]);
-// 84 «dass es endlich einer versucht.»: los ojos de Elias se vuelven rojos y brillantes; zoom rápido
-shot(95.53, 'Z', 'slow', L => { festS(L); const e = pose(elias, -2.6, 0, JZ - 2.4, PI + .3, L, { aLx: -.2, aRx: -.2, aLe: .5, aRe: .5 }, 'angry', { mouth: 'smirk' }); REDEYE.forEach(r => r.visible = L.lt > .4); TINT = 'rgba(40,0,10,.15)';
-  onFace(e, 8.5, .1, 0, 40, L.k, 4.4); sh(V(-3, 0, JZ), 16); }, [[0, 'zoom_in', .4], [.4, 'creepy_ting', .7]]);
-// 85 «Als ich die Augen öffnete,»: Jonas abre los ojos de golpe, la cara iluminada de morado
-shot(97.17, 'F', null, L => { festS(L); const j = pose(jonas, 0, 0, JZ, PI, L, { crouch: .1, headX: -.1 }, 'shock'); cara(j, L.T, L.lt < .2 ? { eyes: 'closed', mouth: 'grimace' } : { expr: 'shock', eyes: 'wide', mouth: 'o' }); lp(3, -2, 6, JZ - 3, 120, 0x9a4aff, 20);
-  onFace(j, 6.5, .3, 0, 40, L.k, 5); sh(V(0, 0, JZ), 16); }, [[0, 'flash', .4], [.15, 'gasp', .6]]);
-// 86 «rissen schwarze Flügel aus seinem Rücken.»: ¡las alas negras estallan desde la espalda de Elias! Lluvia de plumas negras, destello rojo, temblor
-shot(98.69, 'C', 'punch', L => { festS(L); const e = pose(elias, -2.6, 0, JZ - 2.4, .4, L, { aLx: .6, aRx: .6, aLz: .6, aRz: .6, aLe: .3, aRe: .3, lean: -.15, headX: -.2 }, 'angry', { mouth: 'grin' }); const k = clamp(L.lt / .45); eliasWings(k, L.T); if (L.lt < .4) SHAKE = 1 - L.lt / .4;
-  FEA.fall(V(-2.6, 0, JZ - 2.4), L.T, 0x16141c, .2, 22, 18); if (L.lt < .12) TINT = 'rgba(255,20,40,.45)'; todOn(0, 0, JZ - 9, 0, L, { rx: -2.8, sx: .4, eyes: 6 });
-  orb(L.k, V(-2.6, 6, JZ - 2.4), null, [26, PI + .4, .12, 50], [22, PI + .15, .1, 48]); sh(V(-2, 0, JZ), 26); }, [[0, 'impact', .6], [.02, 'metal_rip', .6], [.08, 'feathers', .8], [.2, 'braam', .7], [.5, 'wind', .5]]);
-// 87 «aus seinem Rücken.»: desde atrás: las dos alas enormes se despliegan del todo con un golpe de aire que levanta el confeti
-shot(99.89, 'R', null, L => { festS(L); const e = pose(elias, -2.6, 0, JZ - 2.4, PI + .2, L, { aLx: .4, aRx: .4, aLz: .3, aRz: .3, headX: -.1 }, 'angry'); eliasWings(1, L.T); confetti(V(6, -4, JZ - 8), L.t0, L.T, 14, 1.2);
-  orb(L.k, V(-2.6, 7, JZ - 2.4), null, [24, .2, .25, 52], [19, -.25, .18, 50]); sh(V(-2, 0, JZ), 26); }, [[0, 'whirl', .4], [.1, 'wind', .6], [.3, 'feathers', .5]]);
-// 88 «Sein Schatten verschluckte den halben Platz.»: cenital: una sombra negra se extiende desde Elias y se traga media plaza; la gente corre
-shot(100.57, 'W', null, L => { festS(L); pose(elias, -2.6, 0, JZ - 2.4, PI + .2, L, { aLx: .4, aRx: .4, aLz: .3, aRz: .3 }, 'angry'); eliasWings(1, L.T); pose(jonas, 0, 0, JZ, PI, L, {}, 'shock'); pose(mira, 3.4, 0, JZ + .6, PI - .15, L, {}, 'smug');
-  crowdF(L, 20, { mode: 'run', expr: 'shock', x: 0, z: JZ, r0: 12, r1: 30, gap: 0 }); POST.push(() => DX.forEach(c => { if (c.root.visible) { const p = c.root.position; c.root.rotation.y = Math.atan2(p.x, p.z - JZ); } }));
-  SHD.visible = true; SHD.position.set(-2.6, .08, JZ - 2.4); SHD.scale.setScalar(lerp(4, 42, easeOut(clamp(L.lt / 1.4)))); hemi.intensity *= lerp(1, .55, L.k);
-  cm([0, 60, JZ + 10, 0, 0, JZ - 2, 50], [0, 46, JZ + 6, 0, 0, JZ - 2, 54], L.k); sh(V(0, 0, JZ), 40); }, [[0, 'swipe', .4], [.1, 'drone', .7], [.4, 'crowd_run', .6], [.8, 'scream_girl', .3]]);
-// 89 «den halben Platz.»: plano bajo: la oscuridad avanza por los adoquines hacia la cámara, las bombillas de las guirnaldas se apagan
-shot(101.93, 'S', null, L => { festS(L); pose(elias, -2.6, 0, JZ - 2.4, PI + .2, L, { aLx: .4, aRx: .4 }, 'angry'); eliasWings(1, L.T); SHD.visible = true; SHD.position.set(-2.6, .08, JZ - 2.4); SHD.scale.setScalar(42 + L.lt * 6);
-  hemi.intensity *= .5; FILL.intensity *= .4; for (let i = 0; i < 3; i++) LP[i].intensity *= .3; DARK = .2;
-  cm([6, 1.5, JZ + 22, -2, 6, JZ - 2, 50], [4, 1.8, JZ + 17, -2, 7, JZ - 2, 48], L.k); sh(V(0, 0, JZ), 30); }, [[0, 'whoosh_down', .5], [.2, 'switch', .5], [.5, 'hum_low', .5]]);
-// 90 «Und Mira?»: Jonas se gira hacia Mira; ella le devuelve una sonrisa tranquila… y le brilla el pelo
-shot(103.02, 'F', null, L => { festS(L); const [j, , m] = trio(L, { j: { headY: lerp(0, -.7, easeOut(clamp(L.lt / .3))) } }); cara(j, L.T, { expr: 'shock', mouth: 'o' }); cara(m, L.T, { expr: 'happy', mouth: 'smile' }); eliasWings(1, L.T); glowAt(hp(m), 3, 0xffd890, .15); DARK = .15;
-  orb(L.k, V(1.7, 5.5, JZ + .3), null, [13, PI - .7, .1, 42], [10, PI - .4, .1, 40]); sh(V(0, 0, JZ), 18); }, [[0, 'flash', .3], [.1, 'whoosh', .4], [.4, 'hum_glow', .4]]);
-// 91 «Mira brannte.»: Mira se envuelve en luz dorada: brasas subiendo, el aire tiembla a su alrededor
-shot(103.77, 'C', 'punch', L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, { aLx: .4, aRx: .4, aLz: .5, aRz: .5, headX: -.15 }, 'determined'); GOLDEYE.forEach(e => e.visible = true); HANDG.forEach(g => g.visible = true);
-  glowAt(hp(m).add(V(0, -1, 0)), 4, 0xffb040, .1); EMB.rise(V(3.4, 0, JZ + .6), L.T, 0xffa020, 6, 14, 44); lp(3, 3.4, 5, JZ + 4, 160, 0xffb040, 24);
-  onBody(m, 18, 0, .1, 44, L.k, 13); sh(V(3, 0, JZ), 18); }, [[0, 'impact', .5], [.05, 'fire_whoosh', .7], [.2, 'fire_crackle', .6]]);
-// 92 «Acht Flügel»: zoom lento: ocho alas de luz se abren una tras otra detrás de Mira; «8»
-shot(105.04, 'Z', 'slow', L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, { aLx: .6, aRx: .6, aLz: .7, aRz: .7, aLe: .2, aRe: .2, headX: -.2 }, 'determined'); miraWings(easeOut(clamp(L.lt / 1.1)), L.T, false);
-  glowAt(hp(m).add(V(0, -1, 0)), 4, 0xfff0c0, .1); EMB.rise(V(3.4, 0, JZ + .6), L.T, 0xfff0c0, 8, 14, 30); lp(3, 3.4, 6, JZ + 6, 140, 0xfff0d0, 30); BLOOMMAX = .24;
-  badge('gold', '8', W / 2, H * .18, clamp((L.lt - .9) / .2), 1, 1.5); onBody(m, 30, .05, .12, 48, L.k, 24); sh(V(3, 0, JZ), 24); }, [[0, 'zoom_in', .3], [.1, 'whoosh_magic', .6], [.3, 'feathers', .5], [.6, 'choir', .6]]);
-// 93 «aus reinem, weißem Licht.»: órbita alrededor de Mira con las ocho alas abiertas, plumas blancas cayendo
-shot(105.72, 'R', null, L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, { aLx: .6, aRx: .6, aLz: .7, aRz: .7, aLe: .2, aRe: .2 }, 'determined'); miraWings(1, L.T, false); FEA.fall(V(3.4, 0, JZ), L.T, 0xffffff, .8, 22, 18);
-  glowAt(hp(m).add(V(0, -1, 0)), 4, 0xfff0c0, .1); lp(3, 3.4, 6, JZ + 6, 140, 0xfff0d0, 30); BLOOMMAX = .24; orb(L.k, V(3.4, 7, JZ + .6), null, [30, PI - .6, .15, 50], [26, PI + .5, .1, 50]); sh(V(3, 0, JZ), 26); }, [[0, 'whirl', .4], [.1, 'choir', .5], [.5, 'sparkle', .5]]);
-// 94 «Und ihr Heiligenschein»: aparece la aureola sobre su cabeza…
-shot(107.45, 'S', null, L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, { headX: -.1 }, 'determined'); miraWings(1, L.T, true); HALO.scale.setScalar(easeOut(clamp(L.lt / .4)) * 1.2); BLOOMMAX = .24;
-  onFace(m, 9, 1.6, 0, 42, L.k, 7); sh(V(3, 0, JZ), 16); }, [[0, 'swipe', .4], [.1, 'ding_reveal', .6], [.3, 'hum_glow', .5]]);
-// 95 «stand in Flammen.»: …y se prende en llamas doradas; primer plano con brasas
-shot(108.37, 'C', 'punch', L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, PI - .15, L, { headX: -.15 }, 'determined'); miraWings(1, L.T, true); HALO.scale.setScalar(1.2); EMB.rise(hp(m).add(V(0, 2, 0)), L.T, 0xffa020, 3, 5, 24); BLOOMMAX = .26;
-  const h = hp(m); cm([h.x - 2, h.y + 5, h.z - 7, h.x, h.y + 1.6, h.z, 42], [h.x - 1.4, h.y + 4, h.z - 5.4, h.x, h.y + 1.6, h.z, 40], L.k); sh(V(3, 0, JZ), 16); }, [[0, 'fire_whoosh', .7], [.1, 'ignite', .6], [.3, 'fire_crackle', .6]]);
-// 96 «Der Tod erstarrte.»: el Tod se congela con la guadaña en alto; escarcha azul, sus ojos parpadean
-shot(109.55, 'F', null, L => { festS(L); const t = todOn(0, 0, JZ - 9, 0, L, { rx: -2.8, sx: .4, eyes: Math.sin(L.T * 30) > 0 ? 6 : 1 }); TINT = 'rgba(120,180,255,.16)';
-  const h = t.head.getWorldPosition(V(0, 0, 0)); cm([h.x + 6, h.y - 3, h.z + 14, h.x, h.y - 2, h.z, 46], [h.x + 4, h.y - 2.4, h.z + 10.5, h.x, h.y - 2, h.z, 44], L.k); sh(V(0, 0, JZ - 9), 20); }, [[0, 'flash', .4], [.1, 'freeze', .7], [.4, 'glass_crack', .4]]);
-// 97 «Nachtiel.»: Elias de frente con las alas negras abiertas; título NACHTIEL en morado
-shot(110.73, 'C', 'punch', L => { festS(L); const e = pose(elias, -2.6, 0, JZ - 2.4, .1, L, { aLx: .3, aRx: .3, aLz: .5, aRz: .5, headX: -.1 }, 'smug', { mouth: 'smirk' }); eliasWings(1, L.T); FEA.fall(V(-2.6, 0, JZ - 2.4), L.T, 0x16141c, .2, 18, 16, 20); TINT = 'rgba(40,0,70,.2)';
-  title('NACHTIEL', null, clamp(L.lt / .2), 'red'); onBody(e, 30, 0, .1, 50, L.k, 24); sh(V(-2, 0, JZ), 26); }, [[0, 'impact', .6], [.05, 'braam', .7], [.3, 'feathers', .4]]);
-// 98 «Der Engel der absoluten Dunkelheit.»: grúa lenta alrededor de Nachtiel, ojos rojos, plumas negras cayendo; subtítulo
-shot(111.83, 'R', null, L => { festS(L); const e = pose(elias, -2.6, 0, JZ - 2.4, .1, L, { aLx: .3, aRx: .3, aLz: .5, aRz: .5 }, 'angry', { mouth: 'smirk' }); eliasWings(1, L.T); FEA.fall(V(-2.6, 0, JZ - 2.4), L.T, 0x16141c, .2, 18, 16, 24); TINT = 'rgba(40,0,70,.22)';
-  title('NACHTIEL', 'DER ENGEL DER ABSOLUTEN DUNKELHEIT', 1, 'red'); orb(L.k, V(-2.6, 6, JZ - 2.4), null, [22, -.6, -.05, 50], [24, .5, .2, 50]); sh(V(-2, 0, JZ), 26); }, [[0, 'whirl', .4], [.2, 'drone', .6], [.7, 'wind', .4]]);
-// 99 «Das Leben wich zurück.»: el Leben, en el escenario, retrocede flotando con las manos en alto y los ojos muy abiertos
-shot(114.19, 'W', null, L => { festS(L); const l = lebenOn(-9, SY, lerp(-65, -69, easeOut(L.k)), .2, L, { rx: -1.6, lx: -1.6, eyes: 2, hx: -.2 });
-  const h = l.head.getWorldPosition(V(0, 0, 0)); cm([h.x + 6, h.y - 4, h.z + 22, h.x, h.y - 3, h.z, 46], [h.x + 3, h.y - 3, h.z + 17, h.x, h.y - 3, h.z, 46], L.k); sh(V(-9, 4, -66), 24); }, [[0, 'swipe', .4], [.1, 'leaves', .5], [.4, 'gasp_old', .4]]);
-// 100 «Und Lumiel.»: Mira de frente con las ocho alas y la aureola en llamas; título LUMIEL en oro
-shot(115.76, 'C', 'punch', L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, -.1, L, { aLx: .6, aRx: .6, aLz: .7, aRz: .7, aLe: .2, aRe: .2 }, 'determined', { mouth: 'smile' }); miraWings(1, L.T, true); HALO.scale.setScalar(1.2); BLOOMMAX = .24; glowAt(hp(m).add(V(0, -1, 0)), 4, 0xfff0c0, .1);
-  title('LUMIEL', null, clamp(L.lt / .2), 'gold'); onBody(m, 30, 0, .1, 50, L.k, 24); sh(V(3, 0, JZ), 26); }, [[0, 'impact', .6], [.05, 'magic_hit', .7], [.2, 'choir', .5]]);
-// 101 «Der Dämon des absoluten Lichts.»: grúa ascendente sobre Lumiel brillando; subtítulo
-shot(116.66, 'Z', null, L => { festS(L); const m = pose(mira, 3.4, 0, JZ + .6, -.1, L, { aLx: .6, aRx: .6, aLz: .7, aRz: .7, aLe: .2, aRe: .2 }, 'determined'); miraWings(1, L.T, true); HALO.scale.setScalar(1.2); BLOOMMAX = .24; EMB.rise(V(3.4, 0, JZ + .6), L.T, 0xfff0c0, 10, 16, 30);
-  title('LUMIEL', 'DER DÄMON DES ABSOLUTEN LICHTS', 1, 'gold'); orb(L.k, V(3.4, 6, JZ + .6), null, [24, .4, -.1, 50], [22, -.3, .3, 50]); sh(V(3, 0, JZ), 26); }, [[0, 'zoom_in', .4], [.2, 'hum_glow', .6], [.6, 'sparkle', .5]]);
+// ---------- c: 3500 sospechosos, la policía, la idea, el último girasol, el macho cabrío gigante, el nuevo nombre (54,03 – 78,9 s) ----------
+const PX = 10, PZ = -84;                // el último girasol (maceta en la plaza)
+const GS = 2.1;                         // el macho cabrío gigante
+function goatRun(L, x, z0, sp = 34, s = GS) { show(GOAT, x, 0, z0 - sp * L.lt, PI, s); GOAT.userData.set(L.T, { run: 1, freq: 11, look: -.1, mouth: .25 }); return GOAT; }
+// 50 «Dreitausendfünfhundert Leute»: plano aéreo de la plaza abarrotada: todos señalan a alguien; «3.500»
+shot(54.03, 'Z', null, L => { dorf(L, { sun: 'eaten' }); crowdBox(L, -44, 44, -165, -60, 46, 41, { mode: 'point', ry: i => i * 2.4, jit: 0, expr: 'angry' }); crowdBox(L, -40, 40, -160, -64, 22, 42, { list: KIDS, mode: 'point', ry: i => i * 1.9, jit: 0, expr: 'angry' });
+  cm([0, 90, 10, 0, 0, -110, 50], [-12, 80, 0, 0, 0, -112, 48], L.k); badge('big', '3.500', W / 2, H * .3, (L.lt - .1) * 3, 1, 1.15); }, [[0, 'shout_crowd', .8], [.1, 'ding_reveal', .6]]);
+// 51 «zeigten aufeinander.»: Papa y el granjero se señalan nariz con nariz; detrás, la abuela y la señora Kowalski igual
+shot(55.4, 'W', null, L => { dorf(L, { sun: 'eaten' }); const P = { aRx: 1.6, aRz: .05, aRe: .1, aLx: .4, aLz: -.4, aLe: 1.6, lean: .1 };
+  pose(papa, -2.4, 0, -80, PI / 2, L, P, 'angry', { mouth: 'scream' }); pose(bauer, 2.4, 0, -80, -PI / 2, L, P, 'angry', { mouth: 'talk_wide' });
+  pose(oma, -3.4, 0, -88, PI / 2 + .3, L, P, 'angry', { mouth: 'talk' }); pose(kowa, 1.8, 0, -88.6, -PI / 2 + .3, L, P, 'angry', { mouth: 'grimace' });
+  crowdBox(L, -22, 22, -100, -92, 12, 43, { mode: 'point', ry: i => i * 2.4, jit: 0, expr: 'angry' }); orb(L.k, V(0, 5, -82), null, [17, .3, .1, 44], [15, -.05, .08, 44]); }, [[0, 'shout_m', .6], [.5, 'murmur', .5]]);
+// 52 «Die Polizei sagte:»: el jefe de policía con el megáfono delante de la Polizei
+shot(56.55, 'C', null, L => { dorf(L, { sun: 'eaten' }); pose(chef, 56, 0, -110, -PI / 2 + .2, L, { aRx: 1.5, aRe: 1.3, aRz: -.25, aLx: .4, aLe: .6, headX: -.1 }, 'determined', { mouth: 'o' }); attach(MEGA, chef.aR.hand, [0, -.5, .5], [PI / 2 + .1, 0, 0], 1.1);
+  pose(COPS[0], 58, 0, -104, -PI / 2 - .2, L, 'cross', 'determined'); pose(COPS[2], 58, 0, -116, -PI / 2 + .3, L, 'cross', 'determined');
+  onBody(chef, 13, -.25, .02, 44, L.k, 10.5, -.05); }, [[.05, 'radio', .6], [.4, 'siren', .3]]);
+// 53 «Niemand geht nach Hause, bis wir ihn finden.»: grita por el megáfono, primer plano
+shot(57.59, 'S', 'punch', L => { dorf(L, { sun: 'eaten' }); pose(chef, 56, 0, -110, -PI / 2 + .2, L, { aRx: 1.5, aRe: 1.3, aRz: -.25, aLx: .4, aLe: .6, headX: -.1 }, 'shout', { mouth: 'scream' }); attach(MEGA, chef.aR.hand, [0, -.5, .5], [PI / 2 + .1, 0, 0], 1.1);
+  onFace(chef, 4.4, .2, -1.4, 40, L.k, 3.8); bubble(chef, 'NIEMAND GEHT!', (L.lt - .2) * 3, 1.2); }, [[.05, 'horn_blast', .5]]);
+// 54 «bis wir ihn finden.»: vallas de la policía y coches patrulla cierran la salida del pueblo; los vecinos atrapados detrás
+shot(58.5, 'R', null, L => { dorf(L, { sun: 'eaten' }); ABSP.forEach((a, i) => show(a, -24 + i * 12, 0, -50, 0)); POLC.forEach((c, i) => show(c, -14 + i * 14, 0, -40, PI / 2 + (i - 1) * .3, 1.6));
+  for (let i = 0; i < 4; i++) pose(COPS[i], -18 + i * 12, 0, -44, PI, L, 'cross', 'determined'); crowdBox(L, -28, 28, -80, -54, 24, 44, { mode: i => i % 2 ? 'shock' : 'look', face: V(0, 0, -20), expr: 'worried', mouth: 'flat' });
+  cm([18, 11, -4, -2, 4, -56, 48], [12, 10, -8, -2, 4, -58, 48], L.k); }, [[0, 'siren', .7], [.4, 'metal_creak', .4]]);
+// 55 «Fünf Tage lang:»: de noche en la plaza: el reloj del ayuntamiento, la gente agotada sentada en el suelo; «5 TAGE»
+shot(59.39, 'B', null, L => { dorf(L, { t: 'night', sun: 'eaten' }); crowdBox(L, -40, 40, -165, -120, 22, 45, { mode: 'look', ry: i => i * .7, jit: 0, expr: 'tired', mouth: 'flat' });
+  POST.push(() => { NB.filter(c => c.root.visible).forEach((c, i) => { c.root.position.y = sitY(c, .5); actuar(c, 0, [[0, sitPose({ aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6, headX: .4 })]], { T: L.T, weight: false }); c.blob.visible = false; }); });
+  cm([10, 10, -96, 0, 26, -192, 50], [8, 9, -100, 0, 30, -192, 50], L.k); badge('big', '5 TAGE', W / 2, H * .3, (L.lt - .1) * 3, 1, 1.05); }, [[0, 'clock_tick', .8], [.1, 'crickets', .5]]);
+// 56 «nichts.»: amanece y todos duermen tirados en la plaza; un policía bosteza
+shot(60.26, 'F', null, L => { dorf(L, { t: 'dawn', sun: 'eaten' }); crowdBox(L, -24, 24, -92, -66, 20, 46, { mode: 'look', ry: i => i * 1.3, jit: 0 });
+  POST.push(() => { NB.filter(c => c.root.visible).forEach((c, i) => { c.root.position.y = sitY(c, .5); actuar(c, 0, [[0, sitPose({ aLx: .3, aRx: .3, headX: .7, lean: .4 })]], { T: L.T, weight: false }); c.blob.visible = false; cara(c, L.T, { eyes: 'closed', mouth: i % 3 ? 'flat' : 'o' }); }); });
+  pose(COPS[0], 4, 0, -64, -.3, L, { aLx: 2.7, aRx: 2.7, aLe: .8, aRe: .8, headX: -.3 }, 'tired', { eyes: 'closed', mouth: 'yawn' }); orb(L.k, V(2, 3, -74), null, [26, -.3, .45, 48], [23, -.15, .42, 48]); }, [[0, 'snore_chorus', .7], [.1, 'yawn_big', .6]]);
+// 57 «Dann hatte ich eine Idee.»: zoom lento a Huss en la plaza; se le enciende una bombilla sobre la cabeza
+shot(60.9, 'I', 'slow', L => { dorf(L, { sun: 'eaten' }); pose(huss, -2, 0, -86, PI + .2, L, { aRx: 1.6, aRe: 2.2, aLx: .5, aLe: 1.3, headX: -.2, headY: .2 }, L.T > 61.5 ? 'happy' : 'confused', { mouth: L.T > 61.5 ? 'grin' : 'wavy' });
+  const k = clamp((L.T - 61.45) / .25); if (k > 0) { const h = hp(huss); show(BIRNE, h.x + .6, h.y + 1.3, h.z, 0, spring(k) * .7); lp(0, h.x, h.y + 3, h.z, 80 * k, 0xfff0a0, 20); }
+  onBody(huss, 13, .1, .1, 42, L.k, 9, .05, 4.4); }, [[.6, 'power_on', .8], [.65, 'sparkle', .5]]);
+// 58 «Ich nahm die letzte Sonnenblume.»: la única maceta que queda con un girasol: Huss lo arranca
+shot(61.92, 'W', null, L => { dorf(L, { sun: 'eaten' }); show(POT, PX, 0, PZ); const up = easeOut(clamp((L.lt - .6) / .5));
+  pose(huss, PX - 2.4, 0, PZ + .9, PI / 2 + .2, L, { aRx: lerp(1.3, 2.7, up), aRe: .3, aLx: lerp(1.2, .4, up), aLe: .5, crouch: .25 * (1 - up), lean: .2 * (1 - up) }, up > .5 ? 'happy' : 'determined', { mouth: up > .5 ? 'grin' : 'flat' });
+  if (L.lt < .6) show(SUN1, PX, 1.6, PZ, PI / 2 + .3, .7); else attach(SUN1, huss.aR.hand, [0, -.4, 0], [PI, 0, 0], .7); orb(L.k, V(PX - 1.2, 4.6, PZ), null, [14, .8, .08, 44], [11.5, .5, .06, 44]); badge('tag', 'DIE LETZTE', W / 2, H * .13, (L.lt - .2) * 3); }, [[.6, 'rip', .7], [.7, 'leaves', .5]]);
+// 59 «Ich hielt sie hoch und rief»: contrapicado: Huss levanta el girasol al cielo
+shot(63.45, 'Z', null, L => { dorf(L, { sun: 'eaten' }); pose(huss, 0, 0, -96, PI + .3, L, { aRx: 3.0, aRz: .1, aRe: .1, aLx: .4, aLz: -.4, headX: -.35 }, 'determined', { mouth: 'grin' }); attach(SUN1, huss.aR.hand, [0, -.4, 0], [PI, 0, 0], .8);
+  const h = hp(huss); cm([h.x + 2, .8, h.z - 7, h.x, h.y + 2, h.z, 50], [h.x + 3, .8, h.z - 6, h.x, h.y + 2.4, h.z, 46], L.k); }, [[.1, 'whoosh_up', .6]]);
+// 60 «Patrick!»: Huss grita con todas sus fuerzas
+shot(64.5, 'C', 'punch', L => { dorf(L, { sun: 'eaten' }); pose(huss, 0, 0, -96, PI + .3, L, { aRx: 3.0, aRz: .1, aRe: .1, aLx: 1.9, aLz: -.55, aLe: 2.2, headX: -.3 }, 'shout', { mouth: 'scream' }); attach(SUN1, huss.aR.hand, [0, -.4, 0], [PI, 0, 0], .8);
+  onFace(huss, 3.6, .1, .8, 40, L.k, 3.1); }, [[.05, 'whoosh', .5]]);
+// 61 «Die ganze Stadt drehte sich um.»: la plaza entera se gira hacia Huss
+shot(65.25, 'R', null, L => { dorf(L, { sun: 'eaten' }); pose(huss, 0, 0, -96, PI + .3, L, { aRx: 3.0, aRz: .1, aRe: .1, headX: -.2 }, 'happy', { mouth: 'open_smile' }); attach(SUN1, huss.aR.hand, [0, -.4, 0], [PI, 0, 0], .8);
+  crowdBox(L, -40, 40, -165, -108, 36, 47, { mode: 'look', face: V(0, 0, -96), jit: .15, turn: i => clamp((L.lt - (i % 6) * .06) / .45), expr: 'happy', mouth: 'o' });
+  cm([0, 16, -80, 0, 3, -140, 50], [0, 17, -82, 0, 3, -140, 50], L.k); }, [[.05, 'crowd_turn', .8], [.1, 'cloth', .6]]);
+// 62 «Aber nur einer kam angerannt:»: zoom lento: al fondo de la calle se levanta una nube de polvo; el suelo tiembla
+shot(66.56, 'B', 'slow', L => { dorf(L, { sun: 'eaten' }); SHAKE = .25 + L.k * .5; goatRun(L, 0, 420 + 30, 30); for (let i = 0; i < 12; i++) dust(V((i % 3 - 1) * 5, 0, 450 - L.lt * 30 + i), L.t0 + (i % 4) * .3, L.T, 12, 3);
+  crowdBox(L, -10.4, -8, -30, -6, 3, 48, { y: SW, mode: 'shock', face: V(0, 0, 400) }); pose(huss, 3, 0, -20, 0, L, { aRx: 1.2, aRe: .2, headX: -.1 }, 'shock', { mouth: 'o' }); attach(SUN1, huss.aR.hand, [0, -.4, 0], [PI, 0, 0], .8);
+  cm([5, 6, -36, 0, 8, 200, 44], [4, 6, -34, 0, 8, 200, 36], L.k); }, [[0, 'rumble_far', .8], [.6, 'hooves', .5]]);
+// 63 «unser Ziegenbock.»: ¡el macho cabrío, gigante, corre calle abajo hacia la cámara!
+shot(68.0, 'C', 'punch', L => { dorf(L, { sun: 'eaten' }); goatRun(L, 0, 120, 36); dust(V(0, 0, 120 - L.lt * 36), L.t0, L.T, 14, 3); SHAKE = .5;
+  cm([0, 2.6, 44, 0, 11, 110, 50], [.5, 2.6, 42, 0, 12, 100, 52], L.k); }, [[0, 'hooves', .9], [.15, 'baa', .9]]);
+// 64 «Er war so groß wie ein Bus.»: el macho cabrío, parado junto al autobús amarillo: igual de alto
+shot(69.02, 'W', null, L => { dorf(L, { sun: 'eaten' }); show(BUS, -1.5, 0, 30, 0); show(GOAT, 8.5, 0, 34, PI + .2, GS); GOAT.userData.set(L.T, { chew: 1, look: .1, turn: -.4 });
+  crowdBox(L, -10.4, -8.4, 54, 80, 4, 49, { y: SW, mode: 'shock', face: V(4, 0, 34) }); orb(L.k, V(3, 8, 36), null, [58, -.28, .12, 46], [50, -.1, .1, 46]); }, [[.1, 'chew', .7], [.3, 'car', .4]]);
+// 65 «Die Polizei hat ihn eingesperrt.»: los policías lo rodean con vallas y coches patrulla
+shot(70.4, 'S', null, L => { dorf(L, { sun: 'eaten' }); show(GOAT, 0, 0, -100, PI / 2, GS); GOAT.userData.set(L.T, { chew: 1, look: .2 }); ABSP.forEach((a, i) => { const an = i / 5 * PI * 2; show(a, Math.sin(an) * 14, 0, -100 + Math.cos(an) * 14, an + PI / 2); });
+  POLC.forEach((c, i) => { const an = i / 3 * PI * 2 + .6; show(c, Math.sin(an) * 22, 0, -100 + Math.cos(an) * 22, an, 1.6); }); for (let i = 0; i < 4; i++) { const an = i / 4 * PI * 2 + .3; pose(COPS[i], Math.sin(an) * 17, 0, -100 + Math.cos(an) * 17, an + PI, L, 'push', 'determined'); }
+  orb(L.k, V(0, 4, -100), null, [46, .4, .4, 48], [42, .7, .45, 48]); }, [[0, 'siren', .7], [.3, 'metal_creak', .5]]);
+// 66 «eingesperrt.»: el macho cabrío, tamaño normal, en la celda, masticando tan tranquilo
+shot(71.24, 'G', null, L => { zelle_(L); show(GOAT, CZ + 1, 0, 1, PI * .15); GOAT.userData.set(L.T, { chew: 1, look: .1, turn: .2 }); cm([CZ + 3, 8, 22, CZ + 1, 6, 1, 42], [CZ + 3, 7.5, 19, CZ + 1, 6, 1, 40], L.k); }, [[0, 'slam', .6], [.2, 'chew', .7], [.5, 'baa', .4]]);
+// 67 «Und zum ersten Mal in meinem Leben war nichts meine Schuld.»: los vecinos levantan a Huss en hombros; llueven pétalos amarillos
+shot(72.06, 'F', null, L => { dorf(L, { sun: 'eaten' }); const b = Math.abs(Math.sin(L.T * 6)) * .6; pose(huss, 0, 6.2 + b, -96, 0, L, CHEERP(L), 'joy'); laughF(huss, L.T); huss.blob.visible = false;
+  crowdAt(L, 0, -96, 10, 2.4, 5, 51, { mode: 'cheer', full: true }); crowdAt(L, 0, -96, 16, 7, 14, 52, { mode: i => i % 2 ? 'cheer' : 'clap', from: 0 });
+  PETALS.forEach((p, i) => { const r = RNG(i * 3 + 1); p.visible = true; p.position.set((r() - .5) * 16, 18 - ((L.lt * (3 + r() * 2) + r() * 14) % 16), -96 + (r() - .5) * 12); p.rotation.set(L.T * 3 + i, i, L.T * 2); });
+  orb(L.k, V(0, 6, -96), null, [24, -.2, .15, 48], [20, .15, .12, 48]); }, [[0, 'cheer', .9], [.1, 'confetti', .6]]);
+// 68 «meine Schuld.»: primer plano de Huss feliz en hombros, llorando de alegría
+shot(73.4, 'Z', null, L => { dorf(L, { sun: 'eaten' }); pose(huss, 0, 6.2 + Math.abs(Math.sin(L.T * 6)) * .5, -96, 0, L, CHEERP(L), 'joy'); laughF(huss, L.T); tears(huss, L.T); huss.blob.visible = false; crowdAt(L, 0, -96, 8, 2.4, 6, 53, { mode: 'cheer', full: true });
+  onFace(huss, 5, -.4, .6, 42, L.k, 4.2); }, [[0, 'party_horn', .6]]);
+// 69 «Das sollte so bleiben.»: Huss, decidido, camina hacia el ayuntamiento
+shot(74.61, 'W', null, L => { dorf(L, { sun: 'eaten' }); walk(huss, L, 0, -150, PI, 3.2, 0, { expr: 'determined', mouth: 'smirk' });
+  cm([-4, 3.4, -136, 0, 8, -192, 48], [-3, 3.6, -141, 0, 8, -192, 46], L.k); }, [[.05, 'steps', .7]]);
+// 70 «Also habe ich meinen Namen geändert.»: en el Standesamt: el formulario «Huss → PATRICK» y ¡zas!, el sello «GENEHMIGT»
+shot(75.67, 'C', null, L => { standesamt(L); const k = clamp((L.T - 76.5) / .12); AM.STAMP.visible = k > 0; AM.STAMP.scale.setScalar(lerp(1.6, 1, easeOut(k)));
+  pose(NB[40], AMX, 0, -10, 0, L, { aRx: lerp(1.6, 1.2, k), aRe: 1.2, headX: .4 }, 'neutral', { mouth: 'flat' }); pose(huss, AMX + 1, 0, -1, PI, L, { aLx: .8, aLe: 1.4, headX: .3 }, k > 0 ? 'happy' : 'determined', { mouth: k > 0 ? 'grin' : 'flat' });
+  cm([AMX + 1.2, 12.6, -1.6, AMX, 6.5, -5, 40], [AMX + .8, 11.4, -2.6, AMX, 6.5, -5, 38], L.k); }, [[.1, 'pencil', .6], [.85, 'stamp', 1], [.85, 'impact', .5]]);
+// 71 «Auf Patrick!»: Huss sale con la camiseta «PATRICK» y su pegatina; al grito la ciudad entera se gira… y, detrás de las casas, también el macho cabrío
+shot(77.17, 'I', 'punch', L => { dorf(L, { sun: 'eaten' }); pose(huss, 0, 0, 40, 0, L, L.T > 77.5 ? CHEERP(L) : { aLx: .3, aRx: .3, lean: -.05 }, 'joy', { mouth: 'grin' }); huss.props.huss.visible = false; huss.props.pat.visible = true; if (L.T > 77.5) laughF(huss, L.T);
+  crowdBox(L, -10, 10, 8, 30, 24, 55, { mode: 'look', face: V(0, 0, 40), jit: .2, turn: i => clamp((L.T - 77.55 - (i % 5) * .05) / .35), expr: 'happy', mouth: 'o' });
+  const g = clamp((L.T - 78.1) / .4); show(GOAT, -30, lerp(-10, 0, easeOut(g)), -4, PI * .1, GS); GOAT.userData.set(L.T, { chew: 1, look: .3, turn: .3 });
+  cm([3, 5.4, 52, 0, 5, 30, 50], [3, 6, 50, -6, 7, 24, 54], L.k); }, [[.33, 'cheer', .9], [1.0, 'baa', .7]]);

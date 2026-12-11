@@ -67,9 +67,9 @@ export function makeRenderer(stage) {
   return renderer;
 }
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, con: { value: 0 }, warm: { value: 0 }, sharp: { value: .55 }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp, con, warm; uniform vec2 dir, px; varying vec2 vUv;
   void main(){
     vec4 c = vec4(0.);
     if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, vUv + dir*blurAmt*float(i)/6.); } c/=13.; }
@@ -77,6 +77,8 @@ const GradeShader = {
     float l = dot(c.rgb, vec3(.299,.587,.114));
     c.rgb = mix(vec3(l), c.rgb, sat);
     c.rgb += lift;
+    c.rgb = mix(c.rgb, c.rgb*c.rgb*(3.-2.*c.rgb), con);
+    c.rgb += warm * vec3(.04, .015, -.035) * (l - .35);
     vec3 sp = vec3(dot(c.rgb, vec3(.393,.769,.189)), dot(c.rgb, vec3(.349,.686,.168)), dot(c.rgb, vec3(.272,.534,.131)));
     c.rgb = mix(c.rgb, sp*vec3(1.0,.92,.78), sepia);
     float d = distance(vUv, vec2(.5,.48));
