@@ -23,7 +23,57 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 | meio | lista cansando | par literal (Mato Grosso/Alagoas) logo depois do gancho; «bico de tucano»; o Acre da encomenda errada |
 | fim | — | regra «pará» que todo mundo confere + loop no rio que não existe + pedido de cidade nos comentários |
 
-## Roteiro v2 (vigente, 2026-12-11) — emoção em cada estado, quase nada de história
+## Roteiro v3 (vigente, 2026-12-11) — o nome do estado diz COMO VOCÊ É
+
+Correção do usuário sobre a v2: «você mora num rio que não existe» não gera emoção nenhuma, e «os portugueses viram a
+baía» menos ainda. Tem que dizer **como a pessoa é**, igual «Se o seu nome é Maria… você é amarga».
+Fórmula de cada linha: **«Se você é de / nasceu em X…» + o significado + «por isso você [traço que todo mundo
+reconhece daquele povo]»**. O significado vira a desculpa pro jeito de ser; quem é de lá pensa «é verdade!» (ou fica
+bravo e comenta), e quem não é marca o amigo. Zoeira de carinho, sem estereótipo ofensivo (nada de «baiano
+preguiçoso», «paraíba» como xingamento).
+
+### A emoção de cada linha
+| # | Estado | Significado | Como você é | Emoção |
+|---|---|---|---|---|
+| 1 | Rio (gancho) | rio que não existe | promete coisa que não existe: «passa lá em casa» | «é verdade!» de todo o Brasil; carioca ri de si |
+| 2 | São Paulo | Paulo = pequeno | compensa: vive «na correria» | paulista se reconhece; o resto ri |
+| 3 | Minas | buraco cheio de ouro | mineiro come quieto | ditado que todo mundo conhece |
+| 4 | Bahia | baía, com o H antigo | não muda pra ninguém | orgulho |
+| 5 | Paraná | parecido com o mar | todo verão invade a praia de SC | «é verdade!» + rivalidade PR × SC |
+| 6 | Rio Grande do Sul | é uma lagoa | exagerado desde o nome | provocação + convite a comentar |
+| 7 | Pernambuco | buraco no mar | não tem medo de nada, nem de tubarão | orgulho |
+| 8 | Amazonas | guerreiras | mulher que não leva desaforo pra casa | orgulho |
+| 9 | Tocantins | bico de tucano | bom de bico | trocadilho |
+| 10 | Acre | erro de escrita | ninguém acredita que você existe | meme nacional |
+| 11 | Paraíba | rio ruim | ruim é quem fala mal de paraibano | ofendido → defendido |
+| 12 | Rio Grande do Norte | potiguar = comedor de camarão | e é mesmo | reconhecimento |
+| fim | — | — | resumo dos jeitos + «diz se eu acertei como você é» | pedido de comentário pessoal |
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v3
+
+```
+[curious] Se você é do Rio de Janeiro… [short pause] [deadpan] você nasceu num rio que não existe. [mischievously] Por isso carioca vive prometendo coisa que não existe: “passa lá em casa”.
+[amused] Se você nasceu em São Paulo… o seu estado quer dizer “pequeno”. [deadpan] Por isso paulista compensa: vive na correria.
+[mischievously] Se você é de Minas… você vem de um buraco cheio de ouro. [deadpan] Por isso mineiro come quieto: quem acha ouro não conta pra ninguém.
+[playful] Se você nasceu na Bahia… o Brasil inteiro tirou o H, e a Bahia não tirou. [warm] Baiano é assim: não muda pra ninguém.
+[amused] Se você é do Paraná… o seu estado quer dizer “parecido com o mar”. [deadpan] Por isso todo verão você invade a praia de Santa Catarina.
+[mischievously] Se você nasceu no Rio Grande do Sul… você é exagerado desde o nome: [deadpan] o Rio Grande… é uma lagoa. [short pause] Pode comentar bravo, eu espero.
+[dramatic] Se você é de Pernambuco… você nasceu num buraco no mar. [impressed] Por isso pernambucano não tem medo de nada… [deadpan] nem de tubarão.
+[impressed] Se você nasceu no Amazonas… o seu estado tem nome de mulher guerreira. [deadpan] Por isso amazonense não leva desaforo pra casa.
+[amused] Se você é do Tocantins… você mora num bico de tucano. [deadpan] Por isso tocantinense é bom de bico.
+[deadpan] Se você nasceu no Acre… o seu estado nasceu de uma letra mal escrita. [mischievously] Por isso até hoje ninguém acredita que você existe.
+[amused] Se você é da Paraíba… o seu estado quer dizer “rio ruim”. [warm] Ruim mesmo… é quem fala mal de paraibano.
+[playful] Se você nasceu no Rio Grande do Norte… você é potiguar: comedor de camarão. [deadpan] E é mesmo.
+[warm] Então tem carioca que promete, mineiro que come quieto, gaúcho que exagera… [short pause] [deadpan] e um acreano que ninguém viu.
+[curious] Comenta o seu estado… [mischievously] e diz se eu acertei como você é.
+```
+
+Fatos novos da v3: Bahia manteve a grafia «Bahia» com H como exceção histórica nas reformas ortográficas (o acidente
+geográfico se escreve «baía»); «mineiro come quieto» e «passa lá em casa» do carioca são ditados/memes nacionais;
+potiguar (tupi) = comedor de camarão. Saem da v2: Sergipe/Piauí e Santa Catarina (significado sem um «jeito de ser»
+forte); capixaba (fonte fraca) e carioca = casa do branco (sem traço de personalidade).
+
+## Roteiro v2 (substituído: não dizia como a pessoa é) — emoção em cada estado, quase nada de história
 
 Correção do usuário sobre a v1: contava história demais. Tem que ser como o Silva: **cada frase mexe com quem é
 daquele estado** (orgulho ferido, «é verdade!», ofendido → elogiado, rivalidade com o vizinho, um meme que todo mundo
