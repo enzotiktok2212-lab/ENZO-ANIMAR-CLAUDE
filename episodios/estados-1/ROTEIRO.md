@@ -28,7 +28,7 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 Correção do usuário sobre a v1: contava história demais. Tem que ser como o Silva: **cada frase mexe com quem é
 daquele estado** (orgulho ferido, «é verdade!», ofendido → elogiado, rivalidade com o vizinho, um meme que todo mundo
 conhece). Regras da v2:
-- Fala com o espectador pelo **gentílico** («Paulista?», «Mineiro?»): quem é de lá se sente chamado na hora.
+- Cada estado abre com **«Se você é de X…» / «Se você nasceu em X…»** (pedido do usuário, alternando): quem é de lá se sente chamado na hora.
 - Uma frase por estado, ~3,5–5 s: «significado-surpresa» + a virada emocional. Sem «em 1535», sem nome de explorador.
 - Os estados mais populosos entram (SP, MG, RJ, BA, PR, RS, PE): mais gente se reconhece.
 - Saem os que só tinham história (Rondônia, Maranhão, Espírito Santo/Pentecostes, Mato Grosso/Alagoas).
@@ -56,19 +56,19 @@ conhece). Regras da v2:
 ### Texto pra colar no ElevenLabs (v3, com tags) — v2
 
 ```
-[curious] Se você é carioca… [short pause] [deadpan] você mora num rio que não existe. Os portugueses viram a baía… e acharam que era um rio.
-[amused] Paulista? Paulo quer dizer pequeno. [deadpan] O maior estado do Brasil… é o São Pequeno.
-[mischievously] Mineiro? Minas Gerais é literalmente um monte de buraco no chão. [impressed] Só que cheio de ouro.
-[playful] Baiano? Bahia é só… baía. [deadpan] Mas com H, porque a Bahia não abre mão do charme.
-[amused] Paranaense? Paraná quer dizer “parecido com o mar”. [deadpan] Por isso no verão vocês vão todos pra praia de Santa Catarina.
-[mischievously] Gaúcho? O seu Rio Grande… [deadpan] é uma lagoa. [short pause] Pode comentar bravo, eu espero.
-[dramatic] Pernambucano? Você mora num buraco no mar. [deadpan] Pergunta pros tubarões de Boa Viagem.
-[amused] Sergipano e piauiense? Rio dos siris e rio dos piaus. [deadpan] Dois estados batizados… pelo cardápio.
-[impressed] Amazonense? O seu estado tem nome de mulher guerreira. [deadpan] E não é à toa.
-[mischievously] Catarinense? Dizem que Santa Catarina nem era a santa… [warm] era a esposa do navegador.
-[amused] Tocantinense? Você mora num bico de tucano. [deadpan] O estado inteiro… é um bico.
-[deadpan] Acre? Dizem que o nome nasceu de uma letra mal escrita… [mischievously] e até hoje tem gente que jura que o Acre não existe.
-[amused] Paraibano? Paraíba quer dizer “rio ruim”. [warm] Ruim pra barco… porque o povo de lá é bom demais.
+[curious] Se você é do Rio de Janeiro… [short pause] [deadpan] você mora num rio que não existe. Os portugueses viram a baía… e acharam que era um rio.
+[amused] Se você nasceu em São Paulo… você nasceu no São Pequeno. [deadpan] Paulo quer dizer pequeno. O maior estado do Brasil.
+[mischievously] Se você é de Minas… você mora literalmente num monte de buraco no chão. [impressed] Só que cheio de ouro.
+[playful] Se você nasceu na Bahia… você nasceu numa baía. [deadpan] Mas com H, porque a Bahia não abre mão do charme.
+[amused] Se você é do Paraná… o seu estado quer dizer “parecido com o mar”. [deadpan] Por isso no verão vocês vão todos pra praia de Santa Catarina.
+[mischievously] Se você nasceu no Rio Grande do Sul… [deadpan] o seu Rio Grande é uma lagoa. [short pause] Pode comentar bravo, eu espero.
+[dramatic] Se você é de Pernambuco… você mora num buraco no mar. [deadpan] Pergunta pros tubarões de Boa Viagem.
+[amused] Se você nasceu em Sergipe ou no Piauí… rio dos siris e rio dos piaus. [deadpan] Dois estados batizados… pelo cardápio.
+[impressed] Se você é do Amazonas… o seu estado tem nome de mulher guerreira. [deadpan] E não é à toa.
+[mischievously] Se você nasceu em Santa Catarina… dizem que ela nem era a santa… [warm] era a esposa do navegador.
+[amused] Se você é do Tocantins… você mora num bico de tucano. [deadpan] O estado inteiro… é um bico.
+[deadpan] Se você nasceu no Acre… dizem que o nome nasceu de uma letra mal escrita… [mischievously] e até hoje tem gente que jura que o Acre não existe.
+[amused] Se você é da Paraíba… o seu estado quer dizer “rio ruim”. [warm] Ruim pra barco… porque o povo de lá é bom demais.
 [excited] E os apelidos? Potiguar: comedor de camarão. Capixaba: roça. [mischievously] E carioca… casa do homem branco.
 [warm] Então tem brasileiro morando num buraco no mar, num bico de tucano, numa lagoa… [short pause] [deadpan] e milhões… num rio que não existe.
 [curious] Comenta o seu estado… [mischievously] se ele não apareceu, o próximo é dele.
