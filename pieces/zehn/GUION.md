@@ -76,3 +76,9 @@ Composición propia (no fotograma): arriba, a la izquierda, Jonas sonriendo sobr
 - Ropa nueva: Kevin con sudadera azul petróleo y gorro negro; Jonas con americana burdeos y gafas de sol encima de la cabeza.
 - HUD nuevo: calendario que pasa hojas «JAHR 1 … 10» y el contador de Kevin siempre visible, subiendo en directo.
 - Mejoras: fondos con más capas (primer plano, parallax), luz de ventana que cambia con la hora y el año, más expresiones (risa, sudor, palidez), lluvia de monedas que crece con los años, gráfico de cripto dibujado como montaña rusa (no abstracto), sfx distintos en cada acción, risers solo en 5-7 momentos.
+
+## Producción (audio recibido)
+- Audio ElevenLabs: 93,4 s → 76,9 s tras recortar silencios. Verificado tramo a tramo con whisper-small: coincide palabra por palabra con el guion (subtítulos = lo que se oye).
+- 58 planos (cortes cada ~1,2–1,8 s), HUD «JAHR n» arriba a la izquierda y cuenta de Kevin arriba a la derecha.
+- Novedades visuales: montaña rusa de cripto con Jonas en el carrito (sustituye al gráfico abstracto), página de calendario que abre cada año, matrícula «JONAS 1» tachada, silueta del comprador en la puerta, mano de Kevin sobre el botón.
+- La venta del Lambo ocurre en el concesionario; el remate final en el garaje con el letrero «KEVINS GARAGE».
