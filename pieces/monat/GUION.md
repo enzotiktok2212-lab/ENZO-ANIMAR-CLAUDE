@@ -88,7 +88,7 @@ Kevin se ríe. «¡Y yo sigo teniendo casi 2,7 millones!»
 
 ## Descripción
 
-3 Millionen sofort oder 1 € pro Sekunde – einen ganzen Monat lang? 💸 Kevin holt sich den Porsche, Jonas wählt den Oktober … und eine einzige Stunde entscheidet alles 🕒 Wer hat am Ende mehr – und um wie viel? 👇
+3 Millionen sofort oder 1 € pro Sekunde – einen ganzen Monat lang? 💸 Kevin holt sich den Porsche, Jonas wählt den Oktober … und eine einzige Stunde entscheidet alles 🕒 Wer hat am Ende mehr? 👇
 
 #geld #millionen #porsche #911turbos #zeitumstellung #oktober #rechnen #challenge #fyp #fürdich #viral #animation
 
@@ -109,3 +109,12 @@ Personajes en **2.5D** (no 3D): volumen sombreado, buena luz y sombras, más det
 que se mueven con naturalidad (resortes, inercia, gestos al hablar), nada estático ni robótico.
 Escenarios nuevos: concesionario de Porsche, suite del Adlon con vistas a la Puerta de Brandeburgo, el cuarto de Jonas de noche,
 el reloj del cambio de hora (3:00 → 2:00). Marcas dibujadas a nuestro estilo, sin copiar logos.
+
+## Producción (2026-12-11)
+
+- Audio ElevenLabs (100,7 s) → silencios recortados → 90,5 s; Whisper confirma el guion palabra por palabra (termina en «Wer hat am Ende mehr?»).
+- 62 planos de ~1,5 s (src/shots.js), todo centrado; en cada plano los personajes hacen una acción con el esqueleto 2.5D (src/hq25.js: resortes por articulación, brazos de tubo sombreado, manos con dedos).
+- Subtítulos nuevos: las palabras aparecen una a una, la palabra hablada crece en el color de quien habla con una barra debajo y etiqueta KEVIN/JONAS.
+- HUD nuevo: barra del mes (día de octubre + saldo de Kevin y de Jonas).
+- Música nueva «lux» (122 BPM, cuatro en el suelo) alternando con trap/bounce/groove; drone de tensión en la noche del cambio de hora; risers + golpes en 11 momentos clave.
+- Portada: tools/cover.mjs → renders/monat-cover.png (9:16) y renders/monat-cover-3x4.png.
