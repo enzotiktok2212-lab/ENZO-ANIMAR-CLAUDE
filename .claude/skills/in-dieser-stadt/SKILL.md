@@ -14,7 +14,7 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 ## 0. Reglas de trato con el usuario (fijas)
 - Habla **en español**, respuestas de **una o dos palabras** salvo que pida más; usa la menor cantidad de texto posible. Traduce siempre al español todo lo que esté en alemán.
 - **No cuentes el progreso del render.** Da una estimación de duración al lanzarlo (≈ 36–40 fotogramas/min con 4 procesos → 2:15 de vídeo ≈ 1 h 50 min).
-- Cuando el vídeo esté listo, manda **solo el vídeo** (SendUserFile, `display: attach`). Descripción, comentario fijado y portadas **solo cuando los pida**.
+- Cuando el vídeo esté listo, manda **el vídeo junto con las 2 portadas y la descripción** (con comentario fijado), todo a la vez (SendUserFile, `display: attach`): el usuario lo pidió así. La portada no tiene que salir del vídeo.
 - El usuario no oye lo que tú no puedes oír: recuérdale escuchar la mezcla.
 - Cuando el usuario diga "ya puedes renderizar", **no hagas más revisiones**: lanza el render.
 - Rama: **la rama de desarrollo que indique la sesión** (en el chat «videos in dieser Stadt»: `claude/chat-videos-in-dieser-stadt-lesp9e`) del repo `enzotiktok2212-lab/enzo-animar-claude`; ya contiene todo el trabajo de las ramas anteriores (`trusting-newton`, `friendly-newton`, `sleepy-volta`…). Antes de cada push: `git fetch` + `git rebase`. Commit y push de todo (el hook lo exige), **nunca** los vídeos finales (>100 MB), el vídeo de referencia, sus fotogramas ni las capturas de revisión (`review/`, `review60/` → `.gitignore`).
@@ -43,7 +43,7 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 5. **Revisión de TODOS los planos** (§5) con `node mids.mjs URL review all .12` y `review60 all .6`, `python3 sheet.py`. Corrige y repite hasta que todo esté bien.
 6. **Audio**: `node cues.mjs` → comprueba que todos los efectos existen en `sfx.LIB` (crea alias si faltan) → `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav` → `python3 marca.py …` (campanitas) → fundido final 1 s.
 7. **Render**: `./render.sh` (4 procesos, idempotente). Para correcciones, borra **solo** los fotogramas de esos planos y relanza (o `node render2.mjs URL renders/frames ini fin`). `./finish.sh` → `renders/<nombre>.mp4`.
-8. **Entrega**: solo el MP4. Luego, si los pide: descripción (empieza por «In dieser Stadt…», sin spoiler, con traducción, hashtags `#indieserstadt #storytime #roblox #animation`), comentario fijado sin spoiler y **portadas**.
+8. **Entrega**: MP4 + portadas + descripción a la vez: descripción (empieza por «In dieser Stadt…», sin spoiler, con traducción, hashtags `#indieserstadt #storytime #roblox #animation`), comentario fijado sin spoiler y **portadas**.
 
 ## 2. Imagen (reglas del usuario)
 - 1080×1920, 30 fps. Plano medio **1,1–2 s**, con **cambio de entorno**; ráfagas más rápidas cuando la historia lo pide (cuentas, golpes, «HUSS»).
