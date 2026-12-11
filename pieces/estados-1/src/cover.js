@@ -30,7 +30,7 @@ function drawCover(cv, kind = 'card') {
   // sock of money, the capixaba runs off with the sack and the neighbour's Wi-Fi. SAFE ZONES: y 280..1480, x < 940.
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.6; F = 18; B = 5; DEFER = null; E0 = -1; PLX = PLX0; PH_HIST = null; PH_MODE = 0;
   // ---- Copacabana at golden hour: warm sky, low sun, Sugarloaf, waves, beach umbrellas, people, palms, the wavy calçadão
-  s5Grad(['#ff8a5a', '#ffb878', '#ffe6b8']); s5Sun(800, 860, 85, 0.6, '#fff0a0'); s5Clouds(0.6, 300, 4, 0.8);
+  s5Grad(['#ff8a5a', '#ffb878', '#ffe6b8']); s5Clouds(0.6, 170, 2, 0.7);
   cbRioMountains({}); svSea(1150);
   for (let k = 0; k < 6; k++) { ctx.globalAlpha = 0.55; cbLine([[ -40 + k * 210, 1175 + (k % 2) * 30], [60 + k * 210, 1175 + (k % 2) * 30]], { w: 5, c: '#ffffff' }); ctx.globalAlpha = 1; }
   s5Ground(1270, '#f6d49a', '#e8c082', {});
@@ -40,9 +40,9 @@ function drawCover(cv, kind = 'card') {
   umb(110, 1330, 0.8, '#e0302a', '#ffffff'); umb(380, 1310, 0.6, '#2a8ad8', '#ffd23f'); umb(700, 1315, 0.65, '#3cc46a', '#ffffff'); umb(990, 1335, 0.8, '#ff8a2a', '#ffd23f');
   // background people having fun (small, soft)
   { ctx.save(); ctx.globalAlpha = 0.9; const R = RNG('covx');
-    [[250, 1340, 0], [470, 1330, 1], [610, 1345, 2], [830, 1335, 3]].forEach(([x, y, i]) => hum(x, y, 0.42, P_(extra(i + 4), { focus: null, eyes: 'happy', mouth: 'grin', arms: i % 2 ? ['up', 'up'] : ['wave', 'hip'], flip: i % 2 === 1, noShadow: true })));
+    [[300, 1300, 0], [400, 1295, 1], [680, 1298, 2], [770, 1305, 3]].forEach(([x, y, i]) => hum(x, y, 0.3, P_(extra(i + 4), { focus: null, eyes: 'happy', mouth: 'grin', arms: i % 2 ? ['up', 'up'] : ['wave', 'hip'], flip: i % 2 === 1, noShadow: true })));
     ctx.restore(); }
-  cbFlagBR(180, 1080, 0.9);
+  cbFlagBR(250, 1010, 0.6);
   // the calçadão: white stone with the black waves
   { const y0 = 1640; ctx.fillStyle = '#f4efe6'; ctx.fillRect(0, y0, W, H - y0); ctx.strokeStyle = '#2b2b30'; ctx.lineWidth = 26; ctx.lineCap = 'round';
     for (let r = 0; r < 4; r++) { ctx.beginPath(); for (let x = -40; x <= W + 40; x += 10) { const y = y0 + 50 + r * 75 + Math.sin(x / 70 + r * Math.PI) * 22; x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
@@ -57,7 +57,7 @@ function drawCover(cv, kind = 'card') {
   const e = hum(880, 1900, 0.98, P_(E1.es, { focus: null, eyes: 'happy', mouth: 'grin', arms: ['hold', 'hold'], lean: 0.1, noShadow: true }));
   if (e && e.head) { e1Mask(e); const h = e.hand(1), h0 = e.hand(-1), cx = (h[0] + h0[0]) / 2, cy = (h[1] + h0[1]) / 2; e1Sack(e.head[0] - 10, e.head[1] + e.r * 6.2, 0.7); e1Router(cx, cy + 25, 0.8, 0.3); e1Wifi(cx + 10, cy - 30, 0.55, 0, 0.1); }
   // ---- the hero: the carioca, foam still in the hair, on the phone «TÔ CHEGANDO!» — and the nose grows
-  const r = hum(540, 1840, 1.08, P_(E1.rj, { focus: null, eyes: 'wide', mouth: 'grin', arms: ['hip', [1.95, 2.35]], noShadow: true }));
+  const r = hum(540, 1840, 1.08, P_(E1.rj, { focus: null, eyes: 'wide', mouth: 'grin', arms: ['down', [1.95, 2.35]], noShadow: true }));
   if (r && r.head) { e1Foam(r, 0.3); cbPhone(r.head[0] + r.r * 1.05, r.head[1] + r.r * 0.15, 0.4, { rot: 0.25 }); e1Nose(r, 0.6); sparkRing(r.head[0], r.head[1], r.r * 2.0, 7, 18); }
   // ---- speech bubbles (inside the safe zone)
   if (r && r.head) n3Bubble(r.head[0] + 230, r.head[1] - r.r * 0.95, 'TÔ CHEGANDO!', 1, { size: 50, tail: -1 });
