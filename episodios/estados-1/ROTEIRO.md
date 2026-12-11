@@ -23,7 +23,38 @@ gancho → «Comenta a sua cidade». A série segue com **cidades** (o fecho já
 | meio | lista cansando | par literal (Mato Grosso/Alagoas) logo depois do gancho; «bico de tucano»; o Acre da encomenda errada |
 | fim | — | regra «pará» que todo mundo confere + loop no rio que não existe + pedido de cidade nos comentários |
 
-## Roteiro v4 (vigente, 2026-12-11) — «O que o seu estado diz sobre você»: só a pessoa, nada de significado
+## Roteiro v5 (vigente, 2026-12-11) — coisas que muita gente faz («eu faço isso!» / «mentira!»), mais detalhe
+
+Pedido do usuário sobre a v4: aprovada a direção; agora **coisas que muitas pessoas fazem**, pra se identificarem
+(«eu faço isso») ou negarem («é mentira»), e **acusações** tipo «você é ladrão» — com mais detalhe e mais emoção.
+- Cada linha = uma acusação concreta com um detalhe que faz pensar «como ele sabe?» (a meia no fundo do guarda-roupa,
+  o «gratidão» depois de xingar o trânsito, as cinco estrelas depois de levar a toalha).
+- «Ladrão» em versão que todo mundo cometeu: Wi-Fi do vizinho (ES), toalha do hotel (SC), dinheiro escondido (MG).
+- Rivalidade explícita que gera briga nos comentários: São João de Caruaru × Campina Grande (PE × PB).
+- Fecho: «diz se é verdade… ou se eu menti» (as duas reações viram comentário).
+- ~300 palavras ≈ 90 s com o Will (tempo 1.05). Pra 70 s, cortar ES, GO e PR.
+
+### Texto pra colar no ElevenLabs (v3, com tags) — v5
+
+```
+[curious] Se você nasceu em São Paulo… [short pause] [deadpan] você já xingou o trânsito, o metrô e o chefe… tudo antes das oito da manhã. [mischievously] E ainda postou “gratidão”.
+[amused] Se você é do Rio de Janeiro… você já disse “passa lá em casa” pra umas cinquenta pessoas. [deadpan] E quando uma apareceu… você fingiu que não tava.
+[mischievously] Se você nasceu em Minas… tem dinheiro escondido numa meia, no fundo do guarda-roupa. [deadpan] E você jura pra todo mundo que tá liso.
+[warm] Se você é da Bahia… você já pulou carnaval até perder a voz… [deadpan] e na quarta-feira disse que no ano que vem ia descansar.
+[playful] Se você nasceu no Paraná… você já corrigiu alguém que falou “leitchi quentchi”. [deadpan] Na frente de todo mundo.
+[mischievously] Se você é gaúcho… você já levou chimarrão pra praia, pro shopping e pra fila do banco. [deadpan] E acha normal.
+[dramatic] Se você nasceu em Pernambuco… você já jurou que o São João de Caruaru é o maior do mundo. [deadpan] E vai brigar com a Paraíba aqui nos comentários.
+[amused] Se você é do Ceará… você já riu numa hora séria e teve que sair da sala. [deadpan] Foi num velório, né?
+[playful] Se você nasceu no Pará… você come açaí com peixe frito. [deadpan] E acha esquisito quem come com granola.
+[mischievously] Se você é do Espírito Santo… você já usou o Wi-Fi do vizinho… [deadpan] e ainda reclamou que tava lento.
+[amused] Se você nasceu em Santa Catarina… você já levou a toalha do hotel pra casa… [deadpan] e ainda deu cinco estrelas.
+[warm] Se você é de Goiás… você já chorou ouvindo sertanejo… [deadpan] sem estar sofrendo por ninguém.
+[mischievously] Se você é do Acre… você já teve que provar que existe. [playful] Manda um “oi” nos comentários, que eu ainda não acredito.
+[warm] E se o seu estado não apareceu… [short pause] [deadpan] é porque o mais bonito eu guardei pro próximo.
+[curious] Comenta o seu estado… [mischievously] e diz se é verdade… ou se eu menti.
+```
+
+## Roteiro v4 (substituído: pouco detalhe) — «O que o seu estado diz sobre você»: só a pessoa, nada de significado
 
 Correção do usuário sobre a v3: ninguém liga pro que o nome do estado significa («rio que não existe» não causa nada).
 O que interessa é **o que se afirma sobre a pessoa que nasceu ali, ou sobre o ambiente em que ela vive**, dito com
