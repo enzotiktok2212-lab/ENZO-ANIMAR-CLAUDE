@@ -5,7 +5,52 @@ mas com algo que é **do espectador**: o time dele. Metade **SP/RJ** (Palmeiras,
 Flamengo, Vasco, Botafogo) e metade **resto do Brasil** (Cruzeiro, Grêmio, Internacional, Atlético-MG,
 Coritiba, Ceará). Rivais juntos para gerar comentários. ~240 palavras → ~70 s com a voz Will.
 
-## Texto para o ElevenLabs (v3)
+## O que o roteiro do Silva fazia (e o que copiamos)
+
+O Silva **não contava a história** de onde veio cada sobrenome. Cada linha dizia **o que o nome quer dizer
+LITERALMENTE** e jogava isso **em cima do espectador**, como uma zoeira leve sobre ele mesmo:
+- gancho «Se o seu sobrenome é Silva… a sua família morava no meio do mato» → rebaixa o espectador com uma imagem;
+- «Coelho: coelho. Bezerra: bezerro.» → literal e absurdo;
+- «Sim, aquele Cabral» → ligação com algo famoso;
+- «Reis: desculpa, ninguém era rei» / «Lima não é a fruta» → desmente o que todo mundo pensa;
+- «Lopo… era lobo» → significado escondido;
+- «E os grandes?» → um grupo com a mesma regra (-es = filho de);
+- fecho que volta no gancho («e outros milhões… moram no mato»).
+
+Aqui: o **significado literal do nome do time** + a zoeira no torcedor. Quase nada de «foi fundado em…».
+
+## Texto para o ElevenLabs (v3) — versão 2
+
+```
+[curious] Se o seu time é o Palmeiras… você torce pra um monte de coqueiro. [deadpan] Palmeira. Árvore. É isso.
+[mischievously] E nem foi escolha: era Palestra Itália… até a guerra mandar trocar.
+[amused] Cruzeiro: também era Palestra Itália. [short pause] [impressed] Sim… Palmeiras e Cruzeiro são primos.
+[informative] Corinthians: em inglês, era o riquinho que jogava bola só por diversão… [deadpan] e de graça.
+[amused] São Paulo: Paulo quer dizer pequeno. [deadpan] Você torce pro São Pequeno.
+[playful] Santos: desculpa, ninguém ali era santo. [short pause] A cidade tem o nome de um hospital.
+[mysterious] Flamengo não é o pássaro. [short pause] Flamengo era como chamavam os holandeses. [deadpan] E o clube nem era de futebol: era de remo.
+[amused] Vasco quer dizer “o basco”. [deadpan] O time dos portugueses… tem nome de espanhol.
+[dramatic] Botafogo: um navio que botava fogo pelos canhões. [deadpan] Literalmente… bota fogo.
+[amused] Grêmio: em latim, colo. [deadpan] Gremista… torce pro colinho.
+[mischievously] Internacional: o time de todas as nações… [deadpan] e o mascote é o Saci.
+[informative] Coritiba: em tupi, muito pinheiro. [deadpan] E coxa-branca era xingamento… a torcida adorou.
+[warm] Ceará: em tupi, o canto do papagaio. [deadpan] E o apelido do time… é Vovô.
+[amused] Galo e Raposa: os dois rivais de Minas… [deadpan] foram desenhados pelo mesmo cara.
+[excited] E os “-ense”?
+Fluminense: o do rio. Paranaense: o do Paraná. Goianiense: o de Goiânia.
+[impressed] Esse “-ense” no final quer dizer só… “de lá”.
+[warm] Então milhões de brasileiros torcem pra… [short pause] um endereço. [deadpan] E outros milhões… pra um coqueiro.
+[curious] Comenta o seu time… [mischievously] se ele não apareceu aqui, ele vem no próximo.
+```
+
+Fatos novos da v2: *gremium* (latim) = colo, regaço; Vasco = «basco»; *Corinthian* em inglês = esportista amador
+rico, que joga por diversão; Santos (cidade) = Hospital de Todos os Santos (Brás Cubas, 1543); mascote do Inter = Saci;
+Curitiba/Coritiba (tupi) = «muitos pinheiros»; Ceará (tupi *siará*) = «canto da jandaia» (um tipo de papagaio);
+Galo, Raposa (e Coelho do América) = Fernando Pieruccetti «Mangabeira», 1945; -ense = sufixo de origem.
+
+## Versão 1 (substituída: contava demais a origem)
+
+### Texto v1
 
 ```
 [deadpan] Se o seu time é o Palmeiras… você torce pra uma árvore. [mischievously] E nem foi escolha: o nome era Palestra Itália… [dramatic] até que veio a guerra e mandaram trocar.
