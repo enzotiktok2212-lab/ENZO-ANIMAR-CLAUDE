@@ -2,8 +2,8 @@
 
 Pedido del usuario (2026-12-11): «3 millones ahora o 1 por segundo durante un mes». En euros (público alemán).
 Versión 2 (mismo día): **no repetir nada de los guiones anteriores**, conservar solo la estructura
-(oferta → elección → choque → giro → final con cuenta fácil → pregunta) y darle **valor comercial**
-(marcas, coches, casas, empresas o inversiones, siempre en positivo). **Sin «Was nimmst du?»** en el gancho.
+(oferta → elección → choque → giro → final con cuenta fácil) y darle **valor comercial**
+(marcas, coches, casas, empresas o inversiones, siempre en positivo). **Sin «Was nimmst du?»** en el gancho. El usuario quitó también la pregunta final («Und du? … um wie viel?»): el vídeo termina en «Fast.».
 
 Evitado a propósito (ya salió antes): apuesta/«Deal»/«Abgemacht», «schnappt sich sofort», «grinst nur», botones,
 Lamborghini, Ferrari, Rolex, G-Klasse, yate, villa, Döner, Dubái/Mónaco/Ibiza/Miami, calculadora, videollamada,
@@ -39,7 +39,6 @@ Am 1. November um Mitternacht vergleichen sie ihre Konten.
 Jonas hält ihm die Apple Watch hin: 2.682.000 Euro.
 Kevin lacht. „Und ich hab immer noch fast 2,7 Millionen!“
 „Fast.“
-Und du? Wer hat am Ende mehr? Und um wie viel?
 
 (~210 palabras, ~70-75 s)
 
@@ -64,7 +63,6 @@ El 1 de noviembre a medianoche comparan sus cuentas.
 Jonas le enseña el Apple Watch: 2.682.000 euros.
 Kevin se ríe. «¡Y yo sigo teniendo casi 2,7 millones!»
 «Casi.»
-¿Y tú? ¿Quién tiene más al final? ¿Y por cuánto?
 
 ## Versión para ElevenLabs v3 (con tags)
 
@@ -87,7 +85,6 @@ Kevin se ríe. «¡Y yo sigo teniendo casi 2,7 millones!»
 [proud] Jonas hält ihm die Apple Watch hin: 2.682.000 Euro.
 [laughs, arrogant] Kevin lacht. „Und ich hab immer noch fast 2,7 Millionen!“
 [pause] [deadpan] „Fast.“
-[direct, to the viewer] Und du? Wer hat am Ende mehr? [beat] Und um wie viel?
 
 ## Descripción
 
