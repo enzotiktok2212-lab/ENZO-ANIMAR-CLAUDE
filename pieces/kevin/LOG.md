@@ -1,5 +1,7 @@
 # Patrick (carpeta `kevin`) — estado
 
+**ENTREGADO** (11-12-2026): `renders/patrick.mp4` (78,9 s) enviado al usuario.
+
 - Voz: ElevenLabs + 11 «Patrick!» originales del vídeo de referencia (`patrick_insert.py`), aprobada por el usuario. 78,9 s.
 - 71 planos en `src/p/a.js` (0–25,8 s), `b.js` (25,8–54 s), `c.js` (54–78,9 s); `python3 armar.py` → `src/index.js`.
 - Revisados todos a 15 % y 65 % (`review/`, `review60/`, no se suben).
