@@ -7,3 +7,8 @@ Referencia 12-12-2026 (inglés, 93,6 s): montaña hecha de Patryks con uno dorad
 ## 12-12 · planos 20-75 y revisión
 - Escritos los 75 planos (src/p/a-d.js). Revisión completa fotograma a fotograma.
 - Corregido: wt() que caían en palabras anteriores (planos 10, 22, 57, 74, 75 fuera de orden); bus con buscadores visibles; Opa Kuno sin tapar; «31 JAHRE» más arriba; tienda de sal con caras visibles; arco del Berg de lado; correr de frente; cumbre sin patatas delante del protagonista; noche de verdad en la ventana; final con la segunda dorada a la vista.
+
+## 12-12 · audio, AO y portadas
+- Mezcla: 238 efectos (hueco máx. 1,06 s), campanita en 0 / 9,9 / 20,5 / 31,1 / 40,7 / 50,9 / 60,9 / 69,7 / 79,9 / 87,7 s.
+- El AO (GTAO) pintaba de negro los sprites (rayos de la dorada, brillo de la cima) y el cielo detrás: ahora sprites y calcomanías transparentes no entran en el G-buffer del AO.
+- Portadas con Rammetto One + Carter One (nuevas). tiktok.md escrito.
