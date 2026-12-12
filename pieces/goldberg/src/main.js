@@ -1,6 +1,6 @@
-// EXGLAS — «In dieser Stadt musst du jedes Mal, wenn du über deinen Ex redest, einen Euro in das riesige Ex-Glas mitten in der Stadt werfen.»
-// Tim jura no decir nunca más el nombre de Lena… y en Silvester, al abrir el tarro, Lena ha pagado 1 € más que él.
-// Motor de SCHLUCK/VERGLEICH (HDRI, nubes de verdad, pelo 3D, PBR). Mundo propio en xwelt.js, reparto en xvolk.js. Planos en src/p/*.js; armar.py → src/index.js.
+// GOLDBERG — «In dieser Stadt steht ein gigantischer Berg, der nur aus Papa Fritas gemacht ist.» Dentro hay UNA Papa Frita dorada de mil millones.
+// Subo con un saco de sal; nadie me hace caso; en la cima la dorada me susurra «Papa Frita…» y canta… y detrás hay otra dorada.
+// Motor de LINIE/EXGLAS (HDRI, nubes, PBR). Mundo en gwelt.js, reparto en gbvolk.js, Papa Fritas en lhasen.js. Planos en src/p/*.js; armar.py → src/index.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
@@ -8,19 +8,19 @@ import { nightSky } from './sets.js';
 import { rimLight } from './roblox.js';
 import { FONT, txt } from './props.js';
 import { makeExtra } from './ecast.js';
-import { makePostbote } from './zcast.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
 import { setLights, LITWIN } from './xwelt.js';
-import { lindenstrasse, zimmerLinie } from './lwelt.js';
-import { hase, kartoffel, herde } from './lhasen.js';
-import { makeIch, makeOmaG, makeLuca, makeWendt } from './lvolk.js';
+import { frittenhausen, ladera, gipfel, potHeap, salzSack, ketchup, geldSack, tasse, bus, fensterKasten, glowT, raysT, schild, BZ, BR, BH } from './gwelt.js';
+import { kartoffel } from './lhasen.js';
+import { makeIch } from './lvolk.js';
+import { makeAlter, makeJale, makePoekel, rucksack, schaufel } from './gbvolk.js';
 import { glowM } from './nsets.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 119.8, U = W / 720;
+const DUR = 89.6, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -46,56 +46,63 @@ const ENV = await loadEnv(renderer, ['dresden_square', 'comfy_cafe', 'zwinger_ni
 const ENVK = { day: ENV.dresden_square, cafe: ENV.comfy_cafe, night: ENV.zwinger_night, open: ENV.kloofendal_48d_partly_cloudy_puresky, room: ENV.small_empty_house, warm: ENV.warm_restaurant_night, eve: ENV.winter_evening };
 const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] || ENVK.day; scene.environmentIntensity = i; };
 // ---------- escenarios ----------
-// Lindenstraße (X = 0): calle a lo largo de z, línea en x = 0; casas izq. x = -36 / der. x = 36; mi casa en (0, -150) fachada a +z (frente z = -141).
-// Gigantes: Petryk (-105, -55), Papa Frita (105, -55). Jardín trasero z ≈ -190. Mi cuarto en X = 3000.
+// Frittenhausen (X = 0): calle z ∈ [130, -170], Berg en (0, 0, BZ). Ladera en X = 4000. Cumbre en X = 7000 (la dorada en (7000, 0, 0)).
 const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pbrMat('medieval_red_brick', 3, { color: 0xe0b8a8 })],
   plaster: [0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0].map(c => mat(c, { roughness: .85 })), stone: mat(0xa8a49c, { roughness: .85 }),
   roof: await pbrMat('red_slate_roof_tiles_01', 4), roofCu: mat(0x5aa08a, { roughness: .6, metalness: .3 }), cobble: await pbrMat('cobblestone_square', 30), pavers: await pbrMat('square_pavers', 12) };
-const LS = await lindenstrasse(scene, 0, XM); const HAUS = LS.HAUS;
-const ZIX = 3000; const ZI = zimmerLinie(scene, ZIX);
-const SETS = { LS: LS.g, ZI: ZI.g };
+const FH = frittenhausen(scene, XM); const LAX = 4000, GIX = 7000; const LA = ladera(scene, LAX), GI = gipfel(scene, GIX);
+const FK = fensterKasten(scene);
+const SETS = { FH: FH.g, LA: LA.g, GI: GI.g };
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
-const ich = makeIch(scene), oma = makeOmaG(scene), luca = makeLuca(scene), wendt = makeWendt(scene), post = makePostbote(scene);
-kitFace(ich, 'hero'); kitFace(oma, 'girl'); kitFace(luca, 'kid'); kitFace(wendt, 'mustache'); kitFace(post, 'plain');
+const ich = makeIch(scene), alt = makeAlter(scene), jale = makeJale(scene), poekel = makePoekel(scene);
+kitFace(ich, 'hero'); kitFace(alt, 'mustache'); kitFace(jale, 'girl'); kitFace(poekel, 'mustache');
+const RUCK = rucksack(ich);
 const EX = Array.from({ length: 22 }, (_, i) => makeExtra(scene, i + 60)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
-const CR = EX; const MAIN = [ich, oma, luca, wendt, post]; const POOL = [...MAIN, ...EX];
+const CR = EX; const MAIN = [ich, alt, jale, poekel]; const POOL = [...MAIN, ...EX];
+const JSCH = schaufel(jale.aR.hand); JSCH.position.set(0, -.6, .3); JSCH.rotation.set(.3, 0, 0); JSCH.visible = false;
+const SCH = EX.slice(0, 8).map(c => { const s = schaufel(c.aR.hand); s.position.set(0, -.6, .3); s.rotation.set(.3, 0, 0); s.visible = false; return s; });
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
-// ---------- criaturas ----------
-const PET = hase(scene, { look: 'smug', seed: 1, scale: 1 }), PF = kartoffel(scene, { seed: 3, salt: 1, scale: 1 });
-const HCOL = [['#f4f0ea', '#ffffff'], ['#8a8a94', '#e8e8ee'], ['#ff8ab8', '#ffe8f0'], ['#c8945a', '#f8ead8'], ['#f2a43c', '#fbf4ea'], ['#f8e070', '#fffbe8'], ['#6a5a4a', '#d8c8b8'], ['#ffffff', '#f4f4f4']];
-const HATS = [null, 'bow', 'glasses', 'scarf', null, 'cap', 'bow', null];
-const HASEN = Array.from({ length: 30 }, (_, i) => hase(scene, { col: HCOL[i % 8][0], belly: HCOL[i % 8][1], seed: 10 + i, hat: HATS[(i * 3) % 8], look: i % 5 === 0 ? 'smug' : 'cute' }));
+// ---------- Papa Fritas ----------
+const PF = kartoffel(scene, { seed: 3, salt: 1, scale: 1 });
 const KCOL = ['#e8b464', '#d8a058', '#f0c47a', '#c89050', '#e8c070'], KHAT = [null, 'beret', 'straw', 'bandana', null, null], SNK = [[0x7a5ad8, 0xffffff], [0xd82a2a, 0xffffff], [0x2a8ad8, 0xffffff], [0x3ab85a, 0xffffff], [0xf6d02a, 0x1a1a1a]];
 const KARTS = Array.from({ length: 30 }, (_, i) => kartoffel(scene, { col: KCOL[i % 5], seed: 40 + i, hat: KHAT[i % 6], sneak: SNK[i % 5], cloth: i % 3 ? undefined : false }));
-const NEU = hase(scene, { col: '#4a3a7a', belly: '#a898c8', inner: 0xc8a8e8, iris: 0xd81a2a, brow: 0x1a1030, seed: 77, look: 'smug' });
-const HH = herde(scene, 'hase', 900, [0xf4f0ea, 0x8a8a94, 0xff8ab8, 0xc8945a, 0xf2a43c, 0xf8e070, 0xffffff]), KH = herde(scene, 'kartoffel', 900, [0xffffff, 0xf0d8b0, 0xe8c8a0]);
-const CRE = [PET, PF, ...HASEN, ...KARTS, NEU];
+// la dorada (y la segunda dorada del final): oro pulido que brilla
+function vergolden(k) { const gm = new THREE.MeshStandardMaterial({ color: 0xf4b41a, metalness: .6, roughness: .24, emissive: 0x9a5c00, emissiveIntensity: .7 }), gl = new THREE.MeshStandardMaterial({ color: 0xfff0b0, metalness: .5, roughness: .2, emissive: 0xd8a020, emissiveIntensity: .6 });
+  const inFace = o => { for (let p = o.parent; p; p = p.parent) if (p === k.face) return true; return false; }, inMouth = o => { for (let p = o; p; p = p.parent) if (p === k.mouth) return true; return false; };
+  k.root.traverse(o => { if (!o.isMesh) return; const c = o.material.color; if (!c) return; const hsl = {}; c.getHSL(hsl); if (inMouth(o) || (hsl.l < .2 && hsl.s < .9) || (inFace(o) && !o.material.map)) return; if (o.material.map || (hsl.h > .05 && hsl.h < .16 && hsl.s > .3) || (hsl.l > .85)) o.material = hsl.l > .85 ? gl : gm; });
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT(), color: 0xffd860, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 })); halo.scale.setScalar(14); halo.position.y = 3.4; k.root.add(halo); k.halo = halo; return k; }
+const GOLD = vergolden(kartoffel(scene, { col: '#f6c832', seed: 99, cloth: false, sneak: [0xffd23f, 0xfff4c0], sprouts: [[-.3, .3], [0, 0], [.32, -.3]] }));
+const GOLD2 = vergolden(kartoffel(scene, { col: '#f6c832', seed: 98, cloth: false, sneak: [0xffd23f, 0xfff4c0] }));
+const CRE = [PF, ...KARTS, GOLD, GOLD2];
 CRE.forEach(c => { c.base = c.spec.scale; c.root.visible = false; outline(c.root, OC * .8); });
 const csc = (c, s) => { c.root.scale.setScalar(s); c.spec.scale = s; return c; };
 const putC = (c, x, y, z, ry = 0, s = c.base) => { c.root.visible = true; c.root.position.set(x, y, z); c.root.rotation.set(0, ry, 0); csc(c, s); return c; };
 // ---------- atrezo ----------
 const PROPS = [];
-const P_ = o => { if (!o.parent) scene.add(o); PROPS.push(o); return o; };
-// zanahoria suelta (la de la Oma) y patata suelta
-const KAR = P_(new THREE.Group()); { const c = new THREE.Mesh(new THREE.ConeGeometry(.32, 1.9, 10), mat(0xf07a1a, { roughness: .55 })); c.rotation.x = PI; c.position.y = -.2; KAR.add(c); for (let q = 0; q < 4; q++) { const l = cyl(.04, .08, 1.1, mat(0x3a9a3a), 4, KAR, (q - 1.5) * .1, 1.2, 0); l.rotation.z = (q - 1.5) * .3; } }
-// caja con 40 zanahorias y caja con 40 bolsas de Pommes (paquetes del cartero)
-const KISTE = P_(new THREE.Group()); { const wd = mat(0xb8885a, { roughness: .8 }); box(4, 1.6, 3, wd, .08, KISTE, 0, .8, 0); for (let i = 0; i < 20; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.2, 1.4, 8), mat(0xf07a1a, { roughness: .6 })); c.position.set(-1.6 + (i % 5) * .8, 1.9, -1 + (i / 5 | 0) * .66); c.rotation.set(PI + .3, 0, (i % 3 - 1) * .3); KISTE.add(c); const l = cyl(.03, .06, .7, mat(0x3a9a3a), 4, KISTE, c.position.x, 2.9, c.position.z); } }
-const TUETEN = P_(new THREE.Group()); { const wd = mat(0xb8885a, { roughness: .8 }); box(4, 1.6, 3, wd, .08, TUETEN, 0, .8, 0); for (let i = 0; i < 12; i++) { const b = G0(TUETEN, -1.5 + (i % 4) * 1, 1.6, -.9 + (i / 4 | 0) * .9); box(.8, 1.3, .5, mat(0xd82a2a, { roughness: .5 }), .06, b, 0, .65, 0); for (let q = 0; q < 5; q++) { const f = box(.12, .8, .12, mat(0xf8d040, { roughness: .6 }), .02, b, (q - 2) * .13, 1.5, 0); f.rotation.z = (q - 2) * .1; } } }
-function G0(p, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-// altavoz JBL (pequeño, cilíndrico, naranja, con rejilla y logo)
-const JBL = P_(new THREE.Group()); { const body = cyl(.7, .7, 2.6, mat(0xf26a1a, { roughness: .45 }), 24, JBL, 0, 0, 0); body.rotation.z = PI / 2; const gr = canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#e85a10'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,.35)'; for (let y = 2; y < h; y += 5) for (let x = (y / 5 % 2) * 2.5; x < w; x += 5) { c.beginPath(); c.arc(x, y, 1.2, 0, 7); c.fill(); } });
-  const sk = cyl(.72, .72, 2.2, mat(0xffffff, { map: gr, roughness: .7 }), 24, JBL, 0, 0, 0); sk.rotation.z = PI / 2; for (const s of [-1, 1]) { const cap_ = cyl(.74, .74, .22, mat(0x2a2a2a, { roughness: .4 }), 24, JBL, s * 1.25, 0, 0); cap_.rotation.z = PI / 2; const pas = cyl(.45, .45, .06, mat(0x3a3a3a, { metalness: .4, roughness: .3 }), 20, JBL, s * 1.37, 0, 0); pas.rotation.z = PI / 2; }
-  const lg = textPlane(.9, .45, 90, 45, (c, w, h) => { c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(0, 0, w, h, 8); c.fill(); c.fillStyle = '#f26a1a'; c.font = `700 30px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('JBL', w / 2, h / 2 + 1); }); lg.position.set(0, 0, .74); JBL.add(lg); JBL.userData.pas = JBL.children.filter(m => m.geometry?.parameters?.radiusTop === .45); }
-// cristales rotos
-const SHARDS = Array.from({ length: 22 }, (_, i) => { const sh = new THREE.Shape(); const r = RNG(i + 3); sh.moveTo(0, 0); sh.lineTo(.4 + r() * .6, r() * .3); sh.lineTo(r() * .5, .5 + r() * .7); sh.closePath(); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshPhysicalMaterial({ color: 0xbfe0ff, roughness: .05, metalness: .2, transparent: true, opacity: .75, side: THREE.DoubleSide, clearcoat: 1 })); scene.add(m); return P_(m); });
+function P_(o) { if (!o.parent) scene.add(o); PROPS.push(o); return o; }
+PROPS.push(FK);
+const SACK = P_(salzSack(scene)), KETCH = P_(ketchup(scene)), GELD = P_(geldSack(scene)), BUS = P_(bus(scene));
+const TASSEN = Array.from({ length: 6 }, () => P_(tasse(scene)));
+const HANDSALZ = P_(new THREE.Group()); { const m = mat(0xffffff, { roughness: .2, emissive: 0xffffff, emissiveIntensity: .3 }); const r = RNG(4); for (let i = 0; i < 60; i++) box(.09, .09, .09, m, 0, HANDSALZ, (r() - .5) * .8, r() * .35, (r() - .5) * .8); sphere(.4, mat(0xf4f4f4, { roughness: .9 }), HANDSALZ, 0, 0, 0, 10, 6).scale.y = .4; }
+// billetes que llueven (InstancedMesh, siempre en la escena; se colocan con moneyRain)
+const BILLT = canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#7ad07a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2a7a3a'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); c.fillStyle = '#2a7a3a'; c.font = `700 40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', w / 2, h / 2 + 2); c.beginPath(); c.arc(22, h / 2, 10, 0, 7); c.arc(w - 22, h / 2, 10, 0, 7); c.fill(); });
+const BILLS = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.6, .8), new THREE.MeshStandardMaterial({ map: BILLT, side: THREE.DoubleSide, roughness: .7 }), 140); BILLS.frustumCulled = false; scene.add(BILLS);
+function moneyRain(c, T, n = 140, sx = 20, sz = 12, h = 22) { const o = new THREE.Object3D(); for (let i = 0; i < 140; i++) { if (i >= n) { o.position.set(0, -999, 0); o.scale.setScalar(.001); } else { const r = RNG(i * 13 + 7); const y = h - ((T * (2.5 + r() * 2) + r() * h) % h); o.position.set(c.x + (r() - .5) * sx + Math.sin(T * 2 + i) * .8, c.y + y, c.z + (r() - .5) * sz); o.rotation.set(T * 3 + i, T * 2 + i * .7, Math.sin(T * 4 + i) * .8); o.scale.setScalar(1); } o.updateMatrix(); BILLS.setMatrixAt(i, o.matrix); } BILLS.instanceMatrix.needsUpdate = true; }
+const COINS = Array.from({ length: 24 }, (_, i) => { const m = cyl(.5, .5, .1, mat(0xffc830, { metalness: .9, roughness: .2, emissive: 0x6a4a00, emissiveIntensity: .4 }), 18, scene, 0, 0, 0); return P_(m); });
+function coinBurst(c, T0, T, n = 24) { COINS.forEach((m, i) => { if (i >= n) return; const t = T - T0; if (t < 0) return; const r = RNG(i * 5 + 2); m.visible = true; const a = r() * 6.283, v = 4 + r() * 6; const y = Math.max(.05, c.y + 2 + (6 + r() * 5) * t - 9.8 * t * t); m.position.set(c.x + Math.cos(a) * v * Math.min(t, 1.4), y, c.z + Math.sin(a) * v * Math.min(t, 1.4)); m.rotation.set(t * 9 + i, t * 4, i); }); }
+// cristales rotos (sin uso), confeti, polvo, sudor, lágrimas
+const SHARDS = [];
 const CONF = Array.from({ length: 90 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .45), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0xf07a1a, 0xff4a8a, 0x8ad84a, 0xd82a2a][i % 6], side: THREE.DoubleSide })); scene.add(p); return P_(p); });
 const DUST = Array.from({ length: 20 }, () => P_(sphere(1, mat(0xd8c8a8, { roughness: 1, transparent: true, opacity: .6, depthWrite: false }), scene, 0, 0, 0, 10, 8)));
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
-// luces de fiesta (pista de baile final): focos de colores sobre postes
-const DISCO = P_(new THREE.Group()); { for (let i = 0; i < 8; i++) { const z = 90 - i * 30; for (const s of [-1, 1]) { const b = sphere(.9, glowM([0xff4a8a, 0x3ad8ff, 0xffd23f, 0x8aff4a][(i + (s > 0 ? 2 : 0)) % 4], 2.6), DISCO, s * 18, 21, z, 12, 8); } } const ball = sphere(3, mat(0xe8ecf4, { metalness: .6, roughness: .2, emissive: 0x6a6a80, emissiveIntensity: .6 }), DISCO, 0, 40, -40, 24, 16); DISCO.userData.ball = ball; }
+// destellos 3D (rayos) junto a la dorada
+const RAYS = P_(new THREE.Sprite(new THREE.SpriteMaterial({ map: raysT(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+// sal que cae (cristalitos)
+const SALT = Array.from({ length: 50 }, () => P_(box(.12, .12, .12, mat(0xffffff, { roughness: .1, emissive: 0xffffff, emissiveIntensity: .5 }), 0, scene, 0, 0, 0)));
+function saltFall(c, T, n = 50, sx = 3, sz = 3, h = 6) { SALT.forEach((m, i) => { if (i >= n) return; const r = RNG(i * 7 + 3); m.visible = true; const y = h - ((T * (3 + r() * 2) + r() * h) % h); m.position.set(c.x + (r() - .5) * sx, c.y + y, c.z + (r() - .5) * sz); m.rotation.set(T * 5 + i, T * 3, 0); }); }
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
@@ -109,7 +116,7 @@ function inside(h = 1.0, fill = 50) { MODE = 'in'; NUBEN.group.visible = false; 
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const k in SETS) SETS[k].visible = false; for (const c of CRE) { c.root.visible = false; csc(c, c.base); c.root.rotation.set(0, 0, 0); } HH.visible = KH.visible = false; HUD = null; FX2D.length = 0; FACES.length = 0;
+  for (const k in SETS) SETS[k].visible = false; for (const c of CRE) { c.root.visible = false; csc(c, c.base); c.root.rotation.set(0, 0, 0); } SCH.forEach(x => x.visible = false); JSCH.visible = false; RAYS.visible = false; RUCK.visible = true; moneyRain(V(0, -999, 0), 0, 0); GOLD.halo.visible = GOLD2.halo.visible = true; HUD = null; FX2D.length = 0; FACES.length = 0;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.2; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; BIRDSON = 1; SHAKE = 0; DOF = 1; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
@@ -183,38 +190,22 @@ const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan
 // ---------- escenarios por plano ----------
 const FACES = []; function clearFaces() {}
 const drawHUD = () => {}; const updFlags = () => {};
-// gigantes en su sitio: Petryk detrás de las casas izq., Papa Frita detrás de las der.; acción por defecto (Petryk grita cada ~2 s, Papa Frita baila)
-const GS = 11;   // escala de los gigantes (≈ 68 de alto)
-const ORIG = WORDS.filter(w => w[4] === 'orig' && /petryk/i.test(w[2]));
-const shoutK = T => { let k = 0; for (const w of ORIG) { const d = T - w[0] + .05; if (d > -.05 && d < (w[1] - w[0]) + .25) k = Math.max(k, Math.sin(clamp(d / ((w[1] - w[0]) + .3)) * PI)); } return k; };
 const norm_ = w => w.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
-// tiempo de inicio de la n-ésima palabra que empieza por `w` (desde la palabra `from` si se da)
+// tiempo de inicio de la n-ésima palabra que empieza por `w` (desde el segundo `after`)
 const wt = (w, n = 1, after = 0) => { const q = norm_(w); let k = 0; for (const x of WORDS) { if (x[0] < after - .01) continue; if (norm_(x[2]).startsWith(q)) { k++; if (k === n) return +(x[0] - .02).toFixed(3); } } throw new Error('wt: ' + w + ' ' + n); };
-const PETH = [-58, 0, -190], PFH = [58, 0, -190];
-function giants(L, o = {}) { const T = L.T;
-  if (!o.noPet) { const p = o.pet ?? PETH; putC(PET, p[0], p[1] ?? 0, p[2], o.petRy ?? .35, o.petS ?? GS); const j = o.shoutAlways ? .8 + Math.sin(T * 9) * .2 : shoutK(T); PET.pose(T, j > .05 ? { mode: 'shout', j } : { mode: o.petMode ?? 'clasp', ...(o.petPose || {}) }); }
-  if (!o.noPF) { const p = o.pf ?? PFH; putC(PF, p[0], p[1] ?? 0, p[2], o.pfRy ?? -.35, o.pfS ?? GS); PF.pose(T, { mode: o.pfMode ?? 'dance', ...(o.pfPose || {}) }); } }
-function strasse(L, o = {}) { use('LS'); LS.LINE.visible = !o.noLine; DISCO.visible = !!o.disco; LS.BUNT.forEach(b => b.visible = !o.noBunt);
-  HAUS.wallR.rotation.z = o.wallDown ? -PI / 2 : 0; HAUS.WL.gl.visible = !o.winBroken; HAUS.WL.gl.material.opacity = 1;
+// el pueblo: hora del día y el Berg (sus patatas se mueven)
+function stadt(L, o = {}) { use('FH'); FH.B.HP.userData.upd(L.T, o.heap ?? 'bob'); FH.B.glow.visible = !!o.glint; if (o.glint) FH.B.glow.scale.setScalar(o.glint * (40 + Math.sin(L.T * 9) * 8));
   if (o.night) { setEnv('night', .35); night(34); renderer.toneMappingExposure = 1.0; TINT = 'rgba(14,18,72,.22)'; sun.intensity *= .5; setLights(1.6); }
-  else { setLights(0); if (o.morning) { setEnv('day', .45); day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else if (o.dusk) { setEnv('eve', .45); dusk(); } else { setEnv('day', .45); day(); } }
-  if (!o.noGiants) giants(L, o); }
-function zimmer(L, o = {}) { use('ZI'); if (o.night) { setEnv('room', .25); inside(.5, 18); FILL.color.setRGB(.7, .78, 1); TINT = 'rgba(10,16,60,.22)'; ZI.WIN.forEach(w => { w.sky.material.color.setHex(0x1a2a5a); w.sky.material.emissive.setHex(0x0a1a4a); }); }
-  else { setEnv('room', .45); inside(.95, 38); ZI.WIN.forEach(w => { w.sky.material.color.setHex(0x9ccaf0); w.sky.material.emissive.setHex(0x6aa0d8); }); } }
-// conejos y patatas de primer plano (modelos reales) en fila/zona; mode por función o fijo
-function hasenAt(L, list, mode = 'shout', o = {}) { list.forEach(([x, z, ry], i) => { const c = HASEN[(o.from ?? 0) + i]; if (!c) return; putC(c, x, 0, z, ry ?? 0, o.s ?? .74); const m = typeof mode === 'function' ? mode(i) : mode; const T = L.T + i * .23;
-  if (m === 'shout') { const j = o.sync ? shoutK(L.T) : Math.max(0, Math.sin(L.T * 4 + i * 1.7)); c.pose(T, j > .1 ? { mode: 'shout', j } : { mode: 'clasp' }); } else c.pose(T, { mode: m, ...(o.pose || {}) }); }); }
-function kartsAt(L, list, mode = 'dance', o = {}) { list.forEach(([x, z, ry], i) => { const c = KARTS[(o.from ?? 0) + i]; if (!c) return; putC(c, x, 0, z, ry ?? 0, o.s ?? .8); const m = typeof mode === 'function' ? mode(i) : mode; c.pose(L.T + (o.sync ? 0 : i * .19), { mode: m, ...(o.pose || {}) }); }); }
-// rejilla de posiciones: n en filas desde (x0, z0), paso dx/dz, cols columnas, mirando ry
-const grid = (n, x0, z0, dx, dz, cols, ry = 0, jit = .5, seed = 1) => { const r = RNG(seed); return Array.from({ length: n }, (_, i) => [x0 + (i % cols) * dx + (r() - .5) * jit, z0 + Math.floor(i / cols) * dz + (r() - .5) * jit, ry + (r() - .5) * .3]); };
-// multitudes instanciadas: conejos a la izquierda de la línea, patatas a la derecha (mirándose)
-function herds(L, o = {}) { const hl = [], kl = []; const zA = o.z0 ?? 60, zB = o.z1 ?? -120, gap = o.gap ?? 3;
-  for (let i = 0; i < HH.userData.n; i++) { const row = i % 6, k = Math.floor(i / 6); const z = zA - k * ((zA - zB) / (HH.userData.n / 6)); hl.push(o.hide ? null : [-(gap + row * 3.4 + (k % 2) * 1.6), z, o.hRy ?? PI / 2]); }
-  for (let i = 0; i < KH.userData.n; i++) { const row = i % 6, k = Math.floor(i / 6); const z = zA - k * ((zA - zB) / (KH.userData.n / 6)); kl.push(o.hide ? null : [(gap + row * 3.6 + (k % 2) * 1.8), z, o.kRy ?? -PI / 2]); }
-  if (o.mix) { const r = RNG(5); hl.forEach((p, i) => { if (p && r() < o.mix) p[0] = -p[0] + (r() - .5) * 4; }); kl.forEach((p, i) => { if (p && r() < o.mix) p[0] = -p[0] + (r() - .5) * 4; }); }
-  HH.visible = KH.visible = true; HH.userData.set(hl, L.T, o.hMode ?? 'bob'); KH.userData.set(kl, L.T, o.kMode ?? 'dance'); }
+  else { setLights(0); if (o.morning) { setEnv('day', .45); day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else if (o.dusk) { setEnv('eve', .45); dusk(); } else { setEnv('day', .45); day(); } } }
+// la ladera: o.day 0..3 → luz de mañana / mediodía / atardecer / noche
+function hang(L, o = {}) { use('LA'); LA.HP.userData.upd(L.T, o.heap ?? 'bob'); LA.HP2.userData.upd(L.T, 'still');
+  if (o.dusk) { setEnv('eve', .45); dusk(); } else if (o.night) { setEnv('night', .35); night(30); TINT = 'rgba(14,18,72,.18)'; } else { setEnv('open', .45); day(); } }
+function gipf(L, o = {}) { use('GI'); GI.HP.userData.upd(L.T, o.heap ?? 'bob'); setEnv('open', .45); day(); if (o.dusk) { dusk(); } }
+// la dorada (y la segunda) en la cumbre; mode idle | sing | dance; head: giro de cabeza hacia mí (0..1)
+function gold(L, x = GIX, y = 0, z = 0, ry = 0, s = 1.5, o = {}) { putC(GOLD, x, y, z, ry, s); GOLD.pose(L.T, { mode: o.mode ?? 'idle', ...(o.pose || {}), face: o.face }); GOLD.halo.material.opacity = .55 + Math.sin(L.T * 6) * .15;
+  if (o.head != null) GOLD.body.rotation.y += o.head; if (o.rays) { RAYS.visible = true; RAYS.position.set(x, y + 3.2 * s, z); RAYS.scale.setScalar(o.rays * (12 + Math.sin(L.T * 5) * 2) * s); RAYS.material.rotation = L.T * .6; } }
 // golpes de sonido (anillos) alrededor de una boca: 2D
-function shoutRings(ch, k, dy = 1.3) { if (k <= .05) return; FX2D.push(c => { const s = ch.spec.scale || 1; const [x, y, z] = proj(ch.head.getWorldPosition(V(0, 0, 0)).add(V(0, dy * s * .2, 0))); if (z >= 1) return; c.save(); c.strokeStyle = `rgba(255,255,255,${.75 * k})`; c.lineWidth = 10; for (let i = 0; i < 3; i++) { const r = (60 + i * 70 + (performance.now() * 0) ) * (1 + k * .5); c.beginPath(); c.arc(x, y, r, -.9, .9); c.stroke(); c.beginPath(); c.arc(x, y, r, PI - .9, PI + .9); c.stroke(); } c.restore(); }); }
+function shoutRings_(ch, k, dy = 1.3) { if (k <= .05) return; FX2D.push(c => { const s = ch.spec.scale || 1; const [x, y, z] = proj(ch.head.getWorldPosition(V(0, 0, 0)).add(V(0, dy * s * .2, 0))); if (z >= 1) return; c.save(); c.strokeStyle = `rgba(255,255,255,${.75 * k})`; c.lineWidth = 10; for (let i = 0; i < 3; i++) { const r = (60 + i * 70 + (performance.now() * 0) ) * (1 + k * .5); c.beginPath(); c.arc(x, y, r, -.9, .9); c.stroke(); c.beginPath(); c.arc(x, y, r, PI - .9, PI + .9); c.stroke(); } c.restore(); }); }
 // notas musicales 2D que salen de un punto 3D
 function notes(p3, T, n = 6, sc = 1) { FX2D.push(c => { const [x, y, z] = proj(p3); if (z >= 1) return; c.save(); c.font = `700 ${90 * sc}px ${FONT}`; c.textAlign = 'center'; for (let i = 0; i < n; i++) { const k = (T * .7 + i / n) % 1; const xx = x + Math.sin(i * 2.3 + T * 2) * 160 * sc * k + (i % 2 ? 60 : -60) * k, yy = y - k * 420 * sc; c.globalAlpha = Math.sin(k * PI); c.lineWidth = 10; c.strokeStyle = '#1a1a1a'; const t = i % 2 ? '♪' : '♫'; c.strokeText(t, xx, yy); c.fillStyle = ['#ffd23f', '#ff6aa0', '#5ae0ff'][i % 3]; c.fillText(t, xx, yy); } c.restore(); }); }
 // Zzz de sueño / insomnio
@@ -222,6 +213,9 @@ function zzz(ch, T, on = 1) { if (!on) return; FX2D.push(c => { const [x, y, z] 
 // cristales que salen volando desde p (t desde T0)
 function shatter(p, T0, T, dir = 1) { SHARDS.forEach((m, i) => { const t = T - T0; if (t < 0) return; const r = RNG(i * 7 + 1); m.visible = true; const vx = dir * (3 + r() * 6), vy = 2 + r() * 6, vz = (r() - .5) * 6; const y = Math.max(.05, p.y + (r() - .5) * 3 + vy * t - 9.8 * t * t); m.position.set(p.x + (r() - .5) * 3 + vx * Math.min(t, 1.2), y, p.z + (r() - .5) * 2 + vz * Math.min(t, 1.2)); m.rotation.set(t * (4 + r() * 6) + i, t * 5 + i, i); m.scale.setScalar(1.2 + r()); }); }
 const dropK = (T, t0, d = .6) => easeIn(clamp((T - t0) / d));
+// patatas de primer plano (modelos reales) en fila/zona
+function kartsAt(L, list, mode = 'dance', o = {}) { list.forEach(([x, z, ry, y], i) => { const c = KARTS[(o.from ?? 0) + i]; if (!c) return; putC(c, x, y ?? o.y ?? 0, z, ry ?? 0, o.s ?? .8); const m = typeof mode === 'function' ? mode(i) : mode; c.pose(L.T + (o.sync ? 0 : i * .19), { mode: m, ...(o.pose || {}), face: typeof o.face === 'function' ? o.face(i) : o.face }); }); }
+const grid = (n, x0, z0, dx, dz, cols, ry = 0, jit = .5, seed = 1) => { const r = RNG(seed); return Array.from({ length: n }, (_, i) => [x0 + (i % cols) * dx + (r() - .5) * jit, z0 + Math.floor(i / cols) * dz + (r() - .5) * jit, ry + (r() - .5) * .3]); };
 // ---------- capa 2D ----------
 const BAD_ = []; const badge = (kind, text, x, y, k, a = 1, sc = 1) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * sc, a, on: k > 0 });
 const badge3 = (kind, text, w3, k, sc = 1) => BAD_.push({ kind, text, w3, s: spring(clamp(k) * 1.6) * sc, a: 1, on: k > 0 });
@@ -237,7 +231,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Petryk|Frita|Papa|Linie|rote|Hase|Kartoffel|Haus|Bett|Ohr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|40|2000|Karotten|Pommes|Fenster|Wand|Bürgermeister|Morgen|immer|Oma|Luca|links|rechts|Nacht|Stadt|Ton|nichts|JBL-Box|laut|getanzt|Boden|wirklich|Wirklich|Tanzfläche|Mitte|Nachbar|Wort|Petryk!|Fritas|una|dos)$/;
+const KEY = /^(Stadt|Berg|Papa|Frita|Fritas|goldene|Goldene|Milliarde|Dollar|Cent|Tausende|Bus|Kakao|Café|Blumenkästen|Welt|Hunderte|Schatzsucher|Traum|31|Jahren|keiner|ich|Milliardär|Salz|Sack|gerufen|keine|reagiert|Nase|weggeschaut|Vier|Tage|nie|Gipfel|Sonne|reichste|Heinz-Ketchup|Ketchup|Minute|Zwei|Minuten|niemals|geflüstert|Moment|saladita|bien|una|dos|nichts)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -305,6 +299,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { oma, ich, PET, PF, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
+window.DBG = { ich, GOLD, PF, FH, LA, GI, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

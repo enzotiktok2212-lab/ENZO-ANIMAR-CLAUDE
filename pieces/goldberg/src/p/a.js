@@ -1,75 +1,80 @@
-// ---------- a: gancho y la regla (0 – 24,5 s) ----------
-// yo en la línea delante de mi casa
-const ME = V(0, 0, -126);
-// 1 «Petryk! In dieser Stadt»: golpe de zoom desde lo alto de la calle: la línea roja hasta mi casa; Petryk grita a la izquierda (anillos), Papa Frita baila a la derecha; conejos y patatas a cada lado
-shot(0, 'Z', null, L => { strasse(L, { shoutAlways: L.T < .6, pet: [-21, 0, -168], petS: GS * .6, petRy: .3, pf: [21, 0, -168], pfS: GS * .6, pfRy: -.3 }); herds(L, { z0: 40, z1: -118, hMode: 'jump' }); shoutRings(PET, L.T < .6 ? 1 : shoutK(L.T));
-  put(ich, 0, 0, -120, 0); actuar(ich, L.lt, [[0, 'shrug']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
-  orb(L.k, V(0, 23, -142), V(0, 22, -144), [170, 0, .13, 48], [138, 0, .12, 48], easeOut); sh(V(0, 0, -130), 120); }, [[0, 'whoosh_up', .5], [.1, 'crowd_cheer', .4]]);
-// 2 «wohne ich genau zwischen»: yo en la línea, señalo a un lado y al otro; detrás mi casa partida
-shot(wt('wohne'), 'W', null, L => { strasse(L); hasenAt(L, grid(4, -16, -112, 3.4, 4, 2, PI / 2 + .3), 'clasp'); kartsAt(L, grid(4, 12, -112, 3.6, 4, 2, -PI / 2 - .3), 'dance');
-  put(ich, 0, 0, -126, 0); actuar(ich, L.lt, [[0, 'point_l'], [.55, 'point', { dur: .25 }]], { T: L.T }); talk(ich, L.T, wt('wohne'), wt('Petryk', 2), 'worried');
-  orb(L.k, V(0, 4.5, -128), null, [24, .05, .08, 42], [19, -.04, .06, 42]); sh(V(0, 0, -128), 40); }, [[.1, 'cloth', .4], [.5, 'whoosh_soft', .3]]);
-// 3 «Petryk»: Petryk de cerca, patas juntas bajo la barbilla, mirada chulesca; la cámara sube por él
-shot(wt('Petryk', 2), 'S', null, L => { strasse(L, { noPF: true }); PET.pose(L.T, { mode: 'clasp' });
-  orb(L.k, V(-58, 48, -190), V(-58, 54, -190), [64, .35, .05, 40], [56, .3, .02, 40]); sh(V(-58, 0, -190), 90); }, [[0, 'boing_metal', .3]]);
-// 4 «und Papa Frita.»: Papa Frita saluda con la mano y sonríe
-shot(wt('und', 1, 2), 'C', null, L => { strasse(L, { noPet: true, pfMode: 'wave' });
-  orb(L.k, V(58, 40, -190), V(58, 44, -190), [92, -.35, .06, 46], [80, -.3, .05, 46]); sh(V(58, 0, -190), 90); }, [[0, 'pop', .4], [.3, 'cartoon_wave', .3]]);
-// 5 «Ah, Papa Frita,»: Papa Frita baila (botes, brazos arriba), cámara baja desde el suelo; cae sal brillante
-shot(wt('Ah'), 'R', null, L => { strasse(L, { noPet: true }); herds(L, { z0: -60, z1: -125, hide: false }); confRain(V(30, 0, -160), L.T, 40, 40, 30, 40);
-  cm([8, 64, -88, 56, 34, -190, 50], [14, 58, -100, 58, 36, -190, 50], L.k); sh(V(58, 0, -190), 90); }, [[0, 'sparkle', .4], [.4, 'thud', .3]]);
-// 6 «bien saladita!»: las patatas de la acera derecha bailan igual que él delante de la Pommesbude
-shot(wt('bien'), 'F', null, L => { strasse(L, { noGiants: true }); kartsAt(L, [[22, 58, -PI / 2 - .4], [19, 54, -PI / 2 - .2], [21.5, 49.5, -PI / 2], [17, 50, -PI / 2 - .5], [16, 57, -PI / 2 - .6]], 'dance', { sync: true });
-  orb(L.k, V(19, 3.6, 53.5), null, [20, -1.05, .1, 44], [16, -1.25, .08, 44]); sh(V(20, 0, 53), 30); }, [[0, 'steps', .3], [.5, 'sprinkle', .5]]);
-// 7 «Petryk!»: Petryk grita a cámara desde abajo (anillos de sonido, sacudida)
-shot(wt('Petryk', 3), 'C', 'punch', L => { strasse(L, { noPF: true, shoutAlways: true }); shoutRings(PET, 1);
-  orb(L.k, V(-58, 52, -190), null, [44, .45, -.05, 46], [38, .42, -.08, 46]); sh(V(-58, 0, -190), 90); }, [[0, 'scream_m', .5]]);
-// 8 «Und beide Seiten wollen,»: desde detrás de mí: a la izquierda los conejos, a la derecha las patatas; todos me miran y me señalan
-shot(wt('Und', 1, 7), 'W', null, L => { strasse(L); hasenAt(L, grid(10, -18, -100, 3.6, 4.6, 5, PI / 2 + .25, .5, 3), 'point'); kartsAt(L, grid(10, 5, -100, 3.6, 4.6, 5, -PI / 2 - .25, .5, 4), 'wave');
-  put(ich, 0, 0, -112, PI); actuar(ich, L.lt, [[0, 'shrug']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
-  orb(L.k, V(0, 5, -104), V(0, 5, -102), [30, PI, .25, 46], [26, PI, .22, 46]); sh(V(0, 0, -104), 40); }, [[0, 'murmur', .4]]);
-// 9 «dass ich mich entscheide.»: primer plano de mí, sudando, miro a izquierda y derecha; carteles LINKS? / RECHTS?
-shot(wt('dass', 1, 8), 'Z', null, L => { strasse(L, { noGiants: true }); put(ich, 0, 0, -126, 0); const lk = Math.sin(L.lt * 6); actuar(ich, L.lt, [[0, { aLx: .4, aRx: .4, headY: lk * .5 }]], { T: L.T }); cara(ich, L.T, { expr: 'worried', mouth: 'grimace' }); sweat(ich, L.T, 2);
-  badge('red', 'LINKS?', W * .25, H * .2, clamp((L.lt - .05) / .2), 1, .7); badge('gold', 'RECHTS?', W * .75, H * .2, clamp((L.lt - .35) / .2), 1, .7);
-  onFace(ich, 4.6, .2, 0, 38, L.k, 3.8); sh(V(0, 0, -126), 20); }, [[0, 'gulp_nervous', .5], [.1, 'pop', .4], [.4, 'pop', .4]]);
-// 10 «Denn mitten durch unsere Straße»: grúa desde lo alto a lo largo de la calle: la línea roja la parte en dos
-shot(wt('Denn'), 'S', null, L => { strasse(L); herds(L, { z0: 40, z1: -118 });
-  cm([0, 95, 80, 0, 0, -40, 44], [0, 70, 30, 0, 0, -80, 44], L.k); sh(V(0, 0, -50), 130); }, [[0, 'wind', .3]]);
-// 11 «läuft eine rote Linie.»: cámara a ras de suelo, encima de la línea, avanza deprisa entre los pies de los dos bandos
-shot(wt('läuft'), 'F', null, L => { strasse(L); hasenAt(L, grid(8, -9, 10, 3, 6, 2, PI / 2, .6, 5), 'clasp'); kartsAt(L, grid(8, 5, 10, 3, 6, 2, -PI / 2, .6, 6), 'dance');
-  cm([0, 1.4, 62, 0, 1, 0, 50], [0, 1.4, 44, 0, .8, -20, 50], L.k, easeOut); sh(V(0, 0, 30), 40); }, [[0, 'zoom_in', .4], [.2, 'brush', .4]]);
-// 12 «Links wohnt Petryk,»: giro hacia la izquierda: Petryk asoma por encima de los tejados de su lado
-shot(wt('Links'), 'R', null, L => { strasse(L, { noPF: true }); hasenAt(L, grid(6, -20, -60, 3.4, 4, 3, PI / 2 + .2, .5, 7), 'clasp');
-  cm([6, 6, -20, -40, 40, -170, 48], [0, 4, -40, -55, 46, -185, 48], L.k); sh(V(-40, 0, -120), 100); }, [[0, 'whoosh', .4]]);
-// 13 «ein riesiger Hase.»: plano de abajo arriba desde sus pies: un vecino humano a su lado le llega por el tobillo
-shot(wt('ein', 1, 12), 'Z', 'slow', L => { strasse(L, { noPF: true }); const c = put(EX[0], -38, 0, -180, 1.1); actuar(c, L.lt, [[0, 'shock']], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' });
-  cm([-14, 40, -112, -58, 30, -192, 58], [-18, 44, -122, -58, 58, -192, 58], L.k); sh(V(-55, 0, -185), 80); }, [[0, 'steps_heavy', .5]]);
-// 14 «Deshalb sagen dort alle»: la acera izquierda: familias de conejos y vecinos, todos con las patas juntas
-shot(wt('Deshalb'), 'W', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-24, 36, PI / 2 + .4], [-21, 32, PI / 2 + .2], [-24.5, 28, PI / 2 + .5], [-19, 38, PI / 2], [-22, 24, PI / 2 + .3]], 'clasp');
-  orb(L.k, V(-22, 3.6, 31), null, [22, .9, .12, 44], [19, 1.1, .1, 44]); sh(V(-22, 0, 31), 30); }, [[0, 'birds', .3]]);
-// 15 «den ganzen Tag nur:»: un conejo panadero, una conejita en el banco y uno en la ventana… reloj que gira (todo el día)
-shot(wt('den', 1, 14), 'I', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-26, 30.5, PI / 2 + .1], [-23.5, 35, PI / 2 + .6], [-20, 27, PI / 2 + .9]], i => ['idle', 'clasp', 'clasp'][i], { from: 5 });
-  badge('big', '24/7', W / 2, H * .2, clamp(L.lt / .2), 1, .9); FX2D.push(c => { c.save(); c.translate(W / 2, H * .34); c.fillStyle = '#fff'; c.strokeStyle = '#1a1a1a'; c.lineWidth = 12; c.beginPath(); c.arc(0, 0, 90, 0, 7); c.fill(); c.stroke(); c.rotate(L.T * 9); c.fillStyle = '#1a1a1a'; c.fillRect(-5, -70, 10, 75); c.rotate(-L.T * 8.2); c.fillRect(-6, -50, 12, 55); c.restore(); });
-  orb(L.k, V(-23, 3.4, 31), null, [16, 1.2, .1, 44], [14, 1.0, .1, 44]); sh(V(-23, 0, 31), 30); }, [[0, 'clock_spin', .5]]);
-// 16 «Petryk,»: tres conejos gritan a la vez
-shot(wt('Petryk', 1, 16), 'C', 'punch', L => { strasse(L, { noGiants: true }); hasenAt(L, [[-21, 30, PI / 2 + .3], [-23.5, 27, PI / 2 + .5], [-18.6, 26.5, PI / 2 + .2]], 'shout', { sync: true }); HASEN.slice(0, 3).forEach(h => shoutRings(h, shoutK(L.T) * .6));
-  orb(L.k, V(-21, 3.6, 28), null, [15, 1.15, .06, 44], [13, 1.15, .06, 44]); sh(V(-21, 0, 28), 25); }, []);
-// 17 «Petryk,»: otros conejos (niños, con gafas) en la ventana y en la puerta, gritando
-shot(wt('Petryk', 2, 16), 'W', null, L => { strasse(L, { noGiants: true }); hasenAt(L, [[-26, 12, PI / 2 + .2], [-23, 9, PI / 2 + .5], [-24.5, 15, PI / 2]], 'shout', { sync: true, from: 8 }); HASEN.slice(8, 11).forEach(h => shoutRings(h, shoutK(L.T) * .5));
-  orb(L.k, V(-24, 3.6, 12), null, [14, .95, .1, 44], [12.5, 1.1, .1, 44]); sh(V(-24, 0, 12), 25); }, []);
-// 18 «Petryk!»: plano general del lado izquierdo: todos los conejos y Petryk gritan a la vez
-shot(wt('Petryk', 3, 16), 'Z', null, L => { strasse(L, { noPF: true }); herds(L, { z0: 40, z1: -118 }); shoutRings(PET, shoutK(L.T));
-  orb(L.k, V(-30, 24, -120), V(-34, 30, -140), [130, .5, .14, 50], [110, .42, .14, 50]); sh(V(-30, 0, -110), 120); }, [[0, 'shout_crowd', .5]]);
-// 19 «Rechts wohnt Papa Frita,»: giro a la derecha: Papa Frita baila por encima de los tejados amarillos
-shot(wt('Rechts'), 'R', null, L => { strasse(L, { noPet: true }); kartsAt(L, grid(6, 14, -60, 3.6, 4, 3, -PI / 2 - .2, .5, 8), 'dance');
-  cm([-6, 46, -20, 46, 40, -180, 48], [0, 42, -40, 56, 40, -188, 48], L.k); sh(V(40, 0, -120), 100); }, [[0, 'whoosh', .4]]);
-// 20 «eine riesige Kartoffel.»: de abajo arriba: su zapatilla gigante junto a una vecina que se aparta
-shot(wt('eine', 1, 19), 'Z', 'slow', L => { strasse(L, { noPet: true, pfMode: 'idle' }); const c = put(EX[1], 38, 0, -180, -1.1); actuar(c, L.lt, [[0, 'recoil']], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' });
-  cm([14, 40, -112, 58, 22, -192, 58], [18, 44, -122, 58, 40, -192, 58], L.k); sh(V(55, 0, -185), 80); }, [[0, 'thud', .5]]);
-// 21 «Und dort tanzen alle,»: en la acera derecha todos bailan: patatas, Luca y vecinos, en la Pommesbude
-shot(wt('Und', 1, 21.9), 'S', null, L => { strasse(L, { noGiants: true }); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1], [17.5, 44, -PI / 2 - .7]], 'dance', { from: 6 });
-  const c = put(EX[2], 20, 0, 40.5, -PI / 2 - .9); actuar(c, 0, [[0, { aLx: 2.6 + Math.sin(L.T * 6.6) * .4, aRx: 2.6 - Math.sin(L.T * 6.6) * .4, aLz: .5, aRz: .5, crouch: Math.abs(Math.sin(L.T * 6.6)) * .1 }]], { T: L.T }); laughF(c, L.T);
-  orb(L.k, V(20, 3.6, 47), null, [20, -1.0, .12, 44], [17, -1.3, .1, 44]); sh(V(20, 0, 47), 30); }, [[0, 'steps', .3], [.5, 'clap', .3]]);
-// 22 «von morgens bis abends.»: el mismo baile al atardecer: farolas y ventanas encendidas, el cielo naranja
-shot(wt('von'), 'B', null, L => { strasse(L, { dusk: true, noPet: true }); setLights(.8); kartsAt(L, [[21, 46, -PI / 2 - .5], [18, 50, -PI / 2 - .3], [22.5, 54, -PI / 2 - .1]], 'dance', { from: 6 });
-  orb(L.k, V(20.5, 3.6, 50), null, [19, -1.0, .16, 46], [15, -1.25, .12, 46]); sh(V(20, 0, 50), 30); }, [[0, 'crickets', .3]]);
+// ---------- a: gancho y el pueblo (0 – 22,9 s) ----------
+// objeto en la mano (posición del mundo, siempre derecho)
+const inHand = (obj, ch, side = 'R', s = 1, dy = -.9, fwd = .5, ry = 0) => POST.push(() => { ch.root.updateMatrixWorld(true); const p = wpos((side === 'R' ? ch.aR : ch.aL).hand); const a = ch.root.rotation.y; show(obj, p.x + Math.sin(a) * fwd * (ch.spec.scale || 1), p.y + dy * (ch.spec.scale || 1), p.z + Math.cos(a) * fwd * (ch.spec.scale || 1), a + ry, s); });
+const shovels = () => POST.push(() => SCH.forEach((s, i) => s.visible = EX[i].root.visible));
+// Zzz en un punto 3D
+function zzzAt(p3, T, sc = 1) { FX2D.push(c => { const [x, y, z] = proj(p3); if (z >= 1) return; c.save(); c.font = `700 ${80 * sc}px ${FONT}`; c.textAlign = 'center'; for (let i = 0; i < 3; i++) { const k = (T * .5 + i / 3) % 1; c.globalAlpha = Math.sin(k * PI); c.lineWidth = 10; c.strokeStyle = '#1a2a5a'; c.strokeText('Z', x + k * 120 * sc, y - k * 220 * sc); c.fillStyle = '#ffffff'; c.fillText('Z', x + k * 120 * sc, y - k * 220 * sc); } c.restore(); }); }
+// burbuja de pensamiento con la Papa Frita dorada dentro
+function denkBlase(p3, k, T) { if (k <= 0) return; FX2D.push(c => { const [x0, y0, z] = proj(p3); if (z >= 1) return; const s = spring(clamp(k) * 1.6); const x = clamp(x0, 260, W - 260), y = Math.max(300, y0 - 300);
+  c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#fff'; c.strokeStyle = '#1a1a1a'; c.lineWidth = 8;
+  for (const [dx, dy, r] of [[-60, 210, 22], [-30, 170, 32]]) { c.beginPath(); c.arc(dx, dy, r, 0, 7); c.fill(); c.stroke(); }
+  c.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; c.arc(Math.cos(a) * 150, Math.sin(a) * 95, 62, a - 1.2, a + 1.2); } c.closePath(); c.fill(); c.stroke();
+  const b = 1 + Math.sin(T * 6) * .04; c.scale(b, b); const g = c.createRadialGradient(-20, -30, 10, 0, 0, 90); g.addColorStop(0, '#fff6c0'); g.addColorStop(.5, '#ffc62a'); g.addColorStop(1, '#c88a00'); c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, 62, 76, 0, 0, 7); c.fill(); c.lineWidth = 6; c.stroke();
+  c.fillStyle = '#fff'; for (const s2 of [-1, 1]) { c.beginPath(); c.arc(s2 * 20, -12, 13, 0, 7); c.fill(); } c.fillStyle = '#2a1406'; for (const s2 of [-1, 1]) { c.beginPath(); c.arc(s2 * 20, -10, 7, 0, 7); c.fill(); }
+  c.strokeStyle = '#5a1808'; c.lineWidth = 5; c.beginPath(); c.arc(0, 14, 16, .3, PI - .3); c.stroke();
+  c.fillStyle = '#fff8d0'; for (let i = 0; i < 4; i++) { const a = T * 2 + i * 1.57; c.save(); c.translate(Math.cos(a) * 95, Math.sin(a) * 70); c.rotate(PI / 4); c.fillRect(-6, -6, 12, 12); c.restore(); } c.restore(); }); }
+// patatas que caminan por la calle (x fijo, z avanza)
+const walkers = (L, list, o = {}) => kartsAt(L, list.map(([x, z, ry]) => [x + Math.sin(ry) * (o.v ?? 3) * L.lt, z + Math.cos(ry) * (o.v ?? 3) * L.lt, ry]), 'walk', o);
+
+// 1 «In dieser Stadt»: golpe de zoom desde lo alto de la calle hacia el Berg de patatas; la gente y las patatas van hacia él
+shot(0, 'Z', null, L => { stadt(L, { glint: .6 }); crowdAt(L, 0, 40, 16, 3, 16, 1, { mode: 'walk', ry: PI, jit: .15, full: true, speed: 3 }); walkers(L, grid(10, -12, 70, 5, -9, 5, PI, 1, 2), { s: .9 });
+  cm([0, 74, 168, 0, 55, -320, 50], [0, 62, 118, 0, 58, -330, 50], L.k, easeOut); sh(V(0, 0, 20), 150); }, [[0, 'whoosh_up', .5], [.1, 'crowd_murmur', .35]]);
+// 2 «steht ein gigantischer Berg,»: desde la plaza, la cámara sube por el Berg (grúa); la gente en el arco mira hacia arriba
+shot(wt('steht'), 'W', null, L => { stadt(L, { glint: .8 }); crowdAt(L, 0, -186, 8, 6, 16, 3, { mode: i => i % 2 ? 'point' : 'shock', face: V(0, 120, BZ), jit: .25, full: true });
+  cm([0, 5, -132, 0, 40, -330, 52], [0, 14, -150, 0, 170, -420, 52], L.k); sh(V(0, 0, -180), 60); }, [[0, 'crane_up', .45], [.4, 'crowd_ohh', .35]]);
+// 3 «der nur aus Papa Fritas»: a ras del montón: miles de patatas con ojos se mueven; tres delante saludan
+shot(wt('der'), 'S', null, L => { hang(L, { heap: 'dance' }); kartsAt(L, [[LAX - 3, 8, .3], [LAX + .5, 5, 0], [LAX + 4, 8, -.3]], i => i === 1 ? 'wave' : 'dance', { s: .9 });
+  cm([LAX + 1, 7, 34, LAX, 3, 0, 46], [LAX, 5.5, 22, LAX, 3, 0, 46], L.k); sh(V(LAX, 0, 5), 40); }, [[0, 'squeak', .3], [.2, 'giggle', .3]]);
+// 4 «gemacht ist.»: el Berg entero desde un lado: todo patatas
+shot(wt('gemacht'), 'R', null, L => { stadt(L, { heap: 'dance' }); orb(L.k, V(0, 110, BZ), null, [560, .55, .1, 44], [500, .48, .08, 44]); sh(V(0, 0, BZ), 300); }, [[0, 'rumble', .3]]);
+// 5 «Ah, Papa Frita,» (audio original): Papa Frita canta delante del arco del Berg
+shot(wt('Ah'), 'C', 'punch', L => { stadt(L); putC(PF, 0, 0, -180, 0, 1.5); PF.pose(L.T, { mode: 'sing' }); kartsAt(L, [[-9, -188, .4], [9, -188, -.4], [-15, -194, .3], [15, -194, -.3]], 'dance', { s: .85 });
+  orbit(V(0, 4.6, -180), lerp(20, 16, easeOut(L.k)), .12, .06, 44); sh(V(0, 0, -185), 40); }, [[0, 'pop', .4], [.3, 'sparkle', .3]]);
+// 6 «bien saladita!»: baila y le cae sal brillante; las patatas de detrás bailan igual
+shot(wt('bien'), 'F', null, L => { stadt(L); putC(PF, 0, 0, -180, 0, 1.5); PF.pose(L.T, { mode: 'dance', bpm: 7 }); saltFall(V(0, 6, -180), L.T, 50, 8, 6, 9); kartsAt(L, grid(6, -10, -190, 4, -5, 6, 0, .6, 4), 'dance', { s: .85, sync: true });
+  orbit(V(0, 4.2, -182), lerp(19, 22, L.k), -.45, .02, 46); sh(V(0, 0, -185), 40); }, [[0, 'sprinkle', .5], [.5, 'steps', .3]]);
+// 7 «Und irgendwo in diesem Berg»: vuelo alrededor del Berg
+shot(wt('Und', 1, 6), 'W', null, L => { stadt(L); orb(L.k, V(0, 150, BZ), null, [760, -.35, .26, 44], [690, -.15, .22, 44]); sh(V(0, 0, BZ), 320); }, [[0, 'wind', .4]]);
+// 8 «versteckt sich eine einzige»: zoom lento por encima del montón hacia un brillo escondido entre las patatas
+shot(wt('versteckt'), 'S', 'slow', L => { gipf(L); gold(L, GIX, -2.2, 0, 0, 1.5, { rays: .35 + L.k * .4, face: { eyes: 'half' } });
+  cm([GIX + 2, 14, 44, GIX, 2, 0, 46], [GIX + .5, 8.5, 20, GIX, 2.5, 0, 42], L.k, easeIn); sh(V(GIX, 0, 0), 40); }, [[0, 'mystery', .4], [.3, 'shimmer', .35]]);
+// 9 «goldene Papa Frita.»: ¡sale la dorada! sube del montón con rayos
+shot(wt('goldene'), 'F', 'punch', L => { gipf(L); const up = easeOut(clamp(L.lt / .5)); gold(L, GIX, lerp(-2.2, 0, up), 0, 0, 1.6, { rays: 1, mode: up < 1 ? 'shock' : 'cheer' }); dust(V(GIX, 0, 0), 0, L.lt, 10, 1.2);
+  orbit(V(GIX, 5, 0), lerp(19, 21, L.k), 0, .2, 46); sh(V(GIX, 0, 0), 40); }, [[0, 'magic_hit', .7], [.2, 'sparkle', .5]]);
+// 10 «Eine Milliarde Dollar wert.»: la dorada brilla, cartel con la cifra y lluvia de billetes
+shot(wt('Eine'), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, .15, 1.4, { rays: 1, mode: 'idle', face: { eyes: 'half', mouth: 'smile' } }); moneyRain(V(GIX, 0, -6), L.T, 120, 24, 8, 24);
+  badge('gold', '1.000.000.000 $', W * .5, H * .2, clamp(L.lt / .25), 1, 1.05);
+  orbit(V(GIX, 4.6, 0), lerp(15, 13, L.k), .25, .1, 44); sh(V(GIX, 0, 0), 40); }, [[0, 'cash_reg', .55], [.1, 'money_rain', .45]]);
+// 11 «Und wer sie findet,»: una buscadora cava con la pala entre las patatas
+shot(wt('Und', 1, 11), 'W', null, L => { hang(L); put(jale, LAX + 2, 0, 0, -.4); const d = Math.sin(L.T * 7); actuar(jale, L.lt, [[0, { aRx: 1.2 + d * .6, aLx: 1.0 + d * .6, aRe: .4, aLe: .5, lean: .3 + d * .1, crouch: .15, lLx: .3, lRx: -.2 }]], { T: L.T }); cara(jale, L.T, { expr: 'determined', mouth: 'grimace' });
+  JSCH.visible = true; dust(V(LAX + .5, 0, 2), Math.floor(L.T * 2) / 2, L.T, 5, .35);
+  onBody(jale, 18, .35, .16, 42, L.k, 15); sh(V(LAX, 0, 0), 30); }, [[0, 'shovel', .5], [.45, 'shovel', .45]]);
+// 12 «bekommt jeden einzelnen Cent.»: el que la encuentre: saco de dinero, monedas saltando y billetes
+shot(wt('bekommt'), 'I', null, L => { hang(L); const c = EX[10]; put(c, LAX, 0, 0, 0); actuar(c, L.lt, [[0, 'shock'], [.25, 'cheer', { dur: .3 }]], { T: L.T }); laughF(c, L.T); show(GELD, LAX + 3.4, 0, .6, -.4, 1.1);
+  coinBurst(V(LAX, 3, 0), .25, L.lt, 24); moneyRain(V(LAX, 0, -5), L.T, 100, 22, 6, 22); badge('green', 'JEDER CENT!', W * .5, H * .17, clamp((L.lt - .2) / .25));
+  onBody(c, 24, .15, .12, 44, L.k, 21); sh(V(LAX, 0, 0), 30); }, [[0, 'coins', .5], [.2, 'cheer', .4], [.3, 'money_rain', .4]]);
+// 13 «Hier dreht sich nämlich alles um»: la calle: patatas paseando entre la gente, banderines amarillos
+shot(wt('Hier'), 'S', null, L => { stadt(L); walkers(L, [[-6, 20, PI], [5, 14, PI], [-2, 2, PI], [9, -4, PI], [-11, 6, PI]], { s: 1 }); crowdAt(L, 0, 0, 8, 7, 18, 5, { mode: i => i % 3 ? 'walk' : 'wave', ry: PI, full: true, speed: 2 });
+  cm([3, 9, 52, 0, 4, 0, 48], [-2, 8, 44, 0, 4, -4, 48], L.k); sh(V(0, 0, 10), 50); }, [[0, 'steps', .35], [.3, 'crowd_murmur', .3]]);
+// 14 «Papa Frita.»: Papa Frita saluda delante del café
+shot(wt('Papa', 1, 15), 'C', null, L => { stadt(L); putC(PF, -6, 0, 26, .6, 1.3); PF.pose(L.T, { mode: 'wave' });
+  orbit(V(-6, 4.2, 26), lerp(15, 13, L.k), .6, .06, 44); sh(V(-6, 0, 26), 30); }, [[0, 'cartoon_wave', .35]]);
+// 15 «Tausende sitzen morgens im Bus,»: el autobús de la mañana lleno de patatas
+shot(wt('Tausende'), 'W', null, L => { stadt(L, { morning: true }); const z = lerp(-70, -48, L.k); show(BUS, 7, 0, z, 0, 1);
+  kartsAt(L, Array.from({ length: 10 }, (_, i) => [7 + (i % 2 ? 2.6 : -2.6), z - 10 + Math.floor(i / 2) * 4, -PI / 2, 6.0]), i => i % 3 ? 'idle' : 'wave', { s: .62 });
+  badge('gold', 'TAUSENDE', W * .5, H * .2, clamp(L.lt / .25));
+  cm([-15, 10, z + 26, 7, 7.5, z - 2, 46], [-13, 9.5, z + 22, 7, 7.5, z - 2, 46], L.k); sh(V(7, 0, z), 40); }, [[0, 'bus_engine', .45], [.6, 'bus_door', .3]]);
+// 16 «trinken Kakao im Café»: en la terraza del Café Knolle, patatas con su taza
+shot(wt('trinken'), 'R', null, L => { stadt(L, { morning: true }); kartsAt(L, [[-16, 23.2, .5], [-12.2, 23.4, -.5]], 'idle', { s: .8, pose: { arms: [[.2, .3, .2], [1.6, -.2, 1.4]] }, face: i => ({ eyes: 'happy', mouth: i === 1 ? 'o' : 'smile' }) });
+  POST.push(() => [0, 1].forEach(i => { const k = KARTS[i]; k.root.updateMatrixWorld(true); const p = wpos(k.arms[1].hd); show(TASSEN[i], p.x, p.y - .2, p.z, 0, .9); }));
+  orbit(V(-14, 3.8, 23.5), lerp(13, 11, L.k), 0, .16, 44); sh(V(-14, 0, 24), 30); }, [[0, 'cafe_ambience', .35], [.4, 'sip', .5]]);
+// 17 «und schnarchen nachts in den Blumenkästen.»: de noche, tres patatitas duermen en la jardinera
+shot(wt('und', 1, 18.5), 'B', null, L => { night(6); setEnv('night', .25); TINT = 'rgba(10,14,60,.32)'; show(FK, 9000, 0, 0, 0, 1);
+  kartsAt(L, [[8997.6, 1, .2, 3.7], [9000, 1.1, 0, 3.7], [9002.4, .9, -.2, 3.7]], 'idle', { s: .42, pose: { arms: [[.1, .5, .3], [.1, -.5, .3]] }, face: { eyes: 'closed', mouth: 'o' } });
+  zzzAt(V(9000, 7.2, 1), L.T, 1);
+  cm([9001, 7.5, 13, 9000, 5.6, 0, 44], [9000.5, 7, 10.5, 9000, 5.6, 0, 44], L.k); sh(V(9000, 0, 0), 20); FILL.intensity = 8; FILL.color.setRGB(.7, .76, 1); }, [[0, 'snore', .5], [.6, 'crickets', .3]]);
+// 18 «Aber nirgendwo auf der Welt»: muy arriba, entre las nubes, el pueblo y su Berg
+shot(wt('Aber'), 'Z', null, L => { stadt(L); cm([300, 520, 520, 0, 80, BZ + 100, 46], [260, 470, 460, 0, 80, BZ + 100, 46], L.k); sh(V(0, 0, BZ), 400); }, [[0, 'wind_rise', .35]]);
+// 19 «gibt es so viele wie in diesem Berg.»: la cámara sube pegada a la ladera: miles y miles de patatas
+shot(wt('gibt'), 'S', null, L => { stadt(L, { heap: 'dance' }); const y = lerp(40, 150, easeInOut(L.k)), zf = BZ + BR * (1 - y / BH);
+  cam([0, y + 10, zf + 52], [0, y + 22, zf - 20], 50); sh(V(0, y, zf), 60); }, [[0, 'crane_up', .4], [.3, 'giggle', .25]]);
