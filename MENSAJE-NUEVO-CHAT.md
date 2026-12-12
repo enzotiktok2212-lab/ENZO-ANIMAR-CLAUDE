@@ -1,10 +1,10 @@
 Hola. Seguimos con mis vídeos de TikTok para Alemania (canal «In dieser Stadt»). Respóndeme siempre en español, con una o dos palabras salvo que te pida más, y dame la traducción de todo lo que esté en alemán.
 
 ## Repo y arranque
-- Repo `enzotiktok2212-lab/enzo-animar-claude`, rama de la sesión (hoy **`claude/chat-videos-in-dieser-stadt-lesp9e`**). Antes de cada push: `git fetch` + `git rebase`. Haz commit y push de todo.
+- Repo `enzotiktok2212-lab/enzo-animar-claude`, rama **de desarrollo de la sesión** (antes `claude/trusting-newton-0hk9y9`; el trabajo de cada chat está en ramas `claude/*`). Antes de cada push: `git fetch` + `git rebase`. Haz commit y push de todo.
 - Lee y sigue al pie de la letra `ENCARGO-NUEVO-CHAT.md` (sobre todo «Lecciones») y `CLAUDE.md`.
-- Plantilla: **`pieces/schutzengel/`** (el último vídeo terminado, con el mejor motor; antes `statue`, `schlafwandler`, `schluck`). En un contenedor nuevo lanza primero `./preparar-entorno.sh`. Copia sus scripts (`index.html`, `render.sh`, `render2.mjs`, `mids.mjs`, `sheet.py`, `cues.mjs`, `sfx.py`, `mezclar.sh`, `marca.py`, `finish.sh`, `cover.mjs`, `prep_audio.py`, `armar.py`) y su motor `src/`. Cambia la duración, el puerto (`render.sh`, `cues.mjs`, `cover.mjs`) y los nombres.
-- Whisper small: `pip install faster-whisper`; el modelo sale de npm `@skillninja/shortmovie-telop-model-p0..p3` (se unen las partes de `model.bin` en `/home/user/whisper-small/model`). Script: `plugins/animate/skills/animate/tools/transcribir.py`.
+- Plantilla: **`pieces/schutzengel/`** (el último vídeo terminado, motor de máxima calidad; antes `statue`, `kaffee`, `teddy`). Usa la skill `in-dieser-stadt` (`.claude/skills/in-dieser-stadt/`). Copia sus scripts (`index.html`, `render.sh`, `render2.mjs`, `mids.mjs`, `sheet.py`, `cues.mjs`, `sfx.py`, `mezclar.sh`, `marca.py`, `finish.sh`, `cover.mjs`, `prep_audio.py`, `armar.py`) y su motor `src/`. Cambia la duración, el puerto (`render.sh`, `cues.mjs`, `cover.mjs`) y los nombres.
+- Arranque: `./preparar.sh` lo instala todo. Whisper small: `pip install faster-whisper`; el modelo sale de npm `@skillninja/shortmovie-telop-model-p0..p3` (se unen las partes de `model.bin` en `/home/user/whisper-small/model`). Script: `plugins/animate/skills/animate/tools/transcribir.py`.
 - Los vídeos finales, el vídeo de referencia y las capturas de revisión **nunca** se suben al repo.
 - El contenedor se reinicia si la sesión queda inactiva: lanza el render como tarea en segundo plano de la sesión (Bash con run_in_background) y deja una comprobación con send_later; `render.sh` es idempotente.
 
@@ -28,3 +28,6 @@ Hola. Seguimos con mis vídeos de TikTok para Alemania (canal «In dieser Stadt�
 
 ## Ahora
 Te voy a mandar varios vídeos virales recientes (MP4). Analízalos y puntúa cada uno según ese patrón de RPM y su potencial viral. Al final dime los **2 mejores para hacer**, con el porqué.
+
+## Encargo fijo del usuario (27-11-2026) para todos los vídeos siguientes
+Motor de los vídeos de mejor calidad (cerveza `schluck`, vape `dampf`, `frauenstadt`, `statue` → plantilla `schutzengel`) y mejorarlo un poco cada vez: más sombra, luz y ambiente, cielo y ambiente mucho más realistas, casas y todo más detallado, ambientes variados, físicas añadidas poco a poco. Cambio de escena cada 1,2–1,3 s; 4 cambios en los primeros 5 s; la 1.ª escena en la ciudad con zoom rápido y una acción concreta que explique el vídeo; todo centrado; transición distinta en cada corte con su sonido; revisar siempre que no haya errores. Detalle en la skill `in-dieser-stadt` §0b.
