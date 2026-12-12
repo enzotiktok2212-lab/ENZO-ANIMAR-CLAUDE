@@ -38,6 +38,9 @@ def smooth(curve, sec):
 
 
 voice, music, sfx = load('voice/voice.wav'), load('renders/stem-music.wav'), load('renders/stem-sfx.wav')
+import os
+trans = load('renders/stem-trans.wav') if os.path.exists('renders/stem-trans.wav') else np.zeros_like(sfx)
+TRANS_DB = -1.0   # transitions / zoom hits: clearly audible, only lightly ducked
 words = json.load(open('voice/words.json'))
 mono = voice.mean(axis=1)
 
@@ -73,7 +76,8 @@ duck = -3.5 * speaking
 g = lambda x: 10 ** (x / 20)
 out = (voice * g(VOICE_DB + vg)[:, None]
        + music * g(MUSIC_DB + fxg * 0.7 + duck)[:, None]
-       + sfx * g(SFX_DB + fxg + duck * 0.85)[:, None])   # the sfx also step back ~3 dB while the voice speaks
+       + sfx * g(SFX_DB + fxg + duck * 0.85)[:, None]
+       + trans * g(TRANS_DB + fxg * 0.5 + duck * 0.3)[:, None])   # the sfx also step back ~3 dB while the voice speaks
 
 tmp = 'renders/mix-pre.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', tmp],

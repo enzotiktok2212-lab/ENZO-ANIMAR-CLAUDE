@@ -33,8 +33,9 @@ def load(name):
     return x
 
 out = np.zeros((int(DUR * SR) + SR, 2))
+TRANS = np.zeros_like(out)   # transitions + zoom hits: their own stem, mixed in front (not ducked under the voice)
 USED = []
-def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False):
+def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False, buf=None):
     """put a sample at time t (s). start/dur cut a part of it; pan -1..1; peak_at: align the loudest 50 ms to t"""
     x = load(name)
     a = int(start * SR); b = len(x) if dur is None else min(len(x), a + int(dur * SR))
@@ -49,7 +50,8 @@ def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, 
     seg = seg * g * np.array([min(1, 1 - pan), min(1, 1 + pan)])
     i = int(t * SR)
     if i < 0: seg = seg[-i:]; i = 0
-    j = min(len(out), i + len(seg)); out[i:j] += seg[:j - i]
+    dst = out if buf is None else buf
+    j = min(len(dst), i + len(seg)); dst[i:j] += seg[:j - i]
     USED.append(name)
 
 meta = json.load(open('renders/cuts.json'))
@@ -97,7 +99,7 @@ for i, c in enumerate(meta['cuts']):
     rng.shuffle(cands)
     pick = next((s for s in cands if s not in last), cands[0])
     last.append(pick); last[:] = last[-7:]
-    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True)
+    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True, buf=TRANS)
 
 # ---------------------------------------------------------------- scene sounds
 H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
@@ -111,7 +113,12 @@ def END(sc, k=0):
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
 # 1 the hook: the zoom whoosh, the newborn's cry, each UÉÉ pops
-place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15)
+place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15, buf=TRANS)
+for k in range(5): place('meta:CLOTHMvmt_ClothingMovement_OS_0' + ('1' if k % 2 else '3'), 0.25 + k * 0.6, -24, dur=0.5, fade_out=0.2, pan=(-0.3 if k % 2 else 0.3))   # the rocking
+place('notifications-alerts/magic-chime-sparkle', 0.1, -20, dur=1.0)   # the ♈ glyphs pop
+# punch-in zooms: a short whoosh-hit on the word
+for sc, w in [('impatientSay', 'impaciente'), ('bossy', 'mandão'), ('impulsive', 'impulsivo'), ('angryRam', 'bravo'), ('itsYou', 'você')]:
+    place(WH + rng.choice(['air-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -12, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
 for t0, pn in [(0.15, -0.35), (0.8, 0.35), (1.5, -0.35)]: place('pops/pluck-pop', t0, -18, pan=pn)
 place(H + 'baby-crying', 0.03, -4, start=1.80, dur=2.4, fade_out=0.35)
 # 2 21 de março: giggle, the calendar ding, "1º dia" chime
@@ -166,5 +173,8 @@ y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
 if pk > 0.98: y = y * 0.98 / pk
 sf.write('renders/stem-sfx.wav', y.astype(np.float32), SR, subtype='PCM_16')
+tr = TRANS[:int(DUR * SR)]; tp = np.abs(tr).max()
+if tp > 0.98: tr = tr * 0.98 / tp
+sf.write('renders/stem-trans.wav', tr.astype(np.float32), SR, subtype='PCM_16')
 print(f'stem-sfx.wav: {len(USED)} sounds placed, {len(set(USED))} different recordings, peak {20*np.log10(pk+1e-9):.1f} dBFS')
 json.dump(sorted(set(USED)), open('sfx/used.json', 'w'), indent=0)

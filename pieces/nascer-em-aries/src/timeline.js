@@ -89,13 +89,14 @@ function shotCam(i, t) {
     if (ty + 1.25 * R > BOT_Y) ty = BOT_Y - 1.25 * R;
     f = [A.x, A.y]; to = [540, ty];
   }
-  const mv = MOVES[(i * 5 + p.setup) % MOVES.length];
+  const mv = i === 0 ? 'push' : MOVES[(i * 5 + p.setup) % MOVES.length];   // the hook: after the fast zoom-out, one slow push-in
   if (mv === 'push') z *= 1 + 0.12 * u;
   else if (mv === 'pull') z *= 1.13 - 0.12 * u;
   else if (mv === 'panR') { z *= 1.05; dx = 18 - 36 * u; }
   else if (mv === 'panL') { z *= 1.05; dx = -18 + 36 * u; }
   else if (mv === 'tilt') { z *= 1.06; dy = 40 - 60 * u; }
   else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.025 + 0.035 * u; }
-  if (i === 0) z *= 1 + 1.2 * (1 - EZ.o3(clamp(t / 0.25)));   // the very first frame: a fast zoom out of a close-up
+  if (i === 0) z *= 1 + 1.2 * (1 - EZ.o3(clamp(t / 0.25)));
+  if (c.punch) { const tp = p.base + cue(p, c.punch); if (t > tp - 0.02) z *= 1 + 0.16 * EZ.o3(clamp((t - tp + 0.02) / 0.14)); }   // a quick punch-in on the key word (few, on purpose)   // the very first frame: a fast zoom out of a close-up
   return { z, p: f, to: [to[0] + dx, to[1] + dy], rot };
 }

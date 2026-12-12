@@ -32,7 +32,9 @@ const AMIGO_V = (i, o = {}) => FRIEND(i, o);
 const cryA = (t) => (t < 2.5 ? 0.55 + 0.45 * Math.abs(Math.sin(t * 5.5)) : 0);
 function hookTitle() {
   cbDefer(() => {
-    bigText('SER DE ÁRIES', 540, 430, 104, inK(TT, 0.0, 0.25), { color: '#fff', rot: -0.03 });
+    const k0 = inK(TT, 0.0, 0.25);
+    if (k0 > 0) for (const sx of [-1, 1]) { ctx.save(); ctx.translate(540 + sx * 420, 420); ctx.scale(k0, k0); ctx.rotate(sx * 0.12 + Math.sin(TT * 4) * 0.05); cbShape(cbP.ell(0, 0, 62, 62), ARI, { flat: true, shade: 0, lw: 7 }); cbAriesGlyph(0, 4, 0.5, '#ffffff', 10); ctx.restore(); }
+    bigText('SER DE ÁRIES', 540, 430, 96, k0, { color: '#fff', rot: -0.03 });
     bigText('NÃO É TÃO RUIM', 540 + shake(TT, 1.2, 8), 560, 96, inK(TT, 1.1, 0.25), { color: CB.yellow, rot: 0.02 });
   });
 }
@@ -50,18 +52,22 @@ function setMaternityA(lt) {
   cbLightWash(780, 380, 1000, 'fff2c0', 0.3);
 }
 // ---------------------------------------------------------------- 1 the hook: the baby in the ram beanie, crying
-scene('hookBaby', { z1: 1.15, ty: 930 }, (p, lt) => {
-  const ck = cryA(lt), cry = ck > 0.35;
-  setMaternity25(lt);
-  cbCrib(540, FEET + 200, 1.7, false);
-  const bx = 540 + Math.sin(lt * 50) * 5 * ck, by = 1120 - 10 * ck, s = 2.3;
-  ctx.save(); ctx.translate(bx, by); ctx.scale(s, s);
-  cbBaby(0, 0, 1, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'closed', mouth: cry ? 'shout' : 'smile', focus: 'baby' });
-  ctx.restore();
-  cbRamBeanie(bx, by - 38 * s, 58 * s, Math.sin(lt * 30) * 0.04 * ck);
-  focusAt(540, 1030, 150, 'baby');
-  if (cry) for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const u = mod(lt * 2.2 + i / 3, 1); ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#8fd3ff'; ctx.strokeStyle = '#3a8fd0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(540 + sx * (70 + u * 170), 1010 - Math.sin(u * Math.PI) * 120 + u * 60, 11, 16, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  cbDefer(() => { for (const [t0, x, y, r] of [[0.15, 250, 780, -0.12], [0.8, 830, 800, 0.14], [1.5, 260, 1190, -0.1]]) { const u = (lt - t0) / 0.5; if (u < 0 || u > 1) continue; const k = u < 0.3 ? EZ.back(u / 0.3) : u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1; bigText('UÉÉÉ!', x, y, 80, k, { color: '#ffb4b0', rot: r }); } });
+scene('hookBaby', { z1: 1.12, ty: 960 }, (p, lt) => {
+  // the hook: mom rocks a crying newborn on her hip, side to side; a red ♈ neon on the wall says where we are
+  const ck = cryA(lt), cry = ck > 0.35, rock = Math.sin(lt * 5.2);
+  setMaternity25(lt, { bunting: false });
+  // the ♈ neon sign on the wall (world, behind)
+  L25(0.6, () => { ctx.save(); ctx.translate(830, 960); const fl = 0.85 + 0.15 * Math.sin(lt * 23) * Math.sin(lt * 7);
+    cbGlow(0, 0, 260, '#ff5a4a', 0.55 * fl); cbShape(cbP.rr(-110, -110, 220, 220, 36), '#3a1630', { flat: true, shade: 0, lw: 6 });
+    ctx.save(); ctx.shadowColor = '#ff5a4a'; ctx.shadowBlur = 30 * fl; cbAriesGlyph(0, 8, 0.95, '#ffd9d2', 15); ctx.restore(); ctx.restore(); });
+  const mx = 470 + rock * 14;
+  const b = personAt(mx, FEET + 40, 1.0, MAE_A({ eyes: cry ? 'wide' : 'happy', mouth: cry ? 'wavy' : 'smile', arms: ['front', 'front'], lean: rock * 0.07, look: 0.45, focus: 'hook',
+    hold: (x, shY) => { ctx.save(); ctx.translate(100, shY + 130); ctx.rotate(-0.5 + rock * 0.12);
+      cbBaby(0, 0, 1.2, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'closed', mouth: cry ? 'shout' : 'smile' }); cbRamBeanie(0, -46, 70, Math.sin(lt * 30) * 0.05 * ck);
+      for (const [hx, hy] of [[-58, 70], [62, -10 + Math.abs(Math.sin(lt * 10)) * -12]]) cbShape(cbP.ell(hx, hy, 24, 21), CB.skin.light, { bb: [hy - 21, hy + 21], shade: 4 });   // her hands: one holds, one pats
+      ctx.restore(); } }));
+  if (cry) { const bh = [mx + 95 * 1.0 - 20, b.head[1] + 150]; for (const sx of [0.6, 1.3]) for (let i = 0; i < 3; i++) { const u = mod(lt * 2.2 + i / 3 + sx, 1); ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#8fd3ff'; ctx.strokeStyle = '#3a8fd0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(bh[0] + 110 + sx * u * 110, bh[1] + 30 - Math.sin(u * Math.PI) * 90 * sx + u * 50, 10, 15, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+  cbDefer(() => { for (const [t0, x, y, r] of [[0.15, 250, 760, -0.12], [0.9, 840, 1150, 0.12], [1.6, 250, 1180, -0.1]]) { const u = (lt - t0) / 0.6; if (u < 0 || u > 1) continue; const k = u < 0.3 ? EZ.back(u / 0.3) : u > 0.8 ? 1 - (u - 0.8) / 0.2 : 1; bigText('UÉÉÉ!', x, y, 96, k, { color: '#ffb4b0', rot: r }); } });
   hookTitle();
 });
 // 2 born on 21 March, the first day of Áries
@@ -75,7 +81,7 @@ scene('born21', { z1: 1.0, z2: 1.25, closeKey: 'maeA' }, (p, lt) => {
   label('1º DIA DE ÁRIES', 540, 480, 46, inK(lt, pri - 0.1, 0.25), CB.yellow, CB.line, 0.03);
 });
 // 3 everyone says Áries is impatient
-scene('impatientSay', { z1: 1.0, z2: 1.2 }, (p, lt) => {
+scene('impatientSay', { punch: 'impaciente', z1: 1.0, z2: 1.2 }, (p, lt) => {
   setMaternity25(lt);
   const im = cue(p, 'impaciente');
   personAt(330, FEET + 130, 0.95, TIA_Z({ eyes: 'open', mouth: lt > im ? 'o' : 'smile', arms: ['cheek', 'down'], look: 0.7, focus: 'g', key: 'is1' }));
@@ -154,7 +160,7 @@ scene('nervousMinute', { z1: 1.0, z2: 1.2 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- 11: "mandão" → nobody organised → the tasks → everybody 10
-scene('bossy', { z1: 1.0, z2: 1.25, ty: 1000 }, (p, lt) => {
+scene('bossy', { punch: 'mandão', z1: 1.0, z2: 1.25, ty: 1000 }, (p, lt) => {
   setClass25(lt);
   const ma = cue(p, 'mandão');
   heroA(540, FEET + 130, 1.0, RF(11, { eyes: 'open', mouth: lt > ma ? 'frown' : 'smile', brows: lt > ma ? 1 : 0, arms: ['hip', 'hip'] }));
@@ -190,7 +196,7 @@ scene('allTen', { z1: 1.0, z2: 1.0 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- 18: "impulsivo" → the group chat → the GOL ticket → everybody buys
-scene('impulsive', { z1: 1.0, z2: 1.25 }, (p, lt) => {
+scene('impulsive', { punch: 'impulsivo', z1: 1.0, z2: 1.25 }, (p, lt) => {
   setCard('#f6dcc0');
   const im = cue(p, 'impulsivo');
   heroA(540, FEET + 130, 1.0, RF(18, { eyes: 'happy', mouth: 'grin', arms: ['wave', 'down'] }));
@@ -272,7 +278,7 @@ scene('nowPisces', { z1: 1.0, z2: 1.2, ty: 900 }, (p, lt) => {
 });
 
 // ---------------------------------------------------------------- 25: the angry ram → friends know it passes → first to arrive
-scene('angryRam', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
+scene('angryRam', { punch: 'bravo', z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
   setOffice(lt);
   const br = cue(p, 'bravo');
   const angry = lt > br - 0.2;
@@ -312,7 +318,7 @@ scene('mountainFlag', { z1: 1.0, z2: 1.0, ty: 800 }, (p, lt) => {
   [[220, 1250, 0], [860, 1250, 2]].forEach(([x, y, i]) => personAt(x, y, 0.55, FRIEND(i, { age: 'adult', eyes: 'happy', mouth: 'smile', arms: ['down', 'up'], look: x < 540 ? 0.6 : -0.6, key: 'mf' + i })));
   label('QUEM VAI PRIMEIRO?', 540, 400, 54, inK(lt, 0.05, 0.25), '#ffffff', CB.line, -0.03);
 });
-scene('itsYou', { z1: 1.05, z2: 1.3, ty: 900 }, (p, lt) => {
+scene('itsYou', { punch: 'você', z1: 1.05, z2: 1.3, ty: 900 }, (p, lt) => {
   setMountain(lt);
   const vo = cue(p, 'você');
   heroA(520, 880, 0.75, RF(25, { eyes: 'happy', mouth: 'grin', arms: ['high', 'high'], noShadow: true }));
