@@ -266,7 +266,7 @@
       if (o.lead && st === 0 && bar % 2 === 1) pluck(t, nz(['C6', 'A5', 'G5', 'E5'][Math.floor(bar / 2) % 4]), 0.05, 0.2, 0.35, 3400, 0.35);
     }
   }
-  // monat: the background music is the user's song (music/voyage.mp3), mixed in by tools/finish.sh from 16 s on; no synth bed here.
+  // monat: the background music is the user's song (music/voyage.mp3), mixed in by tools/finish.sh from video 0 s, starting at the song's 16 s; no synth bed here.
   // ---- risers into dramatic hits on the key / reveal moments
   to = 's';
   // a cinematic "braam": a low detuned saw chord through a closing filter, a sub drop and a reverb burst
