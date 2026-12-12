@@ -138,7 +138,7 @@ shot(wt('Ihren', 1, 65.8), 'F', null, L => { cueva(L); erinnerung(); pf(L, HOX, 
   cm([HOX - 4, 8, 16, HOX, 8, -5, 46], [HOX - 3, 8.5, 14, HOX, 8.5, -5, 44], L.k); }, [[0, 'flash', .3], [.1, 'shimmer', .4], [1.1, 'poof', .45]]);
 // 39 «Dann sah sie mich an.»: zoom lento a su cara gigante que baja la mirada hacia mí
 shot(wt('Dann', 1, 67.6), 'R', 'slow', L => { cueva(L); pf(L, HOX, 0, -6, .2, 2.4, 'idle', { thin: 1, pose: { arms: [[.3, .4, .3], [.3, -.4, .3]] }, face: { eyes: 'sad', mouth: 'flat', ly: -.4, lx: .2 } }); PF.body.rotation.x = .15;
-  const h = PF.face.getWorldPosition(V(0, 0, 0)); cm([h.x + 3, h.y - 4, h.z + 12, h.x, h.y - .5, h.z, 46], [h.x + 1.5, h.y - 1.5, h.z + 6, h.x, h.y - .4, h.z, 42], L.k); }, [[0, 'spin_whoosh', .3]]);
+  const h = PF.face.getWorldPosition(V(0, 0, 0)); cm([h.x + 3, h.y - 4, h.z + 12, h.x, h.y - .5, h.z, 46], [h.x + 2, h.y - 2, h.z + 8.5, h.x, h.y - .4, h.z, 42], L.k); }, [[0, 'spin_whoosh', .3]]);
 // 40 «Papa Fritas,» (canción): su cuerpo da un tirón y empieza a bailar otra vez sin querer
 shot(wt('Papa', 1, 68.6), 'B', null, L => { cueva(L); const k = clamp(L.lt / .4); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .3 + k * .7, face: { eyes: 'sad', mouth: 'frown' } }); tears(PF, L.T); chorro(L.T, 30);
   put(ich, HOX + 7, 0, 6, PI - .5); actuar(ich, L.lt, [[0, 'reach']], { T: L.T }); cara(ich, L.T, { expr: 'worried' }); cm([HOX - 3, 4, 22, HOX + 1, 6.5, -4, 48], [HOX - 2.5, 4, 20, HOX + 1, 6.5, -4, 48], L.k); }, [[0, 'whoosh_soft', .3], [.1, 'jolt', .4]]);

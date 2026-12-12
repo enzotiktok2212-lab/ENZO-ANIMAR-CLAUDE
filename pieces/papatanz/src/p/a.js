@@ -60,8 +60,8 @@ shot(wt('una', 1, 12), 'S', null, L => { innen('OK', L); boden(GELDW, OKX, .7, 0
 shot(wt('Jetzt', 1), 'I', null, L => { stadt(L, { bak: 1 }); const h = FH.H[4]; put(oma, -21, 0, h.z + 2, 1.2); actuar(oma, L.lt, [[0, { aRx: 1.6, aRz: .2, aRe: .2, aLx: .3, aLz: -.5, aLe: 1.6 }]], { T: L.T }); cara(oma, L.T, { expr: 'smug', mouth: 'smirk' });
   orbit(V(-21, 4.4, h.z + 2), lerp(17, 14, L.k), 1.05, .12, 44); sh(V(-22, 0, h.z), 30); }, [[0, 'pling', .35]]);
 // 17 «7 Bäckereien.»: vuelo a lo largo de la calle: un cartel «OMAS BÄCKEREI» tras otro, se cuentan hasta 7
-shot(wt('7', 1), 'R', null, L => { stadt(L, { bak: 1 }); const z = lerp(130, 30, easeInOut(L.k)); cm([-6, 11, z, -26, 9, z - 30, 50], [-6, 11, z, -26, 9, z - 30, 50], 0); const n = Math.min(7, 1 + Math.floor(L.k * 7.5));
-  badge('gold', n + ' BÄCKEREIEN', W * .5, H * .22, clamp(L.lt / .2)); sh(V(-10, 0, z - 20), 50); }, [[0, 'whoosh', .4], [.3, 'tick', .3], [.6, 'tick', .3], [.9, 'tick', .3]]);
+shot(wt('7', 1), 'R', null, L => { stadt(L, { bak: 1 }); const z = lerp(95, 42, easeInOut(L.k)); cm([-6, 11, z, -26, 9, z - 30, 50], [-6, 11, z, -26, 9, z - 30, 50], 0); const n = Math.min(7, 1 + Math.floor(L.k * 7.5));
+  badge('gold', n + (n === 1 ? ' BÄCKEREI' : ' BÄCKEREIEN'), W * .5, H * .22, clamp(L.lt / .2)); sh(V(-10, 0, z - 20), 50); }, [[0, 'whoosh', .4], [.3, 'tick', .3], [.6, 'tick', .3], [.9, 'tick', .3]]);
 // 18 «Der Postbote tanzt ihn»: el cartero baila delante de una puerta con la carta en la mano
 shot(wt('Der', 1), 'W', null, L => { use('HT'); setEnv('day', .45); day(); RAIN.push(.7); put(post, HTX + 1, 0, 8, .3); tanz(post, L, 4, { face: { expr: 'joy' } });
   onBody(post, 14, -.1, .12, 44, L.k, 12, .1); sh(V(HTX, 0, 6), 25); }, [[0, 'steps', .3], [.3, 'woo', .3]]);

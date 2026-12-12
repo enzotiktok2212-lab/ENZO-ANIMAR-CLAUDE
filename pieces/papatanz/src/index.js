@@ -326,8 +326,8 @@ shot(wt('una', 1, 12), 'S', null, L => { innen('OK', L); boden(GELDW, OKX, .7, 0
 shot(wt('Jetzt', 1), 'I', null, L => { stadt(L, { bak: 1 }); const h = FH.H[4]; put(oma, -21, 0, h.z + 2, 1.2); actuar(oma, L.lt, [[0, { aRx: 1.6, aRz: .2, aRe: .2, aLx: .3, aLz: -.5, aLe: 1.6 }]], { T: L.T }); cara(oma, L.T, { expr: 'smug', mouth: 'smirk' });
   orbit(V(-21, 4.4, h.z + 2), lerp(17, 14, L.k), 1.05, .12, 44); sh(V(-22, 0, h.z), 30); }, [[0, 'pling', .35]]);
 // 17 «7 Bäckereien.»: vuelo a lo largo de la calle: un cartel «OMAS BÄCKEREI» tras otro, se cuentan hasta 7
-shot(wt('7', 1), 'R', null, L => { stadt(L, { bak: 1 }); const z = lerp(130, 30, easeInOut(L.k)); cm([-6, 11, z, -26, 9, z - 30, 50], [-6, 11, z, -26, 9, z - 30, 50], 0); const n = Math.min(7, 1 + Math.floor(L.k * 7.5));
-  badge('gold', n + ' BÄCKEREIEN', W * .5, H * .22, clamp(L.lt / .2)); sh(V(-10, 0, z - 20), 50); }, [[0, 'whoosh', .4], [.3, 'tick', .3], [.6, 'tick', .3], [.9, 'tick', .3]]);
+shot(wt('7', 1), 'R', null, L => { stadt(L, { bak: 1 }); const z = lerp(95, 42, easeInOut(L.k)); cm([-6, 11, z, -26, 9, z - 30, 50], [-6, 11, z, -26, 9, z - 30, 50], 0); const n = Math.min(7, 1 + Math.floor(L.k * 7.5));
+  badge('gold', n + (n === 1 ? ' BÄCKEREI' : ' BÄCKEREIEN'), W * .5, H * .22, clamp(L.lt / .2)); sh(V(-10, 0, z - 20), 50); }, [[0, 'whoosh', .4], [.3, 'tick', .3], [.6, 'tick', .3], [.9, 'tick', .3]]);
 // 18 «Der Postbote tanzt ihn»: el cartero baila delante de una puerta con la carta en la mano
 shot(wt('Der', 1), 'W', null, L => { use('HT'); setEnv('day', .45); day(); RAIN.push(.7); put(post, HTX + 1, 0, 8, .3); tanz(post, L, 4, { face: { expr: 'joy' } });
   onBody(post, 14, -.1, .12, 44, L.k, 12, .1); sh(V(HTX, 0, 6), 25); }, [[0, 'steps', .3], [.3, 'woo', .3]]);
@@ -513,7 +513,7 @@ shot(wt('Ihren', 1, 65.8), 'F', null, L => { cueva(L); erinnerung(); pf(L, HOX, 
   cm([HOX - 4, 8, 16, HOX, 8, -5, 46], [HOX - 3, 8.5, 14, HOX, 8.5, -5, 44], L.k); }, [[0, 'flash', .3], [.1, 'shimmer', .4], [1.1, 'poof', .45]]);
 // 39 «Dann sah sie mich an.»: zoom lento a su cara gigante que baja la mirada hacia mí
 shot(wt('Dann', 1, 67.6), 'R', 'slow', L => { cueva(L); pf(L, HOX, 0, -6, .2, 2.4, 'idle', { thin: 1, pose: { arms: [[.3, .4, .3], [.3, -.4, .3]] }, face: { eyes: 'sad', mouth: 'flat', ly: -.4, lx: .2 } }); PF.body.rotation.x = .15;
-  const h = PF.face.getWorldPosition(V(0, 0, 0)); cm([h.x + 3, h.y - 4, h.z + 12, h.x, h.y - .5, h.z, 46], [h.x + 1.5, h.y - 1.5, h.z + 6, h.x, h.y - .4, h.z, 42], L.k); }, [[0, 'spin_whoosh', .3]]);
+  const h = PF.face.getWorldPosition(V(0, 0, 0)); cm([h.x + 3, h.y - 4, h.z + 12, h.x, h.y - .5, h.z, 46], [h.x + 2, h.y - 2, h.z + 8.5, h.x, h.y - .4, h.z, 42], L.k); }, [[0, 'spin_whoosh', .3]]);
 // 40 «Papa Fritas,» (canción): su cuerpo da un tirón y empieza a bailar otra vez sin querer
 shot(wt('Papa', 1, 68.6), 'B', null, L => { cueva(L); const k = clamp(L.lt / .4); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .3 + k * .7, face: { eyes: 'sad', mouth: 'frown' } }); tears(PF, L.T); chorro(L.T, 30);
   put(ich, HOX + 7, 0, 6, PI - .5); actuar(ich, L.lt, [[0, 'reach']], { T: L.T }); cara(ich, L.T, { expr: 'worried' }); cm([HOX - 3, 4, 22, HOX + 1, 6.5, -4, 48], [HOX - 2.5, 4, 20, HOX + 1, 6.5, -4, 48], L.k); }, [[0, 'whoosh_soft', .3], [.1, 'jolt', .4]]);
