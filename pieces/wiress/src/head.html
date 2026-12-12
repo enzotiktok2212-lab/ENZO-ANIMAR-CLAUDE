@@ -66,9 +66,9 @@ const ERA_LIST = SHOT_LIST.map(([t0, sc], i) => [t0, i + 1 < SHOT_LIST.length ? 
 const SHOT_T = Object.fromEntries(SHOT_LIST.map(([t, sc]) => [sc, t]));
 // the moments the sound lands on
 const CUE = {
-  kills: WAT('hat nie'), track: WAT('und das kapitol'), title: SHOT_T.titel49, attack: WAT('greifen spiegelbilder'), beetles: WAT('schicken'),
+  kills: WAT('hat nie'), track: WAT('getötet') - 0.2, title: SHOT_T.titel49, attack: WAT('greifen spiegelbilder'), beetles: WAT('schicken'),
   blind: WAT('einen einzigen'), climb: SHOT_T.klettert, stand: WAT('sie steht'), see: WAT('endlich'), ten: WAT('zehn'), jump: WAT('springt'),
-  head: WAT('kopf'), splash: WAT('see...'), cannon: WAT('nicht mehr auf') + 0.2, hover: WAT('das hovercraft'), kills0: WAT('null'), clock: WAT('uhr'),
+  head: WAT('kopf'), splash: SHOT_T.see + 0.45, cannon: WAT('nicht mehr auf') + 0.2, hover: WAT('das hovercraft'), kills0: WAT('null'), clock: WAT('uhr'),
 };
 // tributes left, as the story's clock
 function tribs() { const t = TT; return t < CUE.attack + 0.6 ? 24 : t < CUE.beetles ? 19 : t < SHOT_T.kaeferJagd + 0.5 ? 17 : t < SHOT_T.vorbei ? 13 : t < SHOT_T.zwei ? 6 : t < CUE.cannon ? 2 : 1; }

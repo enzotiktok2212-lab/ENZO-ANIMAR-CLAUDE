@@ -1,0 +1,10 @@
+{
+ "name": "wiress",
+ "title": "Wie Wiress die 49. Hungerspiele gewann",
+ "format": { "width": 1080, "height": 1920, "fps": 24, "duration": 118.67 },
+ "storyFormat": "lore short: hook (verbatim), the mirror arena, the puzzle, the blind spot, the final duel, the pay-off; a cut every ~2s on the voice",
+ "style": "cristal",
+ "voice": { "file": "voice/voice.wav", "music": -15 },
+ "review": { "safe": { "top": 240, "bottom": 420, "right": 140 }, "refs": {} },
+ "credits": "Sound effects: \"Oculus Audio Pack 01\" by Oculus VR, LLC, CC BY 4.0; editin-labs free-sound-effects-for-video, CC0; adbertiser-sfx, CC0."
+}
