@@ -11,6 +11,7 @@ function drawShot(i, target, t) {   // shot i at time t into a layer canvas (its
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#fff7ea'; ctx.fillRect(0, 0, W, H);
   const c = shotCam(i, TT);
+  CAM25 = { dx: c.to[0] - 540, dy: 0, z: c.z };
   ctx.translate(c.to[0], c.to[1]); ctx.rotate(c.rot); ctx.scale(c.z, c.z); ctx.translate(-c.p[0], -c.p[1]);
   DEFER = []; ERA_LIST[i][2](); const q = DEFER; DEFER = null;
   ctx.setTransform(1, 0, 0, 1, 0, 0); q.forEach((f) => f());

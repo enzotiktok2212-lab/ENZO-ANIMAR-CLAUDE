@@ -4,16 +4,30 @@
 //  constellations (Áries, Peixes), the telescope, the "ponto de Áries" marker + sky grid, the WhatsApp-style group
 //  chat, the GOL ticket phone, the grade paper "10", the van on the road, the mountain with the flag.
 // =====================================================================
-const ARI = '#e0403a', ARI2 = '#b82e2a';   // the sign colour
+const ARI = '#e0403a', ARI2 = '#b82e2a';
+   // the sign colour
 const RF_AGE = { 0: 'small', 6: 'small', 11: 'kid', 18: 'teen', 25: 'adult' };
-const RF = (age, o = {}) => ({ age: RF_AGE[age] || 'kid', skin: CB.skin.tan, hair: { style: 'messy', color: '#1d1412' }, focus: 'rf',
-  top: age >= 25 ? { type: 'shirt', color: ARI } : { type: 'hoodie', color: ARI },
-  pants: age >= 25 ? '#2f3e55' : '#4b5fa8', shoes: age < 18 ? '#ffffff' : '#ffd23f', key: 'rf' + age, ...o });
+// the new cast (2.5D look): Rafa (spiky hair with a red streak, freckles, the ♈ hoodie), his mum Clara (wavy auburn
+// hair, yellow headband, coral cardigan), Dr. Otávio (bald, grey moustache, coat + stethoscope), the teacher Dona Lu
+// (bob, red glasses, teal cardigan), the friends Bia (afro + headband), Leo (buzz cut + blue cap), Nina (blond
+// ponytail, freckles), Téo (auburn, glasses), aunt Zezé (flower bun) and uncle Jairo (bald, moustache, tie), the
+// astronomer Iara (grey braids, glasses).
+const RF = (age, o = {}) => ({ age: RF_AGE[age] || 'kid', skin: CB.skin.tan, hair: { style: 'spiky', color: '#2a1a14', streak: ARI }, freckles: true, iris: '#7a4a24', focus: 'rf',
+  top: age >= 18 ? { type: 'jacket', color: ARI, inner: '#fff7ea' } : { type: 'hoodie', color: ARI, patch: ARI_PATCH },
+  pants: age >= 25 ? '#2f3e55' : '#3b4f8f', shoes: age < 18 ? '#ffffff' : '#ffd23f', key: 'rf' + age, ...o });
 const heroA = (x, y, s, P) => personAt(x, y, s, P);
-const MEDICO = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'short', color: CB.hair.grey }, glasses: true, beard: CB.hair.grey, top: { type: 'shirt', color: '#ffffff' }, pants: '#7cc6d9', shoes: '#ffffff', key: 'med', focus: 'med', ...o });
-const MAE_A = (o = {}) => ({ age: 'adult', skin: CB.skin.tan, hair: { style: 'long', color: '#2a1a14' }, top: { type: 'dress', color: '#5bc0a8' }, key: 'maeA', ...o });
-const ASTRO = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'short', color: CB.hair.grey }, glasses: true, beard: '#d8d8d8', top: { type: 'shirt', color: '#5f7dd8' }, pants: '#2f3e55', key: 'astro', focus: 'astro', ...o });
-
+const MEDICO = (o = {}) => ({ age: 'adult', skin: CB.skin.brown, hair: { style: 'bald', color: '#cfc9c4' }, mustache: '#d8d2cc', glasses: '#3a3f4a', iris: '#3a2a1a', top: { type: 'coat', color: '#ffffff', inner: '#7cc6d9', steth: true }, pants: '#5a8fb0', shoes: '#ffffff', key: 'med', focus: 'med', ...o });
+const MAE_A = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'wavy', color: '#8a3a1e' }, headband: '#ffd23f', earrings: '#ffd23f', lashes: true, iris: '#3f7a4a', top: { type: 'cardigan', color: '#f28a5b', inner: '#fff3e0' }, pants: '#4a5a9a', key: 'maeA', ...o });
+const ASTRO = (o = {}) => ({ age: 'adult', skin: CB.skin.dark, hair: { style: 'braids', color: '#d8d2cc' }, glasses: '#ffd23f', lashes: true, earrings: '#9be3ff', top: { type: 'jacket', color: '#5f6fd8', inner: '#ffe9a8' }, pants: '#2f3e55', key: 'astro', focus: 'astro', ...o });
+const PROFA = (o = {}) => ({ age: 'adult', skin: CB.skin.tan, hair: { style: 'bob', color: '#3a2440' }, glasses: '#e0403a', lashes: true, earrings: '#ffffff', top: { type: 'cardigan', color: '#3fa89a', inner: '#fff3e0' }, pants: '#5a4a7a', key: 'prof', focus: 'prof', ...o });
+const TIA_Z = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'flowerbun', color: '#d8d0c8' }, glasses: '#b06ac0', lashes: true, top: { type: 'dress', color: '#b06ac0' }, key: 'tia', ...o });
+const TIO_J = (o = {}) => ({ age: 'adult', skin: CB.skin.dark, hair: { style: 'bald', color: '#3a2a20' }, mustache: '#2a1a14', top: { type: 'shirt', color: '#f2b84b', tie: '#3f6fd0' }, pants: '#2f3e55', key: 'tio', ...o });
+const FRIEND = (i, o = {}) => ({ age: 'kid', pants: '#3b4f8f', ...[
+  { skin: CB.skin.dark, hair: { style: 'afro', color: '#2a1a14' }, headband: '#ffd23f', lashes: true, iris: '#4a2a1a', top: { type: 'tee', color: '#ffb347', print: (x, y) => cbStar(x, y, 22, '#fff4e0') } },
+  { skin: CB.skin.brown, hair: { style: 'buzz', color: '#1d1412' }, cap: '#3f7fd0', top: { type: 'jacket', color: '#3fbf6a', inner: '#ffffff' } },
+  { skin: CB.skin.light, hair: { style: 'ponytail', color: '#e8b850', tie: '#ff5f8f' }, freckles: true, lashes: true, iris: '#3f7fd0', top: { type: 'hoodie', color: '#b89cff', patch: (x, y) => cbHeart(x, y, 12, '#ff5f8f') } },
+  { skin: CB.skin.tan, hair: { style: 'short', color: '#9b4a2a' }, glasses: '#3a3f4a', iris: '#4a7a3a', top: { type: 'tee', color: '#5bc0ff', print: (x, y) => { cbShape(cbP.ell(x, y, 22, 22), '#ffd23f', { flat: true, shade: 0, lw: 3 }); } } },
+][i % 4], key: 'fr' + i, ...o });
 // ---------------------------------------------------------------- the ♈ glyph (two curls meeting in a stem)
 function cbAriesGlyph(x, y, s, c = '#fff', w = 10) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);

@@ -26,7 +26,7 @@ const AMIGO = (i, o = {}) => ({ age: 'teen', pants: '#3b5f9e', ...[
   { skin: CB.skin.light, hair: { style: 'messy', color: CB.hair.blond }, top: { type: 'hoodie', color: '#ff9f43' } },
 ][i % 4], key: 'am' + i, ...o });
 const drip = (x, y, lt, seed = 0) => { const u = mod(lt * 1.3 + seed, 1); ctx.save(); ctx.globalAlpha = 1 - u; cbShape(cbP.ell(x, y + u * 90, 8, 12), '#9fd4ff', { flat: true, shade: 0, lw: 2.5 }); ctx.restore(); };
-const AMIGO_V = (i, o = {}) => AMIGO(i, o);
+const AMIGO_V = (i, o = {}) => FRIEND(i, o);
 
 
 const cryA = (t) => (t < 2.5 ? 0.55 + 0.45 * Math.abs(Math.sin(t * 5.5)) : 0);
@@ -52,7 +52,7 @@ function setMaternityA(lt) {
 // ---------------------------------------------------------------- 1 the hook: the baby in the ram beanie, crying
 scene('hookBaby', { z1: 1.15, ty: 930 }, (p, lt) => {
   const ck = cryA(lt), cry = ck > 0.35;
-  setMaternityA(lt);
+  setMaternity25(lt);
   cbCrib(540, FEET + 200, 1.7, false);
   const bx = 540 + Math.sin(lt * 50) * 5 * ck, by = 1120 - 10 * ck, s = 2.3;
   ctx.save(); ctx.translate(bx, by); ctx.scale(s, s);
@@ -66,21 +66,21 @@ scene('hookBaby', { z1: 1.15, ty: 930 }, (p, lt) => {
 });
 // 2 born on 21 March, the first day of Áries
 scene('born21', { z1: 1.0, z2: 1.25, closeKey: 'maeA' }, (p, lt) => {
-  setMaternityA(lt);
+  setMaternity25(lt);
   const d21 = cue(p, '21'), pri = cue(p, 'primeiro');
   cbCalendar(850, 600, 0.6, 21, { month: 'MARÇO', head: ARI, circle: clamp((lt - d21 + 0.05) / 0.5), rot: 0.06 });
   personAt(450, FEET + 40, 1.0, MAE_A({ eyes: 'happy', mouth: 'grin', arms: ['front', 'front'], lean: wig(lt, 2, 0.03), focus: 'maeA',
-    hold: (x, shY) => { ctx.save(); ctx.translate(0, shY + 120); ctx.scale(1.1, 1.1); cbBaby(0, 0, 1, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'happy', mouth: 'grin' }); ctx.restore(); cbRamBeanie(0, shY + 120 - 38 * 1.1, 58 * 1.1, 0); } }));
+    hold: (x, shY) => { ctx.save(); ctx.translate(0, shY + 150); ctx.scale(1.1, 1.1); cbBaby(0, 0, 1, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'happy', mouth: 'grin' }); ctx.restore(); cbRamBeanie(0, shY + 150 - 38 * 1.1, 58 * 1.1, 0); } }));
   cbHearts(450, 640, lt, 5);
   label('21 DE MARÇO', 540, 380, 56, inK(lt, d21 - 0.05, 0.25), ARI, '#fff', -0.04);
   label('1º DIA DE ÁRIES', 540, 480, 46, inK(lt, pri - 0.1, 0.25), CB.yellow, CB.line, 0.03);
 });
 // 3 everyone says Áries is impatient
 scene('impatientSay', { z1: 1.0, z2: 1.2 }, (p, lt) => {
-  setMaternityA(lt);
+  setMaternity25(lt);
   const im = cue(p, 'impaciente');
-  personAt(330, FEET + 130, 0.95, VO({ eyes: 'open', mouth: lt > im ? 'o' : 'smile', arms: ['cheek', 'down'], look: 0.7, focus: 'g', key: 'is1' }));
-  personAt(750, FEET + 130, 0.95, PAI_V({ eyes: lt > im ? 'wide' : 'open', mouth: 'wavy', arms: ['down', 'front'], look: -0.7, focus: 'g', key: 'is2' }));
+  personAt(330, FEET + 130, 0.95, TIA_Z({ eyes: 'open', mouth: lt > im ? 'o' : 'smile', arms: ['cheek', 'down'], look: 0.7, focus: 'g', key: 'is1' }));
+  personAt(750, FEET + 130, 0.95, TIO_J({ eyes: lt > im ? 'wide' : 'open', mouth: 'wavy', arms: ['down', 'front'], look: -0.7, focus: 'g', key: 'is2' }));
   cbDefer(() => { const k = inK(lt, 0.1, 0.25); if (k > 0) { ctx.save(); ctx.translate(540, 560 + Math.sin(lt * 4) * 6); ctx.scale(k, k); ctx.rotate(-0.04); cbShape(cbP.rr(-260, -60, 520, 120, 40), '#fff', { flat: true, shade: 0, lw: 6 }); cbText('TODO MUNDO DIZ…', 0, 16, 44, { color: CB.line }); ctx.restore(); } });
   bigTextS('IMPACIENTE!', 540 + shake(lt, im, 10, 6), 400, 100, inK(lt, im - 0.05, 0.25), { color: ARI, rot: -0.04 });
 });
@@ -98,10 +98,10 @@ scene('noWait', { z1: 1.0, z2: 1.3, ty: 980 }, (p, lt) => {
 });
 // 5 the doctor jokes: first of the zodiac… and right on time
 scene('doctorJoke', { z1: 1.0, z2: 1.25, closeKey: 'med' }, (p, lt) => {
-  setMaternityA(lt);
+  setMaternity25(lt);
   const pr = cue(p, 'primeiro'), ho = cue(p, 'hora');
   personAt(540, FEET + 120, 1.05, MEDICO({ eyes: lt > pr ? 'happy' : 'open', mouth: lt > pr ? 'grin' : 'smile', arms: ['front', 'front'], lean: wig(lt, 3, 0.03),
-    hold: (x, shY) => { ctx.save(); ctx.translate(0, shY + 130); cbBaby(0, 0, 1, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'happy', mouth: 'grin' }); ctx.restore(); cbRamBeanie(0, shY + 130 - 38, 58, 0); } }));
+    hold: (x, shY) => { ctx.save(); ctx.translate(0, shY + 190); cbBaby(0, 0, 1, { blanket: '#ffb4b0', skin: CB.skin.tan, eyes: 'happy', mouth: 'grin' }); ctx.restore(); cbRamBeanie(0, shY + 190 - 38, 58, 0); } }));
   say('PRIMEIRO DO ZODÍACO…', lt, pr, { y: 470, ty: 620, size: 50 });
   if (lt > ho - 0.1) cbDefer(() => { const st = clamp((lt - ho + 0.1) / 0.25); ctx.save(); ctx.translate(800, 720); ctx.rotate(0.18); const s = 2 - EZ.o3(st); ctx.scale(s, s); ctx.globalAlpha = clamp(st * 2); ctx.lineWidth = 12; ctx.strokeStyle = '#3fbf6a'; ctx.beginPath(); ctx.roundRect(-190, -62, 380, 124, 20); ctx.stroke(); cbText('PONTUAL!', 0, 26, 70, { color: '#3fbf6a', stroke: 0 }); ctx.restore(); });
   label('#1', 230, 720, 80, inK(lt, pr + 0.2, 0.25), ARI, '#fff', -0.1);
@@ -109,7 +109,7 @@ scene('doctorJoke', { z1: 1.0, z2: 1.25, closeKey: 'med' }, (p, lt) => {
 
 // ---------------------------------------------------------------- age cards
 scene('ageCard', { z1: 1.0, ty: 1040 }, (p, lt) => {
-  ({ 6: () => { setClass({ board: 'zodiac' }); setDesks(); }, 11: () => { setClass({}); setDesks(); }, 18: () => setRoad(lt), 25: () => setOffice(lt) }[p.age] || setHome)();
+  ({ 6: () => { setClass25(lt, { zodiac: true }); }, 11: () => { setClass25(lt); }, 18: () => setRoad(lt), 25: () => setOffice(lt) }[p.age] || setHome)();
   cbDefer(() => {
     const k = inK(lt, 0.0, 0.3);
     ctx.save(); ctx.translate(540, 520); ctx.scale(k, k); ctx.rotate(-0.04 + wig(lt, 5, 0.02));
@@ -126,60 +126,59 @@ scene('ageCard', { z1: 1.0, ty: 1040 }, (p, lt) => {
 
 // ---------------------------------------------------------------- 6: who presents first? the arm is up before the question ends
 scene('teacherAsks', { z1: 1.0, z2: 1.2, closeKey: 'prof' }, (p, lt) => {
-  setClass({ board: 'zodiac' });
+  setClass25(lt, { zodiac: true, desks: false });
   const qu = cue(p, 'quem');
   cbDefer(() => cbChalk(220, 380, 640, 180, ['APRESENTAÇÃO'], { chars: Math.floor(lt * 22), size: 70 }));
-  personAt(300, FEET + 120, 1.0, PROF({ eyes: 'open', mouth: 'o', arms: ['front', 'down'], look: 0.6, focus: 'prof' }));
-  [[660, 0], [880, 2]].forEach(([x, i]) => personAt(x, FEET + 170, 0.7, PRIMO(i, { eyes: 'wide', mouth: 'wavy', arms: ['down', 'down'], key: 'ta' + i })));
+  personAt(300, FEET + 120, 1.0, PROFA({ eyes: 'open', mouth: 'o', arms: ['front', 'down'], look: 0.6, focus: 'prof' }));
+  [[660, 0], [880, 2]].forEach(([x, i]) => personAt(x, FEET + 170, 0.7, FRIEND(i, { eyes: 'wide', mouth: 'wavy', arms: ['down', 'down'], key: 'ta' + i })));
   say('QUEM VAI PRIMEIRO?', lt, qu, { x: 540, y: 640, tx: 360, ty: 760, size: 52 });
 });
 scene('handUp', { z1: 1.05, z2: 1.35, ty: 1000 }, (p, lt) => {
-  setClass({ board: 'zodiac' }); setDesks();
+  setClass25(lt, { zodiac: true });
   const up = EZ.back(clamp((lt - 0.05) / 0.25)), fr = cue(p, 'frase');
   heroA(540, FEET + 130, 1.0, RF(6, { eyes: 'happy', mouth: 'grin', arms: up > 0.5 ? ['high', 'down'] : ['down', 'down'], lean: -0.05 * up }));
   if (up > 0.5) { ctx.save(); ctx.globalAlpha = 0.7; for (let i = 0; i < 3; i++) cbLine([[470 - i * 30, 900 + i * 50], [440 - i * 30, 980 + i * 50]], { w: 8, c: '#ffffff' }); ctx.restore(); }
-  personAt(230, FEET + 190, 0.66, PRIMO(1, { eyes: 'wide', mouth: 'o', arms: ['down', 'down'], look: 0.7, key: 'hu1' }));
-  personAt(860, FEET + 190, 0.66, PRIMO(0, { eyes: 'wide', mouth: 'o', arms: ['down', 'down'], look: -0.7, key: 'hu2' }));
+  personAt(230, FEET + 190, 0.66, FRIEND(1, { eyes: 'wide', mouth: 'o', arms: ['down', 'down'], look: 0.7, key: 'hu1' }));
+  personAt(860, FEET + 190, 0.66, FRIEND(0, { eyes: 'wide', mouth: 'o', arms: ['down', 'down'], look: -0.7, key: 'hu2' }));
   bigTextS('EU!', 540 + shake(lt, 0.1, 10, 6), 420, 150, inK(lt, 0.05, 0.2), { color: ARI, rot: -0.05 });
   label('…ANTES DO FIM DA FRASE', 540, 560, 42, inK(lt, fr - 0.5, 0.25), '#ffffff', CB.line, 0.03);
 });
 scene('nervousMinute', { z1: 1.0, z2: 1.2 }, (p, lt) => {
-  setClass({ board: 'zodiac' }); setDesks();
+  setClass25(lt, { zodiac: true });
   const vo = cue(p, 'você'), ou = cue(p, 'outros'), ma = cue(p, 'manhã');
   const relief = clamp((lt - ou + 0.2) / 0.3);
   cbStopwatch(540, 640, 0.8, Math.min(lt, ou) * 3);
   label(relief > 0 ? 'ELES: A MANHÃ INTEIRA' : 'VOCÊ: 1 MINUTO', 540, 400, 46, inK(lt, vo - 0.1, 0.25), relief > 0 ? '#ffffff' : CB.yellow, CB.line, -0.03);
   heroA(300, FEET + 140, 0.85, RF(6, { eyes: relief > 0 ? 'happy' : 'wide', mouth: relief > 0 ? 'grin' : 'wavy', arms: relief > 0 ? ['up', 'up'] : ['down', 'down'], look: 0.3 }));
   if (relief <= 0) cbSweat([300, 830], 70, lt);
-  [[680, 0], [880, 2]].forEach(([x, i], k) => { personAt(x, FEET + 170, 0.7, PRIMO(i, { eyes: relief > 0 ? 'teary' : 'open', mouth: relief > 0 ? 'wavy' : 'smile', arms: ['down', 'down'], look: -0.5, key: 'nm' + i })); if (relief > 0) cbSweat([x, 1000], 55, lt + k); });
+  [[680, 0], [880, 2]].forEach(([x, i], k) => { personAt(x, FEET + 170, 0.7, FRIEND(i, { eyes: relief > 0 ? 'teary' : 'open', mouth: relief > 0 ? 'wavy' : 'smile', arms: ['down', 'down'], look: -0.5, key: 'nm' + i })); if (relief > 0) cbSweat([x, 1000], 55, lt + k); });
   if (lt > ma - 0.1) cbClock(880, 600, 0.45, 8 + mod(lt * 6, 4), mod(lt * 300, 60), {});
 });
 
 // ---------------------------------------------------------------- 11: "mandão" → nobody organised → the tasks → everybody 10
 scene('bossy', { z1: 1.0, z2: 1.25, ty: 1000 }, (p, lt) => {
-  setClass({}); setDesks();
+  setClass25(lt);
   const ma = cue(p, 'mandão');
   heroA(540, FEET + 130, 1.0, RF(11, { eyes: 'open', mouth: lt > ma ? 'frown' : 'smile', brows: lt > ma ? 1 : 0, arms: ['hip', 'hip'] }));
-  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.8, AMIGO(i, { age: 'kid', eyes: 'open', mouth: 'o', arms: [k ? 'down' : 'front', k ? 'front' : 'down'], look: k ? -0.7 : 0.7, key: 'bo' + i })));
+  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.8, FRIEND(i, { age: 'kid', eyes: 'open', mouth: 'o', arms: [k ? 'down' : 'front', k ? 'front' : 'down'], look: k ? -0.7 : 0.7, key: 'bo' + i })));
   bigTextS('MANDÃO!', 540 + shake(lt, ma, 10, 6), 440, 120, inK(lt, ma - 0.05, 0.25), { color: ARI, rot: -0.04 });
 });
 scene('nobodyOrganizes', { z1: 1.0, z2: 1.2 }, (p, lt) => {
-  setClass({});
+  setClass25(lt);
   cbDefer(() => cbChalk(200, 360, 680, 220, ['TRABALHO EM GRUPO', 'QUEM ORGANIZA?'], { size: 58 }));
-  setDesks();
-  [[200, 0], [430, 1], [660, 2], [880, 3]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.72, AMIGO(i, { age: 'kid', eyes: k % 2 ? 'closed' : 'open', mouth: 'flat', arms: ['down', 'chin'], look: (k - 1.5) * 0.3, key: 'no' + i, tint: ['#99aaaa', 0.08] })));
+  [[200, 0], [430, 1], [660, 2], [880, 3]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.72, FRIEND(i, { age: 'kid', eyes: k % 2 ? 'closed' : 'open', mouth: 'flat', arms: ['down', 'chin'], look: (k - 1.5) * 0.3, key: 'no' + i, tint: ['#99aaaa', 0.08] })));
   const ni = cue(p, 'ninguém');
   label('NINGUÉM…', 540, 680, 60, inK(lt, ni - 0.1, 0.25), '#ffffff', CB.line, -0.03);
   for (let i = 0; i < 3; i++) { const u = mod(lt * 0.8 + i / 3, 1); ctx.save(); ctx.globalAlpha = (1 - u) * 0.7; cbText('cri cri', 200 + i * 300, 1000 - u * 80, 34, { color: '#5a6470', stroke: 0, weight: 700 }); ctx.restore(); }
 });
 scene('taskSplit', { z1: 1.0, z2: 1.25 }, (p, lt) => {
-  setClass({});
+  setClass25(lt, { desks: false });
   const lines = ['ANA: DESENHA', 'LUÍS: PESQUISA', 'BIA: ESCREVE', 'RAFA: APRESENTA'];
   const n = clamp(lt / 1.4) * 4;
   cbDefer(() => { cbShape(cbP.rr(180, 340, 720, 380, 18), '#8a6143', { bb: [340, 720], shade: 10 }); cbShape(cbP.rr(200, 360, 680, 340, 10), '#2f5d4a', { bb: [360, 700], shade: 0 });
     lines.forEach((L, i) => { if (i < n) cbText(L, 540, 430 + i * 78, 50, { color: i === 3 ? '#ffd23f' : '#f4f1e6', weight: 800 }); }); });
   heroA(540, FEET + 130, 1.0, RF(11, { eyes: 'happy', mouth: 'grin', arms: ['high', 'front'], lean: wig(lt, 4, 0.04) }));
-  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.8, AMIGO(i, { age: 'kid', eyes: 'happy', mouth: 'smile', arms: ['down', 'down'], look: k ? -0.7 : 0.7, key: 'ts' + i })));
+  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.8, FRIEND(i, { age: 'kid', eyes: 'happy', mouth: 'smile', arms: ['down', 'down'], look: k ? -0.7 : 0.7, key: 'ts' + i })));
 });
 scene('allTen', { z1: 1.0, z2: 1.2, ty: 1000 }, (p, lt) => {
   setRadial('#fff2c8', '#ffe0a0');
@@ -187,7 +186,7 @@ scene('allTen', { z1: 1.0, z2: 1.2, ty: 1000 }, (p, lt) => {
   cbGrade(540, 700, 1.1, clamp((lt - 0.05) / 0.35), -0.05);
   focusAt(540, 700, 220, 'grade');
   if (lt > de - 0.1) cbConfetti('ten', 40);
-  [[200, 0], [400, 1], [680, 2]].forEach(([x, i], k) => personAt(x, FEET + 170, 0.7, AMIGO(i, { age: 'kid', eyes: 'happy', mouth: 'shout', arms: ['high', 'high'], key: 'at' + i })));
+  [[200, 0], [400, 1], [680, 2]].forEach(([x, i], k) => personAt(x, FEET + 170, 0.7, FRIEND(i, { age: 'kid', eyes: 'happy', mouth: 'shout', arms: ['high', 'high'], key: 'at' + i })));
   heroA(880, FEET + 70, 0.8, RF(11, { eyes: 'happy', mouth: 'grin', arms: ['high', 'up'], focus: undefined }));
   bigTextS('DEZ PRA TODO MUNDO!', 540, 400, 76, inK(lt, de - 0.1, 0.25), { color: CB.yellow, rot: -0.03 });
 });
@@ -222,7 +221,7 @@ scene('groupBuys', { z1: 1.0, z2: 1.2, ty: 980 }, (p, lt) => {
   if (lt < co - 0.1) {
     setDark('#1d2350', '#2f3a6e');
     [[220, 0], [540, 1], [860, 2]].forEach(([x, i], k) => { const d = clamp((lt - no - k * 0.25) / 0.3);
-      personAt(x, FEET + 150, 0.8, AMIGO(i, { eyes: d > 0 ? 'wide' : 'open', mouth: d > 0 ? 'o' : 'smile', arms: ['front', 'down'], key: 'gb' + i,
+      personAt(x, FEET + 150, 0.8, FRIEND(i, { eyes: d > 0 ? 'wide' : 'open', mouth: d > 0 ? 'o' : 'smile', arms: ['front', 'down'], key: 'gb' + i,
         hold: (hx, shY) => cbGolPhone(0, shY + 150, 0.7, d, { ok: d > 0.5 }) })); });
     label('NA MESMA NOITE', 540, 420, 54, inK(lt, no - 0.15, 0.25), '#ffffff', CB.line, -0.03);
   } else {
@@ -281,7 +280,7 @@ scene('angryRam', { z1: 1.0, z2: 1.3, ty: 1000 }, (p, lt) => {
   const b = heroA(540, FEET + 130 + (angry ? Math.sin(lt * 50) * 4 : 0), 1.0, RF(25, { eyes: 'open', mouth: angry ? 'shout' : 'flat', brows: angry ? 1.5 : 0, arms: angry ? ['hip', 'hip'] : ['down', 'down'], tint: angry ? ['#ff4a3a', 0.12] : undefined }));
   if (angry) { const hk = EZ.back(clamp((lt - br + 0.2) / 0.3)); for (const sx of [-1, 1]) cbHorn(b.head[0] + sx * b.r * 0.95, b.head[1] - b.r * 0.55, b.r * 0.42 * hk, sx);
     for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const u = mod(lt * 1.6 + i / 3, 1); ctx.save(); ctx.globalAlpha = 1 - u; cbShape(cbP.ell(b.head[0] + sx * (b.r * 1.2 + u * 60), b.head[1] - b.r * 0.6 - u * 120, 20 + u * 24, 16 + u * 18), '#ffffff', { flat: true, shade: 0, lw: 3 }); ctx.restore(); } }
-  [[190, 0], [890, 1]].forEach(([x, i], k) => personAt(x, FEET + 160, 0.8, GERENTE({ eyes: 'wide', mouth: 'o', arms: ['front', 'front'], look: k ? -0.7 : 0.7, key: 'ar' + i, top: { type: 'shirt', color: ['#5f7dd8', '#3fbf6a'][i] } })));
+  [[190, 0], [890, 1]].forEach(([x, i], k) => personAt(x, FEET + 160, 0.8, FRIEND(i ? 3 : 1, { age: 'adult', eyes: 'wide', mouth: 'o', arms: ['front', 'front'], look: k ? -0.7 : 0.7, key: 'ar' + i })));
   label('ARIANO BRAVO', 540, 400, 56, inK(lt, br - 0.2, 0.25), ARI, '#fff', -0.04);
 });
 scene('friendsCalm', { z1: 1.0, z2: 1.25 }, (p, lt) => {
@@ -291,7 +290,7 @@ scene('friendsCalm', { z1: 1.0, z2: 1.25 }, (p, lt) => {
   cbStopwatch(540, 600, 0.7, clamp((lt - ci + 0.2) / 1.0) * TAU);
   label('5 MINUTOS', 540, 400, 56, inK(lt, ci - 0.1, 0.25), CB.yellow, CB.line, -0.03);
   heroA(540, FEET + 140, 0.95, RF(25, { eyes: calm > 0 ? 'happy' : 'open', mouth: calm > 0 ? 'grin' : 'frown', brows: calm > 0 ? 0 : 1, arms: calm > 0 ? ['wave', 'down'] : ['hip', 'hip'] }));
-  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.85, AMIGO(i, { age: 'adult', eyes: 'happy', mouth: 'smile', arms: [k ? 'down' : 'hip', k ? 'hip' : 'down'], look: k ? -0.7 : 0.7, key: 'fc' + i })));
+  [[200, 0], [880, 2]].forEach(([x, i], k) => personAt(x, FEET + 150, 0.85, FRIEND(i, { age: 'adult', eyes: 'happy', mouth: 'smile', arms: [k ? 'down' : 'hip', k ? 'hip' : 'down'], look: k ? -0.7 : 0.7, key: 'fc' + i })));
   say('TRANQUILO…', lt, 0.1, { x: 240, y: 760, tx: 220, ty: 900, size: 40 });
 });
 scene('firstToArrive', { z1: 1.0, z2: 1.2 }, (p, lt) => {
@@ -299,7 +298,7 @@ scene('firstToArrive', { z1: 1.0, z2: 1.2 }, (p, lt) => {
   cbRainH(lt);
   const ch = cue(p, 'chegar');
   const walk = EZ.o3(clamp(lt / 1.2));
-  personAt(700, FEET + 140, 0.95, AMIGO(1, { age: 'adult', eyes: walk > 0.9 ? 'happy' : 'teary', mouth: walk > 0.9 ? 'grin' : 'wavy', arms: ['down', 'cheek'], look: -0.7, key: 'fa1', focus: 'fa' }));
+  personAt(700, FEET + 140, 0.95, FRIEND(1, { age: 'adult', eyes: walk > 0.9 ? 'happy' : 'teary', mouth: walk > 0.9 ? 'grin' : 'wavy', arms: ['down', 'cheek'], look: -0.7, key: 'fa1', focus: 'fa' }));
   heroA(lerp(-120, 450, walk), FEET + 140 + Math.abs(Math.sin(lt * 9)) * -12 * (1 - walk), 0.95, RF(25, { eyes: 'happy', mouth: 'grin', arms: ['high', 'down'],
     hold: (x, shY) => cbUmbrella(20, shY + 10, 0.9, ARI, 1, 0.15) }));
   label('O PRIMEIRO A CHEGAR', 540, 410, 52, inK(lt, ch - 0.5, 0.25), '#ffffff', ARI, -0.03);
@@ -312,7 +311,7 @@ scene('mountainFlag', { z1: 1.0, z2: 1.2, ty: 800 }, (p, lt) => {
   const pr = cue(p, 'primeiro');
   heroA(520, 880, 0.7, RF(25, { eyes: 'happy', mouth: 'grin', arms: ['wave', 'high'], noShadow: true, lean: wig(lt, 3, 0.03) }));
   cbFlag(610, 880, 0.9, clamp((lt - pr + 0.3) / 0.6), lt);
-  [[240, 1500, 0], [400, 1640, 1], [780, 1600, 2]].forEach(([x, y, i]) => personAt(x, y, 0.7, AMIGO(i, { age: 'adult', eyes: 'happy', mouth: 'smile', arms: ['down', 'up'], look: x < 540 ? 0.6 : -0.6, key: 'mf' + i })));
+  [[240, 1500, 0], [400, 1640, 1], [780, 1600, 2]].forEach(([x, y, i]) => personAt(x, y, 0.7, FRIEND(i, { age: 'adult', eyes: 'happy', mouth: 'smile', arms: ['down', 'up'], look: x < 540 ? 0.6 : -0.6, key: 'mf' + i })));
   label('QUEM VAI PRIMEIRO?', 540, 400, 54, inK(lt, 0.05, 0.25), '#ffffff', CB.line, -0.03);
 });
 scene('itsYou', { z1: 1.05, z2: 1.3, ty: 900 }, (p, lt) => {
