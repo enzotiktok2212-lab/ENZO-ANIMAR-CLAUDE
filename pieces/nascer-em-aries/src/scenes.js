@@ -255,7 +255,7 @@ scene('astronomers', { z1: 1.0, z2: 1.0, ty: 1000 }, (p, lt) => {
   cbPointMark(512, 806, 0.9, clamp((lt - po + 0.15) / 0.3), { grid: clamp((lt - ce + 0.1) / 1.0) });
   cbTelescope(700, 1080, 0.8, -0.95);
   personAt(450, FEET + 120, 0.85, ASTRO({ eyes: lt > po ? 'happy' : 'closed', mouth: lt > po ? 'grin' : 'smile', arms: ['front', 'down'], look: 0.6, focus: 'iara' }));
-  label('«PONTO DE ÁRIES»', 540, 660, 46, inK(lt, po - 0.1, 0.25), '#fff3d6', CB.line, -0.03);
+  labelW('«PONTO DE ÁRIES»', 600, 720, 42, inK(lt, po - 0.1, 0.25), '#fff3d6', CB.line, -0.03);
   bigTextS('O CÉU INTEIRO SE MEDE DAQUI', 540, 390, 52, inK(lt, ce - 0.15, 0.25), { color: CB.yellow, rot: -0.02 });
 });
 scene('nowPisces', { z1: 1.0, z2: 1.2, ty: 900 }, (p, lt) => {

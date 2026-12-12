@@ -9,5 +9,5 @@ Roteiro: `episodios/signos/aries/`. Herói novo: Rafa (moletom vermelho). Props 
 - Cenas (`src/scenes.js`, `src/timeline.js`), `tools/check.mjs --stills` revisado.
 - Efeitos reais (`tools/sfx.py`), capa vertical e quadrada, `descricao.md`.
 
-## Falta
-- Render (`export.mjs`), mixagem (`tools/mix_dynamic.py`) e entrega.
+## Feito também
+- 2.5D (look25.js, sets25.js), legendas karaokê, render final em renders/entrega/nascer-em-aries.mp4 (não versionado).
