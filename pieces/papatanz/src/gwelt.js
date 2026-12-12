@@ -79,7 +79,7 @@ export function bus(par) { const g = G(par); const y = mat(0xf2c21a, { roughness
   return g; }
 
 // ---------- mesa de café con sombrilla ----------
-function cafeTisch(par, x, z, col) { const g = G(par, x, 0, z); cyl(1.8, 1.8, .2, mat(0xf4f4f0, { roughness: .4 }), 20, g, 0, 3.0, 0); cyl(.15, .15, 3, mat(0x3a3a3a, { metalness: .6 }), 8, g, 0, 1.5, 0); cyl(.9, .9, .1, mat(0x3a3a3a, { metalness: .6 }), 12, g, 0, .05, 0);
+export function cafeTisch(par, x, z, col) { const g = G(par, x, 0, z); cyl(1.8, 1.8, .2, mat(0xf4f4f0, { roughness: .4 }), 20, g, 0, 3.0, 0); cyl(.15, .15, 3, mat(0x3a3a3a, { metalness: .6 }), 8, g, 0, 1.5, 0); cyl(.9, .9, .1, mat(0x3a3a3a, { metalness: .6 }), 12, g, 0, .05, 0);
   cyl(.1, .1, 9, mat(0xeeeeee), 6, g, 0, 4.5, 0); const u = new THREE.Mesh(new THREE.ConeGeometry(5, 1.8, 10, 1, true), mat(col, { roughness: .8, side: THREE.DoubleSide })); u.position.y = 9; g.add(u);
   return g; }
 // taza de cacao con espuma (y vapor opcional desde main)
@@ -104,7 +104,7 @@ export function ketchup(par, s = 1) { const g = G(par); g.scale.setScalar(s); co
   const pts = [[0, 0], [.95, 0], [1.0, .2], [1.0, 2.6], [.85, 3.3], [.45, 4.2], [.38, 4.9], [0, 4.9]].map(([x, y]) => new THREE.Vector2(x, y)); const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), red); b.castShadow = true; g.add(b);
   cyl(.42, .42, .55, mat(0xf8f8f8, { roughness: .4 }), 18, g, 0, 5.15, 0);
   const lb = textPlane(1.7, 1.5, 170, 150, (c, w, h) => { c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(w * .1, h * .08); c.lineTo(w * .9, h * .08); c.lineTo(w * .98, h * .5); c.lineTo(w * .5, h * .98); c.lineTo(w * .02, h * .5); c.closePath(); c.fill(); c.strokeStyle = '#1a6a2a'; c.lineWidth = 5; c.stroke();
-    c.fillStyle = '#1a1a1a'; c.font = `700 44px ${FONT}`; c.textAlign = 'center'; c.fillText('HEINZ', w / 2, h * .42); c.fillStyle = '#c8121a'; c.font = `700 24px ${FONT}`; c.fillText('TOMATO KETCHUP', w / 2, h * .62); });
+    c.fillStyle = '#1a1a1a'; c.font = `700 44px ${FONT}`; c.textAlign = 'center'; c.fillText('KETCHUP', w / 2, h * .42); c.fillStyle = '#c8121a'; c.font = `700 24px ${FONT}`; c.fillText('TOMATE', w / 2, h * .62); });
   lb.position.set(0, 1.9, 1.02); g.add(lb); return g; }
 // saco de dinero con «$»
 export function geldSack(par, s = 1) { const g = G(par); g.scale.setScalar(s); const m = mat(0xc8a060, { roughness: .9 }); const b = sphere(1.3, m, g, 0, 1.3, 0, 16, 12); b.scale.set(1, 1.05, .9); cyl(.35, .6, .7, m, 10, g, 0, 2.6, 0); const t = new THREE.Mesh(new THREE.TorusGeometry(.42, .1, 6, 14), mat(0xd8b040, { metalness: .8, roughness: .3 })); t.rotation.x = PI / 2; t.position.y = 2.45; g.add(t);
@@ -140,7 +140,7 @@ export function frittenhausen(scene, M) { const g = G(scene);
   const B = berg(g);
   mountains(g, 0, -300, 1100, 5);
   return { g: shade(g), H, CAFE, SALZ, HALT, TOR, B }; }
-function bunting(par, a, b, n, sag = 2) { const g = G(par); const p = k => new THREE.Vector3(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * PI) * sag, a[2] + (b[2] - a[2]) * k);
+export function bunting(par, a, b, n, sag = 2) { const g = G(par); const p = k => new THREE.Vector3(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k - Math.sin(k * PI) * sag, a[2] + (b[2] - a[2]) * k);
   const cur = new THREE.CatmullRomCurve3(Array.from({ length: 16 }, (_, i) => p(i / 15))); g.add(new THREE.Mesh(new THREE.TubeGeometry(cur, 30, .06, 5), mat(0xf4f0e8)));
   const sh = new THREE.Shape(); sh.moveTo(-.8, 0); sh.lineTo(.8, 0); sh.lineTo(0, -1.9); sh.closePath(); const geo = new THREE.ShapeGeometry(sh);
   for (let i = 0; i < n; i++) { const q = p((i + .5) / n); const f = new THREE.Mesh(geo, mat([0xffd23f, 0xd8282a, 0xf6f0e0][i % 3], { roughness: .7, side: THREE.DoubleSide })); f.position.copy(q); f.lookAt(q.x + (b[2] - a[2]), q.y, q.z - (b[0] - a[0])); g.add(f); }
@@ -176,7 +176,7 @@ export function gipfel(scene, X) { const g = G(scene, X);
   return { g: shade(g), HP }; }
 
 // pueblo en miniatura muy abajo (casitas instanciadas de colores)
-function miniTown(par, x0, z0, s = 1) { const n = 260, r = RNG(3); const geo = new THREE.BoxGeometry(1, 1, 1); const wall = new THREE.InstancedMesh(geo, mat(0xffffff, { roughness: .9 }), n), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(.8, .7, 4), mat(0xffffff, { roughness: .8 }), n);
+export function miniTown(par, x0, z0, s = 1) { const n = 260, r = RNG(3); const geo = new THREE.BoxGeometry(1, 1, 1); const wall = new THREE.InstancedMesh(geo, mat(0xffffff, { roughness: .9 }), n), roof = new THREE.InstancedMesh(new THREE.ConeGeometry(.8, .7, 4), mat(0xffffff, { roughness: .8 }), n);
   const o = new THREE.Object3D(), c = new THREE.Color();
   for (let i = 0; i < n; i++) { const a = r() * 6.283, d = 30 + r() * 240; const x = x0 + Math.cos(a) * d * s, z = z0 + Math.sin(a) * d * .7 * s, w = (6 + r() * 5) * s, h = (6 + r() * 6) * s;
     o.position.set(x, h / 2, z); o.scale.set(w, h, w * .8); o.rotation.set(0, r() * 3, 0); o.updateMatrix(); wall.setMatrixAt(i, o.matrix); c.setHex([0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0][i % 6]); wall.setColorAt(i, c);

@@ -4,3 +4,4 @@ Referencia 12-12 (Petryk, conejo que paga 1 $). Cambio del usuario: **bailar el 
 - [x] voz (92 s) → prep_audio .055 → voz-eleven 85,1 s → insertar_original.py (canción tras la frase y en cada baile; versión triste o6_triste = asetrate .85) → voz-sin-silencios 122,7 s, words.json, insertos.json
 - [ ] prueba de audio aprobada por el usuario
 - [ ] mundo y planos (src/p/a-d.js), revisión, mezcla, render
+- Usuario (12-12): **que siga lloviendo euros** → lluvia de billetes de euro en casi todos los planos de exterior (como el original), incluido el final.

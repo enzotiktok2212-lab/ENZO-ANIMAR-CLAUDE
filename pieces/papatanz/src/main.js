@@ -1,6 +1,6 @@
-// GOLDBERG — «In dieser Stadt steht ein gigantischer Berg, der nur aus Papa Fritas gemacht ist.» Dentro hay UNA Papa Frita dorada de mil millones.
-// Subo con un saco de sal; nadie me hace caso; en la cima la dorada me susurra «Papa Frita…» y canta… y detrás hay otra dorada.
-// Motor de LINIE/EXGLAS (HDRI, nubes, PBR). Mundo en gwelt.js, reparto en gbvolk.js, Papa Fritas en lhasen.js. Planos en src/p/*.js; armar.py → src/index.js.
+// PAPATANZ — «In dieser Stadt bekommst du jedes Mal, wenn du den Papa-Frita-Tanz tanzt, 1 Euro.» El dinero cae del cielo… y lo paga Papa Frita, flaca, en su cueva del Hügel.
+// Devuelvo 1 €, todos devuelven lo suyo, un río de euros sube la colina; nueva regla: quien baila le da 1 € a ella. Lluvia de euros en casi todos los planos.
+// Motor de GOLDBERG/LINIE (HDRI, nubes, PBR). Mundo en pwelt.js, Papa Frita en lhasen.js. Planos en src/p/*.js; armar.py → src/index.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
@@ -10,17 +10,25 @@ import { FONT, txt } from './props.js';
 import { makeExtra } from './ecast.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
 import { setLights, LITWIN } from './xwelt.js';
-import { frittenhausen, ladera, gipfel, potHeap, salzSack, ketchup, geldSack, tasse, bus, fensterKasten, glowT, raysT, schild, BZ, BR, BH } from './gwelt.js';
+import { ketchup, tasse, glowT, raysT, schild } from './gwelt.js';
+import { tanzhausen, ladera2, gipfel2, hoehle2, ballon, salzstreuer, kissen, geldBoden, geldHaufen, euroT, geldT, HZ, HR, HH } from './pwelt.js';
+import { omaKueche, haustuer, apfelkuchen } from './xwelt.js';
+import { kueche, klasse, zimmer, bad } from './svsets.js';
+import { schule } from './nsets.js';
+import { stage as buehne } from './asets.js';
+import { fountain } from './props.js';
+import { makeOmaG, makeLuca } from './lvolk.js';
+import { makePostbote } from './zcast.js';
+import { makeMayor } from './gvolk.js';
 import { kartoffel } from './lhasen.js';
 import { makeIch } from './lvolk.js';
-import { makeAlter, makeJale, makePoekel, rucksack, schaufel } from './gbvolk.js';
 import { glowM } from './nsets.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 89.6, U = W / 720;
+const DUR = 123.2, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -50,46 +58,50 @@ const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] ||
 const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pbrMat('medieval_red_brick', 3, { color: 0xe0b8a8 })],
   plaster: [0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0].map(c => mat(c, { roughness: .85 })), stone: mat(0xa8a49c, { roughness: .85 }),
   roof: await pbrMat('red_slate_roof_tiles_01', 4), roofCu: mat(0x5aa08a, { roughness: .6, metalness: .3 }), cobble: await pbrMat('cobblestone_square', 30), pavers: await pbrMat('square_pavers', 12) };
-const FH = frittenhausen(scene, XM); const LAX = 4000, GIX = 7000; const LA = ladera(scene, LAX), GI = gipfel(scene, GIX);
-const FK = fensterKasten(scene);
-const SETS = { FH: FH.g, LA: LA.g, GI: GI.g };
+const FH = tanzhausen(scene, XM); const LAX = 4000, GIX = 7000, HOX = 10000; const LA = ladera2(scene, LAX), GI = gipfel2(scene, GIX), HO = hoehle2(scene, HOX);
+const STG = buehne(FH.g, 0, -207); const FON = fountain(FH.g, -34, -192);
+const MEER = geldBoden(FH.g, 1600, 1600, 160); MEER.position.set(0, 12, -100); MEER.visible = false;
+const OKX = 13000, HTX = 16000, ZIX = 19000, BAX = 22000, KUX = 25000, KLX = 28000, SCX = 31000;
+const OK = omaKueche(scene, OKX), HT = haustuer(scene, HTX, XM), ZI = zimmer(scene, ZIX, '#7ab0e8', '#6aa0d8', 'ich'), BA = bad(scene, BAX), KU = kueche(scene, KUX), KL = klasse(scene, KLX), SC = schule(scene, SCX);
+const SETS = { FH: FH.g, LA: LA.g, GI: GI.g, HO: HO.g, OK: OK.g, HT: HT.g, ZI: ZI.g, BA: BA.g, KU: KU.g, KL: KL.g, SC: SC.g };
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
-const ich = makeIch(scene), alt = makeAlter(scene), jale = makeJale(scene), poekel = makePoekel(scene);
-kitFace(ich, 'hero'); kitFace(alt, 'mustache'); kitFace(jale, 'girl'); kitFace(poekel, 'mustache');
-const RUCK = rucksack(ich);
-const EX = Array.from({ length: 22 }, (_, i) => makeExtra(scene, i + 60)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
-const CR = EX; const MAIN = [ich, alt, jale, poekel]; const POOL = [...MAIN, ...EX];
-const JSCH = schaufel(jale.aR.hand); JSCH.position.set(0, -.6, .3); JSCH.rotation.set(.3, 0, 0); JSCH.visible = false;
-const SCH = EX.slice(0, 8).map(c => { const s = schaufel(c.aR.hand); s.position.set(0, -.6, .3); s.rotation.set(.3, 0, 0); s.visible = false; return s; });
+const ich = makeIch(scene), oma = makeOmaG(scene), post = makePostbote(scene), lukas = makeLuca(scene), bm = makeMayor(scene);
+kitFace(ich, 'hero'); kitFace(oma, 'plain'); kitFace(post, 'mustache'); kitFace(lukas, 'kid'); kitFace(bm, 'mustache');
+const EX = Array.from({ length: 24 }, (_, i) => makeExtra(scene, i + 60)); EX.forEach((c, i) => kitFace(c, ['girl', 'plain', 'girl', 'hero', 'girl', 'mustache'][i % 6]));
+const CR = EX; const MAIN = [ich, oma, post, lukas, bm]; const POOL = [...MAIN, ...EX];
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- Papa Fritas ----------
-const PF = kartoffel(scene, { seed: 3, salt: 1, scale: 1 });
+const PF = kartoffel(scene, { seed: 3, salt: 1, scale: 1 }); PF.head = PF.face;
 const KCOL = ['#e8b464', '#d8a058', '#f0c47a', '#c89050', '#e8c070'], KHAT = [null, 'beret', 'straw', 'bandana', null, null], SNK = [[0x7a5ad8, 0xffffff], [0xd82a2a, 0xffffff], [0x2a8ad8, 0xffffff], [0x3ab85a, 0xffffff], [0xf6d02a, 0x1a1a1a]];
 const KARTS = Array.from({ length: 30 }, (_, i) => kartoffel(scene, { col: KCOL[i % 5], seed: 40 + i, hat: KHAT[i % 6], sneak: SNK[i % 5], cloth: i % 3 ? undefined : false }));
-// la dorada (y la segunda dorada del final): oro pulido que brilla
-function vergolden(k) { const gm = new THREE.MeshStandardMaterial({ color: 0xf4b41a, metalness: .6, roughness: .24, emissive: 0x9a5c00, emissiveIntensity: .7 }), gl = new THREE.MeshStandardMaterial({ color: 0xfff0b0, metalness: .5, roughness: .2, emissive: 0xd8a020, emissiveIntensity: .6 });
-  const inFace = o => { for (let p = o.parent; p; p = p.parent) if (p === k.face) return true; return false; }, inMouth = o => { for (let p = o; p; p = p.parent) if (p === k.mouth) return true; return false; };
-  k.root.traverse(o => { if (!o.isMesh) return; const c = o.material.color; if (!c) return; const hsl = {}; c.getHSL(hsl); if (inMouth(o) || (hsl.l < .2 && hsl.s < .9) || (inFace(o) && !o.material.map)) return; if (o.material.map || (hsl.h > .05 && hsl.h < .16 && hsl.s > .3) || (hsl.l > .85)) o.material = hsl.l > .85 ? gl : gm; });
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT(), color: 0xffd860, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 })); halo.scale.setScalar(14); halo.position.y = 3.4; k.root.add(halo); k.halo = halo; return k; }
-const GOLD = vergolden(kartoffel(scene, { col: '#f6c832', seed: 99, cloth: false, sneak: [0xffd23f, 0xfff4c0], sprouts: [[-.3, .3], [0, 0], [.32, -.3]] }));
-const GOLD2 = vergolden(kartoffel(scene, { col: '#f6c832', seed: 98, cloth: false, sneak: [0xffd23f, 0xfff4c0] }));
-const CRE = [PF, ...KARTS, GOLD, GOLD2];
+const CRE = [PF, ...KARTS];
 CRE.forEach(c => { c.base = c.spec.scale; c.root.visible = false; outline(c.root, OC * .8); });
 const csc = (c, s) => { c.root.scale.setScalar(s); c.spec.scale = s; return c; };
 const putC = (c, x, y, z, ry = 0, s = c.base) => { c.root.visible = true; c.root.position.set(x, y, z); c.root.rotation.set(0, ry, 0); csc(c, s); return c; };
 // ---------- atrezo ----------
 const PROPS = [];
 function P_(o) { if (!o.parent) scene.add(o); PROPS.push(o); return o; }
-PROPS.push(FK);
-const SACK = P_(salzSack(scene)), KETCH = P_(ketchup(scene)), GELD = P_(geldSack(scene)), BUS = P_(bus(scene));
-const TASSEN = Array.from({ length: 6 }, () => P_(tasse(scene)));
-const HANDSALZ = P_(new THREE.Group()); { const m = mat(0xffffff, { roughness: .2, emissive: 0xffffff, emissiveIntensity: .3 }); const r = RNG(4); for (let i = 0; i < 60; i++) box(.09, .09, .09, m, 0, HANDSALZ, (r() - .5) * .8, r() * .35, (r() - .5) * .8); sphere(.4, mat(0xf4f4f4, { roughness: .9 }), HANDSALZ, 0, 0, 0, 10, 6).scale.y = .4; }
+const KETCH = P_(ketchup(scene)), KETCH2 = P_(ketchup(scene)), KETCH3 = P_(ketchup(scene)), STREU = P_(salzstreuer(scene)), KISS = P_(kissen(scene)), KISSG = P_(kissen(scene, 1, true)), BALL = P_(ballon(scene));
+const KUCHEN = Array.from({ length: 3 }, () => P_(apfelkuchen(scene))); const TASSEN = Array.from({ length: 3 }, () => P_(tasse(scene)));
+const HAUF = Array.from({ length: 4 }, () => P_(geldHaufen(scene, 3, 2.2)));
+const GELDW = P_(geldBoden(scene, 60, 60, 6));   // suelo de dinero suelto (habitaciones, escuela)
+const WANNE = P_(new THREE.Group()); { const wh = mat(0xffffff, { roughness: .15 }); box(9, 2.6, 4.6, wh, .5, WANNE, 0, 1.3, 0); box(8.2, .2, 3.8, mat(0x8ad8f8, { roughness: .05, transparent: true, opacity: .85 }), .1, WANNE, 0, 2.45, 0); const r = RNG(8); for (let i = 0; i < 26; i++) sphere(.35 + r() * .35, mat(0xffffff, { roughness: .6 }), WANNE, (r() - .5) * 7.4, 2.6, (r() - .5) * 3, 8, 6); }
+// moneda de 1 € gigante (bimetálica)
+const MUENZE = P_(new THREE.Group()); { const t = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#e8c860'; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, 7); c.fill(); c.fillStyle = '#d8dce4'; c.beginPath(); c.arc(w / 2, h / 2, w * .34, 0, 7); c.fill(); c.strokeStyle = '#9a8030'; c.lineWidth = 6; c.stroke(); c.fillStyle = '#3a3a44'; c.font = `700 120px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('1', w / 2, h / 2 - 8); c.font = `700 44px ${FONT}`; c.fillText('EURO', w / 2, h / 2 + 62); });
+  const m = new THREE.MeshStandardMaterial({ map: t, metalness: .7, roughness: .25 }), e = new THREE.MeshStandardMaterial({ color: 0xc8a040, metalness: .8, roughness: .3 }); const cy_ = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .14, 40), [e, m, m]); cy_.rotation.x = PI / 2; MUENZE.add(cy_); }
+// suelo de billetes en horizontal
+const boden = (o, x, y, z, s = 1) => { show(o, x, y, z, 0, s); o.rotation.x = -PI / 2; return o; };
+const SCHEIN = P_(new THREE.Mesh(new THREE.PlaneGeometry(1.6, .8), new THREE.MeshStandardMaterial({ map: euroT(4), side: THREE.DoubleSide, roughness: .7 })));
 // billetes que llueven (InstancedMesh, siempre en la escena; se colocan con moneyRain)
-const BILLT = canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#7ad07a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2a7a3a'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); c.fillStyle = '#2a7a3a'; c.font = `700 40px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', w / 2, h / 2 + 2); c.beginPath(); c.arc(22, h / 2, 10, 0, 7); c.arc(w - 22, h / 2, 10, 0, 7); c.fill(); });
-const BILLS = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.6, .8), new THREE.MeshStandardMaterial({ map: BILLT, side: THREE.DoubleSide, roughness: .7 }), 140); BILLS.frustumCulled = false; scene.add(BILLS);
-function moneyRain(c, T, n = 140, sx = 20, sz = 12, h = 22) { const o = new THREE.Object3D(); for (let i = 0; i < 140; i++) { if (i >= n) { o.position.set(0, -999, 0); o.scale.setScalar(.001); } else { const r = RNG(i * 13 + 7); const y = h - ((T * (2.5 + r() * 2) + r() * h) % h); o.position.set(c.x + (r() - .5) * sx + Math.sin(T * 2 + i) * .8, c.y + y, c.z + (r() - .5) * sz); o.rotation.set(T * 3 + i, T * 2 + i * .7, Math.sin(T * 4 + i) * .8); o.scale.setScalar(1); } o.updateMatrix(); BILLS.setMatrixAt(i, o.matrix); } BILLS.instanceMatrix.needsUpdate = true; }
+const BILLS = Array.from({ length: 5 }, (_, k) => { const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.6, .8), new THREE.MeshStandardMaterial({ map: euroT(k), side: THREE.DoubleSide, roughness: .7 }), 60); m.frustumCulled = false; scene.add(m); return m; });
+// lluvia de euros: n billetes en una caja de sx × sz centrada en c, cayendo desde h
+let CULL = 0;
+function moneyRain(c, T, n = 140, sx = 20, sz = 12, h = 22) { const o = new THREE.Object3D(); for (let i = 0; i < 300; i++) { const m = BILLS[i % 5], j = Math.floor(i / 5); if (j >= 60) continue; if (i >= n) { o.position.set(0, -999, 0); o.scale.setScalar(.001); } else { const r = RNG(i * 13 + 7); const y = h - ((T * (2.5 + r() * 2) + r() * h) % h); o.position.set(c.x + (r() - .5) * sx + Math.sin(T * 2 + i) * .8, c.y + y, c.z + (r() - .5) * sz); o.rotation.set(T * 3 + i, T * 2 + i * .7, Math.sin(T * 4 + i) * .6); o.scale.setScalar(CULL && o.position.distanceTo(camera.position) < CULL ? .001 : 1); } o.updateMatrix(); m.setMatrixAt(j, o.matrix); } BILLS.forEach(m => m.instanceMatrix.needsUpdate = true); }
+// billetes que vuelan por una curva (río de euros, chorro de la cueva): f(i, T) → [x, y, z, s]
+function billsAlong(n, T, f) { const o = new THREE.Object3D(); for (let i = 0; i < 300; i++) { const m = BILLS[i % 5], j = Math.floor(i / 5); if (j >= 60) continue; if (i >= n) { o.position.set(0, -999, 0); o.scale.setScalar(.001); } else { const p = f(i, T); o.position.set(p[0], p[1], p[2]); o.rotation.set(T * 4 + i, T * 3 + i * .7, Math.sin(T * 5 + i) * .8); o.scale.setScalar(p[3] ?? 1); } o.updateMatrix(); m.setMatrixAt(j, o.matrix); } BILLS.forEach(m => m.instanceMatrix.needsUpdate = true); RAIN.length = 0; BILLSUSED = 1; }
+let BILLSUSED = 0;
 const COINS = Array.from({ length: 24 }, (_, i) => { const m = cyl(.5, .5, .1, mat(0xffc830, { metalness: .9, roughness: .2, emissive: 0x6a4a00, emissiveIntensity: .4 }), 18, scene, 0, 0, 0); return P_(m); });
 function coinBurst(c, T0, T, n = 24) { COINS.forEach((m, i) => { if (i >= n) return; const t = T - T0; if (t < 0) return; const r = RNG(i * 5 + 2); m.visible = true; const a = r() * 6.283, v = 4 + r() * 6; const y = Math.max(.05, c.y + 2 + (6 + r() * 5) * t - 9.8 * t * t); m.position.set(c.x + Math.cos(a) * v * Math.min(t, 1.4), y, c.z + Math.sin(a) * v * Math.min(t, 1.4)); m.rotation.set(t * 9 + i, t * 4, i); }); }
 // cristales rotos (sin uso), confeti, polvo, sudor, lágrimas
@@ -100,9 +112,6 @@ const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { rou
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
 // destellos 3D (rayos) junto a la dorada
 const RAYS = P_(new THREE.Sprite(new THREE.SpriteMaterial({ map: raysT(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
-// sal que cae (cristalitos)
-const SALT = Array.from({ length: 50 }, () => P_(box(.12, .12, .12, mat(0xffffff, { roughness: .1, emissive: 0xffffff, emissiveIntensity: .5 }), 0, scene, 0, 0, 0)));
-function saltFall(c, T, n = 50, sx = 3, sz = 3, h = 6) { SALT.forEach((m, i) => { if (i >= n) return; const r = RNG(i * 7 + 3); m.visible = true; const y = h - ((T * (3 + r() * 2) + r() * h) % h); m.position.set(c.x + (r() - .5) * sx, c.y + y, c.z + (r() - .5) * sz); m.rotation.set(T * 5 + i, T * 3, 0); }); }
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
@@ -116,8 +125,8 @@ function inside(h = 1.0, fill = 50) { MODE = 'in'; NUBEN.group.visible = false; 
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const k in SETS) SETS[k].visible = false; for (const c of CRE) { c.root.visible = false; csc(c, c.base); c.root.rotation.set(0, 0, 0); } SCH.forEach(x => x.visible = false); JSCH.visible = false; RAYS.visible = false; RUCK.visible = true; moneyRain(V(0, -999, 0), 0, 0); GOLD.halo.visible = GOLD2.halo.visible = true; HUD = null; FX2D.length = 0; FACES.length = 0;
-  FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.2; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; BIRDSON = 1; SHAKE = 0; DOF = 1; day(); }
+  for (const k in SETS) SETS[k].visible = false; for (const c of CRE) { c.root.visible = false; csc(c, c.base); c.root.rotation.set(0, 0, 0); } RAYS.visible = false; moneyRain(V(0, -999, 0), 0, 0); BILLSUSED = 0; FH.BAK.visible = false; FH.GB.visible = false; MEER.visible = false; PF.body.scale.set(1, 1, 1); HO.lamp.intensity = 0; HUD = null; FX2D.length = 0; FACES.length = 0;
+  FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.2; SATO = null; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; BIRDSON = 1; SHAKE = 0; DOF = 1; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -193,17 +202,30 @@ const drawHUD = () => {}; const updFlags = () => {};
 const norm_ = w => w.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
 // tiempo de inicio de la n-ésima palabra que empieza por `w` (desde el segundo `after`)
 const wt = (w, n = 1, after = 0) => { const q = norm_(w); let k = 0; for (const x of WORDS) { if (x[0] < after - .01) continue; if (norm_(x[2]).startsWith(q)) { k++; if (k === n) return +(x[0] - .02).toFixed(3); } } throw new Error('wt: ' + w + ' ' + n); };
-// el pueblo: hora del día y el Berg (sus patatas se mueven)
-function stadt(L, o = {}) { use('FH'); FH.B.HP.userData.upd(L.T, o.heap ?? 'bob'); FH.B.glow.visible = !!o.glint; if (o.glint) FH.B.glow.scale.setScalar(o.glint * (40 + Math.sin(L.T * 9) * 8));
+// el pueblo: hora del día; o.rain: lluvia de euros (1 = normal; {n, d}); o.geld: altura del suelo de dinero en la calle; o.meer: mar de dinero
+function stadt(L, o = {}) { use('FH'); FON.userData.update?.(L.T); if (o.bak) FH.BAK.visible = true; if (o.geld != null) { FH.GB.visible = true; FH.GB.position.y = o.geld; } if (o.meer != null) { MEER.visible = true; MEER.position.y = o.meer; }
   if (o.night) { setEnv('night', .35); night(34); renderer.toneMappingExposure = 1.0; TINT = 'rgba(14,18,72,.22)'; sun.intensity *= .5; setLights(1.6); }
-  else { setLights(0); if (o.morning) { setEnv('day', .45); day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else if (o.dusk) { setEnv('eve', .45); dusk(); } else { setEnv('day', .45); day(); } } }
-// la ladera: o.day 0..3 → luz de mañana / mediodía / atardecer / noche
-function hang(L, o = {}) { use('LA'); LA.HP.userData.upd(L.T, o.heap ?? 'bob'); LA.HP2.userData.upd(L.T, 'still');
-  if (o.dusk) { setEnv('eve', .45); dusk(); } else if (o.night) { setEnv('night', .35); night(30); TINT = 'rgba(14,18,72,.18)'; } else { setEnv('open', .45); day(); } }
-function gipf(L, o = {}) { use('GI'); GI.HP.userData.upd(L.T, o.heap ?? 'bob'); setEnv('open', .45); day(); if (o.dusk) { dusk(); } }
-// la dorada (y la segunda) en la cumbre; mode idle | sing | dance; head: giro de cabeza hacia mí (0..1)
-function gold(L, x = GIX, y = 0, z = 0, ry = 0, s = 1.5, o = {}) { putC(GOLD, x, y, z, ry, s); GOLD.pose(L.T, { mode: o.mode ?? 'idle', ...(o.pose || {}), face: o.face }); GOLD.halo.material.opacity = .55 + Math.sin(L.T * 6) * .15;
-  if (o.head != null) GOLD.body.rotation.y += o.head; if (o.rays) { RAYS.visible = true; RAYS.position.set(x, y + 3.2 * s, z); RAYS.scale.setScalar(o.rays * (12 + Math.sin(L.T * 5) * 2) * s); RAYS.material.rotation = L.T * .6; } }
+  else { setLights(0); if (o.morning) { setEnv('day', .45); day(); sun.color.setRGB(1, .82, .62); setSky([.2, .42, .9], [.62, .74, 1], [1, .86, .7]); } else if (o.dusk) { setEnv('eve', .45); dusk(); } else { setEnv('day', .45); day(); } }
+  if (o.rain !== false) RAIN.push(o.rain ?? 1); }
+// lluvia de euros delante de la cámara (se aplica cuando la cámara ya está puesta)
+const RAIN = [];
+function applyRain(T) { if (!RAIN.length) return; const k = RAIN[RAIN.length - 1]; RAIN.length = 0; const n = typeof k === 'number' ? k : (k.n ?? 1), d = typeof k === 'number' ? 1 : (k.d ?? 1);
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const c = camera.position.clone().addScaledVector(dir, 24 * d); c.y = Math.max(0, c.y - 12 * d);
+  CULL = 9; moneyRain(c, T, Math.round(260 * n), 40 * d, 34 * d, 30 * d); CULL = 0; }
+function hang(L, o = {}) { use('LA'); if (o.night) { setEnv('night', .35); night(30); TINT = 'rgba(14,18,72,.18)'; } else if (o.dusk) { setEnv('eve', .45); dusk(); } else { setEnv('open', .45); day(); } if (o.rain !== false) RAIN.push(o.rain ?? .8); }
+function gipf(L, o = {}) { use('GI'); if (o.night) { setEnv('night', .35); night(30); TINT = 'rgba(14,18,72,.18)'; } else { setEnv('open', .45); day(); if (o.dusk) dusk(); } if (o.rain) RAIN.push(o.rain); }
+// la cueva por dentro (luz cálida, rayo del agujero)
+function cueva(L, o = {}) { use('HO'); inside(.7, 30); setEnv('room', .3); HO.lamp.intensity = 260; HO.beam.visible = false; scene.fog.density = .004; scene.fog.color.setRGB(.25, .2, .16); if (o.night) { HO.lamp.color.setRGB(1, .75, .45); TINT = 'rgba(14,18,60,.15)'; } else HO.lamp.color.setRGB(1, .88, .7); }
+// interiores
+function innen(k, L, o = {}) { use(k); inside(o.h ?? 1.0, o.fill ?? 50); setEnv(o.env ?? 'room', .42); }
+// Papa Frita: flaca (thin = 1) o normal (0)
+function pf(L, x, y, z, ry, s, mode = 'idle', o = {}) { putC(PF, x, y, z, ry, s); PF.pose(L.T, { mode, ...(o.pose || {}), face: o.face, bpm: o.bpm, k: o.k, sync: o.sync }); const th = o.thin ?? 0; PF.body.scale.set(1 - th * .38, 1 + th * .06, 1 - th * .3); return PF; }
+// el baile de Papa Frita para personas: botes, brazos arriba alternos, cadera
+function tanz(c, L, i = 0, o = {}) { const q = L.T * (o.bpm ?? 6.6) + (o.sync ? 0 : i * .9), s1 = Math.sin(q), s2 = Math.sin(q * 2), up = Math.abs(Math.cos(q)), k = o.k ?? 1;
+  actuar(c, 0, [[0, { aLx: (2.5 + s2 * .5) * k, aRx: (2.5 - s2 * .5) * k, aLz: .5 + s1 * .35, aRz: .5 - s1 * .35, aLe: .3 + Math.max(0, s1) * .9, aRe: .3 + Math.max(0, -s1) * .9, lLx: Math.max(0, s1) * .7 * k, lRx: Math.max(0, -s1) * .7 * k, lLk: Math.max(0, s1) * 1.0 * k, lRk: Math.max(0, -s1) * 1.0 * k, twist: s1 * .3 * k, sx: s1 * .12 * k, headZ: -s1 * .12, crouch: (1 - up) * .12 * k, ...(o.extra || {}) }]], { T: L.T });
+  c.root.position.y += up * .45 * (c.spec.scale || 1) * k; if (o.face !== false) cara(c, L.T + i, o.face || { expr: 'joy' }); }
+// +1 € que salta sobre alguien (2D, sigue a la cabeza); k: tiempo desde que gana (s)
+function plusEuro(ch, k, txt_ = '+1 €') { if (k <= 0 || k > 1.4) return; BAD_.push({ kind: 'green', text: txt_, w3: hp(ch).add(V(0, (3.2 + k * 1.6) * (ch.spec.scale || 1), 0)), s: spring(clamp(k * 3) * 1.6) * .75, a: k < 1 ? 1 : 1 - (k - 1) / .4, on: true }); }
 // golpes de sonido (anillos) alrededor de una boca: 2D
 function shoutRings_(ch, k, dy = 1.3) { if (k <= .05) return; FX2D.push(c => { const s = ch.spec.scale || 1; const [x, y, z] = proj(ch.head.getWorldPosition(V(0, 0, 0)).add(V(0, dy * s * .2, 0))); if (z >= 1) return; c.save(); c.strokeStyle = `rgba(255,255,255,${.75 * k})`; c.lineWidth = 10; for (let i = 0; i < 3; i++) { const r = (60 + i * 70 + (performance.now() * 0) ) * (1 + k * .5); c.beginPath(); c.arc(x, y, r, -.9, .9); c.stroke(); c.beginPath(); c.arc(x, y, r, PI - .9, PI + .9); c.stroke(); } c.restore(); }); }
 // notas musicales 2D que salen de un punto 3D
@@ -231,7 +253,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Berg|Papa|Frita|Fritas|goldene|Goldene|Milliarde|Dollar|Cent|Tausende|Bus|Kakao|Café|Blumenkästen|Welt|Hunderte|Schatzsucher|Traum|31|Jahren|keiner|ich|Milliardär|Salz|Sack|gerufen|keine|reagiert|Nase|weggeschaut|Vier|Tage|nie|Gipfel|Sonne|reichste|Heinz-Ketchup|Ketchup|Minute|Zwei|Minuten|niemals|geflüstert|Moment|saladita|bien|una|dos|nichts)$/;
+const KEY = /^(Stadt|Papa|Frita|Fritas|Papa-Frita-Tanz|Papa-Frita|1|Euro|Euros|Geld|Himmel|Oma|7|Bäckereien|Postbote|Heißluftballon|Lukas|Schlaf|3|Metern|Bürgermeister|11|Stunden|ich|überall|Badewanne|Frühstück|Unterricht|Mittwoch|Knien|Samstag|Schule|Meer|Lied|Niemand|Hügel|Ketchup|Bett|riesige|dünne|bezahlt|Kissen|Lieblingssalzstreuer|Kopf|Freundin|ausgenutzt|Stopp|zurück|Fluss|Nacht|Regel|pleite|Fuß|Tanz|reichste|Kartoffel|Welt|saladita|bien|una|dos)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -241,7 +263,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur 
 
 // ---------- planos ----------
 const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
-let DARK = 0, TINT = null, SHAKE = 0; let HUD = null; const FX2D = [];
+let DARK = 0, TINT = null, SHAKE = 0, SATO = null; let HUD = null; const FX2D = [];
 //@@PLANOS@@
 
 // ---------- transiciones, sonidos, render ----------
@@ -260,15 +282,15 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces();
-  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.max(bloom.strength, .22); bloom.threshold = .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
+  hideAll(); SHAKE = 0; BAD_.length = 0; RAIN.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces();
+  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = SATO ?? +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.max(bloom.strength, .22); bloom.threshold = .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
   if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e)); }
   if (i === 0) { const k = clamp(T / .22); camera.fov *= lerp(.58, 1, easeOut(k)); }
   let sh_ = SHAKE; for (const c of CUES) { if (c.t > T) break; if (['impact', 'braam', 'zoom_fast', 'slam', 'boom', 'thud', 'kick'].includes(c.s) && T - c.t < .14) sh_ = Math.max(sh_, 1 - (T - c.t) / .14); }
   if (sh_) { const r = RNG(Math.floor(T * FPS) + 1); camera.position.x += (r() - .5) * .3 * sh_; camera.position.y += (r() - .5) * .3 * sh_; }
   if (COVER != null) { COVER.cam(); grade.uniforms.sharp.value = 1.5; grade.uniforms.vig.value = .6; grade.uniforms.sat.value = 1.55; grade.uniforms.lift.value = .01; }
-  else camaraEnMano(camera, T, 1); camera.updateProjectionMatrix();
+  else camaraEnMano(camera, T, 1); camera.updateProjectionMatrix(); if (!BILLSUSED) applyRain(T);
   if (tr === 'W' || tr === 'S') { grade.uniforms.blurAmt.value = a * .07; grade.uniforms.dir.value.set(tr === 'W' ? 1 : 0, tr === 'W' ? 0 : 1); } else grade.uniforms.blurAmt.value = BLUR;
   if (tr === 'F') grade.uniforms.flash.value = Math.max(grade.uniforms.flash.value, a * .95);
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const ctr = camera.position.clone().addScaledVector(dir, 14);
@@ -299,6 +321,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { ich, GOLD, PF, FH, LA, GI, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
+window.DBG = { ich, PF, FH, LA, GI, HO, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
