@@ -280,23 +280,23 @@ shot(wt('bien'), 'F', null, L => { stadt(L); putC(PF, 0, 0, -180, 0, 1.5); PF.po
 // 7 «Und irgendwo in diesem Berg»: vuelo alrededor del Berg
 shot(wt('Und', 1, 6), 'W', null, L => { stadt(L); orb(L.k, V(0, 150, BZ), null, [760, -.35, .26, 44], [690, -.15, .22, 44]); sh(V(0, 0, BZ), 320); }, [[0, 'wind', .4]]);
 // 8 «versteckt sich eine einzige»: zoom lento por encima del montón hacia un brillo escondido entre las patatas
-shot(wt('versteckt'), 'S', 'slow', L => { gipf(L); gold(L, GIX, -2.6, 0, 0, 1.25, { rays: .35 + L.k * .4, face: { eyes: 'half' } });
-  cm([GIX + 2, 9, 40, GIX, 1, 0, 46], [GIX + .5, 5, 16, GIX, 1.5, 0, 42], L.k, easeIn); sh(V(GIX, 0, 0), 40); }, [[0, 'mystery', .4], [.3, 'shimmer', .35]]);
+shot(wt('versteckt'), 'S', 'slow', L => { gipf(L); gold(L, GIX, -2.2, 0, 0, 1.5, { rays: .35 + L.k * .4, face: { eyes: 'half' } });
+  cm([GIX + 2, 14, 44, GIX, 2, 0, 46], [GIX + .5, 8.5, 20, GIX, 2.5, 0, 42], L.k, easeIn); sh(V(GIX, 0, 0), 40); }, [[0, 'mystery', .4], [.3, 'shimmer', .35]]);
 // 9 «goldene Papa Frita.»: ¡sale la dorada! sube del montón con rayos
-shot(wt('goldene'), 'F', 'punch', L => { gipf(L); const up = easeOut(clamp(L.lt / .5)); gold(L, GIX, lerp(-2.6, 0, up), 0, 0, 1.4, { rays: 1, mode: up < 1 ? 'shock' : 'cheer' }); dust(V(GIX, 0, 0), 0, L.lt, 10, 1.2);
-  orbit(V(GIX, 4.4, 0), lerp(16, 18, L.k), 0, .05, 46); sh(V(GIX, 0, 0), 40); }, [[0, 'magic_hit', .7], [.2, 'sparkle', .5]]);
+shot(wt('goldene'), 'F', 'punch', L => { gipf(L); const up = easeOut(clamp(L.lt / .5)); gold(L, GIX, lerp(-2.2, 0, up), 0, 0, 1.6, { rays: 1, mode: up < 1 ? 'shock' : 'cheer' }); dust(V(GIX, 0, 0), 0, L.lt, 10, 1.2);
+  orbit(V(GIX, 5, 0), lerp(19, 21, L.k), 0, .2, 46); sh(V(GIX, 0, 0), 40); }, [[0, 'magic_hit', .7], [.2, 'sparkle', .5]]);
 // 10 «Eine Milliarde Dollar wert.»: la dorada brilla, cartel con la cifra y lluvia de billetes
-shot(wt('Eine'), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, .15, 1.4, { rays: 1, mode: 'idle', face: { eyes: 'half', mouth: 'smile' } }); moneyRain(V(GIX, 0, 0), L.T, 120, 22, 12, 24);
+shot(wt('Eine', 1, 9.5), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, .15, 1.4, { rays: 1, mode: 'idle', face: { eyes: 'half', mouth: 'smile' } }); moneyRain(V(GIX, 0, -6), L.T, 120, 24, 8, 24);
   badge('gold', '1.000.000.000 $', W * .5, H * .2, clamp(L.lt / .25), 1, 1.05);
   orbit(V(GIX, 4.6, 0), lerp(15, 13, L.k), .25, .1, 44); sh(V(GIX, 0, 0), 40); }, [[0, 'cash_reg', .55], [.1, 'money_rain', .45]]);
 // 11 «Und wer sie findet,»: una buscadora cava con la pala entre las patatas
 shot(wt('Und', 1, 11), 'W', null, L => { hang(L); put(jale, LAX + 2, 0, 0, -.4); const d = Math.sin(L.T * 7); actuar(jale, L.lt, [[0, { aRx: 1.2 + d * .6, aLx: 1.0 + d * .6, aRe: .4, aLe: .5, lean: .3 + d * .1, crouch: .15, lLx: .3, lRx: -.2 }]], { T: L.T }); cara(jale, L.T, { expr: 'determined', mouth: 'grimace' });
-  JSCH.visible = true; dust(V(LAX + .5, 0, 2), Math.floor(L.T * 2) / 2, L.T, 6, .7);
+  JSCH.visible = true; dust(V(LAX + .5, 0, 2), Math.floor(L.T * 2) / 2, L.T, 5, .35);
   onBody(jale, 18, .35, .16, 42, L.k, 15); sh(V(LAX, 0, 0), 30); }, [[0, 'shovel', .5], [.45, 'shovel', .45]]);
 // 12 «bekommt jeden einzelnen Cent.»: el que la encuentre: saco de dinero, monedas saltando y billetes
-shot(wt('bekommt'), 'I', null, L => { hang(L); const c = EX[10]; put(c, LAX, 0, 0, 0); actuar(c, L.lt, [[0, 'hold'], [.3, 'cheer', { dur: .3 }]], { T: L.T }); laughF(c, L.T); inHand(GELD, c, 'R', .9, -1.2, .6);
-  coinBurst(V(LAX, 3, 0), .25, L.lt, 24); moneyRain(V(LAX, 0, 0), L.T, 100, 18, 10, 20); badge('green', 'JEDER CENT!', W * .5, H * .2, clamp((L.lt - .2) / .25));
-  onBody(c, 17, .1, .1, 44, L.k, 14); sh(V(LAX, 0, 0), 30); }, [[0, 'coins', .5], [.2, 'cheer', .4], [.3, 'money_rain', .4]]);
+shot(wt('bekommt'), 'I', null, L => { hang(L); const c = EX[10]; put(c, LAX, 0, 0, 0); actuar(c, L.lt, [[0, 'shock'], [.25, 'cheer', { dur: .3 }]], { T: L.T }); laughF(c, L.T); show(GELD, LAX + 3.4, 0, .6, -.4, 1.1);
+  coinBurst(V(LAX, 3, 0), .25, L.lt, 24); moneyRain(V(LAX, 0, -5), L.T, 100, 22, 6, 22); badge('green', 'JEDER CENT!', W * .5, H * .17, clamp((L.lt - .2) / .25));
+  onBody(c, 24, .15, .12, 44, L.k, 21); sh(V(LAX, 0, 0), 30); }, [[0, 'coins', .5], [.2, 'cheer', .4], [.3, 'money_rain', .4]]);
 // 13 «Hier dreht sich nämlich alles um»: la calle: patatas paseando entre la gente, banderines amarillos
 shot(wt('Hier'), 'S', null, L => { stadt(L); walkers(L, [[-6, 20, PI], [5, 14, PI], [-2, 2, PI], [9, -4, PI], [-11, 6, PI]], { s: 1 }); crowdAt(L, 0, 0, 8, 7, 18, 5, { mode: i => i % 3 ? 'walk' : 'wave', ry: PI, full: true, speed: 2 });
   cm([3, 9, 52, 0, 4, 0, 48], [-2, 8, 44, 0, 4, -4, 48], L.k); sh(V(0, 0, 10), 50); }, [[0, 'steps', .35], [.3, 'crowd_murmur', .3]]);
@@ -305,23 +305,237 @@ shot(wt('Papa', 1, 15), 'C', null, L => { stadt(L); putC(PF, -6, 0, 26, .6, 1.3)
   orbit(V(-6, 4.2, 26), lerp(15, 13, L.k), .6, .06, 44); sh(V(-6, 0, 26), 30); }, [[0, 'cartoon_wave', .35]]);
 // 15 «Tausende sitzen morgens im Bus,»: el autobús de la mañana lleno de patatas
 shot(wt('Tausende'), 'W', null, L => { stadt(L, { morning: true }); const z = lerp(-70, -48, L.k); show(BUS, 7, 0, z, 0, 1);
-  kartsAt(L, Array.from({ length: 10 }, (_, i) => [7 + (i % 2 ? 2.6 : -2.6), z - 10 + Math.floor(i / 2) * 4, 0, 5.2]), i => i % 3 ? 'idle' : 'wave', { s: .55 });
+  kartsAt(L, Array.from({ length: 10 }, (_, i) => [7 + (i % 2 ? 2.6 : -2.6), z - 10 + Math.floor(i / 2) * 4, -PI / 2, 6.0]), i => i % 3 ? 'idle' : 'wave', { s: .62 });
   badge('gold', 'TAUSENDE', W * .5, H * .2, clamp(L.lt / .25));
-  cm([-16, 9, z + 34, 7, 7, z, 46], [-14, 8, z + 30, 7, 7, z, 46], L.k); sh(V(7, 0, z), 40); }, [[0, 'bus_engine', .45], [.6, 'bus_door', .3]]);
+  cm([-15, 10, z + 26, 7, 7.5, z - 2, 46], [-13, 9.5, z + 22, 7, 7.5, z - 2, 46], L.k); sh(V(7, 0, z), 40); }, [[0, 'bus_engine', .45], [.6, 'bus_door', .3]]);
 // 16 «trinken Kakao im Café»: en la terraza del Café Knolle, patatas con su taza
-shot(wt('trinken'), 'R', null, L => { stadt(L, { morning: true }); kartsAt(L, [[-15.8, 22.6, .5], [-12.4, 22.4, -.5], [-14, 25.6, PI]], 'idle', { s: .8, pose: { arms: [[.2, .3, .2], [1.6, -.2, 1.4]] }, face: i => ({ eyes: 'happy', mouth: i === 1 ? 'o' : 'smile' }) });
+shot(wt('trinken'), 'R', null, L => { stadt(L, { morning: true }); kartsAt(L, [[-16, 23.2, .5], [-12.2, 23.4, -.5]], 'idle', { s: .8, pose: { arms: [[.2, .3, .2], [1.6, -.2, 1.4]] }, face: i => ({ eyes: 'happy', mouth: i === 1 ? 'o' : 'smile' }) });
   POST.push(() => [0, 1].forEach(i => { const k = KARTS[i]; k.root.updateMatrixWorld(true); const p = wpos(k.arms[1].hd); show(TASSEN[i], p.x, p.y - .2, p.z, 0, .9); }));
-  orbit(V(-14, 3.6, 23.5), lerp(15, 12.5, L.k), -.1, .22, 44); sh(V(-14, 0, 24), 30); }, [[0, 'cafe_ambience', .35], [.4, 'sip', .5]]);
+  orbit(V(-14, 3.8, 23.5), lerp(13, 11, L.k), 0, .16, 44); sh(V(-14, 0, 24), 30); }, [[0, 'cafe_ambience', .35], [.4, 'sip', .5]]);
 // 17 «und schnarchen nachts in den Blumenkästen.»: de noche, tres patatitas duermen en la jardinera
-shot(wt('und', 1, 18.5), 'B', null, L => { night(20); setEnv('night', .3); TINT = 'rgba(14,18,72,.18)'; show(FK, 9000, 0, 0, 0, 1);
-  kartsAt(L, [[8998, 1, .2, 4.4], [9000, 1.1, 0, 4.4], [9002, .9, -.2, 4.4]], 'idle', { s: .42, pose: { arms: [[.1, .5, .3], [.1, -.5, .3]] }, face: { eyes: 'closed', mouth: 'o' } });
+shot(wt('und', 1, 18.5), 'B', null, L => { night(6); setEnv('night', .25); TINT = 'rgba(8,12,50,.55)'; show(FK, 9000, 0, 0, 0, 1);
+  kartsAt(L, [[8997.6, 1, .2, 3.7], [9000, 1.1, 0, 3.7], [9002.4, .9, -.2, 3.7]], 'idle', { s: .42, pose: { arms: [[.1, .5, .3], [.1, -.5, .3]] }, face: { eyes: 'closed', mouth: 'o' } });
   zzzAt(V(9000, 7.2, 1), L.T, 1);
-  cm([9001, 7.5, 13, 9000, 5.6, 0, 44], [9000.5, 7, 10.5, 9000, 5.6, 0, 44], L.k); sh(V(9000, 0, 0), 20); FILL.intensity = 30; }, [[0, 'snore', .5], [.6, 'crickets', .3]]);
+  cm([9001, 7.5, 13, 9000, 5.6, 0, 44], [9000.5, 7, 10.5, 9000, 5.6, 0, 44], L.k); sh(V(9000, 0, 0), 20); FILL.intensity = 8; FILL.color.setRGB(.7, .76, 1); }, [[0, 'snore', .5], [.6, 'crickets', .3]]);
 // 18 «Aber nirgendwo auf der Welt»: muy arriba, entre las nubes, el pueblo y su Berg
 shot(wt('Aber'), 'Z', null, L => { stadt(L); cm([300, 520, 520, 0, 80, BZ + 100, 46], [260, 470, 460, 0, 80, BZ + 100, 46], L.k); sh(V(0, 0, BZ), 400); }, [[0, 'wind_rise', .35]]);
 // 19 «gibt es so viele wie in diesem Berg.»: la cámara sube pegada a la ladera: miles y miles de patatas
 shot(wt('gibt'), 'S', null, L => { stadt(L, { heap: 'dance' }); const y = lerp(40, 150, easeInOut(L.k)), zf = BZ + BR * (1 - y / BH);
   cam([0, y + 10, zf + 52], [0, y + 22, zf - 20], 50); sh(V(0, y, zf), 60); }, [[0, 'crane_up', .4], [.3, 'giggle', .25]]);
+// destellos 2D (estrellas de 4 puntas) alrededor de un punto 3D
+function sparkleAt(p3, T, k = 1, n = 5) { if (k <= 0) return; FX2D.push(c => { const [x, y, z] = proj(p3); if (z >= 1) return; c.save(); for (let i = 0; i < n; i++) { const a = i * 2.4 + T * .7, r = 90 + (i % 3) * 60, ph = (T * 2.2 + i * .37) % 1, s = Math.sin(ph * PI) * (28 + (i % 2) * 22) * k;
+  c.save(); c.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .8); c.rotate(T + i); c.fillStyle = '#fffbe0'; c.shadowColor = '#ffd23f'; c.shadowBlur = 20; c.beginPath(); c.moveTo(0, -s); c.quadraticCurveTo(0, 0, s, 0); c.quadraticCurveTo(0, 0, 0, s); c.quadraticCurveTo(0, 0, -s, 0); c.quadraticCurveTo(0, 0, 0, -s); c.fill(); c.restore(); } c.restore(); }); }
+// ---------- b: los buscadores y mi plan (22,9 – 40,7 s) ----------
+const ME0 = V(0, 0, -112);
+// 20 «Deshalb reisen jeden Morgen»: por la mañana llega el autobús a la parada y bajan buscadores con pala
+shot(wt('Deshalb'), 'R', null, L => { stadt(L, { morning: true }); show(BUS, 9, 0, 74, 0, 1); crowdAt(L, 16, 66, 7, 2, 9, 11, { mode: i => i % 3 ? 'walk' : 'wave', ry: PI - .5, jit: .2, full: true, speed: 2.4 }); shovels();
+  cm([34, 6.5, 52, 15, 4.5, 70, 46], [31, 6, 57, 15, 4.5, 70, 46], L.k); sh(V(12, 0, 68), 40); }, [[0, 'bus_door', .45], [.3, 'steps', .4]]);
+// 21 «Hunderte Schatzsucher an,»: la calle llena de buscadores con palas camino del Berg
+shot(wt('Hunderte'), 'W', null, L => { stadt(L, { morning: true, glint: .5 }); crowdAt(L, 0, -40, 22, 2, 17, 7, { mode: 'walk', ry: PI, jit: .15, full: true, speed: 3 }); shovels();
+  badge('gold', 'HUNDERTE', W * .5, H * .17, clamp(L.lt / .25));
+  cm([24, 26, 10, 0, 8, -70, 48], [20, 22, -2, 0, 10, -80, 48], L.k); sh(V(0, 0, -40), 60); }, [[0, 'crowd_run', .35], [.2, 'shovel', .3]]);
+// 22 «alle mit demselben Traum:»: tres buscadores miran al Berg soñando; burbuja con la dorada
+shot(wt('alle', 1, 25), 'I', null, L => { stadt(L, { morning: true }); [EX[0], EX[1], EX[2]].forEach((c, i) => { put(c, (i - 1) * 3.6, 0, -150 - Math.abs(i - 1) * 1.2, (i - 1) * -.25); actuar(c, L.lt, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.2, aRz: -.2, aLe: 1.9, aRe: 1.9, headX: -.25, headZ: (i - 1) * .15 }]], { T: L.T + i }); cara(c, L.T + i, { eyes: 'happy', mouth: 'smile' }); }); shovels();
+  denkBlase(V(0, 9, -150), (L.lt - .15) / .3, L.T);
+  orbit(V(0, 4.4, -150), lerp(18, 16, L.k), 0, .1, 44); sh(V(0, 0, -150), 30); }, [[0, 'dream', .45], [.2, 'sigh_happy', .4]]);
+// 23 «die goldene.»: la dorada gira sobre sí misma, brillando
+shot(wt('die', 1, 26), 'F', 'punch', L => { gipf(L); gold(L, GIX, 0, 0, L.lt * 9, 1.6, { rays: 1.2, mode: 'cheer' }); orbit(V(GIX, 5.2, 0), 19, 0, .18, 44); sh(V(GIX, 0, 0), 40); }, [[0, 'sparkle', .6], [.1, 'spin', .4]]);
+// 24 «Ein alter Mann sucht sie»: Opa Kuno revuelve entre las patatas, sudando
+shot(wt('Ein', 1, 26.8), 'S', null, L => { hang(L); put(alt, LAX, 0, 2, .15); const d = Math.sin(L.T * 6); actuar(alt, L.lt, [[0, { aRx: 1.0 + d * .4, aLx: 1.0 - d * .4, aRe: .6, aLe: .6, lean: .45, crouch: .3, lLx: .4, lRx: -.1, lLk: .5, lRk: .3, headX: .3 }]], { T: L.T }); cara(alt, L.T, { expr: 'tired', mouth: 'grimace' }); sweat(alt, L.T, 2);
+  onBody(alt, 17, .1, .2, 44, L.k, 14.5); sh(V(LAX, 0, 2), 30); }, [[0, 'rummage', .45], [.5, 'breath_heavy', .35]]);
+// 25 «schon seit 31 Jahren.»: su cara cansada y la barba larguísima; 31 años
+shot(wt('schon', 1, 27.5), 'C', null, L => { hang(L, { dusk: true }); put(alt, LAX - 1, 0, 2, .1); actuar(alt, L.lt, [[0, { aRx: .4, aLx: .4, lean: .15, headX: .12 }]], { T: L.T }); cara(alt, L.T, { expr: 'tired', mouth: 'frown' });
+  badge('tag', '31 JAHRE', W * .5, H * .1, clamp(L.lt / .2), 1, 1.3);
+  onFace(alt, 6.2, .2, 0, 40, L.k, 5.4); sh(V(LAX, 0, 2), 20); }, [[0, 'clock_rewind', .45], [.3, 'sigh', .4]]);
+// 26 «Gefunden hat sie bis heute keiner.»: la buscadora se rasca la cabeza; los demás también se rinden
+shot(wt('Gefunden'), 'W', null, L => { hang(L); put(jale, LAX, 0, 0, 0); actuar(jale, L.lt, [[0, 'shrug'], [.7, 'think', { dur: .35 }]], { T: L.T }); cara(jale, L.T, { expr: 'confused', mouth: 'frown' });
+  [EX[3], EX[4]].forEach((c, i) => { put(c, LAX + (i ? 6 : -6), 0, -5, i ? -.5 : .5); actuar(c, L.lt, [[0, i ? 'facepalm' : 'shrug']], { T: L.T + i }); cara(c, L.T + i, { expr: 'sad', mouth: 'frown' }); });
+  onBody(jale, 21, 0, .14, 44, L.k, 18); sh(V(LAX, 0, -2), 30); }, [[0, 'hmm', .45], [.8, 'sigh', .35]]);
+// 27 «Und genau da dachte ich mir:»: yo en la calle, con el Berg detrás, pensando
+shot(wt('Und', 1, 30.9), 'R', null, L => { stadt(L, { glint: .7 }); put(ich, ME0.x, 0, ME0.z, 0); actuar(ich, L.lt, [[0, 'think']], { T: L.T }); cara(ich, L.T, { expr: 'sus', mouth: 'flat' });
+  orbit(V(ME0.x, 4.2, ME0.z), lerp(15, 12.5, L.k), .25, -.05, 46); sh(V(0, 0, ME0.z), 30); }, [[0, 'hmm', .45]]);
+// 28 «Warum eigentlich nicht ich?»: me señalo a mí mismo
+shot(wt('Warum'), 'Z', null, L => { stadt(L); put(ich, ME0.x, 0, ME0.z, 0); actuar(ich, L.lt, [[0, 'think'], [.35, { aRx: 1.25, aRz: -.55, aRe: 2.1, aLx: .3, lean: -.05, headX: -.05 }, { anti: 1 }]], { T: L.T }); cara(ich, L.T, { expr: 'smug', mouth: 'smile' });
+  badge('q', '?', W * .5, H * .2, clamp((L.lt - .2) / .2), 1, 1.2);
+  onFace(ich, 7, .3, -1.5, 40, L.k, 6); sh(V(0, 0, ME0.z), 20); }, [[0, 'question', .45]]);
+// 29 «Ich werde Milliardär.»: salto de alegría, lluvia de billetes
+shot(wt('Ich', 1, 33.6), 'C', 'punch', L => { stadt(L); const j = Math.abs(Math.sin(L.lt * 7)); put(ich, ME0.x, j * 1.2, ME0.z, 0); actuar(ich, L.lt, [[0, 'cheer']], { T: L.T }); laughF(ich, L.T); moneyRain(V(0, 0, ME0.z - 4), L.T, 130, 22, 8, 22);
+  badge('gold', 'MILLIARDÄR', W * .5, H * .18, clamp(L.lt / .2), 1, 1.05);
+  onBody(ich, 19, .1, .12, 44, L.k, 17); sh(V(0, 0, ME0.z), 30); }, [[0, 'cash_reg', .5], [.1, 'money_rain', .45], [.15, 'cheer_small', .35]]);
+// 30 «Also habe ich mir einen Sack Salz gekauft,»: en «Salz & Gewürze» Herr Pökel me da un saco enorme
+shot(wt('Also', 1, 34.5), 'W', null, L => { stadt(L); put(poekel, 18.5, 0, -42, -1.1); put(ich, 11.5, 0, -37, 1.0); const k = easeInOut(clamp((L.lt - .1) / .7));
+  actuar(poekel, L.lt, [[0, 'push']], { T: L.T }); talk(poekel, L.T, L.t0, L.t1, 'happy'); actuar(ich, L.lt, [[0, 'reach'], [.7, 'hold', { dur: .3 }]], { T: L.T }); cara(ich, L.T, { expr: 'happy', mouth: 'open_smile' });
+  show(SACK, lerp(16.5, 13.2, k), 0, lerp(-41, -41.5, k), -.5, 1.5);
+  cm([3, 6, -20, 15, 4, -40, 44], [4.5, 5.5, -23, 15, 4, -40, 44], L.k); sh(V(15, 0, -40), 30); }, [[0, 'cash_reg', .5], [.4, 'cloth', .4], [.7, 'thud', .35]]);
+// 31 «so groß wie ich selbst,»: el saco a mi lado, igual de alto que yo; me mido con la mano
+shot(wt('so', 1, 36.3), 'S', null, L => { stadt(L); put(ich, 10.5, 0, -34, .3); actuar(ich, L.lt, [[0, { aLx: 2.9, aLz: -.9, aLe: 1.3, aRx: .4, aRz: .3, headY: .5 }]], { T: L.T }); cara(ich, L.T, { expr: 'shock', mouth: 'grimace' });
+  show(SACK, 15, 0, -35.5, -.3, 1.62); RUCK.visible = false;
+  orbit(V(12.7, 4, -34.8), lerp(19, 17, L.k), .05, .05, 46); sh(V(12, 0, -35), 30); }, [[0, 'boing', .35], [.4, 'cloth', .3]]);
+// 32 «denn jeder weiß:»: Herr Pökel levanta el dedo, muy sabio
+shot(wt('denn', 1, 37.4), 'I', null, L => { stadt(L); put(poekel, 17, 0, -40, -1.2); actuar(poekel, L.lt, [[0, { aRx: 2.7, aRz: .15, aRe: .2, aLx: .3, aLz: -.4, aLe: 1.6, headZ: .12 }]], { T: L.T }); talk(poekel, L.T, L.t0, L.t1, 'smug');
+  onFace(poekel, 6.8, .2, .8, 42, L.k, 5.8); sh(V(17, 0, -40), 20); }, [[0, 'ahem', .45]]);
+// 33 «Papa Fritas lieben Salz.»: cae sal sobre la calle y las patatas saltan de alegría
+shot(wt('Papa', 1, 38), 'F', null, L => { stadt(L); kartsAt(L, grid(7, -9, -44, 3, 3.2, 4, 0, .8, 9), 'cheer', { s: .9 }); saltFall(V(-4.5, 4, -42), L.T, 50, 12, 6, 8);
+  for (let i = 0; i < 3; i++) badge('heart', '', W * (.3 + i * .2), H * (.3 - (i % 2) * .05) - ((L.lt * 1.6 + i * .3) % 1) * 100, clamp((L.lt - i * .15) / .2), 1, .8);
+  orbit(V(-4.5, 3.4, -41), lerp(19, 16, L.k), -.1, .2, 46); sh(V(-4.5, 0, -41), 30); }, [[0, 'sprinkle', .5], [.2, 'kids_cheer', .35]]);
+// 34 «Dann ging's los.»: con el saco a la espalda cruzo el arco del Berg
+shot(wt('Dann', 1, 39.6), 'Z', 'punch', L => { stadt(L, { glint: .6 }); const z = lerp(-168, -180, L.k); put(ich, 0, 0, z, PI - .3); actuar(ich, 0, [[0, walkP(L.T, 0)]], { T: L.T }); ich.root.position.y = Math.abs(Math.sin(L.T * 9)) * .12; cara(ich, L.T, { expr: 'determined' });
+  RUCK.visible = false; attach(SACK, ich.spine, [0, .3, -1.9], [.12, 0, 0], .95);
+  onBody(ich, 17, 1.0, .12, 46, L.k, 15); sh(V(0, 0, z), 30); }, [[0, 'steps', .45], [.3, 'cloth', .3]]);
+// ---------- c: la subida (40,7 – 57,6 s) ----------
+// yo con el saco a la espalda en la ladera
+function meHang(L, x, z, ry, keys, face = {}, o = {}) { put(ich, LAX + x, o.y ?? 0, z, ry); actuar(ich, L.lt, keys, { T: L.T }); cara(ich, L.T, face); RUCK.visible = !o.sack; if (o.sack) attach(SACK, ich.spine, [0, .3, -1.9], [.12, 0, 0], .95); }
+// 35 «Ich bin den Berg hochgeklettert»: desde arriba: yo, diminuto, subiendo por el sendero entre miles de patatas
+shot(wt('Ich', 1, 40.6), 'S', null, L => { hang(L); meHang(L, 0, lerp(20, 12, L.k), PI, [[0, walkP(L.T, 0)]], { expr: 'determined' }, { sack: 1 });
+  cm([LAX + 10, 60, 70, LAX, 0, 10, 44], [LAX + 6, 44, 50, LAX, 0, 8, 44], L.k); sh(V(LAX, 0, 15), 50); }, [[0, 'steps', .4], [.4, 'wind', .3]]);
+// 36 «und habe jede Papa Frita beim Namen gerufen.»: me pongo las manos en la boca y llamo; ellas ni caso
+shot(wt('und', 1, 42), 'R', null, L => { hang(L); meHang(L, 0, 4, .2, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.55, aRz: -.55, aLe: 2.2, aRe: 2.2, lean: -.12, headX: -.15 }]], { expr: 'happy', mouth: Math.sin(L.T * 10) > 0 ? 'o' : 'talk_wide' });
+  kartsAt(L, [[LAX - 5, -2, .5], [LAX + 4, -3, -.6], [LAX + 7, 1, -1]], 'idle', { s: .9, face: { eyes: 'half', mouth: 'flat' } });
+  bubble(ich, 'Papa Frita!', clamp((L.lt - .2) / .25), 2.6);
+  onBody(ich, 19, .1, .1, 44, L.k, 16); sh(V(LAX, 0, 2), 30); }, [[0, 'shout_name', .45], [.9, 'shout_far', .3]]);
+// 37 «Aber keine einzige hat reagiert.»: todas siguen a lo suyo, de espaldas a mí; yo me quedo perplejo
+shot(wt('Aber', 1, 44), 'W', null, L => { hang(L); meHang(L, 0, -1, .1, [[0, 'shrug']], { expr: 'confused', mouth: 'frown' });
+  kartsAt(L, [[LAX - 4.5, 4, .2], [LAX + 4, 3.5, -.3]], 'idle', { s: .95, face: { eyes: 'half', mouth: 'flat' } });
+  cm([LAX + 6, 6.5, 17, LAX, 3.5, 1, 46], [LAX + 5, 6, 14, LAX, 3.5, 1, 46], L.k); sh(V(LAX, 0, 3), 30); }, [[0, 'cricket', .45]]);
+// 38 «Ah, Papa Frita,» (audio original): todas cantan su canción a coro… pero no a mí
+shot(wt('Ah', 1, 45), 'C', null, L => { hang(L, { heap: 'dance' }); kartsAt(L, grid(6, LAX - 6, -4, 4, 4, 3, .1, .6, 13), 'sing', { s: .95, sync: true });
+  notes(V(LAX, 6, -2), L.T, 6, .9); cm([LAX, 6, 16, LAX, 4, -2, 46], [LAX, 5.5, 13, LAX, 4, -2, 46], L.k); sh(V(LAX, 0, -2), 30); }, [[0, 'pop', .35]]);
+// 39 «bien saladita!»: bailan; yo me llevo la mano a la cara
+shot(wt('bien', 1, 46), 'F', null, L => { hang(L, { heap: 'dance' }); meHang(L, 0, 7, .15, [[0, 'facepalm']], { expr: 'tired', mouth: 'frown' });
+  kartsAt(L, [[LAX - 4, 1, .2], [LAX + 4, 1, -.2], [LAX, -3, 0]], 'dance', { s: .95, sync: true });
+  cm([LAX + 2, 6.5, 22, LAX, 4, 2, 46], [LAX + 1, 6, 19, LAX, 4, 2, 46], L.k); sh(V(LAX, 0, 3), 30); }, [[0, 'steps', .3], [.4, 'sigh', .35]]);
+// 40 «Einer habe ich sogar das Salz»: me agacho y saco un puñado de sal del saco
+shot(wt('Einer'), 'I', null, L => { hang(L); meHang(L, 0, 4, -.5, [[0, 'reach'], [.4, { aRx: 1.5, aRe: .5, aLx: .3, lean: .25, crouch: .35, lLx: .5, lRx: -.2, lLk: .7, lRk: .3 }, { dur: .3 }]], { expr: 'happy', mouth: 'smile' });
+  inHand(HANDSALZ, ich, 'R', 1, -.6, .35); kartsAt(L, [[LAX - 4, 1.5, .9]], 'idle', { s: .95, face: { eyes: 'half', mouth: 'flat' } });
+  cm([LAX - 1, 5.5, 17, LAX - 2, 3, 3, 44], [LAX - 1.5, 5, 14.5, LAX - 2, 3, 3, 44], L.k); sh(V(LAX - 2, 0, 3), 25); }, [[0, 'plastic_bag', .4], [.4, 'sprinkle', .4]]);
+// 41 «direkt unter die Nase gehalten.»: primerísimo plano: la sal justo delante de su cara
+shot(wt('direkt', 1, 49), 'S', 'slow', L => { hang(L); put(ich, LAX + 2.2, 0, 4.2, -1.1); actuar(ich, L.lt, [[0, { aRx: 1.55, aRe: .2, aLx: .3, lean: .2, crouch: .3, lLk: .4, lRk: .4 }]], { T: L.T }); cara(ich, L.T, { expr: 'happy', mouth: 'smile' });
+  const k = KARTS[0]; putC(k, LAX - 1.2, 0, 3, .55, .95); k.pose(L.T, { mode: 'idle', face: { eyes: 'half', mouth: 'flat', lx: -.4 } }); inHand(HANDSALZ, ich, 'R', 1, -.6, .35); saltFall(V(LAX - .2, 3.2, 3.9), L.T, 20, .6, .6, 1.4);
+  cm([LAX + 1, 4.4, 12, LAX - .2, 3.6, 3.5, 40], [LAX + .6, 4.1, 9.5, LAX - .3, 3.6, 3.5, 38], L.k); sh(V(LAX, 0, 3), 20); }, [[0, 'sniff', .45]]);
+// 42 «Sie hat einfach weggeschaut.»: gira la cara hacia el otro lado; yo, en shock
+shot(wt('Sie', 1, 50.7), 'C', null, L => { hang(L); meHang(L, 2.4, 4.4, -1.0, [[0, { aRx: 1.4, aRe: .3, lean: .1 }], [.3, 'shock', { dur: .25 }]], { expr: 'shock', mouth: 'o' }); inHand(HANDSALZ, ich, 'R', 1, -.6, .35);
+  const k = KARTS[0]; const tw = easeOut(clamp(L.lt / .3)); putC(k, LAX - 1.2, 0, 3, .55, .95); k.pose(L.T, { mode: 'idle', face: { eyes: 'closed', mouth: 'flat' } }); k.body.rotation.y += lerp(0, 1.3, tw);
+  cm([LAX + 1, 5.2, 15, LAX + .4, 3.6, 3.6, 44], [LAX + 1, 5, 13, LAX + .4, 3.6, 3.6, 44], L.k); sh(V(LAX, 0, 3), 20); }, [[0, 'hmph', .5], [.25, 'whoosh_down', .2]]);
+// 43 «Vier Tage lang bin ich geklettert,»: el sol pasa, días 1 a 4: subo y subo
+shot(wt('Vier'), 'R', null, L => { const d = Math.min(3, Math.floor(L.k * 4)); hang(L, d === 2 ? { dusk: true } : d === 3 ? { night: true } : {}); if (d === 1) { sun.color.setRGB(1, .95, .85); }
+  meHang(L, 0, lerp(12, 0, L.k), PI - .4, [[0, walkP(L.T, 0)]], { expr: 'tired' }, { sack: 1 }); ich.root.position.y = Math.abs(Math.sin(L.T * 9)) * .1;
+  badge('tag', `TAG ${d + 1}`, W * .5, H * .2, 1, 1, 1.3);
+  cm([LAX + 12, 9, 26, LAX, 4, 4, 46], [LAX + 10, 8, 18, LAX, 4, -2, 46], L.k); sh(V(LAX, 0, 6), 30); }, [[0, 'clock_fast', .45], [.3, 'steps_slow', .4]]);
+// 44 «bis ich dachte:»: al atardecer, agotado, sudando
+shot(wt('bis', 1, 53), 'B', null, L => { hang(L, { dusk: true }); meHang(L, 0, 0, .2, [[0, 'slump']], { expr: 'tired', mouth: 'o' }, { sack: 1 }); sweat(ich, L.T, 3);
+  onBody(ich, 15, .3, .05, 44, L.k, 13); sh(V(LAX, 0, 0), 20); }, [[0, 'breath_heavy', .5]]);
+// 45 «Das schaffe ich nie.»: me siento en el montón y lloro
+shot(wt('Das', 1, 53.8), 'B', null, L => { hang(L, { dusk: true }); TINT = 'rgba(40,20,80,.18)'; sit(ich, LAX, 1.5, 0, .1, L, { aLx: 1.1, aRx: 1.1, aLe: 1.9, aRe: 1.9, headX: .35, lean: .3 }); RUCK.visible = true; cara(ich, L.T, { expr: 'cry', mouth: 'frown' }); tears(ich, L.T);
+  onFace(ich, 8, .5, .6, 42, L.k, 7); sh(V(LAX, 0, 0), 20); }, [[0, 'sob', .5], [.3, 'sad_piano_hit', .35]]);
+// 46 «Doch genau in dem Moment,»: me levanto, triste, y miro hacia abajo
+shot(wt('Doch', 1, 54.6), 'W', null, L => { hang(L, { dusk: true }); meHang(L, 0, 0, .3, [[0, 'slump'], [.5, { headX: .4, lean: .1, aLz: .1, aRz: .1 }, { dur: .3 }]], { expr: 'sad', mouth: 'frown' });
+  cm([LAX - 7, 5, 13, LAX, 3.6, 0, 44], [LAX - 6, 5, 11, LAX, 3.6, 0, 44], L.k); sh(V(LAX, 0, 0), 20); }, [[0, 'sigh', .45]]);
+// 47 «als ich umdrehen wollte,»: me doy la vuelta para bajar
+shot(wt('als', 1, 55.6), 'S', null, L => { hang(L, { dusk: true }); const r = easeInOut(clamp(L.lt / .7)); meHang(L, 0, 0, lerp(PI, .1, r), [[0, walkP(L.T * .6, 0)]], { expr: 'sad', mouth: 'frown' });
+  cm([LAX + 1, 5, 16, LAX, 3.8, 0, 44], [LAX + .5, 5, 14, LAX, 3.8, 0, 44], L.k); sh(V(LAX, 0, 0), 20); }, [[0, 'steps_slow', .4]]);
+// 48 «ist mir etwas aufgefallen.»: se me abren los ojos: un reflejo dorado me ilumina la cara
+shot(wt('ist', 1, 56.6), 'F', 'punch', L => { hang(L, { dusk: true }); meHang(L, 0, 0, .1, [[0, 'shock']], { expr: 'shock', mouth: 'o' }); FILL.color.setRGB(1, .82, .3); FILL.intensity = 60 + Math.sin(L.T * 20) * 20;
+  grade.uniforms.flash.value = Math.max(0, .35 - L.lt) ; onFace(ich, 6.5, .3, 0, 40, L.k, 5.5); sh(V(LAX, 0, 0), 20); }, [[0, 'ding_reveal', .5], [.1, 'gasp', .45]]);
+// ---------- d: la cumbre y la dorada (57,6 – 89,6 s) ----------
+// en la cumbre: la dorada en (GIX, 0, 0) mirando a +z girada; yo a su derecha
+const GRY = .5, MEG = [GIX + 5.2, 4.4], MERY = -2.3;
+function meTop(L, keys, face = {}, o = {}) { put(ich, o.x ?? MEG[0], 0, o.z ?? MEG[1], o.ry ?? MERY); actuar(ich, L.lt, keys, { T: L.T }); cara(ich, L.T, face); }
+// 49 «Ganz oben auf dem Gipfel»: el Berg entero; arriba del todo algo destella
+shot(wt('Ganz'), 'Z', null, L => { stadt(L, { glint: 1 + L.k * 1.5 }); cm([0, 120, -40, 0, 250, BZ, 50], [0, 150, -70, 0, 285, BZ, 46], L.k); sh(V(0, 0, BZ), 300); }, [[0, 'crane_up', .4], [.4, 'shimmer', .4]]);
+// 50 «hat etwas geglitzert,»: en la cima, entre las patatas, un destello cegador
+shot(wt('hat', 1, 58.9), 'F', null, L => { gipf(L, { dusk: true }); gold(L, GIX, 0, 0, GRY, 1.6, { rays: 1.4 + Math.sin(L.T * 12) * .3 }); grade.uniforms.flash.value = Math.max(0, .5 - L.lt * 1.2);
+  cm([GIX + 4, 14, 46, GIX, 4, 0, 40], [GIX + 3, 12, 38, GIX, 4, 0, 40], L.k); sh(V(GIX, 0, 0), 40); }, [[0, 'sparkle', .6], [.2, 'shimmer', .4]]);
+// 51 «heller als die Sonne.»: la dorada delante del sol: brilla más que él
+shot(wt('heller'), 'R', null, L => { gipf(L); gold(L, GIX, 0, 0, 0, 1.6, { rays: 2, face: { eyes: 'half', mouth: 'smile' } }); grade.uniforms.lift.value = .03;
+  cm([GIX, 2.5, 22, GIX, 7, 0, 44], [GIX, 2.2, 19, GIX, 7.5, 0, 44], L.k); sh(V(GIX, 0, 0), 30); }, [[0, 'choir', .4]]);
+// 52 «Die goldene Papa Frita.»: zoom lento: la dorada en todo su esplendor
+shot(wt('Die', 1, 60.8), 'S', 'slow', L => { gipf(L); gold(L, GIX, 0, 0, .1, 1.6, { rays: 1.2, face: { eyes: 'open', mouth: 'smile' } });
+  orbit(V(GIX, 5.5, 0), lerp(24, 15, easeIn(L.k)), .1, .1, 44); sh(V(GIX, 0, 0), 30); }, [[0, 'angel_choir', .35]]);
+// 53 «Ich bin sofort losgesprintet,»: corro sendero arriba con el saco a cuestas
+shot(wt('Ich', 1, 62), 'W', null, L => { hang(L); const z = lerp(14, -4, L.k); meHang(L, 0, z, PI, [[0, runP(L.T, 0)]], { expr: 'determined', mouth: 'o' }, { sack: 1 }); ich.root.position.y = Math.abs(Math.sin(L.T * 13)) * .35; ich.root.rotation.y = -.35;
+  dust(V(LAX, 0, z + 1), Math.floor(L.T * 3) / 3, L.T, 6, .5);
+  cm([LAX + 11, 6, z + 10, LAX, 4, z, 44], [LAX + 10, 6, z + 8, LAX, 4, z, 44], L.k); sh(V(LAX, 0, z), 30); }, [[0, 'run_steps', .5], [.4, 'breath_run', .35]]);
+// 54 «denn in ein paar Sekunden»: de frente, corriendo con todas mis fuerzas
+shot(wt('denn', 1, 63.6), 'C', null, L => { hang(L); const z = lerp(-2, -10, L.k); meHang(L, 0, z, PI, [[0, runP(L.T, 0)]], { expr: 'determined', mouth: 'grimace' }); ich.root.position.y = Math.abs(Math.sin(L.T * 13)) * .35; 
+  cm([LAX + 1, 5.5, -21, LAX, 4, -6, 44], [LAX + .5, 5.5, -19, LAX, 4, -8, 44], L.k); sh(V(LAX, 0, -6), 30); }, [[0, 'run_steps', .5], [.5, 'tick_fast', .3]]);
+// 55 «wäre ich der reichste Mensch der Welt.»: me imagino rico: corona de billetes, lluvia de dinero
+shot(wt('wäre'), 'I', null, L => { gipf(L); meTop(L, [[0, 'cheer']], { expr: 'joy', mouth: 'open_smile' }, { x: GIX, z: 10, ry: 0 }); const j = Math.abs(Math.sin(L.lt * 7)); ich.root.position.y = j * .8; moneyRain(V(GIX, 0, 6), L.T, 140, 22, 8, 24);
+  badge('gold', 'REICHSTER MENSCH', W * .5, H * .15, clamp(L.lt / .2), 1, .9); badge('gold', 'DER WELT', W * .5, H * .21, clamp((L.lt - .08) / .2), 1, .9);
+  onBody(ich, 19, 0, .12, 44, L.k, 16); sh(V(GIX, 0, 10), 30); }, [[0, 'cash_reg', .5], [.1, 'money_rain', .45], [.2, 'fanfare', .35]]);
+// 56 «Doch oben saß sie einfach nur da.»: llego arriba; la dorada está sentada, quieta
+shot(wt('Doch', 1, 66), 'W', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { rays: .5, mode: 'idle', face: { eyes: 'half', mouth: 'flat' } }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'half', mouth: 'flat' } });
+  meTop(L, [[0, 'shrug']], { expr: 'confused', mouth: 'flat' });
+  orbit(V(GIX + 2.6, 4.2, 2.2), lerp(25, 22, L.k), .25, .14, 44); sh(V(GIX, 0, 2), 30); }, [[0, 'wind', .4], [.4, 'cricket', .3]]);
+// 57 «Kein Blinzeln,»: sus ojos de cerca, fijos
+shot(wt('Kein', 1, 67.5), 'C', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  const h = V(GIX, 6.4, 0); cm([GIX + Math.sin(GRY) * 7.5, 6.6, Math.cos(GRY) * 7.5, h.x, h.y, h.z, 36], [GIX + Math.sin(GRY) * 6.5, 6.6, Math.cos(GRY) * 6.5, h.x, h.y, h.z, 36], L.k); sh(V(GIX, 0, 0), 20); }, [[0, 'silence_tick', .45]]);
+// 58 «keine Bewegung,»: de lado: ni un brote se mueve
+shot(wt('keine', 1, 68), 'S', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  orbit(V(GIX, 4.4, 0), lerp(14, 12.5, L.k), GRY + 1.0, .05, 44); sh(V(GIX, 0, 0), 20); }, [[0, 'tick', .4]]);
+// 59 «nichts.»: los dos en silencio; sopla el viento
+shot(wt('nichts', 1, 68.8), 'R', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } }); meTop(L, [[0, 'cross']], { expr: 'tired', mouth: 'flat' });
+  cm([GIX + 2, 9, 30, GIX + 2.6, 4, 2, 44], [GIX + 2, 8.5, 27, GIX + 2.6, 4, 2, 44], L.k); sh(V(GIX, 0, 2), 30); }, [[0, 'wind_soft', .45]]);
+// 60 «Also habe ich meine größte Flasche Heinz-Ketchup gezückt,»: saco de la mochila mi botella de Heinz más grande
+shot(wt('Also', 1, 69.5), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  meTop(L, [[0, { aRx: .6, aRz: -.2, aRe: 1.6, lean: .05, twist: -.4 }], [.5, { aRx: 2.4, aRz: .2, aRe: .3, headX: -.2 }, { dur: .35, anti: 1 }]], { expr: 'determined', mouth: 'smile' }, { ry: .5 });
+  inHand(KETCH, ich, 'R', .75, -1.4, .3); sparkleAt(V(MEG[0], 8, MEG[1]), L.T, clamp((L.lt - .6) / .2));
+  onBody(ich, 17, -.3, .1, 44, L.k, 15); sh(V(GIX, 0, 2), 30); }, [[0, 'zipper', .45], [.55, 'magic_hit', .4]]);
+// 61 «der beste Ketchup überhaupt,»: la botella de cerca, brillando
+shot(wt('der', 1, 71.8), 'F', null, L => { gipf(L); meTop(L, [[0, { aRx: 1.7, aRz: .1, aRe: .4, headX: .1 }]], { expr: 'happy', mouth: 'open_smile' }); inHand(KETCH, ich, 'R', .75, -1.4, .4);
+  sparkleAt(V(MEG[0] - 1, 7, MEG[1] + 1), L.T, 1);
+  POST.push(() => { const p = wpos(KETCH); cm([p.x + 3.2, p.y + 2.4, p.z + 5.5, p.x, p.y + 1.8, p.z, 40], [p.x + 2.7, p.y + 2.3, p.z + 4.6, p.x, p.y + 1.8, p.z, 40], L.k); }); sh(V(GIX, 0, 2), 20); }, [[0, 'ding_good', .45], [.3, 'sparkle', .35]]);
+// 62 «und sie ihr vor die Nase gehalten.»: le pongo la botella delante de la cara
+shot(wt('und', 1, 73), 'W', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  meTop(L, [[0, { aRx: 1.55, aRz: -.1, aRe: .1, lean: .15 }]], { expr: 'happy', mouth: 'smile' }, { x: GIX + 4.2, z: 3.4 }); inHand(KETCH, ich, 'R', .75, -1.4, .5);
+  cm([GIX + 5, 6.5, 15, GIX + 2, 5, 1.5, 44], [GIX + 4.5, 6.3, 13, GIX + 2, 5, 1.5, 44], L.k); sh(V(GIX, 0, 2), 20); }, [[0, 'whoosh_soft', .3], [.2, 'glass_knock', .35]]);
+// 63 «Eine Minute.»: espero… 1 minuto
+shot(wt('Eine', 1, 74.2), 'I', null, L => { gipf(L); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  meTop(L, [[0, { aRx: 1.5, aRe: .1, lean: .1 }]], { expr: 'neutral', mouth: 'flat' }, { x: GIX + 4.2, z: 3.4 }); inHand(KETCH, ich, 'R', .75, -1.4, .5);
+  badge('tag', '1 MINUTE', W * .5, H * .2, clamp(L.lt / .2), 1, 1.3);
+  orbit(V(GIX + 2.2, 4.4, 1.7), lerp(20, 18.5, L.k), .45, .1, 44); sh(V(GIX, 0, 2), 20); }, [[0, 'clock_tick', .5]]);
+// 64 «Zwei Minuten.»: 2 minutos: el brazo ya me pesa
+shot(wt('Zwei', 1, 75), 'S', null, L => { gipf(L, { dusk: true }); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'flat' } });
+  meTop(L, [[0, { aRx: 1.2, aRe: .2, lean: .15, headX: .2 }]], { expr: 'tired', mouth: 'flat' }, { x: GIX + 4.2, z: 3.4 }); inHand(KETCH, ich, 'R', .75, -1.4, .5); sweat(ich, L.T, 2);
+  badge('tag', '2 MINUTEN', W * .5, H * .2, clamp(L.lt / .2), 1, 1.3);
+  orbit(V(GIX + 2.2, 4.4, 1.7), lerp(18, 16.5, L.k), -.1, .1, 44); sh(V(GIX, 0, 2), 20); }, [[0, 'clock_tick', .5], [.5, 'yawn', .3]]);
+// 65 «Sie hat mich nicht mal angeschaut.»: mira al frente, como si yo no existiera; yo, hundido
+shot(wt('Sie', 1, 75.9), 'C', null, L => { gipf(L, { dusk: true }); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'half', mouth: 'flat', lx: -.4 } });
+  meTop(L, [[0, 'slump']], { expr: 'sad', mouth: 'frown' }, { x: GIX + 4.6, z: 3.6 }); inHand(KETCH, ich, 'R', .75, -1.4, .3);
+  cm([GIX - 3, 6, 15, GIX + 1.8, 4.6, 1.5, 44], [GIX - 2.5, 6, 13.5, GIX + 1.8, 4.6, 1.5, 44], L.k); sh(V(GIX, 0, 2), 20); }, [[0, 'sad_tone', .4]]);
+// 66 «Und dann ist etwas passiert,»: zoom lento hacia la dorada: algo va a pasar
+shot(wt('Und', 1, 77.2), 'Z', 'slow', L => { gipf(L, { dusk: true }); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle', rays: .3 + L.k * .6 }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'half', mouth: 'flat' } });
+  orbit(V(GIX, 5.4, 0), lerp(20, 12, easeIn(L.k)), GRY, .08, 44); sh(V(GIX, 0, 0), 20); }, [[0, 'tension_low', .4]]);
+// 67 «womit ich niemals gerechnet hätte.»: yo, con cara de susto
+shot(wt('womit'), 'F', null, L => { gipf(L, { dusk: true }); meTop(L, [[0, 'recoil']], { expr: 'worried', mouth: 'grimace' }); inHand(KETCH, ich, 'R', .75, -1.4, .3);
+  onFace(ich, 7, .3, -.8, 40, L.k, 6); sh(V(GIX, 0, 2), 20); }, [[0, 'heartbeat', .5]]);
+// 68 «Ganz langsam hat sie den Kopf zu mir gedreht»: gira despacio hacia mí
+shot(wt('Ganz', 1, 79.7), 'S', null, L => { gipf(L, { dusk: true }); const r = easeInOut(clamp(L.lt / (L.d * .85))); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle', head: r * 1.25 }); GOLD.pose(5, { mode: 'idle', face: { eyes: r > .9 ? 'open' : 'half', mouth: 'flat' } }); GOLD.body.rotation.y = r * 1.25;
+  meTop(L, [[0, 'recoil']], { expr: 'shock', mouth: 'o' });
+  orbit(V(GIX + 2.4, 4.6, 2), lerp(18, 15, L.k), .1, .12, 44); sh(V(GIX, 0, 2), 20); }, [[0, 'creak', .4], [.8, 'creepy_ting', .35]]);
+// 69 «und geflüstert:»: me inclino para oírla
+shot(wt('und', 1, 81.6), 'C', null, L => { gipf(L, { dusk: true }); meTop(L, [[0, 'listen']], { expr: 'worried', mouth: 'flat' }, { x: GIX + 3.8 }); gold(L, GIX, 0, 0, GRY, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'open', mouth: 'o' } }); GOLD.body.rotation.y = 1.25;
+  cm([GIX + 1, 7, 12, GIX + 2.4, 5.6, 2, 40], [GIX + 1.2, 6.8, 10.5, GIX + 2.4, 5.6, 2, 40], L.k); sh(V(GIX, 0, 2), 20); }, [[0, 'whisper', .4]]);
+// 70 «Papa Frita…»: primerísimo plano: susurra su nombre
+shot(wt('Papa', 1, 82.3), 'B', 'slow', L => { gipf(L, { dusk: true }); gold(L, GIX, 0, 0, GRY + 1.25, 1.6, { mode: 'idle' }); GOLD.pose(5, { mode: 'idle', face: { eyes: 'half', mouth: Math.sin(L.T * 14) > 0 ? 'o' : 'flat' } });
+  const a = GRY + 1.25; cm([GIX + Math.sin(a) * 9, 6.2, Math.cos(a) * 9, GIX, 5.6, 0, 38], [GIX + Math.sin(a) * 7.2, 6, Math.cos(a) * 7.2, GIX, 5.6, 0, 36], L.k); sh(V(GIX, 0, 0), 20); }, [[0, 'shh', .3]]);
+// 71 «Papa Fritas,» (canción): ¡se pone a bailar y a cantar!
+shot(wt('Papa', 1, 83.3), 'F', 'punch', L => { gipf(L, { heap: 'dance' }); gold(L, GIX, 0, 0, .3, 1.6, { mode: 'sing', rays: 1 }); notes(V(GIX, 8, 0), L.T, 6, 1);
+  orbit(V(GIX, 5, 0), lerp(17, 19, L.k), .3, .1, 46); sh(V(GIX, 0, 0), 30); }, [[0, 'magic_hit', .5], [.1, 'confetti_pop', .4]]);
+// 72 «Papa Papa Fritas,»: toda la cumbre baila con ella; yo no me lo creo
+shot(wt('Papa', 1, 84.5), 'R', null, L => { gipf(L, { heap: 'dance' }); gold(L, GIX, 0, 0, .3, 1.6, { mode: 'dance' }); meTop(L, [[0, 'hands_head']], { expr: 'shock', mouth: 'o' }, { x: GIX + 6, z: 6, ry: -.6 });
+  kartsAt(L, [[GIX - 6, 3, .5], [GIX - 4, -5, .3], [GIX + 3, -6, -.2]], 'dance', { s: .95, sync: true }); confRain(V(GIX, 0, 2), L.T, 70, 22, 16, 18);
+  cm([GIX + 4, 12, 30, GIX + 1, 4, 0, 46], [GIX + 3, 10, 26, GIX + 1, 4, 0, 46], L.k); sh(V(GIX, 0, 0), 30); }, [[0, 'crowd_cheer', .35]]);
+// 73 «una, dos!»: pose final de la dorada, destello
+shot(wt('una'), 'C', 'punch', L => { gipf(L, { heap: 'dance' }); gold(L, GIX, 0, 0, .1, 1.6, { mode: 'cheer', rays: 1.5 }); confetti(V(GIX, 0, 0), 0, L.lt, 70, 1.4);
+  orbit(V(GIX, 5.2, 0), lerp(15, 16, L.k), .1, .15, 44); sh(V(GIX, 0, 0), 30); }, [[0, 'confetti_pop', .5], [.6, 'cymbal', .35]]);
+// 74 «Moment mal …»: yo, totalmente confundido
+shot(wt('Moment', 1, 86.5), 'S', null, L => { gipf(L); meTop(L, [[0, 'think']], { expr: 'confused', mouth: 'flat' }, { x: GIX + 5.2, z: 4.4, ry: -.4 });
+  cm([GIX + 3.5, 8.6, 13, GIX + 5.2, 4.8, 4.4, 40], [GIX + 3.8, 8.2, 11.5, GIX + 5.2, 4.9, 4.4, 40], L.k); sh(V(GIX, 0, 4), 20); }, [[0, 'record_scratch', .45]]);
+// 75 «warum sitzt da hinten noch eine goldene?»: detrás, en otra cima del montón, ¡otra dorada! la cámara se acerca
+shot(wt('warum', 1, 87.5), 'Z', 'slow', L => { gipf(L); gold(L, GIX, 0, 0, .3, 1.6, { mode: 'idle', face: { eyes: 'open', mouth: 'smile' } }); meTop(L, [[0, 'point']], { expr: 'shock', mouth: 'o' }, { x: GIX + 3, z: 7, ry: 2.85 });
+  putC(GOLD2, GIX + 14, -3.4, -30, -.3, 1.6); GOLD2.pose(L.T, { mode: 'wave', face: { eyes: 'half', mouth: 'smile' } }); GOLD2.halo.material.opacity = .9;
+  cm([GIX - 5, 9, 20, GIX + 2, 4, -6, 46], [GIX + 7, 6.5, 4, GIX + 14, 3.5, -30, 30], L.k, easeIn); sh(V(GIX + 6, 0, -14), 40);
+  if (L.T > DUR - 1) DARK = clamp((L.T - (DUR - 1)) / 1); }, [[0, 'gasp', .5], [.4, 'mystery', .4]]);
 
 
 // ---------- transiciones, sonidos, render ----------

@@ -87,8 +87,8 @@ export function tasse(par, s = 1) { const g = G(par); g.scale.setScalar(s); cyl(
   const h = new THREE.Mesh(new THREE.TorusGeometry(.25, .07, 6, 12, PI), mat(0xf8f6f0)); h.position.set(.52, .5, 0); h.rotation.z = -PI / 2; g.add(h); return g; }
 
 // ---------- jardinera de ventana (de noche duermen patatas pequeñas dentro) ----------
-export function fensterKasten(par) { const g = G(par); const wall = mat(0xf2d27a, { roughness: .9 }); box(16, 14, 1, wall, 0, g, 0, 7, -1);
-  box(7, 8.4, .5, mat(0xf8f6f0, { roughness: .5 }), .1, g, 0, 8.4, -.4); box(6.2, 7.6, .3, glowM(0xffd890, .55), 0, g, 0, 8.4, -.3); box(.3, 7.6, .4, mat(0xf8f6f0), 0, g, 0, 8.4, -.1); box(6.2, .3, .4, mat(0xf8f6f0), 0, g, 0, 9.4, -.1);
+export function fensterKasten(par) { const g = G(par); const wall = mat(0x6a5a78, { roughness: .9 }); box(16, 14, 1, wall, 0, g, 0, 7, -1);
+  box(7, 8.4, .5, mat(0xf8f6f0, { roughness: .5 }), .1, g, 0, 8.4, -.4); box(6.2, 7.6, .3, glowM(0x2a3a7a, .6), 0, g, 0, 8.4, -.3); box(.3, 7.6, .4, mat(0xf8f6f0), 0, g, 0, 8.4, -.1); box(6.2, .3, .4, mat(0xf8f6f0), 0, g, 0, 9.4, -.1);
   for (const s of [-1, 1]) box(2.8, 8.2, .3, mat(0x2a6a4a, { roughness: .6 }), .05, g, s * 5.1, 8.4, -.3);
   box(8.4, 1.8, 2.6, mat(0x8a4a22, { roughness: .8 }), .15, g, 0, 3.6, .9); box(7.8, .3, 2.0, mat(0x4a2a12, { roughness: 1 }), 0, g, 0, 4.45, .9);
   for (let i = 0; i < 9; i++) { const x = -3.6 + i * .9; const st = cyl(.06, .06, 1.2, mat(0x3a8a3a), 4, g, x, 5, .2 + (i % 2) * 1.4); sphere(.3, mat([0xe8202a, 0xff6aa0, 0xffd23f][i % 3], { roughness: .7 }), g, x, 5.6, .2 + (i % 2) * 1.4, 8, 6); }
@@ -169,7 +169,7 @@ export function gipfel(scene, X) { const g = G(scene, X);
   const dome = new THREE.Mesh(new THREE.SphereGeometry(160, 64, 32, 0, 6.283, 0, .55), mat(0xffffff, { map: rep(heapT(), 30, 10), roughness: .88 })); dome.position.y = -160 + .2; dome.receiveShadow = true; g.add(dome);
   const ground = new THREE.Mesh(new THREE.ConeGeometry(700, 900, 64, 1, true), mat(0xffffff, { map: rep(heapT(), 60, 20), roughness: .9 })); ground.position.y = -40 - 450 + 30; g.add(ground);
   const L = []; const r = RNG(21);
-  for (let i = 0; i < 2600; i++) { const a = r() * 6.283, d = 5 + Math.pow(r(), .7) * 70; if (d < 24 && Math.abs(a - PI / 2) < .55) continue; const y = -160 + Math.sqrt(Math.max(0, 160 * 160 - d * d)); L.push([Math.cos(a) * d, y - .5, Math.sin(a) * d, Math.atan2(Math.cos(a), Math.sin(a)) + (r() - .5) * 1.2, 1.1 + r() * .5]); }
+  for (let i = 0; i < 2600; i++) { const a = r() * 6.283, d = 5 + Math.pow(r(), .7) * 70; if (d < 26 && a > .15 && a < 2.45) continue; if (Math.hypot(Math.cos(a) * d - 14, Math.sin(a) * d + 30) < 5.5) continue; const y = -160 + Math.sqrt(Math.max(0, 160 * 160 - d * d)); L.push([Math.cos(a) * d, y - .5, Math.sin(a) * d, Math.atan2(Math.cos(a), Math.sin(a)) + (r() - .5) * 1.2, 1.1 + r() * .5]); }
   const HP = potHeap(g, L, 9);
   // pedestal natural de patatas bajo la dorada
   const low = G(g, 0, -420, 0); plane(4000, 4000, mat(0xffffff, { map: rep(grassT(), 140, 140), roughness: 1 }), low, 0, 0, 0); miniTown(low, 0, 700, 2.2);

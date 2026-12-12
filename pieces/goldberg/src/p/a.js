@@ -42,7 +42,7 @@ shot(wt('versteckt'), 'S', 'slow', L => { gipf(L); gold(L, GIX, -2.2, 0, 0, 1.5,
 shot(wt('goldene'), 'F', 'punch', L => { gipf(L); const up = easeOut(clamp(L.lt / .5)); gold(L, GIX, lerp(-2.2, 0, up), 0, 0, 1.6, { rays: 1, mode: up < 1 ? 'shock' : 'cheer' }); dust(V(GIX, 0, 0), 0, L.lt, 10, 1.2);
   orbit(V(GIX, 5, 0), lerp(19, 21, L.k), 0, .2, 46); sh(V(GIX, 0, 0), 40); }, [[0, 'magic_hit', .7], [.2, 'sparkle', .5]]);
 // 10 «Eine Milliarde Dollar wert.»: la dorada brilla, cartel con la cifra y lluvia de billetes
-shot(wt('Eine'), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, .15, 1.4, { rays: 1, mode: 'idle', face: { eyes: 'half', mouth: 'smile' } }); moneyRain(V(GIX, 0, -6), L.T, 120, 24, 8, 24);
+shot(wt('Eine', 1, 9.5), 'Z', null, L => { gipf(L); gold(L, GIX, 0, 0, .15, 1.4, { rays: 1, mode: 'idle', face: { eyes: 'half', mouth: 'smile' } }); moneyRain(V(GIX, 0, -6), L.T, 120, 24, 8, 24);
   badge('gold', '1.000.000.000 $', W * .5, H * .2, clamp(L.lt / .25), 1, 1.05);
   orbit(V(GIX, 4.6, 0), lerp(15, 13, L.k), .25, .1, 44); sh(V(GIX, 0, 0), 40); }, [[0, 'cash_reg', .55], [.1, 'money_rain', .45]]);
 // 11 «Und wer sie findet,»: una buscadora cava con la pala entre las patatas
@@ -69,7 +69,7 @@ shot(wt('trinken'), 'R', null, L => { stadt(L, { morning: true }); kartsAt(L, [[
   POST.push(() => [0, 1].forEach(i => { const k = KARTS[i]; k.root.updateMatrixWorld(true); const p = wpos(k.arms[1].hd); show(TASSEN[i], p.x, p.y - .2, p.z, 0, .9); }));
   orbit(V(-14, 3.8, 23.5), lerp(13, 11, L.k), 0, .16, 44); sh(V(-14, 0, 24), 30); }, [[0, 'cafe_ambience', .35], [.4, 'sip', .5]]);
 // 17 «und schnarchen nachts in den Blumenkästen.»: de noche, tres patatitas duermen en la jardinera
-shot(wt('und', 1, 18.5), 'B', null, L => { night(6); setEnv('night', .25); TINT = 'rgba(10,14,60,.32)'; show(FK, 9000, 0, 0, 0, 1);
+shot(wt('und', 1, 18.5), 'B', null, L => { night(6); setEnv('night', .25); TINT = 'rgba(8,12,50,.55)'; show(FK, 9000, 0, 0, 0, 1);
   kartsAt(L, [[8997.6, 1, .2, 3.7], [9000, 1.1, 0, 3.7], [9002.4, .9, -.2, 3.7]], 'idle', { s: .42, pose: { arms: [[.1, .5, .3], [.1, -.5, .3]] }, face: { eyes: 'closed', mouth: 'o' } });
   zzzAt(V(9000, 7.2, 1), L.T, 1);
   cm([9001, 7.5, 13, 9000, 5.6, 0, 44], [9000.5, 7, 10.5, 9000, 5.6, 0, 44], L.k); sh(V(9000, 0, 0), 20); FILL.intensity = 8; FILL.color.setRGB(.7, .76, 1); }, [[0, 'snore', .5], [.6, 'crickets', .3]]);
@@ -78,3 +78,6 @@ shot(wt('Aber'), 'Z', null, L => { stadt(L); cm([300, 520, 520, 0, 80, BZ + 100,
 // 19 «gibt es so viele wie in diesem Berg.»: la cámara sube pegada a la ladera: miles y miles de patatas
 shot(wt('gibt'), 'S', null, L => { stadt(L, { heap: 'dance' }); const y = lerp(40, 150, easeInOut(L.k)), zf = BZ + BR * (1 - y / BH);
   cam([0, y + 10, zf + 52], [0, y + 22, zf - 20], 50); sh(V(0, y, zf), 60); }, [[0, 'crane_up', .4], [.3, 'giggle', .25]]);
+// destellos 2D (estrellas de 4 puntas) alrededor de un punto 3D
+function sparkleAt(p3, T, k = 1, n = 5) { if (k <= 0) return; FX2D.push(c => { const [x, y, z] = proj(p3); if (z >= 1) return; c.save(); for (let i = 0; i < n; i++) { const a = i * 2.4 + T * .7, r = 90 + (i % 3) * 60, ph = (T * 2.2 + i * .37) % 1, s = Math.sin(ph * PI) * (28 + (i % 2) * 22) * k;
+  c.save(); c.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .8); c.rotate(T + i); c.fillStyle = '#fffbe0'; c.shadowColor = '#ffd23f'; c.shadowBlur = 20; c.beginPath(); c.moveTo(0, -s); c.quadraticCurveTo(0, 0, s, 0); c.quadraticCurveTo(0, 0, 0, s); c.quadraticCurveTo(0, 0, -s, 0); c.quadraticCurveTo(0, 0, 0, -s); c.fill(); c.restore(); } c.restore(); }); }
