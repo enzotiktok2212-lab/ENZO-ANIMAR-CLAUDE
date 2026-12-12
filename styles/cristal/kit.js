@@ -112,7 +112,7 @@ function krRig(p) {
   return { hip, LL, LR, AL, AR, rot, lean, ground, neck: rot([1.8, hip[1] - 35]), head: rot([2.6, hip[1] - 43.5]) };
 }
 function krFigure(x, y, h, o = {}) {
-  const p = o.pose || krIdle(TT + x * 0.013), s = h / 100, fl = o.flip ? -1 : 1, J = krRig(p), oy = -J.ground;
+  const p = o.pose || krIdle(TT + x * 0.013), s = h / 100, fl = o.flip ? -1 : 1, J = krRig(p), oy = o.anchor === 'hip' ? -J.hip[1] : -J.ground - (p.air ?? 0);
   const L = KR_LIGHT || { x: x - 400, y: y - 900 }, side = Math.sign((L.x - x) * fl) || 1;   // the lit side, in figure space
   const wind = Math.sin(TT * 2.3 + x * 0.01);
   const hair = () => {
@@ -144,7 +144,7 @@ function krFigure(x, y, h, o = {}) {
     hair(); ctx.fill('nonzero');
   };
   // ground shadows
-  if (o.shadow !== false && h < 900) {
+  if (o.shadow !== false && h < 900 && o.anchor !== 'hip') {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 22); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.save(); ctx.scale(1, 0.18); ctx.beginPath(); ctx.arc(0, 0, 22, 0, TAU); ctx.fill(); ctx.restore();
@@ -173,8 +173,18 @@ const krWalk = (t, sp = 1, amp = 0.45) => {
   const f = t * TAU * sp, L = Math.sin(f), C = Math.cos(f);
   return { legL: -L * amp, legR: L * amp, kneeL: 0.05 + amp * 1.5 * Math.max(0, C), kneeR: 0.05 + amp * 1.5 * Math.max(0, -C), armL: L * amp * 0.75, armR: -L * amp * 0.75, elL: 0.25 + Math.max(0, -L) * 0.35, elR: 0.25 + Math.max(0, L) * 0.35, lean: 0.05, head: 0.02 };
 };
-const krRun = (t, sp = 1.8) => { const f = t * TAU * sp, L = Math.sin(f), C = Math.cos(f), a = 0.8;
-  return { legL: -L * a - 0.15, legR: L * a - 0.15, kneeL: 0.3 + 1.7 * Math.max(0, C), kneeR: 0.3 + 1.7 * Math.max(0, -C), armL: L * 0.9, armR: -L * 0.9, elL: 1.5, elR: 1.5, lean: 0.3, head: -0.15 }; };
+const krRun = (t, sp = 1.8, a = 0.85) => { const f = t * TAU * sp, L = Math.sin(f), C = Math.cos(f), L2 = Math.sin(f - 0.5);
+  // thighs swing past the hip, the swing knee folds high, the arms counter-swing a beat late, a flight phase lifts the body
+  return { legL: -L * a - 0.2, legR: L * a - 0.2, kneeL: 0.25 + 1.9 * Math.max(0, C) * (0.6 + 0.4 * Math.max(0, -L)), kneeR: 0.25 + 1.9 * Math.max(0, -C) * (0.6 + 0.4 * Math.max(0, L)),
+    armL: L2 * 1.0 - 0.1, armR: -L2 * 1.0 - 0.1, elL: 1.4 + 0.3 * Math.max(0, -L2), elR: 1.4 + 0.3 * Math.max(0, L2), lean: 0.28 + 0.04 * Math.abs(C), head: -0.2, air: 4.5 * Math.max(0, Math.sin(2 * f - 0.6)) };
+};
+// a sitting pose (use with { anchor: 'hip' }): thighs forward, shins hanging, hands on the edge; swing = legs dangling
+const krSit = (t, swing = 1) => { const b = Math.sin(t * 1.6); return { legL: -1.45, legR: -1.35, kneeL: 1.45 + Math.sin(t * 1.3) * 0.12 * swing, kneeR: 1.3 + Math.sin(t * 1.3 + 2) * 0.12 * swing, armL: -0.25, armR: -0.4, elL: 0.3, elR: 0.25, lean: -0.05 + b * 0.015, head: 0.1 + Math.sin(t * 0.5) * 0.06 }; };
+// climbing: arms reach up in turn, one knee high
+const krClimb = (t, sp = 1) => { const f = t * TAU * sp, L = Math.sin(f); return { armL: -2.7 + L * 0.35, armR: -2.5 - L * 0.35, elL: 0.3, elR: 0.4, legL: -0.9 - L * 0.4, legR: 0.1 + L * 0.3, kneeL: 1.6, kneeR: 0.6, lean: -0.05, head: -0.3 }; };
+// jumping / falling poses
+const krLeap = (u) => ({ armL: lerp(0.5, -2.6, u), armR: lerp(0.3, -2.3, u), elL: 0.2, elR: 0.3, legL: lerp(0.3, -0.8, u), legR: lerp(0.2, 0.6, u), kneeL: lerp(1.0, 0.3, u), kneeR: lerp(1.0, 1.2, u), lean: lerp(0.4, 0.7, u), head: -0.2 });
+
 
 // ---- the force field: invisible, except where it is struck: a ring of cyan triangles from (x, y)
 function krFieldHit(x, y, u, R0 = 520, key = 'fh') {

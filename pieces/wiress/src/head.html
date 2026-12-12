@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie Wiress die 49. Hungerspiele gewann</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  WIRESS — the 49th Games (the mirror arena), after the reference short; German narration.
+//  The voice is the clock: every shot starts on a phrase (found in order in the words).
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM;
+const DURATION = VOICE.duration;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const WORDS = VOICE.lines[0].words;
+const wnorm = (w) => w.toLowerCase().replace(/[^a-zäöüß0-9-]/g, '');
+// PH('und bleibt'): the start time of the next occurrence of that phrase after the previous PH call (anchors in story order)
+let PH_I = 0;
+function PH(phrase) {
+  const ws = phrase.split(' ').map(wnorm);
+  for (let i = PH_I; i < WORDS.length; i++) if (ws.every((w, k) => WORDS[i + k] && wnorm(WORDS[i + k].w) === w)) { PH_I = i + 1; return WORDS[i].t0; }
+  throw new Error('no phrase after #' + PH_I + ': ' + phrase);
+}
+function WAT(phrase, from = 0) { const ws = phrase.split(' ').map(wnorm); for (let i = from; i < WORDS.length; i++) if (ws.every((w, k) => WORDS[i + k] && wnorm(WORDS[i + k].w) === w)) return WORDS[i].t0; throw new Error('no ' + phrase); }
+// ---- captions: chunks of 1–3 words (broken at punctuation); the word being spoken lights up yellow (karaoke)
+const SHOWAS = { 'neunundvierzigsten': '49.', 'fünfzehn': '15', 'zehn': '10', 'drei,': '3,', 'sechs.': '6.', 'null': '0' };
+const CHUNKS = [];
+{
+  let cur = [];
+  const flush = () => { if (cur.length) CHUNKS.push({ t: cur[0].t0, t1: cur[cur.length - 1].t1, words: cur.map((w) => ({ s: (SHOWAS[w.w.toLowerCase()] || w.w.replace(/[„"…]|\.\.\./g, '')).toUpperCase(), t0: w.t0, t1: w.t1 })) }); cur = []; };
+  for (const w of WORDS) {
+    cur.push(w);
+    const len = cur.map((x) => x.w).join(' ').length;
+    if (/[.,:!?…]$|\.\.\.$/.test(w.w) || cur.length >= 3 || len > 15) flush();
+  }
+  flush();
+}
+function captionNow() { let c = null; for (const k of CHUNKS) if (TT >= k.t - 0.03) c = k; return c && TT < WORDS[WORDS.length - 1].t1 + 0.5 ? c : null; }
+// ---- shots: [phrase it starts on, scene]; a hard cut 2 frames before the phrase
+const SHOT_SRC = [
+  [null, 'hook'], ['und das kapitol', 'hookNah'], ['nichts', 'kapitolKamera'], ['die neunundvierzigsten', 'titel49'], ['also ein', 'zeitleiste'], ['die arena', 'spiegelArena'],
+  ['klippen', 'klippen'], ['sogar', 'hoehle'], ['dazu', 'seen'], ['dass sie', 'seenNah'], ['denn genau', 'spiegelwald'], ['du sollst', 'echt'], ['jemand', 'rennt'],
+  ['aber vielleicht', 'meter'], ['oder', 'selbst'], ['und es', 'angriff'], ['die tribute', 'angriff2'], ['und fliehen', 'flucht'], ['und als', 'spielmacher'], ['schicken', 'kaefer'],
+  ['die mit', 'kaeferJagd'], ['wiress kommt', 'wiressPortrait'], ['dem technik-distrikt', 'distrikt3'], ['deshalb', 'raetsel'], ['sondern', 'puzzle'],
+  ['sie berechnet', 'winkel'], ['wohin', 'licht'], ['was man', 'sicht'], ['und dabei', 'entdeckt'], ['einen einzigen', 'blindspot'], ['der über', 'felsSee'],
+  ['weil die', 'niemand'], ['sieht dich', 'niemandSieht'], ['obwohl', 'imFreien'], ['also klettert', 'klettert'], ['und bleibt', 'bleibt'], ['sie isst', 'trinkt'], ['schläft', 'schlaeft'],
+  ['und tagelang', 'vorbei'], ['direkt', 'vorbeiNah'], ['schließlich', 'zwei'], ['wiress und', 'duell'], ['ein junge', 'junge'], ['und jetzt', 'zug'], ['einzigen', 'zugNah'], ['sie steht', 'stehtAuf'],
+  ['endlich', 'siehtSie'], ['allerdings', 'zehn'], ['und deshalb', 'sprung'], ['er schlägt', 'kopf'], ['fällt', 'see'], ['und taucht', 'ringe'],
+  ['und jetzt kommt', 'lieblingsteil'], ['das hovercraft', 'hovercraft'], ['aber auch', 'sucht'], ['also läuft', 'laeuft'], ['zum füllhorn', 'fuellhorn'],
+  ['am ende', 'nullKills'], ['und wer', 'gefLiebe'], ['ja', 'uhr'], ['dass die arena', 'uhrArena'], ['es war', 'ende'],
+];
+const SHOT_LIST = SHOT_SRC.map(([p, sc]) => [p ? PH(p) : 0, sc]).map(([t, sc]) => [Math.max(0, Math.round((t - 2 / FPS) * FPS) / FPS), sc]);
+const ERA_LIST = SHOT_LIST.map(([t0, sc], i) => [t0, i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION, () => shotDraw(i, () => SC[sc](TT - t0, (i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION) - t0))]);
+const SHOT_T = Object.fromEntries(SHOT_LIST.map(([t, sc]) => [sc, t]));
+// the moments the sound lands on
+const CUE = {
+  kills: WAT('hat nie'), track: WAT('und das kapitol'), title: SHOT_T.titel49, attack: WAT('greifen spiegelbilder'), beetles: WAT('schicken'),
+  blind: WAT('einen einzigen'), climb: SHOT_T.klettert, stand: WAT('sie steht'), see: WAT('endlich'), ten: WAT('zehn'), jump: WAT('springt'),
+  head: WAT('kopf'), splash: WAT('see...'), cannon: WAT('nicht mehr auf') + 0.2, hover: WAT('das hovercraft'), kills0: WAT('null'), clock: WAT('uhr'),
+};
+// tributes left, as the story's clock
+function tribs() { const t = TT; return t < CUE.attack + 0.6 ? 24 : t < CUE.beetles ? 19 : t < SHOT_T.kaeferJagd + 0.5 ? 17 : t < SHOT_T.vorbei ? 13 : t < SHOT_T.zwei ? 6 : t < CUE.cannon ? 2 : 1; }
+// ---- cinematic transitions: every cut gets one (whip pan with motion blur, zoom-through, vertical whip,
+//      a white flash on impacts, a dip to black between acts). The scene is drawn off-screen, graded
+//      (contrast, saturation), given a soft bloom, then composited with the transition's motion.
+const TR_FLASH = ['titel49', 'angriff', 'blindspot', 'stehtAuf', 'kopf', 'nullKills', 'uhr'];
+const TR_DIP = ['zwei', 'schlaeft', 'gefLiebe'];
+const TR_CUT = ['zeitleiste', 'klippen', 'felsen', 'hoehle', 'meter', 'flucht', 'kaeferJagd', 'raetsel', 'winkel', 'sicht', 'entdeckt', 'imFreien', 'bleibt', 'vorbei', 'junge', 'siehtSie', 'see', 'ringe', 'sucht', 'fuellhorn'];
+function trKind(i) {   // the transition INTO shot i
+  const sc = SHOT_LIST[i][1];
+  if (TR_FLASH.includes(sc)) return 'flash';
+  if (TR_DIP.includes(sc)) return 'dip';
+  if (TR_CUT.includes(sc)) return 'cut';
+  return ['whipL', 'zoom', 'whipR', 'zoom', 'whipV'][i % 5];
+}
+const TR_DUR = { cut: [0, 0], whipL: [4, 5], whipR: [4, 5], whipV: [4, 5], zoom: [4, 5], flash: [2, 6], dip: [5, 6] };   // frames out, frames in
+const TR_AT = SHOT_LIST.map((_, i) => (i ? { i, t: SHOT_LIST[i][0], kind: trKind(i) } : null)).filter(Boolean);
+let TR_CV = null, TR_SM = null;
+function shotDraw(i, draw) {
+  const t0 = ERA_LIST[i][0], t1 = ERA_LIST[i][1];
+  KR_LIGHT = null;
+  const main = ctx, cv = TR_CV || (TR_CV = Object.assign(document.createElement('canvas'), { width: W, height: H }));
+  const c2 = cv.getContext('2d'); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.globalCompositeOperation = 'source-over'; c2.filter = 'none'; c2.fillStyle = '#04060b'; c2.fillRect(0, 0, W, H);
+  ctx = c2; ctx.save(); draw(); ctx.restore(); ctx = main;
+  // which transition touches this frame
+  let kind = null, u = 0, out = false;
+  if (i + 1 < SHOT_LIST.length) { const k = trKind(i + 1), d = TR_DUR[k][0] / FPS, r = t1 - TT; if (d > 0 && r < d) { kind = k; u = 1 - r / d; out = true; } }
+  if (!kind && i > 0) { const k = trKind(i), d = TR_DUR[k][1] / FPS, r = TT - t0; if (d > 0 && r < d) { kind = k; u = 1 - r / d; } }
+  main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.filter = 'contrast(1.07) saturate(1.12)';
+  const e = u * u, sideIn = (k) => (k === 'whipL' ? -1 : 1);
+  const smear = (dx, dy, sc, spreadX, spreadY, spreadS) => {   // a running average of N copies = directional motion blur
+    const N = spreadX || spreadY || spreadS ? 9 : 1;
+    for (let k = 0; k < N; k++) { const v = N > 1 ? k / (N - 1) - 0.5 : 0, z = sc + spreadS * v; main.globalAlpha = 1 / (k + 1);
+      main.setTransform(z, 0, 0, z, W / 2 * (1 - z) + dx + spreadX * v, H / 2 * (1 - z) + dy + spreadY * v); main.drawImage(cv, 0, 0); }
+    main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1;
+  };
+  if (kind === 'whipL' || kind === 'whipR') { const sd = sideIn(kind) * (out ? -1 : 1); smear(sd * W * 0.55 * e, 0, 1, W * 0.35 * u, 0, 0); }
+  else if (kind === 'whipV') { const sd = out ? -1 : 1; smear(0, sd * H * 0.4 * e, 1, 0, H * 0.25 * u, 0); }
+  else if (kind === 'zoom') { smear(0, 0, 1 + 0.45 * e, 0, 0, 0.35 * u); }
+  else smear(0, 0, 1, 0, 0, 0);
+  main.filter = 'none';
+  // bloom: a small, high-contrast, blurred copy added back (only the bright parts survive the contrast)
+  const sm = TR_SM || (TR_SM = Object.assign(document.createElement('canvas'), { width: W / 4, height: H / 4 })), s2 = sm.getContext('2d');
+  s2.filter = 'none'; s2.globalCompositeOperation = 'source-over'; s2.clearRect(0, 0, W / 4, H / 4); s2.filter = 'brightness(0.75) contrast(2.4) blur(7px)'; s2.drawImage(main.canvas, 0, 0, W / 4, H / 4); s2.filter = 'none';
+  main.globalCompositeOperation = 'screen'; main.globalAlpha = 0.42; main.drawImage(sm, 0, 0, W, H); main.globalAlpha = 1; main.globalCompositeOperation = 'source-over';
+  // the light part of each transition
+  if (kind === 'flash') { main.globalCompositeOperation = 'lighter'; main.fillStyle = '#ffffff'; main.globalAlpha = out ? 0.5 * u : 0.95 * u; main.fillRect(0, 0, W, H); }
+  else if (kind === 'dip') { main.fillStyle = '#000000'; main.globalAlpha = Math.min(1, u * 1.15); main.fillRect(0, 0, W, H); }
+  else if (kind) {   // a warm light leak sweeping across on whips and zooms
+    main.globalCompositeOperation = 'lighter'; const g = main.createLinearGradient(0, 0, W, H * 0.4), c = 'rgba(255,170,90,'; g.addColorStop(0, c + '0)'); g.addColorStop(0.5, c + (0.28 * u) + ')'); g.addColorStop(1, c + '0)');
+    main.fillStyle = g; main.fillRect(0, 0, W, H);
+  }
+  main.restore();
+}
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, format: 'beat-cut',
+  shots: SHOT_LIST.map(([t0, sc], i) => ({ id: i + 1, key: sc, era: i, t0, t1: ERA_LIST[i][1], title: sc })),
+  cuts: SHOT_LIST.slice(1).map(([t0]) => t0), morphs: [], cues: CUE,
+  acts: [
+    { name: '1 Hook', role: 'build', t0: 0, t1: SHOT_T.titel49 },
+    { name: '2 Spiegel-Arena', role: 'journey', t0: SHOT_T.titel49, t1: SHOT_T.wiressPortrait },
+    { name: '3 Das Rätsel', role: 'peak', t0: SHOT_T.wiressPortrait, t1: SHOT_T.zwei },
+    { name: '4 Finale', role: 'peak', t0: SHOT_T.zwei, t1: SHOT_T.nullKills },
+    { name: '5 Pointe', role: 'gift', t0: SHOT_T.nullKills, t1: DURATION },
+  ],
+  board: SHOT_LIST.map(([t0, sc], i) => ({ t: (t0 + ERA_LIST[i][1]) / 2, title: sc, sound: '', next: 'cut' })),
+  narration: CHUNKS.map((c, i) => ({ t0: c.t, t1: i + 1 < CHUNKS.length ? CHUNKS[i + 1].t : c.t + 1, text: c.words.map((w) => w.s).join(' ') })),
+};
+window.TIMELINE = TIMELINE;
+

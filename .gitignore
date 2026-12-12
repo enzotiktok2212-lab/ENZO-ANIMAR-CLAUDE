@@ -19,3 +19,7 @@ pieces/haymitch/voice/raw.wav
 pieces/haymitch/voice/trim.wav
 pieces/haymitch/sfx/
 pieces/haymitch/*.mp4
+pieces/wiress/sfx/
+pieces/wiress/voice/raw.wav
+pieces/wiress/voice/trim.wav
+pieces/*/renders/
