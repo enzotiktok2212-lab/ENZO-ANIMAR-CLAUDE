@@ -33,7 +33,7 @@ shot(wt('In', 1, 33.9), 'F', null, L => { innen('BA', L, { h: .9 }); show(WANNE,
 // 8 «beim Frühstück,»: en la cocina, bailando junto a la mesa; un billete cae en la taza
 shot(wt('beim', 1, 34.5), 'B', null, L => { innen('KU', L, { env: 'day' }); show(TASSEN[0], KUX + 1, 3.85, 2, 0, 1.3); put(ich, KUX - 8, 0, 7, .5); tanz(ich, L, 0, { sync: true });
   billsAlong(14, L.T, (i, T) => { const r = RNG(i * 9 + 4), k = (T * .5 + i / 14) % 1; return [KUX + (r() - .5) * 12, 13 - k * 11, 2 + (r() - .5) * 8, 1]; });
-  cm([KUX - 4, 6, 18, KUX - 5, 4, 4, 46], [KUX - 4.5, 5.8, 16, KUX - 5, 4.2, 4, 46], L.k); sh(V(KUX - 6, 0, 5), 20); }, [[0, 'whoosh_soft', .3], [.2, 'cup_clink', .4]]);
+  cm([KUX - 11, 6, 18, KUX - 7, 4, 6, 46], [KUX - 10.5, 5.8, 16.5, KUX - 7, 4.2, 6, 46], L.k); sh(V(KUX - 6, 0, 5), 20); }, [[0, 'whoosh_soft', .3], [.2, 'cup_clink', .4]]);
 // 9 «mitten im Unterricht.»: bailo encima del pupitre; la profesora con la boca abierta
 shot(wt('mitten', 1, 35), 'R', null, L => { innen('KL', L, { env: 'day' }); put(ich, KLX, 3.75, 6, 0); tanz(ich, L, 0, { sync: true }); const t = EX[12]; put(t, KLX - 7, 0, -12, .2); actuar(t, L.lt, [[0, 'shock']], { T: L.T }); cara(t, L.T, { expr: 'gasp' });
   const a = EX[13], b = EX[14]; put(a, KLX - 11, 0, 9, .4); put(b, KLX + 11, 0, 9, -.4); tanz(a, L, 1); tanz(b, L, 2); plusEuro(ich, L.lt - .3);
@@ -67,7 +67,7 @@ shot(wt('Papa', 1, 43.8), 'W', null, L => { stadt(L, { dusk: 1, rain: .6, geld: 
   onBody(oma, 13, .5, .08, 42, L.k, 11, .4); sh(V(-8, 0, 24), 25); }, [[0, 'swipe', .25], [.3, 'sigh', .35]]);
 // 18 «una, dos!»: yo, quieto en medio de la gente, miro al cielo gris mientras todos bailan
 shot(wt('una', 1, 45), 'R', null, L => { stadt(L, { dusk: 1, rain: .7, geld: .8 }); grau(.3); put(ich, 0, 0, 30, 0); actuar(ich, L.lt, [[0, { headX: -.5, aLx: .2, aRx: .2 }]], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
-  tanzCrowd(L, 0, 26, 10, 3.5, 10, 14, { sync: true, ...muede, avoid: [[0, 30], [0, 34], [0, 37], [1, 40]] }); cm([0, 1.8, 40, 0, 7, 28, 50], [1, 1.6, 38, 0, 8, 28, 52], L.k); sh(V(0, 0, 30), 30); }, [[0, 'spin_whoosh', .3]]);
+  tanzCrowd(L, 0, 18, 10, 3, 9, 14, { sync: true, ...muede }); cm([0, 1.8, 40, 0, 7, 28, 50], [1, 1.6, 38, 0, 8, 28, 52], L.k); sh(V(0, 0, 30), 30); }, [[0, 'spin_whoosh', .3]]);
 // 19 «Das Lied klang nicht mehr fröhlich.»: me llevo la mano a la oreja; las notas salen azules y caen
 shot(wt('Das', 1, 46.5), 'S', null, L => { stadt(L, { dusk: 1, rain: .6, geld: .8 }); grau(.35); put(ich, 0, 0, 30, -.3); actuar(ich, L.lt, [[0, 'listen']], { T: L.T }); cara(ich, L.T, { expr: 'worried' });
   notes(hp(ich).add(V(2.5, 1, 0)), L.T * .5, 4, .8); tanzCrowd(L, 0, 22, 8, 4, 12, 15, { sync: true, ...muede }); onBody(ich, 10, -.35, .06, 42, L.k, 8.5, -.25); sh(V(0, 0, 30), 25); }, [[0, 'slide', .3], [.3, 'music_box_sad', .35]]);
@@ -79,9 +79,9 @@ shot(wt('woher', 1, 49), 'F', 'slow', L => { stadt(L, { rain: .7 }); put(ich, 2,
   billsAlong(90, L.T, (i, T) => { const r = RNG(i * 7 + 9), k = (T * .35 + i / 90) % 1, a = r() * 6.283; return [Math.cos(a) * k * 60 + (r() - .5) * 4, 128 + k * 70 - k * k * 40, HZ + 6 + Math.sin(a) * k * 40 + k * 120, 7]; });
   cm([4, 5, 52, 0, 40, -300, 40], [2, 8, 46, 0, 110, -440, 26], L.k); }, [[0, 'flash', .3], [.1, 'paper_flutter', .4]]);
 // 22 «Also folgte ich den Euros,»: salgo del pueblo siguiendo el rastro de billetes en el suelo
-shot(wt('Also', 1, 50.2), 'I', null, L => { stadt(L, { rain: .8 }); const p = caminar(ich, L.lt, { x: 22, z: -200, ry: PI, speed: 3.6, T: L.T }); cara(ich, L.T, { expr: 'sus' });
-  billsAlong(40, L.T, (i, T) => { const r = RNG(i * 3 + 7); return [22 + (r() - .5) * 5, .3, -196 - i * 3.2, 1.2]; });
-  cm([p.x + 6, 6, p.z + 14, p.x, 3.5, p.z - 6, 46], [p.x + 5, 6, p.z + 12, p.x, 3.5, p.z - 8, 46], L.k); sh(V(p.x, 0, p.z), 25); }, [[0, 'iris', .3], [.1, 'footsteps', .45]]);
+shot(wt('Also', 1, 50.2), 'I', null, L => { hang(L, { rain: .5 }); const p = caminar(ich, L.lt, { x: LAX, z: 40, ry: PI, speed: 3.6, T: L.T }); cara(ich, L.T, { expr: 'sus' });
+  billsAlong(40, L.T, (i, T) => { const r = RNG(i * 3 + 7); return [LAX + (r() - .5) * 4, .3, 42 - i * 3.2, 1.2]; });
+  cm([p.x - 5, 7, p.z + 14, p.x, 3, p.z - 8, 46], [p.x - 4, 7, p.z + 12, p.x, 3, p.z - 10, 46], L.k); sh(V(p.x, 0, p.z), 25); }, [[0, 'iris', .3], [.1, 'footsteps', .45]]);
 // 23 «den Hügel hinauf.»: subo por el sendero de la ladera; los billetes bajan volando a mi lado
 shot(wt('den', 1, 51.5), 'W', null, L => { hang(L, { rain: false }); const p = caminar(ich, L.lt, { x: LAX, z: 0, ry: PI, speed: 4, T: L.T, extra: { lean: .2 } }); cara(ich, L.T, { expr: 'worried' }); sweat(ich, L.T);
   billsAlong(40, L.T, (i, T) => { const r = RNG(i * 3 + 2), k = (T * .4 + i / 40) % 1; return [LAX + (r() - .5) * 12, 14 - k * 4 + (r() - .5) * 4, -80 + k * 120, 1.1]; });
@@ -92,9 +92,9 @@ shot(wt('Ah', 1, 52.3), 'B', null, L => { gipf(L, { rain: .5 }); put(ich, GIX + 
   cm([GIX + 10, 4, 34, GIX, 6, -2, 46], [GIX + 8, 4, 30, GIX, 6, -2, 44], L.k); sh(V(GIX + 1.5, 0, 13), 20); }, [[0, 'whoosh_soft', .3], [.1, 'wind_mountain', .35], [.5, 'cave_echo', .35]]);
 // 25 «bien saladita!»: me asomo a la cueva, de espaldas; las notas salen de la oscuridad
 shot(wt('bien', 1, 53.5), 'R', null, L => { gipf(L, { rain: .4 }); put(ich, GIX + 1, 0, 6, PI); actuar(ich, L.lt, [[0, 'sneak']], { T: L.T }); cara(ich, L.T, { expr: 'scared' });
-  notes(V(GIX, 5, -3), L.T, 6, 1); cm([GIX + 4, 6, 15, GIX, 4.5, -3, 44], [GIX + 3, 5.6, 12, GIX, 4.5, -3, 42], L.k); sh(V(GIX + 1, 0, 6), 15); }, [[0, 'spin_whoosh', .3], [.3, 'heartbeat', .4]]);
+  notes(V(GIX, 5, -3), L.T, 6, 1); cm([GIX + 6, 6, 20, GIX, 4.5, -3, 46], [GIX + 5, 5.6, 17, GIX, 4.5, -3, 44], L.k); sh(V(GIX + 1, 0, 6), 15); }, [[0, 'spin_whoosh', .3], [.3, 'heartbeat', .4]]);
 // 26 «Papa Fritas,» (canción): golpe de zoom: dentro, una Papa Frita gigante y flaquísima baila sin parar; el dinero sube por el agujero
-shot(wt('Papa', 1, 55), 'C', 'punch', L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, face: { eyes: 'half', mouth: 'flat' } }); put(ich, HOX + 2, 0, 7, PI); actuar(ich, L.lt, [[0, 'shock']], { T: L.T }); cara(ich, L.T, { expr: 'shock' });
+shot(wt('Papa', 1, 55), 'C', 'punch', L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, face: { eyes: 'half', mouth: 'flat' } }); put(ich, HOX + 7, 0, 5, PI - .5); actuar(ich, L.lt, [[0, 'shock']], { T: L.T }); cara(ich, L.T, { expr: 'shock' });
   chorro(L.T); cm([HOX - 2, 3, 24, HOX, 7, -6, 50], [HOX - 1.5, 3.4, 20, HOX, 7.5, -6, 50], L.k, easeOut); sh(V(HOX, 0, -6), 25); }, [[0, 'impact', .45], [.05, 'braam', .3], [.2, 'paper_flutter', .4]]);
 // 27 «Papa Papa Fritas,»: su cara de cerca: ojeras, sonrisa forzada, bota sin ganas
 shot(wt('Papa', 1, 56.2), 'S', null, L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, face: { eyes: 'half', mouth: 'frown' } }); chorro(L.T, 30);
@@ -110,9 +110,9 @@ shot(wt('Kein', 1, 58.6), 'W', null, L => { cueva(L); const s = HO.shelf.positio
   badge('red', 'KEIN KETCHUP', W * .5, H * .2, clamp(L.lt / .2)); }, [[0, 'swipe', .3], [.15, 'wood_creak', .4]]);
 // 31 «Kein Bett.»: la marca en el suelo donde había una cama; solo tierra fría
 shot(wt('Kein', 1, 59.3), 'F', null, L => { cueva(L); const b = HO.bedMark.position; cm([HOX + b.x - 2, 13, b.z + 8, HOX + b.x, 0, b.z, 46], [HOX + b.x - 1.5, 12, b.z + 6.5, HOX + b.x, 0, b.z, 46], L.k);
-  badge('red', 'KEIN BETT', W * .5, H * .2, clamp(L.lt / .2)); dust(V(HOX + b.x, .3, b.z), 0, L.lt, 8); }, [[0, 'flash', .3], [.15, 'wind_cave', .4]]);
+  badge('red', 'KEIN BETT', W * .5, H * .2, clamp(L.lt / .2)); }, [[0, 'flash', .3], [.15, 'wind_cave', .4]]);
 // 32 «Nur eine riesige,»: de abajo arriba, toda su altura: es enorme
-shot(wt('Nur', 1, 59.9), 'R', null, L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .7, face: { eyes: 'half', mouth: 'flat' } }); put(ich, HOX + 7, 0, 4, PI - .6); actuar(ich, L.lt, [[0, { headX: -.5 }]], { T: L.T }); cara(ich, L.T, { expr: 'gasp' }); chorro(L.T, 30);
+shot(wt('Nur', 1, 59.9), 'R', null, L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .7, face: { eyes: 'half', mouth: 'flat' } }); put(ich, HOX + 10, 0, 6, PI - .7); actuar(ich, L.lt, [[0, { headX: -.5 }]], { T: L.T }); cara(ich, L.T, { expr: 'gasp' }); chorro(L.T, 30);
   cm([HOX + 9, 1.5, 12, HOX, 2, -6, 50], [HOX + 8, 1.5, 11, HOX, 12, -6, 50], L.k); sh(V(HOX, 0, -6), 25); }, [[0, 'spin_whoosh', .3], [.2, 'deep_boom', .3]]);
 // 33 «dünne Papa Frita.»: de perfil: es delgadísima, se le marcan los bultos
 shot(wt('dünne', 1, 60.5), 'B', null, L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .7, face: { eyes: 'sad', mouth: 'frown' } }); chorro(L.T, 30);
@@ -156,7 +156,7 @@ shot(wt('Noch', 1, 73.5), 'W', null, L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 
   cm([h.x + 3, h.y + 1, h.z + 15, h.x, h.y + 2.5, h.z, 46], [h.x + 2.5, h.y + 2, h.z + 14, h.x, h.y + 4, h.z, 46], L.k); }, [[0, 'swipe', .3], [.3, 'paper_tear', .45]]);
 // 45 «Sie war die beste Freundin der ganzen Stadt.»: recuerdo (sepia): Papa Frita redonda en la plaza, abraza a los niños, todos bailan con ella
 shot(wt('Sie', 1, 75), 'F', null, L => { stadt(L, { rain: false }); erinnerung(); pf(L, 0, 0, -170, 0, 1.4, 'hug', { face: { eyes: 'happy', mouth: 'grin' } });
-  [22, 23, 0].forEach((j, q) => { const c = EX[j]; put(c, q === 1 ? 0 : (q ? 4.2 : -4.2), 0, q === 1 ? -167.5 : -169, q === 1 ? PI : (q ? -1.4 : 1.4)); actuar(c, L.lt, [[0, 'hug']], { T: L.T }); cara(c, L.T, { expr: 'joy' }); });
+  [22, 23].forEach((j, q) => { const c = EX[j]; put(c, q ? 4.4 : -4.4, 0, -169, q ? -1.4 : 1.4); actuar(c, L.lt, [[0, 'hug']], { T: L.T }); cara(c, L.T, { expr: 'joy' }); });
   tanzCrowd(L, 0, -172, 8, 7, 13, 16, { sync: true }); badge('heart', '', W * .5, H * .25, clamp((L.lt - .3) / .3)); orbit(V(0, 6, -170), lerp(21, 18, L.k), .3, .22, 46); sh(V(0, 0, -170), 30); }, [[0, 'flash', .3], [.1, 'kids_laugh', .35], [.4, 'heart_pop', .35]]);
 // 46 «Und wir haben sie ausgenutzt.»: zoom lento a mi cara en la cueva: lágrimas, aprieto los puños
 shot(wt('Und', 1, 76.8), 'R', 'slow', L => { cueva(L); pf(L, HOX, 0, -6, 0, 2.4, 'dance', { thin: 1, sync: true, k: .5, face: { eyes: 'sad', mouth: 'frown' } }); chorro(L.T, 25); put(ich, HOX + 3, 0, 8, PI - .3); actuar(ich, L.lt, [[0, 'slump'], [.6, 'fists']], { T: L.T }); cara(ich, L.T, { expr: 'cry' }); tears(ich, L.T, 1);

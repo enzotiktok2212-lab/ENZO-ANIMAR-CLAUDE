@@ -554,9 +554,50 @@ for _a, _b in [('awww', 'aww'), ('bass_drop', 'bass_hit'), ('cartoon_wave', 'who
                ('music_box', 'musicbox2'), ('scream', 'scream_m')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# alias de papatanz
+LIB['burner'] = LIB['fire_roar']
+LIB['cave_echo'] = LIB['echo_drip']
+LIB['coin_spin'] = LIB['coin_flip']
+LIB['crane_down'] = LIB['whoosh_down']
+LIB['cup_clink'] = LIB['glass_clink']
+LIB['deep_boom'] = LIB['boom_grave']
+LIB['fist_clench'] = LIB['glove_grab']
+LIB['greedy_laugh'] = LIB['chuckle']
+LIB['grunt_old'] = LIB['grunt']
+LIB['heart_pop'] = LIB['pop']
+LIB['inflate'] = LIB['stretch']
+LIB['iris'] = LIB['iris_pop']
+LIB['jolt'] = LIB['hit_soft']
+LIB['music_box_sad'] = LIB['music_box']
+LIB['music_pop'] = LIB['pop']
+LIB['oven_ding'] = LIB['ding']
+LIB['panting'] = LIB['breath_run']
+LIB['paper_burst'] = LIB['money_burst']
+LIB['paper_rustle'] = LIB['paper']
+LIB['paper_tear'] = LIB['rip']
+LIB['paper_wave'] = LIB['money_rain']
+LIB['pillow_fluff'] = LIB['pillow']
+LIB['poof'] = LIB['dust_puff']
+LIB['pop_out'] = LIB['pop_big']
+LIB['running'] = LIB['run_grass']
+LIB['skid'] = LIB['brakes_squeak']
+LIB['slide'] = LIB['whoosh_soft']
+LIB['speech_mumble'] = LIB['murmur']
+LIB['spin_whoosh'] = LIB['spin']
+LIB['stomach_growl'] = LIB['stomach']
+LIB['throw_whoosh'] = LIB['throw']
+LIB['water_splash'] = LIB['splash']
+LIB['wave_bye'] = LIB['whistle_half']
+LIB['whoosh_fast'] = LIB['zoom_fast']
+LIB['whoosh_long'] = LIB['wind_rise']
+LIB['whoosh_spin'] = LIB['spin']
+LIB['wind_cave'] = LIB['wind_howl']
+LIB['wind_mountain'] = LIB['wind']
+LIB['wind_sad'] = LIB['wind_soft']
+LIB['woo'] = LIB['cheer_small']
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 119.8
+    cues = json.load(open(cues_f)); DUR = 123.2
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
