@@ -141,7 +141,7 @@ voice *= 0.1 / rms(voice)                       # voice reference level
 ve = np.abs(voice).max(1); k = int(0.05 * SR); ve = np.convolve(ve, np.ones(k) / k, 'same')
 act = (ve > 0.01).astype('float32'); k2 = int(0.25 * SR); act = np.convolve(act, np.ones(k2) / k2, 'same').clip(0, 1)
 music *= (1 - act * (1 - 10 ** (-4 / 20)))[:, None]
-sfx_all = (sfx * 0.1 / 0.3 + synth * 0.7) * (1 - act * (1 - 10 ** (-2 / 20)))[:, None]
+sfx_all = (sfx * 0.1 / 0.38 + synth * 0.6) * (1 - act * (1 - 10 ** (-2 / 20)))[:, None]
 out = voice + music + sfx_all
 out = out[:int(DUR * SR)]
 print('peak', np.abs(out).max(), 'rms voice/sfx', rms(voice), rms(sfx_all))
