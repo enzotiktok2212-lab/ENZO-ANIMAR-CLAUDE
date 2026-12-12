@@ -5,5 +5,5 @@ Referencia 12-12 (Petryk, conejo que paga 1 $). Cambio del usuario: **bailar el 
 - [x] prueba de audio aprobada por el usuario
 - [x] mundo y planos (src/p/a-d.js, 117 planos), revisión por tandas, alias de efectos en sfx.py
 - [x] mezcla (renders/mezcla-final.wav: música −24, efectos −30, campanitas en marca.py), portadas (src/p/z_cover.js), entrega/descripcion.txt
-- [ ] revisión completa .12/.8 → render (render.sh, P=4) → finish.sh → entrega
+- [x] revisión completa .12/.8 → render (3696 fotogramas) → entrega/papatanz.mp4 (no se sube), portadas y descripción enviadas
 - Usuario (12-12): **que siga lloviendo euros** → lluvia de billetes de euro en casi todos los planos de exterior (como el original), incluido el final.
