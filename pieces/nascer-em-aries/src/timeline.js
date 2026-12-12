@@ -92,10 +92,10 @@ function shotCam(i, t) {
   const mv = MOVES[(i * 5 + p.setup) % MOVES.length];
   if (mv === 'push') z *= 1 + 0.12 * u;
   else if (mv === 'pull') z *= 1.13 - 0.12 * u;
-  else if (mv === 'panR') { z *= 1.06; dx = 50 - 100 * u; }
-  else if (mv === 'panL') { z *= 1.06; dx = -50 + 100 * u; }
+  else if (mv === 'panR') { z *= 1.05; dx = 18 - 36 * u; }
+  else if (mv === 'panL') { z *= 1.05; dx = -18 + 36 * u; }
   else if (mv === 'tilt') { z *= 1.06; dy = 40 - 60 * u; }
-  else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.05 + 0.07 * u; }
+  else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.025 + 0.035 * u; }
   if (i === 0) z *= 1 + 1.2 * (1 - EZ.o3(clamp(t / 0.25)));   // the very first frame: a fast zoom out of a close-up
   return { z, p: f, to: [to[0] + dx, to[1] + dy], rot };
 }

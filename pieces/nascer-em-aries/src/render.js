@@ -123,22 +123,29 @@ function drawRuler(t) {
   ctx.fillStyle = YEAR_COL; ctx.beginPath(); ctx.roundRect(-66, -32, 132, 64, 32); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 5; ctx.strokeStyle = CB.line; ctx.stroke();
   cbText(String(yr), 0, 16, 42, { color: '#fff' }); ctx.restore();
 }
-function drawCaption(t) {
+function drawCaption(t) {   // karaoke captions: white words with a deep plum outline; the spoken word sits on a red chip that slides
   const words = WORDS; let i = words.findIndex((w) => t >= w.t0 - 0.05 && t < w.t1 + 0.25);
-  if (i < 0) { const nx = words.findIndex((w) => w.t0 > t); i = nx > 0 && words[nx].t0 - t < 0.35 ? nx - 1 : -1; }   // hold the last group across short gaps
+  if (i < 0) { const nx = words.findIndex((w) => w.t0 > t); i = nx > 0 && words[nx].t0 - t < 0.35 ? nx - 1 : -1; }
   if (i < 0) return;
-  const G = words[i].g, grp = words.filter((w) => w.g === G), size = 96;
-  const parts = grp.map((w) => w.w.toUpperCase()), gap = 26, ws = parts.map((p) => cbTextW(p, size));
+  const G = words[i].g, grp = words.filter((w) => w.g === G), size = 86;
+  const parts = grp.map((w) => w.w.toUpperCase()), gap = 30, ws = parts.map((p) => cbTextW(p, size));
   const total = ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1);
-  const fit = Math.min(1, 900 / total), pop = EZ.back(clamp((t - grp[0].t0 + 0.05) / 0.16)), k = fit * (0.8 + 0.2 * pop);
-  let x = (W - total) / 2;
-  ctx.save(); ctx.translate(W / 2, CAP_Y); ctx.scale(k, k); ctx.rotate(-0.02); ctx.translate(-W / 2, -CAP_Y);
+  const fit = Math.min(1, 880 / total), pop = EZ.back(clamp((t - grp[0].t0 + 0.05) / 0.16)), k = fit * (0.85 + 0.15 * pop);
+  const xs = []; let x = (W - total) / 2; ws.forEach((w) => { xs.push(x); x += w + gap; });
+  let cur = -1; grp.forEach((w, n) => { if (t >= w.t0 - 0.05) cur = n; });
+  ctx.save(); ctx.translate(W / 2, CAP_Y); ctx.scale(k, k); ctx.translate(-W / 2, -CAP_Y);
+  if (cur >= 0) {   // the chip glides from the previous word to the current one
+    const w0 = grp[cur], u = EZ.o3(clamp((t - w0.t0 + 0.05) / 0.12)), pv = Math.max(0, cur - 1);
+    const cx = lerp(xs[pv] + ws[pv] / 2, xs[cur] + ws[cur] / 2, cur ? u : 1), cw = lerp(ws[pv], ws[cur], cur ? u : 1) + 40;
+    ctx.save(); ctx.translate(cx, CAP_Y - size * 0.34); ctx.rotate(-0.03);
+    ctx.shadowColor = 'rgba(40,10,30,0.45)'; ctx.shadowOffsetY = 10; ctx.shadowBlur = 6;
+    ctx.fillStyle = '#e0403a'; ctx.beginPath(); ctx.roundRect(-cw / 2, -size * 0.66, cw, size * 1.22, 26); ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.lineWidth = 7; ctx.strokeStyle = '#3a1630'; ctx.stroke(); ctx.restore();
+  }
   grp.forEach((w, n) => {
-    const on = t >= w.t0 - 0.05, cur = on && (n === grp.length - 1 || t < grp[n + 1].t0 - 0.05);
-    const bump = cur ? 1 + 0.12 * Math.exp(-(t - w.t0) * 10) : 1;
-    ctx.save(); ctx.translate(x + ws[n] / 2, CAP_Y); ctx.scale(bump, bump); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowOffsetY = 8;
-    cbText(parts[n], 0, 0, size, { color: cur ? CB.yellow : '#ffffff', stroke: 20 }); ctx.restore();
-    x += ws[n] + gap;
+    const on = n <= cur, bump = n === cur ? 1 + 0.1 * Math.exp(-(t - w.t0) * 10) : 1;
+    ctx.save(); ctx.translate(xs[n] + ws[n] / 2, CAP_Y); ctx.scale(bump, bump); ctx.globalAlpha = on ? 1 : 0.92;
+    cbText(parts[n], 0, 0, size, { color: n === cur ? '#ffffff' : (on ? '#fff4e0' : '#ffe7c2'), stroke: 18, strokeColor: '#3a1630' }); ctx.restore();
   });
   ctx.restore();
 }
