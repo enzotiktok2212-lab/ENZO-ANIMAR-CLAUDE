@@ -12,3 +12,6 @@ Referencia 12-12-2026 (inglés, 93,6 s): montaña hecha de Patryks con uno dorad
 - Mezcla: 238 efectos (hueco máx. 1,06 s), campanita en 0 / 9,9 / 20,5 / 31,1 / 40,7 / 50,9 / 60,9 / 69,7 / 79,9 / 87,7 s.
 - El AO (GTAO) pintaba de negro los sprites (rayos de la dorada, brillo de la cima) y el cielo detrás: ahora sprites y calcomanías transparentes no entran en el G-buffer del AO.
 - Portadas con Rammetto One + Carter One (nuevas). tiktok.md escrito.
+
+## 12-12 · entregado
+- renders/goldberg.mp4 (89,6 s, −12,7 LUFS integrados), portada-1/2.png, tiktok.md. Plano 20 rehecho (buscadores con palas delante del autobús).
