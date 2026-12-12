@@ -1,4 +1,4 @@
-# Mümmel — análisis de la referencia («Petryk», 85 s)
+# Papa Frita — análisis de la referencia («Petryk», 85 s)
 
 Vídeo de 85 s, 576×1024, 102 cortes (~0,83 s por plano; ráfagas de 0,3 s en el gancho y en los «PETRYK!»). Doblaje alemán de un original inglés (subtítulos en inglés). Mundo Roblox muy saturado: césped verde, casas de colores, lluvia de billetes en casi todos los planos, cueva en la colina.
 
@@ -30,4 +30,11 @@ jedes Mal · Dollar · Geld fällt vom Himmel · Dann merkte ich · Niemand hat 
 Fantasía con regla mágica + número, criatura sobrenatural, niño héroe y final emotivo → patrón de ≈ 3 $. Contra: dura solo 85 s (los mejores duran 2:15–3:00) y el tema se parece al de Patrick (el vídeo anterior).
 
 ## Cambios de nuestra versión
-Palabra «Mümmel!» (nombre del conejo), euros en vez de dólares, Oma hornea → cadena de panaderías, cartero → globo aerostático, Lukas → 3 m, alcalde → 11 h, lugares del narrador (bañera, desayuno, clase), miércoles/sábado, almohada en vez de manta, piedra brillante favorita.
+Palabra «Papa Frita!» (nombre del conejo), euros en vez de dólares, Oma hornea → cadena de panaderías, cartero → globo aerostático, Lukas → 3 m, alcalde → 11 h, lugares del narrador (bañera, desayuno, clase), miércoles/sábado, almohada en vez de manta, piedra brillante favorita.
+
+## Cambio del usuario (12-12)
+En vez de gritar un nombre: **bailar el baile de Papa Frita** da 1 €. El conejo pasa a ser **Papa Frita** (la patata de `linie`, modelo en `lhasen.js`). Los gritos se sustituyen por insertos del audio original (rama `claude/ecstatic-ritchie-o9t8r9`, `pieces/linie/audio/original/`):
+- A = `o6_mezcla.wav` 0,00–1,12 s «Papa Fritas»
+- B = `o6_mezcla.wav` entero (3,5 s) «Papa Fritas, Papa Papa Fritas, una, dos»
+- C = `o2.wav` (2,6 s) «Ah, Papa Frita's bien saladita»
+Plantilla: `pieces/goldberg/` / `pieces/linie/` (ya tienen a Papa Frita).
