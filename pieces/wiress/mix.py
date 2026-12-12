@@ -132,17 +132,29 @@ def rd(p):
 voice = rd('voice/voice.wav')
 import os
 synth = rd('renders/stem-sfx.wav') + (rd('renders/stem-music.wav') if os.path.exists('renders/stem-music.wav') else 0)
-music = np.zeros((N, 2), 'float32')
+# the user's song from 0 s of the video, skipping its weak intro: it starts right on its good part (30.24 s of the
+# original, the first drop) and then plays on naturally.
+SEG = [(30.24, 200.0)]
+song, ssr = sf.read('audio/music.wav', dtype='float32'); assert ssr == SR
+xf = int(0.08 * SR); parts = []
+for a0, a1 in SEG:
+    p = song[int(a0 * SR) - xf // 2:int(a1 * SR) + xf // 2].copy(); parts.append(p)
+mus = parts[0]
+for p in parts[1:]:
+    r = np.linspace(0, 1, xf)[:, None]
+    mus = np.concatenate([mus[:-xf], mus[-xf:] * (1 - r) + p[:xf] * r, p[xf:]])
+music = np.zeros((N, 2), 'float32'); n = min(N, len(mus)); music[:n] = mus[:n]
 fo = int(1.5 * SR); music[int(DUR * SR) - fo:int(DUR * SR)] *= np.linspace(1, 0, fo)[:, None]; music[int(DUR * SR):] = 0
-fi = int(0.4 * SR); music[:fi] *= np.linspace(0, 1, fi)[:, None]
+fi = int(0.05 * SR); music[:fi] *= np.linspace(0, 1, fi)[:, None]
 rms = lambda a: np.sqrt(np.mean(a[np.abs(a).max(1) > 1e-4] ** 2) + 1e-12)
 voice *= 0.1 / rms(voice)                       # voice reference level
 # ducking: the music dips another 4 dB while the voice speaks, sfx 2 dB (smooth envelope)
+music *= (0.1 / rms(music)) * 10 ** (-10 / 20)   # music 10 dB under the voice
 ve = np.abs(voice).max(1); k = int(0.05 * SR); ve = np.convolve(ve, np.ones(k) / k, 'same')
 act = (ve > 0.01).astype('float32'); k2 = int(0.25 * SR); act = np.convolve(act, np.ones(k2) / k2, 'same').clip(0, 1)
 music *= (1 - act * (1 - 10 ** (-4 / 20)))[:, None]
-sfx_all = (sfx * 0.1 / 0.38 + synth * 0.6) * (1 - act * (1 - 10 ** (-2 / 20)))[:, None]
+sfx_all = (sfx * 0.1 / 0.38 + synth * 0.3) * (1 - act * (1 - 10 ** (-2 / 20)))[:, None]
 out = voice + music + sfx_all
 out = out[:int(DUR * SR)]
-print('peak', np.abs(out).max(), 'rms voice/sfx', rms(voice), rms(sfx_all))
+print('peak', np.abs(out).max(), 'rms voice/music/sfx', rms(voice), rms(music), rms(sfx_all))
 sf.write('renders/mix.wav', out / max(1, np.abs(out).max() / 0.98), SR)

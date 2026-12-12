@@ -50,7 +50,7 @@ const CHUNKS = [];
 function captionNow() { let c = null; for (const k of CHUNKS) if (TT >= k.t - 0.03) c = k; return c && TT < WORDS[WORDS.length - 1].t1 + 0.5 ? c : null; }
 // ---- shots: [phrase it starts on, scene]; a hard cut 2 frames before the phrase
 const SHOT_SRC = [
-  [null, 'hook'], ['und das kapitol', 'hookNah'], ['nichts', 'kapitolKamera'], ['die neunundvierzigsten', 'titel49'], ['also ein', 'zeitleiste'], ['die arena', 'spiegelArena'],
+  [null, 'hook'], ['indem sie', 'hookSeite'], ['ich übertreibe', 'hookSpiegel'], ['die ganzen', 'hookTotale'], ['hat nie', 'hookKills'], ['und das kapitol', 'hookNah'], ['nichts', 'kapitolKamera'], ['die neunundvierzigsten', 'titel49'], ['also ein', 'zeitleiste'], ['die arena', 'spiegelArena'],
   ['klippen', 'klippen'], ['sogar', 'hoehle'], ['dazu', 'seen'], ['dass sie', 'seenNah'], ['denn genau', 'spiegelwald'], ['du sollst', 'echt'], ['jemand', 'rennt'],
   ['aber vielleicht', 'meter'], ['oder', 'selbst'], ['und es', 'angriff'], ['die tribute', 'angriff2'], ['und fliehen', 'flucht'], ['und als', 'spielmacher'], ['schicken', 'kaefer'],
   ['die mit', 'kaeferJagd'], ['wiress kommt', 'wiressPortrait'], ['dem technik-distrikt', 'distrikt3'], ['deshalb', 'raetsel'], ['sondern', 'puzzle'],
@@ -77,7 +77,7 @@ function tribs() { const t = TT; return t < CUE.attack + 0.6 ? 24 : t < CUE.beet
 //      (contrast, saturation), given a soft bloom, then composited with the transition's motion.
 const TR_FLASH = ['titel49', 'angriff', 'blindspot', 'stehtAuf', 'kopf', 'nullKills', 'uhr'];
 const TR_DIP = ['zwei', 'schlaeft', 'gefLiebe'];
-const TR_CUT = ['zeitleiste', 'klippen', 'felsen', 'hoehle', 'meter', 'flucht', 'kaeferJagd', 'raetsel', 'winkel', 'sicht', 'entdeckt', 'imFreien', 'bleibt', 'vorbei', 'junge', 'siehtSie', 'see', 'ringe', 'sucht', 'fuellhorn'];
+const TR_CUT = ['hookSeite', 'hookKills', 'zeitleiste', 'klippen', 'felsen', 'hoehle', 'meter', 'flucht', 'kaeferJagd', 'raetsel', 'winkel', 'sicht', 'entdeckt', 'imFreien', 'bleibt', 'vorbei', 'junge', 'siehtSie', 'see', 'ringe', 'sucht', 'fuellhorn'];
 function trKind(i) {   // the transition INTO shot i
   const sc = SHOT_LIST[i][1];
   if (TR_FLASH.includes(sc)) return 'flash';

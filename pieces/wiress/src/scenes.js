@@ -86,7 +86,7 @@ function hookWorld(o = {}) {
     wSky(o.sky || WP.sky); depth(0, () => { wSun(o.sunX ?? 590, sunY, o.sunR ?? 62); krFacets(krRidge(-200, 1300, 1175, 170, 'far', 9), '#c9c5cc', 'far', { cell: 110, edges: false, lit: 0.18, dark: 0.15 }); });
     depth(0.3, () => { haze(1160, 260); midCrystals('mc'); wFacet([[840, 1120], [1300, 1110], [1300, 1170], [860, 1170]], '#262b38', 'rr', { cell: 60, lit: 0.1, dark: 0.1 }); });
     depth(0.75, () => { wallL(); wallR(); glints('hk', 6, 0, 1080, 100, 1100); });
-    depth(0.55, () => { ledge(-100, o.tipX ?? 640, 1035, 'lg'); if (o.onLedge) o.onLedge(); });
+    depth(0.55, () => { ledge(-500, o.tipX ?? 640, 1035, 'lg'); if (o.onLedge) o.onLedge(); });
   };
   above(); lake(1165, above);
 }
@@ -166,18 +166,30 @@ function panelsWorld(key, figs, o = {}) {
 // =====================================================================
 //  1. THE HOOK — the reference's first shot: a slow push on Wiress sitting on the ledge
 // =====================================================================
-SC.hook = (lt, d) => {
-  ctx.save(); wcam(lt, d, 1.0, 1.5, 590, 1030, 0, 0); ctx.translate(0, -EZ.io(clamp(lt / d)) * 40);
-  hookWorld({ onLedge: () => wiress(588, 1035, 190, krSit(TT), { anchor: 'hip' }) });
-  ctx.restore();
+function hookHud() {
   const tr = TT > CUE.track;
   hudTop('SIEGERIN · DISTRIKT 3', { kills: CUE.kills, track: tr ? (Math.floor(TT * 2) % 2 ? 'TRIBUT WIRD GESUCHT…  KEIN SIGNAL' : 'TRIBUT WIRD GESUCHT…') : null });
-  if (tr) brackets(800, 790, 110, 110, '#e8b54a', 0.6 + 0.4 * Math.sin(TT * 9), 'SUCHE');
   caption();
+}
+const hookSit = () => wiress(588, 1035, 190, krSit(TT), { anchor: 'hip' });
+SC.hook = (lt, d) => {   // the reference frame: wide, a steady push in
+  ctx.save(); wcam(lt, d, 1.0, 1.22, 590, 1030); hookWorld({ onLedge: hookSit }); ctx.restore(); hookHud();
+};
+SC.hookSeite = (lt, d) => {   // a new angle: closer, the camera orbits sideways (the layers slide against each other)
+  ctx.save(); wcam(lt, d, 1.75, 1.9, 560, 1010, -140, 0); hookWorld({ sunX: 650, onLedge: hookSit }); ctx.restore(); hookHud();
+};
+SC.hookSpiegel = (lt, d) => {   // starting on her reflection in the lake, tilting up to the real her
+  ctx.save(); wcam(lt, d, 2.0, 1.6, 588, 1330, 0, -150); hookWorld({ onLedge: hookSit }); ctx.restore(); hookHud();
+};
+SC.hookTotale = (lt, d) => {   // high and wide: the whole canyon, she is a speck on the rock; pulling away
+  ctx.save(); wcam(lt, d, 0.95, 0.82, 590, 1000, 60, 60); hookWorld({ onLedge: hookSit }); ctx.restore(); hookHud();
+};
+SC.hookKills = (lt, d) => {   // tight on her, the kill count lands
+  ctx.save(); wcam(lt, d, 2.6, 2.85, 600, 985, 50, 0); hookWorld({ onLedge: hookSit }); ctx.restore(); hookHud();
 };
 SC.hookNah = (lt, d) => {   // closer: Wiress from the side, the camera's search box fails to lock
-  ctx.save(); wcam(lt, d, 2.3, 2.5, 585, 1000, 20, 0); hookWorld({ onLedge: () => wiress(588, 1035, 190, krSit(TT), { anchor: 'hip' }) }); ctx.restore();
-  const j = RNG('lock', Math.floor(TT * 6)); brackets(380 + j.n(60), 640 + j.n(60), 300, 360, KR.red, 0.85, 'KEIN SIGNAL');
+  ctx.save(); wcam(lt, d, 1.35, 1.5, 700, 980, 60, 0); hookWorld({ onLedge: () => wiress(588, 1035, 190, krSit(TT), { anchor: 'hip' }) }); ctx.restore();
+  const j = RNG('lock', Math.floor(TT * 6)); brackets(560 + j.n(90), 700 + j.n(70), 260, 300, KR.red, 0.85, 'KEIN SIGNAL');
   hudTop('SIEGERIN · DISTRIKT 3', { kills: -9, track: 'TRIBUT WIRD GESUCHT…  KEIN SIGNAL' }); caption();
 };
 SC.kapitolKamera = (lt, d) => {   // the Capitol's control room: every screen shows the empty rock
