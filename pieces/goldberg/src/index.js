@@ -330,8 +330,8 @@ function sparkleAt(p3, T, k = 1, n = 5) { if (k <= 0) return; FX2D.push(c => { c
 // ---------- b: los buscadores y mi plan (22,9 – 40,7 s) ----------
 const ME0 = V(0, 0, -112);
 // 20 «Deshalb reisen jeden Morgen»: por la mañana llega el autobús a la parada y bajan buscadores con pala
-shot(wt('Deshalb'), 'R', null, L => { stadt(L, { morning: true }); show(BUS, 9, 0, 74, 0, 1); crowdAt(L, 16, 66, 7, 2, 9, 11, { mode: i => i % 3 ? 'walk' : 'wave', ry: PI - .5, jit: .2, full: true, speed: 2.4 }); shovels();
-  cm([34, 6.5, 52, 15, 4.5, 70, 46], [31, 6, 57, 15, 4.5, 70, 46], L.k); sh(V(12, 0, 68), 40); }, [[0, 'bus_door', .45], [.3, 'steps', .4]]);
+shot(wt('Deshalb'), 'R', null, L => { stadt(L, { morning: true }); show(BUS, 9, 0, 74, 0, 1); crowdAt(L, 0, 66, 7, 2, 4.5, 11, { mode: i => i % 3 ? 'walk' : 'wave', ry: PI - .5, jit: .2, full: true, speed: 2.4 }); shovels();
+  cm([-12, 7, 46, 3, 4.5, 68, 46], [-10, 6.5, 49, 3, 4.5, 68, 46], L.k); sh(V(12, 0, 68), 40); }, [[0, 'bus_door', .45], [.3, 'steps', .4]]);
 // 21 «Hunderte Schatzsucher an,»: la calle llena de buscadores con palas camino del Berg
 shot(wt('Hunderte'), 'W', null, L => { stadt(L, { morning: true, glint: .5 }); crowdAt(L, 0, -40, 22, 2, 17, 7, { mode: 'walk', ry: PI, jit: .15, full: true, speed: 3 }); shovels();
   badge('gold', 'HUNDERTE', W * .5, H * .17, clamp(L.lt / .25));
