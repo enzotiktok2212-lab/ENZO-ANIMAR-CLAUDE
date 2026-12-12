@@ -94,14 +94,15 @@ function hookWorld(o = {}) {
 function hudTop(sub, o = {}) {
   DEFER.push(() => {
     const x = 70, y = 262;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const bg = ctx.createLinearGradient(0, 0, 0, 600); bg.addColorStop(0, 'rgba(6,8,14,0.5)'); bg.addColorStop(0.55, 'rgba(6,8,14,0.3)'); bg.addColorStop(1, 'rgba(6,8,14,0)'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 600); ctx.restore();
     ctx.save(); ctx.fillStyle = KR.red; ctx.globalAlpha = 0.6 + 0.4 * (Math.floor(TT * 1.5) % 2); ctx.beginPath(); ctx.arc(x + 8, y - 10, 8, 0, TAU); ctx.fill(); ctx.restore();
     krText('LIVE', x + 26, y, 30, '#ffffff', { align: 'left', weight: 800, ls: 3, shadow: false });
-    krText(o.title || 'DIE 49. HUNGERSPIELE', x + 120, y, 28, '#e8e6ef', { align: 'left', weight: 600, ls: 5, shadow: false });
+    krText(o.title || 'DIE 49. HUNGERSPIELE', x + 120, y, 28, '#ffffff', { align: 'left', weight: 700, ls: 5, shadow: true, blur: 8 });
     ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x, y + 22, 940, 2);
-    if (sub) krText(sub, x, y + 64, 24, '#d6d8e2', { align: 'left', weight: 600, ls: 4, shadow: false });
-    if (o.track) krText(o.track, x, y + 100, 24, '#e8b54a', { align: 'left', weight: 700, ls: 4, shadow: false });
-    if (o.count != null) { krText('TRIBUTE ÜBRIG', 930, y + 64, 22, '#d6d8e2', { align: 'right', weight: 600, ls: 3, shadow: false }); krText(String(o.count), 930, y + 140, 70, o.countC || '#ffffff', { align: 'right', weight: 900, stroke: 6 }); }
-    if (o.kills) { const k = EZ.o3(clamp((TT - o.kills) / 0.3)); ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#e8b54a'; ctx.fillRect(x, y + 120, 6, 96); krText('KILLS: 0', x + 26, y + 182, 62, '#ffffff', { align: 'left', weight: 900, stroke: 6 }); krText('WIRESS · DISTRIKT 3', x + 28, y + 214, 22, '#d6d8e2', { align: 'left', weight: 600, ls: 4, shadow: false }); ctx.restore(); }
+    if (sub) krText(sub, x, y + 64, 24, '#ffffff', { align: 'left', weight: 700, ls: 4, shadow: true, blur: 8 });
+    if (o.track) krText(o.track, x, y + 100, 24, '#f5c542', { align: 'left', weight: 800, ls: 4, shadow: true, blur: 8 });
+    if (o.count != null) { krText('TRIBUTE ÜBRIG', 930, y + 64, 22, '#ffffff', { align: 'right', weight: 700, ls: 3, shadow: true, blur: 8 }); krText(String(o.count), 930, y + 140, 70, o.countC || '#ffffff', { align: 'right', weight: 900, stroke: 6 }); }
+    if (o.kills) { const k = EZ.o3(clamp((TT - o.kills) / 0.3)); ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#e8b54a'; ctx.fillRect(x, y + 120, 6, 96); krText('KILLS: 0', x + 26, y + 182, 62, '#ffffff', { align: 'left', weight: 900, stroke: 6 }); krText('WIRESS · DISTRIKT 3', x + 28, y + 214, 22, '#ffffff', { align: 'left', weight: 700, ls: 4, shadow: true, blur: 8 }); ctx.restore(); }
   });
 }
 function caption() {
@@ -283,7 +284,7 @@ SC.angriff = (lt, d) => {   // it works: a tribute attacks a reflection, the mir
   const k = clamp((TT - E()) / 0.7), pose = TT < hit ? krRun(TT, 1.8) : { ...krIdle(TT), armR: -1.6, elR: 0.1, lean: 0.35, legL: 0.3, legR: -0.4 };
   const hz = 1250, x = lerp(200, 470, k);
   const above = () => { wSky(WP.skyCool, -300, hz); wSun(800, 560, 44); haze(hz, 300, 'rgba(235,242,248,', 0.7);
-    panel(520, hz, 380, 1000, () => trib(2 * 520 + 380 - x, hz, 360, pose), { crack: TT > hit ? clamp((TT - hit) / 0.35) : null }); trib(x, hz, 360, pose, { hair: 'messy' }); };
+    panel(520, hz, 380, 1000, () => trib(x + 320, hz, 360, pose, { flip: true }), { crack: TT > hit ? clamp((TT - hit) / 0.35) : null }); trib(x, hz, 360, pose, { hair: 'messy' }); };
   above(); lake(hz, above, 0.55); ctx.restore(); krFlash((TT - hit) / 0.25, '#ffffff', 0.5); hud();
 };
 SC.angriff2 = (lt, d) => {   // tributes fighting their reflections (wide)
@@ -299,7 +300,7 @@ SC.flucht = (lt, d) => {   // ...and run from themselves: a tribute flees its ow
 SC.spielmacher = (lt, d) => {   // the Gamemakers at their consoles: the beetle release
   ctx.save(); wcam(lt, d, 1.0, 1.08, 540, 900); fillAll('#07090f'); krGlow(540, 700, 900, 'rgba(90,140,220,0.25)');
   ctx.fillStyle = '#0d1424'; ctx.fillRect(140, 420, 800, 560); ctx.save(); ctx.beginPath(); ctx.rect(150, 430, 780, 540); ctx.clip(); ctx.translate(150, 430); ctx.scale(0.72, 0.5); ctx.translate(0, -500); SC.klippenWide(); ctx.restore();
-  krText('FREIGABE: SCHWARM', 540, 1030, 26, KR.red, { font: KR_MONO, weight: 700, ls: 4, shadow: false });
+  krText('FREIGABE: SCHWARM', 540, 405, 30, KR.red, { font: KR_MONO, weight: 700, ls: 4, shadow: false });
   for (let i = 0; i < 4; i++) krFigure(150 + i * 260, 1800, 760, { color: '#04060b', rim: 'rgba(120,170,240,0.55)', hair: i % 2 ? 'long' : 'messy', pose: { ...krIdle(TT + i), armL: -0.9, armR: -1.0 + (i === 1 ? Math.sin(TT * 6) * 0.2 : 0) } });
   ctx.restore(); vign(0.5); hudTop('SPIELMACHER · KONTROLLRAUM'); caption();
 };
@@ -370,7 +371,7 @@ SC.blindspot = (lt, d) => {   // "TOTER WINKEL": the one rock nobody can see
 };
 SC.felsSee = (lt, d) => {   // the rock over the lake, in daylight, with the label
   ctx.save(); wcam(lt, d, 1.0, 1.12, 600, 1050, -40, 0); hookWorld({ sky: WP.skyCool, sunX: 760, sunY: 820, tipX: 680 }); ctx.restore();
-  tag('TOTER WINKEL', 600, 940, KR.yellow, 0.7 + 0.3 * Math.sin(TT * 5), 30); hud();
+  tag('TOTER WINKEL', 600, 1260, KR.yellow, 1, 36); brackets(450, 880, 300, 200, KR.yellow, 0.7 + 0.3 * Math.sin(TT * 5)); hud();
 };
 SC.niemand = (lt, d) => {   // tributes on the far shore: their view cones slide past the rock
   ctx.save(); wcam(lt, d, 1.05, 1.0, 540, 1050, 80, 0);
@@ -380,7 +381,7 @@ SC.niemand = (lt, d) => {   // tributes on the far shore: their view cones slide
 };
 SC.niemandSieht = (lt, d) => {   // what the tribute sees: an empty rock (point of view)
   ctx.save(); wcam(lt, d, 1.6, 1.75, 590, 1010); hookWorld({ sky: WP.skyCool, sunX: 800, sunY: 760, tipX: 640 }); ctx.restore();
-  brackets(300, 650, 480, 420, 'rgba(255,255,255,0.8)', 1, 'NIEMAND'); vign(0.6); hud();
+  brackets(300, 650, 480, 420, KR.yellow, 1); tag('NIEMAND', KR_CX, 620, KR.yellow, 1, 34); vign(0.6); hud();
 };
 SC.imFreien = (lt, d) => {   // ...though she sits right out in the open
   ctx.save(); wcam(lt, d, 1.0, 1.25, 590, 1040);
@@ -399,7 +400,7 @@ SC.bleibt = (lt, d) => {   // and stays: the sun races across the sky (time-laps
 };
 SC.trinkt = (lt, d) => {   // she eats, she drinks from the lake
   ctx.save(); wcam(lt, d, 1.7, 1.85, 620, 1090);
-  const sip = Math.sin(TT * 1.5); hookWorld({ tipX: 660, onLedge: () => wiress(620, 1035, 200, { crouch: 1, lean: 1.1 + sip * 0.1, armL: -0.4, armR: 0.2 + sip * 0.3, elR: 0.6, head: 0.4 }) });
+  const sip = Math.sin(TT * 1.5); hookWorld({ tipX: 660, onLedge: () => wiress(600, 1035, 200, { ...krIdle(TT), crouch: 0.85, lean: 0.55 + sip * 0.08, armL: -0.5, armR: -0.9 - sip * 0.4, elL: 0.4, elR: 1.2 + sip * 0.3, head: 0.35 }) });
   ripples(650, 1250, E() + 0.4, 3, 140); ctx.restore(); hud();
 };
 SC.schlaeft = (lt, d) => {   // night: asleep, curled into a little ball
@@ -486,7 +487,8 @@ SC.see = (lt, d) => {   // he falls into the lake: the splash
   ctx.save(); wcam(lt, d, 1.0, 1.08, 540, 1150); const hz = 1250, a = TT - CUE.splash + 0.1;
   const above = () => { wSky(WP.skyDusk, -300, hz); wSun(700, 880, 50); haze(hz, 300, 'rgba(240,200,170,', 0.6); for (let i = 0; i < 4; i++) panel(-20 + i * 290, hz, 170, 880, null); if (a < 0.1) boy(540, hz - 120 + Math.max(0, a + 0.4) * 400, 320, { ...krLeap(0.2), lean: -1.4 }); };
   above(); lake(hz, above, 0.6);
-  if (a > 0) { const R = RNG('spl'); for (let i = 0; i < 40; i++) { const vx = R.n(260), vy = R.r(-900, -300), t = a; const x = 540 + vx * t, y = hz + vy * t + 1400 * t * t; if (y < hz + 5) { ctx.fillStyle = 'rgba(240,248,255,0.9)'; ctx.beginPath(); ctx.ellipse(x, y, 5, 9, 0, 0, TAU); ctx.fill(); } } ripples(540, hz + 30, CUE.splash - 0.1, 4, 420); }
+  if (a > 0) { const R = RNG('spl'); const col = Math.max(0, 1 - a / 0.6); if (col > 0) { ctx.fillStyle = `rgba(240,248,255,${0.85 * col})`; ctx.beginPath(); ctx.moveTo(470, hz + 10); ctx.quadraticCurveTo(540, hz - 520 * Math.sin(Math.min(1, a / 0.3) * Math.PI / 2) * col, 610, hz + 10); ctx.fill(); krGlow(540, hz - 100, 300, 'rgba(255,255,255,0.6)', col); }
+    for (let i = 0; i < 90; i++) { const vx = R.n(420), vy = R.r(-1300, -400), t = a; const x = 540 + vx * t, y = hz + vy * t + 1600 * t * t; if (y < hz + 5) { ctx.fillStyle = 'rgba(240,248,255,0.95)'; ctx.beginPath(); ctx.ellipse(x, y, 8, 14, 0, 0, TAU); ctx.fill(); } } ripples(540, hz + 30, CUE.splash - 0.1, 4, 420); }
   ctx.restore(); hud();
 };
 SC.ringe = (lt, d) => {   // the rings calm down; he does not come up — the cannon
@@ -542,13 +544,13 @@ function clockArena(lt, hl) {
 }
 SC.uhr = (lt, d) => {   // the same Wiress, 25 years later: "tick, tock"
   ctx.save(); wcam(lt, d, 1.0, 1.12, 540, 1000); fillAll('#0a0c14'); krGlow(540, 800, 700, 'rgba(90,140,220,0.25)');
-  for (let i = 0; i < 9; i++) krFacets(krSpire(-40 + i * 140, 1500, 120, 500 + (i % 3) * 200, 0), '#16302a', 'jg' + i, { cell: 50 });
+  for (let i = 0; i < 9; i++) krFacets(krSpire(-40 + i * 140, 1500, 120, 500 + (i % 3) * 200, 0), '#16302a', 'jg' + i, { cell: 50 }); krFacets([[-300, 1490], [1400, 1490], [1400, 2400], [-300, 2400]], '#0f1f1b', 'jgf', { cell: 120, lit: 0.15, dark: 0.2 });
   wiress(540, 1500, 620, { ...krIdle(TT), head: 0.2 + Math.sin(TT * 3) * 0.1, armR: -1.2 + Math.sin(TT * 4) * 0.15, elR: 1.4 }); ctx.restore();
   tag('TICK, TACK', 780, 700, KR.yellow, 0.6 + 0.4 * (Math.floor(TT * 2) % 2), 34); hudTop('75. HUNGERSPIELE', { title: 'JUBEL-JUBILÄUM' }); caption();
 };
 SC.uhrArena = (lt, d) => {   // ...the arena is a clock
   ctx.save(); wcam(lt, d, 1.12, 1.0); clockArena(lt, Math.floor((TT - E()) * 4) % 12); ctx.restore();
-  tag('DIE ARENA IST EINE UHR', KR_CX, 560, KR.yellow, ev(E() + 0.3, 0.2), 30); hudTop('ARENA-KARTE · 75. SPIELE', { title: 'JUBEL-JUBILÄUM' }); caption();
+  tag('DIE ARENA IST EINE UHR', KR_CX, 1560, KR.yellow, ev(E() + 0.3, 0.2), 30); hudTop('ARENA-KARTE · 75. SPIELE', { title: 'JUBEL-JUBILÄUM' }); caption();
 };
 SC.ende = (lt, d) => {   // bookend: back on the rock, pulling away
   ctx.save(); wcam(lt, d, 1.5, 1.0, 590, 1030); hookWorld({ onLedge: () => wiress(588, 1035, 190, krSit(TT), { anchor: 'hip' }) }); ctx.restore();
