@@ -38,3 +38,6 @@ En vez de gritar un nombre: **bailar el baile de Papa Frita** da 1 €. El conej
 - B = `o6_mezcla.wav` entero (3,5 s) «Papa Fritas, Papa Papa Fritas, una, dos»
 - C = `o2.wav` (2,6 s) «Ah, Papa Frita's bien saladita»
 Plantilla: `pieces/goldberg/` / `pieces/linie/` (ya tienen a Papa Frita).
+
+## Insertos v3 (12-12, pedido del usuario)
+Después de la frase de Papa Frita suena **siempre la canción con su música**, y la canción suena en cada momento de baile: inicio, abuela, «ich tanze ihn überall», versión triste en «Dann merkte ich etwas», cima (frase + canción), «Dann sah sie mich an» (alguien baila abajo), río de euros (frase + canción) y final (frase + canción). ≈ 29 s de insertos → vídeo ≈ 1:50.
