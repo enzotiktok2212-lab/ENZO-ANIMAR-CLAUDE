@@ -24,41 +24,38 @@ MSCI World: más de 1.300 empresas de 23 países industrializados. Jubilación e
 ## Guion (DE) – v3 (más dopamina: rivalidad, burlas, tentación, crash, remontada, remate)
 
 Jonas spart zehn Jahre. Kevin siebenunddreißig. Kevin zahlt fast viermal so viel ein. Und verliert trotzdem.
-Gegen einen Typen, der mit 30 einfach aufgehört hat. Und das Bitterste kommt erst ganz am Ende.
+Gegen einen, der mit 30 aufgehört hat. Und das Bitterste kommt erst am Ende.
 
-Beide sind 20. Jonas richtet einen Sparplan ein: 100 Euro im Monat in einen ETF auf den MSCI World. Über 1.300 Firmen aus 23 Ländern, alle in einem Paket.
-Kevin lacht ihn aus. „100 Euro für Opa-Kram? Ich leb jetzt!“ Festivals. Jedes Jahr das neue iPhone. Wochenende in Barcelona.
-Und Jonas hat ab sofort einen neuen Spitznamen: Spar-Opa.
+Beide sind 20. Jonas legt 100 Euro im Monat in einen ETF auf den MSCI World. Über 1.300 Firmen in einem Paket.
+Kevin lacht ihn aus. „100 Euro für Opa-Kram? Ich leb jetzt!“ Festivals. Jedes Jahr ein neues iPhone.
+Jonas hat ab heute einen Spitznamen: Spar-Opa.
 
-Mit 24 gibt Jonas' Auto den Geist auf. 3.000 Euro Reparatur. Er könnte ans Depot. Macht er nicht. Er fährt ein Jahr lang Fahrrad.
-Kevin schickt ein Foto vom Strand: „Na, Spar-Opa? Schön strampeln!“
+Mit 24: Auto kaputt. 3.000 Euro. Er könnte ans Depot. Macht er nicht. Er fährt ein Jahr Fahrrad.
+Kevin schickt ein Foto vom Strand: „Schön strampeln, Spar-Opa!“
 
-Mit 27 dann der Albtraum: ein Börsencrash wie 2008. Minus 40 Prozent. Jonas' Depot schmilzt vor seinen Augen.
+Mit 27 der Albtraum: ein Crash wie 2008. Minus 40 Prozent.
 „Siehst du? Alles weg!“
-Doch Jonas verkauft nicht. Denn wer 2009 drin geblieben ist, hat danach gesehen, wie sich der MSCI World mehr als vervierfacht hat.
+Doch Jonas verkauft nicht. Denn wer 2009 drin blieb, sah, wie sich der MSCI World danach mehr als vervierfacht hat.
 
-Mit 30 wird Jonas Papa. Deshalb stoppt er die Einzahlungen. 12.000 Euro hat er reingesteckt. Im Depot: 17.202. Ab jetzt rührt er nichts mehr an.
+Mit 30 wird Jonas Papa. Deshalb stoppt er. 12.000 eingezahlt, 17.202 im Depot. Ab jetzt rührt er nichts mehr an.
 
-Und genau jetzt dreht Kevin auf. „Okay, Opa. Ich zahl einfach 37 Jahre ein. Dich hol ich im Schlaf ein.“
-Jeden Monat 100 Euro. Ohne einen einzigen Monat Pause.
-
-Mit 40 hat Jonas immer noch fast doppelt so viel.
-Mit 50 kommt Kevin näher: nur noch gut 15.000 dahinter.
+Und genau jetzt legt Kevin los. „Ich zahl 37 Jahre ein. Dich hol ich im Schlaf ein.“
+Mit 40 hat Jonas noch fast doppelt so viel.
+Mit 50: nur noch gut 15.000 dahinter.
 Mit 60: 13.000. Kevin riecht den Sieg.
 
-67. Rente. Kevin hat 44.400 Euro eingezahlt. Jonas nur 12.000.
-Kevin: 199.625 Euro. Jonas: 210.269.
+67. Rente. Kevin hat 44.400 Euro eingezahlt. Jonas 12.000.
+Kevin: 199.625. Jonas: 210.269.
 Kevin dreht sein Handy um. Dreht es zurück. Dieselbe Zahl.
 
-Wie kann das sein? Zinseszins. Jonas' Geld hatte zehn Jahre Vorsprung. Und in jedem dieser Jahre haben auch die Zinsen wieder Zinsen verdient.
-Wir rechnen mit 7 Prozent im Schnitt, Crashs eingerechnet. Garantiert ist das nicht. Aber damit verdoppelt sich Geld etwa alle zehn Jahre.
+Warum? Zinseszins. Jonas' Geld hatte zehn Jahre Vorsprung, und darin verdienen auch die Zinsen wieder Zinsen. Bei 7 Prozent im Schnitt, Crashs eingerechnet, verdoppelt sich Geld etwa alle zehn Jahre. Garantiert ist das nicht.
 
 Und jetzt das Bittere: Kevin hätten 105 Euro im Monat gereicht. Fünf Euro mehr. Weniger als ein Kinoticket.
 Stattdessen hat ihn das Warten über 40.000 Euro gekostet.
 
 Jonas lehnt sich zurück. „Und hätte ich nie aufgehört? Fast 410.000.“
-Kevin, ganz leise: „Spar-Opa … zeigst du mir, wie man so einen Sparplan einrichtet?“
-Mit wie viel hast du angefangen?
+Kevin, ganz leise: „Spar-Opa … zeigst du mir, wie das geht?“
+In welchem Alter hast du angefangen?
 
 ### Qué da la dopamina (v3)
 
@@ -74,74 +71,69 @@ Mit wie viel hast du angefangen?
 ## Traducción (español)
 
 Jonas ahorra diez años. Kevin, treinta y siete. Kevin mete casi cuatro veces más. Y aun así pierde.
-Contra un tipo que a los 30 simplemente dejó de ahorrar. Y lo más amargo llega justo al final.
+Contra uno que paró a los 30. Y lo más amargo llega al final.
 
-Los dos tienen 20. Jonas se monta un plan de ahorro: 100 euros al mes en un ETF del MSCI World. Más de 1.300 empresas de 23 países, todas en un paquete.
-Kevin se ríe de él. «¿100 euros para cosas de abuelo? ¡Yo vivo ahora!» Festivales. Cada año el iPhone nuevo. Fin de semana en Barcelona.
-Y Jonas tiene desde ya un apodo nuevo: Abuelo Ahorrador.
+Los dos tienen 20. Jonas mete 100 euros al mes en un ETF del MSCI World. Más de 1.300 empresas en un paquete.
+Kevin se ríe de él. «¿100 euros para cosas de abuelo? ¡Yo vivo ahora!» Festivales. Cada año un iPhone nuevo.
+Desde hoy Jonas tiene apodo: Abuelo Ahorrador.
 
-A los 24 se le muere el coche a Jonas. 3.000 euros de reparación. Podría sacar del depósito. No lo hace. Va un año en bici.
-Kevin le manda una foto desde la playa: «¿Qué tal, abuelo? ¡A pedalear!»
+A los 24: coche roto. 3.000 euros. Podría sacar del depósito. No lo hace. Va un año en bici.
+Kevin le manda una foto desde la playa: «¡A pedalear, abuelo!»
 
-A los 27, la pesadilla: un crash bursátil como el de 2008. Menos 40 por ciento. El depósito de Jonas se derrite ante sus ojos.
+A los 27, la pesadilla: un crash como el de 2008. Menos 40 por ciento.
 «¿Ves? ¡Todo perdido!»
-Pero Jonas no vende. Porque quien aguantó en 2009 vio después cómo el MSCI World se multiplicaba por más de cuatro.
+Pero Jonas no vende. Porque quien aguantó en 2009 vio cómo después el MSCI World se multiplicaba por más de cuatro.
 
-A los 30 Jonas es papá. Por eso detiene las aportaciones. Metió 12.000 euros. En el depósito: 17.202. A partir de ahí no toca nada.
+A los 30 Jonas es papá. Por eso para. 12.000 metidos, 17.202 en el depósito. Desde ahí no toca nada.
 
-Y justo ahora Kevin acelera. «Vale, abuelo. Yo aporto 37 años y ya. Te alcanzo dormido.»
-Cada mes 100 euros. Sin un solo mes de pausa.
-
-A los 40 Jonas todavía tiene casi el doble.
-A los 50 Kevin se acerca: solo algo más de 15.000 por detrás.
+Y justo ahora Kevin arranca. «Yo aporto 37 años. Te alcanzo dormido.»
+A los 40 Jonas aún tiene casi el doble.
+A los 50: solo algo más de 15.000 por detrás.
 A los 60: 13.000. Kevin huele la victoria.
 
-67. Jubilación. Kevin aportó 44.400 euros. Jonas solo 12.000.
-Kevin: 199.625 euros. Jonas: 210.269.
+67. Jubilación. Kevin aportó 44.400 euros. Jonas, 12.000.
+Kevin: 199.625. Jonas: 210.269.
 Kevin da la vuelta al móvil. Lo vuelve a girar. El mismo número.
 
-¿Cómo puede ser? Interés compuesto. El dinero de Jonas tuvo diez años de ventaja. Y cada uno de esos años, también los intereses generaron intereses.
-Calculamos con un 7 % de media, crashes incluidos. No está garantizado. Pero así el dinero se duplica más o menos cada diez años.
+¿Por qué? Interés compuesto. El dinero de Jonas tuvo diez años de ventaja, y en ellos también los intereses generaron intereses. Con un 7 % de media, crashes incluidos, el dinero se duplica más o menos cada diez años. No está garantizado.
 
 Y ahora lo amargo: a Kevin le habrían bastado 105 euros al mes. Cinco euros más. Menos que una entrada de cine.
 En cambio, esperar le costó más de 40.000 euros.
 
 Jonas se echa hacia atrás. «¿Y si nunca hubiera parado? Casi 410.000.»
-Kevin, muy bajito: «Abuelo… ¿me enseñas cómo se monta un plan de ahorro de esos?»
-¿Con cuántos años empezaste tú?
+Kevin, muy bajito: «Abuelo… ¿me enseñas cómo se hace?»
+¿A qué edad empezaste tú?
 
 ## Versión para ElevenLabs v3 (con tags)
 
 [punchy, intriguing] Jonas spart zehn Jahre. [beat] Kevin siebenunddreißig. [building up] Kevin zahlt fast viermal so viel ein. [beat] [dramatic] Und verliert trotzdem.
-[mocking disbelief] Gegen einen Typen, der mit 30 einfach aufgehört hat. [teasing] Und das Bitterste kommt erst ganz am Ende.
-[narrating, energetic] Beide sind 20. Jonas richtet einen Sparplan ein: 100 Euro im Monat in einen ETF auf den MSCI World. [informative] Über 1.300 Firmen aus 23 Ländern, alle in einem Paket.
-[laughing] Kevin lacht ihn aus. [cocky, loud] „100 Euro für Opa-Kram? Ich leb jetzt!“ [fast, upbeat] Festivals. Jedes Jahr das neue iPhone. Wochenende in Barcelona.
-[amused] Und Jonas hat ab sofort einen neuen Spitznamen: [beat] Spar-Opa.
-[narrating] Mit 24 gibt Jonas' Auto den Geist auf. [groans] 3.000 Euro Reparatur. [tempting] Er könnte ans Depot. [firm] Macht er nicht. [deadpan] Er fährt ein Jahr lang Fahrrad.
-[mocking] Kevin schickt ein Foto vom Strand: [teasing, sing-song] „Na, Spar-Opa? Schön strampeln!“
-[ominous] Mit 27 dann der Albtraum: ein Börsencrash wie 2008. [dramatic] Minus 40 Prozent. [tense] Jonas' Depot schmilzt vor seinen Augen.
+[mocking disbelief] Gegen einen, der mit 30 aufgehört hat. [teasing] Und das Bitterste kommt erst am Ende.
+[narrating, energetic] Beide sind 20. Jonas legt 100 Euro im Monat in einen ETF auf den MSCI World. [informative] Über 1.300 Firmen in einem Paket.
+[laughing] Kevin lacht ihn aus. [cocky, loud] „100 Euro für Opa-Kram? Ich leb jetzt!“ [fast, upbeat] Festivals. Jedes Jahr ein neues iPhone.
+[amused] Jonas hat ab heute einen Spitznamen: [beat] Spar-Opa.
+[narrating] Mit 24: Auto kaputt. [groans] 3.000 Euro. [tempting] Er könnte ans Depot. [firm] Macht er nicht. [deadpan] Er fährt ein Jahr Fahrrad.
+[mocking] Kevin schickt ein Foto vom Strand: [teasing, sing-song] „Schön strampeln, Spar-Opa!“
+[ominous] Mit 27 der Albtraum: ein Crash wie 2008. [dramatic] Minus 40 Prozent.
 [gloating] „Siehst du? Alles weg!“
-[calm, determined] Doch Jonas verkauft nicht. [knowing] Denn wer 2009 drin geblieben ist, hat danach gesehen, wie sich der MSCI World mehr als vervierfacht hat.
-[soft, warm] Mit 30 wird Jonas Papa. Deshalb stoppt er die Einzahlungen. [narrating] 12.000 Euro hat er reingesteckt. [pleased] Im Depot: 17.202. [calm] Ab jetzt rührt er nichts mehr an.
-[energetic] Und genau jetzt dreht Kevin auf. [cocky] „Okay, Opa. Ich zahl einfach 37 Jahre ein. Dich hol ich im Schlaf ein.“
-[determined] Jeden Monat 100 Euro. Ohne einen einzigen Monat Pause.
-[building tension] Mit 40 hat Jonas immer noch fast doppelt so viel.
-[faster] Mit 50 kommt Kevin näher: nur noch gut 15.000 dahinter.
+[calm, determined] Doch Jonas verkauft nicht. [knowing] Denn wer 2009 drin blieb, sah, wie sich der MSCI World danach mehr als vervierfacht hat.
+[soft, warm] Mit 30 wird Jonas Papa. Deshalb stoppt er. [narrating] 12.000 eingezahlt, [pleased] 17.202 im Depot. [calm] Ab jetzt rührt er nichts mehr an.
+[energetic] Und genau jetzt legt Kevin los. [cocky] „Ich zahl 37 Jahre ein. Dich hol ich im Schlaf ein.“
+[building tension] Mit 40 hat Jonas noch fast doppelt so viel.
+[faster] Mit 50: nur noch gut 15.000 dahinter.
 [excited, fast] Mit 60: 13.000. [whispers] Kevin riecht den Sieg.
-[slow, dramatic] 67. Rente. Kevin hat 44.400 Euro eingezahlt. [beat] Jonas nur 12.000.
-[suspenseful] Kevin: 199.625 Euro. [pause] [shocked] Jonas: 210.269.
+[slow, dramatic] 67. Rente. Kevin hat 44.400 Euro eingezahlt. [beat] Jonas 12.000.
+[suspenseful] Kevin: 199.625. [pause] [shocked] Jonas: 210.269.
 [comedic, deadpan] Kevin dreht sein Handy um. [beat] Dreht es zurück. [beat] Dieselbe Zahl.
-[curious] Wie kann das sein? [explaining, clear] Zinseszins. Jonas' Geld hatte zehn Jahre Vorsprung. [fascinated] Und in jedem dieser Jahre haben auch die Zinsen wieder Zinsen verdient.
-[calm, honest] Wir rechnen mit 7 Prozent im Schnitt, Crashs eingerechnet. Garantiert ist das nicht. [impressed] Aber damit verdoppelt sich Geld etwa alle zehn Jahre.
+[curious] Warum? [explaining, clear] Zinseszins. Jonas' Geld hatte zehn Jahre Vorsprung, [fascinated] und darin verdienen auch die Zinsen wieder Zinsen. [impressed] Bei 7 Prozent im Schnitt, Crashs eingerechnet, verdoppelt sich Geld etwa alle zehn Jahre. [calm, honest] Garantiert ist das nicht.
 [sly] Und jetzt das Bittere: [matter-of-fact] Kevin hätten 105 Euro im Monat gereicht. [beat] Fünf Euro mehr. [deadpan] Weniger als ein Kinoticket.
 [serious] Stattdessen hat ihn das Warten über 40.000 Euro gekostet.
 [relaxed, satisfied] Jonas lehnt sich zurück. „Und hätte ich nie aufgehört? [beat] Fast 410.000.“
-[quiet, embarrassed] Kevin, ganz leise: „Spar-Opa … zeigst du mir, wie man so einen Sparplan einrichtet?“
-[warm, inviting] Mit wie viel hast du angefangen?
+[quiet, embarrassed] Kevin, ganz leise: „Spar-Opa … zeigst du mir, wie das geht?“
+[warm, inviting] In welchem Alter hast du angefangen?
 
 ## Descripción
 
-Jonas spart nur 10 Jahre, Kevin 37 – und trotzdem hat Jonas mit 67 mehr 📈 Kevin zahlt viermal so viel ein und verliert trotzdem gegen den „Spar-Opa“ 😳 Der Grund: Zinseszins. Mit wie viel Jahren hast du angefangen? 👇
+Jonas spart nur 10 Jahre, Kevin 37 – und trotzdem hat Jonas mit 67 mehr 📈 Kevin zahlt viermal so viel ein und verliert trotzdem gegen den „Spar-Opa“ 😳 Der Grund: Zinseszins. In welchem Alter hast du angefangen? 👇
 (Beispielrechnung mit 7 % p. a., keine Anlageberatung.)
 
 #zinseszins #etf #sparplan #msciworld #geldanlage #finanzen #sparen #rente #kevinvsjonas #fyp #fürdich
