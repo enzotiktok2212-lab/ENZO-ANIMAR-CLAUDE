@@ -46,46 +46,46 @@ export function hirte(parent) { const root = G(parent); const body = G(root);
     const bt = box(3.6, 1.8, 5, mat(0x2a1e14, { roughness: .7 }), .6, kn, 0, -8.6, .7); legs.push({ lg, kn }); }
   // torso: abrigo largo remendado, cinturón de cuerda, paja saliendo del cuello y los puños
   const torso = G(body, 0, 17, 0);
-  const tc = cyl(5.6, 6.6, 15, coat, 12, torso, 0, 7, 0); tc.scale.z = .62;
+  const tc = cyl(4.6, 6.2, 16, coat, 12, torso, 0, 7.4, 0); tc.scale.z = .58;
   const tail = cyl(6.6, 7.4, 5, coat, 12, torso, 0, -1.2, 0); tail.scale.z = .62;
   cyl(6.0, 6.0, .7, rope, 14, torso, 0, 2.4, 0).scale.z = .66;
   for (let k = 0; k < 16; k++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.35, 3.2, 4), straw); const a = k / 16 * 6.28; t.position.set(Math.cos(a) * 4.4, 15.2, Math.sin(a) * 2.8); t.rotation.set(-Math.sin(a) * .5, 0, Math.cos(a) * .5); torso.add(t); }
   // botones de hueso
-  for (let k = 0; k < 3; k++) { const b = cyl(.45, .45, .3, mat(0xe8e0c8), 10, torso, 0, 5 + k * 3.2, 3.9); b.rotation.x = PI / 2; }
+  
   // brazos: palo transversal vestido con mangas, manos de paja con 5 dedos largos
-  const arm = s => { const sh = G(torso, s * 6.4, 13, 0); cyl(1.6, 1.4, 9, coat, 10, sh, 0, -4.5, 0);
-    const el = G(sh, 0, -9, 0); cyl(1.4, 1.2, 8, coat, 10, el, 0, -4, 0);
-    const hand = G(el, 0, -8.4, 0); const palm = sphere(1.3, straw, hand, 0, -.6, 0, 10, 8); palm.scale.set(1.2, 1, .7);
+  const arm = s => { const sh = G(torso, s * 5.6, 14, 0); cyl(1.2, 1.0, 11, coat, 10, sh, 0, -5.5, 0);
+    const el = G(sh, 0, -11, 0); cyl(1.0, .8, 10, coat, 10, el, 0, -5, 0);
+    const hand = G(el, 0, -10.4, 0); const palm = sphere(1.3, straw, hand, 0, -.6, 0, 10, 8); palm.scale.set(1.2, 1, .7);
     for (let k = 0; k < 10; k++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.22, 1.6, 4), straw); const a = k / 10 * 6.28; t.position.set(Math.cos(a) * 1.1, .4, Math.sin(a) * 1.1); t.rotation.set(Math.sin(a) * .4, 0, -Math.cos(a) * .4); hand.add(t); }
     const fingers = []; for (let f = 0; f < 5; f++) { const fg = G(hand, (f - 2) * .55, -1.4, .2); const seg = new THREE.Mesh(new THREE.ConeGeometry(.3, 7.4, 5), straw); seg.position.y = -3.7; seg.rotation.x = PI; fg.add(seg); sphere(.32, mat(0x7a5a2a, { roughness: .9 }), fg, 0, -2.6, 0, 6, 5); const tip = new THREE.Mesh(new THREE.ConeGeometry(.12, 1.4, 4), mat(0x2a1a0a)); tip.position.y = -7.6; tip.rotation.x = PI; fg.add(tip); fg.rotation.z = (f - 2) * .12 * s; fingers.push(fg); }
     return { sh, el, hand, fingers }; };
   const armL = arm(-1), armR = arm(1);
   // cabeza: saco de arpillera atado con cuerda, boca cosida, nariz de nudo, sombrero de ala ancha caído
   const neck = G(torso, 0, 15.4, 0); const head = G(neck, 0, 0, 0);
-  const sackM = mat(0xffffff, { map: sackT(), roughness: .95 }); const sack = sphere(4.8, sackM, head, 0, 4.6, 0, 22, 16); sack.scale.set(1, 1.08, .95);
+  const sackM = mat(0xffffff, { map: sackT(), roughness: .95 }); const sack = sphere(4.8, sackM, head, 0, 5.4, 0, 22, 16); sack.scale.set(.86, 1.32, .9); sack.rotation.z = .08;
   cyl(2.6, 3.1, 1.2, rope, 12, head, 0, .7, 0);
   for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.ConeGeometry(.3, 2.6, 4), straw); const a = k / 14 * 6.28; t.position.set(Math.cos(a) * 2.6, .2, Math.sin(a) * 2.6); t.rotation.set(-Math.sin(a) * .9, 0, Math.cos(a) * .9); head.add(t); }
   // boca cosida (una costura curva con puntadas en cruz)
-  const mouth = G(head, 0, 3.0, 4.25); const mline = new THREE.Mesh(new THREE.TorusGeometry(3.0, .16, 6, 30, PI * .8), mat(0x120a06)); mline.rotation.z = PI + PI * .1; mline.scale.y = .55; mouth.add(mline);
+  const mouth = G(head, 0, 3.6, 3.95); const mline = new THREE.Mesh(new THREE.TorusGeometry(3.0, .16, 6, 30, PI * .8), mat(0x120a06)); mline.rotation.z = PI + PI * .1; mline.scale.y = .55; mouth.add(mline);
   const gap = new THREE.Mesh(new THREE.CircleGeometry(1, 24), mat(0x050203, { roughness: 1 })); gap.scale.set(2.6, .01, 1); gap.position.set(0, -1.25, .1); mouth.add(gap);
   for (let k = 0; k < 11; k++) { const a = PI * 1.1 + k / 10 * PI * .8, x = Math.cos(a) * 3.0, y = Math.sin(a) * 3.0 * .55; const st = box(.13, 1.3, .13, mat(0x1a0e08), .02, mouth, x, y, .12); st.rotation.z = (k % 2 ? .35 : -.35); }
   mouth.rotation.set(-.2, 0, .07);
-  const nose = sphere(.7, mat(0xa07a42, { roughness: .9 }), head, 0, 4.2, 4.6, 10, 8);
+  
   // ojos: dos nidos de cuervo (ramitas entrelazadas) y dentro algo que brilla
   const twig = mat(0xffffff, { map: rep(twigT(), 2, 1), roughness: 1 }); const nests = [], glints = [];
-  for (const s of [-1, 1]) { const n = G(head, s * 2.0, 5.6, 3.9); const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .55, 8, 18), twig); n.add(ring);
+  for (const s of [-1, 1]) { const n = G(head, s * 1.75, 6.8, 3.55); const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, .6, 8, 18), twig); n.add(ring);
     for (let k = 0; k < 10; k++) { const tw = cyl(.08, .08, 2.6, mat(0x4a301a), 4, n, 0, 0, 0); const a = k / 10 * 6.28; tw.position.set(Math.cos(a) * 1.3, Math.sin(a) * 1.3, .2); tw.rotation.z = a + .9; }
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(1.0, 20), mat(0x0a0604, { roughness: 1 })); hole.position.z = .1; n.add(hole);
-    const gl = sphere(.34, glowM(0xffd23f, 3.2), n, s * .1, -.1, .35, 10, 8); glints.push(gl); n.rotation.y = s * .18; nests.push(n); }
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(1.05, 20), mat(0x000000, { roughness: 1 })); hole.position.z = -.05; n.add(hole);
+    const gl = sphere(.17, glowM(0xfff2b0, 3.6), n, s * .15, -.2, .05, 10, 8); glints.push(gl); n.rotation.y = s * .18; nests.push(n); }
   // sombrero de ala ancha, caído y agujereado, con una pluma negra en la cinta
-  const hat = G(head, 0, 8.6, 0); hat.rotation.set(-.12, 0, .1);
-  const brim = cyl(8.4, 8.6, .5, hatM, 26, hat, 0, 0, 0); brim.scale.z = .95; const crown = cyl(3.6, 4.4, 4.6, hatM, 18, hat, 0, 2.4, 0); crown.rotation.z = .08;
+  const hat = G(head, 0, 10.6, -.3); hat.rotation.set(-.16, 0, .14);
+  const brim = cyl(8.4, 8.6, .5, hatM, 26, hat, 0, 0, 0); brim.scale.z = .95; const crown = cyl(2.2, 4.2, 6.4, hatM, 18, hat, 0, 3.2, 0); crown.rotation.z = .16; const tip = new THREE.Mesh(new THREE.ConeGeometry(2.3, 3.6, 14), hatM); tip.position.set(.7, 7.6, 0); tip.rotation.z = -.5; hat.add(tip);
   cyl(4.46, 4.46, .8, mat(0x6a1a14, { roughness: .8 }), 18, hat, 0, .7, 0);
   const plume = G(hat, 3.6, 1.6, .8); const pf = new THREE.Mesh(new THREE.ConeGeometry(.6, 5, 4), mat(0x111114, { roughness: .6 })); pf.scale.z = .25; pf.position.y = 2.5; plume.add(pf); plume.rotation.z = -.5;
   // cayado de pastor (en la mano izquierda)
   const crook = G(parent); const wood = mat(0x6a4a2a, { roughness: .8 }); cyl(.4, .45, 40, wood, 8, crook, 0, 0, 0); const hk = new THREE.Mesh(new THREE.TorusGeometry(2.4, .4, 8, 18, PI * 1.2), wood); hk.position.set(2.4, 20, 0); hk.rotation.z = -PI * .1; crook.add(hk);
   // silbato de hueso colgado de una cuerda
-  const whistle = G(parent); const bone = mat(0xf0e6cc, { roughness: .5 }); const wb = cyl(.45, .55, 3.2, bone, 10, whistle, 0, 0, 0); wb.rotation.z = PI / 2; for (const s of [-1, 1]) sphere(.62, bone, whistle, s * 1.7, 0, 0, 10, 8); box(.5, .3, .3, mat(0x2a1a0a), .05, whistle, -.4, .45, 0);
+  const whistle = G(parent); const bone = mat(0xf0e6cc, { roughness: .5 }); const wb = cyl(.3, .36, 2.2, bone, 10, whistle, 0, 0, 0); wb.rotation.z = PI / 2; for (const s of [-1, 1]) sphere(.42, bone, whistle, s * 1.15, 0, 0, 10, 8); box(.5, .3, .3, mat(0x2a1a0a), .05, whistle, -.4, .45, 0);
   // un cuervo sobre el sombrero
   const crow = G(hat, -3.6, .3, 1.2); const cm_ = mat(0x141418, { roughness: .5 }); const cb = sphere(.9, cm_, crow, 0, .9, 0, 10, 8); cb.scale.set(.8, 1, 1.3); sphere(.55, cm_, crow, 0, 1.8, .7, 10, 8); const bk = new THREE.Mesh(new THREE.ConeGeometry(.2, .8, 6), mat(0x3a3a3a)); bk.rotation.x = PI / 2; bk.position.set(0, 1.75, 1.5); crow.add(bk); sphere(.1, glowM(0xffd23f, 1.4), crow, .25, 1.95, 1.05, 6, 4); sphere(.1, glowM(0xffd23f, 1.4), crow, -.25, 1.95, 1.05, 6, 4);
   root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); crook.traverse(o => { if (o.isMesh) o.castShadow = true; }); whistle.traverse(o => { if (o.isMesh) o.castShadow = true; });
@@ -102,7 +102,7 @@ export function hirte(parent) { const root = G(parent); const body = G(root);
     // cayado en la mano izquierda (vertical) y silbato (en el pecho o en la mano derecha, junto a la boca)
     const hl = new THREE.Vector3(); armL.hand.getWorldPosition(hl); crook.position.copy(hl).add(new THREE.Vector3(0, -2 * root.scale.y, 0)); crook.scale.copy(root.scale); crook.rotation.set(0, root.rotation.y + PI / 2, -.06);
     if (p.blow) { const hr = new THREE.Vector3(); armR.hand.getWorldPosition(hr); const m = new THREE.Vector3(); mouth.getWorldPosition(m); whistle.position.copy(hr.lerp(m, .35)); whistle.rotation.set(0, root.rotation.y, .3); }
-    else { const n = new THREE.Vector3(0, 10.5, 4.3).applyMatrix4(torso.matrixWorld); whistle.position.copy(n); whistle.rotation.set(0, root.rotation.y, Math.sin(T * 1.4) * .15); }
+    else { const n = new THREE.Vector3(0, 11.5, 3.6).applyMatrix4(torso.matrixWorld); whistle.position.copy(n); whistle.rotation.set(0, root.rotation.y, Math.sin(T * 1.4) * .15); }
     whistle.scale.copy(root.scale); };
   H.show = v => { root.visible = crook.visible = whistle.visible = v; };
   return H; }
@@ -127,8 +127,8 @@ export function brunnenP(parent, x, z, kind) { const g = G(parent, x, 0, z); con
   if (gold) { // columna de luz cálida y destellos
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(R * .8, R * .95, 14, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd860, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 9; beam.userData.noAO = true; g.add(beam); out.beam = beam;
     // MAW: labios rojos oscuros que suben del brocal y dos coronas de dientes
-    const maw = G(g, 0, 3.2, 0); const lipM = mat(0x5a0a12, { roughness: .45 }); const gum = new THREE.Mesh(new THREE.TorusGeometry(R + .2, 1.2, 12, 36), lipM); gum.rotation.x = PI / 2; maw.add(gum);
-    const teeth = G(maw); const tm = mat(0xf4f0e0, { roughness: .35 }); for (let k = 0; k < 26; k++) { const a = k / 26 * 6.28; const t = new THREE.Mesh(new THREE.ConeGeometry(.55, 2.6, 6), tm); t.position.set(Math.cos(a) * (R - .4), 1.2, Math.sin(a) * (R - .4)); t.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); teeth.add(t); }
+    const maw = G(g, 0, 3.2, 0); const lipM = mat(0x3a0408, { roughness: .35 }); const gum = new THREE.Mesh(new THREE.TorusGeometry(R + .2, 1.2, 12, 36), lipM); gum.rotation.x = PI / 2; maw.add(gum);
+    const teeth = G(maw); const tm = mat(0xe8dcc0, { roughness: .45 }); for (let k = 0; k < 26; k++) { const a = k / 26 * 6.28; const t = new THREE.Mesh(new THREE.ConeGeometry(.5, 3.4 + (k % 3) * .8, 6), tm); t.position.set(Math.cos(a) * (R - .4), 1.6, Math.sin(a) * (R - .4)); t.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); teeth.add(t); }
     const throat = new THREE.Mesh(new THREE.CircleGeometry(R - .3, 32), mat(0x1a0206, { roughness: 1 })); throat.rotation.x = -PI / 2; throat.position.y = .2; maw.add(throat);
     const tongue = sphere(1.8, mat(0xb82a3a, { roughness: .4 }), maw, 0, .3, 0, 14, 10); tongue.scale.set(1.2, .35, 1.6);
     maw.visible = false; out.maw = maw; out.teeth = teeth;
