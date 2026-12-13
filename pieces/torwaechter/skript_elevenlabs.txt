@@ -19,7 +19,7 @@ Er stellt dich vor die Türen und wartet.
 Du kannst nicht weglaufen, und du kannst nicht Nein sagen.
 [serious] Wenn du nicht wählst, wählt er für dich.
 [sad] Letzten Monat war mein bester Freund Jonas dran.
-Jonas wollte schon immer ein Fahrrad mit Motor, also wählte er Rot.
+Jonas wollte schon immer ein eigenes Motorrad, also wählte er Rot.
 [excited] Die rote Tür sprang auf, Musik kam heraus und warmes, gelbes Licht.
 Er ging hinein.
 [ominous] Die Tür knallte zu, und der ganze Körper des Türwächters bebte, als würde er lachen.
