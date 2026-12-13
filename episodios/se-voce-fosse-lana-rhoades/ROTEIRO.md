@@ -216,3 +216,9 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 ## Estado
 - 2026-12-13: guion v1 escrito. **Falta a voz Will** (3 partes, `elevenlabs-parte-1/2/3.txt`). Depois: copiar
   `pieces/se-voce-fosse-mia/` pra `pieces/se-voce-fosse-lana/`, novo elenco e cenas, mesma engine.
+- 2026-12-13: voz Will recebida (233 s → 214 s sem as pausas longas). Vídeo final de 216 s em
+  `pieces/se-voce-fosse-lana/` (cópia em `episodios/se-voce-fosse-lana-rhoades/`): 66 ações, 150 planos, ~25 cenários
+  novos (`src/lana-sets.js`), Lana com top rosa, jeans, argolas e colar «LANA»; 549 efeitos; música do vídeo da Mia
+  por seções. Pipeline: build → `tools/dump_cuts.mjs` → export (frames) → `tools/sfx.py` → `tools/mix_dynamic.py` →
+  ffmpeg (frames + renders/mix.wav). O export do áudio do score leva ~1 h 40 min: para retoques de imagem, exportar só
+  os frames (`--from/--to --no-audio --no-mux`) e remontar com o mix.wav.

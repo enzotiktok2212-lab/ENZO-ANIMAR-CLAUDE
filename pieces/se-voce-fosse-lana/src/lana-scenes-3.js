@@ -248,7 +248,7 @@ scene('fim', { fixed: true }, (p, lt) => {
   setAILab(lt); holoBeam(760, lt, 1);
   hum(300, G + 60, 1.12, P2(LANA_MOM, { arms: ['hold', 'down'], eyes: 'open', mouth: 'flat', brows: 0.4, look: 0.6 }));
   ctx.save(); ctx.globalAlpha = 0.88; hum(780, G + 60, 1.12, P2(LANA_AI, { arms: ['wave', 'hip'], eyes: 'happy', mouth: mod(lt * 5, 1) < 0.5 ? 'o' : 'grin', look: 0.3, focus: null })); ctx.restore();
-  if (lt > tT) { fx(() => { ctx.save(); ctx.translate(300, 760); const k = inK(lt, tT, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#ffffff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('30', 0, 32, 84, { color: '#ff4f9a', stroke: 0 }); ctx.restore(); }); }
-  if (lt > tD) { fx(() => { ctx.save(); ctx.translate(780, 760); const k = inK(lt, tD, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#3ae8ff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('19', 0, 32, 84, { color: '#04121c', stroke: 0 }); ctx.restore(); }); }
-  if (lt > tL) fx(() => pinkName('LANA RHOADES', 540, 520, 0.85, inK(lt, tL, 0.3)));
+  if (lt > tT) { fx(() => { ctx.save(); ctx.translate(300, 500); const k = inK(lt, tT, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#ffffff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('30', 0, 32, 84, { color: '#ff4f9a', stroke: 0 }); ctx.restore(); }); }
+  if (lt > tD) { fx(() => { ctx.save(); ctx.translate(780, 500); const k = inK(lt, tD, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#3ae8ff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('19', 0, 32, 84, { color: '#04121c', stroke: 0 }); ctx.restore(); }); }
+  if (lt > tL) fx(() => pinkName('LANA RHOADES', 540, 300, 0.85, inK(lt, tL, 0.3)));
 });

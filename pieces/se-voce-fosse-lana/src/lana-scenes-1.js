@@ -30,8 +30,8 @@ scene('hook', { fixed: true }, (p, lt) => {
     for (let i = 0; i < 4; i++) hum([110, 300, 790, 980][i], G + 60, 0.78, P2(PEOPLE(i), { arms: ['hold', 'hold'], eyes: 'open', mouth: 'o', flip: i > 1, focus: null, hold: (hx, hy) => cbCamera(hx, hy - 30, 0.55, { flash: mod(lt * 2 + i * 0.3, 1) < 0.15 ? 1 : 0 }) }));
     hum(540, G + 20, 1.05, L2({ arms: lt > tR ? ['hip', 'cheer'] : ['hip', 'wave'], eyes: lt > tR ? 'closed' : 'happy', mouth: 'grin', look: lt > tR ? 0 : -0.5, jump: hopM(lt, tL, 40) }));
     flashPop(ls, 0); if (lt > tL) { flashPop(lt, tL); speedLines(lt, 0.25); }
-    fx(() => pinkName('LANA RHOADES', 540, 560, 1, inK(lt, tL - 0.05, 0.3)));
-    fx(() => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + lt; cbSparkle(540 + Math.cos(a) * 380, 470 + Math.sin(a) * 170, 24 + 8 * Math.sin(lt * 9 + i)); } });
+    fx(() => pinkName('LANA RHOADES', 540, 350, 1, inK(lt, tL - 0.05, 0.3)));
+    fx(() => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + lt; cbSparkle(540 + Math.cos(a) * 380, 350 + Math.sin(a) * 170, 24 + 8 * Math.sin(lt * 9 + i)); } });
     focusAt(540, 1000, 520, 'wide');
   }
 });

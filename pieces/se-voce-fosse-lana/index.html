@@ -7435,8 +7435,8 @@ scene('hook', { fixed: true }, (p, lt) => {
     for (let i = 0; i < 4; i++) hum([110, 300, 790, 980][i], G + 60, 0.78, P2(PEOPLE(i), { arms: ['hold', 'hold'], eyes: 'open', mouth: 'o', flip: i > 1, focus: null, hold: (hx, hy) => cbCamera(hx, hy - 30, 0.55, { flash: mod(lt * 2 + i * 0.3, 1) < 0.15 ? 1 : 0 }) }));
     hum(540, G + 20, 1.05, L2({ arms: lt > tR ? ['hip', 'cheer'] : ['hip', 'wave'], eyes: lt > tR ? 'closed' : 'happy', mouth: 'grin', look: lt > tR ? 0 : -0.5, jump: hopM(lt, tL, 40) }));
     flashPop(ls, 0); if (lt > tL) { flashPop(lt, tL); speedLines(lt, 0.25); }
-    fx(() => pinkName('LANA RHOADES', 540, 560, 1, inK(lt, tL - 0.05, 0.3)));
-    fx(() => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + lt; cbSparkle(540 + Math.cos(a) * 380, 470 + Math.sin(a) * 170, 24 + 8 * Math.sin(lt * 9 + i)); } });
+    fx(() => pinkName('LANA RHOADES', 540, 350, 1, inK(lt, tL - 0.05, 0.3)));
+    fx(() => { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + lt; cbSparkle(540 + Math.cos(a) * 380, 350 + Math.sin(a) * 170, 24 + 8 * Math.sin(lt * 9 + i)); } });
     focusAt(540, 1000, 520, 'wide');
   }
 });
@@ -8052,9 +8052,9 @@ scene('fim', { fixed: true }, (p, lt) => {
   setAILab(lt); holoBeam(760, lt, 1);
   hum(300, G + 60, 1.12, P2(LANA_MOM, { arms: ['hold', 'down'], eyes: 'open', mouth: 'flat', brows: 0.4, look: 0.6 }));
   ctx.save(); ctx.globalAlpha = 0.88; hum(780, G + 60, 1.12, P2(LANA_AI, { arms: ['wave', 'hip'], eyes: 'happy', mouth: mod(lt * 5, 1) < 0.5 ? 'o' : 'grin', look: 0.3, focus: null })); ctx.restore();
-  if (lt > tT) { fx(() => { ctx.save(); ctx.translate(300, 760); const k = inK(lt, tT, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#ffffff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('30', 0, 32, 84, { color: '#ff4f9a', stroke: 0 }); ctx.restore(); }); }
-  if (lt > tD) { fx(() => { ctx.save(); ctx.translate(780, 760); const k = inK(lt, tD, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#3ae8ff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('19', 0, 32, 84, { color: '#04121c', stroke: 0 }); ctx.restore(); }); }
-  if (lt > tL) fx(() => pinkName('LANA RHOADES', 540, 520, 0.85, inK(lt, tL, 0.3)));
+  if (lt > tT) { fx(() => { ctx.save(); ctx.translate(300, 500); const k = inK(lt, tT, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#ffffff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('30', 0, 32, 84, { color: '#ff4f9a', stroke: 0 }); ctx.restore(); }); }
+  if (lt > tD) { fx(() => { ctx.save(); ctx.translate(780, 500); const k = inK(lt, tD, 0.3); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 90, 90), '#3ae8ff', { bb: [-90, 90], shade: 6, lw: 6 }); cbText('19', 0, 32, 84, { color: '#04121c', stroke: 0 }); ctx.restore(); }); }
+  if (lt > tL) fx(() => pinkName('LANA RHOADES', 540, 300, 0.85, inK(lt, tL, 0.3)));
 });
 // =====================================================================
 //  TIMELINE of «Nomes 4» — the sobrenomes style: every action (scene) starts on a word of the voice; an action is split
