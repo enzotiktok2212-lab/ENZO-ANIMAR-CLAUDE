@@ -3,9 +3,9 @@
 //  Characters are svHuman (src/s5-body.js) in modern clothes: a tunic with no belt reads as a shirt / top.
 // =====================================================================
 const MSK = '#e8b38b';   // her skin
-const MIA = { skin: MSK, fem: true, hair: { style: 'long', side: true, color: '#24160f', neck: MSK }, cloth: { type: 'top', color: '#2f78d6', trim: '#1f5fb0' }, shorts: '#9a9ea6', boots: '#f6f4ef', specs: true, boldBrows: true, iris: '#5a3a22', lip: '#b8616a', key: 'mia', focus: 'mia' };
+const MIA = { skin: MSK, fem: true, curvy: true, hair: { style: 'long', side: true, color: '#24160f' }, cloth: { type: 'top', color: '#2f78d6', trim: '#1f5fb0' }, shorts: '#9a9ea6', boots: '#f6f4ef', specs: true, boldBrows: true, iris: '#5a3a22', lip: '#b8616a', key: 'mia', focus: 'mia' };
 const MIA_HOOD = { ...MIA };
-const MIA_KID = { skin: MSK, fem: true, hair: { style: 'long', side: true, color: '#24160f', neck: MSK }, cloth: { type: 'dress', color: '#2f4f8a', trim: '#ffffff', belt: false }, boots: '#2b2b30', boldBrows: true, key: 'kid', focus: 'kid' };
+const MIA_KID = { skin: MSK, fem: true, child: true, hair: { style: 'long', side: true, color: '#24160f' }, cloth: { type: 'dress', color: '#2f4f8a', trim: '#ffffff', belt: false }, boots: '#2b2b30', boldBrows: true, key: 'kid', focus: 'kid' };
 const MIA_TEEN = { ...MIA, cloth: { type: 'top', color: '#2f78d6', trim: '#1f5fb0' }, key: 'teen' };
 const MIA_RED = { ...MIA, key: 'miar' };
 const MIA_WORK = { ...MIA, key: 'miaw' };
@@ -17,7 +17,7 @@ const BOSS = { skin: '#eec9a8', hair: { style: 'short', color: '#cfc9c4' }, clot
 const TEACH = { skin: '#efc7a5', hair: { style: 'bun', color: '#5a3b2a' }, cloth: { type: 'dress', color: '#5f8a73', trim: '#ffffff', belt: false }, specs: 'thin', key: 'tea' };
 const HOST = { skin: '#f0c9a8', hair: { style: 'short', color: '#cfc9c4' }, cloth: { type: 'tunic', color: '#1f2638', belt: false, trim: '#c4302a' }, pants: '#1f2638', boots: '#1b1b20', key: 'host', focus: 'host' };
 const EXEC = (i) => ({ skin: ['#f0c9a8', '#c98a5e'][i % 2], hair: { style: 'short', color: ['#3a2a20', '#1b1512'][i % 2] }, cloth: { type: 'tunic', color: ['#22283a', '#3a2228'][i % 2], belt: false, trim: '#c4302a' }, pants: '#22283a', boots: '#1b1b20', key: 'ex' + i });
-const KIDS_M = (i) => ({ skin: [CB.skin.light, CB.skin.brown, CB.skin.dark, CB.skin.tan][i % 4], hair: { style: ['messy', 'curly', 'short', 'bun'][i % 4], color: [CB.hair.blond, CB.hair.black, CB.hair.black, CB.hair.auburn][i % 4] },
+const KIDS_M = (i) => ({ child: true, skin: [CB.skin.light, CB.skin.brown, CB.skin.dark, CB.skin.tan][i % 4], hair: { style: ['messy', 'curly', 'short', 'bun'][i % 4], color: [CB.hair.blond, CB.hair.black, CB.hair.black, CB.hair.auburn][i % 4] },
   cloth: { type: i % 4 === 3 ? 'dress' : 'tunic', color: ['#5bc0ff', '#9be37a', '#ffb02e', '#ff9fb5'][i % 4], belt: false, trim: '#ffffff' }, pants: '#3b4a6a', key: 'k' + i });
 const PEOPLE = (i) => ({ skin: [CB.skin.light, CB.skin.brown, CB.skin.tan, CB.skin.dark, CB.skin.light][i % 5], hair: { style: ['short', 'long', 'curly', 'bun', 'messy'][i % 5], color: [CB.hair.brown, CB.hair.black, CB.hair.black, CB.hair.grey, CB.hair.auburn][i % 5] },
   cloth: { type: i % 2 ? 'dress' : 'tunic', color: ['#4f7fc2', '#c4553a', '#3f8f5a', '#8a5aa8', '#e0a42a'][i % 5], belt: false, trim: '#ffffff' }, pants: '#3b3f52', key: 'pp' + i });
