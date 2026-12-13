@@ -46,15 +46,14 @@ scene('hook', { fixed: true, z1: 1, z2: 1, ty: 960 }, (p, lt) => {
   if (sh === 1) {   // the clapperboard, huge: «AÇÃO!»
     const snap = 0.3;
     hum(540, 2500, 2.2, P2(CREW(4), { arms: ['hold', 'hold'], eyes: 'open', mouth: ls > snap ? 'shout' : 'flat', focus: null }));
-    clapper(540, 700, 2.1, ls < snap ? 1 - ls / snap * 0.3 : Math.max(0, 0.7 - (ls - snap) * 12));
-    if (ls > snap) { fx(() => bigText('AÇÃO!', 540, 470, 130, EZ.back(clamp((ls - snap) / 0.15)), { rot: -0.08 })); flashOver(ls, snap, 0.15, 0.5); }
-    focusAt(540, 760, 400, 'clap');
+    clapper(540, 430, 1.9, ls < snap ? 1 - ls / snap * 0.3 : Math.max(0, 0.7 - (ls - snap) * 12));
+    if (ls > snap) { fx(() => bigText('AÇÃO!', 540, 250, 120, EZ.back(clamp((ls - snap) / 0.15)), { rot: -0.08 })); flashOver(ls, snap, 0.15, 0.5); }
+    focusAt(540, 700, 420, 'clap');
   } else if (sh === 2) {   // through the camera: REC
     hum(260, G - 40, 0.8, P2(CREW(2), { arms: ['hold', 'point'], eyes: 'open', mouth: 'o', look: 0.5, focus: null, hold: (hx, hy) => cbLine([[hx, hy], [hx + 30, hy - 70]], { w: 10, c: '#2b2b30' }) }));
     hum(820, G - 40, 0.8, P2(CREW(3), { arms: ['cross', 'cross'], eyes: 'open', mouth: 'flat', look: -0.5, flip: true, focus: null }));
     hum(540, G + 20, 1.0, P2(MIA_HOOD, { arms: ['down', 'wave'], eyes: 'open', mouth: 'smile', look: 0.3 }));
     fx(() => { ctx.save(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 10; const m = 90, L = 120; for (const [x, y, dx, dy] of [[m, 260, 1, 1], [W - m, 260, -1, 1], [m, H - 300, 1, -1], [W - m, H - 300, -1, -1]]) { ctx.beginPath(); ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y); ctx.stroke(); }
-      ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(500, 960); ctx.lineTo(580, 960); ctx.moveTo(540, 920); ctx.lineTo(540, 1000); ctx.stroke();
       if (mod(lt * 2, 1) < 0.6) { ctx.fillStyle = '#ff2a2a'; ctx.beginPath(); ctx.arc(170, 340, 20, 0, TAU); ctx.fill(); } cbText('REC', 250, 356, 46, { color: '#ffffff', stroke: 0 });
       cbText('00:00:0' + Math.floor(lt % 10) + ':' + String(Math.floor(lt * 24) % 24).padStart(2, '0'), 800, 356, 40, { color: '#ffffff', stroke: 0 }); ctx.restore(); });
   } else if (sh === 3) {   // close on Mia: makeup brush, the boom swings in, the lights flare
