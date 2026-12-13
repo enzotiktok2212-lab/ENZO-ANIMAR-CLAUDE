@@ -12,18 +12,20 @@ function finishCover() { while (POST.length) POST.shift()(); clearFaces(); grade
 // 1: la cumbre a pleno sol: entre muchas Papa Fritas normales, UNA dorada con rayos (círculo rojo); yo al lado, alucinando. «IN DIESER STADT · 1 MILLIARDE $»
 // 1: atardecer: el Pastor gigante se inclina con los ojos encendidos sobre Mats, de pie entre el pozo dorado (luz) y el negro. «IN DIESER STADT · ZWEI BRUNNEN»
 // 2: noche: el enjambre de vecinos con alas gira alrededor del Pastor; el pozo dorado abre su boca de dientes y se traga a uno. «IN DIESER STADT · SEINE HERDE»
+const CY = +(QS.get('cy') ?? 22), CZ = +(QS.get('cz') ?? 54), TY = +(QS.get('ty') ?? 27), FV = +(QS.get('fv') ?? 78), CY2 = +(QS.get('cy2') ?? 20), CZ2 = +(QS.get('cz2') ?? 50), TY2 = +(QS.get('ty2') ?? 31), FV2 = +(QS.get('fv2') ?? 76);
 window.renderCover = async v => { for (const f of ['Rammetto', 'Carter']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
   const T = 47.4, L = { T, lt: .5, k: .5, t0: 47, t1: 48, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); BIRDSON = 0; DOF = 0;
-  if (v === 0) { platz(L, { dusk: 1, fest: 1, pose: hirtP(T, 'reach', { headX: .75, glow: 10, jaw: .3, grabR: .3 }) }); put(ich, 0, 0, 10, 0); actuar(ich, 0, [[0, 'recoil']], { T }); cara(ich, T, { expr: 'terror', noBlink: 1 }); notes(V(GWX, 5, WZ), 1.3, 6, 1);
-    cam([0, 5, 54], [0, 27, -4], 64); sh(V(0, 0, 4), 60);
+  HI.crook.visible = false;
+  if (v === 0) { platz(L, { dusk: 1, pose: hirtP(T, 'look', { headX: .55, glow: 11, jaw: .25, lean: .1 }) }); HI.crook.visible = false; notes(V(GWX, 6, WZ), 1.3, 5, 1);
+    put(ich, 0, 0, 10, 0); actuar(ich, 0, [[0, 'recoil']], { T }); cara(ich, T, { expr: 'terror', noBlink: 1 }); FACES.push(ich);
+    cam([0, CY, CZ], [0, TY, 0], FV); sh(V(0, 0, 4), 70);
     finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0;
-    strokeTxt('IN DIESER STADT', W / 2, H * .13, 80, 'Rammetto', ['#ffffff', '#ffeec0'], '#1a0e00', 22, -.02);
-    strokeTxt('ZWEI BRUNNEN', W / 2, H * .21, 110, 'Rammetto', ['#fff6a0', '#ffc81a', '#e08a00'], '#2a1400', 24, .02);
-    tagBox('…aus dem schwarzen kam keiner zurück', W / 2, H * .84, 50, '#111118', '#ffffff', -.02);
-  } else { platz(L, { night: 1, pose: hirtP(T, 'blow', { glow: 12 }) }); schwarm(L, HX, HZ, 26, 24, 24, { w: .4, expr: 'grin', eyes: 'normal', mouth: 'grin' }); GW.open(1);
-    fly(kraemer, L, GWX, 6, WZ, .3, { amp: 1.6, speed: 18, pose: { aLx: 2.9, aRx: 2.9, aLz: .9, aRz: .9, lLx: .8, lRx: -.8 } }); cara(kraemer, T, { expr: 'scream', noBlink: 1 });
-    cam([-4, 10, 48], [-5, 30, -2], 72); sh(V(0, 0, 0), 60);
-    finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0; ringAt(V(GWX, 5, WZ), 200);
-    strokeTxt('IN DIESER STADT', W / 2, H * .13, 80, 'Rammetto', ['#ffffff', '#e0e4ff'], '#0a0a20', 22, -.02);
-    strokeTxt('SEINE HERDE', W / 2, H * .21, 118, 'Rammetto', ['#ff8a7a', '#e8141e', '#a00010'], '#2a0004', 24, .02);
-    tagBox('…und die ganze Stadt klatschte', W / 2, H * .84, 54, '#ffd21a', '#1a1200', .02); } };
+    strokeTxt('IN DIESER STADT', W / 2, H * .055, 68, 'Rammetto', ['#ffffff', '#ffeec0'], '#1a0e00', 20, -.02);
+    strokeTxt('ZWEI BRUNNEN', W / 2, H * .118, 98, 'Rammetto', ['#fff6a0', '#ffc81a', '#e08a00'], '#2a1400', 24, .02);
+    tagBox('…aus dem schwarzen kam keiner zurück', W / 2, H * .945, 44, '#111118', '#ffffff', -.02);
+  } else { platz(L, { night: 1, pose: hirtP(T, 'look', { headX: .35, glow: 13, jaw: .2 }) }); HI.crook.visible = false; EX.slice(0, 12).forEach((c, i) => { const sd = i % 2 ? 1 : -1, k = Math.floor(i / 2); fly(c, L, sd * (15 + (k % 3) * 4.5), 12 + k * 5.2, -12 + (k % 2) * 6, sd > 0 ? -PI / 2 - .3 : PI / 2 + .3, { amp: 1 }); cara(c, T + i, { eyes: 'normal', mouth: 'grin', noBlink: 1 }); });
+    cam([0, CY2, CZ2], [0, TY2, 0], FV2); sh(V(0, 20, -6), 70);
+    finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0;
+    strokeTxt('IN DIESER STADT', W / 2, H * .055, 68, 'Rammetto', ['#ffffff', '#e0e4ff'], '#0a0a20', 20, -.02);
+    strokeTxt('SEINE HERDE', W / 2, H * .118, 106, 'Rammetto', ['#ff8a7a', '#e8141e', '#a00010'], '#2a0004', 24, .02);
+    tagBox('…und alle lächelten', W / 2, H * .945, 50, '#ffd21a', '#1a1200', .02); } };
