@@ -14,7 +14,7 @@ const LANA_CHEER = { ...LANA_GYM, cloth: { type: 'dress', color: '#e0303a', trim
 const LANA_STAR = { ...LANA, cloth: { type: 'dress', color: '#ff2f86', trim: '#ffd1e6', belt: false }, boots: '#ff2f86', key: 'star' };
 const LANA_MOM = { ...LANA, cloth: { type: 'tunic', color: '#ffb6d3', belt: false, trim: '#ffffff' }, pants: '#d8d4cc', key: 'lmom' };
 const LANA_BOSS = { ...LANA, cloth: { type: 'tunic', color: '#1f1f26', belt: false, trim: '#ff4f9a' }, pants: '#1f1f26', boots: '#1b1b20', key: 'lboss' };
-const LANA_AI = { ...LANA, tint: ['#5fd8ff', 0.35], key: 'ai', focus: 'ai' };   // the AI twin: 19 again, a cyan tint
+const LANA_AI = { ...LANA, tint: ['#5fd8ff', 0.16], key: 'ai', focus: 'ai' };   // the AI twin: 19 again, a cyan tint
 const MOM_L = { skin: '#f0c9a8', fem: true, hair: { style: 'bun', color: '#6a4a30' }, cloth: { type: 'tunic', color: '#6f8fb0', belt: false, trim: '#ffffff' }, pants: '#3b4258', boots: '#3a2a1e', key: 'mom', focus: 'mom' };
 const SIS = { skin: '#f0c9a8', fem: true, child: true, hair: { style: 'curly', color: '#c48a3a' }, cloth: { type: 'dress', color: '#ffd23f', trim: '#ffffff', belt: false }, boots: '#ffffff', key: 'sis', focus: 'sis' };
 const GANG = (i) => ({ skin: ['#c98a5e', '#f0c9a8', '#7a4a30', '#e2ad85'][i % 4], hair: { style: ['short', 'messy', 'short', 'curly'][i % 4], color: '#1b120c' }, cloth: { type: 'tunic', color: ['#1f2230', '#30222a', '#22302a', '#2a2a2a'][i % 4], belt: false, trim: '#e0403a', hood: ['#2a2e40', '#40303a', '#304038', '#3a3a3a'][i % 4] }, pants: '#22242c', boots: '#f2f2f0', hat: i === 1 ? 'cap' : null, hatC: '#e0403a', key: 'g' + i });
