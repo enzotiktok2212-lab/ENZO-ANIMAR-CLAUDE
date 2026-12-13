@@ -14,7 +14,7 @@ Sua mãe te cria sozinha. [short pause] E quase toda a atenção da casa vai pra
 
 [sad] Dezesseis anos. [short pause] Atrás das grades.
 
-[informative] Quando sai, vira garçonete num restaurante, pra pagar as contas.
+[informative] Quando sai, ninguém quer te dar emprego. Você vira garçonete num restaurante, pra pagar as contas.
 
 [serious] Mas você quer mais. Muito mais.
 
@@ -22,7 +22,9 @@ Aos dezenove, você vai pra Los Angeles… e entra na indústria adulta. [short 
 
 [impressed] E tudo acontece rápido. [short pause] Rápido demais.
 
-Em poucos meses, a revista Penthouse te escolhe como a garota do mês.
+[mischievously] Você grava pro estúdio mais famoso do mundo… o mesmo do careca mais famoso da internet: o Johnny Sins.
+
+[impressed] Em poucos meses, a revista Penthouse te escolhe como a garota do mês.
 
 [impressed] E no ano seguinte, você ganha o prêmio de revelação do ano.
 
@@ -50,9 +52,11 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 
 [serious] Porque os vídeos não são seus. [short pause] Você não tem direito nem de apagar.
 
-[warm] Aos vinte e três, você começa a namorar um youtuber famoso, amigo do Logan Paul. E lança o seu próprio podcast.
+[warm] Aos vinte e três, o Logan Paul te apresenta o melhor amigo dele. Vocês se apaixonam… na frente de milhões de pessoas. E você lança o seu próprio podcast.
 
-[sad] Mas aos vinte e quatro, o namoro acaba… [short pause] e ele conta tudo pro mundo, num vídeo.
+[sad] Mas aos vinte e quatro, ele termina com você… [short pause] e transforma o término num vídeo.
+
+[deadpan] Com esse vídeo, ele ganha catorze mil dólares. [short pause] Mais do que você ganhou na carreira inteira.
 
 [warm] Aos vinte e cinco, você tem um filho. O Milo.
 
@@ -66,9 +70,9 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 
 [deadpan] Você nega… e apaga o Twitter.
 
-[serious] Aos vinte e seis, você faz o que ninguém espera: diz que a indústria adulta devia ser proibida.
+[serious] Aos vinte e seis, você faz o que ninguém espera: diz que a indústria adulta devia ser proibida. [short pause] Logo você.
 
-[warm] Aos vinte e oito, anuncia que vai viver em celibato.
+[mischievously] Aos vinte e oito, a atriz mais buscada do mundo… anuncia que vai viver em celibato.
 
 [sad] Aos vinte e nove, grava um vídeo implorando: que tirem mais de quatrocentos vídeos seus da internet.
 

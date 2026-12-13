@@ -46,9 +46,7 @@ mini-ganchos, sempre algo interessante, emoção. Voz: Will (ElevenLabs v3), ger
 - Mapa: Chicago → Los Angeles. Contadores subindo (nº 1, 200 filmes, 1,5 milhão, 400 vídeos, 1 milhão de fãs).
 - Dinheiro: caixa registradora + chuva de notas; «12 MIL» com notas caindo poucas, «NADA» com carteira vazia e grilos.
 
-## Texto pra colar no ElevenLabs (v3) — ~528 palavras ≈ 3 min 30 s
-
-### Parte 1 (`elevenlabs-parte-1.txt`)
+## Texto pra colar no ElevenLabs (v3) — tudo junto (`elevenlabs-completo.txt`)
 
 [curious] A sua vida… se você fosse Lana Rhoades.
 
@@ -66,7 +64,7 @@ Sua mãe te cria sozinha. [short pause] E quase toda a atenção da casa vai pra
 
 [sad] Dezesseis anos. [short pause] Atrás das grades.
 
-[informative] Quando sai, vira garçonete num restaurante, pra pagar as contas.
+[informative] Quando sai, ninguém quer te dar emprego. Você vira garçonete num restaurante, pra pagar as contas.
 
 [serious] Mas você quer mais. Muito mais.
 
@@ -74,11 +72,11 @@ Aos dezenove, você vai pra Los Angeles… e entra na indústria adulta. [short 
 
 [impressed] E tudo acontece rápido. [short pause] Rápido demais.
 
-Em poucos meses, a revista Penthouse te escolhe como a garota do mês.
+[mischievously] Você grava pro estúdio mais famoso do mundo… o mesmo do careca mais famoso da internet: o Johnny Sins.
+
+[impressed] Em poucos meses, a revista Penthouse te escolhe como a garota do mês.
 
 [impressed] E no ano seguinte, você ganha o prêmio de revelação do ano.
-
-### Parte 2 (`elevenlabs-parte-2.txt`)
 
 [serious] Mas por trás das câmeras… é outra história.
 
@@ -104,11 +102,11 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 
 [serious] Porque os vídeos não são seus. [short pause] Você não tem direito nem de apagar.
 
-[warm] Aos vinte e três, você começa a namorar um youtuber famoso, amigo do Logan Paul. E lança o seu próprio podcast.
+[warm] Aos vinte e três, o Logan Paul te apresenta o melhor amigo dele. Vocês se apaixonam… na frente de milhões de pessoas. E você lança o seu próprio podcast.
 
-[sad] Mas aos vinte e quatro, o namoro acaba… [short pause] e ele conta tudo pro mundo, num vídeo.
+[sad] Mas aos vinte e quatro, ele termina com você… [short pause] e transforma o término num vídeo.
 
-### Parte 3 (`elevenlabs-parte-3.txt`)
+[deadpan] Com esse vídeo, ele ganha catorze mil dólares. [short pause] Mais do que você ganhou na carreira inteira.
 
 [warm] Aos vinte e cinco, você tem um filho. O Milo.
 
@@ -122,9 +120,9 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 
 [deadpan] Você nega… e apaga o Twitter.
 
-[serious] Aos vinte e seis, você faz o que ninguém espera: diz que a indústria adulta devia ser proibida.
+[serious] Aos vinte e seis, você faz o que ninguém espera: diz que a indústria adulta devia ser proibida. [short pause] Logo você.
 
-[warm] Aos vinte e oito, anuncia que vai viver em celibato.
+[mischievously] Aos vinte e oito, a atriz mais buscada do mundo… anuncia que vai viver em celibato.
 
 [sad] Aos vinte e nove, grava um vídeo implorando: que tirem mais de quatrocentos vídeos seus da internet.
 
@@ -155,6 +153,7 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 | 18 | MUITO MAIS | ela olhando outdoor de Hollywood |
 | 19 | LOS ANGELES | mapa Chicago → LA, mala; porta escura «+18»; crachá «LANA RHOADES» por cima de «AMARA» |
 | 19 | RÁPIDO DEMAIS | relógio girando, flashes |
+| 19 | O CARECA MAIS FAMOSO | estúdio com holofotes; o careca de barba e jaleco/terno acenando (boneco genérico, sem logotipo) |
 | 19 | GAROTA DO MÊS | revista com estrela na capa (sem nome real de capa), flashes |
 | 20 | REVELAÇÃO DO ANO | troféu, palco, aplausos |
 | 20 | POR TRÁS DAS CÂMERAS | câmera girando 180°, bastidor escuro |
@@ -169,6 +168,7 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 | — | 12 MIL | poucas notas caindo × montanhas de dinheiro dos sites |
 | — | SEM DIREITOS | botão «APAGAR» cinza, cadeado |
 | 23 | — | ela e o youtuber, câmera de vlog, coração; microfone de podcast |
+| 24 | $14.000 > $12.000 | balança: o vídeo do término pesa mais que a carreira dela |
 | 24 | FIM | coração rachando; celular com vídeo «O TÉRMINO» e views subindo |
 | 25 | MILO | ela com o bebê; silhueta de jogador alto de costas indo embora |
 | 25 | SOZINHA | ela com o bebê ↔ a mãe dela com a menina (mesma pose) |
@@ -200,6 +200,8 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
   popular em 2020, 1ª de novo em 2021.
 - Diz que ganhou ~US$ 12 mil no total e nunca mais recebeu nada (LADbible, 2025); disse não ter direitos sobre
   muitos vídeos, senão teria apagado (2021).
+- Johnny Sins: NÃO confirmado que gravaram juntos (não achei fonte); o roteiro só diz «o mesmo estúdio» (Brazzers).
+- Majlak ganhou ~US$ 14 mil com o vídeo do término (IBTimes).
 - Namoro com Mike Majlak (amigo do Logan Paul, que os apresentou), jan/2020–fev/2021; ele fez um vídeo sobre o
   término. Podcast «3 Girls 1 Kitchen».
 - Filho Milo, janeiro de 2022; ela diz que o pai é um jogador da NBA que quer ficar anônimo; não pede pensão.
