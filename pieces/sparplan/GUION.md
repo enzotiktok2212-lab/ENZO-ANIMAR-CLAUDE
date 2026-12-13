@@ -133,7 +133,7 @@ Kevin, muy bajito: «Abuelo… ¿me enseñas cómo se hace?»
 
 ## Descripción
 
-Jonas spart nur 10 Jahre, Kevin 37 – und trotzdem hat Jonas mit 67 mehr 📈 Kevin zahlt viermal so viel ein und verliert trotzdem gegen den „Spar-Opa“ 😳 Der Grund: Zinseszins. In welchem Alter hast du angefangen? 👇
+Jonas spart nur 10 Jahre, Kevin 37 – und trotzdem hat Jonas mit 67 mehr 📈 Kevin zahlt fast viermal so viel ein und verliert trotzdem gegen den „Spar-Opa“ 😳 Der Grund: Zinseszins. In welchem Alter hast du angefangen? 👇
 (Beispielrechnung mit 7 % p. a., keine Anlageberatung.)
 
 #zinseszins #etf #sparplan #msciworld #geldanlage #finanzen #sparen #rente #kevinvsjonas #fyp #fürdich
