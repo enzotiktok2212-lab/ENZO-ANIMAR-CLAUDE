@@ -5,8 +5,8 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 108.12,
-    "frames": 3244
+    "duration": 108.33,
+    "frames": 3250
   },
   "storyFormat": "beat-cut on the voice (a cut every ~1.25s, a different transition + sound on every cut)",
   "style": "chibi",
