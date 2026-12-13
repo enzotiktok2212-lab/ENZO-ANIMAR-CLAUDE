@@ -55,7 +55,7 @@ shot(107.22, 'I', null, L => { nacht(L, 'look', { headX: -.5 }); SW(L, { h: 26, 
 shot(108.40, 'W', null, L => { nacht(L, 'reach', { grabR: 0 }); const h = handR(); STRAWP.forEach((m, i) => { if (i > 40) return; const r = RNG(i + 3), t = (L.lt * 1.2 + r()) % 1.2; m.visible = true; m.position.set(h.x + (r() - .5) * 4, h.y - 2 - t * 8, h.z + (r() - .5) * 4); m.scale.set(2, .3, 2); m.rotation.set(i, i * 2, 0); });
   SW(L, { r: 12, h: 18, n: 10, w: .6 }); orbit(h.clone().add(V(0, -4, 0)), 22, .6, .1, 50); sh(h, 24); }, [[0, 'sprinkle', .45], [.3, 'feathers', .4]]);
 // 84 «der Hirte seine Knochenpfeife.»: zoom lento: el Pastor sube el silbato de hueso a la boca cosida
-shot(109.61, 'C', 'slow', L => { const k = easeInOut(clamp(L.lt / .8)); nacht(L, 'blow', { aRx: lerp(1.0, 1.7, k), aRe: lerp(1.0, 2.1, k), glow: 7 }); SW(L, { h: 30, r: 30 }); const h = HEADP(); orbit(h.clone().add(V(0, -5, 0)), lerp(34, 22, easeIn(L.k)), -.2, 0, 46); sh(h, 30); }, [[0, 'wood_creak', .5]]);
+shot(109.61, 'C', 'slow', L => { const k = easeInOut(clamp(L.lt / .8)); nacht(L, 'blow', { aRx: lerp(1.0, 1.7, k), aRe: lerp(1.0, 2.1, k), glow: 7 }); SW(L, { h: 30, r: 30 }); const h = HEADP(); orbit(wpos(HI.whistle).lerp(h, .45), lerp(44, 30, easeIn(L.k)), .15, 0, 46); sh(h, 30); }, [[0, 'wood_creak', .5]]);
 // 85 «Jonas drehte sich in der Luft um und»: Jonas se gira en el aire, lento, en medio del enjambre
 shot(110.81, 'S', null, L => { nacht(L); const a = lerp(0, PI, easeInOut(clamp(L.lt / 1))); fly(jonas, L, 6, 24, 20, a + PI / 2, { amp: .6 }); cara(jonas, L.T, { eyes: 'normal', mouth: 'grin', noBlink: true }); SW(L, { n: 14 });
   orbit(V(6, 25, 20), 14, .7, -.05, 46); sh(V(6, 20, 20), 24); }, [[0, 'whoosh_soft', .45], [.3, 'feathers', .35]]);
