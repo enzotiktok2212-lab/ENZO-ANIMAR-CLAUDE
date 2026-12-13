@@ -45,6 +45,8 @@ shot(1.24, 'F', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look
 // 3 «in einen von zwei Brunnen springen.»: grúa alta sobre los dos pozos (dorado brilla, negro con niebla); el niño entre los dos
 shot(2.56, 'R', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: .5 }) }); put(KID, 0, 0, 9, PI); kidS(KID); actuar(KID, L.lt, [[0, { headY: Math.sin(L.T * 3) * .7 }]], { T: L.T }); cara(KID, L.T, { expr: 'worried' });
   badge3('num', '2', V(0, 12, 8), clamp((L.lt - .3) / .3)); orb(L.k, V(0, 3, 8), null, [52, 1.25, .62, 46], [46, 1.35, .82, 46]); sh(V(0, 0, 8), 34); }, [[0, 'wind', .45], [.3, 'drip', .35], [.6, 'hum_glow', .4]]);
+// 3b «Brunnen springen.»: a ras de suelo, en la línea de los dos pozos: delante el dorado (luz), detrás el negro (oscuridad)
+shot(3.40, 'F', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: .5 }) }); notes(V(GWX, 5, WZ), L.T, 3, .7); cm([GWX - 22, 5, WZ + 3, BWX, 3, WZ, 46], [GWX - 19, 5.5, WZ + 4, BWX, 3, WZ, 46], L.k); sh(V(0, 0, WZ), 40); }, [[0, 'hum_glow', .4], [.3, 'wind', .35]]);
 // 4 «Aus dem goldenen Brunnen fliegst»: un niño salta al dorado (lleno de luz)
 shot(4.18, 'W', null, L => { platz(L, { dusk: 1, fest: 1 }); sprungRein(KID, 'g', .4, L, .35, { kid: 1, expr0: 'happy' }); notes(V(GWX, 6, WZ), L.T, 5, .8);
   orbit(V(GWX, 4.4, WZ), lerp(19, 16, L.k), .55, .3, 46); sh(V(GWX, 0, WZ), 24); }, [[.35, 'jump', .5], [.75, 'splash', .55], [.8, 'magic_hit', .4]]);

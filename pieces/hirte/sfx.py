@@ -554,6 +554,10 @@ for _a, _b in [('awww', 'aww'), ('bass_drop', 'bass_hit'), ('cartoon_wave', 'who
                ('music_box', 'musicbox2'), ('scream', 'scream_m')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# --- HIRTE: alias ---
+for _a, _b in [('bone_crack', 'crash_wood'), ('drum', 'kick'), ('grab', 'cloth'), ('music_box', 'lullaby'), ('rumble', 'hum_low'), ('rustle', 'leaves'), ('whoosh_soft', 'whoosh'), ('swoosh_up', 'whoosh_up'), ('impact_soft', 'thud'), ('thump', 'thud'), ('fist', 'kick'), ('soft_air', 'breath'), ('pling', 'ding_soft'), ('tape', 'rip'), ('whirl', 'clock_spin'), ('click_set', 'click_metal')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 202.3
