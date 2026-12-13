@@ -1,9 +1,10 @@
 // =====================================================================
-//  shots.js — "3 Millionen sofort oder 1 Euro pro Sekunde, einen Monat lang" (DE). ~62 shots of 1.0–1.7 s on the voice (90.5 s).
-//  Kevin (green hoodie, black beanie) takes the 3 Mio.; Jonas (blue crew sweater, glasses, smartwatch) takes 1 €/s in October.
-//  Every shot: one clear action, the subject centred above the captions, the characters' whole skeleton animated.
-//  HUD: a slim month bar (story day + both accounts) during the month.
+//  shots.js — "Jonas spart 10 Jahre, Kevin 37" (DE). ~85 shots of ~1.5 s on the voice (127.9 s).
+//  Kevin (green hoodie, black beanie) laughs at saving, starts at 30; Jonas (blue crew sweater, glasses) saves 20–30, then stops.
+//  Both age on screen (AGE in spar.js: grey hair, wrinkles, Kevin's grey beard). Every shot: one clear action, centred.
+//  Times come from the words: WS(i) = start of word i (voice/words_asr.json, see data.js).
 // =====================================================================
+const WS = (i) => WORDS[i].s;
 const kv = (x, y, s, T = {}) => char('kevin', x, y, s, T);
 const jn = (x, y, s, T = {}) => char('jonas', x, y, s, T);
 function Sx(t0, o) { S(t0, { raise: 0, lift: 0, ...o }); }
@@ -13,16 +14,25 @@ const MID = (t0, t1, x = 540) => [[t0, x, 1150, 1.5], [t1, x, 1136, 1.7]];
 const CU = (t0, t1, x = 540) => [[t0, x, 1068, 2.2], [t1, x, 1056, 2.44]];
 const XCU = (t0, t1, x = 540) => [[t0, x, 1050, 2.6], [t1, x, 1046, 2.72]];
 const PROP = (t0, t1, x = 540, y = 960, z0 = 1.0, z1 = 1.08) => [[t0, x, y, z0], [t1, x, y - 10, z1 + (z1 - z0) * 0.8 + 0.04]];
+const TWO = (t0, t1, x = 540) => [[t0, x, 1190, 1.22], [t1, x, 1180, 1.34]];
+const PUSH = (t0, t1, x0, y0, z0, x1, y1, z1) => [[t0, x0, y0, z0], [t1, x1, y1, z1]];
 function popText(str, x, y, t0, size, col, rot = 0, rise = 0) { if (TT < t0) return; const k = springEase(TT - t0, 320, 12); ctx.save(); ctx.translate(x, y - (TT - t0) * rise); ctx.rotate(rot); ctx.scale(k, k); tText(str, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: size * 0.2, maxW: 980 }); ctx.restore(); }
 function info(str, t0, o = {}) { sticker(str, o.x ?? 540, o.y ?? 400, t0, { bg: o.bg ?? '#141026', fg: o.fg, size: o.size ?? 54, rot: o.rot ?? -0.03 }); }
 function bigNumber(str, x, y, t0, size, col, sub) { if (TT < t0) return; const k = sprK(t0, 300, 12); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); glow(0, 0, size * 3, col, 0.35); tText(str, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: size * 0.14, maxW: 980 }); if (sub) tText(sub, 0, size * 0.85, size * 0.36, { color: '#ffffff', stroke: '#0b0912', strokeW: 10, maxW: 900 }); ctx.restore(); }
-const cash = (seed, t0, n = 22, o = {}) => { if (TT > t0) billRain(seed, t0, n, { spread: 2.2, ...o }); };   // bills arrive bit by bit, not all at once
-const holdCoin = () => euroCoinBig(4, 26, 34, { spin: TT * 3 });
+function countUp(t0, t1, v0, v1) { return lerp(v0, v1, EZ.o3(clamp((TT - t0) / (t1 - t0)))); }
+const cash = (seed, t0, n = 22, o = {}) => { if (TT > t0) billRain(seed, t0, n, { spread: 2.2, ...o }); };
 const holdPhone = (side) => { ctx.save(); ctx.rotate(-0.15 * side); fillRR(-30, -10, 60, 110, 12, '#111'); fillRR(-25, -4, 50, 96, 8, '#1f6fff'); ctx.restore(); };
-const holdGlass = () => champGlass(0, 70, 0.45, 0.8, -0.1);
-const holdKey = () => { ctx.save(); ctx.rotate(0.3 + Math.sin(TT * 9) * 0.15); line(0, 10, 0, 40, 4, '#c9ced8'); fillRR(-22, 40, 44, 64, 14, '#16161c'); fillRR(-14, 50, 28, 10, 4, '#ffd23f'); ctx.restore(); };
+const holdPhoneNew = (side) => { ctx.save(); ctx.rotate(-0.15 * side); fillRR(-32, -10, 64, 116, 14, '#e8e2d6'); fillRR(-27, -4, 54, 102, 10, '#2a2a33'); circ(-12, 8, 6, '#111'); circ(4, 8, 6, '#111'); ctx.restore(); };
+const holdBaby = () => babyBundle(30, 10, 0.75);
+const holdCocktail = () => cocktail(0, 40, 0.55);
+const holdBill = () => { ctx.save(); ctx.rotate(0.2); bill(0, 50, 120, 0.1); ctx.restore(); };
+const holdKeysSmall = () => { line(0, 10, 0, 34, 3, '#c9ced8'); circ(0, 42, 10, '#ffd23f'); };
+function mathLine(t0, parts, y = 760) {   // a sum building up term by term
+  const gap = 30, sizes = parts.map((p) => p[2] ?? 70), ws = parts.map((p, i) => textW(p[0], sizes[i]));
+  let x = 540 - (ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1)) / 2;
+  parts.forEach(([str, col, size], i) => { const tt = t0 + i * 0.28; if (TT >= tt) { const k = springEase(TT - tt, 360, 13); ctx.save(); ctx.translate(x + ws[i] / 2, y); ctx.scale(k, k); tText(str, 0, 0, sizes[i], { color: col ?? '#ffffff', stroke: '#0b0912', strokeW: sizes[i] * 0.16 }); ctx.restore(); } x += ws[i] + gap; });
+}
 // ---- entrance animations: every prop below enters its shot (staggered 0.1 s, in drawing order) with its own move; score.js gives each a sound
-const ENT_KIND = { octCal: 'drop', watchUI: 'rise', phoneShot: 'rise', dstClock: 'spin', digitalClock: 'pop', kontoCard: 'swing', moneyCounter: 'pop', speedo: 'spin', stopwatch2: 'pop', pedestal: 'rise', car911: 'drive', sideBed: 'rise', sinkFG: 'rise', suiteBed: 'rise' };
 const ENT_AT = (i) => E0 + 0.04 + i * 0.1;
 function entWrap(fn, kind) {
   return function (x, y, ...a) {
@@ -38,352 +48,409 @@ function entWrap(fn, kind) {
     ctx.translate(-x, -y); fn(x, y, ...a); ctx.restore();
   };
 }
-octCal = entWrap(octCal, 'drop'); watchUI = entWrap(watchUI, 'rise'); phoneShot = entWrap(phoneShot, 'rise'); dstClock = entWrap(dstClock, 'spin'); digitalClock = entWrap(digitalClock, 'pop');
-kontoCard = entWrap(kontoCard, 'swing'); moneyCounter = entWrap(moneyCounter, 'pop'); speedo = entWrap(speedo, 'spin'); stopwatch2 = entWrap(stopwatch2, 'pop'); pedestal = entWrap(pedestal, 'rise');
-car911 = entWrap(car911, 'drive'); sideBed = entWrap(sideBed, 'rise'); sinkFG = entWrap(sinkFG, 'rise'); suiteBed = entWrap(suiteBed, 'rise');
-// the 3 Mio. pallet built stack by stack (bills arriving bit by bit)
-function palletBuild(x, y, s, t0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  fillRR(-150, -20, 300, 24, 4, '#a8783f'); for (const xx of [-130, -10, 110]) fillRR(xx, -2, 24, 24, 2, '#7f5527');
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) { const j = r * 4 + c, tt = t0 + j * 0.045; if (TT < tt) continue;
-    const u = EZ.o3(clamp((TT - tt) / 0.22)), bx = -140 + c * 70 + (r % 2) * 4, by = -20 - (r + 1) * 34 - (1 - u) * 600;
-    ctx.save(); ctx.translate(bx + 33, by + 17); ctx.rotate((1 - u) * (c % 2 ? 0.8 : -0.8)); ctx.translate(-33, -17);
-    fillRR(0, 0, 66, 34, 4, '#2e8a4a'); fillRR(2, 2, 62, 14, 3, '#63d17e'); fillRR(26, 0, 14, 34, 2, '#f2e9d0'); line(4, 22, 62, 22, 2, 'rgba(0,0,0,0.15)'); ctx.restore(); }
+deskSetup = entWrap(deskSetup, 'rise'); coinTower = entWrap(coinTower, 'rise'); crashChart = entWrap(crashChart, 'pop'); newsTV = entWrap(newsTV, 'drop');
+gardenChair = entWrap(gardenChair, 'rise'); phoneShot = entWrap(phoneShot, 'rise'); kontoCard = entWrap(kontoCard, 'swing'); giftBox = entWrap(giftBox, 'drop');
+compactCar = entWrap(compactCar, 'drive'); lounger = entWrap(lounger, 'rise'); sofa = entWrap(sofa, 'rise'); bicycle = entWrap(bicycle, 'drive');
+// money piles (bills stacked bit by bit) for the "eingezahlt" shots
+function billStack(x, y, s, n, t0, col = '#2e8a4a') {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); shadowEll(0, 6, 200, 24, 0.4);
+  for (let j = 0; j < n; j++) { const tt = t0 + j * 0.035; if (TT < tt) continue; const u = EZ.o3(clamp((TT - tt) / 0.22)), r = Math.floor(j / 3), c = j % 3;
+    const bx = -110 + c * 74 + (r % 2) * 6, by = -40 - r * 34 - (1 - u) * 500; ctx.save(); ctx.translate(bx + 33, by + 17); ctx.rotate((1 - u) * (c % 2 ? 0.8 : -0.8)); ctx.translate(-33, -17);
+    fillRR(0, 0, 70, 34, 4, col); fillRR(2, 2, 66, 14, 3, '#63d17e'); fillRR(28, 0, 14, 34, 2, '#f2e9d0'); ctx.restore(); }
   ctx.restore();
 }
-// story values (Jonas earns 1 €/s from 1 Oct 00:00; Kevin 3 Mio. − Porsche − Adlon)
-const KEV = (t) => (t < 33.6 ? 3000000 : t < 54.6 ? 2700000 : 2680000);
-function monthBar(day, jVal, t) {   // the HUD: slim bar at the top (inside the safe area)
-  ctx.save(); const y = 250;
-  fillRR(70, y - 52, 940, 104, 30, 'rgba(8,10,22,0.82)');
-  fillRR(86, y - 38, 200, 76, 22, '#e8762f'); tText('OKT', 186, y - 12, 26, { color: '#ffffff', shadow: false, letter: 3 }); tText(day, 186, y + 18, 34, { color: '#ffffff', shadow: false });
-  tText('KEVIN', 400, y - 18, 22, { color: '#7ee0a8', shadow: false, letter: 3 }); tText(fmtEur(KEV(t)), 400, y + 16, 38, { color: '#ffffff', shadow: false, maxW: 210 });
-  tText('JONAS', 760, y - 18, 22, { color: '#8fb6ff', shadow: false, letter: 3 }); tText(fmtEur(jVal), 760, y + 16, 38, { color: '#ffffff', shadow: false, maxW: 300 });
-  line(560, y - 34, 560, y + 34, 3, 'rgba(255,255,255,0.2)'); ctx.restore();
-}
-// extra props for this piece
-function sideBed(x, y, s, o = {}) {   // a big bed seen from the side; the sleeper is drawn by the caller, then the blanket over him
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  fillRR(-560, -300, 90, 300, 20, '#bfa77a'); fillRR(-540, -260, 50, 220, 14, '#e8d6b0');   // headboard
-  fillRR(-500, -150, 1000, 110, 20, '#f4efe6'); fillRR(-500, -50, 1000, 50, 10, '#7a5a3a');
-  fillRR(-470, -215, 220, 80, 36, '#ffffff'); ctx.restore();
-}
-function blanket(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(-300, -150); ctx.quadraticCurveTo(-200, -250, 100, -235); ctx.quadraticCurveTo(400, -230, 500, -160); ctx.lineTo(500, -40); ctx.lineTo(-300, -40); ctx.closePath();
-  ctx.fillStyle = lin(0, -250, 0, -40, [[0, '#d9b04a'], [1, '#a8822a']]); ctx.fill(); for (let i = 0; i < 5; i++) { ctx.save(); ctx.globalAlpha = 0.2; ctx.beginPath(); ctx.moveTo(-250 + i * 160, -220); ctx.quadraticCurveTo(-200 + i * 160, -140, -230 + i * 160, -50); ctx.lineWidth = 5; ctx.strokeStyle = '#6a4a10'; ctx.stroke(); ctx.restore(); } ctx.restore(); }
-function zzz(x, y, t0) { for (let i = 0; i < 3; i++) { const u = ((TT - t0) * 0.7 + i / 3) % 1; ctx.save(); ctx.globalAlpha = Math.sin(u * Math.PI); tText('Z', x + u * 80 + i * 10, y - u * 220, 44 + i * 14, { color: '#ffffff', stroke: '#2a4677', strokeW: 8 }); ctx.restore(); } }
-function speedo(x, y, s, v) {   // speedometer 0..320
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  circ(0, 0, 250, '#0b0b10'); circ(0, 0, 236, '#16161e'); glow(0, 0, 260, '#ff3b3b', 0.2);
-  for (let i = 0; i <= 16; i++) { const a = Math.PI * 0.75 + (i / 16) * Math.PI * 1.5; line(Math.cos(a) * 200, Math.sin(a) * 200, Math.cos(a) * 226, Math.sin(a) * 226, i % 2 ? 4 : 9, i > 12 ? '#ff3b3b' : '#e9e9ee'); if (!(i % 2)) tText(String(i * 20), Math.cos(a) * 160, Math.sin(a) * 160, 30, { color: '#cfd3dc', shadow: false }); }
-  const a = Math.PI * 0.75 + clamp(v / 320) * Math.PI * 1.5; line(0, 0, Math.cos(a) * 196, Math.sin(a) * 196, 12, '#ff3b3b'); circ(0, 0, 24, '#2a2a33');
-  tText(String(Math.round(v)), 0, 110, 76, { color: '#ffffff', shadow: false }); tText('KM/H', 0, 165, 28, { color: '#9aa3b5', shadow: false, letter: 4 }); ctx.restore();
-}
-function carInterior(o = {}) {   // inside the 911 at speed: road streaming past the side window
-  ctx.fillStyle = lin(0, -400, 0, 2400, [[0, '#7fb6e8'], [1, '#d9eefa']]); ctx.fillRect(-700, -400, 2500, 2900);
-  const sp = TT * 2600; for (let i = 0; i < 14; i++) { const x = ((i * 380 - sp) % 3200 + 3200) % 3200 - 900; fillRR(x, 700, 30, 420, 6, '#6a5a44'); circ(x + 15, 660, 150, '#4f9a5a'); }
-  ctx.save(); ctx.globalAlpha = 0.5; for (let i = 0; i < 30; i++) { const R = RNG('sp', i), y = 200 + R.f() * 1400, x = ((R.f() * 3000 - TT * 4000) % 3000 + 3000) % 3000 - 900; line(x, y, x + 300, y, 4, '#ffffff'); } ctx.restore();
-  fillRR(-700, 1180, 2500, 200, 0, '#3a3e48'); for (let i = 0; i < 12; i++) { const x = ((i * 260 - TT * 5200) % 3100 + 3100) % 3100 - 900; fillRR(x, 1270, 120, 14, 4, '#f4f4f4'); }
-  // cabin: dark frame, seat back behind the driver
-  ctx.fillStyle = '#121218'; ctx.fillRect(-700, -400, 2500, 330); ctx.fillRect(-700, 1380, 2500, 1200);
-  fillRR(240, 760, 600, 980, 140, '#1b1b22'); fillRR(300, 820, 480, 860, 110, '#2a2a33'); for (let k = 0; k < 6; k++) line(330 + k * 80, 860, 330 + k * 80, 1600, 4, 'rgba(255,255,255,0.05)');
-}
-function steering(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.beginPath(); ctx.arc(0, 0, 190, 0, TAU); ctx.lineWidth = 42; ctx.strokeStyle = '#141418'; ctx.stroke(); fillRR(-120, -26, 240, 52, 20, '#1d1d24'); circ(0, 0, 60, '#24242c'); fillRR(-8, -190, 16, 30, 4, '#ffd23f'); ctx.restore(); }
-function bankAppScreen(value, rate) {   // phone screen content (300x600 around 0,0)
-  ctx.fillStyle = lin(0, -300, 0, 300, [[0, '#0b1a3a'], [1, '#06101f']]); ctx.fillRect(-160, -310, 320, 620);
-  tText('MEIN KONTO', 0, -220, 26, { color: '#9fb4d8', shadow: false, letter: 3 });
-  tText(value, 0, -150, 52, { color: '#ffffff', shadow: false, maxW: 270 });
-  tText(rate, 0, -100, 26, { color: '#2bff88', shadow: false });
-  for (let i = 0; i < 5; i++) { const y = -30 + i * 64, k = ((TT * 1) % 1); fillRR(-130, y, 260, 52, 14, 'rgba(255,255,255,0.07)'); tText('Eingang', -60, y + 26, 22, { color: '#cfd8ea', shadow: false }); tText('+1,00 €', 70, y + 26, 24, { color: '#2bff88', shadow: false }); }
-}
-function notifStack(x, y, s, n, t0) {   // watch notifications piling up
-  for (let i = 0; i < n; i++) { const tt = t0 + i * 0.12; if (TT < tt) continue; const k = springEase(TT - tt, 380, 14);
-    ctx.save(); ctx.translate(x + (i % 2 ? 30 : -30), y - i * 74); ctx.scale(k * s, k * s); ctx.rotate((i % 2 ? 0.04 : -0.04));
-    fillRR(-200, -32, 400, 64, 22, 'rgba(20,24,40,0.92)'); circ(-160, 0, 18, '#2bff88'); tText('+1 € eingegangen', 20, 2, 28, { color: '#ffffff', shadow: false }); ctx.restore(); }
-}
-function muteIcon(x, y, s, t0) { if (TT < t0) return; const k = sprK(t0, 360, 13); ctx.save(); ctx.translate(x, y); ctx.scale(k * s, k * s); circ(0, 0, 90, '#ff3b4a'); poly([[-40, -20], [-10, -20], [20, -50], [20, 50], [-10, 20], [-40, 20]], '#ffffff'); line(-60, -60, 60, 60, 14, '#ffffff'); ctx.restore(); }
-function stopwatch2(x, y, s, u) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); circ(0, 0, 150, '#f4f4f6'); circ(0, 0, 130, '#ffffff'); fillRR(-24, -190, 48, 40, 8, '#c9ced8');
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 120, -Math.PI / 2, -Math.PI / 2 + u * TAU); ctx.closePath(); ctx.fillStyle = 'rgba(43,255,136,0.35)'; ctx.fill(); line(0, 0, Math.cos(-Math.PI / 2 + u * TAU) * 110, Math.sin(-Math.PI / 2 + u * TAU) * 110, 8, '#16161c');
-  tText(`${Math.floor(u * 2)}:${String(Math.floor((u * 120) % 60)).padStart(2, '0')}`, 0, 60, 44, { color: '#16161c', shadow: false }); ctx.restore(); }
-function mathLine(t0, parts, y = 760) {   // a sum building up term by term
-  let x0 = 540 - (parts.length - 1) * 0; const gap = 30, sizes = parts.map((p) => p[2] ?? 70), ws = parts.map((p, i) => textW(p[0], sizes[i]));
-  let x = 540 - (ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1)) / 2;
-  parts.forEach(([str, col, size], i) => { const tt = t0 + i * 0.28; if (TT >= tt) { const k = springEase(TT - tt, 360, 13); ctx.save(); ctx.translate(x + ws[i] / 2, y); ctx.scale(k, k); tText(str, 0, 0, sizes[i], { color: col ?? '#ffffff', stroke: '#0b0912', strokeW: sizes[i] * 0.16 }); ctx.restore(); } x += ws[i] + gap; });
-}
-const lounge = (o) => { setLounge(o); };
-const PED_K = (x, s = 1) => pedestal(x, FY + 20, s, () => cashPallet(0, 0, 0.9));
-const PED_J = (x, s = 1) => pedestal(x, FY + 20, s, () => euroCoinBig(0, -110, 90, { spin: TT * 2.2 }));
+// the gap arrow between the two towers
+function gapArrow(x, y0, y1, txt, t0, col = '#ff5a5a') { if (TT < t0) return; const k = sprK(t0); ctx.save(); ctx.globalAlpha = k; line(x, y0, x, y1, 8, col); poly([[x - 22, y1 + 10], [x + 22, y1 + 10], [x, y1 + 40]], col); poly([[x - 22, y0 - 10], [x + 22, y0 - 10], [x, y0 - 40]], col);
+  ctx.translate(x, (y0 + y1) / 2); ctx.scale(k, k); fillRR(-130, -40, 260, 80, 20, '#141026'); tText(txt, 0, 2, 46, { color: col, shadow: false, maxW: 240 }); ctx.restore(); }
+// the hook title card (first frame carries the hook)
+function hookCard(t0) { const k = 1 + 0.03 * Math.sin(TT * 6); ctx.save(); ctx.translate(540, 480); ctx.scale(k, k); ctx.rotate(-0.03);
+  fillRR(-480, -160, 960, 320, 40, 'rgba(10,14,30,0.94)'); tText('10 JAHRE GESPART', 0, -64, 86, { color: '#8fb6ff', shadow: false, maxW: 900 }); tText('VS. 37 JAHRE', 0, 66, 92, { color: '#5dffa0', shadow: false, maxW: 900 }); ctx.restore(); }
+const PV = (v) => v.map((y, i) => [i / (v.length - 1), y]);
+function zzz(x, y, t0) { for (let i = 0; i < 3; i++) { const u = ((TT - t0) * 0.7 + i / 3) % 1; if (TT < t0) return; ctx.save(); ctx.globalAlpha = Math.sin(u * Math.PI); tText('Z', x + u * 80 + i * 10, y - u * 220, 44 + i * 14, { color: '#ffffff', stroke: '#2a4677', strokeW: 8 }); ctx.restore(); } }
+const SPAR_OPA = (t0, x = 540, y = 520) => stampMark('SPAR-OPA 👴', t0, x, y, '#ffd23f', 96, -0.1);
 
-// =====================================================================  HOOK: the offer
-// 1 · "Drei Millionen Euro sofort." — the hook written big on frame one; the cash pallet on its pedestal, slam zoom
-Sx(0.0, { tr: 'cut', cam: [[0, 540, 1180, 2.6], [0.2, 540, 1180, 1.25], [1.56, 540, 1170, 1.32]], shake: [[0.2, 18, 0.35]],
-  draw() { lounge(); pedestal(540, FY + 40, 1.25, () => palletBuild(0, 0, 1.25, 0.15)); glow(540, 1200, 700, '#ffd77a', 0.25); cash('h1', 1.0, 18); },
-  ui() { const k = 1 + 0.04 * Math.sin(TT * 6); ctx.save(); ctx.translate(540, 500); ctx.scale(k, k); ctx.rotate(-0.03);
-    fillRR(-500, -190, 1000, 380, 40, 'rgba(10,14,30,0.94)'); tText('3 MILLIONEN SOFORT', 0, -78, 100, { color: '#5dffa0', shadow: false, maxW: 920 }); tText('ODER 1 € PRO SEKUNDE?', 0, 70, 92, { color: '#ffd23f', shadow: false, maxW: 920 }); ctx.restore(); },
-  sfx: [[0.05, 'impact'], [0.2, 'pat'], [0.35, 'pat', 1.1], [0.5, 'pat', 1.2], [0.65, 'pat', 1.3], [0.8, 'pat', 1.4], [0.98, 'cashReg'], [1.05, 'moneyRain']] });
-// 2 · "Oder ein Euro pro Sekunde," — the coin on the other pedestal, spinning, +1 € ticks
-Sx(1.56, { tr: 'whipR', cam: PROP(1.56, 3.64, 540, 1300, 1.35, 1.48),
-  draw() { lounge(); pedestal(540, FY + 40, 1.25, () => euroCoinBig(0, -150, 130, { spin: TT * 2.4 })); for (let i = 0; i < 3; i++) popText('+1 €', 540 + (i - 1) * 220, 1020 - ((TT - 1.9 - i * 0.55) * 120), 1.9 + i * 0.55, 64, '#5dffa0'); },
-  ui() { info('1 € PRO SEKUNDE', 1.7, { y: 420, bg: '#e8a92f', fg: '#1a1206' }); }, sfx: [[1.9, 'coin'], [2.45, 'coin', 1.1], [3.0, 'coin', 1.2]] });
-// 3 · "einen ganzen Monat lang." — both pedestals, Kevin and Jonas walk in behind them
-Sx(3.64, { tr: 'zoomOut', cam: WIDEC(3.64, 5.46),
-  draw() { lounge(); kv(330, FY - 60, 0.95, { pose: [[3.64, 'hips'], [4.4, 'idle']], emo: [[3.64, 'happy']], turn: 0.25, walk: [[3.64, 1], [4.3, 0, 0.3]] }); jn(760, FY - 60, 0.95, { pose: [[3.64, 'idle'], [4.5, 'watchLook']], emo: [[3.64, 'focus']], turn: -0.25, walk: [[3.64, 1], [4.4, 0, 0.3]] });
-    PED_K(300, 0.95); PED_J(780, 0.95); },
-  ui() { info('EINEN MONAT LANG 📅', 3.8, { y: 420, bg: '#e8762f' }); }, sfx: [[3.7, 'footsteps'], [4.5, 'tick']] });
-// 4 · "Kevin braucht keine Bedenkzeit." — Kevin, confident: arms crossed, a quick nod
-Sx(5.46, { tr: 'whipL', cam: MID(5.46, 7.3), punch: [[6.4, 0.06]],
-  draw() { lounge(); kv(540, FY, 1.0, { pose: [[5.46, 'armsCross'], [6.3, 'thumbsUp']], emo: [[5.46, 'smug'], [6.3, 'proud']], turn: 0.1 }); },
-  ui() { info('KEINE BEDENKZEIT ⚡', 5.6, { y: 400, bg: '#2c8a5a' }); }, sfx: [[6.35, 'ting']] });
-// 5 · "Drei Millionen. Fertig." — Kevin slaps his hand on the cash pallet, money flies
-Sx(7.3, { tr: 'cut', cam: MID(7.3, 8.78), punch: [[7.9, 0.1]], shake: [[7.9, 14, 0.3]],
-  draw() { lounge(); kv(440, FY, 1.0, { pose: [[7.3, 'explainR'], [7.75, { la: [0.12, -0.14], ra: [0.95, -0.6], hr: 'open', lean: 0.08, crouch: 0.06 }]], emo: [[7.3, 'proud']], turn: 0.35 });
-    PED_K(760, 1.0); cash('k5', 7.9, 20, { x0: 500, x1: 1100 }); },
-  ui() { stampMark('FERTIG!', 8.1, 540, 430, '#5dffa0', 100, -0.12); }, sfx: [[7.88, 'slam'], [7.95, 'cashReg']] });
-// 6 · "Jonas nimmt die Sekunden." — Jonas picks up the coin, holds it to the light, grins
-Sx(8.78, { tr: 'whipR', cam: MID(8.78, 10.34),
-  draw() { lounge(); jn(540, FY, 1.0, { pose: [[8.78, 'idle'], [9.1, { la: [0.12, -0.14], ra: [1.25, -1.5], hr: 'hold' }]], emo: [[8.78, 'focus'], [9.4, 'sly']], holdR: TT > 9.15 ? holdCoin : null, turn: -0.1 }); if (TT < 9.15) PED_J(800, 0.9); },
-  ui() { info('JONAS: 1 € / SEKUNDE', 8.9, { y: 400, bg: '#3b6fd4' }); }, sfx: [[9.15, 'coin'], [9.5, 'sparkle']] });
-// 7 · "Aber nur unter einer Bedingung:" — finger up, leaning in
-Sx(10.34, { tr: 'zoomIn', cam: CU(10.34, 12.18),
-  draw() { lounge(); jn(540, FY, 1.0, { pose: [[10.34, { la: [0.12, -0.14], ra: [0.55, -2.35], hr: 'point', lean: 0.05 }], [11.3, { la: [0.4, -1.6], ra: [0.6, -2.45], hl: 'open', hr: 'point', lean: 0.07, tilt: -0.06 }]], emo: [[10.34, 'sly']], holdL: null }); },
-  ui() { info('EINE BEDINGUNG ☝️', 10.5, { y: 380, bg: '#141026' }); }, sfx: [[10.45, 'tap'], [11.35, 'pop']] });
-// 8 · "Der Monat ist Oktober." — the October calendar slams down, Jonas taps it
-Sx(12.18, { tr: 'push', cam: PROP(12.18, 13.56, 540, 1080, 1.0, 1.06),
-  draw() { lounge(); jn(300, FY + 60, 1.0, { pose: [[12.18, { la: [0.12, -0.14], ra: [1.45, -0.55], hr: 'point', lean: 0.04 }]], emo: [[12.18, 'smug']], turn: 0.4 });
-    const k = sprK(12.25, 300, 12); ctx.save(); ctx.translate(700, 1060); ctx.scale(k, k); octCal(0, 0, 0.72, 0); ctx.restore(); },
-  ui() { stampMark('OKTOBER', 12.5, 540, 420, '#e8762f', 96, -0.1); }, sfx: [[12.28, 'thud'], [12.5, 'stamp']] });
-// 9 · "Warum ausgerechnet Oktober?" — Kevin, puzzled shrug, head tilted
-Sx(13.56, { tr: 'whipL', cam: [[13.56, 540, 1120, 2.15], [15.26, 540, 1112, 2.25]],
-  draw() { lounge(); kv(540, FY, 1.0, { pose: [[13.56, 'idle'], [13.75, 'shrug']], emo: [[13.56, 'confused']], tilt: 0.06 }); },
-  ui() { popText('WARUM OKTOBER?', 540, 400, 13.7, 74, '#ffd23f', -0.03); }, sfx: [[13.7, 'boing']] });
-// 10 · "Wirst du schon sehen." — Jonas, sly: taps the side of his nose, eyes narrow
-Sx(15.26, { tr: 'cut', cam: XCU(15.26, 16.2),
-  draw() { lounge(); jn(540, FY, 1.0, { pose: [[15.26, { la: [0.12, -0.14], ra: [1.85, -3.75], hr: 'point', tilt: 0.05 }]], emo: [[15.26, 'smug']] }); },
-  ui() { info('😏', 15.4, { y: 420, bg: '#141026', size: 60 }); }, sfx: [[15.35, 'pizzSneak']] });
+// =====================================================================  HOOK
+// 1 · "Jonas spart zehn Jahre." — Jonas (20) next to his short tower of coins: 10 Jahre
+Sx(0.0, { tr: 'cut', cam: [[0, 540, 1180, 2.4], [0.2, 540, 1200, 1.2], [WS(4), 540, 1190, 1.28]], shake: [[0.2, 16, 0.3]],
+  draw() { setYears(); jn(400, FY, 1.0, { pose: [[0, 'calm'], [0.6, 'explainR']], emo: [[0, 'calm'], [0.6, 'happy']], turn: 0.25 }); coinTower(780, FY + 10, 12000, 50000, '#d9a62a', 'JONAS', { h: 700 }); },
+  ui() { hookCard(0); }, sfx: [[0.05, 'impact'], [0.4, 'coinPour']] });
+// 2 · "Kevin siebenunddreißig." — Kevin (20), cocky, with his 37 tally
+Sx(WS(4) - 0.05, { tr: 'whipR', cam: MID(WS(4), WS(6), 540),
+  draw() { setYears(); kv(540, FY, 1.0, { pose: [[WS(4), 'armsCross'], [WS(5), 'count']], emo: [[WS(4), 'smug']], turn: 0.05 }); },
+  ui() { bigNumber('37 JAHRE', 540, 470, WS(5), 120, '#5dffa0'); }, sfx: [[WS(5), 'stamp']] });
+// 3 · "Kevin zahlt fast viermal so viel ein." — two money piles: 12.000 vs 44.400, Kevin's grows four times as high
+Sx(WS(6) - 0.05, { tr: 'zoomOut', cam: PROP(WS(6), WS(13), 540, 1330, 1.12, 1.18),
+  draw() { setYears(); billStack(330, FY - 40, 1.45, 9, WS(6) + 0.1, '#3b6fd4'); billStack(750, FY - 40, 1.45, 36, WS(7), '#2e8a4a');
+    popText('12.000 €', 330, FY - 300, WS(6) + 0.3, 66, '#8fb6ff'); popText('44.400 €', 750, FY - 700, WS(9), 72, '#5dffa0'); popText('×4', 540, FY - 560, WS(9) + 0.2, 130, '#ffd23f', -0.1); },
+  ui() { info('EINGEZAHLT', WS(6) + 0.1, { y: 420 }); }, sfx: [[WS(9), 'cashReg'], [WS(7), 'paperPile']] });
+// 4 · "Und verliert trotzdem." — Kevin's face falls; the red stamp
+Sx(WS(13) - 0.05, { tr: 'glitch', cam: CU(WS(13), WS(16)), punch: [[WS(15), 0.12]], shake: [[WS(15), 18, 0.35]],
+  draw() { setYears(); kv(540, FY, 1.0, { pose: [[WS(13), 'idle'], [WS(15), 'headGrab']], emo: [[WS(13), 'confused'], [WS(15), 'shock']] }); },
+  ui() { stampMark('VERLIERT', WS(15), 540, 430, '#ff2e4d', 110, -0.12); }, sfx: [[WS(15), 'shockHit']] });
+// 5 · "Gegen einen, der mit 30 aufgehört hat." — Jonas (30) leans back in a chair, a STOP sign over his plan
+Sx(WS(16) - 0.05, { tr: 'whipL', cam: MID(WS(16), WS(23), 540),
+  draw() { setLoft(); jnA(540, FY, 1.0, 30, { pose: [[WS(16), 'armsCross'], [WS(20), 'thumbsUp']], emo: [[WS(16), 'calm'], [WS(20), 'proud']] }); },
+  ui() { info('STOPP MIT 30 ✋', WS(19), { y: 420, bg: '#e8762f' }); }, sfx: [[WS(20), 'ting']] });
+// 6 · "Und das Bitterste kommt erst am Ende." — Kevin (67) alone, dark, staring at his phone; the teaser
+Sx(WS(23) - 0.05, { tr: 'iris', cam: CU(WS(23), WS(30)), tense: 1,
+  draw() { setCrashRoom(); kvA(540, FY, 1.0, 67, { pose: [[WS(23), 'phone']], emo: [[WS(23), 'sad']], holdR: holdPhone }); },
+  ui() { info('DAS BITTERSTE KOMMT AM ENDE…', WS(25), { y: 420, bg: '#6a0e1a', size: 46 }); }, sfx: [[WS(25), 'dun']] });
 
-// =====================================================================  1 OCTOBER, MIDNIGHT: the seconds start
-// 11 · "Am 1. Oktober um Mitternacht" — digital clock flips 23:59 -> 00:00
-Sx(16.2, { tr: 'glitch', cam: PROP(16.2, 17.66, 540, 900, 1.0, 1.08),
-  draw() { setJonasNight(); const on = TT > 16.95; digitalClock(540, 900, 1.25, on ? '00:00' : '23:59', on ? '#2bff88' : '#ff3b3b'); if (on) glow(540, 900, 600, '#2bff88', 0.3 * clamp(1 - (TT - 16.95) * 2)); },
-  ui() { info('1. OKTOBER · MITTERNACHT', 16.3, { y: 420, bg: '#e8762f' }); }, sfx: [[16.35, 'tick'], [16.65, 'tick'], [16.95, 'alarmRing']] });
-// 12 · "geht's los." — Jonas jumps up from his chair, fists up, the watch lights up
-Sx(17.66, { tr: 'flash', cam: WIDEC(17.66, 18.58),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[17.66, { la: [0.3, -1.4], ra: [0.3, -1.4], crouch: 0.35 }], [17.85, 'cheer']], emo: [[17.66, 'proud']], jump: [[17.66, 0], [17.85, 70, 0.18], [18.15, 0, 0.2]], extras: { watchGlow: 1 } }); confetti('c12', 17.9, 30); },
-  ui() { popText("LOS GEHT'S!", 540, 420, 17.8, 90, '#2bff88', -0.04); }, sfx: [[17.85, 'whooshUp'], [17.9, 'buzzerWin']] });
-// 13 · "Jede Sekunde landet ein Euro" — the banking app on his phone: +1,00 € every second
-Sx(18.58, { tr: 'zoomIn', cam: PROP(18.58, 19.9, 540, 900, 1.0, 1.1),
-  draw() { setJonasNight(); glow(540, 900, 600, '#2b7dff', 0.3); phoneShot(540, 900, 1.35, () => bankAppScreen(fmtEur(Math.floor(TT - 18.58) + 1), '+1 € / Sekunde'), -0.04); },
-  ui() { info('JEDE SEKUNDE: +1 €', 18.7, { y: 360, bg: '#2bb36a' }); }, sfx: [[18.7, 'coin'], [19.7, 'coin', 1.1]] });
-// 14 · "auf Jonas' Konto." — Jonas on his bed, phone up, coins popping out of the screen
-Sx(19.9, { tr: 'slide', cam: MID(19.9, 21.26),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[19.9, 'phone'], [20.6, { la: [0.5, -1.4], ra: [0.7, -2.05], hl: 'open', hr: 'hold', nod: 0.1 }]], emo: [[19.9, 'happy']], holdR: holdPhone });
-    for (let i = 0; i < 4; i++) { const tt = 20.0 + i * 0.32; if (TT > tt) { const u = TT - tt; coin(600 + Math.sin(i * 2) * 80, 980 - u * 420, 26, { sx: Math.cos(u * 9) }); } } },
-  ui() { monthBar('1.', Math.floor(TT - 18.58) + 1, TT); }, sfx: [[20.0, 'coin'], [20.32, 'coin', 1.1], [20.64, 'coin', 1.2], [20.96, 'coin', 1.3]] });
-// 15 · "Und seine Apple Watch meldet" — the smartwatch close-up buzzing on his wrist
-Sx(21.26, { tr: 'whipU', cam: PROP(21.26, 22.6, 540, 950, 1.0, 1.08), shake: [[21.5, 6, 0.8]],
-  draw() { setJonasNight(); const b = Math.sin(TT * 60) * 4; watchUI(540 + b, 950, 1.3, fmtEur(Math.floor(TT - 18.58) + 1)); },
-  ui() { info('BZZZ!', 21.4, { y: 360, bg: '#ff3b4a' }); }, sfx: [[21.35, 'buzzPhone'], [21.85, 'buzzPhone'], [22.35, 'buzzPhone']] });
-// 16 · "jeden einzelnen." — Jonas holds up the wrist, notifications pile up beside him
-Sx(22.6, { tr: 'cut', cam: MID(22.6, 24.07),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[22.6, 'watchLook'], [23.4, { la: [1.1, -1.75], ra: [0.12, -0.14], hl: 'fist', tilt: -0.1 }]], emo: [[22.6, 'happy'], [23.4, 'laugh']], extras: { watchGlow: Math.abs(Math.sin(TT * 12)) } }); },
-  ui() { monthBar('1.', Math.floor(TT - 18.58) + 1, TT); notifStack(740, 1180, 0.75, 8, 22.7); }, sfx: [[22.7, 'notify'], [23.1, 'notify'], [23.5, 'notify']] });
-// 17 · "Nach einer Stunde" — the wall clock: one o'clock
-Sx(24.07, { tr: 'spin', cam: PROP(24.07, 25.58, 540, 920, 1.0, 1.08),
-  draw() { setJonasNight(); const u = clamp((TT - 24.07) / 1.2); dstClock(540, 920, 300, 0, u * 60); },
-  ui() { info('NACH 1 STUNDE', 24.2, { y: 380, bg: '#141026' }); }, sfx: [[24.15, 'clockSpin'], [25.2, 'tick']] });
-// 18 · "schaltet er sie stumm:" — Jonas taps the watch, a mute icon pops
-Sx(25.58, { tr: 'cut', cam: CU(25.58, 26.74),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[25.58, 'watchLook'], [25.9, 'watchTap']], emo: [[25.58, 'focus'], [26.2, 'calm']] }); },
-  ui() { muteIcon(800, 760, 0.9, 26.05); }, sfx: [[26.05, 'click'], [26.1, 'powerDown']] });
-// 19 · "3.600 Euro." — the watch face: 3.600 € in big digits, cash register
-Sx(26.74, { tr: 'zoomIn', cam: PROP(26.74, 28.3, 540, 960, 1.05, 1.15), punch: [[26.85, 0.08]],
-  draw() { setJonasNight(); watchUI(540, 960, 1.35, '3.600 €', { size: 82, sub: 'nach 1 Stunde' }); },
-  ui() { monthBar('1.', 3600, TT); bigNumber('+3.600 €', 540, 1300, 26.9, 90, '#5dffa0'); }, sfx: [[26.85, 'cashReg']] });
+// =====================================================================  AGE 20
+// 7 · "Beide sind 20." — both walk into Jonas' first flat
+Sx(WS(30) - 0.05, { tr: 'flash', cam: WIDEC(WS(30), WS(33)),
+  draw() { setDorm(); kv(330, FY - 40, 0.95, { pose: [[WS(30), 'hips'], [WS(32), 'wave']], emo: [[WS(30), 'grin']], turn: 0.25, walk: [[WS(30), 1], [WS(31) + 0.3, 0, 0.3]] }); jn(760, FY - 40, 0.95, { pose: [[WS(30), 'idle'], [WS(32), 'wave']], emo: [[WS(30), 'happy']], turn: -0.25, walk: [[WS(30), 1], [WS(31) + 0.4, 0, 0.3]] }); },
+  ui() { ageTag('MIT 20', WS(31)); }, sfx: [[WS(30), 'footsteps'], [WS(32), 'stamp']] });
+// 8 · "Jonas legt 100 Euro im Monat" — Jonas at his laptop, presses START; a 100-euro bill flies into the screen
+Sx(WS(33) - 0.05, { tr: 'whipR', cam: [[WS(33), 600, 1180, 1.3], [WS(39), 600, 1170, 1.42]],
+  draw() { setDorm(); jn(400, FY, 1.0, { pose: [[WS(33), 'pointR'], [WS(36), 'pressR']], emo: [[WS(33), 'focus'], [WS(37), 'happy']], turn: 0.3 }); deskSetup(800, FY - 200, 0.85, () => brokerScreen({ done: TT > WS(37) }));
+    if (TT > WS(35)) { const u = clamp((TT - WS(35)) / 0.6); ctx.save(); ctx.translate(lerp(380, 780, u), lerp(FY - 700, FY - 360, u)); ctx.rotate(u * 4); ctx.scale(1 - u * 0.6, 1 - u * 0.6); bill(0, 0, 160, 0); ctx.restore(); } },
+  ui() { info('100 € / MONAT', WS(35), { y: 420, bg: '#2c8a5a' }); }, sfx: [[WS(36), 'click'], [WS(37), 'coin']] });
+// 9 · "in einen ETF auf den" — the screen fills the frame: the savings plan
+Sx(WS(39) - 0.05, { tr: 'zoomIn', cam: PROP(WS(39), WS(44), 540, 900, 1.0, 1.06),
+  draw() { setDorm(); ctx.save(); ctx.translate(540, 900); ctx.scale(2.6, 2.6); fillRR(-190, -120, 380, 240, 16, '#2b2a3a'); ctx.save(); rrPath(-176, -106, 352, 212, 8); ctx.clip(); brokerScreen({ done: 1 }); ctx.restore(); ctx.restore(); },
+  ui() { info('ETF = EIN KORB VOLLER AKTIEN', WS(41), { y: 420, size: 44 }); }, sfx: [[WS(41), 'popHi']] });
+// 10 · "MSCI World." — a globe spinning, company blocks orbiting
+Sx(WS(44) - 0.05, { tr: 'spin', cam: PROP(WS(44), WS(46), 540, 960, 1.0, 1.08),
+  draw() { setYears(); glow(540, 960, 600, '#5ad1ff', 0.3); circ(540, 960, 300, '#1a6fc9'); ctx.save(); ctx.beginPath(); ctx.arc(540, 960, 300, 0, TAU); ctx.clip(); for (let i = 0; i < 7; i++) { const x = ((i * 190 + TT * 120) % 1330) - 125 + 540 - 600; ell(x + 300, 860 + (i % 3) * 110, 120, 70, '#3fb85a'); } ctx.restore();
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + TT * 0.8; fillRR(540 + Math.cos(a) * 420 - 34, 960 + Math.sin(a) * 160 - 22, 68, 44, 10, ['#ff5a5a', '#ffd23f', '#5dffa0', '#8fb6ff', '#ff8fb3'][i % 5]); } },
+  ui() { info('MSCI WORLD 🌍', WS(44) + 0.1, { y: 420, bg: '#1a6fc9' }); }, sfx: [[WS(44), 'whooshUp']] });
+// 11 · "Über 1.300 Firmen" — a counter flies up to 1.300 as company blocks rain into a box
+Sx(WS(46) - 0.05, { tr: 'cut', cam: PROP(WS(46), WS(49), 540, 1100, 1.02, 1.1),
+  draw() { setYears(); giftBox(540, FY - 60, 1.3, 0); for (let i = 0; i < 30; i++) { const tt = WS(46) + i * 0.05; if (TT < tt) continue; const u = clamp((TT - tt) / 0.4), R = RNG('fb', i); fillRR(540 + R.n(260) * (1 - u), lerp(300, FY - 300, EZ.i3(u)), 60, 40, 8, ['#ff5a5a', '#ffd23f', '#5dffa0', '#8fb6ff', '#ff8fb3'][i % 5]); } },
+  ui() { bigNumber(fmtEur(countUp(WS(47), WS(48) + 0.2, 0, 1300)).replace(' €', ''), 540, 470, WS(47), 140, '#ffd23f', 'FIRMEN'); }, sfx: [[WS(47), 'coinTicks']] });
+// 12 · "in einem Paket." — the box closes with a bow: one package
+Sx(WS(49) - 0.05, { tr: 'push', cam: MID(WS(49), WS(52), 540),
+  draw() { setDorm(); jn(540, FY, 1.0, { pose: [[WS(49), 'holdBoth'], [WS(51), 'thumbsUp']], emo: [[WS(49), 'happy']] }); giftBox(540, FY - 300, 0.8, 0); },
+  ui() { info('1 PAKET 📦', WS(50), { y: 420, bg: '#e8762f' }); }, sfx: [[WS(51), 'ding']] });
+// 13 · "Kevin lacht ihn aus." — Kevin bursts out laughing, points at Jonas
+Sx(WS(52) - 0.05, { tr: 'whipL', cam: TWO(WS(52), WS(56), 560), punch: [[WS(53), 0.08]],
+  draw() { setDorm(); jn(790, FY, 0.95, { pose: [[WS(52), 'idle']], emo: [[WS(52), 'confused']], turn: -0.4 }); kv(420, FY, 1.0, { pose: [[WS(52), 'laugh'], [WS(54), 'pointR']], emo: [[WS(52), 'laugh']], turn: 0.3 }); },
+  ui() { popText('HAHA', 300, 560, WS(53), 90, '#5dffa0', -0.2); popText('HA!', 560, 470, WS(54), 70, '#5dffa0', 0.15); }, sfx: [[WS(53), 'boing']] });
+// 14 · "„100 Euro für Opa-Kram?“" — Kevin CU, mocking; a cane and a rocking chair pop up
+Sx(WS(56) - 0.05, { tr: 'cut', cam: CU(WS(56), WS(60)),
+  draw() { setDorm(); kv(540, FY, 1.0, { pose: [[WS(56), 'shrug'], [WS(59), 'pointCam']], emo: [[WS(56), 'sly']] });
+    if (TT > WS(58)) { const k = sprK(WS(58)); ctx.save(); ctx.translate(300, 1080); ctx.scale(k, k); ctx.rotate(-0.2); line(0, -120, 0, 120, 16, '#8a5a32'); ctx.beginPath(); ctx.arc(-30, -120, 30, 0, Math.PI, true); ctx.lineWidth = 16; ctx.strokeStyle = '#8a5a32'; ctx.stroke(); ctx.restore(); } },
+  ui() { info('OPA-KRAM? 👴', WS(59), { y: 420, bg: '#8a5a32' }); }, sfx: [[WS(59), 'squeak']] });
+// 15 · "Ich leb jetzt!" — Kevin throws both arms up: the festival
+Sx(WS(60) - 0.05, { tr: 'flash', cam: MID(WS(60), WS(63)), punch: [[WS(62), 0.1]],
+  draw() { setFestival(); kv(540, FY, 1.0, { pose: [[WS(60), 'fistPump'], [WS(62), 'cheer']], emo: [[WS(60), 'grin'], [WS(62), 'laugh']], jump: [[WS(62), 0], [WS(62) + 0.15, 80, 0.15], [WS(62) + 0.4, 0, 0.2]] }); },
+  ui() { popText('ICH LEB JETZT!', 540, 470, WS(61), 90, '#ff8fb3', -0.05); }, sfx: [[WS(62), 'applause']] });
+// 16 · "Festivals." — wide festival, Kevin jumping in the light beams
+Sx(WS(63) - 0.05, { tr: 'whipU', cam: WIDEC(WS(63), WS(64)),
+  draw() { setFestival(); kv(540, FY, 1.0, { pose: [[WS(63), 'cheer']], emo: [[WS(63), 'laugh']], jump: [[WS(63), 0], [WS(63) + 0.2, 90, 0.2], [WS(63) + 0.45, 0, 0.2]] }); },
+  ui() { info('FESTIVALS 🎪', WS(63) + 0.05, { y: 420, bg: '#a8238a' }); }, sfx: [[WS(63), 'cashReg']] });
+// 17 · "Jedes Jahr ein neues iPhone." — a row of phone boxes, one per year, Kevin holding the newest
+Sx(WS(64) - 0.05, { tr: 'slide', cam: MID(WS(64), WS(69), 540),
+  draw() { setLoft(); kv(540, FY, 1.0, { pose: [[WS(64), 'phone'], [WS(68), { la: [0.12, -0.14], ra: [1.45, -1.6], hr: 'hold' }]], emo: [[WS(64), 'proud']], holdR: holdPhoneNew });
+    for (let i = 0; i < 4; i++) { const tt = WS(64) + 0.15 + i * 0.22; if (TT < tt) continue; const k = sprK(tt); ctx.save(); ctx.translate(240 + i * 200, 820); ctx.scale(k * 0.8, k * 0.8); fillRR(-60, -100, 120, 200, 16, '#f2f2f6'); fillRR(-44, -80, 88, 150, 10, '#1b1b22'); tText(String(2021 + i), 0, 120, 34, { color: '#ffffff', stroke: '#0b0912', strokeW: 6 }); ctx.restore(); } },
+  ui() { info('JEDES JAHR NEU 📱', WS(64) + 0.1, { y: 330 }); }, sfx: [[WS(64) + 0.15, 'pop'], [WS(64) + 0.37, 'pop', 1.1], [WS(64) + 0.59, 'pop', 1.2], [WS(64) + 0.81, 'pop', 1.3]] });
+// 18 · "Jonas hat ab heute einen Spitznamen:" — Kevin slaps a name tag on Jonas' chest
+Sx(WS(69) - 0.05, { tr: 'whipR', cam: TWO(WS(69), WS(75), 520),
+  draw() { setDorm(); jn(720, FY, 1.0, { pose: [[WS(69), 'idle'], [WS(73), 'shrug']], emo: [[WS(69), 'confused']], turn: -0.3 }); kv(330, FY, 1.0, { pose: [[WS(69), 'explainR'], [WS(73), 'pointR']], emo: [[WS(69), 'sly']], turn: 0.35 }); },
+  ui() { info('NEUER SPITZNAME…', WS(72), { y: 420, bg: '#e8762f' }); }, sfx: [[WS(74), 'tension', 0.8]] });
+// 19 · "Spar-Opa." — Jonas CU, the gold stamp; a white beard pops onto his chin
+Sx(WS(75) - 0.05, { tr: 'zoomIn', cam: XCU(WS(75), WS(76)), punch: [[WS(75) + 0.1, 0.1]],
+  draw() { setDorm(); jn(540, FY, 1.0, { pose: [[WS(75), 'facepalm']], emo: [[WS(75), 'sad']], extras: { look: TT > WS(75) + 0.25 ? { beard: '#f2f2f4' } : {} } }); },
+  ui() { SPAR_OPA(WS(75) + 0.1); }, sfx: [[WS(75) + 0.1, 'stamp'], [WS(75) + 0.25, 'poof']] });
 
-// =====================================================================  KEVIN: the Porsche
-// 20 · "Kevin steht währenddessen schon" — the showroom, Kevin walks in, arms spreading
-Sx(28.3, { tr: 'blinds', cam: WIDEC(28.3, 29.48),
-  draw() { setPorsche(); kv(540, FY, 1.0, { pose: [[28.3, 'idle'], [28.9, 'open']], emo: [[28.3, 'happy']], walk: [[28.3, 1], [28.9, 0, 0.3]] }); },
-  ui() { info('WÄHRENDDESSEN …', 28.4, { y: 380, bg: '#2c8a5a' }); }, sfx: [[28.35, 'footsteps'], [28.95, 'ding']] });
-// 21 · "im Porsche Zentrum." — the car under the spots, Kevin behind it, mouth open
-Sx(29.48, { tr: 'push', cam: PROP(29.48, 30.78, 540, 1180, 1.0, 1.06),
-  draw() { setPorsche(); kv(540, FY - 60, 0.85, { pose: [[29.48, 'headGrab']], emo: [[29.48, 'shock']], turn: 0 }); car911(540, FY + 40, 1.25, { col: '#c9ced8' }); sparkle(260, 1460, 1 + 0.2 * Math.sin(TT * 8)); },
-  ui() { info('PORSCHE ZENTRUM', 29.6, { y: 380, bg: '#111318' }); }, sfx: [[29.55, 'bling'], [29.7, 'gasp']] });
-// 22 · "Ein 911 Turbo S," — hero side view of the car, spots switching on one by one
-Sx(30.78, { tr: 'flash', cam: PROP(30.78, 31.9, 540, 1480, 1.05, 1.12),
-  draw() { setPorsche(); for (let i = 0; i < 3; i++) if (TT > 30.9 + i * 0.2) glow(300 + i * 240, 1100, 300, '#ffffff', 0.35); car911(540, FY - 40, 1.15, { col: '#c9ced8', lights: TT > 31.2 ? 1 : 0 }); },
-  ui() { popText('911 TURBO S', 540, 420, 30.9, 96, '#ffffff', -0.03); }, sfx: [[30.9, 'powerOn'], [31.1, 'powerOn'], [31.3, 'engine']] });
-// 23 · "voll ausgestattet:" — close on the wheel: yellow brake caliper, then the interior stitching
-Sx(31.9, { tr: 'zoomIn', cam: [[31.9, 340, 1600, 2.4], [33.58, 340, 1590, 2.6]],
-  draw() { setPorsche(); car911(540, FY - 40, 1.15, { col: '#c9ced8', spin: (TT - 31.9) * 1.5 }); },
-  ui() { info('VOLL AUSGESTATTET ✨', 32.0, { y: 380, bg: '#ffd23f', fg: '#121216' }); }, sfx: [[32.0, 'ratchet'], [32.6, 'sparkle']] });
-// 24 · "300.000 Euro." — Kevin leans on the car, the price flag slams, bills burst
-Sx(33.58, { tr: 'cut', cam: [[33.58, 540, 1250, 1.15], [35.2, 540, 1240, 1.22]], punch: [[33.7, 0.1]], shake: [[33.7, 12, 0.3]],
-  draw() { setPorsche(); kv(560, FY - 60, 0.95, { pose: [[33.58, 'leanCar'], [34.3, { la: [0.12, -0.14], ra: [1.3, -0.9], hr: 'hold' }]], emo: [[33.58, 'proud']], holdR: TT > 34.3 ? holdKey : null, turn: 0.1 }); car911(540, FY + 40, 1.1, { col: '#c9ced8' }); cash('k24', 33.75, 18); },
-  ui() { priceFlag(540, 430, 1.0, '300.000 €', 33.7, { bg: '#ffffff' }); monthBar('1.', 6000, TT); }, sfx: [[33.7, 'cashReg'], [34.35, 'keys']] });
-// 25 · "In unter drei Sekunden auf hundert!" — inside the car: Kevin at the wheel, the speedo flies to 100
-Sx(35.2, { tr: 'whipR', cam: [[35.2, 540, 1080, 1.35], [37.26, 540, 1070, 1.42]], shake: [[35.3, 8, 1.8]],
-  draw() { carInterior(); kv(540, FY - 120, 1.0, { pose: [[35.2, 'wheel']], emo: [[35.2, 'grin']], noLegs: true, noShadow: true, lean: [[35.2, -0.1], [35.5, 0.02, 0.6]] }); steering(540, 1480, 1.0, Math.sin(TT * 3) * 0.08); },
-  ui() { speedo(790, 720, 0.55, clamp((TT - 35.35) / 2.7) * 100); popText('0 → 100 IN < 3 SEK.', 540, 360, 35.4, 64, '#ff3b3b', -0.03); }, sfx: [[35.25, 'engine'], [35.35, 'screech'], [36.2, 'whoosh']] });
-// 26 · "Und du brauchst dreieinhalb Tage," — Kevin on the phone to Jonas, mocking
-Sx(37.26, { tr: 'slash', cam: CU(37.26, 39.02),
-  draw() { setPorsche(); car911(540, FY + 140, 0.9, { col: '#c9ced8' }); kv(540, FY, 1.0, { pose: [[37.26, 'phoneEar'], [38.2, { la: [0.6, -1.4], ra: [1.95, -3.95], hl: 'open', hr: 'hold', tilt: 0.1 }]], emo: [[37.26, 'laugh'], [38.2, 'smug']], holdR: holdPhone }); },
-  ui() { info('3,5 TAGE FÜR SO EINEN 😂', 37.4, { y: 380, bg: '#2c8a5a' }); }, sfx: [[37.3, 'ringtone']] });
-// 27 · "bis du dir so einen leisten kannst." — Jonas at home, the counter needs 300.000 seconds: progress bar
-Sx(39.02, { tr: 'push', cam: MID(39.02, 40.7),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[39.02, 'phoneEar'], [39.8, { la: [0.75, -2.15], ra: [1.95, -3.95], hl: 'fist', hr: 'hold' }]], emo: [[39.02, 'calm']], holdR: holdPhone }); },
-  ui() { const u = clamp((TT - 39.1) / 1.4); ctx.save(); fillRR(140, 380, 800, 140, 30, 'rgba(8,10,22,0.85)'); tText('300.000 SEKUNDEN', 540, 420, 40, { color: '#ffffff', shadow: false }); fillRR(180, 460, 720, 34, 17, '#2a2a38'); fillRR(180, 460, 720 * u, 34, 17, '#2bff88'); tText('≈ 3,5 TAGE', 540, 477, 26, { color: '#0b0912', shadow: false }); ctx.restore(); },
-  sfx: [[39.1, 'tickRun']] });
+// =====================================================================  AGE 24: the broken car
+// 20 · "Mit 24:" — roadside, Jonas (24) gets out of his small car
+Sx(WS(76) - 0.05, { tr: 'flash', cam: WIDEC(WS(76), WS(78)),
+  draw() { setRoadside(); compactCar(600, FY + 20, 1.0, '#3b6fd4'); jnA(220, FY, 0.95, 24, { pose: [[WS(76), 'idle'], [WS(77), 'shrug']], emo: [[WS(76), 'confused']], turn: 0.3 }); },
+  ui() { ageTag('MIT 24', WS(76) + 0.05); }, sfx: [[WS(76), 'stamp'], [WS(76) + 0.1, 'carDoor']] });
+// 21 · "Auto kaputt." — steam from the bonnet, hazard triangle, Jonas grabs his head
+Sx(WS(78) - 0.05, { tr: 'cut', cam: MID(WS(78), WS(80), 520), shake: [[WS(79), 10, 0.3]],
+  draw() { setRoadside(); compactCar(660, FY + 20, 1.0, '#3b6fd4'); steamPuffs('st', 930, FY - 160, WS(78)); hazard(230, FY - 10, WS(79)); jnA(380, FY, 1.0, 24, { pose: [[WS(78), 'idle'], [WS(79), 'headGrab']], emo: [[WS(78), 'shock']], turn: 0.2 }); },
+  ui() { stampMark('KAPUTT', WS(79), 540, 430, '#ff2e4d', 100, -0.1); }, sfx: [[WS(78), 'spray'], [WS(79), 'crunch']] });
+// 22 · "3.000 Euro." — the workshop bill
+Sx(WS(80) - 0.05, { tr: 'whipU', cam: PROP(WS(80), WS(82), 540, 1000, 1.0, 1.06), punch: [[WS(80) + 0.2, 0.1]],
+  draw() { setRoadside(); repairBill(540, 1000, 1.4, WS(80)); },
+  ui() {}, sfx: [[WS(80) + 0.1, 'paperTear'], [WS(81), 'cashReg']] });
+// 23 · "Er könnte ans Depot." — Jonas looks at his depot on the phone, the number glows, tempting
+Sx(WS(82) - 0.05, { tr: 'push', cam: CU(WS(82), WS(86)), tense: 1,
+  draw() { setRoadside(); jnA(540, FY, 1.0, 24, { pose: [[WS(82), 'phone']], emo: [[WS(82), 'focus'], [WS(84), 'sly']], holdR: holdPhone }); },
+  ui() { phoneShot(800, 640, 0.5, () => { ctx.fillStyle = '#0b1a3a'; ctx.fillRect(-160, -310, 320, 620); tText('DEPOT', 0, -200, 34, { color: '#9fb4d8', shadow: false, letter: 3 }); tText('5.900 €', 0, -80, 70, { color: '#5dffa0', shadow: false }); fillRR(-110, 120, 220, 70, 30, '#e8762f'); tText('VERKAUFEN?', 0, 156, 30, { color: '#ffffff', shadow: false }); }); },
+  sfx: [[WS(83), 'notify'], [WS(82), 'heartbeat', 0.12]] });
+// 24 · "Macht er nicht." — he puts the phone away; a padlock snaps shut on the depot
+Sx(WS(86) - 0.05, { tr: 'cut', cam: MID(WS(86), WS(89)), punch: [[WS(88), 0.08]],
+  draw() { setRoadside(); jnA(540, FY, 1.0, 24, { pose: [[WS(86), 'phone'], [WS(87), 'armsCross']], emo: [[WS(86), 'serious']] }); },
+  ui() { lockIcon(540, 470, 1.1, WS(87)); }, sfx: [[WS(87) + 0.05, 'ratchet']] });
+// 25 · "Er fährt ein Jahr Fahrrad." — Jonas cycles through the rain
+Sx(WS(89) - 0.05, { tr: 'whipL', cam: [[WS(89), 520, 1260, 1.15], [WS(94), 580, 1250, 1.25]],
+  draw() { setRainStreet(); const x = 540 + Math.sin(TT * 0.5) * 20, by = FY + 30; bicycle(x, by, 1.25, TT * 9); jnA(x - 70, by - 380 + 230 * 1.0, 1.0, 24, { sit: 1, noShadow: 1, enter: false, pose: [[WS(89), 'wheel']], emo: [[WS(89), 'serious']], turn: 0.55 }); rain('rs2', 120); },
+  ui() { info('1 JAHR FAHRRAD 🚲🌧️', WS(91), { y: 420, bg: '#2b3445' }); }, sfx: [[WS(89), 'bikeBell'], [WS(90), 'rain']] });
+// 26 · "Kevin schickt ein Foto vom Strand:" — Kevin on a lounger, cocktail, selfie
+Sx(WS(94) - 0.05, { tr: 'flash', cam: MID(WS(94), WS(100), 540),
+  draw() { setBeach(); lounger(560, FY + 30, 1.4); kvA(540, FY, 1.0, 24, { pose: [[WS(94), 'phoneEar'], [WS(97), { la: [0.12, -0.14], ra: [2.2, -0.3], hr: 'hold' }]], emo: [[WS(94), 'grin']], holdR: holdPhoneNew, holdL: holdCocktail, extras: { look: { top: '#ff8a5a', topD: '#d8603a', topL: '#ffb08a' } } }); },
+  ui() { info('📸 KLICK', WS(97), { y: 420, bg: '#e8a92f', fg: '#1a1206' }); }, sfx: [[WS(97) + 0.1, 'shutter'], [WS(94), 'waves']] });
+// 27 · "„Schön strampeln,“" — the photo lands on Jonas' wet phone
+Sx(WS(100) - 0.05, { tr: 'whipR', cam: CU(WS(100), WS(102)),
+  draw() { setRainStreet(); jnA(540, FY, 1.0, 24, { pose: [[WS(100), 'phone']], emo: [[WS(100), 'confused'], [WS(101), 'angry']], holdR: holdPhone }); rain('rs3', 90); },
+  ui() { selfieFrame(800, 640, 0.6, WS(100)); }, sfx: [[WS(100), 'notify']] });
+// 28 · "Spar-Opa!" — Kevin's laughing face in the photo, the nickname again
+Sx(WS(102) - 0.05, { tr: 'cut', cam: XCU(WS(102), WS(103)),
+  draw() { setBeach(); kvA(540, FY, 1.0, 24, { pose: [[WS(102), 'laugh']], emo: [[WS(102), 'laugh']], extras: { look: { top: '#ff8a5a', topD: '#d8603a', topL: '#ffb08a' } } }); },
+  ui() { SPAR_OPA(WS(102) + 0.05, 540, 480); }, sfx: [[WS(102) + 0.05, 'stamp']] });
 
-// =====================================================================  JONAS keeps earning
-// 28 · "Doch Jonas gibt keinen Cent aus." — Jonas closes a shop page on his laptop and leans back, arms behind head
-Sx(40.7, { tr: 'cut', cam: MID(40.7, 42.66),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[40.7, { la: [0.6, -1.3], ra: [0.6, -1.3], hl: 'open', hr: 'open' }], [41.4, 'stretch']], emo: [[40.7, 'calm'], [41.4, 'happy']] }); },
-  ui() { stampMark('0 € AUSGEGEBEN', 41.0, 540, 480, '#2bff88', 80, -0.08); monthBar('2.', 140000, TT); }, sfx: [[41.0, 'stamp'], [41.45, 'breath']] });
-// 29 · "Er verdient einfach weiter." — the counter rolling on his monitor, Jonas sits relaxed (coins stream)
-Sx(42.66, { tr: 'zoomOut', cam: WIDEC(42.66, 43.9),
-  draw() { setJonasNight({ wx: 160 }); jn(540, FY, 1.0, { pose: [[42.66, 'calm']], emo: [[42.66, 'smug']], turn: 0.1 }); for (let i = 0; i < 6; i++) { const tt = 42.7 + i * 0.2; if (TT > tt) coin(300 + i * 100, 900 - (TT - tt) * 300, 22, { sx: Math.cos((TT - tt) * 8) }); } },
-  ui() { monthBar('2.', 150000 + Math.floor((TT - 42.66) * 4000), TT); }, sfx: [[42.7, 'coinTicks']] });
-// 30 · "Sogar beim Zähneputzen:" — the bathroom: Jonas brushing, a 2-minute stopwatch
-Sx(43.9, { tr: 'whipL', cam: MID(43.9, 45.42),
-  draw() { setBath(); jn(540, FY, 1.0, { pose: [[43.9, 'brush'], [44.2, { la: [0.12, -0.14], ra: [1.82, -3.95], hr: 'hold' }], [44.5, 'brush'], [44.8, { la: [0.12, -0.14], ra: [1.82, -3.95], hr: 'hold' }], [45.1, 'brush']], emo: [[43.9, 'happy']], holdR: toothbrush }); sinkFG(540, FY + 90, 1.0); stopwatch2(870, 760, 0.6, clamp((TT - 43.9) / 1.5)); },
-  ui() { info('BEIM ZÄHNEPUTZEN 🪥', 44.0, { y: 380, bg: '#3fa9ff' }); }, sfx: [[44.0, 'eraser', 1.4]] });
-// 31 · "120 Euro." — +120 € pops off the mirror, foam smile
-Sx(45.42, { tr: 'cut', cam: CU(45.42, 46.78), punch: [[45.5, 0.08]],
-  draw() { setBath(); jn(540, FY, 1.0, { pose: [[45.42, { la: [0.12, -0.14], ra: [0.7, -1.9], hr: 'thumb' }]], emo: [[45.42, 'grin']] }); },
-  ui() { bigNumber('+120 €', 540, 430, 45.5, 110, '#5dffa0', '2 Minuten = 120 Sekunden'); }, sfx: [[45.5, 'cashReg']] });
-// 32 · "Nach einer Woche" — the October calendar: days 1–7 crossed off one after another
-Sx(46.78, { tr: 'push', cam: PROP(46.78, 47.94, 540, 960, 1.0, 1.06),
-  draw() { setJonasNight(); octCal(540, 960, 1.05, Math.floor(clamp((TT - 46.8) / 1.0) * 7), { hi: 7 }); },
-  ui() { info('NACH 1 WOCHE', 46.9, { y: 330, bg: '#e8762f' }); }, sfx: [[46.85, 'pencil'], [47.2, 'pencil'], [47.55, 'pencil']] });
-// 33 · "hat er schon über 600.000 Euro." — Jonas dancing with the watch up, big counter, bill rain
-Sx(47.94, { tr: 'flash', cam: [[47.94, 540, 1180, 1.3], [50.0, 540, 1170, 1.38]],
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[47.94, 'cheer'], [48.5, { la: [2.3, 0.5], ra: [0.6, -1.6], hl: 'fist', hr: 'fist', crouch: 0.12 }], [48.9, 'cheer'], [49.3, { la: [0.6, -1.6], ra: [2.3, 0.5], hl: 'fist', hr: 'fist', crouch: 0.12 }]], emo: [[47.94, 'proud']], extras: { watchGlow: 1 } }); cash('j33', 48.1, 26); },
-  ui() { moneyCounter(540, 470, 0.95, fmtEur(lerp(86400, 604800, EZ.o3(clamp((TT - 48.0) / 1.4)))), 'JONAS · NACH 7 TAGEN'); }, sfx: [[48.1, 'moneyRain', 1.6], [49.4, 'cashReg']] });
+// =====================================================================  AGE 27: the crash
+// 29 · "Mit 27 der Albtraum:" — night, red light, Jonas (27) at his desk
+Sx(WS(103) - 0.05, { tr: 'glitch', cam: WIDEC(WS(103), WS(107)), tense: 1,
+  draw() { setCrashRoom(); jnA(400, FY, 1.0, 27, { pose: [[WS(103), 'idle'], [WS(105), 'headGrab']], emo: [[WS(103), 'focus'], [WS(105), 'scared']], turn: 0.3 }); deskSetup(800, FY - 200, 0.85, () => { ctx.fillStyle = '#2a0610'; ctx.fillRect(-176, -106, 352, 212); tText('▼ −12 %', 0, 0, 60, { color: '#ff3b4a', shadow: false }); }); },
+  ui() { ageTag('MIT 27', WS(103) + 0.05, 540, 470, '#ff5a5a'); }, sfx: [[WS(103), 'stamp'], [WS(106), 'siren']] });
+// 30 · "ein Crash wie 2008." — breaking news on the TV
+Sx(WS(107) - 0.05, { tr: 'cut', cam: PROP(WS(107), WS(111), 540, 1000, 1.05, 1.12), shake: [[WS(108), 12, 0.4]],
+  draw() { setCrashRoom(); newsTV(540, 1000, 1.15, 'BÖRSENCRASH WIE 2008', () => { crashChart(0, -60, 640, 260, clamp((TT - WS(107)) / 1.2)); }); },
+  ui() {}, sfx: [[WS(108), 'alarmRing']] });
+// 31 · "Minus 40 Prozent." — the chart dives, the number slams in
+Sx(WS(111) - 0.05, { tr: 'rgb', cam: PROP(WS(111), WS(114), 540, 1050, 1.0, 1.08), punch: [[WS(112), 0.14]], shake: [[WS(112), 22, 0.5]],
+  draw() { setCrashRoom(); crashChart(540, 1150, 860, 520, 0.6 + 0.4 * clamp((TT - WS(111)) / 0.6)); },
+  ui() { bigNumber('−40 %', 540, 480, WS(112), 170, '#ff3b4a'); }, sfx: [[WS(112), 'bassDrop'], [WS(111), 'descend']] });
+// 32 · "„Siehst du?“" — Kevin (27) on a video call, gloating
+Sx(WS(114) - 0.05, { tr: 'whipL', cam: CU(WS(114), WS(116)),
+  draw() { setLoft(); kvA(540, FY, 1.0, 27, { pose: [[WS(114), 'pointCam']], emo: [[WS(114), 'sly']] }); },
+  ui() { info('🤳 VIDEOCALL', WS(114) + 0.05, { y: 400, bg: '#2c8a5a' }); }, sfx: [[WS(114), 'ringtone']] });
+// 33 · "„Alles weg!“" — Kevin waves his hands: gone; bills burn away
+Sx(WS(116) - 0.05, { tr: 'cut', cam: MID(WS(116), WS(118)), punch: [[WS(117), 0.08]],
+  draw() { setLoft(); kvA(540, FY, 1.0, 27, { pose: [[WS(116), 'open'], [WS(117), 'shrug']], emo: [[WS(116), 'laugh']] }); for (let i = 0; i < 6; i++) { const tt = WS(116) + i * 0.08, u = clamp((TT - tt) / 0.8); if (TT < tt) continue; ctx.save(); ctx.globalAlpha = 1 - u; bill(200 + i * 140, 700 - u * 300, 130, u * 3); ctx.restore(); } },
+  ui() { popText('ALLES WEG!', 540, 470, WS(117), 100, '#ff5a5a', 0.06); }, sfx: [[WS(117), 'poof']] });
+// 34 · "Doch Jonas verkauft nicht." — Jonas' finger over the red SELL button… he pulls back
+Sx(WS(118) - 0.05, { tr: 'zoomIn', cam: CU(WS(118), WS(122)), tense: 1,
+  draw() { setCrashRoom(); jnA(540, FY, 1.0, 27, { pose: [[WS(118), 'pressR'], [WS(120), 'armsCross']], emo: [[WS(118), 'scared'], [WS(120), 'serious']] }); },
+  ui() { const off = TT > WS(120); ctx.save(); ctx.translate(540, 470); fillRR(-220, -70, 440, 140, 40, off ? '#3a3a44' : '#e8262f'); tText('VERKAUFEN', 0, 4, 64, { color: off ? '#8a8a94' : '#ffffff', shadow: false }); ctx.restore(); if (off) stampMark('NEIN', WS(121), 540, 470, '#5dffa0', 100, -0.15); },
+  sfx: [[WS(118), 'heartbeat', 0.12], [WS(119), 'heartbeat', 0.14], [WS(121), 'stamp']] });
+// 35 · "Denn wer 2009 drin blieb," — the chart bottoms out in 2009 and turns
+Sx(WS(122) - 0.05, { tr: 'push', cam: PROP(WS(122), WS(127), 540, 1060, 1.0, 1.06),
+  draw() { setYears(); stockChart(160, 700, 760, 560, PV([0.6, 0.3, 0.2, 0.25, 0.35, 0.45]), clamp((TT - WS(122)) / 1.4), { col: '#2bd673' }); },
+  ui() { info('2009 ⏳', WS(124), { y: 420, bg: '#2b3445' }); }, sfx: [[WS(124), 'tick']] });
+// 36 · "sah, wie sich der MSCI World" — the line climbs and climbs
+Sx(WS(127) - 0.05, { tr: 'whipU', cam: PUSH(WS(127), WS(133), 540, 1100, 1.0, 540, 900, 1.1),
+  draw() { setYears(); stockChart(140, 680, 800, 680, PV([0.05, 0.1, 0.22, 0.3, 0.45, 0.5, 0.65, 0.8, 0.95]), clamp((TT - WS(127)) / 1.6), { col: '#2bd673' }); },
+  ui() {}, sfx: [[WS(127), 'riserShort']] });
+// 37 · "danach mehr als vervierfacht hat." — ×4 in gold, money rain, Jonas cheers
+Sx(WS(133) - 0.05, { tr: 'flash', cam: MID(WS(133), WS(138)), punch: [[WS(136), 0.12]],
+  draw() { setDorm(); jnA(540, FY, 1.0, 27, { pose: [[WS(133), 'fistPump'], [WS(136), 'cheer']], emo: [[WS(133), 'happy'], [WS(136), 'laugh']] }); cash('x4', WS(136), 22); },
+  ui() { bigNumber('×4', 540, 470, WS(136), 190, '#ffd23f', 'MSCI WORLD SEIT 2009'); }, sfx: [[WS(136), 'sting'], [WS(136) + 0.1, 'moneyRain']] });
 
-// =====================================================================  KEVIN at the Adlon
-// 34 · "Kevin feiert trotzdem:" — champagne pops in the suite, Kevin raises the glass
-Sx(50.0, { tr: 'ink', cam: MID(50.0, 51.4),
-  draw() { setAdlon(); kv(540, FY, 1.0, { pose: [[50.0, 'idle'], [50.3, 'toast']], emo: [[50.0, 'proud']], holdR: holdGlass }); if (TT > 50.3) confetti('k34', 50.3, 30); },
-  ui() { popText('PARTY!', 540, 400, 50.3, 90, '#ffd23f', -0.05); }, sfx: [[50.25, 'canOpen'], [50.4, 'glassClink']] });
-// 35 · "ein Wochenende in der" — the 911 pulls up in front of the Brandenburg Gate at night
-Sx(51.4, { tr: 'whipR', cam: PROP(51.4, 53.0, 540, 1330, 1.1, 1.16),
-  draw() { setBerlinNight(); const u = EZ.o3(clamp((TT - 51.4) / 1.1)); car911(lerp(-400, 540, u), FY + 40, 0.95, { col: '#c9ced8', lights: 1, spin: (1 - u) * 20, flip: 0 }); },
-  ui() { info('BERLIN 🌙', 51.5, { y: 380, bg: '#141026' }); }, sfx: [[51.45, 'engine'], [52.4, 'skid']] });
-// 36 · "Präsidentensuite im Hotel Adlon in Berlin." — the suite: Kevin throws his arms open at the window
-Sx(53.0, { tr: 'zoomOut', cam: WIDEC(53.0, 54.64),
-  draw() { setAdlon(); kv(540, FY, 1.0, { pose: [[53.0, 'idle'], [53.3, 'stretch'], [54.1, 'open']], emo: [[53.0, 'happy']], turn: 0 }); },
-  ui() { info('PRÄSIDENTENSUITE · HOTEL ADLON', 53.1, { y: 380, bg: '#9a2a34', size: 46 }); }, sfx: [[53.1, 'choir']] });
-// 37 · "20.000 Euro." — price flag; Kevin flops back onto the bed laughing
-Sx(54.64, { tr: 'cut', cam: MID(54.64, 55.92), punch: [[54.75, 0.08]],
-  draw() { setAdlon(); suiteBed(540, FY + 40, 0.9); kv(540, FY - 10, 1.0, { pose: [[54.64, 'laugh']], emo: [[54.64, 'laugh']], lean: [[54.64, 0], [55.0, -0.18, 0.4]] }); },
-  ui() { priceFlag(540, 430, 1.0, '20.000 €', 54.75, { bg: '#ffd23f' }); monthBar('10.', 864000, TT); }, sfx: [[54.75, 'cashReg']] });
-// 38 · "Entspann dich." — Kevin calls Jonas, relaxed, hand behind head
-Sx(55.92, { tr: 'whipL', cam: CU(55.92, 56.66),
-  draw() { setAdlon(); kv(540, FY, 1.0, { pose: [[55.92, { la: [2.5, 1.6], ra: [1.95, -3.95], hl: 'open', hr: 'hold', tilt: 0.12, lean: -0.04 }]], emo: [[55.92, 'calm']], holdR: holdPhone }); },
-  sfx: [[56.0, 'phoneTap']] });
-// 39 · "Ein Oktober hat 31 Tage." — the calendar again, the 31 circled
-Sx(56.66, { tr: 'push', cam: PROP(56.66, 58.9, 540, 960, 1.0, 1.06),
-  draw() { setAdlon(); octCal(540, 960, 1.05, 0, { hi: TT > 57.6 ? 31 : 0 }); },
-  ui() { if (TT > 57.6) popText('31 TAGE', 540, 1420 - 100, 57.6, 80, '#e8762f'); }, sfx: [[57.65, 'pop'], [57.7, 'pencil']] });
-// 40 · "Das sind nur" — the sum: 31 × 86.400 =
-Sx(58.9, { tr: 'cut', cam: PROP(58.9, 60.7, 540, 960, 1.0, 1.04),
-  draw() { setLounge(); dim(0.35); },
-  ui() { mathLine(59.0, [['31', '#e8762f', 120], ['×', '#ffffff', 100], ['86.400 €', '#5dffa0', 110]], 800); popText('(1 Tag = 86.400 Sekunden)', 540, 900, 59.9, 40, '#cfd8ea'); }, sfx: [[59.0, 'pop'], [59.28, 'pop', 1.1], [59.56, 'pop', 1.2]] });
-// 41 · "2.678.400 Euro." — the result, and Kevin's account beside it (still ahead)
-Sx(60.7, { tr: 'zoomIn', cam: PROP(60.7, 62.6, 540, 960, 1.0, 1.05), punch: [[60.85, 0.06]],
-  draw() { setLounge(); dim(0.35); },
-  ui() { bigNumber('2.678.400 €', 540, 640, 60.8, 110, '#5dffa0', 'JONAS · MAXIMAL');
-    if (TT > 61.5) kontoCard(540, 1000, 1.0, 'KEVIN', '2.680.000 €', '#2c8a5a', { rot: 0.02 }); },
-  sfx: [[60.85, 'cashReg'], [61.55, 'cardIn']] });
-// 42 · "Ich hab immer noch mehr." — Kevin in the suite, smug, toasting the camera
-Sx(62.6, { tr: 'whipR', cam: CU(62.6, 63.72),
-  draw() { setAdlon(); kv(540, FY, 1.0, { pose: [[62.6, 'toast']], emo: [[62.6, 'smug']], holdR: holdGlass, tilt: -0.05 }); },
-  ui() { info('IMMER NOCH MEHR 😎', 62.7, { y: 380, bg: '#2c8a5a' }); }, sfx: [[62.7, 'glassClink']] });
+// =====================================================================  AGE 30: Jonas stops
+// 38 · "Mit 30 wird Jonas Papa." — Jonas (30) holds his baby
+Sx(WS(138) - 0.05, { tr: 'iris', cam: MID(WS(138), WS(143)),
+  draw() { setMaternity(); jnA(540, FY, 1.0, 30, { pose: [[WS(138), { la: [0.55, -1.6], ra: [0.5, -1.7], hl: 'open', hr: 'open', g: 0.3 }]], emo: [[WS(138), 'happy'], [WS(142), 'proud']], holdR: holdBaby }); },
+  ui() { ageTag('MIT 30', WS(138) + 0.05); info('PAPA 👶', WS(142), { y: 600, bg: '#5a8ac8' }); }, sfx: [[WS(138), 'stamp'], [WS(142), 'sparkle']] });
+// 39 · "Deshalb stoppt er." — the savings plan: STOP
+Sx(WS(143) - 0.05, { tr: 'cut', cam: PROP(WS(143), WS(146), 540, 900, 1.0, 1.06), punch: [[WS(144), 0.1]],
+  draw() { setDorm(); ctx.save(); ctx.translate(540, 900); ctx.scale(2.6, 2.6); fillRR(-190, -120, 380, 240, 16, '#2b2a3a'); ctx.save(); rrPath(-176, -106, 352, 212, 8); ctx.clip(); brokerScreen({ done: 1 }); ctx.restore(); ctx.restore(); },
+  ui() { stampMark('GESTOPPT', WS(144), 540, 900, '#ff2e4d', 110, -0.12); }, sfx: [[WS(144), 'stamp']] });
+// 40 · "12.000 eingezahlt," — Jonas' small pile: 120 months × 100 €
+Sx(WS(146) - 0.05, { tr: 'whipR', cam: PROP(WS(146), WS(148), 540, 1300, 1.05, 1.12),
+  draw() { setYears(); billStack(540, FY - 80, 1.3, 12, WS(146), '#3b6fd4'); },
+  ui() { mathLine(WS(146) + 0.05, [['120 × 100 €', '#ffffff', 64], ['=', '#ffffff', 64], ['12.000 €', '#8fb6ff', 72]], 520); }, sfx: [[WS(146), 'paperPile']] });
+// 41 · "17.202 im Depot." — the depot counter rolls to 17.202
+Sx(WS(148) - 0.05, { tr: 'zoomIn', cam: PROP(WS(148), WS(151), 540, 1000, 1.0, 1.08), punch: [[WS(148) + 1.0, 0.08]],
+  draw() { setYears(); kontoCard(540, 1000, 1.4, 'DEPOT JONAS', fmtEur(countUp(WS(148), WS(148) + 1.0, 12000, 17202)), '#3b6fd4', { vcol: '#5dffa0' }); },
+  ui() { popText('+5.202 € ZINSEN', 540, 1300, WS(149), 60, '#ffd23f'); }, sfx: [[WS(148), 'coinTicks'], [WS(148) + 1.0, 'cashReg']] });
+// 42 · "Ab jetzt rührt er nichts mehr an." — Jonas closes the laptop, padlock, walks off with the baby
+Sx(WS(151) - 0.05, { tr: 'slide', cam: MID(WS(151), WS(158), 540),
+  draw() { setMaternity(); jnA(540, FY, 1.0, 30, { pose: [[WS(151), { la: [0.55, -1.6], ra: [0.5, -1.7], hl: 'open', hr: 'open', g: 0.3 }]], emo: [[WS(151), 'calm']], holdR: holdBaby, walk: [[WS(155), 0], [WS(155) + 0.2, 1, 0.3]] }); },
+  ui() { lockIcon(540, 460, 1.0, WS(153)); info('37 JAHRE NICHTS ANRÜHREN', WS(155), { y: 640, size: 42 }); }, sfx: [[WS(153) + 0.05, 'ratchet']] });
 
-// =====================================================================  THE NIGHT OF 25 OCTOBER
-// 43 · "Dann kommt die Nacht zum 25. Oktober." — calendar: 25 circled under a moon
-Sx(63.72, { tr: 'ink', cam: PROP(63.72, 65.0, 540, 960, 1.0, 1.06),
-  draw() { setJonasNight(); octCal(540, 1000, 1.0, 24, { hi: 25 }); circ(840, 520, 60, '#f6f2dc'); },
-  ui() { info('25. OKTOBER 🌙', 63.85, { y: 360, bg: '#141026' }); }, sfx: [[63.8, 'dun']] });
-// 44 · "…Oktober." — the city at night, the Adlon window lit, crickets
-Sx(65.0, { tr: 'cut', cam: PROP(65.0, 66.26, 540, 1330, 1.1, 1.16),
-  draw() { setBerlinNight(); car911(540, FY - 40, 1.0, { col: '#c9ced8' }); },
-  sfx: [[65.05, 'crickets']] });
-// 45 · "Kevin schläft." — Kevin asleep in the big bed, hugging the pillow, Zzz
-Sx(66.26, { tr: 'cut', cam: PROP(66.26, 67.3, 500, 1470, 1.25, 1.32),
-  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 135, 0.9, { pose: [[66.26, 'sleep']], emo: [[66.26, 'calm']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 66.3); },
-  sfx: [[66.3, 'snore']] });
-// 46 · "Und um drei Uhr" — the clock: 2:59 -> 3:00
-Sx(67.3, { tr: 'zoomIn', cam: PROP(67.3, 68.54, 540, 920, 1.0, 1.08),
-  draw() { setJonasNight(); dimGlow(); const u = clamp((TT - 67.3) / 0.8); dstClock(540, 920, 300, 2, 59 + u); },
-  ui() { info('03:00 UHR', 67.4, { y: 360, bg: '#141026' }); }, sfx: [[67.35, 'tick'], [67.7, 'tick'], [68.1, 'alarmRing']] });
-// 47 · "wird die Uhr auf zwei zurückgestellt." — the hands spin backwards, 03:00 -> 02:00, rewind
-Sx(68.54, { tr: 'glitch', cam: PROP(68.54, 70.28, 540, 920, 1.08, 1.0), shake: [[68.6, 10, 0.8]],
-  draw() { setJonasNight(); dimGlow(); const u = EZ.io(clamp((TT - 68.6) / 1.2)); dstClock(540, 920, 300, 3 - u, 60 - u * 60 + (u >= 1 ? 0 : 0)); },
-  ui() { const on = TT > 69.8; digitalClock(540, 1320, 0.7, on ? '02:00' : '03:00', on ? '#2bff88' : '#ff3b3b'); if (TT > 68.6 && TT < 69.8) tText('◀◀', 540, 400, 90, { color: '#ffffff', stroke: '#0b0912', strokeW: 14 }); }, sfx: [[68.6, 'tapeRewind'], [69.8, 'ding']] });
-// 48 · "Eine Stunde mehr." — +1 STUNDE stamped huge
-Sx(70.28, { tr: 'flash', cam: PROP(70.28, 71.62, 540, 960, 1.0, 1.06), punch: [[70.4, 0.1]],
-  draw() { setJonasNight(); dim(0.4); dstClock(540, 1000, 220, 2, 0); },
-  ui() { bigNumber('+1 STUNDE', 540, 520, 70.35, 120, '#ffd23f'); }, sfx: [[70.35, 'impact']] });
-// 49 · "Für Kevin: eine Stunde mehr Schlaf." — Kevin turns over in bed, smiling in his sleep
-Sx(71.62, { tr: 'whipL', cam: PROP(71.62, 73.76, 500, 1470, 1.3, 1.38),
-  draw() { setAdlon(); dim(0.45, '10,10,40'); sideBed(540, FY + 40, 1.0); kv(820, FY - 135, 0.9, { pose: [[71.62, 'sleep'], [72.4, { la: [1.2, -2.2], ra: [0.2, -0.3] }]], emo: [[71.62, 'calm'], [72.4, 'happy']], lie: -Math.PI / 2, noShadow: true }); blanket(540, FY + 40, 1.0); zzz(220, 1120, 71.7); },
-  ui() { info('KEVIN: +1 STUNDE SCHLAF 😴', 71.7, { y: 380, bg: '#2c8a5a', size: 46 }); }, sfx: [[71.7, 'snore']] });
-// 50 · "Für Jonas:" — Jonas wide awake at his desk at 2 a.m., grinning in the monitor glow
-Sx(73.76, { tr: 'whipR', cam: MID(73.76, 75.1),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[73.76, 'watchLook'], [74.4, 'watchShow']], emo: [[73.76, 'sly']], extras: { watchGlow: 1 } }); },
-  ui() { info('JONAS: HELLWACH 👀', 73.85, { y: 380, bg: '#3b6fd4' }); }, sfx: [[73.85, 'pizzSneak']] });
-// 51 · "3.600 Euro." — the extra hour pays: +3.600 € on the watch, bills rain
-Sx(75.1, { tr: 'zoomIn', cam: PROP(75.1, 76.44, 540, 960, 1.05, 1.15), punch: [[75.2, 0.08]],
-  draw() { setJonasNight(); watchUI(540, 960, 1.35, '+3.600 €', { size: 90, sub: 'die Extra-Stunde', col: '#ffd23f' }); cash('j51', 75.2, 22); },
-  ui() { monthBar('25.', 2073600 + 3600, TT); }, sfx: [[75.2, 'cashCannon']] });
-// 52 · "Deshalb Oktober." — Jonas taps the 25 on the calendar, winks
-Sx(76.44, { tr: 'cut', cam: CU(76.44, 77.58),
-  draw() { setJonasNight(); jn(540, FY, 1.0, { pose: [[76.44, { la: [0.12, -0.14], ra: [1.85, -3.75], hr: 'point', tilt: 0.06 }]], emo: [[76.44, 'sly']] }); },
-  ui() { stampMark('DESHALB OKTOBER', 76.55, 540, 420, '#e8762f', 72, -0.08); }, sfx: [[76.55, 'stamp']] });
+// =====================================================================  KEVIN STARTS AT 30
+// 43 · "Und genau jetzt legt Kevin los." — Kevin (30) cracks his knuckles at his laptop
+Sx(WS(158) - 0.05, { tr: 'whipL', cam: [[WS(158), 600, 1180, 1.3], [WS(164), 600, 1170, 1.42]], punch: [[WS(162), 0.08]],
+  draw() { setLoft(); kvA(400, FY, 1.0, 30, { pose: [[WS(158), 'stretch'], [WS(161), 'pressR']], emo: [[WS(158), 'smug'], [WS(162), 'proud']], turn: 0.3 }); deskSetup(800, FY - 200, 0.85, () => brokerScreen({ done: TT > WS(163) })); },
+  ui() { ageTag('KEVIN, 30', WS(158) + 0.05, 540, 470, '#5dffa0'); }, sfx: [[WS(158), 'crunch'], [WS(163), 'click'], [WS(163) + 0.1, 'ding']] });
+// 44 · "„Ich zahl 37 Jahre ein.“" — Kevin points straight at us
+Sx(WS(164) - 0.05, { tr: 'cut', cam: CU(WS(164), WS(169)),
+  draw() { setLoft(); kvA(540, FY, 1.0, 30, { pose: [[WS(164), 'explainR'], [WS(166), 'pointCam']], emo: [[WS(164), 'smug']] }); },
+  ui() { bigNumber('37 JAHRE', 540, 470, WS(166), 120, '#5dffa0', '× 100 € IM MONAT'); }, sfx: [[WS(166), 'stamp']] });
+// 45 · "„Dich hol ich im Schlaf ein.“" — Kevin flops on the sofa, eyes shut, smug: zzz
+Sx(WS(169) - 0.05, { tr: 'whipU', cam: MID(WS(169), WS(175)),
+  draw() { setLoft(); kvA(540, FY, 1.0, 30, { pose: [[WS(169), 'armsCross'], [WS(172), { la: [0.55, -2.3], ra: [0.55, -2.35], hl: 'fist', hr: 'fist', tilt: 0.18, nod: 0.12 }]], emo: [[WS(169), 'smug'], [WS(172), 'sleepy']] }); zzz(720, 860, WS(172)); },
+  ui() { info('IM SCHLAF 😴', WS(172), { y: 420, bg: '#2a4677' }); }, sfx: [[WS(173), 'snore']] });
 
-// =====================================================================  1 NOVEMBER: the comparison
-// 53 · "Am 1. November um Mitternacht" — fireworks over the Gate, the clock hits 00:00
-Sx(77.58, { tr: 'flash', cam: PROP(77.58, 79.0, 540, 1050, 1.0, 1.06),
-  draw() { setBerlinNight({ fireworks: 77.7 }); },
-  ui() { digitalClock(540, 520, 0.8, '00:00', '#ffd23f'); info('1. NOVEMBER', 77.7, { y: 340, bg: '#141026' }); }, sfx: [[77.7, 'boom'], [78.2, 'boom']] });
-// 54 · "vergleichen sie ihre Konten." — both meet in front of the 911, face to face
-Sx(79.0, { tr: 'zoomOut', cam: WIDEC(79.0, 80.36),
-  draw() { setBerlinNight({ fireworks: 78.6 }); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[79.0, 'hips']], emo: [[79.0, 'smug']], turn: 0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); jn(750, FY, 1.0, { pose: [[79.0, 'idle'], [79.6, 'watchLook']], emo: [[79.0, 'calm']], turn: -0.4, walk: [[79.0, 1], [79.6, 0, 0.3]] }); },
-  ui() { info('ABRECHNUNG ⚖️', 79.1, { y: 360, bg: '#e8762f' }); }, sfx: [[79.05, 'footsteps']] });
-// 55 · "Jonas hält ihm die Apple Watch hin:" — Jonas holds his wrist out to Kevin
-Sx(80.36, { tr: 'cut', cam: MID(80.36, 82.04),
-  draw() { setBerlinNight(); kv(320, FY, 1.0, { pose: [[80.36, 'hips'], [81.2, 'armsCross']], emo: [[80.36, 'smug']], turn: 0.45 }); jn(760, FY, 1.0, { pose: [[80.36, 'idle'], [80.6, { la: [1.62, -0.5], ra: [0.12, -0.14], hl: 'fist', lean: 0.05 }]], emo: [[80.36, 'proud']], turn: -0.45, extras: { watchGlow: 1 } }); },
-  sfx: [[80.65, 'whoosh'], [80.9, 'notify']] });
-// 56 · "2.682.000 Euro." — the watch face fills the screen: 2.682.000 €
-Sx(82.04, { tr: 'zoomIn', cam: PROP(82.04, 83.5, 540, 960, 1.05, 1.16), punch: [[82.15, 0.1]],
-  draw() { setBerlinNight(); dim(0.35); watchUI(540, 960, 1.4, '2.682.000 €', { size: 66, sub: '31 Tage + 1 Stunde' }); },
-  ui() { info('JONAS', 82.15, { y: 330, bg: '#3b6fd4' }); }, sfx: [[82.15, 'cashReg'], [82.3, 'sparkle']] });
-// 57 · "…Euro." — Jonas, proud, the total on his card
-Sx(83.5, { tr: 'cut', cam: CU(83.5, 85.0, 540),
-  draw() { setBerlinNight(); jn(540, FY, 1.0, { pose: [[83.5, 'watchShow'], [84.2, 'hips']], emo: [[83.5, 'proud']], turn: -0.2 }); },
-  ui() { kontoCard(540, 430, 0.95, 'JONAS', '2.682.000 €', '#3b6fd4'); }, sfx: [[83.6, 'cardIn']] });
-// 58 · "Kevin lacht." — Kevin bursts out laughing, bending over
-Sx(85.0, { tr: 'whipL', cam: CU(85.0, 85.78),
-  draw() { setBerlinNight(); kv(540, FY, 1.0, { pose: [[85.0, 'laugh']], emo: [[85.0, 'laugh']], tilt: [[85.0, 0], [85.3, 0.12, 0.2]] }); },
-  sfx: [[85.05, 'pat']] });
-// 59 · "Und ich hab immer noch fast 2,7 Millionen!" — Kevin points at himself, his card pops up
-Sx(85.78, { tr: 'push', cam: MID(85.78, 87.14),
-  draw() { setBerlinNight(); kv(540, FY, 1.0, { pose: [[85.78, { la: [0.75, -2.15], ra: [0.55, -2.6], hl: 'fist', hr: 'point', lean: -0.04 }], [86.6, 'hips']], emo: [[85.78, 'proud']] }); },
-  ui() { kontoCard(540, 430, 0.95, 'KEVIN', 'FAST 2,7 MIO.', '#2c8a5a'); }, sfx: [[85.9, 'cardIn']] });
-// 60 · "…Millionen!" — both cards side by side
-Sx(87.14, { tr: 'cut', cam: WIDEC(87.14, 88.76),
-  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[87.14, 'cheer']], emo: [[87.14, 'laugh']], turn: 0.3 }); jn(750, FY, 1.0, { pose: [[87.14, 'armsCross']], emo: [[87.14, 'calm']], turn: -0.4 }); },
-  ui() { kontoCard(300, 420, 0.62, 'KEVIN', 'FAST 2,7 MIO.', '#2c8a5a', { rot: -0.04 }); kontoCard(780, 420, 0.62, 'JONAS', '2.682.000 €', '#3b6fd4', { rot: 0.04 }); }, sfx: [[87.2, 'buzzerWin']] });
-// 61 · "Fast." — Jonas, deadpan, one eyebrow up: hard punch-in
-Sx(88.76, { tr: 'cut', cam: XCU(88.76, 89.42), punch: [[88.8, 0.14]],
-  draw() { setBerlinNight(); jn(540, FY, 1.0, { pose: [[88.76, 'armsCross']], emo: [[88.76, 'smug']], tilt: -0.05 }); },
-  ui() { popText('FAST.', 540, 420, 88.82, 130, '#ff3b4a', -0.04); }, sfx: [[88.8, 'dun'], [88.82, 'recordScratch']] });
-// 62 · "Wer hat am Ende mehr?" — both cards with a big question mark between them
-Sx(89.42, { tr: 'zoomOut', cam: WIDEC(89.42, 91.3),
-  draw() { setBerlinNight(); car911(540, FY + 20, 0.85, { col: '#c9ced8', lights: 1 }); kv(330, FY, 1.0, { pose: [[89.42, 'headGrab']], emo: [[89.42, 'realize']], turn: 0.35 }); jn(750, FY, 1.0, { pose: [[89.42, 'keys']], emo: [[89.42, 'sly']], turn: -0.4, holdR: holdKey }); },
-  ui() { kontoCard(300, 420, 0.62, 'KEVIN', '3 MIO. − 320.000', '#2c8a5a', { rot: -0.04, size: 54 }); kontoCard(780, 420, 0.62, 'JONAS', '2.682.000 €', '#3b6fd4', { rot: 0.04 }); popText('?', 540, 640, 89.55, 180, '#ffd23f'); },
-  sfx: [[89.5, 'sting']] });
+// =====================================================================  THE RACE: 40 / 50 / 60
+const RACE = (jV, kV, age, t0, o = {}) => {
+  setYears(); coinTower(390, FY + 10, jV, 160000, '#3b6fd4', 'JONAS', { lc: '#8fb6ff', h: 820, w: 200 }); coinTower(690, FY + 10, kV, 160000, '#2e8a4a', 'KEVIN', { lc: '#7ee0a8', h: 820, w: 200 });
+  if (o.chars) { jnA(170, FY + 10, 0.72, age, { pose: [[t0, 'calm']], emo: [[t0, 'calm']], turn: 0.3 }); kvA(910, FY + 10, 0.72, age, { pose: [[t0, o.kpose || 'fistPump']], emo: [[t0, o.kemo || 'focus']], turn: -0.3 }); }
+};
+// 46 · "Mit 40" — the two towers, ages 40
+Sx(WS(175) - 0.05, { tr: 'flash', cam: [[WS(175), 540, 1300, 0.98], [WS(180), 540, 1290, 1.04]],
+  draw() { RACE(countUp(WS(175), WS(177), 17202, 33839), countUp(WS(175), WS(177), 0, 17202), 40, WS(175), { chars: 1 }); },
+  ui() { ageTag('MIT 40', WS(175) + 0.05, 540, 330); }, sfx: [[WS(175), 'stamp'], [WS(175) + 0.1, 'coinPour']] });
+// 47 · "fast doppelt so viel." — Jonas' tower is twice as high: ×2
+Sx(WS(180) - 0.05, { tr: 'cut', cam: PROP(WS(180), WS(184), 540, 1200, 1.1, 1.18),
+  draw() { RACE(33839, 17202, 40, WS(180)); },
+  ui() { popText('FAST ×2', 390, 700, WS(181), 90, '#8fb6ff', -0.08); }, sfx: [[WS(181), 'ting']] });
+// 48 · "Mit 50:" — Kevin's tower shoots up; ages 50, Kevin's beard starts going grey
+Sx(WS(184) - 0.05, { tr: 'whipR', cam: [[WS(184), 540, 1300, 0.98], [WS(186), 540, 1290, 1.04]],
+  draw() { RACE(countUp(WS(184), WS(185) + 0.5, 33839, 66566), countUp(WS(184), WS(185) + 0.5, 17202, 51041), 50, WS(184), { chars: 1 }); },
+  ui() { ageTag('MIT 50', WS(184) + 0.05, 540, 330); }, sfx: [[WS(184), 'stamp'], [WS(184) + 0.1, 'coinPour']] });
+// 49 · "nur noch gut 15.000 dahinter." — the gap arrow
+Sx(WS(186) - 0.05, { tr: 'cut', cam: PROP(WS(186), WS(191), 540, 1100, 1.0, 1.08),
+  draw() { RACE(66566, 51041, 50, WS(186)); gapArrow(540, FY + 10 - 820 * 66566 / 160000, FY + 10 - 820 * 51041 / 160000, '−15.525 €', WS(189)); },
+  ui() { info('KEVIN HOLT AUF 🏃', WS(186) + 0.1, { y: 400, bg: '#2c8a5a' }); }, sfx: [[WS(189), 'whoosh']] });
+// 50 · "Mit 60: 13.000." — ages 60, the gap shrinks again
+Sx(WS(191) - 0.05, { tr: 'whipL', cam: [[WS(191), 540, 1300, 0.98], [WS(194), 540, 1290, 1.04]], tense: 1,
+  draw() { RACE(countUp(WS(191), WS(193), 66566, 130945), countUp(WS(191), WS(193), 51041, 117606), 60, WS(191), { chars: 1, kemo: 'sly' }); gapArrow(540, FY + 10 - 820 * 130945 / 160000, FY + 10 - 820 * 117606 / 160000, '−13.339 €', WS(193) + 0.3); },
+  ui() { ageTag('MIT 60', WS(191) + 0.05, 540, 330); }, sfx: [[WS(191), 'stamp'], [WS(191) + 0.1, 'coinPour']] });
+// 51 · "Kevin riecht den Sieg." — Kevin (60) sniffs the air, eyes closed, a golden glow
+Sx(WS(194) - 0.05, { tr: 'zoomIn', cam: XCU(WS(194), WS(198)),
+  draw() { setYears(); glow(540, 1000, 700, '#ffd23f', 0.4); kvA(540, FY, 1.0, 60, { pose: [[WS(194), 'hips'], [WS(195), { la: [0.75, -2.15], ra: [0.75, -2.15], hl: 'fist', hr: 'fist', nod: -0.25 }]], emo: [[WS(194), 'smug'], [WS(195), 'calm']] }); },
+  ui() { popText('🏆 SIEG?', 540, 470, WS(196), 96, '#ffd23f', -0.05); }, sfx: [[WS(195), 'breath'], [WS(196), 'choir']] });
 
-function dimGlow() { dim(0.25, '10,10,40'); }
-function dim(a = 0.35, c = '0,0,0') { ctx.fillStyle = `rgba(${c},${a})`; ctx.fillRect(-700, -400, 2500, 2900); }
+// =====================================================================  67: THE RESULT
+// 52 · "67. Rente." — sunset terrace, both old, side by side
+Sx(WS(198) - 0.05, { tr: 'flash', cam: WIDEC(WS(198), WS(200)),
+  draw() { setTerrace(); kvA(330, FY - 20, 0.95, 67, { pose: [[WS(198), 'hips']], emo: [[WS(198), 'smug']], turn: 0.25 }); jnA(760, FY - 20, 0.95, 67, { pose: [[WS(198), 'calm']], emo: [[WS(198), 'calm']], turn: -0.25 }); },
+  ui() { ageTag('67 · RENTE', WS(198) + 0.05, 540, 470, '#ffb36b'); }, sfx: [[WS(198), 'stamp'], [WS(199), 'birds']] });
+// 53 · "Kevin hat 44.400 Euro" — Kevin's big pile of paid-in money
+Sx(WS(200) - 0.05, { tr: 'whipR', cam: TWO(WS(200), WS(203), 560),
+  draw() { setTerrace(); kvA(380, FY, 1.0, 67, { pose: [[WS(200), 'explainR']], emo: [[WS(200), 'proud']], turn: 0.3 }); billStack(740, FY - 40, 1.0, 36, WS(200) + 0.1); },
+  ui() { popText('44.400 €', 600, 560, WS(202), 90, '#5dffa0'); }, sfx: [[WS(200) + 0.1, 'paperPile'], [WS(202), 'cashReg']] });
+// 54 · "eingezahlt." — 444 months of 100 €
+Sx(WS(203) - 0.05, { tr: 'cut', cam: PROP(WS(203), WS(205), 540, 1300, 1.05, 1.1),
+  draw() { setTerrace(); billStack(540, FY - 60, 1.3, 36, WS(203) - 2); },
+  ui() { mathLine(WS(203), [['444 MONATE', '#ffffff', 64], ['× 100 €', '#5dffa0', 64]], 520); }, sfx: [[WS(203), 'tick']] });
+// 55 · "Jonas 12.000." — Jonas' tiny pile next to it
+Sx(WS(205) - 0.05, { tr: 'whipL', cam: TWO(WS(205), WS(207), 540),
+  draw() { setTerrace(); billStack(720, FY - 40, 1.1, 12, WS(205) - 2, '#3b6fd4'); jnA(380, FY, 1.0, 67, { pose: [[WS(205), 'shrug']], emo: [[WS(205), 'calm']], turn: 0.3 }); },
+  ui() { popText('12.000 €', 600, 560, WS(206), 90, '#8fb6ff'); }, sfx: [[WS(206), 'pop']] });
+// 56 · "Kevin: 199.625." — Kevin's phone, the depot value rolling up
+Sx(WS(207) - 0.05, { tr: 'zoomIn', cam: PROP(WS(207), WS(207) + 1.7, 540, 960, 1.0, 1.06), tense: 1,
+  draw() { setTerrace(); bigPhoneValue(540, 960, 1.6, 'KEVIN', fmtEur(countUp(WS(208), WS(208) + 1.4, 0, 199625)), '#5dffa0'); },
+  ui() {}, sfx: [[WS(208), 'coinTicks'], [WS(208) + 1.4, 'cashReg']] });
+// 57 · (still the number) — Kevin smiles, wins?
+Sx(WS(207) + 1.7, { tr: 'cut', cam: CU(WS(207) + 1.7, WS(209)),
+  draw() { setTerrace(); kvA(540, FY, 1.0, 67, { pose: [[WS(207) + 1.7, 'fistPump']], emo: [[WS(207) + 1.7, 'proud']] }); },
+  ui() { bigNumber('199.625 €', 540, 470, WS(207) + 1.75, 100, '#5dffa0'); }, sfx: [[WS(207) + 1.8, 'applause', 0.8]] });
+// 58 · "Jonas: 210.269." — Jonas' phone rolls past it
+Sx(WS(209) - 0.25, { tr: 'whipR', cam: PROP(WS(209) - 0.25, WS(209) + 1.6, 540, 960, 1.0, 1.06), tense: 1,
+  draw() { setTerrace(); bigPhoneValue(540, 960, 1.6, 'JONAS', fmtEur(countUp(WS(209) + 0.1, WS(209) + 1.5, 0, 210269)), '#8fb6ff'); },
+  ui() {}, sfx: [[WS(209) + 0.1, 'coinTicks'], [WS(209) + 1.5, 'shockHit']] });
+// 59 · (the gap) — Jonas wins by 10.644 €, Kevin's tower falls short
+Sx(WS(209) + 1.6, { tr: 'flash', cam: WIDEC(WS(209) + 1.6, WS(211)), punch: [[WS(209) + 1.7, 0.12]], shake: [[WS(209) + 1.7, 16, 0.4]],
+  draw() { setYears(); coinTower(320, FY + 10, 210269, 230000, '#3b6fd4', 'JONAS', { lc: '#8fb6ff', h: 900, w: 240 }); coinTower(760, FY + 10, 199625, 230000, '#2e8a4a', 'KEVIN', { lc: '#7ee0a8', h: 900, w: 240 }); cash('win', WS(209) + 1.7, 16, { x0: 100, x1: 600 }); },
+  ui() { stampMark('+10.644 € JONAS', WS(209) + 1.7, 540, 330, '#8fb6ff', 74, -0.08); }, sfx: [[WS(209) + 1.7, 'impact']] });
+// 60 · "Kevin dreht sein Handy um." — the gag: Kevin flips his phone face-down
+Sx(WS(211) - 0.05, { tr: 'cut', cam: CU(WS(211), WS(216)),
+  draw() { setTerrace(); kvA(540, FY, 1.0, 67, { pose: [[WS(211), 'phone'], [WS(214), { la: [0.12, -0.14], ra: [1.2, -1.2], hr: 'hold' }]], emo: [[WS(211), 'shock'], [WS(214), 'confused']], holdR: holdPhone }); },
+  ui() {}, sfx: [[WS(214) + 0.1, 'flip']] });
+// 61 · "Dreht es zurück." — flips it back, squints
+Sx(WS(216) - 0.05, { tr: 'whipL', cam: XCU(WS(216), WS(219)),
+  draw() { setTerrace(); kvA(540, FY, 1.0, 67, { pose: [[WS(216), { la: [0.12, -0.14], ra: [1.2, -1.2], hr: 'hold' }], [WS(217), 'phone']], emo: [[WS(216), 'focus']], holdR: holdPhone }); },
+  ui() {}, sfx: [[WS(217), 'flip']] });
+// 62 · "Dieselbe Zahl." — the same number; Kevin's jaw drops
+Sx(WS(219) - 0.05, { tr: 'zoomIn', cam: PROP(WS(219), WS(221), 540, 960, 1.0, 1.04), punch: [[WS(220), 0.1]],
+  draw() { setTerrace(); bigPhoneValue(540, 960, 1.6, 'KEVIN', '199.625 €', '#5dffa0'); },
+  ui() { stampMark('DIESELBE ZAHL', WS(220), 540, 420, '#ff2e4d', 64, -0.1); }, sfx: [[WS(220), 'sadTrombone', 0.8]] });
+
+// =====================================================================  WHY: compound interest
+// 63 · "Warum?" — Kevin (67) shrugs at us
+Sx(WS(221) - 0.05, { tr: 'cut', cam: CU(WS(221), WS(222)),
+  draw() { setTerrace(); kvA(540, FY, 1.0, 67, { pose: [[WS(221), 'shrug']], emo: [[WS(221), 'confused']] }); },
+  ui() { popText('WARUM?', 540, 470, WS(221) + 0.05, 110, '#ffd23f'); }, sfx: [[WS(221), 'boing']] });
+// 64 · "Zinseszins." — the snowball title
+Sx(WS(222) - 0.05, { tr: 'whipU', cam: PROP(WS(222), WS(223), 540, 1000, 1.0, 1.06),
+  draw() { setSnowHill(); const x = lerp(-300, 400, clamp((TT - WS(222)) / 1.2)); snowball(x, 90 + (x + 300) * 0.2, x / 60); },
+  ui() { bigNumber('ZINSESZINS', 540, 470, WS(222), 120, '#ffd23f'); }, sfx: [[WS(222), 'sting']] });
+// 65 · "Jonas' Geld hatte zehn Jahre Vorsprung," — Jonas' snowball starts high up the hill, Kevin's ten years later
+Sx(WS(223) - 0.05, { tr: 'cut', cam: [[WS(223), 540, 1150, 1.0], [WS(229), 600, 1200, 1.06]],
+  draw() { setSnowHill(); const u = clamp((TT - WS(223)) / 2.3), xj = lerp(80, 760, u), xk = lerp(-100, 300, clamp((TT - WS(226)) / 1.6));
+    snowball(xj, 120 + (xj + 200) * 0.18, xj / 70); tText('JONAS', xj, slopeY(xj) - 320, 40, { color: '#3b6fd4', stroke: '#ffffff', strokeW: 8 });
+    if (TT > WS(226)) { snowball(xk, 60 + (xk + 600) * 0.06, xk / 50); tText('KEVIN', xk, slopeY(xk) - 160, 36, { color: '#2e8a4a', stroke: '#ffffff', strokeW: 8 }); } },
+  ui() { info('10 JAHRE VORSPRUNG', WS(226), { y: 420, bg: '#3b6fd4' }); }, sfx: [[WS(223), 'bikeRoll'], [WS(227), 'whoosh']] });
+// 66 · "und darin verdienen auch die Zinsen" — each coin spawns a smaller coin
+Sx(WS(229) - 0.05, { tr: 'push', cam: PROP(WS(229), WS(234), 540, 1000, 1.0, 1.08),
+  draw() { setYears(); const gen = (x, y, r, d, t0) => { if (TT < t0 || d > 4) return; const k = sprK(t0); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); coin(0, 0, r); ctx.restore();
+      gen(x - r * 1.6, y + r * 2.1, r * 0.72, d + 1, t0 + 0.28); gen(x + r * 1.6, y + r * 2.1, r * 0.72, d + 1, t0 + 0.36); };
+    gen(540, 620, 120, 0, WS(229)); },
+  ui() { info('ZINSEN BRINGEN ZINSEN', WS(232), { y: 400, bg: '#a8781a' }); }, sfx: [[WS(229), 'coin'], [WS(229) + 0.3, 'coin', 1.1], [WS(229) + 0.6, 'coin', 1.2], [WS(229) + 0.9, 'coin', 1.3], [WS(229) + 1.2, 'coin', 1.4]] });
+// 67 · "wieder Zinsen." — the snowball is huge now
+Sx(WS(234) - 0.05, { tr: 'cut', cam: PROP(WS(234), WS(237), 540, 1100, 1.0, 1.1),
+  draw() { setSnowHill(); const x = lerp(300, 650, clamp((TT - WS(234)) / 1.2)); snowball(x, 300 + (x - 300) * 0.4, x / 80); },
+  ui() {}, sfx: [[WS(235), 'rumble']] });
+// 68 · "Bei 7 Prozent im Schnitt," — a 7 % badge on a long chart
+Sx(WS(237) - 0.05, { tr: 'whipR', cam: PROP(WS(237), WS(242), 540, 1060, 1.0, 1.06),
+  draw() { setYears(); stockChart(140, 820, 800, 520, PV([0.05, 0.12, 0.1, 0.2, 0.17, 0.3, 0.38, 0.32, 0.5, 0.62, 0.78, 0.95]), clamp((TT - WS(237)) / 1.4), { col: '#2bd673' }); },
+  ui() { bigNumber('7 % / JAHR', 540, 470, WS(238), 110, '#5dffa0', 'IM SCHNITT'); }, sfx: [[WS(238), 'popHi']] });
+// 69 · "Crashs eingerechnet," — the dips in the chart blink red
+Sx(WS(242) - 0.05, { tr: 'cut', cam: PROP(WS(242), WS(244), 540, 1060, 1.06, 1.1),
+  draw() { setYears(); stockChart(140, 820, 800, 520, PV([0.05, 0.12, 0.1, 0.2, 0.17, 0.3, 0.38, 0.32, 0.5, 0.62, 0.78, 0.95]), 1, { col: '#2bd673' }); if (Math.floor(TT * 5) % 2) for (const [u, v] of [[2 / 11, 0.1], [4 / 11, 0.17], [7 / 11, 0.32]]) { ctx.save(); ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(140 + u * 800, 820 + 520 - v * 520, 40, 0, TAU); ctx.lineWidth = 10; ctx.strokeStyle = '#ff3b4a'; ctx.stroke(); ctx.restore(); } },
+  ui() { info('CRASHS INKLUSIVE ⚠️', WS(242) + 0.05, { y: 420, bg: '#a8141e' }); }, sfx: [[WS(242), 'beep'], [WS(242) + 0.4, 'beep']] });
+// 70 · "verdoppelt sich Geld etwa alle zehn Jahre." — coin stacks double every decade
+Sx(WS(244) - 0.05, { tr: 'push', cam: PROP(WS(244), WS(251), 540, 1350, 1.0, 1.04),
+  draw() { setYears(); for (let i = 0; i < 4; i++) { const tt = WS(244) + i * 0.42; if (TT < tt) continue; const n = Math.pow(2, i); ctx.save(); ctx.translate(210 + i * 220, FY - 120); for (let k = 0; k < n; k++) { const tk = tt + k * 0.02; if (TT < tk) continue; const u = EZ.o3(clamp((TT - tk) / 0.2)); ell(0, -k * 40 - (1 - u) * 300, 90, 22, '#d9a62a'); ell(0, -k * 40 - 8 - (1 - u) * 300, 90, 18, '#f2c94c'); }
+      tText(['0', '+10', '+20', '+30'][i] + ' J.', 0, 70, 44, { color: '#ffffff', stroke: '#0b0912', strokeW: 6 }); tText('×' + n, 0, -n * 40 - 70, 48, { color: '#ffd23f', stroke: '#0b0912', strokeW: 8 }); ctx.restore(); } },
+  ui() { info('×2 ALLE ~10 JAHRE', WS(245), { y: 420, bg: '#a8781a' }); }, sfx: [[WS(244), 'coinPour'], [WS(244) + 0.42, 'coinPour'], [WS(244) + 0.84, 'coinPour'], [WS(244) + 1.26, 'coinPour']] });
+// 71 · "Garantiert ist das nicht." — a calm disclaimer card
+Sx(WS(251) - 0.05, { tr: 'cut', cam: MID(WS(251), WS(255)),
+  draw() { setTerrace(); jnA(540, FY, 1.0, 67, { pose: [[WS(251), 'open']], emo: [[WS(251), 'serious']] }); },
+  ui() { info('⚠️ KEINE GARANTIE', WS(251) + 0.1, { y: 420, bg: '#3a3a44' }); }, sfx: [[WS(252), 'tap']] });
+
+// =====================================================================  THE BITTER PART
+// 72 · "Und jetzt das Bittere:" — Kevin (67) in the dark, a spotlight
+Sx(WS(255) - 0.05, { tr: 'iris', cam: CU(WS(255), WS(259)), tense: 1,
+  draw() { setCrashRoom(); glow(540, 900, 500, '#ffffff', 0.25); kvA(540, FY, 1.0, 67, { pose: [[WS(255), 'idle']], emo: [[WS(255), 'scared']] }); },
+  ui() { info('DAS BITTERE…', WS(257), { y: 420, bg: '#6a0e1a' }); }, sfx: [[WS(258), 'dun']] });
+// 73 · "Kevin hätten 105 Euro im Monat gereicht." — 100 € → 105 €
+Sx(WS(259) - 0.05, { tr: 'cut', cam: PROP(WS(259), WS(262), 540, 1000, 1.0, 1.06),
+  draw() { setYears(); kontoCard(540, 1000, 1.4, 'KEVINS SPARPLAN', TT < WS(261) + 0.1 ? '100 € / Monat' : '105 € / Monat', '#2e8a4a', { vcol: TT < WS(261) + 0.1 ? '#ffffff' : '#ffd23f' }); },
+  ui() { popText('HÄTTE GEREICHT', 540, 520, WS(261), 72, '#ffd23f'); }, sfx: [[WS(261), 'click'], [WS(261) + 0.05, 'ding']] });
+Sx(WS(262) - 0.05, { tr: 'whipR', cam: PROP(WS(262), WS(266), 540, 1200, 1.05, 1.1),
+  draw() { setYears(); coinTower(320, FY + 10, 210269, 230000, '#3b6fd4', 'JONAS', { lc: '#8fb6ff', h: 900, w: 240 }); coinTower(760, FY + 10, countUp(WS(263), WS(265), 199625, 210400), 230000, '#2e8a4a', 'KEVIN (105 €)', { lc: '#7ee0a8', h: 900, w: 240 }); },
+  ui() { info('= GLEICHSTAND', WS(265), { y: 420, bg: '#2c8a5a' }); }, sfx: [[WS(263), 'coinPour'], [WS(265), 'ting']] });
+// 74 · "Fünf Euro mehr." — a single 5-euro note, huge
+Sx(WS(266) - 0.05, { tr: 'zoomIn', cam: PROP(WS(266), WS(269), 540, 960, 1.0, 1.08), punch: [[WS(266) + 0.2, 0.1]],
+  draw() { setYears(); if (TT > WS(266)) { const k = sprK(WS(266)); ctx.save(); ctx.translate(540, 960); ctx.scale(k * 3, k * 3); ctx.rotate(-0.08); fillRR(-120, -60, 240, 120, 10, '#b8b0a8'); fillRR(-112, -52, 224, 104, 8, '#cfc6bc'); tText('5', -70, 0, 70, { color: '#6a5a50', shadow: false }); tText('EURO', 40, 26, 22, { color: '#6a5a50', shadow: false }); circ(50, -14, 28, 'rgba(106,90,80,0.3)'); ctx.restore(); } },
+  ui() { popText('NUR +5 €', 540, 470, WS(267), 100, '#ffd23f'); }, sfx: [[WS(266) + 0.1, 'swish']] });
+// 75 · "Weniger als ein Kinoticket." — the cinema, a ticket that costs more
+Sx(WS(269) - 0.05, { tr: 'slide', cam: PROP(WS(269), WS(273), 540, 960, 1.0, 1.06),
+  draw() { setCinema(); kinoTicket(540, 960, 1.5, -0.08, WS(269) + 0.1); if (TT > WS(272)) popcorn(880, 1400, 0.9); },
+  ui() { info('5 € < 1 KINOTICKET 🎬', WS(271), { y: 420, bg: '#8a1424' }); }, sfx: [[WS(269) + 0.1, 'paperPile'], [WS(272), 'pop']] });
+// 76 · "Stattdessen hat ihn das" — Kevin (67) waiting, a clock spinning through the years
+Sx(WS(273) - 0.05, { tr: 'cut', cam: MID(WS(273), WS(277)),
+  draw() { setCrashRoom(); kvA(540, FY, 1.0, 67, { pose: [[WS(273), 'facepalm']], emo: [[WS(273), 'sad']] }); },
+  ui() { if (TT > WS(273)) { ctx.save(); ctx.translate(540, 520); circ(0, 0, 130, '#f4f4f6'); circ(0, 0, 116, '#ffffff'); line(0, 0, Math.cos(TT * 9) * 90, Math.sin(TT * 9) * 90, 10, '#16161c'); line(0, 0, Math.cos(TT * 0.9) * 60, Math.sin(TT * 0.9) * 60, 12, '#16161c'); ctx.restore(); } },
+  sfx: [[WS(273), 'clockSpin']] });
+// 77 · "Warten über 40.000 Euro gekostet." — bills fly away from Kevin, red −40.000
+Sx(WS(277) - 0.05, { tr: 'whipL', cam: MID(WS(277), WS(282)), punch: [[WS(279), 0.12]], shake: [[WS(279), 18, 0.4]],
+  draw() { setCrashRoom(); kvA(540, FY, 1.0, 67, { pose: [[WS(277), 'headGrab']], emo: [[WS(277), 'shock']] }); for (let i = 0; i < 12; i++) { const tt = WS(279) + i * 0.06; if (TT < tt) continue; const u = clamp((TT - tt) / 1.0), R = RNG('fly', i); ctx.save(); ctx.globalAlpha = 1 - u * 0.6; bill(540 + R.n(120) + u * (R.f() > 0.5 ? 1 : -1) * 700, 1000 - u * 700, 130, u * 6); ctx.restore(); } },
+  ui() { bigNumber('−40.000 €', 540, 470, WS(279), 120, '#ff3b4a', 'DURCHS WARTEN'); }, sfx: [[WS(279), 'bassDrop'], [WS(279) + 0.1, 'moneyRain']] });
+
+// =====================================================================  THE PAY-OFF
+// 78 · "Jonas lehnt sich zurück." — Jonas (67) in his garden chair, relaxed
+Sx(WS(282) - 0.05, { tr: 'flash', cam: MID(WS(282), WS(286)),
+  draw() { setTerrace(); gardenChair(560, FY + 30, 1.2); jnA(540, FY - 30, 1.0, 67, { sit: 1, pose: [[WS(282), 'relax'], [WS(284), { la: [2.45, 1.75], ra: [2.45, 1.75], hl: 'open', hr: 'open', lean: -0.08 }]], emo: [[WS(282), 'calm'], [WS(284), 'smug']] }); },
+  ui() {}, sfx: [[WS(283), 'creak']] });
+// 79 · "„Und hätte ich nie aufgehört?“" — Jonas raises an eyebrow at Kevin
+Sx(WS(286) - 0.05, { tr: 'cut', cam: CU(WS(286), WS(291)),
+  draw() { setTerrace(); jnA(540, FY, 1.0, 67, { pose: [[WS(286), 'explainR']], emo: [[WS(286), 'sly']] }); },
+  ui() { info('NIE AUFGEHÖRT?', WS(289), { y: 420, bg: '#3b6fd4' }); }, sfx: [[WS(290), 'popHi']] });
+// 80 · "Fast 410.000." — the giant number, money rain
+Sx(WS(291) - 0.05, { tr: 'zoomIn', cam: MID(WS(291), WS(293)), punch: [[WS(292) + 0.2, 0.14]], shake: [[WS(292) + 0.2, 14, 0.4]],
+  draw() { setTerrace(); coinTower(540, FY + 10, countUp(WS(291), WS(292) + 0.6, 0, 409894), 420000, '#3b6fd4', 'JONAS BIS 67', { lc: '#8fb6ff', h: 900, w: 300, noVal: 1 }); cash('410', WS(292) + 0.2, 26); },
+  ui() { bigNumber('≈ 410.000 €', 540, 430, WS(292) + 0.2, 110, '#ffd23f'); }, sfx: [[WS(291), 'coinTicks'], [WS(292) + 0.2, 'cashCannon']] });
+// 81 · "Kevin, ganz leise:" — Kevin shrinks, takes off his beanie
+Sx(WS(293) - 0.05, { tr: 'whipR', cam: CU(WS(293), WS(296)),
+  draw() { setTerrace(); kvA(540, FY, 1.0, 67, { pose: [[WS(293), 'calm']], emo: [[WS(293), 'sad']], extras: { look: { beanie: null } } }); },
+  ui() { popText('psst…', 760, 600, WS(294), 60, '#ffffff', 0.1); }, sfx: [[WS(294), 'breath']] });
+// 82 · "„Spar-Opa …“" — Kevin turns to Jonas, embarrassed
+Sx(WS(296) - 0.05, { tr: 'cut', cam: TWO(WS(296), WS(298)),
+  draw() { setTerrace(); jnA(750, FY, 1.0, 67, { pose: [[WS(296), 'armsCross']], emo: [[WS(296), 'smug']], turn: -0.35 }); kvA(330, FY, 1.0, 67, { pose: [[WS(296), 'calm']], emo: [[WS(296), 'sad']], turn: 0.35, extras: { look: { beanie: null } } }); },
+  ui() { SPAR_OPA(WS(296) + 0.05, 540, 480); }, sfx: [[WS(296) + 0.05, 'stamp']] });
+// 83 · "zeigst du mir, wie das geht?" — Jonas shows him the app; both laugh
+Sx(WS(298) - 0.05, { tr: 'push', cam: TWO(WS(298), WS(304)),
+  draw() { setTerrace(); kvA(340, FY, 1.0, 67, { pose: [[WS(298), 'open'], [WS(302), 'laugh']], emo: [[WS(298), 'confused'], [WS(302), 'laugh']], turn: 0.35, extras: { look: { beanie: null } } }); jnA(740, FY, 1.0, 67, { pose: [[WS(298), 'phone'], [WS(301), { la: [0.12, -0.14], ra: [1.5, -0.35], hr: 'hold' }]], emo: [[WS(298), 'happy'], [WS(302), 'laugh']], turn: -0.35, holdR: holdPhone }); },
+  ui() { info('SPARPLAN FÜR OPA 😂', WS(301), { y: 420, bg: '#2c8a5a' }); }, sfx: [[WS(302), 'boing']] });
+// 84 · "In welchem Alter hast du angefangen?" — the question to the viewer, both look at us
+Sx(WS(304) - 0.05, { tr: 'flash', cam: WIDEC(WS(304), DURATION),
+  draw() { setTerrace(); kvA(330, FY - 20, 0.95, 67, { pose: [[WS(304), 'pointCam']], emo: [[WS(304), 'happy']], turn: 0.2, extras: { look: { beanie: null } } }); jnA(760, FY - 20, 0.95, 67, { pose: [[WS(304), 'pointCam']], emo: [[WS(304), 'happy']], turn: -0.2 }); },
+  ui() { ctx.save(); const k = sprK(WS(304) + 0.1); ctx.translate(540, 480); ctx.scale(k, k); fillRR(-470, -120, 940, 240, 40, 'rgba(10,14,30,0.94)'); tText('IN WELCHEM ALTER', 0, -40, 72, { color: '#ffffff', shadow: false, maxW: 880 }); tText('HAST DU ANGEFANGEN? 👇', 0, 50, 66, { color: '#ffd23f', shadow: false, maxW: 880 }); ctx.restore(); },
+  sfx: [[WS(304) + 0.1, 'sting']] });
+
+// ---- for score.js: dramatic keys (riser + hit), tension beds, releases and accents on this piece's beats
+const SP_KEYS = [[WS(15), 0.8, 1.0], [WS(25), 0.6, 0.8], [WS(75), 0.6, 0.9], [WS(79), 0.5, 0.9], [WS(112), 0.9, 1.1], [WS(136), 0.6, 1.0], [WS(144), 0.5, 0.9], [WS(193), 0.7, 0.9],
+  [WS(209) + 1.7, 0.9, 1.2], [WS(220), 0.4, 0.9], [WS(222), 0.5, 0.9], [WS(279), 0.8, 1.1], [WS(292) + 0.2, 0.9, 1.2]];
+const SP_TENSE = [[WS(23), WS(30) - 0.1], [WS(82), WS(86)], [WS(103), WS(111)], [WS(118), WS(121)], [WS(191), WS(198)], [WS(207), WS(209) + 1.6], [WS(255), WS(259)]];
+const SP_REL = [WS(30), WS(87), WS(121) + 0.3, WS(136), WS(209) + 1.7, WS(282), WS(304)];
+const SP_ACC = [[WS(6), 'dun'], [WS(46), 'bassDrop'], [WS(76), 'dun'], [WS(138), 'bassDrop'], [WS(158), 'dun'], [WS(175), 'bassDrop'], [WS(198), 'bassDrop']];

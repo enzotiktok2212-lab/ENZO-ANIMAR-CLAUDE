@@ -266,7 +266,7 @@
       if (o.lead && st === 0 && bar % 2 === 1) pluck(t, nz(['C6', 'A5', 'G5', 'E5'][Math.floor(bar / 2) % 4]), 0.05, 0.2, 0.35, 3400, 0.35);
     }
   }
-  // monat: the background music is the user's song (music/voyage.mp3), mixed in by tools/finish.sh from video 0 s, starting at the song's 16 s; no synth bed here.
+  // sparplan (as monat): the background music is the user's song (music/voyage.mp3), mixed in by tools/finish.sh from video 0 s, starting at the song's 16 s; no synth bed here.
   // ---- risers into dramatic hits on the key / reveal moments
   to = 's';
   // a cinematic "braam": a low detuned saw chord through a closing filter, a sub drop and a reverb burst
@@ -278,10 +278,7 @@
   }
   // a rising build that ends exactly on the hit
   function build(t1, d, v = 1) { const t0 = t1 - d; riser(t0, t1 - 0.02, 0.06 * v); for (let x = 0; x < d - 0.05; x += Math.max(0.05, 0.25 * (1 - x / d))) noiseHit(t0 + x, 0.03, 'bandpass', 600 + 2400 * (x / d), 3, 0.03 * v * (0.4 + x / d)); }
-  const KEYS = [
-    [0.22, 0, 1.1], [7.88, 0.8, 1.0], [12.28, 0.7, 0.9], [16.95, 0.9, 1.0], [26.85, 0.8, 1.0], [30.9, 0.7, 0.95], [33.7, 0.9, 1.05], [41.0, 0.6, 0.85], [47.94, 0.8, 1.0], [54.75, 0.6, 0.9], [60.8, 0.8, 0.95],
-    [63.8, 0.6, 0.9], [68.6, 0.9, 1.0], [70.35, 0.6, 1.1], [82.15, 0.9, 1.1], [88.8, 0.5, 0.9],
-  ];
+  const KEYS = SP_KEYS;
   for (const [t, d, v] of KEYS) { if (d > 0) build(t, d, v); dramaHit(t, v); }
   // tension beds (a low pulsing drone + heartbeat) that build under the suspense, and a "release" (filter sweep down, airy swell) when it resolves
   function tensionBed(t0, t1, v = 1) { const d = t1 - t0;
@@ -290,13 +287,13 @@
     for (let t = t0 + 0.2, i = 0; t < t1 - 0.1; t += Math.max(0.32, 0.7 - i * 0.04), i++) SFX.heartbeat(t, 0.1); }
   function release(t, v = 1) { SFX.whooshDown(t, 1.2); noiseHit(t, 1.4, 'lowpass', 3000, 0.7, 0.08 * v, 0, 1.2, 200);
     for (const [n, i] of [['C4', 0], ['E4', 1], ['G4', 2], ['C5', 3]]) { const o = osc('sine', nz(n), t + i * 0.04, t + 1.8); const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03 * v, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0005, t + 1.7); o.connect(g); out(g, (i - 1.5) * 0.3, 0.5); } }
-  for (const [a, b] of [[12.6, 16.1], [24.1, 26.8], [37.3, 40.6], [58.9, 60.75], [63.8, 68.5], [79.0, 82.0], [88.9, 89.5]]) tensionBed(a, b);
-  for (const t of [16.2, 26.9, 40.75, 62.6, 70.3, 82.1, 89.45]) release(t);
+  for (const [a, b] of SP_TENSE) tensionBed(a, b);
+  for (const t of SP_REL) release(t);
   // every prop that enters its shot (see entWrap in shots.js) gets a sound timed to its move
-  { const ENTS = { octCal: 'thud', watchUI: 'whooshUp', phoneShot: 'whooshUp', dstClock: 'swish', digitalClock: 'popHi', kontoCard: 'cardIn', moneyCounter: 'pop', speedo: 'swish', stopwatch2: 'pop', pedestal: 'whooshUp', PED_K: 'whooshUp', PED_J: 'whooshUp', car911: 'whoosh', sideBed: 'whooshUp', sinkFG: 'whooshUp', suiteBed: 'whooshUp' };
+  { const ENTS = { deskSetup: 'whooshUp', coinTower: 'whooshUp', crashChart: 'pop', newsTV: 'thud', gardenChair: 'whooshUp', phoneShot: 'whooshUp', kontoCard: 'cardIn', giftBox: 'thud', compactCar: 'whoosh', lounger: 'whooshUp', sofa: 'thud', bicycle: 'whoosh' };
     const re = new RegExp('\\b(' + Object.keys(ENTS).join('|') + ')\\(', 'g');
     for (const sh of SHOTS) { const src = String(sh.draw || '') + String(sh.ui || ''); let m, i = 0; const seen = new Set();
-      while ((m = re.exec(src))) { const nm = m[1], t = sh.t0 + 0.04 + i * 0.1 + (nm === 'octCal' ? 0.3 : 0.02); i++; if (seen.has(nm) || t >= sh.t1) continue; seen.add(nm); play(t, ENTS[nm], 1 + (i % 3) * 0.08); } } }
+      while ((m = re.exec(src))) { const nm = m[1], t = sh.t0 + 0.04 + i * 0.1 + (nm === 'newsTV' || nm === 'giftBox' ? 0.3 : 0.02); i++; if (seen.has(nm) || t >= sh.t1) continue; seen.add(nm); play(t, ENTS[nm], 1 + (i % 3) * 0.08); } } }
   // every sticker, pop-text and price tag that springs in gets its own sound (unless the shot already has one there)
   {
     const POPS = ['pop', 'popHi', 'swish'];
@@ -308,7 +305,7 @@
     }
   }
   // dramatic accents where the picture had room to breathe
-  for (const [t, name, ...a] of [[12.18, 'dun'], [28.3, 'bassDrop'], [40.7, 'dun'], [50.0, 'bassDrop'], [63.72, 'dun'], [77.58, 'bassDrop']]) play(t, name, ...a);
+  for (const [t, name, ...a] of SP_ACC) play(t, name, ...a);
   // the hook: a fast zoom on the first frame with its swoosh (the riser starts right under it)
   SFX.whooshDown(0.0, 1.4); SFX.whoosh(0.02, 1.2, 0);
   {

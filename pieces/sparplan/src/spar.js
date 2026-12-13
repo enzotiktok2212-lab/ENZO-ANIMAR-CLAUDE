@@ -69,7 +69,7 @@ function deskSetup(x, y, s, screenFn) {   // desk with a laptop showing screenFn
   // laptop
   fillRR(-190, -250, 380, 240, 16, '#2b2a3a'); ctx.save(); rrPath(-176, -236, 352, 212, 8); ctx.clip(); ctx.translate(0, -130); screenFn && screenFn(); ctx.restore();
   poly([[-220, -10], [220, -10], [250, 8], [-250, 8]], '#bfc4cf');
-  mug(300, -10, 0.9); deskLamp && deskLamp(-320, -10, 0.8);
+  mug(300, -10, 0.9); plant(-320, -10, 0.55);
   ctx.restore();
 }
 function brokerScreen(o = {}) {   // the savings-plan screen: ETF on the MSCI World, 100 €/month (approx 352x212)
@@ -248,7 +248,7 @@ function coinTower(x, y, val, max, col, label, o = {}) {   // a glass column fil
   const n = Math.floor(f * H / 22); for (let i = 0; i < n; i++) { const y2 = -14 - i * 22; ell(0, y2, w / 2 - 12, 13, col); ell(0, y2 - 4, w / 2 - 12, 11, mixHex(col, '#ffffff', 0.35)); }
   fillRR(-w / 2 - 10, -H - 10, w + 20, 16, 6, 'rgba(210,235,255,0.6)');
   tText(label, 0, 70, 44, { color: o.lc || '#ffffff', stroke: '#0b0912', strokeW: 8 });
-  tText(eurTxt(val), 0, -f * H - 60, o.vs ?? 52, { color: '#ffffff', stroke: '#0b0912', strokeW: 10, maxW: 360 });
+  if (!o.noVal) tText(eurTxt(val), 0, -f * H - 60, o.vs ?? 52, { color: '#ffffff', stroke: '#0b0912', strokeW: 10, maxW: 360 });
   ctx.restore();
 }
 
@@ -306,6 +306,6 @@ function kinoTicket(x, y, s, rot, t0) {
   if (TT < t0) return; const k = sprPop(t0); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k * s, k * s);
   ctx.beginPath(); ctx.moveTo(-260, -120); ctx.lineTo(260, -120); ctx.lineTo(260, -30); ctx.arc(260, 0, 30, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(260, 120); ctx.lineTo(-260, 120); ctx.lineTo(-260, 30); ctx.arc(-260, 0, 30, Math.PI / 2, -Math.PI / 2, true); ctx.closePath();
   ctx.fillStyle = lin(0, -120, 0, 120, [[0, '#ffe48a'], [1, '#f2b93c']]); ctx.fill(); ctx.setLineDash([12, 10]); line(120, -110, 120, 110, 4, '#a8781a'); ctx.setLineDash([]);
-  tText('KINO', -70, -48, 56, { color: '#8a1424', shadow: false, letter: 6 }); tText('ADMIT ONE', -70, 20, 28, { color: '#8a1424', shadow: false, letter: 3 }); tText('5 €', 190, 6, 54, { color: '#8a1424', shadow: false });
+  tText('KINO', -70, -48, 56, { color: '#8a1424', shadow: false, letter: 6 }); tText('ADMIT ONE', -70, 20, 28, { color: '#8a1424', shadow: false, letter: 3 }); tText('★', 190, 6, 60, { color: '#8a1424', shadow: false });
   ctx.restore();
 }

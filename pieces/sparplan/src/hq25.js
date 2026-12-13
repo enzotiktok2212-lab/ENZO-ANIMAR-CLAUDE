@@ -252,11 +252,11 @@ function headwear(L, tx) {
       ctx.beginPath(); ctx.moveTo(sd * 30 + tx, 22); ctx.quadraticCurveTo(sd * 46 + tx, 48, sd * 40 + tx, 70); ctx.lineWidth = 4.5; ctx.strokeStyle = wc; ctx.stroke(); }
     ctx.restore();
   }
-  if (L.beard) {   // short grey stubble beard along the jaw
-    ctx.save(); ctx.beginPath(); ctx.moveTo(-R * 0.86, 10); ctx.quadraticCurveTo(-R * 0.8, R * 0.95, tx * 0.3, R * 1.02); ctx.quadraticCurveTo(R * 0.8, R * 0.95, R * 0.86, 10);
-    ctx.quadraticCurveTo(R * 0.6, R * 0.45, tx * 0.3 + 40, 64); ctx.quadraticCurveTo(tx * 0.3, 54, tx * 0.3 - 40, 64); ctx.quadraticCurveTo(-R * 0.6, R * 0.45, -R * 0.86, 10); ctx.closePath();
-    ctx.globalAlpha = 0.8; ctx.fillStyle = L.beard; ctx.fill(); ctx.clip(); ctx.globalAlpha = 0.35; const Rb = RNG('beard');
-    for (let i = 0; i < 90; i++) { const x = (Rb.f() - 0.5) * 2 * R, y = 10 + Rb.f() * R; circ(x, y, 2.5, '#ffffff'); } ctx.restore();
+  if (L.beard) {   // short grey stubble beard along the jaw and chin, the mouth left free
+    ctx.save(); const cx = tx * 0.3; ctx.beginPath(); ctx.moveTo(-R * 0.9, 0); ctx.quadraticCurveTo(-R * 0.86, R * 0.98, cx, R * 1.04); ctx.quadraticCurveTo(R * 0.86, R * 0.98, R * 0.9, 0);
+    ctx.lineTo(R * 0.7, 10); ctx.quadraticCurveTo(R * 0.62, R * 0.62, cx + 52, R * 0.78); ctx.quadraticCurveTo(cx, R * 0.9, cx - 52, R * 0.78); ctx.quadraticCurveTo(-R * 0.62, R * 0.62, -R * 0.7, 10); ctx.closePath();
+    ctx.globalAlpha = 0.82; ctx.fillStyle = L.beard; ctx.fill(); ctx.clip(); ctx.globalAlpha = 0.35; const Rb = RNG('beard');
+    for (let i = 0; i < 90; i++) { const x = (Rb.f() - 0.5) * 2 * R, y = Rb.f() * R * 1.05; circ(x, y, 2.5, '#ffffff'); } ctx.restore();
   }
   if (L.beanie) {   // black beanie with a folded cuff and knit ribs
     ctx.save(); ctx.translate(tx * 0.35, 0);
