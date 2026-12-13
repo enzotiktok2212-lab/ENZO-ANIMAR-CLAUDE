@@ -72,7 +72,7 @@ Aos dezenove, você vai pra Los Angeles… e entra na indústria adulta. [short 
 
 [impressed] E tudo acontece rápido. [short pause] Rápido demais.
 
-[mischievously] Você grava pro estúdio mais famoso do mundo… o mesmo do careca mais famoso da internet: o Johnny Sins.
+[mischievously] Você grava pro estúdio mais famoso do mundo… [short pause] e contracena com o careca mais famoso da internet: o Johnny Sins.
 
 [impressed] Em poucos meses, a revista Penthouse te escolhe como a garota do mês.
 
@@ -200,7 +200,7 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
   popular em 2020, 1ª de novo em 2021.
 - Diz que ganhou ~US$ 12 mil no total e nunca mais recebeu nada (LADbible, 2025); disse não ter direitos sobre
   muitos vídeos, senão teria apagado (2021).
-- Johnny Sins: NÃO confirmado que gravaram juntos (não achei fonte); o roteiro só diz «o mesmo estúdio» (Brazzers).
+- Johnny Sins: o usuário conferiu (2026-12-13) que gravaram juntos na Brazzers entre 2016 e 2018.
 - Majlak ganhou ~US$ 14 mil com o vídeo do término (IBTimes).
 - Namoro com Mike Majlak (amigo do Logan Paul, que os apresentou), jan/2020–fev/2021; ele fez um vídeo sobre o
   término. Podcast «3 Girls 1 Kitchen».
