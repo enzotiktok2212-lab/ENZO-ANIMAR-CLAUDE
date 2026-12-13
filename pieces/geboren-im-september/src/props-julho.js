@@ -115,11 +115,11 @@ function setSchoolFront(lt, o = {}) {
   cbClouds(-100, 120, W + 200, 260, 'sf');
   cbShape(cbP.rr(40, 380, 1000, FLOOR - 380, 10), '#f6c98a', { bb: [380, FLOOR], shade: 10 });
   cbShape(cbP.rr(20, 350, 1040, 70, 10), '#e0584a', { bb: [350, 420], shade: 6 });
-  cbText('ESCOLA MUNICIPAL', 540, 400, 40, { color: '#fff', stroke: 6 });
+  cbText('SCHULE', 540, 400, 40, { color: '#fff', stroke: 6 });
   for (let i = 0; i < 4; i++) cbWindow(90 + i * 250, 460, 150, 130, (x, y, w, h) => { ctx.fillStyle = '#cfeaff'; ctx.fillRect(x, y, w, h); }, { cross: true });
   cbShape(cbP.rr(400, FLOOR - 300, 280, 300, 10), '#7a4e2e', { bb: [FLOOR - 300, FLOOR], shade: 8 });
   if (o.banner) { const k = clamp(o.banner); ctx.save(); ctx.translate(540, 650); ctx.rotate(-0.03 + Math.sin(lt * 3) * 0.02); ctx.scale(EZ.back(k), EZ.back(k));
-    cbShape(cbP.rr(-330, -55, 660, 110, 16), '#ffd23f', { flat: true, shade: 0, lw: 7 }); cbText('BOAS FÉRIAS!', 0, 22, 66, { color: '#e0403a' }); ctx.restore(); }
+    cbShape(cbP.rr(-330, -55, 660, 110, 16), '#ffd23f', { flat: true, shade: 0, lw: 7 }); cbText('SCHÖNE FERIEN!', 0, 22, 66, { color: '#e0403a' }); ctx.restore(); }
   const gg = ctx.createLinearGradient(0, FLOOR, 0, H); gg.addColorStop(0, '#c9b49a'); gg.addColorStop(1, '#e2d2bc'); ctx.fillStyle = gg; ctx.fillRect(-300, FLOOR, W + 600, H);
 }
 // ---------------------------------------------------------------- pool, popsicle, bike

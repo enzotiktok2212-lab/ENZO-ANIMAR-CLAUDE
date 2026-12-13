@@ -3,3 +3,5 @@ frames*/
 *.mp4
 index.html
 voice/narracao-original.*
+voice/raw.wav
+voice/voice_cut.wav

@@ -4,19 +4,19 @@
 //  the September supermarket full of Lebkuchen, the Virgo glyph, the parcel with the sweater and the note.
 // =====================================================================
 const SEP = '#2f6fd8', SEP2 = '#1f4fa8';
-const SP_AGE = { 0: 'small', 5: 'small', 7: 'small', 9: 'kid', 12: 'kid', 16: 'teen', 20: 'adult', 30: 'adult' };
+const JS_AGE = { 0: 'small', 5: 'small', 7: 'small', 9: 'kid', 12: 'kid', 16: 'teen', 20: 'adult', 30: 'adult' };
 const SEP_PATCH = (px, py) => { cbShape(cbP.ell(px, py, 20, 20), '#fff4e0', { flat: true, shade: 0, lw: 3 }); cbText('9', px, py + 9, 26, { color: SEP2, stroke: 0 }); };
-const SP = (age, o = {}) => ({ age: SP_AGE[age] || 'kid', skin: CB.skin.light, hair: { style: 'messy', color: '#b0522a' }, freckles: true, iris: '#3f7fd0', focus: 'sp',
+const JS = (age, o = {}) => ({ age: JS_AGE[age] || 'kid', skin: CB.skin.light, hair: { style: 'messy', color: '#b0522a' }, freckles: true, iris: '#3f7fd0', focus: 'sp',
   beard: age >= 30 ? '#9a4a26' : undefined, glasses: age >= 20 ? '#2a2a3a' : undefined,
   top: age >= 16 ? { type: 'jacket', color: SEP, inner: '#fff3c4' } : { type: 'hoodie', color: SEP, patch: SEP_PATCH },
   pants: age >= 16 ? '#2f3e55' : '#5a6f9e', shoes: age < 16 ? '#ffffff' : '#e8b850', key: 'sp' + age, ...o });
 const heroS = (x, y, s, P) => personAt(x, y, s, P);
 const XMAS = (o = {}) => ({ type: 'sweater', color: '#d8322c', ...o });
-const PAPA = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'short', color: '#7a3a1e' }, beard: '#7a3a1e', glasses: '#3a2a1a', iris: '#3f6a3a',
+const PAPA_S = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'short', color: '#7a3a1e' }, beard: '#7a3a1e', glasses: '#3a2a1a', iris: '#3f6a3a',
   top: XMAS(), pants: '#2f3e55', shoes: '#4a3428', key: 'papa', focus: 'papa', ...o });
-const MAMA = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'wavy', color: '#e0b060' }, lashes: true, iris: '#3f7fd0', earrings: '#ffd23f',
+const MAMA_S = (o = {}) => ({ age: 'adult', skin: CB.skin.light, hair: { style: 'wavy', color: '#e0b060' }, lashes: true, iris: '#3f7fd0', earrings: '#ffd23f',
   top: { type: 'gown', color: '#bfe3ff' }, key: 'mama', focus: 'mama', ...o });
-const FRAU = (o = {}) => ({ age: 'adult', skin: CB.skin.brown, hair: { style: 'afro', color: '#2a1a14' }, lashes: true, iris: '#4a2a1a', earrings: '#ffffff',
+const FRAU_S = (o = {}) => ({ age: 'adult', skin: CB.skin.brown, hair: { style: 'afro', color: '#2a1a14' }, lashes: true, iris: '#4a2a1a', earrings: '#ffffff',
   top: { type: 'gown', color: '#ffd0dc' }, key: 'frau', focus: 'frau', ...o });
 const sepBaby = (x, y, s, o = {}) => cbBaby(x, y, s, { blanket: o.blanket || '#bcd6ff', skin: CB.skin.light, eyes: o.eyes || 'happy', mouth: o.mouth || 'grin', bow: o.bow });
 
@@ -275,4 +275,56 @@ function cbSpekulatius(x, y, s = 1) {   // a box of Spekulatius biscuits with a 
   ctx.strokeStyle = '#a8662c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(0, -6); ctx.moveTo(-22, -40); ctx.lineTo(22, -12); ctx.moveTo(22, -40); ctx.lineTo(-22, -12); ctx.stroke();
   cbShape(cbP.rr(-48, 12, 96, 16, 0), '#ffd23f', { flat: true, shade: 0, lw: 2 });
   ctx.restore();
+}
+
+// the German flag, waving
+function cbFlagDE(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  cbLine([[0, -20], [0, 300]], { w: 10, c: '#8a6143' });
+  const wave = (u, v) => [u * 260, v * 160 + Math.sin(TT * 5 + u * 6) * 12 * u];
+  ['#1a1a1a', '#dd1f26', '#ffce00'].forEach((c, r) => { ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i <= 20; i++) ctx.lineTo(...wave(i / 20, r / 3)); for (let i = 20; i >= 0; i--) ctx.lineTo(...wave(i / 20, (r + 1) / 3)); ctx.fill(); });
+  ctx.beginPath(); for (let i = 0; i <= 20; i++) ctx.lineTo(...wave(i / 20, 0)); for (let i = 20; i >= 0; i--) ctx.lineTo(...wave(i / 20, 1)); ctx.closePath(); ctx.lineWidth = 5; ctx.strokeStyle = CB.line; ctx.stroke();
+  ctx.restore();
+}
+// the Wiesn: a Ferris wheel and beer tents at dusk, blue-and-white bunting, a Lebkuchenherz stand
+function setWiesn25(lt) {
+  L25(0.1, () => {
+    const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#5a6fd8'); g.addColorStop(0.55, '#ff9aa8'); g.addColorStop(1, '#ffd8a0'); ctx.fillStyle = g; ctx.fillRect(-400, -400, W + 800, FLOOR + 400);
+    // Ferris wheel
+    ctx.save(); ctx.translate(820, 520); ctx.lineWidth = 8; ctx.strokeStyle = '#f4f0ff'; ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 300, Math.sin(a) * 300); ctx.lineWidth = 4; ctx.stroke(); cbShape(cbP.rr(Math.cos(a) * 300 - 26, Math.sin(a) * 300, 52, 44, 10), ['#ff5f8f', '#ffd23f', '#5bc0ff', '#9be37a'][i % 4], { flat: true, shade: 0, lw: 3 }); }
+    ctx.restore(); cbShape(cbP.poly([[820, 520], [700, FLOOR - 200], [940, FLOOR - 200]]), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 6 });
+    // beer tents
+    for (const [tx, w, c] of [[-200, 620, '#ffffff'], [420, 520, '#ffffff']]) {
+      cbShape(cbP.rr(tx, FLOOR - 340, w, 340, 6), '#f6ead8', { bb: [FLOOR - 340, FLOOR], shade: 8 });
+      ctx.save(); ctx.beginPath(); ctx.rect(tx, FLOOR - 340, w, 120); ctx.clip(); for (let i = 0; i < w / 40; i++) { ctx.fillStyle = i % 2 ? '#2f6fd8' : '#ffffff'; ctx.beginPath(); ctx.moveTo(tx + i * 40, FLOOR - 340); ctx.lineTo(tx + i * 40 + 40, FLOOR - 340); ctx.lineTo(tx + i * 40 + 20, FLOOR - 220); ctx.fill(); } ctx.restore();
+      cbShape(cbP.poly([[tx - 20, FLOOR - 340], [tx + w / 2, FLOOR - 470], [tx + w + 20, FLOOR - 340]]), '#2f6fd8', { bb: [FLOOR - 470, FLOOR - 340], shade: 6 });
+      cbShape(cbP.rr(tx + w / 2 - 70, FLOOR - 170, 140, 170, 8), '#7a5638', { bb: [FLOOR - 170, FLOOR], shade: 6 });
+    }
+    const fg = ctx.createLinearGradient(0, FLOOR, 0, H); fg.addColorStop(0, '#d8c0a0'); fg.addColorStop(1, '#c0a480'); ctx.fillStyle = fg; ctx.fillRect(-400, FLOOR, W + 800, H);
+    haze25(FLOOR - 300, FLOOR, 0.2, '255,230,210');
+  }, 3, 'wiesnFar');
+  // blue-and-white bunting + string lights
+  cbLine([[-40, 260], [540, 330], [1120, 260]], { w: 4, curve: true });
+  for (let i = 0; i < 14; i++) { const u = (i + 0.5) / 14, px = -40 + 1160 * u, py = 260 + 4 * 70 * u * (1 - u); cbShape(cbP.poly([[px - 26, py], [px + 26, py], [px, py + 54]]), i % 2 ? '#2f6fd8' : '#ffffff', { flat: true, shade: 0, lw: 3 }); }
+  for (let i = 0; i < 18; i++) { const x = 30 + i * 60, on = (i + Math.floor(lt * 5)) % 3; cbGlow(x, 200 + Math.sin(i) * 12, 26, '#ffe7a0', on ? 0.9 : 0.3); }
+  // a Lebkuchenherz stand on the left (foreground)
+  L25(1.3, () => { cbShape(cbP.rr(-120, 760, 300, 420, 10), '#a0582a', { bb: [760, 1180], shade: 8 }); for (let i = 0; i < 4; i++) cbLebkuchenHerz(-40 + (i % 2) * 120, 860 + Math.floor(i / 2) * 170, 0.42, i); }, 0, 'wiesnStand');
+  vignette25(0.18);
+}
+// the supermarket in September: shelves full of Lebkuchen, Spekulatius and chocolate Santas
+function setXmasStore25(lt) {
+  L25(0.25, () => {
+    const g = ctx.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#fff4e6'); g.addColorStop(1, '#f6e2cc'); ctx.fillStyle = g; ctx.fillRect(-400, -400, W + 800, FLOOR + 400);
+    for (const sx of [-300, 720]) { cbShape(cbP.rr(sx, 260, 660, 760, 14), '#b98a5e', { bb: [260, 1020], shade: 8 });
+      for (let r = 0; r < 4; r++) { const y = 360 + r * 180; cbShape(cbP.rr(sx + 20, y + 70, 620, 18, 4), '#8a6143', { flat: true, shade: 0, lw: 3 });
+        for (let k = 0; k < 5; k++) { const x = sx + 80 + k * 125, q = (r + k) % 3; if (q === 0) cbLebkuchenHerz(x, y + 10, 0.4, r * 5 + k); else if (q === 1) cbSanta(x, y + 60, 0.65); else cbSpekulatius(x, y + 20, 0.75); } } }
+    cbShape(cbP.rr(330, 120, 420, 110, 16), '#d8322c', { bb: [120, 230], shade: 6 }); cbText('WEIHNACHTEN', 540, 196, 54, { color: '#fff', stroke: 0 });
+    const fg = ctx.createLinearGradient(0, FLOOR, 0, H); fg.addColorStop(0, '#e8dccb'); fg.addColorStop(1, '#d4c4ae'); ctx.fillStyle = fg; ctx.fillRect(-400, FLOOR, W + 800, H);
+    ctx.strokeStyle = 'rgba(120,90,60,0.18)'; ctx.lineWidth = 3; for (let i = -12; i < 14; i++) { ctx.beginPath(); ctx.moveTo(540 + i * 60, FLOOR); ctx.lineTo(540 + i * 200, H); ctx.stroke(); }
+    haze25(0, FLOOR, 0.14);
+  }, 3.5, 'xstoreFar');
+  shafts25(100, 120, 0.3, 3, 0.12);
+  L25(1.6, () => { cbSanta(1000, H - 260, 2.2); cbSanta(80, H - 230, 1.9); }, 9, 'xstoreFg');
+  vignette25(0.16);
 }

@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 82.3
+DUR = json.load(open('piece.json'))['format']['duration']
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -112,64 +112,83 @@ def END(sc, k=0):
     i = [j for j, b in enumerate(BEATS) if b['sc'] == sc][k]
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
-# 1 the hook: the zoom whoosh, mom rocking (cloth), the newborn's cry, the title pops, carnival rattle far away
+# 1 the hook: the zoom whoosh, the newborn's cry, mom rocking, the title pops
 place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15, buf=TRANS)
-for k in range(5): place('meta:CLOTHMvmt_ClothingMovement_OS_0' + ('1' if k % 2 else '3'), 0.25 + k * 0.6, -24, dur=0.5, fade_out=0.2, pan=(-0.3 if k % 2 else 0.3))
-place(N + 'magic-chime-sparkle', 0.1, -20, dur=1.0)
-for t0, pn in [(0.15, -0.35), (0.8, 0.35)]: place('pops/pluck-pop', t0, -18, pan=pn)
-place('pops/mouth-pop', W('hook', 'não') - 0.03, -15)
-place(H + 'baby-crying', 0.03, -4, start=1.80, dur=2.4, fade_out=0.35)
-place(C + 'party-rattle-noisemaker', 0.4, -27, dur=1.6, fade_in=0.3, fade_out=0.5, pan=0.4)
-# punch-in zooms: a short whoosh-hit on the word
-for sc, w in [('everyoneKnows', 'nome'), ('price900', 'novecentos'), ('moneyDouble', 'dobro'), ('twoGifts', 'dois')]:
-    place(WH + rng.choice(['air-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -12, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
-# 2 the promise: the mystery box shakes
-for k in range(3): place('impacts-hits/wood-knock-hit', B('promise') + 0.25 + k * 0.32, -20 - k, pan=(-0.2, 0.2)[k % 2])
-place(N + 'idea-ding', W('promise', 'vantagem') - 0.05, -17)
-# 3-5 carnival birth: horns + rattle + cheer, confetti in the hall, the doctor hands the baby (giggle + chime)
-place(C + 'party-horn-blower', W('bornCarnaval', 'Carnaval') - 0.1, -16); place(C + 'party-rattle-noisemaker', W('bornCarnaval', 'Carnaval') + 0.2, -21, dur=1.2, fade_out=0.4)
-place(L + 'outdoor-show-applause', B('bornCarnaval') + 0.1, -27, dur=END('bornCarnaval') - B('bornCarnaval'), fade_in=0.4, fade_out=0.4)
-place('pops/cork-pop-single', W('confettiHall', 'confete') - 0.05, -15); place(N + 'wind-chime-sparkle', W('confettiHall', 'confete') + 0.1, -20, dur=1.2)
-place(C + 'baby-giggle', W('confettiHall', 'sorrindo') - 0.1, -17, dur=1.0)
-place(N + 'success-chime', W('bestGift', 'presente') - 0.05, -17); place(C + 'party-horn-short', W('bestGift', 'Carnaval') + 0.05, -19)
-# age cards
+place(H + 'baby-crying', 0.03, -5, start=1.80, dur=2.2, fade_out=0.35)
+for k in range(4): place('meta:CLOTHMvmt_ClothingMovement_OS_0' + ('1' if k % 2 else '3'), 0.25 + k * 0.6, -24, dur=0.5, fade_out=0.2, pan=(-0.3 if k % 2 else 0.3))
+place('pops/pluck-pop', 0.05, -16); place('pops/mouth-pop', W('hook', 'September') - 0.03, -15); place(N + 'magic-chime-sparkle', W('hook', 'geboren'), -19, dur=1.0)
+# punch-ins on the key word: a short whoosh-hit
+for sc, w, k in [('born9', '9', 0), ('dadRush', 'Weihnachtspulli', 0), ('dadLift', 'Weihnachtsgeschenk', 0), ('momBlush', 'knallrot', 0), ('poolClosed', 'zugemacht', 0), ('threeParties', 'Samstag', 0), ('pony', 'Pony', 0),
+                 ('statistic', 'Statistik', 0), ('babiesDE', 'zweitausenddreihundert', 0), ('xmasStore', 'Lebkuchen', 0), ('lebkuchenCake', 'Lebkuchenherz', 0), ('virgo', 'Jungfrau', 0), ('classLaugh', 'kaputt', 0),
+                 ('xmasNight', 'Pulli', 0), ('ohNo', 'nein', 0), ('lebkuchenName', 'Namen', 0), ('parcelArrive', 'Paket', 0), ('parcelOpen', 'Weihnachtspulli', 0), ('goodNews', 'Vorteil', 0), ('gymnasium', 'Gymnasium', 0),
+                 ('cal9b', '9', 0), ('sweaterOn', 'Weihnachtspulli', 0), ('liftDaughter', 'Weihnachtsgeschenk', 0), ('wifeBlush', 'knallrot', 0)]:
+    try: place(WH + rng.choice(['air-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w, k) + 0.04, -14, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
+    except KeyError: pass
+# 2 the promise: the box shakes, the 16 lands
+for k in range(3): place('impacts-hits/wood-knock-hit', B('promise') + 0.25 + k * 0.3, -19 - k, pan=(-0.2, 0.2)[k % 2])
+place(C + 'record-scratch-short', W('promise', 'sechzehn') - 0.05, -17)
+# 3 born on the 9th: a soft chime + baby giggle
+place(N + 'success-chime', W('born9', '9') - 0.05, -16); place(C + 'baby-giggle', W('born9', 'Welt') + 0.1, -18, dur=1.0)
+# 4 Papa runs in: running steps, a door, the sweater (jingle)
+place('meta:FEETHmn_ShoeWoodRun_OS_01', W('dadRush', 'stürmt') - 0.1, -14, dur=1.0, fade_out=0.3); place('meta:DOORWood_FrontDoorOpen_OS_01', W('dadRush', 'stürmt') - 0.2, -16, dur=1.0)
+place(N + 'wind-chime-sparkle', W('dadRush', 'Weihnachtspulli'), -15, dur=1.2)
+# 5 the lift: horn + cheer + giggle
+place(C + 'party-horn-blower', W('dadLift', 'Unser') - 0.05, -15); place(L + 'small-audience-applause', W('dadLift', 'Weihnachtsgeschenk'), -21, dur=1.6, fade_out=0.5); place(C + 'baby-giggle', W('dadLift', 'hebt') + 0.2, -18, dur=1.0)
+# 6-7 Mama blushes (squeaky), the question (crickets)
+place(C + 'squeaky-toy-squeeze', W('momBlush', 'knallrot'), -16); place(H + 'surprised-wah-exclamation', W('momBlush', 'Mama') + 0.1, -21, dur=0.8)
+place(C + 'crickets-awkward-silence', B('whyLater') + 0.05, -20, dur=END('whyLater') - B('whyLater'), fade_out=0.3)
+# age cards: a pop + a different little sound each
 ages = [b['t'] for b in BEATS if b['sc'] == 'ageCard']
-for k, a in enumerate(ages): place('pops/pluck-pop', a + 0.06, -14, pan=(-0.3, 0.3)[k % 2])
-place(N + 'small-hand-bell', ages[0] + 0.05, -16, dur=1.0); place(C + 'party-horn-short', ages[1] + 0.12, -19); place(N + 'notification-ping-2', ages[2] + 0.1, -18); place(N + 'wind-chime-sparkle', ages[3] + 0.05, -17, dur=1.0)
-place('pops/cork-pop-single', W('ageCard', 'prometi', 3) - 0.05, -14); place(N + 'magic-chime-sparkle', W('ageCard', 'prometi', 3) + 0.05, -18, dur=1.0)
-# 6: school bell, forty popsicles (cooler lid + plastic), everybody shouts DUDA (cheer)
-place(N + 'small-hand-bell', B('kibonClass') + 0.1, -20, dur=0.8); place('meta:PLASImpt_PlasticObjOnMetalDrop_OS_01', W('kibonClass', 'quarenta') - 0.05, -16)
-for k in range(4): place('meta:PLASImpt_PlasticCupDrop_OS_01', W('kibonClass', 'Kibon') + k * 0.2, -24 - k, pan=-0.3 + k * 0.2)
-place(L + 'teens-cheering-yeah', W('everyoneKnows', 'sabe') - 0.1, -18, dur=1.4, fade_out=0.4)
-# 11: no homework (paper tear), pool all day (splash + giggles), the August friend's test (ticks + sigh)
-place('typing-paper/paper-tear', W('poolDay', 'dever') - 0.05, -16)
-place(C + 'big-water-splash', W('poolDay', 'piscina') - 0.1, -14); place(NW + 'small-water-splash', W('poolDay', 'inteiro'), -19, pan=0.3)
-place(L + 'toddler-giggle', W('poolDay', 'inteiro') + 0.2, -22, dur=1.0)
-for k in range(int((END('augustQuiz') - B('augustQuiz')) / 0.3)): place('ui-clicks/ui-scroll-tick', B('augustQuiz') + 0.1 + k * 0.3, -22)
-place(H + 'nose-sigh', W('augustQuiz', 'prova') + 0.2, -15)
-# 18: the trip plan (map rustle), R$ 900 (record scratch + register), next week (page turn), Azul 420 (plane whoosh, ding, cheer)
-place('typing-paper/map-paper-rustle', B('tripPlan') + 0.15, -18, dur=1.2)
-place(M + 'cash-register-beep', W('price900', 'custa') - 0.05, -14); place(C + 'record-scratch-short', W('price900', 'reais') - 0.05, -16)
-place('typing-paper/book-page-flip', W('nextWeek', 'semana') - 0.1, -15); place(N + 'idea-ding', W('nextWeek', 'seguinte') - 0.05, -18)
-place(WH + 'metal-tube-whoosh-deep', W('azulFlight', 'voa') - 0.2, -14, dur=1.2, fade_out=0.4); place(M + 'cash-register-scan-beep', W('azulFlight', 'quatrocentos') - 0.05, -14)
-place(L + 'teens-cheering-yeah', W('azulFlight', 'vinte') + 0.05, -20, dur=1.0, fade_out=0.3)
-# the fact: shortest month (crickets), the Roman calendar (pages + wind), leftover days (coins of days), 29 (sparkle)
-place(N + 'idea-ding', W('whyShort', 'motivo') - 0.05, -16)
-for k in range(3): place('typing-paper/page-turn', W('romanCal', 'romano') - 0.2 + k * 0.3, -19, dur=0.3)
-place(NW + 'strong-wind', W('romanCal', 'inverno') - 0.1, -24, dur=1.6, fade_in=0.3, fade_out=0.5); place(H + 'teeth-chattering-cold', W('romanCal', 'inverno') + 0.3, -22, dur=1.0)
-for k in range(3): place('pops/drop-pop', W('leftovers', 'sobraram') - 0.3 + k * 0.15, -18, pan=-0.3 + k * 0.3)
-place('meta:UIMisc_BelltreeUp_OS_01', W('leap29', '29') - 0.1, -15); place(N + 'magic-chime-sparkle', W('leap29', 'chance') + 0.1, -18, dur=1.0)
-# 20: the sale (shop door chime + walla), double money (coins), the sneaker 500 -> 250 (register), two gifts (bags rustle + victory)
-place(N + 'shop-door-chime', B('saleSign') + 0.1, -16); place(L + 'busy-room-walla', B('saleSign') + 0.2, -28, dur=END('saleSign') - B('saleSign'), fade_in=0.3, fade_out=0.4)
-place(N + 'counter-bell-ding', W('saleSign', 'liquidação') - 0.05, -17)
-coin(W('moneyDouble', 'dinheiro') - 0.05, -16); place(M + 'coins-falling', W('moneyDouble', 'dobro') - 0.05, -15)
-place(M + 'cash-register-scan-beep', W('sneaker', 'quinhentos') - 0.05, -15); place(M + 'cash-register-beep', W('sneaker', 'duzentos') - 0.05, -14); place(C + 'squeaky-toy-squeeze', W('sneaker', 'cinquenta') + 0.15, -22)
-place('typing-paper/map-paper-rustle', W('twoGifts', 'dois') - 0.1, -17, dur=0.8); place('meta:MUSCStngr_VictoryMallet_OS_01', W('twoGifts', 'um') + 0.2, -18, dur=1.0)
-# the beach (waves bed), the question
-place(N + 'wind-chime-sparkle', W('shortSweet', 'aproveita') - 0.1, -17, dur=1.2)
+for k, a in enumerate(ages): place('pops/pluck-pop', a + 0.06, -13, pan=(-0.3, 0.3)[k % 2])
+for a, nm in zip(ages, [N + 'small-hand-bell', C + 'record-scratch-short', N + 'notification-ping-2', N + 'idea-ding', 'impacts-hits/soft-thud-impact', C + 'stadium-air-horn-blast', H + 'nose-sigh', N + 'wind-chime-sparkle']): place(nm, a + 0.12, -17, dur=1.0, fade_out=0.3)
+# 5: Freibad — splash of hope, the padlock clanks, then wind and rain (summer over)
+place(C + 'big-water-splash', B('ageCard', 0) + 0.5, -19, dur=1.0)
+place('meta:PLASImpt_PlasticObjOnMetalDrop_OS_01', W('poolClosed', 'zugemacht') - 0.05, -13); place('impacts-hits/wood-knock-hit', W('poolClosed', 'gestern'), -17)
+place(NW + 'strong-wind', B('summerOver'), -22, dur=END('summerOver') - B('summerOver'), fade_in=0.2, fade_out=0.4); place(NW + 'heavy-summer-rain', B('summerOver') + 0.2, -26, dur=END('summerOver') - B('summerOver'), fade_in=0.3, fade_out=0.4)
+# 7: three birthdays (party horns), Saturday (record scratch), alone (crickets), the pony (whinny → toy + cheer)
+for k in range(3): place(C + 'party-horn-short', B('weekCal') + 0.1 + k * 0.35, -20, pan=-0.4 + k * 0.4)
+place('typing-paper/page-turn', W('weekCal', 'Woche') - 0.1, -17)
+for k in range(3): place('pops/drop-pop', B('threeParties') + 0.05 + k * 0.25, -16, pan=-0.4 + k * 0.4)
+place(C + 'record-scratch-short', W('threeParties', 'Samstag') - 0.05, -14)
+place(C + 'crickets-awkward-silence', B('aloneParty') + 0.1, -18, dur=END('aloneParty') - B('aloneParty'), fade_out=0.3); place(C + 'cartoon-tiptoe-woodblock', W('aloneParty', 'wohin'), -20, dur=0.8)
+place(C + 'cartoon-spring-twang-long', W('pony', 'Pony') - 0.15, -16, dur=1.0); place(L + 'teens-cheering-yeah', W('pony', 'Pony') + 0.1, -16, dur=1.5, fade_out=0.4); place(C + 'party-rattle-noisemaker', W('pony', 'Pony') + 0.3, -22, dur=1.2, fade_out=0.4)
+# the facts: bars grow (ticks), Statistik (ding), babies (giggles), 2.300 (register), every day (bell)
+for k in range(8): place('ui-clicks/ui-scroll-tick', B('statistic') + 0.25 + k * 0.1, -22)
+place(N + 'idea-ding', W('statistic', 'Statistik') - 0.05, -14)
+place(L + 'baby-amused-giggle', B('babiesDE') + 0.2, -21, dur=1.4, fade_out=0.4); place(L + 'toddler-giggle', W('babiesDE', 'Babys'), -22, dur=1.0)
+place(M + 'cash-register-scan-beep', W('babiesDE', 'zweitausenddreihundert') - 0.05, -15); place(N + 'counter-bell-ding', W('babiesDE', 'Jeden') - 0.05, -15)
+# 9: the shop door, Lebkuchen (surprised wah + sleigh-like chime), the heart drops on the cake (boing)
+place(N + 'shop-door-chime', B('xmasStore') + 0.05, -16); place(L + 'busy-room-walla', B('xmasStore') + 0.1, -28, dur=END('xmasStore') - B('xmasStore'), fade_in=0.3, fade_out=0.4)
+place(H + 'surprised-wah-exclamation', W('xmasStore', 'Lebkuchen') - 0.05, -14, dur=0.9); place(N + 'magic-chime-sparkle', W('xmasStore', 'Spekulatius'), -18, dur=1.0)
+place(C + 'cartoon-spring-twang-long', W('lebkuchenCake', 'Lebkuchenherz') - 0.45, -16, dur=1.0); place(H + 'nose-sigh', W('lebkuchenCake', 'Lebkuchenherz') + 0.5, -15)
+# 12: the Virgo neon (buzz → sparkle), the class laughs
+place('meta:UIMisc_BelltreeUp_OS_01', B('virgo') + 0.05, -15); place('meta:VOXLaff_Female01Laugh_OS_01', B('classLaugh') + 0.2, -16, dur=1.5, fade_out=0.4)
+place(L + 'small-audience-applause', W('classLaugh', 'lacht') - 0.1, -22, dur=1.3, fade_out=0.4); place(L + 'teens-cheering-yeah', W('classLaugh', 'kaputt'), -20, dur=1.0)
+# 16: pages flip back, December (fireplace + bell), oh no (record scratch + gulp)
+for k in range(9): place('typing-paper/page-turn', B('countBack') + 0.1 + k * 0.19, -21 - (k % 2), dur=0.25, pan=-0.2 + (k % 3) * 0.2)
+place(NW + 'fireplace-crackling', B('xmasNight'), -22, dur=END('xmasNight') - B('xmasNight'), fade_in=0.2, fade_out=0.3); place(N + 'small-hand-bell', W('xmasNight', 'Weihnachten') - 0.05, -18, dur=1.0)
+place(C + 'record-scratch-short', B('ohNo') + 0.02, -12); place(H + 'surprised-wah-exclamation', W('ohNo', 'nein'), -16, dur=0.8)
+# 18: the Wiesn — a cheering crowd, a brass-like horn, clinking glasses; the heart with your name (sparkle + aww)
+place(L + 'big-crowd-applause', B('oktoberfest'), -22, dur=END('oktoberfest') - B('oktoberfest'), fade_in=0.2, fade_out=0.4); place('doors-household/glass-clink-cheers', W('oktoberfest', 'Oktoberfest'), -14)
+place(L + 'teens-cheering-yeah', W('oktoberfest', 'Oktoberfest') + 0.15, -17, dur=1.2, fade_out=0.3)
+place(N + 'magic-chime-sparkle', W('lebkuchenName', 'Namen') - 0.05, -14, dur=1.0); place(C + 'kiss-smooch', W('lebkuchenName', 'Namen') + 0.5, -20)
+# 20: the doorbell, the parcel thud, box open (cardboard/paper), the note (paper), the hug (aww + chime)
+place(N + 'doorbell-ding-dong', B('parcelArrive') + 0.1, -13); place('impacts-hits/soft-thud-impact', W('parcelArrive', 'Paket') + 0.1, -13)
+place('typing-paper/paper-tear', B('parcelOpen') + 0.05, -15); place(N + 'wind-chime-sparkle', W('parcelOpen', 'Weihnachtspulli') - 0.1, -16, dur=1.0); place('typing-paper/map-paper-rustle', W('parcelOpen', 'Zettel') - 0.1, -17, dur=0.8)
+place('meta:OBJBook_BookOpen_OS_01', B('note') + 0.02, -17)
+place(N + 'success-chime', W('loveSept', 'liebst') - 0.05, -15)
+# the advantage: victory, the date, the crown, the recommendation (stamp + applause)
+place('meta:MUSCStngr_VictoryMallet_OS_01', W('goodNews', 'Vorteil') - 0.05, -14, dur=1.2)
+place('typing-paper/book-page-flip', B('stichtag') + 0.1, -17); place(N + 'confirmation-ding', W('stichtag', 'Juni') - 0.05, -15)
+place('meta:UIMisc_BelltreeUp_OS_01', W('oldest', 'Ältesten') - 0.1, -15)
+place('impacts-hits/wood-knock-hit', W('gymnasium', 'Empfehlung') - 0.1, -14); place(L + 'small-audience-applause', W('gymnasium', 'Gymnasium'), -18, dur=1.4, fade_out=0.4)
+# 30: the calendar 9 again, the sweater (jingle), the lift (horn + cheer + giggle), the wife blushes, the question (clicks + ping)
+place(N + 'success-chime', W('cal9b', '9') - 0.05, -15); place(N + 'wind-chime-sparkle', W('sweaterOn', 'Weihnachtspulli') - 0.1, -14, dur=1.2)
+place(C + 'party-horn-blower', W('liftDaughter', 'Unser') - 0.05, -15); place(L + 'outdoor-show-applause', W('liftDaughter', 'Weihnachtsgeschenk'), -20, dur=1.8, fade_out=0.5); place(C + 'baby-giggle', W('liftDaughter', 'hebst') + 0.2, -18, dur=1.0)
+place(C + 'squeaky-toy-squeeze', W('wifeBlush', 'knallrot'), -15); place('meta:VOXLaff_Female01Laugh_OS_01', W('wifeBlush', 'knallrot') + 0.4, -18, dur=1.2, fade_out=0.3)
 t = B('question')
 for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.06, -20, pan=-0.3 + (k % 3) * 0.3)
-place(N + 'notification-ping-2', W('question', 'Comenta') - 0.05, -14)
+place(N + 'notification-ping-2', t + 0.9, -14)
 
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()

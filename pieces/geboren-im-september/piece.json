@@ -1,12 +1,12 @@
 {
-  "name": "nascer-em-fevereiro",
-  "title": "Nascer em fevereiro não é tão ruim assim",
+  "name": "geboren-im-september",
+  "title": "Warum es blöd ist, im September geboren zu sein",
   "format": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 108.33,
-    "frames": 3250
+    "duration": 114.8,
+    "frames": 3444
   },
   "storyFormat": "beat-cut on the voice (a cut every ~1.25s, a different transition + sound on every cut)",
   "style": "chibi",
@@ -27,6 +27,7 @@
     "src/props-aries.js",
     "src/sets25.js",
     "src/props-fevereiro.js",
+    "src/props-september.js",
     "src/scenes.js",
     "src/timeline.js",
     "kit/morph.js",

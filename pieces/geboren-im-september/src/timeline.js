@@ -4,15 +4,19 @@
 //  each cut its own transition (src/render.js) and sound (src/score.js).
 // =====================================================================
 // [first word of the action (searched after the previous action), scene, params]
-const AGE = (n, c1) => ({ title: n + ' ANOS', age: n, c1 });
+const AGE = (n, c1, o = {}) => ({ title: n + ' JAHRE', age: n, c1, ...o });
 const BEAT_WORDS = [
-  ['Nascer', 'hook'], ['E', 'promise'], ['Você', 'bornCarnaval'], ['Tem', 'confettiHall'], ['melhor', 'bestGift'],
-  ['Aos', 'ageCard', AGE(6, '#8e5bd9')], ['Sua', 'kibonClass'], ['e', 'everyoneKnows'],
-  ['Aos', 'ageCard', AGE(11, '#1f8fcf')], ['Sem', 'poolDay'], ['enquanto', 'augustQuiz'],
-  ['Aos', 'ageCard', AGE(18, '#ff9f43')], ['a', 'tripPlan'], ['mas', 'price900'], ['Então', 'nextWeek'], ['e', 'azulFlight'],
-  ['E', 'whyShort'], ['no', 'romanCal'], ['Quando', 'leftovers'], ['E', 'leap29'],
-  ['Aos', 'ageCard', AGE(20, '#e0403a')], ['fevereiro', 'saleSign'], ['Então', 'moneyDouble'], ['aquele', 'sneaker'], ['Enquanto', 'twoGifts'],
-  ['Fevereiro', 'shortSweet'], ['E', 'question'],
+  ['Warum', 'hook'], ['Und', 'promise'], ['Du', 'born9'], ['Und', 'dadRush'], ['hebt', 'dadLift'], ['Mama', 'momBlush'], ['Warum', 'whyLater'],
+  ['Mit', 'ageCard', AGE(5, '#1f8fcf')], ['Aber', 'poolClosed'], ['denn', 'summerOver'],
+  ['Und', 'ageCard', AGE(7, '#e0403a', { sub: 'NOCH SCHLIMMER', subAt: 'schlimmer', mood: { eyes: 'wide', mouth: 'o', arms: ['cheek', 'cheek'] } })], ['Drei', 'weekCal'], ['Drei', 'threeParties'], ['Und', 'aloneParty'], ['Zu', 'pony'],
+  ['Und', 'statistic'], ['In', 'babiesDE'],
+  ['Mit', 'ageCard', AGE(9, '#c0703a')], ['Doch', 'xmasStore'], ['also', 'lebkuchenCake'],
+  ['Mit', 'ageCard', AGE(12, '#8e5bd9')], ['Jungfrau', 'virgo'], ['Und', 'classLaugh'],
+  ['Mit', 'ageCard', AGE(16, '#2f8a4a', { sub: 'DER MOMENT…', subAt: 'Moment', mood: { eyes: 'open', mouth: 'flat', arms: ['chin', 'down'] } })], ['Du', 'countBack'], ['Dezember', 'xmasNight'], ['Oh', 'ohNo'],
+  ['Aber', 'ageCard', AGE(18, '#2f6fd8', { sub: 'AUF DER WIESN!', subAt: 'Wiesn' })], ['Die', 'oktoberfest'], ['und', 'lebkuchenName'],
+  ['Mit', 'ageCard', AGE(20, '#5a6fb8', { sub: 'ALLEIN', subAt: 'allein', subBg: '#ffffff', mood: { eyes: 'teary', mouth: 'frown', arms: ['down', 'down'] } })], ['Bis', 'parcelArrive'], ['Darin', 'parcelOpen'], ['Immer', 'note'], ['Und', 'loveSept'],
+  ['Und', 'goodNews'], ['In', 'stichtag'], ['also', 'oldest'], ['und', 'gymnasium'],
+  ['Mit', 'ageCard', AGE(30, '#d8322c')], ['an', 'cal9b'], ['Und', 'sweaterOn'], ['Du', 'liftDaughter'], ['Und', 'wifeBlush'], ['Und', 'question'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -35,7 +39,7 @@ const BRIDGES = [];
 const TRANS_TYPES = ['zoom', 'whipL', 'flash', 'spin', 'slideUp', 'iris', 'glitch', 'whipR', 'star', 'wipe', 'bounce', 'zoomOut', 'slideDown', 'heart', 'radial', 'flip', 'drop', 'blinds'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-fev'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-sep'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -46,10 +50,10 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Hook + promise + birth', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 6)[0] },
-    { name: '2 Growing up (school, pool, trip)', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[1] === 'whyShort')[0] },
-    { name: '3 Why February is short', role: 'journey', t0: BEAT_SRC.find((b) => b[1] === 'whyShort')[0], t1: BEAT_SRC.find((b) => b[2].age === 20)[0] },
-    { name: '4 The promised advantage', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 20)[0], t1: DURATION },
+    { name: '1 Hook + birth', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 5)[0] },
+    { name: '2 Childhood (pool, pony, Lebkuchen, Virgo)', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 5)[0], t1: BEAT_SRC.find((b) => b[2].age === 16)[0] },
+    { name: '3 The promise kept, the Wiesn, the parcel', role: 'turn', t0: BEAT_SRC.find((b) => b[2].age === 16)[0], t1: BEAT_SRC.find((b) => b[1] === 'goodNews')[0] },
+    { name: '4 The advantage + the circle', role: 'gift', t0: BEAT_SRC.find((b) => b[1] === 'goodNews')[0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),

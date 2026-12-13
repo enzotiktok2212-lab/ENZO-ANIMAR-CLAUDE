@@ -66,9 +66,11 @@ def temp():
 def align(audio):
     from faster_whisper import WhisperModel
     wav = os.path.join(ROOT, 'voice/voice.wav')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', audio, '-ac', '1', '-ar', '44100', wav], check=True)
+    if os.path.abspath(audio) != os.path.abspath(wav): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', audio, '-ac', '1', '-ar', '44100', wav], check=True)
     model = WhisperModel(os.environ.get('WHISPER', 'medium'), device='cpu', compute_type='int8')
-    segs, _ = model.transcribe(wav, language='de', word_timestamps=True, initial_prompt=SCRIPT[:800])
+    import numpy as np
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    segs, _ = model.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768, language='de', word_timestamps=True, initial_prompt=SCRIPT[:800])
     heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
     a, b = [norm(t) for t in TOKENS], [norm(h[0]) for h in heard]
     times = [None] * len(TOKENS)

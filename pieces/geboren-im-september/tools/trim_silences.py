@@ -18,7 +18,7 @@ for a,b in keep:
     seg=x[int(a*sr):int(b*sr)].copy(); seg[:fade]*=np.linspace(0,1,fade); seg[-fade:]*=np.linspace(1,0,fade); out.append(seg)
 y=np.concatenate(out); sf.write('voice_cut.wav',y,sr)
 # then 7% faster, pitch and formants kept (rubberband): the gestures stay, the pace gets lively
-import subprocess; TEMPO=1.07
+import subprocess; TEMPO=1.10
 subprocess.run(['ffmpeg','-v','error','-y','-i','voice_cut.wav','-af',f'rubberband=tempo={TEMPO}:pitchq=quality:formant=preserved','voice.wav'],check=True)
 print('in',round(dur,2),'cut',round(len(y)/sr,2),'out',round(len(y)/sr/TEMPO,2),'cuts',cuts)
 json.dump({'keep':keep,'tempo':TEMPO},open('keep.json','w'))
