@@ -58,7 +58,7 @@ shot(108.40, 'W', null, L => { nacht(L, 'reach', { grabR: 0 }); const h = handR(
 shot(109.61, 'C', 'slow', L => { const k = easeInOut(clamp(L.lt / .8)); nacht(L, 'blow', { aRx: lerp(1.0, 1.7, k), aRe: lerp(1.0, 2.1, k), glow: 7 }); SW(L, { h: 30, r: 30 }); const h = HEADP(); orbit(h.clone().add(V(0, -5, 0)), lerp(34, 22, easeIn(L.k)), -.2, 0, 46); sh(h, 30); }, [[0, 'wood_creak', .5]]);
 // 85 «Jonas drehte sich in der Luft um und»: Jonas se gira en el aire, lento, en medio del enjambre
 shot(110.81, 'S', null, L => { nacht(L); const a = lerp(0, PI, easeInOut(clamp(L.lt / 1))); fly(jonas, L, 6, 24, 20, a + PI / 2, { amp: .6 }); cara(jonas, L.T, { eyes: 'normal', mouth: 'grin', noBlink: true }); SW(L, { n: 14 });
-  orbit(V(6, 25, 20), 14, 2.6, -.05, 46); sh(V(6, 20, 20), 24); }, [[0, 'whoosh_soft', .45], [.3, 'feathers', .35]]);
+  orbit(V(6, 25, 20), 14, .7, -.05, 46); sh(V(6, 20, 20), 24); }, [[0, 'whoosh_soft', .45], [.3, 'feathers', .35]]);
 // 86 «sah mich direkt an. Immer noch»: golpe: Jonas mira directo a cámara
 shot(112.17, 'C', 'punch', L => { nacht(L); fly(jonas, L, 6, 24, 20, PI * .1, { amp: .5, bob: .1 }); cara(jonas, L.T, { eyes: 'wide', mouth: 'grin', noBlink: true }); onFace(jonas, 3.4, 0, 0, 40, L.k); sh(V(6, 20, 20), 14); }, [[0, 'braam_short', .5], [.2, 'heartbeat', .4]]);
 // 87 «lächelnd. Dann pfiff der»: contraplano: Mats tras el puesto, tapándose la boca, aterrado

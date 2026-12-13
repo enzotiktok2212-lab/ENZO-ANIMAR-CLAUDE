@@ -39,7 +39,7 @@ shot(54.97, 'Z', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'loo
   orbit(V(GWX + 2, 4.5, WZ + 3), lerp(17, 15, L.k), .5, .12, 46); sh(V(GWX, 0, WZ), 24); }, [[0, 'drum', .35], [.3, 'hum_glow', .4]]);
 // 43 «fliegen, also sprang er in»: recuerdo: Jonas de pequeño salta de la cama con los brazos abiertos, como un avión
 shot(56.24, 'F', null, L => { drinnen('ZJ', L); const k = clamp((L.lt - .2) / .7); const p = arc([ZJX - 8, 3.4, -4], [ZJX + 1, 0, 2], 2.2, k); put(jonas, p.x, p.y, p.z, .9); jonas.blob.visible = k >= 1; actuar(jonas, L.lt, [[0, { aLz: 1.4, aRz: 1.4, aLx: .2, aRx: .2, lLx: .3, lRx: -.3, lean: .2 }]], { T: L.T, weight: false }); cara(jonas, L.T, { expr: 'joy' });
-  orbit(V(ZJX - 3, 4, -1), lerp(16, 14, L.k), .5, .2, 48); sh(V(ZJX - 3, 0, -2), 18); }, [[.2, 'jump', .5], [.85, 'land', .45], [.3, 'kids_laugh', .35]]);
+  orbit(V(ZJX - 5, 4, -2), lerp(12, 11, L.k), .5, .2, 50); sh(V(ZJX - 3, 0, -2), 18); }, [[.2, 'jump', .5], [.85, 'land', .45], [.3, 'kids_laugh', .35]]);
 // 44 «den goldenen Brunnen. Einen Moment»: Jonas salta al pozo dorado, de cabeza, con los brazos arriba
 shot(57.41, 'I', null, L => { platz(L, { dusk: 1, fest: 1 }); sprungRein(jonas, 'g', .4, L, .1, { expr0: 'smile', expr: 'joy' }); notes(V(GWX, 5, WZ), L.T, 4, .7);
   orbit(V(GWX, 4, WZ), lerp(18, 15, L.k), 2.2, .35, 46); sh(V(GWX, 0, WZ), 24); }, [[.1, 'jump', .5], [.55, 'splash', .6]]);
@@ -49,9 +49,9 @@ shot(58.72, 'S', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'loo
 // 46 «mit zwei riesigen Flügeln auf dem»: golpe: Jonas sale disparado con dos alas enormes abiertas
 shot(60.32, 'C', 'punch', L => { platz(L, { dusk: 1, fest: 1 }); rausFlug(jonas, L, 0, { y0: 2, v: 10, drag: 1 }); jonas.wing.root.scale.setScalar(1.35); rings(V(GWX, 6, WZ), clamp(L.lt / .5), '255,214,90'); badge3('num', '2', V(GWX, 16 + L.lt * 9, WZ), clamp((L.lt - .3) / .3), .8);
   orbit(V(GWX, 9 + L.lt * 9, WZ), 16, .2, -.05, 50); sh(V(GWX, 5, WZ), 24); }, [[0, 'whoosh_magic', .65], [.1, 'feathers', .55], [.3, 'cheer', .4]]);
-// 47 «Rücken. Er flog über die Kirche,»: Jonas vuela por encima del campanario de la iglesia
-shot(61.54, 'W', null, L => { platz(L, { dusk: 1, hirte: false }); const x = lerp(-128, -96, L.k); fly(jonas, L, x, 58, -146, PI / 2 + .1, { amp: 1.2, speed: 9 }); cara(jonas, L.T, { expr: 'joy' });
-  cam([x + 10, 62, -112], [x - 2, 48, -150], 50); sh(V(-110, 0, -150), 60); }, [[0, 'wind', .55], [.3, 'bells', .5], [.5, 'feathers', .3]]);
+// 47 «Rücken. Er flog über die Kirche,»: Jonas pasa volando por encima de la torre del reloj
+shot(61.54, 'W', null, L => { platz(L, { dusk: 1, hirte: false }); const x = lerp(-14, 10, L.k); fly(jonas, L, x, 62, -70, PI / 2 + .1, { amp: 1.2, speed: 9 }); cara(jonas, L.T, { expr: 'joy' });
+  cam([x + 3, 44, -26], [x * .3, 52, -80], 56); sh(V(0, 0, -80), 60); }, [[0, 'wind', .55], [.3, 'bells', .5], [.5, 'feathers', .3]]);
 // 48 «über den Marktplatz und über unser»: picado: Jonas cruza la plaza por encima de los puestos y del Pastor
 shot(63.06, 'R', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: -.3 }) }); const z = lerp(30, -2, L.k); fly(jonas, L, 4, 62, z, PI, { amp: 1.1 }); cara(jonas, L.T, { expr: 'joy' }); crowdAt(L, 0, 28, 14, 6, 24, 15, { mode: 'wave', face: V(4, 62, z), full: true }); alasOn();
   cam([10, 76, z + 22], [4, 50, z - 4], 50); sh(V(0, 0, 10), 80); }, [[0, 'whoosh', .5], [.3, 'cheer', .4]]);
