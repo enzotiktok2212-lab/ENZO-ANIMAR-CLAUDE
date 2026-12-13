@@ -12,7 +12,7 @@ function finishCover() { while (POST.length) POST.shift()(); clearFaces(); grade
 // 1: la cumbre a pleno sol: entre muchas Papa Fritas normales, UNA dorada con rayos (círculo rojo); yo al lado, alucinando. «IN DIESER STADT · 1 MILLIARDE $»
 // 1: atardecer: el Pastor gigante se inclina con los ojos encendidos sobre Mats, de pie entre el pozo dorado (luz) y el negro. «IN DIESER STADT · ZWEI BRUNNEN»
 // 2: noche: el enjambre de vecinos con alas gira alrededor del Pastor; el pozo dorado abre su boca de dientes y se traga a uno. «IN DIESER STADT · SEINE HERDE»
-const CY = +(QS.get('cy') ?? 22), CZ = +(QS.get('cz') ?? 54), TY = +(QS.get('ty') ?? 27), FV = +(QS.get('fv') ?? 78), CY2 = +(QS.get('cy2') ?? 20), CZ2 = +(QS.get('cz2') ?? 50), TY2 = +(QS.get('ty2') ?? 31), FV2 = +(QS.get('fv2') ?? 76);
+const CY = +(QS.get('cy') ?? 22), CZ = +(QS.get('cz') ?? 54), TY = +(QS.get('ty') ?? 29.5), FV = +(QS.get('fv') ?? 106), CY2 = +(QS.get('cy2') ?? 20), CZ2 = +(QS.get('cz2') ?? 50), TY2 = +(QS.get('ty2') ?? 31.5), FV2 = +(QS.get('fv2') ?? 104);
 window.renderCover = async v => { for (const f of ['Rammetto', 'Carter']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
   const T = 47.4, L = { T, lt: .5, k: .5, t0: 47, t1: 48, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); BIRDSON = 0; DOF = 0;
   HI.crook.visible = false;
@@ -20,12 +20,12 @@ window.renderCover = async v => { for (const f of ['Rammetto', 'Carter']) await 
     put(ich, 0, 0, 10, 0); actuar(ich, 0, [[0, 'recoil']], { T }); cara(ich, T, { expr: 'terror', noBlink: 1 }); FACES.push(ich);
     cam([0, CY, CZ], [0, TY, 0], FV); sh(V(0, 0, 4), 70);
     finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0;
-    strokeTxt('IN DIESER STADT', W / 2, H * .055, 68, 'Rammetto', ['#ffffff', '#ffeec0'], '#1a0e00', 20, -.02);
-    strokeTxt('ZWEI BRUNNEN', W / 2, H * .118, 98, 'Rammetto', ['#fff6a0', '#ffc81a', '#e08a00'], '#2a1400', 24, .02);
-    tagBox('…aus dem schwarzen kam keiner zurück', W / 2, H * .945, 44, '#111118', '#ffffff', -.02);
+    strokeTxt('IN DIESER STADT', W / 2, H * .155, 66, 'Rammetto', ['#ffffff', '#ffeec0'], '#1a0e00', 20, -.02);
+    strokeTxt('ZWEI BRUNNEN', W / 2, H * .215, 96, 'Rammetto', ['#fff6a0', '#ffc81a', '#e08a00'], '#2a1400', 24, .02);
+    tagBox('…aus dem schwarzen kam keiner zurück', W / 2, H * .835, 44, '#111118', '#ffffff', -.02);
   } else { platz(L, { night: 1, pose: hirtP(T, 'look', { headX: .35, glow: 13, jaw: .2 }) }); HI.crook.visible = false; EX.slice(0, 12).forEach((c, i) => { const sd = i % 2 ? 1 : -1, k = Math.floor(i / 2); fly(c, L, sd * (15 + (k % 3) * 4.5), 12 + k * 5.2, -12 + (k % 2) * 6, sd > 0 ? -PI / 2 - .3 : PI / 2 + .3, { amp: 1 }); cara(c, T + i, { eyes: 'normal', mouth: 'grin', noBlink: 1 }); });
     cam([0, CY2, CZ2], [0, TY2, 0], FV2); sh(V(0, 20, -6), 70);
     finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0;
-    strokeTxt('IN DIESER STADT', W / 2, H * .055, 68, 'Rammetto', ['#ffffff', '#e0e4ff'], '#0a0a20', 20, -.02);
-    strokeTxt('SEINE HERDE', W / 2, H * .118, 106, 'Rammetto', ['#ff8a7a', '#e8141e', '#a00010'], '#2a0004', 24, .02);
-    tagBox('…und alle lächelten', W / 2, H * .945, 50, '#ffd21a', '#1a1200', .02); } };
+    strokeTxt('IN DIESER STADT', W / 2, H * .155, 66, 'Rammetto', ['#ffffff', '#e0e4ff'], '#0a0a20', 20, -.02);
+    strokeTxt('SEINE HERDE', W / 2, H * .215, 104, 'Rammetto', ['#ff8a7a', '#e8141e', '#a00010'], '#2a0004', 24, .02);
+    tagBox('…und alle lächelten', W / 2, H * .855, 50, '#ffd21a', '#1a1200', .02); } };

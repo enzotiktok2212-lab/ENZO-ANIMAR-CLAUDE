@@ -4,3 +4,4 @@
 - 13-12-2026: Pastor rediseñado (más aterrador: cabeza de saco alargada y manchada, sin nariz, ojos = nidos hundidos con un punto pálido, boca cosida, dedos de ramas, sombrero puntiagudo, escala 1,2). Pozos sin tejadito (tapaba los saltos) y sin niebla de bolas.
 - 13-12-2026: 155 planos (a.js 0–40 s, b.js 40–86, c.js 86–138, d.js 138–202,3), ~1,3 s por plano, 4 cortes en los primeros 5 s. Mezcla: voz −16, música −21 (pedido del usuario), efectos −30, tensión −27; 24 campanitas (hueco máx. 10,97 s); total −12,5 LUFS. Portadas en `src/p/z_cover.js`; descripción en `tiktok.md`.
 - 13-12-2026: render HQ repartido (esta sesión + 2 hijas, ramas claude/hirte-render-1/-2 solo con partes mp4); renders/hirte.mp4 (3:22, 239 MB) y portadas listas. Ojo hijas: necesitan pieces/hirte/node_modules (enlace a ../kevin/node_modules) antes de rango.sh.
+- 13-12-2026: portadas con zona segura de TikTok: todo entre y=240 y y=1680 (12,5 %–87,5 %); título a .155/.215, etiqueta a .835–.855.
