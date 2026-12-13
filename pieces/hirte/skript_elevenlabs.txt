@@ -1,33 +1,33 @@
-[mysterious] In dieser Stadt darfst du dir an deinem zwölften Geburtstag eine von zwei Kräften aussuchen.
-Die erste ist Fliegen.
-[ominous] Die zweite hat keinen Namen. Niemand weiß, was sie ist, denn wer sie wählt, wird nie wieder gesehen.
-Deshalb wählt jedes Kind Fliegen.
+[mysterious] In dieser Stadt musst du an deinem zwölften Geburtstag in einen von zwei Brunnen springen.
+Aus dem goldenen Brunnen fliegst du mit Flügeln wieder heraus.
+[ominous] Was im schwarzen Brunnen ist, weiß niemand. Denn wer hineinspringt, wird nie wieder gesehen.
+Deshalb springt jedes Kind in den goldenen.
 Und jedes Kind kommt mit Flügeln zurück und mit einer schwarzen Feder am Handgelenk.
 [thoughtful] Früher dachte ich, die Feder wäre ein Geschenk.
 [calm] Ich heiße Mats.
-Ich bin elf, und in genau sieben Tagen muss ich wählen.
-Die Kräfte verteilt der Hirte. Eine riesige Vogelscheuche, die auf dem Dach vom Rathaus sitzt.
+Ich bin elf, und in genau sieben Tagen muss ich springen.
+Zwischen den beiden Brunnen steht der Hirte. Eine riesige Vogelscheuche, mitten auf unserem Marktplatz.
 Er trägt einen Hirtenstab und eine Pfeife aus Knochen.
 [uneasy] Statt Augen hat er zwei Krähennester, und in jedem glänzt etwas.
 [whispers] Manchmal glaube ich, dass es mich anschaut.
 [cheerful] An deinem Geburtstag kommt die ganze Stadt zum Zuschauen.
 Es gibt Torte, Luftballons und eine Blaskapelle.
 Die Erwachsenen umarmen dich und sagen, es ist der schönste Tag deines Lebens.
-[ominous] Dann steigt der Hirte vom Dach und öffnet seine Hände aus Stroh.
-In der linken liegt eine weiße, leuchtende Feder. In der rechten ein schwarzes Ei.
-[deep voice, slow] Wähl.
+[ominous] Dann hebt dich der Hirte mit seinen Händen aus Stroh hoch und stellt dich an den Rand der Brunnen.
+Aus dem goldenen kommen Musik und warmes Licht. Der schwarze ist nur still.
+[deep voice, slow] Spring.
 Du kannst nicht weglaufen, und du kannst nicht Nein sagen.
-[serious] Wenn du nicht wählst, wählt er für dich.
+[serious] Wenn du nicht springst, wirft er dich hinein.
 [sad] Letzten Monat war mein bester Freund Jonas dran.
-Jonas wollte schon immer fliegen, also nahm er die Feder.
-[excited] Sie verschwand in seiner Hand, und aus seinem Rücken wuchsen zwei riesige Flügel.
+Jonas wollte schon immer fliegen, also sprang er in den goldenen Brunnen.
+[excited] Einen Moment war alles still. Dann schoss er heraus, mit zwei riesigen Flügeln auf dem Rücken.
 Er flog über die Kirche, über den Marktplatz und über unser Haus.
 [ominous] Und der ganze Körper des Hirten raschelte, als würde er lachen.
 Als Jonas landete, hatte er eine schwarze Feder am Handgelenk.
 [cheerful] Alle jubelten.
 Seine Mutter weinte vor Glück.
 [uneasy] Jonas lächelte nur. Und lächelte.
-Ich fragte ihn, wie es da oben war.
+Ich fragte ihn, was im Brunnen war.
 Er antwortete nicht.
 Er lächelte einfach weiter.
 [serious] Jeder Erwachsene in der Stadt hat so eine Feder.
@@ -36,12 +36,12 @@ Mama fliegt jeden Morgen zur Arbeit.
 Und sie nehmen die Federn nie ab. Nicht in der Badewanne, nicht im Bett.
 [uneasy] Dann fing Jonas an, sich komisch zu verhalten.
 Er flog nicht mehr.
-Jede Nacht stand er nur am Fenster und starrte auf das Rathaus.
+Jede Nacht stand er nur am Fenster und starrte auf den Marktplatz.
 [whispers] Hörst du das, Mats? Er pfeift.
 Ich hörte gar nichts.
 [nervous] Deshalb schlich ich mich in dieser Nacht raus und folgte ihm.
 Jonas war nicht der Einzige.
-[whispers] Die ganze Stadt flog im Schlafanzug zum Rathaus. Und alle lächelten.
+[whispers] Die ganze Stadt flog im Schlafanzug zum Marktplatz. Und alle lächelten.
 Sogar Mama.
 [scared] Und als der Mond herauskam, sah ich es.
 Sie flogen alle zusammen in einem riesigen Schwarm, immer im Kreis um den Hirten.
@@ -51,7 +51,7 @@ Wie Tauben um einen Mann mit Brotkrumen.
 [tense] Dann pfiff der Hirte. Ein einziges Mal.
 [shouting] Herr Krämer, der Metzger, löste sich aus dem Schwarm und flog im Sturzflug nach unten.
 [horrified] Er strampelte und schrie, aber seine Flügel hörten nicht auf ihn.
-Der Kopf des Hirten klappte auf. Er war kein Kopf mehr.
+Der goldene Brunnen öffnete sich, aber er war kein Brunnen mehr.
 [shocked] Er war ein Maul voller Zähne.
 Er verschluckte Herrn Krämer in einem Stück. Und die ganze Stadt klatschte.
 [dark] Da verstand ich es. Die Feder ist kein Geschenk.
@@ -62,30 +62,30 @@ Wir sind seine Herde.
 Es war, als würde ich einen Berg festhalten.
 [panicked] Ich rannte nach Hause und riss Mama die Feder vom Handgelenk.
 Am nächsten Morgen war sie wieder da.
-[creepy, sweet] Nimm die Feder, Mats. Alle nehmen die Feder.
+[creepy, sweet] Spring in den goldenen, Mats. Alle springen in den goldenen.
 Sie sagte es mit einem breiten Lächeln, und ihre Feder zitterte.
-Draußen auf dem Dach glänzten die Nesteraugen des Hirten genau in mein Fenster.
+Draußen auf dem Platz glänzten die Nesteraugen des Hirten genau in mein Fenster.
 [determined] Da stand mein Entschluss fest.
-Ich würde das schwarze Ei nehmen. Auch wenn mich nie wieder jemand sehen würde.
+Ich würde in den schwarzen springen. Auch wenn mich nie wieder jemand sehen würde.
 An meinem Geburtstag kam die ganze Stadt zum Zuschauen.
 Jonas hielt meine Hand.
 [nervous] Seine Finger waren eiskalt.
-Der Hirte öffnete seine Hände.
-[whispers] Die Feder leuchtete. Das Ei lag nur still da.
-[deep voice, slow] Wähl.
-[tense] Ich nahm das Ei.
-[mysterious] Es zerbrach, und plötzlich war ich im Hirten drin. Ich kletterte durch das Stroh nach oben, bis in einen kleinen Raum hinter zwei Krähennestern.
+Der Hirte stellte mich an den Rand der Brunnen.
+[whispers] Der goldene spielte seine fröhliche Musik. Der schwarze war nur still.
+[deep voice, slow] Spring.
+[tense] Ich sprang in den schwarzen.
+[mysterious] Ich fiel durch die Dunkelheit, und plötzlich war ich im Hirten drin. Ich kletterte durch das Stroh nach oben, bis in einen kleinen Raum hinter zwei Krähennestern.
 Seine Augen.
 Und auf einem Stuhl saß ein Junge.
 [sad] In seinen Händen lag die Knochenpfeife, und an ihr hingen tausend schwarze Federn.
 Er war uralt und ganz dünn.
-Er war das letzte Kind, das jemals das Ei gewählt hatte.
+Er war das letzte Kind, das jemals in den schwarzen Brunnen gesprungen war.
 [old raspy whisper] Jetzt bist du dran, sagte er und legte mir die Pfeife in die Hand.
 [quietly] Dann zerfiel er zu Stroh.
-[dark, slow] Jetzt weiß ich, was die zweite Kraft ist.
-Wer das Ei wählt, wird nie wieder gesehen. Denn er wird selbst zum Hirten.
+[dark, slow] Jetzt weiß ich, was im schwarzen Brunnen ist.
+Wer hineinspringt, wird nie wieder gesehen. Denn er wird selbst zum Hirten.
 [ominous] Jetzt spüre ich jede einzelne Feder.
 Mamas. Jonas'. Die der ganzen Stadt.
 [hungry, whispers] Und ich habe solchen Hunger.
 Morgen wird Emma von nebenan zwölf.
-[creepy] Und ich öffne schon meine Hände.
+[creepy] Und der goldene Brunnen spielt schon seine Musik.
