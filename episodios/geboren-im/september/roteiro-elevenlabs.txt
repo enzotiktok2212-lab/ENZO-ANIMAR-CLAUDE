@@ -10,9 +10,7 @@
 [annoyed] Drei Kinder aus deiner Klasse haben in derselben Woche Geburtstag. [dramatically] Drei Partys. Am selben Samstag.
 [deadpan] Und rate mal, wohin alle gehen? [sighs] Zu der mit dem Pony.
 [informative] Und das ist kein Pech, sondern Statistik:
-[impressed] In den USA liegen neun der zehn häufigsten Geburtstage im September.
-[amazed] Allein am 9. kommen dort über zwölftausend Babys zur Welt.
-[informative] Und in England ist der 26. September der häufigste Geburtstag überhaupt.
+[impressed] In Deutschland kommen im Spätsommer die meisten Babys zur Welt… [amazed] im September über zweitausenddreihundert. Jeden Tag.
 [excited] Mit 9 willst du Partysachen kaufen.
 [gasps] Doch im Supermarkt gibt es schon Lebkuchen und Spekulatius…
 [deadpan] also liegt auf deiner Torte: ein Lebkuchenherz.
@@ -21,13 +19,15 @@
 [mischievously] Mit 16 kommt der Moment, den ich versprochen habe:
 [thoughtful] Du rechnest neun Monate zurück…
 [gasps] Dezember. Weihnachten. Papas Pulli. [dramatically] Oh nein.
+[excited] Aber mit 18 dreht sich alles: Dein Geburtstag fällt auf die Wiesn.
+[happy] Die ganze Clique feiert auf dem Oktoberfest… [laughs] und du bekommst wieder ein Lebkuchenherz. Diesmal mit deinem Namen.
 [sad] Mit 20 wohnst du weit weg, und an deinem Geburtstag bist du allein.
 [curious] Bis ein Paket kommt.
 [tender] Darin: Papas Weihnachtspulli. Und ein Zettel:
 [emotional] «Immer noch unser schönstes Weihnachtsgeschenk.»
 [warmly] Und zum ersten Mal liebst du den September.
 [excited] Und es gibt sogar einen Vorteil:
-[informative] In England sind Septemberkinder die Ältesten in der Klasse, [impressed] und genau deshalb schreiben sie im Schnitt bessere Noten als Augustkinder.
+[informative] In vielen Bundesländern ist der Stichtag für die Einschulung der 30. Juni, [impressed] also gehörst du zu den Ältesten in der Klasse… [mischievously] und genau die bekommen laut Studien öfter eine Empfehlung fürs Gymnasium.
 [mischievously] Mit 30 kommt deine Tochter zur Welt… [surprised] an einem 9. September.
 [laughs] Und was ziehst du an? Den Weihnachtspulli.
 [excited] Du hebst sie hoch: «Unser Weihnachtsgeschenk!»

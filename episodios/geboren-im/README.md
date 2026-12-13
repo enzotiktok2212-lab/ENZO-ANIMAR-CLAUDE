@@ -31,3 +31,9 @@ Texto para ElevenLabs (v3, con tags) en `<episodio>/roteiro-elevenlabs.txt`.
 Generar la voz de cada uno en ElevenLabs (voz alemana) y subir el MP3/M4A a
 `pieces/geboren-im-<episodio>/voice/narracao-original.*`; luego se alinean las palabras
 y se adapta cada pieza (textos en pantalla, carteles y portada en alemán).
+
+## September v3 (2026-12-13)
+Todo lo de otros países pasado a Alemania: datos de Destatis (julio–septiembre son los meses con más nacimientos;
+septiembre 2019: 70 057 nacimientos ≈ 2 335 al día) y estudio del DIW (2006) sobre la recomendación al Gymnasium y el
+mes de nacimiento (con fecha límite el 30 de junio, los nacidos después son los mayores de la clase). Nuevo momento: a los 18,
+el cumpleaños cae en el Oktoberfest («Wiesn», empieza en septiembre) y vuelve el Lebkuchenherz, ahora con su nombre.
