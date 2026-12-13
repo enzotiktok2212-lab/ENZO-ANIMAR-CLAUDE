@@ -1,23 +1,35 @@
-Warum es blöd ist, im September geboren zu sein.
-
-Du kommst an einem 9. September zur Welt. Dein Papa kommt im Weihnachtspulli in den Kreißsaal, hebt dich hoch: «Unser Weihnachtsgeschenk!» Deine Mama wird knallrot.
-
-Mit fünf willst du eine Poolparty. Das Freibad hat gestern zugemacht. Der Sommer ist vorbei.
-
-Mit sieben haben drei andere aus deiner Klasse in derselben Woche Geburtstag. Drei Partys. Am selben Samstag. Die ganze Klasse geht zu der mit dem Pony.
-
-Und das ist kein Pech: Der September ist voll. In den USA liegen neun der zehn häufigsten Geburtstage im September. Allein am 9. kommen dort über zwölftausend Babys zur Welt. In England und Wales ist der 26. der Spitzenreiter.
-
-Mit neun gehst du die Sachen für deine Party kaufen. Im Supermarkt gibt es schon Lebkuchen und Spekulatius. Auf deiner Torte: ein Lebkuchenherz.
-
-Mit zwölf fragt jemand nach deinem Sternzeichen. «Jungfrau.» Die ganze Klasse lacht sich kaputt.
-
-Mit sechzehn rechnest du neun Monate zurück. Weihnachten. Papas Pulli. Oh nein.
-
-Mit zwanzig wohnst du weit weg. An deinem Geburtstag kommt ein Paket: Papas Weihnachtspulli und ein Zettel. «Immer noch unser schönstes Weihnachtsgeschenk.» Zum ersten Mal liebst du den September.
-
-Und es gibt gute Nachrichten: In England sind die Septemberkinder die Ältesten in der Klasse. Und im Durchschnitt schreiben sie bessere Noten als die Augustkinder.
-
-Mit dreißig kommt deine Tochter zur Welt… an einem 9. September. Du kommst im Weihnachtspulli, hebst sie hoch: «Unser Weihnachtsgeschenk!» Deine Frau wird knallrot.
-
-Im September geboren? Markier jemanden, der im September geboren ist. Und folge, um deinen Monat zu sehen.
+[curious] Im September geboren zu sein [short pause] ist blöder, als du denkst.
+[mischievously] Und das Schlimmste erfährst du erst mit sechzehn.
+[warmly] Du kommst an einem 9. September zur Welt.
+[excited] Und weil Papa es nicht erwarten kann, stürmt er im Weihnachtspulli in den Kreißsaal…
+[laughs] hebt dich hoch und ruft: «Unser Weihnachtsgeschenk!»
+[giggles] Mama wird knallrot. [whispers] Warum, verstehst du erst später.
+[excited] Mit 5 wünschst du dir eine Poolparty.
+[sighs] Aber das Freibad hat genau gestern zugemacht… [sad] denn der Sommer ist vorbei.
+[curious] Und mit 7 wird es noch schlimmer.
+[annoyed] Drei Kinder aus deiner Klasse haben in derselben Woche Geburtstag. [dramatically] Drei Partys. Am selben Samstag.
+[deadpan] Und rate mal, wohin alle gehen? [sighs] Zu der mit dem Pony.
+[informative] Und das ist kein Pech, sondern Statistik:
+[impressed] In den USA liegen neun der zehn häufigsten Geburtstage im September.
+[amazed] Allein am 9. kommen dort über zwölftausend Babys zur Welt.
+[informative] Und in England ist der 26. September der häufigste Geburtstag überhaupt.
+[excited] Mit 9 willst du Partysachen kaufen.
+[gasps] Doch im Supermarkt gibt es schon Lebkuchen und Spekulatius…
+[deadpan] also liegt auf deiner Torte: ein Lebkuchenherz.
+[curious] Mit 12 fragt dich jemand nach deinem Sternzeichen.
+[nervous] «Jungfrau.» [laughs] Und die ganze Klasse lacht sich kaputt.
+[mischievously] Mit 16 kommt der Moment, den ich versprochen habe:
+[thoughtful] Du rechnest neun Monate zurück…
+[gasps] Dezember. Weihnachten. Papas Pulli. [dramatically] Oh nein.
+[sad] Mit 20 wohnst du weit weg, und an deinem Geburtstag bist du allein.
+[curious] Bis ein Paket kommt.
+[tender] Darin: Papas Weihnachtspulli. Und ein Zettel:
+[emotional] «Immer noch unser schönstes Weihnachtsgeschenk.»
+[warmly] Und zum ersten Mal liebst du den September.
+[excited] Und es gibt sogar einen Vorteil:
+[informative] In England sind Septemberkinder die Ältesten in der Klasse, [impressed] und genau deshalb schreiben sie im Schnitt bessere Noten als Augustkinder.
+[mischievously] Mit 30 kommt deine Tochter zur Welt… [surprised] an einem 9. September.
+[laughs] Und was ziehst du an? Den Weihnachtspulli.
+[excited] Du hebst sie hoch: «Unser Weihnachtsgeschenk!»
+[giggles] Und jetzt wird deine Frau knallrot.
+[curious] Und du, in welchem Monat bist du geboren?
