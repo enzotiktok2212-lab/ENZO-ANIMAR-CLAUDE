@@ -132,9 +132,9 @@ No ano seguinte… de novo. [short pause] E no outro… de novo.
 
 [dramatic] E aos trinta… [short pause] você faz a coisa mais estranha de todas.
 
-[serious] Lança uma versão sua feita por inteligência artificial. [short pause] Com a sua cara… e a sua voz… de quando você tinha dezenove anos.
+[serious] Você lança uma cópia sua… feita por inteligência artificial. [short pause] Uma Lana virtual, com a sua cara e a sua voz… de quando você tinha dezenove anos. [short pause] Ela conversa com os fãs vinte e quatro horas por dia.
 
-[impressed] Em poucos dias, quase um milhão de pessoas vão atrás dela.
+[impressed] Em poucos dias, quase um milhão de pessoas correm pra falar com ela.
 
 [warm] A menina que crescia invisível. [short pause] A que passou oito meses… que perseguem ela a vida inteira.
 
