@@ -1,3 +1,5 @@
 # hirte — registro
 - 13-12-2026: referencia (`analisis.md`, del Doorman en inglés). El usuario quiere historia original con la misma estructura viral: dos pozos (dorado = alas / negro = nadie sabe), monstruo der Hirte (espantapájaros gigante con silbato de hueso), pluma negra = marca del rebaño. Guion v1. Espera: aprobación y voz.
 - 13-12-2026: música nueva del usuario: audio/musica.mp3 (The Caretaker, slowed + reverb). Volumen un poco más alto que antes: mezclar a **−21 LUFS** (antes −24), en bucle.
+- 13-12-2026: Pastor rediseñado (más aterrador: cabeza de saco alargada y manchada, sin nariz, ojos = nidos hundidos con un punto pálido, boca cosida, dedos de ramas, sombrero puntiagudo, escala 1,2). Pozos sin tejadito (tapaba los saltos) y sin niebla de bolas.
+- 13-12-2026: 155 planos (a.js 0–40 s, b.js 40–86, c.js 86–138, d.js 138–202,3), ~1,3 s por plano, 4 cortes en los primeros 5 s. Mezcla: voz −16, música −21 (pedido del usuario), efectos −30, tensión −27; 24 campanitas (hueco máx. 10,97 s); total −12,5 LUFS. Portadas en `src/p/z_cover.js`; descripción en `tiktok.md`.
