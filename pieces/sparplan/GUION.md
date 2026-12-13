@@ -141,3 +141,21 @@ Jonas spart nur 10 Jahre, Kevin 37 – und trotzdem hat Jonas mit 67 mehr 📈 K
 ## Comentario fijado
 
 Die Rechnung: 100 € im Monat, 7 % pro Jahr. Jonas zahlt von 20 bis 30 ein (12.000 €) → 210.269 € mit 67. Kevin von 30 bis 67 (44.400 €) → 199.625 €. Kevin bräuchte 105 € im Monat, um gleichzuziehen 😮 Keine Anlageberatung – nur Mathe.
+
+## Producción (2026-12-13)
+
+- Audio de ElevenLabs (145,0 s) → silencios recortados → 127,9 s. Whisper (small, 16 kHz) confirma el guion; los tiempos por palabra salen de Whisper + alineado del guion (`tools/merge_words.py`).
+- 85 planos de ~1,5 s (`src/shots.js`), cada uno anclado a su palabra (`WS(i)`), todo centrado y con el esqueleto 2.5D en movimiento.
+- Escenarios nuevos (`src/spar.js`):
+  - primer piso de Jonas al atardecer, festival de noche, carretera con el coche averiado, calle con lluvia, playa;
+  - habitación roja del crash, maternidad, loft de Kevin;
+  - «carrera» de las dos torres de monedas (40/50/60), terraza al atardecer a los 67;
+  - colina con la bola de nieve del interés compuesto, cine.
+- Los personajes envejecen en pantalla (`AGE`: canas, arrugas, barba gris de Kevin con la boca libre).
+- Gags: Kevin pone a Jonas el apodo «Spar-Opa» y le aparece una barba blanca; al final Kevin se quita el gorro y le pide ayuda al «Spar-Opa».
+- Sonido:
+  - golpes dramáticos en los giros (−40 %, Jonas gana por 10.644 €, −40.000 €, 410.000);
+  - lechos de tensión (latido) antes de cada revelación y «release» al resolverse;
+  - cada objeto que entra tiene su sonido.
+- Música: «Voyage Voyage» desde el segundo 16 de la canción, a −13 dB, con compresión por la voz. Como la canción no llega a los 128 s, el tramo desde el s 16 se repite con un fundido cruzado de 4 s (hacia el s 92 del vídeo).
+- Portada: `tools/cover.mjs` → `renders/sparplan-cover.png` (9:16) y `renders/sparplan-cover-3x4.png`. Fuente nueva: Bungee, con relieve 3D y degradado. Composición: los dos a los 67 delante de sus torres («10 JAHRE» / «37 JAHRE»), Kevin en shock con el móvil.
