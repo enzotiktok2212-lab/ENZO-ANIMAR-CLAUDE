@@ -34,3 +34,14 @@ Mini-ganchos: «¿Y qué pidió Toto?» (3 s) · «¿qué estás guardando para 
 ## Datos que cambiamos (lección `spuren`: la esencia no se toca)
 Se mantiene la mecánica: un deseo por perro, el perro que nunca pide, las dos manías, el portón, la barriga, el reloj que coincide, el calor «del tamaño de un perro».
 Cambian nombres, ciudad, edades, cifras, horas, vehículos, mes, distancia y el ejemplo del gancho (ver `skript_es.txt`).
+
+## Versión propia (13-12-2026, pedido del usuario: gatos + escenarios nuevos, misma estructura)
+- **Ciudad**: ciudad portuaria de invierno con río, casco antiguo de casas altas de colores (Altbau), tranvía, puente y paseo del río; nieve en la segunda mitad.
+- **Casa**: piso en un edificio antiguo; la «puerta» es la **Haustür** del portal (escalera, buzones), no un portón de jardín.
+- **Gancho**: Frau Lindner y su gata Mia con monedas de oro → deseo: ovillo de lana gigante del tamaño de una casa.
+- **Flocke**: gato blanco diminuto con lunares naranjas (caramelo goteado). 12 años.
+- **Manía 1**: tranvías, patinetes, carrito de helados. **Manía 2**: barriga; «almohadilla térmica».
+- **Bär**: gatito (tipo Maine Coon) que trae el tío; 5× más grande en 3 meses; aprende palomas, radiador, Haustür. Roba el alféizar; día del veterinario; atascado en el canalón del vecino.
+- **Crisis**: diciembre, padres en una boda, tía Gisela; fiebre 39,8 → 40,6 → 41,3; escalera; persecución por el casco antiguo, el puente y el paseo del río en la nieve; hospital 41,9; reloj encima de la puerta **3:08**.
+- **Giro**: 40,1 → 38,4 → 36,7; encontrado junto al puente, a 5 km; un taxi no lo vio en la nieve; 3:08.
+- **Final**: Haustür abierta, Bär en el umbral; fiebre nunca > 37,2; «so groß wie eine Katze».
