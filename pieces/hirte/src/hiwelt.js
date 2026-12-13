@@ -73,10 +73,10 @@ export function hirte(parent) { const root = G(parent); const body = G(root);
   
   // ojos: dos nidos de cuervo (ramitas entrelazadas) y dentro algo que brilla
   const twig = mat(0xffffff, { map: rep(twigT(), 2, 1), roughness: 1 }); const nests = [], glints = [];
-  for (const s of [-1, 1]) { const n = G(head, s * 1.75, 6.8, 3.55); const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, .6, 8, 18), twig); n.add(ring);
+  for (const s of [-1, 1]) { const n = G(head, s * 1.75, 6.8, 4.3); for (let q = 0; q < 6; q++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05 + q * .09, .13 + (q % 2) * .06, 5, 14), twig); ring.rotation.set((q - 2.5) * .16, (q % 3 - 1) * .2, q * 1.1); n.add(ring); }
     for (let k = 0; k < 10; k++) { const tw = cyl(.08, .08, 2.6, mat(0x4a301a), 4, n, 0, 0, 0); const a = k / 10 * 6.28; tw.position.set(Math.cos(a) * 1.3, Math.sin(a) * 1.3, .2); tw.rotation.z = a + .9; }
-    const hole = new THREE.Mesh(new THREE.CircleGeometry(1.05, 20), mat(0x000000, { roughness: 1 })); hole.position.z = -.05; n.add(hole);
-    const gl = sphere(.17, glowM(0xfff2b0, 3.6), n, s * .15, -.2, .05, 10, 8); glints.push(gl); n.rotation.y = s * .18; nests.push(n); }
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(1.0, .45, 1.6, 18, 1, true), mat(0x000000, { roughness: 1, side: THREE.DoubleSide })); hole.rotation.x = PI / 2; hole.position.z = -.75; n.add(hole); const hb = new THREE.Mesh(new THREE.CircleGeometry(.5, 14), mat(0x000000)); hb.position.z = -1.5; n.add(hb);
+    const gl = sphere(.11, glowM(0xfff2b0, 3.6), n, s * .15, -.2, -.5, 10, 8); glints.push(gl); n.rotation.y = s * .18; nests.push(n); }
   // sombrero de ala ancha, caído y agujereado, con una pluma negra en la cinta
   const hat = G(head, 0, 10.6, -.3); hat.rotation.set(-.16, 0, .14);
   const brim = cyl(8.4, 8.6, .5, hatM, 26, hat, 0, 0, 0); brim.scale.z = .95; const crown = cyl(2.2, 4.2, 6.4, hatM, 18, hat, 0, 3.2, 0); crown.rotation.z = .16; const tip = new THREE.Mesh(new THREE.ConeGeometry(2.3, 3.6, 14), hatM); tip.position.set(.7, 7.6, 0); tip.rotation.z = -.5; hat.add(tip);
@@ -85,7 +85,7 @@ export function hirte(parent) { const root = G(parent); const body = G(root);
   // cayado de pastor (en la mano izquierda)
   const crook = G(parent); const wood = mat(0x6a4a2a, { roughness: .8 }); cyl(.4, .45, 40, wood, 8, crook, 0, 0, 0); const hk = new THREE.Mesh(new THREE.TorusGeometry(2.4, .4, 8, 18, PI * 1.2), wood); hk.position.set(2.4, 20, 0); hk.rotation.z = -PI * .1; crook.add(hk);
   // silbato de hueso colgado de una cuerda
-  const whistle = G(parent); const bone = mat(0xf0e6cc, { roughness: .5 }); const wb = cyl(.3, .36, 2.2, bone, 10, whistle, 0, 0, 0); wb.rotation.z = PI / 2; for (const s of [-1, 1]) sphere(.42, bone, whistle, s * 1.15, 0, 0, 10, 8); box(.5, .3, .3, mat(0x2a1a0a), .05, whistle, -.4, .45, 0);
+  const whistle = G(parent); const bone = mat(0xf0e6cc, { roughness: .5 }); const wb = cyl(.2, .26, 2.6, bone, 10, whistle, 0, 0, 0); wb.rotation.z = PI / 2; for (const s of [-1, 1]) sphere(.3, bone, whistle, s * 1.35, 0, 0, 10, 8); box(.5, .3, .3, mat(0x2a1a0a), .05, whistle, -.4, .45, 0);
   // un cuervo sobre el sombrero
   const crow = G(hat, -3.6, .3, 1.2); const cm_ = mat(0x141418, { roughness: .5 }); const cb = sphere(.9, cm_, crow, 0, .9, 0, 10, 8); cb.scale.set(.8, 1, 1.3); sphere(.55, cm_, crow, 0, 1.8, .7, 10, 8); const bk = new THREE.Mesh(new THREE.ConeGeometry(.2, .8, 6), mat(0x3a3a3a)); bk.rotation.x = PI / 2; bk.position.set(0, 1.75, 1.5); crow.add(bk); sphere(.1, glowM(0xffd23f, 1.4), crow, .25, 1.95, 1.05, 6, 4); sphere(.1, glowM(0xffd23f, 1.4), crow, -.25, 1.95, 1.05, 6, 4);
   root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); crook.traverse(o => { if (o.isMesh) o.castShadow = true; }); whistle.traverse(o => { if (o.isMesh) o.castShadow = true; });
@@ -119,21 +119,17 @@ export function brunnenP(parent, x, z, kind) { const g = G(parent, x, 0, z); con
   // interior: agua dorada luminosa / negro sin fondo
   const surf = new THREE.Mesh(new THREE.CircleGeometry(R - .05, 32), gold ? glowM(0xffc83a, 1.6) : mat(0x020204, { roughness: 1 })); surf.rotation.x = -PI / 2; surf.position.y = gold ? 2.2 : .6; g.add(surf);
   const inner = new THREE.Mesh(new THREE.CylinderGeometry(R - .05, R - .05, 3, 28, 1, true), gold ? mat(0x8a6a30, { roughness: .7, side: THREE.BackSide }) : mat(0x050508, { roughness: 1, side: THREE.BackSide })); inner.position.y = 1.6; g.add(inner);
-  // tejadito con manivela y cubo (los dos), placa
-  const wd = mat(0x6a4a2a, { roughness: .8 }); for (const s of [-1, 1]) box(.5, 7.5, .5, wd, .05, g, s * (R + .2), 3.75, 0); const rf = box(2 * R + 3, .4, 5, mat(gold ? 0xb8302a : 0x2a2a34, { roughness: .7 }), .1, g, 0, 7.8, 0);
-  for (const s of [-1, 1]) { const r2 = box(2 * R + 3, .3, 3.4, mat(gold ? 0xd84a3a : 0x34343e, { roughness: .7 }), .05, g, 0, 8.4, s * 1.3); r2.rotation.x = -s * .55; }
-  const axle = cyl(.25, .25, 2 * R + 1, wd, 8, g, 0, 6.2, 0); axle.rotation.z = PI / 2; const bucket = cyl(.7, .55, 1.1, mat(0x8a5a2a, { roughness: .7 }), 10, g, 0, 4.6, 0); cyl(.04, .04, 1.4, mat(0x3a3a3a), 4, g, 0, 5.6, 0);
   const out = { g, surf, gold, R };
   if (gold) { // columna de luz cálida y destellos
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(R * .8, R * .95, 14, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd860, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 9; beam.userData.noAO = true; g.add(beam); out.beam = beam;
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(R * .8, R * .95, 14, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd860, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 9; beam.userData.noAO = true; g.add(beam); out.beam = beam;
     // MAW: labios rojos oscuros que suben del brocal y dos coronas de dientes
     const maw = G(g, 0, 3.2, 0); const lipM = mat(0x3a0408, { roughness: .35 }); const gum = new THREE.Mesh(new THREE.TorusGeometry(R + .2, 1.2, 12, 36), lipM); gum.rotation.x = PI / 2; maw.add(gum);
     const teeth = G(maw); const tm = mat(0xe8dcc0, { roughness: .45 }); for (let k = 0; k < 26; k++) { const a = k / 26 * 6.28; const t = new THREE.Mesh(new THREE.ConeGeometry(.5, 3.4 + (k % 3) * .8, 6), tm); t.position.set(Math.cos(a) * (R - .4), 1.6, Math.sin(a) * (R - .4)); t.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); teeth.add(t); }
     const throat = new THREE.Mesh(new THREE.CircleGeometry(R - .3, 32), mat(0x1a0206, { roughness: 1 })); throat.rotation.x = -PI / 2; throat.position.y = .2; maw.add(throat);
-    const tongue = sphere(1.8, mat(0xb82a3a, { roughness: .4 }), maw, 0, .3, 0, 14, 10); tongue.scale.set(1.2, .35, 1.6);
+    const tongue = sphere(1.8, mat(0x5a1018, { roughness: .3 }), maw, 0, .3, 0, 14, 10); tongue.scale.set(1.2, .35, 1.6);
     maw.visible = false; out.maw = maw; out.teeth = teeth;
     out.open = k => { maw.visible = k > 0; maw.scale.set(1 + k * .25, .2 + k * 1.4, 1 + k * .25); teeth.rotation.y = k * .3; surf.visible = k < .2; beam.visible = k < .2; }; }
-  else { out.mist = []; for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), new THREE.MeshStandardMaterial({ color: 0xc8d4e4, transparent: true, opacity: .14, depthWrite: false, roughness: 1 })); m.userData.noAO = true; g.add(m); out.mist.push(m); }
+  else { out.mist = []; for (let k = 0; k < 0; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), new THREE.MeshStandardMaterial({ color: 0xc8d4e4, transparent: true, opacity: .05, depthWrite: false, roughness: 1 })); m.userData.noAO = true; g.add(m); out.mist.push(m); }
     out.update = T => out.mist.forEach((m, k) => { const a = k / 6 * 6.28 + T * .2; m.position.set(Math.cos(a) * 2.6, 3.4 + Math.sin(T * .7 + k) * .4, Math.sin(a) * 2.6); m.scale.setScalar(1 + Math.sin(T + k) * .2); }); out.open = () => {}; }
   g.traverse(o => { if (o.isMesh && !o.userData.noAO) { o.castShadow = true; o.receiveShadow = true; } });
   return out; }
@@ -194,7 +190,7 @@ export function fluegel(ch, col = 0xffffff) { FT ??= featherT(); const fm = new 
   return W_; }
 export function feder(ch, side = 'L') { const el = (side === 'L' ? ch.aL : ch.aR).el; const g = G(el, 0, -.78, .3); const m = mat(0x0c0c10, { roughness: .45, metalness: .15 });
   const band = cyl(.5, .5, .16, mat(0x1a1a1a, { roughness: .6 }), 14, g, 0, 0, -.3); band.scale.z = 1.02;
-  const v = new THREE.Mesh(new THREE.ConeGeometry(.3, 1.9, 4), m); v.scale.z = .25; v.position.set(0, .3, .25); v.rotation.set(-.3, 0, .5); g.add(v); const q = cyl(.03, .03, .6, mat(0x2a2a2a), 4, g, .18, -.5, .25); q.rotation.z = .5;
+  const v = new THREE.Mesh(new THREE.ConeGeometry(.42, 2.6, 4), m); v.scale.z = .25; v.position.set(0, .3, .25); v.rotation.set(-.3, 0, .5); g.add(v); const q = cyl(.03, .03, .6, mat(0x2a2a2a), 4, g, .18, -.5, .25); q.rotation.z = .5;
   g.visible = false; return g; }
 
 // ---------- Metzgerei Krämer (X lejana): fachada con escaparate grande, interior con mostrador y embutidos ----------

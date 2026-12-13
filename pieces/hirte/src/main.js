@@ -191,7 +191,7 @@ function drinnen(key, L, o = {}) { use(key); setEnv('room', .5); inside(o.h ?? 1
 function fly(c, L, x, y, z, ry = 0, o = {}) { put(c, x, y + Math.sin(L.T * 2.2 + c.seed) * (o.bob ?? .5), z, ry); c.blob.visible = false; c.wing.flap(L.T + c.seed * .13, o.amp ?? 1, o.speed ?? 8, o.fold ?? 0); if (c.feder) c.feder.visible = true;
   actuar(c, 0, [[0, o.pose || { aLx: -.4, aRx: -.4, aLz: .35, aRz: .35, lLx: -.2, lRx: .1, lLk: .5, lRk: .3, lean: .35 + (o.lean ?? 0), headX: -.25 }]], { T: L.T, weight: false }); return c; }
 // el Pastor: poses con nombre
-const HPOSE = { idle: {}, look: { headX: .25, headY: 0 }, lift: { aRx: 1.2, aRz: .3, aRe: .9, grabR: .9, headX: .3, lean: .12 }, hold: { aRx: 1.0, aRz: .2, aRe: 1.0, grabR: 1, aLx: .7, aLz: .3, aLe: .8, headX: .35, lean: .15 },
+const HPOSE = { idle: {}, look: { headX: .25, headY: 0 }, lift: { aRx: 1.2, aRz: -.1, aRe: .9, grabR: .9, headX: .3, lean: .12 }, hold: { aRx: 1.0, aRz: -.15, aRe: 1.0, grabR: 1, aLx: .7, aLz: .3, aLe: .8, headX: .35, lean: .15 },
   blow: { blow: 1, aRx: 1.7, aRz: -.1, aRe: 2.1, grabR: 1, headX: -.1 }, raise: { aRx: 2.4, aRz: .2, aRe: .3, grabR: 1, headX: -.15 }, laugh: { rustle: 1, jaw: .4, headX: -.15 }, reach: { aRx: 1.3, aRz: .1, aRe: .2, grabR: .1, aLx: 1.2, aLz: -.1, aLe: .2, grabL: .1, lean: .25, headX: .4 } };
 const hirtP = (T, name, extra = {}) => ({ ...HPOSE[name], ...extra });
 // punto del mundo de la mano derecha del Pastor (para poner a alguien en ella)
