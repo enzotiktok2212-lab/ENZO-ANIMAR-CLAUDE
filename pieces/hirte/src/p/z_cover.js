@@ -15,14 +15,14 @@ function finishCover() { while (POST.length) POST.shift()(); clearFaces(); grade
 window.renderCover = async v => { for (const f of ['Rammetto', 'Carter']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
   const T = 47.4, L = { T, lt: .5, k: .5, t0: 47, t1: 48, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); BIRDSON = 0; DOF = 0;
   if (v === 0) { platz(L, { dusk: 1, fest: 1, pose: hirtP(T, 'reach', { headX: .75, glow: 10, jaw: .3, grabR: .3 }) }); put(ich, 0, 0, 10, 0); actuar(ich, 0, [[0, 'recoil']], { T }); cara(ich, T, { expr: 'terror', noBlink: 1 }); notes(V(GWX, 5, WZ), 1.3, 6, 1);
-    cam([0, 6, 40], [0, 17, -2], 62); sh(V(0, 0, 4), 50);
+    cam([0, 5, 54], [0, 27, -4], 64); sh(V(0, 0, 4), 60);
     finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0;
     strokeTxt('IN DIESER STADT', W / 2, H * .13, 80, 'Rammetto', ['#ffffff', '#ffeec0'], '#1a0e00', 22, -.02);
     strokeTxt('ZWEI BRUNNEN', W / 2, H * .21, 110, 'Rammetto', ['#fff6a0', '#ffc81a', '#e08a00'], '#2a1400', 24, .02);
     tagBox('…aus dem schwarzen kam keiner zurück', W / 2, H * .84, 50, '#111118', '#ffffff', -.02);
   } else { platz(L, { night: 1, pose: hirtP(T, 'blow', { glow: 12 }) }); schwarm(L, HX, HZ, 26, 24, 24, { w: .4, expr: 'grin', eyes: 'normal', mouth: 'grin' }); GW.open(1);
     fly(kraemer, L, GWX, 6, WZ, .3, { amp: 1.6, speed: 18, pose: { aLx: 2.9, aRx: 2.9, aLz: .9, aRz: .9, lLx: .8, lRx: -.8 } }); cara(kraemer, T, { expr: 'scream', noBlink: 1 });
-    cam([-2, 20, 44], [-4, 16, 0], 62); sh(V(0, 0, 0), 60);
+    cam([-4, 10, 48], [-5, 30, -2], 72); sh(V(0, 0, 0), 60);
     finishCover(); FX2D.forEach(f => f(octx)); FX2D.length = 0; ringAt(V(GWX, 5, WZ), 200);
     strokeTxt('IN DIESER STADT', W / 2, H * .13, 80, 'Rammetto', ['#ffffff', '#e0e4ff'], '#0a0a20', 22, -.02);
     strokeTxt('SEINE HERDE', W / 2, H * .21, 118, 'Rammetto', ['#ff8a7a', '#e8141e', '#a00010'], '#2a0004', 24, .02);
