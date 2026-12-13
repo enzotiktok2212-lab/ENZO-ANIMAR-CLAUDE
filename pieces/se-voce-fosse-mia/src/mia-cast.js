@@ -3,12 +3,12 @@
 //  Characters are svHuman (src/s5-body.js) in modern clothes: a tunic with no belt reads as a shirt / top.
 // =====================================================================
 const MSK = '#e8b38b';   // her skin
-const MIA = { skin: MSK, hair: { style: 'long', color: '#24160f', neck: MSK }, cloth: { type: 'tunic', color: '#e8705c', belt: false, trim: '#c85646' }, pants: '#2b2f3d', boots: '#f3f1ec', specs: true, key: 'mia', focus: 'mia' };
-const MIA_HOOD = { ...MIA, cloth: { type: 'tunic', color: '#3a3d4a', belt: false, trim: '#2b2d38', hood: '#4a4e5c' } };
-const MIA_KID = { skin: MSK, hair: { style: 'long', color: '#24160f', neck: MSK }, cloth: { type: 'dress', color: '#2f4f8a', trim: '#ffffff', belt: false }, boots: '#2b2b30', key: 'kid', focus: 'kid' };
-const MIA_TEEN = { ...MIA, cloth: { type: 'tunic', color: '#7a5cc8', belt: false, trim: '#5a42a0' }, key: 'teen' };
-const MIA_RED = { ...MIA, cloth: { type: 'dress', color: '#a8242f', trim: '#7a1620', belt: false }, key: 'miar' };
-const MIA_WORK = { ...MIA, cloth: { type: 'tunic', color: '#4a5a7a', belt: false, trim: '#3a4862', sash: false }, key: 'miaw' };
+const MIA = { skin: MSK, fem: true, hair: { style: 'long', side: true, color: '#24160f', neck: MSK }, cloth: { type: 'top', color: '#2f78d6', trim: '#1f5fb0' }, shorts: '#9a9ea6', boots: '#f6f4ef', specs: true, boldBrows: true, iris: '#5a3a22', lip: '#b8616a', key: 'mia', focus: 'mia' };
+const MIA_HOOD = { ...MIA };
+const MIA_KID = { skin: MSK, fem: true, hair: { style: 'long', side: true, color: '#24160f', neck: MSK }, cloth: { type: 'dress', color: '#2f4f8a', trim: '#ffffff', belt: false }, boots: '#2b2b30', boldBrows: true, key: 'kid', focus: 'kid' };
+const MIA_TEEN = { ...MIA, cloth: { type: 'top', color: '#2f78d6', trim: '#1f5fb0' }, key: 'teen' };
+const MIA_RED = { ...MIA, key: 'miar' };
+const MIA_WORK = { ...MIA, key: 'miaw' };
 const PAI_M = { skin: '#d9a072', hair: { style: 'short', color: '#1f1612' }, beard: '#1f1612', cloth: { type: 'tunic', color: '#5d7ea6', belt: '#3a2a1e', trim: false }, pants: '#3a3f52', boots: '#3a2a1e', key: 'dad', focus: 'dad' };
 const MAE_M = { skin: '#e2ad85', hair: { style: 'bun', color: '#1f1612' }, cloth: { type: 'dress', color: '#b5524f', trim: '#e8c14a', belt: false }, key: 'mom', focus: 'mom' };
 const HUSB = { skin: '#f0c7a4', hair: { style: 'short', color: '#5a3a26' }, cloth: { type: 'tunic', color: '#26324a', belt: false, trim: '#ffffff' }, pants: '#26324a', boots: '#1b1b20', key: 'hus', focus: 'hus' };
@@ -28,19 +28,19 @@ const P2 = (base, o = {}) => ({ ...base, ...o, cloth: { ...base.cloth, ...(o.clo
 
 // her trademark: thick black rectangular frames (drawn inside the head's transform, after the face)
 function miaSpecs(x, y, r, P) {
-  const look = (P.look || 0) * r * 0.08, ey = y + r * 0.08, ex = r * 0.36, thin = P.specs === 'thin';
-  const w = r * (thin ? 0.42 : 0.5), h = r * (thin ? 0.36 : 0.42), lw = thin ? 4.5 : 10;
+  const look = (P.look || 0) * r * 0.08, ey = y + r * 0.08, ex = r * 0.37, thin = P.specs === 'thin';
+  const w = r * (thin ? 0.46 : 0.58), h = r * (thin ? 0.38 : 0.46), lw = thin ? 3.5 : Math.max(4, r * 0.085);
   ctx.save();
   for (const sx of [-1, 1]) {
     const cx = x + sx * ex + look;
     ctx.beginPath(); ctx.roundRect(cx - w / 2, ey - h / 2, w, h, r * 0.1);
     ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
-    ctx.lineWidth = lw + 4; ctx.strokeStyle = CB.line; ctx.stroke();
+    ctx.lineWidth = lw + 2.5; ctx.strokeStyle = CB.line; ctx.stroke();
     ctx.lineWidth = lw; ctx.strokeStyle = thin ? '#8a6a4a' : '#121212'; ctx.stroke();
     if (!thin) { ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - w * 0.28, ey - h * 0.26); ctx.lineTo(cx - w * 0.05, ey - h * 0.26); ctx.stroke(); ctx.restore(); }
   }
-  cbLine([[x - ex + w / 2 + look, ey - h * 0.15], [x + ex - w / 2 + look, ey - h * 0.15]], { w: thin ? 4 : 8, c: thin ? '#8a6a4a' : '#121212' });
-  for (const sx of [-1, 1]) cbLine([[x + sx * (ex + w / 2) + look, ey - h * 0.2], [x + sx * r * 0.97, ey - h * 0.32]], { w: thin ? 4 : 8, c: thin ? '#8a6a4a' : '#121212' });
+  cbLine([[x - ex + w / 2 + look, ey - h * 0.15], [x + ex - w / 2 + look, ey - h * 0.15]], { w: thin ? 3.5 : lw * 0.8, c: thin ? '#8a6a4a' : '#121212' });
+  for (const sx of [-1, 1]) cbLine([[x + sx * (ex + w / 2) + look, ey - h * 0.2], [x + sx * r * 0.97, ey - h * 0.32]], { w: thin ? 3.5 : lw * 0.8, c: thin ? '#8a6a4a' : '#121212' });
   ctx.restore();
 }
 function chefToque(x, y, r) {

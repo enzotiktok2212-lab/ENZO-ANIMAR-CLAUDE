@@ -44,6 +44,7 @@
     "src/render.js",
     "src/n2-engine.js",
     "src/n3-energy.js",
+    "src/mia-human.js",
     "src/mia-ui.js",
     "kit/board.js",
     "kit/score-head.js",
