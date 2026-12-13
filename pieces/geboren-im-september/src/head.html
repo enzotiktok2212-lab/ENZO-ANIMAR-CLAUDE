@@ -15,84 +15,11 @@
 <script>
 "use strict";
 // =====================================================================
-//  WARUM ES BLÖD IST, IM SEPTEMBER GEBOREN ZU SEIN (German version of «nascer-em-setembro») — 9:16, 96s, 24fps, style "chibi".
-//  The voice is the clock: every cut sits on a word of voice/voice.wav (WORDS, src/words.js);
-//  a shot is anchored to a word INDEX of voice/script.txt, so a new voice re-times everything (tools/words.py).
-//  Hard cuts every ~1.4s (BRIDGES = []). A shot = [t0, scene, params]; shots longer than ~2.1s are split
-//  into two camera set-ups of the same action (params.base keeps the action's own start time).
-//  Characters stay centred (x = 540); captions sit at y = 1430, under the characters' feet.
+//  GEBOREN IM SEPTEMBER (German) — 9:16, 30fps, style "chibi" (the series look of setembro / 2010 / janeiro).
+//  The voice is the clock: beats start on words of voice/voice.wav (WORDS, src/words.js); every beat is split
+//  into shots of ~1.25s, each with its own camera move; every cut has its own transition and its own sound
+//  (src/render.js + src/score.js). Captions and the series tag are drawn over the transitions.
 // =====================================================================
-const FPS = 24, W = 1080, H = 1920;
+const FPS = 30, W = 1080, H = 1920;
 const SAFE = { top: 240, bottom: 420, right: 140 };
-const HAND = '"Inter Display", "Inter", sans-serif';
-const CX = 540, CAP_Y = 1430;
-
-// [word index in voice/script.txt, scene, params] — turned into times in src/timeline.js
-const SHOT_WORDS = [
-  [0, 'title', {}],
-  [4, 'cribBaby', {}],
-  [9, 'nurseLift', {}],
-  [13, 'calendar9', { from: 'hospital' }],
-  [17, 'dadDoor', { who: 'pai' }],
-  [20, 'sweaterPose', { who: 'pai' }],
-  [25, 'liftBaby', { who: 'pai', phase: 'lift' }],
-  [28, 'liftBaby', { who: 'pai', phase: 'shout' }],
-  [30, 'blushBed', { who: 'mae' }],
-  [33, 'pepper', { who: 'mae' }],
-  [34, 'ageCard', { age: 5, set: 'home' }],
-  [36, 'askPool', {}],
-  [40, 'poolClosed', {}],
-  [45, 'rainCurb', {}],
-  [49, 'ageCard', { age: 7, set: 'class' }],
-  [51, 'classInvites', {}],
-  [57, 'weekCakes', {}],
-  [61, 'threeParties', {}],
-  [63, 'aloneParty', {}],
-  [66, 'kidsRun', {}],
-  [72, 'pony', {}],
-  [75, 'shrug', {}],
-  [80, 'nurseryPacked', {}],
-  [84, 'flagUS', {}],
-  [88, 'cupcakes', {}],
-  [93, 'calendarRain', {}],
-  [95, 'day9', {}],
-  [100, 'babySea', {}],
-  [105, 'ukWard', {}],
-  [109, 'medal', {}],
-  [114, 'ageCard', { age: 9, set: 'store' }],
-  [116, 'shopList', {}],
-  [124, 'halloween', {}],
-  [132, 'cake', { spider: false }],
-  [135, 'cake', { spider: true }],
-  [137, 'ageCard', { age: 12, set: 'class' }],
-  [139, 'signAsk', {}],
-  [144, 'virgem', {}],
-  [145, 'classLaugh', {}],
-  [151, 'ageCard', { age: 16, set: 'bedroom' }],
-  [153, 'countBack', {}],
-  [158, 'december', {}],
-  [159, 'dadThought', {}],
-  [161, 'ohNo', {}],
-  [163, 'apartment', {}],
-  [169, 'boxArrives', {}],
-  [175, 'boxOpen', {}],
-  [177, 'note', {}],
-  [180, 'readNote', {}],
-  [185, 'loveSept', {}],
-  [192, 'goodNews', {}],
-  [197, 'ukLine', {}],
-  [200, 'crown', {}],
-  [207, 'testA', {}],
-  [214, 'sepAug', {}],
-  [217, 'ageCard', { age: 30, set: 'corridor' }],
-  [219, 'corridor', {}],
-  [224, 'calendar9', { from: 'hospital2' }],
-  [228, 'dadDoor', { who: 'leo' }],
-  [232, 'liftBaby', { who: 'leo', phase: 'lift' }],
-  [235, 'liftBaby', { who: 'leo', phase: 'shout' }],
-  [237, 'blushBed', { who: 'esposa' }],
-  [240, 'pepper', { who: 'esposa' }],
-  [241, 'family', {}],
-  [244, 'tagSomeone', {}],
-  [251, 'months', {}],
-];
+const CX = 540, CAP_Y = 1440;
