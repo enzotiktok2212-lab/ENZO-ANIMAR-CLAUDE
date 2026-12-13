@@ -1,0 +1,11 @@
+// ---- live preview: plays in real time; ?t=12.5 freezes a frame
+{
+  const QS = new URLSearchParams(location.search);
+  if (!QS.has('export')) window.FONT_READY.then(() => {
+    if (QS.has('t')) return renderFrame(parseFloat(QS.get('t')));
+    const t0 = performance.now(); const tick = () => { renderFrame(((performance.now() - t0) / 1000) % LOOP_T); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "se-voce-fosse-mia",
+  "title": "Se você fosse… 1: Mia Khalifa",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "duration": 174.0, "frames": 5220 },
+  "storyFormat": "a life in the second person: a new action every 1–2 s cut on the words, a hanging age tag, yellow taped labels, word captions",
+  "style": "etiqueta (src/style.js)",
+  "build": ["src/head.html", "kit/core.js", "src/font.js", "src/words.js", "src/style.js", "src/render.js", "src/scenes.js", "src/tail.html"],
+  "review": { "safe": { "top": 240, "bottom": 420, "right": 60 }, "refs": {} }
+}

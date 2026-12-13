@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se você fosse Mia Khalifa</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  SE VOCÊ FOSSE… — a life told in the second person. 9:16, 30 fps, style "etiqueta": flat round-headed figures
+//  with a dark outline on a warm paper wall, a hanging age tag, yellow taped labels, word-by-word captions.
+//  The voice is the clock: every scene starts on a word of voice/voice.wav (WORDS, src/words.js).
+// =====================================================================
+const FPS = 30, W = 1080, H = 1920;
+const DURATION = 174.0;   // voice/voice.wav is 173.24 s
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
