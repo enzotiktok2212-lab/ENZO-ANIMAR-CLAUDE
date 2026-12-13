@@ -14,7 +14,7 @@ import json, os, subprocess, random
 import numpy as np, soundfile as sf
 
 SR = 48000
-DUR = 73.0
+DUR = 174.5
 LIB = os.environ.get('SFX_LIB', '')
 META = os.environ.get('META_LIB', '')
 os.makedirs('sfx', exist_ok=True)
@@ -76,7 +76,7 @@ def W(sc, w, nth=0):
     raise KeyError(w)
 
 SCENE_T = []   # every scene sound's time: a transition sound is skipped when one is close (never two hits at once)
-BOOST = 4.0   # the second cut was judged too quiet: every scene sound +4 dB
+BOOST = 2.0   # the second cut was judged too quiet: every scene sound +4 dB
 def S_(name, t, db=-14.0, **k):
     SCENE_T.append(t); place(name, t, db + BOOST, **k)
 def bed(name, t0, t1, db, fade=0.4):
@@ -88,130 +88,100 @@ def bed(name, t0, t1, db, fade=0.4):
 AN = 'animals/'; C = 'cartoon-funny/'; CS = 'camera-shutters/'; DH = 'doors-household/'; HH = 'horror-suspense/'; H = 'human-reactions/'
 I = 'impacts-hits/'; L = 'laughs-applause/'; NA = 'notifications-alerts/'; NW = 'nature-weather/'; P = 'pops/'; R_ = 'risers-sweeps/'; T = 'typing-paper/'; WH = 'whooshes-transitions/'
 
-RG = 'retro-game-8bit/'; RS = 'risers-sweeps/'; SG = 'sports-games/'; BX = 'booms-explosions/'; GW = 'guns-weapons/'; MC = 'money-coins/'; VH = 'vehicles-horns/'; UI = 'ui-clicks/'
+GL = 'glitches-sci-fi/'; RG = 'retro-game-8bit/'; RS = 'risers-sweeps/'; SG = 'sports-games/'; BX = 'booms-explosions/'; GW = 'guns-weapons/'; MC = 'money-coins/'; VH = 'vehicles-horns/'; UI = 'ui-clicks/'
 def WT(w, near):
     """time of the word starting with w nearest to «near» s (accents/case ignored)"""
     c = [x['t0'] for x in words if _n(x['w']).startswith(_n(w))]
     return min(c, key=lambda t: abs(t - near))
 
-# ---------------------------------------------------------------- scene sounds «Nomes 4»
-# three kinds: REAL sounds of what happens (wind, coins, crunch, gavel, lions, helmet…), CARTOON accents on the jokes,
-# and DRAMA (risers into a hit, booms) on the big moments. Each is placed on its word.
+# ---------------------------------------------------------------- scene sounds «Se você fosse Mia Khalifa»
 def riser(t_hit, d, db=-22, name=RS + 'shepard-tone-tension-rise'):
     """a riser that ENDS on t_hit (its last d seconds), fading in"""
     x = load(name); L = len(x) / SR; st = max(0.0, L - d - 0.05)
     place(name, t_hit - (L - st), db, start=st, fade_in=min(0.6, d * 0.6), fade_out=0.05)
-# 1–3 JOSÉ — desert wind; he pops out of the well; the VENDIDO slap; the deal; 20 coins; the camel leaves
-bed(NW + 'strong-wind', 0.0, B('joao1'), -34)
-S_(BX + 'flash-powder-poof', 0.0, -18, dur=0.6)
-# v2 hook (more dynamic first 8 s): a launch whoosh out of the well, a fanfare on «José», a pop on «você», a whoosh on
-# EVERY hard cut of the hook, the coins flipped one by one (20 clinks) and a register + coin shower on «prata»
+def tryS(name, sc, w, dt=0.0, db=-20, nth=0, **k):
+    try: S_(name, W(sc, w, nth) + dt, db, **k)
+    except (KeyError, IndexError): print('  (word not found)', sc, w)
+# HOOK — the film set: the camera rolls, the clapper, «AÇÃO!», flashes on «Mia», a hit on «Khalifa»
+S_(CS + '8mm-movie-camera-rolling', 0.0, -26, dur=3.2, fade_out=0.4)
 S_(WH + 'mega-swoosh', 0.02, -18, dur=0.6)
-S_('retro-game-8bit/8-bit-victory-fanfare', W('jose1', 'José') - 0.03, -22, dur=1.0, fade_out=0.3)
-S_(NA + 'idea-ding', W('jose1', 'José') + 0.02, -20)
-S_(P + 'balloon-pop', W('jose1', 'você') - 0.02, -20)
-S_(C + 'cartoon-boing-bounce', W('jose1', 'você') + 0.1, -22)
-S_(WH + 'quick-swipe-transition', W('jose1', 'nome', 1) - 0.2, -22, peak_at=True)
-S_(MC + 'coins-falling', W('jose1', 'vendido') + 0.1, -20, dur=1.2, fade_out=0.3)
-S_(NA + 'confirmation-ding', W('jose2', 'primeiro') + 0.02, -18)
-S_(L + 'small-room-applause', W('jose2', 'primeiro') + 0.1, -28, dur=1.0, fade_out=0.3)
-S_(WH + 'fast-whoosh-sword', W('jose2', 'vendido') - 0.05, -20, peak_at=True)
-S_(MC + 'coins-falling', W('jose2', 'irmãos') + 0.05, -22, dur=1.0, fade_out=0.3)
-for c in meta['cuts']:
-    if c['type'] == 'cut' and c['t'] < B('joao1') - 0.1: S_(WH + 'quick-game-swish-%d' % (1 + int(c['t'] * 10) % 3), c['t'], -22, dur=0.5, peak_at=True)
-S_(C + 'boing-jump-short', 0.05, -20)
-S_(I + 'hammer-drop-concrete', W('jose1', 'vendido') + 0.02, -17)
-S_(CS + 'paparazzi-shutters-short', W('jose1', 'vendido') + 0.05, -26, dur=0.4)
-S_(H + 'surprised-wah-exclamation', W('jose1', 'vendido') + 0.25, -23, dur=0.8)
-S_(L + 'evil-man-laugh', W('jose2', 'irmãos') - 0.1, -27, dur=1.0, fade_out=0.3)
-for k in range(20): S_(MC + 'coin-drop-clink', W('jose3', 'vinte') - 0.15 + k * 0.055 + 0.2, -24, dur=0.25, pan=-0.3 + 0.03 * k)
-S_(MC + 'coins-falling', W('jose3', 'prata') + 0.05, -21, dur=1.0, fade_out=0.3)
-S_(MC + 'cash-register-beep', W('jose3', 'prata') + 0.05, -20)
-S_(AN + 'goat-bleat', W('jose3', 'prata') + 0.5, -30, dur=0.8)
-# 4–5 JOÃO — presents unwrap, the hearts chime; the locust CRUNCH and the gag
-S_(T + 'gift-wrap-unwrap', B('joao1') + 0.3, -24, dur=0.8)
-S_(NA + 'magic-chime-sparkle', W('joao1', 'generoso') + 0.05, -21, dur=0.9)
-S_(L + 'teens-cheering-yeah', W('joao1', 'generoso') + 0.15, -28, dur=0.8, fade_out=0.3)
-S_(NW + 'mountain-stream', B('joao2'), -32, dur=END('joao2') - B('joao2'), fade_in=0.2, fade_out=0.3)
-S_(H + 'chips-crunch-eating', W('joao2', 'gafanhoto') - 0.02, -16, dur=0.9)
-S_(H + 'apple-crunch-bite', W('joao2', 'comia'), -18)
-S_(P + 'mouth-bubble-pop', W('joao2', 'mel') + 0.05, -20)
-# 6–8 ANTÔNIO — pages flip, crickets of «ninguém sabe»; the saint SPLASHES into the glass; doorbell, kiss, applause
-S_(T + 'book-page-flip', B('antonio1') + 0.05, -20)
-S_(C + 'crickets-awkward-silence', W('antonio1', 'ninguém') + 0.1, -24, dur=1.6, fade_out=0.4)
-S_(WH + 'spinning-fly-by-whoosh', W('antonio2', 'cabeça') - 0.2, -22, dur=0.5, peak_at=True)
-S_(C + 'big-water-splash', W('antonio2', 'cabeça') + 0.05, -17)
-S_(NA + 'doorbell-ding-dong', W('antonio3', 'marido') - 0.45, -20)
-S_(C + 'kiss-smooch', W('antonio3', 'marido') + 0.1, -21)
-S_(L + 'small-room-applause', W('antonio3', 'outros') - 0.05, -27, dur=1.0, fade_out=0.3)
-# 9–10 FRANCISCO — the beret plop, a bell; the Pope's crowd and the stadium horn on «argentino»
-S_(P + 'cork-pop-single', W('francisco1', 'francês') - 0.08, -20)
-S_(NA + 'small-hand-bell', W('francisco1', 'francês') + 0.1, -24)
-S_(HH + 'church-bell-ringing', B('francisco2'), -30, dur=1.2, fade_out=0.4)
-S_(L + 'big-crowd-applause', B('francisco2') + 0.1, -30, dur=1.2, fade_out=0.4)
-S_(SG + 'stadium-horn-triple', W('francisco2', 'argentino') - 0.05, -21, dur=1.2, fade_out=0.3)
-S_(L + 'protest-crowd-shouting', W('francisco2', 'argentino') + 0.25, -30, dur=0.7, fade_out=0.3)
-# 11–12 CARLOS / PAULO — a deep tom for the big man, a squeaky boing for the small one; POOF and the drum joke
-S_(I + 'deep-tom-drum-hit', W('carlosPaulo', 'homem'), -17)
-S_(C + 'cartoon-boing', W('carlosPaulo', 'pequeno'), -20)
-riser(W('homenzinho', 'homenzinho'), 1.0, -22, RS + 'zap-rise-three-tone')
-S_(BX + 'flash-powder-poof', W('homenzinho', 'homenzinho') - 0.15, -17, dur=0.6)
-S_(C + 'ba-dum-tss-joke-drum', W('homenzinho', 'homenzinho') + 0.6, -22)
-# 13–15 PEDRO — the rock thud; the horse neighs, the sword, the cheer; then the STOMACH and the run to the bush
-S_(I + 'hammer-drop-concrete', W('pedro1', 'pedra') + 0.02, -17)
-S_(AN + 'horse-neigh', W('pedro2', 'proclamou') - 0.1, -20, dur=1.4, fade_out=0.3)
-S_(GW + 'sword-unsheathe', W('pedro2', 'proclamou') + 0.15, -21)
-S_(L + 'teens-cheering-yeah', W('pedro2', 'independência') + 0.1, -26, dur=1.0, fade_out=0.3)
-S_(H + 'stomach-growl-hungry', W('pedro3', 'dor') - 0.1, -14, dur=1.0)
-S_(C + 'record-scratch-short', W('pedro3', 'com') - 0.05, -21)
-S_(WH + 'rope-whoosh-short', W('pedro3', 'barriga') + 0.2, -20, peak_at=True)
-# 16–18 DANIEL — the GAVEL; the fall and the lions growl; then the crickets of the fast
-S_(I + 'wood-knock-hit', W('daniel1', 'juiz') + 0.0, -15)
-S_(C + 'cartoon-woodblock-knock', W('daniel1', 'juiz') + 0.12, -20)
-S_(H + 'boy-scream', W('daniel2', 'Jogaram') + 0.15, -25, dur=0.9, fade_out=0.3)
-S_(I + 'body-drop-on-floor', W('daniel2', 'Jogaram') + 0.9, -18)
-S_(HH + 'zombie-growl', W('daniel2', 'leões') - 0.1, -20, dur=1.2, fade_out=0.3)
-S_(AN + 'angry-cat-hiss-growl', W('daniel2', 'leões') + 0.1, -26, dur=0.8)
-S_(C + 'crickets-awkward-silence', W('daniel3', 'jejum') + 0.1, -24, dur=1.2, fade_out=0.4)
-S_(C + 'wrong-answer-buzzer', W('daniel3', 'jejum') - 0.02, -24, dur=0.6)
-# 19–21 MARCELO — kids laugh at MARQUINHOS; Mars: thunder and boom; the shrink (reverse swoosh) and the pocket pop
-S_(C + 'kids-laughing', W('marcelo1', 'Marquinhos') + 0.1, -26, dur=1.2, fade_out=0.3)
-riser(W('marcelo2', 'Marte'), 1.2, -21)
-S_(BX + 'thunder-crack-boom', W('marcelo2', 'Marte') - 0.05, -16, dur=1.4, fade_out=0.5)
-S_(BX + 'deep-bass-boom', W('marcelo2', 'Marte') - 0.03, -17)
-S_(WH + 'mega-swoosh-reverse', B('marcelo3') + 0.1, -21, dur=1.2)
-S_(NA + 'magic-chime-sparkle', W('marcelo3', 'guerra') - 0.1, -24, dur=0.8)
-S_(P + 'mouth-pop', W('marcelo3', 'bolso') + 0.05, -18)
-# 22–24 RAIMUNDO — the idea ding; the typewriter of the poem and its bell on «rima»; the paper crumple on «solução»
-S_(NA + 'idea-ding', W('raimundo1', 'sábio') + 0.02, -20)
-for k in range(9): S_(T + 'typewriter-key', B('raimundo2') + 0.15 + k * 0.11, -24, pan=-0.2 + 0.05 * k)
-for k in range(6): S_(T + 'typewriter-key', W('raimundo2', 'chamasse') + k * 0.11, -24, pan=0.1 - 0.05 * k)
-S_(T + 'typewriter-bell', W('raimundo2', 'rima') + 0.02, -20)
-S_(T + 'paper-crumple', W('raimundo3', 'solução') - 0.1, -19, dur=0.8)
-S_(C + 'wrong-answer-buzzer', W('raimundo3', 'solução') + 0.1, -25, dur=0.6)
-# 25–26 GUILHERME — the falling whistle and the helmet CLANG; the church bell, the lid springing, the monks
-S_(WH + 'slow-motion-whoosh', W('guilherme1', 'capacete') - 0.5, -24, dur=0.5)
-S_(I + 'heavy-metal-impact', W('guilherme1', 'capacete') - 0.02, -15)
-S_(I + 'iron-bar-drop-clang', W('guilherme1', 'capacete') + 0.1, -22)
-S_(HH + 'church-bell-ringing', W('guilherme2', 'enterro') - 0.1, -26, dur=1.4, fade_out=0.4)
-for k in range(4): S_(I + 'wood-knock-hit', W('guilherme2', 'coube') + k * 0.33, -21 - k, pan=-0.3 + 0.2 * k)
-S_(C + 'cartoon-boing-bounce', W('guilherme2', 'caixão') + 0.05, -19)
-# 27–29 OS FORTES — the stadium horn, the barbell clank, the roar, the fanfare; the ARDOs fly to a gong
-S_(SG + 'stadium-horn-triple', W('fortes', 'fortes') - 0.1, -22, dur=1.0, fade_out=0.3)
-S_(I + 'iron-bar-drop-clang', W('ardo1', 'urso') + 0.1, -21)
-S_(HH + 'zombie-growl', W('ardo1', 'leão') + 0.05, -23, dur=0.9, fade_out=0.3)
-S_(RG + '8-bit-victory-fanfare', W('ardo1', 'poderoso') - 0.05, -27, dur=0.9, fade_out=0.3)
-riser(W('ardo2', 'forte'), 1.6, -20)
-S_(I + 'big-gong-hit', W('ardo2', 'forte') - 0.03, -18, dur=1.6, fade_out=0.5)
-# 30–32 FECHO — the crowd cheers, then the callback: VENDIDOS slam (boom, cymbal, register), and the question
-S_(L + 'big-crowd-applause', W('milhoes4', 'milhões') - 0.1, -28, dur=2.0, fade_out=0.6)
-riser(W('vendidos', 'vendidos'), 1.8, -20)
-S_(I + 'hammer-drop-concrete', W('vendidos', 'vendidos') - 0.05, -17)
-S_(BX + 'deep-bass-boom', W('vendidos', 'vendidos') - 0.05, -17)
-S_(I + 'cymbal-crash-hit', W('vendidos', 'vendidos') - 0.05, -23, dur=1.0, fade_out=0.4)
-S_(MC + 'cash-register-beep', W('vendidos', 'vendidos') + 0.2, -22)
-S_(P + 'suction-cup-pop', W('pergunta4', 'qual') + 0.05, -20)
-S_(NA + 'notification-ping-1', W('pergunta4', 'nome') + 0.05, -20)
+S_(I + 'wood-knock-hit', 0.46, -14); S_(C + 'cartoon-woodblock-knock', 0.48, -20); tryS(CS + 'dslr-shutter-click', 'hook', 'vida', -0.05, -18); tryS(NA + 'ui-select' if False else UI + 'ui-switch-on', 'hook', 'vida', 0.0, -22)
+S_(L + 'small-audience-applause', 0.4, -32, dur=0.8, fade_out=0.3)
+tryS(WH + 'quick-swipe-transition', 'hook', 'fosse', -0.1, -20, peak_at=True)
+tryS(CS + 'paparazzi-camera-flashes', 'hook', 'Mia', 0.0, -20, dur=1.4, fade_out=0.3)
+tryS(BX + 'sub-boom-short', 'hook', 'Khalifa', -0.02, -16)
+tryS(NA + 'magic-chime-sparkle', 'hook', 'Khalifa', 0.1, -22, dur=0.9)
+# CHILDHOOD — the baby cries, the name chime, church bell, school bell, the fear (rumble + heartbeat)
+tryS(H + 'baby-crying', 'nasce', '1993', -0.2, -24, dur=1.6, fade_out=0.4)
+tryS(NA + 'success-chime', 'nasce', '1993', 0.0, -22)
+tryS(P + 'drop-pop', 'beirute', 'Beirute', 0.0, -18); tryS(NA + 'notification-ping-2', 'beirute', 'Líbano', 0.0, -22)
+tryS(NA + 'magic-chime-sparkle', 'chama', 'Sarah', 0.0, -22, dur=1.0); tryS(L + 'baby-amused-giggle', 'chama', 'Chamoun', 0.0, -28, dur=1.0)
+tryS(HH + 'church-bell-ringing', 'familia', 'católica', -0.1, -26, dur=1.6, fade_out=0.5)
+tryS(I + 'hammer-drop-concrete', 'familia', 'conservadora', 0.0, -18)
+tryS(NA + 'small-hand-bell', 'escola', 'estuda', 0.0, -22); tryS(L + 'toddler-giggle', 'escola', 'francês', 0.1, -26, dur=0.8)
+tryS(NW + 'distant-thunder-rumble', 'medo', 'medo', -0.2, -20, dur=2.6, fade_out=0.6)
+tryS(HH + 'heartbeat-fast', 'medo', 'conflito', 0.0, -22, dur=1.4, fade_out=0.3)
+# 7 — leaving: boxes, the plane, Maryland; the confused new girl
+tryS(I + 'soft-thud-impact', 'partida', 'tudo', 0.0, -18); tryS(I + 'soft-thud-impact', 'partida', 'tudo', 0.12, -20); tryS(H + 'tired-sigh', 'partida', 'larga', 0.0, -26)
+tryS(WH + 'spaceship-pass-whoosh', 'viagem', 'muda', 0.0, -20, dur=2.4, fade_out=0.6)
+tryS(NA + 'success-confirmation', 'viagem', 'Maryland', 0.0, -20)
+tryS(L + 'busy-room-walla', 'idioma', 'chega', 0.0, -28, dur=2.2, fade_out=0.4); tryS(NA + 'question-prompt', 'idioma', 'idioma', 0.0, -20)
+tryS(C + 'record-scratch-short', 'nova', 'nova', 0.0, -20); tryS(C + 'crickets-awkward-silence', 'nova', 'estrangeira', 0.1, -24, dur=1.2, fade_out=0.3)
+# 18 — wedding, Texas, the diner and the bar, something is wrong
+tryS(HH + 'church-bell-ringing', 'casamento', 'casa', 0.0, -26, dur=1.4, fade_out=0.4); tryS(C + 'party-horn-blower', 'casamento', 'namorado', 0.0, -22); tryS(L + 'small-room-applause', 'casamento', 'colégio', 0.0, -28, dur=1.0, fade_out=0.3)
+tryS(NW + 'strong-wind', 'texas', 'Texas', -0.1, -30, dur=2.6, fade_out=0.6); tryS(AN + 'horse-neigh', 'texas', 'Texas', 0.05, -26, dur=1.0, fade_out=0.3); tryS(T + 'book-page-flip', 'texas', 'História', 0.0, -20)
+tryS(MC + 'cash-register-beep', 'garconete', 'contas', 0.0, -20); tryS(DH + 'glass-clink-cheers', 'garconete', 'garçonete', 0.0, -22); tryS(L + 'restaurant-chatter', 'garconete', 'Pra', 0.0, -30, dur=2.0, fade_out=0.3)
+tryS(L + 'bar-concert-applause', 'garconete', 'bar', 0.0, -30, dur=1.0, fade_out=0.3)
+riser(W('errada', 'errada'), 1.4, -20); tryS(HH + 'heartbeat-slow', 'errada', 'errada', 0.05, -18, dur=1.2, fade_out=0.3)
+# 21 — Miami, the offer, the signature, the name, the mistake
+tryS(NW + 'small-waves-on-beach', 'miami', 'Aos', 0.0, -28, dur=2.4, fade_out=0.4); tryS(AN + 'parrot-chirp', 'miami', 'Miami', 0.0, -24); tryS(C + 'party-horn-short', 'miami', 'Miami', 0.1, -24)
+tryS(T + 'paper-crumple', 'oferta', 'oferece', -0.05, -24, dur=0.5); tryS(MC + 'casino-chips-stack', 'oferta', 'oferece', 0.1, -22); tryS(NA + 'error-alert', 'oferta', 'indústria', 0.0, -22)
+tryS(T + 'slow-keyboard-typing', 'aceita', 'aceita', -0.4, -30, dur=0.4); tryS(T + 'office-stapler', 'aceita', 'aceita', 0.25, -16)
+tryS(AN + 'small-dog-bark', 'nomeia', 'cachorra', 0.0, -18); tryS(NA + 'idea-ding', 'nomeia', 'Mia', 0.0, -20)
+tryS(C + 'record-scratch', 'nomeia', 'Khalifa', -0.15, -20, dur=0.6); tryS(L + 'teens-cheering-yeah', 'nomeia', 'rapper', 0.0, -26, dur=1.0, fade_out=0.3)
+riser(W('erro', 'erro'), 1.2, -20); tryS(I + 'big-gong-hit', 'erro', 'erro', -0.02, -18, dur=1.6, fade_out=0.6)
+# the explosion of fame and the fallout
+tryS(T + 'slow-keyboard-typing', 'buscado', 'Em', 0.2, -24, dur=1.0); tryS(MC + '8-bit-coin-cluster', 'buscado', 'buscado', 0.0, -20); tryS(RG + '8-bit-victory-fanfare', 'buscado', 'internet', -0.1, -24, dur=1.0, fade_out=0.3)
+tryS(GL + 'digital-static-burst', 'video', 'vídeo', 0.0, -20, dur=0.8); tryS(BX + 'deep-bass-boom', 'video', 'muda', 0.0, -16)
+tryS(NA + 'notification-ping-1', 'veu', 'véu', 0.0, -20); tryS(NA + 'notification-ping-3', 'veu', 'islâmico', 0.1, -22); tryS(NA + 'message-received-tone', 'veu', 'islâmico', 0.4, -24)
+tryS(L + 'protest-crowd-shouting', 'revolta', 'muita', -0.2, -20, dur=2.2, fade_out=0.5); tryS(I + 'deep-tom-drum-hit', 'revolta', 'revoltada', 0.0, -18)
+for k in range(5): tryS(NA + 'error-buzz', 'ameacas', 'ameaças', -0.1 + k * 0.12, -24 - k, dur=0.3)
+tryS(HH + 'creepy-whisper', 'ameacas', 'extremista', 0.0, -26, dur=1.2, fade_out=0.3); tryS(I + 'heavy-body-hit', 'ameacas', 'vida', 0.0, -18)
+tryS(HH + 'bone-crack', 'afasta', 'afasta', 0.0, -18); tryS(CS + 'paparazzi-shutters-short', 'afasta', 'público', 0.0, -22, dur=0.5)
+tryS(DH + 'door-slam-hard', 'seguranca', 'segurança', -0.1, -18); tryS(HH + 'clock-ticking-tension', 'seguranca', 'medo', 0.0, -26, dur=1.6, fade_out=0.3)
+tryS(DH + 'creaking-door-slow' if False else HH + 'creaking-door-slow', 'sai', '3', 0.0, -24, dur=1.0); tryS(DH + 'door-slam-hard', 'sai', 'sai', 0.15, -18)
+tryS(MC + 'coins-handful', 'total', '12', 0.0, -18); tryS(MC + 'cash-register-scan-beep', 'total', 'dólares', 0.0, -20); tryS(C + 'fail-buzzer-toy', 'total', 'dólares', 0.4, -26)
+tryS(HH + 'ghost-flute-howl', 'seguem', 'seguindo', -0.2, -26, dur=1.6, fade_out=0.4)
+tryS(MC + 'coins-falling', 'sites', 'milhões', 0.0, -18, dur=1.4, fade_out=0.3); tryS(L + 'evil-man-laugh', 'sites', 'ganham', 0.1, -24, dur=1.0, fade_out=0.3); tryS(C + 'wrong-answer-buzzer', 'sites', 'nada', 0.0, -22, dur=0.6)
+# 22–23 — office, colleagues, divorce
+tryS(T + 'typewriter-bell', 'escritorio', 'advocacia', 0.0, -22); tryS(I + 'wood-knock-hit', 'escritorio', 'advocacia', 0.2, -20); tryS(MC + 'cash-register-scan-beep', 'escritorio', 'contadora', 0.0, -22)
+tryS(H + 'shh-short', 'colegas', 'reconhecem', 0.0, -22); tryS(L + 'crowd-chatter-walla', 'colegas', 'reconhecem', 0.2, -28, dur=1.4, fade_out=0.3); tryS(C + 'crickets-awkward-silence', 'colegas', 'constrangedor', 0.1, -24, dur=1.0, fade_out=0.3)
+tryS(T + 'paper-tear', 'divorcio', 'divorcia', 0.0, -16); tryS(I + 'plate-smash-hit', 'divorcio', 'divorcia', 0.3, -24)
+# reinvention — sports, the chef, the interview, the truth
+tryS(SG + 'referee-whistle', 'esportes', 'reinventa', 0.0, -20); tryS(SG + 'soccer-ball-kick', 'esportes', 'comentarista', 0.0, -18); tryS(SG + 'stadium-horn-triple', 'esportes', 'internet', 0.0, -24, dur=1.2, fade_out=0.3)
+tryS(C + 'kiss-smooch', 'chef', 'noiva', 0.0, -20); tryS(NA + 'magic-chime-sparkle', 'chef', 'noiva', 0.1, -22, dur=1.0); tryS(L + 'small-room-applause', 'chef', 'sueco', 0.0, -28, dur=1.0, fade_out=0.3)
+tryS(GL + 'neon-buzz-hum', 'entrevista', 'entrevista', 0.0, -32, dur=2.0, fade_out=0.4); tryS(NA + 'counter-bell-ding', 'entrevista', 'TV', 0.0, -22)
+tryS(HH + 'heartbeat-slow', 'verdade', 'presa', -0.1, -22, dur=1.4, fade_out=0.3); tryS(I + 'metal-gate-slam', 'verdade', 'presa', 0.0, -20); tryS(WH + 'soft-sheet-whoosh', 'verdade', 'pertence', 0.0, -20)
+# 27 — petition, the worst, Beirut, the glasses, the bids, the donation
+for k in range(8): tryS(T + 'typewriter-key', 'peticao', 'assinam', k * 0.1, -24, pan=-0.3 + 0.08 * k)
+tryS(MC + '8-bit-coin-cluster', 'peticao', 'milhão', 0.0, -22); tryS(NA + 'error-alert', 'peticao', 'apagar', 0.0, -20)
+tryS(NW + 'rolling-thunder', 'terra', 'pior', -0.1, -20, dur=2.0, fade_out=0.5)
+riser(W('explosao', 'explosão'), 1.0, -18); tryS(BX + 'thunder-crack-boom', 'explosao', 'explosão', 0.0, -12, dur=2.6, fade_out=1.0); tryS(BX + 'deep-bass-boom', 'explosao', 'explosão', 0.02, -12)
+tryS(NW + 'strong-wind', 'explosao', 'destrói', 0.0, -26, dur=2.0, fade_out=0.6); tryS(GL + 'crt-tv-turn-off', 'explosao', 'cidade', -0.2, -22)
+tryS(I + 'wood-knock-hit', 'oculos', 'leiloa', 0.0, -16); tryS(L + 'theatre-applause-300-people', 'oculos', 'famosos', 0.0, -30, dur=1.4, fade_out=0.4); tryS(NA + 'success-chime', 'oculos', 'Cruz', 0.0, -22)
+for k in range(6): tryS(MC + 'cash-register-scan-beep', 'ofertas', 'ofertas', k * 0.28, -24 - k * 0.5)
+tryS(MC + 'cash-register-beep', 'ofertas', '100', 0.0, -18); tryS(L + 'big-crowd-applause', 'ofertas', 'dólares', 0.0, -26, dur=1.2, fade_out=0.3)
+tryS(C + 'fail-buzzer-toy', 'doa', 'cai', 0.0, -20); tryS(MC + 'coins-falling', 'doa', 'doa', 0.0, -18, dur=1.4, fade_out=0.3); tryS(NA + 'success-confirmation', 'doa', 'bolso', 0.0, -20)
+# 28–33 — the split, the opinion, the contracts, the noise, the jewellery, Paris
+tryS(HH + 'bone-crack', 'separa', 'separa', 0.0, -20); tryS(H + 'nose-sigh', 'separa', 'chef', 0.1, -26)
+tryS(T + 'slow-keyboard-typing', 'opiniao', 'opinião', -0.2, -24, dur=1.2); for_pings = [tryS(NA + 'notification-ping-%d' % (1 + k % 3), 'opiniao', 'redes', k * 0.2, -24 - k) for k in range(6)]
+tryS(T + 'paper-tear', 'contratos', 'rompem', 0.0, -16); tryS(T + 'paper-tear', 'contratos', 'contrato', 0.05, -18)
+tryS(L + 'busy-room-walla', 'falam', 'De', 0.0, -24, dur=2.4, fade_out=0.4); tryS(NA + 'message-received-tone', 'falam', 'fala', 0.0, -22)
+tryS(NA + 'wind-chime-sparkle', 'joias', 'joias', 0.0, -20, dur=1.2); tryS(MC + 'coins-jingle', 'joias', 'Lança', 0.0, -24)
+tryS(CS + 'paparazzi-camera-flashes', 'paris', 'desfila', 0.0, -20, dur=2.0, fade_out=0.4); tryS(L + 'outdoor-show-applause', 'paris', 'Paris', 0.0, -24, dur=1.6, fade_out=0.4)
+# the girl — a soft wind, the clock of «3 meses», the ghost of the videos; the end: chime and applause
+tryS(NW + 'strong-wind', 'menina', 'menina', 0.0, -32, dur=2.0, fade_out=0.5); tryS(HH + 'clock-ticking-tension', 'menina', '3', 0.0, -24, dur=1.4, fade_out=0.3); tryS(HH + 'ghost-flute-howl', 'menina', 'perseguem', 0.0, -28, dur=1.4, fade_out=0.4)
+tryS(NA + 'magic-chime-sparkle', 'fim', 'Hoje', 0.0, -22, dur=1.0); tryS(L + 'theatre-applause-300-people', 'fim', 'nome', 0.2, -28, dur=2.0, fade_out=0.8)
 # ---------------------------------------------------------------- EVERY entrance and EVERY hit of src/n3-energy.js has its sound
 ENT = {'drop': [(WH + 'spinning-fly-by-whoosh', 0.12, -19, True), (I + 'body-drop-on-floor', 0.34, -17, False)],
        'slide': [(WH + 'quick-swipe-transition', 0.14, -17, True), (WH + 'fast-whoosh-sword', 0.16, -24, True)],

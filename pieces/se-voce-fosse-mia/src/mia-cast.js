@@ -22,8 +22,9 @@ const KIDS_M = (i) => ({ child: true, skin: [CB.skin.light, CB.skin.brown, CB.sk
 const PEOPLE = (i) => ({ skin: [CB.skin.light, CB.skin.brown, CB.skin.tan, CB.skin.dark, CB.skin.light][i % 5], hair: { style: ['short', 'long', 'curly', 'bun', 'messy'][i % 5], color: [CB.hair.brown, CB.hair.black, CB.hair.black, CB.hair.grey, CB.hair.auburn][i % 5] },
   cloth: { type: i % 2 ? 'dress' : 'tunic', color: ['#4f7fc2', '#c4553a', '#3f8f5a', '#8a5aa8', '#e0a42a'][i % 5], belt: false, trim: '#ffffff' }, pants: '#3b3f52', key: 'pp' + i });
 // the film crew of the hook: five people all in one dark brown
-const CREW = (i) => ({ skin: ['#5e3c2a', '#563726', '#62402c', '#5a3a28', '#5e3d2b'][i], hair: { style: ['short', 'curly', 'bun', 'short', 'messy'][i], color: '#24150e' },
-  cloth: { type: i === 2 ? 'dress' : 'tunic', color: ['#4a2e20', '#432a1d', '#4e3223', '#46291c', '#4a2f21'][i], belt: false, trim: '#3a2217' }, pants: '#35201a', boots: '#24150e', hat: i === 0 ? 'cap' : null, hatC: '#3a2217', key: 'crew' + i });
+const CREW = (i) => ({ skin: ['#5e3c2a', '#563726', '#62402c', '#5a3a28', '#5e3d2b'][i], hair: { style: ['short', 'curly', 'bun', 'short', 'messy'][i], color: '#1b120c' },
+  cloth: { type: i === 2 ? 'dress' : 'tunic', color: ['#22252c', '#f2f2f0', '#c4302a', '#3f6fae', '#2f6b4a'][i], belt: false, trim: ['#3a3f48', '#d0d4da', '#8a1f1a', '#2a4f86', '#1f4a32'][i] },
+  pants: ['#3a4a6a', '#2b2b30', '#2b2b30', '#4a5a7a', '#2b2b30'][i], boots: ['#f2f2f0', '#1b1b20', '#1b1b20', '#f2f2f0', '#7a4a2a'][i], hat: i === 0 ? 'cap' : null, hatC: '#c4302a', key: 'crew' + i });
 const P2 = (base, o = {}) => ({ ...base, ...o, cloth: { ...base.cloth, ...(o.cloth || {}) } });
 
 // her trademark: thick black rectangular frames (drawn inside the head's transform, after the face)
