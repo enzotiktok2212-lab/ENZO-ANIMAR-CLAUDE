@@ -1,107 +1,105 @@
-// ---------- b: el ritual, Jonas salta, los adultos con alas (40,6 – 86,3 s) ----------
-const tumbado = (c, x, y, z, ry = 0, tilt = 0) => { put(c, x, y, z, ry); c.root.rotation.x = -PI / 2 + tilt; c.blob.visible = false; return c; };
-
-// 31 «deines Lebens. Dann hebt dich»: la mano gigante de paja baja sobre el niño; la gente aplaude
-shot(40.62, 'S', null, L => { const k = easeInOut(clamp(L.lt / 1)); platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'reach', { grabR: .1 + k * .5, aRx: lerp(1.0, 1.3, k) }) }); put(KID, 7.7, 0, 20.5, PI * .9); kidS(KID); actuar(KID, L.lt, [[0, { headX: -.6 }]], { T: L.T }); cara(KID, L.T, { expr: 'lookup' });
-  crowdAt(L, 7, 22, 10, 7, 14, 9, { mode: 'clap', face: V(7, 2, 20), gap: 1.6 }); alasOn(); orbit(V(6, 13, 20), lerp(32, 29, L.k), .5, .12, 52); sh(V(7, 0, 18), 30); }, [[0, 'leaves', .5], [.3, 'clap', .45]]);
-// 32 «der Hirte mit seinen Händen aus Stroh»: cerca: los dedos de paja se cierran alrededor del niño y lo levantan
-shot(41.78, 'Z', null, L => { const k = easeInOut(clamp(L.lt / 1.2)); platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'reach', { grabR: 1, aRx: lerp(1.3, 1.05, k), aRe: lerp(.2, .9, k) }) }); enMano(KID, L, { kid: 1 }); strohStaub(handR(), 0, L.lt, 30, .8);
-  const h = handR(); orbit(h.clone().add(V(0, -4, 0)), 13, .7, .08, 44); sh(h, 16); }, [[0, 'rustle', .5], [.2, 'gasp', .35], [.4, 'wood_creak', .4]]);
-// 33 «hoch und stellt dich an den»: plano general: el Pastor lleva al niño por encima de la plaza hacia los pozos
-shot(43.16, 'W', null, L => { const k = easeInOut(L.k); platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'hold', { aRz: lerp(-.15, -.45, k), aRx: lerp(1.0, .75, k) }) }); enMano(KID, L, { kid: 1 }); crowdAt(L, 0, 30, 14, 8, 20, 11, { mode: 'cheer', face: V(0, 25, 0), full: true }); alasOn();
-  orb(L.k, V(2, 22, 6), null, [50, .45, .1, 54], [46, .3, .1, 54]); sh(V(0, 0, 4), 50); }, [[0, 'whoosh', .4], [.4, 'cheer', .35]]);
-// 34 «Rand der Brunnen. Aus dem goldenen»: los pies del niño se posan en el suelo entre los dos pozos
-shot(44.32, 'F', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'reach', { grabR: .1 }) }); const k = easeOut(clamp(L.lt / .4)); put(KID, 0, lerp(2, 0, k), 9, 0); kidS(KID); KID.blob.visible = true; actuar(KID, L.lt, [[0, 'shock'], [.4, { aLx: .2, aRx: .2, headY: -.5 }]], { T: L.T }); cara(KID, L.T, { expr: 'worried' });
-  orbit(V(0, 2.6, 9), lerp(30, 27, L.k), 0, .1, 50); sh(V(0, 0, 8), 30); }, [[.35, 'land', .5], [.5, 'hum_glow', .45]]);
-// 35 «kommen Musik und warmes»: del pozo dorado salen notas y luz cálida; el niño se vuelve hacia él
-shot(45.77, 'R', null, L => { platz(L, { dusk: 1, fest: 1 }); put(KID, 0, 0, 9, -1.2); kidS(KID); actuar(KID, L.lt, [[0, { headY: -.3, lean: -.05 }]], { T: L.T }); cara(KID, L.T, { expr: 'smile' }); notes(V(GWX, 5, WZ), L.T, 8, 1.1);
-  orbit(V(GWX + 4, 5, WZ), lerp(18, 15, L.k), .9, .25, 46); sh(V(GWX, 0, WZ), 24); }, [[0, 'music_box', .55], [.3, 'sparkle', .4]]);
-// 36 «Licht. Der schwarze ist nur»: el pozo negro, frío, oscuro; el niño lo mira de reojo
-shot(46.93, 'I', null, L => { platz(L, { dusk: 1, fest: 1 }); put(KID, 0, 0, 9, 1.3); kidS(KID); actuar(KID, L.lt, [[0, { headY: .3, aLx: .3, aRx: .3, aLz: -.3, aRz: -.3 }]], { T: L.T }); cara(KID, L.T, { expr: 'scared' });
-  orbit(V(BWX - 3, 3.5, WZ), lerp(16, 19, L.k), -1.0, .3, 46); sh(V(BWX, 0, WZ), 24); }, [[0, 'wind', .5], [.5, 'silence_tick', .3]]);
-// 37 «still. Spring. Du kannst nicht»: zoom lento a la cara del Pastor que se inclina; la boca cosida se abre: «Spring.»
-shot(48.21, 'C', 'slow', L => { const k = easeIn(L.k); platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: .7, jaw: .25 + k * .3, glow: 3 + k * 5, lean: .1 }) }); const h = HEADP(); cam([0, lerp(12, 20, k), lerp(26, 16, k)], [h.x, h.y - 2, h.z], 46); sh(V(0, 30, -8), 40); }, [[0, 'heartbeat', .55], [.35, 'whisper', .5]]);
-// 38 «weglaufen, und du kannst nicht Nein»: el niño huye corriendo; el cayado gigante cae delante y le corta el paso
-shot(49.53, 'W', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'idle') }); const r = caminar(KID, L.lt, { x: 0, z: 10, ry: .2, run: 1, speed: 7, stopAt: .55, T: L.T }); kidS(KID); cara(KID, L.T, { expr: L.lt > .6 ? 'scream' : 'panic' });
-  const kk = easeIn(clamp(L.lt / .55)); HI.crook.position.set(1.8, lerp(70, 24, kk), 18.5); HI.crook.rotation.set(0, PI / 2, 0);
-  orbit(V(1.5, 3, 16), lerp(20, 18, L.k), .9, .16, 48); sh(V(1, 0, 15), 24); }, [[0, 'run_cobble', .5], [.55, 'slam', .7], [.6, 'gasp', .35]]);
-// 39 «sagen. Wenn du nicht springst,»: el niño sacude la cabeza («nein»); el dedo de paja le señala el pozo
-shot(50.85, 'S', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'reach', { grabR: .1, aLx: .4, headX: .6 }) }); put(KID, 0, 0, 12, 0); kidS(KID); actuar(KID, L.lt, [[0, { headY: Math.sin(L.T * 12) * .5, aLx: .5, aRx: .5, aLz: .6, aRz: .6, lean: -.1 }]], { T: L.T }); cara(KID, L.T, { expr: 'cry' }); tears(KID, L.T);
-  badge3('red', 'NEIN!', V(0, 7, 12), clamp((L.lt - .1) / .3), .8); orbit(V(0, 3.5, 12), lerp(10, 9, L.k), .3, .1, 44); sh(V(0, 0, 12), 16); }, [[0, 'sob', .4], [.2, 'whoosh_soft', .3]]);
-// 40 «wirft er dich hinein. Letzten Monat»: el Pastor lo lanza por el aire al pozo dorado
-shot(52.34, 'C', 'punch', L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'raise', { aRx: lerp(2.4, .9, easeOut(clamp(L.lt / .3))) }) }); const k = clamp(L.lt / .8), p = arc([4, 20, 14], [GWX, 2, WZ], 6, k); put(KID, p.x, p.y, p.z, k * 9); kidS(KID); KID.blob.visible = false; actuar(KID, L.lt, [[0, { aLx: 2.8, aRx: 2.8, aLz: .8, aRz: .8, lLx: .8, lRx: -.6 }]], { T: L.T, weight: false }); cara(KID, L.T, { expr: 'scream' }); if (k >= 1) KID.root.visible = false;
-  orbit(V(-6, 8, 10), 36, .35, .2, 52); sh(V(-6, 0, 8), 34); }, [[0, 'whoosh', .6], [.1, 'scream_girl', .4], [.8, 'splash', .55]]);
-// 41 «war mein bester Freund Jonas»: Mats y Jonas, brazo por el hombro, ante la casa de Mats (día), sonríen
-shot(53.77, 'R', null, L => { use('MH'); setEnv('day', .42); day(); put(ich, MHX - 1.8, 0, 6, .15); put(jonas, MHX + 1.8, 0, 6, -.15); actuar(ich, L.lt, [[0, { aRx: 2.2, aRz: -.9, aRe: .8 }]], { T: L.T }); actuar(jonas, L.lt, [[0, { aLx: 2.2, aLz: -.9, aLe: .8, aRx: .4 }]], { T: L.T }); grin(ich, L.T); laughF(jonas, L.T);
-  badge3('tag', 'JONAS', V(MHX + 1.8, 8.6, 6), clamp((L.lt - .5) / .25)); orbit(V(MHX, 3.5, 6), lerp(15, 13, L.k), -.25, .1, 44); sh(V(MHX, 0, 5), 18); }, [[0, 'birds', .4], [.5, 'pop', .4], [.2, 'kids_laugh', .3]]);
-// 42 «dran. Jonas wollte schon immer»: Jonas en el borde del pozo dorado, su madre detrás con alas
-shot(54.97, 'Z', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: .6 }) }); amRand(jonas, 'g', .4, L, { aLx: .3, aRx: .3, headX: .2 }, 'smile'); put(EX[11], GWX - 7, 0, WZ + 6, .8); actuar(EX[11], L.lt, [[0, 'hands_face']], { T: L.T }); cara(EX[11], L.T, { expr: 'worried' }); alasOn();
-  orbit(V(GWX + 2, 4.5, WZ + 3), lerp(17, 15, L.k), .5, .12, 46); sh(V(GWX, 0, WZ), 24); }, [[0, 'drum', .35], [.3, 'hum_glow', .4]]);
-// 43 «fliegen, also sprang er in»: recuerdo: Jonas de pequeño salta de la cama con los brazos abiertos, como un avión
-shot(56.24, 'F', null, L => { drinnen('ZJ', L); const k = clamp((L.lt - .2) / .7); const p = arc([ZJX - 8, 3.4, -4], [ZJX + 1, 0, 2], 2.2, k); put(jonas, p.x, p.y, p.z, .9); jonas.blob.visible = k >= 1; actuar(jonas, L.lt, [[0, { aLz: 1.4, aRz: 1.4, aLx: .2, aRx: .2, lLx: .3, lRx: -.3, lean: .2 }]], { T: L.T, weight: false }); cara(jonas, L.T, { expr: 'joy' });
-  orbit(V(ZJX - 5, 4, -2), lerp(12, 11, L.k), .5, .2, 50); sh(V(ZJX - 3, 0, -2), 18); }, [[.2, 'jump', .5], [.85, 'land', .45], [.3, 'kids_laugh', .35]]);
-// 44 «den goldenen Brunnen. Einen Moment»: Jonas salta al pozo dorado, de cabeza, con los brazos arriba
-shot(57.41, 'I', null, L => { platz(L, { dusk: 1, fest: 1 }); sprungRein(jonas, 'g', .4, L, .1, { expr0: 'smile', expr: 'joy' }); notes(V(GWX, 5, WZ), L.T, 4, .7);
-  orbit(V(GWX, 4, WZ), lerp(18, 15, L.k), 2.2, .35, 46); sh(V(GWX, 0, WZ), 24); }, [[.1, 'jump', .5], [.55, 'splash', .6]]);
-// 45 «war alles still. Dann schoss er heraus,»: silencio: toda la gente mira el pozo quieta; el agua dorada vibra
-shot(58.72, 'S', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: .55, headY: .25 }) }); crowdAt(L, GWX, WZ, 14, 9, 18, 13, { mode: 'shock', face: V(GWX, 2, WZ), gap: .9 }); alasOn(); rings(V(GWX, 2.3, WZ), clamp((L.lt - 1) / .5), '255,214,90');
-  orb(L.k, V(GWX, 4, WZ + 2), null, [30, -.1, .3, 48], [28, .05, .28, 48]); sh(V(GWX, 0, WZ), 30); }, [[0, 'silence_tick', .4], [1.1, 'whoosh_up', .6]]);
-// 46 «mit zwei riesigen Flügeln auf dem»: golpe: Jonas sale disparado con dos alas enormes abiertas
-shot(60.32, 'C', 'punch', L => { platz(L, { dusk: 1, fest: 1 }); rausFlug(jonas, L, 0, { y0: 2, v: 10, drag: 1 }); jonas.wing.root.scale.setScalar(1.35); rings(V(GWX, 6, WZ), clamp(L.lt / .5), '255,214,90'); badge3('num', '2', V(GWX, 16 + L.lt * 9, WZ), clamp((L.lt - .3) / .3), .8);
-  orbit(V(GWX, 9 + L.lt * 9, WZ), 16, .2, -.05, 50); sh(V(GWX, 5, WZ), 24); }, [[0, 'whoosh_magic', .65], [.1, 'feathers', .55], [.3, 'cheer', .4]]);
-// 47 «Rücken. Er flog über die Kirche,»: Jonas pasa volando por encima de la torre del reloj
-shot(61.54, 'W', null, L => { platz(L, { dusk: 1, hirte: false }); const x = lerp(-14, 10, L.k); fly(jonas, L, x, 62, -70, PI / 2 + .1, { amp: 1.2, speed: 9 }); cara(jonas, L.T, { expr: 'joy' });
-  cam([x + 3, 44, -26], [x * .3, 52, -80], 56); sh(V(0, 0, -80), 60); }, [[0, 'wind', .55], [.3, 'bells', .5], [.5, 'feathers', .3]]);
-// 48 «über den Marktplatz und über unser»: picado: Jonas cruza la plaza por encima de los puestos y del Pastor
-shot(63.06, 'R', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'look', { headX: -.3 }) }); const z = lerp(30, -2, L.k); fly(jonas, L, 4, 62, z, PI, { amp: 1.1 }); cara(jonas, L.T, { expr: 'joy' }); crowdAt(L, 0, 28, 14, 6, 24, 15, { mode: 'wave', face: V(4, 62, z), full: true }); alasOn();
-  cam([10, 76, z + 22], [4, 50, z - 4], 50); sh(V(0, 0, 10), 80); }, [[0, 'whoosh', .5], [.3, 'cheer', .4]]);
-// 49 «Haus. Und der ganze Körper des»: Jonas pasa por encima del tejado de la casa de Mats
-shot(64.24, 'Z', null, L => { use('MH'); setEnv('eve', .42); dusk(); const x = lerp(MHX - 22, MHX + 18, L.k); fly(jonas, L, x, 27, -4, PI / 2, { amp: 1.1 }); cara(jonas, L.T, { expr: 'joy' });
-  cam([MHX - 6, 12, 30], [x * .5 + MHX * .5, 25, -8], 54); sh(V(MHX, 0, -6), 40); }, [[0, 'whoosh_up', .45], [.3, 'birds', .35]]);
-// 50 «Hirten raschelte, als würde er»: el cuerpo del Pastor tiembla: paja que cae, jirones que se agitan
-shot(65.52, 'F', null, L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'laugh', { rustle: 1.6 }) }); strohStaub(V(0, 30, -4), 0, L.lt * 1.2 % 1.3, 70, 2.2); const c = V(0, 22, -8);
-  orbit(c, lerp(34, 30, L.k), -.5 + L.k * .2, .05, 50); sh(c, 34); }, [[0, 'leaves', .7], [.3, 'rustle', .5]]);
-// 51 «lachen. Als Jonas landete,»: la cabeza echada atrás, la boca cosida se abre en una carcajada; el cuervo sale volando
-shot(66.82, 'C', 'punch', L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'laugh', { headX: -.35, jaw: .7 + Math.sin(L.T * 18) * .2, rustle: 1.2 }) }); const h = HEADP(); orbit(h, lerp(30, 27, L.k), .35, -.25, 46); sh(h, 30); }, [[0, 'evil_laugh', .55], [.2, 'leaves', .4]]);
-// 52 «hatte er eine schwarze Feder am»: Jonas aterriza junto al pozo y pliega las alas
-shot(68.17, 'W', null, L => { platz(L, { dusk: 1, fest: 1 }); const k = clamp(L.lt / .6); fly(jonas, L, GWX + 6, lerp(8, 0, easeOut(k)), WZ + 7, .3, { amp: 1 - k, fold: k, bob: 0 }); if (k >= 1) { jonas.blob.visible = true; actuar(jonas, L.lt, [[0, { aLx: .9, aLe: 1.3, headX: .4 }]], { T: L.T }); } cara(jonas, L.T, { expr: 'smile' });
-  orbit(V(GWX + 6, 3, WZ + 7), lerp(14, 12, L.k), .9, .12, 44); sh(V(GWX + 6, 0, WZ + 7), 16); }, [[0, 'feathers', .45], [.55, 'land', .55]]);
-// 53 «Handgelenk. Alle jubelten.»: Jonas levanta la muñeca con la pluma negra; todos alrededor vitorean
-shot(69.33, 'S', null, L => { platz(L, { dusk: 1, fest: 1 }); put(jonas, GWX + 6, 0, WZ + 7, .3); winged(jonas, 1); actuar(jonas, L.lt, [[0, { aLx: 2.7, aLz: .3, aLe: .3 }]], { T: L.T }); grin(jonas, L.T); crowdAt(L, GWX + 6, WZ + 7, 12, 5, 11, 17, { mode: 'cheer', face: V(GWX + 6, 3, WZ + 7), gap: 1.3 }); alasOn(); confRain(V(GWX + 6, 0, WZ + 7), L.T, 60);
-  orbit(V(GWX + 6, 5, WZ + 7), lerp(17, 15, L.k), .3, .2, 48); sh(V(GWX + 6, 0, WZ + 7), 24); }, [[0, 'cheer', .6], [.2, 'confetti', .4], [.1, 'party_horn', .4]]);
-// 54 «Seine Mutter weinte vor Glück. Jonas»: la madre de Jonas lo abraza llorando de alegría
-shot(70.60, 'I', null, L => { platz(L, { dusk: 1, fest: 1 }); put(jonas, GWX + 6, 0, WZ + 7, .3); winged(jonas, 1); actuar(jonas, L.lt, [[0, { aLx: .4, aRx: .4 }]], { T: L.T }); cara(jonas, L.T, { expr: 'smile' }); put(EX[11], GWX + 6.9, 0, WZ + 9.2, PI + .3); actuar(EX[11], L.lt, [[0, { aLx: 1.4, aRx: 1.4, aLz: -.5, aRz: -.5, aLe: 1, aRe: 1, lean: .3, crouch: .2, headX: .2 }]], { T: L.T }); cara(EX[11], L.T, { expr: 'cry', mouth: 'open_smile' }); tears(EX[11], L.T); alasOn();
-  onFace(EX[11], 6, 0, -.8, 42, L.k); sh(V(GWX + 6, 0, WZ + 8), 14); }, [[0, 'sob', .45], [.3, 'hug', .4]]);
-// 55 «lächelte nur. Und lächelte.»: zoom lento a la cara de Jonas: una sonrisa fija, los ojos quietos
-shot(72.02, 'B', 'slow', L => { platz(L, { dusk: 1, fest: 1, pose: hirtP(L.T, 'idle') }); put(jonas, GWX + 6, 0, WZ + 7, .3); winged(jonas, 1); actuar(jonas, L.lt, [[0, {}]], { T: L.T, breathe: false, weight: false }); cara(jonas, L.T, { eyes: 'wide', mouth: 'grin', noBlink: true });
-  onFace(jonas, 4.2, 0, .1, 40, easeIn(L.k), 2.4); sh(V(GWX + 6, 0, WZ + 7), 12); }, [[0, 'creepy_ting', .5]]);
-// 56 «Ich fragte ihn, was im Brunnen»: Mats y Jonas en el banco; Mats le pregunta
-shot(73.46, 'W', null, L => { platz(L, { dusk: 1, pose: hirtP(L.T, 'idle') }); sit(ich, -35.6, 2.4, 36, PI - .3, L, { aRx: .6, aRe: 1, headY: -.4 }); talk(ich, L.T, L.t0, L.t1, 'worried'); sit(jonas, -32.4, 2.4, 36, PI, L, { aLx: .5, aRx: .5 }); winged(jonas, 1); cara(jonas, L.T, { eyes: 'normal', mouth: 'grin', noBlink: true });
-  badge3('q', '?', V(-35.6, 8, 36), clamp((L.lt - .3) / .3), .7); orbit(V(-34, 3.2, 36), lerp(14, 12, L.k), PI + .25, .1, 44); sh(V(-34, 0, 36), 16); }, [[0, 'wind', .3], [.3, 'pop', .3]]);
-// 57 «war. Er antwortete nicht.»: plano de Jonas: mira al frente sin contestar; Mats desenfocado detrás
-shot(74.66, 'R', null, L => { platz(L, { dusk: 1, pose: hirtP(L.T, 'idle') }); sit(ich, -35.6, 2.4, 36, PI - .3, L, { aRx: .6, aRe: 1, headY: -.6 }); cara(ich, L.T, { expr: 'worried' }); sit(jonas, -32.4, 2.4, 36, PI, L, { aLx: .5, aRx: .5 }); winged(jonas, 1); cara(jonas, L.T, { eyes: 'normal', mouth: 'grin', noBlink: true });
-  onFace(jonas, 5, 0, -.45, 40, L.k); sh(V(-34, 0, 36), 14); }, [[0, 'silence_tick', .4], [.4, 'cricket', .3]]);
-// 58 «Er lächelte einfach weiter. Jeder»: muy cerca, la sonrisa de Jonas no se mueve; la pluma tiembla
-shot(75.90, 'C', null, L => { platz(L, { dusk: 1, pose: hirtP(L.T, 'idle') }); sit(jonas, -32.4, 2.4, 36, PI, L, { aLx: 1.1, aLe: 1.6, aRx: .5 }); winged(jonas, 1); cara(jonas, L.T, { eyes: 'wide', mouth: 'grin', noBlink: true }); jonas.feder.rotation.z = Math.sin(L.T * 40) * .15;
-  onFace(jonas, 3, -.3, .25, 38, L.k); sh(V(-32, 0, 36), 12); }, [[0, 'heartbeat', .45], [.3, 'creepy_ting', .35]]);
-// 59 «Erwachsene in der Stadt hat so eine»: la calle: todos los adultos pasan con alas plegadas y la pluma negra en la muñeca
-shot(77.15, 'Z', null, L => { platz(L, { pose: hirtP(L.T, 'idle') }); crowdAt(L, 0, 22, 18, 3, 16, 19, { mode: 'walk', ry: -PI / 2, jit: .1, full: true, speed: 2.6 }); alasOn();
-  orbit(V(0, 3, 22), lerp(26, 24, L.k), .15, .1, 46); sh(V(0, 0, 22), 26); }, [[0, 'steps', .5], [.3, 'city_amb', .4]]);
-// 60 «Feder. Mama fliegt jeden Morgen»: mañana: Mama despega delante de casa con su bolso
-shot(78.43, 'F', null, L => { use('MH'); setEnv('day', .42); day(); const k = easeIn(clamp((L.lt - .3) / 1)); fly(mama, L, MHX + 3, lerp(0, 12, k), 6, .2, { amp: .4 + k, bob: 0 }); cara(mama, L.T, { expr: 'happy' }); if (k <= 0) mama.blob.visible = true;
-  orbit(V(MHX + 3, 4 + k * 8, 6), lerp(17, 19, L.k), -.3, .1, 46); sh(V(MHX, 0, 5), 24); }, [[0, 'birds', .45], [.3, 'whoosh_up', .5], [.4, 'feathers', .35]]);
-// 61 «zur Arbeit. Papa fliegt neben»: Mama vuela sobre los tejados del pueblo con otros adultos camino del trabajo
-shot(79.71, 'W', null, L => { platz(L, { pose: hirtP(L.T, 'idle') }); const x = lerp(-30, 10, L.k); fly(mama, L, x, 44, 20, PI / 2, { amp: 1 }); cara(mama, L.T, { expr: 'happy' }); [EX[12], EX[13], EX[14]].forEach((c, i) => fly(c, L, x - 8 - i * 6, 46 + i * 3, 12 - i * 7, PI / 2, { amp: 1 }));
-  cam([x + 6, 50, 48], [x - 2, 42, 14], 50); sh(V(0, 0, 10), 80); }, [[0, 'wind', .5], [.3, 'feathers', .35]]);
-// 62 «seinem Porsche her, nur zum»: un deportivo rojo por la carretera y Papa volando a su lado
-shot(81.00, 'S', null, L => { use('MH'); setEnv('day', .42); day(); const x = lerp(MHX - 24, MHX + 6, L.k); show(CAR, x, 0, 10, PI / 2); fly(papa, L, x + 1, 5.5, 14.5, PI / 2, { amp: .9, speed: 10 }); grin(papa, L.T);
-  cam([x + 14, 5, 30], [x, 3.5, 11], 46); sh(V(x, 0, 10), 24); }, [[0, 'car', .55], [.3, 'feathers', .35]]);
-// 63 «Spaß. Und wer will bitte keinen»: Papa se ríe en el aire, pulgar arriba, junto al coche
-shot(82.18, 'I', null, L => { use('MH'); setEnv('day', .42); day(); const x = lerp(MHX - 2, MHX + 14, L.k); show(CAR, x, 0, 10, PI / 2); fly(papa, L, x + 1, 5.5, 14.5, PI / 2 + .6, { amp: .8, pose: { aRx: 1.6, aRz: .2, aRe: 1.6, aLx: -.3, lean: .1 } }); laughF(papa, L.T);
-  onFace(papa, 5, 0, -.5, 42, L.k); sh(V(x, 0, 12), 18); }, [[0, 'laugh_deep', .5], [.3, 'car_pass', .4]]);
-// 64 «Porsche? Und sie nehmen die Federn»: el deportivo rojo de cerca, brillante, gira lentamente; destellos
-shot(83.42, 'R', null, L => { use('MH'); setEnv('day', .42); day(); show(CAR, MHX, 0, 2, .4 + L.k * .5); FX2D.push(c => { const [x, y] = proj(V(MHX + 1.4, 2, 6)); c.save(); c.globalAlpha = Math.max(0, Math.sin(L.lt * 5)); c.fillStyle = '#fff'; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28, r = i % 2 ? 14 : 60; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.fill(); c.restore(); });
-  orbit(V(MHX, 1.6, 2), lerp(12, 10, L.k), .9, .12, 42); sh(V(MHX, 0, 2), 14); }, [[0, 'sparkle', .5], [.3, 'honk', .35]]);
-// 65 «nie ab. Nicht in der Badewanne,»: Papa en la bañera con espuma y patito: la pluma sigue en la muñeca
-shot(84.73, 'Z', null, L => { drinnen('BD', L); sit(papa, BDX, 1.3, -7, 0, L, { aLx: 1.6, aLz: .3, aLe: 1.2, aRx: .3 }); papa.feder.visible = true; cara(papa, L.T, { expr: 'smile', eyes: 'closed' }); badge3('heart', '', V(BDX, 9, -7), 0);
-  orbit(V(BDX, 4.5, -7), lerp(13, 11, L.k), .35, .22, 44); sh(V(BDX, 0, -7), 14); }, [[0, 'water_slosh', .55], [.4, 'toy', .35]]);
+// ---------- b: la Kirmes, el nudo, los padres, pegados (27,5 – 59,7 s) ----------
+const SPIN = (T, t0, w = 1.6) => (T - t0) * w;   // ángulo del carrusel
+// 19 «Doch dann, am ersten Ferientag» la feria: noria, luces, gente con globos; «FERIEN!»
+shot(wt('Doch', 1, 27) - .02, 'Z', null, L => { feld(L); KM.pose(L.T * 1.4, .75); KM.WHEEL.rotation.z = L.T * .12;
+  crowdAt(L, KMX, 30, 16, 6, 22, 21, { mode: i => i % 3 ? 'walk' : 'cheer', full: true });
+  badge('gold', 'FERIEN!', W * .5, H * .17, (L.lt - .2) / .2, 1, 1.1);
+  cm([KMX - 10, 18, 78, KMX, 12, 10, 52], [KMX - 6, 14, 70, KMX, 12, 10, 52], L.k, easeOut); sh(V(KMX, 0, 20), 60); }, [[0, 'crowd', .5], [.2, 'fanfare', .5]]);
+// 20 «auf der Kirmes,» Paul llega con su algodón de azúcar (solo, apartado)
+shot(wt('auf', 1, 28.5) - .02, 'S', null, L => { feld(L); KM.pose(L.T * 1.4, .75); walk(paul, L, KMX + 2, 30, PI, 2, 0, 'happy');
+  crowdAt(L, KMX + 2, 26, 8, 7, 16, 23, { mode: 'walk' });
+  orb(L.k, V(KMX + 2, 6, 28 - L.lt * 2), null, [20, PI + .3, .12, 46], [17, PI + .2, .12, 46]); sh(V(KMX, 0, 26), 40); }, [[.1, 'steps', .4], [.3, 'organ', .4]]);
+// 21 «sprang mir im Kettenkarussell» Paul en su silla, el carrusel arranca
+shot(wt('sprang', 1, 29) - .02, 'W', null, L => { feld(L); const ang = SPIN(L.T, 29, 1.0), phi = .25 + L.k * .3; KM.pose(ang, phi); rider(paul, 0, L); cara(paul, L.T, { expr: 'happy' });
+  EX.slice(0, 8).forEach((c, i) => { rider(c, ((2 + i * 2) % 16) || 15, L); cara(c, L.T + i, { expr: 'joy' }); });
+  orb(L.k, V(KMX, 12, 0), null, [52, .4, .12, 48], [46, .55, .14, 48]); sh(V(KMX, 0, 0), 50); }, [[0, 'organ', .5], [.3, 'chains', .5]]);
+// 22 «jemand von hinten auf den Sitz.» ¡Ronja salta de su silla a la de Paul! él se asusta
+shot(wt('jemand', 1, 30.5) - .02, 'C', 'punch', L => { feld(L); const ang = SPIN(L.T, 29, 1.0), phi = .55; KM.pose(ang, phi); rider(paul, 0, L, { aLx: 1.6, aRx: 1.6, aLz: .6, aRz: .6 }); cara(paul, L.T, { expr: 'shock', mouth: 'o' });
+  const S = KM.SEATS[0]; const k = easeOut(clamp(L.lt / .35)); attach(ronja.root, S.seat, [0, sitY(ronja, .2) + 1.2 + (1 - k) * 1.5, -1.2 - (1 - k) * 2.5]); actuar(ronja, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: .3, aRz: .3, lLx: 1.2, lRx: 1.0, lLk: 1.2, lRk: 1.2 }]], { T: L.T, weight: false }); laughF(ronja, L.T); ronja.blob.visible = false;
+  POST.push(() => { const p = hp(paul); const dir = V(Math.sin(ang), 0, -Math.cos(ang)); cam([p.x + 9, p.y + 3.4, p.z + 10], [p.x, p.y - .6, p.z], 46); }); }, [[.05, 'land', .6], [.1, 'girl_laugh', .5]]);
+// 23 «Es war Ronja Falk aus meiner Klasse.» primer plano de Ronja riéndose; etiqueta con su nombre
+shot(wt('Es', 1, 31.7) - .02, 'F', null, L => { feld(L); const ang = SPIN(L.T, 29, 1.2); KM.pose(ang, .6); rider(paul, 0, L); cara(paul, L.T, { expr: 'shock' }); const S = KM.SEATS[0]; attach(ronja.root, S.seat, [0, sitY(ronja, .2) + 1.2, -1.2]); actuar(ronja, 0, [[0, { aLx: 1.6, aRx: 2.6, aRz: .4, lLx: 1.2, lRx: 1.0, lLk: 1.2, lRk: 1.2 }]], { T: L.T, weight: false }); laughF(ronja, L.T); ronja.blob.visible = false;
+  badge('tag', 'Ronja Falk · 6b', W * .5, H * .2, (L.lt - .3) / .2);
+  POST.push(() => { const p = hp(ronja); cam([p.x + 5.6, p.y + 1.6, p.z + 5.6], [p.x, p.y - .3, p.z], 40); }); }, [[.2, 'girl_laugh', .5]]);
+// 24 «Sie wollte mich nur ärgern.» Ronja le tira de la capucha; Paul enfadado
+shot(wt('Sie', 1, 33.3) - .02, 'R', null, L => { feld(L); const ang = SPIN(L.T, 29, 1.2); KM.pose(ang, .6); rider(paul, 0, L, { headX: -.2 }); cara(paul, L.T, { expr: 'angry' }); const S = KM.SEATS[0]; attach(ronja.root, S.seat, [0, sitY(ronja, .2) + 1.2, -1.2]); actuar(ronja, 0, [[0, { aLx: 1.6, aRx: 1.9 + Math.sin(L.T * 10) * .3, aRe: .6, lLx: 1.2, lRx: 1.0, lLk: 1.2, lRk: 1.2 }]], { T: L.T, weight: false }); grin(ronja, L.T, { mouth: 'tongue' }); ronja.blob.visible = false;
+  POST.push(() => { const p = hp(paul); cam([p.x - 8, p.y + 2.6, p.z + 8], [p.x, p.y + .2, p.z], 44); }); }, [[.1, 'cloth', .5], [.5, 'girl_laugh', .4]]);
+// 25 «Wir drehten uns zwanzig Runden lang,» carrusel a toda velocidad (plano general), contador «20»
+shot(wt('Wir', 1, 34.5) - .02, 'W', null, L => { feld(L); const ang = SPIN(L.T, 29, 2.6); KM.pose(ang, 1.0); rider(paul, 0, L); cara(paul, L.T, { expr: 'scared', mouth: 'o' }); const S = KM.SEATS[0]; attach(ronja.root, S.seat, [0, sitY(ronja, .2) + 1.2, -1.2]); actuar(ronja, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .5, aRz: .5, lLx: 1.2, lRx: 1.0, lLk: 1.2, lRk: 1.2 }]], { T: L.T, weight: false }); laughF(ronja, L.T); ronja.blob.visible = false;
+  EX.slice(0, 8).forEach((c, i) => { rider(c, ((2 + i * 2) % 16) || 15, L); laughF(c, L.T + i); });
+  const n = Math.min(20, Math.floor(1 + L.k * 22)); badge('num', String(n), W * .5, H * .16, 1, 1, 1.4);
+  orb(L.k, V(KMX, 10, 0), null, [56, .6, .16, 50], [50, .9, .16, 50]); sh(V(KMX, 0, 0), 50); }, [[0, 'whirl', .6], [.6, 'chains', .5], [1.2, 'whirl', .5]]);
+// 26 «bis ich nicht mehr wusste, wo oben und unten ist.» cámara que da vueltas; Paul mareado
+shot(wt('bis', 1, 35.5) - .02, 'R', null, L => { feld(L); const ang = SPIN(L.T, 29, 2.6); KM.pose(ang, 1.0); rider(paul, 0, L, { headZ: Math.sin(L.T * 5) * .3 }); cara(paul, L.T, { eyes: 'squint', mouth: 'wavy', noBlink: true }); sweat(paul, L.T);
+  POST.push(() => { const p = hp(paul); cam([p.x + 5 * Math.cos(L.T * 4), p.y + 1.5, p.z + 5 * Math.sin(L.T * 4)], [p.x, p.y, p.z], 46); camera.up.set(Math.sin(L.T * 3) * .6, 1, 0); camera.lookAt(p); }); }, [[.2, 'dizzy', .6], [1, 'whirl', .5]]);
+// 27 «Als ich aussteigen wollte,» el carrusel se para; Paul baja de la silla
+shot(wt('Als', 1, 37.9) - .02, 'S', null, L => { feld(L); KM.pose(3.0, 0); const k = clamp(L.lt / 1.0); const S = KM.SEATS[0]; S.s.updateMatrixWorld(true); const sp = S.seat.getWorldPosition(V(0, 0, 0));
+  put(paul, sp.x + 2.4 * k, 0, sp.z + 2.6 * k, faceTo(sp, V(KMX + 40, 0, 40))); actuar(paul, 0, [[0, walkP(L.T, 0)]], { T: L.T }); cara(paul, L.T, { expr: 'tired' });
+  put(ronja, sp.x - 1.2, 0, sp.z - .6, faceTo(sp, V(KMX + 40, 0, 40))); actuar(ronja, 0, [[0, { aLx: .3, aRx: .5 }]], { T: L.T }); grin(ronja, L.T);
+  POST.push(() => { const p = hp(paul); cam([p.x + 4, 7, p.z + 16], [p.x - 1, 5, p.z], 46); }); }, [[.1, 'step', .5], [.4, 'chains', .3]]);
+// 28 «riss es meinen Arm nach hinten.» ¡tirón! el brazo de Paul sale hacia atrás, la cuerda tensa hacia Ronja
+shot(wt('riss', 1, 39) - .02, 'C', 'punch', L => { feld(L); KM.pose(3.0, 0); const j = easeOut(clamp(L.lt / .2));
+  put(paul, KMX + 12, 0, 16, .5); actuar(paul, 0, [[0, { aLx: -1.2 * j, aLz: .3, lean: -.25 * j, headX: -.2, lLx: -.3, lRx: .3 }]], { T: L.T, weight: false }); cara(paul, L.T, { expr: 'shock', mouth: 'o' });
+  put(ronja, KMX + 8, 0, 12.5, .5); actuar(ronja, 0, [[0, { aRx: 1.0 * j, aRz: -.3, lean: .25 * j }]], { T: L.T, weight: false }); cara(ronja, L.T, { expr: 'shock' });
+  paar(paul, ronja, L.T, { k: 1, kh: 1.0, sagA: .02, sagB: .02 });
+  orb(L.k, V(KMX + 10, 5, 14.5), null, [19, 1.6, .12, 46], [17, 1.5, .12, 46]); sh(V(KMX + 10, 0, 14), 30); }, [[.02, 'rope_tight', .8], [.05, 'ouch', .4]]);
+// 29 «Unsere Schnüre hatten sich zu einem dicken Knoten verdreht.» el nudo gordo, rojo y amarillo; los dos globos aplastados (zoom lento)
+shot(wt('Unsere', 1, 40.4) - .02, 'Z', 'slow', L => { feld(L); KM.pose(3.0, 0); put(paul, KMX + 10.6, 0, 15, PI / 2 - .3); put(ronja, KMX + 14.4, 0, 15, -PI / 2 + .3); cara(paul, L.T, { expr: 'shock', eyes: 'down' }); cara(ronja, L.T, { expr: 'shock', eyes: 'down' });
+  actuar(paul, 0, [[0, { aLx: 1.2, aLz: .1, headX: .35 }]], { T: L.T }); actuar(ronja, 0, [[0, { aRx: 1.2, aRz: .1, headX: .35 }]], { T: L.T });
+  paar(paul, ronja, L.T, { k: 1, ks: 1.4, kp: V(KMX + 12.5, 4.6, 16), up: 6 });
+  cm([KMX + 12.5, 7, 28, KMX + 12.5, 6, 16, 46], [KMX + 12.5, 6.2, 23, KMX + 12.5, 5.4, 16, 42], L.k); sh(V(KMX + 12, 0, 15), 30); }, [[.2, 'rope_twist', .6]]);
+// 30 «Unsere Eltern versuchten es sechs Stunden lang.» cocina: las dos familias alrededor del nudo; reloj «6 Std.»
+shot(wt('Unsere', 1, 42.9) - .02, 'W', null, L => { kueche(L); sit(paul, KUX - 1.6, 1.6, 2, 0, L); sit(ronja, KUX + 1.6, 1.6, 2, 0, L); cara(paul, L.T, { expr: 'tired' }); cara(ronja, L.T, { expr: 'tired' });
+  paar(paul, ronja, L.T, { k: 1, kp: V(KUX, 3.2, 3.6), ks: .8 }); put(mama, KUX - 5, 0, 5.6, .8); put(papa, KUX + 5, 0, 5.6, -.8); put(falk, KUX, 0, -3.4, 0);
+  for (const c of [mama, papa, falk]) { actuar(c, 0, [[0, { aLx: 1.1, aRx: 1.1, aLe: .9, aRe: .9, lean: .3 }]], { T: L.T }); cara(c, L.T, { expr: 'worried' }); }
+  badge('num', `${Math.min(6, 1 + Math.floor(L.k * 6.5))} Std.`, W * .5, H * .16, 1, 1, 1.1);
+  cm([KUX, 13, 11, KUX, 4, 1, 50], [KUX - 1, 12, 10.5, KUX, 4, 1.5, 50], L.k); }, [[.1, 'clock_tick', .6], [.7, 'clock_tick', .6]]);
+// 31 «Mit Speiseöl,» mamá echa aceite sobre el nudo
+shot(wt('Mit', 1, 44.9) - .02, 'S', null, L => { kueche(L); sit(paul, KUX - 1.6, 1.6, 2, 0, L); sit(ronja, KUX + 1.6, 1.6, 2, 0, L); cara(paul, L.T, { expr: 'sus' }); cara(ronja, L.T, { expr: 'sus' }); const kp = V(KUX, 3.2, 3.6);
+  paar(paul, ronja, L.T, { k: 1, kp, ks: .8 }); put(mama, KUX - 2.6, 0, 6.4, 2.4); actuar(mama, 0, [[0, { aRx: 1.6, aRz: -.2, aRe: .4, lean: .25 }]], { T: L.T }); cara(mama, L.T, { expr: 'determined' });
+  POST.push(() => { const h = handP(mama, 'R'); show(OEL, h.x, h.y - .3, h.z, 0, 1); OEL.rotation.z = -2.0; OEL.position.set(kp.x - .6, kp.y + 2.2, kp.z); OILD.forEach((d, i) => { const t = (L.T * 2 + i / 10) % 1; d.visible = true; d.position.set(kp.x - .3 + Math.sin(i) * .1, kp.y + 1.6 - t * 1.6, kp.z); }); });
+  cm([KUX + 3, 7, 11.6, KUX - .4, 4.6, 3.6, 42], [KUX + 2.6, 6.8, 11, KUX - .4, 4.6, 3.6, 42], L.k); }, [[.1, 'pour', .6]]);
+// 32 «einer Pinzette» papá con las pinzas, la lengua fuera de concentración
+shot(wt('einer', 1, 45.5) - .02, 'F', null, L => { kueche(L); sit(paul, KUX - 1.6, 1.6, 2, 0, L); sit(ronja, KUX + 1.6, 1.6, 2, 0, L); cara(paul, L.T, { expr: 'worried' }); cara(ronja, L.T, { expr: 'worried' }); const kp = V(KUX, 3.2, 3.6);
+  paar(paul, ronja, L.T, { k: 1, kp, ks: .8 }); put(papa, KUX + 3.6, 0, 5.8, -2.4); actuar(papa, 0, [[0, { aRx: 1.5, aRz: .1, aRe: .7, lean: .45, crouch: .3 }]], { T: L.T }); cara(papa, L.T, { expr: 'determined', mouth: 'tongue' });
+  POST.push(() => { show(PINZ, kp.x + .2, kp.y + .7, kp.z + .5, 0, 1); PINZ.rotation.z = .4 + Math.sin(L.T * 12) * .1; });
+  cm([KUX - 4, 7.4, 12, KUX, 5, 5, 42], [KUX - 3.6, 7.2, 11.4, KUX, 5, 5, 42], L.k); }, [[.1, 'tweezers', .6]]);
+// 33 «und Opas Lupe.» Opa con la lupa: su ojo enorme
+shot(wt('und', 1, 46) - .02, 'I', null, L => { kueche(L); sit(paul, KUX - 1.6, 1.6, 2, 0, L); sit(ronja, KUX + 1.6, 1.6, 2, 0, L); const kp = V(KUX, 3.2, 3.6); paar(paul, ronja, L.T, { k: 1, kp, ks: .8 });
+  put(opa, KUX, 0, 7.2, PI); actuar(opa, 0, [[0, { aRx: 1.5, aRe: .9, lean: .5, crouch: .4, headX: .3 }]], { T: L.T }); cara(opa, L.T, { expr: 'sus', eyes: 'wide' });
+  POST.push(() => { const h = hp(opa); show(LUPE, h.x + .1, h.y + .3, h.z - 1.2, PI, 1.4); });
+  POST.push(() => { const h = hp(opa); cam([h.x + 5.4, h.y + 2.2, h.z - 5.4], [h.x - .4, h.y - .2, h.z - 1.2], 42); }); }, [[.1, 'hmm', .5]]);
+// 34 «Und jeder Erwachsene sagte:» los adultos niegan con la cabeza
+shot(wt('Und', 1, 47.2) - .02, 'W', null, L => { kueche(L); [[mama, -4.5], [papa, -1.5], [falk, 1.5], [opa, 4.5]].forEach(([c, x], i) => { put(c, KUX + x, 0, 0, 0); actuar(c, 0, [[0, { ...GEST.cross, headY: Math.sin(L.T * 7 + i) * .35 }]], { T: L.T }); cara(c, L.T, { expr: 'sad' }); });
+  cm([KUX, 7.5, 11.6, KUX, 6.5, 0, 52], [KUX, 7.2, 11, KUX, 6.5, 0, 52], L.k); }, [[.1, 'sigh', .5]]);
+// 35 «Der geht nie wieder auf.» el nudo bajo la lámpara (golpe)
+shot(wt('Der', 1, 48.3) - .02, 'C', 'punch', L => { kueche(L, { dim: 1 }); sit(paul, KUX - 1.6, 1.6, 2, 0, L); sit(ronja, KUX + 1.6, 1.6, 2, 0, L); const kp = V(KUX, 3.2, 3.6); paar(paul, ronja, L.T, { k: 1, kp, ks: .9 });
+  cara(paul, L.T, { expr: 'shock' }); cara(ronja, L.T, { expr: 'shock' });
+  cm([KUX, 5, 9, KUX, 3.4, 3.6, 34], [KUX, 4.8, 8.4, KUX, 3.4, 3.6, 34], L.k); }, [[0, 'gong_low', .6]]);
+// 36 «Also ging Ronja ab jetzt überall mit,» andan por la plaza atados; Paul delante enfurruñado, Ronja detrás
+shot(wt('Also', 1, 49.6) - .02, 'W', null, L => { stadt(L); walk(paul, L, -1.6, 4, 0, 2.2, 0, 'angry'); walk(ronja, L, 1.6, 4, 0, 2.2, 2, 'neutral'); paar(paul, ronja, L.T, { k: 1 });
+  crowdAt(L, 0, 6, 8, 9, 20, 25, { mode: 'walk' });
+  orb(L.k, V(0, 7, 4 + L.lt * 2.2), null, [24, .1, .12, 46], [21, 0, .12, 46]); sh(V(0, 0, 8), 40); }, [[.1, 'steps', .5]]);
+// 37 «wo ich hinging.» a la panadería, a la escuela, al fútbol: puesto de pretzels
+shot(wt('wo', 1, 50.8) - .02, 'S', null, L => { stadt(L); put(paul, 27, 0, 30, -.5); put(ronja, 30.6, 0, 31.6, -.5); actuar(paul, 0, [[0, { aRx: 1.4, aRe: .4 }]], { T: L.T }); cara(paul, L.T, { expr: 'sus' }); actuar(ronja, 0, [[0, { aLx: .3 }]], { T: L.T }); grin(ronja, L.T); paar(paul, ronja, L.T, { k: 1 });
+  POST.push(() => { const h = handP(paul, 'R'); show(BREZEL, h.x, h.y, h.z + .4, 0, 1.4); });
+  orb(L.k, V(28.8, 6, 31), null, [19, -.9, .12, 46], [17, -.7, .12, 46]); sh(V(30, 0, 30), 30); }, [[.1, 'bell_shop', .5], [.5, 'crunch', .4]]);
+// 38 «Mit vierzig Zentimetern Schnur zwischen uns.» primer plano de la cuerda entre los dos: «40 cm»
+shot(wt('vierzig') - .02, 'F', null, L => { stadt(L); put(paul, -1.6, 0, 10, .25); put(ronja, 1.6, 0, 10, -.25); actuar(paul, 0, [[0, { aLx: .6, aLz: .3 }]], { T: L.T }); actuar(ronja, 0, [[0, { aRx: .6, aRz: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'bored' }); cara(ronja, L.T, { expr: 'sus' });
+  paar(paul, ronja, L.T, { k: 1, kh: .2, ks: .7, sagA: .3, sagB: .3 }); badge('big', '40 cm', W * .5, H * .26, (L.lt - .3) / .2, 1, 1.1);
+  orb(L.k, V(0, 4.4, 10), null, [15, 0, .08, 44], [13, 0, .08, 44]); sh(V(0, 0, 10), 20); }, [[.3, 'measure', .6]]);
+// 39 «Sie schlief auf einer Luftmatratze neben meinem Bett.» cuarto de noche: Paul en la cama, Ronja en el colchón; los globos en el techo
+shot(wt('Sie', 1, 54.2) - .02, 'B', null, L => { zimmer(L, { night: 1 }); lie(paul, ZPX - 8, 3.6, -3, 0, L); sleepF(paul, L.T); lie(ronja, ZPX - 1.2, 1.9, -1.2, 0, L); sleepF(ronja, L.T);
+  paar(paul, ronja, L.T, { k: 1, kp: V(ZPX - 4.4, 4.2, -4), up: 7.5 });
+  cm([ZPX + 6, 12, 10, ZPX - 4.5, 3.6, -4.5, 50], [ZPX + 5, 11.5, 9, ZPX - 4.5, 3.8, -4.5, 50], L.k); }, [[.1, 'snore', .4], [.6, 'squeak', .3]]);
+// 40 «Und vor dem Badezimmer warteten wir» Ronja espera fuera del baño (la cuerda pasa por debajo de la puerta)
+shot(wt('Und', 1, 56.4) - .02, 'W', null, L => { flurS(L); put(ronja, FLX + 3.6, 0, -6.6, -2.4); actuar(ronja, 0, [[0, { ...GEST.cross, headY: Math.sin(L.T * 2) * .2 }]], { T: L.T }); cara(ronja, L.T, { expr: 'bored' });
+  POST.push(() => { const h = handP(ronja, 'R'); const s = SEG[0]; s.visible = true; s.set(h, V(FLX + .2, .2, -9.6), .6, 0); balPlace(ronja, L.T, {}); });
+  orb(L.k, V(FLX + 2, 5.5, -7.5), null, [15, .5, .1, 48], [13, .4, .1, 48]); }, [[.2, 'toilet_flush', .4], [.6, 'tap_foot', .5]]);
+// 41 «abwechselnd.» y ahora le toca a Paul esperar fuera
+shot(wt('abwechselnd') - .02, 'S', null, L => { flurS(L); put(paul, FLX - 3.6, 0, -6.6, 2.4); actuar(paul, 0, [[0, { ...GEST.cross, headY: Math.sin(L.T * 2) * .2 }]], { T: L.T }); cara(paul, L.T, { expr: 'bored' });
+  POST.push(() => { const h = handP(paul, 'L'); const s = SEG[0]; s.visible = true; s.set(h, V(FLX - .2, .2, -9.6), .6, 0); balPlace(paul, L.T, {}); });
+  orb(L.k, V(FLX - 2, 5.5, -7.5), null, [15, -.5, .1, 48], [13, -.4, .1, 48]); }, [[.2, 'tap_foot', .5]]);
+// 42 «Ich hasste jede einzelne Sekunde.» Paul furioso, brazos cruzados (golpe)
+shot(wt('Ich', 1, 58.2) - .02, 'C', 'punch', L => { stadt(L); put(paul, -1.6, 0, 10, .2); put(ronja, 1.6, 0, 10, -.2); actuar(paul, 0, [[0, GEST.cross]], { T: L.T }); cara(paul, L.T, { expr: 'furious' }); actuar(ronja, 0, [[0, { aRx: .4 }]], { T: L.T }); cara(ronja, L.T, { expr: 'sus' }); paar(paul, ronja, L.T, { k: 1 });
+  onFace(paul, 4.2, .2, -.6, 40, L.k, 3.8); sh(V(0, 0, 10), 20); }, [[0, 'grr', .5]]);

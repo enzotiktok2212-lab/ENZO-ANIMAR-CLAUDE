@@ -558,9 +558,17 @@ for _a, _b in [('awww', 'aww'), ('bass_drop', 'bass_hit'), ('cartoon_wave', 'who
 for _a, _b in [('bone_crack', 'crash_wood'), ('drum', 'kick'), ('grab', 'cloth'), ('music_box', 'lullaby'), ('rumble', 'hum_low'), ('rustle', 'leaves'), ('whoosh_soft', 'whoosh'), ('swoosh_up', 'whoosh_up'), ('impact_soft', 'thud'), ('thump', 'thud'), ('fist', 'kick'), ('soft_air', 'breath'), ('pling', 'ding_soft'), ('tape', 'rip'), ('whirl', 'clock_spin'), ('click_set', 'click_metal')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# --- BALLON: alias ---
+for _a, _b in [('baby_laugh', 'baby_coo'), ('bell_shop', 'door_bell'), ('box', 'cardboard'), ('bump', 'hit_soft'), ('chains', 'chain_rattle'), ('crowd', 'crowd_murmur'), ('crowd_laugh', 'crowd_ohh'),
+               ('dizzy', 'whirl'), ('drone_low', 'drone'), ('girl_laugh', 'laugh_girl'), ('gong_low', 'r_gong_01'), ('grr', 'growl'), ('hit_dark', 'hit_deep'), ('inflate', 'squeak'), ('measure', 'click_metal'),
+               ('metal_shine', 'magic_hit'), ('organ', 'music_box'), ('page', 'page_turn'), ('phone_buzz', 'phone_vibrate'), ('rope_slip', 'rope_creak'), ('rope_tight', 'rope_creak'), ('rope_twist', 'rope_creak'),
+               ('saw', 'r_wood_squeak'), ('scissors_open', 'scissors'), ('sheets', 'cloth'), ('snip', 'scissors'), ('step', 'stone_step'), ('step_back', 'steps_soft'), ('tense_hit', 'tense'), ('tie', 'cloth'),
+               ('toilet_flush', 'r_toilet_01'), ('tweezers', 'click_metal')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 202.3
+    cues = json.load(open(cues_f)); DUR = 140.3
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
