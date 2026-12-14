@@ -35,13 +35,13 @@ denn, deshalb, also, doch dann, als, sobald, damit, aber, noch, dann.
 ## Mini-ganchos
 «Und das Schlimmste, was dir passieren kann…» · «Ich hasste jede einzelne Sekunde.» · «Aber manchmal schlief Lotta gar nicht.» · «Also hörte ich auf.» · «Einer von uns musste abgeschnitten werden.» · «Auf meiner Seite.»
 
-## Cambios en nuestra versión (misma trama, otro elemento: HILO DEL CORAZÓN en vez de pelo)
-Por qué el hilo y no globos: sale del pecho (es parte del cuerpo, cortarlo = matar, como el pelo), recuerda al mito del «hilo rojo del destino» (el espectador piensa «¿y si fuera real?» y etiqueta a alguien), y brilla → las muchas escenas nocturnas se ven espectaculares.
-- Regla: todos nacen con un **hilo luminoso que sale del corazón** y crece; si alguien lo corta, mueres. Bebés: como pulsera; abuelas: ovillos enormes a la espalda; a los 12 arrastra metros. **Brilla con tu color y más cuando eres feliz** (se paga en el tejado).
-- Enredo: nudo azul (Paul) + naranja (Ronja Falk); solo se corta un hilo; «la única vez que unas tijeras no son un asesinato».
-- Él guarda **2 m** de distancia. Accidente: **piscina, tobogán gigante**; tirón **en el pecho**.
-- Intentos: **aceite, pinzas y la lupa del abuelo**. Pegados: colegio, panadería, fútbol, **40 cm**; colchón hinchable; turnos en el baño.
-- Amor: **Seifenkiste**; **23 estrellas fugaces** en el tejado del garaje; los hilos brillan más que nunca.
-- Giro: **martes**, **su madre** con **caja de mudanza**; **Múnich, 700 km**; camión el **sábado**.
-- Clímax: le despierta su hilo que **se pone helado**; tijeras de costura de mamá **sobre su hilo**; **seis semanas**; «Zwei Fäden. Nicht einer.»
-- **Final cortado** como el original: «Und dann sah ich, was mit ihrem Faden passierte. Seitdem—» → comentarios pidiendo parte 2.
+## Cambios en nuestra versión (misma trama, GLOBOS en vez de pelo; versión recortada)
+- Regla: todos nacen con un **globo atado a la muñeca**, «dentro está tu vida»; si sale volando, mueres. Crece contigo; a los 12 choca con los techos.
+- Enredo de **cuerdas** → unidos para siempre; solo se corta una cuerda («la única vez que unas tijeras están permitidas»).
+- Ella **Ronja Falk**. Accidente: **feria, sillas voladoras, 20 vueltas**.
+- Intentos: **6 horas con aceite, pinzas y la lupa del abuelo**. **40 cm** de cuerda; colchón hinchable; turnos en el baño.
+- Secreto: suelta **un lazo** cada noche.
+- Amor: **Seifenkiste**; **23 estrellas fugaces** en el tejado del garaje, globos apoyados uno en otro.
+- Giro: **martes**, **su madre** con **caja de mudanza**; **Múnich, 700 km**; se van el **sábado**.
+- Clímax: **tijeras de costura de mamá** sobre **su cuerda**; **seis semanas**; «Zwei Ballons. Nicht einer.» Final como el original (sin cliffhanger falso).
+- Quitado todo lo que no aporta (agujas/cactus, policía, nombre, Seifenkiste cuesta abajo, conteos extra).
