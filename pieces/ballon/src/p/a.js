@@ -80,8 +80,8 @@ shot(wt('Und', 1, 17.7) - .02, 'F', 'slow', L => { stadt(L); const a = EX[14], b
   orb(L.k, V(0, 6, -58), null, [26, 0, .15, 46], [18, 0, .12, 46]); sh(V(0, 0, -58), 30); }, [[.1, 'drone_low', .4]]);
 // 15 «Eine Schnur wird abgeschnitten.» ¡chas! la tijera corta una cuerda
 shot(wt('Eine', 1, 19) - .02, 'C', 'punch', L => { stadt(L); const kp = PT(0, 5, -55); const k = clamp((L.lt - .35) / .15);
-  POST.push(() => { show(SCHERE, kp.x + .2, kp.y - 1.6, kp.z + .4, 0, 1.6); SCHERE.open(1 - k); }); const s = SEG[2]; s.visible = true; s.set(kp.clone().add(V(-3, -4, 0)), kp.clone().add(V(0, 0, 0)), .2, 0); const s2 = SEG[3]; s2.visible = true; s2.set(kp.clone().add(V(0, 0, 0)), kp.clone().add(V(0, 5 + k * 3, 0)), .1, Math.sin(L.T * 9) * k);
-  cm([2.4, 6.4, -44, 0, 5.6, -55, 40], [2.2, 6.4, -45, 0, 5.6, -55, 40], L.k); sh(V(0, 0, -55), 20); }, [[.35, 'snip', 1], [.5, 'whoosh_up', .4]]);
+  POST.push(() => { show(SCHERE, kp.x + .2, kp.y - 1.1, kp.z + .4, 0, 1.0); SCHERE.open(1 - k); }); const s = SEG[2]; s.visible = true; s.set(kp.clone().add(V(-3, -4, 0)), kp.clone().add(V(0, 0, 0)), .2, 0); const s2 = SEG[3]; s2.visible = true; s2.set(kp.clone().add(V(0, 0, 0)), kp.clone().add(V(0, 5 + k * 3, 0)), .1, Math.sin(L.T * 9) * k);
+  cm([3.4, 6.8, -41, 0, 5.4, -55, 40], [3.2, 6.8, -42, 0, 5.4, -55, 40], L.k); sh(V(0, 0, -55), 20); }, [[.35, 'snip', 1], [.5, 'whoosh_up', .4]]);
 // 16 «Das ist das einzige Mal, dass eine Schere erlaubt ist.» cartel «SCHEREN VERBOTEN» en la plaza; luego «ERLAUBT» sobre el nudo
 shot(wt('Das', 1, 20.2) - .02, 'R', null, L => { stadt(L); show(VERBOT, 4, 0, 20, -.3); crowdAt(L, 4, 14, 6, 8, 16, 17, { mode: 'walk' });
   badge('green', 'NUR BEIM KNOTEN', W * .5, H * .2, (L.lt - 1.3) / .2, 1, .8);
