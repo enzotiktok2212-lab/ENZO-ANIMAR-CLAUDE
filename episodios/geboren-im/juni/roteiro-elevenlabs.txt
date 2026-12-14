@@ -1,23 +1,23 @@
 [curious] Im Juni geboren zu sein [short pause] ist gar nicht so schlimm.
+[mischievously] Und mit 25 merkst du, warum gerade Juni-Kinder ein Händchen fürs Geld haben sollen.
 [warmly] Du kommst an einem 21. Juni zur Welt.
 [sighs] Ach, alle sagen, im Juni regnet es nur.
 [annoyed] Deine Party wird immer nass enden.
 [mischievously] Aber du wirst am längsten Tag des Jahres geboren.
 [tender] Niemand im Krankenhaus hatte je so viele Stunden Licht, um jemanden kennenzulernen.
-[whispers] Und man sagt, wer im Juni geboren wird, hat ein Händchen fürs Geld.
-[happy] Mit 6 regnet es eine ganze Woche lang.
-[giggles] Du bekommst Gummistiefel und springst in diesem Jahr in jede Pfütze im Viertel.
+[happy] Mit 6 kommt der Siebenschläfer.
+[informative] Die Bauernregel sagt: Regnet es am 27. Juni, regnet es sieben Wochen lang.
+[giggles] Und es regnet. Also bekommst du Gummistiefel… [laughs] und springst in jede Pfütze im Viertel.
 [excited] Mit 10 fällt dein Geburtstag alle zwei Jahre mitten in eine WM oder EM.
 [laughs] Deine Party hat gleich Public Viewing dabei.
-[warmly] Mit 15 beginnt deine Party mit Sonne, [amazed] und weil es der längste Tag ist, bleibt es hell bis fast elf.
-[sighs] Mit 18 regnet es an deinem Geburtstag.
-[happy] Niemand geht nach Hause, [laughs] und am Ende tanzen alle im Regen.
+[warmly] Mit 15 beginnt deine Party mit Sonne, [amazed] und weil es der längste Tag ist, bleibt es hell bis fast halb elf.
+[sighs] Mit 18 regnet es dann doch an deinem Geburtstag.
+[happy] Aber niemand geht nach Hause, [laughs] und am Ende tanzen alle im Regen.
 [curious] Und eine spannende Sache: [short pause] Der Juni heißt so wegen Juno.
 [informative] Der römischen Göttin der Ehe… [mischievously] und des Geldes.
 [impressed] Die erste Münzprägestätte Roms stand in ihrem Tempel, bei Juno Moneta. [amazed] Daher kommen die Wörter «Münze» und «Moneten».
-[whispers] Und man sagt, viele Millionäre sind im Juni geboren.
-[curious] Der reichste Mensch der Welt, Elon Musk? [excited] 28. Juni.
+[mischievously] Und jetzt das Versprochene: [whispers] Einer der reichsten Deutschen, der Logistik-Milliardär Klaus-Michael Kühne? [excited] Geboren am 2. Juni.
 [proudly] Mit 25 verdienst du schon mehr als alle deine Freunde.
 [calm] Und während sich alle vor dem Regen verstecken, machst du dir eine heiße Schokolade und schaust ihm durchs Fenster zu.
 [tender] Und nach jedem Regen kommt ein Regenbogen. [warmly] Genau wie du.
-[curious] Und du, wann hast du Geburtstag?
+[curious] Und du, in welchem Monat bist du geboren?

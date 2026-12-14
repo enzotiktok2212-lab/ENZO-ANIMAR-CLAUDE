@@ -1,4 +1,5 @@
 [curious] Im Juli geboren zu sein [short pause] ist gar nicht so schlimm.
+[mischievously] Und mit 25 bekommst du etwas, wovon alle anderen nur träumen.
 [warmly] Du kommst an einem 20. Juli zur Welt.
 [sighs] Alle sagen, dein Geburtstag fällt immer in die Sommerferien.
 [annoyed] Und deine Freunde aus der Schule [dramatically] kommen nie zu deiner Party.
@@ -13,7 +14,7 @@
 [warmly] Mit 8 kommen deine Cousins eine ganze Woche zu Besuch.
 [whispers] Und jeder Onkel, der kommt, steckt dir einen Zwanziger zu, [giggles] heimlich, damit Mama es nicht sieht.
 [mischievously] Dein Geburtstag dauert nicht einen Tag. [excited] Er dauert sieben.
-[happy] Mit 11 hast du statt Hausaufgaben Freibad und ein Eis von Langnese.
+[happy] Mit 11 ist es so heiß, dass es Hitzefrei gibt… [excited] also hast du statt Hausaufgaben Freibad und ein Eis von Langnese.
 [proudly] Und mit dem Geld von den Onkeln kaufst du dir ein nagelneues Mountainbike.
 [mischievously] Mit 15, während alle anderen in der Stadt schwitzen, [happy] feierst du an der Ostsee.
 [warmly] Du schneidest den Kuchen mit Blick aufs Meer an.
@@ -21,7 +22,7 @@
 [happy] Und du wachst an deinem Geburtstag mit deinen Freunden in Barcelona auf.
 [curious] Und eine spannende Sache: [short pause] Man sagt, wer in den Ferien geboren ist, [amazed] spart seine erste Million früher.
 [mischievously] Weil er von klein auf lernt, jeden Schein zu sparen, den die Familie ihm zusteckt.
-[mischievously] Mit 25 nimmst du jedes Jahr genau an deinem Geburtstag Urlaub.
+[mischievously] Und mit 25 kommt das Versprochene: Du nimmst jedes Jahr genau an deinem Geburtstag Urlaub.
 [laughs] Nicht mal dein Chef kann nein sagen… [excited] und im Sommer kommt auch noch das Urlaubsgeld aufs Konto.
 [sighs] Während alle die Tage bis zu den Ferien zählen…
 [tender] bist du in ihnen geboren.

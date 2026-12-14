@@ -14,6 +14,7 @@
 [excited] und alle fliegen mit Ryanair für neunundvierzig.
 [informative] Und der Februar ist aus einem Grund der kürzeste Monat: Im alten römischen Kalender hatte der Winter gar keinen Monat.
 [impressed] Als man den Februar erfand, bekam er einfach die Tage, die übrig waren.
+[curious] Und du bist seltener, als du denkst: [impressed] In Deutschland kommen im Februar die wenigsten Babys des Jahres zur Welt.
 [whispers] Und wer an einem 29. geboren wird, hatte eine Chance von eins zu tausendvierhunderteinundsechzig.
 [mischievously] Mit 20 kommt der Vorteil, den ich versprochen habe:
 [informative] Im Februar ist Winterschlussverkauf.

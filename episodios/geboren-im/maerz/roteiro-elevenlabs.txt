@@ -1,20 +1,22 @@
 [curious] Im März geboren zu sein [short pause] ist gar nicht so schlimm.
+[mischievously] Und eins wissen fast nicht mal die März-Kinder selbst: Ein ganzes Fest richtet sich nach ihrem Geburtstag.
 [warmly] Du kommst an einem 21. März zur Welt.
 [sighs] Alle sagen, der März ist langweilig.
 [annoyed] Keine Ferien, kein Fest, [dramatically] nur grau und Pollen.
 [mischievously] Aber vor dem Krankenhaus [amazed] färben die ersten Krokusse die ganze Wiese lila.
-[tender] Nur für dich.
+[tender] Als hätten sie auf dich gewartet.
 [happy] Mit 6 ist im Kindergarten das Frühlingsfest.
-[giggles] Du gehst als Blume.
-[excited] Und es ist dein Geburtstag.
-[proudly] Mit 11 fällt dein Geburtstag ständig in die Osterferien.
-[happy] Alle haben frei, [laughs] und alle kommen zu deiner Party.
-[warmly] Mit 15 feierst du zum ersten Mal draußen im Garten.
-[calm] Die erste warme Sonne, die Vögel sind zurück, [amazed] und alles blüht.
-[excited] Mit 18 fliegst du nach Chichén Itzá.
-[whispers] Zur Tagundnachtgleiche kriecht eine Schlange aus Schatten die Pyramide hinunter, [amazed] und tausende Menschen sehen es mit dir.
+[giggles] Du gehst als Blume… [excited] und weil es dein Geburtstag ist, singen alle für dich.
+[curious] Mit 11 merkst du etwas.
+[happy] Genau zu deinem Geburtstag macht die Eisdiele wieder auf… [laughs] also gibt es bei dir das erste Spaghettieis des Jahres.
+[sighs] Mit 15 wird es kurz unfair: [annoyed] In der Nacht vor deiner Party wird die Uhr umgestellt… [dramatically] eine Stunde weniger Schlaf.
+[warmly] Aber dafür feierst du zum ersten Mal draußen im Garten: [calm] erste warme Sonne, die Vögel sind zurück, [amazed] und alles blüht.
 [curious] Und eine spannende Sache: [short pause] An dem Tag, an dem du geboren wurdest, sind Tag und Nacht fast gleich lang.
 [serious] Zwölf Stunden Licht, [short pause] zwölf Stunden Nacht.
+[mischievously] Und jetzt kommt das, was ich versprochen habe:
+[informative] Ostern ist immer am ersten Sonntag nach dem ersten Vollmond ab dem 21. März.
+[amazed] Also wird das ganze Osterfest jedes Jahr von deinem Geburtstag aus berechnet.
+[laughs] Sogar der Osterhase richtet sich nach dir.
 [annoyed] Mit 25 jammern alle über den grauen März.
 [excited] Du nicht! [happy] Ab deinem Geburtstag sind die Tage länger als die Nächte!
 [tender] Wenn alles wieder aufblüht, [warmly] hast du Geburtstag.

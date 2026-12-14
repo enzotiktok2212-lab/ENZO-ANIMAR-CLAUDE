@@ -46,3 +46,10 @@ por año natural (Jahrgang), así que ahí sí son los mayores → el «ser de l
 Führerschein con 17 es «el primero de tu equipo». Datos: en enero nacen bastantes menos bebés que en verano (Destatis);
 efecto de la edad relativa en la Bundesliga; Blue Monday (tercer lunes de enero).
 Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-januar/voice/narracao-original.*`.
+
+## März, Juni, Juli y Februar v2 (2026-12-14)
+- **März**: fuera Chichén Itzá (México) → la Pascua se calcula desde el 21 de marzo (primer domingo tras la primera luna llena desde el 21-3): es la promesa del principio; heladerías que reabren (Spaghettieis), cambio de hora de finales de marzo.
+- **Juni**: promesa al principio; Siebenschläfer (27-6, «si llueve, llueve siete semanas»); Elon Musk → Klaus-Michael Kühne (nacido el 2-6-1937).
+- **Juli**: promesa al principio (cumplida a los 25 con el Urlaubsgeld); Hitzefrei.
+- **Februar**: dato de Destatis: febrero es el mes con menos nacimientos.
+- August, Widder y 2010 se quedan como estaban (ya adaptados a Alemania y con su estructura).
