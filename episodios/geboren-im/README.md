@@ -37,3 +37,12 @@ Todo lo de otros países pasado a Alemania: datos de Destatis (julio–septiembr
 septiembre 2019: 70 057 nacimientos ≈ 2 335 al día) y estudio del DIW (2006) sobre la recomendación al Gymnasium y el
 mes de nacimiento (con fecha límite el 30 de junio, los nacidos después son los mayores de la clase). Nuevo momento: a los 18,
 el cumpleaños cae en el Oktoberfest («Wiesn», empieza en septiembre) y vuelve el Lebkuchenherz, ahora con su nombre.
+
+## Januar v2 (2026-12-14)
+Mismo criterio que September: gancho = traducción literal («Im Januar geboren zu sein ist gar nicht so schlimm»),
+promesa al principio («warum, merkst du spätestens mit 25»), causalidad y mini-ganchos. Corrección para Alemania:
+en el colegio (Stichtag 30-6 o 30-9) los de enero NO son los mayores de la clase; en el fútbol juvenil del DFB se juega
+por año natural (Jahrgang), así que ahí sí son los mayores → el «ser de los más grandes» pasa al Fußballverein, y el
+Führerschein con 17 es «el primero de tu equipo». Datos: en enero nacen bastantes menos bebés que en verano (Destatis);
+efecto de la edad relativa en la Bundesliga; Blue Monday (tercer lunes de enero).
+Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-januar/voice/narracao-original.*`.
