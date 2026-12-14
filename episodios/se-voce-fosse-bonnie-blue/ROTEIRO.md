@@ -20,7 +20,7 @@ Voz: Will (ElevenLabs v3). Alvo ≈ 170 s.
   nunca com imagem de jovens.
 - Estilo visual próprio do canal (bonecos planos, papel bege, etiquetas), igual ao episódio da Mia.
 
-## Roteiro v3 — ≈ 450 palavras ≈ 180 s (frases curtas; o Will lê mais rápido que na Mia)
+## Roteiro v4 — ≈ 440 palavras ≈ 160 s
 
 O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam retenção.
 - Abre com o gancho de sempre («A sua vida… se você fosse Bonnie Blue») e logo depois o 2º gancho: a polêmica + o dinheiro.
@@ -29,6 +29,8 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 - Tom de **curiosidade, não de documentário**: frases de 3 a 8 palavras, perguntas, contrastes absurdos
   («presa por 15 anos → multa de 12 dólares»), conectores de causa («mas», «então», «por isso», «só que»).
 - **Mini-gancho** a cada ~15 s.
+- **Laço aberto** (v4): no gancho, «fica até o final… o último desafio deu um resultado que nem ela esperava» → resolvido no bebê e no «nem você sabe» do pai.
+- O 1.057 do gancho volta como eco («Lembra do número do começo?»). A embaixada saiu (ponto baixo). Palavras longas encurtadas (pornô, lucra, faculdades, vagas).
 - **Dinheiro e marcas** como curiosidade: OnlyFans, Fansly, Channel 4, NHS, a maternidade dos príncipes,
   «1 milhão por mês», «12 dólares de multa = 30 segundos de trabalho».
 
@@ -36,7 +38,9 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 [curious] A sua vida… se você fosse Bonnie Blue.
 
-[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] E fatura um milhão por mês. [short pause] [curious] Como?
+[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] E diz que ganha um milhão por mês.
+
+[serious] Mas fica até o final… [short pause] porque o último desafio dela deu um resultado que nem ela esperava.
 
 [informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
@@ -46,71 +50,69 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 [warm] Casa com o namorado. Vocês se mudam pra Austrália.
 
-[serious] Mas tem um problema: o salário nunca vai te deixar rica.
+[serious] Mas o salário nunca vai te deixar rica. [short pause] Até que uma noite… você faz uma conta.
 
-[mischievously] Então você abre um OnlyFans. E escolhe um nome: Bonnie Blue.
+[mischievously] E abre um OnlyFans. Nome: Bonnie Blue.
 
-[curious] E descobre o segredo. [short pause] Não é ser bonita. É ser polêmica.
+[curious] Logo você descobre o segredo. [short pause] Não é ser bonita. É ser polêmica.
 
-[informative] Funciona assim: você anuncia um desafio tão absurdo… que todo mundo precisa comentar. Até quem te odeia.
+[informative] A regra é simples: anunciar algo tão absurdo… que todo mundo comenta. Até quem te odeia.
 
 [dramatic] O primeiro? Gravar na Schoolies, a festa de formatura da Austrália. Com quem acabou de fazer dezoito.
 
-[serious] O país explode. Uma petição corre. Em uma semana… o governo cancela o seu visto.
+[serious] O país explode. Sai uma petição. Em uma semana… cancelam o seu visto.
 
-[deadpan] Você foge pra Fiji. [short pause] Fiji te expulsa também.
+[deadpan] Você vai pra Fiji. [short pause] Fiji te expulsa também.
 
-[mischievously] Resultado? Agora o mundo inteiro sabe o seu nome.
+[mischievously] Resultado? Agora o mundo todo sabe o seu nome.
 
 [dramatic] E isso foi só o aquecimento.
 
-[impressed] Janeiro de dois mil e vinte e cinco. Londres. Você abre inscrições na internet.
+[impressed] Janeiro de dois mil e vinte e cinco. Londres. Você abre vagas na internet.
 
-[informative] Uma fila de homens dobra o quarteirão. Doze horas. Você conta um por um.
+[informative] Uma fila de homens na porta. Doze horas. Você conta um por um.
 
-[impressed] Número final? [short pause] Mil e cinquenta e sete.
+[curious] Lembra do número do começo? [short pause] Foi aqui. [impressed] Mil e cinquenta e sete.
 
-[serious] Ninguém prova. Ninguém desmente. [short pause] E, segundo você, o faturamento passa de um milhão de dólares por mês.
+[serious] Ninguém prova. Ninguém desmente. [short pause] E o dinheiro explode.
 
-[curious] Mas por que parar?
+[curious] Então… por que parar?
 
-[informative] O próximo se chama «zoológico humano»: você numa caixa de vidro. Vinte e quatro horas. Até dois mil homens.
+[informative] O próximo se chama «zoológico humano». Você numa caixa de vidro. Vinte e quatro horas. Até dois mil homens.
 
-[dramatic] Só que dessa vez o OnlyFans diz chega. E te bane. Pra sempre.
+[dramatic] Só que dessa vez, o OnlyFans diz chega. E te bane. Pra sempre.
 
-[deadpan] No dia seguinte, você está no Fansly.
+[deadpan] Você só muda de site.
 
-[impressed] O Channel 4 faz um documentário sobre você: «Mil homens e eu». [short pause] [serious] E o seu casamento acaba.
+[serious] O Channel 4 faz um filme sobre a sua vida. [short pause] E enquanto o mundo assiste… o seu casamento acaba.
 
 [mischievously] Então vem a ideia da van.
 
-[informative] E roda as universidades da Inglaterra, na semana dos calouros.
+[informative] Você roda as faculdades da Inglaterra, na semana dos calouros.
 
-[serious] Universidades proíbem. Cidades cancelam. [short pause] Você filma tudo… e fatura.
+[serious] Faculdades proíbem. Cidades cancelam. [short pause] Você filma tudo… e lucra.
 
 [dramatic] Aí você leva a van pra Bali. [short pause] Grande erro.
 
-[serious] Lá, pornografia dá cadeia. A polícia invade o estúdio. Você pode pegar quinze anos.
+[serious] Lá, pornô dá cadeia. A polícia invade o estúdio. Você pode pegar quinze anos.
 
-[deadpan] Sentença final? [short pause] Multa de doze dólares. [mischievously] Você ganha isso em trinta segundos.
+[deadpan] A pena final? [short pause] Multa de doze dólares. [mischievously] Você ganha isso em trinta segundos.
 
-[deadpan] Dois dias depois, provoca na porta da embaixada da Indonésia. Em Londres. É processada. O caso cai.
-
-[dramatic] Mas o desafio mais louco ainda estava por vir.
+[dramatic] E aí… chega o último desafio.
 
 [serious] Quatrocentos homens. Sem proteção. O objetivo? Engravidar.
 
-[impressed] Semanas depois, aparece de barriga. [short pause] [deadpan] Era de silicone. Propaganda.
+[impressed] Semanas depois, aparece de barriga. [short pause] [deadpan] Era de silicone. Só pra chamar atenção.
 
-[curious] Até que, em agosto de dois mil e vinte e seis… você aparece saindo da mesma maternidade onde nasceram os filhos do príncipe William.
+[curious] Mas em agosto de dois mil e vinte e seis… você sai do mesmo hospital dos filhos do príncipe William.
 
 [warm] Com um bebê de verdade no colo.
 
-[deadpan] O pai? [short pause] Você diz que não sabe.
+[deadpan] E o pai? [short pause] Nem você sabe.
 
-[warm] A menina da vila. A do escritório do NHS.
+[warm] A menina da vila. A do escritório.
 
-[serious] Hoje é mãe, milionária… [short pause] e o mundo inteiro ainda espera o próximo desafio.
+[serious] Hoje é mãe… milionária… [short pause] e o mundo todo ainda espera o próximo desafio.
 
 ## Mapa de retenção (onde cada mini-gancho cai)
 
@@ -137,6 +139,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 |---|---|---|
 | — | BONNIE BLUE | quadro 0: ela de moletom, o nome dela em papeizinhos pregados por toda a parede |
 | 26 | 1.057 EM 1 DIA · PRESA · US$ 1 MI/MÊS | segundo gancho, cortes de 1 s: contador «1.057» + relógio «1 DIA» → grades de cela «BALI» → chuva de notas com contador de dinheiro |
+| 26 | FICA ATÉ O FINAL | caixa fechada com laço e um «?» gigante; relógio de areia |
 | 0 | INGLATERRA | mapa, alfinete perto de Nottingham, vila de casinhas |
 | 10 | NORMAL | três cartões virando: «INFÂNCIA ✓», «ESCOLA ✓», «NAMORADO ✓» |
 | 18 | NHS · 9 → 5 | escritório, crachá «NHS», pilha de currículos, relógio girando |
@@ -153,7 +156,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 | 25 | SÓ O COMEÇO | zoom no rosto dela, música corta |
 | 25 | LONDRES | estúdio alugado, laptop com formulário «INSCRIÇÃO» |
 | 25 | A FILA | fila de bonecos vestidos, sem rosto, dobrando o quarteirão até uma porta fechada |
-| 25 | 1.057 · 12 HORAS | relógio de parede + contador «1.057» |
+| 25 | LEMBRA? 1.057 | flash do contador do gancho → relógio de parede + contador «1.057» |
 | 25 | US$ 1 MILHÃO/MÊS | carimbo «?» no contador; manchetes do mundo todo; cofre transbordando |
 | 25 | NÃO PARA AÍ | — (transição, som de whoosh) |
 | 26 | ZOOLÓGICO HUMANO | caixa de vidro vazia num palco, placa «24H», contador «2.000» |
@@ -166,12 +169,11 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 | 26 | BALI | mapa: a van «voando» até Bali |
 | 26 | PRESA · ATÉ 15 ANOS | sirene, porta do estúdio arrombada, ela atrás de uma mesa de delegacia |
 | 26 | US$ 12 = 30 SEGUNDOS | moedinha na mesa do juiz; cronômetro «0:30» ao lado; carimbo «PROIBIDA 10 ANOS» |
-| 26 | EMBAIXADA | prédio da embaixada, ela de costas com uma bandeira; pasta «PROCESSO» → «ARQUIVADO» |
-| 26 | O MAIS LOUCO | — (transição, batida grave) |
+| 26 | O ÚLTIMO DESAFIO | a caixa com laço do gancho volta, começa a abrir |
 | 27 | 400 | contador «400», calendário, alvo «ENGRAVIDAR» |
 | 27 | FALSA | barriga de silicone numa mesa, etiqueta «PROPAGANDA» |
 | 27 | A MATERNIDADE DOS PRÍNCIPES | porta de hospital elegante com coroinha desenhada na placa, ela saindo com um bebê embrulhado |
-| 27 | O PAI? | balão com «?» gigante |
+| 27 | O PAI? | a caixa do gancho abre: dentro só um «?» gigante |
 | — | — | a menina de 5 anos de uniforme ao lado da adulta |
 | — | MÃE · MILIONÁRIA · O PRÓXIMO DESAFIO? | as duas juntas, um cartaz «DESAFIO #?» caindo atrás |
 
