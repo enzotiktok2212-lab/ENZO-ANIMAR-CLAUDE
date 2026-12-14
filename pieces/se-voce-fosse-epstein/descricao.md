@@ -1,13 +1,13 @@
-# Descrição para publicar — «Se você fosse Lana Rhoades»
+# Descrição para publicar — «Se você fosse Jeffrey Epstein»
 
-A sua vida… se você fosse Lana Rhoades 💗
+A sua vida… se você fosse Jeffrey Epstein 🏝️
 
-Presa aos 16, a atriz mais buscada do mundo aos 22 (na frente até da Mia Khalifa)… e diz que ganhou só uns 12 mil dólares. Hoje, aos 30, quem continua trabalhando é uma Lana de 19 feita por inteligência artificial.
+Sem diploma, virou professor. Da escola foi pra Wall Street, de Wall Street pra uma ilha particular com um prédio de cúpula dourada… e de lá pra uma cela onde, justo naquela noite, as câmeras não gravaram.
 
-E você, o que teria feito no lugar dela? 👇
+Qual parte dessa história você não sabia? 👇
 
-#seVocêFosse #lanarhoades #historia #curiosidades #biografia #animacao #fyp
+#seVocêFosse #epstein #historia #curiosidades #biografia #animacao #fyp
 
 ---
-Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
+Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download").
 Música: composta para o vídeo (síntese no navegador).
