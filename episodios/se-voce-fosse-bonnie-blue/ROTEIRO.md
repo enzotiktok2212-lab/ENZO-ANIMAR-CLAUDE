@@ -20,122 +20,166 @@ Voz: Will (ElevenLabs v3). Alvo ≈ 170 s.
   nunca com imagem de jovens.
 - Estilo visual próprio do canal (bonecos planos, papel bege, etiquetas), igual ao episódio da Mia.
 
-## Roteiro v1 — ≈ 430 palavras ≈ 175 s
+## Roteiro v3 — ≈ 450 palavras ≈ 180 s (frases curtas; o Will lê mais rápido que na Mia)
+
+O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam retenção.
+- **Gancho duplo** antes do «A sua vida se você fosse»: a polêmica + o dinheiro.
+- Infância e escritório em ~15 s.
+- Cada desafio é **explicado**: o que era, como funcionava, por que deu problema. Nada mostrado.
+- Tom de **curiosidade, não de documentário**: frases de 3 a 8 palavras, perguntas, contrastes absurdos
+  («presa por 15 anos → multa de 12 dólares»), conectores de causa («mas», «então», «por isso», «só que»).
+- **Mini-gancho** a cada ~15 s.
+- **Dinheiro e marcas** como curiosidade: OnlyFans, Fansly, Channel 4, NHS, a maternidade dos príncipes,
+  «1 milhão por mês», «12 dólares de multa = 30 segundos de trabalho».
 
 ### Texto pra colar no ElevenLabs (v3, com tags)
 
-[curious] A sua vida… se você fosse Bonnie Blue.
+[dramatic] Ela foi expulsa de três países. Banida do OnlyFans. Presa em Bali.
 
-[informative] Você nasce em mil novecentos e noventa e nove, na Inglaterra, perto de Nottingham… e se chama Tia Billinger.
+[mischievously] E mesmo assim… diz que ganha um milhão de dólares por mês.
 
-[warm] Sua mãe é cabeleireira. Você cresce numa vila tranquila de Derbyshire, numa família comum.
+[curious] Como? [short pause] A sua vida… se você fosse Bonnie Blue.
 
-Você vai pra escola do bairro. [short pause] Nada te faz diferente de ninguém.
+[informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
-[warm] Ainda nova, você começa a namorar um menino da escola.
+[deadpan] Vida normal. Escola normal. Namorado da escola.
 
-[informative] Depois da escola, você não vai pra faculdade: arruma um emprego de nove às cinco, recrutando funcionários pro sistema de saúde.
+[informative] Aos dezoito, vai pra um escritório do NHS, o SUS inglês. Das nove às cinco.
 
-[warm] Você casa com o seu namorado da escola… [short pause] e vocês se mudam pra Austrália.
+[warm] Casa com o namorado. Vocês se mudam pra Austrália.
 
-Lá você continua no mesmo tipo de trabalho. Um escritório. Um salário normal.
+[serious] Mas tem um problema: o salário nunca vai te deixar rica.
 
-[serious] Mas tem alguma coisa que não te deixa em paz.
+[mischievously] Então você abre um OnlyFans. E escolhe um nome: Bonnie Blue.
 
-[mischievously] Você abre uma conta no OnlyFans… e escolhe um nome: Bonnie Blue.
+[curious] E descobre o segredo. [short pause] Não é ser bonita. É ser polêmica.
 
-[dramatic] Esse é o ponto sem volta.
+[informative] Funciona assim: você anuncia um desafio tão absurdo… que todo mundo precisa comentar. Até quem te odeia.
 
-[impressed] Em pouco tempo, você ganha mais num mês do que em anos de escritório.
+[dramatic] O primeiro? Gravar na Schoolies, a festa de formatura da Austrália. Com quem acabou de fazer dezoito.
 
-[serious] E descobre o que dá mais dinheiro: o choque.
+[serious] O país explode. Uma petição corre. Em uma semana… o governo cancela o seu visto.
 
-[informative] Os seus vídeos viram desafios. Cada um maior que o outro. [short pause] Você anuncia… e a internet inteira fala.
+[deadpan] Você foge pra Fiji. [short pause] Fiji te expulsa também.
 
-[serious] Aos vinte e cinco, você anuncia que vai gravar com jovens recém-formados na Schoolies, a festa de fim de escola da Austrália.
+[mischievously] Resultado? Agora o mundo inteiro sabe o seu nome.
 
-[dramatic] O país reage. Uma petição pede a sua expulsão… e o governo cancela o seu visto.
+[dramatic] E isso foi só o aquecimento.
 
-[deadpan] Você vai pra Fiji. [short pause] E também te mandam embora.
+[impressed] Janeiro de dois mil e vinte e cinco. Londres. Você abre inscrições na internet.
 
-[impressed] Em janeiro de dois mil e vinte e cinco, você faz o desafio que te deixa famosa no mundo inteiro: diz que ficou com mil e cinquenta e sete homens… em doze horas.
+[informative] Uma fila de homens dobra o quarteirão. Doze horas. Você conta um por um.
 
-[serious] Ninguém consegue provar. [short pause] Mas ninguém para de falar.
+[impressed] Número final? [short pause] Mil e cinquenta e sete.
 
-[informative] Fazem um documentário sobre você na TV britânica: «Mil homens e eu».
+[serious] Ninguém prova. Ninguém desmente. [short pause] E, segundo você, o faturamento passa de um milhão de dólares por mês.
 
-[dramatic] Mas você quer ir mais longe. Anuncia um desafio ainda mais extremo…
+[curious] Mas por que parar?
 
-[serious] E o OnlyFans, o site que te deixou rica, te expulsa. Pra sempre.
+[informative] O próximo se chama «zoológico humano»: você numa caixa de vidro. Vinte e quatro horas. Até dois mil homens.
 
-[deadpan] Você muda de site… e continua.
+[dramatic] Só que dessa vez o OnlyFans diz chega. E te bane. Pra sempre.
 
-[serious] Seu casamento acaba.
+[deadpan] No dia seguinte, você está no Fansly.
 
-[dramatic] Em dezembro, você vai pra Bali com uma van e uma equipe pra gravar. [short pause] A polícia entra no estúdio.
+[impressed] O Channel 4 faz um documentário sobre você: «Mil homens e eu». [short pause] [serious] E o seu casamento acaba.
 
-Você é presa. Pode pegar até quinze anos.
+[mischievously] Então vem a ideia da van.
 
-[deadpan] No fim, paga uma multa de doze dólares… e é expulsa da Indonésia por dez anos.
+[informative] E roda as universidades da Inglaterra, na semana dos calouros.
 
-[mischievously] Dois dias depois, já em Londres, você faz um protesto na porta da embaixada da Indonésia.
+[serious] Universidades proíbem. Cidades cancelam. [short pause] Você filma tudo… e fatura.
 
-[serious] A polícia britânica te acusa de atentado ao pudor. [short pause] Meses depois, o caso é arquivado.
+[dramatic] Aí você leva a van pra Bali. [short pause] Grande erro.
 
-[dramatic] Aos vinte e seis, você anuncia um novo desafio: quatrocentos homens… pra tentar engravidar.
+[serious] Lá, pornografia dá cadeia. A polícia invade o estúdio. Você pode pegar quinze anos.
 
-[impressed] Depois, aparece grávida. [short pause] [deadpan] Era uma barriga de silicone. Você mesma confessa: era propaganda.
+[deadpan] Sentença final? [short pause] Multa de doze dólares. [mischievously] Você ganha isso em trinta segundos.
 
-[serious] Em maio, diz que agora é de verdade.
+[deadpan] Dois dias depois, provoca na porta da embaixada da Indonésia. Em Londres. É processada. O caso cai.
 
-[warm] E em agosto de dois mil e vinte e seis, posta um vídeo saindo da maternidade… com um bebê no colo.
+[dramatic] Mas o desafio mais louco ainda estava por vir.
+
+[serious] Quatrocentos homens. Sem proteção. O objetivo? Engravidar.
+
+[impressed] Semanas depois, aparece de barriga. [short pause] [deadpan] Era de silicone. Propaganda.
+
+[curious] Até que, em agosto de dois mil e vinte e seis… você aparece saindo da mesma maternidade onde nasceram os filhos do príncipe William.
+
+[warm] Com um bebê de verdade no colo.
 
 [deadpan] O pai? [short pause] Você diz que não sabe.
 
-[warm] A menina da vila tranquila de Derbyshire. [short pause] A que trabalhava num escritório.
+[warm] A menina da vila. A do escritório do NHS.
 
-[serious] Hoje ela é mãe… e cada passo da vida dela ainda vira notícia.
+[serious] Hoje é mãe, milionária… [short pause] e o mundo inteiro ainda espera o próximo desafio.
 
-## Cenas (uma por frase, igual à da Mia)
+## Mapa de retenção (onde cada mini-gancho cai)
+
+| s ≈ | Função |
+|---|---|
+| 0–6 | Gancho 1: expulsa, banida do OnlyFans, presa |
+| 6–12 | Gancho 2: «e ganha um milhão por mês» → «Como?» |
+| 12–30 | Origem rápida (6 frases curtas), termina em «o choque» |
+| 30–55 | Desafio 1 explicado: estudantes → Schoolies → visto → Fiji → «o mundo sabe o seu nome» |
+| 55 | Mini-gancho «isso foi só o aquecimento» |
+| 57–75 | Desafio 2 explicado: inscrições, fila, contagem, 1.057 |
+| 75 | Mini-gancho «mas por que parar?» |
+| 77–92 | Desafio 3: caixa de vidro → banida → muda de site |
+| 92–100 | Documentário + fim do casamento (respiro curto) |
+| 100–118 | Desafio 4: a van nas universidades → proibições |
+| 118–135 | Bali: presa, 15 anos → multa de 12 dólares (virada cômica) → embaixada |
+| 135 | Mini-gancho «o mais louco ainda estava por vir» |
+| 137–160 | Desafio 5: 400 homens → barriga falsa → bebê → «o pai?» |
+| 160–175 | Fecho: menina × mulher, «esperando o próximo desafio» |
+
+## Cenas (uma por frase)
 
 | Idade | Placa | Cena |
 |---|---|---|
+| 26 | EXPULSA ×3 · BANIDA DO ONLYFANS · PRESA | cold open rápido: três passaportes com carimbo vermelho, logo azul genérico com «BANIDA», grades de cela; cortes de 1 s |
+| 26 | US$ 1.000.000 / MÊS | ela sorrindo, chuva de notas, contador de dinheiro girando |
 | — | BONNIE BLUE | quadro 0: ela de moletom, o nome dela em papeizinhos pregados por toda a parede |
-| 0 | NOTTINGHAM | mapa da Inglaterra, alfinete vermelho perto de Nottingham |
-| 5 | — | casinha de vila, mãe com tesoura e secador de cabelo, menina de uniforme |
-| 10 | — | sala de aula comum, ela no meio de outras crianças iguais |
-| 16 | — | dois adolescentes de uniforme, coração pequeno entre eles |
-| 18 | RECRUTAMENTO | escritório, crachá «NHS», pilha de currículos, relógio «9→5» |
-| 22 | VOCÊ CASA | arco de flores, noivos sorrindo → mapa-múndi, avião até a Austrália |
-| 23 | — | escritório em Sydney, a mesma mesa, a mesma pilha de papel |
-| 23 | — | ela olhando pela janela do escritório, nuvenzinha de pensamento com «?» |
-| 23 | BONNIE BLUE | celular com tela de cadastro, cartão «BONNIE ____» → «BONNIE BLUE» |
-| 23 | SEM VOLTA | porta escura com «+18» se fechando (nada mais) |
-| 24 | $$$ | dois potes: «ESCRITÓRIO» quase vazio, «INTERNET» transbordando de notas |
-| 24 | O CHOQUE | gráfico subindo a cada placa «DESAFIO» |
-| 24 | DESAFIOS | parede de cartazes «DESAFIO #1», «#2», «#3» cada vez maiores; notificações explodindo |
-| 25 | SCHOOLIES | mapa da Austrália, alfinete na Gold Coast, faixa «SCHOOLIES» (sem pessoas) |
-| 25 | VISTO CANCELADO | folha «PETIÇÃO» → passaporte com carimbo vermelho «CANCELADO» |
-| 25 | FIJI | mapa com seta até Fiji, carimbo «SAIA» |
-| 25 | 1.057 · 12 HORAS | relógio de parede girando + contador «1.057»; fila de bonecos vestidos, sem rosto, do lado de fora de uma porta fechada |
-| 25 | SEM PROVAS | carimbo «?» em cima do contador; balões de comentário infinitos |
-| 25 | DOCUMENTÁRIO | TV com claquete «MIL HOMENS E EU» |
-| 25 | MAIS EXTREMO | cartaz «DESAFIO» gigante coberto com tarja preta |
-| 25 | EXPULSA | logo genérico azul de site com carimbo «BANIDA PARA SEMPRE» |
-| 25 | OUTRO SITE | ela carregando uma caixa de mudança de uma porta pra outra |
-| 26 | — | porta-retratos do casamento rachado na parede |
-| 26 | BALI | mapa com seta até Bali; van com câmeras |
-| 26 | PRESA | luzes de sirene, ela atrás de uma mesa de delegacia, placa «ATÉ 15 ANOS» |
-| 26 | US$ 12 | moedinha na mesa do juiz, carimbo «PROIBIDA 10 ANOS» |
-| 26 | EMBAIXADA | prédio da embaixada, ela segurando uma bandeira, homens de máscara ao fundo (de costas, vestidos) |
-| 26 | ARQUIVADO | pasta «PROCESSO» com carimbo «ARQUIVADO» |
-| 26 | 400 | contador «400» + calendário |
-| 26 | FALSA | barriga de silicone numa mesa, etiqueta «PROPAGANDA» |
-| 26 | DE VERDADE | teste de gravidez com «+» |
-| 27 | MATERNIDADE | porta de hospital, ela saindo com um bebê embrulhado |
+| 0 | INGLATERRA | mapa, alfinete perto de Nottingham, vila de casinhas |
+| 10 | NORMAL | três cartões virando: «INFÂNCIA ✓», «ESCOLA ✓», «NAMORADO ✓» |
+| 18 | NHS · 9 → 5 | escritório, crachá «NHS», pilha de currículos, relógio girando |
+| 22 | AUSTRÁLIA | arco de flores → avião no mapa até a Austrália |
+| 23 | O SALÁRIO | contracheque minúsculo, lupa em cima, cofrinho vazio |
+| 23 | BONNIE BLUE | celular com tela de cadastro, cartão «BONNIE BLUE» |
+| 23 | O SEGREDO: POLÊMICA | cartão «BONITA» riscado → cartão «POLÊMICA»; gráfico dispara com um raio |
+| 24 | DESAFIOS | ela com megafone, cartazes «DESAFIO» gigantes; balões de comentário explodindo |
+| 24 | 18 ANOS | calendário com «18» circulado, faixa «FESTA» (sem pessoas) |
+| 25 | SCHOOLIES | mapa da Austrália, alfinete na Gold Coast, manchetes de jornal caindo |
+| 25 | VISTO CANCELADO | folha «PETIÇÃO» com assinaturas → passaporte com carimbo «CANCELADO» |
+| 25 | FIJI | seta até Fiji, segundo carimbo «SAIA» |
+| 25 | TODO MUNDO SABE | o nome dela em manchetes de vários países, notificações explodindo |
+| 25 | SÓ O COMEÇO | zoom no rosto dela, música corta |
+| 25 | LONDRES | estúdio alugado, laptop com formulário «INSCRIÇÃO» |
+| 25 | A FILA | fila de bonecos vestidos, sem rosto, dobrando o quarteirão até uma porta fechada |
+| 25 | 1.057 · 12 HORAS | relógio de parede + contador «1.057» |
+| 25 | US$ 1 MILHÃO/MÊS | carimbo «?» no contador; manchetes do mundo todo; cofre transbordando |
+| 25 | NÃO PARA AÍ | — (transição, som de whoosh) |
+| 26 | ZOOLÓGICO HUMANO | caixa de vidro vazia num palco, placa «24H», contador «2.000» |
+| 26 | BANIDA PRA SEMPRE | logo azul genérico, carimbo vermelho |
+| 26 | FANSLY | ela carregando uma caixa de mudança de uma porta azul pra outra (logos genéricos, só o nome escrito) |
+| 26 | CHANNEL 4 | TV com claquete «MIL HOMENS E EU» → porta-retratos do casamento rachando |
+| 26 | A VAN | van colorida estacionando com freio de mão |
+| 26 | CALOUROS | mapa da Inglaterra com rota da van passando por cidades universitárias |
+| 26 | PROIBIDA → $$$ | portões de universidade fechando, carimbos «CANCELADO»; notas entrando no celular dela |
+| 26 | BALI | mapa: a van «voando» até Bali |
+| 26 | PRESA · ATÉ 15 ANOS | sirene, porta do estúdio arrombada, ela atrás de uma mesa de delegacia |
+| 26 | US$ 12 = 30 SEGUNDOS | moedinha na mesa do juiz; cronômetro «0:30» ao lado; carimbo «PROIBIDA 10 ANOS» |
+| 26 | EMBAIXADA | prédio da embaixada, ela de costas com uma bandeira; pasta «PROCESSO» → «ARQUIVADO» |
+| 26 | O MAIS LOUCO | — (transição, batida grave) |
+| 27 | 400 | contador «400», calendário, alvo «ENGRAVIDAR» |
+| 27 | FALSA | barriga de silicone numa mesa, etiqueta «PROPAGANDA» |
+| 27 | A MATERNIDADE DOS PRÍNCIPES | porta de hospital elegante com coroinha desenhada na placa, ela saindo com um bebê embrulhado |
 | 27 | O PAI? | balão com «?» gigante |
 | — | — | a menina de 5 anos de uniforme ao lado da adulta |
-| — | HOJE ELA É MÃE · BONNIE BLUE | as duas juntas, manchetes de jornal voando atrás |
+| — | MÃE · MILIONÁRIA · O PRÓXIMO DESAFIO? | as duas juntas, um cartaz «DESAFIO #?» caindo atrás |
+
+Regra de imagem: nenhum desafio é mostrado. Só números, objetos, mapas, carimbos, a fila vestida e sem rosto, e
+portas fechadas. Os estudantes nunca aparecem: só mapas, portões e faixas.
 
 ## Fatos (conferidos 2026-12-14)
 - Nome real Tia Billinger, nascida em 1999 em Stapleford (Nottinghamshire); criada em Derbyshire (Draycott),
@@ -159,3 +203,11 @@ Você é presa. Pode pegar até quinze anos.
   sabe quem é o pai. Não há confirmação independente.
 - **Idade nas etiquetas:** só se sabe o ano (1999), não o dia. As idades por etapa são aproximadas (ela tinha 26 em
   abr. 2026); o nome da escola, o mês do casamento e o início no OnlyFans (≈2023) vêm de poucas fontes.
+- Set. 2025: «bang bus tour» de van por ~9 cidades universitárias do Reino Unido na semana dos calouros, divulgada
+  como «barely legal»; eventos cancelados e proibidos por universidades e cidades (The Tab, Wonkhe).
+- Mai.–jun. 2025: o desafio «petting zoo» («zoológico humano»), relatado como ela numa caixa de vidro por 24 h com
+  até 2.000 homens; foi o motivo citado pro banimento do OnlyFans (fontes não oficiais).
+- «Expulsa de três países» = Austrália (visto cancelado), Fiji (deportação anunciada) e Indonésia (deportada).
+- Dinheiro (alegações dela, não verificadas): «US$ 1 milhão por mês» (início de 2025, MailOnline), «US$ 1,4 mi em
+  30 dias», «US$ 2–2,1 mi num mês bom» (podcast). A conta «12 dólares em 30 segundos» usa US$ 1 mi/mês ≈ US$ 23/min.
+- O bebê nasceu (segundo ela) na Lindo Wing do St Mary's Hospital, Londres, onde nasceram os filhos do príncipe William.
