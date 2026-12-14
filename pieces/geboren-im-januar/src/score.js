@@ -1,4 +1,4 @@
-  // SCORE BODY (inside buildScore) for "nascer em áries": only the MUSIC bed is synthesized here (a light
+  // SCORE BODY (inside buildScore) for "Geboren im Januar": only the MUSIC bed is synthesized here (a light
   // ukulele-pop loop in D, softer in the dull/hot passages, a music box + pad at the pyramid and the day/night fact).
   // Every sound effect is a real recording (CC0), placed by tools/sfx.py on the cuts and on what happens in each
   // scene; tools/mix_dynamic.py keeps the voice on top.
@@ -6,10 +6,11 @@
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
   const S = {
-    cold: [BT0('summerOver'), BT0('summerOver') + 1.6],
-    sad: [BT0('ohNo'), BT0('ohNo') + 1.2],
-    night: [BT0('note'), BT0('loveSept')],
-    warm: [BT0('liftDaughter'), T.duration],
+    cold: [BT0('cold'), BT0('worry')],
+    sad: [BT0('hateJan'), BT0('notYou')],
+    blue: [BT0('blueMonday'), BT0('reason')],
+    night: [BT0('cakeLight'), BT0('blueMonday')],
+    warm: [BT0('reason'), T.duration],
   };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 126, BT = 60 / BPM, BAR = BT * 4;
@@ -21,7 +22,7 @@
     for (let b8 = 0; b8 < 8; b8++) {
       const t = t0 + b8 * BT / 2; if (t > T.duration - 0.2 || t < 0.05) continue;   // happy music from the first frame
       if (inR(t, S.night)) continue;
-      const ch = prog[bar % 4], soft = inR(t, S.cold) || inR(t, S.sad), v = soft ? 0.45 : 1;
+      const ch = prog[bar % 4], soft = inR(t, S.cold) || inR(t, S.sad) || inR(t, S.blue), v = soft ? 0.45 : 1;
       if ([0, 3, 4, 7].includes(b8)) ch.forEach((n, k) => pluck(t + k * 0.011, nz(n), 0.08 * v, -0.25 + k * 0.25, 0.3, soft ? 1500 : 3200, 0.15));
       if (b8 % 4 === 0) bass(t, nz(roots[bar % 4]), 0.12 * v);
       if (b8 === 6) bass(t, nz(roots[bar % 4]) * 1.5, 0.07 * v);
@@ -30,7 +31,7 @@
       if (b8 === 0 || b8 === 4 || b8 === 5) { const k = osc('sine', 140, t, t + 0.25); k.frequency.exponentialRampToValueAtTime(45, t + 0.12); const g = ac.createGain(); env(g, t, 0.003, 0.28, 0.18); k.connect(g); out(g); }
       if (b8 === 2 || b8 === 6) noiseHit(t, 0.12, 'bandpass', 1700, 1.2, 0.1, -0.05, 0.25);
     }
-    if (!inR(t0, S.night) && !inR(t0, S.cold) && !inR(t0, S.sad) && t0 > 2) for (let k = 0; k < 4; k++) chime(t0 + k * BT, [nz(melody[(bar * 2 + k) % 16])], 0.035, 0.2);
+    if (!inR(t0, S.night) && !inR(t0, S.cold) && !inR(t0, S.sad) && !inR(t0, S.blue) && t0 > 2) for (let k = 0; k < 4; k++) chime(t0 + k * BT, [nz(melody[(bar * 2 + k) % 16])], 0.035, 0.2);
   }
   { const [a, b] = S.night, tune = ['G5', 'E5', 'C5', 'E5', 'G5', 'A5', 'G5', 'E5'];
     pad(a, b + 0.4, ['C4', 'E4', 'G4'], 0.026, { cut: 1300, att: 0.4, rel: 0.8 });
