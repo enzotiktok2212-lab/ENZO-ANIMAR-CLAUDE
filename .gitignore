@@ -133,3 +133,8 @@ pieces/hirte/entrega/
 pieces/hirte/node_modules
 pieces/hirte/src/index.js
 pieces/hirte/src/index_cover.js
+pieces/ballon/rv*/
+pieces/ballon/review*/
+pieces/ballon/*.log
+pieces/ballon/renders/
+pieces/ballon/partes-render/
