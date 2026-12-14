@@ -35,11 +35,12 @@ denn, deshalb, also, doch dann, als, sobald, damit, aber, noch, dann.
 ## Mini-ganchos
 «Und das Schlimmste, was dir passieren kann…» · «Ich hasste jede einzelne Sekunde.» · «Aber manchmal schlief Lotta gar nicht.» · «Also hörte ich auf.» · «Einer von uns musste abgeschnitten werden.» · «Auf meiner Seite.»
 
-## Cambios en nuestra versión
-- Ciudad alemana; protagonista chico pelirrojo, ella **Lotta Brandt** (no Kayla Barker).
-- **12 años**, trenzas **hasta los tobillos** (no rodillas).
-- **Último día de colegio** en un **parque de bolas indoor** (no primer día de verano en camas elásticas) → bolas de colores en vez de foso de espuma.
-- **Seis horas** con **aceite de oliva, lavavajillas y tres peines**; **30 cm** de pelo entre ellos.
-- **Casa del árbol** en el jardín (no rampa); **fuegos del Sommerfest** (no 4 de julio).
-- **Miércoles**; nuevo trabajo en **Hamburgo, 600 km**; se mudan el **domingo**; **cinco semanas** deshaciendo.
-- **Tijeras grandes de cocina** (no cuchillo de carne).
+## Cambios en nuestra versión (misma estructura, otras cosas — como en `ebbe`)
+- Mundo con detalles propios: bebés que nacen con trenzas, abuelos con la barba como cinturón, trenzas que arrastran por el suelo a los 12, no hay peluqueros sino «Zopfflechter», la policía trae las tijeras.
+- Protagonista **Paul** (con nombre, como Jonte en `ebbe`), ella **Ronja Falk**.
+- Accidente: **primer día de vacaciones en el Freibad, tobogán gigante** → caen a la piscina (no camas elásticas / foso de espuma).
+- Intentos: **toda la noche con mantequilla, mascarilla y la aguja de punto de la abuela**.
+- Pegados: colegio, panadería, fútbol, **40 cm**; **colchón hinchable**; **lavarse los dientes cabeza con cabeza** (no turnos en el baño).
+- Amor: **coche de carreras de madera (Seifenkiste)** cuesta abajo (no rampa); **noche de estrellas fugaces en el tejado del garaje, 23 estrellas** (no fuegos del 4 de julio).
+- Giro: **martes**, **su madre** con **una caja de mudanza** (no el padre con llaves); **Múnich, 700 km**; **camión de mudanzas el sábado**.
+- Clímax: el colchón hinchable **chirría**; **tijeras grandes de costura de mamá** (no cuchillo); **seis semanas**.
