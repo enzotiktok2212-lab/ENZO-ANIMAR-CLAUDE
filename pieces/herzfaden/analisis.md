@@ -35,15 +35,13 @@ denn, deshalb, also, doch dann, als, sobald, damit, aber, noch, dann.
 ## Mini-ganchos
 «Und das Schlimmste, was dir passieren kann…» · «Ich hasste jede einzelne Sekunde.» · «Aber manchmal schlief Lotta gar nicht.» · «Also hörte ich auf.» · «Einer von uns musste abgeschnitten werden.» · «Auf meiner Seite.»
 
-## Cambios en nuestra versión (misma trama, otro elemento: GLOBOS en vez de pelo)
-- Regla: todos nacen con un **globo atado a la muñeca** que crece contigo; si sale volando, mueres. Bebés: globo como una manzana; abuelos: más grande que un coche; a los 12 choca con los techos. Prohibidas las agujas y los cactus.
-- Enredo: las **cuerdas** se anudan → atados; solo se puede **cortar una cuerda** (la policía trae las tijeras).
-- Protagonista **Paul** (globo rojo), ella **Ronja Falk**. Él guarda **2 m** de distancia.
-- Accidente: **feria, sillas voladoras (Kettenkarussell), 20 vueltas** → cuerdas enroscadas.
-- Intentos: toda la noche con **aceite, pinzas y la lupa del abuelo**.
-- Pegados: colegio, panadería, fútbol, **40 cm de cuerda**, dos globos chirriando; colchón hinchable; globos frotando el techo.
-- Secreto: suelta **un lazo** del nudo cada noche.
-- Amor: **Seifenkiste** con los globos ondeando; **23 estrellas fugaces** en el tejado del garaje, los globos apoyados uno en otro.
+## Cambios en nuestra versión (misma trama, otro elemento: HILO DEL CORAZÓN en vez de pelo)
+Por qué el hilo y no globos: sale del pecho (es parte del cuerpo, cortarlo = matar, como el pelo), recuerda al mito del «hilo rojo del destino» (el espectador piensa «¿y si fuera real?» y etiqueta a alguien), y brilla → las muchas escenas nocturnas se ven espectaculares.
+- Regla: todos nacen con un **hilo luminoso que sale del corazón** y crece; si alguien lo corta, mueres. Bebés: como pulsera; abuelas: ovillos enormes a la espalda; a los 12 arrastra metros. **Brilla con tu color y más cuando eres feliz** (se paga en el tejado).
+- Enredo: nudo azul (Paul) + naranja (Ronja Falk); solo se corta un hilo; «la única vez que unas tijeras no son un asesinato».
+- Él guarda **2 m** de distancia. Accidente: **piscina, tobogán gigante**; tirón **en el pecho**.
+- Intentos: **aceite, pinzas y la lupa del abuelo**. Pegados: colegio, panadería, fútbol, **40 cm**; colchón hinchable; turnos en el baño.
+- Amor: **Seifenkiste**; **23 estrellas fugaces** en el tejado del garaje; los hilos brillan más que nunca.
 - Giro: **martes**, **su madre** con **caja de mudanza**; **Múnich, 700 km**; camión el **sábado**.
-- Clímax: le despiertan los globos chirriando; **tijeras de costura de mamá** sobre **su cuerda**; **seis semanas**; «Zwei Ballons. Nicht einer.»
-- Visual: globos de colores siempre por encima de las cabezas → se leen bien en vertical y dejan la zona de subtítulos libre.
+- Clímax: le despierta su hilo que **se pone helado**; tijeras de costura de mamá **sobre su hilo**; **seis semanas**; «Zwei Fäden. Nicht einer.»
+- **Final cortado** como el original: «Und dann sah ich, was mit ihrem Faden passierte. Seitdem—» → comentarios pidiendo parte 2.
