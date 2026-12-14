@@ -36,9 +36,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 [curious] A sua vida… se você fosse Bonnie Blue.
 
-[dramatic] Expulsa de três países. Banida do OnlyFans. Presa em Bali.
-
-[mischievously] E mesmo assim… diz que ganha um milhão de dólares por mês. [short pause] [curious] Como?
+[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] E fatura um milhão por mês. [short pause] [curious] Como?
 
 [informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
@@ -119,7 +117,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 | s ≈ | Função |
 |---|---|
 | 0–3 | Gancho 1 (o de sempre): «A sua vida… se você fosse Bonnie Blue» |
-| 3–12 | Gancho 2: expulsa, banida, presa… «e ganha um milhão por mês. Como?» |
+| 3–10 | Gancho 2 (curto): 1.057 homens num dia → presa em Bali → 1 milhão por mês → «Como?» |
 | 12–30 | Origem rápida (6 frases curtas), termina em «o choque» |
 | 30–55 | Desafio 1 explicado: estudantes → Schoolies → visto → Fiji → «o mundo sabe o seu nome» |
 | 55 | Mini-gancho «isso foi só o aquecimento» |
@@ -138,8 +136,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 | Idade | Placa | Cena |
 |---|---|---|
 | — | BONNIE BLUE | quadro 0: ela de moletom, o nome dela em papeizinhos pregados por toda a parede |
-| 26 | EXPULSA ×3 · BANIDA DO ONLYFANS · PRESA | segundo gancho: três passaportes com carimbo vermelho, logo azul genérico com «BANIDA», grades de cela; cortes de 1 s |
-| 26 | US$ 1.000.000 / MÊS | ela sorrindo, chuva de notas, contador de dinheiro girando |
+| 26 | 1.057 EM 1 DIA · PRESA · US$ 1 MI/MÊS | segundo gancho, cortes de 1 s: contador «1.057» + relógio «1 DIA» → grades de cela «BALI» → chuva de notas com contador de dinheiro |
 | 0 | INGLATERRA | mapa, alfinete perto de Nottingham, vila de casinhas |
 | 10 | NORMAL | três cartões virando: «INFÂNCIA ✓», «ESCOLA ✓», «NAMORADO ✓» |
 | 18 | NHS · 9 → 5 | escritório, crachá «NHS», pilha de currículos, relógio girando |
