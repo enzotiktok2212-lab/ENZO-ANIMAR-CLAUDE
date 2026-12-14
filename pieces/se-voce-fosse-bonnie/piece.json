@@ -54,6 +54,7 @@
     "src/epstein-scenes-3.js",
     "src/bonnie-scenes-1.js",
     "src/bonnie-scenes-2.js",
+    "src/bonnie-scenes-3.js",
     "src/timeline.js",
     "kit/morph.js",
     "src/render.js",

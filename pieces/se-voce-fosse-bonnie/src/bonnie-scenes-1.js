@@ -46,7 +46,7 @@ function bBox(x, y, s, lt, open = 0, glow = 0) {   // the mystery gift box: blue
   ctx.restore();
 }
 function bPortrait(lt, k) {   // the blue studio portrait (reference photo 2): blue backdrop, her straight to camera, sparkle
-  s5Grad(['#3f7ae0', '#2f63d8', '#1f4fb8']); cbGlow(540, 760, 700, '#8fc0ff', 0.5); for (let i = 0; i < 14; i++) { const R = RNG('pt' + i); if (mod(lt * 1.3 + i * 0.37, 1) < 0.12) cbSparkle(R.r(80, 1000), R.r(300, 1500), 22); }
+  envStudio(lt); for (let i = 0; i < 14; i++) { const R = RNG('pt' + i); if (mod(lt * 1.3 + i * 0.37, 1) < 0.12) cbSparkle(R.r(80, 1000), R.r(300, 1500), 22); }
   hum(540, G + 330, 1.55, B2({ arms: ['down', 'down'], eyes: 'wide', mouth: 'flat', look: 0 }));
   fx(() => blueName('BONNIE BLUE', 540, 470, 1, k));
 }

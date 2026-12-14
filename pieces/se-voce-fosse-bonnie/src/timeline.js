@@ -7,24 +7,28 @@
 // [first word, scene, params]; scene '+' = a PANEL cut inside the previous action: a new illustration (p.panel++),
 // same action (p.base stays the action's start, so cue() still finds every word of the sentence).
 const BEAT_WORDS = [
-  ['A', 'hook'], ['Bonnie', '+'], ['Dormiu', 'h1057'], ['num', '+'], ['Foi', 'hbali'], ['Diz', 'hmilhao'], ['Mas', 'hdesafio'], ['mudou', '+'],
-  ['Você', 'nasce', { age: 0 }], ['numa', '+'], ['Seu', 'tia', { age: 5 }], ['Vida', 'normal', { age: 10 }], ['Escola', '+'], ['Namorado', 'namorado', { age: 16 }],
-  ['Aos', 'nhs', { age: 18 }], ['o', '+', { after: 'NHS' }], ['Das', '+'], ['Casa', 'casa', { age: 22 }], ['Vocês', '+'],
-  ['Mas', 'salario', { age: 23, after: 'Austrália' }], ['Até', 'conta', { age: 23 }], ['você', '+', { after: 'noite' }],
-  ['E', 'onlyfans', { age: 23, after: 'conta' }], ['Nome', '+'], ['Bonnie', '+'], ['Logo', 'segredo', { age: 23 }], ['Não', '+'], ['É', '+', { after: 'bonita' }],
-  ['A', 'regra', { age: 23, after: 'polêmica' }], ['anunciar', '+'], ['que', '+', { after: 'absurdo' }], ['Até', '+', { after: 'comenta' }],
-  ['O', 'schoolies', { age: 25, after: 'odeia' }], ['Gravar', '+'], ['Com', '+'], ['O', 'explode', { age: 25, after: 'dezoito' }], ['Sai', '+'], ['Em', '+', { after: 'petição' }],
-  ['Você', 'fiji', { age: 25, after: 'visto' }], ['Fiji', '+', { skip: 1 }], ['Resultado', 'nome', { age: 25 }], ['Agora', '+'], ['E', 'aquecimento', { age: 25, after: 'nome' }],
-  ['Janeiro', 'londres', { age: 25 }], ['Londres', '+'], ['Você', 'vagas', { age: 25 }], ['Uma', 'fila', { age: 25 }], ['Doze', '+'], ['Você', '+', { after: 'horas' }],
-  ['Lembra', 'lembra', { age: 25 }], ['Foi', '+'], ['Mil', '+'], ['Ninguém', 'prova', { age: 25 }], ['Ninguém', '+', { after: 'prova' }], ['E', '+', { after: 'desmente' }],
-  ['Então', 'parar', { age: 25 }], ['O', 'zoo', { age: 25, after: 'parar' }], ['Você', '+', { after: 'humano' }], ['Vinte', '+'], ['Até', '+', { after: 'horas' }],
-  ['Só', 'banida', { age: 25 }], ['E', '+', { after: 'chega' }], ['Pra', '+', { after: 'bane' }], ['Você', 'site', { age: 25, after: 'sempre' }],
-  ['O', 'filme', { age: 26, after: 'site' }], ['E', '+', { after: 'vida' }], ['Então', 'van', { age: 26, after: 'acaba' }], ['Você', '+', { after: 'van' }], ['Faculdades', '+'], ['Cidades', '+'], ['Você', '+', { after: 'cancelam' }],
-  ['Aí', 'bali', { age: 26 }], ['Grande', '+'], ['Lá', 'cadeia', { age: 26 }], ['A', '+', { after: 'cadeia' }], ['Você', '+', { after: 'estúdio' }],
-  ['A', 'multa', { age: 26, after: 'anos' }], ['Multa', '+'], ['Você', '+', { after: 'dólares' }], ['E', 'ultimo', { age: 26, after: 'segundos' }],
-  ['Quatrocentos', 'quatrocentos', { age: 26 }], ['Sem', '+'], ['O', '+', { after: 'proteção' }], ['Engravidar', '+'], ['Semanas', 'barriga', { age: 26 }], ['Era', '+'], ['Só', '+', { after: 'silicone' }],
-  ['Mas', 'hospital', { age: 27, after: 'atenção' }], ['você', '+', { after: 'seis' }], ['Com', '+', { after: 'William' }], ['Esse', '+'],
-  ['E', 'pai', { age: 27, after: 'sempre' }], ['Nem', '+'], ['A', 'menina', { after: 'sabe' }], ['A', '+', { after: 'vila' }], ['Hoje', 'fim'], ['e', '+', { after: 'milionária' }],
+  ['A', 'hook'], ['vida', '+'], ['se', '+'], ['fosse', '+'], ['Bonnie', '+'],
+  ['Dormiu', 'h1057'], ['mil', '+'], ['homens', '+'], ['num', '+'], ['Foi', 'hbali'], ['Diz', 'hmilhao'], ['milhão', '+'], ['Mas', 'hdesafio'], ['mudou', '+'], ['vida', '+'],
+  ['Você', 'nasce', { age: 0 }], ['noventa', '+'], ['numa', '+'], ['Inglaterra', '+'], ['Seu', 'tia', { age: 5 }], ['Vida', 'normal', { age: 10 }], ['Escola', '+'], ['Namorado', 'namorado', { age: 16 }],
+  ['Aos', 'nhs', { age: 18 }], ['escritório', '+'], ['o', '+', { after: 'NHS' }], ['Das', '+'], ['Casa', 'casa', { age: 22 }], ['Vocês', '+'], ['Austrália', '+'],
+  ['Mas', 'salario', { age: 23 }], ['nunca', '+'], ['Até', 'conta', { age: 23 }], ['você', '+', { after: 'noite' }],
+  ['E', 'onlyfans', { age: 23, after: 'conta' }], ['Nome', '+'], ['Bonnie', '+'], ['Logo', 'segredo', { age: 23 }], ['segredo', '+'], ['Não', '+'], ['É', '+', { after: 'bonita' }],
+  ['A', 'regra', { age: 23, after: 'polêmica' }], ['anunciar', '+'], ['absurdo', '+'], ['que', '+'], ['comenta', '+'], ['Até', '+'], ['odeia', '+'],
+  ['O', 'schoolies', { age: 25 }], ['Gravar', '+'], ['Schoolies', '+'], ['festa', '+'], ['formatura', '+'], ['Com', '+'], ['dezoito', '+'],
+  ['O', 'explode', { age: 25 }], ['Sai', '+'], ['Em', '+'], ['cancelam', '+'], ['Você', 'fiji', { age: 25 }], ['Fiji', '+', { skip: 1 }],
+  ['Resultado', 'nome', { age: 25 }], ['Agora', '+'], ['sabe', '+'], ['E', 'aquecimento', { age: 25 }], ['aquecimento', '+'],
+  ['Janeiro', 'londres', { age: 25 }], ['dois', '+'], ['Londres', '+'], ['Você', 'vagas', { age: 25 }], ['vagas', '+'], ['internet', '+'],
+  ['Uma', 'fila', { age: 25 }], ['homens', '+'], ['Doze', '+'], ['Você', '+'], ['Lembra', 'lembra', { age: 25 }], ['Foi', '+'], ['Mil', '+'], ['sete', '+'],
+  ['Ninguém', 'prova', { age: 25 }], ['Ninguém', '+'], ['E', '+'], ['explode', '+'], ['Então', 'parar', { age: 25 }],
+  ['O', 'zoo', { age: 25 }], ['zoológico', '+'], ['Você', '+'], ['caixa', '+'], ['Vinte', '+'], ['Até', '+'], ['mil', '+'],
+  ['Só', 'banida', { age: 25 }], ['OnlyFans', '+'], ['chega', '+'], ['E', '+'], ['Pra', '+'], ['Você', 'site', { age: 25 }],
+  ['O', 'filme', { age: 26 }], ['filme', '+'], ['E', '+'], ['assiste', '+'], ['casamento', '+'],
+  ['Então', 'van', { age: 26 }], ['van', '+'], ['Você', '+'], ['Inglaterra', '+'], ['calouros', '+'], ['Faculdades', '+'], ['Cidades', '+'], ['Você', '+'], ['lucra', '+'],
+  ['Aí', 'bali', { age: 26 }], ['van', '+'], ['Bali', '+'], ['Grande', '+'], ['Lá', 'cadeia', { age: 26 }], ['cadeia', '+'], ['A', '+'], ['invade', '+'], ['Você', '+'], ['quinze', '+'],
+  ['A', 'multa', { age: 26 }], ['Multa', '+'], ['Você', '+'], ['trinta', '+'], ['E', 'ultimo', { age: 26 }], ['último', '+'],
+  ['Quatrocentos', 'quatrocentos', { age: 26 }], ['Sem', '+'], ['O', '+'], ['Engravidar', '+'], ['Semanas', 'barriga', { age: 26 }], ['aparece', '+'], ['Era', '+'], ['Só', '+'],
+  ['Mas', 'hospital', { age: 27 }], ['dois', '+'], ['você', '+'], ['hospital', '+'], ['príncipe', '+'], ['Com', '+'], ['verdade', '+'], ['Esse', '+'], ['mudou', '+'], ['sempre', '+'],
+  ['E', 'pai', { age: 27 }], ['Nem', '+'], ['A', 'menina'], ['A', '+'], ['Hoje', 'fim'], ['milionária', '+'], ['e', '+'], ['espera', '+'], ['próximo', '+'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [], PANEL_SRC = [];   // actions; panels = [t, actionIndex, panelIndex]
@@ -52,7 +56,7 @@ const TRANS_TYPES = ['zoom', 'whipL', 'slideUp', 'iris', 'wipe', 'whipR', 'zoomO
 const CHAP = (sc) => { const b = BEAT_WORDS.find((x) => x[1] === sc); return 'age' + ((b && b[2] && b[2].age) ?? '-'); };   // a transition when the age changes
 const CUTS = [];
 { const R = RNG('cuts-bonnie'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
-  const prev = SHOT_LIST[k][1], chap = p.setup === 1 && (CHAP(sc) !== CHAP(prev) || p.tr);
+  const prev = SHOT_LIST[k][1], chap = p.setup === 1 && p.panel === 0 && (sc !== prev || CHAP(sc) !== CHAP(prev) || p.tr);   // a transition on every new action
   if (!chap) { CUTS.push({ tc: t0, type: 'cut', to: sc }); return; }
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
@@ -95,13 +99,13 @@ function aimShot(i) {
 const TOP_Y = 640, BOT_Y = 1330, MOVE_K = 1.13;
 function shotCam(i, t) {
   const [t0, sc, p] = SHOT_LIST[i], t1 = ERA_LIST[i][1], c = SCENE_CAM[sc] || {};
-  if (c.fixed) return { z: 1, p: [540, 960], to: [540, 960], rot: 0 };
+  if (c.fixed) { const u0 = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0))), zin = i % 3 !== 2; return { z: zin ? 1 + 0.1 * u0 : 1.1 - 0.08 * u0, p: [540, 960], to: [540, 960], rot: 0 }; }   // slow push-in (or pull-out)
   const u = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0)));
   const close = p.setup % 2 === 0;
   const z1 = (c.z1 ?? 0.9) * 1.2;   // characters read big, as in sobrenomes
   let z = close ? (c.z2 ?? z1 * 1.3) : z1, rot = 0, dx = 0, dy = 0;
   const A = aimShot(i);
-  if (A && A.fixed) { const u2 = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0))); return { z: 1 + 0.06 * u2, p: [540, 960], to: [540, 960], rot: 0 }; }
+  if (A && A.fixed) { const u2 = EZ.io(clamp((t - t0) / Math.max(0.1, t1 - t0))); return { z: 1 + 0.1 * u2, p: [540, 960], to: [540, 960], rot: 0 }; }
   let f = [540, 960], to = [540, 960];
   if (A) {
     const lim = (BOT_Y - TOP_Y) / (2.6 * A.r * MOVE_K); if (z > lim) z = Math.max(0.6, lim);

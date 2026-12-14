@@ -14,3 +14,10 @@
   (triste no salário → sobe no OnlyFans → escura em Bali → final que sobe); mix dinâmico (voz na frente).
 - Capa (tools/cover.mjs): a selfie com a multidão de balaclava azul, ela segurando a placa com o nome,
   adesivos «1.057» e «US$ 1 MI POR MÊS».
+- v2 (pedidos do usuário): 5 cortes no gancho; nenhum painel acima de ~1,5 s (155 planos, src/bonnie-scenes-3.js);
+  nenhum fundo liso: estúdio de foto, cobertura, palco, academia, praia da Gold Coast, aeroporto, Sydney, camarim,
+  imigração, rua, cela, tribunal; transição com som em cada ação nova (41) + swish suave em 60 cortes secos;
+  zoom lento (entrando ou saindo) nos planos fixos. Capa nova (quarto da selfie à noite, a multidão de balaclava
+  colada atrás dela, a placa do nome no estilo da série, faixa vermelha «DORMIU COM 1.057 EM 1 DIA?!»).
+- Vídeo final 160,4 s, 1080x1920 30 fps: original (~99 MB, fora do repo) entregue; cópia comprimida em
+  episodios/se-voce-fosse-bonnie-blue/.

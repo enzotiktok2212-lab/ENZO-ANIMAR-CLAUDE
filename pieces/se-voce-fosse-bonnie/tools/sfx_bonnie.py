@@ -201,6 +201,14 @@ for c in meta['cuts']:
     place(pick, t, LEVEL.get(fam_of[pick], -19) + rng.uniform(-0.8, 0.4), dur=0.8, fade_out=0.15, pan=rng.uniform(-0.25, 0.25), peak_at=True); n_tr += 1
 print(f'transitions: {n_tr} with sound, {sum(c["type"] == "cut" for c in meta["cuts"])} hard cuts')
 
+# v2 (user: varied sounds on the cuts): every hard cut with no scene sound nearby gets a soft swish, never the same twice in a row
+SOFT = [n for n in [WH + 'quick-game-swish-1', WH + 'quick-game-swish-2', WH + 'quick-game-swish-3', WH + 'air-swipe-whoosh', WH + 'quick-swipe-transition', WH + 'bamboo-swoosh-fast', WH + 'rope-whoosh-short', UI + 'mouse-click', P + 'pluck-pop', P + 'drop-pop'] if have(n)]
+n_soft = 0; lastS = None
+for c in meta['cuts']:
+    if c['type'] != 'cut' or any(abs(c['t'] - s) < 0.22 for s in SCENE_T): continue
+    pick = rng.choice([x for x in SOFT if x != lastS]); lastS = pick
+    place(pick, c['t'], -27 + rng.uniform(-1.5, 1.0), dur=0.5, fade_out=0.12, pan=rng.uniform(-0.3, 0.3), peak_at=True); n_soft += 1
+print(f'soft swishes on {n_soft} hard cuts')
 y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
 if pk > 0.98: y = y * 0.98 / pk
