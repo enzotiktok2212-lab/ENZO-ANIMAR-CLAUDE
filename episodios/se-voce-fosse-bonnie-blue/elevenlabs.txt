@@ -1,8 +1,6 @@
 [curious] A sua vida… se você fosse Bonnie Blue.
 
-[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] E diz que ganha um milhão por mês.
-
-[serious] Mas fica até o final… [short pause] porque o último desafio dela deu um resultado que nem ela esperava.
+[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] Diz que ganha um milhão por mês… [short pause] [serious] e hoje carrega uma pergunta que nem ela sabe responder.
 
 [informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
@@ -70,7 +68,7 @@
 
 [warm] Com um bebê de verdade no colo.
 
-[deadpan] E o pai? [short pause] Nem você sabe.
+[deadpan] E o pai? [short pause] [serious] Essa é a pergunta. [short pause] Nem você sabe a resposta.
 
 [warm] A menina da vila. A do escritório.
 
