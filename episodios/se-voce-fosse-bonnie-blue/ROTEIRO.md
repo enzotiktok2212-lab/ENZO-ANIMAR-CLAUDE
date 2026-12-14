@@ -23,7 +23,7 @@ Voz: Will (ElevenLabs v3). Alvo ≈ 170 s.
 ## Roteiro v3 — ≈ 450 palavras ≈ 180 s (frases curtas; o Will lê mais rápido que na Mia)
 
 O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam retenção.
-- **Gancho duplo** antes do «A sua vida se você fosse»: a polêmica + o dinheiro.
+- Abre com o gancho de sempre («A sua vida… se você fosse Bonnie Blue») e logo depois o 2º gancho: a polêmica + o dinheiro.
 - Infância e escritório em ~15 s.
 - Cada desafio é **explicado**: o que era, como funcionava, por que deu problema. Nada mostrado.
 - Tom de **curiosidade, não de documentário**: frases de 3 a 8 palavras, perguntas, contrastes absurdos
@@ -34,11 +34,11 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 ### Texto pra colar no ElevenLabs (v3, com tags)
 
-[dramatic] Ela foi expulsa de três países. Banida do OnlyFans. Presa em Bali.
+[curious] A sua vida… se você fosse Bonnie Blue.
 
-[mischievously] E mesmo assim… diz que ganha um milhão de dólares por mês.
+[dramatic] Expulsa de três países. Banida do OnlyFans. Presa em Bali.
 
-[curious] Como? [short pause] A sua vida… se você fosse Bonnie Blue.
+[mischievously] E mesmo assim… diz que ganha um milhão de dólares por mês. [short pause] [curious] Como?
 
 [informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
@@ -118,8 +118,8 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 | s ≈ | Função |
 |---|---|
-| 0–6 | Gancho 1: expulsa, banida do OnlyFans, presa |
-| 6–12 | Gancho 2: «e ganha um milhão por mês» → «Como?» |
+| 0–3 | Gancho 1 (o de sempre): «A sua vida… se você fosse Bonnie Blue» |
+| 3–12 | Gancho 2: expulsa, banida, presa… «e ganha um milhão por mês. Como?» |
 | 12–30 | Origem rápida (6 frases curtas), termina em «o choque» |
 | 30–55 | Desafio 1 explicado: estudantes → Schoolies → visto → Fiji → «o mundo sabe o seu nome» |
 | 55 | Mini-gancho «isso foi só o aquecimento» |
@@ -137,9 +137,9 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 | Idade | Placa | Cena |
 |---|---|---|
-| 26 | EXPULSA ×3 · BANIDA DO ONLYFANS · PRESA | cold open rápido: três passaportes com carimbo vermelho, logo azul genérico com «BANIDA», grades de cela; cortes de 1 s |
-| 26 | US$ 1.000.000 / MÊS | ela sorrindo, chuva de notas, contador de dinheiro girando |
 | — | BONNIE BLUE | quadro 0: ela de moletom, o nome dela em papeizinhos pregados por toda a parede |
+| 26 | EXPULSA ×3 · BANIDA DO ONLYFANS · PRESA | segundo gancho: três passaportes com carimbo vermelho, logo azul genérico com «BANIDA», grades de cela; cortes de 1 s |
+| 26 | US$ 1.000.000 / MÊS | ela sorrindo, chuva de notas, contador de dinheiro girando |
 | 0 | INGLATERRA | mapa, alfinete perto de Nottingham, vila de casinhas |
 | 10 | NORMAL | três cartões virando: «INFÂNCIA ✓», «ESCOLA ✓», «NAMORADO ✓» |
 | 18 | NHS · 9 → 5 | escritório, crachá «NHS», pilha de currículos, relógio girando |
