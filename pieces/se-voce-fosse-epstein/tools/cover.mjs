@@ -1,87 +1,68 @@
-// the cover (thumbnail): node tools/cover.mjs -> capa.png (1080x1920)
-// Professional thumbnail: the awards stage blurred behind (depth), Lana big in front with a pink rim light,
-// a 3-line title in Bungee with 3D relief and gradient fills, one hook tag, vignette and dark bands.
+// the cover: node tools/cover.mjs -> capa.png (1080x1920). The Mia Khalifa cover's idea (him holding up a name
+// sign, his name big below in white + yellow) on HIS ISLAND: the island and the striped temple with the gold dome
+// big and clear at the top, only the most famous names around him (neutral, with name cards — nothing implied),
+// documents and e-mails flying (the files). Everything that matters between y=240 and y=1500.
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
 const require = createRequire(import.meta.url); const pw = require('playwright');
 const br = await pw.chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
-pg.on('pageerror', (e) => console.log('pageerror:', String(e))); pg.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.text()); });
+pg.on('pageerror', (e) => console.log('pageerror:', String(e)));
 await pg.goto('file://' + path.resolve('index.html')); await pg.waitForFunction('typeof window.renderFrame === "function"', null, { timeout: 30000 });
-const font = 'file://' + path.resolve('fonts/Bungee-Regular.ttf');
-const url = await pg.evaluate(async (font) => {
-  const ff = new FontFace('Bungee', `url(${font})`); await ff.load(); document.fonts.add(ff);
+const url = await pg.evaluate(async () => {
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
-  const saved = ctx; TT = 1.2; E0 = 0;
+  const saved = ctx; TT = 1.3; E0 = 0;
   const layer = (draw) => { const c = mk(); ctx = c.getContext('2d'); DEFER = []; draw(); const q = DEFER; DEFER = null; q.forEach((f) => f()); ctx = saved; return c; };
-
-  // 1 — background: the awards stage, zoomed on the trophy screen, then blurred
-  const bg = layer(() => { ctx.translate(540, 820); ctx.scale(1.25, 1.25); ctx.translate(-540, -700); setAwards(1.2);
-    cbGlow(540, 450, 520, '#ff4f9a', 0.35); });
-  // 2 — Lana, big: pink top, «LANA» necklace, gold hoops; holding the trophy, shocked
-  const LS = 1.8, LX = 540, LY = 2330;
-  const lana = layer(() => { ctx.translate(LX, LY); ctx.scale(LS, LS); ctx.translate(-540, -G);
-    hum(540, G, 1.0, P2(LANA, { arms: ['hip', 'up'], eyes: 'wide', mouth: 'o', brows: 0.7, look: 0.15, focus: null,
-      hold: (hx, hy) => cbBill(hx + 6, hy + 14, 0.68, 0.22) })); });
-  // 3 — flying bills (the $12,000 hook)
-  const bills = layer(() => { const B = [[150, 1180, 1.25, -0.5], [940, 1130, 1.1, 0.45], [110, 1540, 1.0, 0.3], [990, 1480, 1.2, -0.35], [150, 790, 0.8, 0.2]];
-    for (const [x, y, s, r] of B) cbBill(x, y, s, r); });
-
-  const out = mk(); const g = out.getContext('2d');
-  g.filter = 'blur(10px) saturate(1.25)'; g.drawImage(bg, -30, -30, W + 60, H + 60); g.filter = 'none';
-  // bokeh lights over the blurred stage
-  const R = (i) => { const x = Math.sin(i * 91.7) * 43758.5; return x - Math.floor(x); };
-  for (let i = 0; i < 34; i++) { const x = R(i) * W, y = 300 + R(i + 50) * 1100, r = 18 + R(i + 99) * 46, c = ['#ffd23f', '#ff4f9a', '#ffffff', '#ff8fc0'][i % 4];
-    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c + 'cc'); gr.addColorStop(0.7, c + '55'); gr.addColorStop(1, c + '00');
-    g.globalCompositeOperation = 'screen'; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.globalCompositeOperation = 'source-over';
-  // camera-flash bursts
-  for (const [x, y, r] of [[120, 820, 150], [980, 680, 170], [70, 1300, 120]]) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.25, 'rgba(255,240,250,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
-    g.save(); g.translate(x, y); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 5; for (let k = 0; k < 4; k++) { g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(-r * 0.75, 0); g.lineTo(r * 0.75, 0); g.stroke(); } g.restore(); }
-  // a soft warm spotlight cone on Lana
-  { const gr = g.createRadialGradient(560, 1250, 60, 560, 1250, 760); gr.addColorStop(0, 'rgba(255,214,235,0.45)'); gr.addColorStop(1, 'rgba(255,214,235,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  // Lana: pink rim light (a blurred, tinted silhouette behind) + a soft drop shadow, then her sharp
+  // 1 — sunset sky, sea, the island with the temple BIG at the top
+  const bg = layer(() => {
+    s5Grad(['#ff7a4a', '#ffa868', '#ffd8a0'], 0, 1060); s5Sun(700, 860, 170, 1.3, '#fff0c0');
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i - 4.5) * 0.22; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(255,230,180,0.10)'; ctx.beginPath(); ctx.moveTo(700, 860); ctx.lineTo(700 + Math.cos(a - 0.06) * 1600, 860 + Math.sin(a - 0.06) * 1600); ctx.lineTo(700 + Math.cos(a + 0.06) * 1600, 860 + Math.sin(a + 0.06) * 1600); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    s5Clouds(1.3, 640, 3, 0.55);
+    const sea = ctx.createLinearGradient(0, 1040, 0, 1920); sea.addColorStop(0, '#2aa8c0'); sea.addColorStop(1, '#0a4a6a'); ctx.fillStyle = sea; ctx.fillRect(0, 1040, W, 900);
+    ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = '#ffe0b0'; ctx.lineWidth = 4; for (let k = 0; k < 16; k++) { const y = 1080 + k * 60; ctx.beginPath(); for (let x = -100 + (k % 2) * 90; x < 1180; x += 180) { ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 40, y - 8, x + 80, y); } ctx.stroke(); } ctx.restore();
+    // the island: sand ring, green hill, palms, the villa, the temple on top
+    ctx.save(); ctx.translate(640, 1060); ctx.scale(1.05, 1.05);
+    cbShape(cbP.ell(0, 30, 520, 95), '#f4e2b4', { bb: [-70, 130], shade: 6 }); cbShape(cbP.smooth([[-480, 40], [-320, -90], [-110, -170], [140, -160], [360, -80], [500, 40]]), '#3f9a5a', { bb: [-170, 40], shade: 12 });
+    cbShape(cbP.rr(-420, -80, 200, 80, 8), '#f4eee2', { bb: [-80, 0], shade: 6 }); cbShape(cbP.poly([[-436, -80], [-204, -80], [-320, -140]]), '#3f8fd8', { bb: [-140, -80], shade: 4 });
+    for (const [x, s] of [[-460, 0.34], [-180, 0.3], [300, 0.34], [450, 0.3]]) lPalm(x, 30, s, 1.3);
+    epTemple(40, -150, 1.15, 1.3, 1); ctx.restore();
+    cbGlow(690, 780, 220, '#ffe080', 0.45);
+    ctx.save(); ctx.translate(180, 1180); cbShape(cbP.poly([[-120, 0], [120, 0], [96, 36], [-96, 36]]), '#ffffff', { bb: [0, 36], shade: 5 }); cbShape(cbP.rr(-56, -34, 112, 34, 8), '#e8eef4', { bb: [-34, 0], shade: 4 }); ctx.restore();
+  });
+  // 2 — only the most famous names, standing at the sides (neutral), with name cards
+  const VIPS = [[CLINTON, 95, 'BILL CLINTON'], [TRUMP, 990, 'DONALD TRUMP'], [ANDREW, 250, 'PRÍNCIPE ANDREW'], [GATES, 820, 'BILL GATES']];
+  const vip = layer(() => { VIPS.forEach(([P, x, n], i) => { const y = i < 2 ? 1560 : 1700; hum(x, y, i < 2 ? 0.62 : 0.7, P2(P, { arms: ['hip', 'hip'], eyes: 'open', mouth: 'flat', look: x < 540 ? 0.4 : -0.4, flip: x > 540, focus: null, hat: P === ANDREW ? 'crown' : null })); }); });
+  // 3 — him, center, holding the sign up
+  let HAND = null; const man = layer(() => { ctx.translate(420, 1650); ctx.scale(1.38, 1.38); ctx.translate(-540, -G);
+    const r = hum(540, G, 1.0, P2(EP, { outfit: 'sweater', cloth: { ...EP_ISLAND.cloth }, arms: ['hip', 'up'], eyes: 'open', mouth: 'smirk', look: -0.05, focus: null })); HAND = r.hand(1); });
+  const out = mk(); const g = out.getContext('2d'); g.drawImage(bg, 0, 0);
+  // documents and e-mails flying around (behind the people)
+  const doc = (x, y, r, kind) => { g.save(); g.translate(x, y); g.rotate(r); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 14; g.shadowOffsetY = 8;
+    if (kind === 'mail') { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-120, -70, 240, 140, 12); g.fill(); g.shadowColor = 'transparent'; g.strokeStyle = '#1e1416'; g.lineWidth = 5; g.stroke(); g.fillStyle = '#2f6ab8'; g.beginPath(); g.roundRect(-120, -70, 240, 36, [12, 12, 0, 0]); g.fill(); g.fillStyle = '#ffffff'; g.font = '900 22px Inter, Arial Black'; g.textAlign = 'left'; g.fillText('✉ E-MAIL', -104, -44);
+      g.fillStyle = '#1e1416'; g.font = '700 18px Inter, Arial'; g.fillText('De: J. Epstein', -104, -6); g.fillStyle = '#9a9aa4'; for (let k = 0; k < 3; k++) g.fillRect(-104, 12 + k * 16, k === 2 ? 120 : 200, 6); }
+    else { g.fillStyle = '#d9b57a'; g.beginPath(); g.roundRect(-110, -140, 220, 280, 10); g.fill(); g.shadowColor = 'transparent'; g.strokeStyle = '#1e1416'; g.lineWidth = 5; g.stroke(); g.fillStyle = '#3a2a1a'; g.font = '900 28px Inter, Arial Black'; g.textAlign = 'center'; g.fillText('EPSTEIN', 0, -90); g.fillStyle = '#a8885a'; for (let k = 0; k < 4; k++) g.fillRect(-80, -60 + k * 30, 160, 6);
+      g.save(); g.rotate(-0.2); g.strokeStyle = '#d8202a'; g.lineWidth = 5; g.strokeRect(-95, 60, 190, 46); g.fillStyle = '#d8202a'; g.font = '900 24px Inter, Arial Black'; g.fillText('CONFIDENCIAL', 0, 92); g.restore(); }
+    g.restore(); };
+  doc(110, 700, -0.2, 'file'); doc(975, 690, 0.2, 'mail'); doc(130, 980, 0.12, 'mail'); doc(1000, 1000, -0.14, 'file');
+  g.save(); g.shadowColor = 'rgba(20,10,20,0.45)'; g.shadowBlur = 18; g.shadowOffsetY = 10; g.drawImage(vip, 0, 0); g.restore();
+  // name cards over the famous ones
+  const card = (x, y, n) => { g.save(); g.translate(x, y); g.rotate(-0.04); g.font = '900 30px Inter, Arial Black'; const w = g.measureText(n).width + 40; g.shadowColor = 'rgba(0,0,0,0.4)'; g.shadowBlur = 10; g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-w / 2, -26, w, 52, 12); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = '#e0303a'; g.beginPath(); g.roundRect(-w / 2, -26, w, 12, [12, 12, 0, 0]); g.fill(); g.strokeStyle = '#1e1416'; g.lineWidth = 4; g.beginPath(); g.roundRect(-w / 2, -26, w, 52, 12); g.stroke(); g.fillStyle = '#1e1416'; g.textAlign = 'center'; g.fillText(n, 0, 20); g.restore(); };
+  // him with a warm rim light
   const tint = (src, col) => { const c = mk(), x = c.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return c; };
-  const rim = tint(lana, '#ff5fa8');
-  g.save(); g.filter = 'blur(22px)'; g.globalAlpha = 0.95; g.drawImage(rim, 0, 0); g.drawImage(rim, 0, 0); g.restore();
-  g.save(); g.filter = 'blur(4px)'; g.drawImage(tint(lana, '#ffe0ef'), 0, 0); g.restore();
-  g.drawImage(lana, 0, 0);
-  g.save(); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 18; g.shadowOffsetY = 10; g.drawImage(bills, 0, 0); g.restore();
-  // vignette + dark bands top and bottom
-  { const gr = g.createRadialGradient(540, 1050, 380, 540, 1050, 1250); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(8,0,12,0.78)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  { const gr = g.createLinearGradient(0, 0, 0, 800); gr.addColorStop(0, 'rgba(14,2,16,0.95)'); gr.addColorStop(0.7, 'rgba(14,2,16,0.75)'); gr.addColorStop(1, 'rgba(14,2,16,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, 800); }
-  { const gr = g.createLinearGradient(0, 1500, 0, H); gr.addColorStop(0, 'rgba(14,2,16,0)'); gr.addColorStop(1, 'rgba(14,2,16,0.7)'); g.fillStyle = gr; g.fillRect(0, 1500, W, H - 1500); }
-
-  // title: thick outline, 3D relief, gradient fill
-  function title(txt, x, y, size, stops, o = {}) {
-    g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.font = `${size}px Bungee`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    let s = size; while (g.measureText(txt).width > (o.max || 980)) { s -= 2; g.font = `${s}px Bungee`; }
-    const d = Math.round(s * 0.09);
-    g.lineJoin = 'round';
-    g.save(); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 30; g.shadowOffsetY = 14; g.fillStyle = '#1a0612'; g.fillText(txt, d, d); g.restore();
-    for (let k = d; k > 0; k--) { g.lineWidth = s * 0.16; g.strokeStyle = o.deep || '#3a0820'; g.strokeText(txt, k, k); g.fillStyle = o.deep || '#3a0820'; g.fillText(txt, k, k); }
-    g.lineWidth = s * 0.16; g.strokeStyle = '#14040d'; g.strokeText(txt, 0, 0);
-    const m = g.measureText(txt), top = -m.actualBoundingBoxAscent, bot = m.actualBoundingBoxDescent;
-    const gr = g.createLinearGradient(0, top, 0, bot); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); g.fillStyle = gr; g.fillText(txt, 0, 0);
-    // glossy top highlight
-    g.save(); g.beginPath(); g.rect(-W, top, 2 * W, (bot - top) * 0.42); g.clip(); g.globalAlpha = 0.35; g.fillStyle = '#ffffff'; g.fillText(txt, 0, 0); g.restore();
-    g.restore();
-  }
-  title('SE VOCÊ FOSSE', 540, 335, 76, ['#ffffff', '#ffe6f1'], { deep: '#5a1030', rot: -0.03, max: 860 });
-  title('LANA', 540, 505, 168, ['#ffc2de', '#ff4f9a', '#d81b6e'], { deep: '#4a0624', rot: -0.03 });
-  title('RHOADES', 540, 655, 138, ['#fff6b8', '#ffd23f', '#f09a1a'], { deep: '#5a3204', rot: -0.03, max: 900 });
-
-  // the one hook tag: a tilted sticker near the bottom
-  g.save(); g.translate(540, 1412); g.rotate(-0.035);
-  g.font = '50px Bungee'; const t1 = 'GANHOU SÓ', t2 = '12 MIL?!';
-  const wd = 720, ht = 164;
-  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 26; g.shadowOffsetY = 12;
-  g.fillStyle = '#14040d'; g.beginPath(); g.roundRect(-wd / 2 - 10, -ht / 2 - 10, wd + 20, ht + 20, 34); g.fill(); g.shadowColor = 'transparent';
-  const gr = g.createLinearGradient(0, -ht / 2, 0, ht / 2); gr.addColorStop(0, '#ff2e63'); gr.addColorStop(1, '#c8103e'); g.fillStyle = gr; g.beginPath(); g.roundRect(-wd / 2, -ht / 2, wd, ht, 28); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.roundRect(-wd / 2 + 10, -ht / 2 + 8, wd - 20, ht * 0.36, 22); g.fill();
-  g.textAlign = 'center'; g.lineJoin = 'round';
-  g.lineWidth = 12; g.strokeStyle = '#4a0618'; g.strokeText(t1, 0, -22); g.fillStyle = '#ffffff'; g.fillText(t1, 0, -22);
-  g.font = '74px Bungee'; g.strokeText(t2, 0, 58); const gy = g.createLinearGradient(0, 0, 0, 58); gy.addColorStop(0, '#fff6b8'); gy.addColorStop(1, '#ffd23f'); g.fillStyle = gy; g.fillText(t2, 0, 58);
+  g.save(); g.filter = 'blur(16px)'; g.drawImage(tint(man, '#ffcf7a'), 0, 0); g.restore(); g.save(); g.filter = 'blur(3px)'; g.drawImage(tint(man, '#fff2d8'), 0, 0); g.restore(); g.drawImage(man, 0, 0);
+  card(95, 1030, 'CLINTON'); card(990, 1030, 'TRUMP'); card(250, 1118, 'ANDREW'); card(820, 1118, 'GATES');
+  // the sign held up, under the island
+  const sy = Math.max(330, HAND[1] - 70); g.save(); g.translate(540, sy); g.rotate(-0.03); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 30; g.shadowOffsetY = 16;
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-400, -95, 800, 190, 22); g.fill(); g.shadowColor = 'transparent';
+  g.save(); g.beginPath(); g.roundRect(-400, -95, 800, 190, 22); g.clip(); g.fillStyle = '#e0303a'; g.fillRect(-400, -95, 800, 54); g.fillStyle = '#f2f2f4'; g.fillRect(-400, 52, 800, 43); g.restore();
+  g.lineWidth = 8; g.strokeStyle = '#1e1416'; g.beginPath(); g.roundRect(-400, -95, 800, 190, 22); g.stroke();
+  g.font = '900 84px Inter, Arial Black, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#1e1416'; g.fillText('JEFFREY EPSTEIN', 0, 54, 740); g.restore();
+  const spark = (x, y, r) => { g.save(); g.translate(x, y); g.fillStyle = '#fff6c2'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * 0.25 : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); g.restore(); };
+  for (const [x, y, r] of [[960, 300, 24], [120, 320, 20], [700, 620, 20], [880, 760, 16], [300, 600, 16], [560, 250, 18]]) spark(x, y, r);
+  { const gr = g.createRadialGradient(540, 900, 460, 540, 900, 1250); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,6,20,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  { const gr = g.createLinearGradient(0, 1280, 0, 1600); gr.addColorStop(0, 'rgba(10,20,40,0)'); gr.addColorStop(1, 'rgba(10,20,40,0.55)'); g.fillStyle = gr; g.fillRect(0, 1280, W, 320); }
+  g.save(); g.translate(540, 1450); g.rotate(-0.02); g.font = '900 118px Inter, Arial Black, sans-serif'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const w1 = g.measureText('JEFFREY ').width, w2 = g.measureText('EPSTEIN.').width, k = Math.min(1, 980 / (w1 + w2)); g.scale(k, k); let x = -(w1 + w2) / 2;
+  for (const [t, c] of [['JEFFREY ', '#ffffff'], ['EPSTEIN.', '#ffd23f']]) { g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowOffsetY = 12; g.shadowBlur = 12; g.lineWidth = 26; g.strokeStyle = '#1a0e12'; g.strokeText(t, x, 0); g.shadowColor = 'transparent'; g.fillStyle = c; g.fillText(t, x, 0); x += g.measureText(t).width; }
   g.restore();
   return out.toDataURL('image/png');
-}, font);
+});
 fs.writeFileSync('capa.png', Buffer.from(url.split(',')[1], 'base64')); console.log('capa.png'); await br.close();

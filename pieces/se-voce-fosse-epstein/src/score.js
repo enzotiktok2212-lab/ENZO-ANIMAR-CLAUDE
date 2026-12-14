@@ -1,4 +1,4 @@
-  // SCORE BODY (inside buildScore) for «Se você fosse Mia Khalifa»: a modern pop bed that follows the story.
+  // SCORE BODY (inside buildScore) for «Se você fosse Jeffrey Epstein»: a modern pop bed that follows the story.
   // 100 BPM in A minor, vi–IV–I–V (Am F C G); kick on 1 and 3, clap on 2 and 4, 8th hats, a plucked chord on the
   // off-beats, a glockenspiel riff (softer while the voice speaks). Sections: «dark» (the mistake → the videos
   // follow her: no hats, a low pad, a heartbeat kick), «sad» (the worst comes from home → Beirut: a pad only),
@@ -6,7 +6,7 @@
   const T = TIMELINE;
   to = 'm';
   const BT0 = (sc) => { const b = BEAT_SRC.find((x) => x[1] === sc); return b ? b[0] : 0; };
-  const S = { dark: [BT0('bastidores'), BT0('logan')], sad: [BT0('sozinha'), BT0('escandalo')], up: [BT0('logan'), BT0('termino')], up2: [BT0('diretora'), BT0('estranha')], end: [BT0('fim'), T.duration] };
+  const S = { dark: [BT0('denuncia'), BT0('naove')], sad: [BT0('naove'), BT0('congresso')], up: [BT0('wexner'), BT0('denuncia')], up2: [BT0('brooklyn'), BT0('professor')], end: [BT0('meninas'), T.duration + 1] };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
   const CH = [['A1', ['A3', 'C4', 'E4', 'A4']], ['F1', ['A3', 'C4', 'F4', 'A4']], ['C2', ['G3', 'C4', 'E4', 'G4']], ['G1', ['G3', 'B3', 'D4', 'G4']]];
