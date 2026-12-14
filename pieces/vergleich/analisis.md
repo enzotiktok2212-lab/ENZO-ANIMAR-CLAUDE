@@ -1,0 +1,5 @@
+# vergleich — análisis de la referencia (09-12-2026)
+Referencia en inglés, 96 s, 576×1024, estilo Roblox, subtítulo de una palabra amarillo. «Americano contra británico».
+Estructura: gancho (ciudad partida, se odian) → 3 rasgos de cada lado → muro de cristal prohibido → los dos se creen mejores → narrador de un lado criado en el otro → balón por encima del muro, amigo del otro lado, no se entienden (jerga) → amigos → pantallas: «la frontera se cierra esta noche» → pánico → se cuelan en el edificio de seguridad → sala de cámaras (hasta en los dormitorios) → mapa: Experimento A/B y una zona C debajo → voz: «el sujeto ha descubierto la tercera zona» → puertas bloqueadas (cliffhanger, «parte 2»).
+Por qué funciona: 1) rivalidad nacional que todos tienen opinión (comentarios); 2) estereotipos reconocibles; 3) giro de misterio (experimento) y cliffhanger para la serie.
+Adaptación: Alemania contra **Austria** (la rivalidad más fuerte: mismo idioma, «Piefke», Córdoba 1978, la Vignette y la Pkw-Maut, Beethoven Bonn/Viena). Datos nuevos y polémicas suaves; marcas en positivo: BMW, Red Bull, Manner. Sin «sígueme para la parte 2» (sin llamadas a la acción).

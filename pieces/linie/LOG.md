@@ -1,0 +1,11 @@
+# linie — registro para retomar
+Referencia 11-12-2026 (inglés, 97,1 s, ~110 cortes ~0,9 s/plano): calle con línea roja; conejo gigante Petryk (izq.) vs. patata gigante Papa Frita (der.); mi casa en medio; al final la música une a los dos bandos; nuevo vecino (conejo morado) que solo dice una palabra.
+- [x] analisis.md, referencia_transcripcion.txt, guion v1 (skript.txt, skript_es.txt, skript_elevenlabs.txt): 40 zanahorias/40 Pommes, 2.000 vs 2.000, Oma + Luca, JBL-Box.
+- [x] 11-12: el usuario pide usar el audio ORIGINAL para los gritos «Petryk!» y la canción de Papa Frita → quitados de skript_elevenlabs.txt; recortes con Demucs en audio/original/o1–o8 (+ o2/o6_mezcla con música), ver original_insertos.md.
+- [ ] Voz del usuario (ElevenLabs v3) → prep_audio .055 → words.json
+- [ ] Plantilla: copiar `pieces/exglas/` (motor vergleich/schluck/dampf). Mundo: calle de entramado con línea roja, casa mitad zanahoria/mitad patata, Petryk y Papa Frita gigantes, 2.000 conejos y patatas (extras reales).
+- [x] 11-12: voz del usuario audio/voz-original.m4a (116,5 s). Faltaban «Petryk hat sich runtergebeugt» y el «umarmt» final → empalmados con trozos de su misma voz (bruta en voz-eleven-bruta.wav). prep_audio .055 → voz-eleven.wav (106,3 s) + words-eleven.json. `python3 insertar_original.py` mete los 8 cortes originales (canción con su música: o2_mezcla/o6_mezcla) → voz-sin-silencios.wav **119,73 s**, words.json (359; insertadas con 5.º campo 'orig'), insertos.json. DUR = 119.8
+- [x] 11-12: mundo (lwelt.js: Lindenstraße con línea, casa partida con mitad derecha hueca, habitación), reparto (lvolk.js, lhasen.js: Petryk, Papa Frita, conejos, patatas, rebaños, nuevo vecino morado). 94 planos en src/p/a–d.js, revisados plano a plano (al 50 %) y corregidos.
+- [x] Mezcla: `node cues.mjs` → alias nuevos en sfx.py («alias para linie») → `python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-bucle.wav renders/mezcla.wav` → `python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-final.wav` (14 campanitas).
+- [x] Portadas (Bungee + Chewy): src/p/z_cover.js, `node cover.mjs` → renders/portada-1/2.png. Descripción: tiktok.md.
+- [x] Revisión completa al 12 % y 60 % → render `./render.sh` (3594 fotogramas) → `./finish.sh` → renders/linie.mp4 (119,8 s, 1080×1920, entregado 11-12-2026; no va al repo).

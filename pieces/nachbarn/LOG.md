@@ -1,0 +1,12 @@
+# nachbarn — LOG
+- 30-11: referencia analizada (63,8 s, 76 cortes, 0,83 s/plano); guion alemán, español y ElevenLabs. Falta: voz del usuario.
+- 30-11: voz recibida (el MP3 traía además el guion siguiente «Klatsch», 95–171 s → `audio/voz-siguiente-klatsch.mp3`). Cortada a 94,95 s; HUSS a 1,2× (`../huss/acelerar_huss.py`, el «husst» del gancho sin acelerar); `prep_audio.py … .055` → `audio/voz-sin-silencios.wav` 89,85 s, `audio/words.json`. Prueba de voz enviada.
+- Pedido: campanitas (solo campanita en 0 s), efectos variados, transiciones distintas, **3 cambios de escena en los primeros 5 s**.
+- 30-11: plantilla copiada de `koenigin` (motor, scripts, audio de campanita y música); DUR 90.4. node_modules → ../letzte/node_modules.
+- 30-11: 70 planos escritos (src/p/b,c,d.js), efectos alias en sfx.py, campanitas en marca.py, portadas (src/cover/portadas.js), descripcion.md. Protagonista con HUSS en el pecho. Pendiente: revisión de planos, mezcla, render.
+- 30-11: 70 planos revisados al 12/50/85 %; mezcla `renders/mezcla-final.wav` (90,4 s, −12,8 LUFS; regenerar: `node cues.mjs; python3 sfx.py audio/cues.json audio/voz-sin-silencios.wav audio/musica-fondo.wav renders/mezcla.wav; python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-marca.wav; ffmpeg -y -i renders/mezcla-marca.wav -af afade=t=out:st=89.4:d=1 renders/mezcla-final.wav`).
+- Render REPARTIDO (2712 fotogramas, calidad máxima): aquí `./rango.sh 0 452 4`; sesiones hijas «nachbarn render N» (N=1..5) hacen 452-904, 904-1356, 1356-1808, 1808-2260, 2260-2712 y suben `pieces/nachbarn/renders/partes/p*.mp4` a `claude/nachbarn-render-N`.
+  Al terminar: para N en 1..5 `git fetch origin claude/nachbarn-render-N && git checkout FETCH_HEAD -- pieces/nachbarn/renders/partes`; `./juntar.sh renders/partes`; comprobar 2712 fotogramas; `./finish.sh` → renders/nachbarn.mp4. **`python3 armar.py` antes de renderizar.**
+- Portadas: `python3 armar_cover.py && node cover.mjs` → renders/portada-1/2.png. Descripción: `descripcion.md`.
+- 30-11 06:00: render local 0-452 hecho (renders/partes p00000, p00300). Hijas: el límite de 5 h las cortó antes de subir; se les pidió subir a claude/nachbarn-render-1..5. Portadas hechas (renders/portada-1/2.png).
+- 30-11 06:00: ENTREGADO renders/nachbarn.mp4 (2712 fotogramas, 90,4 s, −12,8 LUFS) con portadas y descripción (no se sube a git). Tarea programada de reintento borrada.

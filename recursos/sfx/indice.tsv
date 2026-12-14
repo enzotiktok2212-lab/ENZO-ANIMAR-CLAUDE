@@ -1,0 +1,731 @@
+nombre	categoria	segundos	tipo	origen
+bubble_01	agua	0.51	puntual	EternityForest/rubberduck/WaterSplashSlime/bubble_01.opus
+bubble_02	agua	0.22	puntual	EternityForest/rubberduck/WaterSplashSlime/bubble_02.opus
+bubble_03	agua	0.48	puntual	EternityForest/rubberduck/WaterSplashSlime/bubble_03.opus
+kettle_boil	agua	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Water/kettle-boil.opus
+loop_rainb	agua	6.83	ambiente	EternityForest/rubberduck/WaterSplashSlime/loop_rain.opus
+loop_water_01b	agua	3.39	ambiente	EternityForest/rubberduck/WaterSplashSlime/loop_water_01.opus
+loop_water_02b	agua	7.02	ambiente	EternityForest/rubberduck/WaterSplashSlime/loop_water_02.opus
+loop_water_03b	agua	3.55	ambiente	EternityForest/rubberduck/WaterSplashSlime/loop_water_03.opus
+splash_01b	agua	0.81	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_01.opus
+splash_02b	agua	0.55	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_02.opus
+splash_03	agua	0.49	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_03.opus
+splash_04	agua	0.74	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_04.opus
+splash_05	agua	0.69	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_05.opus
+splash_06	agua	0.35	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_06.opus
+splash_07	agua	1.08	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_07.opus
+splash_08	agua	0.47	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_08.opus
+splash_09	agua	0.19	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_09.opus
+splash_10	agua	0.21	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_10.opus
+splash_11	agua	1.02	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_11.opus
+splash_12	agua	0.46	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_12.opus
+splash_13	agua	0.57	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_13.opus
+splash_14	agua	0.41	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_14.opus
+splash_15	agua	0.35	puntual	EternityForest/rubberduck/WaterSplashSlime/splash_15.opus
+spray_bottle	agua	5.54	puntual	EternityForest/Owlish/Sound Effects Pack/Water/spray-bottle.opus
+tap_water_1	agua	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Water/tap-water-1.opus
+tap_water_2	agua	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Water/tap-water-2.opus
+earthquake	ambiente	20.01	ambiente	EternityForest/Owlish/Sound Effects Pack/Ambience/earthquake.opus
+jm_natural_elements_wind_01_tornado_inside_a_metalic_squeaking_building	ambiente	20.01	ambiente	EternityForest/Freesound/Nature/557188__julien-matthey__jm_natural-elements_wind-01-tornado-inside-a-metalic-squeaking-building.opus
+loop_alarm_01	ambiente	1.99	ambiente	EternityForest/rubberduck/Loops/alarm_01.opus
+loop_alarm_02	ambiente	0.63	ambiente	EternityForest/rubberduck/Loops/alarm_02.opus
+loop_alarm_03	ambiente	1.05	ambiente	EternityForest/rubberduck/Loops/alarm_03.opus
+loop_ambient_01	ambiente	10.09	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_ambient_01.opus
+loop_ambient_01b	ambiente	8.24	ambiente	EternityForest/rubberduck/Loops/ambient_01.opus
+loop_ambient_02	ambiente	3.00	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_ambient_02.opus
+loop_ambient_02b	ambiente	3.18	ambiente	EternityForest/rubberduck/Loops/ambient_02.opus
+loop_ambient_03	ambiente	3.52	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_ambient_03.opus
+loop_ambient_03b	ambiente	7.05	ambiente	EternityForest/rubberduck/Loops/ambient_03.opus
+loop_ambient_04	ambiente	10.13	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_ambient_04.opus
+loop_construction_site	ambiente	14.53	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_construction_site.opus
+loop_highway	ambiente	16.68	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_highway.opus
+loop_rain	ambiente	3.85	ambiente	EternityForest/rubberduck/Loops/rain.opus
+loop_rolling	ambiente	1.06	ambiente	EternityForest/rubberduck/Loops/rolling.opus
+loop_water_01	ambiente	6.37	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_water_01.opus
+loop_water_02	ambiente	8.74	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_water_02.opus
+loop_water_03	ambiente	9.71	ambiente	EternityForest/rubberduck/SFX100V2/sfx100v2_loop_water_03.opus
+loop_water_boiling	ambiente	4.50	ambiente	EternityForest/rubberduck/Loops/water_boiling.opus
+loop_water_flowing	ambiente	1.89	ambiente	EternityForest/rubberduck/Loops/water_flowing.opus
+loopable_ticking_clock	ambiente	3.13	ambiente	EternityForest/Owlish/Sound Effects Pack/Ambience/loopable-ticking-clock.opus
+night_crickets_ambience_on_rural_property	ambiente	20.01	ambiente	EternityForest/Owlish/Sound Effects Pack/Ambience/night-crickets-ambience-on-rural-property.opus
+pantano_atmosphere_1	ambiente	13.76	ambiente	EternityForest/LokiF/Swamp/atmosphere_1.opus
+pantano_atmosphere_2	ambiente	20.01	ambiente	EternityForest/LokiF/Swamp/atmosphere_2.opus
+pantano_atmosphere_3	ambiente	13.35	ambiente	EternityForest/LokiF/Swamp/atmosphere_3.opus
+pantano_beast_1	ambiente	20.01	ambiente	EternityForest/LokiF/Swamp/beast_1.opus
+pantano_beast_2	ambiente	13.90	ambiente	EternityForest/LokiF/Swamp/beast_2.opus
+pantano_bubbling_1	ambiente	6.73	ambiente	EternityForest/LokiF/Swamp/bubbling_1.opus
+pantano_bubbling_2	ambiente	12.59	ambiente	EternityForest/LokiF/Swamp/bubbling_2.opus
+pantano_bubbling_3	ambiente	5.93	ambiente	EternityForest/LokiF/Swamp/bubbling_3.opus
+pantano_bubbling_4	ambiente	12.12	ambiente	EternityForest/LokiF/Swamp/bubbling_4.opus
+pantano_bug_1	ambiente	6.10	ambiente	EternityForest/LokiF/Swamp/bug_1.opus
+pantano_bug_2	ambiente	3.14	ambiente	EternityForest/LokiF/Swamp/bug_2.opus
+pantano_cicada_1	ambiente	5.09	ambiente	EternityForest/LokiF/Swamp/cicada_1.opus
+pantano_cicada_2	ambiente	6.60	ambiente	EternityForest/LokiF/Swamp/cicada_2.opus
+pantano_cricket_1	ambiente	12.84	ambiente	EternityForest/LokiF/Swamp/cricket_1.opus
+pantano_cricket_2	ambiente	12.88	ambiente	EternityForest/LokiF/Swamp/cricket_2.opus
+pantano_fly_2	ambiente	6.19	ambiente	EternityForest/LokiF/Swamp/fly_2.opus
+pantano_fly_3	ambiente	10.01	ambiente	EternityForest/LokiF/Swamp/fly_3.opus
+pantano_swamp	ambiente	20.01	ambiente	EternityForest/LokiF/Swamp/swamp.opus
+water_trickling	ambiente	20.01	ambiente	EternityForest/Freesound/Nature/381202__kaydinhamby__water-trickling.opus
+critters_creeping	animales	8.01	puntual	EternityForest/Freesound/Animals/250540__jhumbucker__critters-creeping.opus
+lion_growl	animales	1.55	puntual	EternityForest/Freesound/Animals/516829__matrixxx__lion-growl.opus
+owl_hoot	animales	4.40	puntual	EternityForest/Freesound/Animals/465697__breviceps__owl-hoot.opus
+slimy_bugs_crawling	animales	8.01	puntual	EternityForest/Freesound/Animals/508165__taman21__slimy-bugs-crawling.opus
+mud_01	barro	0.34	puntual	EternityForest/rubberduck/Mud/mud_01.opus
+mud_02	barro	0.43	puntual	EternityForest/rubberduck/Mud/mud_02.opus
+mud_03	barro	0.51	puntual	EternityForest/rubberduck/Mud/mud_03.opus
+mud_04	barro	0.51	puntual	EternityForest/rubberduck/Mud/mud_04.opus
+mud_05	barro	0.39	puntual	EternityForest/rubberduck/Mud/mud_05.opus
+mud_06	barro	0.16	puntual	EternityForest/rubberduck/Mud/mud_06.opus
+mud_07	barro	0.44	puntual	EternityForest/rubberduck/Mud/mud_07.opus
+mud_08	barro	0.23	puntual	EternityForest/rubberduck/Mud/mud_08.opus
+mud_09	barro	0.30	puntual	EternityForest/rubberduck/Mud/mud_09.opus
+mud_10	barro	0.17	puntual	EternityForest/rubberduck/Mud/mud_10.opus
+mud_11	barro	0.10	puntual	EternityForest/rubberduck/Mud/mud_11.opus
+mud_12	barro	0.34	puntual	EternityForest/rubberduck/Mud/mud_12.opus
+mud_13	barro	0.24	puntual	EternityForest/rubberduck/Mud/mud_13.opus
+mud_14	barro	0.34	puntual	EternityForest/rubberduck/Mud/mud_14.opus
+mud_15	barro	0.24	puntual	EternityForest/rubberduck/Mud/mud_15.opus
+mud_16	barro	0.46	puntual	EternityForest/rubberduck/Mud/mud_16.opus
+mud_17	barro	0.55	puntual	EternityForest/rubberduck/Mud/mud_17.opus
+mud_18	barro	0.39	puntual	EternityForest/rubberduck/Mud/mud_18.opus
+mud_19	barro	0.48	puntual	EternityForest/rubberduck/Mud/mud_19.opus
+mud_20	barro	0.35	puntual	EternityForest/rubberduck/Mud/mud_20.opus
+mud_21	barro	0.23	puntual	EternityForest/rubberduck/Mud/mud_21.opus
+mud_22	barro	0.21	puntual	EternityForest/rubberduck/Mud/mud_22.opus
+mud_23	barro	0.31	puntual	EternityForest/rubberduck/Mud/mud_23.opus
+mud_24	barro	0.12	puntual	EternityForest/rubberduck/Mud/mud_24.opus
+mud_25	barro	0.12	puntual	EternityForest/rubberduck/Mud/mud_25.opus
+barco_tang	campanas	2.12	puntual	EternityForest/ShipsBells/tang.opus
+barco_tangtang	campanas	2.48	puntual	EternityForest/ShipsBells/tangtang.opus
+air_01	casa	2.51	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_air_01.opus
+air_02	casa	0.95	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_air_02.opus
+air_03	casa	0.22	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_air_03.opus
+bell_01	casa	1.07	puntual	EternityForest/rubberduck/SFX100/bell_01.opus
+bell_02	casa	0.37	puntual	EternityForest/rubberduck/SFX100/bell_02.opus
+bell_03	casa	1.16	puntual	EternityForest/rubberduck/SFX100/bell_03.opus
+dishes_01	casa	0.56	puntual	EternityForest/rubberduck/SFX100/dishes_01.opus
+dishes_02	casa	0.38	puntual	EternityForest/rubberduck/SFX100/dishes_02.opus
+dishes_03	casa	0.54	puntual	EternityForest/rubberduck/SFX100/dishes_03.opus
+dishes_04	casa	0.44	puntual	EternityForest/rubberduck/SFX100/dishes_04.opus
+door_01	casa	2.39	puntual	EternityForest/rubberduck/SFX100/door_01.opus
+door_01b	casa	0.31	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_door_01.opus
+door_02	casa	2.25	puntual	EternityForest/rubberduck/SFX100/door_02.opus
+door_02b	casa	0.18	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_door_02.opus
+door_03	casa	0.62	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_door_03.opus
+door_04	casa	0.13	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_door_04.opus
+door_05	casa	0.24	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_door_05.opus
+door_close_01	casa	0.46	puntual	EternityForest/rubberduck/SFX100/door_close_01.opus
+door_close_02	casa	0.66	puntual	EternityForest/rubberduck/SFX100/door_close_02.opus
+door_close_03	casa	0.36	puntual	EternityForest/rubberduck/SFX100/door_close_03.opus
+door_close_04	casa	0.29	puntual	EternityForest/rubberduck/SFX100/door_close_04.opus
+door_open	casa	0.30	puntual	EternityForest/rubberduck/SFX100/door_open.opus
+footstep_01	casa	0.19	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_01.opus
+footstep_02	casa	0.15	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_02.opus
+footstep_wet_01	casa	0.22	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wet_01.opus
+footstep_wet_02	casa	0.29	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wet_02.opus
+footstep_wet_03	casa	0.29	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wet_03.opus
+footstep_wood_01	casa	0.18	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wood_01.opus
+footstep_wood_02	casa	0.18	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wood_02.opus
+footstep_wood_03	casa	0.09	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wood_03.opus
+footstep_wood_04	casa	0.20	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_footstep_wood_04.opus
+glass_01	casa	0.28	puntual	EternityForest/rubberduck/SFX100/glass_01.opus
+glass_01b	casa	0.16	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_01.opus
+glass_02	casa	0.30	puntual	EternityForest/rubberduck/SFX100/glass_02.opus
+glass_02b	casa	0.34	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_02.opus
+glass_03	casa	0.28	puntual	EternityForest/rubberduck/SFX100/glass_03.opus
+glass_03b	casa	0.35	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_03.opus
+glass_04	casa	0.46	puntual	EternityForest/rubberduck/SFX100/glass_04.opus
+glass_04b	casa	0.11	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_04.opus
+glass_05	casa	0.27	puntual	EternityForest/rubberduck/SFX100/glass_05.opus
+glass_05b	casa	0.43	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_05.opus
+glass_06	casa	0.33	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_glass_06.opus
+gong_01	casa	1.25	puntual	EternityForest/rubberduck/SFX100/gong_01.opus
+gong_02	casa	0.81	puntual	EternityForest/rubberduck/SFX100/gong_02.opus
+hit_01b	casa	0.18	puntual	EternityForest/rubberduck/SFX100/hit_01.opus
+hit_01bb	casa	0.25	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_hit_01.opus
+hit_02b	casa	0.13	puntual	EternityForest/rubberduck/SFX100/hit_02.opus
+hit_02bb	casa	0.11	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_hit_02.opus
+hit_03b	casa	0.23	puntual	EternityForest/rubberduck/SFX100/hit_03.opus
+hit_03bb	casa	0.09	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_hit_03.opus
+hit_04b	casa	0.25	puntual	EternityForest/rubberduck/SFX100/hit_04.opus
+items_01	casa	0.36	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_items_01.opus
+items_02	casa	0.41	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_items_02.opus
+key_open_01	casa	0.29	puntual	EternityForest/rubberduck/SFX100/key_open_01.opus
+key_open_02	casa	0.25	puntual	EternityForest/rubberduck/SFX100/key_open_02.opus
+lock_open_01b	casa	0.46	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_lock_open_01.opus
+machine_01	casa	0.56	puntual	EternityForest/rubberduck/SFX100/machine_01.opus
+machine_02	casa	0.53	puntual	EternityForest/rubberduck/SFX100/machine_02.opus
+machine_03	casa	0.47	puntual	EternityForest/rubberduck/SFX100/machine_03.opus
+metal_01	casa	0.32	puntual	EternityForest/rubberduck/SFX100/metal_01.opus
+metal_01b	casa	0.47	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_01.opus
+metal_02	casa	0.17	puntual	EternityForest/rubberduck/SFX100/metal_02.opus
+metal_02b	casa	0.26	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_02.opus
+metal_03	casa	0.22	puntual	EternityForest/rubberduck/SFX100/metal_03.opus
+metal_03b	casa	0.22	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_03.opus
+metal_04	casa	0.43	puntual	EternityForest/rubberduck/SFX100/metal_04.opus
+metal_04b	casa	0.30	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_04.opus
+metal_05	casa	0.52	puntual	EternityForest/rubberduck/SFX100/metal_05.opus
+metal_05b	casa	0.25	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_05.opus
+metal_06	casa	0.41	puntual	EternityForest/rubberduck/SFX100/metal_06.opus
+metal_06b	casa	0.15	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_06.opus
+metal_07	casa	0.48	puntual	EternityForest/rubberduck/SFX100/metal_07.opus
+metal_08	casa	0.64	puntual	EternityForest/rubberduck/SFX100/metal_08.opus
+metal_09	casa	0.56	puntual	EternityForest/rubberduck/SFX100/metal_09.opus
+metal_10	casa	0.45	puntual	EternityForest/rubberduck/SFX100/metal_10.opus
+metal_11	casa	0.16	puntual	EternityForest/rubberduck/SFX100/metal_11.opus
+metal_12	casa	0.85	puntual	EternityForest/rubberduck/SFX100/metal_12.opus
+metal_hit_01bb	casa	0.55	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_hit_01.opus
+metal_hit_02bb	casa	0.10	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_metal_hit_02.opus
+microwave_door_close	casa	0.59	puntual	EternityForest/rubberduck/SFX100/microwave_door_close.opus
+microwave_door_open	casa	0.63	puntual	EternityForest/rubberduck/SFX100/microwave_door_open.opus
+noise_01	casa	0.29	puntual	EternityForest/rubberduck/SFX100/noise_01.opus
+noise_02	casa	0.44	puntual	EternityForest/rubberduck/SFX100/noise_02.opus
+other_01	casa	0.62	puntual	EternityForest/rubberduck/SFX100/other_01.opus
+other_02	casa	0.26	puntual	EternityForest/rubberduck/SFX100/other_02.opus
+other_03	casa	0.31	puntual	EternityForest/rubberduck/SFX100/other_03.opus
+other_04	casa	0.28	puntual	EternityForest/rubberduck/SFX100/other_04.opus
+other_05	casa	0.25	puntual	EternityForest/rubberduck/SFX100/other_05.opus
+other_06	casa	0.17	puntual	EternityForest/rubberduck/SFX100/other_06.opus
+other_07	casa	0.44	puntual	EternityForest/rubberduck/SFX100/other_07.opus
+paper_01	casa	0.39	puntual	EternityForest/rubberduck/SFX100/paper_01.opus
+paper_02	casa	0.53	puntual	EternityForest/rubberduck/SFX100/paper_02.opus
+paper_03	casa	0.45	puntual	EternityForest/rubberduck/SFX100/paper_03.opus
+paper_04	casa	0.50	puntual	EternityForest/rubberduck/SFX100/paper_04.opus
+plop_01	casa	0.06	puntual	EternityForest/rubberduck/SFX100/plop_01.opus
+plop_02	casa	0.15	puntual	EternityForest/rubberduck/SFX100/plop_02.opus
+pot_01	casa	0.22	puntual	EternityForest/rubberduck/SFX100/pot_01.opus
+pot_02	casa	0.45	puntual	EternityForest/rubberduck/SFX100/pot_02.opus
+slam_01	casa	0.43	puntual	EternityForest/rubberduck/SFX100/slam_01.opus
+slam_02	casa	0.45	puntual	EternityForest/rubberduck/SFX100/slam_02.opus
+slam_03	casa	0.45	puntual	EternityForest/rubberduck/SFX100/slam_03.opus
+slam_04	casa	0.27	puntual	EternityForest/rubberduck/SFX100/slam_04.opus
+slam_05	casa	0.25	puntual	EternityForest/rubberduck/SFX100/slam_05.opus
+slam_06	casa	0.39	puntual	EternityForest/rubberduck/SFX100/slam_06.opus
+slam_07	casa	0.45	puntual	EternityForest/rubberduck/SFX100/slam_07.opus
+splash_01	casa	0.50	puntual	EternityForest/rubberduck/SFX100/splash_01.opus
+splash_02	casa	0.54	puntual	EternityForest/rubberduck/SFX100/splash_02.opus
+spring_01	casa	0.89	puntual	EternityForest/rubberduck/SFX100/spring_01.opus
+spring_02	casa	1.03	puntual	EternityForest/rubberduck/SFX100/spring_02.opus
+spring_03	casa	0.37	puntual	EternityForest/rubberduck/SFX100/spring_03.opus
+spring_04	casa	0.30	puntual	EternityForest/rubberduck/SFX100/spring_04.opus
+spring_05	casa	0.49	puntual	EternityForest/rubberduck/SFX100/spring_05.opus
+spring_06	casa	0.70	puntual	EternityForest/rubberduck/SFX100/spring_06.opus
+spring_07	casa	0.48	puntual	EternityForest/rubberduck/SFX100/spring_07.opus
+spring_08	casa	0.50	puntual	EternityForest/rubberduck/SFX100/spring_08.opus
+spring_09	casa	0.47	puntual	EternityForest/rubberduck/SFX100/spring_09.opus
+stones_01	casa	0.27	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_stones_01.opus
+stones_02	casa	0.34	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_stones_02.opus
+stones_03	casa	0.39	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_stones_03.opus
+switch_01	casa	0.08	puntual	EternityForest/rubberduck/SFX100/switch_01.opus
+switch_01b	casa	0.13	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_switch_01.opus
+switch_02	casa	0.11	puntual	EternityForest/rubberduck/SFX100/switch_02.opus
+switch_02b	casa	0.11	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_switch_02.opus
+thunder_01	casa	4.24	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_thunder_01.opus
+toilet_01	casa	5.68	puntual	EternityForest/rubberduck/SFX100/toilet_01.opus
+toilet_02	casa	3.52	puntual	EternityForest/rubberduck/SFX100/toilet_02.opus
+tools_01b	casa	0.44	puntual	EternityForest/rubberduck/SFX100/tools_01.opus
+tools_02b	casa	0.47	puntual	EternityForest/rubberduck/SFX100/tools_02.opus
+tools_03b	casa	0.61	puntual	EternityForest/rubberduck/SFX100/tools_03.opus
+tools_04b	casa	0.47	puntual	EternityForest/rubberduck/SFX100/tools_04.opus
+tools_05b	casa	0.48	puntual	EternityForest/rubberduck/SFX100/tools_05.opus
+wood_01	casa	0.44	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_01.opus
+wood_02	casa	0.37	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_02.opus
+wood_03	casa	0.50	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_03.opus
+wood_04	casa	0.11	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_04.opus
+wood_hit_01bb	casa	0.22	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_hit_01.opus
+wood_hit_02bb	casa	0.26	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_hit_02.opus
+wood_hit_03bb	casa	0.25	puntual	EternityForest/rubberduck/SFX100V2/sfx100v2_wood_hit_03.opus
+wooded_box_open	casa	0.34	puntual	EternityForest/rubberduck/SFX100/wooded_box_open.opus
+wooden_01	casa	0.30	puntual	EternityForest/rubberduck/SFX100/wooden_01.opus
+wooden_02	casa	0.29	puntual	EternityForest/rubberduck/SFX100/wooden_02.opus
+wooden_03	casa	0.24	puntual	EternityForest/rubberduck/SFX100/wooden_03.opus
+card_fan_1	casino	0.73	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-fan-1.ogg
+card_fan_2	casino	1.13	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-fan-2.ogg
+card_place_1	casino	0.17	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-1.ogg
+card_place_2	casino	0.21	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-2.ogg
+card_place_3	casino	0.34	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-3.ogg
+card_place_4	casino	0.61	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-4.ogg
+card_shove_1	casino	0.77	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-shove-1.ogg
+card_shove_2	casino	0.77	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-shove-2.ogg
+card_shove_3	casino	0.70	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-shove-3.ogg
+card_shove_4	casino	0.82	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-shove-4.ogg
+card_shuffle	casino	2.99	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-shuffle.ogg
+card_slide_1	casino	0.11	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-1.ogg
+card_slide_2	casino	0.55	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-2.ogg
+card_slide_3	casino	0.60	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-3.ogg
+card_slide_4	casino	0.47	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-4.ogg
+card_slide_5	casino	0.61	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-5.ogg
+card_slide_6	casino	0.22	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-6.ogg
+card_slide_7	casino	0.63	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-7.ogg
+card_slide_8	casino	0.68	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-slide-8.ogg
+cards_pack_open_1	casino	0.94	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/cards-pack-open-1.ogg
+cards_pack_open_2	casino	0.74	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/cards-pack-open-2.ogg
+cards_pack_take_out_1	casino	0.50	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/cards-pack-take-out-1.ogg
+cards_pack_take_out_2	casino	0.64	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/cards-pack-take-out-2.ogg
+chip_lay_1	casino	0.09	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chip-lay-1.ogg
+chip_lay_2	casino	0.24	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chip-lay-2.ogg
+chip_lay_3	casino	0.19	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chip-lay-3.ogg
+chips_collide_1	casino	0.07	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-collide-1.ogg
+chips_collide_2	casino	0.09	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-collide-2.ogg
+chips_collide_3	casino	0.07	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-collide-3.ogg
+chips_collide_4	casino	0.06	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-collide-4.ogg
+chips_handle_1	casino	0.13	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-1.ogg
+chips_handle_2	casino	0.38	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-2.ogg
+chips_handle_3	casino	0.24	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-3.ogg
+chips_handle_4	casino	0.37	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-4.ogg
+chips_handle_5	casino	0.84	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-5.ogg
+chips_handle_6	casino	0.32	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-handle-6.ogg
+chips_stack_1	casino	0.08	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-1.ogg
+chips_stack_2	casino	0.09	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-2.ogg
+chips_stack_3	casino	0.36	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-3.ogg
+chips_stack_4	casino	0.10	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-4.ogg
+chips_stack_5	casino	0.07	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-5.ogg
+chips_stack_6	casino	0.09	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/chips-stack-6.ogg
+dice_grab_1	casino	0.61	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-grab-1.ogg
+dice_grab_2	casino	0.65	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-grab-2.ogg
+dice_shake_1	casino	1.27	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-shake-1.ogg
+dice_shake_2	casino	1.17	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-shake-2.ogg
+dice_shake_3	casino	1.43	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-shake-3.ogg
+dice_throw_1	casino	0.50	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-throw-1.ogg
+dice_throw_2	casino	0.28	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-throw-2.ogg
+dice_throw_3	casino	0.58	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/dice-throw-3.ogg
+die_throw_1	casino	0.24	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/die-throw-1.ogg
+die_throw_2	casino	0.45	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/die-throw-2.ogg
+die_throw_3	casino	0.57	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/die-throw-3.ogg
+die_throw_4	casino	0.36	puntual	zuujis-cc0/54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/die-throw-4.ogg
+bell	foley	2.09	puntual	constructive-io/sounds/bell.flac
+birds	foley	12.01	ambiente	constructive-io/sounds/birds.flac
+chime	foley	2.36	puntual	constructive-io/sounds/chime.flac
+close	foley	3.36	puntual	constructive-io/sounds/close.flac
+ding	foley	1.77	puntual	constructive-io/sounds/ding.flac
+door	foley	0.47	puntual	constructive-io/sounds/door.flac
+fire	foley	10.01	ambiente	constructive-io/sounds/fire.flac
+footsteps	foley	1.96	puntual	constructive-io/sounds/footsteps.flac
+heartbeat	foley	1.42	puntual	constructive-io/sounds/heartbeat.flac
+hum	foley	10.01	ambiente	constructive-io/sounds/hum.flac
+impact	foley	2.35	puntual	constructive-io/sounds/impact.flac
+knock	foley	0.50	puntual	constructive-io/sounds/knock.flac
+murmur	foley	12.01	ambiente	constructive-io/sounds/murmur.flac
+night	foley	12.01	ambiente	constructive-io/sounds/night.flac
+open	foley	3.08	puntual	constructive-io/sounds/open.flac
+page_turn	foley	0.66	puntual	constructive-io/sounds/page-turn.flac
+rain	foley	10.01	ambiente	constructive-io/sounds/rain.flac
+riser	foley	3.48	puntual	constructive-io/sounds/riser.flac
+room_tone	foley	10.01	ambiente	constructive-io/sounds/room-tone.flac
+sea	foley	12.01	ambiente	constructive-io/sounds/sea.flac
+shutter	foley	0.11	puntual	constructive-io/sounds/shutter.flac
+thunder	foley	3.71	puntual	constructive-io/sounds/thunder.flac
+tick	foley	0.05	puntual	constructive-io/sounds/tick.flac
+typing	foley	2.37	puntual	constructive-io/sounds/typing.flac
+wind	foley	12.01	ambiente	constructive-io/sounds/wind.flac
+cannon_01	fuegos	0.82	puntual	EternityForest/rubberduck/Bang/cannon_01.opus
+cannon_02	fuegos	1.05	puntual	EternityForest/rubberduck/Bang/cannon_02.opus
+cannon_03	fuegos	0.60	puntual	EternityForest/rubberduck/Bang/cannon_03.opus
+cannon_04	fuegos	0.69	puntual	EternityForest/rubberduck/Bang/cannon_04.opus
+cannon_05	fuegos	0.58	puntual	EternityForest/rubberduck/Bang/cannon_05.opus
+fw_01	fuegos	0.73	puntual	EternityForest/rubberduck/Bang/fw_01.opus
+fw_02	fuegos	1.00	puntual	EternityForest/rubberduck/Bang/fw_02.opus
+fw_03	fuegos	1.06	puntual	EternityForest/rubberduck/Bang/fw_03.opus
+fw_04	fuegos	2.15	puntual	EternityForest/rubberduck/Bang/fw_04.opus
+fw_05	fuegos	0.71	puntual	EternityForest/rubberduck/Bang/fw_05.opus
+fw_06	fuegos	1.00	puntual	EternityForest/rubberduck/Bang/fw_06.opus
+alt_toasterstep1	golpes	0.35	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/alt-toasterstep1.opus
+alt_toasterstep2	golpes	0.22	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/alt-toasterstep2.opus
+alt_toasterstep3	golpes	0.22	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/alt-toasterstep3.opus
+alt_toasterstep4	golpes	0.21	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/alt-toasterstep4.opus
+blast_expldsgn_crunchblast01	golpes	0.75	puntual	ignition-bench/sounds/EXPLOSIONS/EXPLDsgn_CrunchBlast01_Kenney_KenneySciFi.ogg
+blast_expldsgn_crunchblast02	golpes	1.36	puntual	ignition-bench/sounds/EXPLOSIONS/EXPLDsgn_CrunchBlast02_Kenney_KenneySciFi.ogg
+blast_expldsgn_crunchblast03	golpes	1.20	puntual	ignition-bench/sounds/EXPLOSIONS/EXPLDsgn_CrunchBlast03_Kenney_KenneySciFi.ogg
+blast_expldsgn_crunchblast04	golpes	1.56	puntual	ignition-bench/sounds/EXPLOSIONS/EXPLDsgn_CrunchBlast04_Kenney_KenneySciFi.ogg
+blast_expldsgn_crunchblast05	golpes	1.95	puntual	ignition-bench/sounds/EXPLOSIONS/EXPLDsgn_CrunchBlast05_Kenney_KenneySciFi.ogg
+boom_dsgnboom_lowboom01	golpes	2.00	puntual	ignition-bench/sounds/DESIGNED/DSGNBoom_LowBoom01_Kenney_KenneySciFi.ogg
+boom_dsgnboom_lowboom02	golpes	1.00	puntual	ignition-bench/sounds/DESIGNED/DSGNBoom_LowBoom02_Kenney_KenneySciFi.ogg
+clamour1	golpes	0.47	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour1.opus
+clamour10	golpes	0.30	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour10.opus
+clamour11	golpes	0.30	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour11.opus
+clamour2	golpes	2.71	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour2.opus
+clamour3	golpes	0.35	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour3.opus
+clamour4	golpes	0.25	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour4.opus
+clamour5	golpes	0.30	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour5.opus
+clamour6	golpes	1.11	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour6.opus
+clamour7	golpes	0.21	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour7.opus
+clamour8	golpes	0.35	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour8.opus
+clamour9	golpes	0.49	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/clamour9.opus
+djembe1	golpes	0.13	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/djembe1.opus
+djembe2	golpes	0.18	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/djembe2.opus
+djembe3	golpes	0.14	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/djembe3.opus
+flip	golpes	0.50	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/flip.opus
+fruit1	golpes	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/fruit1.opus
+fruit2	golpes	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/fruit2.opus
+fruit3	golpes	0.15	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/fruit3.opus
+gulp1	golpes	0.16	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/gulp1.opus
+gulp2	golpes	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/gulp2.opus
+hit	golpes	0.25	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/hit.opus
+scrape1	golpes	0.31	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/scrape1.opus
+scrape2	golpes	0.34	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/scrape2.opus
+scrape3	golpes	3.54	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/scrape3.opus
+shouldergrab	golpes	0.70	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/shouldergrab.opus
+slap2	golpes	0.34	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/slap2.opus
+tap	golpes	0.14	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/tap.opus
+toasterstep1	golpes	0.43	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/toasterstep1.opus
+toasterstep2	golpes	0.43	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/toasterstep2.opus
+toasterstep3	golpes	0.36	puntual	EternityForest/Owlish/Sound Effects Pack/Impacts/toasterstep3.opus
+attention_whistle	humano	0.61	puntual	EternityForest/Owlish/Sound Effects Pack/Human/attention-whistle.opus
+breath_female	humano	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Human/breath-female.opus
+breath_female2	humano	3.67	puntual	EternityForest/Owlish/Sound Effects Pack/Human/breath-female2.opus
+breath_male	humano	7.98	puntual	EternityForest/Owlish/Sound Effects Pack/Human/breath-male.opus
+click_finger_snap	humano	0.05	puntual	EternityForest/Owlish/Sound Effects Pack/Human/click-finger-snap.opus
+cough1	humano	0.84	puntual	EternityForest/Owlish/Sound Effects Pack/Human/cough1.opus
+cough2	humano	0.90	puntual	EternityForest/Owlish/Sound Effects Pack/Human/cough2.opus
+cough3	humano	0.71	puntual	EternityForest/Owlish/Sound Effects Pack/Human/cough3.opus
+drink_sip_and_swallow	humano	2.00	puntual	EternityForest/Owlish/Sound Effects Pack/Human/drink-sip-and-swallow.opus
+freakedbreath	humano	0.84	puntual	EternityForest/Owlish/Sound Effects Pack/Human/freakedbreath.opus
+gasp1	humano	4.11	puntual	EternityForest/Owlish/Sound Effects Pack/Human/gasp1.opus
+laugh1	humano	0.98	puntual	EternityForest/Owlish/Sound Effects Pack/Human/laugh1.opus
+scared_breathing	humano	7.99	puntual	EternityForest/Owlish/Sound Effects Pack/Human/scared-breathing.opus
+scream	humano	1.66	puntual	EternityForest/Owlish/Sound Effects Pack/Human/SCREAM.opus
+shh1	humano	0.24	puntual	EternityForest/Owlish/Sound Effects Pack/Human/shh1.opus
+sniff	humano	0.29	puntual	EternityForest/Owlish/Sound Effects Pack/Human/sniff.opus
+solo_clap	humano	2.46	puntual	EternityForest/Owlish/Sound Effects Pack/Human/solo-clap.opus
+wolf_whistle	humano	1.02	puntual	EternityForest/Owlish/Sound Effects Pack/Human/wolf-whistle.opus
+yawn1	humano	0.49	puntual	EternityForest/Owlish/Sound Effects Pack/Human/yawn1.opus
+yawn2	humano	2.15	puntual	EternityForest/Owlish/Sound Effects Pack/Human/yawn2.opus
+k_belthandle1	kenney_rpg	0.19	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/beltHandle1.ogg
+k_belthandle2	kenney_rpg	0.28	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/beltHandle2.ogg
+k_bookclose	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookClose.ogg
+k_bookflip1	kenney_rpg	0.62	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip1.ogg
+k_bookflip2	kenney_rpg	0.36	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip2.ogg
+k_bookflip3	kenney_rpg	0.18	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip3.ogg
+k_bookopen	kenney_rpg	0.08	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookOpen.ogg
+k_bookplace1	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookPlace1.ogg
+k_bookplace2	kenney_rpg	0.24	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookPlace2.ogg
+k_bookplace3	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookPlace3.ogg
+k_chop	kenney_rpg	0.25	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/chop.ogg
+k_cloth1	kenney_rpg	0.51	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/cloth1.ogg
+k_cloth2	kenney_rpg	0.31	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/cloth2.ogg
+k_cloth3	kenney_rpg	0.46	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/cloth3.ogg
+k_cloth4	kenney_rpg	0.34	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/cloth4.ogg
+k_clothbelt	kenney_rpg	0.67	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/clothBelt.ogg
+k_clothbelt2	kenney_rpg	0.50	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/clothBelt2.ogg
+k_creak1	kenney_rpg	0.50	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/creak1.ogg
+k_creak2	kenney_rpg	0.69	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/creak2.ogg
+k_creak3	kenney_rpg	0.25	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/creak3.ogg
+k_doorclose_1	kenney_rpg	0.63	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorClose_1.ogg
+k_doorclose_2	kenney_rpg	0.50	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorClose_2.ogg
+k_doorclose_3	kenney_rpg	0.69	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorClose_3.ogg
+k_doorclose_4	kenney_rpg	0.60	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorClose_4.ogg
+k_dooropen_1	kenney_rpg	0.88	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorOpen_1.ogg
+k_dooropen_2	kenney_rpg	1.37	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/doorOpen_2.ogg
+k_drawknife1	kenney_rpg	0.18	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/drawKnife1.ogg
+k_drawknife2	kenney_rpg	0.29	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/drawKnife2.ogg
+k_drawknife3	kenney_rpg	0.22	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/drawKnife3.ogg
+k_dropleather	kenney_rpg	0.30	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/dropLeather.ogg
+k_footstep00	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep00.ogg
+k_footstep01	kenney_rpg	0.22	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep01.ogg
+k_footstep02	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep02.ogg
+k_footstep03	kenney_rpg	0.25	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep03.ogg
+k_footstep04	kenney_rpg	0.23	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep04.ogg
+k_footstep05	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep05.ogg
+k_footstep06	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep06.ogg
+k_footstep07	kenney_rpg	0.15	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep07.ogg
+k_footstep08	kenney_rpg	0.21	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep08.ogg
+k_footstep09	kenney_rpg	0.22	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/footstep09.ogg
+k_handlecoins	kenney_rpg	0.70	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleCoins.ogg
+k_handlecoins2	kenney_rpg	0.22	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleCoins2.ogg
+k_handlesmallleather	kenney_rpg	0.14	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleSmallLeather.ogg
+k_handlesmallleather2	kenney_rpg	0.13	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/handleSmallLeather2.ogg
+k_knifeslice	kenney_rpg	0.33	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/knifeSlice.ogg
+k_knifeslice2	kenney_rpg	0.42	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/knifeSlice2.ogg
+k_metalclick	kenney_rpg	0.34	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/metalClick.ogg
+k_metallatch	kenney_rpg	0.17	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/metalLatch.ogg
+k_metalpot1	kenney_rpg	1.28	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/metalPot1.ogg
+k_metalpot2	kenney_rpg	0.83	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/metalPot2.ogg
+k_metalpot3	kenney_rpg	0.70	puntual	zuujis-cc0/50-rpg-sound-effects/RPGsounds_Kenney/OGG/metalPot3.ogg
+door_open_01	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/door_open_01.opus
+hammer_01	madera_metal	0.20	puntual	EternityForest/rubberduck/WoodMetal/hammer_01.opus
+hammer_02	madera_metal	0.16	puntual	EternityForest/rubberduck/WoodMetal/hammer_02.opus
+hammer_03	madera_metal	0.16	puntual	EternityForest/rubberduck/WoodMetal/hammer_03.opus
+hammer_04	madera_metal	0.18	puntual	EternityForest/rubberduck/WoodMetal/hammer_04.opus
+keys_01	madera_metal	0.26	puntual	EternityForest/rubberduck/WoodMetal/keys_01.opus
+keys_02	madera_metal	0.37	puntual	EternityForest/rubberduck/WoodMetal/keys_02.opus
+keys_03	madera_metal	0.38	puntual	EternityForest/rubberduck/WoodMetal/keys_03.opus
+keys_04	madera_metal	0.27	puntual	EternityForest/rubberduck/WoodMetal/keys_04.opus
+keys_05	madera_metal	0.40	puntual	EternityForest/rubberduck/WoodMetal/keys_05.opus
+keys_06	madera_metal	0.50	puntual	EternityForest/rubberduck/WoodMetal/keys_06.opus
+keys_07	madera_metal	0.51	puntual	EternityForest/rubberduck/WoodMetal/keys_07.opus
+kmetal_metlimpt_metalhit01	madera_metal	0.31	puntual	ignition-bench/sounds/METAL/METLImpt_MetalHit01_Kenney_KenneySciFi.ogg
+kmetal_metlimpt_metalhit02	madera_metal	0.69	puntual	ignition-bench/sounds/METAL/METLImpt_MetalHit02_Kenney_KenneySciFi.ogg
+kmetal_metlimpt_metalhit03	madera_metal	0.48	puntual	ignition-bench/sounds/METAL/METLImpt_MetalHit03_Kenney_KenneySciFi.ogg
+kmetal_metlimpt_metalhit04	madera_metal	0.53	puntual	ignition-bench/sounds/METAL/METLImpt_MetalHit04_Kenney_KenneySciFi.ogg
+kmetal_metlimpt_metalhit05	madera_metal	0.22	puntual	ignition-bench/sounds/METAL/METLImpt_MetalHit05_Kenney_KenneySciFi.ogg
+lock_open_01	madera_metal	0.60	puntual	EternityForest/rubberduck/WoodMetal/lock_open_01.opus
+metal_close_01	madera_metal	0.40	puntual	EternityForest/rubberduck/WoodMetal/metal_close_01.opus
+metal_falling_01b	madera_metal	1.39	puntual	EternityForest/rubberduck/WoodMetal/metal_falling_01.opus
+metal_falling_02b	madera_metal	0.73	puntual	EternityForest/rubberduck/WoodMetal/metal_falling_02.opus
+metal_hit_01b	madera_metal	0.13	puntual	EternityForest/rubberduck/WoodMetal/metal_hit_01.opus
+metal_hit_02b	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/metal_hit_02.opus
+metal_hit_03b	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/metal_hit_03.opus
+metal_hit_04b	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/metal_hit_04.opus
+metal_hit_05b	madera_metal	0.16	puntual	EternityForest/rubberduck/WoodMetal/metal_hit_05.opus
+metal_open_01	madera_metal	0.42	puntual	EternityForest/rubberduck/WoodMetal/metal_open_01.opus
+metal_sheet_01	madera_metal	0.28	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_01.opus
+metal_sheet_02	madera_metal	0.32	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_02.opus
+metal_sheet_03	madera_metal	0.45	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_03.opus
+metal_sheet_04	madera_metal	0.26	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_04.opus
+metal_sheet_05	madera_metal	0.22	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_05.opus
+metal_sheet_06	madera_metal	0.46	puntual	EternityForest/rubberduck/WoodMetal/metal_sheet_06.opus
+metal_slam_01	madera_metal	0.33	puntual	EternityForest/rubberduck/WoodMetal/metal_slam_01.opus
+metal_spring_01	madera_metal	0.30	puntual	EternityForest/rubberduck/WoodMetal/metal_spring_01.opus
+metal_spring_02	madera_metal	0.30	puntual	EternityForest/rubberduck/WoodMetal/metal_spring_02.opus
+misc_01b	madera_metal	0.84	puntual	EternityForest/rubberduck/WoodMetal/misc_01.opus
+misc_02b	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/misc_02.opus
+misc_03b	madera_metal	0.51	puntual	EternityForest/rubberduck/WoodMetal/misc_03.opus
+misc_04b	madera_metal	0.50	puntual	EternityForest/rubberduck/WoodMetal/misc_04.opus
+misc_05b	madera_metal	0.52	puntual	EternityForest/rubberduck/WoodMetal/misc_05.opus
+misc_06b	madera_metal	0.60	puntual	EternityForest/rubberduck/WoodMetal/misc_06.opus
+misc_07b	madera_metal	0.84	puntual	EternityForest/rubberduck/WoodMetal/misc_07.opus
+misc_08	madera_metal	0.29	puntual	EternityForest/rubberduck/WoodMetal/misc_08.opus
+misc_09	madera_metal	0.59	puntual	EternityForest/rubberduck/WoodMetal/misc_09.opus
+misc_10	madera_metal	0.42	puntual	EternityForest/rubberduck/WoodMetal/misc_10.opus
+misc_11	madera_metal	0.47	puntual	EternityForest/rubberduck/WoodMetal/misc_11.opus
+misc_12	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/misc_12.opus
+misc_13	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/misc_13.opus
+misc_14	madera_metal	0.40	puntual	EternityForest/rubberduck/WoodMetal/misc_14.opus
+misc_15	madera_metal	0.31	puntual	EternityForest/rubberduck/WoodMetal/misc_15.opus
+misc_16	madera_metal	0.23	puntual	EternityForest/rubberduck/WoodMetal/misc_16.opus
+misc_17	madera_metal	0.21	puntual	EternityForest/rubberduck/WoodMetal/misc_17.opus
+tools_01	madera_metal	0.36	puntual	EternityForest/rubberduck/WoodMetal/tools_01.opus
+tools_02	madera_metal	0.30	puntual	EternityForest/rubberduck/WoodMetal/tools_02.opus
+tools_03	madera_metal	0.35	puntual	EternityForest/rubberduck/WoodMetal/tools_03.opus
+tools_04	madera_metal	0.60	puntual	EternityForest/rubberduck/WoodMetal/tools_04.opus
+tools_05	madera_metal	0.34	puntual	EternityForest/rubberduck/WoodMetal/tools_05.opus
+tools_06	madera_metal	0.42	puntual	EternityForest/rubberduck/WoodMetal/tools_06.opus
+tools_07	madera_metal	0.28	puntual	EternityForest/rubberduck/WoodMetal/tools_07.opus
+tools_08	madera_metal	0.35	puntual	EternityForest/rubberduck/WoodMetal/tools_08.opus
+tools_09	madera_metal	0.43	puntual	EternityForest/rubberduck/WoodMetal/tools_09.opus
+tools_10	madera_metal	0.47	puntual	EternityForest/rubberduck/WoodMetal/tools_10.opus
+tools_11	madera_metal	0.31	puntual	EternityForest/rubberduck/WoodMetal/tools_11.opus
+tools_12	madera_metal	0.32	puntual	EternityForest/rubberduck/WoodMetal/tools_12.opus
+wood_breaking_01b	madera_metal	0.37	puntual	EternityForest/rubberduck/WoodMetal/wood_breaking_01.opus
+wood_breaking_02b	madera_metal	0.42	puntual	EternityForest/rubberduck/WoodMetal/wood_breaking_02.opus
+wood_close_01	madera_metal	0.28	puntual	EternityForest/rubberduck/WoodMetal/wood_close_01.opus
+wood_close_02	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/wood_close_02.opus
+wood_cracking_01	madera_metal	0.11	puntual	EternityForest/rubberduck/WoodMetal/wood_cracking_01.opus
+wood_cracking_02	madera_metal	0.12	puntual	EternityForest/rubberduck/WoodMetal/wood_cracking_02.opus
+wood_cracking_03	madera_metal	0.13	puntual	EternityForest/rubberduck/WoodMetal/wood_cracking_03.opus
+wood_cracking_04	madera_metal	0.15	puntual	EternityForest/rubberduck/WoodMetal/wood_cracking_04.opus
+wood_falling_01b	madera_metal	0.49	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_01.opus
+wood_falling_02b	madera_metal	0.33	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_02.opus
+wood_falling_03	madera_metal	0.36	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_03.opus
+wood_falling_04	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_04.opus
+wood_falling_05	madera_metal	0.56	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_05.opus
+wood_falling_06	madera_metal	0.46	puntual	EternityForest/rubberduck/WoodMetal/wood_falling_06.opus
+wood_hammer_01	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/wood_hammer_01.opus
+wood_hammer_02	madera_metal	0.18	puntual	EternityForest/rubberduck/WoodMetal/wood_hammer_02.opus
+wood_hit_01b	madera_metal	0.17	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_01.opus
+wood_hit_02b	madera_metal	0.22	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_02.opus
+wood_hit_03b	madera_metal	0.23	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_03.opus
+wood_hit_04	madera_metal	0.23	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_04.opus
+wood_hit_05	madera_metal	0.10	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_05.opus
+wood_hit_06	madera_metal	0.12	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_06.opus
+wood_hit_07	madera_metal	0.20	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_07.opus
+wood_hit_08	madera_metal	0.24	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_08.opus
+wood_hit_09	madera_metal	0.16	puntual	EternityForest/rubberduck/WoodMetal/wood_hit_09.opus
+wood_misc_01	madera_metal	0.35	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_01.opus
+wood_misc_02	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_02.opus
+wood_misc_03	madera_metal	0.34	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_03.opus
+wood_misc_04	madera_metal	0.32	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_04.opus
+wood_misc_05	madera_metal	0.15	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_05.opus
+wood_misc_06	madera_metal	0.33	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_06.opus
+wood_misc_07	madera_metal	0.36	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_07.opus
+wood_misc_08	madera_metal	0.21	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_08.opus
+wood_misc_09	madera_metal	0.62	puntual	EternityForest/rubberduck/WoodMetal/wood_misc_09.opus
+wood_slam_01	madera_metal	0.17	puntual	EternityForest/rubberduck/WoodMetal/wood_slam_01.opus
+wood_slam_02	madera_metal	0.35	puntual	EternityForest/rubberduck/WoodMetal/wood_slam_02.opus
+wood_slam_03	madera_metal	0.37	puntual	EternityForest/rubberduck/WoodMetal/wood_slam_03.opus
+wood_slam_04	madera_metal	0.29	puntual	EternityForest/rubberduck/WoodMetal/wood_slam_04.opus
+wood_squeak_01	madera_metal	0.34	puntual	EternityForest/rubberduck/WoodMetal/wood_squeak_01.opus
+wood_squeak_02	madera_metal	0.25	puntual	EternityForest/rubberduck/WoodMetal/wood_squeak_02.opus
+378328_13f_panska_tlolkova_matilda_making_tea	objetos	8.01	puntual	EternityForest/Freesound/Foley/378328__13f_panska_tlolkova_matilda__making_tea.opus
+computer_pack_away	objetos	7.93	puntual	EternityForest/Owlish/Sound Effects Pack/Misc Foley/computer-pack-away.opus
+cup_stir_making_tea	objetos	6.95	puntual	EternityForest/Freesound/Foley/322393__glitchedtones__cup-stir-making-tea.opus
+faux_heartbeat_loop	objetos	2.60	puntual	EternityForest/Freesound/Foley/699948__8bitmyketison__faux-heartbeat-loop.opus
+hand_digging_dirt_leaves_crunch	objetos	8.01	puntual	EternityForest/Freesound/Foley/260130__splicesound__hand-digging-dirt-leaves-crunch.opus
+pill_bottle	objetos	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Misc Foley/pill-bottle.opus
+ticking_stopwatch	objetos	8.01	puntual	EternityForest/Freesound/Mechanical/588649__bennettfilmteacher__ticking-stopwatch.opus
+crumples1	papel	1.41	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/crumples1.opus
+crumples2	papel	1.73	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/crumples2.opus
+pageturn1	papel	0.27	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/pageturn1.opus
+pageturn2	papel	0.88	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/pageturn2.opus
+paper_sketchbook_page_flips_1	papel	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/paper-sketchbook-page-flips-1.opus
+paper_sketchbook_page_flips_2	papel	6.86	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/paper-sketchbook-page-flips-2.opus
+pencil_scratch_1	papel	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/pencil-scratch-1.opus
+pencil_scratch_2	papel	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/pencil-scratch-2.opus
+tissue_pull	papel	7.54	puntual	EternityForest/Owlish/Sound Effects Pack/Paper/tissue-pull.opus
+gassy_footstep1	pasos	0.21	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/gassy-footstep1.opus
+grass_footsteps	pasos	3.46	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/grass_footsteps.opus
+grassy_footstep2	pasos	0.20	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/grassy-footstep2.opus
+grassy_footstep3	pasos	0.20	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/grassy-footstep3.opus
+grassy_footstep4	pasos	0.20	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/grassy-footstep4.opus
+hard_footstep1	pasos	0.29	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/hard-footstep1.opus
+hard_footstep2	pasos	0.25	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/hard-footstep2.opus
+hard_footstep3	pasos	0.28	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/hard-footstep3.opus
+hard_footstep4	pasos	0.24	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/hard-footstep4.opus
+heel_reverb2	pasos	0.08	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/heel-reverb2.opus
+heel_reverb4	pasos	0.08	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/heel-reverb4.opus
+reverb_step_1	pasos	0.11	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/reverb_step_1.opus
+running_shoes_1	pasos	7.84	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/running-shoes-1.opus
+running_shoes_2	pasos	7.95	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/running-shoes-2.opus
+shoes_breath	pasos	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/shoes_breath.opus
+step1	pasos	0.15	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/step1.opus
+step2	pasos	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/step2.opus
+step2_reverb	pasos	0.18	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/step2_reverb.opus
+step3	pasos	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/step3.opus
+step4	pasos	0.12	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/step4.opus
+stumble	pasos	0.51	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/stumble.opus
+womens_shoes_1	pasos	5.17	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/Womens_shoes_1.opus
+womens_shoes_2	pasos	7.75	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/Womens_shoes_2.opus
+womens_shoes_3	pasos	7.62	puntual	EternityForest/Owlish/Sound Effects Pack/Footsteps/Womens_shoes_3.opus
+breaking_01	roturas	0.72	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_breaking_01.opus
+breaking_02	roturas	0.22	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_breaking_02.opus
+breaking_03	roturas	0.32	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_breaking_03.opus
+falling_01	roturas	0.81	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_01.opus
+falling_02	roturas	0.86	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_02.opus
+falling_03	roturas	0.53	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_03.opus
+falling_04	roturas	1.14	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_04.opus
+falling_05	roturas	0.65	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_05.opus
+falling_06	roturas	0.36	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_06.opus
+falling_07	roturas	0.91	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_falling_07.opus
+glass_breaking_01	roturas	0.37	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_01.opus
+glass_breaking_02	roturas	0.32	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_02.opus
+glass_breaking_03	roturas	0.58	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_03.opus
+glass_breaking_04	roturas	0.58	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_04.opus
+glass_breaking_05	roturas	0.36	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_05.opus
+glass_breaking_06	roturas	0.74	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_breaking_06.opus
+glass_falling_01	roturas	0.30	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_falling_01.opus
+glass_falling_02	roturas	0.77	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_falling_02.opus
+glass_falling_03	roturas	0.44	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_falling_03.opus
+glass_falling_04	roturas	0.48	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_falling_04.opus
+glass_hit_01	roturas	0.16	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_hit_01.opus
+glass_hit_02	roturas	0.21	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_glass_hit_02.opus
+hit_01	roturas	0.33	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_01.opus
+hit_02	roturas	0.47	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_02.opus
+hit_03	roturas	0.18	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_03.opus
+hit_04	roturas	0.10	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_04.opus
+hit_05	roturas	0.07	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_05.opus
+hit_06	roturas	0.27	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_06.opus
+hit_07	roturas	0.37	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_07.opus
+hit_08	roturas	0.18	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_08.opus
+hit_09	roturas	0.10	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_09.opus
+hit_10	roturas	0.20	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_10.opus
+hit_11	roturas	0.14	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_11.opus
+hit_12	roturas	0.30	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_12.opus
+hit_13	roturas	0.24	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_hit_13.opus
+metal_falling_01	roturas	0.74	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_falling_01.opus
+metal_falling_02	roturas	0.58	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_falling_02.opus
+metal_falling_03	roturas	0.22	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_falling_03.opus
+metal_falling_04	roturas	0.21	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_falling_04.opus
+metal_falling_05	roturas	0.27	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_falling_05.opus
+metal_hit_01	roturas	0.13	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_01.opus
+metal_hit_02	roturas	0.26	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_02.opus
+metal_hit_03	roturas	0.27	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_03.opus
+metal_hit_04	roturas	0.19	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_04.opus
+metal_hit_05	roturas	0.22	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_05.opus
+metal_hit_06	roturas	0.18	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_metal_hit_06.opus
+misc_01	roturas	0.38	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_01.opus
+misc_02	roturas	0.60	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_02.opus
+misc_03	roturas	0.26	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_03.opus
+misc_04	roturas	0.20	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_04.opus
+misc_05	roturas	0.08	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_05.opus
+misc_06	roturas	0.48	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_06.opus
+misc_07	roturas	0.56	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_misc_07.opus
+rock_breaking_01	roturas	0.41	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_breaking_01.opus
+rock_breaking_02	roturas	0.81	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_breaking_02.opus
+rock_breaking_03	roturas	0.39	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_breaking_03.opus
+rock_falling_01	roturas	0.71	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_01.opus
+rock_falling_02	roturas	0.26	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_02.opus
+rock_falling_03	roturas	0.61	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_03.opus
+rock_falling_04	roturas	0.15	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_04.opus
+rock_falling_05	roturas	0.18	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_05.opus
+rock_falling_06	roturas	0.12	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_06.opus
+rock_falling_07	roturas	0.24	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_07.opus
+rock_falling_08	roturas	0.27	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_08.opus
+rock_falling_09	roturas	0.46	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_falling_09.opus
+rock_hit_01	roturas	0.05	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_rock_hit_01.opus
+wood_breaking_01	roturas	0.12	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_breaking_01.opus
+wood_breaking_02	roturas	0.08	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_breaking_02.opus
+wood_breaking_03	roturas	0.28	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_breaking_03.opus
+wood_breaking_04	roturas	0.20	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_breaking_04.opus
+wood_falling_01	roturas	0.56	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_falling_01.opus
+wood_falling_02	roturas	0.26	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_falling_02.opus
+wood_hit_01	roturas	0.11	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_hit_01.opus
+wood_hit_02	roturas	0.21	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_hit_02.opus
+wood_hit_03	roturas	0.20	puntual	EternityForest/rubberduck/BreakingFalling/bfh1_wood_hit_03.opus
+rpg_book_01	rpg	0.58	puntual	EternityForest/rubberduck/RPG/book_01.opus
+rpg_book_02	rpg	0.65	puntual	EternityForest/rubberduck/RPG/book_02.opus
+rpg_book_03	rpg	1.02	puntual	EternityForest/rubberduck/RPG/book_03.opus
+rpg_book_04	rpg	0.93	puntual	EternityForest/rubberduck/RPG/book_04.opus
+rpg_chain_01	rpg	0.38	puntual	EternityForest/rubberduck/RPG/chain_01.opus
+rpg_chain_02	rpg	0.34	puntual	EternityForest/rubberduck/RPG/chain_02.opus
+rpg_chain_03	rpg	0.67	puntual	EternityForest/rubberduck/RPG/chain_03.opus
+rpg_creature_hurt_01	rpg	0.44	puntual	EternityForest/rubberduck/RPG/creature_hurt_01.opus
+rpg_creature_hurt_02	rpg	0.39	puntual	EternityForest/rubberduck/RPG/creature_hurt_02.opus
+rpg_creature_monster_01	rpg	0.12	puntual	EternityForest/rubberduck/RPG/creature_monster_01.opus
+rpg_creature_monster_02	rpg	0.10	puntual	EternityForest/rubberduck/RPG/creature_monster_02.opus
+rpg_creature_monster_03	rpg	0.74	puntual	EternityForest/rubberduck/RPG/creature_monster_03.opus
+rpg_creature_monster_04	rpg	0.58	puntual	EternityForest/rubberduck/RPG/creature_monster_04.opus
+rpg_creature_roar_01	rpg	0.53	puntual	EternityForest/rubberduck/RPG/creature_roar_01.opus
+rpg_creature_roar_02	rpg	0.85	puntual	EternityForest/rubberduck/RPG/creature_roar_02.opus
+rpg_creature_roar_03	rpg	0.83	puntual	EternityForest/rubberduck/RPG/creature_roar_03.opus
+rpg_item_coins_01	rpg	0.32	puntual	EternityForest/rubberduck/RPG/item_coins_01.opus
+rpg_item_coins_02	rpg	0.53	puntual	EternityForest/rubberduck/RPG/item_coins_02.opus
+rpg_item_coins_03	rpg	0.44	puntual	EternityForest/rubberduck/RPG/item_coins_03.opus
+rpg_item_coins_04	rpg	1.49	puntual	EternityForest/rubberduck/RPG/item_coins_04.opus
+rpg_item_gem_01	rpg	0.20	puntual	EternityForest/rubberduck/RPG/item_gem_01.opus
+rpg_item_gem_02	rpg	0.07	puntual	EternityForest/rubberduck/RPG/item_gem_02.opus
+rpg_item_gem_03	rpg	0.14	puntual	EternityForest/rubberduck/RPG/item_gem_03.opus
+rpg_item_gem_04	rpg	0.50	puntual	EternityForest/rubberduck/RPG/item_gem_04.opus
+rpg_item_stone_01	rpg	0.37	puntual	EternityForest/rubberduck/RPG/item_stone_01.opus
+rpg_item_stone_02	rpg	0.11	puntual	EternityForest/rubberduck/RPG/item_stone_02.opus
+rpg_item_stone_03	rpg	0.32	puntual	EternityForest/rubberduck/RPG/item_stone_03.opus
+rpg_item_stone_04	rpg	0.21	puntual	EternityForest/rubberduck/RPG/item_stone_04.opus
+rpg_item_wood_01	rpg	0.36	puntual	EternityForest/rubberduck/RPG/item_wood_01.opus
+rpg_item_wood_02	rpg	0.19	puntual	EternityForest/rubberduck/RPG/item_wood_02.opus
+rpg_item_wood_03	rpg	0.26	puntual	EternityForest/rubberduck/RPG/item_wood_03.opus
+rpg_lock_01	rpg	0.29	puntual	EternityForest/rubberduck/RPG/lock_01.opus
+rpg_lock_02	rpg	0.12	puntual	EternityForest/rubberduck/RPG/lock_02.opus
+rpg_lock_03	rpg	0.22	puntual	EternityForest/rubberduck/RPG/lock_03.opus
+rpg_metal_01	rpg	0.40	puntual	EternityForest/rubberduck/RPG/metal_01.opus
+rpg_metal_02	rpg	0.50	puntual	EternityForest/rubberduck/RPG/metal_02.opus
+rpg_metal_03	rpg	0.30	puntual	EternityForest/rubberduck/RPG/metal_03.opus
+rpg_stones_01	rpg	0.42	puntual	EternityForest/rubberduck/RPG/stones_01.opus
+rpg_stones_02	rpg	0.55	puntual	EternityForest/rubberduck/RPG/stones_02.opus
+rpg_stones_03	rpg	0.57	puntual	EternityForest/rubberduck/RPG/stones_03.opus
+rpg_stones_04	rpg	0.21	puntual	EternityForest/rubberduck/RPG/stones_04.opus
+rpg_wood_01	rpg	0.15	puntual	EternityForest/rubberduck/RPG/wood_01.opus
+rpg_wood_02	rpg	0.11	puntual	EternityForest/rubberduck/RPG/wood_02.opus
+rpg_wood_03	rpg	0.21	puntual	EternityForest/rubberduck/RPG/wood_03.opus
+rpg_wood_04	rpg	0.24	puntual	EternityForest/rubberduck/RPG/wood_04.opus
+rpg_wood_05	rpg	0.15	puntual	EternityForest/rubberduck/RPG/wood_05.opus
+bleepingcomputer2	tecnologia	7.42	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/BLEEPINGCOMPUTER2.opus
+mouse_clicks_scrolls	tecnologia	7.65	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/mouse-clicks-scrolls.opus
+phone_vibrate	tecnologia	8.00	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/Phone_vibrate.opus
+phonering_otherend	tecnologia	7.21	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/Phonering-otherend.opus
+plugpull	tecnologia	0.17	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/plugpull.opus
+plugpull2	tecnologia	3.42	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/plugpull2.opus
+record_player	tecnologia	5.17	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/record_player.opus
+record_player_loop	tecnologia	5.11	puntual	EternityForest/Owlish/Sound Effects Pack/Technology/record_player_loop.opus
+bag_zipper	tela	5.82	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/212180__owlstorm__bag-zipper.opus
+blanket_movement_1	tela	8.01	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320137__owlstorm__blanket-movement-1.opus
+blanket_movement_2	tela	1.27	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320138__owlstorm__blanket-movement-2.opus
+blanket_movement_3	tela	3.05	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320141__owlstorm__blanket-movement-3.opus
+blanket_movement_4	tela	1.97	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320142__owlstorm__blanket-movement-4.opus
+blanket_movement_5	tela	4.76	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320143__owlstorm__blanket-movement-5.opus
+blanket_movement_6	tela	0.96	puntual	EternityForest/Owlish/Sound Effects Pack/Cloth, Rustle/320144__owlstorm__blanket-movement-6.opus
+horrorsting4	tension	8.01	puntual	EternityForest/Freesound/Stings/513329__shelbyshark__horrorsting4.opus
+ghostmoan01	terror	2.96	puntual	EternityForest/qubodup/Ghost Moans/qubodup-GhostMoan01.opus
+ghostmoan02	terror	4.93	puntual	EternityForest/qubodup/Ghost Moans/qubodup-GhostMoan02.opus
+ghostmoan03	terror	5.71	puntual	EternityForest/qubodup/Ghost Moans/qubodup-GhostMoan03.opus
+ghostmoan04	terror	4.86	puntual	EternityForest/qubodup/Ghost Moans/qubodup-GhostMoan04.opus
+ghostmoan05	terror	1.74	puntual	EternityForest/qubodup/Ghost Moans/qubodup-GhostMoan05.opus

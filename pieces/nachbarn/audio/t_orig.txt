@@ -1,0 +1,89 @@
+[  0.00-  0.94] In dieser Stadt!
+[  1.22-  1.48] Huss!
+[  1.74-  3.44] Niemand lauter als unsere Nachbarn.
+[  3.64-  4.74] Huss! Huss! Huss!
+[  5.06-  8.44] Denn sie haben gerade geheiratet und sie husten jede einzelne Nacht.
+[  8.70- 10.26] Manchmal sogar beim Kaffee und Kuchen.
+[ 10.80- 11.32] Samstagmorgen?
+[ 11.60- 12.68] Huss! Huss! Huss!
+[ 13.08- 16.64] Jedes Mal, wenn sie husten, geht jeder Auto-Alarm-Anlage in der Straße los.
+[ 16.98- 19.40] Papas Handy denkt jede Nacht, es gibt ein Erdbeben.
+[ 19.66- 22.70] Mama hält mir die Ohren zu und dreht den Fernseher richtig laut.
+[ 23.04- 25.10] Papa nickt nur und sagt, Respekt.
+[ 25.42- 27.04] Mama haut ihm ein Kissen auf den Kopf.
+[ 27.04- 29.82] Mama lächelt und sagt, Ach, junge Liebe.
+[ 30.26- 31.24] Ich verstehe das nicht.
+[ 31.64- 32.66] Ich glaube, die trainieren.
+[ 33.04- 35.28] Eines Nachts wollte ich so lange husten wie sie.
+[ 35.60- 36.66] Huss! Huss! Huss!
+[ 37.02- 38.40] Ich habe acht Sekunden geschafft.
+[ 38.84- 40.12] Sie sieben Stunden.
+[ 40.50- 42.36] Am nächsten Morgen kam sie strahlend raus.
+[ 42.76- 44.96] Er kam raus und lief langsamer als Oma.
+[ 45.28- 47.66] Dieses Jahr haben sie schon fünf neue Betten gekauft.
+[ 48.02- 50.62] Der Bürgermeister klopfte an ihre Tür, um sich zu beschweren.
+[ 50.82- 53.08] Er kam zurück, rot wie ein Feuerwehrauto.
+[ 53.42- 55.44] Also fragte ich den Nachbarn, ob sie Hilfe brauchen.
+[ 55.44- 58.06] Er wurde rot und sagte, nein, danke, kleiner.
+[ 58.44- 59.06] Wir trainieren nur.
+[ 59.36- 60.14] Trainieren wofür?
+[ 60.52- 61.26] Für Tischtennis?
+[ 61.52- 62.60] Die gehen nicht mal aus dem Haus.
+[ 63.00- 65.54] Mama sagt, die haben sich da drin richtig eingeschlossen.
+[ 66.24- 66.72] Wortwörtlich.
+[ 66.94- 69.46] Letzte Nacht war es lauter als je zuvor.
+[ 69.74- 71.54] Huss! Huss! Huss! Huss!
+[ 71.88- 72.52] Immer wieder.
+[ 72.86- 74.46] Die ganze Straße hat gebebt.
+[ 74.70- 76.46] Sogar die Gartenzwerge haben getanzt.
+[ 76.70- 77.58] Da wusste ich es.
+[ 77.86- 79.90] Die trainieren für etwas ganz Großes.
+[ 80.00- 82.16] Und in dieser Stadt hilft man seinen Nachbarn.
+[ 82.38- 84.44] Also schnappte ich mir meinen Fußball und ging rüber.
+[ 84.44- 85.72] Die Haustür war offen.
+[ 85.98- 86.96] Ich ging die Treppe hoch.
+[ 87.28- 89.14] Huss! Huss! Huss! Huss! Huss!
+[ 89.36- 90.10] Immer lauter.
+[ 90.36- 91.40] Huss! Huss! Huss!
+[ 91.72- 93.56] Ich trat die Schlafzimmertür auf und rief,
+[ 93.84- 94.70] Darf ich mittrainieren?
+[ 95.02- 97.72] In dieser Stadt darfst du nicht in die Hände klatschen.
+[ 98.00-100.78] Aber jede Nacht, wenn ich einschlafe, höre ich das Gleiche.
+[100.94-102.92] Klatsch! Klatsch! Klatsch! Klatsch!
+[103.08-103.88] Wie ist das möglich?
+[104.32-105.22] Hier klatscht doch niemand.
+[105.66-107.54] Nicht beim Fußball, nicht auf Hochzeiten,
+[107.84-108.92] nicht mal nach einem Konzert.
+[109.44-111.66] Der letzte, der geklatscht hat, war Becker Udo.
+[111.94-113.28] Vor genau zwölf Jahren.
+[113.28-115.30] Seitdem hat ihn niemand mehr gesehen.
+[115.68-118.34] Also beschloss ich herauszufinden, woher das Geräusch kommt.
+[118.74-120.86] Um zwei Uhr nachts nahm ich meine Taschenlampe.
+[121.22-124.64] Ich prüfte jede Straße, jedes Haus, jedes Fenster.
+[125.16-125.50] Stelle.
+[126.02-128.22] Sogar der Klatschdetektor an der Laterne schlief.
+[128.64-129.62] Dann hörte ich es.
+[129.98-130.92] Klatsch! Klatsch!
+[131.22-133.82] Ich folgte den Geräusch, näher und näher.
+[134.08-135.08] Es war in meinem Haus.
+[135.54-136.28] Ich ging hinein.
+[136.52-138.20] Klatsch! Klatsch! Klatsch!
+[138.40-139.22] Es kam von oben.
+[139.62-141.32] Ich hatte Angst, es meinen Eltern zu sagen.
+[141.32-144.68] Aber je näher ich ihrem Zimmer kam, desto lauter wurde es.
+[144.94-145.98] Klatsch! Klatsch!
+[146.24-148.22] Es kam aus dem Schlafzimmer von Mama und Papa.
+[148.68-150.08] Ich drückte mein Ohr an die Tür.
+[150.42-151.46] Klatsch! Klatsch!
+[151.68-152.24] Ich klopfte.
+[152.60-153.24] Es hörte auf.
+[153.56-153.96] Stelle.
+[154.44-155.54] Dann ging es wieder los.
+[155.90-156.30] Schneller!
+[156.68-158.88] Mama, Papa, habt ihr das Klatschen gehört?
+[159.20-161.58] Mama sagte, hm, nein Schatz,
+[161.92-163.12] das ist bestimmt die Waschmaschine.
+[163.46-164.12] Komm nicht rein!
+[164.50-165.82] Wir haben gar keine Waschmaschine.
+[166.18-168.46] Ich hatte Angst, aber ich musste es wissen.
+[168.46-171.30] Ich griff nach der Klinke und öffnete die Tür.

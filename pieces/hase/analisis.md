@@ -1,0 +1,6 @@
+# hase — análisis de la referencia (inglés, 61,9 s, 95 cortes ≈ 0,64 s/plano)
+**Regla:** al morir vuelves como conejo y solo puedes decir tu última palabra.
+**Por qué se hizo viral:** 1) misterio con remate repetido: el tío solo grita un nombre que nadie conoce («PATRICK!» ×11, golpe cómico y gancho de curiosidad); 2) regla mágica clara en 4 s; 3) giro final de terror suave (casa tapiada, luz, cortina desde dentro) + «PART 2?» → comentarios y seguidores.
+**Tramos:** 0–4 regla (cementerio con conejos, conejo en la mesa, bocadillo «last word») · 4–9 tío Gary (caída en martes, conejo gruñón con bigote) · 9–13 abuelo bingo (sala de bingo, «still wins») · 13–25 nadie conoce a Patrick; ráfaga cena/bingo/3:00 cama · 25–34 búsqueda: guía telefónica, policía, cartero · 34–39 paloma Todd llama a todas las puertas sin manos · 39–44 el martes: escalera bien, tiempo bien, solo en casa · 44–51 grita siempre a la misma ventana; casa de enfrente vacía 9 años, tapiada, embrujada · 51–60 anoche luz, salta al alféizar, grita, luz fuera, cortina se cierra desde dentro.
+**Cambios:** Gary→Bernd, martes→viernes, abuelo→abuela, jueves→domingo, 3:00→4:00, guía→Einwohnermeldeamt, Todd→Heinz, 9→11 años, escalera Hailo (marca en positivo).
+**RPM:** fantasía con regla mágica + misterio, sin violencia explícita → patrón bueno; dura ~1 min: vigilar que la voz alemana quede ≥ 60 s.

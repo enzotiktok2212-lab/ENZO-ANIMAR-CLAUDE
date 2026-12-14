@@ -1,0 +1,2646 @@
+{
+ "duration": 152.45,
+ "sentences": [
+  "In diesem Dorf schwebst du im Schlaf.",
+  "Raus aus dem Bett, hoch in den Himmel, und erst bei Sonnenaufgang kommst du wieder runter.",
+  "Darum schläft hier jeder auf einer Stange.",
+  "Unten im Bett festgeschraubt, oben sitzt du drauf.",
+  "Und jedes Haus hat ein Loch im Dach.",
+  "Damit die Stange nachts durchpasst.",
+  "Um Mitternacht schwebt das ganze Dorf über den Dächern.",
+  "Schnarchend.",
+  "Wie zweihundert Luftballons am Stiel.",
+  "Der Bürgermeister hat zwölf Stangen.",
+  "Er hat Höhenangst.",
+  "Babys sitzen bei ihren Mamas mit drauf.",
+  "Der alte Herr Becker schnarcht so laut, dass er sich auf seiner Stange im Kreis dreht.",
+  "Aber ungefähr einmal im Jahr lockert sich bei jemandem die Schraube.",
+  "Am Morgen ist dann nur noch ein leeres Loch im Dach.",
+  "Und keiner redet darüber.",
+  "Hier schaut niemand nach oben.",
+  "Ich bin zwölf.",
+  "Meine kleine Schwester Lena ist sieben.",
+  "Und dieses Jahr schraube ich meine Stange zum ersten Mal selbst fest.",
+  "Mama hat sie jeden Abend kontrolliert.",
+  "An meinem Geburtstag hab ich ihr gesagt:",
+  "Brauch ich nicht mehr.",
+  "Wir haben auch einen Hund.",
+  "Keks.",
+  "Er ist vierzehn.",
+  "Er schläft den ganzen Tag.",
+  "Schwebt an der Küchendecke, die Beine in der Luft.",
+  "Mama sagt, er ist der faulste Hund im Dorf.",
+  "In der Nacht nach meinem Geburtstag fing etwas an, an meiner Stange zu rütteln.",
+  "Ruck.",
+  "Ruck.",
+  "Ruck.",
+  "Jeden Morgen lag die Schraube auf dem Boden.",
+  "Locker.",
+  "Und unten an der Stange:",
+  "Zahnabdrücke.",
+  "Irgendwas hat mich losgemacht.",
+  "Und dann wieder fest.",
+  "Lena meinte, der Himmel angelt nach mir.",
+  "Also hab ich letzte Nacht drei Schrauben reingedreht und versucht, wach zu bleiben.",
+  "Hab ich nicht geschafft.",
+  "Um drei Uhr nachts bin ich aufgewacht.",
+  "Hoch über den Dächern.",
+  "Ich hab runtergeschaut.",
+  "Meine Stange steckte in gar nichts mehr.",
+  "Ihr Ende rutschte aus dem Loch in unserem Dach.",
+  "Und ich stieg immer weiter.",
+  "Vorbei am Bürgermeister auf seinen zwölf Stangen.",
+  "Vorbei am Rauch aus den Schornsteinen.",
+  "Vorbei an Herrn Becker, der sich immer noch drehte.",
+  "Ich hab geschrien.",
+  "Aber hier schaut niemand nach oben.",
+  "Dann blieb die Stange plötzlich stehen.",
+  "Irgendwas unten im Dunkeln hatte das andere Ende.",
+  "Ruck.",
+  "Ruck.",
+  "Es zog mich runter.",
+  "Vorbei an den Schornsteinen.",
+  "Durch das Loch im Dach.",
+  "Den ganzen Weg bis in mein Bett.",
+  "Und da war Keks.",
+  "Das Ende meiner Stange zwischen den Zähnen.",
+  "Seine alten Beine zitterten.",
+  "Er sah direkt zu mir hoch.",
+  "Niemand hat mich losgemacht.",
+  "Meine Schraube hat nie gehalten.",
+  "Kein einziges Mal seit meinem Geburtstag.",
+  "Und jede Nacht hat Keks das Ende geschnappt und festgehalten, bis die Sonne aufging.",
+  "Darum schläft er den ganzen Tag.",
+  "Jetzt kontrolliert Mama meine Stange wieder.",
+  "Und ich lass sie.",
+  "Und Keks schläft immer noch neben meinem Bett.",
+  "Die ganze Nacht.",
+  "Nur für alle Fälle.",
+  "Niemand in diesem Dorf schaut nach oben.",
+  "Er schon."
+ ],
+ "groups": [
+  {
+   "t0": 0.0,
+   "t1": 7.06082,
+   "text": "In diesem Dorf schwebst du im Schlaf. Raus aus dem Bett, hoch in den Himmel, und erst bei Sonnenaufgang kommst du wieder runter."
+  },
+  {
+   "t0": 7.34714,
+   "t1": 9.24485,
+   "text": "Darum schläft hier jeder auf einer Stange."
+  },
+  {
+   "t0": 9.47644,
+   "t1": 12.0304,
+   "text": "Unten im Bett festgeschraubt, oben sitzt du drauf."
+  },
+  {
+   "t0": 12.2988,
+   "t1": 14.0474,
+   "text": "Und jedes Haus hat ein Loch im Dach."
+  },
+  {
+   "t0": 14.2885,
+   "t1": 15.8069,
+   "text": "Damit die Stange nachts durchpasst."
+  },
+  {
+   "t0": 16.1335,
+   "t1": 19.1168,
+   "text": "Um Mitternacht schwebt das ganze Dorf über den Dächern."
+  },
+  {
+   "t0": 19.4412,
+   "t1": 21.2136,
+   "text": "Schnarchend."
+  },
+  {
+   "t0": 21.5059,
+   "t1": 23.5322,
+   "text": "Wie zweihundert Luftballons am Stiel."
+  },
+  {
+   "t0": 23.8049,
+   "t1": 26.7817,
+   "text": "Der Bürgermeister hat zwölf Stangen. Er hat Höhenangst."
+  },
+  {
+   "t0": 27.0236,
+   "t1": 28.8926,
+   "text": "Babys sitzen bei ihren Mamas mit drauf."
+  },
+  {
+   "t0": 29.1367,
+   "t1": 32.9788,
+   "text": "Der alte Herr Becker schnarcht so laut, dass er sich auf seiner Stange im Kreis dreht."
+  },
+  {
+   "t0": 33.2891,
+   "t1": 36.3585,
+   "text": "Aber ungefähr einmal im Jahr lockert sich bei jemandem die Schraube."
+  },
+  {
+   "t0": 36.6042,
+   "t1": 38.8528,
+   "text": "Am Morgen ist dann nur noch ein leeres Loch im Dach."
+  },
+  {
+   "t0": 39.2219,
+   "t1": 40.5279,
+   "text": "Und keiner redet darüber."
+  },
+  {
+   "t0": 40.8856,
+   "t1": 42.3504,
+   "text": "Hier schaut niemand nach oben."
+  },
+  {
+   "t0": 42.8134,
+   "t1": 45.5187,
+   "text": "Ich bin zwölf. Meine kleine Schwester Lena ist sieben."
+  },
+  {
+   "t0": 45.7583,
+   "t1": 49.1113,
+   "text": "Und dieses Jahr schraube ich meine Stange zum ersten Mal selbst fest."
+  },
+  {
+   "t0": 49.33,
+   "t1": 53.9831,
+   "text": "Mama hat sie jeden Abend kontrolliert. An meinem Geburtstag hab ich ihr gesagt: Brauch ich nicht mehr."
+  },
+  {
+   "t0": 54.2836,
+   "t1": 55.2795,
+   "text": "Wir haben auch einen Hund."
+  },
+  {
+   "t0": 55.4874,
+   "t1": 61.3847,
+   "text": "Keks. Er ist vierzehn. Er schläft den ganzen Tag. Schwebt an der Küchendecke, die Beine in der Luft."
+  },
+  {
+   "t0": 61.5987,
+   "t1": 64.0814,
+   "text": "Mama sagt, er ist der faulste Hund im Dorf."
+  },
+  {
+   "t0": 64.3749,
+   "t1": 68.2314,
+   "text": "In der Nacht nach meinem Geburtstag fing etwas an, an meiner Stange zu rütteln."
+  },
+  {
+   "t0": 68.5228,
+   "t1": 68.966,
+   "text": "Ruck."
+  },
+  {
+   "t0": 69.2841,
+   "t1": 69.7776,
+   "text": "Ruck."
+  },
+  {
+   "t0": 70.0688,
+   "t1": 70.6126,
+   "text": "Ruck."
+  },
+  {
+   "t0": 70.8775,
+   "t1": 72.9607,
+   "text": "Jeden Morgen lag die Schraube auf dem Boden."
+  },
+  {
+   "t0": 73.1695,
+   "t1": 73.5962,
+   "text": "Locker."
+  },
+  {
+   "t0": 73.8561,
+   "t1": 74.9739,
+   "text": "Und unten an der Stange:"
+  },
+  {
+   "t0": 75.2171,
+   "t1": 76.1134,
+   "text": "Zahnabdrücke."
+  },
+  {
+   "t0": 76.3965,
+   "t1": 77.8837,
+   "text": "Irgendwas hat mich losgemacht."
+  },
+  {
+   "t0": 78.1196,
+   "t1": 79.3333,
+   "text": "Und dann wieder fest."
+  },
+  {
+   "t0": 79.6078,
+   "t1": 81.8372,
+   "text": "Lena meinte, der Himmel angelt nach mir."
+  },
+  {
+   "t0": 82.147,
+   "t1": 85.9783,
+   "text": "Also hab ich letzte Nacht drei Schrauben reingedreht und versucht, wach zu bleiben."
+  },
+  {
+   "t0": 86.2412,
+   "t1": 87.7722,
+   "text": "Hab ich nicht geschafft."
+  },
+  {
+   "t0": 88.0369,
+   "t1": 91.0759,
+   "text": "Um drei Uhr nachts bin ich aufgewacht. Hoch über den Dächern."
+  },
+  {
+   "t0": 91.2809,
+   "t1": 96.8398,
+   "text": "Ich hab runtergeschaut. Meine Stange steckte in gar nichts mehr. Ihr Ende rutschte aus dem Loch in unserem Dach."
+  },
+  {
+   "t0": 97.0522,
+   "t1": 105.501,
+   "text": "Und ich stieg immer weiter. Vorbei am Bürgermeister auf seinen zwölf Stangen. Vorbei am Rauch aus den Schornsteinen. Vorbei an Herrn Becker, der sich immer noch drehte."
+  },
+  {
+   "t0": 105.704,
+   "t1": 106.724,
+   "text": "Ich hab geschrien."
+  },
+  {
+   "t0": 106.931,
+   "t1": 108.686,
+   "text": "Aber hier schaut niemand nach oben."
+  },
+  {
+   "t0": 109.023,
+   "t1": 110.714,
+   "text": "Dann blieb die Stange plötzlich stehen."
+  },
+  {
+   "t0": 110.916,
+   "t1": 113.604,
+   "text": "Irgendwas unten im Dunkeln hatte das andere Ende."
+  },
+  {
+   "t0": 113.855,
+   "t1": 114.364,
+   "text": "Ruck."
+  },
+  {
+   "t0": 114.634,
+   "t1": 115.165,
+   "text": "Ruck."
+  },
+  {
+   "t0": 115.455,
+   "t1": 121.336,
+   "text": "Es zog mich runter. Vorbei an den Schornsteinen. Durch das Loch im Dach. Den ganzen Weg bis in mein Bett."
+  },
+  {
+   "t0": 121.608,
+   "t1": 124.968,
+   "text": "Und da war Keks. Das Ende meiner Stange zwischen den Zähnen."
+  },
+  {
+   "t0": 125.196,
+   "t1": 126.739,
+   "text": "Seine alten Beine zitterten."
+  },
+  {
+   "t0": 126.958,
+   "t1": 128.431,
+   "text": "Er sah direkt zu mir hoch."
+  },
+  {
+   "t0": 128.846,
+   "t1": 130.316,
+   "text": "Niemand hat mich losgemacht."
+  },
+  {
+   "t0": 130.683,
+   "t1": 132.221,
+   "text": "Meine Schraube hat nie gehalten."
+  },
+  {
+   "t0": 132.509,
+   "t1": 134.737,
+   "text": "Kein einziges Mal seit meinem Geburtstag."
+  },
+  {
+   "t0": 135.017,
+   "t1": 139.488,
+   "text": "Und jede Nacht hat Keks das Ende geschnappt und festgehalten, bis die Sonne aufging."
+  },
+  {
+   "t0": 139.824,
+   "t1": 141.419,
+   "text": "Darum schläft er den ganzen Tag."
+  },
+  {
+   "t0": 141.729,
+   "t1": 144.501,
+   "text": "Jetzt kontrolliert Mama meine Stange wieder. Und ich lass sie."
+  },
+  {
+   "t0": 144.738,
+   "t1": 146.785,
+   "text": "Und Keks schläft immer noch neben meinem Bett."
+  },
+  {
+   "t0": 146.998,
+   "t1": 147.973,
+   "text": "Die ganze Nacht."
+  },
+  {
+   "t0": 148.178,
+   "t1": 149.088,
+   "text": "Nur für alle Fälle."
+  },
+  {
+   "t0": 149.406,
+   "t1": 151.224,
+   "text": "Niemand in diesem Dorf schaut nach oben."
+  },
+  {
+   "t0": 151.661,
+   "t1": 152.45,
+   "text": "Er schon."
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "t0": 0.0,
+   "t1": 0.258
+  },
+  {
+   "w": "diesem",
+   "t0": 0.258,
+   "t1": 0.677
+  },
+  {
+   "w": "Dorf",
+   "t0": 0.677,
+   "t1": 0.935
+  },
+  {
+   "w": "schwebst",
+   "t0": 0.935,
+   "t1": 1.193
+  },
+  {
+   "w": "du",
+   "t0": 1.193,
+   "t1": 1.451
+  },
+  {
+   "w": "im",
+   "t0": 1.451,
+   "t1": 1.709
+  },
+  {
+   "w": "Schlaf.",
+   "t0": 1.709,
+   "t1": 1.967
+  },
+  {
+   "w": "Raus",
+   "t0": 1.967,
+   "t1": 2.225
+  },
+  {
+   "w": "aus",
+   "t0": 2.225,
+   "t1": 2.483
+  },
+  {
+   "w": "dem",
+   "t0": 2.483,
+   "t1": 2.741
+  },
+  {
+   "w": "Bett,",
+   "t0": 2.741,
+   "t1": 2.998
+  },
+  {
+   "w": "hoch",
+   "t0": 2.998,
+   "t1": 3.256
+  },
+  {
+   "w": "in",
+   "t0": 3.256,
+   "t1": 3.514
+  },
+  {
+   "w": "den",
+   "t0": 3.514,
+   "t1": 3.772
+  },
+  {
+   "w": "Himmel,",
+   "t0": 3.772,
+   "t1": 4.191
+  },
+  {
+   "w": "und",
+   "t0": 4.191,
+   "t1": 4.449
+  },
+  {
+   "w": "erst",
+   "t0": 4.449,
+   "t1": 4.707
+  },
+  {
+   "w": "bei",
+   "t0": 4.707,
+   "t1": 4.965
+  },
+  {
+   "w": "Sonnenaufgang",
+   "t0": 4.965,
+   "t1": 5.707
+  },
+  {
+   "w": "kommst",
+   "t0": 5.707,
+   "t1": 5.965
+  },
+  {
+   "w": "du",
+   "t0": 5.965,
+   "t1": 6.223
+  },
+  {
+   "w": "wieder",
+   "t0": 6.223,
+   "t1": 6.642
+  },
+  {
+   "w": "runter.",
+   "t0": 6.642,
+   "t1": 7.061
+  },
+  {
+   "w": "Darum",
+   "t0": 7.347,
+   "t1": 7.672
+  },
+  {
+   "w": "schläft",
+   "t0": 7.672,
+   "t1": 7.872
+  },
+  {
+   "w": "hier",
+   "t0": 7.872,
+   "t1": 8.071
+  },
+  {
+   "w": "jeder",
+   "t0": 8.071,
+   "t1": 8.396
+  },
+  {
+   "w": "auf",
+   "t0": 8.396,
+   "t1": 8.596
+  },
+  {
+   "w": "einer",
+   "t0": 8.596,
+   "t1": 8.92
+  },
+  {
+   "w": "Stange.",
+   "t0": 8.92,
+   "t1": 9.245
+  },
+  {
+   "w": "Unten",
+   "t0": 9.476,
+   "t1": 9.872
+  },
+  {
+   "w": "im",
+   "t0": 9.872,
+   "t1": 10.115
+  },
+  {
+   "w": "Bett",
+   "t0": 10.115,
+   "t1": 10.358
+  },
+  {
+   "w": "festgeschraubt,",
+   "t0": 10.358,
+   "t1": 10.905
+  },
+  {
+   "w": "oben",
+   "t0": 10.905,
+   "t1": 11.301
+  },
+  {
+   "w": "sitzt",
+   "t0": 11.301,
+   "t1": 11.544
+  },
+  {
+   "w": "du",
+   "t0": 11.544,
+   "t1": 11.787
+  },
+  {
+   "w": "drauf.",
+   "t0": 11.787,
+   "t1": 12.03
+  },
+  {
+   "w": "Und",
+   "t0": 12.299,
+   "t1": 12.502
+  },
+  {
+   "w": "jedes",
+   "t0": 12.502,
+   "t1": 12.831
+  },
+  {
+   "w": "Haus",
+   "t0": 12.831,
+   "t1": 13.034
+  },
+  {
+   "w": "hat",
+   "t0": 13.034,
+   "t1": 13.236
+  },
+  {
+   "w": "ein",
+   "t0": 13.236,
+   "t1": 13.439
+  },
+  {
+   "w": "Loch",
+   "t0": 13.439,
+   "t1": 13.642
+  },
+  {
+   "w": "im",
+   "t0": 13.642,
+   "t1": 13.845
+  },
+  {
+   "w": "Dach.",
+   "t0": 13.845,
+   "t1": 14.047
+  },
+  {
+   "w": "Damit",
+   "t0": 14.289,
+   "t1": 14.647
+  },
+  {
+   "w": "die",
+   "t0": 14.647,
+   "t1": 14.868
+  },
+  {
+   "w": "Stange",
+   "t0": 14.868,
+   "t1": 15.227
+  },
+  {
+   "w": "nachts",
+   "t0": 15.227,
+   "t1": 15.448
+  },
+  {
+   "w": "durchpasst.",
+   "t0": 15.448,
+   "t1": 15.807
+  },
+  {
+   "w": "Um",
+   "t0": 16.134,
+   "t1": 16.38
+  },
+  {
+   "w": "Mitternacht",
+   "t0": 16.38,
+   "t1": 16.933
+  },
+  {
+   "w": "schwebt",
+   "t0": 16.933,
+   "t1": 17.179
+  },
+  {
+   "w": "das",
+   "t0": 17.179,
+   "t1": 17.425
+  },
+  {
+   "w": "ganze",
+   "t0": 17.425,
+   "t1": 17.825
+  },
+  {
+   "w": "Dorf",
+   "t0": 17.825,
+   "t1": 18.071
+  },
+  {
+   "w": "über",
+   "t0": 18.071,
+   "t1": 18.471
+  },
+  {
+   "w": "den",
+   "t0": 18.471,
+   "t1": 18.717
+  },
+  {
+   "w": "Dächern.",
+   "t0": 18.717,
+   "t1": 19.117
+  },
+  {
+   "w": "Schnarchend.",
+   "t0": 19.441,
+   "t1": 21.214
+  },
+  {
+   "w": "Wie",
+   "t0": 21.506,
+   "t1": 21.776
+  },
+  {
+   "w": "zweihundert",
+   "t0": 21.776,
+   "t1": 22.384
+  },
+  {
+   "w": "Luftballons",
+   "t0": 22.384,
+   "t1": 22.992
+  },
+  {
+   "w": "am",
+   "t0": 22.992,
+   "t1": 23.262
+  },
+  {
+   "w": "Stiel.",
+   "t0": 23.262,
+   "t1": 23.532
+  },
+  {
+   "w": "Der",
+   "t0": 23.805,
+   "t1": 24.058
+  },
+  {
+   "w": "Bürgermeister",
+   "t0": 24.058,
+   "t1": 24.787
+  },
+  {
+   "w": "hat",
+   "t0": 24.787,
+   "t1": 25.04
+  },
+  {
+   "w": "zwölf",
+   "t0": 25.04,
+   "t1": 25.293
+  },
+  {
+   "w": "Stangen.",
+   "t0": 25.293,
+   "t1": 25.705
+  },
+  {
+   "w": "Er",
+   "t0": 25.705,
+   "t1": 25.958
+  },
+  {
+   "w": "hat",
+   "t0": 25.958,
+   "t1": 26.212
+  },
+  {
+   "w": "Höhenangst.",
+   "t0": 26.212,
+   "t1": 26.782
+  },
+  {
+   "w": "Babys",
+   "t0": 27.024,
+   "t1": 27.343
+  },
+  {
+   "w": "sitzen",
+   "t0": 27.343,
+   "t1": 27.663
+  },
+  {
+   "w": "bei",
+   "t0": 27.663,
+   "t1": 27.86
+  },
+  {
+   "w": "ihren",
+   "t0": 27.86,
+   "t1": 28.179
+  },
+  {
+   "w": "Mamas",
+   "t0": 28.179,
+   "t1": 28.499
+  },
+  {
+   "w": "mit",
+   "t0": 28.499,
+   "t1": 28.696
+  },
+  {
+   "w": "drauf.",
+   "t0": 28.696,
+   "t1": 28.893
+  },
+  {
+   "w": "Der",
+   "t0": 29.137,
+   "t1": 29.344
+  },
+  {
+   "w": "alte",
+   "t0": 29.344,
+   "t1": 29.682
+  },
+  {
+   "w": "Herr",
+   "t0": 29.682,
+   "t1": 29.89
+  },
+  {
+   "w": "Becker",
+   "t0": 29.89,
+   "t1": 30.227
+  },
+  {
+   "w": "schnarcht",
+   "t0": 30.227,
+   "t1": 30.435
+  },
+  {
+   "w": "so",
+   "t0": 30.435,
+   "t1": 30.642
+  },
+  {
+   "w": "laut,",
+   "t0": 30.642,
+   "t1": 30.85
+  },
+  {
+   "w": "dass",
+   "t0": 30.85,
+   "t1": 31.058
+  },
+  {
+   "w": "er",
+   "t0": 31.058,
+   "t1": 31.265
+  },
+  {
+   "w": "sich",
+   "t0": 31.265,
+   "t1": 31.473
+  },
+  {
+   "w": "auf",
+   "t0": 31.473,
+   "t1": 31.681
+  },
+  {
+   "w": "seiner",
+   "t0": 31.681,
+   "t1": 32.018
+  },
+  {
+   "w": "Stange",
+   "t0": 32.018,
+   "t1": 32.356
+  },
+  {
+   "w": "im",
+   "t0": 32.356,
+   "t1": 32.563
+  },
+  {
+   "w": "Kreis",
+   "t0": 32.563,
+   "t1": 32.771
+  },
+  {
+   "w": "dreht.",
+   "t0": 32.771,
+   "t1": 32.979
+  },
+  {
+   "w": "Aber",
+   "t0": 33.289,
+   "t1": 33.601
+  },
+  {
+   "w": "ungefähr",
+   "t0": 33.601,
+   "t1": 34.032
+  },
+  {
+   "w": "einmal",
+   "t0": 34.032,
+   "t1": 34.344
+  },
+  {
+   "w": "im",
+   "t0": 34.344,
+   "t1": 34.536
+  },
+  {
+   "w": "Jahr",
+   "t0": 34.536,
+   "t1": 34.728
+  },
+  {
+   "w": "lockert",
+   "t0": 34.728,
+   "t1": 35.04
+  },
+  {
+   "w": "sich",
+   "t0": 35.04,
+   "t1": 35.231
+  },
+  {
+   "w": "bei",
+   "t0": 35.231,
+   "t1": 35.423
+  },
+  {
+   "w": "jemandem",
+   "t0": 35.423,
+   "t1": 35.855
+  },
+  {
+   "w": "die",
+   "t0": 35.855,
+   "t1": 36.047
+  },
+  {
+   "w": "Schraube.",
+   "t0": 36.047,
+   "t1": 36.359
+  },
+  {
+   "w": "Am",
+   "t0": 36.604,
+   "t1": 36.788
+  },
+  {
+   "w": "Morgen",
+   "t0": 36.788,
+   "t1": 37.086
+  },
+  {
+   "w": "ist",
+   "t0": 37.086,
+   "t1": 37.27
+  },
+  {
+   "w": "dann",
+   "t0": 37.27,
+   "t1": 37.453
+  },
+  {
+   "w": "nur",
+   "t0": 37.453,
+   "t1": 37.637
+  },
+  {
+   "w": "noch",
+   "t0": 37.637,
+   "t1": 37.82
+  },
+  {
+   "w": "ein",
+   "t0": 37.82,
+   "t1": 38.004
+  },
+  {
+   "w": "leeres",
+   "t0": 38.004,
+   "t1": 38.302
+  },
+  {
+   "w": "Loch",
+   "t0": 38.302,
+   "t1": 38.486
+  },
+  {
+   "w": "im",
+   "t0": 38.486,
+   "t1": 38.669
+  },
+  {
+   "w": "Dach.",
+   "t0": 38.669,
+   "t1": 38.853
+  },
+  {
+   "w": "Und",
+   "t0": 39.222,
+   "t1": 39.423
+  },
+  {
+   "w": "keiner",
+   "t0": 39.423,
+   "t1": 39.749
+  },
+  {
+   "w": "redet",
+   "t0": 39.749,
+   "t1": 40.076
+  },
+  {
+   "w": "darüber.",
+   "t0": 40.076,
+   "t1": 40.528
+  },
+  {
+   "w": "Hier",
+   "t0": 40.886,
+   "t1": 41.12
+  },
+  {
+   "w": "schaut",
+   "t0": 41.12,
+   "t1": 41.354
+  },
+  {
+   "w": "niemand",
+   "t0": 41.354,
+   "t1": 41.735
+  },
+  {
+   "w": "nach",
+   "t0": 41.735,
+   "t1": 41.97
+  },
+  {
+   "w": "oben.",
+   "t0": 41.97,
+   "t1": 42.35
+  },
+  {
+   "w": "Ich",
+   "t0": 42.813,
+   "t1": 43.037
+  },
+  {
+   "w": "bin",
+   "t0": 43.037,
+   "t1": 43.26
+  },
+  {
+   "w": "zwölf.",
+   "t0": 43.26,
+   "t1": 43.483
+  },
+  {
+   "w": "Meine",
+   "t0": 43.483,
+   "t1": 43.845
+  },
+  {
+   "w": "kleine",
+   "t0": 43.845,
+   "t1": 44.208
+  },
+  {
+   "w": "Schwester",
+   "t0": 44.208,
+   "t1": 44.57
+  },
+  {
+   "w": "Lena",
+   "t0": 44.57,
+   "t1": 44.933
+  },
+  {
+   "w": "ist",
+   "t0": 44.933,
+   "t1": 45.156
+  },
+  {
+   "w": "sieben.",
+   "t0": 45.156,
+   "t1": 45.519
+  },
+  {
+   "w": "Und",
+   "t0": 45.758,
+   "t1": 45.98
+  },
+  {
+   "w": "dieses",
+   "t0": 45.98,
+   "t1": 46.34
+  },
+  {
+   "w": "Jahr",
+   "t0": 46.34,
+   "t1": 46.562
+  },
+  {
+   "w": "schraube",
+   "t0": 46.562,
+   "t1": 46.922
+  },
+  {
+   "w": "ich",
+   "t0": 46.922,
+   "t1": 47.144
+  },
+  {
+   "w": "meine",
+   "t0": 47.144,
+   "t1": 47.504
+  },
+  {
+   "w": "Stange",
+   "t0": 47.504,
+   "t1": 47.864
+  },
+  {
+   "w": "zum",
+   "t0": 47.864,
+   "t1": 48.086
+  },
+  {
+   "w": "ersten",
+   "t0": 48.086,
+   "t1": 48.446
+  },
+  {
+   "w": "Mal",
+   "t0": 48.446,
+   "t1": 48.668
+  },
+  {
+   "w": "selbst",
+   "t0": 48.668,
+   "t1": 48.89
+  },
+  {
+   "w": "fest.",
+   "t0": 48.89,
+   "t1": 49.111
+  },
+  {
+   "w": "Mama",
+   "t0": 49.33,
+   "t1": 49.664
+  },
+  {
+   "w": "hat",
+   "t0": 49.664,
+   "t1": 49.87
+  },
+  {
+   "w": "sie",
+   "t0": 49.87,
+   "t1": 50.076
+  },
+  {
+   "w": "jeden",
+   "t0": 50.076,
+   "t1": 50.41
+  },
+  {
+   "w": "Abend",
+   "t0": 50.41,
+   "t1": 50.744
+  },
+  {
+   "w": "kontrolliert.",
+   "t0": 50.744,
+   "t1": 51.207
+  },
+  {
+   "w": "An",
+   "t0": 51.207,
+   "t1": 51.412
+  },
+  {
+   "w": "meinem",
+   "t0": 51.412,
+   "t1": 51.747
+  },
+  {
+   "w": "Geburtstag",
+   "t0": 51.747,
+   "t1": 52.209
+  },
+  {
+   "w": "hab",
+   "t0": 52.209,
+   "t1": 52.415
+  },
+  {
+   "w": "ich",
+   "t0": 52.415,
+   "t1": 52.621
+  },
+  {
+   "w": "ihr",
+   "t0": 52.621,
+   "t1": 52.826
+  },
+  {
+   "w": "gesagt:",
+   "t0": 52.826,
+   "t1": 53.16
+  },
+  {
+   "w": "Brauch",
+   "t0": 53.16,
+   "t1": 53.366
+  },
+  {
+   "w": "ich",
+   "t0": 53.366,
+   "t1": 53.572
+  },
+  {
+   "w": "nicht",
+   "t0": 53.572,
+   "t1": 53.777
+  },
+  {
+   "w": "mehr.",
+   "t0": 53.777,
+   "t1": 53.983
+  },
+  {
+   "w": "Wir",
+   "t0": 54.284,
+   "t1": 54.443
+  },
+  {
+   "w": "haben",
+   "t0": 54.443,
+   "t1": 54.702
+  },
+  {
+   "w": "auch",
+   "t0": 54.702,
+   "t1": 54.861
+  },
+  {
+   "w": "einen",
+   "t0": 54.861,
+   "t1": 55.12
+  },
+  {
+   "w": "Hund.",
+   "t0": 55.12,
+   "t1": 55.279
+  },
+  {
+   "w": "Keks.",
+   "t0": 55.487,
+   "t1": 55.759
+  },
+  {
+   "w": "Er",
+   "t0": 55.759,
+   "t1": 56.03
+  },
+  {
+   "w": "ist",
+   "t0": 56.03,
+   "t1": 56.301
+  },
+  {
+   "w": "vierzehn.",
+   "t0": 56.301,
+   "t1": 56.741
+  },
+  {
+   "w": "Er",
+   "t0": 56.741,
+   "t1": 57.013
+  },
+  {
+   "w": "schläft",
+   "t0": 57.013,
+   "t1": 57.284
+  },
+  {
+   "w": "den",
+   "t0": 57.284,
+   "t1": 57.555
+  },
+  {
+   "w": "ganzen",
+   "t0": 57.555,
+   "t1": 57.995
+  },
+  {
+   "w": "Tag.",
+   "t0": 57.995,
+   "t1": 58.267
+  },
+  {
+   "w": "Schwebt",
+   "t0": 58.267,
+   "t1": 58.538
+  },
+  {
+   "w": "an",
+   "t0": 58.538,
+   "t1": 58.809
+  },
+  {
+   "w": "der",
+   "t0": 58.809,
+   "t1": 59.08
+  },
+  {
+   "w": "Küchendecke,",
+   "t0": 59.08,
+   "t1": 59.86
+  },
+  {
+   "w": "die",
+   "t0": 59.86,
+   "t1": 60.131
+  },
+  {
+   "w": "Beine",
+   "t0": 60.131,
+   "t1": 60.571
+  },
+  {
+   "w": "in",
+   "t0": 60.571,
+   "t1": 60.842
+  },
+  {
+   "w": "der",
+   "t0": 60.842,
+   "t1": 61.114
+  },
+  {
+   "w": "Luft.",
+   "t0": 61.114,
+   "t1": 61.385
+  },
+  {
+   "w": "Mama",
+   "t0": 61.599,
+   "t1": 61.992
+  },
+  {
+   "w": "sagt,",
+   "t0": 61.992,
+   "t1": 62.235
+  },
+  {
+   "w": "er",
+   "t0": 62.235,
+   "t1": 62.477
+  },
+  {
+   "w": "ist",
+   "t0": 62.477,
+   "t1": 62.719
+  },
+  {
+   "w": "der",
+   "t0": 62.719,
+   "t1": 62.961
+  },
+  {
+   "w": "faulste",
+   "t0": 62.961,
+   "t1": 63.355
+  },
+  {
+   "w": "Hund",
+   "t0": 63.355,
+   "t1": 63.597
+  },
+  {
+   "w": "im",
+   "t0": 63.597,
+   "t1": 63.839
+  },
+  {
+   "w": "Dorf.",
+   "t0": 63.839,
+   "t1": 64.081
+  },
+  {
+   "w": "In",
+   "t0": 64.375,
+   "t1": 64.585
+  },
+  {
+   "w": "der",
+   "t0": 64.585,
+   "t1": 64.795
+  },
+  {
+   "w": "Nacht",
+   "t0": 64.795,
+   "t1": 65.005
+  },
+  {
+   "w": "nach",
+   "t0": 65.005,
+   "t1": 65.214
+  },
+  {
+   "w": "meinem",
+   "t0": 65.214,
+   "t1": 65.555
+  },
+  {
+   "w": "Geburtstag",
+   "t0": 65.555,
+   "t1": 66.028
+  },
+  {
+   "w": "fing",
+   "t0": 66.028,
+   "t1": 66.238
+  },
+  {
+   "w": "etwas",
+   "t0": 66.238,
+   "t1": 66.579
+  },
+  {
+   "w": "an,",
+   "t0": 66.579,
+   "t1": 66.788
+  },
+  {
+   "w": "an",
+   "t0": 66.788,
+   "t1": 66.998
+  },
+  {
+   "w": "meiner",
+   "t0": 66.998,
+   "t1": 67.339
+  },
+  {
+   "w": "Stange",
+   "t0": 67.339,
+   "t1": 67.68
+  },
+  {
+   "w": "zu",
+   "t0": 67.68,
+   "t1": 67.89
+  },
+  {
+   "w": "rütteln.",
+   "t0": 67.89,
+   "t1": 68.231
+  },
+  {
+   "w": "Ruck.",
+   "t0": 68.523,
+   "t1": 68.966
+  },
+  {
+   "w": "Ruck.",
+   "t0": 69.284,
+   "t1": 69.778
+  },
+  {
+   "w": "Ruck.",
+   "t0": 70.069,
+   "t1": 70.613
+  },
+  {
+   "w": "Jeden",
+   "t0": 70.877,
+   "t1": 71.2
+  },
+  {
+   "w": "Morgen",
+   "t0": 71.2,
+   "t1": 71.522
+  },
+  {
+   "w": "lag",
+   "t0": 71.522,
+   "t1": 71.721
+  },
+  {
+   "w": "die",
+   "t0": 71.721,
+   "t1": 71.919
+  },
+  {
+   "w": "Schraube",
+   "t0": 71.919,
+   "t1": 72.242
+  },
+  {
+   "w": "auf",
+   "t0": 72.242,
+   "t1": 72.44
+  },
+  {
+   "w": "dem",
+   "t0": 72.44,
+   "t1": 72.638
+  },
+  {
+   "w": "Boden.",
+   "t0": 72.638,
+   "t1": 72.961
+  },
+  {
+   "w": "Locker.",
+   "t0": 73.169,
+   "t1": 73.596
+  },
+  {
+   "w": "Und",
+   "t0": 73.856,
+   "t1": 74.035
+  },
+  {
+   "w": "unten",
+   "t0": 74.035,
+   "t1": 74.326
+  },
+  {
+   "w": "an",
+   "t0": 74.326,
+   "t1": 74.504
+  },
+  {
+   "w": "der",
+   "t0": 74.504,
+   "t1": 74.683
+  },
+  {
+   "w": "Stange:",
+   "t0": 74.683,
+   "t1": 74.974
+  },
+  {
+   "w": "Zahnabdrücke.",
+   "t0": 75.217,
+   "t1": 76.113
+  },
+  {
+   "w": "Irgendwas",
+   "t0": 76.397,
+   "t1": 76.911
+  },
+  {
+   "w": "hat",
+   "t0": 76.911,
+   "t1": 77.14
+  },
+  {
+   "w": "mich",
+   "t0": 77.14,
+   "t1": 77.369
+  },
+  {
+   "w": "losgemacht.",
+   "t0": 77.369,
+   "t1": 77.884
+  },
+  {
+   "w": "Und",
+   "t0": 78.12,
+   "t1": 78.382
+  },
+  {
+   "w": "dann",
+   "t0": 78.382,
+   "t1": 78.644
+  },
+  {
+   "w": "wieder",
+   "t0": 78.644,
+   "t1": 79.071
+  },
+  {
+   "w": "fest.",
+   "t0": 79.071,
+   "t1": 79.333
+  },
+  {
+   "w": "Lena",
+   "t0": 79.608,
+   "t1": 79.989
+  },
+  {
+   "w": "meinte,",
+   "t0": 79.989,
+   "t1": 80.37
+  },
+  {
+   "w": "der",
+   "t0": 80.37,
+   "t1": 80.605
+  },
+  {
+   "w": "Himmel",
+   "t0": 80.605,
+   "t1": 80.987
+  },
+  {
+   "w": "angelt",
+   "t0": 80.987,
+   "t1": 81.368
+  },
+  {
+   "w": "nach",
+   "t0": 81.368,
+   "t1": 81.603
+  },
+  {
+   "w": "mir.",
+   "t0": 81.603,
+   "t1": 81.837
+  },
+  {
+   "w": "Also",
+   "t0": 82.147,
+   "t1": 82.505
+  },
+  {
+   "w": "hab",
+   "t0": 82.505,
+   "t1": 82.726
+  },
+  {
+   "w": "ich",
+   "t0": 82.726,
+   "t1": 82.946
+  },
+  {
+   "w": "letzte",
+   "t0": 82.946,
+   "t1": 83.305
+  },
+  {
+   "w": "Nacht",
+   "t0": 83.305,
+   "t1": 83.525
+  },
+  {
+   "w": "drei",
+   "t0": 83.525,
+   "t1": 83.746
+  },
+  {
+   "w": "Schrauben",
+   "t0": 83.746,
+   "t1": 84.104
+  },
+  {
+   "w": "reingedreht",
+   "t0": 84.104,
+   "t1": 84.6
+  },
+  {
+   "w": "und",
+   "t0": 84.6,
+   "t1": 84.821
+  },
+  {
+   "w": "versucht,",
+   "t0": 84.821,
+   "t1": 85.179
+  },
+  {
+   "w": "wach",
+   "t0": 85.179,
+   "t1": 85.399
+  },
+  {
+   "w": "zu",
+   "t0": 85.399,
+   "t1": 85.62
+  },
+  {
+   "w": "bleiben.",
+   "t0": 85.62,
+   "t1": 85.978
+  },
+  {
+   "w": "Hab",
+   "t0": 86.241,
+   "t1": 86.572
+  },
+  {
+   "w": "ich",
+   "t0": 86.572,
+   "t1": 86.903
+  },
+  {
+   "w": "nicht",
+   "t0": 86.903,
+   "t1": 87.234
+  },
+  {
+   "w": "geschafft.",
+   "t0": 87.234,
+   "t1": 87.772
+  },
+  {
+   "w": "Um",
+   "t0": 88.037,
+   "t1": 88.262
+  },
+  {
+   "w": "drei",
+   "t0": 88.262,
+   "t1": 88.487
+  },
+  {
+   "w": "Uhr",
+   "t0": 88.487,
+   "t1": 88.712
+  },
+  {
+   "w": "nachts",
+   "t0": 88.712,
+   "t1": 88.937
+  },
+  {
+   "w": "bin",
+   "t0": 88.937,
+   "t1": 89.162
+  },
+  {
+   "w": "ich",
+   "t0": 89.162,
+   "t1": 89.388
+  },
+  {
+   "w": "aufgewacht.",
+   "t0": 89.388,
+   "t1": 89.894
+  },
+  {
+   "w": "Hoch",
+   "t0": 89.894,
+   "t1": 90.119
+  },
+  {
+   "w": "über",
+   "t0": 90.119,
+   "t1": 90.485
+  },
+  {
+   "w": "den",
+   "t0": 90.485,
+   "t1": 90.71
+  },
+  {
+   "w": "Dächern.",
+   "t0": 90.71,
+   "t1": 91.076
+  },
+  {
+   "w": "Ich",
+   "t0": 91.281,
+   "t1": 91.501
+  },
+  {
+   "w": "hab",
+   "t0": 91.501,
+   "t1": 91.721
+  },
+  {
+   "w": "runtergeschaut.",
+   "t0": 91.721,
+   "t1": 92.354
+  },
+  {
+   "w": "Meine",
+   "t0": 92.354,
+   "t1": 92.712
+  },
+  {
+   "w": "Stange",
+   "t0": 92.712,
+   "t1": 93.07
+  },
+  {
+   "w": "steckte",
+   "t0": 93.07,
+   "t1": 93.427
+  },
+  {
+   "w": "in",
+   "t0": 93.427,
+   "t1": 93.648
+  },
+  {
+   "w": "gar",
+   "t0": 93.648,
+   "t1": 93.868
+  },
+  {
+   "w": "nichts",
+   "t0": 93.868,
+   "t1": 94.088
+  },
+  {
+   "w": "mehr.",
+   "t0": 94.088,
+   "t1": 94.308
+  },
+  {
+   "w": "Ihr",
+   "t0": 94.308,
+   "t1": 94.528
+  },
+  {
+   "w": "Ende",
+   "t0": 94.528,
+   "t1": 94.886
+  },
+  {
+   "w": "rutschte",
+   "t0": 94.886,
+   "t1": 95.244
+  },
+  {
+   "w": "aus",
+   "t0": 95.244,
+   "t1": 95.464
+  },
+  {
+   "w": "dem",
+   "t0": 95.464,
+   "t1": 95.684
+  },
+  {
+   "w": "Loch",
+   "t0": 95.684,
+   "t1": 95.904
+  },
+  {
+   "w": "in",
+   "t0": 95.904,
+   "t1": 96.124
+  },
+  {
+   "w": "unserem",
+   "t0": 96.124,
+   "t1": 96.62
+  },
+  {
+   "w": "Dach.",
+   "t0": 96.62,
+   "t1": 96.84
+  },
+  {
+   "w": "Und",
+   "t0": 97.052,
+   "t1": 97.284
+  },
+  {
+   "w": "ich",
+   "t0": 97.284,
+   "t1": 97.517
+  },
+  {
+   "w": "stieg",
+   "t0": 97.517,
+   "t1": 97.749
+  },
+  {
+   "w": "immer",
+   "t0": 97.749,
+   "t1": 98.126
+  },
+  {
+   "w": "weiter.",
+   "t0": 98.126,
+   "t1": 98.504
+  },
+  {
+   "w": "Vorbei",
+   "t0": 98.504,
+   "t1": 98.881
+  },
+  {
+   "w": "am",
+   "t0": 98.881,
+   "t1": 99.114
+  },
+  {
+   "w": "Bürgermeister",
+   "t0": 99.114,
+   "t1": 99.781
+  },
+  {
+   "w": "auf",
+   "t0": 99.781,
+   "t1": 100.014
+  },
+  {
+   "w": "seinen",
+   "t0": 100.014,
+   "t1": 100.391
+  },
+  {
+   "w": "zwölf",
+   "t0": 100.391,
+   "t1": 100.623
+  },
+  {
+   "w": "Stangen.",
+   "t0": 100.623,
+   "t1": 101.001
+  },
+  {
+   "w": "Vorbei",
+   "t0": 101.001,
+   "t1": 101.378
+  },
+  {
+   "w": "am",
+   "t0": 101.378,
+   "t1": 101.61
+  },
+  {
+   "w": "Rauch",
+   "t0": 101.61,
+   "t1": 101.843
+  },
+  {
+   "w": "aus",
+   "t0": 101.843,
+   "t1": 102.075
+  },
+  {
+   "w": "den",
+   "t0": 102.075,
+   "t1": 102.307
+  },
+  {
+   "w": "Schornsteinen.",
+   "t0": 102.307,
+   "t1": 102.83
+  },
+  {
+   "w": "Vorbei",
+   "t0": 102.83,
+   "t1": 103.207
+  },
+  {
+   "w": "an",
+   "t0": 103.207,
+   "t1": 103.44
+  },
+  {
+   "w": "Herrn",
+   "t0": 103.44,
+   "t1": 103.672
+  },
+  {
+   "w": "Becker,",
+   "t0": 103.672,
+   "t1": 104.049
+  },
+  {
+   "w": "der",
+   "t0": 104.049,
+   "t1": 104.282
+  },
+  {
+   "w": "sich",
+   "t0": 104.282,
+   "t1": 104.514
+  },
+  {
+   "w": "immer",
+   "t0": 104.514,
+   "t1": 104.891
+  },
+  {
+   "w": "noch",
+   "t0": 104.891,
+   "t1": 105.124
+  },
+  {
+   "w": "drehte.",
+   "t0": 105.124,
+   "t1": 105.501
+  },
+  {
+   "w": "Ich",
+   "t0": 105.704,
+   "t1": 105.985
+  },
+  {
+   "w": "hab",
+   "t0": 105.985,
+   "t1": 106.267
+  },
+  {
+   "w": "geschrien.",
+   "t0": 106.267,
+   "t1": 106.724
+  },
+  {
+   "w": "Aber",
+   "t0": 106.931,
+   "t1": 107.293
+  },
+  {
+   "w": "hier",
+   "t0": 107.293,
+   "t1": 107.516
+  },
+  {
+   "w": "schaut",
+   "t0": 107.516,
+   "t1": 107.739
+  },
+  {
+   "w": "niemand",
+   "t0": 107.739,
+   "t1": 108.101
+  },
+  {
+   "w": "nach",
+   "t0": 108.101,
+   "t1": 108.324
+  },
+  {
+   "w": "oben.",
+   "t0": 108.324,
+   "t1": 108.686
+  },
+  {
+   "w": "Dann",
+   "t0": 109.023,
+   "t1": 109.238
+  },
+  {
+   "w": "blieb",
+   "t0": 109.238,
+   "t1": 109.452
+  },
+  {
+   "w": "die",
+   "t0": 109.452,
+   "t1": 109.667
+  },
+  {
+   "w": "Stange",
+   "t0": 109.667,
+   "t1": 110.016
+  },
+  {
+   "w": "plötzlich",
+   "t0": 110.016,
+   "t1": 110.365
+  },
+  {
+   "w": "stehen.",
+   "t0": 110.365,
+   "t1": 110.714
+  },
+  {
+   "w": "Irgendwas",
+   "t0": 110.916,
+   "t1": 111.381
+  },
+  {
+   "w": "unten",
+   "t0": 111.381,
+   "t1": 111.717
+  },
+  {
+   "w": "im",
+   "t0": 111.717,
+   "t1": 111.924
+  },
+  {
+   "w": "Dunkeln",
+   "t0": 111.924,
+   "t1": 112.26
+  },
+  {
+   "w": "hatte",
+   "t0": 112.26,
+   "t1": 112.596
+  },
+  {
+   "w": "das",
+   "t0": 112.596,
+   "t1": 112.803
+  },
+  {
+   "w": "andere",
+   "t0": 112.803,
+   "t1": 113.268
+  },
+  {
+   "w": "Ende.",
+   "t0": 113.268,
+   "t1": 113.604
+  },
+  {
+   "w": "Ruck.",
+   "t0": 113.855,
+   "t1": 114.364
+  },
+  {
+   "w": "Ruck.",
+   "t0": 114.634,
+   "t1": 115.165
+  },
+  {
+   "w": "Es",
+   "t0": 115.455,
+   "t1": 115.709
+  },
+  {
+   "w": "zog",
+   "t0": 115.709,
+   "t1": 115.964
+  },
+  {
+   "w": "mich",
+   "t0": 115.964,
+   "t1": 116.218
+  },
+  {
+   "w": "runter.",
+   "t0": 116.218,
+   "t1": 116.631
+  },
+  {
+   "w": "Vorbei",
+   "t0": 116.631,
+   "t1": 117.044
+  },
+  {
+   "w": "an",
+   "t0": 117.044,
+   "t1": 117.299
+  },
+  {
+   "w": "den",
+   "t0": 117.299,
+   "t1": 117.553
+  },
+  {
+   "w": "Schornsteinen.",
+   "t0": 117.553,
+   "t1": 118.125
+  },
+  {
+   "w": "Durch",
+   "t0": 118.125,
+   "t1": 118.38
+  },
+  {
+   "w": "das",
+   "t0": 118.38,
+   "t1": 118.634
+  },
+  {
+   "w": "Loch",
+   "t0": 118.634,
+   "t1": 118.888
+  },
+  {
+   "w": "im",
+   "t0": 118.888,
+   "t1": 119.143
+  },
+  {
+   "w": "Dach.",
+   "t0": 119.143,
+   "t1": 119.397
+  },
+  {
+   "w": "Den",
+   "t0": 119.397,
+   "t1": 119.651
+  },
+  {
+   "w": "ganzen",
+   "t0": 119.651,
+   "t1": 120.064
+  },
+  {
+   "w": "Weg",
+   "t0": 120.064,
+   "t1": 120.319
+  },
+  {
+   "w": "bis",
+   "t0": 120.319,
+   "t1": 120.573
+  },
+  {
+   "w": "in",
+   "t0": 120.573,
+   "t1": 120.827
+  },
+  {
+   "w": "mein",
+   "t0": 120.827,
+   "t1": 121.082
+  },
+  {
+   "w": "Bett.",
+   "t0": 121.082,
+   "t1": 121.336
+  },
+  {
+   "w": "Und",
+   "t0": 121.608,
+   "t1": 121.846
+  },
+  {
+   "w": "da",
+   "t0": 121.846,
+   "t1": 122.084
+  },
+  {
+   "w": "war",
+   "t0": 122.084,
+   "t1": 122.322
+  },
+  {
+   "w": "Keks.",
+   "t0": 122.322,
+   "t1": 122.56
+  },
+  {
+   "w": "Das",
+   "t0": 122.56,
+   "t1": 122.797
+  },
+  {
+   "w": "Ende",
+   "t0": 122.797,
+   "t1": 123.184
+  },
+  {
+   "w": "meiner",
+   "t0": 123.184,
+   "t1": 123.57
+  },
+  {
+   "w": "Stange",
+   "t0": 123.57,
+   "t1": 123.957
+  },
+  {
+   "w": "zwischen",
+   "t0": 123.957,
+   "t1": 124.344
+  },
+  {
+   "w": "den",
+   "t0": 124.344,
+   "t1": 124.581
+  },
+  {
+   "w": "Zähnen.",
+   "t0": 124.581,
+   "t1": 124.968
+  },
+  {
+   "w": "Seine",
+   "t0": 125.196,
+   "t1": 125.548
+  },
+  {
+   "w": "alten",
+   "t0": 125.548,
+   "t1": 125.9
+  },
+  {
+   "w": "Beine",
+   "t0": 125.9,
+   "t1": 126.252
+  },
+  {
+   "w": "zitterten.",
+   "t0": 126.252,
+   "t1": 126.739
+  },
+  {
+   "w": "Er",
+   "t0": 126.958,
+   "t1": 127.18
+  },
+  {
+   "w": "sah",
+   "t0": 127.18,
+   "t1": 127.403
+  },
+  {
+   "w": "direkt",
+   "t0": 127.403,
+   "t1": 127.764
+  },
+  {
+   "w": "zu",
+   "t0": 127.764,
+   "t1": 127.986
+  },
+  {
+   "w": "mir",
+   "t0": 127.986,
+   "t1": 128.209
+  },
+  {
+   "w": "hoch.",
+   "t0": 128.209,
+   "t1": 128.431
+  },
+  {
+   "w": "Niemand",
+   "t0": 128.846,
+   "t1": 129.253
+  },
+  {
+   "w": "hat",
+   "t0": 129.253,
+   "t1": 129.503
+  },
+  {
+   "w": "mich",
+   "t0": 129.503,
+   "t1": 129.753
+  },
+  {
+   "w": "losgemacht.",
+   "t0": 129.753,
+   "t1": 130.316
+  },
+  {
+   "w": "Meine",
+   "t0": 130.683,
+   "t1": 131.016
+  },
+  {
+   "w": "Schraube",
+   "t0": 131.016,
+   "t1": 131.349
+  },
+  {
+   "w": "hat",
+   "t0": 131.349,
+   "t1": 131.555
+  },
+  {
+   "w": "nie",
+   "t0": 131.555,
+   "t1": 131.76
+  },
+  {
+   "w": "gehalten.",
+   "t0": 131.76,
+   "t1": 132.221
+  },
+  {
+   "w": "Kein",
+   "t0": 132.509,
+   "t1": 132.753
+  },
+  {
+   "w": "einziges",
+   "t0": 132.753,
+   "t1": 133.303
+  },
+  {
+   "w": "Mal",
+   "t0": 133.303,
+   "t1": 133.547
+  },
+  {
+   "w": "seit",
+   "t0": 133.547,
+   "t1": 133.791
+  },
+  {
+   "w": "meinem",
+   "t0": 133.791,
+   "t1": 134.188
+  },
+  {
+   "w": "Geburtstag.",
+   "t0": 134.188,
+   "t1": 134.737
+  },
+  {
+   "w": "Und",
+   "t0": 135.017,
+   "t1": 135.252
+  },
+  {
+   "w": "jede",
+   "t0": 135.252,
+   "t1": 135.635
+  },
+  {
+   "w": "Nacht",
+   "t0": 135.635,
+   "t1": 135.87
+  },
+  {
+   "w": "hat",
+   "t0": 135.87,
+   "t1": 136.105
+  },
+  {
+   "w": "Keks",
+   "t0": 136.105,
+   "t1": 136.341
+  },
+  {
+   "w": "das",
+   "t0": 136.341,
+   "t1": 136.576
+  },
+  {
+   "w": "Ende",
+   "t0": 136.576,
+   "t1": 136.958
+  },
+  {
+   "w": "geschnappt",
+   "t0": 136.958,
+   "t1": 137.341
+  },
+  {
+   "w": "und",
+   "t0": 137.341,
+   "t1": 137.576
+  },
+  {
+   "w": "festgehalten,",
+   "t0": 137.576,
+   "t1": 138.253
+  },
+  {
+   "w": "bis",
+   "t0": 138.253,
+   "t1": 138.488
+  },
+  {
+   "w": "die",
+   "t0": 138.488,
+   "t1": 138.723
+  },
+  {
+   "w": "Sonne",
+   "t0": 138.723,
+   "t1": 139.106
+  },
+  {
+   "w": "aufging.",
+   "t0": 139.106,
+   "t1": 139.488
+  },
+  {
+   "w": "Darum",
+   "t0": 139.824,
+   "t1": 140.181
+  },
+  {
+   "w": "schläft",
+   "t0": 140.181,
+   "t1": 140.401
+  },
+  {
+   "w": "er",
+   "t0": 140.401,
+   "t1": 140.621
+  },
+  {
+   "w": "den",
+   "t0": 140.621,
+   "t1": 140.841
+  },
+  {
+   "w": "ganzen",
+   "t0": 140.841,
+   "t1": 141.199
+  },
+  {
+   "w": "Tag.",
+   "t0": 141.199,
+   "t1": 141.419
+  },
+  {
+   "w": "Jetzt",
+   "t0": 141.729,
+   "t1": 141.931
+  },
+  {
+   "w": "kontrolliert",
+   "t0": 141.931,
+   "t1": 142.384
+  },
+  {
+   "w": "Mama",
+   "t0": 142.384,
+   "t1": 142.712
+  },
+  {
+   "w": "meine",
+   "t0": 142.712,
+   "t1": 143.039
+  },
+  {
+   "w": "Stange",
+   "t0": 143.039,
+   "t1": 143.367
+  },
+  {
+   "w": "wieder.",
+   "t0": 143.367,
+   "t1": 143.695
+  },
+  {
+   "w": "Und",
+   "t0": 143.695,
+   "t1": 143.896
+  },
+  {
+   "w": "ich",
+   "t0": 143.896,
+   "t1": 144.098
+  },
+  {
+   "w": "lass",
+   "t0": 144.098,
+   "t1": 144.299
+  },
+  {
+   "w": "sie.",
+   "t0": 144.299,
+   "t1": 144.501
+  },
+  {
+   "w": "Und",
+   "t0": 144.738,
+   "t1": 144.945
+  },
+  {
+   "w": "Keks",
+   "t0": 144.945,
+   "t1": 145.153
+  },
+  {
+   "w": "schläft",
+   "t0": 145.153,
+   "t1": 145.36
+  },
+  {
+   "w": "immer",
+   "t0": 145.36,
+   "t1": 145.697
+  },
+  {
+   "w": "noch",
+   "t0": 145.697,
+   "t1": 145.904
+  },
+  {
+   "w": "neben",
+   "t0": 145.904,
+   "t1": 146.241
+  },
+  {
+   "w": "meinem",
+   "t0": 146.241,
+   "t1": 146.578
+  },
+  {
+   "w": "Bett.",
+   "t0": 146.578,
+   "t1": 146.785
+  },
+  {
+   "w": "Die",
+   "t0": 146.998,
+   "t1": 147.267
+  },
+  {
+   "w": "ganze",
+   "t0": 147.267,
+   "t1": 147.704
+  },
+  {
+   "w": "Nacht.",
+   "t0": 147.704,
+   "t1": 147.973
+  },
+  {
+   "w": "Nur",
+   "t0": 148.178,
+   "t1": 148.351
+  },
+  {
+   "w": "für",
+   "t0": 148.351,
+   "t1": 148.525
+  },
+  {
+   "w": "alle",
+   "t0": 148.525,
+   "t1": 148.806
+  },
+  {
+   "w": "Fälle.",
+   "t0": 148.806,
+   "t1": 149.088
+  },
+  {
+   "w": "Niemand",
+   "t0": 149.406,
+   "t1": 149.739
+  },
+  {
+   "w": "in",
+   "t0": 149.739,
+   "t1": 149.944
+  },
+  {
+   "w": "diesem",
+   "t0": 149.944,
+   "t1": 150.277
+  },
+  {
+   "w": "Dorf",
+   "t0": 150.277,
+   "t1": 150.481
+  },
+  {
+   "w": "schaut",
+   "t0": 150.481,
+   "t1": 150.686
+  },
+  {
+   "w": "nach",
+   "t0": 150.686,
+   "t1": 150.891
+  },
+  {
+   "w": "oben.",
+   "t0": 150.891,
+   "t1": 151.224
+  },
+  {
+   "w": "Er",
+   "t0": 151.661,
+   "t1": 152.055
+  },
+  {
+   "w": "schon.",
+   "t0": 152.055,
+   "t1": 152.45
+  }
+ ]
+}
