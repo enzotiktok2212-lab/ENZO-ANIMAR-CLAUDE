@@ -29,7 +29,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 - Tom de **curiosidade, não de documentário**: frases de 3 a 8 palavras, perguntas, contrastes absurdos
   («presa por 15 anos → multa de 12 dólares»), conectores de causa («mas», «então», «por isso», «só que»).
 - **Mini-gancho** a cada ~15 s.
-- **Laço aberto** (v4.1), dentro da narração, sem cara de chamada: no gancho, «e hoje carrega uma pergunta que nem ela sabe responder» → resolvido no fim: «E o pai? Essa é a pergunta. Nem você sabe a resposta.»
+- **Laço aberto** (v4.2), dentro da narração: no gancho, «um desses desafios… mudou a vida dela pra sempre» → resolvido no fim, no bebê: «Esse foi o desafio que mudou a sua vida pra sempre.»
 - O 1.057 do gancho volta como eco («Lembra do número do começo?»). A embaixada saiu (ponto baixo). Palavras longas encurtadas (pornô, lucra, faculdades, vagas).
 - **Dinheiro e marcas** como curiosidade: OnlyFans, Fansly, Channel 4, NHS, a maternidade dos príncipes,
   «1 milhão por mês», «12 dólares de multa = 30 segundos de trabalho».
@@ -38,7 +38,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 [curious] A sua vida… se você fosse Bonnie Blue.
 
-[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] Diz que ganha um milhão por mês… [short pause] [serious] e hoje carrega uma pergunta que nem ela sabe responder.
+[dramatic] Dormiu com mil e cinquenta e sete homens num só dia. Foi presa em Bali. [mischievously] Diz que ganha um milhão por mês. [short pause] [serious] Mas um desses desafios… mudou a vida dela pra sempre.
 
 [informative] Você nasce em noventa e nove, numa vila da Inglaterra. Seu nome é Tia.
 
@@ -104,9 +104,9 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 
 [curious] Mas em agosto de dois mil e vinte e seis… você sai do mesmo hospital dos filhos do príncipe William.
 
-[warm] Com um bebê de verdade no colo.
+[warm] Com um bebê de verdade no colo. [short pause] [serious] Esse foi o desafio que mudou a sua vida pra sempre.
 
-[deadpan] E o pai? [short pause] [serious] Essa é a pergunta. [short pause] Nem você sabe a resposta.
+[deadpan] E o pai? [short pause] Nem você sabe.
 
 [warm] A menina da vila. A do escritório.
 
@@ -137,7 +137,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 |---|---|---|
 | — | BONNIE BLUE | quadro 0: ela de moletom, o nome dela em papeizinhos pregados por toda a parede |
 | 26 | 1.057 EM 1 DIA · PRESA · US$ 1 MI/MÊS | segundo gancho, cortes de 1 s: contador «1.057» + relógio «1 DIA» → grades de cela «BALI» → chuva de notas com contador de dinheiro |
-| 26 | A PERGUNTA | ela de costas olhando uma caixa fechada com laço e um «?» gigante |
+| 26 | MUDOU TUDO | ela de costas olhando uma caixa fechada com laço e um «?» gigante |
 | 0 | INGLATERRA | mapa, alfinete perto de Nottingham, vila de casinhas |
 | 10 | NORMAL | três cartões virando: «INFÂNCIA ✓», «ESCOLA ✓», «NAMORADO ✓» |
 | 18 | NHS · 9 → 5 | escritório, crachá «NHS», pilha de currículos, relógio girando |
@@ -171,7 +171,7 @@ O que mudou (pedidos do usuário, 2026-12-14): os de Lana e Epstein perderam ret
 | 27 | 400 | contador «400», calendário, alvo «ENGRAVIDAR» |
 | 27 | FALSA | barriga de silicone numa mesa, etiqueta «PROPAGANDA» |
 | 27 | A MATERNIDADE DOS PRÍNCIPES | porta de hospital elegante com coroinha desenhada na placa, ela saindo com um bebê embrulhado |
-| 27 | O PAI? | a caixa do gancho abre: dentro só um «?» gigante |
+| 27 | O DESAFIO QUE MUDOU TUDO · O PAI? | a caixa do gancho abre: dentro, um mobile de bebê; depois um «?» gigante |
 | — | — | a menina de 5 anos de uniforme ao lado da adulta |
 | — | MÃE · MILIONÁRIA · O PRÓXIMO DESAFIO? | as duas juntas, um cartaz «DESAFIO #?» caindo atrás |
 
