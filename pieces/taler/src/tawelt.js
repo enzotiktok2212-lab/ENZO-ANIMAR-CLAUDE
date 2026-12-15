@@ -164,7 +164,7 @@ export function kaestchen(p) { const g = G(p); const gold = new THREE.MeshPhysic
 export const KUGEL_NAMES = ['BRANDT', 'KRAUSE', 'WINTER', 'KESSLER', 'HOFFMANN', 'MEYER', 'SCHULZ', 'BECKER', 'WAGNER', 'KOCH', 'RICHTER', 'KLEIN', 'WOLF', 'NEUMANN', 'ZIMMER', 'BAUER', 'LANGE', 'FUCHS'];
 const kugelTex = {}; const kugelMat = n => kugelTex[n] ??= new THREE.MeshStandardMaterial({ roughness: .55, map: canvasTex(256, 128, (c, W, H) => { const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#d8a060'); gr.addColorStop(1, '#a86a30'); c.fillStyle = gr; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(90,50,20,.35)'; c.lineWidth = 2; for (let y = 6; y < H; y += 11) { c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(W * .3, y + 4, W * .7, y - 4, W, y); c.stroke(); } c.fillStyle = '#2a1408'; c.font = '700 30px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, W * .25, H / 2); c.fillText(n, W * .75, H / 2); }) });
 export function kugel(p, name, s = 1) { const k = sphere(.75 * s, kugelMat(name), p, 0, 0, 0, 20, 14); k.castShadow = true; return k; }
-export function lostrommel(p, o = {}) { const g = G(p); const wood = mat(0x8a5a30, { roughness: .6 }), brass = new THREE.MeshPhysicalMaterial({ color: 0xd8a830, metalness: .9, roughness: .25, clearcoat: .5 }), dk = mat(0x2a1a10, { roughness: .7 });
+export function lostrommel(p, o = {}) { const g = G(p); const wood = mat(0x8a5a30, { roughness: .6 }), brass = new THREE.MeshStandardMaterial({ color: 0xc89828, metalness: .75, roughness: .35, envMapIntensity: .25 }), dk = mat(0x2a1a10, { roughness: .7 });
   const drum = G(g, 0, o.trailer ? 6.4 : 6, 0); const R = 3.2, Lh = 5.2;
   // tambor de listones con huecos (se ven las bolas dentro)
   const n = 14; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const sl = box(Lh, .32, 1.0, wood, .05, drum, 0, Math.cos(a) * R, Math.sin(a) * R); sl.rotation.x = -a; }
@@ -183,7 +183,7 @@ export function torte(p) { const g = G(p); const cr = mat(0xfff8f0, { roughness:
   for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; sphere(.22, cr, g, Math.cos(a) * 1.75, 1.78, Math.sin(a) * 1.75, 8, 6); sphere(.1, mat(0xd81a2a), g, Math.cos(a) * 1.75, 1.98, Math.sin(a) * 1.75, 6, 4); }
   const top = new THREE.Mesh(new THREE.CircleGeometry(1.95, 40), new THREE.MeshStandardMaterial({ roughness: .5, map: canvasTex(512, 512, (c, W, H) => { c.fillStyle = '#fff8f0'; c.fillRect(0, 0, W, H);
     c.fillStyle = '#2a7ae0'; c.font = 'italic 700 58px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Herzlichen', W / 2, H * .36); c.fillText('Glückwunsch', W / 2, H * .5); c.fillStyle = '#4a8ad8'; c.font = 'italic 600 22px serif'; c.fillText('tut mir leid', W / 2, H * .7); }) }));
-  top.rotation.x = -Math.PI / 2; top.position.y = 1.62; g.add(top); return g; }
+  top.rotation.x = -Math.PI / 2; top.position.y = 1.73; g.add(top); return g; }
 // cartel de «ZU VERKAUFEN» con arañazos de garras
 export function verkaufSchild(p) { const g = G(p); const wd = mat(0xf4f0e8, { roughness: .8 }); for (const s of [-1, 1]) cyl(.15, .15, 6, wd, 6, g, s * 2.4, 3, 0);
   const sign = textPlane(5.4, 3.2, 540, 320, (c, W, H) => { c.fillStyle = '#f4f0e4'; c.fillRect(0, 0, W, H); c.fillStyle = '#c8101e'; c.fillRect(0, 0, W, 80); txt(c, 'ZU VERKAUFEN', W / 2, 42, 56, '#ffffff'); txt(c, 'Haus · 5 Zimmer', W / 2, 140, 40, '#1a1a1a'); txt(c, 'Tel. 0761 / 4808', W / 2, 200, 36, '#1a1a1a');

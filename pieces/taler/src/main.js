@@ -104,16 +104,16 @@ const AIR = aire(scene, 1400); const BATS = bandada(scene, 7);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
 let MODE = 'night', SNOWK = 1;
 // noche en tinieblas: cielo casi negro azulado con nubes bajas iluminadas por el pueblo, luna velada, niebla espesa
-function night(o = {}) { MODE = 'night'; NUBEN.group.visible = true; renderer.toneMappingExposure = o.exp ?? 1.02; setSky([.012, .016, .04], [.03, .04, .09], [.12, .11, .16]);
+function night(o = {}) { MODE = 'night'; NUBEN.group.visible = true; renderer.toneMappingExposure = o.exp ?? .94; setSky([.012, .016, .04], [.03, .04, .09], [.12, .11, .16]);
   const u = sky.sky.material.uniforms; u.cloud.value = .9; u.cTint.value.setRGB(.2, .22, .3); u.starK.value = .25; u.sunDir.value.set(-.4, .35, -.8).normalize(); sky.moon.visible = true; sky.moon.position.set(-600, 520, -1200); sky.moon.material.opacity = .75;
   hemi.intensity = o.hemi ?? .42; hemi.color.setRGB(.5, .6, .92); hemi.groundColor.setRGB(.16, .16, .24); sun.intensity = o.moon ?? .95; sun.color.setRGB(.62, .72, 1); rim.intensity = 1.5; rim.color.setRGB(.6, .72, 1);
-  scene.fog.color.setRGB(.05, .065, .11); scene.fog.density = o.fog ?? .0072; bloom.strength = .55; bloom.threshold = .7; FILL.intensity = o.fill ?? 20; FILL.color.setRGB(1, .9, .78); LITK.k = 1; setLit(1); SNOWK = o.snow ?? 1; }
+  scene.fog.color.setRGB(.05, .065, .11); scene.fog.density = o.fog ?? .0072; bloom.strength = .42; bloom.threshold = .78; FILL.intensity = o.fill ?? 16; FILL.color.setRGB(.9, .9, 1); LITK.k = .8; setLit(.8); SNOWK = o.snow ?? 1; }
 function inside(h = .8, fill = 40) { MODE = 'in'; NUBEN.group.visible = false; renderer.toneMappingExposure = 1.0; hemi.intensity = h; hemi.color.setRGB(1, .9, .78); hemi.groundColor.setRGB(.4, .32, .26); sun.intensity = 0; rim.intensity = .5; bloom.strength = .32; bloom.threshold = .8; scene.fog.density = .0002; FILL.intensity = fill; SNOWK = 0; }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; NB = 0; BEAMS.forEach(b => b.visible = false); LL.forEach(l => l.intensity = 0); BLUE.forEach(l => l.intensity = 0); SPOT.intensity = 0; BULBL.intensity = 0; XL.forEach(l => l.intensity = 0);
-  BOX.lid.rotation.x = 0; TROMMEL.drum.rotation.x = 0; KE.hatch.rotation.x = 0; KE.g.slit && (KE.g.slit.emissiveIntensity = 0); MG.B.userData.door.rotation.y = 0; MG.KO.trunk.rotation.x = -1.3;
+  BOX.lid.rotation.x = 0; TROMMEL.drum.rotation.x = 0; KE.hatch.rotation.x = 0; KE.g.slit && (KE.g.slit.emissiveIntensity = 0); MG.B.userData.door.rotation.y = 0; MG.KO.trunk.rotation.x = -1.3; MG.KO.position.set(-11, 0, -18); MG.KO.rotation.set(0, PI, 0); MG.RG.position.set(-9, 0, 15.5); MG.RG.rotation.set(0, PI / 2, 0); NET.scale.setScalar(1);
   FILL.color.setRGB(1, .9, .78); grade.uniforms.vig.value = .42; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.15; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; night(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
@@ -251,11 +251,11 @@ function renderShot(i, T, tr, a) {
   // faroles: halos visibles solo en el escenario activo; las 5 luces reales en los más cercanos a lo que se ve
   const vis = GLOWS.filter(g => { let o = g.s; return true; }); const near = [];
   for (const g of GLOWS) { let on = false; for (const k in SETS) if (SETS[k].visible && Math.abs(g.p.x - SETS[k].position.x) < 400) on = true; on = on && MODE === 'night'; g.s.visible = g.cone.visible = g.pool.visible = on; if (on) near.push([g.p.distanceTo(ctr), g]); }
-  near.sort((a, b) => a[0] - b[0]); LL.forEach((l, j) => { const n = near[j]; if (n && n[0] < 120) { l.position.copy(n[1].p).add(V(0, -1, 0)); l.intensity = 70 * LITK.k; } else l.intensity = 0; });
+  near.sort((a, b) => a[0] - b[0]); LL.forEach((l, j) => { const n = near[j]; if (n && n[0] < 120) { l.position.copy(n[1].p).add(V(0, -1, 0)); l.intensity = 55 * LITK.k; } else l.intensity = 0; });
   AIR.update(T, ctr, 'nieve', SNOWK * (MODE === 'night' ? 1 : 0));
   if (BATS.update) BATS.update(T, camera.position.clone().addScaledVector(dir, 60).add(V(0, 25, 0)), 0);
   sun.castShadow = sun.intensity >= .4; sky.sky.position.copy(camera.position);
-  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0016 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
+  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0004 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
   composer.render();
 }
 function renderAt(T) {
