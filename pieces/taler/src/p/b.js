@@ -50,7 +50,7 @@ shot(wt('von', 1, 55.8) - .02, 'C', 'punch', L => { gasse(L, { fog: .012 }); con
 shot(wt('Um', 1, 56.5) - .02, 'W', null, L => { gasse(L); crowdAt(L, 12, 0, 12, 3, 16, 71, { mode: 'walk', ry: -PI / 2 - .2, gap: 0, speed: 3, face: PT(0, 0, -10) }); badge('clock', '11:00', W / 2, H * .2, (L.lt - .05) / .3);
   cm([-12, 6, 6, 8, 4, -2, 50], [-10, 6.4, 5, 6, 4, -4, 50], L.k); sh(V(6, 0, -2), 40); }, [[0, 'steps_snow', .5], [.2, 'murmur', .5]]);
 // 48 «stand die halbe Stadt in unserem Garten» plano general: el jardín y la calle llenos de gente con farolillos frente a la casita
-shot(wt('stand', 1, 57) - .02, 'Z', null, L => { gasse(L); hofCrowd(L, i => i % 3 ? 'stare' : 'talk', 24, 66); for (const [c, x] of [[papa, -2.4], [mama, -.8], [tim, .8], [emma, 2.2]]) { put(c, x, 1.75, -16.4, 0); act(c, L, { aLz: .1 }, 'worried'); }
+shot(wt('halbe', 1, 57) - .02, 'Z', null, L => { gasse(L); hofCrowd(L, i => i % 3 ? 'stare' : 'talk', 24, 66); for (const [c, x] of [[papa, -2.4], [mama, -.8], [tim, .8], [emma, 2.2]]) { put(c, x, 1.75, -16.4, 0); act(c, L, { aLz: .1 }, 'worried'); }
   cm([0, 14, 12, 0, 4, -12, 52], [0, 12, 10, 0, 4, -13, 52], L.k); sh(V(0, 0, -8), 50); }, [[0, 'crowd', .6], [.1, 'murmur', .5]]);
 // 49 «und jubelte,» la gente aclama y salta; confeti; los Brandt en el porche, incómodos
 shot(wt('und', 1, 58.5) - .02, 'F', null, L => { gasse(L); hofCrowd(L, 'cheer', 16, 69); confetti(PT(0, 2, -6), L.t0, L.T, 70, 1.4); for (const [c, x] of [[papa, -2.4], [mama, -.8], [tim, .8], [emma, 2.2]]) { put(c, x, 1.75, -16.4, 0); act(c, L, { aLz: .1, headY: Math.sin(L.T + x) * .2 }, 'worried'); }
