@@ -52,11 +52,11 @@ shot(wt('und', 1, 5.5) - .02, 'Z', null, L => { gasse(L); const d = MG.B.userDat
 shot(wt('goldenes') - .02, 'F', null, L => { gasse(L); show(BOX, 0, 1.8, -15.8, .25, 1); const p = wpos(BOX).add(V(0, .8, 0)); glowAt(p, 45); sparkle(p, L.T, 8, 120); put(tim, 0, 1.75, -18.2, 0); act(tim, L, { headX: .5, lean: .15 }, 'shock'); MG.B.userData.door.rotation.y = -1.4;
   cm([2.4, 4.6, -12.6, 0, 2.2, -15.8, 38], [1.8, 4.2, -13.2, 0, 2.2, -15.8, 38], L.k); sh(V(0, 0, -16), 15); }, [[.05, 'sparkle', .6]]);
 // 9 «Darauf stand: Familie Brandt.» Tim lo coge: primer plano de la tarjeta
-shot(wt('Darauf', 1, 8) - .02, 'S', null, L => { gasse(L); put(tim, 0, 1.75, -17.4, 0); act(tim, L, { aLx: 1.3, aRx: 1.3, aLz: -.25, aRz: -.25, aLe: .9, aRe: .9, headX: .35 }, 'worried'); inHand(BOX, tim, 'R', [-.9, -1.6, .9], [-.35, 0, 0], .8);
-  POST.push(() => { const p = wpos(BOX); cam([p.x + .4, p.y + 1.2, p.z + 5.2], [p.x, p.y + .5, p.z], 38 - L.k * 3); glowAt(p.clone().add(V(0, 1, 1)), 30); }); sh(V(0, 0, -17), 15); }, [[.05, 'paper', .5]]);
+shot(wt('Darauf', 1, 8) - .02, 'S', null, L => { gasse(L); put(tim, 0, 1.75, -17.4, 0); act(tim, L, { aLx: 1.3, aRx: 1.3, aLz: -.25, aRz: -.25, aLe: .9, aRe: .9, headX: .35 }, 'worried'); show(BOX, 0, 4.4, -15.2, 0, .9);
+  POST.push(() => { const p = wpos(BOX); cam([p.x + .5, p.y + 1.6, p.z + 7], [p.x, p.y + 1.6, p.z], 40 - L.k * 3); glowAt(p.clone().add(V(0, 1, 1)), 30); }); sh(V(0, 0, -17), 15); }, [[.05, 'paper', .5]]);
 // 10 «Ein Jahr Glück.» se abre la tapa: la luz dorada del Taler ilumina la cara de Tim
-shot(wt('Ein', 1, 9.5) - .02, 'Z', 'slow', L => { gasse(L); put(tim, 0, 1.75, -17.4, 0); act(tim, L, { aLx: 1.3, aRx: 1.3, aLz: -.25, aRz: -.25, aLe: .9, aRe: .9, headX: .3 }, 'shock', { mouth: 'o' }); inHand(BOX, tim, 'R', [-.9, -1.9, 1.1], [0, 0, 0], .7); BOX.lid.rotation.x = -easeOut(clamp(L.lt / .4)) * 1.9;
-  POST.push(() => { const p = wpos(BOX).add(V(0, .9, 0)); glowAt(p, 90, 0xffc040, 2); rays(p, L.T, .5); sparkle(p, L.T, 12, 150); }); onFace(tim, 6.2, -1.2, 1.6, 46, L.k, 5.4); sh(V(0, 0, -17), 15); }, [[0, 'lid_click', .6], [.1, 'magic_hit', .7]]);
+shot(wt('Ein', 1, 9.5) - .02, 'Z', 'slow', L => { gasse(L); put(tim, 0, 1.75, -17.4, 0); act(tim, L, { aLx: 1.3, aRx: 1.3, aLz: -.25, aRz: -.25, aLe: .9, aRe: .9, headX: .3 }, 'shock', { mouth: 'o' }); show(BOX, 0, 4.2, -15.2, 0, .8); BOX.lid.rotation.x = -easeOut(clamp(L.lt / .4)) * 1.9;
+  POST.push(() => { const p = wpos(BOX).add(V(0, .9, 0)); glowAt(p, 90, 0xffc040, 2); rays(p, L.T, .5); sparkle(p, L.T, 12, 150); }); cm([1.6, 5.2, -9, 0, 7.4, -17, 46], [1.2, 5.4, -10, 0, 7.4, -17, 44], L.k); sh(V(0, 0, -17), 15); }, [[0, 'lid_click', .6], [.1, 'magic_hit', .7]]);
 
 // 11 «Durchs Fenster sah ich» en el salón, Tim aparta la cortina y mira por la ventana con escarcha
 shot(wt('Durchs') - .02, 'W', null, L => { stubeS(L); put(tim, STX - 4, 0, -8.4, PI - 1.35); act(tim, L, [[0, { aRx: 1.6, aRz: -.1, aRe: .6 }], [.3, { aRx: 1.8, aRz: .3, aRe: .4, headX: .05, lean: .1 }]], 'worried');
@@ -102,9 +102,9 @@ shot(wt('So', 1, 25) - .02, 'R', null, L => { markt(L); crowdAt(L, MPX, 8, 8, 10
 shot(wt('Jeden', 1, 26) - .02, 'F', null, L => { markt(L); put(graf, MPX + 1, 2.7, -12.5, .25); act(graf, L, { aLx: .3 }, 'smug'); badge('gold', 'DEZEMBER', W / 2, H * .2, (L.lt - .05) / .3);
   orb(L.k, PT(MPX, 6, -16), null, [24, .25, .12, 46], [20, .15, .14, 46]); sh(V(MPX, 0, -16), 30); }, [[.05, 'pages', .5]]);
 // 24 «legt der Bürgermeister für jede Familie eine Holzkugel» Graf mete una bola de madera con un apellido por la portezuela del bombo
-shot(wt('legt') - .02, 'S', null, L => { markt(L); const D = MP.LT.drum; put(graf, MPX + 1.2, 2.7, -14.6, PI); act(graf, L, [[0, { aRx: 1.2, aRe: 1.1, headX: .25 }], [.5, { aRx: 2.3, aRe: .4, headX: .3, lean: .1 }]], 'smug');
+shot(wt('legt') - .02, 'S', null, L => { markt(L); const D = MP.LT.drum; put(graf, MPX + 1.2, 2.7, -14.6, PI / 2 + .8); act(graf, L, [[0, { aRx: 1.2, aRe: 1.1, headX: .25 }], [.5, { aRx: 2.3, aRe: .4, headX: .3, lean: .1 }]], 'smug');
   const kb = KUG[1]; inHand(kb, graf, 'R', [0, -1.3, .4], [L.T, 0, 0], .7); badge('tag', 'HOLZKUGEL', W / 2, H * .18, (L.T - wt('Holzkugel')) / .3);
-  cm([MPX - 4, 8.4, -25.5, MPX + 1, 6.6, -15, 46], [MPX - 3.4, 8.6, -25, MPX + 1, 6.6, -15, 46], L.k); sh(V(MPX, 0, -18), 25); }, [[.6, 'golpe_madera', .6]]);
+  cm([MPX + 9.5, 7.6, -14.6, MPX + 1.2, 6.8, -15.4, 44], [MPX + 9, 7.8, -14.4, MPX + 1.2, 6.8, -15.4, 44], L.k); sh(V(MPX, 0, -18), 25); }, [[.6, 'golpe_madera', .6]]);
 // 25 «in eine große Lostrommel» el bombo enorme de madera y latón, con las bolas dentro
 shot(wt('in', 1, 29) - .02, 'Z', null, L => { markt(L); put(graf, MPX + 5.2, 2.7, -18, -PI / 2); act(graf, L, { aRx: 1.2, aRe: .9 }, 'smug'); badge('tag', 'LOSTROMMEL', W / 2, H * .18, (L.lt - .2) / .3);
   cm([MPX - 12, 7, 2, MPX, 8, -19, 46], [MPX - 9, 7.6, 0, MPX, 8, -19, 46], L.k); sh(V(MPX, 0, -18), 25); }, [[.1, 'chain_rattle', .3]]);
@@ -117,10 +117,9 @@ shot(wt('Wessen') - .02, 'C', null, L => { markt(L); const k = clamp(L.lt / 1.3)
   crowdAt(L, MPX, 2, 8, 8, 16, 33, { mode: 'stare', face: PT(MPX, 3, -12) }); cm([MPX + 3, 4.4, -5, MPX - 1, 3.6, -12.5, 42], [MPX + 2, 4.2, -6.4, MPX - 1, 3.6, -11.5, 42], L.k); sh(V(MPX, 0, -12), 25); }, [[0, 'golpe_madera', .5], [.2, 'wheels', .5], [1.1, 'thud', .4]]);
 // 28 «bekommt den Taler.» el alcalde pone el Taler en la mano del ganador (manos y moneda en primer plano)
 shot(wt('bekommt') - .02, 'F', null, L => { markt(L); put(graf, MPX + 1.6, 2.7, -14, -PI / 2); put(EX[5], MPX - 2, 2.7, -14, PI / 2); act(graf, L, { aRx: 1.4, aRe: .3 }, 'smug'); act(EX[5], L, { aLx: 1.3, aLe: .3, aLz: .1 }, 'shock', { mouth: 'o' });
-  inHand(TALER, graf, 'R', [0, -1.2, .2], [0, PI / 2, 0], .6); POST.push(() => { const p = wpos(TALER); glowAt(p, 80); sparkle(p, L.T, 8, 90); cam([p.x + 2.4, p.y + 2.4, p.z + 13], [p.x, p.y - .8, p.z], 40 - L.k * 3); }); sh(V(MPX, 0, -14), 25); }, [[.1, 'coin_flip', .6], [.2, 'sparkle', .5]]);
+  inHand(TALER, graf, 'R', [0, -1.2, .2], [0, PI / 2, 0], .6); POST.push(() => { const p = wpos(TALER); glowAt(p, 80); sparkle(p, L.T, 8, 90); cam([p.x + 7, p.y + 2.2, p.z + 8], [p.x, p.y - .6, p.z], 42 - L.k * 3); }); sh(V(MPX, 0, -14), 25); }, [[.1, 'coin_flip', .6], [.2, 'sparkle', .5]]);
 // 29 «Und wer ihn bei Sonnenaufgang in der Hand hält,» una mano enguantada sostiene la moneda contra el horizonte que empieza a clarear
-shot(wt('Und', 1, 33) - .02, 'Z', null, L => { gasse(L); setSky([.05, .08, .2], [.4, .28, .4], [1, .55, .3]); scene.fog.color.setRGB(.4, .28, .3); put(EX[2], 0, 0, 10, PI - .4); act(EX[2], L, { aRx: 2.0, aRe: .2, headX: -.3 }, 'happy');
-  inHand(TALER, EX[2], 'R', [0, -1.2, .3], [0, 0, 0], .7); POST.push(() => { const p = wpos(TALER); glowAt(p, 90, 0xffa050); rays(p, L.T, .8, '255,170,90'); cam([p.x + 2.5, p.y - 1.2, p.z + 6], [p.x, p.y + .6, p.z - 20], 46); }); badge('tag', 'SONNENAUFGANG', W / 2, H * .17, (L.T - wt('Sonnenaufgang')) / .3); sh(V(0, 0, 10), 20); }, [[.1, 'sunrise_shine', .6]]);
+shot(wt('Und', 1, 33) - .02, 'Z', null, L => { gasse(L); setSky([.05, .08, .2], [.4, .28, .4], [1, .55, .3]); scene.fog.color.setRGB(.4, .28, .3); show(TALER, 0, 9 + L.k * .6, 2, .3, 1.2); POST.push(() => { const p = wpos(TALER); glowAt(p, 90, 0xffa050); rays(p, L.T, .8, '255,170,90'); cam([0, 5.4, 15], [0, 9, -20], 50); }); badge('tag', 'SONNENAUFGANG', W / 2, H * .17, (L.T - wt('Sonnenaufgang')) / .3); sh(V(0, 0, 10), 20); }, [[.1, 'sunrise_shine', .6]]);
 // 30 «hat ein ganzes Jahr lang Glück.» trébol de cuatro hojas y destellos: «1 JAHR GLÜCK»
 shot(wt('hat', 1, 34.5) - .02, 'I', null, L => { gasse(L); show(TALER, 0, 6, 8, L.T * 1.2, 1.3); const p = wpos(TALER); glowAt(p, 140); rays(p, L.T, 1.2); sparkle(p, L.T, 20, 260);
   badge('gold', '1 JAHR GLÜCK', W / 2, H * .2, (L.lt - .2) / .3); cm([0, 6.4, 15, 0, 6, 8, 42], [0, 6.2, 13.5, 0, 6, 8, 42], L.k); sh(V(0, 0, 8), 20); }, [[.1, 'magic_hit', .6], [.3, 'choir', .4]]);

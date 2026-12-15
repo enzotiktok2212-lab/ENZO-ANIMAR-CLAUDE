@@ -9,16 +9,16 @@ function sepia(L) { grade.uniforms.sepia.value = 1; grade.uniforms.vig.value = .
 shot(wt('Als', 1, 92.7) - .02, 'W', null, L => { gasse(L); const a = lerp(PI / 2, -PI / 2, easeInOut(clamp(L.lt / 1.2))); show(TROMMEL, -6, 0, -4, a, .85); put(graf, -6 + Math.sin(a) * 6, 0, -4 + Math.cos(a) * 6, a); act(graf, L, { aRx: .5, aRe: .3, lean: .18, ...walkP(L.T * .6, 0), aRx: .5 }, 'smug');
   cm([8, 9, 12, -5, 5, -4, 48], [7, 9, 11, -5, 5, -4, 48], L.k); sh(V(-6, 0, -4), 25); }, [[0, 'wheels', .5], [.2, 'metal_creak', .4]]);
 // 79 «sah ich die Holzkugeln darin.» Tim se fija: entre los listones se ven las bolas de madera
-shot(wt('sah', 1, 94.2) - .02, 'Z', null, L => { gasse(L); DRIVE(); put(tim, -1.4, 0, -4.4, -PI / 2 + .2); act(tim, L, { headX: .15, lean: .1 }, 'confused'); breath(tim, L.T);
-  cm([4, 7.4, 2.5, -5.5, 5.6, -4, 44], [3.4, 7.2, 1.8, -5.5, 5.6, -4, 44], L.k); sh(V(-4, 0, -4), 20); }, [[.1, 'hmm', .4]]);
+shot(wt('sah', 1, 94.2) - .02, 'Z', null, L => { gasse(L); DRIVE(); put(tim, -.4, 0, 2, .3); act(tim, L, { headX: .1, headY: -1.0, lean: .05 }, 'confused'); breath(tim, L.T);
+  cm([1.8, 6.6, 11, -3, 5.4, -1.5, 46], [1.6, 6.6, 10.2, -3, 5.4, -1.5, 44], L.k); sh(V(-4, 0, -4), 20); }, [[.1, 'hmm', .4]]);
 // 80 «Jede Familie der Stadt hatte eine» primer plano entre los listones: decenas de bolas con apellidos
 shot(wt('Jede', 1, 95.4) - .02, 'S', null, L => { gasse(L); KUG.forEach((b, i) => { const row = i < 4 ? 0 : 1; show(b, -2.4 + (i % 4) * 1.6 + row * .8, .9 + row * 1.35, 6 - row * .4, 0, 1.15); b.rotation.set(0, Math.sin(i * 3) * .5, 0); }); xl(2, PT(1, 7, 11), 0xffe0b0, 14, 16); orb(L.k, PT(0, 1.6, 5.8), null, [9, -.5, .25, 40], [8, -.25, .22, 40]); sh(V(0, 0, 6), 15); }, [[.1, 'golpe_madera', .3]]);
 // 81 «mit ihrem Namen.» barrido por las bolas: BRANDT, KRAUSE, WINTER, KESSLER, HOFFMANN…
 shot(wt('mit', 1, 96.9) - .02, 'W', null, L => { gasse(L); DRIVE(); KUG.forEach((b, i) => { show(b, -3.4 + i * 1.75, 4.6 + (i % 2) * .4, 6, 0, 1.15); b.rotation.set(0, -.2 + Math.sin(i) * .3, 0); }); xl(2, PT(2, 8, 10), 0xffe0b0, 14, 16);
   cm([-2.6, 5.4, 10.4, -1.6, 4.8, 6, 34], [4.4, 5.4, 10.4, 5.4, 4.8, 6, 34], L.k, x => x); sh(V(2, 0, 6), 15); }, [[0, 'golpe_madera', .3], [.4, 'golpe_madera', .3]]);
 // 82 «Ich suchte die Kugel der Grafs.» Tim mira entre las bolas, buscando; «GRAF?»
-shot(wt('Ich', 1, 97.6) - .02, 'C', null, L => { gasse(L); KUG.forEach((b, i) => { show(b, -3.4 + i * 1.75, 4.6 + (i % 2) * .4, 6, 0, 1.15); b.rotation.set(0, Math.sin(i) * .3, 0); }); put(tim, 1.2, 0, 1.5, 0); act(tim, L, { headX: .35, headY: Math.sin(L.T * 4) * .35, lean: .2, aRx: 1.3, aRe: .3 }, 'confused'); badge('q', 'GRAF?', W / 2, H * .2, (L.lt - .2) / .3, 1, .6); xl(2, PT(1, 8, 9), 0xffe0b0, 14, 16);
-  cm([1.6, 7.4, 13.5, 1, 6.2, 3, 40], [1.4, 7.2, 12.5, 1, 6.2, 3, 40], L.k); sh(V(1, 0, 4), 15); }, [[.2, 'rummage', .4]]);
+shot(wt('Ich', 1, 97.6) - .02, 'C', null, L => { gasse(L); KUG.forEach((b, i) => { show(b, -3.4 + i * 1.75, 2.6 + (i % 2) * .4, 6, 0, 1.15); b.rotation.set(0, Math.sin(i) * .3, 0); }); put(tim, 1.2, 0, 0, 0); act(tim, L, { headX: .1, headY: Math.sin(L.T * 4) * .35, lean: .1, aRx: 1.3, aRe: .3 }, 'confused'); badge('q', 'GRAF?', W / 2, H * .2, (L.lt - .2) / .3, 1, .6); xl(2, PT(1, 8, 9), 0xffe0b0, 14, 16);
+  cm([1.4, 7, 13.5, 1.2, 6.2, 0, 42], [1.3, 7, 12.6, 1.2, 6.2, 0, 42], L.k); sh(V(1, 0, 4), 15); }, [[.2, 'rummage', .4]]);
 // 83 «Es gab keine.» ninguna bola con «GRAF»: tachado rojo
 shot(wt('Es', 1, 99) - .02, 'F', 'punch', L => { gasse(L); KUG.forEach((b, i) => { show(b, -3.4 + i * 1.75, 4.6 + (i % 2) * .4, 6, 0, 1.15); b.rotation.set(0, Math.sin(i * 2) * .3, 0); }); xl(2, PT(2, 8, 10), 0xffe0b0, 14, 16);
   badge('red', 'GRAF  ✗', W / 2, H * .22, (L.lt - .05) / .25); cm([2, 6.4, 14, 2, 5, 6, 40], [2, 6.2, 13, 2, 5, 6, 40], L.k); sh(V(2, 0, 6), 15); }, [[0, 'impact', .5], [.05, 'buzzer', .4]]);
@@ -100,28 +100,28 @@ shot(wt('Er', 1, 129.9) - .02, 'S', null, L => { gasse(L); sepia(L); show(RUDIPU
   put(rudi, -6 + L.lt * 1.2, 0, 7.8, PI / 2 + .6); act(rudi, L, { aRx: 1.6, aRz: -.1, aRe: .1 }, 'happy', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) ? 'talk' : 'smile' });
   cm([4, 5, 14, -6, 4.6, 4.4, 44], [3, 5, 13, -6, 4.6, 4.4, 44], L.k); sh(V(-6, 0, 5), 25); }, [[0, 'car', .5]]);
 // 110 «Auf der Veranda umarmte er Papa sehr lange.» abrazo largo en el porche, bajo las lucecitas
-shot(wt('Auf', 1, 131.2) - .02, 'B', null, L => { gasse(L); put(rudi, .6, 1.75, -15.2, PI + .1); put(papa, .2, 1.75, -16.6, -.05); const hug = { aLx: 1.5, aRx: 1.5, aLz: -.9, aRz: -.9, aLe: .6, aRe: .6, headX: .1 }; act(rudi, L, hug, 'sad', { eyes: 'closed' }); act(papa, L, hug, 'sad', { eyes: 'closed' });
-  cm([8.4, 6.2, -14, .4, 5.4, -16, 42], [8, 6.2, -14.6, .4, 5.4, -16, 42], L.k); sh(V(0, 0, -15), 20); }, [[0, 'hug', .5], [.1, 'cloth', .4]]);
+shot(wt('Auf', 1, 131.2) - .02, 'B', null, L => { gasse(L); put(rudi, -.2, 1.75, -16.6, -.15); put(papa, 1.2, 1.75, -15.2, PI + .1); const hug = { aLx: 1.5, aRx: 1.5, aLz: -.9, aRz: -.9, aLe: .6, aRe: .6, headX: .1 }; act(rudi, L, hug, 'sad', { eyes: 'closed' }); act(papa, L, hug, 'sad', { eyes: 'closed' });
+  cm([-4.4, 7, -9.6, -.2, 7.6, -16.6, 40], [-4, 7, -10.2, -.2, 7.6, -16.6, 38], L.k); sh(V(0, 0, -15), 20); }, [[0, 'hug', .5], [.1, 'cloth', .4]]);
 // 111 «„Mein Keller“, sagte er.» Rudi, con la mano en el hombro de Papa, baja la voz
-shot(wt('Mein', 1, 133.2) - .02, 'Z', null, L => { gasse(L); put(rudi, 1.8, 1.75, -15.6, -PI / 2 - .3); put(papa, -1.8, 1.75, -16.2, PI / 2); act(rudi, L, { aLx: 1.5, aLz: -.1, aLe: .3, lean: .1 }, 'warm'); talk(rudi, L.T, L.t0, L.t1, 'warm'); act(papa, L, {}, 'worried');
-  POST.push(() => { const h = hp(rudi); cam([h.x - 3.4, h.y + .4, h.z + 5.4], [h.x, h.y - 1, h.z], 40 - L.k * 2); }); sh(V(0, 0, -16), 20); }, []);
+shot(wt('Mein', 1, 133.2) - .02, 'Z', null, L => { gasse(L); put(rudi, 2.4, 1.75, -16.8, -1.02); put(papa, -1.6, 1.75, -14.6, 2.1); act(rudi, L, { aLx: 1.5, aLz: -.1, aLe: .3, lean: .1 }, 'warm'); talk(rudi, L.T, L.t0, L.t1, 'warm'); act(papa, L, {}, 'worried');
+  POST.push(() => { const h = hp(rudi); cam([h.x - 1.2, h.y + .2, h.z + 6.4], [h.x, h.y - 1, h.z], 42 - L.k * 2); }); sh(V(0, 0, -16), 20); }, []);
 // 112 «„In meinem Keller sucht euch niemand.» imagen del sótano: escalera, bombilla, oscuridad
 shot(wt('In', 1, 134.5) - .02, 'S', null, L => { kellerS(L); KE.bulb.rotation.z = Math.sin(L.T * 1.5) * .05; badge('tag', 'NIEMAND', W / 2, H * .17, (L.T - wt('niemand')) / .3); cm([KEX + 2, 6, 11, KEX + 6, 6, -6, 50], [KEX + 1, 6.4, 10, KEX + 6, 6.4, -6, 50], L.k); sh(V(KEX, 0, 0), 25); }, [[0, 'drip', .4], [.2, 'hum_low', .3]]);
 // 113 «Ihr bleibt unten bis zur Morgensirene,» Rudi habla a toda la familia en el porche; Emma se esconde tras Mama
 shot(wt('Ihr', 1, 135.9) - .02, 'W', null, L => { gasse(L); put(rudi, 3, 1.75, -15, -PI / 2 - .6); act(rudi, L, { aRx: 1.0 + Math.sin(L.T * 3) * .15, aRz: .2, aRe: 1 }, 'warm'); talk(rudi, L.T, L.t0, L.t1, 'warm');
   for (const [c, x, z] of [[papa, -2.6, -16.2], [mama, -1, -17], [tim, .4, -16.4], [emma, -1.6, -18.2]]) { put(c, x, 1.75, z, .9); act(c, L, c === emma ? { aLx: 1.2, aLz: -.4, aLe: 1 } : {}, 'worried'); }
-  cm([-6, 6.8, -8.5, .5, 5, -16, 46], [-5.4, 6.8, -9, .5, 5, -16, 46], L.k); sh(V(0, 0, -16), 25); }, []);
+  cm([9, 6.8, -10, -.8, 5, -16.8, 46], [8.4, 6.8, -10.6, -.8, 5, -16.8, 46], L.k); sh(V(0, 0, -16), 25); }, []);
 // 114 «und ich schließe von oben ab,» un candado se cierra en la trampilla del sótano
 shot(wt('und', 1, 137.4) - .02, 'Z', null, L => { kellerS(L, { bulb: 90 }); const s = KE.hatch; show(SCHLOSS, 0, 0, 0); s.updateMatrixWorld(true); const p = s.localToWorld(V(0, -.8, 2.0)); SCHLOSS.position.copy(p); SCHLOSS.rotation.set(0, 0, 0); SCHLOSS.shackle.position.y = L.lt > .5 ? .2 : .38;
   cam([p.x + 2.4, p.y - 2.8, p.z + 3.4], [p.x, p.y, p.z], 40 - L.k * 3); sh(V(KEX + 9, 0, -6), 15); }, [[.5, 'cerrojo', .7]]);
 // 115 «damit keiner reinkommt.“» Rudi da una palmada en la espalda a Papa y sonríe
-shot(wt('damit', 1, 138.5) - .02, 'C', null, L => { gasse(L); put(rudi, 1.8, 1.75, -15.6, -PI / 2 - .3); put(papa, -1.8, 1.75, -16.2, PI / 2); act(rudi, L, { aLx: 1.5 + Math.max(0, Math.sin(L.T * 10)) * .2, aLz: -.1, aLe: .3 }, 'warm', { mouth: 'smile' }); talk(rudi, L.T, L.t0, L.t1, 'warm'); act(papa, L, {}, 'sad');
-  cm([-2, 6.4, -9, 1, 5.4, -15.8, 42], [-1.6, 6.2, -9.6, 1, 5.4, -15.8, 42], L.k); sh(V(0, 0, -16), 20); }, [[.2, 'knock', .2]]);
+shot(wt('damit', 1, 138.5) - .02, 'C', null, L => { gasse(L); put(rudi, 2.4, 1.75, -16.8, -1.02); put(papa, -1.6, 1.75, -14.6, 2.1); act(rudi, L, { aLx: 1.5 + Math.max(0, Math.sin(L.T * 10)) * .2, aLz: -.1, aLe: .3 }, 'warm', { mouth: 'smile' }); talk(rudi, L.T, L.t0, L.t1, 'warm'); act(papa, L, {}, 'sad');
+  cm([3.5, 6.4, -9, .4, 5.4, -15.7, 48], [3.2, 6.2, -9.6, .4, 5.4, -15.7, 48], L.k); sh(V(0, 0, -16), 20); }, [[.2, 'knock', .2]]);
 // 116 «Papa hätte fast geweint.» primer plano de Papa con los ojos húmedos
 shot(wt('Papa', 1, 139.5) - .02, 'B', 'slow', L => { gasse(L); put(papa, -1.8, 1.75, -16.2, PI / 2 + .3); act(papa, L, { headX: .15 }, 'sad', { mouth: 'frown' }); tears(papa, L.T); breath(papa, L.T); onFace(papa, 4.6, 0, .8, 38, L.k, 4); sh(V(-1.8, 0, -16), 15); }, [[.1, 'sniff', .4]]);
 // 117 «Mama ging rein und fing an zu packen.» en el salón, Mama mete ropa a toda prisa en las maletas
-shot(wt('Mama', 1, 140.6) - .02, 'W', null, L => { stubeS(L); put(mama, STX - 4, 0, 6, PI); act(mama, L, { aLx: 1.2 + Math.sin(L.T * 9) * .3, aRx: 1.2 + Math.cos(L.T * 9) * .3, aLe: .6, aRe: .6, lean: .35, crouch: .1 }, 'worried'); KOF.forEach((k, i) => show(k, STX - 8 + i * 4, 0, 3.4, .1 * i, 1));
-  cm([STX - 4, 7.4, -4, STX - 4, 4.4, 5, 48], [STX - 3, 7.4, -3.4, STX - 4, 4.4, 5, 48], L.k); }, [[0, 'zip', .5], [.4, 'cloth', .5]]);
+shot(wt('Mama', 1, 140.6) - .02, 'W', null, L => { stubeS(L); put(mama, STX + 2, 0, 7, PI); act(mama, L, { aLx: 1.2 + Math.sin(L.T * 9) * .3, aRx: 1.2 + Math.cos(L.T * 9) * .3, aLe: .6, aRe: .6, lean: .15 }, 'worried'); KOF.forEach((k, i) => show(k, STX - 1.6 + i * 3.6, 0, 4.4, .1 * i, 1));
+  cm([STX + 2.6, 6.4, -2, STX + 2, 4.6, 6, 48], [STX + 2.2, 6.4, -1.4, STX + 2, 4.6, 6, 48], L.k); }, [[0, 'zip', .5], [.4, 'cloth', .5]]);
 // 118 «Aber während Papa das Auto belud,» Papa mete una maleta en el maletero del coche familiar
 shot(wt('Aber', 1, 142.2) - .02, 'S', null, L => { gasse(L); MG.KO.trunk.rotation.x = -1.3; put(papa, -11, 0, -8.4, PI); act(papa, L, [[0, { aLx: 1.2, aRx: 1.2, aLe: .5, aRe: .5, crouch: .2 }], [.4, { aLx: 1.7, aRx: 1.7, lean: .3 }]], 'determined'); inHand(KOF[0], papa, 'R', [-.9, -1.6, 1.2], [0, PI / 2, 0], .75);
   cm([-4.5, 6.2, -14.5, -10.5, 4.4, -8.6, 46], [-4.8, 6.2, -14, -10.5, 4.4, -8.6, 46], L.k); sh(V(-11, 0, -10), 20); }, [[.4, 'thud', .4]]);
@@ -131,16 +131,16 @@ shot(wt('fragte', 1, 143.9) - .02, 'Z', null, L => { gasse(L); put(rudi, 4.4, 0,
 // 120 «Zehn Minuten später» reloj: «+10 MIN»
 shot(wt('Zehn', 1, 146) - .02, 'R', null, L => { stubeS(L); badge('clock', '+10 MIN', W / 2, H * .3, (L.lt - .05) / .25); cm([STX + 8, 9, 10, STX - 4, 5, -4, 50], [STX + 7, 9.2, 9, STX - 4, 5, -4, 50], L.k); }, [[0, 'clock_spin', .5]]);
 // 121 «fragte er Mama genau dasselbe.» Rudi con Mama junto a las maletas; ella duda
-shot(wt('fragte', 1, 146.8) - .02, 'C', null, L => { stubeS(L); put(rudi, STX + 7, 0, 5, -PI / 2 - .3); put(mama, STX + 3, 0, 4.6, PI / 2 + .2); act(rudi, L, { lean: .12, aLx: .9, aLe: 1, headX: .1 }, 'sus', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }); act(mama, L, { aLx: 1.2, aLz: -.3, aLe: 1.3 }, 'confused');
-  KOF.forEach((k, i) => show(k, STX - 8 + i * 4, 0, 3.4, .1 * i, 1)); bubble(rudi, 'Wo ist der Taler?', (L.lt - .2) / .3, 1.6); onBody(rudi, 14, -1.0, .1, 44, L.k, 12.5); }, [[.2, 'whisper', .5]]);
+shot(wt('fragte', 1, 146.8) - .02, 'C', null, L => { stubeS(L); put(rudi, STX + 6.2, 0, 5, -PI / 2 - .3); put(mama, STX + 3.6, 0, 4.6, PI / 2 + .2); act(rudi, L, { lean: .12, aLx: .9, aLe: 1, headX: .1 }, 'sus', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'smile' }); act(mama, L, { aLx: 1.2, aLz: -.3, aLe: 1.3 }, 'confused');
+  KOF.forEach((k, i) => show(k, STX - 8 + i * 4, 0, 3.4, .1 * i, 1)); bubble(rudi, 'Wo ist der Taler?', (L.lt - .2) / .3, 1.6); cm([STX + 5, 6, 11.4, STX + 5, 4.6, 4.8, 56], [STX + 4.6, 6, 11, STX + 5, 4.6, 4.8, 56], L.k); }, [[.2, 'whisper', .5]]);
 // 122 «Ich sagte es Papa.» Tim se acerca a Papa junto al coche y le habla bajito
-shot(wt('Ich', 1, 148.4) - .02, 'S', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, -PI / 2 + .2); put(tim, -5.6, 0, -8.6, PI / 2 + .3); act(tim, L, { aRx: .8, aRe: 1.2, lean: .1 }, 'worried'); talk(tim, L.T, L.t0, L.t1, 'worried'); act(papa, L, {}, 'neutral');
-  cm([-4, 5.6, -15, -7, 5, -9, 44], [-4.4, 5.6, -14.4, -7, 5, -9, 44], L.k); sh(V(-7, 0, -9), 20); }, [[.1, 'whisper', .4]]);
+shot(wt('Ich', 1, 148.4) - .02, 'S', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, PI / 2 - .2); put(tim, -5.6, 0, -8.6, -PI / 2 - .3); act(tim, L, { aRx: .8, aRe: 1.2, lean: .1 }, 'worried'); talk(tim, L.T, L.t0, L.t1, 'worried'); act(papa, L, {}, 'neutral');
+  cm([-7, 5.8, -1.5, -7, 5, -9, 46], [-6.6, 5.8, -2.2, -7, 5, -9, 46], L.k); sh(V(-7, 0, -9), 20); }, [[.1, 'whisper', .4]]);
 // 123 «Papa sagte:» Papa se vuelve hacia él, tranquilo
-shot(wt('Papa', 1, 149.3) - .02, 'Z', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, -PI / 2 + .6); act(papa, L, { aRx: .6, aRe: .6 }, 'warm'); onFace(papa, 5, -.2, -.6, 40, L.k, 4.4); sh(V(-8, 0, -9), 15); }, []);
+shot(wt('Papa', 1, 149.3) - .02, 'Z', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, PI / 2 - .6); act(papa, L, { aRx: .6, aRe: .6 }, 'warm'); onFace(papa, 5, -.2, -.6, 40, L.k, 4.4); sh(V(-8, 0, -9), 15); }, []);
 // 124 «„Tim, ich kenne den Mann seit fünfundzwanzig Jahren.“» Papa con la mano en el hombro de Tim; «25 JAHRE»
-shot(wt('Tim', 1, 150) - .02, 'W', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, -PI / 2 + .2); put(tim, -5.6, 0, -8.6, PI / 2 + .3); act(papa, L, { aLx: 1.5, aLz: -.1, aLe: .3 }, 'warm'); talk(papa, L.T, L.t0, L.t1, 'warm'); act(tim, L, {}, 'worried');
-  badge('gold', '25 JAHRE', W / 2, H * .2, (L.T - wt('fünfundzwanzig')) / .3, 1, .9); cm([-3.6, 5.8, -15.5, -7, 5, -9, 46], [-4, 5.6, -15, -7, 5, -9, 46], L.k); sh(V(-7, 0, -9), 20); }, [[.9, 'ding_soft', .5]]);
+shot(wt('Tim', 1, 150) - .02, 'W', null, L => { gasse(L); put(papa, -8.6, 0, -9.2, PI / 2 - .2); put(tim, -5.6, 0, -8.6, -PI / 2 - .3); act(papa, L, { aLx: 1.5, aLz: -.1, aLe: .3 }, 'warm'); talk(papa, L.T, L.t0, L.t1, 'warm'); act(tim, L, {}, 'worried');
+  badge('gold', '25 JAHRE', W / 2, H * .2, (L.T - wt('fünfundzwanzig')) / .3, 1, .9); cm([-7.4, 5.8, -1.5, -7, 5, -9, 46], [-7, 5.8, -2.2, -7, 5, -9, 46], L.k); sh(V(-7, 0, -9), 20); }, [[.9, 'ding_soft', .5]]);
 // 125 «Und damit war das Thema erledigt.» Papa cierra el maletero de golpe y se va; Tim se queda solo en la nieve
 shot(wt('Und', 1, 152.1) - .02, 'C', null, L => { gasse(L); MG.KO.trunk.rotation.x = lerp(-1.3, 0, easeIn(clamp(L.lt / .25))); put(papa, -8 + L.lt * 2.5, 0, -9.6 + L.lt * .6, PI / 2 + .3); act(papa, L, L.lt < .3 ? { aRx: 2.2, aRe: .3 } : walkP(L.T, 0), 'neutral'); put(tim, -5.6, 0, -6.6, PI); act(tim, L, {}, 'sad'); breath(tim, L.T);
   cm([-4, 4.8, -15, -6.5, 4.4, -6, 48], [-4.2, 4.8, -14.4, -6.5, 4.4, -6, 48], L.k); sh(V(-8, 0, -10), 25); }, [[.22, 'door_slam', .6], [.4, 'steps_snow', .4]]);

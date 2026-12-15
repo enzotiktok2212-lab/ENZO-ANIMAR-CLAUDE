@@ -37,17 +37,16 @@ shot(wt('Um', 1, 162.4) - .02, 'W', null, L => { gasse(L); RUDI_AT(L, false); ba
   put(tim, -4, 0, -2.2, PI / 2); act(tim, L, { aLx: 1.6, aRx: 1.6, lLx: .8, lLk: .9, lean: .2 }, 'worried'); put(emma, -5, 0, -4, PI / 2); act(emma, L, {}, 'fear');
   cm([-12, 7, 8, -1, 3.6, -3, 46], [-11, 7.4, 7, -1, 3.6, -3, 46], L.k); sh(V(-1, 0, -3), 25); }, [[0, 'clock_tick', .4], [.2, 'cloth', .5]]);
 // 134 «lagen wir hinten in Rudis Pick-up,» desde arriba: los cuatro tumbados en la caja, muy juntos
-shot(wt('lagen') - .02, 'Z', null, L => { gasse(L); RUDI_AT(L, false); bedLie(L); cm([.4, 16, -1.2, .4, 3, -3, 42], [.4, 14.5, -1.6, .4, 3, -3, 42], L.k); sh(V(0, 0, -3), 20); }, [[0, 'heartbeat', .5]]);
+shot(wt('lagen') - .02, 'Z', null, L => { gasse(L); RUDI_AT(L, false); bedLie(L); cm([-8, 12, -3, .6, 3.4, -3, 44], [-7.4, 11.4, -3, .6, 3.4, -3, 44], L.k); sh(V(0, 0, -3), 20); }, [[0, 'heartbeat', .5]]);
 // 135 «unter einer blauen Plane,» Rudi extiende la lona azul por encima de ellos
 shot(wt('unter', 1, 164.4) - .02, 'S', null, L => { gasse(L); RUDI_AT(L, true); const k = easeOut(clamp(L.lt / .7)); RUDIPU.tarp.scale.set(1, k, 1); RUDIPU.tarp.position.set(0, 4.55, -3.9 + (1 - k) * 3.3); put(rudi, -4.8, 0, -3, PI / 2); act(rudi, L, { aLx: 1.8, aRx: 1.8, aLe: .3, aRe: .3, lean: .25 }, 'warm'); bedLie(L);
   badge('blue', 'PLANE', W / 2, H * .2, (L.T - wt('Plane', 1, 164.5)) / .3, 1, .8); cm([-9, 8.6, -12, 0, 3.8, -3, 46], [-8.4, 8.8, -12.4, 0, 3.8, -3, 46], L.k); sh(V(-1, 0, -3), 20); }, [[0, 'cloth', .7], [.3, 'tela', .5]]);
 // 136 «die nach Benzin roch.» bajo la lona: luz azul, un bidón rojo de gasolina; Emma se tapa la nariz
-shot(wt('die', 1, 165.6) - .02, 'Z', null, L => { gasse(L); RUDI_AT(L, true); RUDIPU.tarp.visible = false; bedLie(L); TINT = 'rgba(20,70,200,.28)'; DARK = .25; show(KANISTER, -3.3, 3.2, -4.6, .3, .55);
-  cara(emma, L.T, { expr: 'sad', mouth: 'grimace', eyes: 'closed' }); badge('red', 'BENZIN', W / 2, H * .2, (L.T - wt('Benzin')) / .3, 1, .8); xl(2, PT(-1, 6, -3), 0x2a6aff, 22, 14);
-  show(KANISTER, -3.2, 3.2, -1.4, .3, .55); POST.push(() => { const h = hp(emma); cam([h.x - 1.2, h.y + 4.2, h.z + .4], [h.x - .6, h.y, h.z], 46); }); sh(V(0, 0, -3), 15); }, [[.1, 'sniff', .5], [.2, 'pour', .2]]);
+shot(wt('die', 1, 165.6) - .02, 'Z', null, L => { gasse(L); TINT = 'rgba(20,70,200,.34)'; DARK = .2; put(emma, 30, 0, 3, PI - .3); act(emma, L, { aRx: 2.3, aRz: -.55, aRe: 2.5, headX: .1 }, 'sad', { mouth: 'grimace', eyes: 'closed' }); show(KANISTER, 27.6, 0, 4.4, .5, 1.2); badge('red', 'BENZIN', W / 2, H * .2, (L.T - wt('Benzin')) / .3, 1, .8); xl(2, PT(-1, 6, -3), 0x2a6aff, 22, 14);
+  xl(2, PT(29, 8, 0), 0x2a6aff, 22, 14); cm([29.4, 4.6, -2.4, 29, 4.2, 3.4, 42], [29.4, 4.6, -1.6, 29, 4.2, 3.4, 40], L.k); sh(V(29, 0, 3), 15); }, [[.1, 'sniff', .5], [.2, 'pour', .2]]);
 // 137 «Ich hielt Emmas Hand.» las manos entrelazadas bajo la lona azul
-shot(wt('Ich', 1, 166.4) - .02, 'C', null, L => { gasse(L); RUDI_AT(L, false); bedLie(L); TINT = 'rgba(20,70,200,.3)'; DARK = .2; xl(2, PT(-1, 6, -3), 0x2a6aff, 22, 14);
-  actuar(tim, 0, [[0, { aLx: .2, aRx: .2, aRz: -.5, aLz: .25 }]], { T: L.T, weight: false }); actuar(emma, 0, [[0, { aLx: .2, aRx: .2, aLz: -.5, aRz: .25 }]], { T: L.T, weight: false }); POST.push(() => { const a = tim.aR.hand.getWorldPosition(V(0, 0, 0)), b = emma.aL.hand.getWorldPosition(V(0, 0, 0)); const m = a.clone().lerp(b, .5); cam([m.x + .2, m.y + 4.6, m.z + .4], [m.x, m.y, m.z], 42 - L.k * 3); }); sh(V(0, 0, -3), 12); }, [[.1, 'heartbeat', .6]]);
+shot(wt('Ich', 1, 166.4) - .02, 'C', null, L => { gasse(L); TINT = 'rgba(20,70,200,.34)'; DARK = .2; put(tim, 29.2, 0, 3, PI); put(emma, 31.4, 0, 3, PI); act(tim, L, { aLx: .25, aLz: -.35, aLe: .2 }, 'fear'); act(emma, L, { aRx: .25, aRz: -.35, aRe: .2 }, 'fear'); xl(2, PT(30, 6, -1), 0x2a6aff, 22, 14);
+  POST.push(() => { const a = tim.aL.hand.getWorldPosition(V(0, 0, 0)), b = emma.aR.hand.getWorldPosition(V(0, 0, 0)); const m = a.clone().lerp(b, .5); cam([m.x + .4, m.y + 2.6, m.z - 8.5], [m.x, m.y + 1.4, m.z], 42 - L.k * 3); }); sh(V(30, 0, 3), 12); }, [[.1, 'heartbeat', .6]]);
 // 138 «Durch ein Loch in der Plane» por un agujero de la lona: la calle nevada de noche
 shot(wt('Durch', 1, 167.4) - .02, 'I', null, L => { gasse(L, { fog: .01 }); show(RG2, 20, 0, 3.4, PI / 2); show(RG3, 34, 0, -3, PI / 2);
   FX2D.push(c => { c.save(); c.fillStyle = 'rgba(14,40,120,.97)'; c.beginPath(); c.rect(0, 0, W, H); const r = W * (.3 + L.k * .04); c.moveTo(W / 2 + r, H * .42); for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.283, rr = r * (1 + Math.sin(i * 5.3) * .07); c.lineTo(W / 2 + Math.cos(a) * rr, H * .42 + Math.sin(a) * rr * 1.1); } c.fill('evenodd'); c.restore(); });
@@ -76,7 +75,7 @@ shot(wt('die', 1, 175.8) - .02, 'S', null, L => { kellerS(L, { bulb: 150 }); put
 // 145 «Hinten ein alter Heizkessel.» la caldera vieja con la portezuela al rojo
 shot(wt('Hinten', 1, 177.5) - .02, 'Z', null, L => { kellerS(L); xl(2, PT(KEX - 8, 2.4, -6.6), 0xff6a1a, 18 + Math.sin(L.T * 13) * 4, 12); cm([KEX + 2, 6, 3, KEX - 8, 4.4, -10, 44], [KEX + 1.4, 6, 2, KEX - 8, 4.4, -10, 44], L.k); sh(V(KEX - 8, 0, -10), 15); }, [[0, 'fire_crackle', .4], [.1, 'metal_creak', .3]]);
 // 146 «Und vier Klappstühle,» cuatro sillas plegables, vacías, en fila; «4»
-shot(wt('Und', 1, 178.8) - .02, 'C', null, L => { kellerS(L); badge('big', '4', W / 2, H * .2, (L.T - wt('vier', 1, 178.9)) / .3); cm([KEX, 7, 12, KEX, 3.4, 5, 50], [KEX, 6.6, 11.4, KEX, 3.4, 5, 50], L.k); sh(V(KEX, 0, 5), 20); }, [[.1, 'chair_roll', .3], [.2, 'ding_soft', .4]]);
+shot(wt('Und', 1, 178.8) - .02, 'C', null, L => { kellerS(L); badge('big', '4', W / 2, H * .2, (L.T - wt('vier', 1, 178.9)) / .3); kellerS(L, { bulb: 170 }); cm([KEX, 9.4, 11.6, KEX, 2.8, 4, 54], [KEX, 9, 11.2, KEX, 2.8, 4, 54], L.k); sh(V(KEX, 0, 5), 20); }, [[.1, 'chair_roll', .3], [.2, 'ding_soft', .4]]);
 // 147 «schon in einer Reihe aufgestellt.» travelling lateral a lo largo de las cuatro sillas perfectamente alineadas
 shot(wt('schon', 1, 179.7) - .02, 'W', null, L => { kellerS(L, { bulb: 160 }); cm([KEX - 9, 5, 11.5, KEX - 5, 3, 5, 44], [KEX + 9, 5, 11.5, KEX + 5, 3, 5, 44], L.k, x => x); sh(V(KEX, 0, 5), 20); }, [[0, 'tension_str', .4]]);
 // 148 «Als hätte er gewusst, dass wir kommen.» Tim mira las sillas y entiende algo; zoom lento
@@ -86,7 +85,7 @@ shot(wt('Seid') - .02, 'S', null, L => { kellerS(L, { bulb: 80 }); put(rudi, KEX
   badge('tag', 'LEISE', W / 2, H * .17, (L.lt - .1) / .3); cm([KEX + 3, 4, 12, KEX + 9.5, 9.4, 4, 48], [KEX + 3.4, 4.2, 11.6, KEX + 9.5, 9.6, 4, 46], L.k); sh(V(KEX + 9, 0, 3), 20); }, [[.05, 'chist', .5]]);
 // 150 «und schloss die Kellertür.» la trampilla baja y corta la luz de golpe
 shot(wt('und', 1, 183.4) - .02, 'C', 'punch', L => { kellerS(L, { bulb: 80 }); const k = easeIn(clamp(L.lt / .3)); KE.hatch.rotation.x = -1.4 * (1 - k); xl(2, PT(KEX + 9.5, 16, -6), 0xffd8a0, 40 * (1 - k), 20); seated(L, { up: true });
-  cm([KEX + 1, 4.2, 12, KEX, 6.4, 4, 50], [KEX + 1, 4.2, 11.6, KEX, 6.4, 4, 50], L.k); sh(V(KEX, 0, 3), 25); }, [[.28, 'door_slam', .8]]);
+  cm([KEX + 9, 6.6, 11.6, KEX - 2, 5.6, 5, 48], [KEX + 8.4, 6.6, 11.2, KEX - 2, 5.6, 5, 46], L.k); sh(V(KEX, 0, 3), 25); }, [[.28, 'door_slam', .8]]);
 // 151 «Dann heulte die Sirene über die ganze Stadt.» el pueblo entero bajo la nieve; la sirena aúlla; todas las luces de búsqueda
 shot(wt('Dann', 1, 184.3) - .02, 'Z', null, L => { gasse(L, { fog: .006 }); MG.SI.head.rotation.y = L.T * 3; POST.push(() => { for (let j = 0; j < 5; j++) beam(PT(-80 + j * 40, 26, 40), PT(-60 + j * 30 + Math.sin(L.T + j) * 20, 0, -10), .35, 1.2); });
   cm([0, 46, 30, 0, 4, -24, 56], [0, 50, 32, 0, 4, -24, 56], L.k); sh(V(0, 0, -10), 90); }, [[0, 'siren', 1]]);
@@ -96,7 +95,7 @@ shot(wt('Lang', 1, 185.9) - .02, 'S', null, L => { gasse(L); MG.SI.head.rotation
 shot(wt('Die', 1, 186.7) - .02, 'B', null, L => { gasse(L, { fog: .009 }); const k = clamp(L.lt / .8); setSky([.012, .016, .04], [lerp(.12, .03, k), lerp(.06, .04, k), lerp(.12, .09, k)], [lerp(.5, .1, k), lerp(.16, .1, k), lerp(.1, .15, k)]); DARK = k * .25;
   cm([30, 4, 4, -40, 12, -60, 50], [30, 4, 4, -40, 12, -60, 50], L.k); sh(V(0, 0, -10), 60); }, [[0, 'wind_howl', .5]]);
 // 154 «Direkt über uns hörte ich ein Schloss zuschnappen.» la familia mira hacia la trampilla, aterrada
-shot(wt('Direkt') - .02, 'W', null, L => { kellerS(L, { bulb: 110 }); seated(L, { up: true }); cm([KEX + 1, 3.4, 12, KEX, 6, 4, 50], [KEX + 1, 3.6, 11.5, KEX, 6.2, 4, 50], L.k); sh(V(KEX, 0, 5), 20); }, [[.6, 'metal_creak', .4]]);
+shot(wt('Direkt') - .02, 'W', null, L => { kellerS(L, { bulb: 110 }); seated(L, { up: true }); cm([KEX + 9, 6.6, 11.6, KEX - 2, 5.6, 5, 48], [KEX + 8.4, 6.6, 11.2, KEX - 2, 5.6, 5, 46], L.k); sh(V(KEX, 0, 5), 20); }, [[.6, 'metal_creak', .4]]);
 // 155 «Klick.» el candado se cierra en primer plano
 shot(wt('Klick') - .02, 'C', 'punch', L => { kellerS(L, { bulb: 60 }); KE.hatch.updateMatrixWorld(true); const p = KE.hatch.localToWorld(V(0, .4, 1.6)); show(SCHLOSS, p.x, p.y + .5, p.z, 0, 1.4); SCHLOSS.shackle.position.y = L.lt > .05 ? .2 : .38; TINT = 'rgba(10,10,30,.3)'; xl(2, p.clone().add(V(1, 3, 2)), 0xffd8a0, 20, 10);
   cam([p.x + 1.6, p.y + 1.6, p.z + 2.6], [p.x, p.y + .5, p.z], 36); sh(V(KEX + 9, 0, -6), 10); }, [[.03, 'cerrojo', 1]]);
@@ -104,11 +103,11 @@ shot(wt('Klick') - .02, 'C', 'punch', L => { kellerS(L, { bulb: 60 }); KE.hatch.
 shot(wt('Papa', 1, 189.7) - .02, 'S', null, L => { kellerS(L, { bulb: 110 }); seated(L, { skip: papa, up: false }); const p = wpos(KE.CH[0]); const k = easeOut(clamp(L.lt / .4)); put(papa, p.x, lerp(sitY(papa, 2.5), 0, k), p.z + .2, 0); actuar(papa, 0, [[0, k < 1 ? sitPose({ lLx: 1.5 * (1 - k), rLx: 1.5 * (1 - k), lLk: 1.5 * (1 - k), lRk: 1.5 * (1 - k) }) : { headX: -.4, aLz: .1 }]], { T: L.T }); cara(papa, L.T, { expr: 'fear', mouth: 'o' });
   cm([KEX - 2, 5.6, 12, KEX - 5, 5.4, 5, 48], [KEX - 2.4, 5.6, 11.5, KEX - 5, 5.4, 5, 48], L.k); sh(V(KEX, 0, 5), 20); }, [[.05, 'chair_roll', .5]]);
 // 157 «Keiner sagte ein Wort.» los cuatro inmóviles, solo el vaho y el zumbido de la bombilla
-shot(wt('Keiner', 1, 190.5) - .02, 'B', null, L => { kellerS(L, { bulb: 110 }); seated(L, { expr: 'fear', shiver: .8 }); cm([KEX, 5, 12, KEX, 4.4, 5, 52], [KEX, 5, 11.4, KEX, 4.4, 5, 50], L.k); sh(V(KEX, 0, 5), 20); }, [[0, 'hum_low', .5]]);
+shot(wt('Keiner', 1, 190.5) - .02, 'B', null, L => { kellerS(L, { bulb: 110 }); seated(L, { expr: 'fear', shiver: .8 }); cm([KEX + 9, 6.6, 11.6, KEX - 2, 5.6, 5, 48], [KEX + 8.4, 6.6, 11.2, KEX - 2, 5.6, 5, 46], L.k); sh(V(KEX, 0, 5), 20); }, [[0, 'hum_low', .5]]);
 // 158 «Durch die Dielen hörten wir Rudi hin und her laufen.» la luz entra por las rendijas del techo; una sombra pasa de un lado a otro
 shot(wt('Durch', 1, 191.7) - .02, 'W', null, L => { kellerS(L, { bulb: 60 }); steps(L, KEX + Math.sin(L.T * 1.8) * 9); DARK = .1; cm([KEX, 4, 10, KEX, 13, 0, 56], [KEX + 1, 4, 10, KEX + 1, 13, 0, 56], L.k); sh(V(KEX, 0, 0), 20); }, [[0, 'pasos_madera', .7], [.6, 'pasos_madera', .6], [1.2, 'wood_creak', .5]]);
 // 159 «Dann blieb er genau über unseren Köpfen stehen,» la sombra se para justo encima; caen motas de polvo
-shot(wt('Dann', 1, 194.1) - .02, 'Z', 'slow', L => { kellerS(L, { bulb: 60 }); steps(L, KEX + lerp(6, 0, easeOut(clamp(L.lt / .6)))); seated(L, { up: true, shiver: 1 }); cm([KEX, 3, 12, KEX, 9, 3, 50], [KEX, 3.2, 11.4, KEX, 9.4, 3, 46], L.k); sh(V(KEX, 0, 5), 20); }, [[0, 'pasos_madera', .6], [.6, 'wood_creak', .6]]);
+shot(wt('Dann', 1, 194.1) - .02, 'Z', 'slow', L => { kellerS(L, { bulb: 60 }); steps(L, KEX + lerp(6, 0, easeOut(clamp(L.lt / .6)))); seated(L, { up: true, shiver: 1 }); cm([KEX, 3.4, 11.8, KEX, 7, 3, 54], [KEX, 3.6, 11.2, KEX, 7.4, 3, 50], L.k); sh(V(KEX, 0, 5), 20); }, [[0, 'pasos_madera', .6], [.6, 'wood_creak', .6]]);
 // 160 «und wir hörten es.» primer plano de Tim mirando al techo
 shot(wt('und', 1, 196) - .02, 'C', null, L => { kellerS(L, { bulb: 90 }); seated(L, { up: true }); POST.push(() => onFace(tim, 4.2, -1.2, .4, 40, L.k, 3.8)); sh(V(KEX, 0, 5), 15); }, [[0, 'heartbeat', .7]]);
 // 161 «Das Piepen einer Telefonnummer.» arriba, en la cocina a oscuras: el pulgar de Rudi marca en el móvil
@@ -121,7 +120,7 @@ shot(wt('Dann', 1, 198) - .02, 'Z', 'slow', L => { stubeS(L, { h: .1, fill: 3 })
 shot(wt('Ich', 1, 199.4) - .02, 'C', null, L => { stubeS(L, { h: .1, fill: 3 }); TINT = 'rgba(10,16,40,.35)'; put(rudi, STX, 0, 2, PI); act(rudi, L, { aRx: 2.35, aRz: -.6, aRe: 2.55, headZ: .14 }, 'smug'); talk(rudi, L.T, L.t0, L.t1, 'smug'); inHand(HANDY, rudi, 'R', [0, -1.15, .3], [0, PI / 2, 0], 1.1);
   POST.push(() => xl(2, wpos(HANDY).add(V(0, -.6, -1)), 0xa8c8ff, 18, 10)); onFace(rudi, 3.9, -.8, .1, 38, L.k, 3.6); sh(V(STX, 0, 2), 15); }, [[0, 'braam_short', .5]]);
 // 164 «Im Keller.» abajo: Emma abraza a Tim; los cuatro miran hacia arriba
-shot(wt('Im', 1, 200) - .02, 'S', null, L => { kellerS(L, { bulb: 90 }); seated(L, { up: true, shiver: 1.2 }); const pe = wpos(KE.CH[2]), pt = wpos(KE.CH[3]); cm([(pe.x + pt.x) / 2, 5.2, 11.8, (pe.x + pt.x) / 2, 5.6, 5, 40], [(pe.x + pt.x) / 2, 5.2, 11.2, (pe.x + pt.x) / 2, 5.8, 5, 38], L.k); sh(V(KEX, 0, 5), 15); }, [[0, 'gasp', .6]]);
+shot(wt('Im', 1, 200) - .02, 'S', null, L => { kellerS(L, { bulb: 90 }); seated(L, { up: true, shiver: 1.2 }); cm([KEX + 10, 6, 11.4, KEX + 2, 5.8, 5, 40], [KEX + 9.6, 6, 11, KEX + 2, 5.8, 5, 38], L.k); sh(V(KEX, 0, 5), 15); }, [[0, 'gasp', .6]]);
 // 165 «Bringt die Hunde.“» fuera: perros y cazadores corren en la nieve bajo los focos hacia la casa de Rudi; zoom lento y negro
 shot(wt('Bringt') - .02, 'B', 'slow', L => { gasse(L, { fog: .011 }); HUNDE.forEach((h, i) => { show(h, 22 - L.lt * 8 + Math.sin(i) * 2, 0, -2 + i * 2.6, -PI / 2); h.legs.forEach((l, j) => l.rotation.x = Math.sin(L.T * 16 + j * 1.6 + i) * .7); h.headG.rotation.x = .1; });
   hunters(L, 32, 0, 10, 171, { ry: -PI / 2, r0: 2, r1: 8, face: PT(-60, 0, 0), beams: 6, gap: 0 }); show(RG2, 46, 0, 3.4, -PI / 2); RG2.spots.forEach(s => s.material.emissiveIntensity = 3.4); POST.push(() => RG2.spots.forEach((s, j) => { const p = wpos(s); beam(p, p.clone().add(V(-40, -6, (j - 1.5) * 7)), .35, .9); }));

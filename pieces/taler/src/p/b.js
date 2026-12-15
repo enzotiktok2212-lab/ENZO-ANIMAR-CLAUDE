@@ -60,7 +60,7 @@ shot(wt('als', 1, 59.4) - .02, 'R', null, L => { gasse(L); crowdAt(L, 0, -3, 10,
   orb(L.k, PT(0, 4, -3), null, [20, .5, .12, 50], [17, .25, .12, 50]); sh(V(0, 0, -3), 30); }, [[0, 'party_horn', .6], [.1, 'kids_laugh', .4]]);
 // 51 «Frau Winter von nebenan» la vecina mayor sale de su casa con una tarta en las manos, despacio por la nieve
 shot(wt('Frau') - .02, 'S', null, L => { gasse(L); put(winter, 18 - L.lt * 2.2, 0, -12, -PI / 2 - .3); act(winter, L, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.2, aRz: -.2, aLe: .8, aRe: .8, ...walkP(L.T * .7, 0), aLx: 1.3, aRx: 1.3 }]], 'sad'); inHand(TORTE, winter, 'R', [-.9, -1.6, 1.3], [0, 0, 0], .6); breath(winter, L.T);
-  POST.push(() => onBody(winter, 15, .7, .12, 42, L.k, 13)); sh(V(16, 0, -12), 25); }, [[0, 'steps_snow', .5]]);
+  POST.push(() => onBody(winter, 15, 1.2, .12, 42, L.k, 13)); sh(V(16, 0, -12), 25); }, [[0, 'steps_snow', .5]]);
 // 52 «brachte uns eine Torte.» se la da a Mama en el porche; Mama sonríe forzada
 shot(wt('brachte') - .02, 'W', null, L => { gasse(L); put(winter, 1.6, 0, -11.4, PI - .5); put(mama, -.6, 1.75, -14.6, .4); act(winter, L, { aLx: 1.5, aRx: 1.5, aLz: -.2, aRz: -.2, aLe: .5, aRe: .5, lean: .1 }, 'sad'); act(mama, L, { aLx: 1.4, aRx: 1.4, aLz: -.25, aRz: -.25, aLe: .6, aRe: .6 }, 'worried', { mouth: 'smile' });
   show(TORTE, .4, 4.2, -12.9, 0, .7); cm([7, 6, -6, .3, 4.8, -13, 44], [6.4, 6.2, -6.8, .3, 4.8, -13, 44], L.k); sh(V(0, 0, -12), 20); }, [[.1, 'plate_slide', .4]]);
@@ -69,7 +69,7 @@ shot(wt('Darauf', 1, 62.5) - .02, 'I', null, L => { stubeS(L); show(TORTE, STX +
 // 54 «Herzlichen Glückwunsch.» se lee «Herzlichen Glückwunsch»
 shot(wt('Herzlichen') - .02, 'Z', null, L => { stubeS(L); show(TORTE, STX + 6, 4.6, -2, .1, 1); cm([STX + 6, 11, -.4, STX + 6, 6.2, -2.1, 32], [STX + 6, 10.4, -.8, STX + 6, 6.2, -2.1, 30], L.k); badge('cyan', 'GLÜCKWUNSCH', W / 2, H * .2, (L.lt - .3) / .3, 1, .8); }, [[.1, 'ding_soft', .5]]);
 // 55 «Und darunter, ganz klein:» la cámara baja despacio hacia la letra diminuta
-shot(wt('Und', 1, 64.8) - .02, 'S', 'slow', L => { stubeS(L); show(TORTE, STX + 6, 4.6, -2, .1, 1); cm([STX + 6, 10, -.6, STX + 6, 6.2, -1.6, 28], [STX + 6, 8.2, -.6, STX + 6, 6.2, -1.6, 22], L.k); }, []);
+shot(wt('Und', 1, 64.8) - .02, 'S', 'slow', L => { stubeS(L, { fill: 8, h: .5 }); renderer.toneMappingExposure = .8; show(TORTE, STX + 6, 4.6, -2, .1, 1); cm([STX + 6, 11, .6, STX + 6, 6.33, -1.25, 30], [STX + 6, 9.6, .2, STX + 6, 6.33, -1.25, 27], L.k); }, []);
 // 56 «Tut mir leid.» Frau Winter, con los ojos húmedos, baja la mirada
 shot(wt('Tut') - .02, 'C', null, L => { gasse(L); put(winter, 1.6, 0, -11.4, PI - .3); act(winter, L, { headX: .35, aLx: .4, aRx: .4, aLz: -.3, aRz: -.3, aLe: 1.4, aRe: 1.4 }, 'sad', { mouth: 'frown' }); tears(winter, L.T); breath(winter, L.T);
   badge('blue', 'tut mir leid', W / 2, H * .2, (L.lt - .05) / .25, 1, .7); onFace(winter, 4.6, -.2, .5, 40, L.k, 4); sh(V(1.6, 0, -11), 15); }, [[0, 'sad_tone', .6], [.1, 'sniff', .4]]);
@@ -79,13 +79,13 @@ shot(wt('Dann', 1, 66.7) - .02, 'W', null, L => { gasse(L); put(graf, 8 - L.lt *
   crowdAt(L, 6, 0, 10, 4.5, 12, 81, { mode: 'stare', face: PT(6, 4, -2), gap: .9 }); badge('tag', 'BÜRGERMEISTER GRAF', W / 2, H * .17, (L.T - wt('Graf')) / .3); POST.push(() => onBody(graf, 15, -.6, .02, 42, L.k, 13)); sh(V(6, 0, -2), 30); }, [[0, 'steps_heavy', .6], [.1, 'murmur', .4]]);
 // 58 «unsere Einfahrt hoch» sube por la entrada de los Brandt, junto al coche familiar
 shot(wt('unsere', 1, 67.8) - .02, 'S', null, L => { gasse(L); put(graf, -11, 0, -6.4 - L.lt * 3, PI); act(graf, L, walkP(L.T * .8, 0), 'smug'); breath(graf, L.T);
-  cm([-6.5, 4.6, -23, -11, 4.6, -7, 46], [-6.8, 4.6, -22, -11, 4.8, -9, 44], L.k); sh(V(-11, 0, -10), 25); }, [[0, 'steps_snow', .6]]);
+  cm([-3, 5.8, -13, -11, 4.8, -8, 46], [-3.4, 5.8, -12.6, -11, 4.8, -9, 44], L.k); sh(V(-11, 0, -10), 25); }, [[0, 'steps_snow', .6]]);
 // 59 «und zog die Lostrommel auf einem kleinen Anhänger» tira de la barra del remolque con el bombo detrás
 shot(wt('und', 1, 68.7) - .02, 'Z', null, L => { gasse(L); put(graf, -11, 0, -8.6 - L.lt * 2.2, PI); act(graf, L, { ...walkP(L.T * .8, 0), aRx: .5, aRz: -.2, aRe: .3, lean: .18 }, 'determined'); show(TROMMEL, -11, 0, -1.6 - L.lt * 2.2, PI, .85); TROMMEL.drum.rotation.x = L.lt * .4;
   cm([-2, 9, 6, -11, 5, -4, 48], [-3, 9.4, 4.6, -11, 5, -5.5, 48], L.k); sh(V(-11, 0, -4), 30); }, [[0, 'wheels', .6], [.1, 'rattle', .4]]);
 // 60 «hinter sich her.» de frente, Graf llega tirando, el remolque rechina en la nieve
-shot(wt('kleinen', 1, 69.9) - .02, 'R', null, L => { gasse(L); put(graf, -11, 0, -11.2 - L.lt * 1.8, PI); act(graf, L, { ...walkP(L.T * .8, 0), aRx: .5, aRe: .3, lean: .18 }, 'smug', { mouth: 'grin' }); show(TROMMEL, -11, 0, -4.2 - L.lt * 1.8, PI, .85);
-  badge('tag', 'ANHÄNGER', W / 2, H * .17, (L.lt - .15) / .3); cm([-16.5, 3.4, -21, -11, 5.2, -9, 48], [-16, 3.6, -20, -11, 5.4, -10, 46], L.k); sh(V(-11, 0, -10), 25); }, [[0, 'metal_creak', .5]]);
+shot(wt('kleinen', 1, 69.9) - .02, 'R', null, L => { gasse(L); put(graf, -11, 0, -8.6 - L.lt * 1.4, PI); act(graf, L, { ...walkP(L.T * .8, 0), aRx: .5, aRe: .3, lean: .18 }, 'smug', { mouth: 'grin' }); show(TROMMEL, -11, 0, -1.6 - L.lt * 1.4, PI, .85);
+  badge('tag', 'ANHÄNGER', W / 2, H * .17, (L.lt - .15) / .3); cm([-3, 5, -13, -11, 4.8, -9.4, 46], [-3.2, 5, -12.6, -11, 4.8, -9.6, 44], L.k); sh(V(-11, 0, -10), 25); }, [[0, 'metal_creak', .5]]);
 // 61 «Für die Kameras» fotógrafos con flashes
 shot(wt('Für', 1, 71.4) - .02, 'F', null, L => { gasse(L); const ph = [EX[20], EX[21], EX[22]]; ph.forEach((c, i) => { put(c, -4 + i * 4, 0, -2.5 + Math.abs(i - 1), PI + (i - 1) * .3); act(c, L, { aLx: 1.6, aRx: 1.6, aLz: -.3, aRz: -.3, aLe: 1.6, aRe: 1.6, headX: .1 }, 'neutral'); inHand(KAMERA[i], c, 'R', [-.5, -1.1, .9], [0, 0, 0], 1); });
   const fl = [.1, .4, .7].some(t => L.lt > t && L.lt < t + .06); if (fl) grade.uniforms.flash.value = .35; xl(2, PT(0, 6, -1), 0xffffff, fl ? 60 : 0, 30);
@@ -114,7 +114,7 @@ shot(wt('Papa', 1, 79.7) - .02, 'C', null, L => { gasse(L); put(papa, 0, 0, -9.4
   POST.push(() => glowAt(wpos(TALER), 80)); onFace(papa, 5, -.8, .6, 40, L.k, 4.3); sh(V(0, 0, -9), 15); }, [[.1, 'heartbeat', .5]]);
 // 69 «„Warum sagen dann alle,» Papa levanta la vista hacia Graf (por encima del hombro de Graf)
 shot(wt('Warum') - .02, 'S', null, L => { gasse(L); put(papa, -1.6, 0, -9.0, PI / 2 - .3); put(graf, 1.6, 0, -8.6, -PI / 2 + .3); act(papa, L, { aRx: 1.0, aRe: 1.0, aLx: .5, aLz: .3, aLe: 1 }, 'worried'); talk(papa, L.T, L.t0, L.t1, 'worried'); act(graf, L, {}, 'smug');
-  POST.push(() => { const h = hp(papa); cam([h.x + 7, h.y + .2, h.z + 3.4], [h.x, h.y - 1, h.z], 40); }); sh(V(0, 0, -8), 20); }, []);
+  POST.push(() => { const h = hp(papa); cam([h.x + 2.4, h.y + .2, h.z + 8], [h.x, h.y - 1, h.z], 42); }); sh(V(0, 0, -8), 20); }, []);
 // 70 «dass ihn bekommt, wer uns fängt?“» primer plano de Papa; Emma se agarra a su pierna
 shot(wt('dass', 1, 82) - .02, 'Z', null, L => { gasse(L); put(papa, -1.6, 0, -9.0, PI / 2 - .3); put(emma, -2.6, 0, -7.4, PI / 2); act(papa, L, { aRx: 1.0, aRe: 1.0, aLx: .6, aLz: .3, aLe: 1 }, 'fear'); talk(papa, L.T, L.t0, L.t1, 'fear'); act(emma, L, { aLx: 1.3, aRx: 1.3, aLz: -.3, aRz: -.3, aLe: 1, aRe: 1 }, 'fear');
   onBody(papa, 11, .5, .1, 42, L.k, 9.5, .4); sh(V(-2, 0, -8), 20); }, [[.1, 'tension_str', .4]]);
@@ -123,7 +123,7 @@ shot(wt('Der', 1, 83.6) - .02, 'B', 'slow', L => { gasse(L); put(graf, 1.6, 0, -
 // 72 «„Weil ihn keiner freiwillig hergibt,» Graf habla con calma; detrás, Krause enrolla su red
 shot(wt('Weil') - .02, 'W', null, L => { gasse(L); put(graf, 1.6, 0, -8.6, -PI / 2 + .3); act(graf, L, { aRx: .8, aRz: .2, aRe: 1.2 }, 'smug'); talk(graf, L.T, L.t0, L.t1, 'smug');
   put(krause, 7, 0, -3.5, -PI / 2 - .6); act(krause, L, { aLx: 1.3, aRx: 1.3, aLz: -.2, aRz: -.2, aLe: 1, aRe: 1 }, 'sus', { mouth: 'grin' }); NET.visible = true; NET.position.set(6.2, 4.2, -2.6); NET.rotation.set(0, -PI / 2, 0); NET.scale.setScalar(.35);
-  cm([-6, 5.4, -5, 3, 4.6, -6.5, 44], [-5.4, 5.4, -5.6, 3, 4.6, -6.5, 44], L.k); sh(V(4, 0, -6), 25); }, []);
+  onFace(graf, 7, -.4, 2.2, 46, L.k, 6.2); sh(V(4, 0, -6), 25); }, []);
 // 73 «solange er noch rennen kann.“» Graf hace con dos dedos un gesto de correr
 shot(wt('solange') - .02, 'C', null, L => { gasse(L); put(graf, 1.6, 0, -8.6, -PI / 2 + .3); act(graf, L, { aRx: 1.4 + Math.sin(L.T * 14) * .12, aRz: -.2, aRe: .9 }, 'smug', { mouth: kitLips(L.T, spoken(L.t0, L.t1)) || 'grin' }); badge('red', 'RENNEN', W / 2, H * .2, (L.T - wt('rennen')) / .3, 1, .8);
   onBody(graf, 11, .2, .1, 42, L.k, 9.5); sh(V(1.6, 0, -8.6), 20); }, [[.3, 'evil_laugh', .3]]);
@@ -131,7 +131,7 @@ shot(wt('solange') - .02, 'C', null, L => { gasse(L); put(graf, 1.6, 0, -8.6, -P
 shot(wt('Alle', 1, 87) - .02, 'F', null, L => { gasse(L); hofCrowd(L, 'laugh', 18, 97); cm([0, 7.4, -15, 0, 4.4, 3, 54], [1, 7.2, -14.4, 0, 4.4, 3, 54], L.k); sh(V(0, 0, -2), 40); }, [[0, 'laugh_m', .7], [.1, 'laugh_deep', .5], [.3, 'laugh_old', .5]]);
 // 75 «Papa wollte ihm den Taler zurückgeben,» Papa le tiende la moneda de vuelta
 shot(wt('Papa', 1, 88.2) - .02, 'S', null, L => { gasse(L); put(papa, -1.6, 0, -9.0, PI / 2 - .3); put(graf, 1.8, 0, -8.6, -PI / 2 + .3); act(papa, L, [[0, { aRx: .9, aRe: 1 }], [.3, { aRx: 1.55, aRe: .1, lean: .1 }]], 'worried'); act(graf, L, {}, 'smug');
-  inHand(TALER, papa, 'R', [0, -1.25, .4], [0, PI / 2, 0], .55); POST.push(() => glowAt(wpos(TALER), 60)); cm([0, 6.4, -15.5, 0, 5, -8.8, 46], [.6, 6.2, -15, 0, 5, -8.8, 46], L.k); sh(V(0, 0, -8), 20); }, [[.3, 'cloth', .4]]);
+  inHand(TALER, papa, 'R', [0, -1.25, .4], [0, PI / 2, 0], .55); POST.push(() => glowAt(wpos(TALER), 60)); cm([0, 6.2, -1, 0, 5, -8.8, 46], [.6, 6, -1.8, 0, 5, -8.8, 46], L.k); sh(V(0, 0, -8), 20); }, [[.3, 'cloth', .4]]);
 // 76 «aber der Bürgermeister steckte beide Hände in die Taschen.» Graf mete las manos en los bolsillos del abrigo
 shot(wt('aber', 1, 89.8) - .02, 'Z', null, L => { gasse(L); put(graf, 1.8, 0, -8.6, -PI / 2 + .5); act(graf, L, [[0, { aLx: .6, aRx: .6 }], [.4, { aLx: -.15, aRx: -.15, aLz: .22, aRz: .22, aLe: .7, aRe: .7, lean: -.06 }]], 'smug', { mouth: 'grin' });
   POST.push(() => { const p = graf.root.position; cam([p.x - 6.5, 4.2, p.z + 6], [p.x, 3.8, p.z], 42); }); sh(V(1.8, 0, -8.6), 20); }, [[.4, 'cloth', .5]]);
