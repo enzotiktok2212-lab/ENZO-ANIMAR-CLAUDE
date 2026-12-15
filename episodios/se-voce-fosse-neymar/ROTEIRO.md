@@ -7,7 +7,14 @@ pessoas com quem se juntou; palavras de causalidade, mini-ganchos, **promessa do
 em várias partes; nada que repita. Voz: Will (ElevenLabs v3), gerada pelo usuário.
 ~800 palavras faladas ≈ 4 min 45 s brutos → ~4 min 25–35 s depois de cortar silêncios (o Epstein tinha 805 → 284 s).
 
-## v2 (2026-12-15) — versão curta, a que vale
+## v3 (2026-12-15) — a que vale
+O usuário perguntou se era mesmo interessante pra qualquer pessoa: saíram as partes planas («a família divide um
+quarto», a lista «jatinho, helicóptero, mansão») e entraram os momentos que todo mundo lembra, alongando só os
+relevantes: **remontada 6 a 1 contra o PSG** (Champions, 08/03/2017: 3 gols a partir dos 88', ele fez 2 e deu o
+passe do 6º) ligada por causalidade à compra pelo PSG («compra você»), **iguala o Pelé / Croácia empata faltando
+3 minutos**, e **dois gols do Haaland** na última Copa. ~350 palavras ≈ 2 min brutos → ~1 min 50–55 s cortando silêncios.
+
+## v2 (2026-12-15) — versão curta
 O usuário quer **no máximo ~1 min 40–1 min 50 s (quase 2)** e muito interessante. `elevenlabs-completo.txt` agora tem
 ~307 palavras ≈ 1 min 50 s brutos → ~1 min 40–45 s depois de cortar silêncios. Ficaram só os beats mais fortes:
 promessa do final → dribla a morte → um quarto / Real Madrid aos 14 → Davi Lucca («guarda esse nome») → vértebra e
