@@ -11,3 +11,9 @@
   MetLife com bandeiras), serra na chuva, maternidade, sala de TV, sala de reunião em Paris, palácio no deserto, túnel.
 - Cenas: 13 ações, 69 planos de 1,3–2,0 s (média 1,7 s) cortados nas palavras; personagem sempre se mexendo (tronco +
   braços); ajoelhado (nyKneel) no fim prometido.
+- Som: tools/sfx_ney.py — 140 efeitos CC0 nas palavras (chute, rede, torcida, apito, caixa registradora, moedas, chuva,
+  derrapagem, osso, notificação…), transições com som; biblioteca em SFX_LIB (clone de free-sfx-download/sounds).
+  Música (src/score.js): pop por seções (sobe no Madrid/Santos, escuro em 2014, brilhante na virada e no PSG, triste no
+  6 a 0, final que sobe). Mix: tools/mix_dynamic.py (voz na frente, -14 LUFS).
+- Capa (tools/cover_ney.mjs): estádio à noite com flashes, ele segurando a placa NEYMAR, etiqueta € 222 MI, poucas notas,
+  título «A SUA VIDA SE VOCÊ FOSSE / NEYMAR» entre y 1280–1480.

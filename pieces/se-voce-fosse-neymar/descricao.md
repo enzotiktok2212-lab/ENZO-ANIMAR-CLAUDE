@@ -1,13 +1,10 @@
-# Descrição para publicar — «Se você fosse Lana Rhoades»
+A sua vida… se você fosse Neymar ⚽
 
-A sua vida… se você fosse Lana Rhoades 💗
+Driblou a morte com 4 meses, recusou o Real Madrid aos 14, custou 222 milhões de euros… e mesmo assim terminou chorando num gramado dos Estados Unidos.
 
-Presa aos 16, a atriz mais buscada do mundo aos 22 (na frente até da Mia Khalifa)… e diz que ganhou só uns 12 mil dólares. Hoje, aos 30, quem continua trabalhando é uma Lana de 19 feita por inteligência artificial.
+Ele fica ou para em 2027? 👇
 
-E você, o que teria feito no lugar dela? 👇
+#seVocêFosse #neymar #santos #futebol #curiosidades #biografia #animacao #fyp
 
-#seVocêFosse #lanarhoades #historia #curiosidades #biografia #animacao #fyp
-
----
-Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt, via "Free SFX Download") e Oculus Audio Pack 01 (CC BY 4.0).
-Música: composta para o vídeo (síntese no navegador).
+—
+Efeitos sonoros: BigSoundBank / Kenney / OpenGameArt (CC0), via Free SFX Download.

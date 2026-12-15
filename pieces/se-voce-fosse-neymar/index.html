@@ -9669,7 +9669,7 @@ scene('madrid', { z1: 0.95, z2: 1.25, ty: 900 }, (p, lt) => {
     setStadium(lt, { night: false, seed: 'rm', small: true, crowd: ['#ffffff', '#f4f4f2', '#7a3aa8'], calm: true, lights: false, ads: ['#f4f4f2', '#7a3aa8'] });
     const j = Math.abs(Math.sin(lt * 6)); hum(420, G + 40, 0.95, N2(NEY_KID, { arms: [[1.2 + j * 0.4, -0.4], [1.2 + j * 0.4, -0.4]], lean: sw(lt, 6, 0.08), mouth: 'smile', eyes: 'open', look: 0.2 })); cbBall(460, G - 80 - j * 260, 32, lt * 9);
     hum(820, G + 40, 1.0, P2(RMADRID, { arms: [[1.4 + Math.abs(Math.sin(lt * 12)) * 0.4, -1.8], [1.4 + Math.abs(Math.sin(lt * 12)) * 0.4, -1.8]], lean: sw(lt, 6, 0.05), mouth: 'smile', eyes: 'happy', flip: true, look: -0.3 }));
-    epCard('REAL MADRID', 540, 500, 64, pin(p), '#ffffff', '#7a3aa8'); fx(() => { ctx.save(); ctx.translate(150, 520); ctx.scale(0.9, 0.9); cbShape(cbP.rr(-80, -60, 160, 120, 14), '#ffd23f', { flat: true, shade: 0, lw: 5 }); cbText('14', 0, 30, 70, { color: CB.line }); ctx.restore(); });
+    epCard('REAL MADRID', 540, 500, 64, pin(p), '#ffffff', '#7a3aa8');
   } else if (P === 1 || P === 2) {   // an office in Santos: the director slides a fat envelope, the dad leans in, eyes wide
     lRoom('#e8e0d0', '#6a4a32', { pattern: 'panel', fy: 1240 }); cbFlagBR(860, 380, 0.5); cbTable(1180, 80, 1000, '#5a3a26');
     hum(230, G + 40, 1.0, P2(SANTOS_DIR, { arms: [[1.0, -0.2], 'hip'], lean: 0.12 + sw(lt, 4, 0.03), mouth: 'smirk', eyes: 'open', look: 0.4 }));
@@ -11053,7 +11053,7 @@ async function buildScore(sampleRate = 48000, part = 'mix', normIn = null) {
   }
   const claudeMotif = (t, notes, vel) => notes.forEach(([n, dt], i) => pluck(t + dt, nz(n), vel, -0.15 + i * 0.1, 0.6, 1300, 0.35));
   const childMotif = (t, notes, vel, bright = 5200, send = 0.3) => notes.forEach(([n, dt], i) => pluck(t + dt, nz(n), vel, 0.2 - i * 0.1, 0.32, bright, send));
-  // SCORE BODY (inside buildScore) for «Se você fosse Jeffrey Epstein»: a modern pop bed that follows the story.
+  // SCORE BODY (inside buildScore) for «Se você fosse Neymar»: a modern pop bed that follows the story.
   // 100 BPM in A minor, vi–IV–I–V (Am F C G); kick on 1 and 3, clap on 2 and 4, 8th hats, a plucked chord on the
   // off-beats, a glockenspiel riff (softer while the voice speaks). Sections: «dark» (the mistake → the videos
   // follow her: no hats, a low pad, a heartbeat kick), «sad» (the worst comes from home → Beirut: a pad only),
@@ -11061,7 +11061,7 @@ async function buildScore(sampleRate = 48000, part = 'mix', normIn = null) {
   const T = TIMELINE;
   to = 'm';
   const BT0 = (sc) => { const b = BEAT_SRC.find((x) => x[1] === sc); return b ? b[0] : 0; };
-  const S = { dark: [BT0('denuncia'), BT0('naove')], sad: [BT0('naove'), BT0('congresso')], up: [BT0('wexner'), BT0('denuncia')], up2: [BT0('brooklyn'), BT0('professor')], end: [BT0('meninas'), T.duration + 1] };
+  const S = { dark: [BT0('copa14'), BT0('virada')], sad: [BT0('seiszero'), BT0('copa26')], up: [BT0('virada'), BT0('catar')], up2: [BT0('madrid'), BT0('copa14')], end: [BT0('fecho'), T.duration + 1] };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
   const CH = [['A1', ['A3', 'C4', 'E4', 'A4']], ['F1', ['A3', 'C4', 'F4', 'A4']], ['C2', ['G3', 'C4', 'E4', 'G4']], ['G1', ['G3', 'B3', 'D4', 'G4']]];
