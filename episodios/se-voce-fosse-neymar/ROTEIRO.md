@@ -7,7 +7,16 @@ pessoas com quem se juntou; palavras de causalidade, mini-ganchos, **promessa do
 em várias partes; nada que repita. Voz: Will (ElevenLabs v3), gerada pelo usuário.
 ~800 palavras faladas ≈ 4 min 45 s brutos → ~4 min 25–35 s depois de cortar silêncios (o Epstein tinha 805 → 284 s).
 
-## Estrutura copiada da Mia (beat a beat)
+## v2 (2026-12-15) — versão curta, a que vale
+O usuário quer **no máximo ~1 min 40–1 min 50 s (quase 2)** e muito interessante. `elevenlabs-completo.txt` agora tem
+~307 palavras ≈ 1 min 50 s brutos → ~1 min 40–45 s depois de cortar silêncios. Ficaram só os beats mais fortes:
+promessa do final → dribla a morte → um quarto / Real Madrid aos 14 → Davi Lucca («guarda esse nome») → vértebra e
+7 a 1 («guarda esse número») → 222 milhões em mãos → luxo e Arábia (7 jogos, 1 gol, abre mão de ~R$ 390 milhões) →
+6 a 0 do Vasco («esse é o seu») + mensagem do Davi → última Copa, pênalti, chora como prometido → «foi o último drible?».
+Saíram: moicano, processo do Barcelona, trio com Messi/Suárez, ouro olímpico, memes/Gillette, Croácia/Pelé, cirurgia.
+As cenas da tabela abaixo que correspondem a esses beats continuam valendo; o ritmo de cortes fica ~1,2–1,5 s.
+
+## Estrutura copiada da Mia (v1, longa) (beat a beat)
 | Mia | Neymar |
 |---|---|
 | «A sua vida… se você fosse» | igual |
