@@ -17,3 +17,5 @@
   6 a 0, final que sobe). Mix: tools/mix_dynamic.py (voz na frente, -14 LUFS).
 - Capa (tools/cover_ney.mjs): estádio à noite com flashes, ele segurando a placa NEYMAR, etiqueta € 222 MI, poucas notas,
   título «A SUA VIDA SE VOCÊ FOSSE / NEYMAR» entre y 1280–1480.
+- Vídeo final 116,5 s, 1080x1920 30 fps: original renders/se-voce-fosse-neymar.mp4 (117 MB, fora do repo); cópia
+  comprimida (42 MB) + capa + descrição em episodios/se-voce-fosse-neymar/.
