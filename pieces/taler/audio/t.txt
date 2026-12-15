@@ -1,0 +1,99 @@
+[  0.00-  5.20] In dieser Stadt gewinnt jedes Jahr eine Familie den Glückstaler und danach jagt sie die ganze Stadt.
+[  5.72-  8.94] Um 7 Uhr klopft es, und vor unserer Haustür lag ein goldenes Kästchen.
+[  9.22- 11.42] Darauf stand Familie Brandt, ein Jahr Glück.
+[ 11.68- 13.42] Durchs Fenster sah ich Herrn Krause von gegenüber.
+[ 13.88- 17.94] Er lud ein riesiges Fang jetzt in seinen Fortranger, den stärksten Pickup der ganzen Straße.
+[ 18.28- 20.04] Er sah, dass ich ihn beobachtete und winkte.
+[ 20.24- 21.44] Ich bin Tim, ich bin 16.
+[ 22.12- 25.24] Das sind ich, meine kleine Schwester Emma, sie ist 9 und Mama und Papa.
+[ 25.60- 27.08] Wir wohnen im kleinsten Haus in der Mühlengasse.
+[ 27.58- 28.84] So funktioniert der Glückstaler.
+[ 28.84- 33.74] Jeden Dezember legt der Bürgermeister für jede Familie eine Holzkugel in eine große Lostrommel und dreht sie.
+[ 34.02- 36.00] Wessen Kugel herausrollt, bekommt den Taler.
+[ 36.28- 39.16] Und wer ihn bei Sonnenaufgang in der Hand hält, hat ein ganzes Jahr lang Glück.
+[ 39.58- 43.22] Jedes Los gewinnt, jede Ampel ist grün und am Ende des Jahres ist er Millionär.
+[ 43.82- 47.34] Aber von der Abendseerinne bis zur Morgenserinne darf jeder in der Stadt die Gewinner jagen.
+[ 47.74- 49.14] Wer sie fängt, behält den Taler.
+[ 49.38- 51.90] Noch nie hat es eine Familie bis zum Sonnenaufgang geschafft.
+[ 52.28- 54.90] Jedes Jahr kommt am Morgen jemand anderes mit dem Taler aus der Nacht.
+[ 55.26- 56.82] Letztes Jahr waren es die Hoffmanns.
+[ 56.82- 61.06] Ihr Haus steht immer noch zum Verkauf und das Schild davor ist voller Kratzspuren von Hundekrallen.
+[ 61.38- 65.12] Um elf stand die halbe Stadt in unserem Garten und jubelte, als wäre es ein Volksfest.
+[ 65.92- 67.76] Frau Winter von nebenan brachte uns eine Torte.
+[ 68.10- 70.20] Darauf stand in blauer Glasur herzlichen Glückwunsch.
+[ 70.36- 72.20] Und darunter, ganz klein, tut mir leid.
+[ 72.48- 77.08] Dann kam Bürgermeister Graf unsere Einfahrt hoch und zog die Lostrommel auf einem kleinen Anhänger hinter sich her.
+[ 77.44- 80.06] Für die Kameras schüttelte er Papa die Hand und gab ihm den Taler.
+[ 80.28- 82.10] Golden, warm und so groß wie ein Bierdeckel.
+[ 82.38- 84.10] Tragen sie ihn immer bei sich, sagte er.
+[ 84.34- 86.28] Wer ihn bei Sonnenaufgang hält, bekommt das Glück.
+[ 86.28- 87.60] Papa sah auf den Taler.
+[ 88.14- 90.40] Warum sagen dann alle, dass ihm bekommt, wer uns fängt?
+[ 91.04- 94.68] Der Bürgermeister lächelte, weil ihn keiner freiwillig hergibt, solange er noch rennen kann.
+[ 94.86- 95.64] Alle im Garten lachten.
+[ 95.96- 99.62] Papa wollte ihm den Taler zurückgeben, aber der Bürgermeister steckte beide Hände in die Taschen.
+[100.00-100.76] Kein Umtausch, Frank.
+[101.18-103.74] Als er die Trommel zum Gehen umdrehte, sah ich die Holzkugeln darin.
+[104.00-106.04] Jede Familie der Stadt hatte eine mit ihrem Namen.
+[106.36-107.58] Ich suchte die Kugel der Grafs.
+[107.82-108.38] Es gab keine.
+[108.64-109.40] Es gibt nie eine.
+[110.18-111.92] Die Familie des Bürgermeisters kann nie gewinnen.
+[112.18-113.46] Also kann sie auch nie gejagt werden.
+[113.46-117.16] Ihre Villa steht oben auf dem Hügel hinter einer Steinmauer mit zwei Wachen am Tor.
+[117.46-117.96] Das ganze Jahr.
+[118.22-121.12] Davor parkt ein schwarzer Mercedes der schönste Wagen der Stadt.
+[121.38-124.30] Um zwölf stellte die Polizei drei Streifenwagen quer über die Brücke.
+[124.60-125.92] Die einzige Straße aus der Stadt.
+[126.12-128.80] Im Stadtfunk hieß es, der Sender bleibe die ganze Nacht an.
+[129.00-130.42] Und wer uns sieht soll sich melden.
+[131.08-132.82] In Kaltenbach hat jeder Pickup ein Funkgerät.
+[133.10-134.04] Ich wollte in den Wald rennen.
+[134.22-135.10] Papa schüttelte den Kopf.
+[135.30-136.40] Im Wald suchen sie zuerst.
+[136.78-137.26] Jedes Jahr.
+[137.46-138.08] Dann kam Rudi.
+[138.34-139.92] Rudi Kessler ist Papas bester Freund.
+[140.08-140.96] Seid sie so alt waren wie ich?
+[141.12-142.46] Er hat mir das Autofahren beigebracht.
+[142.46-144.32] Auf der Veranda umarmte er Papa sehr lange.
+[144.80-145.90] Mein Keller, sagte er.
+[146.14-147.32] In meinem Keller sucht euch niemand.
+[147.64-149.00] Ihr bleibt unten bis zur Morgensierinnen.
+[149.16-151.10] Und ich schließe von oben ab, damit keiner reinkommt.
+[151.66-152.60] Papa hätte fast geweint.
+[153.28-154.74] Mama ging rein und fing an zu packen.
+[154.96-158.78] Aber während Papa das Auto belegt, fragte Rudi mich, wo Papa den Taler aufbewahrt.
+[158.94-161.08] Zehn Minuten später fragte er Mama genau dasselbe.
+[161.32-161.96] Ich sagte es Papa.
+[162.22-164.96] Papa sagte, Tim, ich kenne den Mann seit 25 Jahren.
+[165.20-166.48] Und damit war das Thema erledigt.
+[166.68-168.52] Um halb vier begann der Stadtfunk mit dem Countdown.
+[168.72-170.10] Noch eine Stunde bis Sonnenuntergang.
+[170.10-172.96] Autos fuhren langsam vorbei und starten in unsere Fenster.
+[173.28-174.84] Emma fragte, ob wir die Torte mitnehmen dürfen.
+[175.66-176.42] Mama sagte ja.
+[176.84-178.72] Um zehn nach vier lagen wir hinten in Rudi's Pickup.
+[178.96-180.84] Unter einer blauen Plane, die nach Benzin roch.
+[181.06-181.80] Ich hielt Emma's Hand.
+[182.16-184.58] Durch ein Loch in der Plane sah ich die Suchscheinwerfer angehen.
+[184.78-185.72] Ein Pickup nach dem anderen.
+[186.12-188.90] Rudi's Keller war kalt, mit einer einzigen Glühbirne an einer Schnur.
+[189.28-191.00] In den Regalen standen Dosen Maggi Ravioli.
+[191.26-192.88] Die einzigen, die Emma ohne Meckern ist.
+[193.22-194.32] Hinten ein alter Heizkessel.
+[194.58-196.58] Und vier Klappstühle schon in einer Reihe aufgestellt.
+[197.30-198.44] Als hätte er gewusst, dass wir kommen.
+[198.44-200.58] Seid leise, sagte Rudi und schloss die Keller-Tür.
+[200.80-203.00] Dann holte die Sirene über die ganze Stadt lang und tief.
+[203.20-203.74] Die Sonne war weg.
+[204.06-205.80] Direkt über uns hörte ich ein Schloss zuschnappen.
+[206.02-207.00] Klick, Papa stand auf.
+[207.28-208.00] Keiner sagte ein Wort.
+[208.48-210.70] Durch die Dielen hörten wir Rudi hin und herlaufen.
+[210.92-212.56] Dann blieb er genau über unseren Köpfen stehen.
+[212.74-213.34] Und wir hörten es.
+[213.62-214.80] Das Piepen einer Telefonnummer.
+[215.08-216.36] Dann seine Stimme ganz leise.
+[216.60-217.80] Ich hab sie im Keller.
+[218.22-218.84] Bringt die Hunde.
