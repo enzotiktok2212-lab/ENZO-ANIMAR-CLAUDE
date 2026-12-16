@@ -13,3 +13,13 @@ Mudanças em relação à referência: promessa do final logo na 1.ª frase; nom
 Quarteto Fantástico, Surfista Prateado, Doutor Estranho, Homem de Ferro) pra o público reconhecer; gancho de
 atualidade com o Robert Downey Jr. no filme de dezembro de 2026; pergunta final pra comentar.
 Texto de voz: `elevenlabs-completo.txt` (~600 palavras ≈ 3 min).
+
+## v2 (2026-12-16) — a que vale
+O usuário: o filme (*Vingadores: Doomsday*, estreia 18/12/2026) sai agora, então «neste dezembro chega aos cinemas»
+não encaixa; pediu resumir partes e falar do filme e de **como termina a vida dele**.
+- Saíram: Surfista Prateado, armadura do Homem de Ferro / tentar ser herói, «esse é o erro que vai mudar tudo» (fundido).
+- Entrou: «Guarda esse nome» (Valéria) → ele salva a filha do Reed no parto e escolhe o nome **Valéria** →
+  final de *One World Under Doom* #9 (nov. 2025): a pequena Valéria morre no fogo cruzado, ele abre a alma ao
+  Tribunal Vivo e paga com reino, poderes e vida; ela revive, ele morre (espelho de «Você ainda respira. Ele, não.»).
+- Promessa do final na 1.ª frase: «vai governar o planeta inteiro… e vai morrer por causa de uma menina».
+- Filme sem spoilers: só o que mostra o trailer (exército de robôs/Sentinelas contra Vingadores, X-Men, Quarteto).
