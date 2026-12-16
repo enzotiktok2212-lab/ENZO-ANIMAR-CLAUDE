@@ -1,0 +1,1542 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "dur": 2.8,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 2.8,
+   "dur": 2.3200000000000003,
+   "set": "space",
+   "tr": "zoom",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 5.12,
+   "dur": 1,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 6.12,
+   "dur": 1.96,
+   "set": "ruins",
+   "tr": "dark",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 8.08,
+   "dur": 1.6199999999999992,
+   "set": "mapEurope",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": "CRIANÇA"
+  },
+  {
+   "t": 9.7,
+   "dur": 2.3200000000000003,
+   "set": "mapEurope",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 12.02,
+   "dur": 1.1400000000000006,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 13.16,
+   "dur": 2.0599999999999987,
+   "set": "castleNight",
+   "tr": "flash",
+   "shake": 13.26,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 15.219999999999999,
+   "dur": 2.280000000000001,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 17.5,
+   "dur": 2.240000000000002,
+   "set": "wagon",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 19.740000000000002,
+   "dur": 2.2399999999999984,
+   "set": "wagon",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 21.98,
+   "dur": 1.240000000000002,
+   "set": "campNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 23.220000000000002,
+   "dur": 1.9800000000000004,
+   "set": "hell",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 25.200000000000003,
+   "dur": 2,
+   "set": "wagon",
+   "tr": "cut",
+   "shake": 25.800000000000004,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 27.200000000000003,
+   "dur": 1.5799999999999983,
+   "set": "wagon",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 28.78,
+   "dur": 1.6799999999999997,
+   "set": "hell",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 30.46,
+   "dur": 2.1799999999999997,
+   "set": "castleNight",
+   "tr": "dark",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 32.64,
+   "dur": 1.6400000000000006,
+   "set": "bedroom",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 34.28,
+   "dur": 2.219999999999999,
+   "set": "bedroom",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 36.5,
+   "dur": 1.8799999999999955,
+   "set": "bedroom",
+   "tr": "cut",
+   "shake": 36.8,
+   "punch": 36.8,
+   "tag": null
+  },
+  {
+   "t": 38.379999999999995,
+   "dur": 2.4200000000000017,
+   "set": "snowNight",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 40.8,
+   "dur": 2.0799999999999983,
+   "set": "snowNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 42.879999999999995,
+   "dur": 2.3599999999999994,
+   "set": "snowNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 45.239999999999995,
+   "dur": 1.5800000000000054,
+   "set": "snowNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 46.82,
+   "dur": 2.239999999999995,
+   "set": "snowDawn",
+   "tr": "dark",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 49.059999999999995,
+   "dur": 0.9600000000000009,
+   "set": "snowDawn",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 50.019999999999996,
+   "dur": 2.5600000000000023,
+   "set": "snowDawn",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 52.58,
+   "dur": 1.0799999999999983,
+   "set": "castleNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": 52.68,
+   "tag": null
+  },
+  {
+   "t": 53.66,
+   "dur": 2.020000000000003,
+   "set": "hell",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 55.68,
+   "dur": 2.6599999999999966,
+   "set": "wagon",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 58.339999999999996,
+   "dur": 2.6600000000000037,
+   "set": "campNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 61,
+   "dur": 1.4399999999999977,
+   "set": "campNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 62.44,
+   "dur": 1.7999999999999972,
+   "set": "campNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 64.24,
+   "dur": 1.740000000000009,
+   "set": "camp",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": "JOVEM"
+  },
+  {
+   "t": 65.98,
+   "dur": 2.019999999999996,
+   "set": "worldMap",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 68,
+   "dur": 1.2000000000000028,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 69.2,
+   "dur": 1.1199999999999903,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 70.32,
+   "dur": 2.3200000000000074,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 72.64,
+   "dur": 1.6199999999999903,
+   "set": "camp",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 74.25999999999999,
+   "dur": 1.7800000000000011,
+   "set": "campus",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": "ESTUDANTE"
+  },
+  {
+   "t": 76.03999999999999,
+   "dur": 1.5800000000000125,
+   "set": "dorm",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 77.62,
+   "dur": 1.1599999999999966,
+   "set": "dorm",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 78.78,
+   "dur": 1.0600000000000023,
+   "set": "dorm",
+   "tr": "cut",
+   "shake": null,
+   "punch": 78.93,
+   "tag": null
+  },
+  {
+   "t": 79.84,
+   "dur": 1.539999999999992,
+   "set": "dorm",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 81.38,
+   "dur": 1.2199999999999989,
+   "set": "lab",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 82.6,
+   "dur": 1.5799999999999983,
+   "set": "lab",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 84.17999999999999,
+   "dur": 1.9200000000000017,
+   "set": "classroom",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 86.1,
+   "dur": 0.960000000000008,
+   "set": "classroom",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 87.06,
+   "dur": 0.9599999999999937,
+   "set": "lab",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 88.02,
+   "dur": 1.3200000000000074,
+   "set": "lab",
+   "tr": "flash",
+   "shake": 88.11999999999999,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 89.34,
+   "dur": 1,
+   "set": "lab",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 90.34,
+   "dur": 2,
+   "set": "campus",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 92.34,
+   "dur": 1.8199999999999932,
+   "set": "campus",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 94.16,
+   "dur": 1.4200000000000017,
+   "set": "corridor",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": "DOUTOR"
+  },
+  {
+   "t": 95.58,
+   "dur": 1.0600000000000023,
+   "set": "corridor",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 96.64,
+   "dur": 1.6400000000000006,
+   "set": "corridor",
+   "tr": "cut",
+   "shake": null,
+   "punch": 97.24,
+   "tag": null
+  },
+  {
+   "t": 98.28,
+   "dur": 1.0600000000000023,
+   "set": "tibet",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 99.34,
+   "dur": 1.7199999999999989,
+   "set": "tibet",
+   "tr": "cut",
+   "shake": 100.24000000000001,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 101.06,
+   "dur": 1.6199999999999903,
+   "set": "tibet",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 102.67999999999999,
+   "dur": 2.260000000000005,
+   "set": "forge",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 104.94,
+   "dur": 1.6800000000000068,
+   "set": "forge",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 106.62,
+   "dur": 0.9399999999999977,
+   "set": "forge",
+   "tr": "flash",
+   "shake": 106.67,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 107.56,
+   "dur": 2.5,
+   "set": "forge",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 110.06,
+   "dur": 2.6999999999999886,
+   "set": "castleNight",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": "REI"
+  },
+  {
+   "t": 112.75999999999999,
+   "dur": 0.960000000000008,
+   "set": "throne",
+   "tr": "cut",
+   "shake": 113.16,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 113.72,
+   "dur": 1.7999999999999972,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 115.52,
+   "dur": 1.480000000000004,
+   "set": "town",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 117,
+   "dur": 1.039999999999992,
+   "set": "town",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 118.03999999999999,
+   "dur": 1.8800000000000097,
+   "set": "town",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 119.92,
+   "dur": 1.2199999999999989,
+   "set": "town",
+   "tr": "cut",
+   "shake": null,
+   "punch": 120.12,
+   "tag": null
+  },
+  {
+   "t": 121.14,
+   "dur": 2.319999999999993,
+   "set": "nyc",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 123.46,
+   "dur": 1.4000000000000057,
+   "set": "nyc",
+   "tr": "cut",
+   "shake": null,
+   "punch": 123.55999999999999,
+   "tag": null
+  },
+  {
+   "t": 124.86,
+   "dur": 1.9200000000000017,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 126.78,
+   "dur": 2.1399999999999864,
+   "set": "castleNight",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 128.92,
+   "dur": 1.2800000000000011,
+   "set": "hell",
+   "tr": "flash",
+   "shake": 128.92,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 130.2,
+   "dur": 1.8200000000000216,
+   "set": "hell",
+   "tr": "cut",
+   "shake": 130.2,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 132.02,
+   "dur": 2.9199999999999875,
+   "set": "hell",
+   "tr": "cut",
+   "shake": 133.22,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 134.94,
+   "dur": 1.7800000000000011,
+   "set": "hell",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 136.72,
+   "dur": 2.1200000000000045,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 138.84,
+   "dur": 3.6399999999999864,
+   "set": "hell",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 142.48,
+   "dur": 1.420000000000016,
+   "set": "hell",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 143.9,
+   "dur": 1.8799999999999955,
+   "set": "nyc",
+   "tr": "dark",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 145.78,
+   "dur": 1.579999999999984,
+   "set": "hospital",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 147.35999999999999,
+   "dur": 1.0400000000000205,
+   "set": "hospital",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 148.4,
+   "dur": 0.9000000000000057,
+   "set": "hospital",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 149.3,
+   "dur": 2.319999999999993,
+   "set": "hospital",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 151.62,
+   "dur": 0.6999999999999886,
+   "set": "hospital",
+   "tr": "cut",
+   "shake": null,
+   "punch": 151.72,
+   "tag": null
+  },
+  {
+   "t": 152.32,
+   "dur": 1.700000000000017,
+   "set": "battleworld",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": "DEUS"
+  },
+  {
+   "t": 154.02,
+   "dur": 1.2399999999999807,
+   "set": "battleworld",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 155.26,
+   "dur": 2.0200000000000102,
+   "set": "battleworld",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 157.28,
+   "dur": 2.6999999999999886,
+   "set": "vampire",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": "HERÓI?"
+  },
+  {
+   "t": 159.98,
+   "dur": 2.0600000000000023,
+   "set": "vampire",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 162.04,
+   "dur": 1.1599999999999966,
+   "set": "vampire",
+   "tr": "flash",
+   "shake": 162.04,
+   "punch": null,
+   "tag": "MAGO SUPREMO"
+  },
+  {
+   "t": 163.2,
+   "dur": 1.420000000000016,
+   "set": "vampire",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 164.62,
+   "dur": 1.0999999999999943,
+   "set": "vampire",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 165.72,
+   "dur": 2.719999999999999,
+   "set": "screens",
+   "tr": "zoom",
+   "shake": null,
+   "punch": null,
+   "tag": "IMPERADOR"
+  },
+  {
+   "t": 168.44,
+   "dur": 1.6200000000000045,
+   "set": "hall",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 170.06,
+   "dur": 1.579999999999984,
+   "set": "hall",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 171.64,
+   "dur": 1.4800000000000182,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": 171.64,
+   "punch": null,
+   "tag": "IMPERADOR"
+  },
+  {
+   "t": 173.12,
+   "dur": 1.259999999999991,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": 173.82,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 174.38,
+   "dur": 1.6599999999999966,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 176.04,
+   "dur": 2.1200000000000045,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 178.16,
+   "dur": 2.8600000000000136,
+   "set": "cosmic",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 181.02,
+   "dur": 1.1599999999999966,
+   "set": "cosmic",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 182.18,
+   "dur": 1.4399999999999977,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 183.62,
+   "dur": 0.9199999999999875,
+   "set": "town",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 184.54,
+   "dur": 0.9800000000000182,
+   "set": "cosmic",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 185.52,
+   "dur": 0.9799999999999898,
+   "set": "cosmic",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 186.5,
+   "dur": 1.5,
+   "set": "snowDawn",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 188,
+   "dur": 1,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 189,
+   "dur": 1.6200000000000045,
+   "set": "snowDawn",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 190.62,
+   "dur": 1.5,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 192.12,
+   "dur": 1.6599999999999966,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 193.78,
+   "dur": 2.0200000000000102,
+   "set": "ruins",
+   "tr": "dark",
+   "shake": 195.08,
+   "punch": null,
+   "tag": "LENDA"
+  },
+  {
+   "t": 195.8,
+   "dur": 1.0999999999999943,
+   "set": "ruins",
+   "tr": "flash",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 196.9,
+   "dur": 1.759999999999991,
+   "set": "cinema",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": "ESTRELA"
+  },
+  {
+   "t": 198.66,
+   "dur": 1.8799999999999955,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 200.54,
+   "dur": 1.7600000000000193,
+   "set": "ruins",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 202.3,
+   "dur": 1.2399999999999807,
+   "set": "ruins",
+   "tr": "cut",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 203.54,
+   "dur": 0.6400000000000148,
+   "set": "ruins",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 204.18,
+   "dur": 1.799999999999983,
+   "set": "ruins",
+   "tr": "whip",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 205.98,
+   "dur": 1.6599999999999966,
+   "set": "ruins",
+   "tr": "flash",
+   "shake": 205.98,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 207.64,
+   "dur": 3.0200000000000102,
+   "set": "throne",
+   "tr": "dark",
+   "shake": null,
+   "punch": null,
+   "tag": null
+  },
+  {
+   "t": 210.66,
+   "dur": 3.039999999999992,
+   "set": "throne",
+   "tr": "cut",
+   "shake": null,
+   "punch": 211.01,
+   "tag": null
+  }
+ ],
+ "ui": [
+  {
+   "t": 1,
+   "k": "sticker",
+   "text": "DOUTOR DESTINO"
+  },
+  {
+   "t": 3.5999999999999996,
+   "k": "sticker",
+   "text": "O PLANETA INTEIRO"
+  },
+  {
+   "t": 6.82,
+   "k": "sticker",
+   "text": "POR UMA MENINA"
+  },
+  {
+   "t": 9.899999999999999,
+   "k": "sticker",
+   "text": "LATVÉRIA"
+  },
+  {
+   "t": 13.56,
+   "k": "sticker",
+   "text": "BARÃO CRUEL"
+  },
+  {
+   "t": 15.819999999999999,
+   "k": "sticker",
+   "text": "VICTOR VON DOOM"
+  },
+  {
+   "t": 18,
+   "k": "sticker",
+   "text": "CURANDEIRO"
+  },
+  {
+   "t": 20.340000000000003,
+   "k": "sticker",
+   "text": "FEITICEIRA"
+  },
+  {
+   "t": 24.12,
+   "k": "sticker",
+   "text": "PACTO"
+  },
+  {
+   "t": 29.18,
+   "k": "sticker",
+   "text": "PRESA"
+  },
+  {
+   "t": 30.96,
+   "k": "sticker",
+   "text": "E O PIOR…"
+  },
+  {
+   "t": 37,
+   "k": "sticker",
+   "text": "CULPADO!"
+  },
+  {
+   "t": 41.099999999999994,
+   "k": "sticker",
+   "text": "TEMPESTADE DE NEVE"
+  },
+  {
+   "t": 47.72,
+   "k": "sticker",
+   "text": "AINDA RESPIRA"
+  },
+  {
+   "t": 50.62,
+   "k": "sticker",
+   "text": "JURA"
+  },
+  {
+   "t": 52.73,
+   "k": "sticker",
+   "text": "VINGANÇA"
+  },
+  {
+   "t": 59.13999999999999,
+   "k": "sticker",
+   "text": "GÊNIO"
+  },
+  {
+   "t": 63.04,
+   "k": "sticker",
+   "text": "ENGANADOS!"
+  },
+  {
+   "t": 67.18,
+   "k": "sticker",
+   "text": "NOVA YORK"
+  },
+  {
+   "t": 68.3,
+   "k": "sticker",
+   "text": "BOLSA DE ESTUDOS"
+  },
+  {
+   "t": 72.74,
+   "k": "sticker",
+   "text": "VALÉRIA"
+  },
+  {
+   "t": 73.39,
+   "k": "sticker",
+   "text": "GUARDA ESSE NOME"
+  },
+  {
+   "t": 75.05999999999999,
+   "k": "sticker",
+   "text": "BRILHANTE"
+  },
+  {
+   "t": 76.13999999999999,
+   "k": "sticker",
+   "text": "REED RICHARDS"
+  },
+  {
+   "t": 78.98,
+   "k": "sticker",
+   "text": "NÃO!"
+  },
+  {
+   "t": 80.34,
+   "k": "sticker",
+   "text": "PLANO SECRETO"
+  },
+  {
+   "t": 83,
+   "k": "sticker",
+   "text": "MÃE?"
+  },
+  {
+   "t": 88.11999999999999,
+   "k": "sticker",
+   "text": "BOOM!"
+  },
+  {
+   "t": 90.84,
+   "k": "stamp",
+   "text": "EXPULSO"
+  },
+  {
+   "t": 92.64,
+   "k": "sticker",
+   "text": "DIPLOMA"
+  },
+  {
+   "t": 93.24000000000001,
+   "k": "strike",
+   "text": "DIPLOMA"
+  },
+  {
+   "t": 97.24,
+   "k": "sticker",
+   "text": "DOUTOR"
+  },
+  {
+   "t": 99.54,
+   "k": "sticker",
+   "text": "TIBETE"
+  },
+  {
+   "t": 102.97999999999999,
+   "k": "sticker",
+   "text": "ARMADURA DE FERRO"
+  },
+  {
+   "t": 106.72,
+   "k": "sticker",
+   "text": "EM BRASA"
+  },
+  {
+   "t": 108.56,
+   "k": "sticker",
+   "text": "PARA SEMPRE"
+  },
+  {
+   "t": 110.46000000000001,
+   "k": "sticker",
+   "text": "DE VOLTA"
+  },
+  {
+   "t": 114.32,
+   "k": "sticker",
+   "text": "REI DA LATVÉRIA"
+  },
+  {
+   "t": 115.82,
+   "k": "sticker",
+   "text": "FOME"
+  },
+  {
+   "t": 116.32,
+   "k": "strike",
+   "text": "FOME"
+  },
+  {
+   "t": 117.1,
+   "k": "sticker",
+   "text": "CRIME"
+  },
+  {
+   "t": 117.4,
+   "k": "strike",
+   "text": "CRIME"
+  },
+  {
+   "t": 120.12,
+   "k": "sticker",
+   "text": "SHHH…"
+  },
+  {
+   "t": 121.54,
+   "k": "sticker",
+   "text": "NOVA YORK"
+  },
+  {
+   "t": 123.66,
+   "k": "sticker",
+   "text": "QUARTETO FANTÁSTICO"
+  },
+  {
+   "t": 125.36,
+   "k": "sticker",
+   "text": "CULPA DELE!"
+  },
+  {
+   "t": 127.08,
+   "k": "sticker",
+   "text": "NOITE DE SÃO JOÃO"
+  },
+  {
+   "t": 130.5,
+   "k": "sticker",
+   "text": "DUELO"
+  },
+  {
+   "t": 132.52,
+   "k": "sticker",
+   "text": "DOUTOR ESTRANHO"
+  },
+  {
+   "t": 135.54,
+   "k": "sticker",
+   "text": "LIVRE"
+  },
+  {
+   "t": 137.22,
+   "k": "sticker",
+   "text": "MAIS PODER"
+  },
+  {
+   "t": 139.24,
+   "k": "sticker",
+   "text": "TROCA"
+  },
+  {
+   "t": 144.1,
+   "k": "sticker",
+   "text": "ANOS DEPOIS"
+  },
+  {
+   "t": 148.6,
+   "k": "sticker",
+   "text": "VOCÊ"
+  },
+  {
+   "t": 149.60000000000002,
+   "k": "sticker",
+   "text": "EM TROCA…"
+  },
+  {
+   "t": 151.67000000000002,
+   "k": "sticker",
+   "text": "VALÉRIA"
+  },
+  {
+   "t": 152.82,
+   "k": "sticker",
+   "text": "DEUS IMPERADOR"
+  },
+  {
+   "t": 155.56,
+   "k": "sticker",
+   "text": "PEDAÇOS DO UNIVERSO"
+  },
+  {
+   "t": 158.08,
+   "k": "sticker",
+   "text": "ESCURIDÃO"
+  },
+  {
+   "t": 160.57999999999998,
+   "k": "sticker",
+   "text": "O TÍTULO"
+  },
+  {
+   "t": 163.6,
+   "k": "sticker",
+   "text": "PROMETE"
+  },
+  {
+   "t": 164.87,
+   "k": "stamp",
+   "text": "NUNCA DEVOLVE"
+  },
+  {
+   "t": 168.84,
+   "k": "sticker",
+   "text": "IMPERADOR DO MUNDO"
+  },
+  {
+   "t": 171.94,
+   "k": "sticker",
+   "text": "GUERRA FINAL"
+  },
+  {
+   "t": 178.96,
+   "k": "sticker",
+   "text": "O SER MAIS PODEROSO"
+  },
+  {
+   "t": 182.38,
+   "k": "sticker",
+   "text": "TUDO"
+  },
+  {
+   "t": 183.72,
+   "k": "sticker",
+   "text": "REINO"
+  },
+  {
+   "t": 184.12,
+   "k": "strike",
+   "text": "REINO"
+  },
+  {
+   "t": 184.64,
+   "k": "sticker",
+   "text": "PODERES"
+  },
+  {
+   "t": 185.04,
+   "k": "strike",
+   "text": "PODERES"
+  },
+  {
+   "t": 185.62,
+   "k": "sticker",
+   "text": "VIDA"
+  },
+  {
+   "t": 186.12,
+   "k": "strike",
+   "text": "VIDA"
+  },
+  {
+   "t": 187.2,
+   "k": "sticker",
+   "text": "RESPIRA"
+  },
+  {
+   "t": 192.62,
+   "k": "sticker",
+   "text": "VALÉRIA"
+  },
+  {
+   "t": 197.3,
+   "k": "sticker",
+   "text": "NOS CINEMAS"
+  },
+  {
+   "t": 198.96,
+   "k": "sticker",
+   "text": "ROBERT DOWNEY JR."
+  },
+  {
+   "t": 200.84,
+   "k": "sticker",
+   "text": "EXÉRCITO DE ROBÔS"
+  },
+  {
+   "t": 202.5,
+   "k": "sticker",
+   "text": "VINGADORES"
+  },
+  {
+   "t": 203.64,
+   "k": "sticker",
+   "text": "X-MEN"
+  },
+  {
+   "t": 204.28,
+   "k": "sticker",
+   "text": "QUARTETO FANTÁSTICO"
+  },
+  {
+   "t": 206.17999999999998,
+   "k": "sticker",
+   "text": "TODOS CONTRA ELE"
+  },
+  {
+   "t": 208.64,
+   "k": "sticker",
+   "text": "SEGUNDO A MARVEL"
+  },
+  {
+   "t": 211.76,
+   "k": "sticker",
+   "text": "HERÓI?"
+  },
+  {
+   "t": 212.26,
+   "k": "sticker",
+   "text": "VILÃO?"
+  }
+ ]
+}

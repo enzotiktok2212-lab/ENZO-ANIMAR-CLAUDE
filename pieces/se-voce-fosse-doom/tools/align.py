@@ -31,6 +31,6 @@ for i,w in enumerate(words):
     w['g']=g; cnt+=1
     if re.search(r'[.,?!:…]["»]?$',w['w']) or cnt>=3 or (i+1<len(words) and words[i+1]['t0']-w['t1']>0.35): g+=1;cnt=0
 json.dump(words,open('voice/words.json','w'),ensure_ascii=False)
-open('src/words.js','w').write('// voice/voice.wav word times (faster-whisper + tools/align.py): w, t0, t1, g = caption group\nconst WORDS = '+json.dumps(words,ensure_ascii=False)+';\n')
+open('src/00-words.js','w').write('// voice/voice.wav word times (faster-whisper + tools/align.py): w, t0, t1, g = caption group\nconst WORDS = '+json.dumps(words,ensure_ascii=False)+';\n')
 print('interpolated',miss,'of',len(sw))
 for w in words: print(f"{w['t0']:6.2f} {w['w']}", end='\n' if w['w'][-1] in '.?!:' else '  ')

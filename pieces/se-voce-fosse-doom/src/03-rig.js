@@ -86,7 +86,7 @@ function ik(A, Tg, l1, l2, bend) {
 }
 // joints in screen space
 function skeleton(ch, p) {
-  const R = PROP[ch.prop || 'man']; R.hipY = (R.thigh + R.shin) * 0.975 + R.ankle; const s = ch.s, f = ch.face, X = (v) => [ch.x + v[0] * s * f, ch.y + v[1] * s];
+  const R = PROP[ch.prop || 'man']; R.hipY = (R.thigh + R.shin) * 0.993 + R.ankle; const s = ch.s, f = ch.face, X = (v) => [ch.x + v[0] * s * f, ch.y + v[1] * s];
   const hip = X([p.hip[0], -R.hipY + p.hip[1]]);
   const lean = p.lean * f;
   const spineV = rot([0, -R.spine * s], lean);
