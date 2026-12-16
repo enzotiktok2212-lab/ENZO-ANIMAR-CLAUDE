@@ -61,15 +61,15 @@ function animPose(keys, seed = 1, o = {}) {
   let p = pose(keys[0][1], keys[0][2]);
   for (let i = 1; i < keys.length; i++) {
     const [t, n, ex, d] = keys[i];
-    const dd = d ?? 0.38;
-    if (ST >= t) p = blendPose(p, pose(n, ex), EZ.io((ST - t) / dd));
+    const dd = d ?? 0.32;
+    if (ST >= t) { const u = clamp((ST - t) / dd); p = blendPose(p, pose(n, ex), t === 0 ? 1 : EZ.back(u)); }
   }
   // idle life: breathing, weight shift, head drift
-  const b = Math.sin((T + seed) * 2.1) * 0.004, sw = noise1(T * 0.6, seed) * 0.006;
+  const b = Math.sin((T + seed) * 2.1) * 0.006, sw = noise1(T * 0.9, seed) * 0.012;
   p.hip = [p.hip[0] + sw, p.hip[1] + b * (o.calm ? 0.5 : 1)];
-  p.head += noise1(T * 0.8, seed + 7) * 0.03;
-  p.hN = [p.hN[0] + noise1(T * 0.9, seed + 3) * 0.006, p.hN[1] + b];
-  p.hF = [p.hF[0] + noise1(T * 0.9, seed + 5) * 0.006, p.hF[1] + b];
+  p.head += noise1(T * 1.1, seed + 7) * 0.07; p.lean += noise1(T * 0.9, seed + 11) * 0.025;
+  p.hN = [p.hN[0] + noise1(T * 1.3, seed + 3) * 0.018, p.hN[1] + b + noise1(T * 1.2, seed + 13) * 0.015];
+  p.hF = [p.hF[0] + noise1(T * 1.3, seed + 5) * 0.018, p.hF[1] + b + noise1(T * 1.2, seed + 17) * 0.015];
   // blinks every ~3 s
   const bl = ((T + seed * 1.37) % 3.1); p.blink = bl < 0.09 ? 1 : 0;
   return p;

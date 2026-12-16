@@ -23,6 +23,7 @@ function postFX(o = {}) {
   for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) ctx.drawImage(gt, x, y);
   ctx.restore();
 }
+let FXLOG = null; const fxlog = (k) => { if (FXLOG) FXLOG.push([T, k]); };
 // volumetric light shaft from a window/opening: polygon from a source quad toward the floor
 function shaft(x0, y0, w0, x1, y1, w1, c = '#fff1c9', a = 0.22) {
   ctx.save(); ctx.globalCompositeOperation = 'screen';
@@ -73,7 +74,7 @@ function flame(x, y, s = 1, seed = 1, c = '#ffb347') {
 }
 // explosion burst (u 0..1)
 function burst(x, y, R, u, c1 = '#fff2c0', c2 = '#ff7a1a', seed = 3) {
-  if (u <= 0 || u >= 1) return; const e = EZ.o3(u), r = RNG(seed);
+  if (u <= 0 || u >= 1) return; fxlog('burst'); const e = EZ.o3(u), r = RNG(seed);
   glow(x, y, R * 2.2 * e, c2, 0.9 * (1 - u));
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 22; i++) { const a = r() * TAU, l = R * (0.6 + r() * 0.8) * e; ctx.strokeStyle = rgba(c1, 0.8 * (1 - u)); ctx.lineWidth = 6 * (1 - u) + 1; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * l * 0.3, y + Math.sin(a) * l * 0.3); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke(); }
@@ -84,6 +85,7 @@ function burst(x, y, R, u, c1 = '#fff2c0', c2 = '#ff7a1a', seed = 3) {
 }
 // magic circle (sigil) on the ground or in the air
 function sigil(x, y, R, c = '#9bffb0', a = 1, tilt = 0.35, spin = 0) {
+  if (a > 0.3) fxlog('sigil');
   ctx.save(); ctx.translate(x, y); ctx.scale(1, tilt); ctx.rotate(spin); ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = rgba(c, 0.85 * a); ctx.shadowColor = c; ctx.shadowBlur = 25;
   ctx.lineWidth = 6; ell(0, 0, R, R); ctx.stroke(); ctx.lineWidth = 3; ell(0, 0, R * 0.82, R * 0.82); ctx.stroke(); ell(0, 0, R * 0.4, R * 0.4); ctx.stroke();
@@ -93,6 +95,7 @@ function sigil(x, y, R, c = '#9bffb0', a = 1, tilt = 0.35, spin = 0) {
 }
 // lightning bolt between two points
 function bolt(a, b, c = '#bff0ff', w = 6, seed = 1, al = 1) {
+  fxlog('bolt');
   const r = RNG(seed + Math.floor(T * 20)), pts = [a]; const n = 10;
   for (let i = 1; i < n; i++) { const p = mix2(a, b, i / n), d = perp(norm2(sub(b, a))); pts.push(add(p, mul(d, (r() - 0.5) * dist(a, b) * 0.12))); }
   pts.push(b);

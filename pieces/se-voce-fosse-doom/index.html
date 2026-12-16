@@ -201,15 +201,15 @@ function animPose(keys, seed = 1, o = {}) {
   let p = pose(keys[0][1], keys[0][2]);
   for (let i = 1; i < keys.length; i++) {
     const [t, n, ex, d] = keys[i];
-    const dd = d ?? 0.38;
-    if (ST >= t) p = blendPose(p, pose(n, ex), EZ.io((ST - t) / dd));
+    const dd = d ?? 0.32;
+    if (ST >= t) { const u = clamp((ST - t) / dd); p = blendPose(p, pose(n, ex), t === 0 ? 1 : EZ.back(u)); }
   }
   // idle life: breathing, weight shift, head drift
-  const b = Math.sin((T + seed) * 2.1) * 0.004, sw = noise1(T * 0.6, seed) * 0.006;
+  const b = Math.sin((T + seed) * 2.1) * 0.006, sw = noise1(T * 0.9, seed) * 0.012;
   p.hip = [p.hip[0] + sw, p.hip[1] + b * (o.calm ? 0.5 : 1)];
-  p.head += noise1(T * 0.8, seed + 7) * 0.03;
-  p.hN = [p.hN[0] + noise1(T * 0.9, seed + 3) * 0.006, p.hN[1] + b];
-  p.hF = [p.hF[0] + noise1(T * 0.9, seed + 5) * 0.006, p.hF[1] + b];
+  p.head += noise1(T * 1.1, seed + 7) * 0.07; p.lean += noise1(T * 0.9, seed + 11) * 0.025;
+  p.hN = [p.hN[0] + noise1(T * 1.3, seed + 3) * 0.018, p.hN[1] + b + noise1(T * 1.2, seed + 13) * 0.015];
+  p.hF = [p.hF[0] + noise1(T * 1.3, seed + 5) * 0.018, p.hF[1] + b + noise1(T * 1.2, seed + 17) * 0.015];
   // blinks every ~3 s
   const bl = ((T + seed * 1.37) % 3.1); p.blink = bl < 0.09 ? 1 : 0;
   return p;
@@ -1332,6 +1332,7 @@ function postFX(o = {}) {
   for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) ctx.drawImage(gt, x, y);
   ctx.restore();
 }
+let FXLOG = null; const fxlog = (k) => { if (FXLOG) FXLOG.push([T, k]); };
 // volumetric light shaft from a window/opening: polygon from a source quad toward the floor
 function shaft(x0, y0, w0, x1, y1, w1, c = '#fff1c9', a = 0.22) {
   ctx.save(); ctx.globalCompositeOperation = 'screen';
@@ -1382,7 +1383,7 @@ function flame(x, y, s = 1, seed = 1, c = '#ffb347') {
 }
 // explosion burst (u 0..1)
 function burst(x, y, R, u, c1 = '#fff2c0', c2 = '#ff7a1a', seed = 3) {
-  if (u <= 0 || u >= 1) return; const e = EZ.o3(u), r = RNG(seed);
+  if (u <= 0 || u >= 1) return; fxlog('burst'); const e = EZ.o3(u), r = RNG(seed);
   glow(x, y, R * 2.2 * e, c2, 0.9 * (1 - u));
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 22; i++) { const a = r() * TAU, l = R * (0.6 + r() * 0.8) * e; ctx.strokeStyle = rgba(c1, 0.8 * (1 - u)); ctx.lineWidth = 6 * (1 - u) + 1; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * l * 0.3, y + Math.sin(a) * l * 0.3); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke(); }
@@ -1393,6 +1394,7 @@ function burst(x, y, R, u, c1 = '#fff2c0', c2 = '#ff7a1a', seed = 3) {
 }
 // magic circle (sigil) on the ground or in the air
 function sigil(x, y, R, c = '#9bffb0', a = 1, tilt = 0.35, spin = 0) {
+  if (a > 0.3) fxlog('sigil');
   ctx.save(); ctx.translate(x, y); ctx.scale(1, tilt); ctx.rotate(spin); ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = rgba(c, 0.85 * a); ctx.shadowColor = c; ctx.shadowBlur = 25;
   ctx.lineWidth = 6; ell(0, 0, R, R); ctx.stroke(); ctx.lineWidth = 3; ell(0, 0, R * 0.82, R * 0.82); ctx.stroke(); ell(0, 0, R * 0.4, R * 0.4); ctx.stroke();
@@ -1402,6 +1404,7 @@ function sigil(x, y, R, c = '#9bffb0', a = 1, tilt = 0.35, spin = 0) {
 }
 // lightning bolt between two points
 function bolt(a, b, c = '#bff0ff', w = 6, seed = 1, al = 1) {
+  fxlog('bolt');
   const r = RNG(seed + Math.floor(T * 20)), pts = [a]; const n = 10;
   for (let i = 1; i < n; i++) { const p = mix2(a, b, i / n), d = perp(norm2(sub(b, a))); pts.push(add(p, mul(d, (r() - 0.5) * dist(a, b) * 0.12))); }
   pts.push(b);
@@ -1601,15 +1604,73 @@ function drawHuman(ch, J) {
   drawArmH(J, sp, false);
   if (ch.holdFront) ch.holdFront(J);
 }
-// generic character draw: Doom or a human, with optional whole-body transform (lying down etc.)
+// ---------- life: real walk cycles, walk-ins and gesture beats so nobody stands still like a robot ----------
+const WALKS = { walk1: 'walk', walk2: 'walk', run1: 'run', run2: 'run' };
+const STILL = { stand: 1, proud: 1, cross: 1 };
+const GEST = {
+  doom: ['point', 'fistsUp', 'cast', 'armsOpen', 'proud'],
+  hero: ['cast', 'fistsUp', 'point'],
+  villain: ['point', 'armsOpen', 'proud', 'cross'],
+  civ: ['wave', 'armsOpen', 'shrug', 'point', 'think', 'reach'],
+  guard: ['point', 'cross', 'proud', 'shrug'],
+};
+function gestKind(ch) { if (ch.sp === 'doom') return 'doom'; const k = Object.keys(CAST).find((n) => CAST[n] === ch.sp) || ''; if (/hero|reed|sue|johnny|thing|strange/.test(k)) return 'hero'; if (/baron|mephisto|vampire/.test(k)) return 'villain'; if (/guard|leader/.test(k)) return 'guard'; return 'civ'; }
+// procedural gait at phase ph (radians); k = stride (walk 1, run 1.6)
+function gaitPose(ph, run, base) {
+  const k = run ? 1.6 : 1, sN = Math.sin(ph), cN = Math.cos(ph);
+  const p = Object.assign({}, base);
+  p.fN = [sN * 0.13 * k, -Math.max(0, cN) * 0.06 * k]; p.fF = [-sN * 0.13 * k, -Math.max(0, -cN) * 0.06 * k];
+  if (!base.holding) { p.hN = [-sN * 0.11 * k + (run ? 0.06 : 0), run ? 0.18 : 0.3]; p.hF = [sN * 0.11 * k + (run ? 0.06 : 0), run ? 0.18 : 0.3]; p.hand = run ? 'fist' : 'relax'; }
+  p.hip = [base.hip ? base.hip[0] : 0, (base.hip ? base.hip[1] : 0) + Math.abs(Math.sin(ph)) * -0.012 * k + 0.012 * k];
+  p.lean = (base.lean || 0) + (run ? 0.18 : 0.06); p.head = (base.head || 0) + Math.sin(ph * 2) * 0.03;
+  return p;
+}
+function planLife(ch) {
+  if (ch._life) return ch._life;
+  const keys = ch.keys || [[0, ch.pose || 'stand', ch.px]], L = { walkEnd: -1, run: false, x0: 0, keys };
+  // explicit walk/run keys → a real gait over that span, moving in the facing direction
+  let wEnd = -1; for (const kk of keys) { if (WALKS[kk[1]]) { L.run = L.run || WALKS[kk[1]] === 'run'; } }
+  const firstStill = keys.findIndex((kk) => !WALKS[kk[1]]);
+  if (keys.some((kk) => WALKS[kk[1]])) { wEnd = firstStill < 0 ? 99 : keys[firstStill][0]; if (firstStill === 0) wEnd = -1; }
+  const lying = ch.rotate != null || (keys[0][1] && /sit|slump|kneel|throne|cradle|grieve/.test(keys[0][1])) || ['sad', 'dead', 'closed', 'dying', 'tired'].includes(keys[0][2] && keys[0][2].expr);
+  const r = RNG(Math.round(ch.x * 13 + ch.s));
+  if (wEnd > 0) { L.walkEnd = wEnd; L.base = Object.assign({}, POSE0, keys[0][2] || {}, ch.px || {}); L.base.holding = !!(ch.px && (ch.px.hN || ch.px.hF)); }
+  else if (!lying && keys.length <= 2 && STILL[keys[0][1]] && !ch.noLife && !ch.carried) {
+    // a short walk-in, then gesture beats
+    if (r() < 0.55 && keys.length === 1) { L.walkEnd = 0.55 + r() * 0.25; L.walkIn = true; L.base = Object.assign({}, POSE0, keys[0][2] || {}); }
+    const g = GEST[gestKind(ch)], ex = keys[0][2] || {}, k2 = keys.slice();
+    let t = (L.walkEnd > 0 ? L.walkEnd + 0.15 : 0.35) + r() * 0.2; const last = keys[keys.length - 1];
+    while (t < 4.5) { if (!keys.some((kk) => Math.abs(kk[0] - t) < 0.35)) { k2.push([t, g[Math.floor(r() * g.length)], Object.assign({}, ex)]); k2.push([t + 0.55 + r() * 0.2, last[1], Object.assign({}, last[2] || {})]); } t += 1.0 + r() * 0.5; }
+    L.keys = k2.sort((a, b) => a[0] - b[0]);
+  }
+  ch._life = L; return L;
+}
+function charX(ch) {   // where a (possibly walking) character is now
+  if (ch.poseFn) return ch.x; const L = planLife(ch); if (!(L.walkEnd > 0)) return ch.x;
+  const sp = (L.run ? 0.9 : 0.4) * ch.s, half = Math.min(L.walkEnd, SHOT ? (SHOT.dur || 2) : 2) / 2;
+  if (L.walkIn) return ST < L.walkEnd ? ch.x - ch.face * sp * (L.walkEnd - ST) : ch.x;
+  return ch.x + ch.face * sp * (Math.min(ST, L.walkEnd) - half);
+}
 function drawChar(ch) {
-  const ps = ch.poseFn ? ch.poseFn() : animPose(ch.keys || [[0, ch.pose || 'stand', ch.px]], ch.seed || 1);
-  if (ch.px && ch.keys) Object.assign(ps, ch.px);
-  const J = skeleton(ch, ps);
+  const L = ch.poseFn ? null : planLife(ch);
+  let ps, x = ch.x;
+  if (ch.poseFn) ps = ch.poseFn();
+  else if (L.walkEnd > 0 && ST < L.walkEnd) {
+    const ph = ST * (L.run ? 13 : 8.5) + (ch.seed || 0);
+    ps = gaitPose(ph, L.run, L.base); ps.blink = 0; ps.expr = L.base.expr || 'neutral';
+    // walk-ins arrive at ch.x; explicit walks pass through ch.x at mid-walk
+    x = charX(ch);
+  } else {
+    const keys = L.walkEnd > 0 && !L.walkIn ? L.keys.filter((kk) => !WALKS[kk[1]]) : L.keys.filter((kk) => !WALKS[kk[1]] || kk[0] > 50);
+    ps = animPose(keys.length ? keys : [[0, 'stand']], ch.seed || 1);
+    x = charX(ch);
+  }
+  if (ch.px && ch.keys) Object.assign(ps, ch.px.holding ? {} : ch.px);
+  const c2 = Object.assign({}, ch, { x }); const J = skeleton(c2, ps);
   ctx.save();
   if (ch.alpha != null) ctx.globalAlpha = ch.alpha;
-  if (ch.rotate) { ctx.translate(ch.x, ch.y); ctx.rotate(ch.rotate); ctx.translate(-ch.x, -ch.y); }
-  if (ch.sp === 'doom') drawDoom(ch, J); else drawHuman(ch, J);
+  if (ch.rotate) { ctx.translate(x, ch.y); ctx.rotate(ch.rotate); ctx.translate(-x, -ch.y); }
+  if (ch.sp === 'doom') drawDoom(c2, J); else drawHuman(c2, J);
   ctx.restore();
   return J;
 }
@@ -1748,9 +1809,27 @@ function at(phrase) {
 function S(t, set, o = {}) { o.t = typeof t === 'number' ? t : at(t) - 0.06 + (o.dt || 0); o.set = set; SHOTS.push(o); return o; }
 const FLOOR = {};
 let LAYER = null, LCTX = null;
+const SPLIT_MAX = 1.75;    // a shot longer than this is split into several framings (new angle on a word)
+function splitShots() {
+  const out = [];
+  SHOTS.forEach((sh, i) => {
+    const end = SHOTS[i + 1] ? SHOTS[i + 1].t : DURATION, dur = end - sh.t;
+    if (dur <= SPLIT_MAX || sh.noSplit) { out.push(sh); return; }
+    const n = Math.min(3, Math.ceil(dur / 1.45)), cuts = [];
+    for (let k = 1; k < n; k++) {
+      const want = sh.t + (dur * k) / n; let best = null;
+      for (const w of WORDS) { if (w.t0 < sh.t + 0.6 || w.t0 > end - 0.6) continue; if (!best || Math.abs(w.t0 - want) < Math.abs(best - want)) best = w.t0; }
+      if (best && !cuts.includes(best) && (!cuts.length || best - cuts[cuts.length - 1] > 0.6)) cuts.push(best);
+    }
+    out.push(sh);
+    cuts.forEach((c, k) => { const v = Object.assign({}, sh, { t: c - 0.04, baseT: sh.baseT ?? sh.t, variant: k + 1, tag: null, tr: (k % 2 ? 'whip' : 'cut'), punch: null, shake: sh.shake && sh.shakeAt > c - sh.t ? sh.shake : null }); out.push(v); });
+  });
+  SHOTS.length = 0; out.forEach((s) => SHOTS.push(s));
+}
 function initShots() {
   if (SHOTS._init) return; SHOTS._init = true;
   SHOTS.sort((a, b) => a.t - b.t); SHOTS[0].t = 0;
+  splitShots(); SHOTS.sort((a, b) => a.t - b.t);
   const sc = document.createElement('canvas'); sc.width = 64; sc.height = 64; const keep = ctx; ctx = sc.getContext('2d');
   for (const k in SETS) { try { FLOOR[k] = SETS[k]({}); } catch (e) { FLOOR[k] = 1700; } }
   ctx = keep;
@@ -1761,7 +1840,7 @@ function initShots() {
   TAGS = SHOTS.filter((s) => s.tag).map((s) => [s.t, s.tag]);
   LAYER = document.createElement('canvas'); LAYER.width = W; LAYER.height = H; LCTX = LAYER.getContext('2d');
 }
-const MOVES = ['in', 'right', 'in', 'left', 'out', 'up', 'in', 'left'];
+const MOVES = ['in', 'right', 'in', 'left', 'out', 'up', 'in', 'left', 'roll'];
 function camOf(sh) {
   let c;
   if (sh.cam) c = Object.assign({ ay: 960 }, sh.cam);
@@ -1770,42 +1849,73 @@ function camOf(sh) {
     if (!cs.length) c = { x: 540, y: 960, z: 1, ay: 960 };
     else {
       let x0 = 1e9, x1 = -1e9, top = 1e9, bot = -1e9;
-      for (const ch of cs) { x0 = Math.min(x0, ch.x - ch.s * 0.22); x1 = Math.max(x1, ch.x + ch.s * 0.22); top = Math.min(top, ch.y - ch.s * (ch.sp === 'doom' ? 1.08 : 1.02)); bot = Math.max(bot, ch.y); }
+      for (const ch of cs) { const L = ch._life || (ch.poseFn ? null : planLife(ch)); const xx = L && L.walkEnd > 0 && !L.walkIn ? charX(ch) : ch.x; x0 = Math.min(x0, xx - ch.s * 0.22); x1 = Math.max(x1, xx + ch.s * 0.22); top = Math.min(top, ch.y - ch.s * (ch.sp === 'doom' ? 1.08 : 1.02)); bot = Math.max(bot, ch.y); }
       const hgt = bot - top, wid = x1 - x0;
       const z = Math.min(840 / hgt, 920 / wid) * (sh.zoom || 1);
-      // frame: the body centred around y≈870; with zoom > 1 aim at the upper body (face & hands)
-      const fy = sh.zoom > 1.25 ? top + hgt * 0.3 : (top + bot) / 2;
+      const fy = (sh.zoom || 1) > 1.25 ? top + hgt * 0.3 : (top + bot) / 2;
       c = { x: (x0 + x1) / 2, y: fy, z, ay: 870 };
     }
   }
-  const mv = sh.move || MOVES[sh.i % MOVES.length], k = sh.moveK ?? 1, e = c;
+  // split variants: a different framing of the same moment (close-up ↔ wide ↔ side)
+  const v = sh.variant || 0;
+  if (v) {
+    const close = (sh.zoom || 1) < 1.3;
+    if (v === 1) { if (close) { const cs = sh.cast && sh.cast[(sh.focus || [0])[0]]; c.z *= 1.55; if (cs) { c.y = cs.y - cs.s * 0.8; c.x = charX(cs); } else c.y -= 120 / c.z; } else { c.z *= 0.72; } }
+    else { c.z *= 1.15; c.x += (v % 2 ? 1 : -1) * 70 / c.z; }
+  }
+  const mv = sh.move && !v ? sh.move : MOVES[(sh.i + v * 3) % MOVES.length], k = (sh.moveK ?? 1) * 2.0;
   let c2 = Object.assign({}, c);
-  if (sh.cam2) c2 = Object.assign({}, c, sh.cam2);
+  if (sh.cam2 && !v) c2 = Object.assign({}, c, sh.cam2);
   else if (mv === 'in') c2.z = c.z * (1 + 0.08 * k);
   else if (mv === 'out') { c.z = c.z * (1 + 0.08 * k); }
-  else if (mv === 'left') { c.x += 40 * k / c.z; c2.x -= 40 * k / c.z; c2.z *= 1.03; }
-  else if (mv === 'right') { c.x -= 40 * k / c.z; c2.x += 40 * k / c.z; c2.z *= 1.03; }
-  else if (mv === 'up') { c.y += 40 * k / c.z; c2.y -= 30 * k / c.z; c2.z *= 1.03; }
-  return [e, c2];
+  else if (mv === 'left') { c.x += 45 * k / c.z; c2.x -= 45 * k / c.z; c2.z *= 1.05; }
+  else if (mv === 'right') { c.x -= 45 * k / c.z; c2.x += 45 * k / c.z; c2.z *= 1.05; }
+  else if (mv === 'up') { c.y += 40 * k / c.z; c2.y -= 30 * k / c.z; c2.z *= 1.05; }
+  else if (mv === 'roll') { c.rot = -0.035; c2.rot = 0.02; c2.z = c.z * 1.1; }
+  return [c, c2];
 }
+let CAMNOW = null;
 function drawShotInto(i, target, t) {
-  const keep = ctx; ctx = target; const sh = SHOTS[i]; SHOT = sh; T = t; ST = t - sh.t;
+  const keep = ctx; ctx = target; const sh = SHOTS[i]; SHOT = sh; T = t; const lt = t - sh.t; ST = t - (sh.baseT ?? sh.t);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const [c1, c2] = camOf(sh), u = EZ.io(clamp(ST / Math.max(0.5, sh.dur))), sk = sh.shake ? sh.shake * Math.exp(-Math.max(0, ST - (sh.shakeAt || 0)) * 5) * (ST >= (sh.shakeAt || 0) ? 1 : 0) : 0;
-  const cz = lerp(c1.z, c2.z, u) * (1 + (sh.punch ? 0.07 * Math.exp(-Math.max(0, ST - sh.punch) * 6) * (ST >= sh.punch ? 1 : 0) : 0));
-  const cx = lerp(c1.x, c2.x, u) + noise1(T * 0.7, 3) * 5 / cz + sk * noise1(T * 40, 1) * 30, cy = lerp(c1.y, c2.y, u) + noise1(T * 0.6, 4) * 5 / cz + sk * noise1(T * 40, 2) * 30;
-  ctx.translate(W / 2, c1.ay); ctx.rotate(sh.roll || 0); ctx.scale(cz, cz); ctx.translate(-cx, -cy);
+  const [c1, c2] = camOf(sh), u = EZ.io(clamp(lt / Math.max(0.5, sh.dur)));
+  const sa = sh.shakeAt != null ? sh.t + sh.shakeAt - (sh.baseT ?? sh.t) - (sh.t - (sh.baseT ?? sh.t)) : 0;
+  const sk = sh.shake ? sh.shake * Math.exp(-Math.max(0, ST - (sh.shakeAt || 0)) * 5) * (ST >= (sh.shakeAt || 0) ? 1 : 0) : 0;
+  // every cut lands with a small zoom punch; explicit punches are bigger
+  const cutPunch = 0.045 * Math.exp(-lt * 9), pk = sh.punch != null && ST >= sh.punch ? 0.08 * Math.exp(-(ST - sh.punch) * 6) : 0;
+  const cz = lerp(c1.z, c2.z, u) * (1 + cutPunch + pk);
+  const cx = lerp(c1.x, c2.x, u) + noise1(T * 0.9, 3) * 7 / cz + sk * noise1(T * 40, 1) * 34, cy = lerp(c1.y, c2.y, u) + noise1(T * 0.8, 4) * 7 / cz + sk * noise1(T * 40, 2) * 34;
+  const rot = (sh.roll || 0) + lerp(c1.rot || 0, c2.rot || 0, u) + sk * noise1(T * 30, 5) * 0.02;
+  CAMNOW = { x: cx, y: cy, z: cz, x0: c1.x, y0: c1.y, z0: c1.z };
+  ctx.translate(W / 2, c1.ay); ctx.rotate(rot); ctx.scale(cz, cz); ctx.translate(-cx, -cy);
   SETS[sh.set](sh.so || {});
   if (sh.pre) sh.pre();
   const Js = (sh.cast || []).map((ch) => (ch.hide && ch.hide() ? null : drawChar(ch)));
   if (sh.fx) sh.fx(Js);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // foreground layer with parallax: it moves and scales more than the world (depth)
+  ctx.save();
+  const pz = 1 + (cz / c1.z - 1) * 1.8, px = (c1.x - cx) * cz * 1.6, py = (c1.y - cy) * cz * 1.6;
+  ctx.translate(W / 2 + px, H / 2 + py); ctx.rotate(rot * 1.5); ctx.scale(pz, pz); ctx.translate(-W / 2, -H / 2);
   if (sh.fg !== false && FG[sh.set]) FG[sh.set]();
+  lensMotes(sh.set, px, py);
+  ctx.restore();
   if (sh.over) sh.over(Js);
   postFX(Object.assign({ spot: sh.spot === false ? null : [W / 2, 820, 760], spotK: 120 }, sh.post || {}));
   if (sh.ui) sh.ui(Js);
   ctx.restore(); ctx = keep;
+}
+// big soft motes close to the lens, drifting fast: sells the depth
+const MOTE_C = { hell: '#ff8a3a', forge: '#ffb347', ruins: '#ff9a4a', snowNight: '#ffffff', snowDawn: '#fff0e0', tibet: '#ffffff', lab: '#9affc0', cosmic: '#d0b0ff', battleworld: '#ffd27a', vampire: '#ff6a6a', castleNight: '#c0d0ff', throne: '#ffe0b0', camp: '#ffcf8a', campNight: '#ffd27a', wagon: '#ffcf8a' };
+function lensMotes(set, px, py) {
+  const c = MOTE_C[set]; if (!c) return; const r = RNG(91);
+  for (let i = 0; i < 9; i++) {
+    const z = 0.5 + r() * 0.5, sp = 40 + r() * 80;
+    const x = ((r() * W * 1.4 + T * sp + px * z * 0.8) % (W * 1.4)) - W * 0.2, y = ((r() * H + Math.sin(T * 0.7 + i) * 60 + py * z * 0.8) % H + H) % H;
+    const rad = 10 + z * 26, a = 0.12 + 0.12 * Math.sin(T * 1.3 + i);
+    ctx.fillStyle = rg(x, y, 0, rad, [[0, rgba(c, a)], [0.6, rgba(c, a * 0.4)], [1, rgba(c, 0)]]); ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
 }
 function drawFrame(t) {
   initShots(); T = t;
@@ -1819,7 +1929,7 @@ function drawFrame(t) {
     drawShotInto(i, LCTX, t); const e = EZ.o3(u / 0.2), s = 1.35 - 0.35 * e;
     ctx.save(); ctx.filter = `blur(${(12 * (1 - e)).toFixed(1)}px)`; ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.drawImage(LAYER, -W / 2, -H / 2); ctx.restore();
   } else drawShotInto(i, ctx, t);
-  T = t; ST = u; SHOT = sh;
+  T = t; ST = t - (sh.baseT ?? sh.t); SHOT = sh;
   if (tr === 'flash' && u < 0.25) { ctx.fillStyle = `rgba(255,255,255,${0.85 * (1 - u / 0.25)})`; ctx.fillRect(0, 0, W, H); }
   if (tr === 'dark' && u < 0.3) { ctx.fillStyle = `rgba(0,0,0,${1 - u / 0.3})`; ctx.fillRect(0, 0, W, H); }
   drawTag(t);
@@ -1831,17 +1941,17 @@ const hand = (J, side = 'F') => { const wr = side === 'F' ? J.wrF : J.wrN, el = 
 const after = (t) => ST >= t;
 const win = (t0, t1) => ST >= t0 && ST < t1;
 function zap(J, side, to, c = '#7affb0', t0 = 0.3, w = 7, seed = 1) { if (!J || ST < t0) return; const h = hand(J, side); glow(h[0], h[1], J.s * 0.18, c, 0.8); bolt(h, to, c, w, seed); glow(to[0], to[1], J.s * 0.15, c, 0.6); }
-function handGlow(J, c = '#7affb0', a = 1, side = 'both') { if (!J) return; for (const sd of side === 'both' ? ['N', 'F'] : [side]) { const h = hand(J, sd); glow(h[0], h[1], J.s * 0.16 * (0.8 + 0.2 * Math.sin(T * 9)), c, 0.7 * a); } const r = RNG(Math.floor(T * 20)); for (let i = 0; i < 6; i++) { const h = hand(J, r() < 0.5 ? 'N' : 'F'); ctx.fillStyle = rgba(c, a * 0.8); ell(h[0] + (r() - 0.5) * 60, h[1] - r() * 80, 3, 3); ctx.fill(); } }
-function aura(J, c = '#7affb0', a = 1) { if (!J) return; const cx = J.hip[0], cy = J.hip[1] - J.s * 0.15; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(cx, cy, J.s * 0.3, J.s * 0.8, [[0, rgba(c, 0)], [0.6, rgba(c, 0.1 * a)], [1, rgba(c, 0)]]); ell(cx, cy, J.s * 0.55, J.s * 0.8); ctx.fill(); ctx.restore(); particles('sparks', 18, 7, { c }); }
+function handGlow(J, c = '#7affb0', a = 1, side = 'both') { if (!J) return; if (a > 0.3) fxlog('magic'); for (const sd of side === 'both' ? ['N', 'F'] : [side]) { const h = hand(J, sd); glow(h[0], h[1], J.s * 0.16 * (0.8 + 0.2 * Math.sin(T * 9)), c, 0.7 * a); } const r = RNG(Math.floor(T * 20)); for (let i = 0; i < 6; i++) { const h = hand(J, r() < 0.5 ? 'N' : 'F'); ctx.fillStyle = rgba(c, a * 0.8); ell(h[0] + (r() - 0.5) * 60, h[1] - r() * 80, 3, 3); ctx.fill(); } }
+function aura(J, c = '#7affb0', a = 1) { if (!J) return; if (a > 0.3) fxlog('aura'); const cx = J.hip[0], cy = J.hip[1] - J.s * 0.15; ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = rg(cx, cy, J.s * 0.3, J.s * 0.8, [[0, rgba(c, 0)], [0.6, rgba(c, 0.1 * a)], [1, rgba(c, 0)]]); ell(cx, cy, J.s * 0.55, J.s * 0.8); ctx.fill(); ctx.restore(); particles('sparks', 18, 7, { c }); }
 // carry / hold a second character in the hands of J
-function carry(J, ch2) { const h = mix2(hand(J, 'N'), hand(J, 'F'), 0.5); ch2.x = h[0] - ch2.face * ch2.s * 0.05; ch2.y = h[1] + ch2.s * (ch2.dyc ?? 0.42); return drawChar(ch2); }
+function carry(J, ch2) { ch2.carried = true; ch2.noLife = true; const h = mix2(hand(J, 'N'), hand(J, 'F'), 0.5); ch2.x = h[0] - ch2.face * ch2.s * 0.05; ch2.y = h[1] + ch2.s * (ch2.dyc ?? 0.42); return drawChar(ch2); }
 function bookIn(J, side = 'N', open = 1, glowC) { const h = hand(J, side), s = J.s; ctx.save(); ctx.translate(h[0], h[1] - s * 0.02); ctx.rotate(-0.15 * J.f);
   const w = s * 0.075 * (0.6 + 0.4 * open), hh = s * 0.1; mat([[-w, -hh / 2], [0, -hh / 2 + 6], [w, -hh / 2], [w, hh / 2], [0, hh / 2 + 6], [-w, hh / 2]], '#5a1a2a', 'leather', { lw: 2, tex: () => { if (open > 0.5) { ctx.fillStyle = '#efe2c4'; P([[-w + 6, -hh / 2 + 5], [-4, -hh / 2 + 9], [-4, hh / 2 + 2], [-w + 6, hh / 2 - 4]]); ctx.fill(); P([[4, -hh / 2 + 9], [w - 6, -hh / 2 + 5], [w - 6, hh / 2 - 4], [4, hh / 2 + 2]]); ctx.fill(); ctx.strokeStyle = 'rgba(60,40,20,0.5)'; ctx.lineWidth = 1.5; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-w + 12, -hh / 2 + 16 + k * 9); ctx.lineTo(-10, -hh / 2 + 18 + k * 9); ctx.moveTo(10, -hh / 2 + 18 + k * 9); ctx.lineTo(w - 12, -hh / 2 + 16 + k * 9); ctx.stroke(); } } } });
   ctx.restore(); if (glowC) { glow(h[0], h[1] - s * 0.06, s * 0.2, glowC, 0.6); particles('sparks', 10, 3, { c: glowC }); } }
 function paperIn(J, side = 'F', txt) { const h = hand(J, side), s = J.s; ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(-0.1); mat([[-s * 0.05, -s * 0.07], [s * 0.05, -s * 0.07], [s * 0.05, s * 0.06], [-s * 0.05, s * 0.06]], '#f2ead8', 'cloth', { lw: 2 }); ctx.fillStyle = '#b0201e'; ell(s * 0.025, s * 0.035, s * 0.012, s * 0.012); ctx.fill(); ctx.strokeStyle = 'rgba(40,30,20,0.5)'; ctx.lineWidth = 2; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-s * 0.04, -s * 0.05 + k * s * 0.016); ctx.lineTo(s * 0.04, -s * 0.05 + k * s * 0.016); ctx.stroke(); } ctx.restore(); }
 function hammerIn(J, hit) { const h = hand(J, 'F'), s = J.s, d = norm2(sub(J.wrF, J.elF)); const a = Math.atan2(d[1], d[0]); ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(a); mat([[-s * 0.01, -8], [s * 0.16, -8], [s * 0.16, 8], [-s * 0.01, 8]], '#5a3a22', 'leather', { lw: 2 }); mat([[s * 0.13, -s * 0.045], [s * 0.2, -s * 0.045], [s * 0.2, s * 0.045], [s * 0.13, s * 0.045]], '#4a4a52', 'metal', { lw: 2 }); ctx.restore(); }
-function hotPlate(x, y, s, heat = 1) { const pts = [[x - s * 0.06, y - s * 0.07], [x + s * 0.06, y - s * 0.07], [x + s * 0.065, y + s * 0.02], [x + s * 0.03, y + s * 0.075], [x - s * 0.03, y + s * 0.075], [x - s * 0.065, y + s * 0.02]]; mat(pts, mixc('#8a8f96', '#ff7a1a', heat), 'metal', { lw: 2.4, smooth: 0.5 }); glow(x, y, s * 0.25, '#ff6a1a', 0.7 * heat); }
-function soul(x, y, s, a = 1, c = '#bfffe0') { glow(x, y, s * 0.8, c, 0.6 * a); ctx.fillStyle = rgba(c, 0.55 * a); ell(x, y - s * 0.25, s * 0.09, s * 0.11); ctx.fill(); smoothPath([[x - s * 0.16, y - s * 0.1], [x + s * 0.16, y - s * 0.1], [x + s * 0.12, y + s * 0.3], [x + Math.sin(T * 3) * s * 0.05, y + s * 0.5], [x - s * 0.12, y + s * 0.3]]); ctx.fill(); }
+function hotPlate(x, y, s, heat = 1) { fxlog('hot'); const pts = [[x - s * 0.06, y - s * 0.07], [x + s * 0.06, y - s * 0.07], [x + s * 0.065, y + s * 0.02], [x + s * 0.03, y + s * 0.075], [x - s * 0.03, y + s * 0.075], [x - s * 0.065, y + s * 0.02]]; mat(pts, mixc('#8a8f96', '#ff7a1a', heat), 'metal', { lw: 2.4, smooth: 0.5 }); glow(x, y, s * 0.25, '#ff6a1a', 0.7 * heat); }
+function soul(x, y, s, a = 1, c = '#bfffe0') { fxlog('soul'); glow(x, y, s * 0.8, c, 0.6 * a); ctx.fillStyle = rgba(c, 0.55 * a); ell(x, y - s * 0.25, s * 0.09, s * 0.11); ctx.fill(); smoothPath([[x - s * 0.16, y - s * 0.1], [x + s * 0.16, y - s * 0.1], [x + s * 0.12, y + s * 0.3], [x + Math.sin(T * 3) * s * 0.05, y + s * 0.5], [x - s * 0.12, y + s * 0.3]]); ctx.fill(); }
 function babyBundle(x, y, s) { mat([[x - s * 0.07, y - s * 0.03], [x + s * 0.06, y - s * 0.05], [x + s * 0.08, y + s * 0.03], [x - s * 0.05, y + s * 0.05]], '#e8f0ff', 'cloth', { smooth: 0.8, lw: 2 }); mat(() => ell(x - s * 0.05, y - s * 0.02, s * 0.032, s * 0.03), SKIN.fair, 'skin', { bb: [x - s * 0.085, y - s * 0.05, x - s * 0.02, y + s * 0.01], lw: 2 }); ctx.fillStyle = '#e8c66a'; ell(x - s * 0.06, y - s * 0.045, s * 0.02, s * 0.01); ctx.fill(); }
 function lever(x, y, s, u) { mat([[x - 40 * s, y], [x + 40 * s, y], [x + 30 * s, y - 60 * s], [x - 30 * s, y - 60 * s]], '#3a4048', 'metal', { lw: 2 }); ctx.save(); ctx.translate(x, y - 50 * s); ctx.rotate(-0.7 + 1.4 * u); ctx.fillStyle = '#2a2a30'; ctx.fillRect(-6 * s, -160 * s, 12 * s, 160 * s); ctx.fillStyle = '#c83a2a'; ell(0, -160 * s, 22 * s, 22 * s); ctx.fill(); ctx.restore(); }
 function suitcase(J) { const h = hand(J, 'N'), s = J.s; mat([[h[0] - s * 0.07, h[1] + s * 0.01], [h[0] + s * 0.07, h[1] + s * 0.01], [h[0] + s * 0.07, h[1] + s * 0.12], [h[0] - s * 0.07, h[1] + s * 0.12]], '#6a4428', 'leather', { lw: 2.4 }); }
@@ -2053,7 +2163,7 @@ S('e o Quarteto Fantástico.', 'ruins', { cast: [C('johnny', 220, null, 850, 1, 
   fx: (J) => { const h = hand(J[0], 'F'); flame(h[0], h[1], 1.4, 5); ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = '#9fd0ff'; ell(650, 1250, 260, 420); ctx.fill(); ctx.restore(); }, ui: () => sticker('QUARTETO FANTÁSTICO', 640, 330, { at: 0.1, bg: '#2456b8', fg: '#fff', fs: 54 }) });
 S('Tudo ao mesmo tempo', 'ruins', { cast: [C('hero1', 180, null, 820, 1, K([0, 'cast', ex('shout')])), C('reed', 360, null, 820, 1, K([0, 'cast', ex('shout')])), C('doom', 680, null, 980, -1, K([0, 'castUp']), { o: { eyes: 1 } }), C('hero3', 920, null, 820, -1, K([0, 'cast', ex('shout')]))], focus: [0, 1, 2, 3], shake: 1.2, tr: 'flash',
   fx: (J) => { const d = J[2]; if (!d) return; aura(d, '#7affb0', 1); for (const k of [0, 1, 3]) if (J[k]) bolt(hand(J[k], 'F'), d.chest, k === 3 ? '#cfe8ff' : '#ffcf4a', 7, k); handGlow(d, '#7affb0', 1); }, ui: () => sticker('TODOS CONTRA ELE', 640, 330, { at: 0.2, bg: '#d8241e', fg: '#fff', fs: 54 }) });
-S('Essa é a história dele', 'throne', { cast: [C('doom', 540, null, doomS, 1, K([0, 'throne']), { dy: -60, o: { eyes: 1 } })], pre: () => throneChair(540, 1580, 1.25), zoom: 0.85, move: 'in', moveK: 1.4, tr: 'dark',
+S('Essa é a história dele', 'castleNight', { cast: [C('doom', 540, null, doomS, 1, K([0, 'walk1'], [1.2, 'proud'], [2.0, 'castUp']), { o: { eyes: 1 } })], zoom: 0.9, tr: 'dark', fx: (J) => { if (ST > 2.0) { aura(J[0], '#7affb0', 1); handGlow(J[0], '#7affb0', 1); } },
   ui: () => sticker('SEGUNDO A MARVEL', 640, 330, { at: 1.0, bg: '#d8241e', fg: '#fff' }) });
 S('Você seria herói ou vilão', 'throne', { cast: [C('doom', 540, null, doomS, 1, K([0, 'stand'], [0.3, 'point', { hF: [0.12, 0.0], lean: 0.1 }]), { o: { eyes: 1 } })], zoom: 1.3, move: 'in', punch: 0.35,
   fx: (J) => aura(J[0], '#7affb0', 0.6), ui: () => { sticker('HERÓI?', 470, 330, { at: 1.1, bg: '#2456b8', fg: '#fff', rot: -0.1 }); sticker('VILÃO?', 790, 420, { at: 1.6, bg: '#2f7a3c', fg: '#fff', rot: 0.08 }); } });

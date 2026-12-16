@@ -37,7 +37,7 @@ for k, s in enumerate(shots[1:], 1):
     elif tr == 'zoom': S('whooshes-transitions/mega-swoosh', t - 0.2, -13)
     elif tr == 'flash': S('booms-explosions/sub-boom-short', t, -12); S('whooshes-transitions/metal-tube-whoosh-bright', t - 0.1, -18)
     elif tr == 'dark': S('risers-sweeps/downer-sweep', t - 0.1, -17)
-    else: S(WH[k % len(WH)], t - 0.08, -21, (-0.3, 0.3)[k % 2])
+    else: S(WH[k % len(WH)], t - 0.08, -16, (-0.3, 0.3)[k % 2])
     if s['tag']: S('impacts-hits/big-gong-hit', t, -15)
     if s['shake']: S('booms-explosions/deep-bass-boom', s['shake'], -12)
     if s['punch']: S('impacts-hits/heavy-punch-impact', s['punch'], -16)
@@ -152,6 +152,38 @@ cue('booms-explosions/thunder-crack-boom', 'os X-Men', 0.3, -13)
 cue('booms-explosions/fire-ignition-whoomp', 'e o Quarteto Fantástico', 0.0, -12)
 cue('booms-explosions/explosion-blast', 'Tudo ao mesmo tempo', 0.1, -10)
 cue('glitches-sci-fi/laser-blaster-shot', 'Tudo ao mesmo tempo', 0.3, -12)
+# ---- automatic: what happens on screen ----
+from collections import defaultdict
+rngf = np.random.default_rng(3)
+def foot(t, db=-20, heavy=False):
+    n = int(0.12 * SR); tt = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (70 if heavy else 110) * tt) * np.exp(-tt * 40) + rngf.standard_normal(n) * np.exp(-tt * 70) * 0.5
+    from scipy.signal import butter, lfilter
+    b, a = butter(2, (900 if heavy else 2200) / (SR / 2)); x = lfilter(b, a, x)
+    i = int(t * SR); j = min(N, i + n); g = 10 ** (db / 20); sfx[i:j, 0] += x[:j - i] * g; sfx[i:j, 1] += x[:j - i] * g
+SNOW = {'snowNight', 'snowDawn', 'tibet'}
+for m in cues['moves']:
+    st_ = next((sh_['set'] for sh_ in reversed(shots) if sh_['t'] <= m['t']), '')
+    if m['k'] in ('step', 'run'):
+        foot(m['t'], -17 if m['k'] == 'run' else -20, m['doom'])
+        if m['doom']: S('impacts-hits/sci-fi-metal-clang', m['t'], -30)
+        if st_ in SNOW: S('whooshes-transitions/soft-sheet-whoosh', m['t'], -30)
+    else:
+        S('whooshes-transitions/soft-sheet-whoosh' if m['doom'] else ['whooshes-transitions/air-swipe-whoosh', 'whooshes-transitions/quick-game-swish-2', 'whooshes-transitions/rope-whoosh-short'][int(m['t'] * 10) % 3], m['t'] - 0.05, -21)
+# on-screen FX sampled at 12.5 Hz: onsets per shot & kind (continuous bolts re-trigger)
+pres = defaultdict(list)
+for t, k, i in cues['fx']: pres[(i, k)].append(t)
+FXS = {'bolt': ['glitches-sci-fi/laser-shot', 'glitches-sci-fi/laser-blaster-shot', 'glitches-sci-fi/laser-blast'], 'burst': ['booms-explosions/explosion-blast', 'booms-explosions/crunchy-explosion-short'],
+       'sigil': ['risers-sweeps/sci-fi-force-field-sweep'], 'magic': ['risers-sweeps/bionic-power-effect', 'glitches-sci-fi/force-field-hum'], 'aura': ['glitches-sci-fi/force-field-hum'],
+       'soul': ['horror-suspense/ghost-flute-howl'], 'hot': ['booms-explosions/fire-ignition-whoomp']}
+DB = {'bolt': -15, 'burst': -12, 'sigil': -17, 'magic': -19, 'aura': -23, 'soul': -21, 'hot': -18}
+for (i, k), ts in pres.items():
+    ts = sorted(set(round(x, 2) for x in ts)); last = -9; on = -9
+    for t in ts:
+        if t - last > 0.2 or (k == 'bolt' and t - on > 0.65):
+            S(FXS[k][int(t * 7) % len(FXS[k])], t, DB[k], (-0.25, 0.25)[int(t * 3) % 2]); on = t
+            if k in ('sigil', 'magic'): S('risers-sweeps/zap-rise-three-tone' if k == 'magic' else 'whooshes-transitions/sci-fi-fly-by-whoosh', t, -24)
+        last = t
 # ---- mix ----
 win = int(0.05 * SR); ve = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
 act = np.clip(ve / 0.02, 0, 1); k = int(0.25 * SR); act = np.convolve(act, np.ones(k) / k, mode='same')

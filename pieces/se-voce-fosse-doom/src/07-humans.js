@@ -190,15 +190,73 @@ function drawHuman(ch, J) {
   drawArmH(J, sp, false);
   if (ch.holdFront) ch.holdFront(J);
 }
-// generic character draw: Doom or a human, with optional whole-body transform (lying down etc.)
+// ---------- life: real walk cycles, walk-ins and gesture beats so nobody stands still like a robot ----------
+const WALKS = { walk1: 'walk', walk2: 'walk', run1: 'run', run2: 'run' };
+const STILL = { stand: 1, proud: 1, cross: 1 };
+const GEST = {
+  doom: ['point', 'fistsUp', 'cast', 'armsOpen', 'proud'],
+  hero: ['cast', 'fistsUp', 'point'],
+  villain: ['point', 'armsOpen', 'proud', 'cross'],
+  civ: ['wave', 'armsOpen', 'shrug', 'point', 'think', 'reach'],
+  guard: ['point', 'cross', 'proud', 'shrug'],
+};
+function gestKind(ch) { if (ch.sp === 'doom') return 'doom'; const k = Object.keys(CAST).find((n) => CAST[n] === ch.sp) || ''; if (/hero|reed|sue|johnny|thing|strange/.test(k)) return 'hero'; if (/baron|mephisto|vampire/.test(k)) return 'villain'; if (/guard|leader/.test(k)) return 'guard'; return 'civ'; }
+// procedural gait at phase ph (radians); k = stride (walk 1, run 1.6)
+function gaitPose(ph, run, base) {
+  const k = run ? 1.6 : 1, sN = Math.sin(ph), cN = Math.cos(ph);
+  const p = Object.assign({}, base);
+  p.fN = [sN * 0.13 * k, -Math.max(0, cN) * 0.06 * k]; p.fF = [-sN * 0.13 * k, -Math.max(0, -cN) * 0.06 * k];
+  if (!base.holding) { p.hN = [-sN * 0.11 * k + (run ? 0.06 : 0), run ? 0.18 : 0.3]; p.hF = [sN * 0.11 * k + (run ? 0.06 : 0), run ? 0.18 : 0.3]; p.hand = run ? 'fist' : 'relax'; }
+  p.hip = [base.hip ? base.hip[0] : 0, (base.hip ? base.hip[1] : 0) + Math.abs(Math.sin(ph)) * -0.012 * k + 0.012 * k];
+  p.lean = (base.lean || 0) + (run ? 0.18 : 0.06); p.head = (base.head || 0) + Math.sin(ph * 2) * 0.03;
+  return p;
+}
+function planLife(ch) {
+  if (ch._life) return ch._life;
+  const keys = ch.keys || [[0, ch.pose || 'stand', ch.px]], L = { walkEnd: -1, run: false, x0: 0, keys };
+  // explicit walk/run keys → a real gait over that span, moving in the facing direction
+  let wEnd = -1; for (const kk of keys) { if (WALKS[kk[1]]) { L.run = L.run || WALKS[kk[1]] === 'run'; } }
+  const firstStill = keys.findIndex((kk) => !WALKS[kk[1]]);
+  if (keys.some((kk) => WALKS[kk[1]])) { wEnd = firstStill < 0 ? 99 : keys[firstStill][0]; if (firstStill === 0) wEnd = -1; }
+  const lying = ch.rotate != null || (keys[0][1] && /sit|slump|kneel|throne|cradle|grieve/.test(keys[0][1])) || ['sad', 'dead', 'closed', 'dying', 'tired'].includes(keys[0][2] && keys[0][2].expr);
+  const r = RNG(Math.round(ch.x * 13 + ch.s));
+  if (wEnd > 0) { L.walkEnd = wEnd; L.base = Object.assign({}, POSE0, keys[0][2] || {}, ch.px || {}); L.base.holding = !!(ch.px && (ch.px.hN || ch.px.hF)); }
+  else if (!lying && keys.length <= 2 && STILL[keys[0][1]] && !ch.noLife && !ch.carried) {
+    // a short walk-in, then gesture beats
+    if (r() < 0.55 && keys.length === 1) { L.walkEnd = 0.55 + r() * 0.25; L.walkIn = true; L.base = Object.assign({}, POSE0, keys[0][2] || {}); }
+    const g = GEST[gestKind(ch)], ex = keys[0][2] || {}, k2 = keys.slice();
+    let t = (L.walkEnd > 0 ? L.walkEnd + 0.15 : 0.35) + r() * 0.2; const last = keys[keys.length - 1];
+    while (t < 4.5) { if (!keys.some((kk) => Math.abs(kk[0] - t) < 0.35)) { k2.push([t, g[Math.floor(r() * g.length)], Object.assign({}, ex)]); k2.push([t + 0.55 + r() * 0.2, last[1], Object.assign({}, last[2] || {})]); } t += 1.0 + r() * 0.5; }
+    L.keys = k2.sort((a, b) => a[0] - b[0]);
+  }
+  ch._life = L; return L;
+}
+function charX(ch) {   // where a (possibly walking) character is now
+  if (ch.poseFn) return ch.x; const L = planLife(ch); if (!(L.walkEnd > 0)) return ch.x;
+  const sp = (L.run ? 0.9 : 0.4) * ch.s, half = Math.min(L.walkEnd, SHOT ? (SHOT.dur || 2) : 2) / 2;
+  if (L.walkIn) return ST < L.walkEnd ? ch.x - ch.face * sp * (L.walkEnd - ST) : ch.x;
+  return ch.x + ch.face * sp * (Math.min(ST, L.walkEnd) - half);
+}
 function drawChar(ch) {
-  const ps = ch.poseFn ? ch.poseFn() : animPose(ch.keys || [[0, ch.pose || 'stand', ch.px]], ch.seed || 1);
-  if (ch.px && ch.keys) Object.assign(ps, ch.px);
-  const J = skeleton(ch, ps);
+  const L = ch.poseFn ? null : planLife(ch);
+  let ps, x = ch.x;
+  if (ch.poseFn) ps = ch.poseFn();
+  else if (L.walkEnd > 0 && ST < L.walkEnd) {
+    const ph = ST * (L.run ? 13 : 8.5) + (ch.seed || 0);
+    ps = gaitPose(ph, L.run, L.base); ps.blink = 0; ps.expr = L.base.expr || 'neutral';
+    // walk-ins arrive at ch.x; explicit walks pass through ch.x at mid-walk
+    x = charX(ch);
+  } else {
+    const keys = L.walkEnd > 0 && !L.walkIn ? L.keys.filter((kk) => !WALKS[kk[1]]) : L.keys.filter((kk) => !WALKS[kk[1]] || kk[0] > 50);
+    ps = animPose(keys.length ? keys : [[0, 'stand']], ch.seed || 1);
+    x = charX(ch);
+  }
+  if (ch.px && ch.keys) Object.assign(ps, ch.px.holding ? {} : ch.px);
+  const c2 = Object.assign({}, ch, { x }); const J = skeleton(c2, ps);
   ctx.save();
   if (ch.alpha != null) ctx.globalAlpha = ch.alpha;
-  if (ch.rotate) { ctx.translate(ch.x, ch.y); ctx.rotate(ch.rotate); ctx.translate(-ch.x, -ch.y); }
-  if (ch.sp === 'doom') drawDoom(ch, J); else drawHuman(ch, J);
+  if (ch.rotate) { ctx.translate(x, ch.y); ctx.rotate(ch.rotate); ctx.translate(-x, -ch.y); }
+  if (ch.sp === 'doom') drawDoom(c2, J); else drawHuman(c2, J);
   ctx.restore();
   return J;
 }
