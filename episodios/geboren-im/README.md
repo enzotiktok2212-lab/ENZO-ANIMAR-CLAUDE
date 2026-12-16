@@ -53,3 +53,10 @@ Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-januar/voice/narrac
 - **Juli**: promesa al principio (cumplida a los 25 con el Urlaubsgeld); Hitzefrei.
 - **Februar**: dato de Destatis: febrero es el mes con menos nacimientos.
 - August, Widder y 2010 se quedan como estaban (ya adaptados a Alemania y con su estructura).
+
+## Februar v3 (2026-12-16)
+Pedido del usuario: Januar ya está hecho; seguir con Februar y que no todos sean tan iguales. Cambios respecto a Januar/v2:
+fuera el Winterschlussverkauf (ya lo usa Januar) → nueva promesa y final: con el primer sueldo, febrero solo tiene 28 días
+y cobras lo mismo, así que en tu mes ganas más por día que en cualquier otro. Nacimiento en Karneval con la Hebamme con
+nariz de payaso y papá disfrazado de pirata; Weiberfastnacht con los 30 Berliner (12 €) y la broma del Berliner con mostaza;
+etapas no todas «Mit X» (Grundschule, 11, 18, 24). Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-februar/voice/`.
