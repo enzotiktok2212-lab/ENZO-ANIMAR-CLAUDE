@@ -112,76 +112,76 @@ def END(sc, k=0):
     i = [j for j, b in enumerate(BEATS) if b['sc'] == sc][k]
     return BEATS[i + 1]['t'] if i + 1 < len(BEATS) else DUR
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
-# 1 the hook: the zoom whoosh, the newborn's cry, mom rocking, the title pops
+# 1 the hook: the confetti cannon BANG, the newborn's cry, the crowd outside, the title pops
 place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15, buf=TRANS)
-place(H + 'baby-crying', 0.03, -5, start=1.80, dur=2.2, fade_out=0.35)
-for k in range(4): place('meta:CLOTHMvmt_ClothingMovement_OS_0' + ('1' if k % 2 else '3'), 0.25 + k * 0.6, -24, dur=0.5, fade_out=0.2, pan=(-0.3 if k % 2 else 0.3))
-place('pops/pluck-pop', 0.05, -16); place('pops/mouth-pop', W('hook', 'Januar') - 0.03, -15); place(N + 'magic-chime-sparkle', W('hook', 'schlimm'), -19, dur=1.0)
+place('pops/cork-pop-single', 0.04, -8); place(C + 'party-rattle-noisemaker', 0.1, -20, dur=1.6, fade_out=0.4)
+place(H + 'baby-crying', 0.05, -5, start=1.80, dur=2.2, fade_out=0.35)
+place(L + 'outdoor-show-applause', 0.0, -27, dur=2.2, fade_out=0.4)
+place('pops/mouth-pop', W('hook', 'Februar') - 0.03, -15); place(N + 'magic-chime-sparkle', W('hook', 'schlimm'), -19, dur=1.0)
 # punch-ins on the key word: a short whoosh-hit
-for sc, w in [('cold', 'minus'), ('oldestTeam', 'Stärkste'), ('license', 'Führerschein'), ('chart', 'ersten'), ('teamPhoto', 'Größten')]:
+for sc, w in [('born', 'Karneval'), ('pirate', 'Pirat'), ('costumes', 'verkleidet'), ('short', 'kurz'), ('rare', 'seltener'), ('days28', 'achtundzwanzig')]:
     try: place(WH + rng.choice(['air-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -14, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
     except KeyError: pass
-# 2 the promise: the snow globe shakes (bells), the 25 lands
-place(N + 'wind-chime-sparkle', B('promise') + 0.1, -17, dur=1.2)
-for k in range(3): place('impacts-hits/wood-knock-hit', B('promise') + 0.35 + k * 0.3, -20 - k, pan=(-0.2, 0.2)[k % 2])
-place(C + 'record-scratch-short', W('promise', '25') - 0.05, -17)
-# 3 born on the 10th: soft chime + giggle
-place(N + 'success-chime', W('born10', '10') - 0.05, -16); place(C + 'baby-giggle', W('born10', 'Welt') + 0.1, -18, dur=1.0)
-# 4 minus eight outside: the storm, chattering teeth, steps in the snow
-place(H + 'teeth-chattering-cold', B('cold') + 0.3, -17, dur=END('cold') - B('cold') - 0.3, fade_out=0.3)
-place('horror-suspense/howling-wind-chimney', B('cold'), -20, dur=END('cold') - B('cold'), fade_in=0.2, fade_out=0.4)
-place('meta:FEETHmn_ShoeSnowWalk_OS_01', B('cold') + 0.1, -21, dur=1.6, fade_out=0.3)
-place(C + 'record-scratch-short', W('cold', 'minus') - 0.05, -18)
-# 5 who comes to a January party? crickets, a balloon squeak
-place(C + 'crickets-awkward-silence', W('worry', 'Wer') + 0.05, -20, dur=END('worry') - W('worry', 'Wer'), fade_out=0.3)
-place(C + 'squeaky-toy-squeeze', W('worry', 'Party') + 0.05, -19)
-# 6 the midwife laughs
-place('meta:VOXLaff_Female01Laugh_OS_01', W('midwife', 'lacht') - 0.05, -15, dur=1.4, fade_out=0.4)
-# 7 fewer babies: bars tick up, an idea ding; 8 the suite: a door, a sparkle
-for k in range(8): place('ui-clicks/ui-scroll-tick', B('fewBabies') + 0.25 + k * 0.1, -22)
-place(N + 'idea-ding', W('fewBabies', 'weniger') - 0.05, -14); place(L + 'toddler-giggle', W('fewBabies', 'Babys'), -22, dur=1.0)
-place('meta:DOORWood_FrontDoorOpen_OS_01', B('suite') + 0.05, -16, dur=1.0); place(N + 'magic-chime-sparkle', W('suite', 'schönste'), -16, dur=1.0); place(H + 'nose-sigh', W('suite', 'allein') , -17)
-# age cards: a pop + a different little sound each
-ages = [b['t'] for b in BEATS if b['sc'] == 'ageCard' or b['sc'] == 'license']
-for k, a in enumerate(ages): place('pops/pluck-pop', a + 0.06, -13, pan=(-0.3, 0.3)[k % 2])
-for a, nm in zip(ages, [N + 'small-hand-bell', N + 'notification-ping-2', N + 'idea-ding', N + 'wind-chime-sparkle']): place(nm, a + 0.12, -17, dur=1.0, fade_out=0.3)
-place('meta:FEETHmn_ShoeSnowWalk_OS_01', B('ageCard', 0) + 0.3, -21, dur=1.4, fade_out=0.3)
-# the football club: the whistle, the coach's rule (page + ding), the line-up (crowd), the others stumble, the goal
-place('sports-games/referee-whistle', B('clubRule') + 0.05, -15, dur=0.9)
-place('typing-paper/book-page-flip', W('clubRule', 'Schuljahr') - 0.1, -17); place(C + 'record-scratch-short', W('clubRule', 'Schuljahr') + 0.4, -20)
-place(N + 'confirmation-ding', W('clubRule', 'Kalenderjahr') - 0.05, -15)
-place('meta:MUSCStngr_VictoryMallet_OS_01', W('oldestTeam', 'Älteste') - 0.05, -15, dur=1.2); place(L + 'teens-cheering-yeah', W('oldestTeam', 'Stärkste'), -19, dur=1.2, fade_out=0.3)
-place('sports-games/ball-bounce', B('stumble') + 0.15, -18); place('impacts-hits/soft-thud-impact', W('stumble', 'stolpern') - 0.05, -13); place(C + 'cartoon-spring-twang-long', W('stumble', 'stolpern') + 0.05, -20, dur=0.8)
-place('sports-games/soccer-ball-kick', W('goal', 'schießt') - 0.05, -11); place(C + 'crowd-cheer-yeah', W('goal', 'Tore') - 0.05, -15, dur=1.6, fade_out=0.5); place('sports-games/stadium-horn-triple', W('goal', 'Tore') + 0.2, -22, dur=1.5, fade_out=0.4)
-# 11: expensive January (register, coins), the sale (bell + register), double the gifts (pops), the July brother (sigh)
-place(M + 'cash-register-beep', W('expensive', 'teuerste') - 0.05, -15); coin(W('expensive', 'Monat') + 0.1, -18)
-place(N + 'shop-door-chime', B('sale') + 0.05, -16); place(L + 'busy-room-walla', B('sale') + 0.1, -28, dur=END('sale') - B('sale'), fade_in=0.3, fade_out=0.4)
-place(M + 'cash-register-scan-beep', W('sale', 'Winterschlussverkauf') - 0.05, -14)
-for k in range(5): place('pops/drop-pop', W('gifts', 'doppelt') + k * 0.16, -17, pan=-0.4 + k * 0.2)
-place(C + 'party-horn-short', W('gifts', 'Geschenke'), -18)
-place(H + 'surprised-wah-exclamation', W('brother', 'fassen') - 0.05, -14, dur=0.9); place(C + 'record-scratch-short', W('brother', 'Juli') - 0.05, -19)
-# 17: the licence (stamp + sparkle), the car (engine, horn), the research (page, magnifier), the chart (ticks), the photo (shutter)
-place('impacts-hits/wood-knock-hit', W('license', 'Führerschein') - 0.1, -14); place(N + 'success-chime', W('license', 'Führerschein') + 0.3, -17)
-place('vehicles-horns/car-engine-start', B('drive') + 0.02, -16, dur=END('drive') - B('drive'), fade_out=0.5); place('vehicles-horns/car-horn-short-beep', W('drive', 'Auswärtsspielen') - 0.05, -15)
-place(L + 'teens-cheering-yeah', W('drive', 'plötzlich'), -21, dur=1.2, fade_out=0.3)
-place('typing-paper/map-paper-rustle', B('research') + 0.1, -19, dur=0.8); place(C + 'record-scratch-short', W('research', 'Zufall') - 0.05, -15); place(N + 'idea-ding', W('research', 'Forscher') - 0.05, -16)
-place(L + 'big-crowd-applause', B('chart'), -25, dur=END('chart') - B('chart'), fade_in=0.3, fade_out=0.4)
-for k in range(12): place('ui-clicks/ui-scroll-tick', W('chart', 'Bundesliga') + 0.05 + k * 0.09, -22)
-place('camera-shutters/instamatic-film-shutter', B('teamPhoto') + 0.05, -14)
-# 25: everyone hates January (rain, thunder), not you (victory), friends at the door (doorbell, cheer), the cake (match + chime)
-place(NW + 'rain-on-puddles', B('hateJan'), -22, dur=END('hateJan') - B('hateJan'), fade_in=0.2, fade_out=0.4); place(NW + 'distant-thunder-rumble', B('hateJan') + 0.3, -21, dur=2.0, fade_out=0.6)
-for w in ['Diät', 'Geld', 'Licht']:
-    try: place('pops/pluck-pop', W('hateJan', w) - 0.03, -17)
-    except KeyError: pass
-place('meta:UIMisc_BelltreeUp_OS_01', B('notYou') + 0.02, -14); place(L + 'teens-cheering-yeah', W('notYou', 'nicht'), -19, dur=1.0)
-place(N + 'doorbell-ding-dong', B('friends') + 0.05, -14); place(C + 'party-horn-blower', W('friends', 'kommen') + 0.1, -17); place(NW + 'strong-wind', W('friends', 'schneit') - 0.1, -24, dur=1.4, fade_out=0.4)
-place(NW + 'match-strike', B('cakeLight') + 0.05, -15); place(NW + 'fireplace-crackling', B('cakeLight') + 0.2, -24, dur=END('cakeLight') - B('cakeLight'), fade_in=0.2, fade_out=0.3)
-place(N + 'magic-chime-sparkle', W('cakeLight', 'hell') - 0.05, -15, dur=1.0)
-# Blue Monday: rain on umbrellas, a sad sigh; the reason (chime), you are (applause + kiss)
-place(NW + 'rain-on-umbrella', B('blueMonday'), -19, dur=END('blueMonday') - B('blueMonday'), fade_in=0.2, fade_out=0.4); place(H + 'nose-sigh', W('blueMonday', 'traurigste') , -15)
-place(NW + 'thunder-clap-single', W('blueMonday', 'Blue') - 0.05, -21, dur=1.5, fade_out=0.4)
-place(N + 'success-chime', W('reason', 'Lächeln') - 0.05, -15)
-place(L + 'small-audience-applause', W('youAre', 'bist') - 0.05, -18, dur=1.6, fade_out=0.5); place(C + 'kiss-smooch', W('youAre', 'du') + 0.2, -20)
+# 2 the promise: coins orbit (jingle), the envelope lands (thud), the lock rattles
+place(M + 'coins-jingle', B('promise') + 0.1, -18, dur=1.4, fade_out=0.4); place('impacts-hits/soft-thud-impact', B('promise') + 0.35, -14)
+place('impacts-hits/wood-knock-hit', W('promise', 'Gehalt') - 0.05, -16); place(C + 'record-scratch-short', W('promise', 'warum') - 0.05, -19)
+# 3 born in the carnival: the parade outside, a giggle, the calendar
+place(L + 'outdoor-show-applause', B('born'), -24, dur=END('born') - B('born'), fade_in=0.2, fade_out=0.4); place(C + 'party-horn-blower', W('born', 'Karneval') - 0.05, -16)
+place(C + 'baby-giggle', W('born', 'Welt') + 0.05, -18, dur=1.0)
+# 4 the confetti corridor: footsteps, the cart, a swirl of confetti (sparkle)
+place('meta:FEETHmn_ShoeWoodWalk_OS_01', B('corridor') + 0.1, -20, dur=1.6, fade_out=0.3); place(N + 'wind-chime-sparkle', W('corridor', 'Konfetti') - 0.05, -15, dur=1.2)
+# 5 the clown nose: squeak + honk, the midwife laughs
+place(C + 'squeaky-toy-squeeze', W('nose', 'Clownsnase') - 0.02, -12); place('meta:VOXLaff_Female01Laugh_OS_01', W('nose', 'Clownsnase') + 0.3, -17, dur=1.2, fade_out=0.3)
+# 6 Papa: the sliding door, running steps, the pirate (stadium horn + cheer)
+place('meta:DOORWood_FrontDoorOpen_OS_01', B('pirate') + 0.02, -18, dur=0.8); place('meta:FEETHmn_ShoeWoodRun_OS_01', B('pirate') + 0.15, -14, dur=1.0, fade_out=0.3)
+place('sports-games/stadium-horn-triple', W('pirate', 'Pirat') - 0.05, -18, dur=1.3, fade_out=0.4); place(L + 'teens-cheering-yeah', W('pirate', 'verkleidet'), -20, dur=1.2, fade_out=0.3)
+# age cards: a ticket stamp + a different little sound each
+ages = [b['t'] for b in BEATS if b['sc'] == 'ageCard']
+for k, a in enumerate(ages): place('impacts-hits/wood-knock-hit', a + 0.08, -13, pan=(-0.3, 0.3)[k % 2]); place('pops/pluck-pop', a + 0.02, -15)
+for a, nm in zip(ages, [C + 'party-horn-short', N + 'small-hand-bell', N + 'notification-ping-2', N + 'success-chime']): place(nm, a + 0.15, -17, dur=1.0, fade_out=0.3)
+place(L + 'teens-cheering-yeah', W('ageCard', 'Weiberfastnacht', 0) - 0.05, -19, dur=1.2, fade_out=0.3)
+place('meta:PLASImpt_PlasticObjDrop_OS_01', B('ageCard', 1) + 1.0, -17); place('meta:FEETHmn_ShoeSnowWalk_OS_01', B('ageCard', 1) + 0.1, -21, dur=1.0, fade_out=0.3)
+for k in range(4): place('ui-clicks/ui-select', B('ageCard', 2) + 0.3 + k * 0.3, -19, pan=(-0.2, 0.2)[k % 2])
+place('meta:FEETHmn_ShoeWoodWalk_OS_01', B('ageCard', 3) + 0.05, -20, dur=1.2, fade_out=0.3)
+# the class: kids land one by one (pops), costumes (rattle + cheer); the bakery: door chime, Berliner thuds, register 12 €
+for k in range(4): place('pops/drop-pop', B('costumes') + 0.25 + k * 0.18, -16, pan=-0.45 + k * 0.3)
+place(C + 'party-rattle-noisemaker', W('costumes', 'verkleidet') - 0.05, -18, dur=1.4, fade_out=0.4); place(L + 'teens-cheering-yeah', W('costumes', 'verkleidet') + 0.1, -18, dur=1.3, fade_out=0.3)
+place(N + 'shop-door-chime', B('bakery') + 0.05, -16)
+for k in range(6): place('pops/bubble-wrap-pop', W('bakery', 'dreißig') + k * 0.12, -20, pan=-0.3 + k * 0.12)
+place(M + 'cash-register-beep', W('bakery', 'Euro') - 0.05, -13); coin(W('bakery', 'Euro') + 0.15, -16)
+# the mustard: the bite (pop), record scratch, a surprised wah, the class laughs
+place('pops/suction-cup-release', W('senf', 'Senf') - 0.12, -15); place(C + 'record-scratch-short', W('senf', 'Senf') - 0.04, -13)
+place(H + 'surprised-wah-exclamation', W('senf', 'erwischt') - 0.05, -13, dur=0.9); place(L + 'small-audience-applause', W('senf', 'erzählt'), -20, dur=1.5, fade_out=0.4)
+place('meta:VOXLaff_Female01Laugh_OS_01', W('senf', 'wochenlang'), -18, dur=1.2, fade_out=0.3)
+# 11: sledging — paper flies, the sled (whoosh + snow steps), wind; the exam: clock ticking, a gulp-like sigh, thunder
+place('typing-paper/paper-tear', W('sled', 'Hausaufgaben') - 0.1, -16); place('typing-paper/map-paper-rustle', W('sled', 'Hausaufgaben') + 0.1, -18, dur=0.8)
+place(WH + 'mega-swoosh-reverse', W('sled', 'Schlittenfahren') - 0.1, -14, dur=1.0); place(NW + 'strong-wind', W('sled', 'Schlittenfahren'), -21, dur=1.6, fade_out=0.4); place(L + 'teens-cheering-yeah', W('sled', 'Schlittenfahren') + 0.4, -21, dur=1.0)
+for k in range(10): place('ui-clicks/ui-scroll-tick', B('exam') + 0.1 + k * 0.28, -20)
+place(H + 'nose-sigh', W('exam', 'Mathearbeit') - 0.05, -15); place(NW + 'distant-thunder-rumble', W('exam', 'Mathearbeit') + 0.2, -21, dur=1.6, fade_out=0.4)
+# 18: the café (walla), 300 € (glass-like shatter → record scratch + thud), the calendar (page + marker), the flight (plane whoosh, cheer)
+place(L + 'busy-room-walla', B('price'), -27, dur=END('price') - B('price'), fade_in=0.2, fade_out=0.3)
+place(C + 'record-scratch-short', W('price', 'dreihundert') - 0.05, -12); place(H + 'surprised-wah-exclamation', W('price', 'Euro') - 0.05, -16, dur=0.8)
+place('impacts-hits/soft-thud-impact', B('weekAfter') + 0.05, -12); place('typing-paper/book-page-flip', B('weekAfter') + 0.4, -17); place(N + 'idea-ding', W('weekAfter', 'Woche') - 0.05, -14)
+place(WH + 'slow-motion-whoosh' if False else WH + 'metal-tube-whoosh-deep', B('fly') + 0.1, -15, dur=1.8, fade_out=0.5)
+place(M + 'cash-register-scan-beep', W('fly', 'neunundvierzig') - 0.05, -13); place(L + 'teens-cheering-yeah', W('fly', 'neunundvierzig') + 0.15, -16, dur=1.3, fade_out=0.3)
+# why so short: the calendar squashes (boing-ish twang); Rome (bell), the leftover days drop (pops), rare (ticks + ding), the 29th (chimes + applause)
+for k in range(6): place('pops/pluck-pop', B('short') + 0.05 + k * 0.07, -18, pan=-0.3 + k * 0.12)
+place(C + 'cartoon-spring-twang-long', W('short', 'kurz') - 0.05, -15, dur=0.9)
+place('horror-suspense/church-bell-ringing', B('roman') + 0.05, -24, dur=1.6, fade_out=0.5); place(NW + 'strong-wind', W('roman', 'Winter') - 0.05, -21, dur=1.2, fade_out=0.4)
+for k in range(9): place('pops/drop-pop', W('leftover', 'erfand') + k * 0.18 + 0.25, -18, pan=-0.3 + (k % 3) * 0.3)
+place(N + 'success-confirmation', W('leftover', 'übrig') - 0.05, -16)
+for k in range(12): place('ui-clicks/ui-scroll-tick', B('rare') + 0.15 + k * 0.09, -22)
+place(N + 'idea-ding', W('rare', 'wenigsten') - 0.05, -14); place(L + 'toddler-giggle', W('rare', 'Babys'), -22, dur=1.0)
+place('meta:UIMisc_BelltreeUp_OS_01', W('lucky29', '29') - 0.1, -13); place(L + 'big-crowd-applause', W('lucky29', 'Chance'), -21, dur=2.0, fade_out=0.5); place(N + 'magic-chime-sparkle', W('lucky29', 'eins'), -16, dur=1.0)
+# 24: salary — envelopes slide (swish ×3), the laptop ping; 28 days (twang); per day (register + coin rain + victory)
+for k in range(3): place('meta:WHSH_WhooshSmall_OS_0' + ('1' if k % 2 else '2'), B('salary') + 0.1 + k * 0.22, -17, pan=0.3)
+place(N + 'notification-ping-2', W('salary', 'gleich') - 0.05, -14)
+place(C + 'record-scratch-short', W('days28', 'achtundzwanzig') - 0.05, -15)
+for k in range(10): place('money-coins/coin-drop-clink', B('perDay') + 0.2 + k * 0.08, -21, pan=(-0.4, 0.4)[k % 2])
+place(M + 'cash-register-beep', W('perDay', 'pro') - 0.05, -13); place(M + 'coins-falling', W('perDay', 'mehr') - 0.05, -13, dur=2.0, fade_out=0.5); place('meta:MUSCStngr_VictoryMallet_OS_01', W('perDay', 'mehr'), -15, dur=1.2)
+# the finale: the carnival street (crowd), a match for the candle, a party horn, confetti cheer
+place(L + 'outdoor-show-applause', B('finale'), -24, dur=END('finale') - B('finale'), fade_in=0.2, fade_out=0.4); place(NW + 'match-strike', B('finale') + 0.1, -16)
+place(C + 'party-horn-blower', W('finale', 'mehr') - 0.05, -15); place(L + 'teens-cheering-yeah', W('finale', 'mehr') + 0.1, -17, dur=1.3, fade_out=0.3)
 t = B('question')
 for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.06, -20, pan=-0.3 + (k % 3) * 0.3)
 place(N + 'notification-ping-2', t + 0.9, -14)
