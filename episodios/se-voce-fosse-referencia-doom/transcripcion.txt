@@ -1,0 +1,34 @@
+[   0.0]  Tu vida, si fueras el doctor Doom, naces en La Tveria, un pequeño país de Europa del
+[   5.3]  Este en un campamento romaní oprimido por un varón cruel y te llamas Victor Von Doom.
+[  11.4]  Tu papá es el curandero del pueblo y tu mamá es una hechicera que, para defender a su gente,
+[  16.5]  hace un pacto con un demonio. Pero el hechizo se le sale de control y ella muere dejando
+[  21.4]  su alma atrapada en el infierno. Y lo peor, apenas empieza. Porque cuando
+[  26.1]  la esposa del varón enferma y tu papá no logra curarla, el varón lo culpa de su muerte.
+[  31.1]  Tu papá huye contigo hacia las montañas en medio de una tormenta de nieve y esa noche te
+[  36.6]  cubre con su abrigo y su cuerpo. Al amanecer, tú sigues respirando, pero él ya no.
+[  42.0]  Ese día juras vengarte del varón y sacar a tu mamá del infierno. Entre las cosas de tu
+[  47.2]  mamá encuentras sus libros de magia y descubres que además eres un genio de la ciencia,
+[  52.2]  capaz de burlar a los guardias del varón con robots que tú mismo construyes. Tus
+[  56.8]  inventos llegan tan lejos que una universidad de Nueva York te ofrece una beca y te vas dejando
+[  62.2]  atrás a la chica que amas. Allá, un estudiante brillante quiere ser tu compañero de cuarto,
+[  67.4]  pero tú lo rechazas, porque tienes un plan secreto. Construir una máquina para hablar
+[  72.4]  con el alma de tu mamá. Ese mismo estudiante ve un error en tus cálculos y te lo advierte,
+[  77.1]  pero no lo escuchas. Y ese es el error que nadie vio venir. La máquina explota, te marca la cara
+[  83.6]  y la universidad te expulsa. Nunca terminas la carrera, pero desde entonces te haces llamar doctor.
+[  89.9]  Recorres el mundo hasta caer rendido en el tibet, donde unos monjes te rescatan y forjas una armadura
+[  96.1]  de hierro. Te pones la máscara cuando todavía está al rojo vivo y tu cara queda destrozada
+[ 101.5]  para siempre. Con esa armadura vuelves a la adveria, derrocas al varón y te sientas en su trono. En
+[ 107.4]  tu reino no hay hambre ni crimen, aunque nadie se atreve a hablar mal del rey. Mientras tanto,
+[ 112.6]  aquel estudiante ahora lidera a cuatro héroes famosos, y tú lo culpas de todo. Pero el que
+[ 118.3]  trama algo eres tú. Robas el poder de un ser cósmico y por un tiempo te conviertes en un dios.
+[ 123.9]  Cada año, en la noche de San Juan, bajas al infierno a pelear contra el demonio por
+[ 128.8]  el alma de tu mamá, hasta que un día, con el mejor hechicero de la Tierra a tu lado,
+[ 133.2]  por fin la liberas. Pero tu sed de poder no para, y por más magia entregas a unos demonios a la
+[ 139.7]  chica que amabas. Luego gobiernas como dios emperador un mundo hecho con pedazos del universo,
+[ 145.0]  y al perderlo te sanan la cara y por primera vez intentas ser héroe con la armadura de
+[ 149.9]  Iron Man. Aunque nadie te cree. Cuando unos vampiros cubren la Tierra de oscuridad,
+[ 154.2]  el mejor hechicero del mundo te presta su título para que la salves, y tú,
+[ 158.3]  que siempre cumples tu palabra, prometes devolverlo. Nunca lo devuelves.
+[ 162.6]  Apareces en todas las pantallas del planeta, te declaras emperador del mundo, y los líderes te
+[ 168.3]  dejan. El niño que sobrevivió a la nieve hoy gobierna la Tierra. Y este diciembre llega por
+[ 173.9]  fin al cine. Esta es su historia según los cómics de Marvel.
