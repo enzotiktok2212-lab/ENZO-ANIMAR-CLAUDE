@@ -58,8 +58,8 @@ scene('born10', { z1: 1.0, z2: 1.2, closeKey: 'elif', punch: '10' }, (p, lt) => 
 scene('cold', { z1: 1.0, z2: 1.15, ty: 1000, punch: 'minus' }, (p, lt) => {
   setHospFront(lt);
   const mi = cue(p, 'minus');
-  cbThermoDE(800, 760, 0.95, clamp((lt - mi + 0.3) / 0.8), lt); focusAt(800, 700, 160, 'thermo');
-  personAt(330 + Math.sin(lt * 40) * 3, FEET + 180, 0.82, GREY(2, { tint: undefined, top: { type: 'jacket', color: '#4a6a8a', inner: '#ffffff' }, eyes: 'closed', mouth: 'wavy', arms: ['hug', 'hug'], key: 'pass', focus: undefined }));
+  cbThermoDE(720, 760, 0.95, clamp((lt - mi + 0.3) / 0.8), lt); focusAt(560, 760, 230, 'thermo');
+  personAt(380 + Math.sin(lt * 40) * 3, FEET + 40, 0.72, GREY(2, { tint: undefined, top: { type: 'jacket', color: '#4a6a8a', inner: '#ffffff' }, eyes: 'closed', mouth: 'wavy', arms: ['hug', 'hug'], key: 'pass', focus: undefined }));
   bigTextS('MINUS 8 GRAD', 540 + shake(lt, mi, 6), 420, 96, inK(lt, mi - 0.1, 0.25), { color: ICE, rot: -0.03 });
 });
 // 5 Elif worries: a thought bubble of empty chairs
@@ -141,7 +141,7 @@ scene('clubRule', { z1: 1.0, z2: 1.15, ty: 1000, closeKey: 'coach' }, (p, lt) =>
   const sj = cue(p, 'Schuljahr'), kj = cue(p, 'Kalenderjahr');
   cbDefer(() => { const k = inK(lt, sj - 0.2, 0.3); if (k > 0) { ctx.save(); ctx.translate(540, 700); ctx.scale(0.9 * k, 0.9 * k); cbDualCal(0, 0, 1, clamp((lt - sj) / 0.6) * 0.5 + (lt > kj ? 0.5 : 0) * clamp((lt - kj) / 0.4), lt); ctx.restore(); } });
   personAt(820, FEET + 160, 0.85, COACH({ eyes: 'happy', mouth: lt > kj ? 'grin' : 'open', arms: ['point', 'hip'], look: -0.8, lean: -0.04 }));
-  personAt(260, FEET + 200, 0.75, FINN_T(6, 10, { eyes: 'open', mouth: 'o', arms: ['chin', 'down'], look: 0.7, focus: undefined }));
+  personAt(300, FEET + 200, 0.75, FINN_T(6, 10, { eyes: 'open', mouth: 'o', arms: ['chin', 'down'], look: 0.7 }));
   label('IM FUSSBALLVEREIN', 540, 400, 52, inK(lt, 0.05, 0.25), '#2f6f4a', '#fff', -0.03);
 });
 // the oldest and strongest: the team lines up, Finn is a head taller, a crown drops
@@ -218,7 +218,7 @@ scene('license', { z1: 1.0, z2: 1.2, ty: 960, punch: 'Führerschein' }, (p, lt) 
   const fs = cue(p, 'Führerschein'), er = cue(p, 'Erste');
   [[150, 0], [300, 3], [930, 4]].forEach(([x, i]) => personAt(x, FEET + 230, 0.62, MATE(i, { age: 'teen', top: { type: 'hoodie', color: ['#5bb8ff', '#9be37a', '#b89cff'][i % 3] }, eyes: 'open', mouth: 'flat', arms: ['down', 'down'], look: x < 540 ? 0.8 : -0.8 })));
   finnAt(560, FEET + 180, 0.9, FINN(17, { eyes: 'happy', mouth: 'grin', arms: ['high', 'hip'] }), true);
-  cbDefer(() => { const k = inK(lt, fs - 0.2, 0.35); if (k > 0) { ctx.save(); ctx.translate(540, 880); ctx.scale(1, Math.abs(Math.cos((1 - k) * Math.PI))); cbLicenseDE(0, 0, 0.62, clamp((lt - fs) / 0.4)); ctx.restore(); } });
+  cbDefer(() => { const k = inK(lt, fs - 0.2, 0.35); if (k > 0) { ctx.save(); ctx.translate(800, 820); ctx.rotate(0.08); ctx.scale(1, Math.abs(Math.cos((1 - k) * Math.PI))); cbLicenseDE(0, 0, 0.5, clamp((lt - fs) / 0.4)); ctx.restore(); } });
   ageBadge(lt, p);
 });
 // driving the whole team to the away game (the car rolls, the road scrolls)
@@ -249,7 +249,7 @@ scene('chart', { z1: 1.0, z2: 1.15, ty: 960, punch: 'ersten' }, (p, lt) => {
   setStadiumNight(lt);
   const bu = cue(p, 'Bundesliga');
   cbChartDE(540, 930, 0.92, clamp((lt - bu + 0.2) / 1.2)); focusAt(540, 900, 260, 'chart');
-  cbDefer(() => { const k = inK(lt, cue(p, 'ersten') - 0.1, 0.3); if (k > 0) { ctx.save(); ctx.translate(250, 780); ctx.scale(k, k); cbShape(cbP.ell(0, 0, 130, 70), 'rgba(0,0,0,0)', { flat: true, shade: 0, lw: 10 }); ctx.lineWidth = 10; ctx.strokeStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 150, 90, -0.1, 0, TAU); ctx.stroke(); ctx.restore(); } });
+  cbDefer(() => { const k = inK(lt, cue(p, 'ersten') - 0.1, 0.3); if (k > 0) { ctx.save(); ctx.translate(283, 915); ctx.scale(k, k); ctx.lineWidth = 10; ctx.strokeStyle = '#ffd23f'; ctx.beginPath(); ctx.ellipse(0, 0, 115, 185, -0.05, 0, TAU); ctx.stroke(); ctx.restore(); } });
   bigTextS('BUNDESLIGA', 540, 420, 100, inK(lt, bu - 0.1, 0.25), { color: '#fff', rot: -0.03 });
   label('JAN · FEB · MÄR', 540, 530, 50, inK(lt, cue(p, 'ersten') - 0.1, 0.25), JAN, '#fff', 0.03);
 });
