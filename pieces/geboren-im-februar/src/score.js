@@ -1,4 +1,4 @@
-  // SCORE BODY (inside buildScore) for "Geboren im Januar": only the MUSIC bed is synthesized here (a light
+  // SCORE BODY (inside buildScore) for "Geboren im Februar": only the MUSIC bed is synthesized here (a light
   // ukulele-pop loop in D, softer in the dull/hot passages, a music box + pad at the pyramid and the day/night fact).
   // Every sound effect is a real recording (CC0), placed by tools/sfx.py on the cuts and on what happens in each
   // scene; tools/mix_dynamic.py keeps the voice on top.
@@ -6,17 +6,17 @@
   to = 'm';
   const BT0 = (sc, k = 0) => BEAT_SRC.filter((b) => b[1] === sc)[k][0];
   const S = {
-    cold: [BT0('cold'), BT0('worry')],
-    sad: [BT0('hateJan'), BT0('notYou')],
-    blue: [BT0('blueMonday'), BT0('reason')],
-    night: [BT0('cakeLight'), BT0('blueMonday')],
-    warm: [BT0('reason'), T.duration],
+    cold: [BT0('exam'), BT0('ageCard', 2)],
+    sad: [BT0('price'), BT0('weekAfter')],
+    blue: [BT0('roman'), BT0('leftover')],
+    night: [BT0('lucky29'), BT0('ageCard', 3)],
+    warm: [BT0('finale'), T.duration],
   };
   const inR = (t, a) => t >= a[0] && t < a[1];
-  const BPM = 126, BT = 60 / BPM, BAR = BT * 4;
-  const prog = [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']];
-  const roots = ['C3', 'A2', 'F2', 'G2'];
-  const melody = ['G5', 'E5', 'D5', 'C5', 'D5', 'E5', 'G5', 'A5', 'G5', 'E5', 'C5', 'D5', 'E5', 'D5', 'C5', 'G4'];
+  const BPM = 132, BT = 60 / BPM, BAR = BT * 4;
+  const prog = [['F3', 'A3', 'C4'], ['D3', 'F3', 'A3'], ['A#3', 'D4', 'F4'], ['C4', 'E4', 'G4']];
+  const roots = ['F2', 'D2', 'A#1', 'C2'];
+  const melody = ['C5', 'A4', 'C5', 'F5', 'E5', 'C5', 'D5', 'F5', 'A5', 'G5', 'F5', 'D5', 'C5', 'A4', 'G4', 'F4'];
   for (let bar = 0; bar * BAR < T.duration - 0.3; bar++) {
     const t0 = bar * BAR;
     for (let b8 = 0; b8 < 8; b8++) {

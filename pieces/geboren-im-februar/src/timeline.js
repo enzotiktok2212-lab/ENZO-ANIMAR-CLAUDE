@@ -6,12 +6,12 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1, o = {}) => ({ title: n + ' JAHRE', age: n, c1, ...o });
 const BEAT_WORDS = [
-  ['Im', 'hook'], ['Und', 'promise'], ['Du', 'born10'], ['Draußen', 'cold'], ['und', 'worry'], ['Doch', 'midwife'], ['Denn', 'fewBabies'], ['also', 'suite'],
-  ['Mit', 'ageCard', AGE(6, JAN, { sub: 'DEIN ERSTER VORTEIL', subAt: 'Vorteil' })], ['Im', 'clubRule'], ['und', 'oldestTeam'], ['Während', 'stumble'], ['schießt', 'goal'],
-  ['Mit', 'ageCard', AGE(11, '#2f8a4a', { sub: 'DER TEUERSTE MONAT?', subAt: 'hörst' })], ['Der', 'expensive'], ['Aber', 'sale'], ['Also', 'gifts'], ['Und', 'brother'],
-  ['Mit', 'license', AGE(17, '#c8507a', { sub: 'DER ERSTE IM TEAM', subAt: 'Erste' })], ['und', 'drive'], ['Und', 'research'], ['In', 'chart'], ['weil', 'teamPhoto'],
-  ['Mit', 'ageCard', AGE(25, '#2a5ab8', { sub: 'DER MOMENT…', subAt: 'Moment', subBg: '#ffffff' })], ['Alle', 'hateJan'], ['Nur', 'notYou'], ['Deine', 'friends'], ['und', 'cakeLight'],
-  ['Denn', 'blueMonday'], ['Und', 'reason'], ['Dieser', 'youAre'], ['Und', 'question'],
+  ['Im', 'hook'], ['Und', 'promise'], ['Du', 'born'], ['Auf', 'corridor'], ['die', 'nose'], ['und', 'pirate'],
+  ['In', 'ageCard', AGE(6, MAG, { title: 'GRUNDSCHULE', sub: 'WEIBERFASTNACHT!', subAt: 'Weiberfastnacht', subBg: CB.yellow })], ['Die', 'costumes'], ['Mama', 'bakery'], ['und', 'senf'],
+  ['Mit', 'ageCard', AGE(11, FEB2, { sub: 'WINTERFERIEN', subAt: 'Winterferien' })], ['Keine', 'sled'], ['während', 'exam'],
+  ['Mit', 'ageCard', AGE(18, '#ff7a59', { sub: 'MALLORCA?', subAt: 'Mallorca' })], ['aber', 'price'], ['Also', 'weekAfter'], ['und', 'fly'],
+  ['Dass', 'short'], ['Im', 'roman'], ['Als', 'leftover'], ['Und', 'rare'], ['Und', 'lucky29'],
+  ['Mit', 'ageCard', AGE(24, '#26304a', { sub: 'DER MOMENT…', subAt: 'Moment' })], ['Dein', 'salary'], ['aber', 'days28'], ['Das', 'perDay'], ['Der', 'finale'], ['Und', 'question'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -34,7 +34,7 @@ const BRIDGES = [];
 const TRANS_TYPES = ['zoom', 'whipL', 'flash', 'spin', 'slideUp', 'iris', 'glitch', 'whipR', 'star', 'wipe', 'bounce', 'zoomOut', 'slideDown', 'heart', 'radial', 'flip', 'drop', 'blinds'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-jan'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-feb'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -45,10 +45,10 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Hook + birth in the snow', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 6)[0] },
-    { name: '2 Football, the sale, the brother', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[2].age === 17)[0] },
-    { name: '3 The licence, the research', role: 'turn', t0: BEAT_SRC.find((b) => b[2].age === 17)[0], t1: BEAT_SRC.find((b) => b[2].age === 25)[0] },
-    { name: '4 The promise kept: everyone hates January, not you', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 25)[0], t1: DURATION },
+    { name: '1 Hook + born in the carnival', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 6)[0] },
+    { name: '2 Weiberfastnacht, holidays, Mallorca', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[1] === 'short')[0] },
+    { name: '3 Why February is short, rare, the 29th', role: 'turn', t0: BEAT_SRC.find((b) => b[1] === 'short')[0], t1: BEAT_SRC.find((b) => b[2].age === 24)[0] },
+    { name: '4 The promise kept: more pay per day', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 24)[0], t1: DURATION },
   ],
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
@@ -89,13 +89,13 @@ function shotCam(i, t) {
     f = [A.x, A.y]; to = [540, ty];
   }
   const mv = i === 0 ? 'push' : MOVES[(i * 5 + p.setup) % MOVES.length];   // the hook: after the fast zoom-out, one slow push-in
-  if (mv === 'push') z *= 1 + 0.12 * u;
-  else if (mv === 'pull') z *= 1.13 - 0.12 * u;
-  else if (mv === 'panR') { z *= 1.05; dx = 18 - 36 * u; }
-  else if (mv === 'panL') { z *= 1.05; dx = -18 + 36 * u; }
-  else if (mv === 'tilt') { z *= 1.06; dy = 40 - 60 * u; }
-  else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.025 + 0.035 * u; }
+  if (mv === 'push') z *= 1 + 0.18 * u;
+  else if (mv === 'pull') z *= 1.2 - 0.18 * u;
+  else if (mv === 'panR') { z *= 1.05; dx = 34 - 68 * u; }
+  else if (mv === 'panL') { z *= 1.05; dx = -34 + 68 * u; }
+  else if (mv === 'tilt') { z *= 1.06; dy = 60 - 90 * u; }
+  else if (mv === 'dutch') { z *= 1.05 + 0.06 * u; rot = -0.035 + 0.05 * u; }
   if (i === 0) z *= 1 + 1.2 * (1 - EZ.o3(clamp(t / 0.25)));
-  if (c.punch) { const tp = p.base + cue(p, c.punch); if (t > tp - 0.02) z *= 1 + 0.16 * EZ.o3(clamp((t - tp + 0.02) / 0.14)); }   // a quick punch-in on the key word (few, on purpose)   // the very first frame: a fast zoom out of a close-up
+  if (c.punch) { const tp = p.base + cue(p, c.punch); if (t > tp - 0.02) z *= 1 + 0.2 * EZ.o3(clamp((t - tp + 0.02) / 0.14)); }   // a quick punch-in on the key word (few, on purpose)   // the very first frame: a fast zoom out of a close-up
   return { z, p: f, to: [to[0] + dx, to[1] + dy], rot };
 }
