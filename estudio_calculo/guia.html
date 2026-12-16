@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía examen Cálculo I</title>
+<meta name="claude:search" content="Guía de estudio para un examen de Cálculo I sobre métodos de graficación: suma de curvas, multiplicación por constante, recíproca, composición, rectas, parábolas e hipérbolas. Cada tema trae las fórmulas a memorizar, la solución del ejercicio del examen modelo y un ejemplo nuevo, con gráficas en papel cuadriculado. Parecido a un formulario o chuleta de matemáticas con ejercicios resueltos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#121a33,#e8ecf7);--soft:light-dark(#4a5578,#a9b4d4);--band:#0b1f4b;--panel:light-dark(#f2f5fb,#0f1a3a);--line:light-dark(#d6deee,#22305a);--grid:light-dark(#e3e9f4,#18264d);--axis:light-dark(#121a33,#c9d2ec);--acc:#e0115f;--aux:light-dark(#4b6cc9,#8fa8ff);--aux2:light-dark(#0f8f84,#4fd1c5);--asy:light-dark(#d9700a,#ffa94d);--ok:light-dark(#0f8f84,#4fd1c5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700;margin-top:1.2em}
+p{margin:.5em 0}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+header p{color:#d4dcf2;max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .gbox{background:#fff;border-radius:10px;padding:10px;color-scheme:light}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.scroll{overflow-x:auto}
+section.band:nth-of-type(even){background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+section.band:nth-of-type(odd) .card{background:var(--panel)}
+.f{font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:19px;margin:.25em 0;color:var(--ink)}
+.f b{color:var(--acc)}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--acc);color:#fff;margin-bottom:8px}
+.tag.n{background:var(--aux2)}
+ol,ul{padding-left:1.3em;margin:.4em 0}
+li{margin:.25em 0}
+.ans{border-left:4px solid var(--acc);padding:6px 0 6px 14px;margin:10px 0}
+.ans p{margin:.2em 0}
+svg.g{width:100%;max-width:480px;height:auto;display:block;margin:8px auto;overflow:visible}
+svg .gr{stroke:var(--grid);stroke-width:1}
+svg .ax{stroke:var(--axis);stroke-width:1.6}
+svg .tk{fill:var(--soft);font:12px "Red Hat Text",sans-serif}
+svg .aux{stroke:var(--aux);stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+svg .aux2{stroke:var(--aux2);stroke-width:1.8;stroke-dasharray:3 4;fill:none}
+svg .res{stroke:var(--acc);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .asy{stroke:var(--asy);stroke-width:1.8;stroke-dasharray:8 5;fill:none}
+svg .pth{stroke:var(--asy);stroke-width:2.2;fill:none}
+svg .pt{fill:var(--ink)}
+svg .lb{fill:var(--ink);font:600 13px "Red Hat Text",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .lr{fill:var(--acc)}svg .la{fill:var(--aux)}svg .l2{fill:var(--aux2)}svg .ly{fill:var(--asy)}
+.hero svg .lb{stroke:#fff}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.key .r::before{border-color:var(--acc)}.key .a::before{border-color:var(--aux);border-top-style:dashed;border-top-width:2px}.key .b::before{border-color:var(--aux2);border-top-style:dotted;border-top-width:3px}.key .y::before{border-color:var(--asy);border-top-style:dashed;border-top-width:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:center;white-space:nowrap}
+th{font-family:"Red Hat Display",sans-serif}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:.6em 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+:root[data-theme=dark] .steps li::before{background:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{background:var(--acc)}}
+.vid a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.vid a small{display:block;color:var(--soft);font-weight:400}
+.vid a:hover{color:var(--acc)}
+.warn{background:var(--band);color:#fff;border-radius:12px;padding:18px 22px}
+.warn b{color:#ff8fb6}
+.note{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in hero">
+ <div>
+  <h1>Cálculo I: cómo resolver cada parte del examen</h1>
+  <p>Examen modelo de métodos de graficación (capítulos 4 y 6), resuelto paso a paso. Cada tema trae lo que tienes que memorizar, la solución del ejercicio del modelo y un ejemplo nuevo con otros números, para practicar como si fuera el examen de mañana.</p>
+  <p>Regla de oro de las gráficas: <b style="color:#ff8fb6">curvas auxiliares con trazo fino</b>, curva final gruesa, y marca siempre los cortes, máximos y mínimos.</p>
+ </div>
+ <div class="gbox"><svg class="g" id="hero"></svg>
+  <div class="key" style="color:#4a5578"><span class="a">y = x</span><span class="b">y = sen x</span><span class="r">y = x + sen x (resultado)</span></div></div>
+</div></header>
+
+<nav class="scroll">
+ <a href="#formulas">Formulario</a><a href="#suma">P1a Suma</a><a href="#constante">P1b Constante</a><a href="#reciproca">P1c Recíproca</a><a href="#composicion">P1d Composición</a><a href="#rectas">P2 Rectas</a><a href="#parabolas">P3 Parábolas</a><a href="#hiperbolas">P4 Hipérbolas</a><a href="#videos">Videos</a>
+</nav>
+
+<!-- FORMULARIO -->
+<section class="band" id="formulas"><div class="in">
+ <h2>Las fórmulas que tienes que llevar en la cabeza</h2>
+ <p>No te dejan sacar hoja, así que apréndete estas. Truco: al empezar el examen, escríbelas en una esquina de la hoja de borrador antes de que se te olviden.</p>
+ <div class="three" style="margin-top:18px">
+  <div class="card"><h3 style="margin-top:0">Rectas</h3>
+   <p class="f">m = (y₂ − y₁) / (x₂ − x₁)</p>
+   <p class="f">y − y₁ = m(x − x₁)</p>
+   <p class="f">y = mx + b</p>
+   <p>Corte con y: pon x = 0. Corte con x: pon y = 0.</p>
+   <p class="f">Perpendicular: m₂ = <b>−1 / m₁</b></p>
+   <p>Paralela: misma pendiente. m &gt; 0 sube, m &lt; 0 baja.</p></div>
+  <div class="card"><h3 style="margin-top:0">Parábolas y = ax² + bx + c</h3>
+   <p class="f">x = (−b ± √(b² − 4ac)) / 2a</p>
+   <p class="f">Vértice: h = <b>−b / 2a</b>, k = p(h)</p>
+   <p>Δ = b² − 4ac: si Δ &gt; 0 dos raíces, Δ = 0 una, Δ &lt; 0 ninguna.</p>
+   <p>a &gt; 0 abre hacia arriba (vértice = mínimo); a &lt; 0 hacia abajo (vértice = máximo). Corte con y: (0, c).</p></div>
+  <div class="card"><h3 style="margin-top:0">Hipérbolas y = (ax + b) / (cx + d)</h3>
+   <p class="f">A.V.: x = <b>−d / c</b></p>
+   <p class="f">A.H.: y = <b>a / c</b></p>
+   <p>Cortes: con y pon x = 0 → b/d. Con x pon el numerador = 0 → x = −b/a.</p>
+   <p>Para ubicar las ramas: evalúa un punto a cada lado de la A.V.</p></div>
+  <div class="card"><h3 style="margin-top:0">Suma y constante</h3>
+   <p class="f">y = f + g: sumas las alturas</p>
+   <p>Donde una de las dos vale 0, el resultado toca a la otra.</p>
+   <p class="f">y = k·f: multiplicas las alturas</p>
+   <p>|k| &gt; 1 estira, |k| &lt; 1 aplasta, k negativo refleja respecto al eje x. Los ceros no se mueven.</p></div>
+  <div class="card"><h3 style="margin-top:0">Recíproca y = 1/f</h3>
+   <ul><li>Donde f = 1 o f = −1, el punto no cambia.</li>
+   <li>Donde f = 0 → asíntota vertical.</li>
+   <li>Donde f es muy grande → 1/f se acerca a 0.</li>
+   <li>Máximo de f ↔ mínimo de 1/f, y al revés.</li>
+   <li>El signo se mantiene.</li></ul></div>
+  <div class="card"><h3 style="margin-top:0">Composición y = f(g(x))</h3>
+   <p>Camino de 4 tramos usando la recta y = x:</p>
+   <ol><li>Sube desde x hasta la curva de adentro g.</li><li>Horizontal hasta la recta y = x.</li><li>Vertical hasta la curva de afuera f.</li><li>Horizontal de vuelta a tu x de partida.</li></ol>
+   <p class="f">|f|: lo negativo se refleja hacia arriba</p></div>
+ </div>
+ <h3>Tabla de valores que salvan el examen</h3>
+ <p>Para graficar en la cuadrícula necesitas los decimales: π ≈ 3,14 · π/2 ≈ 1,57 · π/3 ≈ 1,05 · π/4 ≈ 0,79 · π/6 ≈ 0,52 · √2 ≈ 1,41 · √3 ≈ 1,73.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>x</th><th>−π</th><th>−π/2</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th><th>π</th></tr></thead>
+  <tbody><tr><th>sen x</th><td>0</td><td>−1</td><td>0</td><td>0,5</td><td>0,71</td><td>0,87</td><td>1</td><td>0</td></tr>
+  <tr><th>cos x</th><td>−1</td><td>0</td><td>1</td><td>0,87</td><td>0,71</td><td>0,5</td><td>0</td><td>−1</td></tr></tbody>
+ </table></div>
+ <p class="note">Recuerda: sen es impar (sen(−x) = −sen x) y cos es par (cos(−x) = cos x). Con eso sacas los valores negativos.</p>
+</div></section>
+
+<!-- P1a -->
+<section class="band" id="suma"><div class="in">
+ <h2>P1a · Suma de curvas</h2>
+ <p><b>Cómo se hace:</b> dibuja con trazo fino las dos curvas por separado. Luego, en varios valores de x, suma las dos alturas y marca el punto. Une los puntos con trazo grueso.</p>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">y = x + sen(x), −π ≤ x ≤ π</p>
+   <ol class="steps">
+    <li>Auxiliares: la recta y = x y la onda y = sen x.</li>
+    <li>Tabla: x = −π → −π + 0 = −3,14 · x = −π/2 → −1,57 − 1 = −2,57 · x = 0 → 0 · x = π/2 → 1,57 + 1 = 2,57 · x = π → 3,14.</li>
+    <li>Donde sen x = 0 (x = −π, 0, π) la curva toca la recta y = x.</li>
+   </ol>
+   <div class="ans"><p><b>Corte:</b> solo en (0, 0).</p><p><b>Máximo:</b> (π, π) ≈ (3,14; 3,14) · <b>Mínimo:</b> (−π, −π), en los extremos del intervalo.</p><p>La curva siempre sube (nunca baja), porque y = x sube más rápido de lo que sen x baja. No hay máximos ni mínimos en el medio.</p></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">y = x − sen(x), −π ≤ x ≤ π</p>
+   <p>Es lo mismo pero restando: x + (−sen x). Tabla: x = −π/2 → −1,57 + 1 = −0,57 · x = π/2 → 1,57 − 1 = 0,57 · x = ±π → ±3,14. Se ve “aplanada” cerca del 0.</p>
+   <svg class="g" id="g1b"></svg>
+   <div class="key"><span class="a">y = x</span><span class="b">y = −sen x</span><span class="r">resultado</span></div>
+   <p class="note">Corte: (0, 0). Máx (π, π), mín (−π, −π). Si te sale y = sen x + cos x, igual: dibuja las dos ondas y suma alturas; en x = π/4 da 0,71 + 0,71 = 1,41 (su máximo).</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P1b -->
+<section class="band" id="constante"><div class="in">
+ <h2>P1b · Multiplicación por una constante</h2>
+ <p><b>Cómo se hace:</b> dibuja la curva original fina y multiplica cada altura por k. El signo menos voltea la curva (lo de arriba pasa abajo). Los ceros se quedan en su sitio.</p>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">y = −2cos(x), −π ≤ x ≤ π</p>
+   <svg class="g" id="g2a"></svg>
+   <div class="key"><span class="a">y = cos x</span><span class="r">y = −2cos x</span></div>
+   <div class="ans"><p>cos(0) = 1 → −2 · 1 = <b>−2</b> · cos(±π) = −1 → −2 · (−1) = <b>2</b> · cos(±π/2) = 0 → 0.</p>
+   <p><b>Cortes con x:</b> (−π/2, 0) y (π/2, 0) · <b>con y:</b> (0, −2).</p>
+   <p><b>Mínimo:</b> (0, −2) · <b>Máximos:</b> (−π, 2) y (π, 2). Amplitud 2.</p></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">y = −3sen(x), −π ≤ x ≤ π</p>
+   <svg class="g" id="g2b"></svg>
+   <div class="key"><span class="a">y = sen x</span><span class="r">y = −3sen x</span></div>
+   <div class="ans"><p>sen(π/2) = 1 → <b>−3</b> · sen(−π/2) = −1 → <b>3</b>.</p>
+   <p><b>Cortes:</b> (−π, 0), (0, 0), (π, 0).</p>
+   <p><b>Máximo:</b> (−π/2, 3) · <b>Mínimo:</b> (π/2, −3).</p></div>
+   <p class="note">Si fuera y = ½cos x, la onda queda igual de ancha pero llega solo a 0,5 y −0,5.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P1c -->
+<section class="band" id="reciproca"><div class="in">
+ <h2>P1c · Recíproca de una curva</h2>
+ <p><b>Cómo se hace:</b> dibuja f fina. Marca los puntos donde f = 1 o f = −1 (no cambian). Donde f se acerca a 0, la recíproca se dispara al infinito (asíntota vertical). Donde f crece, la recíproca se pega al eje x.</p>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">y = 1/√x</p>
+   <svg class="g" id="g3a"></svg>
+   <div class="key"><span class="a">y = √x</span><span class="r">y = 1/√x</span></div>
+   <div class="ans"><p><b>Dominio:</b> x &gt; 0, es decir (0, +∞). No vale x = 0 (división por 0) ni x negativos (raíz de negativo).</p>
+   <p><b>Puntos:</b> (1, 1) queda fijo · x = 4 → 1/2 = 0,5 · x = 1/4 → 1/0,5 = 2 · x = 1/16 → 4.</p>
+   <p><b>Al acercarse a x = 0 por la derecha:</b> √x → 0, así que 1/√x → <b>+∞</b>. El eje y (x = 0) es asíntota vertical.</p>
+   <p>Cuando x → +∞, y → 0: el eje x (y = 0) es asíntota horizontal. No corta los ejes.</p></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">y = 1/x²</p>
+   <svg class="g" id="g3b"></svg>
+   <div class="key"><span class="a">y = x²</span><span class="r">y = 1/x²</span></div>
+   <p>Dominio: x ≠ 0. Puntos fijos (±1, 1). Cerca de 0 sube a +∞ por los dos lados (siempre positiva porque x² es positiva). Lejos se pega al eje x.</p>
+   <span class="tag n">Otro ejemplo, con trigonométrica</span>
+   <p class="f">y = 1/sen(x), −π ≤ x ≤ π</p>
+   <svg class="g" id="g3c"></svg>
+   <div class="key"><span class="a">y = sen x</span><span class="r">y = 1/sen x</span><span class="y">asíntotas</span></div>
+   <p>sen x = 0 en x = −π, 0, π → tres asíntotas verticales. El máximo de sen x (π/2, 1) pasa a ser el <b>mínimo</b> de la rama de la derecha; el mínimo (−π/2, −1) pasa a ser el <b>máximo</b> de la rama de la izquierda.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P1d -->
+<section class="band" id="composicion"><div class="in">
+ <h2>P1d · Composición de curvas</h2>
+ <p><b>Cómo se hace:</b> en y = |cos x| hay dos funciones: la de adentro g(x) = cos x y la de afuera f(u) = |u|. Dibuja las dos y la recta y = x, y traza el camino de 4 tramos desde cada x que te pidan:</p>
+ <ol class="steps">
+  <li>Desde (x, 0) sube o baja vertical hasta la curva de adentro: llegas a (x, g(x)).</li>
+  <li>Muévete horizontal hasta la recta y = x: llegas a (g(x), g(x)). Esto “pasa” la salida de g al eje x.</li>
+  <li>Muévete vertical hasta la curva de afuera y = |x|: llegas a (g(x), f(g(x))).</li>
+  <li>Muévete horizontal de vuelta hasta la vertical de tu x inicial: ese es el punto (x, f(g(x))) de la curva final.</li>
+ </ol>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">y = |cos(x)|, caminos desde x = −π y x = π/3</p>
+   <svg class="g" id="g4a"></svg>
+   <div class="key"><span class="a">y = cos x</span><span class="b">y = |x|</span><span class="y">caminos</span><span class="r">y = |cos x|</span></div>
+   <div class="ans"><p><b>Desde x = −π:</b> (−π, 0) → (−π, −1) → (−1, −1) → (−1, 1) → (−π, 1). Resultado: <b>y(−π) = 1</b>.</p>
+   <p><b>Desde x = π/3 ≈ 1,05:</b> (1,05; 0) → (1,05; 0,5) → (0,5; 0,5) → (0,5; 0,5) → (1,05; 0,5). Como 0,5 es positivo, |0,5| = 0,5 y el camino no cambia de altura. Resultado: <b>y(π/3) = 0,5</b>.</p>
+   <p><b>Gráfica:</b> la parte negativa de cos x (entre −π y −π/2 y entre π/2 y π) se refleja hacia arriba. Máximos (−π, 1), (0, 1), (π, 1). Mínimos y cortes con x: (−π/2, 0), (π/2, 0). Corte con y: (0, 1).</p></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">y = |sen(x)|, caminos desde x = −π/2 y x = π/6</p>
+   <svg class="g" id="g4b"></svg>
+   <div class="key"><span class="a">y = sen x</span><span class="b">y = |x|</span><span class="y">caminos</span><span class="r">y = |sen x|</span></div>
+   <div class="ans"><p><b>Desde x = −π/2 ≈ −1,57:</b> sen = −1 → (−1, −1) en y = x → |−1| = 1 → vuelve a (−1,57; 1). Resultado: <b>1</b>.</p>
+   <p><b>Desde x = π/6 ≈ 0,52:</b> sen = 0,5 → (0,5; 0,5) → |0,5| = 0,5 → (0,52; 0,5). Resultado: <b>0,5</b>.</p>
+   <p>Ceros en −π, 0, π. Máximos en (±π/2, 1). Toda la parte de −π a 0 sube.</p></div>
+   <p class="note">Si la de afuera no es |u| sino, por ejemplo, u² (y = cos²x), el camino es idéntico: solo cambias la curva del tramo 3 por y = x².</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P2 -->
+<section class="band" id="rectas"><div class="in">
+ <h2>P2 · Rectas y perpendicularidad</h2>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">A = (−1, 4), B = (4, −1)</p>
+   <ol class="steps">
+    <li><b>Pendiente:</b> m = (−1 − 4) / (4 − (−1)) = −5 / 5 = <b>−1</b>. Signo negativo: la recta baja de izquierda a derecha.</li>
+    <li><b>Ecuación:</b> y − 4 = −1(x − (−1)) → y − 4 = −x − 1 → <b>y = −x + 3</b>.</li>
+    <li><b>Cortes:</b> x = 0 → y = 3 → (0, 3). y = 0 → x = 3 → (3, 0).</li>
+    <li><b>Perpendicular s:</b> m = −1/(−1) = <b>1</b>. Pasa por P = (0, −1): y − (−1) = 1(x − 0) → <b>y = x − 1</b>.</li>
+    <li><b>Comprueba:</b> (−1) · 1 = −1 ✓. Se cortan en −x + 3 = x − 1 → x = 2, y = 1 → (2, 1).</li>
+   </ol>
+   <svg class="g" id="g5a"></svg>
+   <div class="key"><span class="r">r: y = −x + 3</span><span class="b">s: y = x − 1</span></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">A = (−2, −3), B = (2, 5); perpendicular por P = (2, 0)</p>
+   <ol class="steps">
+    <li>m = (5 − (−3)) / (2 − (−2)) = 8 / 4 = <b>2</b>. Positiva: sube.</li>
+    <li>y − 5 = 2(x − 2) → y = 2x − 4 + 5 → <b>y = 2x + 1</b>.</li>
+    <li>Cortes: (0, 1) y 2x + 1 = 0 → x = −1/2 → (−0,5; 0).</li>
+    <li>Perpendicular: m = −1/2. y − 0 = −½(x − 2) → <b>y = −½x + 1</b>.</li>
+    <li>Se cortan en (0, 1). Comprueba: 2 · (−½) = −1 ✓.</li>
+   </ol>
+   <svg class="g" id="g5b"></svg>
+   <div class="key"><span class="r">y = 2x + 1</span><span class="b">y = −½x + 1</span></div>
+   <p class="note">Para graficar una recta basta con dos puntos: usa los dos cortes con los ejes. Si la pendiente es fracción (−½), desde un punto avanza 2 a la derecha y baja 1.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P3 -->
+<section class="band" id="parabolas"><div class="in">
+ <h2>P3 · Parábolas</h2>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">p(x) = −x² + 2x + 2 → a = −1, b = 2, c = 2</p>
+   <ol class="steps">
+    <li><b>Raíces:</b> Δ = 2² − 4(−1)(2) = 4 + 8 = 12. x = (−2 ± √12) / (2 · (−1)) = (−2 ± 2√3) / (−2) = <b>1 ∓ √3</b>. O sea x₁ = 1 − √3 ≈ <b>−0,73</b> y x₂ = 1 + √3 ≈ <b>2,73</b>.</li>
+    <li><b>Vértice:</b> h = −2 / (2 · (−1)) = 1 · k = −(1)² + 2(1) + 2 = 3 → <b>V = (1, 3)</b>. Es máximo porque a = −1 &lt; 0 (abre hacia abajo).</li>
+    <li><b>Corte con y:</b> (0, 2). Por simetría respecto a x = 1, también pasa por (2, 2).</li>
+   </ol>
+   <svg class="g" id="g6a"></svg>
+   <div class="key"><span class="r">p(x) = −x² + 2x + 2</span><span class="y">eje x = 1</span></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">q(x) = x² + 2x − 1 → a = 1, b = 2, c = −1</p>
+   <ol class="steps">
+    <li>Δ = 4 − 4(1)(−1) = 8. x = (−2 ± √8) / 2 = (−2 ± 2√2)/2 = <b>−1 ± √2</b> → ≈ <b>0,41</b> y <b>−2,41</b>.</li>
+    <li>h = −2 / 2 = −1 · k = 1 − 2 − 1 = −2 → <b>V = (−1, −2)</b>, mínimo (a &gt; 0, abre hacia arriba).</li>
+    <li>Corte con y: (0, −1). Simétrico: (−2, −1).</li>
+   </ol>
+   <svg class="g" id="g6b"></svg>
+   <div class="key"><span class="r">q(x) = x² + 2x − 1</span><span class="y">eje x = −1</span></div>
+   <p class="note">Simplificar √: √8 = √(4·2) = 2√2 · √12 = √(4·3) = 2√3 · √20 = 2√5 ≈ 4,47. Si las raíces salen exactas, mejor: x² − 2x − 3 da Δ = 16, x = (2 ± 4)/2 → 3 y −1, vértice (1, −4).</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- P4 -->
+<section class="band" id="hiperbolas"><div class="in">
+ <h2>P4 · Hipérbolas</h2>
+ <p><b>Truco para ubicar las ramas:</b> divide y escribe la función como y = A.H. + k/(x − A.V.). Si k &gt; 0, las ramas van arriba-derecha y abajo-izquierda del cruce de asíntotas. Si k &lt; 0, arriba-izquierda y abajo-derecha. Igual, el examen pide justificar con un punto de cada rama.</p>
+ <div class="two">
+  <div>
+   <span class="tag">Examen modelo</span>
+   <p class="f">H(x) = (2x + 3) / (x − 3)</p>
+   <ol class="steps">
+    <li><b>A.V.:</b> x − 3 = 0 → <b>x = 3</b>. <b>A.H.:</b> y = 2/1 → <b>y = 2</b>.</li>
+    <li><b>Cortes:</b> x = 0 → 3/(−3) = −1 → <b>(0, −1)</b>. 2x + 3 = 0 → x = −3/2 → <b>(−1,5; 0)</b>.</li>
+    <li><b>Puntos:</b> rama izquierda (0, −1) ya lo tienes (está debajo de y = 2). Rama derecha: x = 6 → 15/3 = <b>(6, 5)</b>, encima de y = 2. Otros: (4, 11), (8; 3,8), (−3; 0,5).</li>
+    <li>Forma dividida: 2x + 3 = 2(x − 3) + 9 → H = 2 + 9/(x − 3). k = 9 &gt; 0, confirma.</li>
+   </ol>
+   <svg class="g" id="g7a"></svg>
+   <div class="key"><span class="y">asíntotas</span><span class="r">H(x)</span></div>
+  </div>
+  <div>
+   <span class="tag n">Ejemplo nuevo</span>
+   <p class="f">G(x) = (x − 4) / (x − 2)</p>
+   <ol class="steps">
+    <li>A.V.: <b>x = 2</b>. A.H.: y = 1/1 → <b>y = 1</b>.</li>
+    <li>Cortes: x = 0 → (−4)/(−2) = 2 → <b>(0, 2)</b>. x − 4 = 0 → <b>(4, 0)</b>.</li>
+    <li>Puntos: izquierda (0, 2) está encima de y = 1; derecha x = 3 → (−1)/1 = <b>(3, −1)</b>, debajo.</li>
+    <li>Dividida: x − 4 = (x − 2) − 2 → G = 1 − 2/(x − 2). k = −2 &lt; 0: ramas arriba-izquierda y abajo-derecha.</li>
+   </ol>
+   <svg class="g" id="g7b"></svg>
+   <div class="key"><span class="y">asíntotas</span><span class="r">G(x)</span></div>
+   <p class="note">Cuidado si el coeficiente de x abajo no es 1: en (3x − 1)/(2x + 4), A.V. x = −4/2 = −2 y A.H. y = 3/2.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- Videos -->
+<section class="band" id="videos"><div class="in">
+ <h2>Videos para repasar cada tema</h2>
+  <h3>Del canal ElPrepha (el que me enviaste)</h3>
+ <p>Revisé los 240 videos del canal. La mayoría son de lógica, límites, derivadas, integrales y ecuaciones diferenciales, que <b>no entran</b> en este examen. Estos sí son de tus temas, ordenados por problema. El canal también tiene una lista de reproducción del tema: <a href="https://www.youtube.com/playlist?list=PLiw_Gv3jf1G9m8eSdjHAzyA2eAugBToJq">Estudio de funciones, parábolas, rectas, hipérbolas</a>.</p>
+ <div class="two" style="margin-bottom:22px">
+  <div class="vid"><h3 style="margin-top:14px">P1a · Suma de curvas</h3><a href="https://www.youtube.com/watch?v=rpmhK3H9fZ0">Suma de curvas<small>Justo el método del P1a</small></a></div>
+  <div class="vid"><h3 style="margin-top:14px">P1b · Multiplicación por una constante</h3><a href="https://www.youtube.com/watch?v=54v2XSElLdM">Producto de curvas<small>k·f es un producto de f por la curva constante y = k</small></a></div>
+  <div class="vid"><h3 style="margin-top:14px">P1c · Recíproca</h3><a href="https://www.youtube.com/watch?v=PdVOP7LNzhc">Curva cociente, recíproca<small>El método del P1c</small></a><a href="https://www.youtube.com/watch?v=zuAT15eopZE">Dominio y rango, introducción<small>Para la parte de “indique el dominio”</small></a><a href="https://www.youtube.com/watch?v=7ZyRjBx3_Ko">Dominio y rango, ejemplo</a></div>
+  <div class="vid"><h3 style="margin-top:14px">P1d · Composición y caminos</h3><a href="https://www.youtube.com/watch?v=MN6t5GV9OAw">Los tres caminos fundamentales<small>Empieza por este</small></a><a href="https://www.youtube.com/watch?v=FX7eP1TSd4U">Camino de la compuesta<small>El camino que pide el P1d</small></a><a href="https://www.youtube.com/watch?v=smKgTk5KPJM">Ejercicios de los caminos</a><a href="https://www.youtube.com/watch?v=d3vsTd3-r0Y">Caminos, ejemplos</a><a href="https://www.youtube.com/watch?v=Rs-Kdz_eP34">Nombre del camino</a><a href="https://www.youtube.com/watch?v=P8xUcRFQL0c">Buscar el camino</a><a href="https://www.youtube.com/watch?v=UJnmXdhUlww">Parte positiva y negativa de una función<small>Ayuda a entender |cos x|</small></a><a href="https://www.youtube.com/watch?v=IN6eChzJZnU">Diagrama ramificado, ejemplo 1<small>Para saber qué curva va adentro y cuál afuera</small></a></div>
+  <div class="vid"><h3 style="margin-top:14px">Cortes, máximos y mínimos (todo el P1)</h3><a href="https://www.youtube.com/watch?v=1ljTZV-jEPc">Dominio, rango, cotas, máximos, mínimos, creciente, decreciente…<small>Repaso de todo lo que piden marcar en las gráficas</small></a><a href="https://www.youtube.com/watch?v=urj-ysLrd7A">Parte creciente y decreciente de una curva</a></div>
+  <div class="vid"><h3 style="margin-top:14px">P2 · Rectas</h3><a href="https://www.youtube.com/watch?v=nIvwqkscxn0">Graficar rectas de la forma más fácil</a><a href="https://www.youtube.com/watch?v=6xb67zPbarE">Graficar una recta, ejemplo 1</a><a href="https://www.youtube.com/watch?v=XhiY2KDGbTQ">Hallar la ecuación de una recta, ejemplo 1<small>Hay 9 ejemplos en total; mira varios</small></a><a href="https://www.youtube.com/watch?v=KgyhXytlnn0">Hallar la ecuación de una recta, ejemplo 2</a><a href="https://www.youtube.com/watch?v=DN1RV2dDP5s">Hallar la ecuación de una recta, ejemplo 3</a><a href="https://www.youtube.com/watch?v=hSj0ZReOo3Q">Hallar la ecuación de una recta, ejemplo 4</a><a href="https://www.youtube.com/watch?v=wv7seLfb_qk">Hallar la ecuación de una recta, ejemplo 5</a></div>
+  <div class="vid"><h3 style="margin-top:14px">P3 · Parábolas</h3><a href="https://www.youtube.com/watch?v=Z1MEF1JbGV8">Teoría de parábolas<small>Empieza por este</small></a><a href="https://www.youtube.com/watch?v=jF_6KNXsUQE">Graficar parábola, ejemplo 1</a><a href="https://www.youtube.com/watch?v=FhoWOZoV3Ig">Graficar parábola, ejemplo 2</a><a href="https://www.youtube.com/watch?v=GM9rNxNS6OM">Hallar la ecuación de una parábola, ejemplo 1</a></div>
+  <div class="vid"><h3 style="margin-top:14px">P4 · Hipérbolas</h3><a href="https://www.youtube.com/watch?v=kdglWbdEqn8">Graficar una hipérbola, ejemplo 2<small>En el canal no aparece un ejemplo 1</small></a><a href="https://www.youtube.com/watch?v=FhRdSQDIZaM">Graficar una hipérbola, ejemplo 3</a><a href="https://www.youtube.com/watch?v=yD3DaEmCeZo">División de polinomios entre polinomios<small>Para pasar H a la forma 2 + 9/(x − 3)</small></a></div>
+ </div>
+ <h3>Otros canales</h3>
+ <p>Estos enlaces abren una búsqueda de YouTube por canal y tema (julioprofe, Matemáticas profe Alex, Daniel Carreón), no un video fijo.</p>
+ <div class="two vid">
+  <div>
+   <a href="https://www.youtube.com/results?search_query=julioprofe+ecuacion+de+la+recta+que+pasa+por+dos+puntos">Recta que pasa por dos puntos<small>julioprofe · P2a</small></a>
+   <a href="https://www.youtube.com/results?search_query=julioprofe+recta+perpendicular+que+pasa+por+un+punto">Recta perpendicular por un punto<small>julioprofe · P2b</small></a>
+   <a href="https://www.youtube.com/results?search_query=matematicas+profe+alex+grafica+funcion+cuadratica+vertice+raices">Graficar la parábola con raíces y vértice<small>Matemáticas profe Alex · P3</small></a>
+   <a href="https://www.youtube.com/results?search_query=julioprofe+grafica+funcion+racional+asintotas+vertical+horizontal">Función racional (hipérbola) y sus asíntotas<small>julioprofe · P4</small></a>
+   <a href="https://www.youtube.com/results?search_query=daniel+carreon+asintotas+funcion+racional">Asíntotas paso a paso<small>Daniel Carreón · P4</small></a>
+  </div>
+  <div>
+   <a href="https://www.youtube.com/results?search_query=suma+de+funciones+grafica+sumando+ordenadas">Suma de gráficas sumando ordenadas<small>Búsqueda general · P1a</small></a>
+   <a href="https://www.youtube.com/results?search_query=matematicas+profe+alex+amplitud+funcion+seno+coseno+grafica">Amplitud y reflexión de seno y coseno<small>Matemáticas profe Alex · P1b</small></a>
+   <a href="https://www.youtube.com/results?search_query=grafica+de+la+reciproca+de+una+funcion+1%2Ff%28x%29">Gráfica de la recíproca 1/f(x)<small>Búsqueda general · P1c</small></a>
+   <a href="https://www.youtube.com/results?search_query=composicion+de+funciones+metodo+grafico+recta+y%3Dx">Composición gráfica con la recta y = x<small>Búsqueda general · P1d</small></a>
+   <a href="https://www.youtube.com/results?search_query=julioprofe+grafica+valor+absoluto+de+una+funcion">Gráfica del valor absoluto de una función<small>julioprofe · P1d</small></a>
+  </div>
+ </div>
+ <p style="margin-top:18px">Para comprobar tus dibujos al practicar: escribe la función en <a href="https://www.desmos.com/calculator">Desmos</a> (gratis, también en el celular) y compara con lo que hiciste a mano.</p>
+</div></section>
+
+<section class="band"><div class="in">
+ <div class="warn">
+  <h2 style="color:#fff">Lista rápida antes de entregar</h2>
+  <ul>
+   <li>¿Respeté la escala? π ≈ 3,14 cae un poco después del 3.</li>
+   <li>¿Dibujé las auxiliares <b>finas</b> y la curva final <b>gruesa</b>?</li>
+   <li>¿Marqué cortes, máximos y mínimos con sus coordenadas?</li>
+   <li>En la recíproca: ¿escribí el dominio y el límite (→ +∞)?</li>
+   <li>En la composición: ¿dibujé los dos caminos completos de 4 tramos?</li>
+   <li>En rectas: ¿comprobé que m₁ · m₂ = −1?</li>
+   <li>En hipérbolas: ¿dibujé las asíntotas y di un punto de cada rama?</li>
+  </ul>
+ </div>
+</div></section>
+
+<script>
+{
+const PI=Math.PI, S=34;
+function plot(id,o){
+ const el=document.getElementById(id); if(!el) return;
+ const [x0,x1]=o.x,[y0,y1]=o.y, W=(x1-x0)*S, H=(y1-y0)*S, pad=4;
+ const X=x=>(x-x0)*S, Y=y=>(y1-y)*S;
+ let s='';
+ for(let i=Math.ceil(x0);i<=x1;i++) s+=`<line class="gr" x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}"/>`;
+ for(let j=Math.ceil(y0);j<=y1;j++) s+=`<line class="gr" x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}"/>`;
+ s+=`<line class="ax" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}"/>`;
+ for(let i=Math.ceil(x0);i<=x1;i++) if(i) s+=`<text class="tk" x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${i<0?'−'+(-i):i}</text>`;
+ for(let j=Math.ceil(y0);j<=y1;j++) if(j) s+=`<text class="tk" x="${X(0)-6}" y="${Y(j)+4}" text-anchor="end">${j<0?'−'+(-j):j}</text>`;
+ const cid='c'+id;
+ s+=`<defs><clipPath id="${cid}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cid})">`;
+ (o.v||[]).forEach(([x,c])=>s+=`<line class="${c}" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}"/>`);
+ (o.h||[]).forEach(([y,c])=>s+=`<line class="${c}" x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}"/>`);
+ (o.c||[]).forEach(([f,a,b,c])=>{
+  let d='',up=false; const n=600;
+  for(let k=0;k<=n;k++){const x=a+(b-a)*k/n, y=f(x);
+   if(!isFinite(y)||Math.abs(y)>60){up=false;continue}
+   d+=(up?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1); up=true;}
+  s+=`<path class="${c}" d="${d}"/>`;});
+ (o.pa||[]).forEach(pts=>{s+=`<polyline class="pth" points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}"/>`;
+  const [a,b]=pts.slice(-2), ang=Math.atan2(Y(b[1])-Y(a[1]),X(b[0])-X(a[0]));
+  const tx=X(b[0]),ty=Y(b[1]); s+=`<polygon fill="var(--asy)" points="${tx},${ty} ${tx-10*Math.cos(ang-0.4)},${ty-10*Math.sin(ang-0.4)} ${tx-10*Math.cos(ang+0.4)},${ty-10*Math.sin(ang+0.4)}"/>`;});
+ s+='</g>';
+ (o.p||[]).forEach(([x,y,t,dx=6,dy=-8,c=''])=>{s+=`<circle class="pt" cx="${X(x)}" cy="${Y(y)}" r="4"/>`; if(t) s+=`<text class="lb ${c}" x="${X(x)+dx}" y="${Y(y)+dy}" text-anchor="${dx<0?'end':'start'}">${t}</text>`;});
+ (o.t||[]).forEach(([x,y,t,c=''])=>s+=`<text class="lb ${c}" x="${X(x)}" y="${Y(y)}">${t}</text>`);
+ el.setAttribute('viewBox',`${-pad} ${-pad} ${W+2*pad} ${H+2*pad}`);
+ el.innerHTML=s;
+}
+const sin=Math.sin,cos=Math.cos,abs=Math.abs,sq=Math.sqrt;
+const T=[-4,4];
+plot('hero',{x:T,y:T,c:[[x=>x,-4,4,'aux'],[sin,-4,4,'aux2'],[x=>x+sin(x),-PI,PI,'res']],
+ p:[[0,0,'(0, 0)',8,16],[PI,PI,'(π, π)',-8,-8],[-PI,-PI,'(−π, −π)',8,4],[PI/2,PI/2+1,'(π/2; 2,57)',-8,-8]]});
+plot('g1b',{x:T,y:T,c:[[x=>x,-4,4,'aux'],[x=>-sin(x),-4,4,'aux2'],[x=>x-sin(x),-PI,PI,'res']],
+ p:[[0,0,'(0, 0)',8,16],[PI,PI,'(π, π)',-8,-8],[-PI,-PI,'(−π, −π)',8,4],[PI/2,PI/2-1,'(π/2; 0,57)',8,18]]});
+plot('g2a',{x:T,y:T,c:[[cos,-4,4,'aux'],[x=>-2*cos(x),-PI,PI,'res']],
+ p:[[0,-2,'mín (0, −2)',8,18],[PI,2,'máx (π, 2)',-6,-10],[-PI,2,'máx (−π, 2)',6,-10],[PI/2,0,'π/2',6,-8],[-PI/2,0,'−π/2',-6,-8]]});
+plot('g2b',{x:T,y:T,c:[[sin,-4,4,'aux'],[x=>-3*sin(x),-PI,PI,'res']],
+ p:[[PI/2,-3,'mín (π/2, −3)',8,4],[-PI/2,3,'máx (−π/2, 3)',8,4],[0,0,'',0,0],[PI,0,'π',6,-8],[-PI,0,'−π',6,-8]]});
+plot('g3a',{x:[-1,4],y:[-1,4],c:[[x=>sq(x),0,4,'aux'],[x=>1/sq(x),0.0001,4,'res']],
+ p:[[1,1,'(1, 1) fijo',8,14],[4,.5,'(4; 0,5)',-6,-10],[.25,2,'(¼, 2)',8,0],[1/16,4,'',0,0]],
+ t:[[1.6,3.4,'→ +∞ cerca de x = 0','lr']]});
+plot('g3b',{x:T,y:[-1,4],c:[[x=>x*x,-4,4,'aux'],[x=>1/(x*x),-4,4,'res']],
+ p:[[1,1,'(1, 1)',8,14],[-1,1,'(−1, 1)',-8,14],[2,.25,'(2; 0,25)',4,-10]]});
+plot('g3c',{x:T,y:T,v:[[0,'asy'],[PI,'asy'],[-PI,'asy']],c:[[sin,-4,4,'aux'],[x=>1/sin(x),-PI+0.001,PI-0.001,'res']],
+ p:[[PI/2,1,'mín (π/2, 1)',6,-10],[-PI/2,-1,'máx (−π/2, −1)',8,22]]});
+plot('g4a',{x:T,y:T,c:[[x=>x,-4,4,'aux2'],[abs,-4,4,'aux2'],[cos,-4,4,'aux'],[x=>abs(cos(x)),-PI,PI,'res']],
+ pa:[[[-PI,0],[-PI,-1],[-1,-1],[-1,1],[-PI,1]],[[PI/3,0],[PI/3,.5],[.5,.5],[PI/3,.5]]],
+ p:[[-PI,1,'y(−π) = 1',6,-10],[PI/3,.5,'y(π/3) = 0,5',8,-10],[PI/2,0,'π/2',6,16],[-PI/2,0,'−π/2',-6,16]],
+ t:[[2.9,3.4,'y = x','l2']]});
+plot('g4b',{x:T,y:T,c:[[x=>x,-4,4,'aux2'],[abs,-4,4,'aux2'],[sin,-4,4,'aux'],[x=>abs(sin(x)),-PI,PI,'res']],
+ pa:[[[-PI/2,0],[-PI/2,-1],[-1,-1],[-1,1],[-PI/2,1]],[[PI/6,0],[PI/6,.5],[.5,.5],[PI/6,.5]]],
+ p:[[-PI/2,1,'y(−π/2) = 1',-6,-10],[PI/6,.5,'y(π/6) = 0,5',8,-12],[PI/2,1,'(π/2, 1)',6,-10]],
+ t:[[2.9,3.4,'y = x','l2']]});
+const F=[-5,5];
+plot('g5a',{x:F,y:F,c:[[x=>-x+3,-5,5,'res'],[x=>x-1,-5,5,'aux2']],
+ p:[[-1,4,'A (−1, 4)',8,-4],[4,-1,'B (4, −1)',-6,18],[0,3,'(0, 3)',8,-6],[3,0,'(3, 0)',6,16],[0,-1,'P (0, −1)',-8,16],[2,1,'(2, 1)',10,4]]});
+plot('g5b',{x:F,y:F,c:[[x=>2*x+1,-5,5,'res'],[x=>-x/2+1,-5,5,'aux2']],
+ p:[[-2,-3,'A (−2, −3)',8,4],[2,5,'B (2, 5)',8,14],[-.5,0,'(−0,5; 0)',-8,16],[0,1,'(0, 1)',8,-8],[2,0,'P (2, 0)',6,16]]});
+plot('g6a',{x:[-4,4],y:[-5,5],v:[[1,'asy']],c:[[x=>-(x**2)+2*x+2,-4,4,'res']],
+ p:[[1,3,'V (1, 3)',8,-6],[1-sq(3),0,'−0,73',-6,-8],[1+sq(3),0,'2,73',6,16],[0,2,'(0, 2)',-8,-6],[2,2,'(2, 2)',8,-6]]});
+plot('g6b',{x:[-4,4],y:[-5,5],v:[[-1,'asy']],c:[[x=>x*x+2*x-1,-4,4,'res']],
+ p:[[-1,-2,'V (−1, −2)',8,16],[-1+sq(2),0,'0,41',6,-8],[-1-sq(2),0,'−2,41',-6,-8],[0,-1,'(0, −1)',8,6],[-2,-1,'(−2, −1)',-8,6]]});
+plot('g7a',{x:[-5,8],y:[-5,6],v:[[3,'asy']],h:[[2,'asy']],c:[[x=>(2*x+3)/(x-3),-5,8,'res']],
+ p:[[0,-1,'(0, −1)',8,16],[-1.5,0,'(−1,5; 0)',-6,-8],[6,5,'(6, 5)',8,-6]],t:[[3.2,5.6,'x = 3','ly'],[-4.8,2.3,'y = 2','ly']]});
+plot('g7b',{x:[-5,8],y:[-5,6],v:[[2,'asy']],h:[[1,'asy']],c:[[x=>(x-4)/(x-2),-5,8,'res']],
+ p:[[0,2,'(0, 2)',-8,-8],[4,0,'(4, 0)',6,16],[3,-1,'(3, −1)',8,6]],t:[[2.2,5.6,'x = 2','ly'],[-4.8,1.3,'y = 1','ly']]});
+}
+</script>
+</body>
+</html>
