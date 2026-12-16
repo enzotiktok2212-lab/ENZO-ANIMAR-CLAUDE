@@ -1,0 +1,903 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Se você fosse o Doutor Destino</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}
+canvas{height:min(100vh,calc(100vw*16/9));width:auto;aspect-ratio:9/16;display:block}
+@font-face{font-family:Sub;src:url(fonts/sub-Black.ttf)}@font-face{font-family:SubX;src:url(fonts/sub-ExtraBold.ttf)}@font-face{font-family:Arch;src:url(fonts/ArchivoBlack-Regular.ttf)}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script>
+"use strict";
+// ===================== utilities: math, easing, seeded randomness, colour =====================
+const FPS = 30, W = 1080, H = 1920, TAU = Math.PI * 2;
+let cv, ctx;               // main canvas / current drawing context
+let T = 0;                 // current time (s) of the frame being drawn
+let ST = 0;                // time since the current shot started
+let SHOT = null;           // current shot
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const mix2 = (p, q, u) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)];
+const smooth = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const EZ = {
+  io: (u) => { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; },
+  o3: (u) => 1 - Math.pow(1 - clamp(u), 3),
+  i3: (u) => Math.pow(clamp(u), 3),
+  o5: (u) => 1 - Math.pow(1 - clamp(u), 5),
+  back: (u) => { u = clamp(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); },
+  el: (u) => { u = clamp(u); if (u === 0 || u === 1) return u; return Math.pow(2, -10 * u) * Math.sin((u * 10 - 0.75) * (TAU / 3)) + 1; },
+};
+// ramp: 0 before t0, eased to 1 over d seconds (in shot time)
+const ramp = (t0, d = 0.4, e = EZ.io) => e(clamp((ST - t0) / d));
+// seeded RNG (mulberry32)
+function RNG(seed) { let a = (seed * 2654435761) >>> 0 || 1; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hash = (n) => { const r = RNG(n * 7919 + 13); r(); return r(); };
+// smooth 1D noise
+function noise1(x, seed = 0) { const i = Math.floor(x), f = x - i, a = hash(i + seed * 1013), b = hash(i + 1 + seed * 1013); return lerp(a, b, f * f * (3 - 2 * f)) * 2 - 1; }
+
+// ---- colour ----
+function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function rgb2hex(c) { return '#' + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join(''); }
+function mixc(a, b, u) { const A = hex2rgb(a), B = hex2rgb(b); return rgb2hex([lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)]); }
+const shade = (c, k) => (k >= 0 ? mixc(c, '#ffffff', k) : mixc(c, '#000000', -k));
+function rgba(c, a) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; }
+// multiply colour by a light colour (tint)
+function tint(c, l, k = 1) { const A = hex2rgb(c), L = hex2rgb(l); return rgb2hex(A.map((v, i) => lerp(v, (v * L[i]) / 255, k))); }
+
+// ---- drawing helpers ----
+function P(pts, close = true) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); if (close) ctx.closePath(); }
+// smooth closed curve through points (Catmull-Rom → bezier)
+function smoothPath(pts, close = true, k = 1) {
+  const n = pts.length; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  const N = close ? n : n - 1;
+  for (let i = 0; i < N; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const q0 = !close && i === 0 ? p1 : p0, q3 = !close && i === n - 2 ? p2 : p3;
+    ctx.bezierCurveTo(p1[0] + ((p2[0] - q0[0]) / 6) * k, p1[1] + ((p2[1] - q0[1]) / 6) * k, p2[0] - ((q3[0] - p1[0]) / 6) * k, p2[1] - ((q3[1] - p1[1]) / 6) * k, p2[0], p2[1]);
+  }
+  if (close) ctx.closePath();
+}
+function ell(x, y, rx, ry, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot, 0, TAU); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function lg(x0, y0, x1, y1, stops) { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function rg(x, y, r0, r1, stops, x1, y1) { const g = ctx.createRadialGradient(x1 ?? x, y1 ?? y, r0, x, y, r1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function glow(x, y, r, c, a = 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(x, y, 0, r, [[0, rgba(c, a)], [0.35, rgba(c, a * 0.35)], [1, rgba(c, 0)]]); ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); }
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const mul = (a, k) => [a[0] * k, a[1] * k];
+const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+const perp = (v) => [-v[1], v[0]];
+const norm2 = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+
+// ===================== lighting & materials =====================
+// LIGHT is set by each set: key = unit vector pointing from the subject TOWARD the key light (screen space),
+// keyC = key colour, rim = unit vector toward the back light, rimC = rim colour, amb = ambient tint, line = ink colour.
+let LIGHT = { key: [-0.6, -0.8], keyC: '#fff1d6', rim: [0.9, -0.4], rimC: '#9fd0ff', amb: '#8a8fa8', ambK: 0.3, line: '#120e12', shadowA: 0.5 };
+function setLight(o) { LIGHT = Object.assign({ key: [-0.6, -0.8], keyC: '#fff1d6', rim: [0.9, -0.4], rimC: '#9fd0ff', amb: '#8a8fa8', ambK: 0.3, line: '#120e12', shadowA: 0.5, rimK: 0.9, keyK: 1 }, o); LIGHT.key = norm2(LIGHT.key); LIGHT.rim = norm2(LIGHT.rim); }
+
+function bbox(pts) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of pts) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); } return [x0, y0, x1, y1]; }
+
+// Material fill. shape: array of points (smoothed if o.smooth) or a function that builds the path.
+// kind: cloth | metal | skin | leather | hair | gold | glow
+const MATK = {
+  cloth: { hi: 0.32, sh: 0.62, spec: 0, rim: 0.45 },
+  metal: { hi: 0.55, sh: 0.7, spec: 0.85, rim: 0.7 },
+  skin: { hi: 0.28, sh: 0.5, spec: 0.12, rim: 0.7 },
+  leather: { hi: 0.3, sh: 0.6, spec: 0.25, rim: 0.7 },
+  hair: { hi: 0.3, sh: 0.6, spec: 0.3, rim: 0.85 },
+  gold: { hi: 0.6, sh: 0.6, spec: 0.9, rim: 1.0 },
+};
+function mat(shape, base, kind = 'cloth', o = {}) {
+  const M = MATK[kind] || MATK.cloth, L = LIGHT, lw = o.lw ?? 2.4;
+  const build = typeof shape === 'function' ? shape : () => (o.smooth ? smoothPath(shape, true, o.smooth === true ? 1 : o.smooth) : P(shape));
+  const bb = o.bb || (typeof shape === 'function' ? [0, 0, 100, 100] : bbox(shape));
+  const cx = (bb[0] + bb[2]) / 2, cy = (bb[1] + bb[3]) / 2, r = Math.max(8, Math.hypot(bb[2] - bb[0], bb[3] - bb[1]) / 2);
+  const c0 = tint(base, L.amb, L.ambK);
+  build(); ctx.fillStyle = c0; ctx.fill();
+  ctx.save(); build(); ctx.clip();
+  // key light: lit side → shadow side
+  const k = L.key, kk = L.keyK;
+  ctx.fillStyle = lg(cx + k[0] * r, cy + k[1] * r, cx - k[0] * r, cy - k[1] * r, [
+    [0, rgba(L.keyC, M.hi * kk)], [0.42, rgba(L.keyC, 0)], [0.6, 'rgba(0,0,0,0)'], [1, `rgba(8,6,14,${M.sh})`]]);
+  ctx.fillRect(bb[0] - 4, bb[1] - 4, bb[2] - bb[0] + 8, bb[3] - bb[1] + 8);
+  // ambient occlusion at the bottom of the part
+  if (o.ao !== false) { ctx.fillStyle = lg(0, bb[3] - (bb[3] - bb[1]) * 0.35, 0, bb[3], [[0, 'rgba(0,0,0,0)'], [1, 'rgba(5,4,10,0.28)']]); ctx.fillRect(bb[0] - 4, bb[1] - 4, bb[2] - bb[0] + 8, bb[3] - bb[1] + 8); }
+  // specular highlight (metal, gold): a soft streak on the lit side along the part's axis
+  if (M.spec > 0 && o.spec !== false) {
+    const ax = o.axis ?? (bb[3] - bb[1] > bb[2] - bb[0] ? Math.PI / 2 : 0);
+    const sx = cx + k[0] * r * 0.45, sy = cy + k[1] * r * 0.45, len = r * 0.95;
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(ax); ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = rg(0, 0, 0, len, [[0, rgba(mixc(L.keyC, '#ffffff', 0.5), 0.75 * M.spec)], [0.5, rgba(L.keyC, 0.18 * M.spec)], [1, 'rgba(255,255,255,0)']]);
+    ctx.scale(1, 0.18); ctx.beginPath(); ctx.arc(0, 0, len, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  // texture callback (folds, rivets, scratches) drawn inside the clip
+  if (o.tex) o.tex(bb);
+  // rim light: an edge band on the side facing the back light
+  const rw = o.rimW ?? clamp(r * 0.025, 2, 6), rm = L.rim;
+  if (L.rimK > 0) {
+    ctx.translate(-rm[0] * rw, -rm[1] * rw); build();
+    ctx.lineWidth = rw * 2; ctx.strokeStyle = rgba(L.rimC, M.rim * L.rimK * (o.rimA ?? 1)); ctx.globalCompositeOperation = 'screen'; ctx.stroke();
+  }
+  ctx.restore();
+  if (lw > 0) { build(); ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.strokeStyle = o.line || rgba(L.line, 0.85); ctx.stroke(); }
+}
+// contact shadow under a character / prop
+function groundShadow(x, y, w, a = LIGHT.shadowA) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.16);
+  ctx.fillStyle = rg(0, 0, 0, w, [[0, `rgba(0,0,0,${a})`], [0.6, `rgba(0,0,0,${a * 0.45})`], [1, 'rgba(0,0,0,0)']]);
+  ctx.beginPath(); ctx.arc(0, 0, w, 0, TAU); ctx.fill(); ctx.restore();
+  // long cast shadow opposite the key light
+  const k = LIGHT.key; if (Math.abs(k[0]) > 0.2) {
+    ctx.save(); ctx.translate(x, y); ctx.transform(1, 0, -k[0] * 1.6, 0.22, 0, 0);
+    ctx.fillStyle = lg(0, 0, 0, -w * 3.4, [[0, `rgba(0,0,0,${a * 0.5})`], [1, 'rgba(0,0,0,0)']]);
+    ctx.beginPath(); ctx.ellipse(0, -w * 1.6, w * 0.45, w * 1.7, 0, 0, TAU); ctx.fill(); ctx.restore();
+  }
+}
+// fold / crease line inside cloth
+function crease(pts, a = 0.35, w = 3) { ctx.save(); smoothPath(pts, false); ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(6,4,12,${a})`; ctx.stroke(); ctx.translate(LIGHT.key[0] * w * 0.9, LIGHT.key[1] * w * 0.9); smoothPath(pts, false); ctx.lineWidth = w * 0.6; ctx.strokeStyle = rgba(LIGHT.keyC, a * 0.45); ctx.stroke(); ctx.restore(); }
+function rivet(x, y, r) { ell(x, y, r, r); ctx.fillStyle = '#3a3f46'; ctx.fill(); ell(x - r * 0.3, y - r * 0.3, r * 0.45, r * 0.45); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill(); }
+
+// ===================== skeleton rig: proportions, poses, IK, limb shapes =====================
+// A character stands at (x, y) = ground point, height s px, face = +1 (turned toward screen right) or -1.
+// Poses are authored for face = +1 in units of s, relative to the ground point (y up is negative).
+// "N" = near side (toward the viewer, screen-left when face=+1), "F" = far side.
+const PROP = {
+  man:   { hipY: 0.50, thigh: 0.245, shin: 0.235, ankle: 0.035, spine: 0.30, neck: 0.012, head: 0.128, sh: 0.125, hp: 0.085, up: 0.175, fore: 0.15, hand: 0.065, limb: 1 },
+  hero:  { hipY: 0.51, thigh: 0.25, shin: 0.24, ankle: 0.035, spine: 0.295, neck: 0.04, head: 0.118, sh: 0.15, hp: 0.09, up: 0.178, fore: 0.152, hand: 0.068, limb: 1.25 },
+  woman: { hipY: 0.51, thigh: 0.25, shin: 0.235, ankle: 0.035, spine: 0.285, neck: 0.02, head: 0.128, sh: 0.105, hp: 0.095, up: 0.165, fore: 0.14, hand: 0.058, limb: 0.82 },
+  child: { hipY: 0.45, thigh: 0.21, shin: 0.2, ankle: 0.04, spine: 0.27, neck: 0.0, head: 0.185, sh: 0.11, hp: 0.075, up: 0.16, fore: 0.13, hand: 0.06, limb: 0.9 },
+  teen:  { hipY: 0.49, thigh: 0.24, shin: 0.23, ankle: 0.035, spine: 0.29, neck: 0.012, head: 0.142, sh: 0.115, hp: 0.08, up: 0.17, fore: 0.145, hand: 0.062, limb: 0.92 },
+};
+const POSE0 = { hip: [0, 0], lean: 0, head: 0, fN: [-0.07, 0], fF: [0.07, 0], hN: [-0.035, 0.31], hF: [0.03, 0.31], bN: 1, bF: -1, kN: 1, kF: 1, hand: 'relax', expr: 'neutral', look: [1, 0], blink: 0, mouth: 0 };
+const POSES = {
+  stand: {},
+  proud: { lean: -0.03, head: -0.06, fN: [-0.1, 0], fF: [0.1, 0], hN: [0.0, 0.22], hF: [-0.03, 0.22], hand: 'fist' },        // fists on hips
+  fistsUp: { hN: [-0.06, -0.3], hF: [0.06, -0.3], hand: 'fist', head: -0.15, lean: -0.05 },
+  point: { hF: [0.32, -0.02], bF: 1, hand: 'point', lean: 0.04 },
+  pointUp: { hF: [0.12, -0.32], hand: 'point', head: -0.2 },
+  reach: { hF: [0.3, 0.05], hN: [0.2, 0.08], lean: 0.08, hand: 'open' },
+  cast: { hF: [0.3, -0.12], hN: [0.15, -0.05], lean: 0.05, hand: 'open', fN: [-0.12, 0], fF: [0.12, 0] },
+  castUp: { hF: [0.1, -0.33], hN: [-0.12, -0.3], hand: 'open', head: -0.25, lean: -0.06 },
+  armsOpen: { hN: [-0.28, 0.0], hF: [0.28, 0.0], hand: 'open', head: -0.1, fN: [-0.11, 0], fF: [0.11, 0] },
+  cross: { hN: [0.2, 0.15], hF: [-0.14, 0.14], bN: 1, bF: -1, hand: 'fist' },                                                          // arms crossed
+  think: { hF: [-0.03, -0.01], bF: 1, hN: [0.12, 0.13], hand: 'fist', head: 0.12 },
+  walk1: { fN: [-0.17, -0.0], fF: [0.15, -0.02], hN: [0.08, 0.28], hF: [-0.1, 0.28], hip: [0, 0.012], lean: 0.05 },
+  walk2: { fN: [0.15, -0.02], fF: [-0.17, 0], hN: [-0.12, 0.28], hF: [0.1, 0.28], hip: [0, 0.012], lean: 0.05 },
+  run1: { fN: [-0.26, -0.03], fF: [0.22, -0.12], hN: [0.16, 0.12], hF: [-0.2, 0.18], hip: [0, 0.04], lean: 0.2, hand: 'fist', head: 0.05 },
+  run2: { fN: [0.22, -0.12], fF: [-0.26, -0.03], hN: [-0.2, 0.18], hF: [0.16, 0.12], hip: [0, 0.04], lean: 0.2, hand: 'fist', head: 0.05 },
+  kneel: { hip: [0.02, 0.24], fN: [-0.16, 0], fF: [0.16, 0], kN: 1, kF: 1, lean: 0.12, hN: [0.05, 0.25], hF: [0.06, 0.24], head: 0.25 },
+  kneelHold: { hip: [0, 0.25], fN: [-0.2, 0], fF: [0.17, 0], lean: 0.18, hN: [0.18, 0.1], hF: [0.2, 0.06], head: 0.3, hand: 'open' },
+  slump: { hip: [0, 0.32], fN: [0.18, 0], fF: [0.26, -0.01], lean: 0.35, head: 0.45, hN: [0.08, 0.24], hF: [0.12, 0.25] },
+  sit: { hip: [0, 0.22], fN: [0.12, 0], fF: [0.2, 0], hN: [0.13, 0.15], hF: [0.16, 0.14], lean: -0.04 },
+  throne: { hip: [0, 0.23], fN: [0.06, 0], fF: [0.17, 0], hN: [-0.12, 0.17], hF: [0.16, 0.16], lean: -0.06, head: -0.05, hand: 'fist' },
+  hold: { hN: [0.14, 0.13], hF: [0.16, 0.12], hand: 'open', head: 0.15 },                       // holds something at chest
+  cradle: { hN: [0.13, 0.16], hF: [0.18, 0.1], hand: 'open', head: 0.32, lean: 0.06 },
+  shield: { hN: [0.1, -0.12], hF: [0.18, -0.06], hand: 'open', lean: -0.1, head: -0.1, fN: [-0.15, 0], fF: [0.08, 0] },  // recoil
+  grieve: { hN: [0.07, -0.08], hF: [0.1, -0.1], hand: 'open', head: 0.35, lean: 0.12 },        // hands to face
+  hammer: { hF: [0.12, -0.3], hN: [0.18, 0.12], hand: 'fist', lean: -0.05, head: 0.15 },
+  mask: { hN: [0.1, -0.2], hF: [0.14, -0.19], hand: 'open', head: 0.0, lean: 0.0 },              // hands at face height
+  shrug: { hN: [-0.18, 0.06], hF: [0.18, 0.06], hand: 'open', head: 0.12 },
+  wave: { hF: [0.18, -0.3], hand: 'open', head: -0.05 },
+  write: { hF: [0.28, -0.1], bF: 1, hN: [0.06, 0.24], hand: 'point' },
+  fall: { hip: [0.02, 0.06], lean: -0.3, hN: [-0.25, -0.15], hF: [0.25, -0.2], fN: [-0.15, -0.05], fF: [0.12, 0], hand: 'open', head: -0.3 },
+  float: { fN: [-0.04, 0.02], fF: [0.05, 0.03], hN: [-0.26, 0.05], hF: [0.26, 0.02], hand: 'open', head: -0.1 },
+  scepter: { hF: [0.14, 0.12], bF: -1, hN: [-0.12, 0.2], hand: 'fist', head: -0.05 },
+};
+function pose(name, extra) { return Object.assign({}, POSE0, typeof name === 'string' ? POSES[name] : name, extra || {}); }
+// blend two poses (numbers and [x,y] pairs; strings/discrete values switch at 0.5)
+function blendPose(a, b, u) {
+  const o = {};
+  for (const k in POSE0) {
+    const va = a[k], vb = b[k];
+    if (Array.isArray(va)) o[k] = [lerp(va[0], vb[0], u), lerp(va[1], vb[1], u)];
+    else if (typeof va === 'number') o[k] = lerp(va, vb, u);
+    else o[k] = u < 0.5 ? va : vb;
+  }
+  return o;
+}
+// keys: [[t, poseName|obj, extra?], ...] in shot time → pose at ST, eased; adds breathing / sway
+function animPose(keys, seed = 1, o = {}) {
+  let p = pose(keys[0][1], keys[0][2]);
+  for (let i = 1; i < keys.length; i++) {
+    const [t, n, ex, d] = keys[i];
+    const dd = d ?? 0.38;
+    if (ST >= t) p = blendPose(p, pose(n, ex), EZ.io((ST - t) / dd));
+  }
+  // idle life: breathing, weight shift, head drift
+  const b = Math.sin((T + seed) * 2.1) * 0.004, sw = noise1(T * 0.6, seed) * 0.006;
+  p.hip = [p.hip[0] + sw, p.hip[1] + b * (o.calm ? 0.5 : 1)];
+  p.head += noise1(T * 0.8, seed + 7) * 0.03;
+  p.hN = [p.hN[0] + noise1(T * 0.9, seed + 3) * 0.006, p.hN[1] + b];
+  p.hF = [p.hF[0] + noise1(T * 0.9, seed + 5) * 0.006, p.hF[1] + b];
+  // blinks every ~3 s
+  const bl = ((T + seed * 1.37) % 3.1); p.blink = bl < 0.09 ? 1 : 0;
+  return p;
+}
+// two-bone IK: from A with lengths l1,l2 toward target Tg; bend = +1/-1 picks the side of the middle joint
+function ik(A, Tg, l1, l2, bend) {
+  let d = dist(A, Tg); const maxd = (l1 + l2) * 0.999; let Tt = Tg;
+  if (d > maxd) { Tt = add(A, mul(norm2(sub(Tg, A)), maxd)); d = maxd; }
+  d = Math.max(d, Math.abs(l1 - l2) + 0.01);
+  const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+  const base = ang(A, Tt);
+  const m = add(A, mul([Math.cos(base + bend * a), Math.sin(base + bend * a)], l1));
+  return [m, Tt];
+}
+// joints in screen space
+function skeleton(ch, p) {
+  const R = PROP[ch.prop || 'man']; R.hipY = (R.thigh + R.shin) * 0.975 + R.ankle; const s = ch.s, f = ch.face, X = (v) => [ch.x + v[0] * s * f, ch.y + v[1] * s];
+  const hip = X([p.hip[0], -R.hipY + p.hip[1]]);
+  const lean = p.lean * f;
+  const spineV = rot([0, -R.spine * s], lean);
+  const chest = add(hip, mul(spineV, 0.62));
+  const neck = add(hip, spineV);
+  const headA = lean + p.head * f * 0.6;
+  const headC = add(neck, rot([0, -(R.neck + R.head * 0.5) * s], lean * 0.5 + p.head * f * 0.4));
+  const across = rot([1, 0], lean);
+  // near side is -f in x; far shoulder foreshortened
+  const shN = add(neck, add(mul(across, -f * R.sh * 0.92 * s), rot([0, R.sh * 0.32 * s], lean)));
+  const shF = add(neck, add(mul(across, f * R.sh * 0.68 * s), rot([0, R.sh * 0.36 * s], lean)));
+  const hpN = add(hip, mul(rot([1, 0], lean * 0.3), -f * R.hp * s));
+  const hpF = add(hip, mul(rot([1, 0], lean * 0.3), f * R.hp * 0.75 * s));
+  const ftN = X([p.fN[0], p.fN[1] - R.ankle]), ftF = X([p.fF[0], p.fF[1] - R.ankle]);
+  const [knN, anN] = ik(hpN, ftN, R.thigh * s, R.shin * s, -f * p.kN);
+  const [knF, anF] = ik(hpF, ftF, R.thigh * s, R.shin * s, -f * p.kF);
+  const hdN = add(shN, [p.hN[0] * s * f, p.hN[1] * s]), hdF = add(shF, [p.hF[0] * s * f, p.hF[1] * s]);
+  const [elN, wrN] = ik(shN, hdN, R.up * s, R.fore * s, f * p.bN);
+  const [elF, wrF] = ik(shF, hdF, R.up * s, R.fore * s, f * p.bF);
+  return { R, s, f, hip, chest, neck, headC, headA, lean, shN, shF, hpN, hpF, knN, knF, anN, anF, elN, elF, wrN, wrF, p, ground: ch.y };
+}
+// polygon around a bone a→b with a radius profile (array of radii along the bone), bulge pushes one side
+function limbPoly(a, b, prof, bulge = 0) {
+  const v = sub(b, a), L = Math.hypot(v[0], v[1]) || 1, d = [v[0] / L, v[1] / L], n = perp(d), n2 = prof.length - 1;
+  const left = [], right = [];
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12, fi = t * n2, i0 = Math.floor(fi), i1 = Math.min(n2, i0 + 1), r = lerp(prof[i0], prof[i1], fi - i0);
+    const bu = bulge * Math.sin(Math.PI * t) * r;
+    const c = add(a, mul(v, t));
+    left.push(add(c, mul(n, r + bu))); right.push(add(c, mul(n, -r + bu * 0.3)));
+  }
+  // round caps: around b from +n to -n through +d, around a from -n to +n through -d
+  const capA = [], capB = [], r0 = prof[0], r1 = prof[n2];
+  for (let i = 1; i < 6; i++) { const t = (Math.PI * i) / 6; capB.push(add(b, add(mul(n, Math.cos(t) * r1), mul(d, Math.sin(t) * r1)))); }
+  for (let i = 1; i < 6; i++) { const t = (Math.PI * i) / 6; capA.push(add(a, add(mul(n, -Math.cos(t) * r0), mul(d, -Math.sin(t) * r0)))); }
+  return [...left, ...capB, ...right.reverse(), ...capA];
+}
+// simple capsule
+const capsule = (a, b, ra, rb) => limbPoly(a, b, [ra, rb]);
+
+// ---- hands ----
+function drawHand(wr, el, J, col, kind, style = 'relax', o = {}) {
+  const s = J.s, R = J.R, d = norm2(sub(wr, el)), n = perp(d), L = R.hand * s, w = L * 0.42 * (R.limb > 1 ? 1.1 : 1);
+  const tip = add(wr, mul(d, L));
+  const mk = (pts) => mat(pts, col, kind, { lw: 2, smooth: true, rimW: 3 });
+  if (style === 'fist') {
+    const c = add(wr, mul(d, L * 0.45));
+    mk([add(c, mul(n, w)), add(c, add(mul(d, L * 0.42), mul(n, w * 0.7))), add(c, mul(d, L * 0.5)), add(c, add(mul(d, L * 0.42), mul(n, -w * 0.8))), add(c, mul(n, -w * 1.05)), add(c, mul(d, -L * 0.42))]);
+    ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1.6; for (let k = -1; k <= 1; k++) { const q = add(c, add(mul(d, L * 0.25), mul(n, k * w * 0.4))); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + d[0] * L * 0.2, q[1] + d[1] * L * 0.2); ctx.stroke(); } ctx.restore();
+    return;
+  }
+  // open / relax / point: palm + fingers
+  const palm = [add(wr, mul(n, w * 0.8)), add(wr, add(mul(d, L * 0.55), mul(n, w * 0.95))), add(wr, add(mul(d, L * 0.6), mul(n, -w * 0.9))), add(wr, mul(n, -w * 0.75))];
+  mk(palm);
+  const spread = style === 'open' ? 0.22 : style === 'point' ? 0 : 0.08, curl = style === 'relax' ? 0.6 : 1;
+  for (let k = 0; k < 4; k++) {
+    if (style === 'point' && k > 0) continue;
+    const off = (k - 1.5) / 1.5, base = add(wr, add(mul(d, L * 0.55), mul(n, off * w * 0.75)));
+    const dir = rot(d, off * spread), len = L * (k === 0 || k === 3 ? 0.42 : 0.5) * curl * (style === 'point' ? 1.15 : 1);
+    mk(capsule(base, add(base, mul(dir, len)), w * 0.2, w * 0.17));
+  }
+  const tb = add(wr, add(mul(d, L * 0.2), mul(n, w * (style === 'point' ? -0.9 : 0.95))));
+  mk(capsule(tb, add(tb, mul(rot(d, style === 'point' ? -0.6 : 0.7), L * 0.38)), w * 0.22, w * 0.17));
+}
+
+// ===================== DOCTOR DOOM: green hooded cowl & cape, tunic, steel armour and mask =====================
+const DOOM = { green: '#2f7a3c', greenD: '#173f20', greenL: '#4f9a52', steel: '#9aa3ab', steelD: '#5d656e', leather: '#5a3a22', gold: '#c9a13a' };
+// body-frame point: u across (+ = far side, foreshortened), v up the spine from the hip (units of s)
+function BP(J, u, v) {
+  const a = rot([1, 0], J.lean), up = rot([0, -1], J.lean), uu = J.f * u * (u > 0 ? 0.74 : 1);
+  return add(J.hip, add(mul(a, uu * J.s), mul(up, v * J.s)));
+}
+function doomLeg(J, hp, kn, an, far) {
+  const s = J.s, c = far ? shade(DOOM.steel, -0.22) : DOOM.steel;
+  mat(limbPoly(hp, kn, [0.062 * s, 0.064 * s, 0.047 * s], 0.08), c, 'metal', { lw: 2.6, smooth: false });
+  mat(limbPoly(kn, an, [0.047 * s, 0.05 * s, 0.034 * s], 0.12 * J.f), c, 'metal', { lw: 2.6 });
+  // knee cop
+  const kd = norm2(sub(an, hp));
+  mat(() => ell(kn[0] + J.f * 0.01 * s, kn[1], 0.036 * s, 0.03 * s, Math.atan2(kd[1], kd[0])), shade(c, 0.05), 'metal', { bb: [kn[0] - 0.04 * s, kn[1] - 0.04 * s, kn[0] + 0.04 * s, kn[1] + 0.04 * s] });
+  rivet(kn[0] + J.f * 0.012 * s, kn[1], 0.006 * s);
+  ctx.save(); ctx.strokeStyle = 'rgba(12,14,18,0.45)'; ctx.lineWidth = 2;
+  for (const u of [0.22, 0.5]) { const q = mix2(hp, kn, u), dd = norm2(sub(kn, hp)), nn = perp(dd); ctx.beginPath(); ctx.moveTo(...add(q, mul(nn, 0.055 * s))); ctx.quadraticCurveTo(...add(q, mul(dd, 0.012 * s)), ...add(q, mul(nn, -0.055 * s))); ctx.stroke(); }
+  ctx.restore();
+  // greave ridge
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2; ctx.beginPath(); const m1 = mix2(kn, an, 0.2), m2 = mix2(kn, an, 0.85); ctx.moveTo(m1[0] + J.f * 0.01 * s, m1[1]); ctx.lineTo(m2[0] + J.f * 0.008 * s, m2[1]); ctx.stroke(); ctx.restore();
+  // sabaton (armoured boot) pointing the way he faces
+  const toe = [an[0] + J.f * 0.085 * s, J.ground + 0.002 * s], heel = [an[0] - J.f * 0.03 * s, J.ground];
+  const by = Math.min(an[1] + 0.035 * s, J.ground);
+  mat([[an[0] - J.f * 0.035 * s, an[1] - 0.012 * s], [an[0] + J.f * 0.03 * s, an[1] - 0.01 * s], [toe[0] - J.f * 0.02 * s, by - 0.022 * s], toe, heel], shade(c, -0.08), 'metal', { lw: 2.6, smooth: 0.6 });
+  ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(an[0] + J.f * 0.015 * s, an[1] + 0.006 * s); ctx.lineTo(toe[0] - J.f * 0.03 * s, by - 0.008 * s); ctx.stroke(); ctx.restore();
+}
+function doomArm(J, sh, el, wr, far, hand) {
+  const s = J.s, c = far ? shade(DOOM.steel, -0.24) : DOOM.steel;
+  mat(limbPoly(sh, el, [0.054 * s, 0.052 * s, 0.042 * s], 0.1), c, 'metal', { lw: 2.6 });
+  // forearm with flared gauntlet cuff
+  mat(limbPoly(el, wr, [0.042 * s, 0.044 * s, 0.05 * s, 0.035 * s], 0.05), c, 'metal', { lw: 2.6 });
+  const cuff = mix2(el, wr, 0.58), d = norm2(sub(wr, el)), n = perp(d);
+  ctx.save(); ctx.strokeStyle = 'rgba(10,10,14,0.5)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(...add(cuff, mul(n, 0.042 * s))); ctx.lineTo(...add(cuff, mul(n, -0.042 * s))); ctx.stroke(); ctx.restore();
+  // elbow cop
+  mat(() => ell(el[0], el[1], 0.03 * s, 0.026 * s), shade(c, 0.04), 'metal', { bb: [el[0] - 0.03 * s, el[1] - 0.03 * s, el[0] + 0.03 * s, el[1] + 0.03 * s] });
+  drawHand(wr, el, J, shade(c, -0.05), 'metal', hand);
+}
+function doomCape(J, front) {
+  const s = J.s, g = J.ground, sw = noise1(T * 0.7, 3) * 0.03 + J.lean * 0.6 + (J.p.capeWind || 0);
+  const tN = BP(J, -0.17, 0.3), tF = BP(J, 0.18, 0.3);
+  const bN = [tN[0] - J.f * (0.07 + sw * 0.5) * s, g - 0.02 * s], bF = [tF[0] + J.f * (0.06 - sw * 0.4) * s, g - 0.035 * s];
+  const hem = []; for (let i = 0; i <= 8; i++) { const u = i / 8; hem.push([lerp(bF[0], bN[0], u) + noise1(u * 3 + T * 0.9, 9) * 0.012 * s, lerp(bF[1], bN[1], u) + Math.sin(u * TAU * 2 + T * 1.6) * 0.012 * s]); }
+  const midN = [lerp(tN[0], bN[0], 0.5) - J.f * 0.02 * s, lerp(tN[1], bN[1], 0.5)], midF = [lerp(tF[0], bF[0], 0.5) + J.f * 0.015 * s, lerp(tF[1], bF[1], 0.5)];
+  const pts = [tF, midF, ...hem, midN, tN, BP(J, 0, 0.33)];
+  // lining (darker inside of the cape) peeking at the edges
+  mat([add(tF, [J.f * 0.01 * s, 0]), add(midF, [J.f * 0.025 * s, 0]), add(bF, [J.f * 0.03 * s, 0.01 * s]), add(bN, [-J.f * 0.03 * s, 0.01 * s]), add(midN, [-J.f * 0.025 * s, 0]), tN], DOOM.greenD, 'cloth', { smooth: 0.8, lw: 2.4 });
+  mat(pts, DOOM.green, 'cloth', {
+    smooth: 0.85, lw: 2.6, tex: () => {
+      for (let k = 0; k < 9; k++) { const u = (k + 0.5) / 9, top = mix2(tF, tN, u), bot = hem[Math.round(u * 8)];
+        const w = 0.022 * s, c1 = mix2(top, bot, 0.25), c2 = bot;
+        ctx.fillStyle = lg(c2[0] - w, 0, c2[0] + w, 0, [[0, 'rgba(0,0,0,0)'], [0.5, k % 2 ? 'rgba(0,0,0,0.22)' : rgba(LIGHT.keyC, 0.08)], [1, 'rgba(0,0,0,0)']]);
+        P([top, [c1[0] - w * 0.5, c1[1]], [c2[0] - w, c2[1] + 4], [c2[0] + w, c2[1] + 4], [c1[0] + w * 0.5, c1[1]]]); ctx.fill(); }
+    },
+  });
+}
+function doomTorso(J) {
+  const s = J.s;
+  // tunic: shoulders → lats → waist → skirt hem (just above the knee)
+  const pts = [
+    BP(J, -0.15, 0.29), BP(J, -0.17, 0.22), BP(J, -0.15, 0.13), BP(J, -0.122, 0.06), BP(J, -0.13, 0.0), BP(J, -0.16, -0.16),
+    BP(J, -0.05, -0.175), BP(J, 0.0, -0.15), BP(J, 0.05, -0.175), BP(J, 0.16, -0.16), BP(J, 0.13, 0.0), BP(J, 0.122, 0.06), BP(J, 0.15, 0.13), BP(J, 0.17, 0.22), BP(J, 0.15, 0.29), BP(J, 0, 0.305)];
+  mat(pts, DOOM.green, 'cloth', {
+    smooth: 0.5, lw: 2.8, tex: () => {
+      crease([BP(J, 0.0, -0.01), BP(J, 0.005, -0.08), BP(J, 0.0, -0.15)], 0.45, 0.009 * s);       // skirt split
+      crease([BP(J, -0.08, -0.02), BP(J, -0.1, -0.1), BP(J, -0.12, -0.16)], 0.3, 0.007 * s);
+      crease([BP(J, 0.07, -0.02), BP(J, 0.09, -0.1), BP(J, 0.11, -0.16)], 0.3, 0.007 * s);
+      crease([BP(J, -0.07, 0.2), BP(J, -0.03, 0.15), BP(J, 0.02, 0.17)], 0.25, 0.007 * s);           // pectoral fold
+      crease([BP(J, -0.1, 0.12), BP(J, -0.05, 0.085), BP(J, 0.03, 0.09)], 0.22, 0.006 * s);
+    },
+  });
+  // belt with pouches and a brass buckle
+  const b = [BP(J, -0.135, 0.035), BP(J, 0.135, 0.035), BP(J, 0.132, -0.012), BP(J, -0.133, -0.012)];
+  mat(b, DOOM.leather, 'leather', { lw: 2.4 });
+  for (const u of [-0.1, -0.065, 0.07]) { const c = BP(J, u, 0.0); mat([[c[0] - 0.014 * s, c[1] - 0.012 * s], [c[0] + 0.014 * s, c[1] - 0.012 * s], [c[0] + 0.013 * s, c[1] + 0.028 * s], [c[0] - 0.013 * s, c[1] + 0.028 * s]], shade(DOOM.leather, 0.06), 'leather', { lw: 2, smooth: 0.3 }); }
+  const bk = BP(J, 0.0, 0.012); mat(() => ell(bk[0], bk[1], 0.024 * s, 0.02 * s), DOOM.gold, 'gold', { bb: [bk[0] - 0.025 * s, bk[1] - 0.02 * s, bk[0] + 0.025 * s, bk[1] + 0.02 * s] });
+  ell(bk[0], bk[1], 0.011 * s, 0.009 * s); ctx.fillStyle = shade(DOOM.gold, -0.45); ctx.fill();
+}
+function doomHood(J, part) {
+  const s = J.s, h = J.headC, a = J.headA, f = J.f;
+  const HS = 1.22, Hp = (x, y) => add(h, rot([x * s * f * HS, y * s * HS], a * 0.7));
+  if (part === 'back') {
+    // cowl: wraps the head and drapes over shoulders & chest
+    const pts = [Hp(-0.01, -0.108), Hp(0.06, -0.092), Hp(0.084, -0.03), Hp(0.075, 0.05), BP(J, 0.22, 0.29), BP(J, 0.25, 0.2), BP(J, 0.2, 0.17), BP(J, 0.1, 0.165), BP(J, 0.0, 0.15), BP(J, -0.1, 0.165), BP(J, -0.2, 0.17), BP(J, -0.255, 0.2), BP(J, -0.225, 0.3), Hp(-0.08, 0.05), Hp(-0.088, -0.03), Hp(-0.07, -0.085)];
+    mat(pts, DOOM.green, 'cloth', { smooth: 0.9, lw: 2.8, tex: () => { crease([BP(J, -0.16, 0.25), BP(J, -0.08, 0.22), BP(J, -0.02, 0.2)], 0.3, 0.008 * s); crease([BP(J, 0.14, 0.25), BP(J, 0.07, 0.22)], 0.25, 0.007 * s); crease([Hp(-0.05, 0.07), BP(J, -0.04, 0.24), BP(J, 0.0, 0.19)], 0.28, 0.007 * s); } });
+    // hood opening: deep shadow around the mask
+    ctx.save(); const c = Hp(0.012, 0.005);
+    ctx.fillStyle = rg(c[0], c[1], 0.02 * s, 0.07 * s, [[0, '#050507'], [0.7, '#0b0f0c'], [1, 'rgba(10,25,14,0)']]);
+    ell(c[0], c[1], 0.064 * s, 0.083 * s, a * 0.7); ctx.fill(); ctx.restore();
+  } else {
+    // hood rim highlight over the forehead (front edge of the hood)
+    const pts = [Hp(-0.075, -0.02), Hp(-0.06, -0.085), Hp(0.0, -0.103), Hp(0.06, -0.085), Hp(0.075, -0.02), Hp(0.058, -0.06), Hp(0.0, -0.08), Hp(-0.052, -0.06)];
+    mat(pts, DOOM.greenL, 'cloth', { smooth: 0.9, lw: 2.2 });
+  }
+}
+function doomMask(J, o = {}) {
+  const s = J.s, h = J.headC, a = J.headA, f = J.f, tq = 0.22;   // 3/4 shift of the features toward the facing side
+  const HS = 1.22, M = (x, y) => add(h, rot([(x + tq * 0.05) * s * f * HS, y * s * HS], a * 0.7));
+  // face plate (wider brow, tapering jaw, squared chin)
+  const plate = [M(-0.05, -0.06), M(-0.012, -0.07), M(0.04, -0.064), M(0.056, -0.03), M(0.054, 0.015), M(0.044, 0.05), M(0.02, 0.072), M(-0.008, 0.075), M(-0.034, 0.064), M(-0.05, 0.035), M(-0.058, -0.01), M(-0.058, -0.04)];
+  mat(plate, DOOM.steel, 'metal', { smooth: 0.55, lw: 2.6, axis: Math.PI / 2, rimW: 0.006 * s, tex: () => {
+    // facets: darker side plane on the far cheek
+    ctx.fillStyle = 'rgba(20,24,30,0.28)'; P([M(0.02, -0.06), M(0.056, -0.03), M(0.054, 0.015), M(0.044, 0.05), M(0.02, 0.072), M(0.024, 0.02)]); ctx.fill();
+    ctx.fillStyle = lg(...M(0, -0.03), ...M(0, -0.005), [[0, 'rgba(0,0,0,0.42)'], [1, 'rgba(0,0,0,0)']]); P([M(-0.06, -0.03), M(0.06, -0.03), M(0.06, -0.002), M(-0.06, -0.002)]); ctx.fill();
+    ctx.fillStyle = lg(...M(0, 0.03), ...M(0, 0.078), [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.35)']]); P([M(-0.06, 0.03), M(0.06, 0.03), M(0.06, 0.08), M(-0.06, 0.08)]); ctx.fill();
+    // nose ridge
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 0.005 * s; ctx.beginPath(); ctx.moveTo(...M(0.012, -0.03)); ctx.lineTo(...M(0.014, 0.022)); ctx.stroke();
+    ctx.strokeStyle = 'rgba(15,18,24,0.55)'; ctx.lineWidth = 0.004 * s; ctx.beginPath(); ctx.moveTo(...M(0.02, -0.03)); ctx.lineTo(...M(0.024, 0.024)); ctx.lineTo(...M(0.012, 0.03)); ctx.stroke();
+    // cheek seams
+    ctx.strokeStyle = 'rgba(15,18,24,0.5)'; ctx.lineWidth = 0.003 * s;
+    ctx.beginPath(); ctx.moveTo(...M(-0.05, 0.0)); ctx.quadraticCurveTo(...M(-0.035, 0.03), ...M(-0.03, 0.062)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(...M(0.05, 0.0)); ctx.quadraticCurveTo(...M(0.04, 0.03), ...M(0.034, 0.058)); ctx.stroke();
+  } });
+  // heavy brow ridge
+  mat([M(-0.056, -0.034), M(-0.02, -0.044), M(0.006, -0.035), M(0.03, -0.044), M(0.056, -0.034), M(0.054, -0.022), M(0.03, -0.028), M(0.008, -0.018), M(-0.016, -0.028), M(-0.056, -0.02)], shade(DOOM.steel, 0.06), 'metal', { lw: 2, smooth: 0.4, axis: 0 });
+  // eye slits (with the eyes glowing faintly behind)
+  const eg = o.eyes ?? 0.35;
+  for (const [x0, x1] of [[-0.044, -0.008], [0.017, 0.047]]) {
+    P([M(x0, -0.019), M(x1, -0.014), M(x1 - 0.002, -0.004), M(x0 + 0.002, -0.008)]); ctx.fillStyle = '#07080a'; ctx.fill();
+    if (eg > 0) { const c = M((x0 + x1) / 2, -0.011); glow(c[0], c[1], 0.03 * s * (0.6 + eg), o.eyeC || '#7dff9a', 0.55 * eg); ell(c[0], c[1], 0.007 * s, 0.003 * s); ctx.fillStyle = rgba(o.eyeC || '#bfffcc', 0.8 * eg); ctx.fill(); }
+  }
+  // mouth slit with grille
+  P([M(-0.028, 0.04), M(0.034, 0.042), M(0.033, 0.049), M(-0.027, 0.047)]); ctx.fillStyle = '#08090b'; ctx.fill();
+  ctx.strokeStyle = shade(DOOM.steel, -0.1); ctx.lineWidth = 0.0035 * s;
+  for (let k = 0; k < 7; k++) { const x = -0.024 + k * 0.009; ctx.beginPath(); ctx.moveTo(...M(x, 0.039)); ctx.lineTo(...M(x, 0.05)); ctx.stroke(); }
+  // rivets at temples and jaw
+  for (const [x, y] of [[-0.05, -0.05], [0.05, -0.05], [-0.046, 0.04], [0.046, 0.04]]) { const r = M(x, y); rivet(r[0], r[1], 0.0045 * s); }
+  if (o.hot) { // red-hot mask (forged & put on)
+    ctx.save(); smoothPath(plate, true, 0.55); ctx.clip(); ctx.globalCompositeOperation = 'screen'; const c = M(0, 0); ctx.fillStyle = rg(c[0], c[1], 0, 0.09 * s, [[0, rgba('#ffd36a', o.hot)], [0.5, rgba('#ff5a1a', o.hot * 0.85)], [1, rgba('#a01a05', o.hot * 0.6)]]); ctx.fillRect(c[0] - 0.1 * s, c[1] - 0.1 * s, 0.2 * s, 0.2 * s); ctx.restore();
+    glow(M(0, 0)[0], M(0, 0)[1], 0.16 * s, '#ff6a1a', 0.5 * o.hot);
+  }
+}
+function drawDoom(ch, J) {
+  const o = ch.o || {}, s = J.s;
+  groundShadow(J.hip[0], J.ground, 0.2 * s);
+  doomCape(J);
+  doomArm(J, J.shF, J.elF, J.wrF, true, J.p.hand);
+  doomLeg(J, J.hpF, J.knF, J.anF, true);
+  doomLeg(J, J.hpN, J.knN, J.anN, false);
+  doomTorso(J);
+  mat(limbPoly(J.shN, J.elN, [0.054 * s, 0.052 * s, 0.042 * s], 0.1), DOOM.steel, 'metal', { lw: 2.6 });
+  doomHood(J, 'back');
+  doomMask(J, o);
+  doomHood(J, 'front');
+  if (ch.hold) ch.hold(J);
+  doomArm(J, J.shN, J.elN, J.wrN, false, J.p.hand);
+  if (ch.holdFront) ch.holdFront(J);
+}
+
+// ===================== set helpers =====================
+// stone wall of blocks inside a rect, with per-block colour, mortar and shading
+function stoneWall(x, y, w, h, o = {}) {
+  const bw = o.bw || 120, bh = o.bh || 62, base = o.c || '#4a4a52', r = RNG(o.seed || 9);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.fillStyle = shade(base, -0.45); ctx.fillRect(x, y, w, h);
+  for (let j = 0, yy = y; yy < y + h; j++, yy += bh) {
+    const off = (j % 2) * bw * 0.5;
+    for (let xx = x - off; xx < x + w; xx += bw) {
+      const k = (r() - 0.5) * 0.18, c = shade(base, k), ww = bw - 5, hh = bh - 5;
+      ctx.fillStyle = lg(xx, yy, xx, yy + hh, [[0, shade(c, 0.08)], [1, shade(c, -0.14)]]);
+      rrect(xx + 2, yy + 2, ww, hh, 5); ctx.fill();
+      // chips & highlights
+      ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(xx + 4, yy + 3, ww - 6, 3);
+      if (r() < 0.3) { ctx.fillStyle = 'rgba(0,0,0,0.18)'; ell(xx + r() * ww, yy + r() * hh, 6 + r() * 10, 3 + r() * 5); ctx.fill(); }
+    }
+  }
+  ctx.restore();
+}
+function pillar(x, y0, y1, w, c = '#5a5a62') {
+  ctx.fillStyle = lg(x - w / 2, 0, x + w / 2, 0, [[0, shade(c, -0.55)], [0.3, shade(c, 0.12)], [0.45, shade(c, 0.22)], [0.75, shade(c, -0.25)], [1, shade(c, -0.6)]]);
+  ctx.fillRect(x - w / 2, y0, w, y1 - y0);
+  // flutes
+  ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 3; for (let k = 1; k < 6; k++) { const xx = x - w / 2 + (w * k) / 6; ctx.beginPath(); ctx.moveTo(xx, y0 + 40); ctx.lineTo(xx, y1 - 40); ctx.stroke(); }
+  // capital & base
+  for (const [yy, hh] of [[y0, 46], [y1 - 46, 46]]) { ctx.fillStyle = lg(x - w * 0.7, 0, x + w * 0.7, 0, [[0, shade(c, -0.5)], [0.4, shade(c, 0.2)], [1, shade(c, -0.55)]]); ctx.fillRect(x - w * 0.65, yy, w * 1.3, hh); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(x - w * 0.65, yy + hh - 6, w * 1.3, 6); }
+}
+function gothicArch(x, y, w, h, fill) {   // pointed arch opening (top at y, sill at y+h)
+  ctx.beginPath(); ctx.moveTo(x - w / 2, y + h); ctx.lineTo(x - w / 2, y + w * 0.55); ctx.quadraticCurveTo(x - w / 2, y + w * 0.05, x, y); ctx.quadraticCurveTo(x + w / 2, y + w * 0.05, x + w / 2, y + w * 0.55); ctx.lineTo(x + w / 2, y + h); ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+}
+function banner(x, y, w, h, c = '#2f7a3c', emblem = 'doom', seed = 1) {
+  const sw = noise1(T * 0.8, seed) * 8;
+  const pts = [[x - w / 2, y], [x + w / 2, y], [x + w / 2 + sw * 0.4, y + h * 0.92], [x + sw, y + h], [x - w / 2 + sw * 0.4, y + h * 0.92]];
+  mat(pts, c, 'cloth', { lw: 2.5, ao: true, tex: () => {
+    for (let k = 1; k < 4; k++) { const xx = x - w / 2 + (w * k) / 4; ctx.fillStyle = lg(xx - 14, 0, xx + 14, 0, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(0,0,0,0.22)'], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(xx - 14, y, 28, h); }
+    // gold trim
+    ctx.strokeStyle = '#c9a13a'; ctx.lineWidth = 6; P(pts); ctx.stroke();
+    if (emblem === 'doom') {  // Latverian crest: a gold ring with a stylised mask
+      const cx = x + sw * 0.3, cy = y + h * 0.42, R = w * 0.26;
+      ctx.strokeStyle = '#d9b14a'; ctx.lineWidth = 7; ell(cx, cy, R, R); ctx.stroke();
+      ctx.fillStyle = '#d9b14a'; P([[cx - R * 0.45, cy - R * 0.5], [cx + R * 0.45, cy - R * 0.5], [cx + R * 0.38, cy + R * 0.35], [cx, cy + R * 0.6], [cx - R * 0.38, cy + R * 0.35]]); ctx.fill();
+      ctx.fillStyle = shade(c, -0.4); ctx.fillRect(cx - R * 0.32, cy - R * 0.18, R * 0.24, R * 0.1); ctx.fillRect(cx + R * 0.08, cy - R * 0.18, R * 0.24, R * 0.1); ctx.fillRect(cx - R * 0.2, cy + R * 0.2, R * 0.4, R * 0.06);
+    }
+  } });
+  ctx.fillStyle = '#2b2018'; ctx.fillRect(x - w / 2 - 14, y - 10, w + 28, 14);
+}
+function sconce(x, y, seed) { ctx.fillStyle = '#2a2420'; ctx.fillRect(x - 6, y, 12, 60); ctx.fillStyle = '#3a2f26'; P([[x - 24, y - 6], [x + 24, y - 6], [x + 14, y + 14], [x - 14, y + 14]]); ctx.fill(); flame(x, y - 4, 0.9, seed); }
+// perspective floor of tiles toward a vanishing point
+function tileFloor(yH, vx, c1 = '#3a3438', c2 = '#2a2629', o = {}) {
+  ctx.fillStyle = lg(0, yH, 0, H, [[0, shade(c1, -0.3)], [1, c1]]); ctx.fillRect(-400, yH, W + 800, H - yH + 400);
+  ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2;
+  for (let i = -14; i <= 14; i++) { ctx.beginPath(); ctx.moveTo(vx + i * 12, yH); ctx.lineTo(vx + i * 260, H + 300); ctx.stroke(); }
+  for (let k = 1; k < 14; k++) { const yy = yH + Math.pow(k / 13, 2.1) * (H + 300 - yH); ctx.beginPath(); ctx.moveTo(-400, yy); ctx.lineTo(W + 400, yy); ctx.stroke(); }
+  ctx.restore();
+  // glossy reflection band
+  if (o.gloss) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg(0, yH, 0, H, [[0, rgba(o.gloss, 0.18)], [0.5, rgba(o.gloss, 0.05)], [1, 'rgba(0,0,0,0)']]); ctx.fillRect(-400, yH, W + 800, H); ctx.restore(); }
+}
+
+// ===================== SETS =====================
+// Each set draws the world (camera already applied) and sets LIGHT. They return the floor y for the cast.
+const SETS = {};
+SETS.throne = (o = {}) => {
+  setLight({ key: [-0.55, -0.85], keyC: '#ffd9a0', rim: [0.85, -0.5], rimC: '#7fb8ff', amb: '#5d6680', ambK: 0.38 });
+  const yH = 1180;
+  ctx.fillStyle = '#121218'; ctx.fillRect(-500, -500, W + 1000, H + 1000);
+  stoneWall(-500, -200, W + 1000, yH + 200, { c: '#4b4c56', seed: 4 });
+  // tall windows with moonlight
+  for (const x of [120, 960]) { gothicArch(x, 160, 170, 620, lg(0, 160, 0, 780, [[0, '#7fa6d6'], [1, '#2a3e60']])); ctx.strokeStyle = '#1b1a20'; ctx.lineWidth = 10; ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, 200); ctx.lineTo(x, 780); ctx.moveTo(x - 85, 480); ctx.lineTo(x + 85, 480); ctx.lineWidth = 7; ctx.stroke(); }
+  // back arch with the throne dais
+  gothicArch(540, 210, 520, 970, lg(0, 200, 0, 1180, [[0, '#1a1c24'], [1, '#0d0d12']]));
+  ctx.strokeStyle = '#2a2a33'; ctx.lineWidth = 30; ctx.stroke();
+  pillar(230, 120, yH + 20, 90); pillar(850, 120, yH + 20, 90);
+  banner(370, 250, 150, 520, DOOM.green, 'doom', 1); banner(710, 250, 150, 520, DOOM.green, 'doom', 2);
+  sconce(300, 720, 1); sconce(780, 720, 2);
+  tileFloor(yH, 540, '#3a3640', '#2a2630', { gloss: '#9fb8ff' });
+  // red carpet toward the throne
+  ctx.fillStyle = lg(0, yH, 0, H, [[0, '#4a0f14'], [1, '#8a1a22']]); P([[470, yH], [610, yH], [880, H + 300], [200, H + 300]]); ctx.fill();
+  ctx.strokeStyle = '#c9a13a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(482, yH); ctx.lineTo(230, H + 300); ctx.moveTo(598, yH); ctx.lineTo(850, H + 300); ctx.stroke();
+  if (o.throne !== false) throneChair(540, yH + 30, 1);
+  shaft(120, 300, 170, 360, 1700, 520, '#a9c8ff', 0.16); shaft(960, 300, 170, 720, 1700, 520, '#a9c8ff', 0.16);
+  fog(yH + 60, 220, '#8090b0', 0.12, 2);
+  return 1540;
+};
+function throneChair(x, y, k = 1) {
+  const s = k; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  // stepped dais
+  for (let i = 0; i < 3; i++) mat([[-260 + i * 30, -i * 30], [260 - i * 30, -i * 30], [250 - i * 30, -i * 30 - 30], [-250 + i * 30, -i * 30 - 30]], '#4a4650', 'metal', { lw: 2, spec: false });
+  const back = [[-120, -90], [-130, -560], [-70, -640], [0, -680], [70, -640], [130, -560], [120, -90]];
+  mat(back, '#3e3a44', 'metal', { lw: 3, smooth: 0.3, tex: () => { ctx.fillStyle = lg(0, -640, 0, -90, [[0, '#1f5e2c'], [1, '#123d1d']]); P([[-80, -110], [-86, -520], [0, -600], [86, -520], [80, -110]]); ctx.fill(); } });
+  ctx.fillStyle = '#c9a13a'; for (const [xx, yy] of [[-120, -560], [120, -560], [0, -680]]) { ell(xx, yy, 14, 14); ctx.fill(); }
+  mat([[-170, -90], [170, -90], [175, -240], [-175, -240]], '#4a4650', 'metal', { lw: 3, spec: false });
+  mat([[-200, -240], [-150, -240], [-150, -360], [-200, -360]], '#57525c', 'metal', { lw: 3 }); mat([[200, -240], [150, -240], [150, -360], [200, -360]], '#57525c', 'metal', { lw: 3 });
+  ctx.restore();
+}
+
+// ===================== atmosphere & post: light shafts, fog, particles, grade, vignette, grain =====================
+let GRAIN = null;
+function grainTile() {
+  if (GRAIN) return GRAIN; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256), r = RNG(77);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); GRAIN = c; return c;
+}
+function postFX(o = {}) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // colour grade: tint shadows / highlights
+  if (o.grade !== false) {
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = lg(0, 0, 0, H, [[0, rgba(o.top || '#3b5a7a', 0.35)], [1, rgba(o.bottom || '#7a4a2a', 0.3)]]); ctx.fillRect(0, 0, W, H);
+  }
+  // pool of light on the subject: everything outside it falls off into shadow
+  if (o.spot) { const [sx, sy, sr] = o.spot; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = rg(sx, sy, sr * 0.35, sr * 1.6, [[0, 'rgb(255,255,255)'], [1, `rgb(${o.spotK ?? 90},${o.spotK ?? 90},${(o.spotK ?? 90) + 12})`]]); ctx.fillRect(0, 0, W, H); }
+  // vignette
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = rg(W / 2, H * 0.46, H * 0.28, H * 0.78, [[0, 'rgba(0,0,0,0)'], [0.65, `rgba(0,0,0,${(o.vig ?? 0.55) * 0.45})`], [1, `rgba(0,0,0,${o.vig ?? 0.55})`]]); ctx.fillRect(0, 0, W, H);
+  // letterbox-free cinematic film grain
+  const gt = grainTile(), r = RNG(Math.floor(T * FPS) + 3);
+  ctx.globalAlpha = o.grain ?? 0.06; ctx.globalCompositeOperation = 'overlay';
+  const ox = Math.floor(r() * 256), oy = Math.floor(r() * 256);
+  for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) ctx.drawImage(gt, x, y);
+  ctx.restore();
+}
+// volumetric light shaft from a window/opening: polygon from a source quad toward the floor
+function shaft(x0, y0, w0, x1, y1, w1, c = '#fff1c9', a = 0.22) {
+  ctx.save(); ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = lg(x0, y0, x1, y1, [[0, rgba(c, a)], [0.7, rgba(c, a * 0.4)], [1, rgba(c, 0)]]);
+  P([[x0 - w0 / 2, y0], [x0 + w0 / 2, y0], [x1 + w1 / 2, y1], [x1 - w1 / 2, y1]]); ctx.fill();
+  // floating dust in the beam
+  const r = RNG(Math.round(x0 * 7 + y0));
+  for (let i = 0; i < 26; i++) {
+    const u = (r() + T * 0.02 * (0.5 + r())) % 1, v = r(), px = lerp(lerp(x0 - w0 / 2, x0 + w0 / 2, v), lerp(x1 - w1 / 2, x1 + w1 / 2, v), u), py = lerp(y0, y1, u) + Math.sin(T + i) * 6;
+    ctx.fillStyle = rgba(c, a * 2.2 * (1 - u)); ell(px, py, 2.2, 2.2); ctx.fill();
+  }
+  ctx.restore();
+}
+// low fog band
+function fog(y, h, c = '#9aa6b8', a = 0.25, seed = 1) {
+  ctx.save();
+  for (let i = 0; i < 5; i++) {
+    const r = RNG(seed * 31 + i), x = ((r() * W * 1.6 + T * (12 + r() * 18)) % (W * 1.6)) - W * 0.3;
+    ctx.fillStyle = rg(x, y + (r() - 0.5) * h * 0.5, 0, W * 0.55, [[0, rgba(c, a)], [1, rgba(c, 0)]]);
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, h / (W * 0.55)); ctx.translate(-x, -y); ctx.fillRect(x - W * 0.6, y - W * 0.6, W * 1.2, W * 1.2); ctx.restore();
+  }
+  ctx.restore();
+}
+// particles: snow / embers / dust / ash
+function particles(kind, n = 120, seed = 5, o = {}) {
+  const r = RNG(seed); ctx.save();
+  for (let i = 0; i < n; i++) {
+    const z = 0.3 + r() * 0.7, sp = (o.speed ?? 1) * z, x0 = r() * (W + 200) - 100, y0 = r() * H, ph = r() * TAU;
+    let x, y, rad, col, a;
+    if (kind === 'snow') { y = (y0 + T * 160 * sp) % (H + 40) - 20; x = x0 + Math.sin(T * 1.3 + ph) * 30 * z + (o.wind || 0) * T * 120 * z; x = ((x % (W + 200)) + W + 200) % (W + 200) - 100; rad = 2 + z * 5; col = '#ffffff'; a = 0.45 + z * 0.5; }
+    else if (kind === 'embers') { y = H - ((H - y0 + T * 120 * sp) % (H + 40)); x = x0 + Math.sin(T * 2 + ph) * 25; rad = 1.5 + z * 3; col = r() > 0.5 ? '#ffb347' : '#ff5a1f'; a = 0.5 + 0.5 * Math.sin(T * 6 + ph); }
+    else if (kind === 'sparks') { y = H - ((H - y0 + T * 260 * sp) % (H + 40)); x = x0 + Math.sin(T * 3 + ph) * 40; rad = 1.2 + z * 2.4; col = o.c || '#9bffb0'; a = 0.6 + 0.4 * Math.sin(T * 9 + ph); }
+    else { y = (y0 + Math.sin(T * 0.4 + ph) * 30) % H; x = x0 + Math.cos(T * 0.3 + ph) * 30; rad = 1 + z * 2; col = o.c || '#f5e6c8'; a = 0.25 * z; }
+    if (kind === 'embers' || kind === 'sparks') { glow(x, y, rad * 5, col, a * 0.4); }
+    ctx.fillStyle = rgba(col, clamp(a)); ell(x, y, rad, rad); ctx.fill();
+  }
+  ctx.restore();
+}
+// torch / candle flame with flicker and glow
+function flame(x, y, s = 1, seed = 1, c = '#ffb347') {
+  const fl = 1 + noise1(T * 9, seed) * 0.12 + noise1(T * 23, seed + 4) * 0.06;
+  glow(x, y - 10 * s, 260 * s * fl, c, 0.35);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s * fl);
+  const sw = noise1(T * 6, seed + 2) * 6;
+  ctx.fillStyle = rg(0, -10, 2, 40, [[0, '#fff6d8'], [0.4, '#ffcf5a'], [0.8, '#ff7a1a'], [1, 'rgba(255,80,20,0)']]);
+  ctx.beginPath(); ctx.moveTo(-16, 0); ctx.quadraticCurveTo(-18, -26, sw, -62); ctx.quadraticCurveTo(18, -26, 16, 0); ctx.quadraticCurveTo(0, 10, -16, 0); ctx.fill();
+  ctx.restore();
+}
+// explosion burst (u 0..1)
+function burst(x, y, R, u, c1 = '#fff2c0', c2 = '#ff7a1a', seed = 3) {
+  if (u <= 0 || u >= 1) return; const e = EZ.o3(u), r = RNG(seed);
+  glow(x, y, R * 2.2 * e, c2, 0.9 * (1 - u));
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 22; i++) { const a = r() * TAU, l = R * (0.6 + r() * 0.8) * e; ctx.strokeStyle = rgba(c1, 0.8 * (1 - u)); ctx.lineWidth = 6 * (1 - u) + 1; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * l * 0.3, y + Math.sin(a) * l * 0.3); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke(); }
+  ctx.fillStyle = rg(x, y, 0, R * e, [[0, rgba(c1, 1 - u)], [0.5, rgba(c2, 0.7 * (1 - u))], [1, rgba(c2, 0)]]); ell(x, y, R * e, R * e); ctx.fill();
+  ctx.restore();
+  // smoke puffs
+  for (let i = 0; i < 9; i++) { const a = r() * TAU, l = R * 0.9 * e * (0.6 + r() * 0.6); ctx.fillStyle = `rgba(40,36,40,${0.55 * u * (1 - u) * 2})`; ell(x + Math.cos(a) * l, y + Math.sin(a) * l - u * 60, R * 0.35 * e, R * 0.3 * e); ctx.fill(); }
+}
+// magic circle (sigil) on the ground or in the air
+function sigil(x, y, R, c = '#9bffb0', a = 1, tilt = 0.35, spin = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, tilt); ctx.rotate(spin); ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = rgba(c, 0.85 * a); ctx.shadowColor = c; ctx.shadowBlur = 25;
+  ctx.lineWidth = 6; ell(0, 0, R, R); ctx.stroke(); ctx.lineWidth = 3; ell(0, 0, R * 0.82, R * 0.82); ctx.stroke(); ell(0, 0, R * 0.4, R * 0.4); ctx.stroke();
+  for (let i = 0; i < 6; i++) { const t1 = (i / 6) * TAU, t2 = ((i + 2) / 6) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(t1) * R * 0.82, Math.sin(t1) * R * 0.82); ctx.lineTo(Math.cos(t2) * R * 0.82, Math.sin(t2) * R * 0.82); ctx.stroke(); }
+  for (let i = 0; i < 24; i++) { const t1 = (i / 24) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(t1) * R * 0.86, Math.sin(t1) * R * 0.86); ctx.lineTo(Math.cos(t1) * R * 0.96, Math.sin(t1) * R * 0.96); ctx.stroke(); }
+  ctx.restore();
+}
+// lightning bolt between two points
+function bolt(a, b, c = '#bff0ff', w = 6, seed = 1, al = 1) {
+  const r = RNG(seed + Math.floor(T * 20)), pts = [a]; const n = 10;
+  for (let i = 1; i < n; i++) { const p = mix2(a, b, i / n), d = perp(norm2(sub(b, a))); pts.push(add(p, mul(d, (r() - 0.5) * dist(a, b) * 0.12))); }
+  pts.push(b);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = c; ctx.shadowBlur = 30; ctx.lineJoin = 'round';
+  ctx.strokeStyle = rgba(c, 0.6 * al); ctx.lineWidth = w * 2.4; P(pts, false); ctx.stroke(); ctx.strokeStyle = rgba('#ffffff', al); ctx.lineWidth = w * 0.7; P(pts, false); ctx.stroke(); ctx.restore();
+}
+
+// ===================== humans: semi-realistic heads & clothed bodies =====================
+// spec: { prop, skin, hair:{style,c,gray}, brow, eye, beard:{style,c}, top:{kind,c,c2,trim}, legs:{kind,c}, shoes, scar, age }
+function headQ(J) { const hs = J.R.head * J.s * 1.08, c = J.headC, a = J.headA * 0.7, f = J.f; return (x, y) => add(c, rot([x * hs * f, y * hs], a)); }
+function drawEye(Q, x, y, k, sp, p, far) {
+  const hs = 1, w = 0.075 * k, h = 0.038, e = p.expr, bl = p.blink;
+  const C = Q(x, y);
+  const lidDrop = e === 'angry' ? 0.35 : e === 'sad' ? 0.25 : e === 'tired' || e === 'dying' ? 0.55 : e === 'shock' ? -0.25 : 0;
+  if (bl || e === 'dead' || e === 'closed') { ctx.strokeStyle = rgba('#1a0e0a', 0.85); ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(...Q(x - w, y)); ctx.quadraticCurveTo(...Q(x, y + h * 0.7), ...Q(x + w, y)); ctx.stroke(); return; }
+  const top = (u) => Q(x + (u - 0.5) * 2 * w, y - h * Math.sin(Math.PI * u) * (1 - Math.max(0, lidDrop) * 0.6) * (1 - lidDrop * 0.3) * (1 + Math.max(0, -lidDrop)));
+  const bot = (u) => Q(x + (u - 0.5) * 2 * w, y + h * 0.75 * Math.sin(Math.PI * u));
+  const shape = () => { ctx.beginPath(); ctx.moveTo(...top(0)); for (let i = 1; i <= 10; i++) ctx.lineTo(...top(i / 10)); for (let i = 9; i >= 0; i--) ctx.lineTo(...bot(i / 10)); ctx.closePath(); };
+  shape(); ctx.fillStyle = '#efe6e0'; ctx.fill();
+  ctx.save(); shape(); ctx.clip();
+  const lk = p.look || [1, 0], ir = Q(x + lk[0] * w * 0.28, y + lk[1] * h * 0.4 + 0.004), R = Math.hypot(...sub(Q(0, 0), Q(0.034, 0)));
+  ell(ir[0], ir[1], R * (far ? 0.8 : 1), R); ctx.fillStyle = rg(ir[0], ir[1], 0, R, [[0, shade(sp.eye || '#5a3a22', 0.25)], [0.7, sp.eye || '#5a3a22'], [1, shade(sp.eye || '#5a3a22', -0.5)]]); ctx.fill();
+  ell(ir[0], ir[1], R * 0.45, R * 0.45); ctx.fillStyle = '#0b0706'; ctx.fill();
+  ell(ir[0] - R * 0.3, ir[1] - R * 0.35, R * 0.22, R * 0.22); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
+  // lid shadow on the eyeball
+  ctx.fillStyle = 'rgba(60,30,20,0.28)'; ctx.fillRect(C[0] - 200, C[1] - 200, 400, 200 - Math.hypot(...sub(Q(0, 0), Q(0, h * 0.1))));
+  ctx.restore();
+  // upper lid line & lashes
+  ctx.strokeStyle = '#1a0e0a'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...top(0)); for (let i = 1; i <= 10; i++) ctx.lineTo(...top(i / 10)); ctx.stroke();
+  ctx.strokeStyle = 'rgba(70,35,25,0.45)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(...bot(0.15)); for (let i = 2; i <= 9; i++) ctx.lineTo(...bot(i / 10)); ctx.stroke();
+  // crease
+  ctx.strokeStyle = 'rgba(80,40,30,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...Q(x - w * 0.8, y - h * 1.5)); ctx.quadraticCurveTo(...Q(x, y - h * 2.3), ...Q(x + w * 0.9, y - h * 1.3)); ctx.stroke();
+}
+function drawBrow(Q, x, y, k, p, c, inner) {   // inner = +1 if the inner end is toward +x
+  const e = p.expr, w = 0.085 * k;
+  const di = e === 'angry' || e === 'determined' ? 0.035 : e === 'sad' || e === 'worry' || e === 'dying' ? -0.03 : e === 'shock' ? -0.04 : 0;
+  const lift = e === 'shock' ? -0.03 : 0;
+  const a = Q(x - w * inner, y + lift - 0.005), b = Q(x + w * inner, y + lift + di);
+  const m = Q(x, y + lift - 0.022 + di * 0.3);
+  ctx.strokeStyle = c; ctx.lineCap = 'round'; ctx.lineWidth = 7.5 * k + 2; ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...m, ...b); ctx.stroke();
+}
+function drawMouth(Q, sp, p) {
+  const e = p.expr, mo = clamp(p.mouth || 0), x = 0.12, y = 0.27, w = 0.1;
+  const lip = sp.lip || mixc(sp.skin, '#8a3a3a', 0.45);
+  const curve = e === 'smile' || e === 'happy' ? 0.03 : e === 'sad' || e === 'angry' || e === 'dying' ? -0.025 : e === 'smirk' ? 0.015 : 0;
+  const open = Math.max(mo * 0.06, e === 'shock' ? 0.06 : e === 'shout' ? 0.08 : e === 'happy' ? 0.03 : 0);
+  const L = Q(x - w, y - curve), Rr = Q(x + w * 0.75, y - curve * (e === 'smirk' ? 2.5 : 1)), Ct = Q(x, y - open * 0.25), Cb = Q(x, y + open + 0.012);
+  if (open > 0.01) { ctx.beginPath(); ctx.moveTo(...L); ctx.quadraticCurveTo(...Ct, ...Rr); ctx.quadraticCurveTo(...Cb, ...L); ctx.fillStyle = '#3a1014'; ctx.fill(); if (e === 'happy' || e === 'smile') { ctx.save(); ctx.clip(); ctx.fillStyle = '#f4efe8'; ctx.fillRect(Ct[0] - 60, Ct[1] - 4, 120, 10); ctx.restore(); } }
+  ctx.strokeStyle = shade(lip, -0.35); ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...L); ctx.quadraticCurveTo(...Q(x, y + (open > 0.01 ? -open * 0.25 : curve * 0.4)), ...Rr); ctx.stroke();
+  // lower lip volume
+  ctx.fillStyle = rgba(lip, 0.55); ctx.beginPath(); ctx.moveTo(...Q(x - w * 0.6, y + open + 0.012)); ctx.quadraticCurveTo(...Q(x, y + open + 0.05), ...Q(x + w * 0.5, y + open + 0.012)); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(80,40,30,0.18)'; ell(...Q(x, y + open + 0.07), 14, 5); ctx.fill();
+}
+const HAIR = {
+  // each returns the outline points (head units) of the hair mass; back = behind the head
+  short: (Q) => [Q(-0.36, -0.05), Q(-0.4, -0.28), Q(-0.28, -0.5), Q(0.0, -0.6), Q(0.3, -0.52), Q(0.42, -0.3), Q(0.38, -0.12), Q(0.3, -0.3), Q(0.12, -0.38), Q(-0.1, -0.34), Q(-0.26, -0.25), Q(-0.3, -0.05)],
+  slick: (Q) => [Q(-0.36, -0.02), Q(-0.4, -0.3), Q(-0.24, -0.52), Q(0.05, -0.58), Q(0.32, -0.5), Q(0.42, -0.3), Q(0.37, -0.18), Q(0.2, -0.36), Q(-0.05, -0.38), Q(-0.24, -0.3), Q(-0.3, -0.06)],
+  curly: (Q) => { const pts = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * 1.05 + (i / 16) * Math.PI * 0.95, r = 0.5 + (i % 2 ? 0.06 : 0); pts.push(Q(Math.cos(t) * r * 0.86 + 0.02, Math.sin(t) * r * 0.95 - 0.06)); } pts.push(Q(0.38, -0.14), Q(0.25, -0.3), Q(0.08, -0.33), Q(-0.12, -0.3), Q(-0.28, -0.2), Q(-0.34, 0.05)); return pts; },
+  long: (Q) => [Q(-0.38, 0.1), Q(-0.42, -0.3), Q(-0.26, -0.52), Q(0.04, -0.58), Q(0.32, -0.5), Q(0.43, -0.26), Q(0.4, -0.05), Q(0.32, -0.25), Q(0.14, -0.4), Q(0.02, -0.34), Q(-0.18, -0.3), Q(-0.3, -0.1)],
+  longBack: (Q) => [Q(-0.42, -0.25), Q(-0.3, -0.52), Q(0.05, -0.58), Q(0.36, -0.48), Q(0.47, -0.2), Q(0.5, 0.4), Q(0.56, 0.95), Q(0.3, 1.05), Q(0.0, 0.95), Q(-0.3, 1.05), Q(-0.55, 0.95), Q(-0.5, 0.4)],
+  bun: (Q) => [Q(-0.36, -0.02), Q(-0.4, -0.3), Q(-0.24, -0.52), Q(0.05, -0.57), Q(0.32, -0.5), Q(0.42, -0.3), Q(0.38, -0.12), Q(0.24, -0.34), Q(0.0, -0.4), Q(-0.24, -0.3), Q(-0.3, -0.06)],
+  strange: (Q) => [Q(-0.37, -0.02), Q(-0.42, -0.32), Q(-0.22, -0.55), Q(0.1, -0.62), Q(0.36, -0.52), Q(0.43, -0.32), Q(0.39, -0.16), Q(0.28, -0.4), Q(0.0, -0.42), Q(-0.22, -0.32), Q(-0.3, -0.05)],
+  bald: null,
+  hooded: null,
+};
+function drawHead(ch, J, sp) {
+  const Q = headQ(J), p = J.p, f = J.f, skin = sp.skin || '#d9a582', hc = sp.hair?.c || '#2a1c14';
+  const female = J.R === PROP.woman, child = J.R === PROP.child;
+  // hair mass behind the head (long hair)
+  if (sp.hair?.style === 'long' || sp.hair?.back) mat(HAIR.longBack(Q), shade(hc, -0.12), 'hair', { smooth: 0.9, lw: 2.4 });
+  if (sp.hood) mat([Q(-0.5, 0.3), Q(-0.55, -0.3), Q(-0.3, -0.66), Q(0.1, -0.72), Q(0.45, -0.55), Q(0.56, -0.15), Q(0.55, 0.35), Q(0.3, 0.6), Q(-0.2, 0.62)], sp.hood, 'cloth', { smooth: 0.9, lw: 2.6 });
+  // ear (near side)
+  mat([Q(-0.3, -0.08), Q(-0.4, -0.1), Q(-0.43, 0.0), Q(-0.39, 0.12), Q(-0.3, 0.15)], shade(skin, -0.05), 'skin', { smooth: 0.9, lw: 2 });
+  // face / skull
+  const jw = female ? 0.9 : child ? 0.92 : 1;
+  const face = [Q(-0.34, -0.1), Q(-0.33, -0.32), Q(-0.18, -0.49), Q(0.06, -0.52), Q(0.27, -0.44), Q(0.36, -0.24), Q(0.39, -0.04), Q(0.37, 0.1 * jw), Q(0.32 * jw, 0.27), Q(0.2 * jw, 0.42), Q(0.08, 0.49 * (child ? 0.94 : 1)), Q(-0.08, 0.46), Q(-0.24 * jw, 0.33), Q(-0.32, 0.15)];
+  mat(face, skin, 'skin', { smooth: 0.8, lw: 2.6, tex: (bb) => {
+    // far-side plane, cheekbone, temple shading
+    ctx.fillStyle = lg(...Q(0.18, 0), ...Q(0.42, 0), [[0, 'rgba(90,40,30,0)'], [1, 'rgba(90,40,30,0.32)']]); ctx.fillRect(bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]);
+    ctx.fillStyle = rgba('#c0584a', female || child ? 0.22 : 0.12); const hp = dist(Q(0, 0), Q(0, 1)); ell(...Q(0.26, 0.12), hp * 0.09, hp * 0.06); ctx.fill(); ell(...Q(-0.18, 0.12), hp * 0.08, hp * 0.055); ctx.fill();
+    ctx.fillStyle = rg(...Q(0.04, 0.06), 0, hp * 0.09, [[0, 'rgba(90,40,30,0.16)'], [1, 'rgba(90,40,30,0)']]); ell(...Q(0.04, 0.06), hp * 0.09, hp * 0.12); ctx.fill();
+    if (sp.stubble) { ctx.fillStyle = rgba(sp.stubble, 0.35); P([Q(-0.3, 0.1), Q(-0.1, 0.2), Q(0.3, 0.16), Q(0.36, 0.1), Q(0.3, 0.3), Q(0.1, 0.5), Q(-0.12, 0.45), Q(-0.3, 0.3)]); ctx.fill(); }
+    if (sp.pale) { ctx.fillStyle = rgba('#b8c8c0', sp.pale); ctx.fillRect(bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); }
+  } });
+  const ek = child ? 1.15 : female ? 1.05 : 1, ey = child ? 0.02 : -0.02;
+  // brows, eyes, nose, mouth
+  const browC = sp.brow || shade(hc, -0.1);
+  drawEye(Q, -0.09, ey, ek, sp, p, false); drawEye(Q, 0.25, ey, ek * 0.72, sp, p, true);
+  drawBrow(Q, -0.09, ey - 0.11, ek, p, browC, 1); drawBrow(Q, 0.25, ey - 0.11, ek * 0.72, p, browC, -1);
+  // nose
+  ctx.strokeStyle = 'rgba(90,40,30,0.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...Q(0.06, -0.02)); ctx.quadraticCurveTo(...Q(0.16, 0.08), ...Q(child ? 0.15 : 0.18, 0.15)); ctx.quadraticCurveTo(...Q(0.13, 0.19), ...Q(0.07, 0.17)); ctx.stroke();
+  ctx.fillStyle = 'rgba(70,30,22,0.5)'; ell(...Q(0.1, 0.17), 5, 3); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,225,0.35)'; ell(...Q(0.12, 0.1), 4, 9); ctx.fill();
+  if (sp.age) { ctx.strokeStyle = 'rgba(90,40,30,0.3)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(...Q(0.0, 0.18)); ctx.quadraticCurveTo(...Q(-0.04, 0.26), ...Q(-0.01, 0.33)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(...Q(-0.18, -0.2)); ctx.lineTo(...Q(0.05, -0.22)); ctx.stroke(); }
+  drawMouth(Q, sp, p);
+  if (sp.scar) { ctx.strokeStyle = 'rgba(120,30,30,0.85)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(...Q(0.2, -0.12)); ctx.lineTo(...Q(0.3, 0.05)); ctx.lineTo(...Q(0.26, 0.2)); ctx.stroke(); ctx.strokeStyle = 'rgba(255,200,190,0.5)'; ctx.lineWidth = 1.5; ctx.stroke(); }
+  if (sp.makeup) { ctx.fillStyle = rgba(sp.makeup, 0.35); ell(...Q(-0.09, ey - 0.045), 22, 8); ctx.fill(); }
+  // beard / mustache
+  if (sp.beard) {
+    const bc = sp.beard.c || hc;
+    if (sp.beard.style === 'full') mat([Q(-0.33, 0.05), Q(-0.24, 0.2), Q(0.0, 0.2), Q(0.12, 0.22), Q(0.3, 0.18), Q(0.38, 0.05), Q(0.34, 0.3), Q(0.2, 0.52), Q(0.06, 0.62), Q(-0.12, 0.54), Q(-0.27, 0.36)], bc, 'hair', { smooth: 0.8, lw: 2.2, tex: () => { ctx.fillStyle = '#3a1014'; ell(...Q(0.12, 0.3), 16, 6); ctx.fill(); } });
+    if (sp.beard.style === 'goatee') mat([Q(0.02, 0.36), Q(0.22, 0.36), Q(0.18, 0.56), Q(0.08, 0.6), Q(-0.02, 0.54)], bc, 'hair', { smooth: 0.8, lw: 2 });
+    if (sp.beard.style !== 'none') mat([Q(-0.04, 0.215), Q(0.12, 0.2), Q(0.28, 0.22), Q(0.3, 0.28), Q(0.12, 0.25), Q(-0.04, 0.28)], bc, 'hair', { smooth: 0.6, lw: 2 });
+  }
+  // hair front
+  const hs = sp.hair?.style;
+  if (hs && HAIR[hs]) {
+    mat(HAIR[hs](Q), hc, 'hair', { smooth: hs === 'curly' ? 0.6 : 0.9, lw: 2.6, rimA: 0.35, tex: (bb) => {
+      ctx.strokeStyle = rgba(shade(hc, 0.35), 0.4); ctx.lineWidth = 2;
+      const r = RNG(7); for (let i = 0; i < 14; i++) { const a = Q(-0.3 + r() * 0.6, -0.5 + r() * 0.2), b = Q(-0.3 + r() * 0.7, -0.25 + r() * 0.1); ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(a[0] + 10, (a[1] + b[1]) / 2, ...b); ctx.stroke(); }
+      if (hs === 'curly') { ctx.fillStyle = rgba(shade(hc, 0.25), 0.35); for (let i = 0; i < 18; i++) { const c = Q(-0.32 + r() * 0.7, -0.52 + r() * 0.3); ell(c[0], c[1], 9, 9); ctx.fill(); } }
+      if (sp.hair.gray) { ctx.fillStyle = rgba('#d8d8d8', 0.75); ell(...Q(-0.3, -0.15), 16, 34); ctx.fill(); ell(...Q(0.36, -0.2), 10, 26); ctx.fill(); }
+    } });
+  }
+  if (sp.crown) { const c = Q(0.02, -0.6); mat([[c[0] - 50, c[1] + 18], [c[0] - 52, c[1] - 30], [c[0] - 26, c[1] - 6], [c[0], c[1] - 40], [c[0] + 26, c[1] - 6], [c[0] + 52, c[1] - 30], [c[0] + 50, c[1] + 18]], '#d4a83a', 'gold', { lw: 2.4 }); }
+  if (sp.cap) { const c = Q(0.02, -0.45); mat([[c[0] - 90, c[1] + 30], [c[0] - 80, c[1] - 40], [c[0] + 70, c[1] - 50], [c[0] + 95, c[1] + 25], [c[0] + 140 * f, c[1] + 40]], sp.cap, 'cloth', { smooth: 0.5, lw: 2.4 }); }
+  if (sp.horns) for (const s0 of [-1, 1]) { const b = Q(s0 * 0.28 + 0.04, -0.45); mat([[b[0] - 14, b[1] + 6], [b[0] + s0 * 40, b[1] - 60], [b[0] + s0 * 30, b[1] - 120], [b[0] + 16, b[1]]], '#1a0a0a', 'leather', { smooth: 0.6, lw: 2 }); }
+  if (sp.glowEyes) for (const x of [-0.09, 0.25]) { const c = Q(x, ey); glow(c[0], c[1], 40, sp.glowEyes, 0.8); }
+}
+// ---------- clothed body ----------
+function limb(a, b, prof, c, kind, bulge = 0, o = {}) { mat(limbPoly(a, b, prof, bulge), c, kind, Object.assign({ lw: 2.4 }, o)); }
+function drawLegsH(J, sp) {
+  const s = J.s, R = J.R, L = sp.legs || { kind: 'pants', c: '#3a3a44' }, k = R.limb;
+  for (const far of [true, false]) {
+    const hp = far ? J.hpF : J.hpN, kn = far ? J.knF : J.knN, an = far ? J.anF : J.anN, dk = far ? -0.2 : 0;
+    const c = L.kind === 'bare' ? sp.skin : shade(L.c, dk);
+    if (L.kind !== 'longskirt') {
+      limb(hp, kn, [0.05 * s * k, 0.05 * s * k, 0.038 * s * k], c, L.kind === 'bare' ? 'skin' : 'cloth', 0.06);
+      limb(kn, an, [0.038 * s * k, 0.036 * s * k, 0.027 * s * k], c, L.kind === 'bare' ? 'skin' : 'cloth', 0.03 * J.f);
+      if (L.kind !== 'bare') crease([mix2(hp, kn, 0.85), add(kn, [J.f * 6, 4]), mix2(kn, an, 0.15)], 0.3, 2.5);
+    }
+    // shoe / boot
+    const sc = shade(sp.shoes || '#1d1716', dk), toe = [an[0] + J.f * 0.07 * s, J.ground];
+    mat([[an[0] - J.f * 0.03 * s, an[1] - (sp.boots ? 0.07 * s : 0.01 * s)], [an[0] + J.f * 0.025 * s, an[1] - (sp.boots ? 0.07 * s : 0.008 * s)], [toe[0] - J.f * 0.02 * s, J.ground - 0.03 * s], [toe[0], J.ground - 0.004 * s], [an[0] - J.f * 0.035 * s, J.ground]], sc, 'leather', { smooth: 0.5, lw: 2.4 });
+  }
+}
+function torsoPts(J, sp) {
+  const fem = J.R === PROP.woman, ch = J.R === PROP.child, k = J.R.sh / 0.125;
+  const w = (u) => u * k;
+  if (fem) return [BP(J, -0.045, 0.3), BP(J, w(-0.12), 0.27), BP(J, w(-0.13), 0.2), BP(J, -0.105, 0.12), BP(J, -0.085, 0.06), BP(J, -0.105, 0.0), BP(J, -0.115, -0.04), BP(J, 0.115, -0.04), BP(J, 0.105, 0.0), BP(J, 0.085, 0.06), BP(J, 0.105, 0.12), BP(J, w(0.13), 0.2), BP(J, w(0.12), 0.27), BP(J, 0.045, 0.3)];
+  return [BP(J, -0.05, 0.315), BP(J, w(-0.125), 0.285), BP(J, w(-0.14), 0.24), BP(J, w(-0.135), 0.2), BP(J, w(-0.12), 0.12), BP(J, w(-0.105), 0.05), BP(J, w(-0.1), -0.03), BP(J, w(0.1), -0.03), BP(J, w(0.105), 0.05), BP(J, w(0.12), 0.12), BP(J, w(0.135), 0.2), BP(J, w(0.14), 0.24), BP(J, w(0.125), 0.285), BP(J, 0.05, 0.315)];
+}
+function drawTorsoH(J, sp) {
+  const s = J.s, t = sp.top || { kind: 'shirt', c: '#d8d2c4' }, c = t.c;
+  // long garments (coat, robe, dress) first: the skirt part reaching down
+  if (['coat', 'robe', 'dress', 'longcoat', 'labcoat', 'gown'].includes(t.kind)) {
+    const len = t.kind === 'coat' || t.kind === 'labcoat' ? -0.26 : t.kind === 'longcoat' ? -0.38 : -0.47, fl = t.kind === 'dress' || t.kind === 'gown' ? 0.2 : 0.14;
+    const sw = noise1(T * 0.8, 5) * 0.01;
+    const sk = [BP(J, -0.11, 0.06), BP(J, 0.11, 0.06), BP(J, fl + sw, len), BP(J, fl * 0.4 + sw, len - 0.015), BP(J, 0 + sw, len + 0.01), BP(J, -fl * 0.4 + sw, len - 0.015), BP(J, -fl + sw, len)];
+    mat(sk, t.kind === 'robe' || t.kind === 'dress' || t.kind === 'gown' ? c : (t.c2 || c), 'cloth', { smooth: 0.4, lw: 2.6, tex: () => { for (const u of [-0.08, 0.0, 0.08]) crease([BP(J, u * 0.5, 0.0), BP(J, u, len * 0.5), BP(J, u * 1.3, len)], 0.3, 4); if (t.kind === 'coat' || t.kind === 'longcoat' || t.kind === 'labcoat') crease([BP(J, 0.005, 0.0), BP(J, 0.005, len)], 0.55, 3); } });
+  }
+  const pts = torsoPts(J, sp);
+  mat(pts, c, 'cloth', { smooth: 0.45, lw: 2.6, tex: () => {
+    if (t.kind === 'vest' || t.c2) { ctx.fillStyle = t.c2 || '#6a2a1a'; P([BP(J, -0.13, 0.27), BP(J, -0.03, 0.25), BP(J, -0.02, -0.03), BP(J, -0.12, -0.03)]); ctx.fill(); P([BP(J, 0.13, 0.27), BP(J, 0.04, 0.25), BP(J, 0.03, -0.03), BP(J, 0.12, -0.03)]); ctx.fill(); }
+    if (t.kind === 'suit' || t.kind === 'uniform' || t.kind === 'labcoat') { ctx.fillStyle = t.shirt || '#e8e4dc'; P([BP(J, -0.035, 0.285), BP(J, 0.035, 0.285), BP(J, 0.0, 0.16)]); ctx.fill(); if (t.tie) { ctx.fillStyle = t.tie; P([BP(J, -0.01, 0.27), BP(J, 0.01, 0.27), BP(J, 0.015, 0.14), BP(J, 0, 0.12), BP(J, -0.015, 0.14)]); ctx.fill(); } crease([BP(J, -0.04, 0.28), BP(J, -0.0, 0.16), BP(J, -0.01, -0.02)], 0.5, 3); }
+    if (t.kind === 'uniform') { ctx.fillStyle = '#d4a83a'; for (let i = 0; i < 4; i++) { const q = BP(J, 0.03, 0.22 - i * 0.06); ell(q[0], q[1], 5, 5); ctx.fill(); } }
+    if (t.kind === 'hero' && t.emblem) { const q = BP(J, 0.0, 0.2); ctx.fillStyle = '#f2f2f2'; ell(q[0], q[1], 0.03 * s, 0.03 * s); ctx.fill(); ctx.fillStyle = t.c; ctx.font = `900 ${Math.round(0.04 * s)}px Arch`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.emblem, q[0], q[1] + 2); }
+    if (t.belt) { ctx.fillStyle = t.belt; P([BP(J, -0.11, 0.03), BP(J, 0.11, 0.03), BP(J, 0.105, -0.0), BP(J, -0.105, -0.0)]); ctx.fill(); }
+    crease([BP(J, -0.08, 0.18), BP(J, -0.03, 0.12), BP(J, 0.05, 0.14)], 0.22, 3);
+    crease([BP(J, -0.07, 0.07), BP(J, 0.0, 0.04), BP(J, 0.07, 0.07)], 0.2, 3);
+  } });
+  if (t.trim) { ctx.strokeStyle = t.trim; ctx.lineWidth = 5; P([BP(J, -0.035, 0.29), BP(J, 0.0, 0.2), BP(J, 0.035, 0.29)], false); ctx.stroke(); }
+  if (t.epaulettes) for (const sh of [J.shN, J.shF]) { mat(() => ell(sh[0], sh[1] - 4, 0.045 * s, 0.018 * s), '#d4a83a', 'gold', { bb: [sh[0] - 0.045 * s, sh[1] - 0.025 * s, sh[0] + 0.045 * s, sh[1] + 0.02 * s] }); }
+}
+function drawArmH(J, sp, far) {
+  const s = J.s, k = J.R.limb, t = sp.top || {}, sh = far ? J.shF : J.shN, el = far ? J.elF : J.elN, wr = far ? J.wrF : J.wrN, dk = far ? -0.2 : 0;
+  const sleeve = t.sleeve === 'none' ? null : shade(t.sleeveC || t.c || '#888', dk);
+  if (sleeve) { const d = norm2(sub(el, sh)); mat(() => ell(...add(sh, mul(d, 0.012 * s)), 0.05 * s * k, 0.045 * s * k, Math.atan2(d[1], d[0])), sleeve, 'cloth', { bb: [sh[0] - 0.05 * s, sh[1] - 0.05 * s, sh[0] + 0.05 * s, sh[1] + 0.05 * s], lw: 2.4 });
+    limb(sh, el, [0.042 * s * k, 0.038 * s * k, 0.032 * s * k], sleeve, 'cloth', 0.08); limb(el, wr, [0.032 * s * k, 0.03 * s * k, 0.028 * s * k], sleeve, 'cloth', 0.04); crease([mix2(sh, el, 0.8), el, mix2(el, wr, 0.2)], 0.3, 2.5); }
+  else { limb(sh, el, [0.036 * s * k, 0.032 * s * k, 0.026 * s * k], shade(sp.skin, dk), 'skin', 0.1); limb(el, wr, [0.026 * s * k, 0.025 * s * k, 0.02 * s * k], shade(sp.skin, dk), 'skin', 0.05); }
+  drawHand(wr, el, J, shade(sp.glove || sp.skin, dk), sp.glove ? 'leather' : 'skin', J.p.hand);
+}
+function drawCapeH(J, sp) {
+  if (!sp.cape) return; const s = J.s, g = J.ground, c = sp.cape.c, sw = noise1(T * 0.7, 11) * 0.03 + J.lean * 0.5;
+  const tN = BP(J, -0.15, 0.29), tF = BP(J, 0.15, 0.29), len = sp.cape.len ?? 0.02;
+  const bN = [tN[0] - J.f * (0.09 + sw * 0.5) * s, g - len * s], bF = [tF[0] + J.f * (0.08 - sw * 0.4) * s, g - (len + 0.02) * s];
+  mat([tF, [lerp(tF[0], bF[0], 0.5) + J.f * 0.02 * s, lerp(tF[1], bF[1], 0.5)], bF, [lerp(bF[0], bN[0], 0.5), Math.max(bF[1], bN[1]) + 0.01 * s], bN, [lerp(tN[0], bN[0], 0.5) - J.f * 0.02 * s, lerp(tN[1], bN[1], 0.5)], tN], c, 'cloth', { smooth: 0.8, lw: 2.6, tex: () => { for (let k = 0; k < 6; k++) { const u = (k + 0.5) / 6; crease([mix2(tF, tN, u), mix2(mix2(tF, tN, u), mix2(bF, bN, u), 0.5), mix2(bF, bN, u)], 0.3, 5); } } });
+}
+function drawCollarH(J, sp) {   // Strange's high collar / sorcerer cloak collar
+  if (!sp.collar) return; const s = J.s, n = J.neck;
+  mat([BP(J, -0.13, 0.27), [n[0] - J.f * 0.1 * s, n[1] - 0.12 * s], [n[0] - J.f * 0.02 * s, n[1] - 0.04 * s], [n[0] + J.f * 0.05 * s, n[1] - 0.05 * s], [n[0] + J.f * 0.11 * s, n[1] - 0.13 * s], BP(J, 0.13, 0.27)], sp.collar, 'cloth', { smooth: 0.5, lw: 2.4 });
+}
+function drawHuman(ch, J) {
+  const sp = ch.sp, s = J.s;
+  if (!ch.noShadow) groundShadow(J.hip[0], J.ground, 0.16 * s);
+  drawCapeH(J, sp);
+  if (sp.hair?.style === 'long' && sp.top?.kind !== 'robe') { /* back hair is drawn with the head */ }
+  drawArmH(J, sp, true);
+  drawLegsH(J, sp);
+  drawTorsoH(J, sp);
+  // neck
+  const nk = J.neck, hs = J.R.head * s;
+  limb(add(nk, [0, 0.01 * s]), add(J.headC, rot([0, 0.25 * hs], J.headA * 0.7)), [0.035 * s * (J.R === PROP.woman ? 0.8 : 1), 0.033 * s], sp.skin, 'skin', 0, { lw: 2 });
+  drawHead(ch, J, sp);
+  drawCollarH(J, sp);
+  if (ch.hold) ch.hold(J);
+  drawArmH(J, sp, false);
+  if (ch.holdFront) ch.holdFront(J);
+}
+// generic character draw: Doom or a human, with optional whole-body transform (lying down etc.)
+function drawChar(ch) {
+  const ps = ch.poseFn ? ch.poseFn() : animPose(ch.keys || [[0, ch.pose || 'stand', ch.px]], ch.seed || 1);
+  if (ch.px && ch.keys) Object.assign(ps, ch.px);
+  const J = skeleton(ch, ps);
+  ctx.save();
+  if (ch.alpha != null) ctx.globalAlpha = ch.alpha;
+  if (ch.rotate) { ctx.translate(ch.x, ch.y); ctx.rotate(ch.rotate); ctx.translate(-ch.x, -ch.y); }
+  if (ch.sp === 'doom') drawDoom(ch, J); else drawHuman(ch, J);
+  ctx.restore();
+  return J;
+}
+
+// ===================== cast =====================
+const SKIN = { olive: '#c98f66', fair: '#efc4a4', pale: '#f3d2bc', tan: '#b8794f', warm: '#d9a07a', red: '#b3261e', ghost: '#dfe8f0' };
+const CAST = {
+  victorBoy: { prop: 'child', skin: SKIN.olive, hair: { style: 'curly', c: '#1d140f' }, eye: '#3a2618', top: { kind: 'vest', c: '#e6dccb', c2: '#7a2a1a', sleeveC: '#e6dccb' }, legs: { kind: 'pants', c: '#3b3229' }, shoes: '#2a1d15', boots: true },
+  victorTeen: { prop: 'teen', skin: SKIN.olive, hair: { style: 'curly', c: '#1d140f' }, eye: '#3a2618', top: { kind: 'vest', c: '#e9e1d2', c2: '#2f5e2f', sleeveC: '#e9e1d2' }, legs: { kind: 'pants', c: '#2f2a25' }, shoes: '#2a1d15', boots: true },
+  victorStudent: { prop: 'man', skin: SKIN.olive, hair: { style: 'slick', c: '#17100c' }, eye: '#3a2618', top: { kind: 'suit', c: '#23352a', shirt: '#e8e4dc', tie: '#1a1a1a' }, legs: { kind: 'pants', c: '#1f2a22' }, shoes: '#141010' },
+  victorLab: { prop: 'man', skin: SKIN.olive, hair: { style: 'slick', c: '#17100c' }, eye: '#3a2618', top: { kind: 'labcoat', c: '#e9ecef', c2: '#e9ecef', shirt: '#2b3b2e', tie: '#1a1a1a' }, legs: { kind: 'pants', c: '#1f2a22' }, shoes: '#141010' },
+  victorScar: { prop: 'man', skin: SKIN.olive, hair: { style: 'slick', c: '#17100c' }, eye: '#3a2618', scar: true, top: { kind: 'longcoat', c: '#2c2a2e', c2: '#2c2a2e' }, legs: { kind: 'pants', c: '#1d1b20' }, shoes: '#141010', boots: true },
+  victorWander: { prop: 'man', skin: SKIN.olive, hair: { style: 'slick', c: '#17100c' }, eye: '#3a2618', scar: true, hood: '#3a3530', top: { kind: 'longcoat', c: '#4a4038', c2: '#4a4038' }, legs: { kind: 'pants', c: '#2a2520' }, shoes: '#1a1410', boots: true },
+  werner: { prop: 'man', skin: '#c48a62', hair: { style: 'short', c: '#2a221c', gray: true }, beard: { style: 'full', c: '#2e2620' }, age: true, eye: '#3a2618', top: { kind: 'longcoat', c: '#6b4a2e', c2: '#5a3e26', sleeveC: '#6b4a2e', belt: '#2a1a10' }, legs: { kind: 'pants', c: '#3a3028' }, shoes: '#20160f', boots: true },
+  cynthia: { prop: 'woman', skin: SKIN.olive, hair: { style: 'long', c: '#1b120e' }, eye: '#2e5a3a', lip: '#9a3a40', top: { kind: 'dress', c: '#5a2a5e', trim: '#d4a83a', sleeveC: '#5a2a5e' }, shoes: '#20160f', makeup: '#3a1a40' },
+  baron: { prop: 'man', skin: '#e2b496', hair: { style: 'slick', c: '#2a1a12' }, beard: { style: 'mustache', c: '#2a1a12' }, age: true, eye: '#2a2a2a', top: { kind: 'uniform', c: '#8a1a1e', shirt: '#e8e4dc', belt: '#1a1a1a', epaulettes: true, trim: '#d4a83a' }, legs: { kind: 'pants', c: '#1b1b22' }, shoes: '#0e0c0c', boots: true },
+  baronWife: { prop: 'woman', skin: SKIN.pale, hair: { style: 'long', c: '#8a5a2a' }, eye: '#3a4a6a', top: { kind: 'gown', c: '#e8e0d8' }, shoes: '#20160f', pale: 0.25 },
+  guard: { prop: 'man', skin: '#d8a888', hair: { style: 'short', c: '#2a1a12' }, beard: { style: 'mustache', c: '#2a1a12' }, cap: '#2a3448', top: { kind: 'uniform', c: '#34415a', shirt: '#2a3448', belt: '#1a1a1a' }, legs: { kind: 'pants', c: '#22262e' }, shoes: '#0e0c0c', boots: true },
+  valeria: { prop: 'woman', skin: '#d9a07a', hair: { style: 'long', c: '#6a3018' }, eye: '#3a6a3a', lip: '#b04a4a', top: { kind: 'dress', c: '#a8323a', trim: '#f0d080', sleeveC: '#f2e6d6' }, shoes: '#20160f' },
+  reedYoung: { prop: 'man', skin: SKIN.fair, hair: { style: 'short', c: '#5a3a22' }, eye: '#3a5a7a', top: { kind: 'sweater', c: '#3a5a9a', sleeveC: '#3a5a9a' }, legs: { kind: 'pants', c: '#5a5048' }, shoes: '#2a1d15' },
+  reed: { prop: 'man', skin: SKIN.fair, hair: { style: 'short', c: '#5a3a22', gray: true }, eye: '#3a5a7a', top: { kind: 'hero', c: '#2456b8', emblem: '4', sleeveC: '#2456b8', belt: '#111' }, legs: { kind: 'pants', c: '#2456b8' }, shoes: '#111', boots: true, glove: '#111' },
+  sue: { prop: 'woman', skin: SKIN.fair, hair: { style: 'long', c: '#e8c66a' }, eye: '#3a6aaa', lip: '#c05a6a', top: { kind: 'hero', c: '#2456b8', emblem: '4', sleeveC: '#2456b8', belt: '#111' }, legs: { kind: 'pants', c: '#2456b8' }, shoes: '#111', boots: true },
+  sueBed: { prop: 'woman', skin: SKIN.fair, hair: { style: 'long', c: '#e8c66a' }, eye: '#3a6aaa', lip: '#c05a6a', top: { kind: 'gown', c: '#cfe0ea' }, pale: 0.2 },
+  johnny: { prop: 'man', skin: SKIN.fair, hair: { style: 'short', c: '#d9b04a' }, eye: '#3a6aaa', top: { kind: 'hero', c: '#2456b8', emblem: '4', sleeveC: '#2456b8', belt: '#111' }, legs: { kind: 'pants', c: '#2456b8' }, shoes: '#111', boots: true },
+  thing: { prop: 'hero', skin: '#d0712c', rock: true, top: { kind: 'shirt', c: '#2456b8', sleeve: 'none' }, legs: { kind: 'pants', c: '#2456b8' }, shoes: '#d0712c' },
+  strange: { prop: 'man', skin: '#e2b496', hair: { style: 'strange', c: '#2a1c14', gray: true }, beard: { style: 'goatee', c: '#2a1c14' }, eye: '#3a6a8a', top: { kind: 'robe', c: '#1f3b7a', belt: '#d4a83a', sleeveC: '#1f3b7a' }, cape: { c: '#b0201e' }, collar: '#b0201e', shoes: '#2a1d15', boots: true, glove: '#c9a13a' },
+  monk: { prop: 'man', skin: '#c48a62', eye: '#2a1a10', top: { kind: 'robe', c: '#a8421a', c2: '#c86a1a', sleeve: 'none', sleeveC: '#a8421a' }, shoes: '#3a2a20', age: true },
+  villager: { prop: 'man', skin: SKIN.tan, hair: { style: 'short', c: '#20160f' }, beard: { style: 'mustache', c: '#20160f' }, top: { kind: 'vest', c: '#d8cbb0', c2: '#4a5a3a', sleeveC: '#d8cbb0' }, legs: { kind: 'pants', c: '#4a3a2a' }, shoes: '#20160f', boots: true },
+  villagerW: { prop: 'woman', skin: SKIN.tan, hair: { style: 'long', c: '#20160f' }, top: { kind: 'dress', c: '#3a5a7a', trim: '#e8c66a', sleeveC: '#e8dcc6' }, shoes: '#20160f' },
+  villageKid: { prop: 'child', skin: SKIN.warm, hair: { style: 'short', c: '#3a2416' }, top: { kind: 'shirt', c: '#c86a3a' }, legs: { kind: 'pants', c: '#3a4a5a' }, shoes: '#20160f' },
+  dean: { prop: 'man', skin: '#efc4a4', hair: { style: 'short', c: '#c8c8c8' }, beard: { style: 'mustache', c: '#c8c8c8' }, age: true, top: { kind: 'suit', c: '#3a3a44', shirt: '#e8e4dc', tie: '#7a1a1e' }, legs: { kind: 'pants', c: '#2a2a33' }, shoes: '#141010' },
+  student: { prop: 'man', skin: SKIN.fair, hair: { style: 'short', c: '#8a5a2a' }, top: { kind: 'sweater', c: '#8a2a2a' }, legs: { kind: 'pants', c: '#3a3a44' }, shoes: '#141010' },
+  mephisto: { prop: 'hero', skin: '#b3261e', hair: { style: 'slick', c: '#120808' }, beard: { style: 'goatee', c: '#120808' }, horns: true, glowEyes: '#ffcf4a', eye: '#ffcf4a', top: { kind: 'robe', c: '#1a0a0a', sleeveC: '#1a0a0a' }, cape: { c: '#5a0a0a' }, collar: '#7a0a0a', shoes: '#0a0505' },
+  vampire: { prop: 'man', skin: '#d8dde6', pale: 0.3, hair: { style: 'slick', c: '#0e0e14' }, glowEyes: '#ff2a2a', eye: '#c81a1a', top: { kind: 'suit', c: '#121218', shirt: '#7a0a10' }, cape: { c: '#16060a' }, collar: '#5a0a10', legs: { kind: 'pants', c: '#111' }, shoes: '#0a0a0a' },
+  leader: { prop: 'man', skin: '#d8a888', hair: { style: 'short', c: '#4a4a4a', gray: true }, age: true, top: { kind: 'suit', c: '#22283a', shirt: '#e8e4dc', tie: '#2a4a9a' }, legs: { kind: 'pants', c: '#1a1e2a' }, shoes: '#0e0e10' },
+  leaderW: { prop: 'woman', skin: '#c98f66', hair: { style: 'bun', c: '#1a1210' }, top: { kind: 'suit', c: '#5a2234', shirt: '#e8e4dc' }, legs: { kind: 'pants', c: '#2a1a22' }, shoes: '#0e0e10' },
+  girlVal: { prop: 'child', skin: SKIN.fair, hair: { style: 'long', c: '#f0d27a' }, eye: '#3a6aaa', lip: '#d06a7a', top: { kind: 'dress', c: '#2456b8', trim: '#f2f2f2', sleeveC: '#2456b8' }, shoes: '#111' },
+  hero1: { prop: 'hero', skin: SKIN.fair, hair: { style: 'short', c: '#c8a040' }, top: { kind: 'hero', c: '#1d3f8a', sleeveC: '#1d3f8a', belt: '#b0201e' }, legs: { kind: 'pants', c: '#1d3f8a' }, shoes: '#b0201e', boots: true },
+  hero2: { prop: 'hero', skin: SKIN.tan, hair: { style: 'slick', c: '#111' }, top: { kind: 'hero', c: '#d4a020', sleeveC: '#1a1a1a', belt: '#1a1a1a' }, legs: { kind: 'pants', c: '#1a3a8a' }, shoes: '#1a1a1a', boots: true, glove: '#1a1a1a' },
+  hero3: { prop: 'woman', skin: '#8a5a3a', hair: { style: 'long', c: '#f2f2f2' }, top: { kind: 'hero', c: '#1a1a1a', sleeveC: '#1a1a1a', belt: '#d4a020' }, legs: { kind: 'pants', c: '#1a1a1a' }, shoes: '#1a1a1a', boots: true, cape: { c: '#1a1a1a' } },
+  hero4: { prop: 'hero', skin: SKIN.fair, hair: { style: 'short', c: '#2a1a12' }, top: { kind: 'hero', c: '#a8201e', sleeveC: '#d4a020', belt: '#d4a020' }, legs: { kind: 'pants', c: '#a8201e' }, shoes: '#d4a020', boots: true, glove: '#d4a020' },
+};
+// a character instance for a shot
+function C(spec, x, y, s, face, keys, o = {}) {
+  return Object.assign({ sp: spec === 'doom' ? 'doom' : CAST[spec] || spec, x, y, s, face, keys: typeof keys === 'string' ? [[0, keys]] : keys, prop: spec === 'doom' ? 'hero' : (CAST[spec] || spec).prop, seed: (x * 7 + s) % 97 }, o);
+}
+
+// voice/voice.wav word times (faster-whisper + tools/align.py): w, t0, t1, g = caption group
+const WORDS = [{"w": "A", "t0": 0.18, "t1": 0.28, "g": 0}, {"w": "sua", "t0": 0.18, "t1": 0.36, "g": 0}, {"w": "vida…", "t0": 0.36, "t1": 0.8, "g": 0}, {"w": "se", "t0": 0.94, "t1": 1.04, "g": 1}, {"w": "você", "t0": 1.02, "t1": 1.26, "g": 1}, {"w": "fosse", "t0": 1.26, "t1": 1.48, "g": 1}, {"w": "o", "t0": 1.48, "t1": 1.62, "g": 2}, {"w": "Doutor", "t0": 1.62, "t1": 1.96, "g": 2}, {"w": "Destino.", "t0": 1.96, "t1": 2.58, "g": 2}, {"w": "Você", "t0": 2.86, "t1": 3.12, "g": 3}, {"w": "vai", "t0": 3.12, "t1": 3.26, "g": 3}, {"w": "governar", "t0": 3.26, "t1": 3.82, "g": 3}, {"w": "o", "t0": 3.82, "t1": 3.94, "g": 4}, {"w": "planeta", "t0": 3.94, "t1": 4.18, "g": 4}, {"w": "inteiro…", "t0": 4.18, "t1": 4.96, "g": 4}, {"w": "e", "t0": 5.18, "t1": 5.36, "g": 5}, {"w": "mesmo", "t0": 5.36, "t1": 5.56, "g": 5}, {"w": "assim,", "t0": 5.56, "t1": 5.92, "g": 5}, {"w": "vai", "t0": 6.18, "t1": 6.32, "g": 6}, {"w": "morrer", "t0": 6.32, "t1": 6.72, "g": 6}, {"w": "por", "t0": 6.72, "t1": 6.9, "g": 6}, {"w": "causa", "t0": 6.9, "t1": 7.14, "g": 7}, {"w": "de", "t0": 7.14, "t1": 7.34, "g": 7}, {"w": "uma", "t0": 7.34, "t1": 7.48, "g": 7}, {"w": "menina.", "t0": 7.48, "t1": 7.92, "g": 8}, {"w": "Você", "t0": 8.14, "t1": 8.42, "g": 9}, {"w": "nasce", "t0": 8.42, "t1": 8.76, "g": 9}, {"w": "na", "t0": 8.76, "t1": 8.92, "g": 9}, {"w": "Latvéria,", "t0": 8.92, "t1": 9.6, "g": 10}, {"w": "um", "t0": 9.76, "t1": 9.9, "g": 11}, {"w": "país", "t0": 9.9, "t1": 10.06, "g": 11}, {"w": "pequenininho", "t0": 10.06, "t1": 10.96, "g": 11}, {"w": "do", "t0": 10.96, "t1": 11.16, "g": 12}, {"w": "Leste", "t0": 11.16, "t1": 11.4, "g": 12}, {"w": "Europeu,", "t0": 11.4, "t1": 11.98, "g": 12}, {"w": "num", "t0": 12.08, "t1": 12.18, "g": 13}, {"w": "acampamento", "t0": 12.18, "t1": 12.72, "g": 13}, {"w": "cigano", "t0": 12.72, "t1": 13.22, "g": 13}, {"w": "esmagado", "t0": 13.22, "t1": 14.0, "g": 14}, {"w": "por", "t0": 14.0, "t1": 14.22, "g": 14}, {"w": "um", "t0": 14.22, "t1": 14.36, "g": 14}, {"w": "barão", "t0": 14.36, "t1": 14.62, "g": 15}, {"w": "cruel.", "t0": 14.62, "t1": 14.96, "g": 15}, {"w": "O", "t0": 15.28, "t1": 15.42, "g": 16}, {"w": "seu", "t0": 15.42, "t1": 15.54, "g": 16}, {"w": "nome", "t0": 15.54, "t1": 15.84, "g": 16}, {"w": "é", "t0": 15.84, "t1": 16.2, "g": 17}, {"w": "Victor", "t0": 16.2, "t1": 16.66, "g": 17}, {"w": "Von", "t0": 16.66, "t1": 17.02, "g": 17}, {"w": "Doom.", "t0": 17.02, "t1": 17.28, "g": 18}, {"w": "O", "t0": 17.56, "t1": 17.7, "g": 19}, {"w": "seu", "t0": 17.7, "t1": 17.8, "g": 19}, {"w": "pai", "t0": 17.78, "t1": 18.12, "g": 19}, {"w": "é", "t0": 18.12, "t1": 18.38, "g": 20}, {"w": "o", "t0": 18.38, "t1": 18.48, "g": 20}, {"w": "curandeiro", "t0": 18.48, "t1": 19.06, "g": 20}, {"w": "do", "t0": 19.06, "t1": 19.22, "g": 21}, {"w": "povo.", "t0": 19.22, "t1": 19.56, "g": 21}, {"w": "E", "t0": 19.8, "t1": 19.9, "g": 22}, {"w": "a", "t0": 19.88, "t1": 19.98, "g": 22}, {"w": "sua", "t0": 19.96, "t1": 20.1, "g": 22}, {"w": "mãe", "t0": 20.1, "t1": 20.42, "g": 23}, {"w": "é", "t0": 20.42, "t1": 20.68, "g": 23}, {"w": "uma", "t0": 20.68, "t1": 20.8, "g": 23}, {"w": "feiticeira", "t0": 20.8, "t1": 21.56, "g": 24}, {"w": "que,", "t0": 21.56, "t1": 21.78, "g": 24}, {"w": "pra", "t0": 22.04, "t1": 22.14, "g": 25}, {"w": "proteger", "t0": 22.14, "t1": 22.6, "g": 25}, {"w": "a", "t0": 22.6, "t1": 22.8, "g": 25}, {"w": "sua", "t0": 22.8, "t1": 22.92, "g": 26}, {"w": "gente,", "t0": 22.92, "t1": 23.28, "g": 26}, {"w": "faz", "t0": 23.28, "t1": 23.66, "g": 27}, {"w": "um", "t0": 23.66, "t1": 23.86, "g": 27}, {"w": "pacto", "t0": 23.86, "t1": 24.36, "g": 27}, {"w": "com", "t0": 24.36, "t1": 24.5, "g": 28}, {"w": "um", "t0": 24.5, "t1": 24.62, "g": 28}, {"w": "demônio.", "t0": 24.62, "t1": 25.14, "g": 28}, {"w": "Só", "t0": 25.26, "t1": 25.44, "g": 29}, {"w": "que", "t0": 25.44, "t1": 25.58, "g": 29}, {"w": "o", "t0": 25.58, "t1": 25.68, "g": 29}, {"w": "feitiço", "t0": 25.64, "t1": 26.08, "g": 30}, {"w": "sai", "t0": 26.08, "t1": 26.34, "g": 30}, {"w": "do", "t0": 26.34, "t1": 26.46, "g": 30}, {"w": "controle,", "t0": 26.46, "t1": 26.9, "g": 31}, {"w": "ela", "t0": 27.26, "t1": 27.38, "g": 32}, {"w": "morre…", "t0": 27.38, "t1": 27.86, "g": 32}, {"w": "e", "t0": 27.86, "t1": 28.12, "g": 33}, {"w": "a", "t0": 28.12, "t1": 28.26, "g": 33}, {"w": "alma", "t0": 28.26, "t1": 28.46, "g": 33}, {"w": "dela", "t0": 28.46, "t1": 28.84, "g": 34}, {"w": "fica", "t0": 28.84, "t1": 29.1, "g": 34}, {"w": "presa", "t0": 29.1, "t1": 29.66, "g": 34}, {"w": "no", "t0": 29.66, "t1": 29.78, "g": 35}, {"w": "inferno.", "t0": 29.78, "t1": 30.36, "g": 35}, {"w": "E", "t0": 30.52, "t1": 30.62, "g": 36}, {"w": "o", "t0": 30.58, "t1": 30.68, "g": 36}, {"w": "pior", "t0": 30.66, "t1": 30.92, "g": 36}, {"w": "ainda", "t0": 31.22, "t1": 31.5, "g": 37}, {"w": "nem", "t0": 31.5, "t1": 31.9, "g": 37}, {"w": "começou.", "t0": 31.9, "t1": 32.42, "g": 37}, {"w": "Quando", "t0": 32.7, "t1": 32.82, "g": 38}, {"w": "a", "t0": 32.82, "t1": 32.92, "g": 38}, {"w": "esposa", "t0": 32.9, "t1": 33.26, "g": 38}, {"w": "do", "t0": 33.26, "t1": 33.42, "g": 39}, {"w": "barão", "t0": 33.42, "t1": 33.72, "g": 39}, {"w": "adoece", "t0": 33.72, "t1": 34.34, "g": 39}, {"w": "e", "t0": 34.34, "t1": 34.6, "g": 40}, {"w": "o", "t0": 34.6, "t1": 34.72, "g": 40}, {"w": "seu", "t0": 34.72, "t1": 34.82, "g": 40}, {"w": "pai", "t0": 34.78, "t1": 35.02, "g": 41}, {"w": "não", "t0": 35.02, "t1": 35.26, "g": 41}, {"w": "consegue", "t0": 35.26, "t1": 35.74, "g": 41}, {"w": "salvá-la,", "t0": 35.74, "t1": 36.36, "g": 42}, {"w": "o", "t0": 36.56, "t1": 36.66, "g": 43}, {"w": "barão", "t0": 36.64, "t1": 36.86, "g": 43}, {"w": "culpa", "t0": 36.86, "t1": 37.2, "g": 43}, {"w": "ele", "t0": 37.2, "t1": 37.54, "g": 44}, {"w": "pela", "t0": 37.54, "t1": 37.76, "g": 44}, {"w": "morte.", "t0": 37.76, "t1": 38.16, "g": 44}, {"w": "O", "t0": 38.44, "t1": 38.54, "g": 45}, {"w": "seu", "t0": 38.52, "t1": 38.64, "g": 45}, {"w": "pai", "t0": 38.64, "t1": 38.84, "g": 45}, {"w": "foge", "t0": 38.84, "t1": 39.26, "g": 46}, {"w": "com", "t0": 39.26, "t1": 39.42, "g": 46}, {"w": "você", "t0": 39.42, "t1": 39.76, "g": 46}, {"w": "pras", "t0": 39.76, "t1": 40.02, "g": 47}, {"w": "montanhas,", "t0": 40.02, "t1": 40.64, "g": 47}, {"w": "no", "t0": 40.86, "t1": 40.96, "g": 48}, {"w": "meio", "t0": 40.96, "t1": 41.24, "g": 48}, {"w": "de", "t0": 41.24, "t1": 41.38, "g": 48}, {"w": "uma", "t0": 41.38, "t1": 41.52, "g": 49}, {"w": "tempestade", "t0": 41.52, "t1": 42.18, "g": 49}, {"w": "de", "t0": 42.18, "t1": 42.38, "g": 49}, {"w": "neve.", "t0": 42.38, "t1": 42.74, "g": 50}, {"w": "Naquela", "t0": 42.94, "t1": 43.2, "g": 51}, {"w": "noite,", "t0": 43.2, "t1": 43.54, "g": 51}, {"w": "ele", "t0": 43.84, "t1": 43.98, "g": 52}, {"w": "te", "t0": 43.98, "t1": 44.16, "g": 52}, {"w": "cobre", "t0": 44.16, "t1": 44.5, "g": 52}, {"w": "com", "t0": 44.5, "t1": 44.68, "g": 53}, {"w": "o", "t0": 44.68, "t1": 44.8, "g": 53}, {"w": "casaco", "t0": 44.8, "t1": 45.3, "g": 53}, {"w": "e", "t0": 45.3, "t1": 45.58, "g": 54}, {"w": "com", "t0": 45.58, "t1": 45.72, "g": 54}, {"w": "o", "t0": 45.72, "t1": 45.92, "g": 54}, {"w": "próprio", "t0": 45.92, "t1": 46.18, "g": 55}, {"w": "corpo.", "t0": 46.18, "t1": 46.66, "g": 55}, {"w": "Quando", "t0": 46.88, "t1": 47.0, "g": 56}, {"w": "amanhece,", "t0": 47.0, "t1": 47.64, "g": 56}, {"w": "você", "t0": 47.8, "t1": 48.08, "g": 57}, {"w": "ainda", "t0": 48.08, "t1": 48.34, "g": 57}, {"w": "respira.", "t0": 48.34, "t1": 48.98, "g": 57}, {"w": "Ele,", "t0": 49.12, "t1": 49.42, "g": 58}, {"w": "não.", "t0": 49.42, "t1": 49.84, "g": 59}, {"w": "Nesse", "t0": 50.08, "t1": 50.28, "g": 60}, {"w": "dia,", "t0": 50.28, "t1": 50.62, "g": 60}, {"w": "você", "t0": 50.84, "t1": 51.04, "g": 61}, {"w": "jura", "t0": 51.04, "t1": 51.36, "g": 61}, {"w": "duas", "t0": 51.36, "t1": 51.76, "g": 61}, {"w": "coisas:", "t0": 51.76, "t1": 52.28, "g": 62}, {"w": "se", "t0": 52.64, "t1": 52.8, "g": 63}, {"w": "vingar", "t0": 52.8, "t1": 53.2, "g": 63}, {"w": "do", "t0": 53.2, "t1": 53.36, "g": 63}, {"w": "barão…", "t0": 53.36, "t1": 53.72, "g": 64}, {"w": "e", "t0": 53.72, "t1": 54.02, "g": 65}, {"w": "tirar", "t0": 54.02, "t1": 54.36, "g": 65}, {"w": "a", "t0": 54.36, "t1": 54.54, "g": 65}, {"w": "sua", "t0": 54.54, "t1": 54.68, "g": 66}, {"w": "mãe", "t0": 54.68, "t1": 54.9, "g": 66}, {"w": "do", "t0": 54.9, "t1": 55.04, "g": 66}, {"w": "inferno.", "t0": 55.04, "t1": 55.6, "g": 67}, {"w": "Nas", "t0": 55.74, "t1": 55.86, "g": 68}, {"w": "coisas", "t0": 55.86, "t1": 56.12, "g": 68}, {"w": "dela,", "t0": 56.12, "t1": 56.52, "g": 68}, {"w": "você", "t0": 56.76, "t1": 56.96, "g": 69}, {"w": "acha", "t0": 56.96, "t1": 57.24, "g": 69}, {"w": "os", "t0": 57.24, "t1": 57.42, "g": 69}, {"w": "livros", "t0": 57.42, "t1": 57.74, "g": 70}, {"w": "de", "t0": 57.74, "t1": 57.9, "g": 70}, {"w": "magia.", "t0": 57.9, "t1": 58.4, "g": 70}, {"w": "E", "t0": 58.4, "t1": 58.62, "g": 71}, {"w": "descobre", "t0": 58.62, "t1": 59.16, "g": 71}, {"w": "que", "t0": 59.16, "t1": 59.28, "g": 71}, {"w": "também", "t0": 59.28, "t1": 59.58, "g": 72}, {"w": "é", "t0": 59.58, "t1": 59.74, "g": 72}, {"w": "um", "t0": 59.74, "t1": 59.86, "g": 72}, {"w": "gênio", "t0": 59.86, "t1": 60.22, "g": 73}, {"w": "da", "t0": 60.22, "t1": 60.38, "g": 73}, {"w": "ciência:", "t0": 60.38, "t1": 60.88, "g": 73}, {"w": "constrói", "t0": 61.06, "t1": 61.5, "g": 74}, {"w": "robôs", "t0": 61.5, "t1": 61.98, "g": 74}, {"w": "sozinho", "t0": 61.98, "t1": 62.5, "g": 74}, {"w": "pra", "t0": 62.5, "t1": 62.72, "g": 75}, {"w": "enganar", "t0": 62.72, "t1": 63.14, "g": 75}, {"w": "os", "t0": 63.14, "t1": 63.3, "g": 75}, {"w": "guardas", "t0": 63.3, "t1": 63.66, "g": 76}, {"w": "do", "t0": 63.66, "t1": 63.78, "g": 76}, {"w": "barão.", "t0": 63.78, "t1": 64.12, "g": 76}, {"w": "Os", "t0": 64.3, "t1": 64.42, "g": 77}, {"w": "seus", "t0": 64.42, "t1": 64.52, "g": 77}, {"w": "inventos", "t0": 64.5, "t1": 65.1, "g": 77}, {"w": "vão", "t0": 65.1, "t1": 65.28, "g": 78}, {"w": "tão", "t0": 65.28, "t1": 65.6, "g": 78}, {"w": "longe", "t0": 65.6, "t1": 66.04, "g": 78}, {"w": "que", "t0": 66.04, "t1": 66.38, "g": 79}, {"w": "uma", "t0": 66.38, "t1": 66.52, "g": 79}, {"w": "universidade", "t0": 66.52, "t1": 67.26, "g": 79}, {"w": "de", "t0": 67.26, "t1": 67.46, "g": 80}, {"w": "Nova", "t0": 67.46, "t1": 67.62, "g": 80}, {"w": "York", "t0": 67.62, "t1": 68.06, "g": 80}, {"w": "te", "t0": 68.06, "t1": 68.28, "g": 81}, {"w": "dá", "t0": 68.28, "t1": 68.44, "g": 81}, {"w": "uma", "t0": 68.44, "t1": 68.6, "g": 81}, {"w": "bolsa.", "t0": 68.6, "t1": 69.08, "g": 82}, {"w": "E", "t0": 69.26, "t1": 69.36, "g": 83}, {"w": "você", "t0": 69.34, "t1": 69.54, "g": 83}, {"w": "vai", "t0": 69.54, "t1": 69.7, "g": 83}, {"w": "embora,", "t0": 69.7, "t1": 70.08, "g": 84}, {"w": "deixando", "t0": 70.38, "t1": 70.7, "g": 85}, {"w": "pra", "t0": 70.7, "t1": 70.9, "g": 85}, {"w": "trás", "t0": 70.9, "t1": 71.2, "g": 85}, {"w": "a", "t0": 71.2, "t1": 71.34, "g": 86}, {"w": "garota", "t0": 71.34, "t1": 71.68, "g": 86}, {"w": "que", "t0": 71.68, "t1": 71.82, "g": 86}, {"w": "você", "t0": 71.82, "t1": 72.08, "g": 87}, {"w": "ama,", "t0": 72.08, "t1": 72.38, "g": 87}, {"w": "Valéria.", "t0": 72.7, "t1": 73.18, "g": 88}, {"w": "Guarda", "t0": 73.4, "t1": 73.72, "g": 89}, {"w": "esse", "t0": 73.72, "t1": 73.84, "g": 89}, {"w": "nome.", "t0": 73.84, "t1": 74.08, "g": 89}, {"w": "Lá,", "t0": 74.32, "t1": 74.6, "g": 90}, {"w": "um", "t0": 74.82, "t1": 74.92, "g": 91}, {"w": "aluno", "t0": 74.92, "t1": 75.14, "g": 91}, {"w": "brilhante,", "t0": 75.14, "t1": 75.8, "g": 91}, {"w": "Reed", "t0": 76.1, "t1": 76.36, "g": 92}, {"w": "Richards,", "t0": 76.36, "t1": 76.76, "g": 92}, {"w": "quer", "t0": 77.08, "t1": 77.2, "g": 93}, {"w": "dividir", "t0": 77.2, "t1": 77.68, "g": 93}, {"w": "o", "t0": 77.68, "t1": 77.8, "g": 93}, {"w": "quarto", "t0": 77.8, "t1": 78.02, "g": 94}, {"w": "com", "t0": 78.02, "t1": 78.24, "g": 94}, {"w": "você.", "t0": 78.24, "t1": 78.58, "g": 94}, {"w": "Você", "t0": 78.84, "t1": 79.08, "g": 95}, {"w": "recusa.", "t0": 79.08, "t1": 79.6, "g": 95}, {"w": "Porque", "t0": 79.9, "t1": 80.0, "g": 96}, {"w": "tem", "t0": 79.94, "t1": 80.16, "g": 96}, {"w": "um", "t0": 80.16, "t1": 80.34, "g": 96}, {"w": "plano", "t0": 80.34, "t1": 80.54, "g": 97}, {"w": "secreto:", "t0": 80.54, "t1": 81.26, "g": 97}, {"w": "uma", "t0": 81.44, "t1": 81.64, "g": 98}, {"w": "máquina", "t0": 81.64, "t1": 82.12, "g": 98}, {"w": "pra", "t0": 82.12, "t1": 82.36, "g": 98}, {"w": "falar", "t0": 82.36, "t1": 82.66, "g": 99}, {"w": "com", "t0": 82.66, "t1": 82.88, "g": 99}, {"w": "a", "t0": 82.88, "t1": 83.04, "g": 99}, {"w": "alma", "t0": 83.04, "t1": 83.3, "g": 100}, {"w": "da", "t0": 83.3, "t1": 83.48, "g": 100}, {"w": "sua", "t0": 83.48, "t1": 83.68, "g": 100}, {"w": "mãe.", "t0": 83.68, "t1": 84.0, "g": 101}, {"w": "O", "t0": 84.24, "t1": 84.38, "g": 102}, {"w": "Reed", "t0": 84.38, "t1": 84.58, "g": 102}, {"w": "vê", "t0": 84.58, "t1": 84.9, "g": 102}, {"w": "um", "t0": 84.9, "t1": 85.02, "g": 103}, {"w": "erro", "t0": 85.02, "t1": 85.28, "g": 103}, {"w": "nas", "t0": 85.28, "t1": 85.44, "g": 103}, {"w": "suas", "t0": 85.44, "t1": 85.6, "g": 104}, {"w": "contas", "t0": 85.6, "t1": 86.16, "g": 104}, {"w": "e", "t0": 86.16, "t1": 86.36, "g": 104}, {"w": "te", "t0": 86.36, "t1": 86.48, "g": 105}, {"w": "avisa.", "t0": 86.48, "t1": 86.86, "g": 105}, {"w": "Você", "t0": 87.12, "t1": 87.28, "g": 106}, {"w": "não", "t0": 87.28, "t1": 87.44, "g": 106}, {"w": "escuta.", "t0": 87.44, "t1": 87.86, "g": 106}, {"w": "A", "t0": 88.08, "t1": 88.2, "g": 107}, {"w": "máquina", "t0": 88.2, "t1": 88.44, "g": 107}, {"w": "explode,", "t0": 88.44, "t1": 89.0, "g": 107}, {"w": "marca", "t0": 89.4, "t1": 89.72, "g": 108}, {"w": "o", "t0": 89.72, "t1": 89.9, "g": 108}, {"w": "seu", "t0": 89.9, "t1": 90.0, "g": 108}, {"w": "rosto", "t0": 89.96, "t1": 90.4, "g": 109}, {"w": "e", "t0": 90.4, "t1": 90.66, "g": 109}, {"w": "a", "t0": 90.66, "t1": 90.76, "g": 109}, {"w": "universidade", "t0": 90.74, "t1": 91.42, "g": 110}, {"w": "te", "t0": 91.42, "t1": 91.62, "g": 110}, {"w": "expulsa.", "t0": 91.62, "t1": 92.22, "g": 110}, {"w": "Você", "t0": 92.4, "t1": 92.62, "g": 111}, {"w": "nunca", "t0": 92.62, "t1": 93.02, "g": 111}, {"w": "termina", "t0": 93.02, "t1": 93.5, "g": 111}, {"w": "o", "t0": 93.5, "t1": 93.62, "g": 112}, {"w": "curso…", "t0": 93.62, "t1": 94.0, "g": 112}, {"w": "mas,", "t0": 94.22, "t1": 94.52, "g": 113}, {"w": "desde", "t0": 94.52, "t1": 94.94, "g": 114}, {"w": "então,", "t0": 94.94, "t1": 95.44, "g": 114}, {"w": "manda", "t0": 95.64, "t1": 96.02, "g": 115}, {"w": "todo", "t0": 96.02, "t1": 96.3, "g": 115}, {"w": "mundo", "t0": 96.3, "t1": 96.7, "g": 115}, {"w": "te", "t0": 96.7, "t1": 96.9, "g": 116}, {"w": "chamar", "t0": 96.9, "t1": 97.3, "g": 116}, {"w": "de", "t0": 97.3, "t1": 97.48, "g": 116}, {"w": "Doutor.", "t0": 97.48, "t1": 98.1, "g": 117}, {"w": "Você", "t0": 98.34, "t1": 98.6, "g": 118}, {"w": "roda", "t0": 98.6, "t1": 98.98, "g": 118}, {"w": "o", "t0": 98.98, "t1": 99.1, "g": 118}, {"w": "mundo", "t0": 99.1, "t1": 99.4, "g": 119}, {"w": "até", "t0": 99.4, "t1": 99.7, "g": 119}, {"w": "desmaiar", "t0": 99.7, "t1": 100.26, "g": 119}, {"w": "no", "t0": 100.26, "t1": 100.4, "g": 120}, {"w": "Tibete,", "t0": 100.4, "t1": 100.68, "g": 120}, {"w": "onde", "t0": 101.12, "t1": 101.3, "g": 121}, {"w": "uns", "t0": 101.3, "t1": 101.5, "g": 121}, {"w": "monges", "t0": 101.5, "t1": 101.86, "g": 121}, {"w": "te", "t0": 101.86, "t1": 102.1, "g": 122}, {"w": "salvam.", "t0": 102.1, "t1": 102.56, "g": 122}, {"w": "Ali", "t0": 102.74, "t1": 103.0, "g": 123}, {"w": "você", "t0": 103.0, "t1": 103.28, "g": 123}, {"w": "forja", "t0": 103.28, "t1": 103.74, "g": 123}, {"w": "uma", "t0": 103.74, "t1": 103.88, "g": 124}, {"w": "armadura", "t0": 103.88, "t1": 104.36, "g": 124}, {"w": "de", "t0": 104.36, "t1": 104.56, "g": 124}, {"w": "ferro.", "t0": 104.56, "t1": 105.0, "g": 125}, {"w": "E", "t0": 105.0, "t1": 105.22, "g": 126}, {"w": "coloca", "t0": 105.22, "t1": 105.46, "g": 126}, {"w": "a", "t0": 105.46, "t1": 105.76, "g": 126}, {"w": "máscara", "t0": 105.76, "t1": 106.2, "g": 127}, {"w": "ainda", "t0": 106.2, "t1": 106.68, "g": 127}, {"w": "em", "t0": 106.68, "t1": 106.9, "g": 127}, {"w": "brasa.", "t0": 106.9, "t1": 107.32, "g": 128}, {"w": "O", "t0": 107.62, "t1": 107.72, "g": 129}, {"w": "seu", "t0": 107.62, "t1": 107.74, "g": 129}, {"w": "rosto", "t0": 107.74, "t1": 108.2, "g": 129}, {"w": "fica", "t0": 108.2, "t1": 108.5, "g": 130}, {"w": "destruído", "t0": 108.5, "t1": 109.14, "g": 130}, {"w": "pra", "t0": 109.14, "t1": 109.36, "g": 130}, {"w": "sempre.", "t0": 109.36, "t1": 109.86, "g": 131}, {"w": "Com", "t0": 110.12, "t1": 110.24, "g": 132}, {"w": "essa", "t0": 110.24, "t1": 110.44, "g": 132}, {"w": "armadura,", "t0": 110.44, "t1": 110.9, "g": 132}, {"w": "você", "t0": 111.18, "t1": 111.36, "g": 133}, {"w": "volta", "t0": 111.36, "t1": 111.78, "g": 133}, {"w": "pra", "t0": 111.78, "t1": 111.96, "g": 133}, {"w": "Latvéria,", "t0": 111.96, "t1": 112.58, "g": 134}, {"w": "derruba", "t0": 112.82, "t1": 113.3, "g": 135}, {"w": "o", "t0": 113.3, "t1": 113.42, "g": 135}, {"w": "barão", "t0": 113.42, "t1": 113.78, "g": 135}, {"w": "e", "t0": 113.78, "t1": 114.08, "g": 136}, {"w": "senta", "t0": 114.08, "t1": 114.58, "g": 136}, {"w": "no", "t0": 114.58, "t1": 114.7, "g": 136}, {"w": "trono", "t0": 114.7, "t1": 115.04, "g": 137}, {"w": "dele.", "t0": 115.04, "t1": 115.4, "g": 137}, {"w": "No", "t0": 115.58, "t1": 115.7, "g": 138}, {"w": "seu", "t0": 115.7, "t1": 115.84, "g": 138}, {"w": "reino", "t0": 115.84, "t1": 116.22, "g": 138}, {"w": "não", "t0": 116.22, "t1": 116.4, "g": 139}, {"w": "tem", "t0": 116.4, "t1": 116.6, "g": 139}, {"w": "fome,", "t0": 116.6, "t1": 117.06, "g": 139}, {"w": "nem", "t0": 117.06, "t1": 117.48, "g": 140}, {"w": "crime…", "t0": 117.48, "t1": 117.92, "g": 140}, {"w": "mas", "t0": 118.1, "t1": 118.34, "g": 141}, {"w": "também", "t0": 118.34, "t1": 118.72, "g": 141}, {"w": "ninguém", "t0": 118.72, "t1": 119.22, "g": 141}, {"w": "tem", "t0": 119.22, "t1": 119.5, "g": 142}, {"w": "coragem", "t0": 119.5, "t1": 119.98, "g": 142}, {"w": "de", "t0": 119.98, "t1": 120.14, "g": 142}, {"w": "falar", "t0": 120.14, "t1": 120.36, "g": 143}, {"w": "mal", "t0": 120.36, "t1": 120.66, "g": 143}, {"w": "do", "t0": 120.66, "t1": 120.78, "g": 143}, {"w": "rei.", "t0": 120.78, "t1": 121.08, "g": 144}, {"w": "Enquanto", "t0": 121.2, "t1": 121.5, "g": 145}, {"w": "isso,", "t0": 121.5, "t1": 121.86, "g": 145}, {"w": "o", "t0": 122.14, "t1": 122.24, "g": 146}, {"w": "Reed", "t0": 122.22, "t1": 122.54, "g": 146}, {"w": "agora", "t0": 122.54, "t1": 122.96, "g": 146}, {"w": "lidera", "t0": 122.96, "t1": 123.52, "g": 147}, {"w": "o", "t0": 123.52, "t1": 123.62, "g": 147}, {"w": "Quarteto", "t0": 123.58, "t1": 123.96, "g": 147}, {"w": "Fantástico.", "t0": 123.96, "t1": 124.72, "g": 148}, {"w": "E", "t0": 124.92, "t1": 125.02, "g": 149}, {"w": "você", "t0": 125.0, "t1": 125.22, "g": 149}, {"w": "culpa", "t0": 125.22, "t1": 125.62, "g": 149}, {"w": "ele", "t0": 125.62, "t1": 125.9, "g": 150}, {"w": "por", "t0": 125.9, "t1": 126.12, "g": 150}, {"w": "tudo.", "t0": 126.12, "t1": 126.48, "g": 150}, {"w": "Todo", "t0": 126.84, "t1": 127.0, "g": 151}, {"w": "ano,", "t0": 127.0, "t1": 127.44, "g": 151}, {"w": "na", "t0": 127.66, "t1": 127.76, "g": 152}, {"w": "noite", "t0": 127.76, "t1": 128.0, "g": 152}, {"w": "de", "t0": 128.0, "t1": 128.18, "g": 152}, {"w": "São", "t0": 128.18, "t1": 128.38, "g": 153}, {"w": "João,", "t0": 128.38, "t1": 128.68, "g": 153}, {"w": "você", "t0": 128.98, "t1": 129.14, "g": 154}, {"w": "desce", "t0": 129.14, "t1": 129.54, "g": 154}, {"w": "ao", "t0": 129.54, "t1": 129.64, "g": 154}, {"w": "inferno", "t0": 129.64, "t1": 130.26, "g": 155}, {"w": "pra", "t0": 130.26, "t1": 130.42, "g": 155}, {"w": "lutar", "t0": 130.42, "t1": 130.78, "g": 155}, {"w": "pela", "t0": 130.78, "t1": 131.0, "g": 156}, {"w": "alma", "t0": 131.0, "t1": 131.32, "g": 156}, {"w": "da", "t0": 131.32, "t1": 131.48, "g": 156}, {"w": "sua", "t0": 131.48, "t1": 131.66, "g": 157}, {"w": "mãe.", "t0": 131.66, "t1": 131.9, "g": 157}, {"w": "Até", "t0": 132.08, "t1": 132.28, "g": 158}, {"w": "que", "t0": 132.28, "t1": 132.44, "g": 158}, {"w": "um", "t0": 132.44, "t1": 132.6, "g": 158}, {"w": "dia,", "t0": 132.6, "t1": 132.84, "g": 159}, {"w": "com", "t0": 133.04, "t1": 133.24, "g": 160}, {"w": "o", "t0": 133.24, "t1": 133.36, "g": 160}, {"w": "Doutor", "t0": 133.36, "t1": 133.66, "g": 160}, {"w": "Estranho", "t0": 133.66, "t1": 134.16, "g": 161}, {"w": "do", "t0": 134.16, "t1": 134.28, "g": 161}, {"w": "seu", "t0": 134.28, "t1": 134.44, "g": 161}, {"w": "lado,", "t0": 134.44, "t1": 134.76, "g": 162}, {"w": "finalmente", "t0": 135.0, "t1": 135.4, "g": 163}, {"w": "liberta", "t0": 135.4, "t1": 136.22, "g": 163}, {"w": "ela.", "t0": 136.22, "t1": 136.48, "g": 163}, {"w": "Mas", "t0": 136.78, "t1": 136.88, "g": 164}, {"w": "a", "t0": 136.84, "t1": 136.96, "g": 164}, {"w": "sua", "t0": 136.96, "t1": 137.08, "g": 164}, {"w": "fome", "t0": 137.08, "t1": 137.52, "g": 165}, {"w": "de", "t0": 137.52, "t1": 137.66, "g": 165}, {"w": "poder", "t0": 137.66, "t1": 138.04, "g": 165}, {"w": "não", "t0": 138.04, "t1": 138.24, "g": 166}, {"w": "para.", "t0": 138.24, "t1": 138.62, "g": 166}, {"w": "Por", "t0": 138.9, "t1": 139.02, "g": 167}, {"w": "uma", "t0": 139.02, "t1": 139.16, "g": 167}, {"w": "armadura", "t0": 139.16, "t1": 139.54, "g": 167}, {"w": "mais", "t0": 139.54, "t1": 139.82, "g": 168}, {"w": "forte,", "t0": 139.82, "t1": 140.26, "g": 168}, {"w": "você", "t0": 140.56, "t1": 140.74, "g": 169}, {"w": "entrega", "t0": 140.74, "t1": 141.22, "g": 169}, {"w": "aos", "t0": 141.22, "t1": 141.34, "g": 169}, {"w": "demônios", "t0": 141.34, "t1": 141.74, "g": 170}, {"w": "a", "t0": 141.74, "t1": 141.88, "g": 170}, {"w": "Valéria…", "t0": 141.88, "t1": 142.34, "g": 170}, {"w": "a", "t0": 142.54, "t1": 142.68, "g": 171}, {"w": "garota", "t0": 142.68, "t1": 142.96, "g": 171}, {"w": "que", "t0": 142.96, "t1": 143.1, "g": 171}, {"w": "você", "t0": 143.1, "t1": 143.34, "g": 172}, {"w": "amava.", "t0": 143.34, "t1": 143.76, "g": 172}, {"w": "Anos", "t0": 143.96, "t1": 144.2, "g": 173}, {"w": "depois,", "t0": 144.2, "t1": 144.52, "g": 173}, {"w": "a", "t0": 145.02, "t1": 145.12, "g": 174}, {"w": "esposa", "t0": 145.06, "t1": 145.42, "g": 174}, {"w": "do", "t0": 145.42, "t1": 145.6, "g": 174}, {"w": "Reed", "t0": 145.6, "t1": 145.84, "g": 175}, {"w": "está", "t0": 145.84, "t1": 146.1, "g": 175}, {"w": "pra", "t0": 146.1, "t1": 146.24, "g": 175}, {"w": "morrer", "t0": 146.24, "t1": 146.62, "g": 176}, {"w": "no", "t0": 146.62, "t1": 146.8, "g": 176}, {"w": "parto.", "t0": 146.8, "t1": 147.26, "g": 176}, {"w": "E", "t0": 147.42, "t1": 147.52, "g": 177}, {"w": "quem", "t0": 147.48, "t1": 147.64, "g": 177}, {"w": "salva", "t0": 147.64, "t1": 148.08, "g": 177}, {"w": "a", "t0": 148.08, "t1": 148.18, "g": 178}, {"w": "bebê…", "t0": 148.08, "t1": 148.46, "g": 178}, {"w": "é", "t0": 148.46, "t1": 148.76, "g": 179}, {"w": "você.", "t0": 148.76, "t1": 149.04, "g": 179}, {"w": "Em", "t0": 149.36, "t1": 149.5, "g": 180}, {"w": "troca,", "t0": 149.5, "t1": 149.92, "g": 180}, {"w": "você", "t0": 150.26, "t1": 150.36, "g": 181}, {"w": "escolhe", "t0": 150.28, "t1": 150.78, "g": 181}, {"w": "o", "t0": 150.78, "t1": 150.88, "g": 181}, {"w": "nome", "t0": 150.84, "t1": 151.08, "g": 182}, {"w": "dela.", "t0": 151.08, "t1": 151.38, "g": 182}, {"w": "Valéria.", "t0": 151.68, "t1": 152.16, "g": 183}, {"w": "Você", "t0": 152.38, "t1": 152.58, "g": 184}, {"w": "chega", "t0": 152.58, "t1": 152.84, "g": 184}, {"w": "a", "t0": 152.84, "t1": 153.0, "g": 184}, {"w": "governar", "t0": 153.0, "t1": 153.54, "g": 185}, {"w": "como", "t0": 153.54, "t1": 153.7, "g": 185}, {"w": "Deus", "t0": 153.7, "t1": 154.08, "g": 185}, {"w": "Imperador", "t0": 154.08, "t1": 154.74, "g": 186}, {"w": "um", "t0": 154.96, "t1": 155.06, "g": 186}, {"w": "mundo", "t0": 155.02, "t1": 155.32, "g": 186}, {"w": "feito", "t0": 155.32, "t1": 155.6, "g": 187}, {"w": "de", "t0": 155.6, "t1": 155.84, "g": 187}, {"w": "pedaços", "t0": 155.84, "t1": 156.42, "g": 187}, {"w": "do", "t0": 156.42, "t1": 156.62, "g": 188}, {"w": "universo.", "t0": 156.62, "t1": 156.96, "g": 188}, {"w": "E", "t0": 157.34, "t1": 157.46, "g": 189}, {"w": "quando", "t0": 157.46, "t1": 157.62, "g": 189}, {"w": "vampiros", "t0": 157.62, "t1": 158.24, "g": 189}, {"w": "cobrem", "t0": 158.24, "t1": 158.74, "g": 190}, {"w": "a", "t0": 158.74, "t1": 158.92, "g": 190}, {"w": "Terra", "t0": 158.92, "t1": 159.16, "g": 190}, {"w": "de", "t0": 159.16, "t1": 159.3, "g": 191}, {"w": "escuridão,", "t0": 159.3, "t1": 159.82, "g": 191}, {"w": "o", "t0": 160.04, "t1": 160.14, "g": 192}, {"w": "Doutor", "t0": 160.14, "t1": 160.4, "g": 192}, {"w": "Estranho", "t0": 160.4, "t1": 160.86, "g": 192}, {"w": "te", "t0": 160.86, "t1": 161.0, "g": 193}, {"w": "empresta", "t0": 161.0, "t1": 161.42, "g": 193}, {"w": "o", "t0": 161.42, "t1": 161.56, "g": 193}, {"w": "título", "t0": 161.56, "t1": 161.86, "g": 194}, {"w": "de", "t0": 161.86, "t1": 162.1, "g": 194}, {"w": "Mago", "t0": 162.1, "t1": 162.54, "g": 194}, {"w": "Supremo.", "t0": 162.54, "t1": 163.08, "g": 195}, {"w": "Você", "t0": 163.26, "t1": 163.52, "g": 196}, {"w": "promete", "t0": 163.52, "t1": 164.0, "g": 196}, {"w": "devolver.", "t0": 164.0, "t1": 164.44, "g": 196}, {"w": "Nunca", "t0": 164.68, "t1": 165.04, "g": 197}, {"w": "devolve.", "t0": 165.04, "t1": 165.54, "g": 197}, {"w": "Você", "t0": 165.78, "t1": 166.0, "g": 198}, {"w": "aparece", "t0": 166.0, "t1": 166.36, "g": 198}, {"w": "em", "t0": 166.36, "t1": 166.76, "g": 198}, {"w": "todas", "t0": 166.76, "t1": 166.96, "g": 199}, {"w": "as", "t0": 166.96, "t1": 167.3, "g": 199}, {"w": "telas", "t0": 167.3, "t1": 167.66, "g": 199}, {"w": "do", "t0": 167.66, "t1": 167.78, "g": 200}, {"w": "planeta,", "t0": 167.78, "t1": 168.08, "g": 200}, {"w": "se", "t0": 168.5, "t1": 168.6, "g": 201}, {"w": "declara", "t0": 168.6, "t1": 169.0, "g": 201}, {"w": "imperador", "t0": 169.0, "t1": 169.58, "g": 201}, {"w": "do", "t0": 169.58, "t1": 169.82, "g": 202}, {"w": "mundo…", "t0": 169.82, "t1": 170.12, "g": 202}, {"w": "e", "t0": 170.12, "t1": 170.5, "g": 203}, {"w": "os", "t0": 170.5, "t1": 170.68, "g": 203}, {"w": "líderes", "t0": 170.68, "t1": 171.12, "g": 203}, {"w": "deixam.", "t0": 171.12, "t1": 171.52, "g": 204}, {"w": "Mas", "t0": 171.7, "t1": 171.82, "g": 205}, {"w": "na", "t0": 171.82, "t1": 171.96, "g": 205}, {"w": "sua", "t0": 171.96, "t1": 172.16, "g": 205}, {"w": "guerra", "t0": 172.16, "t1": 172.46, "g": 206}, {"w": "final,", "t0": 172.46, "t1": 172.84, "g": 206}, {"w": "a", "t0": 173.18, "t1": 173.28, "g": 207}, {"w": "pequena", "t0": 173.22, "t1": 173.52, "g": 207}, {"w": "Valéria", "t0": 173.52, "t1": 173.98, "g": 207}, {"w": "morre", "t0": 173.98, "t1": 174.44, "g": 208}, {"w": "no", "t0": 174.44, "t1": 174.58, "g": 208}, {"w": "meio", "t0": 174.58, "t1": 174.9, "g": 208}, {"w": "do", "t0": 174.9, "t1": 175.08, "g": 209}, {"w": "fogo", "t0": 175.08, "t1": 175.38, "g": 209}, {"w": "cruzado.", "t0": 175.38, "t1": 175.92, "g": 209}, {"w": "E", "t0": 176.1, "t1": 176.2, "g": 210}, {"w": "o", "t0": 176.2, "t1": 176.3, "g": 210}, {"w": "homem", "t0": 176.3, "t1": 176.48, "g": 210}, {"w": "que", "t0": 176.48, "t1": 176.68, "g": 211}, {"w": "nunca", "t0": 176.68, "t1": 177.02, "g": 211}, {"w": "pediu", "t0": 177.02, "t1": 177.42, "g": 211}, {"w": "nada", "t0": 177.42, "t1": 177.78, "g": 212}, {"w": "a", "t0": 177.78, "t1": 177.96, "g": 212}, {"w": "ninguém", "t0": 177.96, "t1": 178.22, "g": 212}, {"w": "vai", "t0": 178.22, "t1": 178.66, "g": 213}, {"w": "até", "t0": 178.66, "t1": 178.88, "g": 213}, {"w": "o", "t0": 178.88, "t1": 179.04, "g": 213}, {"w": "ser", "t0": 179.04, "t1": 179.2, "g": 214}, {"w": "mais", "t0": 179.2, "t1": 179.56, "g": 214}, {"w": "poderoso", "t0": 179.56, "t1": 180.18, "g": 214}, {"w": "do", "t0": 180.18, "t1": 180.34, "g": 215}, {"w": "universo,", "t0": 180.34, "t1": 180.74, "g": 215}, {"w": "abre", "t0": 181.08, "t1": 181.32, "g": 216}, {"w": "a", "t0": 181.32, "t1": 181.52, "g": 216}, {"w": "própria", "t0": 181.52, "t1": 181.82, "g": 216}, {"w": "alma…", "t0": 181.82, "t1": 182.24, "g": 217}, {"w": "e", "t0": 182.24, "t1": 182.56, "g": 218}, {"w": "oferece", "t0": 182.56, "t1": 183.02, "g": 218}, {"w": "tudo:", "t0": 183.02, "t1": 183.4, "g": 218}, {"w": "o", "t0": 183.68, "t1": 183.8, "g": 219}, {"w": "seu", "t0": 183.8, "t1": 183.9, "g": 219}, {"w": "reino,", "t0": 183.9, "t1": 184.36, "g": 219}, {"w": "os", "t0": 184.6, "t1": 184.7, "g": 220}, {"w": "seus", "t0": 184.66, "t1": 184.76, "g": 220}, {"w": "poderes…", "t0": 184.74, "t1": 185.58, "g": 220}, {"w": "e", "t0": 185.58, "t1": 185.78, "g": 221}, {"w": "a", "t0": 185.78, "t1": 185.9, "g": 221}, {"w": "sua", "t0": 185.9, "t1": 186.04, "g": 221}, {"w": "vida.", "t0": 186.04, "t1": 186.42, "g": 222}, {"w": "Ela", "t0": 186.56, "t1": 186.8, "g": 223}, {"w": "volta", "t0": 186.8, "t1": 187.16, "g": 223}, {"w": "a", "t0": 187.16, "t1": 187.32, "g": 223}, {"w": "respirar.", "t0": 187.32, "t1": 187.78, "g": 224}, {"w": "Você,", "t0": 188.06, "t1": 188.34, "g": 225}, {"w": "não.", "t0": 188.62, "t1": 188.84, "g": 226}, {"w": "O", "t0": 189.06, "t1": 189.16, "g": 227}, {"w": "menino", "t0": 189.16, "t1": 189.42, "g": 227}, {"w": "que", "t0": 189.42, "t1": 189.58, "g": 227}, {"w": "sobreviveu", "t0": 189.58, "t1": 190.22, "g": 228}, {"w": "à", "t0": 190.22, "t1": 190.32, "g": 228}, {"w": "neve", "t0": 190.3, "t1": 190.68, "g": 228}, {"w": "morre", "t0": 190.68, "t1": 191.26, "g": 229}, {"w": "salvando", "t0": 191.26, "t1": 191.74, "g": 229}, {"w": "a", "t0": 191.74, "t1": 191.84, "g": 229}, {"w": "menina", "t0": 191.82, "t1": 192.18, "g": 230}, {"w": "que", "t0": 192.18, "t1": 192.38, "g": 230}, {"w": "ele", "t0": 192.38, "t1": 192.66, "g": 230}, {"w": "mesmo", "t0": 192.66, "t1": 192.98, "g": 231}, {"w": "batizou.", "t0": 192.98, "t1": 193.64, "g": 231}, {"w": "Mas", "t0": 193.84, "t1": 193.94, "g": 232}, {"w": "o", "t0": 193.92, "t1": 194.04, "g": 232}, {"w": "Destino", "t0": 194.04, "t1": 194.56, "g": 232}, {"w": "nunca", "t0": 194.56, "t1": 194.94, "g": 233}, {"w": "fica", "t0": 194.94, "t1": 195.34, "g": 233}, {"w": "no", "t0": 195.34, "t1": 195.52, "g": 233}, {"w": "chão", "t0": 195.52, "t1": 195.86, "g": 234}, {"w": "por", "t0": 195.86, "t1": 196.02, "g": 234}, {"w": "muito", "t0": 196.02, "t1": 196.24, "g": 234}, {"w": "tempo…", "t0": 196.24, "t1": 196.68, "g": 235}, {"w": "e", "t0": 196.96, "t1": 197.06, "g": 236}, {"w": "agora", "t0": 197.02, "t1": 197.32, "g": 236}, {"w": "ele", "t0": 197.32, "t1": 197.54, "g": 236}, {"w": "chega", "t0": 197.54, "t1": 197.82, "g": 237}, {"w": "aos", "t0": 197.82, "t1": 198.0, "g": 237}, {"w": "cinemas,", "t0": 198.0, "t1": 198.42, "g": 237}, {"w": "com", "t0": 198.72, "t1": 198.84, "g": 238}, {"w": "o", "t0": 198.84, "t1": 198.94, "g": 238}, {"w": "rosto", "t0": 198.92, "t1": 199.26, "g": 238}, {"w": "do", "t0": 199.26, "t1": 199.42, "g": 239}, {"w": "Robert", "t0": 199.42, "t1": 199.7, "g": 239}, {"w": "Downey", "t0": 199.7, "t1": 200.12, "g": 239}, {"w": "Júnior", "t0": 200.12, "t1": 200.44, "g": 240}, {"w": "e", "t0": 200.6, "t1": 200.82, "g": 240}, {"w": "um", "t0": 200.82, "t1": 200.92, "g": 240}, {"w": "exército", "t0": 200.92, "t1": 201.58, "g": 241}, {"w": "de", "t0": 201.58, "t1": 201.74, "g": 241}, {"w": "robôs,", "t0": 201.74, "t1": 202.28, "g": 241}, {"w": "contra", "t0": 202.36, "t1": 202.6, "g": 242}, {"w": "os", "t0": 202.6, "t1": 202.74, "g": 242}, {"w": "Vingadores,", "t0": 202.74, "t1": 203.26, "g": 242}, {"w": "os", "t0": 203.6, "t1": 203.78, "g": 243}, {"w": "X-Men", "t0": 203.78, "t1": 204.24, "g": 243}, {"w": "e", "t0": 204.24, "t1": 204.56, "g": 243}, {"w": "o", "t0": 204.56, "t1": 204.66, "g": 244}, {"w": "Quarteto", "t0": 204.66, "t1": 205.16, "g": 244}, {"w": "Fantástico.", "t0": 205.16, "t1": 205.88, "g": 244}, {"w": "Tudo", "t0": 206.04, "t1": 206.28, "g": 245}, {"w": "ao", "t0": 206.28, "t1": 206.62, "g": 245}, {"w": "mesmo", "t0": 206.62, "t1": 207.02, "g": 245}, {"w": "tempo.", "t0": 207.02, "t1": 207.5, "g": 246}, {"w": "Essa", "t0": 207.7, "t1": 208.0, "g": 247}, {"w": "é", "t0": 208.0, "t1": 208.14, "g": 247}, {"w": "a", "t0": 208.14, "t1": 208.24, "g": 247}, {"w": "história", "t0": 208.22, "t1": 208.52, "g": 248}, {"w": "dele,", "t0": 208.52, "t1": 208.88, "g": 248}, {"w": "segundo", "t0": 209.04, "t1": 209.4, "g": 249}, {"w": "os", "t0": 209.4, "t1": 209.6, "g": 249}, {"w": "quadrinhos", "t0": 209.6, "t1": 210.04, "g": 249}, {"w": "da", "t0": 210.04, "t1": 210.18, "g": 250}, {"w": "Marvel.", "t0": 210.18, "t1": 210.48, "g": 250}, {"w": "Você", "t0": 210.72, "t1": 210.94, "g": 251}, {"w": "seria", "t0": 210.94, "t1": 211.32, "g": 251}, {"w": "herói", "t0": 211.32, "t1": 211.94, "g": 251}, {"w": "ou", "t0": 211.94, "t1": 212.12, "g": 252}, {"w": "vilão", "t0": 212.12, "t1": 212.52, "g": 252}, {"w": "no", "t0": 212.52, "t1": 212.64, "g": 252}, {"w": "lugar", "t0": 212.64, "t1": 212.9, "g": 253}, {"w": "dele?", "t0": 212.9, "t1": 213.18, "g": 253}];
+
+const LINE = ['victorTeen','valeria','werner','baron','cynthia','girlVal','strange','reedYoung'];
+function drawFrame(t) {
+  T = t; ST = t; ctx.setTransform(1,0,0,1,0,0);
+  setLight({ key: [-0.6, -0.8], keyC: '#ffe8c8', rim: [0.85, -0.4], rimC: '#9fd0ff', amb: '#7a8098', ambK: 0.3 });
+  ctx.fillStyle = lg(0,0,0,H,[[0,'#3a4252'],[1,'#1a1c22']]); ctx.fillRect(0,0,W,H);
+  const k = LINE[Math.floor(t)%LINE.length]; const ch = C(k, 540, 4300, CAST[k].prop==='child'? 2600: 3600, 1, [[0,'stand',{expr: ['neutral','smile','sad','angry','neutral','happy','determined','shock'][Math.floor(t)%8]}]]);
+  drawChar(ch);
+  postFX({});
+}
+
+cv = document.getElementById('c'); ctx = cv.getContext('2d');
+window.renderFrame = (f) => { drawFrame(f / FPS); return true; };
+window.ready = document.fonts.load('80px Sub').then(()=>document.fonts.load('80px SubX')).then(()=>document.fonts.load('80px Arch')).then(()=>true);
+if (!navigator.webdriver) { let t0 = performance.now(); const loop = () => { drawFrame(((performance.now() - t0) / 1000) % (typeof DURATION !== 'undefined' ? DURATION : 10)); requestAnimationFrame(loop); }; window.ready.then(loop); }
+</script></body></html>
