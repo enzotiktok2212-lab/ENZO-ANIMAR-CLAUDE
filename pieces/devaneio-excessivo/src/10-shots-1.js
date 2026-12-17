@@ -2,7 +2,7 @@
 const B = CAST.bia;
 function lying(t, o = {}) { // Bia lying on her back on the bed, head on the pillow (left)
   const tap = Math.sin(t * 7.5) * 0.5 + 0.5;
-  const pose = mixPose(PS.lieBack, P({ sN: 0.12 + tap * 0.05, eN: 0.32 + tap * 0.18, sF: 0.15, eF: 0.4, hN: 0.12, kN: 0.3, hF: 0.18, kF: 0.4, head: o.head ?? -0.05 }), 1);
+  const pose = mixPose(PS.lieBack, P({ sN: 0.0 + tap * 0.03, eN: 0.12 + tap * 0.1, sF: 0.15, eF: 0.4, hN: 0.12, kN: 0.3, hF: 0.18, kF: 0.4, head: o.head ?? -0.05 }), 1);
   return person(o.c || CAST.biaBed, { x: 640, y: 1296, scale: 600, f: 1, rot: -PI / 2, mode: 'hip', pose, t, music: 1, eyes: o.eyes, mouth: o.mouth || 'neutral', blink: o.blink });
 }
 function ghostDancers(t, cx, cy, sc, a, n = 4) {

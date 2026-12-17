@@ -4,7 +4,19 @@ const SHOTS = []; let DURATION = 88.6;
 function shot(t, o) { SHOTS.push(Object.assign({ t, tr: 'fade', punch: 1, e: ease, set: o.set || '' }, o)); }
 function finalizeShots() {
   SHOTS.sort((a, b) => a.t - b.t);
-  SHOTS.forEach((s, i) => { s.i = i; s.dur = (i + 1 < SHOTS.length ? SHOTS[i + 1].t : DURATION) - s.t; });
+  const durOf = (i) => (i + 1 < SHOTS.length ? SHOTS[i + 1].t : DURATION) - SHOTS[i].t;
+  // long shots (> 2.45 s) get a second framing halfway: tighter, slightly shifted, hard cut with a zoom punch
+  const extra = [];
+  SHOTS.forEach((s, i) => {
+    const d = durOf(i); if (d <= 2.45 || s.noSplit) return;
+    const off = d * 0.5, [a, b] = s.cam, bb = b || a, z = 1.2;
+    const mid = [lerp(a[0], bb[0], 0.5), lerp(a[1], bb[1], 0.5), lerp(a[2], bb[2], 0.5)];
+    const sx = (s.splitDx ?? 40), sy = (s.splitDy ?? -60);
+    extra.push(Object.assign({}, s, { t: s.t + off, tr: 'cut', punch: 1.2, e: ease, cam: [[mid[0] + sx, mid[1] + sy, mid[2] * z], [bb[0] + sx * 1.2, bb[1] + sy, bb[2] * z * 1.04]],
+      d: (t, k, T) => s.d(t + off, k, T), ui: s.ui ? (t, T) => s.ui(t + off, T) : null, split: 1 }));
+  });
+  SHOTS.push(...extra); SHOTS.sort((a, b) => a.t - b.t);
+  SHOTS.forEach((s, i) => { s.i = i; s.dur = durOf(i); });
 }
 function camAt(sh, t) {
   const k = sh.e(clamp(t / sh.dur));

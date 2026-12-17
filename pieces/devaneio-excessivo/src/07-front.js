@@ -6,13 +6,14 @@ function drawFront(c, o) {
   // back hair
   ctx.fillStyle = c.hair; ctx.beginPath(); ctx.moveTo(-86, -150); ctx.quadraticCurveTo(-120, 60 + sway, -100 + sway, 190); ctx.lineTo(100 + sway, 190); ctx.quadraticCurveTo(120, 60 + sway, 86, -150); ctx.closePath(); ctx.fill();
   // torso + shoulders
-  ctx.beginPath(); ctx.moveTo(-40, 0); ctx.quadraticCurveTo(-150, 20, -170, 90); ctx.lineTo(-190, 420); ctx.lineTo(190, 420); ctx.lineTo(170, 90); ctx.quadraticCurveTo(150, 20, 40, 0); ctx.closePath(); ctx.fillStyle = c.top; ctx.fill();
+  limb(-138, 80, -172, 300, 70, 58, shade(c.top2, 0.05)); limb(-172, 300, -176, 470, 58, 48, shade(c.top2, 0.05)); limb(138, 80, 172, 300, 70, 58, shade(c.top2, 0.05)); limb(172, 300, 176, 470, 58, 48, shade(c.top2, 0.05));
+  ctx.beginPath(); ctx.moveTo(-40, 0); ctx.bezierCurveTo(-110, 4, -150, 30, -150, 100); ctx.quadraticCurveTo(-136, 260, -122, 340); ctx.quadraticCurveTo(-132, 400, -128, 470); ctx.lineTo(128, 470); ctx.quadraticCurveTo(132, 400, 122, 340); ctx.quadraticCurveTo(136, 260, 150, 100); ctx.bezierCurveTo(150, 30, 110, 4, 40, 0); ctx.closePath(); ctx.fillStyle = c.top; ctx.fill();
   ctx.fillStyle = lg(-190, 0, 190, 0, [[0, rgba('#120a24', g ? 0.05 : 0.25)], [0.5, 'rgba(0,0,0,0)'], [1, rgba('#120a24', g ? 0.05 : 0.18)]]); ctx.fill();
   if (o.arms) { // arms down / one raised
     limb(-165, 90, -185, 300, 62, 52, c.top2); limb(165, 90, 185, 300, 62, 52, c.top2);
   }
   // neck
-  limb(0, -40, 0, 20, 52, 58, c.skin); ell(0, 14, 44, 16, shade(c.top2, 0.1));
+  limb(0, -40, 0, 20, 52, 58, c.skin); ctx.strokeStyle = c.top2; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(0, 6, 46, 18, 0, 0.1, PI - 0.1); ctx.stroke();
   // head
   ell(0, -120, 70, 86, c.skin);
   ell(-70, -112, 12, 18, shade(c.skin, 0.06)); ell(70, -112, 12, 18, shade(c.skin, 0.06));

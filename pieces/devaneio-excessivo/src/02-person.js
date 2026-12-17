@@ -244,7 +244,7 @@ function drawHead(c, hc, ha, f, o, t, sway) {
   // headphones
   if (c.phones && !o.noPhones) {
     const off = o.phonesOff || 0; // 0 on ears, 1 removed (lifted & down)
-    ctx.save(); ctx.translate(-off * 10, off * 90); ctx.rotate(off * 0.4);
+    ctx.save(); ctx.translate(-off * 18, off * 168); ctx.scale(1, 1 - off * 0.25);
     ctx.strokeStyle = '#4a3a78'; ctx.lineWidth = 15; ctx.beginPath(); ctx.arc(-6, -6, 74, PI * 1.08, PI * 1.96); ctx.stroke();
     ctx.strokeStyle = '#7d64c8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(-6, -6, 76, PI * 1.15, PI * 1.6); ctx.stroke();
     fillRR(-34, -18, 46, 58, 18, '#3c2e66'); fillRR(-28, -12, 34, 46, 14, '#8f6be0');

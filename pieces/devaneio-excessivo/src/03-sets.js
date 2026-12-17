@@ -263,9 +263,10 @@ function setBar(t, o = {}) {
     }
   }
   for (const x of [150, 540, 930]) { rect(x - 2, -300, 4, 560, '#2a1a22'); ell(x, 270, 50, 24, '#d9a04a'); glowAt(x, 300, 380, '#ffb35a', 0.38); }
-  // counter
-  fillRR(-300, 1300, 1800, 60, 10, '#8a5a3a'); rect(-300, 1360, 1800, 500, '#5a3428'); for (let x = -260; x < 1500; x += 120) rect(x, 1380, 6, 480, '#4a2a20');
+  rect(-300, 1520, 1800, 600, '#2a1a20');
+  if (!o.counterLater) barCounter();
 }
+function barCounter() { fillRR(-300, 1360, 1800, 60, 10, '#8a5a3a'); rect(-300, 1420, 1800, 700, '#5a3428'); for (let x = -260; x < 1500; x += 120) rect(x, 1440, 6, 680, '#4a2a20'); rect(-300, 1360, 1800, 8, '#b07a4a'); }
 // ───────── PARK at dusk
 function setPark(t, o = {}) {
   duskSky(-300, -300, 1800, 1700);
