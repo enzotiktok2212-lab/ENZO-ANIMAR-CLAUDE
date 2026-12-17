@@ -1,0 +1,11 @@
+voice/raw.wav
+voice/v16.wav
+voice/voice_cut.wav
+voice/asr
+voice/asr.log
+renders/
+frames/
+sfx/*.flac
+review/
+renders_export.log
+se-voce-fosse-doutor-destino.mp4
