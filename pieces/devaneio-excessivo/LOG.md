@@ -6,3 +6,4 @@
 - Motor novo: src/01-core, 02-person (perfil com proporções reais, curvas, membros afinados, cabelo com movimento, fones roxos, versão «luz»), 03-sets (13 cenários), 04-fx, 05-ui (legendas em cima como a referência, notificações, player, chat, balão), 06-engine (câmera com punch de zoom, 5 transições, planos >2,45 s divididos em dois enquadramentos), 07-front (frente/costas para o espelho), 10–12-shots (48 planos → 53 cortes, média 1,67 s), 30-cover.
 - Som: tools/score.py (lo-fi emocional 80 BPM sintetizado, seções pela história, queda nos fones), tools/mix.py (voz na frente, música com ducking, ~120 efeitos CC0 de free-sfx-download, −14 LUFS).
 - Render: node tools/export.mjs 6; mux com renders/audio.wav.
+- Vídeo final entregue (88,6 s, 53 cortes), cópia em `episodios/devaneio-excessivo/` com capa e descrição.
