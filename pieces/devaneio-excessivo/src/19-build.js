@@ -1,0 +1,1 @@
+function buildShots() { for (const f of [typeof buildShots1 !== 'undefined' && buildShots1, typeof buildShots2 !== 'undefined' && buildShots2, typeof buildShots3 !== 'undefined' && buildShots3]) if (f) f(); finalizeShots(); }

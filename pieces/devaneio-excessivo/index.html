@@ -1,0 +1,1060 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Devaneio excessivo</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}
+canvas{height:min(100vh,calc(100vw*16/9));width:auto;aspect-ratio:9/16;display:block}
+@font-face{font-family:Sub;src:url(fonts/sub-Black.ttf)}@font-face{font-family:SubX;src:url(fonts/sub-ExtraBold.ttf)}@font-face{font-family:Arch;src:url(fonts/ArchivoBlack-Regular.ttf)}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><script>
+"use strict";
+// voice/voice.wav word times (faster-whisper + tools/align.py): w, t0, t1, g = caption group
+const WORDS = [{"w": "As", "t0": 0.0, "t1": 0.24, "g": 0}, {"w": "pessoas", "t0": 0.24, "t1": 0.54, "g": 0}, {"w": "que", "t0": 0.54, "t1": 0.74, "g": 0}, {"w": "passam", "t0": 0.74, "t1": 1.12, "g": 1}, {"w": "horas", "t0": 1.12, "t1": 1.52, "g": 1}, {"w": "criando", "t0": 1.52, "t1": 1.96, "g": 1}, {"w": "cenas", "t0": 1.96, "t1": 2.32, "g": 2}, {"w": "que", "t0": 2.32, "t1": 2.52, "g": 2}, {"w": "nunca", "t0": 2.52, "t1": 2.92, "g": 2}, {"w": "aconteceram…", "t0": 2.92, "t1": 3.66, "g": 3}, {"w": "ouvindo", "t0": 3.66, "t1": 4.0, "g": 4}, {"w": "música,", "t0": 4.0, "t1": 4.6, "g": 4}, {"w": "ou", "t0": 4.9, "t1": 5.18, "g": 5}, {"w": "deitadas", "t0": 5.18, "t1": 5.7, "g": 5}, {"w": "antes", "t0": 5.7, "t1": 5.98, "g": 5}, {"w": "de", "t0": 5.98, "t1": 6.16, "g": 6}, {"w": "dormir…", "t0": 6.16, "t1": 6.46, "g": 6}, {"w": "podem", "t0": 6.94, "t1": 7.22, "g": 7}, {"w": "estar", "t0": 7.22, "t1": 7.48, "g": 7}, {"w": "vivendo", "t0": 7.48, "t1": 7.98, "g": 7}, {"w": "um", "t0": 7.98, "t1": 8.14, "g": 8}, {"w": "fenômeno", "t0": 8.14, "t1": 8.56, "g": 8}, {"w": "psicológico", "t0": 8.56, "t1": 9.4, "g": 8}, {"w": "chamado", "t0": 9.4, "t1": 9.74, "g": 9}, {"w": "devaneio", "t0": 9.74, "t1": 10.74, "g": 9}, {"w": "excessivo.", "t0": 10.74, "t1": 11.38, "g": 9}, {"w": "E", "t0": 11.74, "t1": 11.92, "g": 10}, {"w": "não…", "t0": 11.92, "t1": 12.18, "g": 10}, {"w": "não", "t0": 12.48, "t1": 12.76, "g": 11}, {"w": "é", "t0": 12.76, "t1": 12.94, "g": 11}, {"w": "a", "t0": 12.94, "t1": 13.04, "g": 11}, {"w": "mesma", "t0": 13.0, "t1": 13.22, "g": 12}, {"w": "coisa", "t0": 13.22, "t1": 13.62, "g": 12}, {"w": "que", "t0": 13.62, "t1": 13.82, "g": 12}, {"w": "sonhar", "t0": 13.82, "t1": 14.16, "g": 13}, {"w": "acordado", "t0": 14.16, "t1": 14.82, "g": 13}, {"w": "de", "t0": 14.82, "t1": 14.98, "g": 13}, {"w": "vez", "t0": 14.98, "t1": 15.12, "g": 14}, {"w": "em", "t0": 15.12, "t1": 15.26, "g": 14}, {"w": "quando.", "t0": 15.26, "t1": 15.56, "g": 14}, {"w": "É", "t0": 15.94, "t1": 16.04, "g": 15}, {"w": "um", "t0": 16.04, "t1": 16.16, "g": 15}, {"w": "jeito", "t0": 16.16, "t1": 16.4, "g": 15}, {"w": "que", "t0": 16.4, "t1": 16.66, "g": 16}, {"w": "a", "t0": 16.66, "t1": 16.76, "g": 16}, {"w": "mente", "t0": 16.74, "t1": 16.88, "g": 16}, {"w": "encontra", "t0": 16.88, "t1": 17.42, "g": 17}, {"w": "de", "t0": 17.42, "t1": 17.62, "g": 17}, {"w": "aguentar", "t0": 17.62, "t1": 18.06, "g": 17}, {"w": "a", "t0": 18.06, "t1": 18.16, "g": 18}, {"w": "vida:", "t0": 18.14, "t1": 18.44, "g": 18}, {"w": "usar", "t0": 18.82, "t1": 19.16, "g": 19}, {"w": "a", "t0": 19.16, "t1": 19.28, "g": 19}, {"w": "imaginação", "t0": 19.28, "t1": 19.9, "g": 19}, {"w": "pra", "t0": 19.9, "t1": 20.16, "g": 20}, {"w": "construir", "t0": 20.16, "t1": 20.58, "g": 20}, {"w": "um", "t0": 20.58, "t1": 20.78, "g": 20}, {"w": "lugar", "t0": 20.78, "t1": 21.1, "g": 21}, {"w": "onde", "t0": 21.1, "t1": 21.32, "g": 21}, {"w": "o", "t0": 21.32, "t1": 21.44, "g": 21}, {"w": "coração", "t0": 21.44, "t1": 21.8, "g": 22}, {"w": "fica", "t0": 21.8, "t1": 22.16, "g": 22}, {"w": "mais", "t0": 22.16, "t1": 22.52, "g": 22}, {"w": "feliz.", "t0": 22.52, "t1": 22.78, "g": 23}, {"w": "Porque", "t0": 23.26, "t1": 23.54, "g": 24}, {"w": "lá", "t0": 23.54, "t1": 23.7, "g": 24}, {"w": "fora", "t0": 23.7, "t1": 24.04, "g": 24}, {"w": "a", "t0": 24.04, "t1": 24.26, "g": 25}, {"w": "realidade", "t0": 24.26, "t1": 24.68, "g": 25}, {"w": "é", "t0": 24.68, "t1": 24.96, "g": 25}, {"w": "imprevisível", "t0": 24.96, "t1": 25.76, "g": 26}, {"w": "o", "t0": 25.76, "t1": 26.16, "g": 26}, {"w": "chefe,", "t0": 26.16, "t1": 26.78, "g": 26}, {"w": "o", "t0": 26.98, "t1": 27.08, "g": 27}, {"w": "boleto,", "t0": 27.04, "t1": 27.58, "g": 27}, {"w": "o", "t0": 27.92, "t1": 28.02, "g": 28}, {"w": "aluguel", "t0": 27.98, "t1": 28.36, "g": 28}, {"w": "que", "t0": 28.36, "t1": 28.54, "g": 28}, {"w": "subiu", "t0": 28.54, "t1": 28.84, "g": 29}, {"w": "de", "t0": 28.84, "t1": 28.96, "g": 29}, {"w": "novo…", "t0": 28.96, "t1": 29.32, "g": 29}, {"w": "ou", "t0": 29.58, "t1": 29.9, "g": 30}, {"w": "simplesmente", "t0": 29.9, "t1": 30.44, "g": 30}, {"w": "não", "t0": 30.44, "t1": 31.04, "g": 30}, {"w": "preenche.", "t0": 31.04, "t1": 31.58, "g": 31}, {"w": "E", "t0": 31.92, "t1": 32.04, "g": 32}, {"w": "o", "t0": 32.04, "t1": 32.14, "g": 32}, {"w": "que", "t0": 32.14, "t1": 32.24, "g": 32}, {"w": "essas", "t0": 32.18, "t1": 32.34, "g": 33}, {"w": "pessoas", "t0": 32.34, "t1": 32.78, "g": 33}, {"w": "mais", "t0": 32.78, "t1": 33.24, "g": 33}, {"w": "sentem", "t0": 33.24, "t1": 33.6, "g": 34}, {"w": "falta…", "t0": 33.6, "t1": 34.06, "g": 34}, {"w": "não", "t0": 34.06, "t1": 34.68, "g": 35}, {"w": "é", "t0": 34.68, "t1": 34.88, "g": 35}, {"w": "o", "t0": 34.88, "t1": 34.98, "g": 35}, {"w": "que", "t0": 34.98, "t1": 35.08, "g": 36}, {"w": "você", "t0": 35.04, "t1": 35.26, "g": 36}, {"w": "imagina.", "t0": 35.26, "t1": 35.76, "g": 36}, {"w": "Elas", "t0": 36.1, "t1": 36.32, "g": 37}, {"w": "conseguem", "t0": 36.32, "t1": 36.76, "g": 37}, {"w": "passar", "t0": 36.76, "t1": 37.06, "g": 37}, {"w": "uma", "t0": 37.06, "t1": 37.32, "g": 38}, {"w": "viagem", "t0": 37.32, "t1": 37.74, "g": 38}, {"w": "inteira", "t0": 37.74, "t1": 38.52, "g": 38}, {"w": "de", "t0": 38.52, "t1": 38.74, "g": 39}, {"w": "ônibus", "t0": 38.74, "t1": 39.12, "g": 39}, {"w": "olhando", "t0": 39.12, "t1": 39.5, "g": 39}, {"w": "pela", "t0": 39.5, "t1": 39.78, "g": 40}, {"w": "janela…", "t0": 39.78, "t1": 40.3, "g": 40}, {"w": "imaginando", "t0": 40.72, "t1": 41.16, "g": 41}, {"w": "uma", "t0": 41.16, "t1": 41.32, "g": 41}, {"w": "vida", "t0": 41.32, "t1": 41.66, "g": 41}, {"w": "que", "t0": 41.66, "t1": 41.9, "g": 42}, {"w": "não", "t0": 41.9, "t1": 42.02, "g": 42}, {"w": "tem", "t0": 42.02, "t1": 42.2, "g": 42}, {"w": "nada", "t0": 42.2, "t1": 42.6, "g": 43}, {"w": "a", "t0": 42.6, "t1": 42.7, "g": 43}, {"w": "ver", "t0": 42.7, "t1": 42.9, "g": 43}, {"w": "com", "t0": 42.9, "t1": 43.06, "g": 44}, {"w": "a", "t0": 43.06, "t1": 43.18, "g": 44}, {"w": "delas.", "t0": 43.18, "t1": 43.56, "g": 44}, {"w": "Algumas", "t0": 43.9, "t1": 44.48, "g": 45}, {"w": "andam", "t0": 44.48, "t1": 44.72, "g": 45}, {"w": "de", "t0": 44.72, "t1": 44.9, "g": 45}, {"w": "um", "t0": 44.9, "t1": 45.02, "g": 46}, {"w": "lado", "t0": 45.02, "t1": 45.26, "g": 46}, {"w": "pro", "t0": 45.26, "t1": 45.48, "g": 46}, {"w": "outro", "t0": 45.6, "t1": 45.8, "g": 47}, {"w": "no", "t0": 45.8, "t1": 45.96, "g": 47}, {"w": "quarto…", "t0": 45.96, "t1": 46.34, "g": 47}, {"w": "por", "t0": 46.64, "t1": 46.9, "g": 48}, {"w": "horas.", "t0": 46.9, "t1": 47.26, "g": 48}, {"w": "Repetem", "t0": 47.72, "t1": 48.14, "g": 49}, {"w": "a", "t0": 48.14, "t1": 48.3, "g": 49}, {"w": "mesma", "t0": 48.3, "t1": 48.62, "g": 49}, {"w": "música", "t0": 48.62, "t1": 49.12, "g": 50}, {"w": "dez,", "t0": 49.12, "t1": 49.6, "g": 50}, {"w": "vinte,", "t0": 49.84, "t1": 50.24, "g": 51}, {"w": "trinta", "t0": 50.54, "t1": 50.78, "g": 52}, {"w": "vezes…", "t0": 50.78, "t1": 51.26, "g": 52}, {"w": "porque", "t0": 51.62, "t1": 51.92, "g": 53}, {"w": "cada", "t0": 51.92, "t1": 52.24, "g": 53}, {"w": "vez", "t0": 52.24, "t1": 52.56, "g": 53}, {"w": "que", "t0": 52.56, "t1": 52.7, "g": 54}, {"w": "ela", "t0": 52.7, "t1": 52.8, "g": 54}, {"w": "recomeça,", "t0": 52.8, "t1": 53.42, "g": 54}, {"w": "dá", "t0": 53.58, "t1": 53.76, "g": 55}, {"w": "pra", "t0": 53.76, "t1": 53.9, "g": 55}, {"w": "mudar", "t0": 53.9, "t1": 54.22, "g": 55}, {"w": "o", "t0": 54.22, "t1": 54.4, "g": 56}, {"w": "que", "t0": 54.4, "t1": 54.5, "g": 56}, {"w": "acontece", "t0": 54.44, "t1": 54.84, "g": 56}, {"w": "na", "t0": 54.84, "t1": 55.06, "g": 57}, {"w": "cena.", "t0": 55.06, "t1": 55.38, "g": 57}, {"w": "Pra", "t0": 55.7, "t1": 55.84, "g": 58}, {"w": "algumas,", "t0": 55.84, "t1": 56.22, "g": 58}, {"w": "é", "t0": 56.66, "t1": 56.82, "g": 59}, {"w": "o", "t0": 56.82, "t1": 56.92, "g": 59}, {"w": "jeito", "t0": 56.92, "t1": 57.14, "g": 59}, {"w": "de", "t0": 57.14, "t1": 57.36, "g": 60}, {"w": "viver", "t0": 57.36, "t1": 57.6, "g": 60}, {"w": "o", "t0": 57.6, "t1": 57.76, "g": 60}, {"w": "final", "t0": 57.76, "t1": 58.08, "g": 61}, {"w": "que", "t0": 58.08, "t1": 58.32, "g": 61}, {"w": "nunca", "t0": 58.32, "t1": 58.68, "g": 61}, {"w": "tiveram.", "t0": 58.68, "t1": 59.28, "g": 62}, {"w": "Pra", "t0": 59.58, "t1": 59.7, "g": 63}, {"w": "outras,", "t0": 59.7, "t1": 60.04, "g": 63}, {"w": "é", "t0": 60.46, "t1": 60.62, "g": 64}, {"w": "o", "t0": 60.62, "t1": 60.72, "g": 64}, {"w": "carinho…", "t0": 60.72, "t1": 61.18, "g": 64}, {"w": "e", "t0": 61.18, "t1": 61.56, "g": 65}, {"w": "a", "t0": 61.56, "t1": 61.66, "g": 65}, {"w": "intimidade…", "t0": 61.64, "t1": 62.32, "g": 65}, {"w": "que", "t0": 62.32, "t1": 62.68, "g": 66}, {"w": "faltaram", "t0": 62.68, "t1": 63.18, "g": 66}, {"w": "na", "t0": 63.18, "t1": 63.34, "g": 66}, {"w": "vida", "t0": 63.34, "t1": 63.48, "g": 67}, {"w": "real.", "t0": 63.48, "t1": 63.86, "g": 67}, {"w": "E", "t0": 64.28, "t1": 64.38, "g": 68}, {"w": "com", "t0": 64.3, "t1": 64.46, "g": 68}, {"w": "o", "t0": 64.46, "t1": 64.6, "g": 68}, {"w": "tempo,", "t0": 64.6, "t1": 64.94, "g": 69}, {"w": "elas", "t0": 65.24, "t1": 65.44, "g": 70}, {"w": "ficam", "t0": 65.44, "t1": 65.8, "g": 70}, {"w": "tão", "t0": 65.8, "t1": 66.12, "g": 70}, {"w": "presas", "t0": 66.12, "t1": 66.68, "g": 71}, {"w": "nessas", "t0": 66.68, "t1": 67.06, "g": 71}, {"w": "vidas", "t0": 67.06, "t1": 67.32, "g": 71}, {"w": "imaginárias…", "t0": 67.32, "t1": 68.0, "g": 72}, {"w": "que", "t0": 68.0, "t1": 68.46, "g": 73}, {"w": "passam", "t0": 68.46, "t1": 68.78, "g": 73}, {"w": "correndo", "t0": 68.78, "t1": 69.28, "g": 73}, {"w": "pelos", "t0": 69.28, "t1": 69.56, "g": 74}, {"w": "momentos", "t0": 69.56, "t1": 69.9, "g": 74}, {"w": "reais,", "t0": 69.9, "t1": 70.32, "g": 74}, {"w": "só", "t0": 70.32, "t1": 70.98, "g": 75}, {"w": "pra", "t0": 70.98, "t1": 71.12, "g": 75}, {"w": "poder", "t0": 71.12, "t1": 71.44, "g": 75}, {"w": "voltar", "t0": 71.44, "t1": 71.72, "g": 76}, {"w": "pra", "t0": 71.72, "t1": 71.94, "g": 76}, {"w": "lá.", "t0": 71.94, "t1": 72.18, "g": 76}, {"w": "Até", "t0": 72.42, "t1": 72.7, "g": 77}, {"w": "que", "t0": 72.7, "t1": 72.86, "g": 77}, {"w": "tiram", "t0": 72.86, "t1": 73.2, "g": 77}, {"w": "os", "t0": 73.2, "t1": 73.38, "g": 78}, {"w": "fones…", "t0": 73.38, "t1": 73.7, "g": 78}, {"w": "e", "t0": 73.7, "t1": 74.34, "g": 79}, {"w": "lembram", "t0": 74.34, "t1": 74.7, "g": 79}, {"w": "que", "t0": 74.7, "t1": 74.84, "g": 79}, {"w": "aqueles", "t0": 74.84, "t1": 75.1, "g": 80}, {"w": "momentos,", "t0": 75.1, "t1": 75.68, "g": 80}, {"w": "que", "t0": 75.68, "t1": 76.12, "g": 81}, {"w": "levaram", "t0": 76.12, "t1": 76.54, "g": 81}, {"w": "horas", "t0": 76.54, "t1": 76.86, "g": 81}, {"w": "imaginando…", "t0": 76.86, "t1": 77.64, "g": 82}, {"w": "nunca", "t0": 77.64, "t1": 78.22, "g": 83}, {"w": "aconteceram.", "t0": 78.22, "t1": 78.98, "g": 83}, {"w": "Mas", "t0": 78.98, "t1": 79.4, "g": 84}, {"w": "o", "t0": 79.4, "t1": 79.56, "g": 84}, {"w": "que", "t0": 79.56, "t1": 79.66, "g": 84}, {"w": "mais", "t0": 79.62, "t1": 79.92, "g": 85}, {"w": "faz", "t0": 79.92, "t1": 80.12, "g": 85}, {"w": "falta", "t0": 80.12, "t1": 80.62, "g": 85}, {"w": "não", "t0": 80.62, "t1": 81.04, "g": 86}, {"w": "é", "t0": 81.04, "t1": 81.22, "g": 86}, {"w": "o", "t0": 81.22, "t1": 81.32, "g": 86}, {"w": "mundo", "t0": 81.32, "t1": 81.52, "g": 87}, {"w": "imaginário.", "t0": 81.52, "t1": 82.2, "g": 87}, {"w": "É", "t0": 82.4, "t1": 82.58, "g": 88}, {"w": "a", "t0": 82.58, "t1": 82.68, "g": 88}, {"w": "pessoa", "t0": 82.66, "t1": 83.14, "g": 88}, {"w": "que", "t0": 83.14, "t1": 83.38, "g": 89}, {"w": "elas", "t0": 83.38, "t1": 83.56, "g": 89}, {"w": "finalmente", "t0": 83.56, "t1": 84.22, "g": 89}, {"w": "conseguem", "t0": 84.22, "t1": 84.92, "g": 90}, {"w": "ser…", "t0": 84.92, "t1": 85.28, "g": 90}, {"w": "quando", "t0": 85.28, "t1": 85.72, "g": 91}, {"w": "estão", "t0": 85.72, "t1": 86.02, "g": 91}, {"w": "lá", "t0": 86.02, "t1": 86.18, "g": 91}, {"w": "dentro.", "t0": 86.18, "t1": 86.48, "g": 92}, {"w": "Espero", "t0": 86.8, "t1": 87.14, "g": 93}, {"w": "que", "t0": 87.14, "t1": 87.36, "g": 93}, {"w": "isso", "t0": 87.36, "t1": 87.52, "g": 93}, {"w": "te", "t0": 87.52, "t1": 87.66, "g": 94}, {"w": "ajude.", "t0": 87.66, "t1": 88.04, "g": 94}];
+
+// Core: math, easing, colours, shape helpers. Canvas 1080×1920, world units = pixels at zoom 1.
+const W = 1080, H = 1920, FPS = 30;
+let ctx, cv;
+const PI = Math.PI, TAU = PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const inv = (a, b, x) => clamp((x - a) / (b - a));
+const ease = (k) => (k = clamp(k), k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eo = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const ei = (k) => Math.pow(clamp(k), 3);
+const back = (k) => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const spring = (k, f = 3.2, d = 5) => { k = Math.max(0, k); return 1 - Math.exp(-d * k) * Math.cos(f * TAU * k * 0.5); };
+const D = (deg) => deg * PI / 180;
+function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function noise1(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u) * 2 - 1; }
+// colours
+function hx(c) { c = c.replace('#', ''); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+function mix(a, b, k) { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); }
+function rgba(c, a) { const A = hx(c); return `rgba(${A[0]},${A[1]},${A[2]},${a})`; }
+const shade = (c, k) => mix(c, '#0b0716', k);      // darker, towards the night purple-black
+const tint = (c, k) => mix(c, '#ffffff', k);
+// palette (night purple, like the reference)
+const PAL = {
+  ink: '#0e0a1c', night: '#1a1430', night2: '#241b3f', wall: '#2c2346', wall2: '#3a2f58', floor: '#2a1f33', floor2: '#3b2b3d',
+  wood: '#5a3e3c', wood2: '#704d47', glow: '#b48cff', glow2: '#d9c4ff', glowDeep: '#7a4dff', warm: '#ffc27a', warm2: '#ffdca8',
+  moon: '#e8e2ff', city: '#ffd27e', skyDusk1: '#3b2a5c', skyDusk2: '#c47a8f', skyDusk3: '#f2b48a',
+};
+// shapes
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function fillRR(x, y, w, h, r, c) { rr(x, y, w, h, r); ctx.fillStyle = c; ctx.fill(); }
+function rect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); }
+function circ(x, y, r, c) { ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, r), 0, TAU); ctx.fillStyle = c; ctx.fill(); }
+function ell(x, y, rx, ry, c, rot = 0) { ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, TAU); ctx.fillStyle = c; ctx.fill(); }
+function poly(pts, c) { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+function lg(x0, y0, x1, y1, stops) { const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(([k, c]) => g.addColorStop(k, c)); return g; }
+function rg(x, y, r0, r1, stops) { const g = ctx.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([k, c]) => g.addColorStop(k, c)); return g; }
+function vgrad(x, y, w, h, c0, c1) { ctx.fillStyle = lg(0, y, 0, y + h, [[0, c0], [1, c1]]); ctx.fillRect(x, y, w, h); }
+// soft light pool
+function glowAt(x, y, r, c, a = 0.5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(x, y, 0, r, [[0, rgba(c, a)], [0.4, rgba(c, a * 0.35)], [1, rgba(c, 0)]]); ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); }
+function darkPool(x, y, rx, ry, a = 0.35) { ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); ctx.fillStyle = rg(0, 0, 0, rx, [[0, `rgba(5,3,12,${a})`], [1, 'rgba(5,3,12,0)']]); ctx.fillRect(-rx, -rx, 2 * rx, 2 * rx); ctx.restore(); }
+// tapered limb with round ends a→b, widths w1→w2
+function limb(ax, ay, bx, by, w1, w2, c) {
+  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 0.01, ang = Math.atan2(dy, dx);
+  const r1 = w1 / 2, r2 = w2 / 2, s = Math.asin(clamp((r1 - r2) / L, -1, 1));
+  ctx.beginPath();
+  ctx.arc(ax, ay, r1, ang + PI / 2 + s, ang - PI / 2 - s);
+  ctx.arc(bx, by, r2, ang - PI / 2 - s, ang + PI / 2 + s);
+  ctx.closePath(); ctx.fillStyle = c; ctx.fill();
+}
+// offscreen layers (for glow figures)
+const LAYERS = {};
+function layer(name) { let c = LAYERS[name]; if (!c) { c = document.createElement('canvas'); c.width = W; c.height = H; LAYERS[name] = c; } const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); return c; }
+function withCtx(c2, fn) { const old = ctx; ctx = c2; try { fn(); } finally { ctx = old; } }
+
+// Flat-vector person in profile (realistic ~7.5-head proportions, curves, tapered limbs, hair with secondary motion).
+// Local units: height ≈ 1000, hip at (0,0), y down. Angles in radians from straight down, positive = forward (facing).
+const BODY = { thigh: 240, shin: 222, upper: 172, fore: 150, torso: 300, neck: 40, ankle: 18 };
+const POSE0 = { lean: 0, head: 0, hN: 0, kN: 0, hF: 0, kF: 0, sN: 0.05, eN: 0.12, sF: -0.05, eF: 0.12, fist: 0 };
+function P(o) { return Object.assign({}, POSE0, o); }
+function mixPose(a, b, k) { const o = {}; for (const key in POSE0) o[key] = lerp(a[key] ?? POSE0[key], b[key] ?? POSE0[key], k); return o; }
+// keyed pose timeline: [[t, pose, easeFn?], ...]
+function poseAt(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, p0] = keys[i], [t1, p1, e] = keys[i + 1];
+    if (t < t1) { const k = (t - t0) / (t1 - t0); return mixPose(p0, p1, (e || ease)(k)); }
+  }
+  return keys[keys.length - 1][1];
+}
+// named poses
+const PS = {
+  stand: P({}),
+  standRelax: P({ sN: 0.08, eN: 0.25, sF: -0.06, eF: 0.2, hF: 0.06, kF: 0.12 }),
+  tired: P({ lean: 0.12, head: 0.32, sN: 0.02, eN: 0.05, sF: 0.0, eF: 0.05 }),
+  sitChair: P({ hN: 1.5, kN: 1.45, hF: 1.42, kF: 1.35, sN: 0.55, eN: 0.95, sF: 0.5, eF: 1.0, lean: 0.08 }),
+  sitType: P({ hN: 1.5, kN: 1.4, hF: 1.45, kF: 1.3, sN: 0.75, eN: 0.85, sF: 0.7, eF: 0.9, lean: 0.14, head: 0.05 }),
+  sitChin: P({ hN: 1.5, kN: 1.4, hF: 1.45, kF: 1.3, sN: 0.55, eN: 2.55, sF: 0.7, eF: 0.9, lean: 0.2, head: -0.12 }),
+  sitSlump: P({ hN: 1.45, kN: 1.5, hF: 1.4, kF: 1.45, sN: 0.25, eN: 0.6, sF: 0.2, eF: 0.6, lean: 0.35, head: 0.4 }),
+  sitHeadDesk: P({ hN: 1.5, kN: 1.4, hF: 1.45, kF: 1.35, sN: 1.25, eN: 1.6, sF: 1.2, eF: 1.7, lean: 0.95, head: 0.5 }),
+  sitPhone: P({ hN: 1.5, kN: 1.45, hF: 1.42, kF: 1.35, sN: 0.35, eN: 1.75, sF: 0.3, eF: 1.6, lean: 0.12, head: 0.38 }),
+  sitRub: P({ hN: 1.5, kN: 1.45, hF: 1.42, kF: 1.35, sN: 0.85, eN: 2.45, sF: 0.8, eF: 2.4, lean: 0.25, head: 0.25 }),
+  sitWindow: P({ hN: 1.5, kN: 1.5, hF: 1.45, kF: 1.45, sN: 0.4, eN: 1.1, sF: 0.35, eF: 1.2, lean: -0.05, head: -0.1 }),
+  sitHug: P({ hN: 1.5, kN: 1.5, hF: 1.45, kF: 1.45, sN: 0.35, eN: 1.5, sF: 0.6, eF: 1.3, lean: -0.12, head: -0.25 }),
+  phoneLook: P({ sN: 0.35, eN: 1.8, sF: 0.25, eF: 1.75, head: 0.38, lean: 0.05 }),
+  phoneOne: P({ sN: 0.3, eN: 1.85, sF: -0.05, eF: 0.15, head: 0.35, lean: 0.04 }),
+  touchEar: P({ sN: 0.25, eN: 2.65, sF: -0.05, eF: 0.15, head: -0.05 }),
+  bothEars: P({ sN: 0.3, eN: 2.7, sF: 0.25, eF: 2.6, head: -0.08 }),
+  holdUp: P({ sN: 0.4, eN: 0.0, sF: 0.0, eF: 0.15 }),
+  touchMirror: P({ sN: 1.45, eN: 0.25, sF: 0.0, eF: 0.15, lean: 0.05 }),
+  toast: P({ sN: 1.1, eN: 1.3, sF: 0.1, eF: 0.4, head: -0.1, lean: -0.05 }),
+  laugh: P({ sN: 0.4, eN: 1.4, sF: 0.3, eF: 1.5, head: -0.3, lean: -0.12 }),
+  wave: P({ sN: 2.4, eN: 0.6, sF: 0.0, eF: 0.2, head: -0.05 }),
+  armsOpen: P({ sN: 1.2, eN: 0.25, sF: 1.0, eF: 0.3, head: -0.25, lean: -0.08 }),
+  dance1: P({ sN: 2.7, eN: 0.35, sF: 1.6, eF: 0.9, hN: 0.35, kN: 0.5, hF: -0.1, kF: 0.1, lean: -0.1, head: -0.2 }),
+  dance2: P({ sN: 1.0, eN: 1.6, sF: 2.6, eF: 0.4, hN: -0.1, kN: 0.15, hF: 0.4, kF: 0.6, lean: 0.06, head: 0.1 }),
+  sing: P({ sN: 0.9, eN: 1.9, sF: 1.9, eF: 0.3, head: -0.35, lean: -0.1 }),
+  kneel: P({ hN: 1.45, kN: 1.5, hF: -0.35, kF: 2.6, sN: 0.9, eN: 0.6, sF: 0.6, eF: 0.8, lean: 0.05, head: -0.15 }),
+  lieSide: P({ hN: 0.55, kN: 0.9, hF: 0.45, kF: 0.8, sN: 1.1, eN: 1.2, sF: 0.9, eF: 1.5, lean: 0, head: 0.05 }),
+  lieBack: P({ hN: 0.05, kN: 0.1, hF: 0.15, kF: 0.35, sN: 0.15, eN: 0.3, sF: 0.1, eF: 0.5, head: -0.1 }),
+  bench: P({ hN: 1.45, kN: 1.35, hF: 1.4, kF: 1.3, sN: 0.45, eN: 0.9, sF: 0.4, eF: 0.95, lean: 0.25, head: 0.35 }),
+};
+function walkPose(ph, amp = 1, run = 0) {
+  const s = Math.sin(ph), c = Math.cos(ph), a = amp * (0.42 + run * 0.25);
+  return P({
+    hN: a * s, kN: Math.max(0, -c) * (0.75 + run * 0.6) * amp + 0.06, hF: -a * s, kF: Math.max(0, c) * (0.75 + run * 0.6) * amp + 0.06,
+    sN: -0.38 * s * amp * (1 + run), eN: 0.3 + 0.2 * amp + run * 0.9, sF: 0.38 * s * amp * (1 + run), eF: 0.3 + 0.2 * amp + run * 0.9,
+    lean: 0.04 + run * 0.2, head: 0.02,
+  });
+}
+// characters
+const CAST = {
+  bia: { skin: '#e7b393', hair: '#3a2420', hairHi: '#5b3a30', top: '#e48a62', top2: '#c9714f', pants: '#2f3550', shoes: '#ece6f2', phones: 1, long: 1, fem: 1, bun: 0 },
+  biaHome: { skin: '#e7b393', hair: '#3a2420', hairHi: '#5b3a30', top: '#b9a7d9', top2: '#9c8bbd', pants: '#4b3f6b', shoes: '#d6cbe6', phones: 1, long: 1, fem: 1 },
+  biaWork: { skin: '#e7b393', hair: '#3a2420', hairHi: '#5b3a30', top: '#f0c34e', top2: '#d4a73a', pants: '#2b2f45', shoes: '#2a2230', phones: 0, long: 1, fem: 1 },
+  biaBed: { skin: '#e7b393', hair: '#3a2420', hairHi: '#5b3a30', top: '#c6b2e8', top2: '#a893cf', pants: '#c6b2e8', shoes: '#e7b393', phones: 1, long: 1, fem: 1, bare: 1 },
+  leo: { skin: '#a8724f', hair: '#1d1512', hairHi: '#33241d', top: '#6c8fd8', top2: '#5574b8', pants: '#3a3340', shoes: '#f2efe9', fem: 0, short: 1, beard: 1 },
+  caio: { skin: '#f0c7a6', hair: '#c79a5b', hairHi: '#dcb57a', top: '#d9585c', top2: '#b9474b', pants: '#2b3a4a', shoes: '#3a2a2a', fem: 0, short: 1 },
+  lara: { skin: '#7a4c35', hair: '#160e0c', hairHi: '#2b1c16', top: '#4fb39a', top2: '#3e927e', pants: '#2c2240', shoes: '#f0e9f5', fem: 1, curly: 1 },
+  nina: { skin: '#f3d0b5', hair: '#a54b3a', hairHi: '#c96a52', top: '#f2e6d8', top2: '#d8c8b6', pants: '#5a4a7a', shoes: '#2a2230', fem: 1, long: 1, bun: 1 },
+  ze: { skin: '#c48b66', hair: '#5a5560', hairHi: '#78727e', top: '#7a6a5a', top2: '#64574a', pants: '#2e2a36', shoes: '#1f1a22', fem: 0, short: 1, beard: 1, old: 1 },
+  ana2: { skin: '#d9a07d', hair: '#2a1c18', hairHi: '#43302a', top: '#6a5acd', top2: '#5747ad', pants: '#262033', shoes: '#ece6f2', fem: 1, long: 1 },
+  boss: { skin: '#e2b08e', hair: '#2a2420', hairHi: '#443a34', top: '#3c4660', top2: '#2f374c', pants: '#2a2e3c', shoes: '#141018', fem: 0, short: 1, tie: 1 },
+};
+const GHOST = { skin: '#e6d8ff', hair: '#b996ff', hairHi: '#d4bfff', top: '#cdb6ff', top2: '#b59bf5', pants: '#a688f0', shoes: '#e9ddff', ghost: 1 };
+function ghostOf(c) { return Object.assign({}, c, GHOST, { phones: c.phones && 0 }); }
+
+// draw person. o: {x, y (ground or hip), scale (px per 1000 units), f (±1), pose, t, mode:'stand'|'hip', rot, blink, mouth, eyes, phone, hairWind}
+function drawPerson(c, o) {
+  const p = o.pose, f = o.f || 1, s = (o.scale || 600) / 1000, t = o.t || 0;
+  const dir = (a) => [f * Math.sin(a), Math.cos(a)];
+  // leg chains in local units (hip at 0,0)
+  const leg = (hA, kA) => { const [ax, ay] = dir(hA), [bx, by] = dir(hA - kA); const knee = [ax * BODY.thigh, ay * BODY.thigh]; const ank = [knee[0] + bx * BODY.shin, knee[1] + by * BODY.shin]; return { knee, ank, shinA: hA - kA }; };
+  const LN = leg(p.hN, p.kN), LF = leg(p.hF, p.kF);
+  let hipY = 0;
+  if ((o.mode || 'stand') === 'stand') hipY = -(Math.max(LN.ank[1], LF.ank[1]) + BODY.ankle);
+  ctx.save();
+  ctx.translate(o.x, o.y); ctx.scale(s, s);
+  if (o.rot) ctx.rotate(o.rot);
+  ctx.translate(0, hipY);
+  const [tx, ty] = [f * Math.sin(p.lean), -Math.cos(p.lean)];
+  const neck = [tx * BODY.torso, ty * BODY.torso];
+  const sh = [tx * (BODY.torso - 22), ty * (BODY.torso - 22)];
+  const arm = (sA, eA, side) => { const a = sA + p.lean * 0.6, [ax, ay] = dir(a), [bx, by] = dir(a + eA); const o2 = side * 6; const S = [sh[0] + o2 * f, sh[1]]; const el = [S[0] + ax * BODY.upper, S[1] + ay * BODY.upper]; const wr = [el[0] + bx * BODY.fore, el[1] + by * BODY.fore]; return { S, el, wr, foreA: a + eA }; };
+  const AN = arm(p.sN, p.eN, 1), AF = arm(p.sF, p.eF, -1);
+  const headA = p.lean + p.head;
+  const hc = [neck[0] + f * Math.sin(p.lean) * BODY.neck + f * Math.sin(headA) * 62, neck[1] - Math.cos(p.lean) * BODY.neck - Math.cos(headA) * 62];
+  const g = c.ghost;
+  const far = (col) => (g ? mix(col, '#8f6be0', 0.25) : shade(col, 0.28));
+  const sway = (o.hairWind || 0) + Math.sin(t * 2.1) * 0.04 + noise1(t * 0.9 + 3) * 0.05;
+  // --- back hair (behind everything)
+  if (c.long && !c.bun) drawLongHairBack(c, hc, headA, f, sway, p);
+  if (c.curly) { for (let i = 0; i < 9; i++) { const a = -2.6 + i * 0.42; circ(hc[0] - f * 20 + Math.cos(a) * 70, hc[1] + Math.sin(a) * 66 - 4, 34, c.hair); } }
+  // --- far arm & leg
+  drawLeg(LF, c, far, true); drawArm(AF, c, far, true, o, f);
+  // --- torso + near leg
+  drawLeg(LN, c, (x) => x, false);
+  drawTorso(c, neck, p, f);
+  // --- head
+  drawHead(c, hc, headA, f, o, t, sway);
+  // --- near arm (front)
+  drawArm(AN, c, (x) => x, false, o, f);
+  ctx.restore();
+  // world positions of hands for props
+  const toW = (pt) => { let x = pt[0], y = pt[1] + hipY; if (o.rot) { const cs = Math.cos(o.rot), sn = Math.sin(o.rot); [x, y] = [x * cs - y * sn, x * sn + y * cs]; } return [o.x + x * s, o.y + y * s]; };
+  return { handN: toW(AN.wr), handF: toW(AF.wr), head: toW(hc), neck: toW(neck), hip: toW([0, 0]) };
+}
+function drawLeg(L, c, col, isFar) {
+  // pants: thigh + shin
+  const pc = col(c.pants);
+  if (c.bare) { limb(0, 0, L.knee[0], L.knee[1], 92, 66, pc); limb(L.knee[0], L.knee[1], L.ank[0], L.ank[1], 64, 40, col(c.skin)); }
+  else { limb(0, 0, L.knee[0], L.knee[1], 96, 70, pc); limb(L.knee[0], L.knee[1], L.ank[0], L.ank[1], 68, 50, pc); }
+  // shoe
+  const sc = col(c.shoes);
+  const toeX = L.ank[0] + (c.bare ? 52 : 64) * dirSign(), toeY = L.ank[1] + 16;
+  ctx.beginPath(); ctx.moveTo(L.ank[0] - 26 * dirSign(), L.ank[1] - 14); ctx.quadraticCurveTo(L.ank[0] - 34 * dirSign(), L.ank[1] + 24, L.ank[0] - 14 * dirSign(), L.ank[1] + 26);
+  ctx.lineTo(toeX, toeY + 10); ctx.quadraticCurveTo(toeX + 14 * dirSign(), toeY - 2, toeX - 8 * dirSign(), toeY - 18); ctx.lineTo(L.ank[0] + 10 * dirSign(), L.ank[1] - 18); ctx.closePath();
+  ctx.fillStyle = c.bare ? col(c.skin) : sc; ctx.fill();
+  if (!c.bare && !c.ghost) limb(L.ank[0] - 30 * dirSign(), L.ank[1] + 24, toeX + 4 * dirSign(), toeY + 8, 8, 8, shade(sc, 0.3));
+}
+let _DIRS = 1; function dirSign() { return _DIRS; }
+function drawArm(A, c, col, isFar, o, f) {
+  const tc = col(c.top), tc2 = col(c.top2), sk = col(c.skin);
+  limb(A.S[0], A.S[1], A.el[0], A.el[1], c.fem ? 58 : 66, c.fem ? 48 : 54, tc);
+  limb(A.el[0], A.el[1], A.wr[0] - (A.wr[0] - A.el[0]) * 0.12, A.wr[1] - (A.wr[1] - A.el[1]) * 0.12, c.fem ? 48 : 54, c.fem ? 42 : 46, tc2);
+  // hand
+  const ang = A.foreA; const hx2 = A.wr[0] + f * Math.sin(ang) * 26, hy2 = A.wr[1] + Math.cos(ang) * 26;
+  limb(A.wr[0] - f * Math.sin(ang) * 10, A.wr[1] - Math.cos(ang) * 10, hx2, hy2, c.fem ? 34 : 38, c.fem ? 26 : 30, sk);
+  ell(A.wr[0] + f * Math.sin(ang) * 12 + f * Math.cos(ang) * 8, A.wr[1] + Math.cos(ang) * 12 - Math.sin(ang) * 8, 12, 9, sk, -f * ang);
+  // cuff
+  limb(A.wr[0] - f * Math.sin(ang) * 30, A.wr[1] - Math.cos(ang) * 30, A.wr[0] - f * Math.sin(ang) * 14, A.wr[1] - Math.cos(ang) * 14, c.fem ? 46 : 52, c.fem ? 46 : 52, shade(tc2, 0.1));
+  if (!isFar && o.phone && o.phone.hand !== 'far') drawPhoneInHand(hx2, hy2, ang, f, o.phone);
+  if (isFar && o.phone && o.phone.hand === 'far') drawPhoneInHand(hx2, hy2, ang, f, o.phone);
+  if (!isFar && o.glass) drawGlass(hx2, hy2 - 10, o.glass);
+}
+function drawPhoneInHand(x, y, ang, f, ph) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-f * ang + (ph.tilt || 0) + f * 0.9);
+  fillRR(-16, -40, 32, 62, 7, '#1b1626');
+  fillRR(-13, -36, 26, 54, 5, ph.lit === 0 ? '#2b2440' : '#cfc0ff');
+  if (ph.lit !== 0) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(0, -8, 0, 140, [[0, 'rgba(190,170,255,0.35)'], [1, 'rgba(190,170,255,0)']]); ctx.fillRect(-140, -150, 280, 280); }
+  ctx.restore();
+}
+function drawGlass(x, y, g) {
+  ctx.save(); ctx.translate(x, y);
+  poly([-18, -50, 18, -50, 14, 14, -14, 14], 'rgba(230,220,255,0.35)');
+  poly([-16, -26, 16, -26, 13, 12, -13, 12], g.c || '#f2b632');
+  rect(-16, -30, 32, 6, '#fff7e0');
+  ctx.restore();
+}
+function drawTorso(c, neck, p, f) {
+  // body outline along torso axis: front/back offsets (units) at fractions u
+  const ax = neck[0], ay = neck[1];
+  const L = Math.hypot(ax, ay), ux = ax / L, uy = ay / L, nx = -uy * f, ny = ux * f; // n points "forward"
+  const fr = c.fem ? [[0, 62], [0.18, 58], [0.42, 48], [0.66, 74], [0.82, 66], [1, 34]] : [[0, 60], [0.2, 58], [0.45, 60], [0.7, 68], [0.86, 62], [1, 38]];
+  const bk = c.fem ? [[0, 70], [0.2, 58], [0.45, 46], [0.7, 56], [0.9, 52], [1, 34]] : [[0, 62], [0.25, 56], [0.5, 56], [0.75, 62], [0.92, 56], [1, 38]];
+  const pt = (u, d, side) => [ux * L * u + nx * d * side, uy * L * u + ny * d * side];
+  const path = () => {
+    ctx.beginPath();
+    const F = fr.map(([u, d]) => pt(u, d, 1)), B = bk.map(([u, d]) => pt(u, d, -1)).reverse();
+    const all = [...F, ...B];
+    ctx.moveTo(all[0][0], all[0][1]);
+    for (let i = 1; i < all.length; i++) { const a = all[i - 1], b = all[i]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+    ctx.closePath();
+  };
+  // pants hip block
+  if (!c.bare) { ctx.save(); path(); ctx.clip(); ctx.fillStyle = c.pants; ctx.fillRect(-300, -60, 600, 200); ctx.restore(); }
+  // top (sweater) – covers from slightly below hip
+  ctx.save(); path(); ctx.clip();
+  ctx.fillStyle = c.top; ctx.fillRect(-400, -500, 800, 470 + (c.bare ? 120 : 0));
+  // hem
+  if (!c.bare) { ctx.fillStyle = c.top2; const h = pt(0.1, 0, 1); ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(Math.atan2(uy, ux) + PI / 2); ctx.fillRect(-120, -14, 240, 16); ctx.restore(); }
+  // soft shading: back side darker, top light
+  const b0 = pt(0.5, 70, -1), b1 = pt(0.5, 70, 1);
+  ctx.fillStyle = lg(b0[0], b0[1], b1[0], b1[1], [[0, rgba('#120a24', c.ghost ? 0.05 : 0.28)], [0.45, 'rgba(0,0,0,0)'], [1, rgba('#ffffff', c.ghost ? 0.1 : 0.06)]]);
+  ctx.fillRect(-400, -500, 800, 600);
+  if (c.tie && !c.ghost) { const a = pt(0.95, 34, 1), b = pt(0.45, 54, 1); limb(a[0], a[1], b[0], b[1], 14, 22, '#a33a3a'); }
+  // rib/knit lines on the sweater
+  if (!c.ghost) { ctx.strokeStyle = rgba('#000000', 0.07); ctx.lineWidth = 3; for (let u = 0.25; u < 0.9; u += 0.22) { const a = pt(u, 70, 1), b = pt(u + 0.04, 60, -1); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } }
+  ctx.restore();
+  // neck
+  const nk = pt(1, 0, 1); limb(nk[0] - nx * 6, nk[1] - ny * 6, nk[0] + ux * 46, nk[1] + uy * 46, 40, 36, c.skin);
+  // collar
+  limb(nk[0] - nx * 30, nk[1] - ny * 30, nk[0] + nx * 26, nk[1] + ny * 26, 18, 18, c.top2);
+}
+function drawLongHairBack(c, hc, ha, f, sway, p) {
+  // long hair falling behind the head down to the shoulder blades, with sway
+  const bx = hc[0] - f * 40, by = hc[1] - 30;
+  const len = 230, sw = sway * 120 - f * 10 + Math.sin(p.lean) * -40 * f;
+  ctx.beginPath();
+  ctx.moveTo(hc[0] + f * 30, hc[1] - 70);
+  ctx.quadraticCurveTo(bx - f * 95, by - 40, bx - f * 78 + sw * 0.4, by + len * 0.45);
+  ctx.quadraticCurveTo(bx - f * 66 + sw, by + len * 0.9, bx - f * 30 + sw, by + len);
+  ctx.quadraticCurveTo(bx + f * 10 + sw * 0.6, by + len * 0.7, bx + f * 26, by + len * 0.2);
+  ctx.lineTo(hc[0] + f * 10, hc[1] + 10);
+  ctx.closePath(); ctx.fillStyle = c.hair; ctx.fill();
+  // strand highlight
+  ctx.strokeStyle = c.hairHi; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(bx - f * 52, by + 10); ctx.quadraticCurveTo(bx - f * 66 + sw * 0.6, by + len * 0.55, bx - f * 40 + sw, by + len * 0.85); ctx.stroke();
+}
+function drawHead(c, hc, ha, f, o, t, sway) {
+  ctx.save(); ctx.translate(hc[0], hc[1]); ctx.rotate(f * ha * 0.85); ctx.scale(f, 1);
+  const sk = c.skin;
+  // skull + jaw (facing +x)
+  ell(-4, -6, 60, 70, sk);
+  ctx.beginPath(); ctx.moveTo(-30, 30); ctx.quadraticCurveTo(-6, 72, 30, 64); ctx.quadraticCurveTo(52, 58, 56, 40); ctx.lineTo(58, 10); ctx.lineTo(-10, 0); ctx.closePath(); ctx.fillStyle = sk; ctx.fill();
+  // nose & lips profile
+  ctx.beginPath(); ctx.moveTo(52, -14); ctx.quadraticCurveTo(72, 10, 68, 16); ctx.quadraticCurveTo(64, 20, 56, 20); ctx.closePath(); ctx.fill();
+  if (!c.ghost) {
+    // cheek
+    circ(30, 26, 14, rgba('#ff7d7d', 0.16));
+    // eye
+    const bl = o.blink ?? (((t * 0.37 + (o.seed || 0)) % 1) > 0.965 ? 1 : 0);
+    const eyeC = '#1d1424';
+    if (o.eyes === 'closed' || bl) { ctx.strokeStyle = eyeC; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(36, -4, 9, 0.2, PI - 0.2); ctx.stroke(); }
+    else { ell(37, -6, 6.5, 8.5, eyeC); circ(39, -9, 2.2, '#ffffff'); ctx.strokeStyle = eyeC; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(30, -14); ctx.quadraticCurveTo(38, -17, 46, -13); ctx.stroke(); }
+    // brow
+    ctx.strokeStyle = shade(c.hair, 0.1); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(26, -26 + (o.browUp || 0)); ctx.quadraticCurveTo(38, -31 + (o.browUp || 0), 50, -26); ctx.stroke();
+    // mouth
+    ctx.strokeStyle = '#8a4a4a'; ctx.lineWidth = 3.5;
+    const m = o.mouth || 'neutral';
+    ctx.beginPath();
+    if (m === 'smile') { ctx.moveTo(44, 38); ctx.quadraticCurveTo(52, 44, 60, 36); }
+    else if (m === 'open') { ell(56, 40, 6, 7 + Math.abs(Math.sin(t * 12)) * 3, '#5a2a30'); }
+    else if (m === 'sad') { ctx.moveTo(46, 42); ctx.quadraticCurveTo(52, 37, 59, 41); }
+    else { ctx.moveTo(47, 39); ctx.lineTo(59, 39); }
+    ctx.stroke();
+    if (c.beard) { ctx.beginPath(); ctx.moveTo(-18, 26); ctx.quadraticCurveTo(-2, 76, 30, 68); ctx.quadraticCurveTo(54, 62, 58, 46); ctx.lineTo(44, 48); ctx.quadraticCurveTo(28, 56, 12, 40); ctx.closePath(); ctx.fillStyle = rgba(shade(c.hair, 0.1), 0.85); ctx.fill(); }
+    // ear
+    ell(-8, 4, 12, 16, shade(sk, 0.08));
+  }
+  // hair cap
+  ctx.fillStyle = c.hair;
+  ctx.beginPath();
+  if (c.short) { ctx.moveTo(-58, 14); ctx.quadraticCurveTo(-70, -60, -10, -78); ctx.quadraticCurveTo(46, -86, 58, -36); ctx.quadraticCurveTo(40, -44, 24, -40); ctx.quadraticCurveTo(-10, -36, -22, -10); ctx.quadraticCurveTo(-30, 8, -40, 22); ctx.closePath(); }
+  else { ctx.moveTo(-62, 40); ctx.quadraticCurveTo(-76, -64, -8, -80); ctx.quadraticCurveTo(52, -88, 60, -30); ctx.quadraticCurveTo(52, -14, 44, -20); ctx.quadraticCurveTo(30, -46, 4, -36); ctx.quadraticCurveTo(-18, -26, -24, 0); ctx.quadraticCurveTo(-30, 30, -50, 52); ctx.closePath(); }
+  ctx.fill();
+  if (c.bun) { circ(-50, -60, 32, c.hair); circ(-56, -66, 12, c.hairHi); }
+  ctx.strokeStyle = c.hairHi; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-40, -50); ctx.quadraticCurveTo(-4, -76, 36, -60); ctx.stroke();
+  // headphones
+  if (c.phones && !o.noPhones) {
+    const off = o.phonesOff || 0; // 0 on ears, 1 removed (lifted & down)
+    ctx.save(); ctx.translate(-off * 10, off * 90); ctx.rotate(off * 0.4);
+    ctx.strokeStyle = '#4a3a78'; ctx.lineWidth = 15; ctx.beginPath(); ctx.arc(-6, -6, 74, PI * 1.08, PI * 1.96); ctx.stroke();
+    ctx.strokeStyle = '#7d64c8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(-6, -6, 76, PI * 1.15, PI * 1.6); ctx.stroke();
+    fillRR(-34, -18, 46, 58, 18, '#3c2e66'); fillRR(-28, -12, 34, 46, 14, '#8f6be0');
+    const pulse = o.music ? 0.5 + 0.5 * Math.abs(Math.sin(t * 4.2)) : 0.3;
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(-11, 11, 0, 60, [[0, `rgba(190,150,255,${0.55 * pulse})`], [1, 'rgba(190,150,255,0)']]); ctx.fillRect(-80, -50, 140, 120);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+// Person with glow (imaginary): draws into a layer and composites additively with bloom
+function drawGhost(c, o, alpha = 1, bloom = 1) {
+  if (alpha <= 0.01) return;
+  const L = layer('ghost'); let r; const m = ctx.getTransform();
+  withCtx(L.getContext('2d'), () => { ctx.setTransform(m); r = drawPerson(ghostOf(c), o); });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = alpha * 0.9 * bloom; ctx.filter = 'blur(22px)'; ctx.drawImage(L, 0, 0);
+  ctx.globalAlpha = alpha * 0.45; ctx.filter = 'blur(4px)'; ctx.drawImage(L, 0, 0);
+  ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha * 0.55; ctx.drawImage(L, 0, 0);
+  ctx.restore();
+  return r;
+}
+// wrapper that keeps the foot direction sign consistent
+function person(c, o) { _DIRS = o.f || 1; return o.ghost ? drawGhost(c, o, o.alpha ?? 1, o.bloom ?? 1) : drawPerson(c, o); }
+
+// Sets (world coords ~ -300..1380 × -200..2100). Floor line usually y≈1520. Night-purple flat vector with soft light.
+function skyline(x0, x1, base, seed, col, litCol, lit = 0.35, t = 0, hMin = 160, hMax = 520, wMin = 70, wMax = 150) {
+  const r = rng(seed); let x = x0;
+  while (x < x1) {
+    const w = wMin + r() * (wMax - wMin), h = hMin + r() * (hMax - hMin);
+    rect(x, base - h, w, h + 2, col);
+    if (r() < 0.3) rect(x + w * 0.3, base - h - 40, w * 0.15, 40, col);
+    const cols = Math.max(2, Math.floor(w / 22)), rows = Math.floor(h / 30);
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+      const q = r(); if (q < lit) { const fl = 0.75 + 0.25 * Math.sin(t * 0.7 + i * 3 + j * 7 + seed); ctx.globalAlpha = fl; rect(x + 8 + i * (w - 16) / cols, base - h + 14 + j * 30, 9, 13, litCol); ctx.globalAlpha = 1; }
+    }
+    x += w + 4 + r() * 14;
+  }
+}
+function moon(x, y, r) { glowAt(x, y, r * 5, '#c8b8ff', 0.35); circ(x, y, r, PAL.moon); circ(x + r * 0.3, y - r * 0.2, r * 0.22, '#d7cff5'); circ(x - r * 0.35, y + r * 0.3, r * 0.15, '#d7cff5'); }
+function stars(x0, y0, w, h, n, seed, t) { const r = rng(seed); for (let i = 0; i < n; i++) { const a = 0.4 + 0.6 * Math.abs(Math.sin(t * (0.5 + r()) + i)); circ(x0 + r() * w, y0 + r() * h, 1.5 + r() * 2, `rgba(235,225,255,${a})`); } }
+function nightSky(x, y, w, h, t, seed = 3) { vgrad(x, y, w, h, '#120d26', '#3a2a63'); stars(x, y, w, h * 0.6, 40, seed, t); }
+function duskSky(x, y, w, h) { ctx.fillStyle = lg(0, y, 0, y + h, [[0, '#2e2152'], [0.45, '#7b4b86'], [0.75, '#d17f8a'], [1, '#f6b98a']]); ctx.fillRect(x, y, w, h); }
+function windowFrame(x, y, w, h, frameCol, inner) {
+  ctx.save(); rr(x, y, w, h, 6); ctx.clip(); inner(); ctx.restore();
+  ctx.strokeStyle = frameCol; ctx.lineWidth = 18; rr(x, y, w, h, 6); ctx.stroke();
+  ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h * 0.5); ctx.lineTo(x + w, y + h * 0.5); ctx.stroke();
+  rect(x - 26, y + h + 6, w + 52, 18, shade(frameCol, 0.2));
+}
+function floorBoards(y, col, col2, x0 = -400, x1 = 1500) {
+  vgrad(x0, y, x1 - x0, 700, col, shade(col, 0.35));
+  ctx.strokeStyle = rgba(col2, 0.35); ctx.lineWidth = 3;
+  for (let i = 0; i < 9; i++) { const yy = y + 12 + i * i * 9; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); }
+}
+function wallPaint(y0, y1, c0, c1, x0 = -400, x1 = 1500) { vgrad(x0, y0, x1 - x0, y1 - y0, c0, c1); }
+function lightShaft(pts, c = '#cdb8ff', a = 0.12) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const xs = pts.filter((_, i) => i % 2 === 0), ys = pts.filter((_, i) => i % 2 === 1); ctx.fillStyle = lg(0, Math.min(...ys), 0, Math.max(...ys), [[0, rgba(c, a)], [1, rgba(c, 0)]]); poly(pts, ctx.fillStyle); ctx.restore(); }
+function lamp(x, y, on = 1, t = 0, col = PAL.warm) {
+  rect(x - 4, y, 8, 120, '#3a2c3c'); ell(x, y + 122, 40, 9, '#2d2232');
+  poly([x - 50, y + 4, x + 50, y + 4, x + 30, y - 62, x - 30, y - 62], on ? tint(col, 0.35) : '#5a4a6a');
+  if (on) { glowAt(x, y - 10, 300, col, 0.42); glowAt(x, y, 90, '#fff1d6', 0.5); }
+}
+function plant(x, y, s = 1, col = '#3f6b5a') {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (let i = 0; i < 7; i++) { const a = -PI / 2 + (i - 3) * 0.32; ctx.save(); ctx.rotate(a + PI / 2); ell(0, -70, 20, 70, i % 2 ? col : shade(col, 0.2)); ctx.restore(); }
+  poly([-40, 0, 40, 0, 30, 70, -30, 70], '#b46a4e'); rect(-44, -6, 88, 14, '#c97b5c');
+  ctx.restore();
+}
+function frameArt(x, y, w, h, kind = 0, t = 0) {
+  fillRR(x - 8, y - 8, w + 16, h + 16, 4, '#2a1f38');
+  ctx.save(); rr(x, y, w, h, 2); ctx.clip();
+  if (kind === 0) { duskSky(x, y, w, h); circ(x + w * 0.62, y + h * 0.48, w * 0.14, '#ffe6c0'); rect(x, y + h * 0.66, w, h, '#3a2a50'); }
+  else if (kind === 1) { vgrad(x, y, w, h, '#3d6b8a', '#9cc3c8'); poly([x, y + h, x + w * 0.4, y + h * 0.35, x + w * 0.7, y + h], '#2e4a5e'); poly([x + w * 0.4, y + h, x + w * 0.75, y + h * 0.5, x + w, y + h], '#406a7a'); }
+  else { vgrad(x, y, w, h, '#e8b7a8', '#c48aa0'); circ(x + w / 2, y + h / 2, w * 0.25, '#7a4d8a'); }
+  ctx.restore();
+}
+function vignette(a = 0.55) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = rg(W / 2, H * 0.48, H * 0.25, H * 0.78, [[0, 'rgba(8,4,18,0)'], [1, `rgba(8,4,18,${a})`]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+
+// ───────── BEDROOM (night). bed from x≈180..980, top y≈1290; window x 120..560 y 380..1000
+function setBedroom(t, o = {}) {
+  wallPaint(-300, 1520, '#2b2148', '#3a2d5a');
+  // wallpaper stripes
+  ctx.fillStyle = rgba('#ffffff', 0.025); for (let x = -300; x < 1500; x += 90) ctx.fillRect(x, -300, 40, 1820);
+  // window with city and moon
+  windowFrame(120, 360, 460, 640, '#4a3b6e', () => { nightSky(120, 360, 460, 640, t, 5); moon(470, 470, 38 ); skyline(100, 600, 1000, 11, '#1b1530', PAL.city, 0.3, t, 120, 420); skyline(90, 620, 1000, 17, '#140f25', '#ffbf6a', 0.25, t, 60, 220, 50, 90); });
+  // curtains
+  ctx.fillStyle = '#5a3f7a'; ctx.beginPath(); ctx.moveTo(60, 320); ctx.quadraticCurveTo(110, 700, 70, 1060); ctx.lineTo(20, 1060); ctx.lineTo(20, 320); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(640, 320); ctx.quadraticCurveTo(590, 700, 630, 1060); ctx.lineTo(680, 1060); ctx.lineTo(680, 320); ctx.fill();
+  rect(0, 300, 720, 22, '#2a2040');
+  // posters / frames
+  frameArt(760, 520, 200, 260, 0, t); frameArt(800, 840, 130, 130, 2, t);
+  // clock on the nightstand side
+  floorBoards(1520, '#3a2a40', '#1d1426');
+  // moon light shaft onto bed/floor
+  lightShaft([140, 1000, 560, 1000, 980, 1700, 420, 1700], '#c9b6ff', 0.1);
+  // nightstand + lamp
+  fillRR(-120, 1260, 260, 260, 10, '#4b3550'); rect(-110, 1350, 240, 6, '#33243a'); circ(60, 1400, 8, '#c9a46a');
+  if (!o.noLamp) lamp(20, 1135, o.lampOn ?? 1, t, PAL.warm);
+  // bed
+  fillRR(160, 1050, 50, 470, 16, '#5a3f5e');                         // headboard post
+  fillRR(160, 1050, 330, 120, 30, '#6a4b6e');                         // headboard
+  fillRR(180, 1290, 860, 160, 26, '#e9e2f5');                          // mattress
+  fillRR(180, 1400, 860, 120, 20, '#5a3f5e');                          // frame
+  fillRR(210, 1225, 200, 90, 40, '#f4effb');                           // pillow
+  if (!o.duvetLater) bedDuvet(t);
+  darkPool(610, 1525, 520, 40, 0.5);
+  if (o.clock) drawClock(o.clockX ?? 60, o.clockY ?? 1228, o.clock, t);
+}
+function bedDuvet(t, k = 0) {
+  ctx.fillStyle = lg(0, 1300, 0, 1450, [[0, '#9d86d4'], [1, '#7d66b8']]); rr(470 - k * 40, 1262 + k * 6, 600 + k * 40, 196, 50); ctx.fill();
+  ctx.strokeStyle = rgba('#ffffff', 0.12); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(500, 1310); ctx.quadraticCurveTo(700, 1286 + Math.sin(t) * 3, 1050, 1326); ctx.stroke();
+  ctx.strokeStyle = rgba('#3a2a70', 0.25); ctx.beginPath(); ctx.moveTo(620, 1300); ctx.quadraticCurveTo(700, 1380, 680, 1450); ctx.stroke();
+}
+function drawClock(x, y, txt, t) {
+  fillRR(x - 70, y - 34, 140, 68, 12, '#1a1426'); ctx.fillStyle = '#ffb35a'; ctx.font = '44px Arch'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y + 2); glowAt(x, y, 120, '#ff9a3a', 0.28);
+}
+// ───────── OFFICE (dusk)
+function setOffice(t, o = {}) {
+  wallPaint(-300, 1520, '#3b3156', '#4b3d66');
+  windowFrame(-60, 260, 1200, 760, '#2c2440', () => { duskSky(-60, 260, 1200, 760); skyline(-80, 1180, 1020, 23, '#3b2a58', '#ffd08a', 0.25, t, 200, 560); skyline(-80, 1180, 1020, 29, '#2a1f45', '#ffc06a', 0.2, t, 80, 280); });
+  // ceiling lights
+  for (const x of [200, 860]) { rect(x - 90, 120, 180, 16, '#e8e0ff'); lightShaft([x - 90, 136, x + 90, 136, x + 260, 900, x - 260, 900], '#fff3d8', 0.06); }
+  floorBoards(1520, '#4a3d58', '#2a2036');
+  // back desks with coworkers' monitors
+  fillRR(700, 1180, 520, 30, 6, '#7a6a8a'); fillRR(780, 1060, 150, 110, 8, '#1c1828'); fillRR(790, 1070, 130, 88, 4, '#5a7ad0');
+  // her desk
+  fillRR(180, 1240, 760, 34, 8, '#a58a78'); rect(220, 1274, 22, 246, '#6a5a6a'); rect(880, 1274, 22, 246, '#6a5a6a');
+  fillRR(560, 1050, 300, 190, 12, '#1c1828'); fillRR(574, 1064, 272, 150, 6, '#9fb2ff'); rect(700, 1214, 20, 30, '#2a2438'); rect(650, 1236, 120, 8, '#2a2438');
+  for (let i = 0; i < 5; i++) { const w2 = 120 + 100 * hash(i + 3); fillRR(594, 1084 + i * 24, w2, 9, 4, rgba('#ffffff', 0.55)); }
+  fillRR(560, 1228, 180, 14, 4, '#d8d0e8');                        // keyboard
+  ell(800, 1232, 26, 8, '#3a3048');                                // mug
+  fillRR(784, 1186, 36, 46, 6, '#e8e0f0'); ctx.strokeStyle = '#e8e0f0'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(822, 1208, 12, -1.2, 1.2); ctx.stroke();
+  plant(90, 1440, 0.9);
+  glowAt(710, 1140, 260, '#9fb2ff', 0.25);
+  // chair
+  fillRR(360, 1260, 34, 160, 10, '#2d2638'); fillRR(300, 1370, 200, 26, 10, '#2d2638'); rect(390, 1396, 14, 100, '#1e1a26'); ell(397, 1505, 80, 12, '#1e1a26');
+}
+// ───────── HALLWAY (night, door at the end that glows)
+function setHallway(t, o = {}) {
+  const g = o.doorGlow || 0, open = o.doorOpen || 0;
+  wallPaint(-300, 1520, '#221a3a', '#2e2448');
+  // perspective corridor: back wall + side walls
+  poly([-300, -300, 330, 500, 330, 1350, -300, 2100], '#2a2046'); poly([1380, -300, 750, 500, 750, 1350, 1380, 2100], '#1e1736');
+  rect(330, 500, 420, 850, '#33295a');
+  poly([-300, 2100, 330, 1350, 750, 1350, 1380, 2100], '#2b1f33');
+  ctx.strokeStyle = rgba('#000000', 0.25); ctx.lineWidth = 4; for (let i = 1; i < 8; i++) { const k = i / 8; ctx.beginPath(); ctx.moveTo(lerp(330, -300, k), lerp(1350, 2100, k)); ctx.lineTo(lerp(750, 1380, k), lerp(1350, 2100, k)); ctx.stroke(); }
+  // side doors & frames
+  poly([40, 700, 180, 790, 180, 1440, 40, 1560], '#4a3858'); poly([1040, 700, 900, 790, 900, 1440, 1040, 1560], '#3e3050');
+  // sconces
+  for (const [x, y] of [[230, 820], [850, 820]]) { fillRR(x - 16, y - 30, 32, 50, 8, '#d9b98a'); glowAt(x, y, 200, PAL.warm, 0.32); }
+  // end door
+  const dx = 440, dy = 820, dw = 200, dh = 530;
+  rect(dx - 16, dy - 16, dw + 32, dh + 16, '#4a3b66');
+  if (g > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(dx + dw / 2, dy + dh / 2, 10, 700 * (0.4 + g), [[0, rgba('#d8c4ff', 0.75 * g)], [0.5, rgba('#9a6cff', 0.3 * g)], [1, 'rgba(120,80,255,0)']]); ctx.fillRect(-300, -300, 1700, 2400); ctx.restore(); }
+  rect(dx, dy, dw, dh, g > 0 ? mix('#f2eaff', '#ffffff', g) : '#1a1430');
+  // door leaf swinging open (perspective squeeze)
+  const lw = dw * (1 - 0.85 * ease(open));
+  poly([dx, dy, dx + lw, dy + 20 * open, dx + lw, dy + dh - 20 * open, dx, dy + dh], '#6b5585');
+  circ(dx + lw - 24, dy + dh * 0.52, 8, '#e0c38a');
+  if (open > 0) lightShaft([dx, dy + dh, dx + dw, dy + dh, 1100, 2100, -40, 2100], '#d8c4ff', 0.25 * open);
+}
+// ───────── HOME DESK (apartment at night, laptop)
+function setHomeDesk(t, o = {}) {
+  wallPaint(-300, 1520, '#261d40', '#33284f');
+  windowFrame(560, 300, 520, 700, '#3e3160', () => { nightSky(560, 300, 520, 700, t, 9); skyline(540, 1100, 1000, 41, '#1b1530', PAL.city, 0.35, t, 160, 560); });
+  rect(-300, 1520, 1800, 600, '#2c2034');
+  // shelves
+  rect(40, 560, 380, 16, '#5a4258'); for (let i = 0; i < 8; i++) fillRR(56 + i * 42, 470 + (i % 3) * 10, 32, 90 - (i % 3) * 10, 3, ['#8a5a6a', '#5a6a8a', '#c9a46a', '#6a8a7a'][i % 4]);
+  plant(330, 556, 0.5, '#4d7a62');
+  // desk
+  fillRR(-40, 1180, 1140, 34, 8, '#6a4f4c'); rect(0, 1214, 24, 306, '#4a3638'); rect(1020, 1214, 24, 306, '#4a3638');
+  // laptop
+  ctx.save(); ctx.translate(560, 1180);
+  poly([-170, 0, 170, 0, 200, 14, -200, 14], '#a9a3b8');
+  poly([-150, 0, 150, 0, 130, -230, -130, -230], '#2a2438'); poly([-138, -10, 138, -10, 120, -218, -120, -218], '#b8c4ff');
+  ctx.restore();
+  for (let i = 0; i < 4; i++) fillRR(460, 990 + i * 30, 120 + 60 * hash(i), 10, 4, rgba('#ffffff', 0.5));
+  glowAt(560, 1060, 380, '#a8b8ff', 0.3);
+  if (!o.noLamp) lamp(170, 1060, 1, t, '#ffb86a');
+  // mug, papers
+  fillRR(820, 1130, 40, 50, 6, '#d9cfe8'); poly([880, 1176, 1000, 1170, 1010, 1180, 884, 1184], '#ece6f4');
+  // chair
+  fillRR(250, 1150, 40, 210, 14, '#3a2d48'); fillRR(200, 1350, 230, 28, 12, '#3a2d48'); rect(306, 1378, 16, 120, '#211a2a'); ell(314, 1510, 90, 12, '#211a2a');
+}
+// ───────── BUS (inside): seats, poles, windows with passing city (scroll speed sp)
+function setBusInside(t, o = {}) {
+  const sp = o.speed ?? 260; const off = (t * sp) % 2000;
+  rect(-300, -300, 1800, 2400, '#2a2340');
+  // windows band
+  for (let i = -1; i < 4; i++) {
+    const x = -260 + i * 520;
+    windowFrame(x, 520, 470, 520, '#463a5e', () => {
+      duskSky(x, 520, 470, 520);
+      ctx.save(); ctx.translate(-off, 0); skyline(-400 + x * 0, 3800, 1040, 61, '#3a2a58', '#ffd08a', 0.3, t, 160, 440); ctx.restore();
+      ctx.save(); ctx.translate(-off * 1.8, 0); skyline(-400, 5600, 1040, 67, '#241b3d', '#ffc06a', 0.2, t, 60, 200, 40, 80); for (let k = 0; k < 40; k++) { const px = k * 160; rect(px, 900, 8, 140, '#1b1530'); circ(px + 4, 900, 10, '#ffe2a6'); } ctx.restore();
+    });
+  }
+  rect(-300, 1040, 1800, 40, '#3a3050');
+  // handrail + poles
+  rect(-300, 330, 1800, 14, '#c9c2dd'); for (const x of [120, 700, 1180]) rect(x, 330, 12, 1300, '#d8d2ea');
+  for (let i = 0; i < 9; i++) { const x = -200 + i * 180, sw = Math.sin(t * 2.2 + i) * 0.12; ctx.save(); ctx.translate(x, 344); ctx.rotate(sw); rect(-3, 0, 6, 90, '#9a92b0'); ctx.strokeStyle = '#e2dcf0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 112, 22, 0, TAU); ctx.stroke(); ctx.restore(); }
+  // floor
+  rect(-300, 1560, 1800, 600, '#3a3346'); rect(-300, 1560, 1800, 10, '#c9a63a');
+  // seats row (back)
+  for (const x of [-80, 520, 1100]) { fillRR(x, 1080, 300, 360, 40, '#3b5a8c'); fillRR(x + 20, 1100, 260, 40, 16, '#4d70a8'); fillRR(x - 10, 1380, 330, 70, 20, '#33507e'); }
+}
+// ───────── STREET with bus driving (dusk exterior)
+function setStreetDusk(t, o = {}) {
+  duskSky(-300, -300, 1800, 1500);
+  skyline(-300, 1500, 1200, 71, '#5a3a6a', '#ffd9a0', 0.25, t, 300, 900, 120, 220);
+  skyline(-300, 1500, 1260, 73, '#3a2850', '#ffc77a', 0.3, t, 200, 600, 80, 160);
+  rect(-300, 1260, 1800, 900, '#2a2236'); rect(-300, 1250, 1800, 30, '#4a3e58');
+  for (let i = 0; i < 8; i++) rect(((i * 260 - t * 400) % 2080 + 2080) % 2080 - 300, 1600, 140, 14, '#e8d8a8');
+  for (let i = 0; i < 6; i++) { const x = ((i * 380 - t * 120) % 2280 + 2280) % 2280 - 300; rect(x, 700, 14, 560, '#2a2236'); fillRR(x - 40, 690, 80, 14, 6, '#2a2236'); glowAt(x - 30, 712, 160, '#ffd08a', 0.35); }
+}
+function drawBus(x, y, t, face) {
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 9) * 2);
+  fillRR(-560, -470, 1120, 440, 40, '#e0e4ee'); rect(-560, -150, 1120, 70, '#3a6fd1'); rect(-560, -105, 1120, 14, '#f2c23a');
+  for (let i = 0; i < 5; i++) { const wx = -520 + i * 205; fillRR(wx, -420, 180, 210, 14, '#2a2340'); ctx.save(); rr(wx, -420, 180, 210, 14); ctx.clip(); vgrad(wx, -420, 180, 210, '#4a3d6a', '#2a2340'); if (face && i === face.i) face.draw(wx + 90, -210); ctx.restore(); fillRR(wx, -420, 180, 30, 10, rgba('#ffffff', 0.15)); }
+  fillRR(520, -400, 40, 200, 10, '#ffeaa8'); glowAt(560, -300, 200, '#ffe0a0', 0.35);
+  for (const wx of [-360, 380]) { circ(wx, -30, 72, '#1a1622'); circ(wx, -30, 34, '#6a6478'); ctx.save(); ctx.translate(wx, -30); ctx.rotate(-t * 8); rect(-4, -30, 8, 60, '#4a4458'); ctx.restore(); }
+  ctx.fillStyle = '#1a1622'; ctx.font = '44px Arch'; ctx.textAlign = 'left'; ctx.fillText('875H  TERMINAL', -500, -440 + 30);
+  ctx.restore();
+}
+// ───────── RAIN STREET (night)
+function setRainStreet(t, o = {}) {
+  vgrad(-300, -300, 1800, 1800, '#120d22', '#2a1f45');
+  skyline(-300, 1500, 1250, 81, '#1c1530', '#ffc77a', 0.3, t, 300, 1000, 120, 240);
+  skyline(-300, 1500, 1300, 83, '#151026', '#c9a6ff', 0.25, t, 120, 500, 80, 160);
+  // wet ground with reflections
+  vgrad(-300, 1300, 1800, 900, '#2a2040', '#140f22');
+  for (let i = 0; i < 14; i++) { const x = -200 + i * 110; ctx.globalAlpha = 0.18; rect(x, 1320 + (i % 3) * 40, 40, 300, i % 2 ? '#ffc77a' : '#c9a6ff'); ctx.globalAlpha = 1; }
+  // streetlight
+  const lx = o.lampX ?? 760;
+  rect(lx, 560, 18, 960, '#2a2238'); ctx.strokeStyle = '#2a2238'; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(lx + 9, 570); ctx.quadraticCurveTo(lx + 9, 500, lx - 90, 500); ctx.stroke();
+  fillRR(lx - 150, 490, 120, 30, 10, '#3a3048');
+  lightShaft([lx - 140, 520, lx - 40, 520, lx + 200, 1560, lx - 380, 1560], '#ffe2a6', 0.16); glowAt(lx - 90, 510, 160, '#ffe2a6', 0.6);
+  ell(lx - 90, 1530, 300, 40, rgba('#ffe2a6', 0.12));
+}
+function rain(t, n = 180, a = 0.35, seed = 5, ang = 0.18) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.strokeStyle = `rgba(210,200,255,${a})`; ctx.lineWidth = 2.5; ctx.beginPath();
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) { const x0 = r() * (W + 400) - 200, sp = 1600 + r() * 900, y = ((r() * H + t * sp) % (H + 200)) - 100, x = x0 - y * ang; ctx.moveTo(x, y); ctx.lineTo(x - 70 * ang * 2, y + 70); }
+  ctx.stroke();
+  // splashes
+  for (let i = 0; i < 26; i++) { const k = (t * 2 + r()) % 1, x = r() * W, y = 1500 + r() * 400; ctx.strokeStyle = `rgba(210,200,255,${0.4 * (1 - k)})`; ctx.beginPath(); ctx.ellipse(x, y, 4 + 18 * k, 2 + 5 * k, 0, 0, TAU); ctx.stroke(); }
+  ctx.restore();
+}
+// ───────── BALCONY (night city panorama)
+function setBalcony(t, o = {}) {
+  nightSky(-300, -300, 1800, 1700, t, 13); moon(860, 360, 46);
+  skyline(-300, 1500, 1350, 91, '#2a2148', '#ffc77a', 0.35, t, 400, 1000, 100, 200);
+  skyline(-300, 1500, 1400, 93, '#1b1531', '#ffd28a', 0.4, t, 200, 600, 80, 160);
+  rect(-300, 1400, 1800, 800, '#3a2c44');
+  // railing
+  rect(-300, 1200, 1800, 22, '#5a4a6a'); for (let x = -280; x < 1500; x += 70) rect(x, 1220, 10, 300, '#4a3c5a'); rect(-300, 1510, 1800, 20, '#4a3c5a');
+  plant(950, 1520, 1.1, '#3f6b5a');
+}
+// ───────── LIVING ROOM (sofa)
+function setLiving(t, o = {}) {
+  wallPaint(-300, 1520, '#2d2350', '#3c2f60');
+  frameArt(380, 520, 320, 220, 0, t);
+  floorBoards(1520, '#3d2c42', '#1e1528');
+  ell(540, 1640, 520, 80, '#4a3560');                              // rug
+  if (!o.noLamp) lamp(1010, 1120, 1, t, PAL.warm);
+  // sofa
+  fillRR(140, 1080, 800, 260, 60, '#6a5a9a'); fillRR(100, 1220, 880, 200, 50, '#7d6db0'); fillRR(70, 1160, 120, 280, 50, '#5d4e8a'); fillRR(890, 1160, 120, 280, 50, '#5d4e8a');
+  rect(140, 1420, 30, 60, '#2a1f34'); rect(910, 1420, 30, 60, '#2a1f34');
+  fillRR(210, 1130, 160, 120, 40, '#e48a62'); fillRR(700, 1140, 150, 110, 40, '#b9a7d9');
+  plant(-40, 1520, 1.1);
+  darkPool(540, 1500, 520, 40, 0.5);
+}
+// ───────── DREAM SPACE (purple void with orbiting imaginary scenes)
+function setDream(t, o = {}) {
+  ctx.fillStyle = rg(540, 1000, 50, 1300, [[0, '#3a2470'], [0.6, '#1a1238'], [1, '#0b0718']]); ctx.fillRect(-400, -400, 1900, 2800);
+  stars(-300, -300, 1700, 2500, 120, 21, t);
+}
+// ───────── BAR (warm)
+function setBar(t, o = {}) {
+  wallPaint(-300, 1520, '#3a2632', '#4a2f3a');
+  // shelves with bottles
+  for (let row = 0; row < 4; row++) {
+    const y = 420 + row * 220; rect(-300, y + 150, 1800, 14, '#6a4038');
+    const r = rng(100 + row);
+    for (let x = -280; x < 1460; x += 46 + r() * 20) {
+      const h = 90 + r() * 70, c = ['#5a8a5a', '#a8642a', '#d8b04a', '#8a3a4a', '#6a5aa8', '#c9c2b0'][Math.floor(r() * 6)];
+      fillRR(x, y + 150 - h, 34, h, 8, c); rect(x + 11, y + 150 - h - 30, 12, 34, shade(c, 0.2)); ctx.globalAlpha = 0.25; rect(x + 5, y + 160 - h, 6, h - 30, '#ffffff'); ctx.globalAlpha = 1;
+    }
+  }
+  for (const x of [150, 540, 930]) { rect(x - 2, -300, 4, 560, '#2a1a22'); ell(x, 270, 50, 24, '#d9a04a'); glowAt(x, 300, 380, '#ffb35a', 0.38); }
+  // counter
+  fillRR(-300, 1300, 1800, 60, 10, '#8a5a3a'); rect(-300, 1360, 1800, 500, '#5a3428'); for (let x = -260; x < 1500; x += 120) rect(x, 1380, 6, 480, '#4a2a20');
+}
+// ───────── PARK at dusk
+function setPark(t, o = {}) {
+  duskSky(-300, -300, 1800, 1700);
+  skyline(-300, 1500, 1300, 111, '#4a3060', '#ffd9a0', 0.35, t, 300, 900, 120, 220);
+  skyline(-300, 1500, 1330, 113, '#2e2046', '#ffc77a', 0.35, t, 160, 500, 80, 160);
+  // trees
+  for (const [x, s] of [[-60, 1.2], [1080, 1.1], [860, 0.7]]) { rect(x - 14 * s, 1000, 28 * s, 400, '#2a1c28'); for (let i = 0; i < 5; i++) circ(x + Math.cos(i * 1.3) * 110 * s + Math.sin(t + i) * 4, 900 - i * 40 * s + Math.sin(i * 2) * 50, 150 * s, i % 2 ? '#2f4a3a' : '#38573f'); }
+  vgrad(-300, 1380, 1800, 800, '#4a6a3a', '#24381f');
+  ell(540, 1480, 900, 60, '#5a4a52');                                     // path
+  // lamp post
+  rect(200, 800, 16, 700, '#2a2236'); fillRR(176, 770, 64, 50, 12, '#3a3048'); glowAt(208, 800, 260 * (o.lampOn ?? 1), '#ffe2a6', 0.5);
+  if (o.bench) { fillRR(330, 1330, 460, 26, 8, '#7a5038'); fillRR(330, 1250, 460, 22, 8, '#7a5038'); fillRR(330, 1290, 460, 22, 8, '#6a4430'); rect(360, 1356, 14, 120, '#2a1f26'); rect(746, 1356, 14, 120, '#2a1f26'); }
+}
+// ───────── BATHROOM (mirror)
+function setBathroom(t, o = {}) {
+  wallPaint(-300, 1600, '#2a2546', '#3a3360');
+  ctx.strokeStyle = rgba('#ffffff', 0.06); ctx.lineWidth = 3; for (let x = -300; x < 1500; x += 120) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x, 1600); ctx.stroke(); } for (let y = -300; y < 1600; y += 120) { ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(1500, y); ctx.stroke(); }
+  // mirror
+  const mx = 240, my = 360, mw = 600, mh = 820;
+  fillRR(mx - 24, my - 24, mw + 48, mh + 48, 30, '#c9b88a');
+  ctx.save(); rr(mx, my, mw, mh, 18); ctx.clip(); vgrad(mx, my, mw, mh, '#3a3462', '#262046'); if (o.inMirror) o.inMirror(mx, my, mw, mh); ctx.fillStyle = lg(mx, my, mx + mw, my + mh, [[0, 'rgba(255,255,255,0.10)'], [0.4, 'rgba(255,255,255,0)'], [0.55, 'rgba(255,255,255,0.06)'], [0.6, 'rgba(255,255,255,0)']]); ctx.fillRect(mx, my, mw, mh); ctx.restore();
+  rect(mx + 80, my - 80, mw - 160, 26, '#e8e0ff'); glowAt(540, my - 60, 320, '#fff1d6', 0.35);
+  // sink
+  fillRR(160, 1290, 760, 60, 24, '#efeaf7'); fillRR(220, 1340, 640, 120, 40, '#dcd4ea'); rect(520, 1230, 40, 70, '#b9b2c9'); fillRR(500, 1220, 90, 22, 10, '#b9b2c9');
+  rect(-300, 1600, 1800, 600, '#2a2440');
+}
+
+// FX: glowing motes, music notes, hearts, sparkle bursts, dissolve particles
+function motes(t, x, y, w, h, n = 40, seed = 1, col = '#cdb6ff', a = 0.8, rise = 40) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const px = x + r() * w + Math.sin(t * (0.6 + r()) + i) * 18, sp = rise * (0.5 + r()), py = y + ((r() * h - t * sp) % h + h) % h, s = 2 + r() * 5, tw = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7);
+    ctx.fillStyle = rg(px, py, 0, s * 4, [[0, rgba(col, a * tw)], [1, rgba(col, 0)]]); ctx.fillRect(px - s * 4, py - s * 4, s * 8, s * 8);
+  }
+  ctx.restore();
+}
+function note(x, y, s, col, a) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a; ell(0, 0, 14, 10, col, -0.4); rect(10, -50, 5, 50, col); poly([15, -50, 36, -38, 36, -28, 15, -38], col); ctx.restore(); }
+function notes(t, x, y, n = 6, seed = 2, col = '#d9c4ff') {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const k = ((t * 0.55 + i / n) % 1), px = x + Math.sin(k * 5 + i * 2) * 60 + (hash(i + seed) - 0.5) * 120, py = y - k * 320; note(px, py, 0.9 + hash(i * 3 + seed) * 0.6, col, Math.sin(k * PI) * 0.9); }
+  ctx.restore();
+}
+function heart(x, y, s, col, a = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(0, 18); ctx.bezierCurveTo(-36, -6, -22, -36, 0, -18); ctx.bezierCurveTo(22, -36, 36, -6, 0, 18); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+function hearts(t, x, y, n = 5, seed = 4) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const k = ((t * 0.5 + i / n) % 1); heart(x + Math.sin(k * 6 + i) * 50 + (hash(i + seed) - 0.5) * 160, y - k * 280, 0.8 + hash(i) * 0.7, '#e7b8ff', Math.sin(k * PI) * 0.85); } ctx.restore(); }
+function burst(t0, t, x, y, n = 16, col = '#e2d2ff', R = 160, seed = 9) {
+  const k = (t - t0) / 0.6; if (k < 0 || k > 1) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const a = i / n * TAU + hash(i + seed), d = R * eo(k) * (0.6 + 0.4 * hash(i * 7 + seed)); const s = 5 * (1 - k) + 1; ctx.fillStyle = rgba(col, 1 - k); ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, s, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+function sparkle(x, y, s, a = 1, col = '#ffffff') { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? s * 0.25 : s; const an = i / 8 * TAU; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+// dissolve: draws glow particles flying away from a rect area (k 0..1)
+function dissolve(k, x, y, w, h, n = 90, seed = 7, col = '#d6c2ff') {
+  if (k <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = rng(seed);
+  for (let i = 0; i < n; i++) { const px = x + r() * w, py = y + r() * h, d = r(), kk = clamp((k - d * 0.4) / 0.6); if (kk <= 0) continue; const qx = px + (r() - 0.3) * 260 * kk, qy = py - (120 + r() * 380) * kk, s = (2 + r() * 5) * (1 - kk * 0.6); ctx.fillStyle = rg(qx, qy, 0, s * 4, [[0, rgba(col, 0.9 * (1 - kk))], [1, rgba(col, 0)]]); ctx.fillRect(qx - s * 4, qy - s * 4, s * 8, s * 8); }
+  ctx.restore();
+}
+// glowing circle stage/platform for imaginary scenes
+function dreamStage(x, y, w, a = 1, t = 0) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
+  ctx.fillStyle = rg(x, y, 0, w, [[0, 'rgba(200,170,255,0.5)'], [1, 'rgba(160,120,255,0)']]); ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.22); ctx.fillRect(-w, -w, 2 * w, 2 * w); ctx.restore();
+  for (let i = 0; i < 4; i++) { const ang = -PI / 2 + (i - 1.5) * 0.35 + Math.sin(t * 0.8 + i) * 0.12; ctx.fillStyle = lg(x, y - 700, x, y, [[0, 'rgba(210,190,255,0)'], [1, 'rgba(210,190,255,0.16)']]); ctx.beginPath(); ctx.moveTo(x + (i - 1.5) * 80, y - 700); ctx.lineTo(x + Math.cos(ang) * 40 + (i - 1.5) * 60 - 90, y); ctx.lineTo(x + Math.cos(ang) * 40 + (i - 1.5) * 60 + 90, y); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+// imaginary sea + moon scene drawn in glow line style inside a rect (for bus window)
+function dreamBeach(x, y, w, h, t, a = 1) {
+  ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = rg(x + w * 0.6, y + h * 0.45, 0, w * 0.6, [[0, 'rgba(220,200,255,0.45)'], [1, 'rgba(180,140,255,0)']]); ctx.fillRect(x, y, w, h);
+  circ(x + w * 0.62, y + h * 0.42, w * 0.09, 'rgba(240,230,255,0.8)');
+  ctx.strokeStyle = 'rgba(220,205,255,0.55)'; ctx.lineWidth = 3;
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); for (let k = 0; k <= 20; k++) { const xx = x + k / 20 * w, yy = y + h * (0.58 + i * 0.07) + Math.sin(k * 0.8 + t * 2 + i) * 4; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  ctx.restore();
+}
+
+// Screen-space UI: captions (top, like the reference), pop-in cards (notifications, chat, player, thought bubble), title
+let CUEREC = null; // cue recorder for the mix (pops, pings)
+function cue(k, t, extra) { if (CUEREC) CUEREC.push(Object.assign({ k, t }, extra || {})); }
+function popK(t, t0, d = 0.35) { return back(inv(t0, t0 + d, t)); }
+function captions(T) {
+  // current group
+  let cur = -1; for (const w of WORDS) if (T >= w.t0 - 0.05) cur = w.g;
+  if (cur < 0) return;
+  const ws = WORDS.filter((w) => w.g === cur); const last = ws[ws.length - 1];
+  if (T > last.t1 + 0.6 && !WORDS.find((w) => w.g === cur + 1 && w.t0 - T < 0.4)) return;
+  const words = ws.map((w) => w.w.replace(/[…—]/g, '').replace(/^—$/, '')).filter(Boolean);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.font = '62px SubX'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const sp = 18, widths = words.map((w) => ctx.measureText(w).width), tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const y = 430, k0 = eo(inv(ws[0].t0 - 0.05, ws[0].t0 + 0.12, T));
+  let x = W / 2 - tot / 2;
+  words.forEach((w, i) => {
+    const wd = ws[i], on = T >= wd.t0 - 0.03, act = on && (i === words.length - 1 || T < ws[i + 1].t0);
+    const s = act ? 1 + 0.08 * (1 - eo(inv(wd.t0, wd.t0 + 0.18, T))) : 1;
+    ctx.save(); ctx.translate(x + widths[i] / 2, y + (1 - k0) * 18); ctx.scale(s, s);
+    ctx.globalAlpha = k0 * (on ? 1 : 0.55);
+    ctx.shadowColor = 'rgba(20,8,40,0.85)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+    ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(30,14,60,0.55)'; ctx.lineJoin = 'round'; ctx.strokeText(w, -widths[i] / 2, 0);
+    ctx.fillStyle = act ? '#e4d6ff' : '#ffffff'; ctx.fillText(w, -widths[i] / 2, 0);
+    ctx.restore(); x += widths[i] + sp;
+  });
+  ctx.restore();
+}
+// pop-in card helper: draws fn at (x,y) scaled by pop
+function popCard(t, t0, x, y, fn, out = 99, kind = 'pop') {
+  const k = popK(t, t0), ko = 1 - eo(inv(out, out + 0.25, t)); if (k <= 0 || ko <= 0) return;
+  if (CUEREC) cue(kind, t0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(x, y); const s = Math.max(0.01, k) * (0.96 + 0.04 * ko); ctx.scale(s, s); ctx.globalAlpha = clamp(k) * ko; fn(); ctx.restore();
+}
+function shadowCard(w, h, r, fill) { ctx.save(); ctx.shadowColor = 'rgba(10,4,24,0.5)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; fillRR(-w / 2, -h / 2, w, h, r, fill); ctx.restore(); }
+function notifCard(app, title, body, col = '#e85a6a', icon = '✉') {
+  shadowCard(760, 170, 34, 'rgba(250,248,255,0.97)');
+  fillRR(-350, -52, 84, 84, 22, col); ctx.fillStyle = '#fff'; ctx.font = '46px Arch'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(icon, -308, -9);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#7a7090'; ctx.font = '26px SubX'; ctx.fillText(app.toUpperCase() + '  ·  agora', -240, -50);
+  ctx.fillStyle = '#1e1630'; ctx.font = '36px SubX'; ctx.fillText(title, -240, -8);
+  ctx.fillStyle = '#4a4060'; ctx.font = '30px SubX'; ctx.fillText(body, -240, 38);
+}
+function thoughtBubble(text, k = 1) {
+  ctx.font = '44px SubX'; const w = ctx.measureText(text).width + 80;
+  shadowCard(w, 120, 60, '#fbf8ff'); circ(-w * 0.3, 90, 20, '#fbf8ff'); circ(-w * 0.36, 130, 11, '#fbf8ff');
+  ctx.fillStyle = '#2a2040'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 2);
+}
+function playerCard(t, title, rep = 0, k = 1) {
+  shadowCard(560, 700, 50, '#17122a');
+  ctx.save(); rr(-230, -300, 460, 380, 30); ctx.clip(); duskSky(-230, -300, 460, 380); circ(0, -110, 70, '#ffe6c0'); for (let i = 0; i < 6; i++) rect(-230, -10 + i * 16, 460, 6, rgba('#ffe6c0', 0.4 - i * 0.06)); ctx.restore();
+  ctx.fillStyle = '#fff'; ctx.font = '40px SubX'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(title, -230, 130); ctx.fillStyle = '#9a90b8'; ctx.font = '28px SubX'; ctx.fillText('tocando agora', -230, 175);
+  const pr = (t * 0.08) % 1; fillRR(-230, 215, 460, 8, 4, '#3a3258'); fillRR(-230, 215, 460 * pr, 8, 4, '#c9b2ff'); circ(-230 + 460 * pr, 219, 12, '#fff');
+  // controls
+  poly([-120, 285, -150, 300, -120, 315], '#fff'); rect(-158, 285, 6, 30, '#fff'); circ(0, 300, 46, '#fff'); rect(-14, 282, 9, 36, '#17122a'); rect(5, 282, 9, 36, '#17122a'); poly([120, 285, 150, 300, 120, 315], '#fff'); rect(152, 285, 6, 30, '#fff');
+  // repeat icon + counter
+  ctx.strokeStyle = '#c9b2ff'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(200, 130, 26, 0.4, TAU - 0.4); ctx.stroke(); poly([222, 112, 238, 128, 214, 132], '#c9b2ff');
+  if (rep) { fillRR(150, 60, 110, 52, 26, '#c9b2ff'); ctx.fillStyle = '#17122a'; ctx.font = '34px Arch'; ctx.textAlign = 'center'; ctx.fillText('×' + rep, 205, 88); }
+}
+function chatCard(t, msgs, name = 'Dani') {
+  shadowCard(700, 820, 46, '#17122a');
+  circ(-270, -340, 34, '#8f6be0'); ctx.fillStyle = '#fff'; ctx.font = '38px SubX'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(name, -220, -350); ctx.fillStyle = '#8a80a8'; ctx.font = '24px SubX'; ctx.fillText(msgs.status || 'online', -220, -316);
+  rect(-350, -290, 700, 2, '#2c2448');
+  let y = -230;
+  for (const m of msgs.list) {
+    const k = popK(t, m.t, 0.3); if (k <= 0) continue; if (CUEREC) cue(m.me ? 'send' : 'msg', m.t);
+    ctx.font = '32px SubX'; const lines = m.txt.split('\n'); const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 50, h = 30 + lines.length * 42;
+    ctx.save(); ctx.translate(m.me ? 330 - w : -330, y); ctx.scale(1, Math.max(0.01, k)); ctx.globalAlpha *= clamp(k) * (m.ghost ? 0.85 : 1);
+    fillRR(0, 0, w, h, 24, m.me ? '#8f6be0' : (m.ghost ? 'rgba(200,170,255,0.35)' : '#2e2650'));
+    ctx.fillStyle = '#fff'; lines.forEach((l, i) => ctx.fillText(l, 25, 36 + i * 42));
+    ctx.restore(); y += h + 22;
+  }
+  if (msgs.typing) { const k = popK(t, msgs.typing, 0.3); if (k > 0) { fillRR(-330, y, 120, 60, 30, '#2e2650'); for (let i = 0; i < 3; i++) circ(-300 + i * 30, y + 30, 8, rgba('#ffffff', 0.4 + 0.6 * Math.abs(Math.sin(t * 6 + i)))); } }
+}
+function titleGlow(t, t0, txt, y = 820, size = 120) {
+  const k = eo(inv(t0, t0 + 0.6, t)); if (k <= 0) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${size}px Arch`; const lines = txt.split('\n');
+  lines.forEach((l, i) => {
+    const yy = y + i * size * 1.05, sc = 0.85 + 0.15 * back(k);
+    ctx.save(); ctx.translate(W / 2, yy); ctx.scale(sc, sc); ctx.globalAlpha = k;
+    ctx.shadowColor = '#9a6cff'; ctx.shadowBlur = 50; ctx.fillStyle = '#efe6ff'; ctx.fillText(l, 0, 0); ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = k * 0.35; ctx.fillStyle = '#b48cff'; ctx.fillText(l, 0, 0);
+    ctx.restore();
+  });
+  ctx.restore();
+}
+function stickerTag(txt, col = '#b48cff') { ctx.font = '44px Arch'; const w = ctx.measureText(txt).width + 60; shadowCard(w, 84, 42, col); ctx.fillStyle = '#16102a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 2); }
+
+// Engine: shots with moving camera (+ zoom punch), transitions, UI, captions.
+const SHOTS = []; let DURATION = 88.6;
+// shot(t, opts): opts.cam [[x,y,z],[x,y,z]] (world point at screen centre, zoom), opts.d(t,k,T) world draw, opts.ui(t,T) screen draw
+function shot(t, o) { SHOTS.push(Object.assign({ t, tr: 'fade', punch: 1, e: ease, set: o.set || '' }, o)); }
+function finalizeShots() {
+  SHOTS.sort((a, b) => a.t - b.t);
+  SHOTS.forEach((s, i) => { s.i = i; s.dur = (i + 1 < SHOTS.length ? SHOTS[i + 1].t : DURATION) - s.t; });
+}
+function camAt(sh, t) {
+  const k = sh.e(clamp(t / sh.dur));
+  let [a, b] = sh.cam; b = b || a;
+  let x = lerp(a[0], b[0], k), y = lerp(a[1], b[1], k), z = lerp(a[2], b[2], k), r = lerp(a[3] || 0, b[3] || 0, k);
+  // zoom punch at the cut and gentle handheld drift
+  z *= 1 + 0.07 * sh.punch * Math.exp(-t * 6) * (1 - Math.exp(-t * 40)) + 0.004 * Math.sin(t * 1.3 + sh.i);
+  x += noise1(t * 0.6 + sh.i * 10) * 5; y += noise1(t * 0.5 + sh.i * 20) * 5;
+  if (sh.shake) { const s = sh.shake(t); x += noise1(t * 25) * s; y += noise1(t * 23 + 5) * s; }
+  return [x, y, z, r];
+}
+function drawScene(sh, T) {
+  const t = T - sh.t, k = t / sh.dur;
+  const [x, y, z, r] = camAt(sh, t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  rect(0, 0, W, H, '#0b0716');
+  ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.rotate(r); ctx.translate(-x, -y);
+  sh.d(t, k, T);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  vignette(sh.vig ?? 0.5);
+  if (sh.ui) sh.ui(t, T);
+}
+function drawFrame(T) {
+  if (!SHOTS.length) buildShots();
+  T = Math.min(T, DURATION - 1 / FPS);
+  let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > T) i--;
+  const sh = SHOTS[i], t = T - sh.t, prev = SHOTS[i - 1];
+  const TD = sh.trDur || 0.28;
+  drawScene(sh, T);
+  if (prev && t < TD && sh.tr !== 'cut') {
+    const L = layer('prev'); withCtx(L.getContext('2d'), () => drawScene(prev, T));
+    const k = t / TD;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (sh.tr === 'fade') { ctx.globalAlpha = 1 - ease(k); ctx.drawImage(L, 0, 0); }
+    else if (sh.tr === 'zoom') { const s = 1 + 0.35 * ei(k); ctx.globalAlpha = 1 - ease(k); ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); ctx.filter = `blur(${8 * k}px)`; ctx.drawImage(L, 0, 0); }
+    else if (sh.tr === 'whip') { const dx = -W * ei(k) * (sh.dir || 1); ctx.filter = `blur(${20 * Math.sin(k * PI)}px)`; ctx.drawImage(L, dx, 0); }
+    else if (sh.tr === 'glow') { ctx.globalAlpha = 1 - ease(k); ctx.drawImage(L, 0, 0); ctx.globalAlpha = Math.sin(k * PI) * 0.75; ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rg(W / 2, H / 2, 0, H * 0.8, [[0, '#d8c4ff'], [1, 'rgba(120,80,255,0)']]); ctx.fillRect(0, 0, W, H); }
+    else if (sh.tr === 'dip') { const a = Math.sin(k * PI); if (k < 0.5) { ctx.drawImage(L, 0, 0); } ctx.globalAlpha = a; rect(0, 0, W, H, '#0b0716'); }
+    ctx.restore();
+  }
+  if (sh.tr === 'whip' && t < TD) { /* incoming slides from the right */ }
+  captions(T);
+  grain(T);
+}
+let GRAIN = null;
+function grain(T) {
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = 256; GRAIN.height = 256; const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256); const r = rng(5); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 14; } g.putImageData(d, 0, 0); }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'overlay'; const ox = Math.floor(hash(Math.floor(T * 24)) * 256), oy = Math.floor(hash(Math.floor(T * 24) + 7) * 256);
+  ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-ox, -oy); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
+}
+
+// Front and back views (bust/upper body) for the mirror scenes. Units like drawPerson (head ~140), origin at neck base.
+function drawFront(c, o) {
+  const s = (o.scale || 600) / 1000, t = o.t || 0, sm = o.smile || 0, g = c.ghost;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.rotate(o.tilt || 0);
+  const sway = Math.sin(t * 1.7) * 6;
+  // back hair
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.moveTo(-86, -150); ctx.quadraticCurveTo(-120, 60 + sway, -100 + sway, 190); ctx.lineTo(100 + sway, 190); ctx.quadraticCurveTo(120, 60 + sway, 86, -150); ctx.closePath(); ctx.fill();
+  // torso + shoulders
+  ctx.beginPath(); ctx.moveTo(-40, 0); ctx.quadraticCurveTo(-150, 20, -170, 90); ctx.lineTo(-190, 420); ctx.lineTo(190, 420); ctx.lineTo(170, 90); ctx.quadraticCurveTo(150, 20, 40, 0); ctx.closePath(); ctx.fillStyle = c.top; ctx.fill();
+  ctx.fillStyle = lg(-190, 0, 190, 0, [[0, rgba('#120a24', g ? 0.05 : 0.25)], [0.5, 'rgba(0,0,0,0)'], [1, rgba('#120a24', g ? 0.05 : 0.18)]]); ctx.fill();
+  if (o.arms) { // arms down / one raised
+    limb(-165, 90, -185, 300, 62, 52, c.top2); limb(165, 90, 185, 300, 62, 52, c.top2);
+  }
+  // neck
+  limb(0, -40, 0, 20, 52, 58, c.skin); ell(0, 14, 44, 16, shade(c.top2, 0.1));
+  // head
+  ell(0, -120, 70, 86, c.skin);
+  ell(-70, -112, 12, 18, shade(c.skin, 0.06)); ell(70, -112, 12, 18, shade(c.skin, 0.06));
+  if (!g || o.face) {
+    const ec = g ? '#6a48c8' : '#1d1424';
+    const bl = ((t * 0.37 + 0.3) % 1) > 0.965;
+    for (const sx of [-1, 1]) {
+      if (bl || o.eyes === 'closed') { ctx.strokeStyle = ec; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx * 28, -118, 10, 0.2, PI - 0.2); ctx.stroke(); }
+      else { ell(sx * 28, -120, 7, 9, ec); circ(sx * 28 + 2, -123, 2.4, '#fff'); }
+      ctx.strokeStyle = g ? '#8a66e0' : shade(c.hair, 0.1); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx * 14, -142 - sm * 3); ctx.quadraticCurveTo(sx * 28, -150 - sm * 4, sx * 42, -143); ctx.stroke();
+    }
+    ctx.strokeStyle = g ? '#9a7ae0' : shade(c.skin, 0.25); ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(0, -112); ctx.quadraticCurveTo(-6, -92, 2, -86); ctx.stroke();
+    ctx.strokeStyle = g ? '#7a56d0' : '#8a4a4a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-18, -66); ctx.quadraticCurveTo(0, -66 + 10 * sm - 3 * (1 - sm), 18, -66); ctx.stroke();
+    circ(-40, -88, 13, rgba('#ff7d7d', g ? 0.1 : 0.15)); circ(40, -88, 13, rgba('#ff7d7d', g ? 0.1 : 0.15));
+  }
+  // fringe / parting
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.moveTo(-74, -110); ctx.quadraticCurveTo(-84, -214, 0, -212); ctx.quadraticCurveTo(84, -214, 74, -110); ctx.quadraticCurveTo(60, -170, 8, -178); ctx.quadraticCurveTo(-50, -170, -74, -110); ctx.fill();
+  ctx.strokeStyle = c.hairHi; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-40, -196); ctx.quadraticCurveTo(0, -210, 40, -196); ctx.stroke();
+  if (c.phones && !o.noPhones) { ctx.strokeStyle = '#4a3a78'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, -130, 92, PI * 1.05, PI * 1.95); ctx.stroke(); fillRR(-104, -150, 34, 66, 14, '#8f6be0'); fillRR(70, -150, 34, 66, 14, '#8f6be0'); }
+  ctx.restore();
+}
+function drawBack(c, o) {
+  const s = (o.scale || 600) / 1000, t = o.t || 0, ph = o.walk || 0;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
+  const sway = Math.sin(t * 1.5) * 5 + Math.sin(ph) * 6;
+  if (o.legs) { // legs + shoes (walking away)
+    for (const sd of [-1, 1]) { const st = Math.sin(ph) * sd, lift = Math.max(0, st) * 40; limb(sd * 52, 470, sd * 46, 720 - lift * 0.5, 92, 70, shade(c.pants, sd > 0 ? 0 : 0.15)); limb(sd * 46, 720 - lift * 0.5, sd * 44, 960 - lift, 70, 52, shade(c.pants, sd > 0 ? 0 : 0.15)); fillRR(sd * 44 - 34, 950 - lift, 68, 44, 16, c.shoes); }
+    ctx.beginPath(); ctx.moveTo(-120, 420); ctx.quadraticCurveTo(-130, 520, -100, 540); ctx.lineTo(100, 540); ctx.quadraticCurveTo(130, 520, 120, 420); ctx.closePath(); ctx.fillStyle = c.pants; ctx.fill();
+  }
+  // arms hanging (behind torso edges)
+  const aw = Math.sin(ph) * 14;
+  limb(-150, 70, -175 - aw, 300, 62, 54, shade(c.top2, 0.08)); limb(-175 - aw, 300, -170 - aw * 1.4, 470, 52, 44, shade(c.top2, 0.08)); ell(-170 - aw * 1.4, 490, 22, 28, c.skin);
+  limb(150, 70, 175 + aw, 300, 62, 54, shade(c.top2, 0.08)); limb(175 + aw, 300, 170 + aw * 1.4, 470, 52, 44, shade(c.top2, 0.08)); ell(170 + aw * 1.4, 490, 22, 28, c.skin);
+  if (o.armUp) { const k = o.armUp; limb(150, 80, lerp(175, 210, k), lerp(300, 40, k), 62, 52, c.top2); limb(lerp(175, 210, k), lerp(300, 40, k), lerp(170, 230, k), lerp(470, -150, k), 52, 44, c.top2); ell(lerp(170, 232, k), lerp(495, -180, k), 24, 30, c.skin); }
+  // torso: rounded shoulders, waist, hem
+  ctx.beginPath(); ctx.moveTo(-36, -6); ctx.bezierCurveTo(-120, -6, -168, 20, -168, 110); ctx.quadraticCurveTo(-150, 300, -128, 380); ctx.quadraticCurveTo(-138, 450, -132, 470); ctx.lineTo(132, 470); ctx.quadraticCurveTo(138, 450, 128, 380); ctx.quadraticCurveTo(150, 300, 168, 110); ctx.bezierCurveTo(168, 20, 120, -6, 36, -6); ctx.closePath();
+  ctx.fillStyle = c.top; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = lg(-170, 0, 170, 0, [[0, rgba('#120a24', 0.3)], [0.5, 'rgba(0,0,0,0)'], [1, rgba('#120a24', 0.2)]]); ctx.fillRect(-200, -20, 400, 520); rect(-200, 440, 400, 30, c.top2);
+  ctx.strokeStyle = rgba('#000000', 0.08); ctx.lineWidth = 4; for (let y = 120; y < 440; y += 70) { ctx.beginPath(); ctx.moveTo(-160, y); ctx.quadraticCurveTo(0, y + 14, 160, y); ctx.stroke(); } ctx.restore();
+  limb(0, -50, 0, 10, 54, 60, shade(c.skin, 0.1));
+  // head from behind + long hair with tapered wavy ends
+  ell(0, -125, 74, 90, c.hair);
+  ctx.fillStyle = c.hair; ctx.beginPath(); ctx.moveTo(-74, -150);
+  ctx.bezierCurveTo(-112, -20, -96 + sway, 170, -70 + sway, 300); ctx.quadraticCurveTo(-40 + sway, 270, -20 + sway, 318); ctx.quadraticCurveTo(10 + sway, 280, 30 + sway, 322); ctx.quadraticCurveTo(54 + sway, 280, 74 + sway, 296);
+  ctx.bezierCurveTo(98 + sway, 170, 112, -20, 74, -150); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = c.hairHi; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (const dx of [-44, -10, 26, 52]) { ctx.beginPath(); ctx.moveTo(dx * 0.6, -200); ctx.bezierCurveTo(dx * 1.3, -60, dx * 1.1 + sway, 120, dx + sway, 270); ctx.stroke(); }
+  if (c.phones && !o.noPhones) { ctx.strokeStyle = '#4a3a78'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, -130, 92, PI * 1.05, PI * 1.95); ctx.stroke(); fillRR(-106, -150, 30, 64, 14, '#8f6be0'); fillRR(76, -150, 30, 64, 14, '#8f6be0'); }
+  ctx.restore();
+}
+function frontGhost(c, o, a = 1) {
+  const L = layer('ghost'); const m = ctx.getTransform();
+  withCtx(L.getContext('2d'), () => { ctx.setTransform(m); drawFront(ghostOf(c), Object.assign({}, o, { face: 1 })); });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = a * 0.9; ctx.filter = 'blur(26px)'; ctx.drawImage(L, 0, 0);
+  ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a * 0.85; ctx.drawImage(L, 0, 0); ctx.restore();
+}
+
+// Shots 1–14 (0 – 23.2 s): bedroom dream, office, hallway door
+const B = CAST.bia;
+function lying(t, o = {}) { // Bia lying on her back on the bed, head on the pillow (left)
+  const tap = Math.sin(t * 7.5) * 0.5 + 0.5;
+  const pose = mixPose(PS.lieBack, P({ sN: 0.12 + tap * 0.05, eN: 0.32 + tap * 0.18, sF: 0.15, eF: 0.4, hN: 0.12, kN: 0.3, hF: 0.18, kF: 0.4, head: o.head ?? -0.05 }), 1);
+  return person(o.c || CAST.biaBed, { x: 640, y: 1296, scale: 600, f: 1, rot: -PI / 2, mode: 'hip', pose, t, music: 1, eyes: o.eyes, mouth: o.mouth || 'neutral', blink: o.blink });
+}
+function ghostDancers(t, cx, cy, sc, a, n = 4) {
+  const casts = [CAST.lara, CAST.leo, CAST.nina, CAST.caio];
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? 1 : -1, dist = (Math.floor(i / 2) + 1) * 190, ph = t * 3.6 + i * 1.3;
+    const pose = mixPose(PS.dance1, PS.dance2, 0.5 + 0.5 * Math.sin(ph));
+    person(casts[i], { x: cx + side * dist, y: cy + Math.floor(i / 2) * 30 - Math.abs(Math.sin(ph)) * 22, scale: sc * (1 - Math.floor(i / 2) * 0.12), f: -side, pose, t, ghost: 1, alpha: a * (0.85 - Math.floor(i / 2) * 0.2) });
+  }
+}
+function buildShots1() {
+  // 1 — As pessoas que passam horas
+  shot(0, { set: 'bedroom', cam: [[600, 1180, 1.06], [560, 1230, 1.3]], tr: 'cut', punch: 1.4,
+    d: (t) => { setBedroom(t, { duvetLater: 1 }); lying(t); bedDuvet(t); motes(t, 200, 900, 700, 500, 22, 3, '#cdb6ff', 0.6); } });
+  // 2 — criando cenas que nunca aconteceram (close face, glow rising from the headphones)
+  shot(1.46, { set: 'bedroom', cam: [[350, 1250, 2.7], [380, 1215, 3.1]], tr: 'zoom',
+    d: (t) => { setBedroom(t, { duvetLater: 1 }); lying(t, { mouth: t > 0.9 ? 'smile' : 'neutral' }); bedDuvet(t); motes(t, 250, 1000, 260, 260, 24, 5, '#d9c4ff', 0.9, 90); glowAt(350, 1250, 200 + 30 * Math.sin(t * 4), '#a07cff', 0.25 * eo(t / 0.8)); } });
+  // 3 — ouvindo música (player pops in)
+  shot(3.6, { set: 'bedroom', cam: [[520, 1230, 1.8], [500, 1240, 1.95]], tr: 'fade',
+    d: (t) => { setBedroom(t, { duvetLater: 1 }); lying(t, { mouth: 'smile' }); bedDuvet(t); notes(t, 360, 1180, 6, 3); },
+    ui: (t) => popCard(t, 0.12, 540, 1180, () => { ctx.scale(0.9, 0.9); playerCard(t, 'Cenas da madrugada'); }, 1.05) });
+  // 4 — ou deitadas antes de dormir (lamp off, a glowing stage starts above the bed)
+  shot(4.84, { set: 'bedroom', cam: [[620, 1230, 1.3], [620, 1020, 1.02]], tr: 'fade',
+    d: (t) => { const on = t < 0.55 ? 1 : 0; setBedroom(t, { duvetLater: 1, lampOn: on }); if (!on) rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.25)'); lying(t, { eyes: t > 0.7 ? 'closed' : undefined }); bedDuvet(t);
+      const a = eo(inv(0.6, 1.8, t)); dreamStage(650, 1010, 380, a, t); motes(t, 300, 600, 700, 500, 30, 8, '#cdb6ff', a); } });
+  // 5 — podem estar vivendo um fenômeno (imaginary concert above the bed, camera rises)
+  shot(6.88, { set: 'bedroom', cam: [[630, 1000, 1.0], [640, 820, 1.2]], tr: 'glow',
+    d: (t) => { setBedroom(t, { duvetLater: 1, lampOn: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.25)'); lying(t, { eyes: 'closed', mouth: 'smile' }); bedDuvet(t);
+      dreamStage(650, 1000, 420, 1, t); ghostDancers(t, 650, 1000, 330, eo(t / 0.5));
+      const ph = t * 2.2; person(B, { x: 650, y: 1000 - Math.abs(Math.sin(t * 3.6)) * 10, scale: 400, f: 1, pose: mixPose(PS.sing, PS.armsOpen, 0.5 + 0.5 * Math.sin(ph)), t, ghost: 1, mouth: 'open' }); notes(t, 650, 700, 7, 6); } });
+  // 6 — psicológico chamado (close on the imaginary singer, crowd hands)
+  shot(8.5, { set: 'bedroom', cam: [[660, 760, 2.0], [650, 790, 2.35]], tr: 'zoom',
+    d: (t) => { setBedroom(t, { duvetLater: 1, lampOn: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.35)'); dreamStage(650, 1000, 420, 1, t); ghostDancers(t, 650, 1000, 330, 1);
+      person(B, { x: 650, y: 1000, scale: 400, f: 1, pose: mixPose(PS.sing, PS.wave, 0.5 + 0.5 * Math.sin(t * 3)), t, ghost: 1, mouth: 'open' }); hearts(t, 700, 760, 5); motes(t, 450, 600, 400, 500, 30, 4);
+    } });
+  // 7 — devaneio excessivo (glowing title)
+  shot(9.68, { set: 'bedroom', cam: [[620, 1150, 1.25], [620, 1110, 1.4]], tr: 'glow', punch: 1.6,
+    d: (t) => { setBedroom(t, { duvetLater: 1, lampOn: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.3)'); lying(t, { eyes: 'closed', mouth: 'smile' }); bedDuvet(t); dreamStage(650, 1000, 420, 0.6, t); ghostDancers(t, 650, 1000, 330, 0.35); motes(t, 200, 500, 800, 800, 50, 9); burst(0.15, t, 540, 820, 26, '#e2d2ff', 340); },
+    ui: (t) => { titleGlow(t, 0.08, 'DEVANEIO\nEXCESSIVO', 800, 124); if (CUEREC) cue('title', 0.08); } });
+  // 8 — E não… não é a mesma coisa (office: she types fast, then stops and looks out)
+  shot(11.68, { set: 'office', cam: [[560, 1180, 1.25], [600, 1170, 1.5]], tr: 'whip',
+    d: (t) => { setOffice(t); const typing = t < 1.1; const pose = typing ? mixPose(PS.sitType, P(Object.assign({}, PS.sitType, { eN: 0.95, eF: 0.8 })), 0.5 + 0.5 * Math.sin(t * 22)) : mixPose(PS.sitType, P(Object.assign({}, PS.sitType, { head: -0.2, lean: 0.04 })), eo((t - 1.1) / 0.4));
+      person(CAST.biaWork, { x: 400, y: 1372, scale: 600, f: 1, mode: 'hip', pose, t, mouth: 'neutral' }); } });
+  // 9 — que sonhar acordado de vez em quando (chin on hand, thought bubble pops)
+  shot(13.76, { set: 'office', cam: [[470, 1080, 2.0], [490, 1060, 2.25]], tr: 'fade',
+    d: (t) => { setOffice(t); person(CAST.biaWork, { x: 400, y: 1372, scale: 600, f: 1, mode: 'hip', pose: poseAt([[0, PS.sitType], [0.35, PS.sitChin]], t), t, mouth: t > 0.5 && t < 1.6 ? 'smile' : 'neutral', eyes: t > 0.6 && t < 1.6 ? 'closed' : undefined }); burst(1.65, t, 640, 860, 18, '#ffffff', 160); },
+    ui: (t) => { popCard(t, 0.3, 610, 760, () => thoughtBubble('Que vontade de praia…'), 1.62); popCard(t, 0.75, 860, 600, () => { shadowCard(170, 170, 40, '#fbf8ff'); ctx.save(); rr(-70, -70, 140, 140, 28); ctx.clip(); vgrad(-70, -70, 140, 140, '#7fc8f0', '#bfe6f6'); circ(30, -30, 22, '#ffd65a'); rect(-70, 20, 140, 50, '#f2d79a'); rect(-70, 8, 140, 16, '#3fa0d8'); ctx.restore(); }, 1.62); } });
+  // 10 — É um jeito que a mente encontra (hallway, she walks in tired, camera follows)
+  shot(15.88, { set: 'hallway', cam: [[330, 1300, 1.15], [470, 1260, 1.3]], tr: 'whip',
+    d: (t) => { setHallway(t); const x = lerp(120, 470, t / 1.7); darkPool(x, 1760, 160, 20, 0.5); person(B, { x, y: 1760, scale: 760, f: 1, pose: mixPose(walkPose(t * 7.2, 0.65), PS.tired, 0.35), t, phone: null, noPhones: 1 }); } });
+  // 11 — de aguentar a vida (leans on the wall, bag drops, head back)
+  shot(17.56, { set: 'hallway', cam: [[400, 1260, 1.6], [400, 1240, 1.8]], tr: 'fade',
+    d: (t) => { setHallway(t); const pose = poseAt([[0, PS.standRelax], [0.4, P({ lean: -0.12, head: -0.35, sN: 0.02, eN: 0.05, sF: -0.1, eF: 0.1 })], [1.0, P({ lean: -0.1, head: 0.35, sN: 0.0, eN: 0.05, sF: -0.1, eF: 0.1 })]], t);
+      darkPool(420, 1760, 160, 20, 0.5); person(B, { x: 420, y: 1760, scale: 760, f: 1, pose, t, noPhones: 1, eyes: t > 0.5 ? 'closed' : undefined, mouth: 'sad' });
+      const by = Math.min(1760 - 40, 1380 + 900 * Math.max(0, t - 0.25) ** 2); fillRR(470, by - 70, 120, 110, 18, '#7a4a3a'); ctx.strokeStyle = '#5a3428'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(530, by - 70, 40, PI, TAU); ctx.stroke(); } });
+  // 12 — usar a imaginação pra construir (puts the headphones on, glow)
+  shot(18.76, { set: 'hallway', cam: [[440, 1020, 2.4], [440, 1000, 2.6]], tr: 'zoom',
+    d: (t) => { setHallway(t, { doorGlow: 0.15 * eo(t) }); const pose = poseAt([[0, PS.standRelax], [0.35, PS.bothEars], [0.95, PS.bothEars], [1.3, PS.standRelax]], t);
+      person(B, { x: 420, y: 1760, scale: 760, f: 1, pose, t, music: t > 0.5, phonesOff: 1 - eo(inv(0.1, 0.55, t)), eyes: t > 0.7 ? 'closed' : undefined, mouth: t > 0.8 ? 'smile' : 'neutral' });
+      motes(t, 330, 850, 260, 300, 18, 12, '#d9c4ff', eo(inv(0.5, 1, t)), 70); } });
+  // 13 — um lugar onde o coração (the door at the end glows and opens)
+  shot(20.1, { set: 'hallway', cam: [[540, 1150, 1.25], [540, 1110, 1.55]], tr: 'fade',
+    d: (t) => { const g = eo(inv(0.0, 0.8, t)); setHallway(t, { doorGlow: g, doorOpen: inv(0.4, 1.2, t) }); motes(t, 300, 700, 480, 700, 40, 14, '#e2d2ff', g, 60); drawBack(B, { x: 260, y: 1420, scale: 900, t, armUp: 0 }); } });
+  // 14 — fica mais feliz (walks into the light; hearts)
+  shot(21.38, { set: 'hallway', cam: [[540, 1150, 1.5], [540, 1080, 1.75]], tr: 'glow',
+    d: (t) => { setHallway(t, { doorGlow: 1, doorOpen: 1 }); const k = eo(t / 1.8); const bob = Math.abs(Math.sin(t * 7)) * 10;
+      drawBack(B, { x: lerp(400, 540, k), y: lerp(1000, 900, k) - bob * (1 - k) * 0.5, scale: lerp(620, 260, k), t, legs: 1, walk: t * 7 }); glowAt(540, 1080, 300, '#ffffff', 0.2 * k); hearts(t, 540, 1000, 6, 2); motes(t, 300, 700, 480, 700, 50, 15, '#e2d2ff', 1, 80); glowAt(540, 1080, 500, '#d8c4ff', 0.25 + 0.15 * k); } });
+}
+
+// Shots 15–31 (23.2 – 55.6 s): bills, emptiness, teaser, bus, pacing, repeated song in the rain
+const BH = CAST.biaHome;
+function appIcon(col, letter) { return () => { }; }
+function notif(t, t0, y, app, title, body, col, letter, out = 99) {
+  popCard(t, t0, 540, y, () => { notifCard(app, title, body, col, letter); }, out, 'ping');
+}
+function trail(c, xs, o, t) { xs.forEach((x, i) => person(c, Object.assign({}, o, { x, ghost: 1, alpha: 0.12 + i * 0.08, bloom: 0.5 }))); }
+function buildShots2() {
+  // 15 — Porque lá fora a realidade é imprevisível (home desk, rubbing her eyes)
+  shot(23.2, { set: 'homedesk', cam: [[430, 1090, 1.45], [470, 1080, 1.7]], tr: 'whip',
+    d: (t) => { setHomeDesk(t); person(BH, { x: 300, y: 1352, scale: 600, f: 1, mode: 'hip', pose: poseAt([[0, PS.sitType], [0.5, PS.sitRub], [1.6, PS.sitRub], [2.2, PS.sitType]], t), t, eyes: t > 0.4 && t < 1.8 ? 'closed' : undefined, mouth: 'sad', noPhones: 1 }); } });
+  // 16 — o chefe (flinch + notification)
+  shot(25.7, { set: 'homedesk', cam: [[470, 1040, 2.0], [480, 1030, 2.15]], tr: 'cut', punch: 1.6,
+    d: (t) => { setHomeDesk(t); person(BH, { x: 300, y: 1352, scale: 600, f: 1, mode: 'hip', pose: poseAt([[0, PS.sitType], [0.15, P(Object.assign({}, PS.sitType, { lean: -0.1, head: -0.15 }))], [0.9, PS.sitType]], t, ), t, browUp: -4, mouth: 'sad', noPhones: 1 }); },
+    ui: (t) => notif(t, 0.04, 1180, 'WhatsApp', 'Chefe', 'Amanhã você entra às 7h. Sem atraso.', '#2fbf71', 'C') });
+  // 17 — o boleto
+  shot(26.92, { set: 'homedesk', cam: [[480, 1030, 2.15], [490, 1020, 2.3]], tr: 'cut', punch: 1.3,
+    d: (t) => { setHomeDesk(t); person(BH, { x: 300, y: 1352, scale: 600, f: 1, mode: 'hip', pose: poseAt([[0, PS.sitType], [0.3, PS.sitChin]], t), t, mouth: 'sad', noPhones: 1 }); },
+    ui: (t) => { notif(9, -99, 1180, 'WhatsApp', 'Chefe', 'Amanhã você entra às 7h. Sem atraso.', '#2fbf71', 'C'); notif(t, 0.04, 980, 'Banco', 'Fatura do cartão vence hoje', 'Valor: R$ 892,40', '#8a4dff', '$'); } });
+  // 18 — o aluguel que subiu de novo (head on the desk)
+  shot(27.86, { set: 'homedesk', cam: [[470, 1060, 2.3], [450, 1100, 2.5]], tr: 'cut', punch: 1.4,
+    d: (t) => { setHomeDesk(t); person(BH, { x: 300, y: 1352, scale: 600, f: 1, mode: 'hip', pose: poseAt([[0, PS.sitChin], [0.6, PS.sitChin], [1.1, PS.sitHeadDesk]], t), t, eyes: t > 1 ? 'closed' : undefined, mouth: 'sad', noPhones: 1 }); },
+    ui: (t) => { notif(9, -99, 1180, 'WhatsApp', 'Chefe', 'Amanhã você entra às 7h. Sem atraso.', '#2fbf71', 'C'); notif(9, -99, 980, 'Banco', 'Fatura do cartão vence hoje', 'Valor: R$ 892,40', '#8a4dff', '$'); notif(t, 0.04, 780, 'Proprietário', 'Aluguel no mês que vem:', 'R$ 1.450 (era R$ 1.200)', '#e8604a', 'A'); } });
+  // 19 — ou simplesmente não preenche (empty room, she sits on the edge of the bed, pull out)
+  shot(29.52, { set: 'bedroom', cam: [[600, 1180, 1.6], [600, 1150, 1.12]], tr: 'dip', trDur: 0.4, e: eo,
+    d: (t) => { setBedroom(t, { lampOn: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.25)'); person(BH, { x: 700, y: 1318, scale: 600, f: -1, mode: 'hip', pose: poseAt([[0, PS.sitChair], [1.2, PS.sitSlump]], t), t, mouth: 'sad', noPhones: 1 }); } });
+  // 20 — E o que essas pessoas mais sentem falta… (extreme close, headphones pulse)
+  shot(31.86, { set: 'bedroom', cam: [[640, 860, 2.9], [630, 880, 3.3]], tr: 'zoom',
+    d: (t) => { setBedroom(t, { lampOn: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.3)'); person(BH, { x: 700, y: 1318, scale: 600, f: -1, mode: 'hip', pose: poseAt([[0, PS.sitSlump], [1.4, P(Object.assign({}, PS.sitChair, { head: -0.15 }))]], t), t, music: 1 }); glowAt(650, 860, 260, '#a07cff', 0.2 + 0.15 * Math.sin(t * 5)); motes(t, 500, 700, 300, 400, 20, 31, '#d9c4ff', 0.8, 60); } });
+  // 21 — não é o que você imagina (teaser: glowing silhouette in the window reflection)
+  shot(34.0, { set: 'bedroom', cam: [[430, 860, 1.4], [380, 760, 1.75]], tr: 'fade',
+    d: (t) => { setBedroom(t, { lampOn: 0, noLamp: 0 }); rect(-400, -400, 2000, 2600, 'rgba(8,4,20,0.2)');
+      const a = eo(inv(0.4, 1.4, t)) * (0.6 + 0.2 * Math.sin(t * 6)); ctx.save(); rr(120, 360, 460, 640, 6); ctx.clip(); person(BH, { x: 330, y: 1010, scale: 520, f: 1, pose: PS.armsOpen, t, ghost: 1, alpha: a, mouth: 'smile' }); ctx.restore();
+      person(BH, { x: 700, y: 1520, scale: 640, f: -1, pose: poseAt([[0, PS.standRelax], [0.6, P({ head: -0.1, sN: 0.2, eN: 0.6 })]], t), t, music: 1 }); } });
+  // 22 — Elas conseguem passar uma viagem inteira (crowded bus, sway)
+  shot(36.04, { set: 'bus', cam: [[560, 1150, 1.2], [600, 1120, 1.38], [0, 0, 0, 0]].slice(0, 2), tr: 'whip',
+    d: (t) => { setBusInside(t); const sw = Math.sin(t * 2.6) * 0.04;
+      person(CAST.leo, { x: 220, y: 1560, scale: 640, f: 1, pose: P({ sN: 2.9, eN: 0.25, sF: 0.1, eF: 0.4, lean: sw }), t });
+      person(B, { x: 640, y: 1380, scale: 600, f: -1, mode: 'hip', pose: P(Object.assign({}, PS.sitWindow, { lean: -0.05 + sw * 0.5 })), t, music: 1 });
+      person(CAST.lara, { x: 960, y: 1580, scale: 660, f: -1, pose: P({ sN: 2.85, eN: 0.3, sF: 0.3, eF: 1.7, lean: -sw, head: 0.3 }), t, phone: { hand: 'far' } }); } });
+  // 23 — de ônibus olhando pela janela (exterior, the bus drives past, her face in a window)
+  shot(38.46, { set: 'street', cam: [[540, 1060, 1.0], [600, 1060, 1.12]], tr: 'fade',
+    d: (t) => { setStreetDusk(t); const bx = lerp(180, 760, t / 2.2); drawBus(bx, 1500, t, { i: 2, draw: (x, y) => { person(B, { x: x + 10, y: y + 120, scale: 300, f: -1, mode: 'hip', pose: PS.sitWindow, t, music: 1 }); } }); } });
+  // 24 — imaginando uma vida (close window, imagined beach & ghost couple walking)
+  shot(40.66, { set: 'bus', cam: [[420, 860, 1.9], [400, 840, 2.15]], tr: 'zoom',
+    d: (t) => { setBusInside(t, { speed: 200 }); ctx.save(); rr(-260 + 520, 520, 470, 520, 6); ctx.clip(); rect(260, 520, 470, 520, 'rgba(20,10,40,0.45)'); dreamBeach(260, 520, 470, 520, t, eo(t / 0.6)); person(B, { x: 420 + t * 30, y: 980, scale: 260, f: 1, pose: walkPose(t * 6, 0.6), t, ghost: 1 }); person(CAST.leo, { x: 500 + t * 30, y: 980, scale: 280, f: 1, pose: walkPose(t * 6 + 0.3, 0.6), t, ghost: 1 }); ctx.restore();
+      person(B, { x: 640, y: 1380, scale: 600, f: -1, mode: 'hip', pose: PS.sitWindow, t, music: 1, mouth: 'smile' }); } });
+  // 25 — nada a ver com a delas (the imagined couple dances under the moon)
+  shot(42.14, { set: 'bus', cam: [[490, 800, 2.6], [495, 790, 3.0]], tr: 'glow',
+    d: (t) => { setBusInside(t, { speed: 150 }); ctx.save(); rr(260, 520, 470, 520, 6); ctx.clip(); rect(260, 520, 470, 520, 'rgba(20,10,40,0.55)'); dreamBeach(260, 520, 470, 520, t, 1); const sp = t * 2.4;
+      person(B, { x: 470 + Math.sin(sp) * 20, y: 990, scale: 300, f: 1, pose: mixPose(PS.dance1, PS.armsOpen, 0.5 + 0.5 * Math.sin(sp)), t, ghost: 1 }); person(CAST.leo, { x: 545 - Math.sin(sp) * 20, y: 990, scale: 320, f: -1, pose: P({ sN: 1.3, eN: 0.6, sF: 0.9, eF: 0.9 }), t, ghost: 1 }); hearts(t, 510, 800, 4); ctx.restore(); } });
+  // 26 — Algumas andam de um lado pro outro no quarto… (pacing with afterimages, 01:30)
+  shot(43.84, { set: 'bedroom', cam: [[560, 1180, 1.12], [560, 1160, 1.22]], tr: 'whip', dir: -1,
+    d: (t) => { setBedroom(t, { lampOn: 1, clock: '01:30' }); const per = 1.4; const ph = (t % (2 * per)) / per; const fwd = ph < 1; const x = fwd ? lerp(240, 860, ease(ph)) : lerp(860, 240, ease(ph - 1));
+      const xs = [1, 2, 3].map((i) => { const pp = ((t - i * 0.12 + 10) % (2 * per)) / per; return pp < 1 ? lerp(240, 860, ease(pp)) : lerp(860, 240, ease(pp - 1)); }).reverse();
+      trail(BH, xs, { y: 1640, scale: 640, f: fwd ? 1 : -1, pose: walkPose(t * 8, 0.8), t }, t);
+      darkPool(x, 1640, 150, 18, 0.5); person(BH, { x, y: 1640, scale: 640, f: fwd ? 1 : -1, pose: mixPose(walkPose(t * 8, 0.8), P({ sN: 0.3, eN: 2.3 }), 0.25), t, music: 1 }); } });
+  // 27 — por horas (clock time-lapse, the moon crosses the window)
+  shot(46.58, { set: 'bedroom', cam: [[120, 1130, 2.6], [110, 1150, 2.9]], tr: 'zoom',
+    d: (t) => { const m = 90 + Math.floor(eo(t / 1.0) * 137); const hh = String(Math.floor(m / 60)).padStart(2, '0'), mm = String(m % 60).padStart(2, '0'); setBedroom(t, { lampOn: 1, clock: hh + ':' + mm });
+      const x = lerp(860, 240, (t * 1.6) % 1); person(BH, { x, y: 1640, scale: 640, f: -1, pose: walkPose(t * 8, 0.8), t, ghost: 1, alpha: 0.5 }); }, ui: (t) => { if (CUEREC) for (let i = 0; i < 8; i++) cue('tick', i * 0.12); } });
+  // 28 — Repetem a mesma música (rain street, walking with the phone)
+  shot(47.66, { set: 'rain', cam: [[420, 1150, 1.25], [560, 1130, 1.35]], tr: 'whip',
+    d: (t) => { setRainStreet(t); const x = lerp(260, 620, t / 1.4); person(B, { x, y: 1560, scale: 640, f: 1, pose: mixPose(walkPose(t * 7, 0.6), PS.phoneLook, 0.55), t, music: 1, phone: {} }); rain(t, 200, 0.35); } });
+  // 29 — dez, vinte, trinta vezes… (player with the repeat counter)
+  shot(49.06, { set: 'rain', cam: [[640, 1020, 2.4], [650, 1000, 2.6]], tr: 'fade',
+    d: (t) => { setRainStreet(t); person(B, { x: 640, y: 1560, scale: 640, f: 1, pose: PS.phoneLook, t, music: 1, phone: {} }); rain(t, 220, 0.4); },
+    ui: (t) => { const n = t < 0.78 ? 10 : t < 1.48 ? 20 : 30; popCard(t, 0.02, 540, 1150, () => { ctx.scale(0.95, 0.95); playerCard(t, 'Nossa música', n); const kk = Math.min(...[0.06, 0.78, 1.48].map((q) => Math.abs(t - q))); if (kk < 0.15) { ctx.globalCompositeOperation = 'lighter'; circ(205, 86, 70 * (1 - kk / 0.15), 'rgba(200,170,255,0.4)'); } }); if (CUEREC) [0.06, 0.78, 1.48].forEach((q) => cue('click', q)); } });
+  // 30 — porque cada vez que ela recomeça (stops under the streetlight, replay, ghost couple appears)
+  shot(51.56, { set: 'rain', cam: [[620, 1150, 1.4], [660, 1120, 1.55]], tr: 'fade',
+    d: (t) => { setRainStreet(t); const a = eo(inv(0.5, 1.2, t)); dreamStage(850, 1560, 260, a, t);
+      person(B, { x: 850, y: 1560, scale: 520, f: -1, pose: mixPose(PS.dance1, PS.armsOpen, 0.5 + 0.5 * Math.sin(t * 2)), t, ghost: 1, alpha: a }); person(CAST.leo, { x: 940, y: 1560, scale: 560, f: -1, pose: P({ sN: 1.2, eN: 0.5, sF: 0.8, eF: 0.8 }), t, ghost: 1, alpha: a });
+      person(B, { x: 470, y: 1560, scale: 640, f: 1, pose: poseAt([[0, PS.phoneLook], [0.3, P(Object.assign({}, PS.phoneLook, { eN: 1.55 }))], [0.5, PS.phoneLook], [1.0, P({ sN: 0.3, eN: 1.6, sF: 0.1, eF: 0.4, head: -0.05 })]], t), t, music: 1, phone: {}, mouth: t > 1 ? 'smile' : 'neutral' }); rain(t, 200, 0.35); burst(0.32, t, 560, 1140, 12, '#d9c4ff', 90); } });
+  // 31 — dá pra mudar o que acontece na cena (rewind, then he kneels with a ring)
+  shot(53.52, { set: 'rain', cam: [[800, 1250, 1.9], [810, 1240, 2.1]], tr: 'glow',
+    d: (t) => { setRainStreet(t); dreamStage(850, 1560, 260, 1, t); const rw = t < 0.8;
+      person(B, { x: rw ? 850 + t * 60 : 830, y: 1560, scale: 520, f: 1, pose: rw ? PS.armsOpen : poseAt([[0.8, PS.stand], [1.3, P({ sN: 0.9, eN: 2.2, sF: 0.8, eF: 2.3, head: 0.2 })]], t), t, ghost: 1, mouth: 'smile' });
+      person(CAST.leo, { x: rw ? 940 + t * 80 : 990, y: 1560, scale: 560, f: -1, pose: rw ? PS.stand : poseAt([[0.8, PS.stand], [1.3, PS.kneel]], t), t, ghost: 1 });
+      if (!rw) { const k = eo(inv(1.2, 1.5, t)); if (k > 0) { glowAt(930, 1290, 80 * k, '#ffffff', 0.9); sparkle(930, 1290, 30 * k, k); } burst(1.3, t, 930, 1290, 16, '#fff2c8', 120); }
+      rain(t, 160, 0.3); },
+    ui: (t) => { if (t < 0.8) { ctx.save(); ctx.globalAlpha = 0.85 * Math.sin(t / 0.8 * PI); ctx.fillStyle = '#fff'; poly([600, 700, 540, 740, 600, 780], '#fff'); poly([540, 700, 480, 740, 540, 780], '#fff'); ctx.restore(); if (CUEREC) cue('rewind', 0); } } });
+}
+
+function buildShots() { for (const f of [typeof buildShots1 !== 'undefined' && buildShots1, typeof buildShots2 !== 'undefined' && buildShots2, typeof buildShots3 !== 'undefined' && buildShots3]) if (f) f(); finalizeShots(); }
+
+cv = document.getElementById('c'); ctx = cv.getContext('2d');
+window.renderFrame = (f) => { drawFrame(f / FPS); return true; };
+window.ready = document.fonts.load('80px Sub').then(()=>document.fonts.load('80px SubX')).then(()=>document.fonts.load('80px Arch')).then(()=>true);
+if (!navigator.webdriver) { let t0 = performance.now(); const loop = () => { drawFrame(((performance.now() - t0) / 1000) % (typeof DURATION !== 'undefined' ? DURATION : 10)); requestAnimationFrame(loop); }; window.ready.then(loop); }
+</script></body></html>
