@@ -1,0 +1,244 @@
+[  0.00-  4.72] In dieser Stadt hören die Sommerferien erst auf, wenn jedes Kind bereit ist, wieder in die Schule zu gehen.
+[  4.98-  9.60] Am 1. September wirft nämlich jedes Kind einen Kieselstein in ein Glas am Schultor, bereit oder nicht bereit.
+[  9.92- 12.50] Liegt jeder Stein im bereit Glas, fängt die Schule an.
+[ 14.96- 16.76] Aber jedes Jahr ist einer nicht bereit.
+[ 17.20- 18.82] Deshalb ist hier seit fünf Jahren Sommer.
+[ 19.18- 21.12] Der Eismann hat inzwischen drei Häuser und ein Boot.
+[ 21.48- 22.40] Das Boot heißt Danke.
+[ 22.74- 25.56] Keiner unter zwölf kann lesen, deshalb sind die Stoppschilder jetzt Bilder.
+[ 25.86- 28.54] Die Kleinen werfen ihren Stein einfach dahin, wo schon die anderen liegen.
+[ 28.54- 30.90] Die Bäume halten seit fünf Jahren ihre Blätter fest.
+[ 31.28- 32.04] Sie sehen müde aus.
+[ 32.48- 35.52] Im Kalender der Eltern steht in jedem Kästchen das selbe Wort, immer noch.
+[ 36.06- 39.02] Die Kinder haben sogar eine Statue gebaut, das unbekannte Kind.
+[ 39.26- 41.10] Keiner weiß, wer es ist, deshalb hat sie kein Gesicht.
+[ 41.40- 42.40] Und dann ist da Leon Kaiser.
+[ 42.78- 45.52] Er ist zwölf und steht seit fünf Jahren, kurz vor der zweiten Klasse.
+[ 45.82- 46.94] Er ist der König des Sommers.
+[ 47.20- 49.12] Er schafft einen Dreifachsalto vom Sprungturm
+[ 49.12- 50.70] und niemand hat ihn jemit T-Shirt gesehen.
+[ 50.96- 51.76] Und dann bin da ich.
+[ 51.98- 52.76] Ich bin schlecht im Sommer.
+[ 53.16- 54.56] Ich bin Emil, zehn Jahre alt.
+[ 54.78- 56.00] Ich kriege Sonnenbrand im Schatten.
+[ 56.42- 59.40] Ich habe Angst vor Westen, vor Sand und vor dem Sprungturm.
+[ 59.40- 61.06] Und ich trage meine Schwimmflügel auch an Land.
+[ 61.26- 63.00] Man weiß ja nie, die Kinder nennen mich Stubenhocker.
+[ 63.76- 65.16] Ich war fünf, als der Sommer anfing.
+[ 65.36- 66.64] Deshalb war ich noch nie in einer Schule.
+[ 67.02- 69.78] Angeblich gibt es dort 30 Stühle, die alle in dieselbe Richtung schauen.
+[ 70.06- 71.70] Einen Tisch mit einem eigenen Namen drauf.
+[ 71.96- 73.40] Und etwas, das Pause heißt.
+[ 73.74- 76.00] Wie Sommer, nur kurz, deshalb will man sie sogar.
+[ 76.74- 79.08] Jeden 1. September packe ich ein Pausenbrot ein
+[ 79.08- 80.56] und stehe als Erster in der Schlange.
+[ 80.82- 81.92] Ich stimme mit bereit.
+[ 82.26- 83.88] Und dann esse ich das Brot auf dem Heimweg.
+[ 83.88- 85.74] Dieses Jahr war die Abstimmung in sechs Tagen.
+[ 86.12- 88.04] Wenn ich das eine Kind finde, das nicht bereit ist
+[ 88.04- 89.62] und es Umstimme fängt die Schule an
+[ 89.62- 91.14] und es gab nur einen Verdächtigen.
+[ 91.34- 92.76] Den, der am meisten zu verlieren hatte.
+[ 92.96- 94.14] Der Eismann bekommt keinen Stein.
+[ 94.54- 95.06] Ich habe gefragt.
+[ 95.40- 98.06] Also musste es das einzige Kind der Stadt mit einer Krone sein.
+[ 98.60- 99.82] Aber unser Freibad hat ein Gesetz.
+[100.22-101.64] Nur wer vom Sprungturm gesprungen ist,
+[101.78-102.68] darf mit dem König sprechen.
+[103.22-104.92] Der Sprungturm hat 27 Sprossen.
+[105.28-106.70] Ich schaffte eine, dann zwei.
+[107.04-108.00] Dann kletterte ich wieder runter.
+[108.34-109.42] Entschuldigung, eure Majestät.
+[109.98-111.68] Leon schaute über meinen Sonnenhut hinweg.
+[111.68-113.04] Könige diskutieren nicht.
+[113.26-114.76] Dann schubste mich jemand ins tiefe Becken.
+[115.10-115.88] Ich ging nicht unter.
+[116.52-117.90] Ich trieb einfach senkrecht im Wasser
+[117.90-119.22] wie ein Korken mit Sonnenhut,
+[119.40-120.94] während 180 Kinder riefen.
+[121.36-121.80] Stubenhocker.
+[122.12-123.24] Also versuchte ich es anders.
+[123.58-125.10] Ich folgte ihm, um ihn zu erwischen.
+[125.42-126.86] Den ganzen Tag war er der König.
+[127.32-129.02] Saltos, Winken, vier Wasserreis.
+[129.24-129.90] Aber in der Dämmerung,
+[129.90-130.82] als alle nach Hause gingen,
+[131.04-131.80] ging der König nicht.
+[132.10-133.44] Er schaute nach links und nach rechts.
+[133.62-134.52] Er nahm seine Krone ab
+[134.52-136.28] und er kroch unter den Bademeisterstuhl.
+[136.44-137.16] Ich kroch hinterher.
+[137.74-139.72] Und was ich da sah, hatte noch nie jemand gesehen.
+[139.72-140.96] Er hatte eine Taschenlampe.
+[141.26-141.68] Und er las.
+[142.02-142.72] Ein echtes Buch.
+[142.92-143.88] Dick wie ein Sandwich,
+[144.02-145.64] der Umschlag von der Sonne ausgebleicht.
+[145.92-146.84] Du darfst nicht mit mir reden.
+[147.12-147.98] Du bist nicht gesprungen.
+[148.28-149.16] Ich zeigte in den Sand.
+[149.56-150.56] Deine Krone liegt da unten.
+[150.86-152.08] Das Bifuch hieß Tiere im Winter.
+[152.38-153.88] Vor fünf Jahren hätte er es zurückgeben müssen.
+[154.14-155.56] Er hatte es 300 Mal gelesen.
+[155.86-157.80] Die anderen Wörter hatte er sich selbst beigebracht.
+[158.00-159.74] Von Sonnencremeflaschen und der Eiskart.
+[160.34-160.84] Nicht schlucken.
+[161.24-161.60] Wasserreis.
+[161.70-162.26] 1,50 Euro.
+[162.76-164.08] Warum stimmst du dann mit nicht bereit?
+[164.56-165.70] Ich stimme jedes Jahr mit bereit.
+[165.96-166.68] Ich will das zweite Buch.
+[166.86-167.58] Aber das kriege ich erst,
+[167.72-168.56] wenn ich dieses zurückgebe.
+[168.56-170.34] Und der Rückgabischlitz ist in der Schule.
+[171.20-172.18] Der König war es nicht.
+[172.46-173.74] Er steckte genauso fest wie ich.
+[173.98-175.20] Kannst du mir das Lesen beibringen?
+[175.38-176.48] Falls die Schule nie anfängt.
+[176.74-178.54] Er nahm einen Stock und ging runter zum See,
+[178.76-179.58] wo der Sand nass ist.
+[180.22-180.82] Er schrieb ein Wort.
+[181.08-182.60] Dann kam eine Welle und nahm es mit.
+[182.90-184.66] Die Wellen sind Nächte hintereinander hin.
+[184.88-186.52] Das erste Wort, das ich je gelesen habe,
+[186.72-187.22] war Eis.
+[187.56-188.54] Das zweite war Emil.
+[189.08-190.54] In der letzten Nacht schrieb er ganz groß.
+[191.16-191.56] Bereit.
+[191.88-193.50] Ich schaute es an, so lange ich konnte.
+[193.84-194.76] Dann nahm es eine Welle mit.
+[195.00-197.08] Auf dem Heimweg las ich zum ersten Mal meine eigene Stadt.
+[197.08-198.92] Auf dem Eiswagen steht gar nicht Eis.
+[199.26-200.24] Da steht Kühne und Söhne.
+[200.44-201.38] Er hat überhaupt keine Söhne.
+[201.90-203.62] Auf dem Schild am Freibad steht nicht Willkommen.
+[203.92-204.82] Da steht Springen verboten.
+[205.12-206.76] Und auf meinen Schwimmflügeln steht nicht meine Größe.
+[207.10-208.38] Da steht kein Rettungsgerät.
+[208.60-209.88] Darüber wollte ich lieber nicht nachdenken.
+[210.14-211.30] Denn vor mir lag das Schultor.
+[211.54-213.72] Und auf dem Tisch im Mundlicht standen die zwei Gläser.
+[213.96-215.04] Ich musste sie nie lesen.
+[215.14-215.88] Ich kannte mein Glas.
+[216.18-217.12] Ich las zuerst das Rechte.
+[217.32-218.84] B, E, R, E, I, T.
+[219.10-219.72] Dann das Linke.
+[219.94-221.82] Das Glas, das ich nehme, seit ich fünf bin.
+[222.36-224.18] Weil ich klein war und nur an dieses ran kam.
+[224.48-225.52] Und weil ich immer der erste bin,
+[225.52-227.72] lagen da nie andere Steine, die ich nachmachen konnte.
+[227.90-229.38] N, I, C, H, T.
+[229.66-230.20] Ich war es.
+[230.50-232.22] Fünf Jahre lang war ich das unbekannte Kind.
+[232.54-233.58] Sie haben mir eine Statue gebaut.
+[233.90-236.38] Sie hat kein Gesicht, weil niemand auf die Idee kam, mich anzuschauen.
+[236.70-238.36] Und am selben Abend wurde es noch schlimmer.
+[238.52-240.08] Unsere Küche war voller müder Eltern.
+[240.54-241.74] Meine Mama ist ihre Anführerin.
+[242.04-243.94] Sie hat keinen Kaffee mehr ausgetrunken, seit ich fünf bin.
+[244.42-245.50] Sie wussten jetzt, wer es war.
+[245.66-247.00] Der Kaiser-Junge. Logisch.
+[247.28-248.30] Er trägt ja eine Krone.
+[248.54-250.58] Deshalb sollte Leon am nächsten Morgen zu seiner Tante
+[250.58-252.26] nach Kaltenbrunnen, wo immer Februar ist.
+[252.46-253.32] Nur bis zur Abstimmung.
+[253.32-254.92] Damit es fair ist, sagte Mama.
+[255.34-256.10] Ich rannte zum Freibad.
+[256.40-257.08] Leon packte schon.
+[257.34-258.38] Er besitzt genau ein Handtuch.
+[258.68-259.94] Sag ihnen, dass du es nicht warst.
+[260.16-261.08] Er faltete das Handtuch.
+[261.34-262.32] Könige diskutieren nicht.
+[262.56-263.42] Ich konnte nicht schlafen.
+[263.62-264.82] Ich hätte einfach nichts sagen können.
+[265.66-267.16] Meinem Stein ins richtige Glas werfen.
+[267.42-268.70] Und niemand hätte es je erfahren.
+[269.16-270.14] Ich hätte mein Tisch bekommen.
+[270.36-271.52] Und Leon wäre das Kind gewesen,
+[271.78-272.84] dass man dafür weggeschickt hat.
+[273.24-275.48] Und sein Buch würde in Kaltenbrunnen unter dem Schnee liegen.
+[275.70-276.04] Für immer.
+[276.32-278.32] Ich wollte die Schule mehr als alles auf der Welt.
+[278.62-279.42] Aber nicht so.
+[279.62-282.30] Am Morgen war die ganze Stadt im Freibad, um den König zu verabschieden.
+[282.30-284.36] Einem Kind mit Schwimmflügeln hört keiner zu.
+[284.58-286.80] Also ging ich an den einzigen Ort, auf den alle schauen.
+[287.48-288.36] 27 Sprossen.
+[288.60-289.46] 1, 2, 3.
+[289.74-290.40] Persönlicher Rekord.
+[290.66-290.78] 4.
+[291.16-292.52] Bei 9 kam eine Wespe dazu.
+[292.86-293.30] 27.
+[293.72-295.16] Die Müdenbäume, das Boot, die Schule.
+[295.42-296.86] Und die ganze Stadt, die zu mir hoch schaut.
+[297.06-297.96] Es war nicht Leon.
+[298.26-298.88] Ich war's.
+[299.10-300.48] Ich habe ins falsche Glas geworfen.
+[300.72-302.08] 5 Jahre lang konnte ich nicht lesen.
+[302.26-302.94] Jetzt kann ich's.
+[303.04-303.50] Ein bisschen.
+[303.80-305.28] Vom Sprungturm klettert man nicht runter.
+[305.54-306.16] So ist das Gesetz.
+[306.56-308.08] Also hielt ich mir die Nase zu und sprang.
+[308.86-310.88] Es war der kleinste Platscher in der Geschichte des Freibad.
+[310.88-312.40] Ich kam hoch wie ein Korken.
+[312.56-313.32] Kein Rettungsgerät.
+[313.54-315.00] Das hat den Schwimmflügeln nur keiner gesagt.
+[315.28-316.42] Die Hälfte der Kinder jubelte.
+[316.62-318.28] Dann verstanden sie, was jetzt kommen würde.
+[318.64-319.44] Fritzi ist 5.
+[319.98-321.30] Sie hat noch nie einen Pullover gesehen.
+[321.70-322.90] Sie rief, mach's nicht.
+[323.12-323.52] Stubenhocker.
+[323.98-325.74] Meine Mama fiel die erste Tasse Kaffee runter,
+[325.94-327.08] die sie je ausgetrunken hätte.
+[327.30-328.76] Und Leon packte sein Handtuch wieder aus.
+[329.10-330.00] Er schaute mich lange an.
+[330.62-331.00] 5 Jahre.
+[331.40-331.84] Stubenhocker.
+[331.98-333.60] Ich weiß, gut, dass ich das Buch hatte.
+[333.86-335.90] Am 1. September stand ich als Erster in der Schlange.
+[336.12-336.96] 2 leere Gläser.
+[337.20-337.62] Ich lass beide.
+[337.86-338.06] Laut.
+[338.36-338.72] 2 Mal.
+[338.72-340.34] Dann warf ich meinen Stein ins Richtige.
+[340.60-342.30] 196 Kinder kamen nach mir.
+[342.60-344.00] Und jedes einzelne schaut auf das linke Glas.
+[344.38-345.14] Keiner tat es.
+[345.30-347.36] Alle wollten, dass es ein unbekanntes Kind gibt.
+[347.48-348.32] Aber keiner wollte es sein.
+[348.54-348.90] Bereit?
+[349.06-349.48] 197.
+[350.12-350.50] Nicht bereit?
+[350.66-350.90] Keiner.
+[351.56-352.76] Auf der Tafel am Tor stand.
+[353.10-354.14] Morgen beginnt die Schule.
+[354.50-356.78] Dann zog die erste Wolke seit 5 Jahren vor die Sonne.
+[357.00-359.02] Und jeder Baum in der Stadt ließ auf einmal seine Blätter los.
+[359.24-360.18] Es gibt 30 Stühle.
+[360.38-361.76] Und alle schauen in dieselbe Richtung.
+[361.98-363.48] Es gibt einen Tisch mit meinem Namen drauf.
+[363.74-364.68] Und ich kann ihn lesen.
+[365.08-367.10] Leon brachte sein Buch selbst zum Rückgabeschlitz.
+[367.10-369.12] Die Bibliothekarin rechnete die Strafe aus.
+[370.08-370.74] 187 Euro.
+[371.04-372.06] Dann musste sie sich hinlegen.
+[372.32-373.26] Herr Kühne hat bezahlt.
+[373.88-375.22] Er meinte, das sei das Mindeste.
+[375.54-376.74] Leon bekam das zweite Buch.
+[376.98-377.92] Noch mehr Tiere im Winter.
+[378.26-379.52] Und ich trage immer noch meine Schwimmflügel.
+[379.72-380.74] Da passen super Stifte rein.
+[381.04-382.32] Geht zurück zum allerersten Bild.
+[382.66-383.52] Schau auf das linke Glas.
+[383.80-384.56] Du konntest es lesen.
+[384.70-385.04] Ich nicht.
+[385.30-386.10] Jetzt ist Dezember.
+[386.46-387.82] Seit 5 Wochen sind Winterferien.
+[388.22-390.38] Und irgendjemand stimmt immer wieder mit nicht bereit.
+[390.68-391.16] Ich bin es nicht.
+[391.40-392.46] Ich habe 2 Mal nachgeschaut.
+[392.66-394.32] Leon sagt, er hat noch nie Schnee gesehen.
+[394.54-395.58] Er schaut ihn sich immer noch an.
