@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
+const require = createRequire(import.meta.url); const pw = require('playwright');
+const br = await pw.chromium.launch(); const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
+pg.on('pageerror', (e) => console.log('pageerror:', String(e)));
+await pg.goto('file://' + path.resolve('index.html')); await pg.waitForFunction('typeof window.renderFrame === "function"');
+const url = await pg.evaluate(() => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const saved = ctx; ctx = c.getContext('2d'); TT = 1; DEFER = [];
+  ctx.fillStyle = '#dfe6ee'; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.save(); ctx.translate(300, 2350); ctx.scale(2.4, 2.4); hum(0, 0, 1, P2(EP, { arms: ['hip', 'hip'], focus: null })); ctx.restore();
+  ctx.save(); ctx.translate(800, 2350); ctx.scale(2.4, 2.4); hum(0, 0, 1, P2(EP_BANK, { arms: ['hip', 'hip'], focus: null, look: 0.5 })); ctx.restore();
+  const q = DEFER; DEFER = null; q.forEach((f) => f()); ctx = saved; return c.toDataURL('image/png'); });
+fs.writeFileSync('review/head.png', Buffer.from(url.split(',')[1], 'base64')); await br.close();
