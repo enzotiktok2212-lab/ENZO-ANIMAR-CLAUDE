@@ -1,6 +1,7 @@
-Você também cria cenas na cabeça antes de dormir? 🎧💭
-Isso tem nome: devaneio excessivo. E o que mais faz falta não é o mundo imaginário…
+Você coloca o fone e cria cenas inteiras na cabeça… que nunca aconteceram? 🎧💭
 
-Comenta "eu" se você faz isso.
+Isso tem nome: devaneio excessivo. E o que essas pessoas mais sentem falta não é o mundo imaginário — é quem elas conseguem ser lá dentro. 💜
 
-#devaneio #psicologia #saudemental #ansiedade #sonharacordado #curiosidades #fyp #foryou
+Comenta "sou eu" se você faz isso… e me conta: qual cena você mais repete antes de dormir? 👇
+
+#devaneio #devaneioexcessivo #psicologia #saudemental #sonharacordado #ansiedade #autoconhecimento #curiosidades #fyp #foryou
