@@ -7,3 +7,4 @@
 - Render REPARTIDO (10920 fotogramas, HQ): aquí `./rango.sh 0 1560 4`; 6 sesiones hijas «sommer render N» (N=1..6) hacen 1560·N … 1560·(N+1) → `./trozos.sh A B` y suben `pieces/sommer/renders/partes/p*.mp4` (git add -f) a `claude/sommer-render-N`. Al acabar: para N en 1..6 `git fetch origin claude/sommer-render-N && git checkout FETCH_HEAD -- pieces/sommer/renders/partes`; `./juntar.sh renders/partes`; comprobar 10920 fotogramas; `./finish.sh` → `renders/sommer.mp4`.
 - 03:18 sesiones hijas: 1 session_01URfvwas1KVHkX8xbKGgiRr, 2 session_01URfvwbdGrQGbjMgF8wEFgg, 3 session_01URfvwdKRrDLASNihWuPaLe, 4 session_01URfvwbM5mWNLEGW8snc7La, 5 session_01URfvwcsQBUR9X9toCiJFzc, 6 session_01URfvwawnoenvy6wmakgx6n. Render local 0-1560 lanzado.
 - 18-12-2026 04:52: render terminado (10920 fotogramas) → renders/sommer.mp4 (364 s, 377 MB), entregado.
+- 18-12-2026: portadas (src/p/z_cover.js → renders/portada-1/2.png) y descripción (tiktok.md) entregadas.
