@@ -10,3 +10,4 @@
 - Som: tools/sfx_bm.py (151 efeitos CC0 nas palavras + 21 transições), tools/mix_dynamic.py (−14 LUFS).
 - Export: frames com plugins/animate export.mjs; o passo de stems travou, usei renders/audio.wav (trilha) como stem-music;
   vídeo final codificado com ffmpeg (frames + renders/mix.wav). Capa: tools/cover_bm.mjs.
+- 2026-12-18 v2 (pedido do usuário: ver a forma e o tamanho do bumbum, personagens de lado, mais profundidade, sem parecer boneca articulada): src/bumbum-side.js (perfil como uma silhueta contínua, curva natural), src/bumbum-scenes-3.js (cenas refeitas de perfil + gente ao fundo, névoa, primeiro plano desfocado), capa nova com a moça de perfil. Áudio igual (mesma voz e tempos).
