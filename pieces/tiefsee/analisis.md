@@ -34,5 +34,5 @@ Aire, agua limpia, toma, marea negra, cascada, compuerta, minutos, grieta, peces
 ## RPM (patrón del canal)
 Fantasía con regla (vivir bajo el agua), niña débil que es la heroína, amenaza sobrenatural (monstruos + marea negra que roba el aire) y final con la familia; ~8 min → **patrón de RPM alto**.
 
-## Cambios del guion (datos irrelevantes)
+## Cambios del guion (v2: también detalles y escenas)
 Max 16 → **Jonas 15**; Ellie 9 → **Lotte 8**; Ava → **Mira**; Dr. Sarah → **Dr. Brandt**; Aquahaven → **Korallenheim**; ribbon fish → **Laternenfische** (peces linterna); Deep Blue Station → **Station Kaltstrom**; Rocky Ridge → **Felsenkamm**; 10 min → 12; 30 años → 40; aire 80/64/30/18/12/8/5 → **90/72/31/19/13/9/4**. La esencia (ciudad bajo el agua, monstruos, cascada negra, cuenta de aire, pista de la hermana, escotilla, tubería sucia) no se toca.
