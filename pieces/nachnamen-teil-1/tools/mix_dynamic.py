@@ -16,6 +16,7 @@ SR = 48000
 VOICE_DB = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 MUSIC_DB = float(sys.argv[2]) if len(sys.argv) > 2 else -8.0
 SFX_DB = float(sys.argv[3]) if len(sys.argv) > 3 else -10.0
+TRANS_DB = float(sys.argv[4]) if len(sys.argv) > 4 else 9.0   # the transition whooshes: clearly audible on every cut
 DUR = 77.4
 
 
@@ -38,6 +39,7 @@ def smooth(curve, sec):
 
 
 voice, music, sfx = load('voice/voice.wav'), load('renders/stem-music.wav'), load('renders/stem-sfx.wav')
+trans = load('renders/stem-trans.wav')
 words = json.load(open('voice/words.json'))
 mono = voice.mean(axis=1)
 
@@ -73,7 +75,8 @@ duck = -3.5 * speaking
 g = lambda x: 10 ** (x / 20)
 out = (voice * g(VOICE_DB + vg)[:, None]
        + music * g(MUSIC_DB + fxg * 0.7 + duck)[:, None]
-       + sfx * g(SFX_DB + fxg + duck * 0.85)[:, None])   # the sfx also step back ~3 dB while the voice speaks
+       + sfx * g(SFX_DB + fxg + duck * 0.85)[:, None]
+       + trans * g(TRANS_DB + fxg * 0.5)[:, None])   # not ducked under the voice   # the sfx also step back ~3 dB while the voice speaks
 
 tmp = 'renders/mix-pre.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', tmp],

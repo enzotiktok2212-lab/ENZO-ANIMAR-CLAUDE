@@ -33,8 +33,9 @@ def load(name):
     return x
 
 out = np.zeros((int(DUR * SR) + SR, 2))
+out_tr = np.zeros_like(out)   # the transition sounds get their own stem (renders/stem-trans.wav), mixed louder
 USED = []
-def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False):
+def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, pan=0.0, peak_at=False, tr=False):
     """put a sample at time t (s). start/dur cut a part of it; pan -1..1; peak_at: align the loudest 50 ms to t"""
     x = load(name)
     a = int(start * SR); b = len(x) if dur is None else min(len(x), a + int(dur * SR))
@@ -49,7 +50,8 @@ def place(name, t, db=-12.0, start=0.0, dur=None, fade_in=0.004, fade_out=0.08, 
     seg = seg * g * np.array([min(1, 1 - pan), min(1, 1 + pan)])
     i = int(t * SR)
     if i < 0: seg = seg[-i:]; i = 0
-    j = min(len(out), i + len(seg)); out[i:j] += seg[:j - i]
+    buf = out_tr if tr else out
+    j = min(len(buf), i + len(seg)); buf[i:j] += seg[:j - i]
     USED.append(name)
 
 meta = json.load(open('renders/cuts.json'))
@@ -97,7 +99,7 @@ for i, c in enumerate(meta['cuts']):
     rng.shuffle(cands)
     pick = next((s for s in cands if s not in last), cands[0])
     last.append(pick); last[:] = last[-7:]
-    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True)
+    place(pick, c['t'], LEVEL.get(fam_of[pick], -13) + rng.uniform(-1.5, 1.0), dur=0.9, fade_out=0.15, pan=rng.uniform(-0.35, 0.35), peak_at=True, tr=True)
 
 # ---------------------------------------------------------------- scene sounds
 H = 'human-reactions/'; N = 'notifications-alerts/'; C = 'cartoon-funny/'; NW = 'nature-weather/'; M = 'money-coins/'; L = 'laughs-applause/'
@@ -251,5 +253,8 @@ y = out[:int(DUR * SR)]
 pk = np.abs(y).max()
 if pk > 0.98: y = y * 0.98 / pk
 sf.write('renders/stem-sfx.wav', y.astype(np.float32), SR, subtype='PCM_16')
+yt = out_tr[:int(DUR * SR)]; pt = np.abs(yt).max()
+if pt > 0.98: yt = yt * 0.98 / pt
+sf.write('renders/stem-trans.wav', yt.astype(np.float32), SR, subtype='PCM_16')
 print(f'stem-sfx.wav: {len(USED)} sounds placed, {len(set(USED))} different recordings, peak {20*np.log10(pk+1e-9):.1f} dBFS')
 json.dump(sorted(set(USED)), open('sfx/used.json', 'w'), indent=0)
