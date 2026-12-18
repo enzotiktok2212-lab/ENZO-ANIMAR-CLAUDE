@@ -10,6 +10,7 @@ Guion: `episodios/nachnamen/teil-1/roteiro-elevenlabs.txt`. Corte cada ~1,2 s (p
 - 39 acciones ancladas a palabras (`src/timeline.js`), 79 planos. Escenas nuevas en `src/scenes.js`, props alemanes en `src/props-nachnamen.js`
   (molino, harina, zorro, gallo, cuervo, órgano de Bach, Schützenfest, Fachwerk que se levanta, telar, dique del Norte con faro).
 - Sonidos reales en `tools/sfx.py` (biblioteca CC0 free-sfx-download).
+- Render final: `was-dein-nachname-bedeutet.mp4` (77,4 s, 1080x1920, -14 LUFS), portadas `capa-vertical.jpg` y `capa-3x4.jpg`, `descricao.md` (en alemán).
 
 ## Rehacer el render (desde la raíz)
 node plugins/animate/skills/animate/tools/build.mjs pieces/nachnamen-teil-1

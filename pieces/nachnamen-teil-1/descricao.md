@@ -1,12 +1,12 @@
-# Descrição para publicar — «O que o seu sobrenome queria dizer?»
+# Beschreibung zum Posten — «Was dein Nachname bedeutet» (Teil 1)
 
-O que o seu sobrenome queria dizer? 🌳🔨🐺
+Was bedeutet dein Nachname wirklich? 🌾🔨🐺
 
-Silva morava no mato, Ferreira martelava ferro o dia inteiro, Reis não era rei, Lopes era filho do lobo… e Lima vem de um rio que os romanos tinham MEDO de atravessar 😳
+Müller stand den ganzen Tag in der Mühle, König war gar kein König, Wolfram heißt Wolf und Rabe… und ein Hermann hat drei römische Legionen vernichtet ⚔️
 
-E o seu, qual é? 👇
+Und deiner? Schreib ihn in die Kommentare 👇
 
-#sobrenome #curiosidades #historia #portugal #brasil #silva #animacao #fyp
+#nachname #nachnamen #geschichte #deutschland #wusstestdu #müller #animation #fyp
 
 ---
-Efeitos sonoros: gravações CC0 (BigSoundBank / Kenney / OpenGameArt) e "Oculus Audio Pack 01" by Oculus VR, LLC (CC BY 4.0).
+Soundeffekte: CC0-Aufnahmen (BigSoundBank / Kenney / OpenGameArt) und "Oculus Audio Pack 01" by Oculus VR, LLC (CC BY 4.0).
