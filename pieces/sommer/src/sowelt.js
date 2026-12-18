@@ -178,9 +178,9 @@ export function freibad(scene, X, M) { const g = G(scene, X);
   const tnum = label(3.4, 1.6, 200, 94, (c, w, h) => { c.fillStyle = '#2a6ad8'; c.fillRect(0, 0, w, h); txt(c, '27', w / 2, h / 2 + 3, 74, '#ffffff'); }); tnum.position.set(0, 13.6, 2.42); TW.add(tnum);
   // gradas y gente: se colocan desde los planos. Silla del socorrista sobre arena
   plane(18, 14, mat(0xffffff, { map: rep(sandT(), 3, 3), roughness: 1 }), g, 38, .03, 6);
-  const LG = G(g, 34, 0, 6); for (const [x, z] of [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]]) { const l = cyl(.18, .18, 8, mat(0xfafafa), 8, LG, x, 4, z); l.rotation.z = x * -.025; l.rotation.x = z * .025; }
-  for (const y of [2.6]) { box(3.8, .14, .14, mat(0xfafafa), 0, LG, 0, y, -1.8); box(.14, .14, 3.8, mat(0xfafafa), 0, LG, 1.8, y, 0); }
-  box(4.2, .4, 4, mat(0xd8202a, { roughness: .5 }), .08, LG, 0, 8.1, 0); box(4.2, 3, .4, mat(0xd8202a, { roughness: .5 }), .08, LG, 0, 9.6, -1.9); for (let k = 0; k < 6; k++) box(1.6, .14, .24, mat(0xfafafa), 0, LG, 0, 1.2 + k * 1.2, 2.1);
+  const LG = G(g, 34, 0, 6); for (const [x, z] of [[-2.8, -2.8], [2.8, -2.8], [-2.8, 2.8], [2.8, 2.8]]) { const l = cyl(.18, .18, 8, mat(0xfafafa), 8, LG, x, 4, z); }
+  box(.14, .14, 5.6, mat(0xfafafa), 0, LG, 2.8, 5.4, 0);
+  box(6.2, .4, 6.2, mat(0xd8202a, { roughness: .5 }), .08, LG, 0, 8.1, 0); box(6.2, 3, .4, mat(0xd8202a, { roughness: .5 }), .08, LG, 0, 9.6, -2.9); for (let k = 0; k < 6; k++) box(1.6, .14, .24, mat(0xfafafa), 0, LG, 2.8, 1.2 + k * 1.2, 3.1);
   const um = G(LG, 0, 0, 0); cyl(.08, .08, 4, mat(0xfafafa), 6, um, 1.6, 10, -1.6); const uc = new THREE.Mesh(new THREE.ConeGeometry(3, 1.2, 12), mat(0xffffff, { map: stripesT(['#d8202a', '#ffffff'], 12) })); uc.position.set(1.6, 12.4, -1.6); um.add(uc);
   const crownSpot = G(g, 34, .25, 6); // donde queda la corona en la arena
   // kiosco

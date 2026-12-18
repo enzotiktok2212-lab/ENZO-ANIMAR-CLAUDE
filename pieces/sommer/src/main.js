@@ -16,7 +16,7 @@ import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 122.5, U = W / 720;
+const DUR = 364.0, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -83,6 +83,12 @@ const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roug
 const LEAFM = [0x4a9634, 0x6aa840, 0xc8a030, 0xd87a2a].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: .8 }));
 const LEAFG = new THREE.PlaneGeometry(.7, .45); const FALL = Array.from({ length: 160 }, (_, i) => P_(new THREE.Mesh(LEAFG, LEAFM[i % 4])));
 const SNOWF = aire(scene, 900);
+// linterna de Leon (luz puntual) y texto escrito en la arena mojada
+const TL = new THREE.PointLight(0xfff0c8, 0, 26, 1.4); scene.add(TL);
+const SANDT = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: .9 })); m.rotation.x = -Math.PI / 2; m.userData.noAO = true; m.renderOrder = 2; let last = '';
+  m.write = (t, size = 180) => { const key = t + size; if (key === last) return; last = key; const c = cv.getContext('2d'); c.clearRect(0, 0, 1024, 256); c.font = `700 ${size}px Cap, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.lineWidth = 16; c.strokeStyle = 'rgba(40,26,12,.55)'; c.strokeText(t, 512, 136); c.fillStyle = 'rgba(70,48,26,.8)'; c.fillText(t, 512, 128); c.fillStyle = 'rgba(255,240,210,.25)'; c.fillText(t, 506, 122); tx.needsUpdate = true; }; return P_(m); })();
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
@@ -101,7 +107,7 @@ function hideAll() {
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   emil.props.hat.visible = true; leon.props.crown.visible = true; emil.props.floats.forEach(f => f.visible = true);
   SG.JL.set(0); SG.JR.set(0); SG.PZ.write('SOMMER', 'JAHR 5'); SG.SN.visible = false; SE.WV.visible = false; LEAVES.forEach(l => { l.visible = true; l.scale.setScalar(1); });
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0; TL.intensity = 0; SANDT.material.opacity = 1;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; BIRDSON = 1; SHAKE = 0; DOF = 1; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }

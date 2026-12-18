@@ -135,4 +135,4 @@ shot(119.93, 'C', null, L => { fbSet({ dusk: true, c: fbp(30, 0, 8) }); put(leon
   POST.push(() => { const h = hp(leon); show(KRONE, h.x, h.y + 1.4 + k * 1.2, h.z, -.6, 1); }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); face(leon, 5.4, L, { dy: .6 }); }, [[.1, 'metal_hit', .4]]);
 // 95 «Und er kroch unter den Bademeisterstuhl.» Leon a gatas se mete bajo la silla del socorrista
 shot(120.83, 'W', null, L => { fbSet({ dusk: true, c: fbp(34, 0, 6) }); const k = clamp(L.lt / 1.4); put(leon, FBX + 34 - 6 + k * 5.5, .9, 6, PI / 2); leon.props.crown.visible = false; pose(leon, L, { lean: 1.3, aLx: 1.6 + Math.sin(L.T * 8) * .4, aRx: 1.6 - Math.sin(L.T * 8) * .4, lLx: -1.1, lRx: -1.1, lLk: 1.6, lRk: 1.6, headX: -.9 }); leon.blob.visible = false;
-  show(KRONE, FBX + 27.6, .3, 7.6, 0, 1); orb(L.k, fbp(32, 2.2, 6), null, [14, -.8, .06, 44], [12, -.7, .05, 42]); }, [[.1, 'crawl', .9]]);
+  show(KRONE, FBX + 35.8, .32, 8.4, .4, 1); orb(L.k, fbp(32, 2.2, 6), null, [14, -.8, .06, 44], [12, -.7, .05, 42]); }, [[.1, 'crawl', .9]]);

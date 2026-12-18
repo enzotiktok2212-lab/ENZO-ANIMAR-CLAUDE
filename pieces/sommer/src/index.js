@@ -16,7 +16,7 @@ import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 122.5, U = W / 720;
+const DUR = 364.0, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -83,6 +83,12 @@ const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roug
 const LEAFM = [0x4a9634, 0x6aa840, 0xc8a030, 0xd87a2a].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: .8 }));
 const LEAFG = new THREE.PlaneGeometry(.7, .45); const FALL = Array.from({ length: 160 }, (_, i) => P_(new THREE.Mesh(LEAFG, LEAFM[i % 4])));
 const SNOWF = aire(scene, 900);
+// linterna de Leon (luz puntual) y texto escrito en la arena mojada
+const TL = new THREE.PointLight(0xfff0c8, 0, 26, 1.4); scene.add(TL);
+const SANDT = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshStandardMaterial({ map: tx, transparent: true, depthWrite: false, roughness: .9 })); m.rotation.x = -Math.PI / 2; m.userData.noAO = true; m.renderOrder = 2; let last = '';
+  m.write = (t, size = 180) => { const key = t + size; if (key === last) return; last = key; const c = cv.getContext('2d'); c.clearRect(0, 0, 1024, 256); c.font = `700 ${size}px Cap, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.lineWidth = 16; c.strokeStyle = 'rgba(40,26,12,.55)'; c.strokeText(t, 512, 136); c.fillStyle = 'rgba(70,48,26,.8)'; c.fillText(t, 512, 128); c.fillStyle = 'rgba(255,240,210,.25)'; c.fillText(t, 506, 122); tx.needsUpdate = true; }; return P_(m); })();
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
@@ -101,7 +107,7 @@ function hideAll() {
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   emil.props.hat.visible = true; leon.props.crown.visible = true; emil.props.floats.forEach(f => f.visible = true);
   SG.JL.set(0); SG.JR.set(0); SG.PZ.write('SOMMER', 'JAHR 5'); SG.SN.visible = false; SE.WV.visible = false; LEAVES.forEach(l => { l.visible = true; l.scale.setScalar(1); });
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0; TL.intensity = 0; SANDT.material.opacity = 1;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; BIRDSON = 1; SHAKE = 0; DOF = 1; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
@@ -245,6 +251,15 @@ const face = (c, d, L, o = {}) => onFace(c, d, o.dy ?? 0, o.side ?? 0, o.fov ?? 
 const smug = (ch, T, ex = {}) => cara(ch, T, { expr: 'smug', mouth: 'smile', ...ex });
 const fear = (ch, T, ex = {}) => cara(ch, T, { expr: 'fear', mouth: 'grimace', ...ex });
 const inHand = (obj, c, side = 'R', p = [0, -.95, .35], r = [0, 0, 0], s = 1) => attach(obj, (side === 'L' ? c.aL : c.aR).hand, p, r, s);
+// cartel «el sospechoso» en la cocina: dibujo infantil de una corona + KAISER
+const POSTER = P_(textPlane(3.6, 4.6, 240, 306, (c, w, h) => { c.fillStyle = '#f8f2e0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8a6a3a'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); txt(c, 'VERDÄCHTIG', w / 2, 34, 30, '#d8202a');
+  c.fillStyle = '#c8875a'; c.fillRect(70, 120, 100, 100); c.fillStyle = '#f2c030'; c.beginPath(); c.moveTo(62, 120); c.lineTo(62, 80); c.lineTo(90, 104); c.lineTo(120, 70); c.lineTo(150, 104); c.lineTo(178, 80); c.lineTo(178, 120); c.fill();
+  c.fillStyle = '#1a1a1a'; c.fillRect(96, 158, 10, 10); c.fillRect(134, 158, 10, 10); c.fillRect(104, 190, 32, 6); txt(c, 'KAISER', w / 2, 262, 40, '#1a1a1a'); }));
+// jersey de lana (Fritzi no sabe qué es), lápices, bufandas
+const PULLI = P_(new THREE.Group()); { const k = mat(0xd8282a, { roughness: 1 }); box(2.2, 2.2, .5, k, .2, PULLI, 0, 0, 0); for (const s of [-1, 1]) { const a = box(.7, 2, .5, k, .2, PULLI, s * 1.4, -.1, 0); a.rotation.z = s * .4; } for (let i = 0; i < 4; i++) box(2.24, .12, .52, mat(0xffffff), .02, PULLI, 0, -.7 + i * .45, 0); }
+const STIFTE = [0xd8202a, 0x2a6ad8, 0xffd23f, 0x2ab86a].map(c => { const g = P_(new THREE.Group()); cyl(.08, .08, 1.4, mat(c, { roughness: .5 }), 6, g, 0, .7, 0); const t = new THREE.Mesh(new THREE.ConeGeometry(.08, .25, 6), mat(0xe8c890)); t.position.y = 1.5; g.add(t); return g; });
+const mkSchal = col => { const g = P_(new THREE.Group()); const m = mat(col, { roughness: 1 }); const r = new THREE.Mesh(new THREE.TorusGeometry(.72, .26, 10, 20), m); r.rotation.x = PI / 2; g.add(r); box(.5, 1.4, .2, m, .1, g, .4, -.7, .62); for (let i = 0; i < 3; i++) box(.52, .1, .22, mat(0xffffff), .02, g, .4, -.3 - i * .4, .62); return g; };
+const SCHAL = mkSchal(0x2a6ad8), SCHAL2 = mkSchal(0xd8202a);
 // ===== A: gancho y mundo (0 – 59,4 s) =====
 // 1 «In dieser Stadt hören die Sommerferien…»: cola de niños ante el Schultor, una niña echa su piedra; la pizarra dice SOMMER · JAHR 5. Golpe de zoom.
 shot(0, 'C', null, L => { sgSet(.18, .55); queue(L, 9, 2.6, 2, { x: -3.2, mode: i => ['talk', 'idle', 'wave', 'idle'][i % 4] });
@@ -254,11 +269,11 @@ shot(0, 'C', null, L => { sgSet(.18, .55); queue(L, 9, 2.6, 2, { x: -3.2, mode: 
 shot(1.24, 'Z', null, L => { fbSet(); poolLife(L, 12, 4, { edge: 6 }); const k = clamp(L.lt / .9); put(leon, FBX + 0, lerp(16.1, -1.5, k * k), lerp(-9.5, -7, k), 0); pose(leon, L, { aLx: 2.2, aRx: 2.2, lLx: 1.4, lRx: 1.4, lLk: 1.6, lRk: 1.6, crouch: .3 }); laughF(leon, L.T);
   splash(fbp(0, -.4, -7), L, .85, 50, 1.2); orb(L.k, fbp(0, 5, -4), null, [34, .55, .14, 50], [30, .5, .1, 48]); }, [[.85, 'splash', 1], [.2, 'kids_laugh', .7]]);
 // 3 «wieder in die Schule» la verja cerrada con cadena, dos niños con la cara pegada a los barrotes
-shot(2.45, 'W', null, L => { sgSet(.18, .55); for (const [c, x, i] of [[KIDS[6], -1.3, 0], [KIDS[7], 1.4, 1]]) { put(c, SGX + x, 0, -6.6, PI); pose(c, L, { aLx: 2.0, aRx: 2.0, aLz: .3, aRz: -.3, aLe: .8, aRe: .8, headX: -.1 }); cara(c, L.T + i, { expr: 'sad', mouth: 'flat' }); }
-  cam([SGX + lerp(.8, .2, L.k), 3.3, lerp(-14, -12.6, L.k)], [SGX, 3.1, -6.6], 40); }, [[.1, 'chain_rattle', 1]]);
+shot(2.45, 'W', null, L => { sgSet(.18, .55); for (const [c, x, i] of [[KIDS[6], -2.6, 0], [KIDS[7], 2.6, 1]]) { put(c, SGX + x, 0, -6.6, PI); pose(c, L, { aLx: 2.0, aRx: 2.0, aLz: .3, aRz: -.3, aLe: .8, aRe: .8, headX: -.1 }); cara(c, L.T + i, { expr: 'sad', mouth: 'flat' }); }
+  cam([SGX + lerp(.8, .2, L.k), 3.4, lerp(-17, -15.6, L.k)], [SGX, 3.0, -6.6], 44); }, [[.1, 'chain_rattle', 1]]);
 // 4 «zu gehen.» niños sentados en el bordillo frente al colegio, aburridos (calor)
-shot(3.42, 'S', null, L => { sgSet(.18, .55); for (let i = 0; i < 4; i++) { const c = KIDS[8 + i]; sit(c, SGX - 4.5 + i * 3, 1.1, 6, PI * 0 + (i - 1.5) * .12, L, { aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6, headX: .25 }); cara(c, L.T + i, { expr: 'tired', mouth: 'flat' }); sweat(KIDS[9], L.T, 2); }
-  orb(L.k, sgp(0, 2.6, 6), null, [15, -.1, .08, 44], [13, .05, .06, 42]); }, [[.1, 'sigh_kid', .8]]);
+shot(3.42, 'S', null, L => { sgSet(.18, .55); for (let i = 0; i < 3; i++) { const c = KIDS[8 + i]; sit(c, SGX + 11.6 + i * 1.4, 1.4, 6.2, 0, L, { aLx: .9, aRx: .9, aLe: 1.6, aRe: 1.6, headX: .25 }); cara(c, L.T + i, { expr: 'tired', mouth: 'flat' }); sweat(KIDS[9], L.T, 2); }
+  orb(L.k, sgp(13, 2.6, 6.2), null, [13, -.1, .08, 42], [11.5, .05, .06, 40]); }, [[.1, 'sigh_kid', .8]]);
 // 5 «Am ersten September wirft» mano con la piedra sobre los tarros, cartel 1. SEPTEMBER
 shot(4.41, 'F', null, L => { sgSet(.2, .6); const c = voter(KIDS[12], 'R', L, 1, .9, { expr: 'happy' }); lbl('1. SEPTEMBER', clamp(L.lt / .3), 'gold', .2);
   orb(L.k, sgp(1.6, 4.8, -3), null, [10, -.35, .2, 42], [8.6, -.25, .18, 40]); }, [[.9, 'pebble_drop', 1]]);
@@ -284,7 +299,7 @@ function inHandE(c, i) { const e = EIS[i % EIS.length]; attach(e, c.aR.hand, [0,
 // 13 «Der Eismann hat inzwischen drei Häuser» Herr Kühne en su camión vende a una cola enorme; monedas
 shot(15.37, 'W', null, L => { stSet({ c: stp(-20, 0, 26) }); show(EISWAGEN, STX - 24, 0, 22, PI / 2 - .2); put(kuehne, STX - 20.6, 2.2, 24.6, PI / 2 + 1.2); pose(kuehne, L, { aRx: 1.6 + Math.sin(L.T * 6) * .3, aRe: .4, aLx: .3 }); grin(kuehne, L.T);
   for (let i = 0; i < 7; i++) kid(KIDS[i + 2], STX - 16 + i * 1.2, 27 + i * 2.2, L, i, i % 2 ? 'talk' : 'idle', { ry: -PI / 2 - .9 });
-  orb(L.k, stp(-21, 5.2, 24.4), null, [19, 1.15, .08, 46], [16, 1.05, .06, 44]); lbl('3 HÄUSER', clamp((L.lt - .4) / .3), 'gold', .17); }, [[.2, 'cash_reg', 1], [.6, 'coins', .7]]);
+  orb(L.k, stp(-21, 5.6, 24.4), null, [25, 1.15, .06, 46], [22, 1.05, .05, 44]); lbl('3 HÄUSER', clamp((L.lt - .4) / .3), 'gold', .17); }, [[.2, 'cash_reg', 1], [.6, 'coins', .7]]);
 // 14 «und ein Boot.» las tres villas del heladero junto al lago
 shot(16.4, 'Z', null, L => { seSet({ night: false, c: sep(0, 0, -160) }); orb(L.k, sep(0, 10, -150), null, [90, .0, .05, 40], [78, .1, .05, 38]); BIRDSON = 1; }, [[.2, 'wind_trees', .6]]);
 // 15 «Das Boot heißt „Danke“.» el barco DANKE con Kühne saludando en cubierta
@@ -302,16 +317,16 @@ shot(21.54, 'I', null, L => { sgSet(.1, .7); const c = KIDS[28]; put(c, SGX + .2
   cam([SGX + .6, 4.8, lerp(-7.4, -7.2, L.k)], [SGX + .2, 3.4, -.9], 42); }, [[.2, 'hmm', .6]]);
 // 19 «einfach dahin, wo schon die anderen liegen.» la echa en el tarro más lleno (copia)
 shot(22.8, 'C', null, L => { sgSet(.1, .7); voter(KIDS[28], 'R', L, 2, .55, { expr: 'happy', dx: -.6 }); queue(L, 4, 2.6, 29, { mode: 'idle' });
-  cam([SGX + lerp(2.4, 1.8, L.k), 5.2, -7.4], [SGX + 1.6, 3.6, -1], 42); lbl('NACHMACHEN', clamp((L.lt - .6) / .3), 'tag', .17); }, [[.55, 'pebble_drop', 1]]);
+  cam([SGX + 9, 4.6, lerp(-1.4, -1.0, L.k)], [SGX + 2.2, 3.6, -2.2], 40); lbl('NACHMACHEN', clamp((L.lt - .6) / .3), 'tag', .17); }, [[.55, 'pebble_drop', 1]]);
 // 20 «Die Bäume halten seit fünf Jahren» un árbol enorme y cargado en la plaza, cámara sube por el tronco
 shot(24.14, 'W', null, L => { stSet({ c: stp(-50, 0, 0) }); cam([STX - 50 + 7, lerp(3, 9, easeInOut(L.k)), 14], [STX - 50, lerp(6, 10, L.k), 0], 50); }, [[.1, 'leaves', .9]]);
 // 21 «ihre Blätter fest.» primer plano de la copa: las hojas tiemblan pero no caen
-shot(25.2, 'Z', null, L => { stSet({ c: stp(-50, 0, 0) }); const cr = LEAVES[0]; cam([STX - 46, 12, 9], [STX - 50, 10, 0], 34); for (const l of LEAVES) l.rotation.z = Math.sin(L.T * 14) * .015; }, [[.1, 'wind_trees', .8]]);
+shot(25.2, 'Z', null, L => { stSet({ c: stp(-50, 0, 0) }); cam([STX - 40, lerp(9, 10.5, L.k), 10], [STX - 50, 9.6, 0], 40); for (const l of LEAVES) l.rotation.z = Math.sin(L.T * 14) * .015; }, [[.1, 'wind_trees', .8]]);
 // 22 «Sie sehen müde aus.» contrapicado del árbol, la copa se hunde despacio (cansada)
 shot(26.36, 'S', null, L => { stSet({ c: stp(-50, 0, 0) }); for (const l of LEAVES) { l.scale.y = lerp(1, .9, L.k); l.position.y = lerp(9, 8.2, L.k); } cam([STX - 44, 1.5, 10], [STX - 50, 9.5, 0], 46); }, [[.2, 'yawn_low', .8]]);
 // 23 «Im Kalender der Eltern» la cocina: un padre tacha el día en el calendario
 shot(27.32, 'R', null, L => { use('KU'); inside(1, 45); const c = ELT[2]; put(c, KUX - 14.6, 0, -1.2, -PI / 2 - .3); pose(c, L, { aRx: 2.3, aRz: .2, aRe: .5, headX: -.15 }); cara(c, L.T, { expr: 'tired', mouth: 'flat' });
-  orb(L.k, V(KUX - 15.5, 8, -2.4), null, [13, .7, .05, 44], [11, .8, .05, 42]); }, [[.3, 'pencil', .8]]);
+  orb(L.k, V(KUX - 15.5, 8, -2.4), null, [13, PI / 2 - .45, .05, 44], [11, PI / 2 - .35, .05, 42]); }, [[.3, 'pencil', .8]]);
 // 24 «steht in jedem Kästchen dasselbe Wort: „Immer noch.“» el calendario: en cada casilla «Immer noch»
 shot(28.6, 'C', null, L => { use('KU'); inside(1, 45); const z = -3 + lerp(-1.3, 1.3, L.k); cam([KUX - 10.6, 9.4, z], [KUX - 16.8, 9.4, z * .9 - .3], 36);
   lbl('IMMER NOCH', clamp((L.lt - 1.2) / .25), 'red', .2); }, [[1.25, 'stamp', 1]]);
@@ -387,8 +402,8 @@ shot(54.64, 'Z', null, L => { fbSet({ c: fbp(-12, 0, 24) }); put(emil, FBX - 12,
 shot(56.29, 'B', null, L => { sgSet(0, 0); emil.root.scale.setScalar(.6); put(emil, SGX - 1.6, 0, -.6, PI); emil.root.scale.setScalar(.6); pose(emil, L, { aLx: .3, aRx: .3 }); emo(emil, L, 'happy', 'smile'); queue(L, 4, 2.4, 5, { x: -1.6, mode: 'idle' });
   grade.uniforms.sepia.value = .6; orb(L.k, sgp(-1.4, 2.6, 1), null, [15, -1.25, .12, 42], [13, -1.15, .1, 40]); lbl('5', clamp((L.lt - .4) / .3), 'num', .2); }, [[.2, 'film_roll', .6]]);
 // 48 «Deshalb war ich noch nie in einer Schule.» Emil mira el colegio a través de los barrotes
-shot(57.84, 'C', null, L => { sgSet(.2, .6); SG.tb.visible = false; put(emil, SGX + 1.3, 0, -6.7, PI); pose(emil, L, { aLx: 2.0, aRx: 2.0, aLz: .25, aRz: -.25, aLe: .8, aRe: .8 }); emo(emil, L, 'sad', 'flat');
-  cam([SGX + lerp(1.0, 1.4, L.k), 3.6, lerp(-12.5, -11.4, L.k)], [SGX + 1.3, 3.6, -6.7], 40); SG.tb.visible = true; }, [[.2, 'sad_tone', .6]]);
+shot(57.84, 'C', null, L => { sgSet(.2, .6); SG.tb.visible = false; put(emil, SGX + 2.9, 0, -6.7, PI); pose(emil, L, { aLx: 2.0, aRx: 2.0, aLz: .25, aRz: -.25, aLe: .8, aRe: .8 }); emo(emil, L, 'sad', 'flat');
+  cam([SGX + lerp(2.6, 3.0, L.k), 3.3, lerp(-12.5, -11.4, L.k)], [SGX + 2.9, 3.2, -6.7], 40); SG.tb.visible = true; }, [[.2, 'sad_tone', .6]]);
 // ===== B: el sueño del colegio, el plan y el Sprungturm (59,4 – 122,5 s) =====
 // sueño: tinte cálido suave y brillos
 const dreamy = () => { grade.uniforms.lift.value = .04; grade.uniforms.sat.value = 1.1; TINT = 'rgba(255,240,200,.10)'; };
@@ -401,7 +416,7 @@ shot(62.33, 'Z', null, L => { use('KL'); inside(1.05, 50, 'school'); dreamy(); c
 // 52 «Und etwas, das „Pause“ heißt.» patio del colegio: niños jugando a la rayuela y al pilla-pilla; timbre
 shot(64.2, 'F', null, L => { sgSet(0, 0); dreamy(); SG.gate.visible = false; SG.tb.visible = false; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + L.T * .6, c = KIDS[i * 4 % 34]; kid(c, SGX - 10 + Math.cos(a) * 6, -20 + Math.sin(a) * 4, L, i, i % 3 ? 'run' : 'cheer', { ry: a + PI / 2, speed: 0 }); }
   const h = KIDS[3]; put(h, SGX - 16, Math.abs(Math.sin(L.T * 8)) * .9, -22 + (L.lt * 3) % 8, 0); pose(h, L, { lLx: 1.4, lLk: 1.6, aLz: .6, aRz: .6 }); laughF(h, L.T);
-  orb(L.k, sgp(-12, 3, -20), null, [24, .25, .2, 48], [21, .35, .16, 46]); lbl('PAUSE', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.05, 'bell_big', .8], [.3, 'kids_laugh', .8]]);
+  orb(L.k, sgp(-12, 3, -20), null, [13, .35, .3, 48], [11, .45, .26, 46]); lbl('PAUSE', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.05, 'bell_big', .8], [.3, 'kids_laugh', .8]]);
 // 53 «Wie Sommer, nur kurz.» reloj del colegio dando la vuelta rápida
 shot(65.83, 'R', null, L => { sgSet(0, 0); dreamy(); cam([SGX + .6, 18, -16], [SGX, 18, -28.7], 32); lbl('NUR KURZ', clamp((L.lt - .3) / .3), 'tag', .2); }, [[.1, 'clock_spin', .9]]);
 // 54 «Deshalb will man sie sogar.» Emil soñando despierto, brillos alrededor
@@ -409,16 +424,16 @@ shot(67.22, 'C', null, L => { fbSet({ c: fbp(20, 0, 16) }); sit(emil, FBX + 20, 
   face(emil, 6.6, L); confetti(hp(emil).add(V(0, -2, 0)), L.t0, L.T, 20, .3); }, [[.2, 'sparkle', .9]]);
 // 55 «Jeden ersten September packe ich ein Pausenbrot ein» Emil en su cuarto metiendo el bocadillo en la fiambrera
 shot(68.22, 'S', null, L => { use('ZI'); inside(1, 50); put(emil, ZIX + 8, 0, -6.2, PI); pose(emil, L, { aLx: 1.3, aRx: 1.3, aLe: .6, aRe: .6, headX: .35 }); emo(emil, L, 'happy', 'smile');
-  show(BROT, ZIX + 8, 4.45, -9, 0, 1); cam([ZIX + 10.5, 8.8, -1.8], [ZIX + 8, 4.4, -8], 42); lbl('1. SEPTEMBER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.4, 'zip', .8]]);
+  show(BROT, ZIX + 8, 4.45, -8.6, 0, 1); cam([ZIX + 13.5, 6.6, -4.4], [ZIX + 8, 3.8, -7.6], 44); lbl('1. SEPTEMBER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.4, 'zip', .8]]);
 // 56 «und stehe als Erster in der Schlange.» Emil el primero en la cola, sonriendo
 shot(69.8, 'C', null, L => { sgSet(.15, .5); put(emil, SGX - .6, 0, -.6, PI + .15); pose(emil, L, { aLx: .25, aRx: .25 }); emo(emil, L, 'happy', 'open_smile'); queue(L, 7, 2.4, 10, { x: -.6 });
-  orb(L.k, sgp(-.6, 3.0, -.6), null, [8.4, PI + .5, .1, 42], [7.4, PI + .4, .08, 40]); lbl('ERSTER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'pop', .6]]);
+  orb(L.k, sgp(-.6, 3.0, -.6), null, [9, -1.35, .1, 42], [8, -1.25, .08, 40]); lbl('ERSTER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'pop', .6]]);
 // 57 plano general de la cola larguísima con Emil delante
 shot(70.9, 'W', null, L => { sgSet(.15, .5); put(emil, SGX - .6, 0, -.6, PI); pose(emil, L, {}); emo(emil, L, 'happy', 'smile'); queue(L, 16, 2.4, 0, { x: -.6, gap: 2.4 });
   orb(L.k, sgp(-.6, 3, 10), null, [30, -1.0, .32, 46], [28, -1.1, .28, 46]); }, [[.1, 'kids_chatter', .6]]);
 // 58 «Ich stimme mit Bereit.» la mano de Emil suelta la piedra (no se ve la etiqueta)
 shot(72.06, 'C', null, L => { sgSet(.15, .5); put(emil, SGX - 2.3, 0, -1.0, PI); actuar(emil, 0, [[0, { aRx: 2.4, aRz: .1, aRe: .2, headX: -.3 }]], { T: L.T }); emo(emil, L, 'happy', 'smile');
-  POST.push(() => fallStone(0, handW(emil), sgp(-2.6, 4.0, -4), L, .45, .4)); cam([SGX - 2.4, 8.4, -2.0], [SGX - 2.5, 4.6, -3.6], 40); lbl('BEREIT ✓', clamp((L.lt - .6) / .3), 'green', .2); }, [[.6, 'pebble_drop', 1]]);
+  POST.push(() => fallStone(0, handW(emil), sgp(-2.6, 4.0, -4), L, .45, .4)); cam([SGX - 2.5, 8.8, -7.0], [SGX - 2.6, 4.4, -4.0], 40); lbl('BEREIT ✓', clamp((L.lt - .6) / .3), 'green', .2); }, [[.6, 'pebble_drop', 1]]);
 // 59 «Und dann esse ich das Brot auf dem Heimweg.» Emil volviendo a casa, comiendo el bocadillo, cabizbajo
 shot(73.38, 'S', null, L => { stSet({ c: stp(20, 0, 20) }); walk(emil, L, STX + 26, 22, -2.3, 1.6, 0, 'sad'); pose(emil, L, { ...walkP(L.T, 0), aRx: 1.9, aRe: 1.6, headX: .2 }); cara(emil, L.T, { expr: 'sad', mouth: Math.sin(L.T * 9) > 0 ? 'o' : 'flat' });
   POST.push(() => { const h = handW(emil); show(BROT, h.x, h.y + .3, h.z, 0, .45); }); orb(L.k, stp(24, 2.6, 21), null, [12, -2.1, .06, 42], [10.5, -1.9, .05, 40]); }, [[.2, 'chew', .9]]);
@@ -426,7 +441,7 @@ shot(73.38, 'S', null, L => { stSet({ c: stp(20, 0, 20) }); walk(emil, L, STX + 
 shot(74.99, 'I', null, L => { sgSet(.15, .5); SG.PZ.write('NOCH', '6 TAGE'); cam([SGX - 7.6, 5.6, lerp(1.2, 0, L.k)], [SGX - 9.4, 5.2, -6.2], 38); lbl('6 TAGE', clamp((L.lt - .3) / .3), 'red', .17); }, [[.2, 'chalk', 1]]);
 // 61 «Wenn ich das eine Kind finde, das nicht bereit ist,» Emil, detective, mira a los niños de la piscina uno a uno
 shot(76.84, 'C', null, L => { fbSet({ c: fbp(-10, 0, 20) }); put(emil, FBX - 10, 0, 22, PI + Math.sin(L.T * 2) * .5); pose(emil, L, { aRx: 1.5, aRe: 1.6, headY: Math.sin(L.T * 2) * .4, headX: .05 }); cara(emil, L.T, { expr: 'sus', mouth: 'flat' }); poolLife(L, 8, 3, { edge: 0 });
-  orb(L.k, fbp(-10, 3.2, 20), null, [11, .4, .1, 42], [9.6, .3, .08, 40]); }, [[.2, 'hmm', .7]]);
+  orb(L.k, fbp(-10, 3.2, 22), null, [11, PI + .4, .1, 42], [9.6, PI + .3, .08, 40]); }, [[.2, 'hmm', .7]]);
 // 62 «und es umstimme, fängt die Schule an.» lo imagina: tarro BEREIT lleno, puerta que se abre, confeti
 shot(78.6, 'F', null, L => { sgSet(0, 1); dreamy(); SG.gate.visible = false; for (let i = 0; i < 6; i++) kid(KIDS[i + 6], SGX - 5 + i * 2, -10 - L.lt * 5 - (i % 2) * 2, L, i, 'run', { ry: PI, speed: 0 });
   confetti(sgp(0, 6, -10), L.t0, L.T, 60); orb(L.k, sgp(0, 4.6, -7), null, [18, .0, .14, 46], [15, .1, .12, 44]); }, [[.1, 'cheer', .8]]);
@@ -440,7 +455,7 @@ shot(81.79, 'R', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8
 // 65 «Der Eismann bekommt keinen Stein.» Kühne extiende la mano ante los tarros y un niño le dice que no
 shot(83.4, 'C', null, L => { sgSet(.15, .5); put(kuehne, SGX - 3.4, 0, -.8, PI + .3); pose(kuehne, L, { aRx: 1.5, aRe: .3, aRz: -.1 }); cara(kuehne, L.T, { expr: 'sad', mouth: 'o' });
   const c = KIDS[18]; put(c, SGX + 2.2, 0, -.2, -.8); pose(c, L, { aRx: 1.6, aRe: .1, headY: Math.sin(L.T * 9) * .3 }); cara(c, L.T, { expr: 'smug', mouth: 'smile' });
-  orb(L.k, sgp(-.8, 4.2, -.6), null, [14, .15, .1, 44], [12, .05, .08, 42]); lbl('KEIN STEIN', clamp((L.lt - .3) / .3), 'red', .17); }, [[.3, 'buzzer', .7]]);
+  orb(L.k, sgp(-.8, 4.2, -.6), null, [15, -.55, .1, 44], [13, -.45, .08, 42]); lbl('KEIN STEIN', clamp((L.lt - .3) / .3), 'red', .17); }, [[.3, 'buzzer', .7]]);
 // 66 «Ich habe gefragt.» Emil preguntando en la ventanilla del camión de helados
 shot(84.71, 'S', null, L => { stSet({ c: stp(-20, 0, 26) }); show(EISWAGEN, STX - 24, 0, 22, PI / 2 - .2); put(kuehne, STX - 20.6, 2.2, 24.6, PI / 2 + 1.2); pose(kuehne, L, { aLx: .4, aRx: .4 }); cara(kuehne, L.T, { expr: 'happy', mouth: 'talk' });
   put(emil, STX - 17.4, 0, 27, -PI / 2 - .9); pose(emil, L, { aRx: 1.4, aRe: .6, headX: -.2 }); talk(emil, L.T, 84.7, 85.3, 'talk'); orb(L.k, stp(-19, 3.8, 25.8), null, [12, 2.7, .1, 42], [10.6, 2.6, .08, 40]); }, [[.1, 'shop_bell', .7]]);
@@ -456,22 +471,22 @@ shot(89.7, 'Z', null, L => { fbSet({ c: fbp(0, 0, -10) }); const c = KIDS[11]; c
 // 71 «darf mit dem König sprechen.» el niño mojado habla con Leon, que escucha desde su trono
 shot(91.0, 'C', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8.4, 6.2, -PI / 2 - .4, L, { aLz: .4, aRz: .4, headX: .25 }); cara(leon, L.T, { expr: 'smug', mouth: 'smile' });
   const c = KIDS[11]; put(c, FBX + 29.5, 0, 4, -PI / 2 + 1.4); pose(c, L, { aRx: 1.9, aRe: .4, aLx: .3, headX: -.35 }); cara(c, L.T, { expr: 'happy', mouth: Math.sin(L.T * 10) > 0 ? 'talk' : 'smile' }); splash(hp(c), L, -1.2, 6, .4);
-  orb(L.k, fbp(32, 5.6, 5), null, [17, -.1, .05, 44], [15, 0, .05, 42]); }, [[.2, 'drip', .6]]);
+  orb(L.k, fbp(32, 6.4, 5), null, [24, -.35, .05, 46], [21, -.25, .05, 44]); }, [[.2, 'drip', .6]]);
 // 72 «Der Sprungturm hat siebenundzwanzig Sprossen.» la escalera desde abajo, la cámara sube peldaño a peldaño
 shot(92.41, 'W', null, L => { fbSet({ c: fbp(0, 0, -20) }); const y = lerp(1, 12, easeInOut(L.k)); cam([FBX + 2.2, y, -27.2], [FBX, y + 2.2, -22.4], 46); lbl('27', clamp((L.lt - .3) / .3), 'num', .2, .5, 1.2); }, [[.2, 'metal_creak', .6]]);
 // 73 «Ich schaffte eine.» el pie de Emil en el primer peldaño: 1
 shot(94.3, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, .55, -23.3, 0); pose(emil, L, { aLx: 2.6, aRx: 2.5, aLe: .3, aRe: .3, lLx: 1.1, lLk: 1.2, headX: -.3 }); fear(emil, L.T); shiver(emil, L.T, .6);
-  cam([FBX + 3.6, 2.6, -29], [FBX, 2.6, -23], 42); lbl('1', clamp((L.lt - .2) / .3), 'num', .2); }, [[.15, 'metal_step', .9]]);
+  cam([FBX + 3.6, 3.6, -30], [FBX, 3.4, -23], 44); lbl('1', clamp((L.lt - .2) / .3), 'num', .2); }, [[.15, 'metal_step', .9]]);
 // 74 «Dann zwei.» segundo peldaño: 2
 shot(95.19, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, 1.11, -23.3, 0); pose(emil, L, { aLx: 2.7, aRx: 2.5, aLe: .3, aRe: .3, lRx: 1.1, lRk: 1.2, headX: .2 }); fear(emil, L.T); shiver(emil, L.T, 1);
-  cam([FBX - 3.2, 3.6, -28.6], [FBX, 3.2, -23], 42); lbl('2', clamp((L.lt - .1) / .25), 'num', .2); }, [[.1, 'metal_step', .9]]);
+  cam([FBX - 3.2, 4.2, -30], [FBX, 3.8, -23], 44); lbl('2', clamp((L.lt - .1) / .25), 'num', .2); }, [[.1, 'metal_step', .9]]);
 // 75 «Dann kletterte ich wieder runter.» baja rapidísimo; niños en el borde se ríen
 shot(95.84, 'S', null, L => { fbSet({ c: fbp(0, 0, -20) }); const k = easeOut(clamp(L.lt / .6)); put(emil, FBX + 1.4 * k, lerp(1.11, 0, k), lerp(-23.3, -24.8, k), lerp(0, PI, k)); pose(emil, L, { aLx: .3, aRx: .3 }); cara(emil, L.T, { expr: 'worried', mouth: 'grimace' });
-  for (let i = 0; i < 3; i++) kid(KIDS[i + 26], FBX - 4 + i * 3.6, -30, L, i, 'laugh', { face: emil.root.position }); orb(L.k, fbp(0, 3.4, -25), null, [14, .2, .1, 44], [12, .3, .08, 42]); }, [[.1, 'metal_step', .7], [.4, 'kids_laugh', .8]]);
+  for (let i = 0; i < 3; i++) kid(KIDS[i + 26], FBX - 4 + i * 3.6, -30, L, i, 'laugh', { face: emil.root.position }); orb(L.k, fbp(.8, 3.0, -25), null, [14, PI + .3, .1, 44], [12, PI + .2, .08, 42]); }, [[.1, 'metal_step', .7], [.4, 'kids_laugh', .8]]);
 // 76 «„Entschuldigung, Eure Majestät.“» Emil hace una reverencia ante el trono
 shot(97.05, 'C', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8.4, 6.2, -PI / 2, L, { aLz: .5, aRz: .5 }); cara(leon, L.T, { expr: 'smug', mouth: 'flat' });
   put(emil, FBX + 29.4, 0, 6.2, PI / 2); pose(emil, L, { lean: .55, aLx: .2, aRx: .2, headX: .3 }); talk(emil, L.T, 97.0, 98.2, 'happy');
-  orb(L.k, fbp(31, 5.2, 6), null, [17, -.9, .05, 44], [15, -1.0, .05, 42]); }, [[.1, 'cloth', .5]]);
+  orb(L.k, fbp(32, 6.0, 6), null, [22, -.75, .04, 46], [20, -.85, .04, 44]); }, [[.1, 'cloth', .5]]);
 // 77 «Leon schaute über meinen Sonnenhut hinweg.» desde detrás del sombrero de Emil: Leon mira por encima, al horizonte
 shot(98.28, 'R', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8.4, 6.2, -PI / 2, L, { aLz: .5, aRz: .5, headX: -.2, headY: .3 }); cara(leon, L.T, { expr: 'smug', eyes: 'side_l', mouth: 'flat' });
   put(emil, FBX + 30.4, 0, 6.2, PI / 2); pose(emil, L, { headX: -.4 }); cam([FBX + 26.6, 3.2, 6.6], [FBX + 34, 9.6, 6.2], 44); }, [[.2, 'whistle_inno', .5]]);
@@ -492,7 +507,7 @@ shot(105.6, 'C', null, L => { fbSet({ c: fbp(-10, 0, 10) }); const s = emil.spec
   cam([FBX - 9.4, 1.4, 15.6], [FBX - 10, 1.2, 10], 40); lbl('KORKEN', clamp((L.lt - .3) / .3), 'tag', .17); }, [[.2, 'cork_pop', .9]]);
 // 83 «während hundertachtzig Kinder riefen:» niños alrededor de la piscina señalando: 180
 shot(106.8, 'Z', null, L => { fbSet(); const s = emil.spec.scale; put(emil, FBX - 10, -.45 - 2.7 * s + Math.sin(L.T * 3) * .25, 10, 0); emil.blob.visible = false; cara(emil, L.T, { expr: 'sad', mouth: 'flat' });
-  crowdAt(L, FBX - 10, 10, 24, 15, 22, 3, { list: KIDS, mode: i => i % 2 ? 'point' : 'laugh', full: true, face: V(FBX - 10, 0, 10) }); orb(L.k, fbp(-10, 2, 10), null, [40, .4, .5, 50], [36, .5, .45, 48]); lbl('180', clamp((L.lt - .3) / .3), 'num', .17); }, [[.2, 'kids_laugh', 1]]);
+  for (let i = 0; i < 24; i++) { const side = i % 3, x = side === 2 ? FBX - 30 - (i % 2) * 2.5 : FBX - 26 + (i >> 1) * 4.2, z = side === 2 ? -10 + (i >> 1) * 2 : (side ? 15.4 : -15.4) + (i % 2) * 2; kid(KIDS[i], x, z, L, i, i % 2 ? 'point' : 'laugh', { face: V(FBX - 10, 0, 10) }); } orb(L.k, fbp(-10, 2, 10), null, [40, .4, .5, 50], [36, .5, .45, 48]); lbl('180', clamp((L.lt - .3) / .3), 'num', .17); }, [[.2, 'kids_laugh', 1]]);
 // 84 «„Stubenhocker! Stubenhocker!“» primeros planos de niños gritando; bocadillos
 shot(108.26, 'C', null, L => { fbSet({ c: fbp(-10, 0, 17) }); for (let i = 0; i < 3; i++) { const c = KIDS[i + 3]; put(c, FBX - 12 + i * 2.4, 0, 17 + Math.abs(i - 1) * .8, PI); pose(c, L, { aRx: 1.6, aLx: 2.4, aLz: .3, lean: .1 }); cara(c, L.T + i, { expr: 'shout', mouth: 'laugh' }); }
   orb(L.k, fbp(-9.6, 3, 17), null, [9, PI, .08, 42], [8, PI + .1, .06, 40]); lbl('STUBENHOCKER!', clamp(L.lt / .2), 'red', .17); lbl('STUBENHOCKER!', clamp((L.lt - .4) / .2), 'red', .27, .5, .9); }, [[0, 'shout_crowd', 1]]);
@@ -518,7 +533,7 @@ shot(115.1, 'C', 'punch', L => { fbSet({ c: fbp(-36, 0, 20) }); put(leon, FBX - 
 shot(115.72, 'B', null, L => { fbSet({ dusk: true }); for (let i = 0; i < 8; i++) { const c = KIDS[i * 3 % 34]; walk(c, L, FBX - 20 + i * 5, 24 + (i % 3), PI + (i % 2 ? .2 : -.2), 1.8, i, 'tired'); }
   orb(L.k, fbp(0, 6, 4), null, [44, .2, .14, 48], [40, .1, .12, 46]); }, [[.2, 'crickets', .6], [.1, 'steps', .5]]);
 // 92 «ging der König nicht.» Leon solo junto a la piscina vacía, contraluz naranja
-shot(117.0, 'S', null, L => { fbSet({ dusk: true, c: fbp(20, 0, 14) }); put(leon, FBX + 22, 0, 15, -2.4); pose(leon, L, { headX: .1 }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); orb(L.k, fbp(22, 3.4, 15), null, [18, .5, .06, 44], [16, .45, .05, 42]); }, [[.2, 'water_slosh', .4]]);
+shot(117.0, 'S', null, L => { fbSet({ dusk: true, c: fbp(20, 0, 14) }); put(leon, FBX + 22, 0, 15, -2.4); pose(leon, L, { headX: .1 }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); orb(L.k, fbp(22, 3.4, 15), null, [18, -.9, .06, 44], [16, -.8, .05, 42]); }, [[.2, 'water_slosh', .4]]);
 // 93 «Er schaute nach links und nach rechts.» Leon gira la cabeza a un lado y a otro
 shot(118.41, 'C', null, L => { fbSet({ dusk: true, c: fbp(30, 0, 8) }); put(leon, FBX + 30, 0, 8, -.6); pose(leon, L, { headY: L.lt < .7 ? .8 : -.8, crouch: .1 }); cara(leon, L.T, { expr: 'sus', eyes: L.lt < .7 ? 'side_r' : 'side_l', mouth: 'flat' }); face(leon, 6.2, L); }, [[.1, 'swipe', .4], [.7, 'swipe', .4]]);
 // 94 «Er nahm seine Krone ab.» las manos levantan la corona
@@ -526,7 +541,476 @@ shot(119.93, 'C', null, L => { fbSet({ dusk: true, c: fbp(30, 0, 8) }); put(leon
   POST.push(() => { const h = hp(leon); show(KRONE, h.x, h.y + 1.4 + k * 1.2, h.z, -.6, 1); }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); face(leon, 5.4, L, { dy: .6 }); }, [[.1, 'metal_hit', .4]]);
 // 95 «Und er kroch unter den Bademeisterstuhl.» Leon a gatas se mete bajo la silla del socorrista
 shot(120.83, 'W', null, L => { fbSet({ dusk: true, c: fbp(34, 0, 6) }); const k = clamp(L.lt / 1.4); put(leon, FBX + 34 - 6 + k * 5.5, .9, 6, PI / 2); leon.props.crown.visible = false; pose(leon, L, { lean: 1.3, aLx: 1.6 + Math.sin(L.T * 8) * .4, aRx: 1.6 - Math.sin(L.T * 8) * .4, lLx: -1.1, lRx: -1.1, lLk: 1.6, lRk: 1.6, headX: -.9 }); leon.blob.visible = false;
-  show(KRONE, FBX + 27.6, .3, 7.6, 0, 1); orb(L.k, fbp(32, 2.2, 6), null, [14, -.8, .06, 44], [12, -.7, .05, 42]); }, [[.1, 'crawl', .9]]);
+  show(KRONE, FBX + 35.8, .32, 8.4, .4, 1); orb(L.k, fbp(32, 2.2, 6), null, [14, -.8, .06, 44], [12, -.7, .05, 42]); }, [[.1, 'crawl', .9]]);
+// ===== C: el secreto del rey, las lecciones en la arena y leer la ciudad (122,5 – 189,3 s) =====
+// bajo la silla del socorrista (atardecer→anochecer): Leon sentado en la arena con el libro y la linterna; Emil a gatas delante
+const LGX = FBX + 34, LGZ = 6;
+// Leon sentado bajo la silla, en (LGX+.4, LGZ-.6) mirando a -x/+z; Emil a gatas/sentado en (LGX-2, LGZ+1.6) mirándole
+const LP = () => V(LGX + .4, 0, LGZ - .6), EP = () => V(LGX - 1.9, 0, LGZ + 1.7), LRY = -.85, ERY = 2.3;
+function underChair(L, o = {}) { fbSet({ dusk: true, c: V(LGX, 0, LGZ), sh: 20 }); renderer.toneMappingExposure *= .8; sun.intensity = 1.2;
+  sit(leon, LGX + .4, .9, LGZ - .6, LRY, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3, aLz: -.25, aRz: -.25, headX: .3, lLx: 1.5, lRx: 1.5, lLk: 1.9, lRk: 1.9, ...(o.leonPose || {}) }); leon.props.crown.visible = false;
+  if (o.book !== false) POST.push(() => { const a = handW(leon, 'L'), b = handW(leon, 'R'); const h = a.lerp(b, .5); show(BUCH, h.x, h.y + .5, h.z, LRY, .45); BUCH.rotation.x = -.5; });
+  if (o.lamp !== false) POST.push(() => { const h = handW(leon, 'R'); show(LAMPE, h.x, h.y + .3, h.z, LRY, .7); TL.position.copy(h).add(V(0, 1.4, 0)); TL.intensity = 26; });
+  if (o.emil !== false) { sit(emil, LGX - 1.9, .9, LGZ + 1.7, ERY, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, headX: .1, ...(o.emilPose || {}) }); cara(emil, L.T, { expr: 'neutral', mouth: 'flat' }); }
+  show(KRONE, LGX + 1.8, .32, LGZ + 2.4, .4, 1); }
+// cámara frontal a la cara de c (fuera de la silla), a distancia d
+const faceIn = (c, d, L, o = {}) => POST.push(() => { const h = hp(c), a = c.root.rotation.y + (o.yaw ?? 0); const dd = lerp(d, d * .85, L.k); cam([h.x + Math.sin(a) * dd, h.y + (o.dy ?? .5), h.z + Math.cos(a) * dd], [h.x, h.y - .2 + (o.ty ?? 0), h.z], o.fov ?? 40); });
+const two = L => cam([LGX + lerp(-6.5, -6, L.k), 2.6, LGZ + lerp(9, 8, L.k)], [LGX - .6, 1.8, LGZ + .4], 42);
+// 96 «Ich kroch hinterher.» Emil se mete a gatas detrás de él
+shot(122.51, 'S', null, L => { fbSet({ dusk: true, c: V(LGX, 0, LGZ) }); const k = clamp(L.lt / .8); put(emil, LGX - 7 + k * 4, .9, LGZ + 1.5, PI / 2); pose(emil, L, { lean: 1.3, aLx: 1.6 + Math.sin(L.T * 8) * .4, aRx: 1.6 - Math.sin(L.T * 8) * .4, lLx: -1.1, lRx: -1.1, lLk: 1.6, lRk: 1.6, headX: -.9 }); emil.blob.visible = false; cara(emil, L.T, { expr: 'sus', mouth: 'flat' });
+  show(KRONE, LGX + 1.8, .32, LGZ + 2.4, .4, 1); orb(L.k, V(LGX - 4, 1.8, LGZ + 1.5), null, [11, .3, .08, 42], [9.6, .4, .06, 40]); }, [[.1, 'crawl', .9]]);
+// 97 «Und was ich da sah, hatte noch nie jemand gesehen.» zoom lento al hueco oscuro bajo la silla, un brillo dentro
+shot(123.33, 'Z', 'slow', L => { underChair(L, { emil: false }); TL.intensity = 8 + L.k * 14; cam([LGX - lerp(9, 3.6, easeIn(L.k)), 2.0, LGZ + lerp(8, 3.2, easeIn(L.k))], [LGX + .4, 1.6, LGZ - .6], 40); DOF = 0; });
+// 98 «Er hatte eine Taschenlampe.» clic: se enciende la linterna
+shot(125.17, 'F', null, L => { underChair(L, { emil: false, book: false }); TL.intensity = L.lt < .3 ? 0 : 30; pose(leon, L, { aRx: 1.6, aRe: 1.0, aLx: .6, aLe: 1.4, headX: .1 });
+  faceIn(leon, 4.2, L, { yaw: .3, ty: -1 }); }, [[.3, 'switch', 1]]);
+// 99 «Und er las.» Leon leyendo con la linterna, concentrado
+shot(126.49, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'neutral', eyes: 'down', mouth: 'flat' }); faceIn(leon, 4.6, L, { yaw: -.2, ty: -.6 }); }, [[.1, 'pages', .9]]);
+// 100 «Ein echtes Buch, dick wie ein Sandwich,» el libro gordo en sus manos
+shot(127.23, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
+  POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 2.4 + .4, p.y + .7, p.z + Math.cos(a) * 2.4], [p.x, p.y, p.z], 36); }); lbl('SANDWICH-DICK', clamp((L.lt - .7) / .3), 'tag', .17); }, [[.2, 'book_thud', .7]]);
+// 101 «der Umschlag von der Sonne ausgebleicht.» primer plano de la portada descolorida
+shot(128.9, 'W', null, L => { underChair(L, { emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 1.9 + lerp(-.3, .3, L.k), p.y + .5, p.z + Math.cos(a) * 1.9], [p.x, p.y + .05, p.z], 32); }); }, [[.2, 'paper', .6]]);
+// 102 «„Du darfst nicht mit mir reden.“» Leon levanta la vista, molesto
+shot(130.98, 'C', null, L => { underChair(L, {}); talk(leon, L.T, 130.98, 133, 'angry'); faceIn(leon, 4.8, L, { yaw: .5 }); }, [[.1, 'hmm', .5]]);
+// 103 «Du bist nicht gesprungen.» señala a Emil
+shot(132.04, 'C', null, L => { underChair(L, { book: false, leonPose: { aRx: 1.5, aRe: .1, aRz: .1 } }); talk(leon, L.T, 132.04, 133, 'angry'); two(L); }, [[.1, 'whoosh_soft', .3]]);
+// 104 «Ich zeigte in den Sand.» Emil señala al suelo
+shot(133.06, 'S', null, L => { underChair(L, { emilPose: { aRx: .9, aRe: .1, aRz: -.6, headX: .4 } }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); faceIn(emil, 4.8, L, { yaw: -.4, ty: -.4 }); }, [[.2, 'sand_steps', .5]]);
+// 105 «„Deine Krone liegt da unten.“» la corona tirada en la arena
+shot(134.17, 'Z', 'punch', L => { underChair(L, {}); cam([LGX + 1.8 - 1.6, 1.8, LGZ + 2.4 + 2.4], [LGX + 1.8, .45, LGZ + 2.4], 36); talk(emil, L.T, 134.17, 135.2, 'smug'); }, [[0, 'sparkle', .8]]);
+// 106 «Das Buch hieß „Tiere im Winter“.» la portada: TIERE IM WINTER
+shot(135.48, 'C', null, L => { underChair(L, { emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 1.7, p.y + .45, p.z + Math.cos(a) * 1.7], [p.x, p.y + .05, p.z], 34); }); lbl('TIERE IM WINTER', clamp((L.lt - .3) / .3), 'cyan', .17); }, [[.3, 'ding_soft', .8]]);
+// 107 «Vor fünf Jahren hätte er es zurückgeben müssen.» ficha de préstamo: RÜCKGABE 1. SEPTEMBER (hace 5 años)
+shot(136.94, 'I', null, L => { underChair(L, { emil: false }); faceIn(leon, 5, L, { yaw: .9, ty: -.8 }); lbl('RÜCKGABE: VOR 5 JAHREN', clamp((L.lt - .2) / .3), 'red', .17, .5, .8); }, [[.2, 'stamp', .9]]);
+// 108 «Er hatte es dreihundert Mal gelesen.» Leon hojea el libro gastadísimo: 300×
+shot(138.65, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' }); faceIn(leon, 5, L, { yaw: -.5, ty: -.5 }); lbl('300×', clamp((L.lt - .3) / .3), 'num', .17); }, [[.1, 'pages', 1]]);
+// 109 «Die anderen Wörter hatte er sich selbst beigebracht, von Sonnencremeflaschen» de día: Leon lee un bote de crema solar, moviendo los labios
+shot(140.17, 'B', null, L => { fbSet({ c: fbp(-20, 0, 30) }); sit(leon, FBX - 20, 1.0, 31, PI * .9, L, { aLx: 1.3, aRx: 1.3, aLe: 1.5, aRe: 1.5, headX: .25 }); cara(leon, L.T, { expr: 'confused', eyes: 'down', mouth: Math.sin(L.T * 9) > 0 ? 'o' : 'flat' });
+  POST.push(() => { const h = handW(leon, 'R').lerp(handW(leon, 'L'), .5); show(CREME, h.x, h.y - .2, h.z, PI * .9 + PI, 1); }); orb(L.k, fbp(-20, 2.4, 31), null, [8, PI * .9, .12, 42], [7, PI * .9 + .1, .1, 40]); }, [[.2, 'bottle_open', .6]]);
+// 110 «und der Eiskarte.» Leon en el kiosco leyendo la carta
+shot(142.2, 'W', null, L => { fbSet({ c: fbp(-36, 0, 26) }); put(leon, FBX - 33.6, 0, 27.6, -2.6); pose(leon, L, { aRx: .9, aRe: 1.5, headX: -.15 }); cara(leon, L.T, { expr: 'confused', mouth: Math.sin(L.T * 9) > 0 ? 'o' : 'flat' });
+  orb(L.k, fbp(-35.4, 4.6, 25.8), null, [12, .4, .06, 44], [10.4, .3, .05, 42]); }, [[.2, 'shop_bell', .5]]);
+// 111 «„Nicht schlucken.“» la etiqueta de la crema
+shot(144.11, 'C', 'punch', L => { fbSet({ c: fbp(-20, 0, 30) }); show(CREME, FBX - 20, 0, 30, 0, 2); cam([FBX - 20, 1.7, 33.4], [FBX - 20, 1.6, 30], 34); }, [[0, 'pop', .6]]);
+// 112 «„Wassereis, ein Euro fünfzig.“» la carta de helados: Wassereis 1,50 €
+shot(144.59, 'Z', null, L => { fbSet({ c: fbp(-36, 0, 26) }); POST.push(() => { const p = wpos(FB.MENU); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(FB.KI.quaternion); cam([p.x + n.x * 6, p.y + .4, p.z + n.z * 6], [p.x, p.y + .2, p.z], 34); }); lbl('1,50 €', clamp((L.lt - .6) / .3), 'gold', .18); }, [[.6, 'cash_reg', .6]]);
+// 113 «„Warum stimmst du dann mit Nicht bereit?“» Emil pregunta bajo la silla
+shot(146.37, 'C', null, L => { underChair(L, {}); talk(emil, L.T, 146.37, 147.7, 'confused'); faceIn(emil, 4.6, L, { yaw: -.3, ty: -.3 }); }, [[.1, 'hmm', .5]]);
+// 114 «„Ich stimme jedes Jahr mit Bereit.“» Leon serio
+shot(148.11, 'C', null, L => { underChair(L, { emil: false }); talk(leon, L.T, 148.11, 149.3, 'determined'); faceIn(leon, 4.4, L, { yaw: .2 }); }, [[.1, 'whoosh_soft', .3]]);
+// 115 «Ich will das zweite Buch.» Leon sostiene el libro, ilusionado: 2
+shot(149.46, 'C', null, L => { underChair(L, { emil: false, leonPose: { aLx: 2.0, aRx: 2.0, aLe: .9, aRe: .9 } }); talk(leon, L.T, 149.46, 150.2, 'happy'); faceIn(leon, 5, L, { yaw: -.3, ty: -.3 }); lbl('BUCH 2', clamp((L.lt - .2) / .3), 'cyan', .17); }, [[.2, 'sparkle', .6]]);
+// 116 «Aber das kriege ich erst, wenn ich dieses zurückgebe.» la bibliotecaria tras el mostrador niega con la cabeza
+shot(150.34, 'S', null, L => { use('FL'); inside(1, 50, 'school'); put(biblio, FLX + 9, 0, -4.6, 0); pose(biblio, L, { aRx: 1.4, aRe: .2, headY: Math.sin(L.T * 7) * .35 }); cara(biblio, L.T, { expr: 'angry', mouth: 'frown' });
+  orb(L.k, V(FLX + 9, 4.4, -3), null, [12, .2, .06, 42], [10, .1, .05, 40]); lbl('ERST ZURÜCKGEBEN!', clamp((L.lt - .3) / .3), 'red', .16, .5, .85); }, [[.2, 'tsk', .7]]);
+// 117 «Und der Rückgabeschlitz ist in der Schule.» zoom lento al buzón RÜCKGABE dentro del colegio cerrado
+shot(152.04, 'I', 'slow', L => { use('FL'); inside(.8, 30, 'school'); cam([FLX - 4 + .4, 5.6, lerp(6, -3.6, easeIn(L.k))], [FLX - 4, 5.6, -8.6], 40); DOF = 0; });
+// 118 «Der König war es nicht.» Emil cae en la cuenta
+shot(154.27, 'C', 'punch', L => { underChair(L, {}); cara(emil, L.T, { expr: 'shock', mouth: 'o' }); faceIn(emil, 4.2, L, {}); }, [[0, 'ding_reveal', .8]]);
+// 119 «Er steckte genauso fest wie ich.» los dos bajo la silla, sentados, abatidos
+shot(155.29, 'W', null, L => { underChair(L, { leonPose: { headX: .4 }, emilPose: { headX: .35 } }); cara(emil, L.T, { expr: 'sad', mouth: 'flat' }); cara(leon, L.T, { expr: 'sad', mouth: 'flat' }); two(L); }, [[.2, 'sigh_kid', .7]]);
+// 120 «„Kannst du mir das Lesen beibringen?“» Emil pregunta, esperanzado
+shot(156.69, 'C', null, L => { underChair(L, { emilPose: { aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 } }); talk(emil, L.T, 156.69, 157.9, 'happy'); faceIn(emil, 4.4, L, { yaw: .3 }); }, [[.1, 'whoosh_soft', .3]]);
+// 121 «Falls die Schule nie anfängt.» Leon sonríe por primera vez
+shot(157.98, 'C', null, L => { underChair(L, {}); cara(leon, L.T, { expr: 'happy', eyes: 'happy', mouth: L.lt > .4 ? 'grin' : 'smile' }); faceIn(leon, 4.6, L, { yaw: .3 }); }, [[.5, 'pling', .7]]);
+// lago de noche: la orilla con la arena mojada; Leon escribe con un palo; las olas borran
+function shore(L, o = {}) { seSet({ c: sep(0, 0, 3), sh: 22 }); renderer.toneMappingExposure *= 1.05; SE.WV.visible = true; const wk = o.wave ?? ((L.T * .35) % 1); SE.g.wave(wk, L.T);
+  if (o.text) { show(SANDT, SEX + (o.tx ?? 0), .14, o.tz ?? 3.2, 0, o.ts ?? 1); SANDT.rotation.x = -PI / 2; SANDT.write(o.text, o.size ?? 180); SANDT.material.opacity = o.op ?? 1; } }
+const writer = (L, x, z, o = {}) => { put(leon, SEX + x, 0, z, o.ry ?? PI); pose(leon, L, { lean: .55, crouch: .25, aRx: 1.2 + Math.sin(L.T * 7) * .25, aRz: Math.sin(L.T * 5) * .3, aRe: .3, headX: .5, aLx: .3 }); leon.props.crown.visible = o.crown ?? false;
+  POST.push(() => { const h = handW(leon); show(STOCK, h.x, h.y - 3.0, h.z, 0, 1); STOCK.rotation.x = -.5; }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' }); };
+// 122 «Er nahm einen Stock» Leon recoge un palo de la orilla (noche, luna)
+shot(159.32, 'F', null, L => { shore(L, { wave: .2 }); put(leon, SEX + 2, 0, 9, PI); const k = clamp(L.lt / .8); pose(leon, L, { lean: lerp(.7, .1, k), crouch: lerp(.4, 0, k), aRx: lerp(.4, 1.7, k), aRe: .4 }); cara(leon, L.T, { expr: 'happy', mouth: 'smile' });
+  POST.push(() => { const h = handW(leon); show(STOCK, h.x, h.y - 3 * (1 - k * .6), h.z, 0, 1); STOCK.rotation.x = lerp(-1.5, -.4, k); }); orb(L.k, sep(2, 2.4, 9), null, [9, -.4, .1, 42], [8, -.3, .08, 40]); }, [[.3, 'stick', .8]]);
+// 123 «und ging runter zum See, wo der Sand nass ist.» los dos caminan hacia el agua bajo la luna
+shot(160.7, 'W', null, L => { shore(L, { wave: .4 }); walk(leon, L, SEX + 2, 11, PI, 2.2, 0, 'happy'); walk(emil, L, SEX - 1.2, 12, PI, 2.2, 1, 'happy'); POST.push(() => { const h = handW(leon); show(STOCK, h.x, h.y - 1.6, h.z, 0, 1); STOCK.rotation.x = -1.2; });
+  orb(L.k, sep(.5, 3, 8), null, [16, PI + .3, .14, 46], [14, PI + .2, .12, 44]); }, [[.1, 'sand_steps', .8], [.2, 'waves', .7]]);
+// 124 «Er schrieb ein Wort,» la punta del palo traza letras en la arena
+shot(162.19, 'C', null, L => { const n = Math.floor(clamp(L.lt / 1.0) * 4); shore(L, { wave: .05, text: 'SAND'.slice(0, n), tz: 3.4, tx: -1 }); writer(L, 3.6, 4.2, { ry: -PI / 2 }); cam([SEX - 1.2, 7.4, 9.4], [SEX - .8, .6, 3.4], 40); }, [[.1, 'scratch', .9]]);
+// 125 «dann kam eine Welle und nahm es mit.» la ola sube y borra la palabra
+shot(163.4, 'S', null, L => { const w = clamp(L.lt / 1.1); shore(L, { wave: w * .5, text: 'SAND', tz: 3.4, tx: -1, op: w < .45 ? 1 : 1 - (w - .45) * 3 }); cam([SEX - .4, 6.2, 9.6], [SEX - .6, .4, 3.0], 42); }, [[.1, 'wave_wash', 1]]);
+// 126 «„Die Wellen sind mein Radiergummi.“» Leon sonríe a la luz de la luna
+shot(164.71, 'C', null, L => { shore(L); writer(L, 1.2, 5.4, { ry: PI + .9 }); talk(leon, L.T, 164.71, 165.6, 'happy'); pose(leon, L, { aRx: .6, aLx: .3, headX: 0 }); face(leon, 7, L, { dy: -.8 }); lbl('RADIERGUMMI', clamp((L.lt - .4) / .3), 'tag', .17); }, [[.3, 'waves', .6]]);
+// 127 «Wir gingen vier Nächte hintereinander hin.» la luna cambiando: 4 NÄCHTE (montaje rápido de noches)
+shot(166.0, 'I', null, L => { const n = Math.min(3, Math.floor(L.lt / .4)); shore(L, { text: ['EIS', 'BALL', 'HUND', 'BOOT'][n], tz: 3.2 }); sky.moon.position.set(-500 + n * 300, 500 + n * 60, -1200);
+  writer(L, 1.4 + n * .3, 5, {}); sit(emil, SEX - 2.4, .8, 5.6, PI * .8, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, headX: .4 }); cara(emil, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
+  orb(L.k, sep(0, 3.6, 4), null, [17, .1 + n * .25, .3, 46], [16, .15 + n * .25, .28, 46]); lbl('4 NÄCHTE', clamp((L.lt - .1) / .3), 'gold', .17); }, [[.4, 'swipe', .4], [.8, 'swipe', .4], [1.2, 'swipe', .4]]);
+// 128 «Das erste Wort, das ich je gelesen habe,» Emil mira la arena con los ojos muy abiertos
+shot(167.63, 'C', null, L => { shore(L, { wave: .02, text: 'EIS', tz: 3.2 }); sit(emil, SEX - 2.2, .8, 5.6, PI * .8, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, headX: .45 }); cara(emil, L.T, { expr: 'shock', eyes: 'down', mouth: 'o' }); face(emil, 5, L, { dy: -.8, side: -.6 }); }, [[.2, 'breath', .6]]);
+// 129 «war „Eis“.» EIS escrito en la arena (vista cenital), destello
+shot(168.9, 'C', 'punch', L => { shore(L, { wave: .02, text: 'EIS', tz: 3.2, size: 200 }); cam([SEX, 9.4, 5.6], [SEX, 0, 3.2], 40); lbl('EIS', clamp(L.lt / .2), 'cyan', .2); }, [[0, 'magic_hit', .8]]);
+// 130 «Das zweite war „Emil“.» EMIL en la arena; Emil sonríe orgulloso
+shot(170.24, 'R', null, L => { shore(L, { wave: .02, text: 'EMIL', tz: 3.2, size: 190 }); sit(emil, SEX - 3.4, .8, 5.6, PI * .7, L, { aLx: 2.4, aRx: 2.4, aLz: .3, aRz: .3, aLe: .4, aRe: .4 }); laughF(emil, L.T);
+  orb(L.k, sep(-1.2, 1.6, 4.4), null, [11, .4, .45, 44], [10, .3, .4, 42]); lbl('EMIL', clamp((L.lt - .1) / .2), 'gold', .17); }, [[.1, 'cheer_small', .7]]);
+// 131 «In der letzten Nacht schrieb er ganz groß:» Leon escribe con el palo en grande, caminando hacia atrás
+shot(171.34, 'W', null, L => { const n = Math.floor(clamp(L.lt / 1.6) * 6); shore(L, { wave: .02, text: 'BEREIT'.slice(0, n), tz: 3.4, ts: 2.2, size: 200 }); writer(L, -6 + n * 2.2, 6.4);
+  orb(L.k, sep(0, 4, 4), null, [22, .0, .45, 48], [20, .1, .42, 46]); }, [[.1, 'scratch', .9], [.8, 'scratch', .8]]);
+// 132 «BEREIT.» vista cenital: BEREIT enorme en la arena
+shot(173.22, 'C', 'punch', L => { shore(L, { wave: .02, text: 'BEREIT', tz: 3.4, ts: 2.2, size: 200 }); cam([SEX, 26, 7.4], [SEX, 0, 3.4], 44); }, [[0, 'braam_short', .7]]);
+// 133 «Ich schaute es an, so lange ich konnte.» Emil de pie mirando la palabra, acercamiento lento
+shot(173.79, 'S', null, L => { shore(L, { wave: .05, text: 'BEREIT', tz: 3.4, ts: 2.2, size: 200 }); put(emil, SEX + .3, 0, 8.4, PI); pose(emil, L, { headX: .45, aLx: .1, aRx: .1 }); cara(emil, L.T, { expr: 'warm', eyes: 'down', mouth: 'smile' });
+  cam([SEX + lerp(3.6, 2.6, L.k), lerp(6.4, 5.8, L.k), lerp(15.6, 13.6, L.k)], [SEX, 2.0, 5.6], 44); }, [[.2, 'waves', .5]]);
+// 134 «Dann nahm es eine Welle mit.» la ola llega y la palabra desaparece
+shot(175.67, 'C', null, L => { const w = clamp(L.lt / 1.0); shore(L, { wave: w * .55, text: 'BEREIT', tz: 3.4, ts: 2.2, size: 200, op: w < .4 ? 1 : 1 - (w - .4) * 2.6 }); cam([SEX, 13, 11], [SEX, 0, 3.0], 44); }, [[.1, 'wave_wash', 1]]);
+// leer la ciudad de noche
+// 135 «Auf dem Heimweg las ich zum ersten Mal meine eigene Stadt.» Emil camina por la plaza de noche mirando los carteles
+shot(176.74, 'B', null, L => { stSet({ night: true, c: stp(10, 0, 20) }); walk(emil, L, STX + 14, 22, -2.2, 1.6, 0, 'happy'); pose(emil, L, { ...walkP(L.T, 0), headY: Math.sin(L.T * 1.5) * .6, headX: -.15 }); cara(emil, L.T, { expr: 'happy', mouth: 'o' });
+  orb(L.k, stp(12, 3, 21), null, [16, -1.9, .1, 44], [14, -2.1, .08, 42]); }, [[.2, 'crickets', .6], [.1, 'steps', .5]]);
+// 136 (cont.) Emil levanta la vista hacia los letreros de las tiendas: los lee por primera vez
+shot(177.9, 'C', null, L => { stSet({ night: true, c: stp(30, 0, 20) }); put(emil, STX + 50, 0, 30, -PI / 2 - .3); pose(emil, L, { headX: -.45, headY: .3 }); cara(emil, L.T, { expr: 'shock', eyes: 'up', mouth: 'o' });
+  cam([STX + 46, 2.2, 33], [STX + 62, 10, 26], 48); }, [[.2, 'sparkle', .6]]);
+// 137 «Auf dem Eiswagen steht gar nicht „Eis“.» Emil ante el camión de helados aparcado de noche
+shot(178.99, 'W', null, L => { stSet({ night: true, c: stp(-24, 0, 22) }); show(EISWAGEN, STX - 24, 0, 22, PI / 2 - .2); put(emil, STX - 16, 0, 30, -2.4); pose(emil, L, { headX: -.35 }); cara(emil, L.T, { expr: 'confused', mouth: 'flat' });
+  orb(L.k, stp(-20, 5.4, 26), null, [20, 1.25, .06, 46], [18, 1.2, .05, 44]); }, [[.2, 'hum_low', .5]]);
+// 138 «Da steht „Kühne und Söhne“.» el letrero del camión, legible
+shot(180.73, 'C', 'punch', L => { stSet({ night: true, c: stp(-24, 0, 22) }); show(EISWAGEN, STX - 24, 0, 22, PI / 2 - .2); POST.push(() => { const n = new THREE.Vector3(0, 0, 1).applyQuaternion(EISWAGEN.quaternion); const p = EISWAGEN.position.clone().add(V(0, 9.1, 0)).addScaledVector(n, 3.3); cam([p.x + n.x * 12, p.y, p.z + n.z * 12], [p.x, p.y, p.z], 40); });
+  lbl('KÜHNE UND SÖHNE', clamp((L.lt - .2) / .3), 'tag', .26); }, [[0, 'ding_reveal', .7]]);
+// 139 «Er hat überhaupt keine Söhne.» Herr Kühne solo en la cubierta de su barco, con una sola taza
+shot(181.86, 'S', null, L => { seSet({ c: sep(44, 0, -14) }); put(kuehne, SEX + 43, 2.6, -14, PI / 2 + .4); pose(kuehne, L, { aRx: 1.3, aRe: 1.4, headX: .2 }); cara(kuehne, L.T, { expr: 'sad', mouth: 'flat' }); POST.push(() => { const h = handW(kuehne); show(TASSE2, h.x, h.y - .1, h.z, 0, .8); });
+  orb(L.k, sep(44, 4, -14), null, [16, 1.9, .1, 44], [14, 1.8, .08, 42]); }, [[.2, 'water_slosh', .6]]);
+// 140 «Auf dem Schild am Freibad steht nicht „Willkommen“.» Emil ante el cartel de la piscina, de noche
+shot(182.88, 'W', null, L => { fbSet({ night: true, c: fbp(20, 0, 18) }); put(emil, FBX + 20.3, 0, 14.2, 0); pose(emil, L, { headX: -.45 }); cara(emil, L.T, { expr: 'confused', eyes: 'up', mouth: 'flat' });
+  orb(L.k, fbp(20, 6, 16), null, [14, PI + .2, .02, 46], [12, PI + .1, .02, 44]); lbl('WILLKOMMEN?', clamp((L.lt - .3) / .3), 'tag', .17); }, [[.2, 'crickets', .5]]);
+// 141 «Da steht „Springen verboten“.» el cartel, legible
+shot(184.79, 'C', 'punch', L => { fbSet({ night: true, c: fbp(20, 0, 18) }); cam([FBX + 20, 8.4, 11.6], [FBX + 20, 8.4, 18], 40); }, [[0, 'ding_reveal', .7]]);
+// 142 «Und auf meinen Schwimmflügeln steht nicht „meine Größe“.» Emil gira el brazo y mira su manguito
+shot(185.93, 'C', null, L => { stSet({ night: true, c: stp(8, 0, 22) }); put(emil, STX + 8, 0, 22, .3); pose(emil, L, { aLx: 1.2, aLz: .7, aLe: .4, headX: .3, headY: .5 }); cara(emil, L.T, { expr: 'confused', eyes: 'side_l', mouth: 'flat' }); face(emil, 5.6, L, { dy: -.6, side: -1 }); }, [[.2, 'rubber_squeak', .7]]);
+// 143 «Da steht: „Kein Rettungsgerät“.» primerísimo plano del manguito: KEIN RETTUNGSGERÄT; Emil se asusta
+shot(187.78, 'F', 'punch', L => { stSet({ night: true, c: stp(8, 0, 22) }); put(emil, STX + 8, 0, 22, .3); pose(emil, L, { aLx: 1.2, aLz: .7, aLe: .4, headX: .3, headY: .5 }); cara(emil, L.T, { expr: 'shock', mouth: 'o' });
+  POST.push(() => { emil.root.updateMatrixWorld(true); const p = emil.props.floats[0].getWorldPosition(V(0, 0, 0)); cam([p.x - 1.6, p.y + .6, p.z + 2.4], [p.x, p.y, p.z], 34); }); lbl('KEIN RETTUNGSGERÄT', clamp((L.lt - .2) / .3), 'red', .2, .5, .85); }, [[0, 'record_scratch', .8]]);
+// ===== D: los tarros a la luz de la luna, la verdad, la cocina, la noche sin dormir y la subida (189,3 – 272,2 s) =====
+// 144 «Darüber wollte ich lieber nicht nachdenken.» Emil sacude la cabeza y sigue andando
+shot(189.28, 'W', null, L => { stSet({ night: true, c: stp(8, 0, 22) }); walk(emil, L, STX + 8, 22, .4, 1.8, 0, 'worried'); pose(emil, L, { ...walkP(L.T, 0), headY: Math.sin(L.T * 14) * .5 }); cara(emil, L.T, { expr: 'worried', eyes: 'closed', mouth: 'grimace' });
+  orb(L.k, stp(9, 2.8, 23), null, [11, .3, .08, 42], [10, .4, .06, 40]); }, [[.2, 'shiver', .6]]);
+// 145 «Denn vor mir lag das Schultor.» el portón de la escuela de noche, luna detrás
+shot(190.78, 'Z', null, L => { sgSet(.3, .9, { night: true }); put(emil, SGX + .4, 0, 9, PI); pose(emil, L, { headX: -.1 }); cara(emil, L.T, { expr: 'worried', mouth: 'flat' }); sky.moon.position.set(-80, 520, -1200);
+  orb(L.k, sgp(0, 5, -4), null, [26, .1, .12, 48], [22, .05, .1, 46]); }, [[.2, 'owl', .6]]);
+// 146 «Und auf dem Tisch, im Mondlicht, standen die zwei Gläser.» acercamiento lento a la mesa con los tarros brillando a la luz de la luna
+shot(192.2, 'I', 'slow', L => { sgSet(.3, .9, { night: true }); sky.moon.position.set(-80, 520, -1200); cam([SGX + .2, lerp(6.4, 5.2, L.k), lerp(18, 7.6, easeIn(L.k))], [SGX, 4.0, -4], 40); DOF = 0; });
+// 147 «Ich musste sie nie lesen.» Emil se acerca a la mesa
+shot(194.54, 'C', null, L => { sgSet(.3, .9, { night: true }); walk(emil, L, SGX - 1.8, 4.2, PI, 2, 0, 'neutral'); orb(L.k, sgp(-1.2, 3.6, 0), null, [12, .55, .12, 44], [10.5, .45, .1, 42]); }, [[.1, 'steps', .6]]);
+// 148 «Ich kannte mein Glas.» la mano de Emil va sola al tarro de la izquierda (de espaldas a la etiqueta)
+shot(195.67, 'C', null, L => { sgSet(.3, .9, { night: true }); put(emil, SGX - 2.4, 0, -1.0, PI); actuar(emil, 0, [[0, { aRx: lerp(.4, 2.0, clamp(L.lt / .6)), aRe: .3, headX: -.2 }]], { T: L.T }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' });
+  cam([SGX - 2.2, 6.4, -8.2], [SGX - 2.3, 3.8, -2], 40); }, [[.2, 'cloth', .5]]);
+// 149 «Ich las zuerst das rechte.» Emil gira la cabeza al tarro de la derecha
+shot(196.67, 'R', null, L => { sgSet(.3, .9, { night: true }); put(emil, SGX + .3, 0, -.4, PI + .5); pose(emil, L, { headX: -.2, aRx: .5, aRe: 1.2 }); cara(emil, L.T, { expr: 'confused', eyes: 'side_r', mouth: 'flat' }); orb(L.k, sgp(.8, 3.6, -1.6), null, [9, -.8, .12, 42], [8, -.7, .1, 40]); }, [[.1, 'swipe', .3]]);
+// 150 «Be. E. Er. E. I. Te.» la etiqueta BEREIT; las letras aparecen una a una
+shot(197.63, 'C', null, L => { sgSet(.3, .9, { night: true }); cam([SGX + 2.6 + .1, 4.5, 1.8], [SGX + 2.6, 4.45, -4], 32); const ts = [197.63, 198.17, 198.25, 198.63, 198.78, 199.0]; const n = ts.filter(t => L.T >= t).length;
+  FX2D.push(c => { c.save(); c.font = `700 ${150}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; const s = 'BEREIT'; const w = 120; for (let i = 0; i < n; i++) { const x = W / 2 + (i - 2.5) * w, y = H * .22, a = clamp((L.T - ts[i]) / .08); c.globalAlpha = a; c.lineWidth = 22; c.strokeStyle = '#0e1226'; c.strokeText(s[i], x, y); c.fillStyle = '#8aff9a'; c.fillText(s[i], x, y); } c.restore(); }); }, [[0, 'pop', .5], [.54, 'pop', .5], [1.0, 'pop', .5], [1.37, 'pop', .5]]);
+// 151 «Dann das linke.» la cámara salta al tarro de la izquierda (de lado, aún sin leer)
+shot(199.4, 'W', null, L => { sgSet(.3, .9, { night: true }); cam([SGX - 7.6, 4.8, -8.4], [SGX - 2.6, 4.2, -4], 38); }, [[.05, 'whoosh_soft', .4]]);
+// 152 «Das Glas, das ich nehme, seit ich fünf bin.» recuerdo sepia: Emil pequeño echa su piedra en el tarro de la izquierda
+shot(200.23, 'B', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.3, 0, -1.0, PI); emil.root.scale.setScalar(.6); actuar(emil, 0, [[0, { aRx: lerp(.4, 2.6, clamp(L.lt / .6)), aRe: .2, headX: -.35 }]], { T: L.T }); cara(emil, L.T, { expr: 'happy', mouth: 'open_smile' });
+  POST.push(() => fallStone(0, handW(emil), sgp(-2.6, 3.0, -4), L, .7, .4)); orb(L.k, sgp(-2.4, 3, -2), null, [10, -1.0, .2, 42], [9, -.9, .18, 40]); lbl('5', clamp((L.lt - .2) / .3), 'num', .2); }, [[.2, 'film_roll', .6], [.8, 'pebble_drop', .8]]);
+// 153 «Weil ich klein war und nur an dieses rankam.» Emil pequeño de puntillas: el otro tarro queda lejos
+shot(202.14, 'C', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.6, .2 + Math.abs(Math.sin(L.T * 6)) * .2, -1.2, PI); emil.root.scale.setScalar(.6); pose(emil, L, { aRx: 2.8, aLx: 2.8, aRz: -.4, aRe: .1, lLx: -.2, lRx: -.2 }); cara(emil, L.T, { expr: 'determined', mouth: 'grimace' });
+  cam([SGX - 1.2 + lerp(-.5, .5, L.k), 4.4, -12.4], [SGX - 1.2, 3.0, -2], 42); }, [[.2, 'strain', .7]]);
+// 154 «Und weil ich immer der Erste bin,» Emil pequeño el primero de la cola, los tarros vacíos
+shot(203.87, 'S', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.2, 0, -.8, PI); emil.root.scale.setScalar(.6); pose(emil, L, {}); cara(emil, L.T, { expr: 'happy', mouth: 'smile' }); queue(L, 8, 1.8, 3, { x: -2.2 });
+  orb(L.k, sgp(-2, 3, 4), null, [22, -1.2, .2, 46], [20, -1.1, .18, 44]); lbl('ERSTER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'kids_chatter', .5]]);
+// 155 «lagen da nie andere Steine, die ich nachmachen konnte.» los dos tarros vacíos, primer plano
+shot(205.6, 'C', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; cam([SGX + lerp(-.6, .6, L.k), 4.6, 4.4], [SGX, 4, -4], 40); lbl('0', clamp((L.lt - .2) / .3), 'num', .2); }, [[.2, 'ding_soft', .6]]);
+// 156 «En. I. Ce. Ha. Te.» la etiqueta de la izquierda: NICHT aparece letra a letra; zoom lento
+shot(207.28, 'Z', 'slow', L => { sgSet(.3, .9, { night: true }); cam([SGX - 2.6 - .1, 4.5, lerp(3.2, 1.6, easeIn(L.k))], [SGX - 2.6, 4.45, -4], 32); DOF = 0; const ts = [207.28, 207.66, 207.87, 208.21, 208.53]; const n = ts.filter(t => L.T >= t).length;
+  FX2D.push(c => { c.save(); c.font = `700 ${150}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; const s = 'NICHT'; const w = 130; for (let i = 0; i < n; i++) { const x = W / 2 + (i - 2) * w, y = H * .22, a = clamp((L.T - ts[i]) / .08); c.globalAlpha = a; c.lineWidth = 22; c.strokeStyle = '#4a0008'; c.strokeText(s[i], x, y); c.fillStyle = '#ff6a6a'; c.fillText(s[i], x, y); } c.restore(); }); });
+// 157 «Ich war es.» la cara de Emil: horror
+shot(208.85, 'C', 'punch', L => { sgSet(.3, .9, { night: true }); put(emil, SGX - 2.2, 0, -.6, PI + .3); pose(emil, L, { aLx: 1.9, aRx: 1.9, aLz: -.3, aRz: -.3, aLe: 2.0, aRe: 2.0, lean: -.1 }); cara(emil, L.T, { expr: 'terror', mouth: 'scream' });
+  POST.push(() => { const h = hp(emil); cam([h.x - 4.2, h.y + .8, h.z - 2.4], [h.x, h.y + .3, h.z], 38); }); }, [[0, 'braam', 1]]);
+// 158 «Fünf Jahre lang war ich das unbekannte Kind.» la estatua de noche; Emil pequeño a sus pies
+shot(209.55, 'B', null, L => { stSet({ night: true }); put(emil, STX + 1.2, 0, 6.2, PI); pose(emil, L, { headX: -.4 }); cara(emil, L.T, { expr: 'sad', mouth: 'flat' }); orb(L.k, stp(0, 5, 2), null, [22, .3, .12, 46], [19, .2, .1, 44]); lbl('5 JAHRE', clamp((L.lt - .4) / .3), 'gold', .17); }, [[.2, 'sad_tone', .7]]);
+// 159 «Sie haben mir eine Statue gebaut.» contrapicado de la estatua contra la luna
+shot(211.45, 'S', null, L => { stSet({ night: true }); sky.moon.position.set(200, 700, -1200); cam([STX + 2, 1.2, 8], [STX, 8, 0], 48); }, [[.2, 'stone_scrape', .5]]);
+// 160 «Sie hat kein Gesicht,» cara vacía de la estatua
+shot(212.77, 'C', null, L => { stSet({ night: true }); cam([STX + .3, 7.9, lerp(4.6, 3.8, L.k)], [STX, 7.8, 0], 34); DOF = 0; }, [[.2, 'wind', .4]]);
+// 161 «weil nie jemand auf die Idee kam, mich anzuschauen.» Emil junto a la estatua, misma postura, mira a cámara; zoom lento
+shot(213.9, 'Z', 'slow', L => { stSet({ night: true }); put(emil, STX + 3.4, 2.9, .6, 0); pose(emil, L, {}); cara(emil, L.T, { expr: 'sad', mouth: 'flat' }); emil.blob.visible = false;
+  cam([STX + 1.6, lerp(6, 6.6, L.k), lerp(16, 9, easeIn(L.k))], [STX + 1.6, 5.6, 0], 42); DOF = 0; });
+// 162 «Und am selben Abend wurde es noch schlimmer.» la ventana de la cocina iluminada, siluetas dentro (desde fuera)
+shot(215.36, 'I', null, L => { stSet({ night: true, c: stp(-60, 0, 10) }); put(emil, STX - 54, 0, 14, -PI / 2 - .3); pose(emil, L, { headX: -.2 }); cara(emil, L.T, { expr: 'worried', mouth: 'flat' }); orb(L.k, stp(-58, 6, 12), null, [18, 1.4, .1, 46], [16, 1.3, .08, 44]); }, [[.2, 'door_creak', .7]]);
+// cocina con padres cansados
+function kitchen(L, n = 7) { use('KU'); inside(1.0, 45); const seats = [[-6.6, -2.4, PI / 2], [-6.6, .6, PI / 2], [6.6, -2.4, -PI / 2], [6.6, .6, -PI / 2]];
+  for (let i = 0; i < n; i++) { const c = ELT[i]; if (i < 4) { const [x, z, r] = seats[i]; sit(c, KUX + x * .78, 2.8, z, r, L, { aLx: 1.1, aRx: 1.3, aLe: 1.4, aRe: 1.5, headX: .15 }); } else { put(c, KUX - 4 + (i - 4) * 4, 0, 4.5, PI); pose(c, L, { aLx: .5, aRx: 1.2, aRe: 1.4 }); }
+    cara(c, L.T + i, { expr: 'tired', mouth: Math.sin(L.T * 2 + i) > .6 ? 'yawn' : 'flat' }); }
+  put(mama, KUX, 0, -6.4, 0); show(TASSE, KUX - 1.4, 2.6, -1, 0, 1); show(TASSE2, KUX + 1.6, 2.6, -.4, 0, 1); }
+// 163 «Unsere Küche war voller müder Eltern.» plano general de la cocina: padres en bata, bostezando
+shot(217.13, 'W', null, L => { kitchen(L); pose(mama, L, { aRx: 1.3, aRe: 1.4 }); cara(mama, L.T, { expr: 'tired', mouth: 'flat' }); orb(L.k, V(KUX, 5, -1), null, [14, .2, .35, 50], [12.5, .1, .32, 48]); }, [[.1, 'yawn_m', .8], [.6, 'clock_tick', .5]]);
+// 164 «Meine Mama ist ihre Anführerin.» Mama de pie a la cabeza de la mesa, con su taza
+shot(218.94, 'C', null, L => { kitchen(L); pose(mama, L, { aRx: 1.3, aRe: 1.5, aLx: .3 }); POST.push(() => { const h = handW(mama); show(TASSE, h.x, h.y - .1, h.z, 0, .9); }); cara(mama, L.T, { expr: 'determined', mouth: 'flat' });
+  orb(L.k, V(KUX, 3.6, -6.4), null, [12, .0, .14, 44], [10, .0, .12, 42]); lbl('ANFÜHRERIN', clamp((L.lt - .3) / .3), 'tag', .17); }, [[.2, 'gavel', .5]]);
+// 165 «Sie hat keinen Kaffee mehr ausgetrunken, seit ich fünf bin.» la taza llena y fría; Mama va a beber y alguien la interrumpe
+shot(220.34, 'S', null, L => { kitchen(L); const k = clamp(L.lt / .9); pose(mama, L, { aRx: lerp(1.3, 2.2, k < .7 ? k / .7 : 1 - (k - .7) * 3), aRe: 1.7, headX: -.1 }); POST.push(() => { const h = handW(mama); show(TASSE, h.x, h.y - .1, h.z, 0, .9); }); cara(mama, L.T, { expr: k > .7 ? 'sad' : 'tired', mouth: 'o' });
+  face(mama, 5.2, L, { dy: -1 }); lbl('KALT', clamp((L.lt - .9) / .3), 'cyan', .17); }, [[.2, 'sip', .6], [.9, 'cup_rattle', .6]]);
+// 166 «Sie wussten jetzt, wer es war:» los padres se inclinan sobre la mesa
+shot(222.29, 'C', null, L => { kitchen(L); ELT.slice(0, 4).forEach(c => applyPose(c, { lLx: 1.5, rLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, lean: .5, aLx: 1.2, aRx: 1.2 })); cara(mama, L.T, { expr: 'sus', mouth: 'flat' }); orb(L.k, V(KUX, 4, -1), null, [10, .5, .45, 44], [9, .4, .42, 42]); }, [[.2, 'murmur', .8]]);
+// 167 «der Kaiser-Junge. Logisch.» foto de Leon clavada en el tablón con chinchetas; un padre asiente
+shot(223.51, 'Z', 'punch', L => { kitchen(L); cara(mama, L.T, { expr: 'smug', mouth: 'flat' }); show(POSTER, KUX + 2.1, 9, -12.75, 0, 1);
+  cam([KUX + 2.1, 9, -5], [KUX + 2.1, 9, -12.7], 38); lbl('DER KAISER-JUNGE', clamp(L.lt / .25), 'red', .2, .5, .9); }, [[0, 'stamp', 1]]);
+// 168 «Er trägt ja eine Krone.» la corona brilla
+shot(224.97, 'C', null, L => { fbSet({ c: fbp(0, 0, 16) }); put(leon, FBX, 0, 15.6, 0); pose(leon, L, {}); smug(leon, L.T); face(leon, 4.4, L, { dy: 1.4 }); confetti(hp(leon).add(V(0, 1, 0)), L.t0, L.T, 12, .2); }, [[.1, 'sparkle', .9]]);
+// 169 «Deshalb sollte Leon am nächsten Morgen zu seiner Tante nach Kaltenbrunn,» Kaltenbrunn bajo la nieve: la tía espera en la puerta
+shot(226.19, 'W', null, L => { use('KB'); winter(); put(tante, KBX, 0, -6, 0); pose(tante, L, { aLx: .4, aRx: .4, aLz: .3 }); cara(tante, L.T, { expr: 'happy', mouth: 'smile' }); sh(V(KBX, 0, -6), 30);
+  orb(L.k, V(KBX - 4, 6, -4), null, [30, -.3, .12, 46], [26, -.2, .1, 44]); lbl('KALTENBRUNN', clamp((L.lt - .2) / .3), 'cyan', .17); }, [[.2, 'blizzard', .8]]);
+// 170 «wo immer Februar ist.» tormenta de nieve, calendario FEBRUAR en la ventana
+shot(228.0, 'S', null, L => { use('KB'); winter(); scene.fog.density = .008; SNOWK = 1; sh(V(KBX, 0, -6), 30); cam([KBX + 2, 5, 4], [KBX, 5, -8], 42); lbl('FEBRUAR', clamp((L.lt - .2) / .3), 'cyan', .2); lbl('IMMER', clamp((L.lt - .9) / .3), 'tag', .28); }, [[.1, 'wind_howl', .8]]);
+// 171 «„Nur bis zur Abstimmung.» Mama hablando a los padres
+shot(229.91, 'C', null, L => { kitchen(L); pose(mama, L, { aRx: 1.3, aRe: 1.4, aLx: 1.1, aLe: .5, aLz: .3 }); POST.push(() => { const h = handW(mama); show(TASSE, h.x, h.y - .1, h.z, 0, .9); }); talk(mama, L.T, 229.91, 231, 'determined'); face(mama, 6, L, { dy: -.6 }); }, [[.1, 'murmur', .4]]);
+// 172 «Damit es fair ist“, sagte Mama.» los padres asienten con la cabeza
+shot(231.01, 'W', null, L => { kitchen(L); ELT.slice(0, 7).forEach((c, i) => { c.head.rotation.x += Math.sin(L.T * 6 + i) * .15; }); talk(mama, L.T, 231.01, 232.3, 'determined'); orb(L.k, V(KUX, 4, -1), null, [13, .9, .3, 46], [12, .8, .28, 44]); lbl('FAIR', clamp((L.lt - .4) / .3), 'tag', .17); }, [[.2, 'hmm', .6]]);
+// 173 «Ich rannte zum Freibad.» Emil corre de noche por la calle
+shot(232.51, 'W', null, L => { stSet({ night: true, c: stp(20, 0, 30) }); const p = runP(L.T, 0); put(emil, STX + 10 + L.lt * 9, Math.abs(Math.sin(L.T * 13)) * .35, 32, PI / 2); pose(emil, L, p); cara(emil, L.T, { expr: 'determined', mouth: 'o' });
+  orb(L.k, stp(14, 2.8, 32), null, [12, .6, .1, 44], [12, 1.1, .08, 44]); }, [[.05, 'steps_run', 1]]);
+// 174 «Leon packte schon.» Leon de noche junto a la piscina, cerrando una maletita
+shot(233.54, 'C', null, L => { fbSet({ night: true, c: fbp(20, 0, 16) }); put(leon, FBX + 20, 0, 15, PI * .8); pose(leon, L, { lean: .6, crouch: .3, aLx: 1.2, aRx: 1.2, aLe: .4, aRe: .4, headX: .4 }); cara(leon, L.T, { expr: 'sad', mouth: 'flat' }); show(KOFFER, FBX + 19.4, 0, 12.6, .3, 1);
+  orb(L.k, fbp(19.6, 2.4, 14), null, [11, PI * .8 + .4, .2, 42], [9.6, PI * .8 + .3, .18, 40]); }, [[.2, 'zip', .9]]);
+// 175 «Er besitzt genau ein Handtuch.» la toalla roja y blanca: 1
+shot(234.38, 'C', null, L => { fbSet({ night: true, c: fbp(20, 0, 16) }); show(TUCH, FBX + 20, .05, 13, .4, 1); cam([FBX + 20.6, 4.2, 16.6], [FBX + 20, .3, 13], 40); lbl('1', clamp((L.lt - .2) / .3), 'num', .2); }, [[.2, 'cloth', .7]]);
+// 176 «„Sag ihnen, dass du es nicht warst!“» Emil suplica
+shot(235.63, 'C', null, L => { fbSet({ night: true, c: fbp(20, 0, 16) }); put(emil, FBX + 17.4, 0, 12.2, .9); pose(emil, L, { aLx: 1.4, aRx: 1.4, aLe: .6, aRe: .6, lean: .15 }); talk(emil, L.T, 235.63, 236.9, 'shout'); face(emil, 5.6, L, { dy: -.6 }); }, [[.1, 'gasp', .6]]);
+// 177 «Er faltete das Handtuch.» las manos de Leon doblan la toalla, despacio
+shot(237.02, 'S', null, L => { fbSet({ night: true, c: fbp(20, 0, 16) }); put(leon, FBX + 20, 0, 15, PI * .8); pose(leon, L, { aLx: 1.2, aRx: 1.2, aLe: .8, aRe: .8, headX: .45 }); cara(leon, L.T, { expr: 'sad', eyes: 'down', mouth: 'flat' });
+  POST.push(() => { const h = handW(leon, 'L').lerp(handW(leon, 'R'), .5); show(TUCH, h.x, h.y, h.z, PI * .8, lerp(1, .5, L.k)); TUCH.rotation.x = PI / 2 - .3; TUCH.scale.set(lerp(1, .5, L.k), 1, 1); });
+  POST.push(() => { const h = handW(leon, 'L'); cam([h.x + 3, h.y + 2.4, h.z + 3.6], [h.x, h.y, h.z], 40); }); }, [[.2, 'cloth', .9]]);
+// 178 «„Könige diskutieren nicht.“» Leon, tranquilo y triste
+shot(238.12, 'C', null, L => { fbSet({ night: true, c: fbp(20, 0, 16) }); put(leon, FBX + 20, 0, 15, PI * .8); pose(leon, L, { headX: .1 }); talk(leon, L.T, 238.12, 239.1, 'sad'); face(leon, 5.4, L, { dy: -.4 }); }, [[.2, 'sad_tone', .5]]);
+// 179 «Ich konnte nicht schlafen.» Emil en la cama con los ojos abiertos (noche)
+shot(239.29, 'B', null, L => { use('ZI'); inside(.6, 18); lie(emil, ZIX - 8, 3.0, -6.4, PI, L, { aLx: .1, aRx: .1 }); emil.props.hat.visible = false; cara(emil, L.T, { expr: 'worried', eyes: 'wide', mouth: 'flat' });
+  POST.push(() => { const h = hp(emil); cam([h.x + 1, h.y + 5.6, h.z + 1.5], [h.x, h.y, h.z], 40); }); }, [[.2, 'clock_tick', .8]]);
+// 180 «Ich hätte einfach nichts sagen können.» Emil se gira hacia la ventana, la luna
+shot(240.29, 'S', null, L => { use('ZI'); inside(.6, 18); lie(emil, ZIX - 8, 3.0, -6.4, PI, L, { headY: .6 }); emil.props.hat.visible = false; cara(emil, L.T, { expr: 'sad', eyes: 'side_l', mouth: 'flat' }); orb(L.k, V(ZIX - 8, 3.4, -6), null, [12, .9, .5, 44], [11, .8, .45, 42]); }, [[.2, 'blanket', .6]]);
+// 181 «Meinen Stein ins richtige Glas werfen,» lo imagina: su piedra cae en BEREIT (tinte frío)
+shot(241.59, 'Z', null, L => { sgSet(.2, .9); TINT = 'rgba(60,80,160,.18)'; const q = fallStone(0, sgp(2.6, 7.4, -4), sgp(2.6, 4.2, -4), L, .2, .6); cam([SGX + 2.8, 5.3, 2.4], [SGX + 2.6, 4.6, -4], 34); }, [[.75, 'glass_rattle', .8]]);
+// 182 «und niemand hätte es je erfahren.» la estatua sin cara en silencio (tinte frío)
+shot(243.2, 'C', null, L => { stSet(); TINT = 'rgba(60,80,160,.18)'; cam([STX - 1, 7.6, lerp(9, 6.5, L.k)], [STX, 7.6, 0], 38); lbl('PSST', clamp((L.lt - .3) / .3), 'tag', .17); }, [[.3, 'whisper', .7]]);
+// 183 «Ich hätte meinen Tisch bekommen.» la mesa con su nombre
+shot(244.81, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); TINT = 'rgba(60,80,160,.14)'; cam([KLX - 3 + lerp(-1, 1, L.k), 6, 2], [KLX - 3, 3.9, -2.2], 38); }, [[.2, 'chair_roll', .5]]);
+// 184 «Und Leon wäre das Kind gewesen, das man dafür weggeschickt hat.» Leon camina solo con la maleta por la nieve
+shot(245.97, 'W', null, L => { use('KB'); winter(); sh(V(KBX, 0, 0), 30); walk(leon, L, KBX + 6, 10, PI + .3, 1.3, 0, 'sad'); pose(leon, L, { ...walkP(L.T, 0), aRx: .2, headX: .3 }); shiver(leon, L.T, .6); POST.push(() => { const h = handW(leon); show(KOFFER, h.x, h.y - 1.8, h.z, PI, .8); });
+  orb(L.k, V(KBX + 4.6, 3, 8), null, [15, .4, .1, 44], [13, .3, .08, 42]); }, [[.1, 'snow_steps', .9]]);
+// 185 (cont.) de espaldas, alejándose hacia la casa de la tía
+shot(247.2, 'S', null, L => { use('KB'); winter(); sh(V(KBX, 0, -6), 30); walk(leon, L, KBX + 1, 2, PI, 1.4, 0, 'sad'); put(tante, KBX, 0, -6.5, 0); pose(tante, L, {}); cara(tante, L.T, { expr: 'sad', mouth: 'flat' }); cam([KBX + 1, 4, 14], [KBX, 3, -4], 44); }, [[.2, 'wind_howl', .6]]);
+// 186 «Und sein Buch würde in Kaltenbrunn unter dem Schnee liegen,» el libro tirado en la nieve
+shot(248.6, 'C', null, L => { use('KB'); winter(); show(BUCH, KBX + 2, .4, 4, .4, 1); BUCH.rotation.x = -PI / 2 + .1; cam([KBX + 2.6, 4.6, 7.4], [KBX + 2, .4, 4], 40); }, [[.2, 'snow_crunch', .7]]);
+// 187 «für immer.» la nieve lo va cubriendo (cámara sube)
+shot(250.0, 'B', null, L => { use('KB'); winter(); show(BUCH, KBX + 2, .4 - L.k * .5, 4, .4, 1); BUCH.rotation.x = -PI / 2 + .1; scene.fog.density = .004 + L.k * .01; cam([KBX + 2.6, lerp(4.6, 9, L.k), lerp(7.4, 8, L.k)], [KBX + 2, .4, 4], 40); }, [[.2, 'wind', .7]]);
+// 188 «Ich wollte die Schule mehr als alles auf der Welt.» Emil en la ventana de su cuarto, mirando el colegio a lo lejos
+shot(251.55, 'I', null, L => { use('ZI'); inside(.7, 26); put(emil, ZIX - 4, 0, -9.6, PI); emil.props.hat.visible = false; pose(emil, L, { aLx: 1.6, aRx: 1.6, aLe: 1.2, aRe: 1.2, headX: -.1 }); cara(emil, L.T, { expr: 'sad', mouth: 'flat' });
+  orb(L.k, V(ZIX - 4, 3.4, -9.6), null, [8, PI - .6, .1, 42], [7, PI - .5, .08, 40]); }, [[.2, 'sad_tone', .5]]);
+// 189 «Aber nicht so.» Emil se gira decidido
+shot(253.69, 'C', 'punch', L => { use('ZI'); inside(.8, 30); put(emil, ZIX - 4, 0, -9.6, .2); emil.props.hat.visible = false; pose(emil, L, { aLx: .4, aRx: .4, aLe: 1.6, aRe: 1.6 }); cara(emil, L.T, { expr: 'determined', mouth: 'flat' }); face(emil, 5.4, L, { dy: -.6 }); }, [[0, 'whoosh_soft', .4]]);
+// 190 «Am Morgen war die ganze Stadt im Freibad, um den König zu verabschieden.» multitud en el Freibad; Leon con su maleta
+shot(254.64, 'W', null, L => { fbSet(); put(leon, FBX, 0, 16.2, PI); pose(leon, L, { aRx: .2 }); cara(leon, L.T, { expr: 'sad', mouth: 'flat' }); show(KOFFER, FBX + 1.6, 0, 16.6, 0, .8); put(tante, FBX - 2, 0, 17.4, PI); pose(tante, L, {}); cara(tante, L.T, { expr: 'neutral' });
+  for (let i = 0; i < 20; i++) kid(i < 10 ? KIDS[i] : ELT[i - 10], FBX - 20 + (i % 10) * 4.4, 20.5 + (i >= 10 ? 3.5 : 0), L, i, i % 4 ? 'wave' : 'idle', { face: V(FBX, 0, 16) });
+  orb(L.k, fbp(0, 6, 19), null, [40, .0, .2, 48], [36, .1, .18, 46]); }, [[.1, 'murmur', .8]]);
+// 191 (cont.) primer plano: niños tristes saludando a Leon
+shot(256.0, 'C', null, L => { fbSet({ c: fbp(-6, 0, 21) }); for (let i = 0; i < 4; i++) kid(KIDS[i + 14], FBX - 9 + i * 2.6, 21, L, i, 'wave', { ry: 0 }); KIDS.slice(14, 18).forEach((c, i) => cara(c, L.T + i, { expr: 'sad', mouth: 'flat' }));
+  orb(L.k, fbp(-5, 3, 21), null, [11, .1, .08, 42], [10, .0, .06, 40]); }, [[.2, 'sad_tone', .5]]);
+// 192 «Einem Kind mit Schwimmflügeln hört keiner zu.» Emil intenta hablar entre la gente; nadie le mira
+shot(257.4, 'S', null, L => { fbSet({ c: fbp(-8, 0, 22) }); put(emil, FBX - 8, 0, 22, 0); pose(emil, L, { aRx: 2.4, aRe: .3, aLx: .4 }); talk(emil, L.T, 257.4, 259.4, 'shout');
+  for (let i = 0; i < 6; i++) kid(ELT[i], FBX - 14 + i * 2.6, 24.6 + (i % 2) * 1.5, L, i, 'idle', { ry: PI, expr: 'neutral' }); orb(L.k, fbp(-8, 4, 23), null, [15, PI + .2, .25, 44], [13, PI + .1, .22, 42]); lbl('HALLO?', clamp((L.lt - .3) / .3), 'tag', .17); }, [[.2, 'murmur', .7]]);
+// 193 «Also ging ich an den einzigen Ort, auf den alle schauen.» Emil camina hacia el Sprungturm
+shot(259.43, 'W', null, L => { fbSet({ c: fbp(0, 0, -16) }); walk(emil, L, FBX + 6, -14, -2.3, 2.2, 0, 'determined'); cam([FBX + 9, 2.4, -6], [FBX, 9, -22], 48); }, [[.1, 'steps', .7]]);
+// 194 (cont.) el pie en el primer peldaño, el trampolín altísimo arriba
+shot(260.6, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, .55, -23.3, 0); pose(emil, L, { aLx: 2.6, aRx: 2.5, lLx: 1.1, lLk: 1.2, headX: -.5 }); cara(emil, L.T, { expr: 'determined', mouth: 'flat' }); cam([FBX + .8, 1.0, -27.6], [FBX, 9, -22], 50); }, [[.2, 'metal_step', .8]]);
+// 195 «Siebenundzwanzig Sprossen.» la escalera infinita vista desde arriba
+shot(261.65, 'Z', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, 1.11, -23.3, 0); pose(emil, L, { aLx: 2.6, aRx: 2.5, lRx: 1.1, lRk: 1.2, headX: -.6 }); cara(emil, L.T, { expr: 'worried', mouth: 'flat' }); cam([FBX + .6, 15.4, -25.2], [FBX, 1.6, -23.2], 46); lbl('27', clamp((L.lt - .2) / .3), 'num', .2); }, [[.2, 'tension_str', .7]]);
+// 196 «Eins, zwei, drei.» sube: 1, 2, 3
+shot(262.97, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); const n = Math.min(3, 1 + Math.floor(L.lt / .3)); put(emil, FBX, n * .56, -23.3, 0); pose(emil, L, { aLx: 2.6 - (n % 2) * .3, aRx: 2.3 + (n % 2) * .3, lLx: n % 2 ? 1.1 : 0, lLk: n % 2 ? 1.2 : 0, lRx: n % 2 ? 0 : 1.1, lRk: n % 2 ? 0 : 1.2, headX: -.2 }); fear(emil, L.T);
+  cam([FBX + 3.4, 3.6 + n * .5, -30], [FBX, 3.4 + n * .5, -23], 44); lbl(String(n), 1, 'num', .2); }, [[.0, 'metal_step', .8], [.3, 'metal_step', .8], [.6, 'metal_step', .8]]);
+// 197 «Persönlicher Rekord.» Emil sonríe un instante: REKORD
+shot(263.94, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, 1.7, -23.3, .6); pose(emil, L, { aLx: 2.6, aRx: .8, aRe: 1.2, headX: .1 }); grin(emil, L.T); face(emil, 5.6, L, { dy: -.4 }); lbl('REKORD!', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'party_horn', .5]]);
+// 198 «Vier.» peldaño 4
+shot(264.93, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, 2.24, -23.3, 0); pose(emil, L, { aLx: 2.6, aRx: 2.5, lLx: 1.1, lLk: 1.2 }); fear(emil, L.T); cam([FBX - 3, 5, -30], [FBX, 5.2, -23], 44); lbl('4', 1, 'num', .2); }, [[0, 'metal_step', .8]]);
+// 199 «Bei neun kam eine Wespe dazu.» en el peldaño 9, una avispa le zumba en la cara
+shot(265.29, 'C', null, L => { fbSet({ c: fbp(0, 0, -20) }); put(emil, FBX, 5.0, -23.3, .5); pose(emil, L, { aLx: 2.6, aRx: 1.6, aRz: -.5, aRe: 1.2 }); fear(emil, L.T); shiver(emil, L.T, 1.2);
+  POST.push(() => { const h = hp(emil); show(WESPE, h.x + Math.sin(L.T * 9) * 1.1, h.y + .5 + Math.sin(L.T * 13) * .4, h.z + 1.8, L.T * 3, 1.4); WESPE.wings.forEach((w, i) => w.rotation.x = Math.sin(L.T * 80 + i) * .8); }); face(emil, 6, L, { dy: -.4 }); lbl('9', clamp(L.lt / .2), 'num', .2, .7); }, [[0, 'buzz', 1]]);
+// 200 «Siebenundzwanzig.» arriba del todo: 27, se agarra a la barandilla
+shot(266.69, 'F', 'punch', L => { fbSet({ c: fbp(0, 0, -19) }); put(emil, FBX, 15.85, -19.5, 0); pose(emil, L, { aLx: .6, aRx: .6, aLz: .7, aRz: .7, lean: -.05 }); cara(emil, L.T, { expr: 'shock', mouth: 'o' }); shiver(emil, L.T, .8);
+  orb(L.k, fbp(0, 18.4, -19.5), null, [10, .5, .05, 44], [9, .45, .05, 42]); lbl('27', clamp(L.lt / .2), 'num', .2); }, [[0, 'impact', .6], [.2, 'wind', .6]]);
+// 201 «Von oben sieht man alles.» vista desde arriba: la piscina, el pueblo entero
+shot(267.73, 'W', null, L => { fbSet(); for (let i = 0; i < 14; i++) kid(i < 8 ? KIDS[i] : ELT[i - 8], FBX - 18 + i * 3, 18 + (i % 2) * 2.5, L, i, 'idle', { face: V(FBX, 16, -12) }); cam([FBX, 19.2, -7.6], [FBX, lerp(2, 6, L.k), 30], 58); }, [[.1, 'wind', .7]]);
+// 202 «Die müden Bäume,» los árboles cansados a lo lejos
+shot(268.9, 'C', null, L => { fbSet(); cam([FBX - 20, 17, -18], [FBX - 52, 9, -30], 44); }, [[.05, 'wind_trees', .6]]);
+// 203 «das Boot,» el barco DANKE en el lago
+shot(269.45, 'C', null, L => { seSet({ night: false, c: sep(44, 0, -14) }); cam([SEX + 30, 18, 12], [SEX + 44, 2, -14], 40); }, [[.05, 'water_slosh', .5]]);
+// 204 «die Schule.» la escuela con su reloj, desde arriba
+shot(270.0, 'C', null, L => { sgSet(0, .6); cam([SGX + 6, 22, 30], [SGX, 12, -30], 44); }, [[.05, 'bell_far', .6]]);
+// 205 «Und die ganze Stadt, die zu mir hochschaut.» picado: la multitud entera mirando hacia arriba
+shot(270.52, 'Z', null, L => { fbSet(); for (let i = 0; i < 30; i++) { const c = i < 22 ? KIDS[i] : ELT[i - 22]; kid(c, FBX - 22 + (i % 10) * 4.8, 16.5 + Math.floor(i / 10) * 3, L, i, 'stare', { face: V(FBX, 20, -12) }); applyPose(c, { headX: -.5 }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); }
+  put(mama, FBX + 22, 0, 17, PI); applyPose(mama, { headX: -.5 }); cara(mama, L.T, { expr: 'worried', mouth: 'o' }); put(leon, FBX - 1, 0, 15.6, PI); applyPose(leon, { headX: -.5 }); cara(leon, L.T, { expr: 'shock', mouth: 'o' }); show(KOFFER, FBX + .6, 0, 16, 0, .8);
+  cam([FBX + .4, 19.0, -7.4], [FBX, 1, 18], 50); }, [[.1, 'murmur', .7]]);
+// ===== E: la confesión, el salto, la votación, el colegio y el final (272,2 – 364 s) =====
+const top = (L, o = {}) => { put(emil, FBX, 15.85, -11 + (o.dz ?? 0), o.ry ?? 0); emil.root.position.y = 16.1; }   // Emil en la punta del trampolín
+// 206 «„Es war nicht Leon.» Emil grita desde la punta del trampolín
+shot(272.17, 'C', null, L => { fbSet({ c: fbp(0, 0, -12) }); top(L); pose(emil, L, { aLx: .6, aRx: 1.0, aLz: .4, aRz: .3, aRe: .8 }); shiver(emil, L.T, .4); talk(emil, L.T, 272.17, 273.1, 'shout'); face(emil, 6.4, L, { dy: -.6 }); }, [[.1, 'echo_shout', .5]]);
+// 207 «Ich war's.» la multitud, de golpe en silencio; Leon levanta la cabeza
+shot(273.23, 'Z', 'punch', L => { fbSet({ c: fbp(0, 0, 17) }); put(leon, FBX - 1, 0, 15.6, PI); applyPose(leon, { headX: -.55 }); cara(leon, L.T, { expr: 'shock', mouth: 'o' }); show(KOFFER, FBX + .6, 0, 16, 0, .8);
+  for (let i = 0; i < 8; i++) kid(KIDS[i], FBX - 8 + i * 2.4, 18.5 + (i % 2) * 1.6, L, i, 'shock', { face: V(FBX, 20, -12) }); orb(L.k, fbp(-1, 3, 16), null, [11, PI - .3, -.05, 42], [10, PI - .25, -.05, 40]); }, [[0, 'gasp', .9]]);
+// 208 «Ich habe ins falsche Glas geworfen.» Emil confiesa, con lágrimas
+shot(274.01, 'C', null, L => { fbSet({ c: fbp(0, 0, -12) }); top(L); pose(emil, L, { aLx: .5, aRx: .5, aLz: .4, aRz: .4 }); talk(emil, L.T, 274.01, 275.4, 'sad'); tears(emil, L.T); face(emil, 5.6, L, { dy: -.6, side: .8 }); lbl('FALSCHES GLAS', clamp((L.lt - .5) / .3), 'red', .17); }, [[.2, 'sniff', .6]]);
+// 209 «Fünf Jahre lang konnte ich nicht lesen.» Mama entre la multitud se lleva la mano a la boca
+shot(275.62, 'S', null, L => { fbSet({ c: fbp(20, 0, 18) }); put(mama, FBX + 20, 0, 17, PI + .2); applyPose(mama, { headX: -.45, aRx: 2.3, aRe: 1.9, aRz: -.2 }); cara(mama, L.T, { expr: 'shock', mouth: 'o' }); for (let i = 0; i < 4; i++) kid(ELT[i + 2], FBX + 15 + i * 3.2, 19.5, L, i, 'stare', { face: V(FBX, 20, -12) });
+  orb(L.k, fbp(20, 3.4, 17), null, [10, PI - .3, -.05, 42], [9, PI - .2, -.05, 40]); lbl('5 JAHRE', clamp((L.lt - .4) / .3), 'gold', .17); }, [[.2, 'gasp_f', .8]]);
+// 210 «Jetzt kann ich's. Ein bisschen.» Emil, sonrisa pequeña, con los dedos «un poquito»
+shot(277.07, 'C', null, L => { fbSet({ c: fbp(0, 0, -12) }); top(L); pose(emil, L, { aRx: 1.5, aRe: 1.2, aRz: -.2, aLz: .4 }); cara(emil, L.T, { expr: 'warm', mouth: L.lt < .7 ? 'talk' : 'smile' }); face(emil, 5.2, L, { dy: -.4 }); lbl('EIN BISSCHEN', clamp((L.lt - .8) / .3), 'tag', .17); }, [[.8, 'pling', .6]]);
+// 211 «Vom Sprungturm klettert man nicht runter.» vértigo: mirada abajo desde la punta (el agua muy lejos)
+shot(278.55, 'R', 'slow', L => { fbSet({ c: fbp(0, 0, -8) }); top(L); pose(emil, L, { headX: .6, aLz: .6, aRz: .6 }); fear(emil, L.T); cam([FBX + .6, 20, -14], [FBX + .4 * Math.sin(L.T * 3), 0, -3], lerp(56, 40, L.k)); DOF = 0; });
+// 212 «So ist das Gesetz.» Leon asiente despacio desde abajo
+shot(280.22, 'C', null, L => { fbSet({ c: fbp(0, 0, 17) }); put(leon, FBX - 1, 0, 15.6, PI); applyPose(leon, { headX: -.5 + Math.sin(L.T * 5) * .15 }); cara(leon, L.T, { expr: 'determined', mouth: 'flat' }); show(KOFFER, FBX + .6, 0, 16, 0, .8); face(leon, 5.4, L, { dy: -1.2 }); lbl('GESETZ', clamp((L.lt - .3) / .3), 'red', .17); }, [[.2, 'gavel', .6]]);
+// 213 «Also hielt ich mir die Nase zu und sprang.» se tapa la nariz y salta
+shot(281.17, 'W', null, L => { fbSet({ c: fbp(0, 0, -8) }); const k = clamp((L.lt - .6) / .9); put(emil, FBX, 16.1 + Math.sin(k * PI) * 1.2 - k * k * 17, -11 + k * 3, 0); pose(emil, L, { aRx: 2.2, aRe: 2.4, aRz: -.3, aLx: k > 0 ? 2.6 : .6, aLz: .4, lLx: k > 0 ? .4 : 0 }); cara(emil, L.T, { expr: 'determined', eyes: 'closed', mouth: 'flat' });
+  cam([FBX + 14, 9, 2], [FBX, lerp(16.5, 7, L.k), -9], 46); }, [[.6, 'whoosh_down', .5], [.2, 'breath', .7]]);
+// 214 «Es war der kleinste Platscher in der Geschichte des Freibads.» un chapuzón diminuto (tres gotitas)
+shot(282.8, 'C', 'punch', L => { fbSet({ c: fbp(0, 0, -8) }); splash(fbp(0, -.4, -8), L, 0, 6, .4); cam([FBX + 2, 2.2, -1], [FBX, -.2, -8], 40); lbl('PLATSCH', clamp((L.lt - .1) / .3), 'cyan', .2, .5, .7); }, [[0, 'water_bloop', 1]]);
+// 215 (cont.) los niños miran, desconcertados
+shot(284.0, 'S', null, L => { fbSet({ c: fbp(0, 0, 14) }); for (let i = 0; i < 6; i++) { const c = KIDS[i + 6]; put(c, FBX - 6 + i * 2.4, 0, 15.6 + (i % 2), PI); applyPose(c, { headX: .2 }); cara(c, L.T + i, { expr: 'confused', mouth: 'flat' }); } orb(L.k, fbp(0, 2.8, 16), null, [12, PI, .04, 44], [11, PI - .1, .04, 42]); }, [[.2, 'cricket', .6]]);
+// 216 «Ich kam hoch wie ein Korken.» Emil sale disparado a la superficie
+shot(285.02, 'C', 'punch', L => { fbSet({ c: fbp(0, 0, -8) }); const s = emil.spec.scale, b = easeOut(clamp(L.lt / .4)); put(emil, FBX, -.45 - 2.7 * s - (1 - b) * 3 + Math.sin(L.T * 4) * .15, -8, 0); emil.blob.visible = false; pose(emil, L, { aLz: .5, aRz: .5 }); cara(emil, L.T, { expr: 'shock', mouth: 'o' }); splash(fbp(0, -.3, -8), L, .3, 20, .6); face(emil, 6, L, { dy: -.6 }); }, [[.3, 'cork_pop', 1]]);
+// 217 «Kein Rettungsgerät.» el manguito naranja brillando al sol
+shot(286.29, 'C', null, L => { fbSet({ c: fbp(0, 0, -8) }); const s = emil.spec.scale; put(emil, FBX, -.45 - 2.7 * s + Math.sin(L.T * 4) * .15, -8, .4); emil.blob.visible = false; pose(emil, L, { aLz: .55, aRz: .55 }); cara(emil, L.T, { expr: 'happy', mouth: 'smile' });
+  POST.push(() => { emil.root.updateMatrixWorld(true); const p = emil.props.floats[0].getWorldPosition(V(0, 0, 0)); cam([p.x - 1.2, p.y + 1.4, p.z + 3], [p.x, p.y, p.z], 36); }); lbl('KEIN RETTUNGSGERÄT', clamp((L.lt - .1) / .3), 'red', .2, .5, .85); }, [[.1, 'rubber_squeak', .6]]);
+// 218 «Das hat den Schwimmflügeln nur keiner gesagt.» Emil flota feliz, guiño
+shot(287.26, 'S', null, L => { fbSet({ c: fbp(0, 0, -8) }); const s = emil.spec.scale; put(emil, FBX, -.45 - 2.7 * s + Math.sin(L.T * 3) * .2, -8, .3); emil.blob.visible = false; pose(emil, L, { aLz: .55, aRz: .55 }); cara(emil, L.T, { expr: 'happy', eyes: L.lt > .8 && L.lt < 1.2 ? 'wink' : 'happy', mouth: 'grin' });
+  orb(L.k, fbp(0, .8, -8), null, [11, .2, .16, 42], [9.6, .3, .12, 40]); }, [[.2, 'water_slosh', .6]]);
+// 219 «Die Hälfte der Kinder jubelte.» la mitad de los niños aplaude y salta
+shot(288.98, 'W', null, L => { fbSet({ c: fbp(0, 0, 17) }); for (let i = 0; i < 12; i++) { const c = KIDS[i]; kid(c, FBX - 13 + i * 2.4, 16.5 + (i % 2) * 2, L, i, i < 6 ? 'cheer' : 'stare', { ry: PI }); }
+  orb(L.k, fbp(0, 3, 17), null, [22, PI, .06, 46], [19, PI + .1, .05, 44]); lbl('HURRA!', clamp((L.lt - .1) / .3), 'gold', .17); }, [[.05, 'cheer', 1]]);
+// 220 «Dann verstanden sie, was jetzt kommen würde.» las caras se les caen: ¡el colegio! (zoom lento)
+shot(290.24, 'Z', 'slow', L => { fbSet({ c: fbp(0, 0, 17) }); for (let i = 0; i < 5; i++) { const c = KIDS[i + 2]; put(c, FBX - 4.8 + i * 2.4, 0, 16.6 + (i % 2) * .8, PI); applyPose(c, { aLx: .1, aRx: .1, headX: .1 }); cara(c, L.T + i, { expr: L.k > .3 ? 'shock' : 'happy', mouth: L.k > .3 ? 'o' : 'smile' }); }
+  orb(L.k, fbp(0, 3, 17), null, [12, PI, .04, 44], [7, PI, .02, 40], easeIn); DOF = 0; lbl('SCHULE…', clamp((L.lt - 1.0) / .3), 'red', .2); });
+// 221 «Fritzi ist fünf.» Fritzi en bañador, primer plano: 5
+shot(292.08, 'C', null, L => { fbSet({ c: fbp(8, 0, 17) }); put(fritzi, FBX + 8, 0, 16.4, PI); pose(fritzi, L, { aLx: .3, aRx: .3, headX: -.2 }); cara(fritzi, L.T, { expr: 'happy', mouth: 'open_smile' }); face(fritzi, 4.4, L, { dy: -.4 }); lbl('FRITZI', clamp((L.lt - .1) / .3), 'gold', .17); lbl('5', clamp((L.lt - .5) / .3), 'num', .25); }, [[.2, 'pop', .6]]);
+// 222 «Sie hat noch nie einen Pullover gesehen.» Fritzi mira un jersey de lana (en manos de su padre) sin entender
+shot(293.12, 'S', null, L => { fbSet({ c: fbp(8, 0, 17) }); put(fritzi, FBX + 8, 0, 16.4, PI - .6); pose(fritzi, L, { headX: -.3, aRx: .8, aRe: 1.2 }); cara(fritzi, L.T, { expr: 'confused', mouth: 'o' });
+  const p = ELT[3]; put(p, FBX + 6, 0, 14, .6); pose(p, L, { aLx: 1.4, aRx: 1.4, aLe: .4, aRe: .4 }); cara(p, L.T, { expr: 'happy', mouth: 'smile' }); POST.push(() => { const h = handW(p, 'L').lerp(handW(p, 'R'), .5); show(PULLI, h.x, h.y + .4, h.z, .6, 1); });
+  orb(L.k, fbp(7.2, 3, 15.4), null, [10, PI - 1.3, .1, 42], [9, PI - 1.2, .08, 40]); lbl('PULLOVER?', clamp((L.lt - .4) / .3), 'q', .2); }, [[.3, 'hmm', .7]]);
+// 223 «Sie rief: „Mach's nicht, Stubenhocker!“» Fritzi grita con las manos alrededor de la boca
+shot(294.69, 'C', null, L => { fbSet({ c: fbp(8, 0, 17) }); put(fritzi, FBX + 8, 0, 16.4, PI); pose(fritzi, L, { aLx: 2.2, aRx: 2.2, aLz: -.5, aRz: -.5, aLe: 1.8, aRe: 1.8, headX: -.3 }); talk(fritzi, L.T, 295.3, 296.4, 'shout');
+  face(fritzi, 4.6, L, { dy: -.4 }); lbl('MACH\'S NICHT!', clamp((L.lt - .6) / .25), 'red', .17); }, [[.6, 'scream_girl', .5]]);
+// 224 «Meiner Mama fiel die erste Tasse Kaffee runter,» la taza cae a cámara lenta
+shot(296.35, 'W', null, L => { fbSet({ c: fbp(20, 0, 17) }); put(mama, FBX + 20, 0, 17, PI + .2); applyPose(mama, { aRx: .9, aRe: .8, aLx: 2.0, aLe: 2.0, headX: -.3 }); cara(mama, L.T, { expr: 'shock', mouth: 'o' });
+  const k = clamp(L.lt / 1.5); POST.push(() => { const h = handW(mama); show(TASSE, h.x, lerp(h.y, .3, k * k), h.z + k * .5, 0, .9); TASSE.rotation.z = k * 2.4; }); cam([FBX + 16.4, 3.4, 9.6], [FBX + 20, 2.0, 16.4], 46); }, [[.1, 'whoosh_soft', .4]]);
+// 225 «die sie je ausgetrunken hätte.» se rompe en el suelo; Mama sonríe con lágrimas
+shot(297.9, 'C', 'punch', L => { fbSet({ c: fbp(20, 0, 17) }); put(mama, FBX + 20, 0, 17, PI + .2); applyPose(mama, { aLx: 2.2, aRx: 2.2, aLe: 2.2, aRe: 2.2, aLz: -.3, aRz: -.3 }); cara(mama, L.T, { expr: 'happy', eyes: 'cry', mouth: 'smile' }); tears(mama, L.T);
+  splash(fbp(20, .2, 15.6), L, 0, 14, .3); face(mama, 5.6, L, { dy: -.6 }); }, [[0, 'porcelain_break', 1]]);
+// 226 «Und Leon packte sein Handtuch wieder aus.» Leon despliega la toalla al sol
+shot(299.84, 'S', null, L => { fbSet({ c: fbp(-1, 0, 16) }); put(leon, FBX - 1, 0, 15.6, PI * .8); pose(leon, L, { aLx: 1.4, aRx: 1.4, aLe: .2, aRe: .2, aLz: .4, aRz: .4 }); grin(leon, L.T); POST.push(() => { const h = handW(leon, 'L').lerp(handW(leon, 'R'), .5); show(TUCH, h.x, h.y - .4, h.z, PI * .8, 1); TUCH.rotation.x = PI / 2; TUCH.scale.set(lerp(.5, 1.2, L.k), 1, 1); });
+  orb(L.k, fbp(-1, 3, 15.6), null, [12, PI * .8 + .1, .06, 44], [10.5, PI * .8, .05, 42]); }, [[.2, 'cloth', .9]]);
+// 227 «Er schaute mich lange an.» Leon mira hacia el agua, serio
+shot(301.47, 'C', null, L => { fbSet({ c: fbp(0, 0, 14) }); put(leon, FBX - .5, 0, 13.6, PI); pose(leon, L, { headX: .2 }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); face(leon, 5.6, L, { dy: -.6 }); }, [[.2, 'water_slosh', .3]]);
+// 228 «„Fünf Jahre, Stubenhocker.“» Leon con media sonrisa
+shot(302.5, 'C', null, L => { fbSet({ c: fbp(0, 0, 14) }); put(leon, FBX - .5, 0, 13.6, PI); pose(leon, L, { aRx: .6, aRe: 1.2 }); talk(leon, L.T, 302.5, 303.7, 'smug'); face(leon, 5, L, { dy: -.6, side: .6 }); lbl('5 JAHRE', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'pling', .4]]);
+// 229 «„Ich weiß.“» Emil en el agua se ríe
+shot(303.88, 'C', null, L => { fbSet({ c: fbp(0, 0, 10) }); const s = emil.spec.scale; put(emil, FBX - .4, -.45 - 2.7 * s + Math.sin(L.T * 3) * .15, 9.4, 0); emil.blob.visible = false; pose(emil, L, { aLz: .55, aRz: .55 }); laughF(emil, L.T); face(emil, 5.2, L, { dy: -.6 }); }, [[.1, 'laugh_m', .6]]);
+// 230 «„Gut, dass ich das Buch hatte.“» Leon levanta el libro y guiña
+shot(304.48, 'C', null, L => { fbSet({ c: fbp(0, 0, 14) }); put(leon, FBX - .5, 0, 13.6, PI); pose(leon, L, { aRx: 2.0, aRe: .9 }); POST.push(() => { const h = handW(leon); show(BUCH, h.x, h.y + .9, h.z, PI, .8); }); cara(leon, L.T, { expr: 'smug', eyes: L.lt > .5 ? 'wink' : undefined, mouth: 'grin' }); face(leon, 5.4, L, { dy: -.4 }); }, [[.5, 'pling', .6]]);
+// 231 «Am ersten September stand ich als Erster in der Schlange.» la cola, Emil delante con su fiambrera: 1. SEPTEMBER
+shot(305.62, 'W', null, L => { sgSet(0, 0); put(emil, SGX - .4, 0, -.6, PI); pose(emil, L, { aRx: .4 }); cara(emil, L.T, { expr: 'determined', mouth: 'smile' }); POST.push(() => { const h = handW(emil); show(BROT, h.x, h.y - .5, h.z, 0, .5); }); queue(L, 14, 2.4, 0, { x: -.4, gap: 2.4 });
+  orb(L.k, sgp(-.4, 3, 6), null, [26, -1.1, .3, 46], [23, -1.0, .26, 44]); lbl('1. SEPTEMBER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.1, 'kids_chatter', .6]]);
+// 232 (cont.) Emil detrás de la toalla de rayas (cabina): se mete
+shot(306.65, 'S', null, L => { sgSet(0, 0); walk(emil, L, SGX + 8, -1, PI / 2 + .3, 2.2, 0, 'determined'); orb(L.k, sgp(10, 3.4, -2), null, [14, .3, .1, 44], [12, .2, .08, 42]); }, [[.1, 'cloth', .7]]);
+// 233 «Zwei leere Gläser.» los dos tarros vacíos
+shot(307.68, 'C', null, L => { sgSet(0, 0); cam([SGX, 5.2, lerp(9, 8, L.k)], [SGX, 3.8, -4], 46); lbl('0', clamp((L.lt - .2) / .3), 'num', .17, .3); lbl('0', clamp((L.lt - .3) / .3), 'num', .17, .7); }, [[.2, 'glass_rattle', .4]]);
+// 234 «Ich las beide. Laut.» Emil lee en voz alta señalando las etiquetas
+shot(308.9, 'C', null, L => { sgSet(0, 0); put(emil, SGX, 0, -.6, PI); pose(emil, L, { aRx: 1.5, aRe: .2, aRz: Math.sin(L.T * 3) * .5 }); talk(emil, L.T, 308.9, 310, 'determined');
+  POST.push(() => { const h = hp(emil); cam([h.x + 1.4, h.y + .6, h.z - 6.4], [h.x, h.y - .4, h.z], 40); }); }, [[.2, 'whisper', .4]]);
+// 235 «Zweimal.» 2×
+shot(309.8, 'C', 'punch', L => { sgSet(0, 0); put(emil, SGX, 0, -.6, PI); pose(emil, L, { aRx: 2.4, aRe: .4, aRz: -.2 }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); orb(L.k, sgp(0, 3, -.6), null, [7, PI + .6, .1, 42], [6.4, PI + .5, .08, 40]); lbl('2×', clamp(L.lt / .2), 'num', .2); }, [[0, 'pop', .7]]);
+// 236 «Dann warf ich meinen Stein ins richtige.» la piedra cae en BEREIT, cámara lenta
+shot(310.68, 'C', null, L => { sgSet(0, 0); const q = fallStone(0, sgp(2.6, 7.4, -4), sgp(2.6, 3.0, -4), L, .2, .7); SG.JR.set(L.lt > .9 ? 1 / 120 : 0); cam([SGX + 2.8, 5.3, 2.6], [SGX + 2.6, 4.4, -4], 34); lbl('BEREIT ✓', clamp((L.lt - .9) / .3), 'green', .17); }, [[.9, 'pebble_drop', 1]]);
+// 237 «Hundertsechsundneunzig Kinder kamen nach mir.» la cola larguísima: 196
+shot(311.88, 'W', null, L => { sgSet(0, .3); queue(L, 30, .6, 0, { gap: 2.2 }); orb(L.k, sgp(0, 3, 22), null, [44, -1.25, .3, 50], [40, -1.15, .26, 48]); lbl('196', clamp((L.lt - .2) / .3), 'num', .17); }, [[.1, 'kids_chatter', .8]]);
+// 238 (cont.) uno tras otro echan la piedra en BEREIT
+shot(312.9, 'C', null, L => { sgSet(0, .4); voter(KIDS[5], 'R', L, 1, .35); queue(L, 6, 2.4, 6, { x: 2.6 }); orb(L.k, sgp(2.4, 4, -2), null, [10, -1.2, .14, 42], [9, -1.1, .12, 40]); }, [[.35, 'pebble_drop', .9]]);
+// 239 «Und jedes einzelne schaute auf das linke Glas.» los niños miran de reojo el tarro de la izquierda
+shot(314.1, 'S', null, L => { sgSet(0, .5); for (let i = 0; i < 4; i++) { const c = KIDS[i + 12]; put(c, SGX + 1 + i * 1.6, 0, -.2 - i * .1, PI - .6); applyPose(c, { headY: .7, headX: -.15 }); cara(c, L.T + i, { expr: 'sus', eyes: 'side_l', mouth: 'flat' }); }
+  cam([SGX + 2.6, 5.6, -7.0], [SGX + 3.4, 3.4, -.4], 42); }, [[.2, 'tension_str', .5]]);
+// 240 «Keiner tat es.» otra piedra a BEREIT
+shot(315.76, 'C', null, L => { sgSet(0, .7); voter(KIDS[20], 'R', L, 2, .3); orb(L.k, sgp(2.4, 4, -2), null, [9, -.6, .14, 42], [8, -.5, .12, 40]); }, [[.3, 'pebble_drop', .9]]);
+// 241 «Alle wollten, dass es ein unbekanntes Kind gibt.» la estatua con niños dejando flores
+shot(316.69, 'W', null, L => { stSet(); for (let i = 0; i < 5; i++) { const a = -.9 + i * .45, c = KIDS[i + 22]; kid(c, STX + Math.sin(a) * 6.4, Math.cos(a) * 6.4, L, i, 'idle', { ry: a + PI, expr: 'warm' }); } orb(L.k, stp(0, 5, 0), null, [22, .3, .1, 46], [19, .2, .08, 44]); }, [[.2, 'birds', .5]]);
+// 242 «Aber keiner wollte es sein.» los niños se dan la vuelta y se van
+shot(318.78, 'S', null, L => { stSet(); for (let i = 0; i < 5; i++) { const c = KIDS[i + 22]; walk(c, L, STX - 6 + i * 3, 5, (i - 2) * .3, 2.2, i, 'neutral'); } orb(L.k, stp(0, 5, 0), null, [20, .0, .1, 46], [18, .1, .08, 44]); }, [[.1, 'steps', .7]]);
+// 243 «Bereit: hundertsiebenundneunzig.» el tarro BEREIT lleno hasta arriba: 197
+shot(319.74, 'Z', 'punch', L => { sgSet(0, 1); orb(L.k, sgp(2.6, 4.4, -4), null, [9, -.15, .12, 38], [8, -.1, .1, 38]); lbl('BEREIT', clamp(L.lt / .2), 'green', .17); lbl('197', clamp((L.lt - .4) / .3), 'num', .25); }, [[0, 'cash_reg', .7], [.4, 'ding_reveal', .8]]);
+// 244 «Nicht bereit: keiner.» el tarro NICHT BEREIT vacío: 0
+shot(321.33, 'C', 'punch', L => { sgSet(0, 1); orb(L.k, sgp(-2.6, 4.4, -4), null, [9, .15, .12, 38], [8, .1, .1, 38]); lbl('NICHT BEREIT', clamp(L.lt / .2), 'red', .17, .5, .85); lbl('0', clamp((L.lt - .3) / .3), 'num', .25); }, [[0, 'boing', .6]]);
+// 245 «Auf der Tafel am Tor stand:» la pizarra, un niño escribe con tiza
+shot(322.18, 'S', null, L => { sgSet(0, 1); SG.PZ.write('MORGEN', ''); put(KIDS[9], SGX - 9.2, 0, -3.4, PI + .35); pose(KIDS[9], L, { aRx: 2.3, aRe: .3, aRz: Math.sin(L.T * 9) * .2 }); cara(KIDS[9], L.T, { expr: 'happy', mouth: 'smile' }); cam([SGX - 4.6, 5.4, 1.2], [SGX - 9.4, 5.0, -6.2], 42); }, [[.2, 'chalk', 1]]);
+// 246 «„Morgen beginnt die Schule.“» la pizarra: MORGEN BEGINNT DIE SCHULE; los niños saltan, confeti
+shot(323.63, 'F', 'punch', L => { sgSet(0, 1); SG.PZ.write('MORGEN', 'SCHULE!'); for (let i = 0; i < 8; i++) kid(KIDS[(i * 3) % 34], SGX - 12 + i * 3, 3 + (i % 2) * 2.4, L, i, 'cheer', { ry: 0 }); confetti(sgp(-6, 5, 0), L.t0, L.T, 80);
+  orb(L.k, sgp(-6, 4.6, -3), null, [22, .3, .12, 46], [19, .25, .1, 44]); }, [[0, 'cheer', 1], [.2, 'party_horn', .8]]);
+// 247 «Dann zog die erste Wolke seit fünf Jahren vor die Sonne.» una sombra cubre el pueblo; todos miran arriba
+shot(324.97, 'W', null, L => { stSet(); sun.intensity *= lerp(1, .25, easeInOut(L.k)); hemi.intensity *= lerp(1, .7, L.k); for (let i = 0; i < 8; i++) { const c = KIDS[i + 4]; kid(c, STX - 10 + i * 2.8, 10 + (i % 2) * 2, L, i, 'stare', { face: V(STX, 60, -100) }); applyPose(c, { headX: -.55 }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); }
+  orb(L.k, stp(0, 4, 10), null, [20, .0, .05, 46], [18, .0, .04, 44]); lbl('WOLKE', clamp((L.lt - .5) / .3), 'tag', .17); }, [[.1, 'wind_rise', .8]]);
+// 248 (cont.) la nube cruza delante del sol (cielo)
+shot(326.2, 'S', null, L => { stSet(); sun.intensity *= .3; cam([STX, 3, 20], [STX - 20 + L.k * 20, 80, -150], 50); }, [[.2, 'thunder_far', .4]]);
+// 249 «Und jeder Baum in der Stadt ließ auf einmal seine Blätter los.» lluvia de hojas sobre la plaza
+shot(327.37, 'F', null, L => { stSet(); leafFall(stp(0, 0, 8), L, 0, 160, 28); LEAVES.forEach(l => l.scale.setScalar(lerp(1, .55, clamp(L.lt / 1)))); for (let i = 0; i < 6; i++) kid(KIDS[i + 12], STX - 8 + i * 3.2, 10, L, i, 'cheer', { ry: 0 });
+  orb(L.k, stp(0, 5, 8), null, [22, .2, .08, 46], [19, .1, .06, 44]); }, [[.05, 'leaves', 1], [.3, 'wind_trees', .8]]);
+// 250 (cont.) hojas cayendo sobre el Schultor y la escuela
+shot(328.5, 'C', null, L => { sgSet(0, 1); leafFall(sgp(0, 0, -6), L, -1, 160, 30); LEAVES.forEach(l => l.scale.setScalar(.55)); orb(L.k, sgp(0, 6, -14), null, [30, .1, .1, 48], [27, .0, .08, 46]); }, [[.1, 'leaves', .8]]);
+// 251 «Es gibt dreißig Stühle, und alle schauen in dieselbe Richtung.» el aula de verdad, llena de niños sentados
+shot(329.6, 'I', null, L => { use('KL'); inside(1.05, 50, 'school'); KL.SEATS.slice(0, 24).forEach(([x, z], i) => { if (i === 7) return; const c = KIDS[i]; sit(c, KLX + x, 2.25, z, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2, headX: Math.sin(L.T + i) * .1 }); cara(c, L.T + i, { expr: 'happy', mouth: 'smile' }); });
+  cam([KLX + lerp(-6, 6, L.k), 9, -14.5], [KLX, 2.6, 4], 50); lbl('30', clamp((L.lt - .2) / .3), 'num', .17); }, [[.2, 'classroom', .8]]);
+// 252 (cont.) la fila de sillas, todas mirando a la pizarra
+shot(330.9, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); KL.SEATS.slice(0, 24).forEach(([x, z], i) => { if (i === 7) return; const c = KIDS[i]; sit(c, KLX + x, 2.25, z, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.2, aRe: 1.2 }); cara(c, L.T + i, { expr: 'happy', mouth: 'smile' }); });
+  cam([KLX - 21, 6, lerp(14, 10, L.k)], [KLX + 6, 3, -12], 46); }, [[.2, 'chair_roll', .5]]);
+// 253 «Es gibt einen Tisch mit meinem Namen drauf.» Emil sentado ante su tarjeta EMIL
+shot(332.22, 'C', null, L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -2.8 + 2.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); emil.props.hat.visible = true; cara(emil, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
+  cam([KLX - 3 + 1.6, 9.4, -5.4], [KLX - 3, 3.6, -1.2], 40); }, [[.2, 'ding_soft', .7]]);
+// 254 «Und ich kann ihn lesen.» E-M-I-L: sonrisa enorme
+shot(333.89, 'C', 'punch', L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, aLe: .3, aRe: .3 }); laughF(emil, L.T); POST.push(() => { const h = hp(emil); cam([h.x + 2.2, h.y + 3.6, h.z - 4.6], [h.x, h.y - .2, h.z], 40); }); lbl('EMIL', clamp(L.lt / .2), 'gold', .17); }, [[0, 'sparkle', .8]]);
+// 255 «Leon brachte sein Buch selbst zum Rückgabeschlitz.» Leon en el pasillo mete el libro en el buzón
+shot(334.87, 'W', null, L => { use('FL'); inside(1, 50, 'school'); put(leon, FLX - 4, 0, -6.2, PI); const k = clamp(L.lt / 1.6); pose(leon, L, { aRx: lerp(1.2, 1.8, k), aRe: .3, aLx: .3 }); grin(leon, L.T); POST.push(() => { const h = handW(leon); show(BUCH, lerp(h.x, FLX - 4, k), lerp(h.y + .6, 5.7, k), lerp(h.z, -8.6, k * k), 0, .6); BUCH.rotation.x = -PI / 2 * k; });
+  orb(L.k, V(FLX - 4, 4.6, -6.5), null, [11, .7, .06, 42], [9.6, .6, .05, 40]); }, [[.2, 'steps', .5]]);
+// 256 (cont.) el libro desaparece en la ranura RÜCKGABE: plof
+shot(336.1, 'C', 'punch', L => { use('FL'); inside(1, 50, 'school'); const k = clamp(L.lt / .6); show(BUCH, FLX - 4, 5.7, lerp(-7.4, -9.4, k), 0, .6); BUCH.rotation.x = -PI / 2; cam([FLX - 3.4, 6.4, -3.2], [FLX - 4, 5.6, -8.6], 36); }, [[.4, 'book_thud', 1]]);
+// 257 «Die Bibliothekarin rechnete die Strafe aus:» la bibliotecaria con una calculadora enorme
+shot(337.19, 'S', null, L => { use('FL'); inside(1, 50, 'school'); put(biblio, FLX + 9, 0, -4.6, 0); pose(biblio, L, { aLx: 1.2, aRx: 1.0 + Math.sin(L.T * 14) * .2, aLe: 1.2, aRe: 1.2, headX: .3 }); cara(biblio, L.T, { expr: 'determined', eyes: 'down', mouth: 'flat' });
+  orb(L.k, V(FLX + 9, 4.4, -4.6), null, [9, .2, .1, 42], [8, .1, .08, 40]); }, [[.1, 'calculator', .9]]);
+// 258 «hundertsiebenundachtzig Euro.» el papel MAHNUNG 187 €
+shot(338.93, 'Z', 'punch', L => { use('FL'); inside(1, 50, 'school'); show(GELD, FLX + 9, 4.6, -1.4, 0, 1.6); cam([FLX + 9, 4.8, 2], [FLX + 9, 4.6, -1.4], 36); lbl('187 €', clamp((L.lt - .2) / .3), 'red', .2); }, [[.1, 'cash_reg', 1]]);
+// 259 «Dann musste sie sich hinlegen.» la bibliotecaria se desmaya tumbada detrás del mostrador
+shot(340.76, 'S', null, L => { use('FL'); inside(1, 50, 'school'); const k = easeIn(clamp(L.lt / .5)); put(biblio, FLX + 9, 0, -5, 0); biblio.root.rotation.order = 'YXZ'; biblio.root.rotation.set(-PI / 2 * k, 0, 0); cara(biblio, L.T, { expr: 'tired', eyes: 'closed', mouth: 'o' }); biblio.blob.visible = false;
+  orb(L.k, V(FLX + 9, 1.5, -6.5), null, [11, PI + .4, .75, 44], [10, PI + .3, .7, 42]); }, [[.4, 'thud', .8]]);
+// 260 «Herr Kühne hat bezahlt.» Kühne pone billetes sobre el mostrador
+shot(341.91, 'C', null, L => { use('FL'); inside(1, 50, 'school'); put(kuehne, FLX + 8, 0, 0, PI); pose(kuehne, L, { aRx: 1.4, aRe: .5, lean: .1 }); grin(kuehne, L.T); show(GELD, FLX + 8.6, 4.3, -1.8, 0, 1); GELD.rotation.x = -PI / 2;
+  orb(L.k, V(FLX + 8, 4.4, -.6), null, [12, -.6, .14, 44], [11, -.5, .12, 42]); lbl('BEZAHLT', clamp((L.lt - .3) / .3), 'green', .17); }, [[.2, 'coins', .9]]);
+// 261 «Er meinte, das sei das Mindeste.» Kühne, humilde, se quita el gorro
+shot(342.94, 'C', null, L => { use('FL'); inside(1, 50, 'school'); put(kuehne, FLX + 8, 0, 0, PI + .5); pose(kuehne, L, { aRx: 2.6, aRe: 1.2, headX: .2 }); cara(kuehne, L.T, { expr: 'warm', eyes: 'happy', mouth: 'smile' }); face(kuehne, 5.4, L, { dy: -.4 }); }, [[.2, 'aww', .5]]);
+// 262 «Leon bekam das zweite Buch:» Leon recibe el segundo libro, feliz
+shot(344.38, 'W', null, L => { use('FL'); inside(1, 50, 'school'); put(leon, FLX + 6, 0, -1, -.6); pose(leon, L, { aLx: 2.0, aRx: 2.0, aLe: .8, aRe: .8 }); laughF(leon, L.T); POST.push(() => { const h = handW(leon, 'L').lerp(handW(leon, 'R'), .5); show(BUCH2, h.x, h.y + .9, h.z, -.6, .8); });
+  orb(L.k, V(FLX + 6, 4, -1), null, [10, -.6, .1, 42], [9, -.5, .08, 40]); }, [[.2, 'sparkle', .8]]);
+// 263 «„Noch mehr Tiere im Winter“.» la portada del segundo libro
+shot(345.8, 'C', null, L => { use('FL'); inside(1, 50, 'school'); show(BUCH2, FLX + 6, 5, -1, 0, 1.4); cam([FLX + 6.2, 5.3, 3.4], [FLX + 6, 5, -1], 34); lbl('NOCH MEHR TIERE IM WINTER', clamp((L.lt - .2) / .3), 'cyan', .17, .5, .75); }, [[.2, 'ding_soft', .7]]);
+// 264 «Und ich trage immer noch meine Schwimmflügel.» Emil en clase con los manguitos
+shot(346.98, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); POST.push(() => { const h = hp(emil); cam([h.x + 4.6, h.y + 3.4, h.z - 3.6], [h.x, h.y - .4, h.z], 40); }); }, [[.2, 'rubber_squeak', .5]]);
+// 265 «Da passen super Stifte rein.» lápices metidos en los manguitos
+shot(348.44, 'C', 'punch', L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); grin(emil, L.T); POST.push(() => { emil.root.updateMatrixWorld(true); const p = emil.props.floats[1].getWorldPosition(V(0, 0, 0)); STIFTE.forEach((s, i) => { s.visible = true; s.position.copy(p).add(V(-.4 + i * .25, .6, .2 - i * .1)); s.rotation.set(0, 0, -.3 + i * .2); }); cam([p.x + 2.4, p.y + 1, p.z - 2.6], [p.x, p.y + .3, p.z], 36); }); }, [[0, 'pop', .6]]);
+// 266 «Geh zurück zum allerersten Bild.» rebobinado: vuelve la primera imagen (con efecto de cinta)
+shot(349.57, 'R', null, L => { sgSet(.18, .55); queue(L, 9, 2.6, 2, { x: -3.2 }); voter(KIDS[0], 'R', { ...L, lt: .1 }, 0, .55); orb(0, sgp(1.4, 4.4, -3), null, [26, .05, .2, 46], [26, .05, .2, 46]); grade.uniforms.sepia.value = .25;
+  FX2D.push(c => { c.save(); c.fillStyle = 'rgba(255,255,255,.08)'; for (let y = (L.T * 900) % 40; y < H; y += 40) c.fillRect(0, y, W, 3); c.font = `700 90px ${FONT}`; c.fillStyle = '#ffffff'; c.strokeStyle = '#000'; c.lineWidth = 14; c.textAlign = 'left'; c.strokeText('◀◀', 70, 220); c.fillText('◀◀', 70, 220); c.restore(); }); }, [[0, 'rewind', 1]]);
+// 267 «Schau auf das linke Glas.» zoom al tarro de la izquierda en esa primera imagen
+shot(351.12, 'Z', null, L => { sgSet(.18, .55); orb(L.k, sgp(-2.6, 4.4, -4), null, [16, .05, .12, 40], [7, .02, .08, 36], easeInOut); }, [[.1, 'zoom_in', .7]]);
+// 268 «Du konntest es lesen. Ich nicht.» la etiqueta NICHT BEREIT, nítida
+shot(352.29, 'C', 'slow', L => { sgSet(.18, .55); cam([SGX - 2.6, 4.5, lerp(3.2, 2.0, L.k)], [SGX - 2.6, 4.45, -4], 32); DOF = 0; });
+// 269 «Jetzt ist Dezember.» el Schultor nevado, nieve cayendo
+shot(353.67, 'B', null, L => { sgSet(.0, .0); winter(); SG.SN.visible = true; SG.PZ.write('DEZEMBER', ''); orb(L.k, sgp(0, 5, -4), null, [26, .2, .12, 46], [22, .1, .1, 44]); lbl('DEZEMBER', clamp((L.lt - .2) / .3), 'cyan', .17); }, [[.2, 'wind', .7], [.1, 'snow_steps', .3]]);
+// 270 «Seit fünf Wochen sind Winterferien.» la pizarra: WINTERFERIEN · WOCHE 5
+shot(354.76, 'S', null, L => { sgSet(.0, .0); winter(); SG.SN.visible = true; SG.PZ.write('WINTER', 'WOCHE 5'); cam([SGX - 7.6, 5.6, lerp(1.4, .2, L.k)], [SGX - 9.4, 5.2, -6.2], 38); lbl('5 WOCHEN', clamp((L.lt - .4) / .3), 'gold', .17); }, [[.3, 'chalk', .8]]);
+// 271 «Und irgendjemand stimmt immer wieder mit Nicht bereit.» el tarro NICHT BEREIT en la nieve, con una sola piedra; zoom lento
+shot(356.22, 'Z', 'slow', L => { sgSet(1 / 120, .9); winter(); SG.SN.visible = true; cam([SGX - 2.6 + .2, lerp(5.0, 4.3, L.k), lerp(6.6, 2.4, easeIn(L.k))], [SGX - 2.6, 3.4, -4], 36); DOF = 0; });
+// 272 «Ich bin's nicht.» Emil con bufanda y manguitos niega con la cabeza
+shot(358.65, 'C', null, L => { sgSet(1 / 120, .9); winter(); SG.SN.visible = true; put(emil, SGX - 1, 0, 2, .2); pose(emil, L, { headY: Math.sin(L.T * 12) * .4 }); show(SCHAL, 0, 0, 0); attach(SCHAL, emil.neck, [0, .1, 0]); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); face(emil, 5.4, L, { dy: -.4 }); }, [[.1, 'snow_crunch', .5]]);
+// 273 «Ich habe zweimal nachgeschaut.» Emil señala los dos tarros, uno y otro
+shot(359.32, 'C', null, L => { sgSet(1 / 120, .9); winter(); SG.SN.visible = true; put(emil, SGX, 0, -.4, PI); attach(SCHAL, emil.neck, [0, .1, 0]); pose(emil, L, { aRx: 1.6, aRe: .1, aRz: L.lt < .6 ? .5 : -.5, headY: L.lt < .6 ? .5 : -.5 }); cara(emil, L.T, { expr: 'sus', mouth: 'flat' });
+  cam([SGX + 4.4, 5.0, -2.8], [SGX, 3.4, -.8], 44); lbl('2×', clamp((L.lt - .3) / .3), 'num', .17); }, [[.2, 'tick', .5], [.7, 'tick', .5]]);
+// 274 «Leon sagt, er hat noch nie Schnee gesehen.» Leon con la corona nevada, boca abierta, atrapando copos
+shot(360.53, 'F', null, L => { sgSet(1 / 120, .9); winter(); SG.SN.visible = true; put(leon, SGX + 3, 0, 4, -.3); pose(leon, L, { headX: -.45, aLx: 1.3, aRx: 1.3, aLz: .4, aRz: .4, aLe: .4, aRe: .4 }); cara(leon, L.T, { expr: 'shock', eyes: 'up', mouth: 'open_smile' }); attach(SCHAL2, leon.neck, [0, .1, 0]);
+  face(leon, 5.4, L, { dy: -.2 }); }, [[.2, 'wonder', .8]]);
+// 275 «Er schaut ihn sich immer noch an.» los dos en la nieve, de espaldas, mirando caer los copos; la cámara se aleja
+shot(362.23, 'B', null, L => { sgSet(1 / 120, .9); winter(); SG.SN.visible = true; put(leon, SGX + 1.5, 0, 6, PI + .2); put(emil, SGX - 1.5, 0, 6, PI - .2); attach(SCHAL, emil.neck, [0, .1, 0]); attach(SCHAL2, leon.neck, [0, .1, 0]);
+  pose(leon, L, { headX: -.5 }); pose(emil, L, { headX: -.3 }); orb(L.k, sgp(0, 3, 6), null, [10, .0, .15, 44], [22, .05, .25, 46], easeOut); }, [[.2, 'lullaby', .4]]);
 
 
 // ---------- transiciones, sonidos, render ----------

@@ -38,3 +38,12 @@ const face = (c, d, L, o = {}) => onFace(c, d, o.dy ?? 0, o.side ?? 0, o.fov ?? 
 const smug = (ch, T, ex = {}) => cara(ch, T, { expr: 'smug', mouth: 'smile', ...ex });
 const fear = (ch, T, ex = {}) => cara(ch, T, { expr: 'fear', mouth: 'grimace', ...ex });
 const inHand = (obj, c, side = 'R', p = [0, -.95, .35], r = [0, 0, 0], s = 1) => attach(obj, (side === 'L' ? c.aL : c.aR).hand, p, r, s);
+// cartel «el sospechoso» en la cocina: dibujo infantil de una corona + KAISER
+const POSTER = P_(textPlane(3.6, 4.6, 240, 306, (c, w, h) => { c.fillStyle = '#f8f2e0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8a6a3a'; c.lineWidth = 6; c.strokeRect(4, 4, w - 8, h - 8); txt(c, 'VERDÄCHTIG', w / 2, 34, 30, '#d8202a');
+  c.fillStyle = '#c8875a'; c.fillRect(70, 120, 100, 100); c.fillStyle = '#f2c030'; c.beginPath(); c.moveTo(62, 120); c.lineTo(62, 80); c.lineTo(90, 104); c.lineTo(120, 70); c.lineTo(150, 104); c.lineTo(178, 80); c.lineTo(178, 120); c.fill();
+  c.fillStyle = '#1a1a1a'; c.fillRect(96, 158, 10, 10); c.fillRect(134, 158, 10, 10); c.fillRect(104, 190, 32, 6); txt(c, 'KAISER', w / 2, 262, 40, '#1a1a1a'); }));
+// jersey de lana (Fritzi no sabe qué es), lápices, bufandas
+const PULLI = P_(new THREE.Group()); { const k = mat(0xd8282a, { roughness: 1 }); box(2.2, 2.2, .5, k, .2, PULLI, 0, 0, 0); for (const s of [-1, 1]) { const a = box(.7, 2, .5, k, .2, PULLI, s * 1.4, -.1, 0); a.rotation.z = s * .4; } for (let i = 0; i < 4; i++) box(2.24, .12, .52, mat(0xffffff), .02, PULLI, 0, -.7 + i * .45, 0); }
+const STIFTE = [0xd8202a, 0x2a6ad8, 0xffd23f, 0x2ab86a].map(c => { const g = P_(new THREE.Group()); cyl(.08, .08, 1.4, mat(c, { roughness: .5 }), 6, g, 0, .7, 0); const t = new THREE.Mesh(new THREE.ConeGeometry(.08, .25, 6), mat(0xe8c890)); t.position.y = 1.5; g.add(t); return g; });
+const mkSchal = col => { const g = P_(new THREE.Group()); const m = mat(col, { roughness: 1 }); const r = new THREE.Mesh(new THREE.TorusGeometry(.72, .26, 10, 20), m); r.rotation.x = PI / 2; g.add(r); box(.5, 1.4, .2, m, .1, g, .4, -.7, .62); for (let i = 0; i < 3; i++) box(.52, .1, .22, mat(0xffffff), .02, g, .4, -.3 - i * .4, .62); return g; };
+const SCHAL = mkSchal(0x2a6ad8), SCHAL2 = mkSchal(0xd8202a);
