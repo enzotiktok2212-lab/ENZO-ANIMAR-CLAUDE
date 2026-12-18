@@ -113,6 +113,10 @@ function shotCam(i, t) {
     let ty = Math.max(close ? (c.ty2 ?? 860) : (c.ty ?? 900), TOP_Y + 1.35 * R);
     if (ty + 1.25 * R > BOT_Y) ty = BOT_Y - 1.25 * R;
     f = [A.x, A.y]; to = [540, ty];
+    // keep the characters clear of the captions (CAP_Y ≈ 1440): wide shots fit head-to-feet between y≈520 and y≈1330,
+    // close shots keep the face in the middle of the frame
+    if (!close) { const feet = A.y + A.r * 9.2, head = A.y - A.r * 1.4, zm = 880 / ((feet - head) * 1.12); if (z > zm) z = zm; to = [540, 1355 - (feet - A.y) * z * 1.12]; }
+    else to = [540, Math.min(ty, 800)];
   }
   const mv = MOVES[(i * 5 + p.setup) % MOVES.length];
   if (mv === 'push') z *= 1 + 0.16 * u;

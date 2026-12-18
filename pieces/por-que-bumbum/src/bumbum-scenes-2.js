@@ -223,7 +223,7 @@ scene('bmFecho', { z1: 0.95, z2: 1.25, ty: 900 }, (p, lt) => {
   } else if (P === 1) {   // he points at a caveman who pops up beside him: FOI A EVOLUÇÃO
     setBeach(lt); const pop = EZ.back(clamp((ls - bmT(p, 'foi') - 0.6) / 0.35));
     hum(360, G + 40, 1.0, BM(RAFA_BEACH, { arms: [[1.4, 0.1], 'shrug'], lean: -0.05 + sw(lt, 4, 0.04), mouth: 'grin', eyes: 'happy', look: 0.5 }));
-    focusAt(700, G - 600, 120, 'cave'); if (pop > 0) { ctx.save(); ctx.translate(700, G + 40); ctx.scale(pop, pop); ctx.translate(-700, -(G + 40)); hum(700, G + 40, 0.95, BM(CAVE_M, { arms: [[2.4 + sw(lt, 8, 0.1), 0.4], 'down'], lean: sw(lt, 4, 0.05), mouth: 'grin', eyes: 'happy', flip: true, focus: null })); ctx.restore(); if (pop < 1) n3Puff(700, G + 40, 1, pop); }
+    focusAt(700, G - 600, 80, 'cave'); if (pop > 0) { ctx.save(); ctx.translate(700, G + 40); ctx.scale(pop, pop); ctx.translate(-700, -(G + 40)); hum(700, G + 40, 0.95, BM(CAVE_M, { arms: [[2.4 + sw(lt, 8, 0.1), 0.4], 'down'], lean: sw(lt, 4, 0.05), mouth: 'grin', eyes: 'happy', flip: true, focus: null })); ctx.restore(); if (pop < 1) n3Puff(700, G + 40, 1, pop); }
     epBig('FOI A EVOLUÇÃO', 540, 460, 86, inK(ls, bmT(p, 'evolução'), 0.3), '#3fae5a');
   } else {   // the girlfriend is not convinced: she pulls him away by the ear; stamp MELHOR NÃO
     setBeach(lt); const pull = EZ.io(clamp((ls - 0.9) / 1.3));
