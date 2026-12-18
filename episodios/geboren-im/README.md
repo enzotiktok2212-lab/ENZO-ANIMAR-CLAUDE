@@ -60,3 +60,10 @@ fuera el Winterschlussverkauf (ya lo usa Januar) → nueva promesa y final: con 
 y cobras lo mismo, así que en tu mes ganas más por día que en cualquier otro. Nacimiento en Karneval con la Hebamme con
 nariz de payaso y papá disfrazado de pirata; Weiberfastnacht con los 30 Berliner (12 €) y la broma del Berliner con mostaza;
 etapas no todas «Mit X» (Grundschule, 11, 18, 24). Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-februar/voice/`.
+
+## Guiones de «Nascer em … não é tão ruim» (2026-12-18)
+Pedido del usuario: los guiones salen de los originales «Nascer em … não é tão ruim», sin la «promesa» ni los
+mini-ganchos añadidos en la v2. `roteiro-elevenlabs.txt` de März, Juni y Juli vuelve a ser la traducción fiel del
+original PT-BR (solo cambia lo que en Alemania no existe: jacarandás → crocus, feriadão → Osterferien, Kibon → Langnese…).
+La v2 queda guardada como `roteiro-v2-con-promesa.txt`.
+Hechos: September, Januar, Februar (`claude/laughing-fermi-k34gc9`). Siguientes: März, Juni, Juli.
