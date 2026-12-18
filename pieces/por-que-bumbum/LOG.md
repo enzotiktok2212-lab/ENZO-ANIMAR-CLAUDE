@@ -11,3 +11,4 @@
 - Export: frames com plugins/animate export.mjs; o passo de stems travou, usei renders/audio.wav (trilha) como stem-music;
   vídeo final codificado com ffmpeg (frames + renders/mix.wav). Capa: tools/cover_bm.mjs.
 - 2026-12-18 v2 (pedido do usuário: ver a forma e o tamanho do bumbum, personagens de lado, mais profundidade, sem parecer boneca articulada): src/bumbum-side.js (perfil como uma silhueta contínua, curva natural), src/bumbum-scenes-3.js (cenas refeitas de perfil + gente ao fundo, névoa, primeiro plano desfocado), capa nova com a moça de perfil. Áudio igual (mesma voz e tempos).
+- 2026-12-18 v3: pedido do usuário (mais centrado, as legendas cobriam parte deles): timeline.js shotCam — planos abertos cabem da cabeça aos pés entre y≈470 e y≈1355, planos fechados com o rosto no meio.
