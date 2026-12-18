@@ -105,7 +105,7 @@ function kitchen(o = {}) { sea({ fill: 0, ...o }); MODE = 'in'; PART = 'polvo'; 
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(p.userData.s0 ?? 1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  FISH.visible = false; FISH2.visible = false; MUD.visible = false; MUD2.visible = false; BUB.visible = false; RAIN.visible = false; HAUSL.intensity = 0; SPOT.intensity = 0; setLamps(true); KO.setGate(0); KO.FAN.userData.speed = 3; CR.alarm(false); CR.lights(1); SA.run(1); SA.lights(1);
+  FISH.visible = false; FISH2.visible = false; MUD.visible = false; MUD2.visible = false; MUD2.material.color.setHex(0x0a0b0d); MUD2.material.opacity = .93; CY.door.rotation.y = 0; CY.door.position.z = 0; CY.PILE.visible = true; CY.gear.rotation.z = 0; CY.WL.visible = false; KO.TSCR_dummy = 0; BUB.visible = false; RAIN.visible = false; HAUSL.intensity = 0; SPOT.intensity = 0; setLamps(true); KO.setGate(0); KO.FAN.userData.speed = 3; CR.alarm(false); CR.lights(1); SA.run(1); SA.lights(1);
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0;
   grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; SHAKE = 0; DOF = 1; FEED = null; sea(); }
 ROCHEN.userData.s0 = 1.6;

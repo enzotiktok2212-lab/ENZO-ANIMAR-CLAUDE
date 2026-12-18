@@ -268,9 +268,9 @@ export function reparaturBoot(p) { const g = G(p); const o = new THREE.MeshPhysi
   g.arm(0, 0, 0); g.wr = wr; return g; }
 
 // ---------- objetos de mano ----------
-export function tablet(p, drawFn = null) { const g = G(p); box(2.4, 1.6, .12, mat(0x1a1a1a, { roughness: .3 }), .1, g, 0, 0, 0); const cv = document.createElement('canvas'); cv.width = 300; cv.height = 200; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+export function tablet(p, drawFn = null) { const g = G(p); box(2.4, 1.6, .12, mat(0x1a1a1a, { roughness: .3 }), .1, g, 0, 0, 0); const cv = document.createElement('canvas'); cv.width = 600; cv.height = 400; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.45), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false })); s.position.z = .07; g.add(s); s.userData.noAO = true; let last = '';
-  g.draw = (key, fn) => { if (key === last) return; last = key; const c = cv.getContext('2d'); fn(c, 300, 200); tx.needsUpdate = true; }; return g; }
+  g.draw = (key, fn) => { if (key === last) return; last = key; const c = cv.getContext('2d'); fn(c, 600, 400); tx.needsUpdate = true; }; g.cv = cv; return g; }
 export function skizzenbuch(p) { const g = G(p); box(2.2, .14, 1.6, mat(0x2ad8c8, { roughness: .8 }), .05, g, 0, 0, 0);
   const pg = textPlane(2, 1.4, 200, 140, (c, w, h) => { c.fillStyle = '#fffef6'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff4ab0'; c.beginPath(); c.arc(w / 2, h * .42, 34, PI, 0); c.fill(); c.strokeStyle = '#ff4ab0'; c.lineWidth = 4; for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(w / 2 - 26 + k * 13, h * .42); for (let y = 0; y < 50; y += 8) c.lineTo(w / 2 - 26 + k * 13 + Math.sin(y * .2 + k) * 5, h * .42 + y); c.stroke(); } }); pg.rotation.x = -PI / 2; pg.position.y = .08; g.add(pg);
   const pen = cyl(.06, .06, 1.4, mat(0x8a5aff), 6, g, .9, .2, .2); pen.rotation.z = PI / 2; g.pen = pen; return g; }

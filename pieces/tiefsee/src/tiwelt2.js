@@ -183,7 +183,7 @@ export function kontrollraum(scene, X) { const W = 84, D = 52, Hh = 24; const g 
     for (const s of [-1, 1]) { const M_ = G(d_, s * 2.6, 5.4, -1.2); M_.rotation.x = -.15; const sc = screen(M_, 4.4, 2.6, 220); sc.draw('d' + row + i + s, (c, w, h) => dash(c, w, h, row * 10 + i * 2 + s)); MON.push(sc); }
     const ch = G(g, x, 0, z + 3.6); cyl(1.2, 1.2, .4, mat(0x1a1a1a), 12, ch, 0, 2.8, 0); box(2.4, 2.6, .4, mat(0x1a1a1a), .2, ch, 0, 4.2, .9); cyl(.15, .15, 2.6, steelD, 6, ch, 0, 1.4, 0); }
   // mesa de mando de Brandt
-  const CMD = G(g, 0, 0, 20); box(16, 4, 5, mat(0x2a3644, { roughness: .4, metalness: .4 }), .4, CMD, 0, 2, 0); box(16.4, .3, 5.4, mat(0x4a5a6a, { roughness: .3 }), .1, CMD, 0, 4.1, 0); const mic = cyl(.06, .06, 2, mat(0x1a1a1a), 6, CMD, 3, 5.1, -1); mic.rotation.x = .4; sphere(.25, mat(0x1a1a1a), CMD, 3, 6, -.6, 8, 6);
+  const CMD = G(g, 24, 0, 20); CMD.rotation.y = -.5; box(16, 4, 5, mat(0x2a3644, { roughness: .4, metalness: .4 }), .4, CMD, 0, 2, 0); box(16.4, .3, 5.4, mat(0x4a5a6a, { roughness: .3 }), .1, CMD, 0, 4.1, 0); const mic = cyl(.06, .06, 2, mat(0x1a1a1a), 6, CMD, 3, 5.1, -1); mic.rotation.x = .4; sphere(.25, mat(0x1a1a1a), CMD, 3, 6, -.6, 8, 6);
   const CM = G(CMD, -3, 6, -1.4); CM.rotation.x = -.2; g.CMDS = screen(CM, 6, 3.4, 300);
   // luces del techo (tiras) y alarmas rojas giratorias
   const LIGHTS = []; for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const l = box(3, .3, 30, glow(0xdff4ff, 1.4), .1, g, s * (10 + i * 7) * .9, Hh - .5, 0); l.userData.noAO = true; LIGHTS.push(l); }

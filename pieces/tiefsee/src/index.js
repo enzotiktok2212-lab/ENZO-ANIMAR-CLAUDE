@@ -307,6 +307,11 @@ const VENT = new THREE.Group(); KO.g.add(VENT); VENT.position.set(36, 12.4, 70);
 const ventOn = (T, k = 1) => VENT.RIB.forEach((r, i) => { r.rotation.x = k * (.5 + Math.sin(T * 9 + i) * .4); r.rotation.y = Math.sin(T * 5 + i) * .3 * k; });
 // fantasmas del Rathaus (para «dreimal so hoch»)
 const RHG = [0, 1, 2].map(i => { const g = KO.RH.clone(true); g.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ color: 0x9af0ff, transparent: true, opacity: .35, depthWrite: false }); o.userData.noAO = true; o.castShadow = false; } }); scene.add(g); return P_(g); });
+
+// río de lodo negro: corre por la repisa (y 72, z -340 → -170), cae por el acantilado (z -166, y 72 → 0) y se extiende en la base
+function flow(T, o = {}) { const n = 160; MUD.visible = true; const r = RNG(31), d = new THREE.Object3D(); for (let i = 0; i < n; i++) { const u = (T * (o.v ?? .08) + r()) % 1, sx = (r() - .5) * 70, sc = 3 + r() * 4; let x = CYX + sx, y, z;
+  if (u < .55) { const k = u / .55; z = lerp(-360, -168, k); y = 71 + r() * 2.5; } else if (u < .8) { const k = (u - .55) / .25; z = -166 + Math.sin(k * PI) * 6 + k * 4; y = lerp(72, 4, k * k); x = CYX + sx * .9; } else { const k = (u - .8) / .2; z = -160 + k * 60; y = 3 + r() * 6 * (1 - k); x = CYX + sx * (1 + k * .6); }
+  d.position.set(x, y, z); d.scale.setScalar(sc); d.rotation.set(T + i, i, 0); d.updateMatrix(); MUD.setMatrixAt(i, d.matrix); } MUD.instanceMatrix.needsUpdate = true; }
 // ===== A: gancho y mundo (0 – 45 s) =====
 // gente que pasea por el túnel de cristal (a lo largo de x), con mochilas; n personas desde el índice from
 function tunWalk(L, n = 6, from = 0, o = {}) { for (let i = 0; i < n; i++) { const c = (o.list ?? BG)[(from + i) % (o.list ?? BG).length], dir = (i % 2 ? 1 : -1) * (o.dir ?? 1), z = 66.5 + ((i * 3) % 7) * 1.25, x0 = (o.x ?? 0) + (i - n / 2) * (o.gap ?? 7) - dir * 3;
@@ -444,24 +449,28 @@ shot(44.01, 'R', null, L => { stadt({ c: V(0, 0, 130) }); for (let i = 0; i < 12
   cm([0, 10, 92, 0, 8, 130, 52], [0, 11, 98, 0, 8, 130, 50], L.k); }, [[.1, 'shimmer', .7], [.5, 'giggle', .4]]);
 // ===== B: Mira, el pozo, la marea negra y la sala de control (45 – 108.6 s) =====
 // Mira sostiene la tablet delante del pecho (pantalla hacia ella); devuelve la posición de la tablet
-function holdTab(c, L, key, fn, o = {}) { actuar(c, 0, [[0, { aLx: 1.05, aRx: 1.05, aLz: -.3, aRz: -.3, aLe: 1.25, aRe: 1.25, headX: .28, ...(o.pose || {}) }]], { T: L.T }); TAB.draw(key, fn);
-  POST.push(() => { const a = handW(c, 'L').lerp(handW(c, 'R'), .5), ry = c.root.rotation.y; show(TAB, a.x + Math.sin(ry) * .35, a.y + .5, a.z + Math.cos(ry) * .35, ry + PI); TAB.rotation.order = 'YXZ'; TAB.rotation.x = -.55; }); }
+function holdTab(c, L, key, fn, o = {}) { actuar(c, 0, [[0, { aLx: .75, aRx: .75, aLz: -.25, aRz: -.25, aLe: 1.0, aRe: 1.0, headX: .3, ...(o.pose || {}) }]], { T: L.T }); TAB.draw(key, fn);
+  POST.push(() => { const a = handW(c, 'L').lerp(handW(c, 'R'), .5), ry = c.root.rotation.y; show(TAB, a.x + Math.sin(ry) * .3, a.y + .25, a.z + Math.cos(ry) * .3, ry + PI, .55); TAB.rotation.order = 'YXZ'; TAB.rotation.x = -1.0; }); }
+// inserto 2D de la pantalla de la tablet (marco con bisel, sobre la escena oscurecida)
+function tabUI(L, key, fn, o = {}) { TAB.draw(key, fn); const k = spring(clamp(L.lt / .25)); FX2D.push(c => { c.save(); c.fillStyle = 'rgba(0,10,20,.45)'; c.fillRect(0, 0, W, H); const w = W * .86, h = w * 2 / 3, x = W / 2, y = H * (o.y ?? .4);
+  c.translate(x, y); c.scale(k, k); c.rotate(-.03); c.fillStyle = '#111'; c.beginPath(); c.roundRect(-w / 2 - 34, -h / 2 - 34, w + 68, h + 68, 46); c.fill(); c.strokeStyle = '#3a3a3a'; c.lineWidth = 6; c.stroke(); c.drawImage(TAB.cv, -w / 2, -h / 2, w, h);
+  if (o.finger) { const fx = lerp(-w * .2, w * .15, clamp(L.k)), fy = h * .1; c.fillStyle = '#7a4a30'; c.beginPath(); c.roundRect(fx - 40, fy, 80, 300, 40); c.fill(); } c.restore(); }); }
 const tabFace = (c, L, d = 5.4, k = 0) => onFace(c, d, -.3, .6, 40, k, d * .88);
-// cámara por encima del hombro mirando la pantalla de la tablet
-function overTab(c, L, near = 2.4) { POST.push(() => { const p = TAB.position, ry = c.root.rotation.y; cam([p.x - Math.sin(ry) * near + Math.cos(ry) * .4, p.y + 1.9, p.z - Math.cos(ry) * near - Math.sin(ry) * .4], [p.x, p.y, p.z], 34); }); }
+// plano de Mira con la tablet y el inserto de pantalla encima
+function overTab(c, L, near = 2.4) { tabFace(c, L, 6.4, L.k); }
 // Mira junto a su estación de medida en el túnel (de cara al túnel)
 const MX = -20, MZ = 67.4;
 // 42 «Meine beste Freundin Mira» Mira en su estación del túnel, sonríe y saluda con la tablet; nombre
 shot(45.03, 'Z', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'temp', (c, w, h) => tempDraw(c, w, h, 0), { pose: L.lt > .3 ? { aRx: 2.5, aRz: .4, aRe: .4 } : {} }); cara(mira, L.T, { expr: 'happy', mouth: 'open_smile' });
   fishBy(L, V(MX, 8, 54), 60, { r: 10 }); badge('tag', 'MIRA', W / 2, H * .14, clamp((L.lt - .3) / .3)); cm([MX + .6, 6, MZ + 9.6, MX, 5.4, MZ, 42], [MX + .4, 5.9, MZ + 8.2, MX, 5.4, MZ, 40], L.k); }, [[.2, 'tablet_beep', .6], [.5, 'pop', .5]]);
-// 43 «hat für ihr Physik-Referat» por encima del hombro: la tablet muestra la curva de temperatura
-shot(46.11, 'S', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, PI); holdTab(mira, L, 'temp' + Math.floor(L.T * 6), (c, w, h) => tempDraw(c, w, h, L.T)); cara(mira, L.T, { expr: 'smile' }); overTab(mira, L, 2.6); }, [[.1, 'tablet_tap', .8], [.6, 'tablet_beep', .5]]);
+// 43 «hat für ihr Physik-Referat» inserto: la tablet muestra la curva de temperatura
+shot(46.11, 'S', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'x', () => {}); cara(mira, L.T, { expr: 'smile' }); tabFace(mira, L, 6.4, L.k); tabUI(L, 'temp' + Math.floor(L.T * 6), (c, w, h) => tempDraw(c, w, h, L.T), { finger: 1 }); }, [[.1, 'tablet_tap', .8], [.6, 'tablet_beep', .5]]);
 // 44 «die Wassertemperatur gemessen.» fuera del cristal: la sonda con su luz roja parpadea en el agua; 4,2 °C
 shot(47.19, 'F', null, L => { tun({ c: V(MX, 0, 60) }); put(mira, MX, TY, MZ, PI); actuar(mira, 0, [[0, { aRx: 1.3, aRe: 1.2, headX: .2 }]], { T: L.T }); cara(mira, L.T, { expr: 'smile' });
   fishBy(L, V(MX, 7, 50), 40, { r: 8 }); badge('cyan', '4,2 °C', W / 2, H * .14, clamp((L.lt - .2) / .3)); cm([MX + 3, 6.4, 44, MX, 6, 58, 40], [MX + 2.4, 6.3, 46, MX, 6, 58, 38], L.k); }, [[.2, 'sonar_ping', .6], [.5, 'bubbles', .5]]);
-// 45 «Unsere ganze Stadt trinkt» en el túnel: una niña bebe en la fuente de agua potable
+// 45 «Unsere ganze Stadt trinkt» en el túnel: una niña bebe en la fuente de agua potable (de lado)
 shot(48.24, 'C', null, L => { tun({ c: V(24, 0, 70) }); const c = put(KIDS[1], 24.6, TY, 68.6, PI + .1); actuar(c, 0, [[0, { lean: .45, headX: .3, aRx: .9, aRe: 1.1, aLx: .4, crouch: .1 }]], { T: L.T }); cara(c, L.T, { expr: 'happy', eyes: 'closed', mouth: 'o' });
-  tunWalk(L, 3, 5, { x: 10, gap: 7 }); cm([28, 5.4, 77, 24.4, 4.4, 67.2, 42], [27, 5.2, 75.6, 24.4, 4.4, 67.2, 40], L.k); }, [[.2, 'water_drink', .9]]);
+  tunWalk(L, 3, 5, { x: 10, gap: 7 }); cm([32, 5.4, 70.5, 24.4, 4.4, 67.6, 40], [31, 5.2, 70.2, 24.4, 4.4, 67.6, 38], L.k); }, [[.2, 'water_drink', .9]]);
 // 46 «und atmet» un niño respira hondo bajo la rejilla LUFT, las cintas ondean
 shot(49.36, 'W', null, L => { tun({ c: V(36, 0, 70) }); const c = put(KIDS[3], 36, TY, 70, .2); const b = Math.sin(L.lt * 4) * .5 + .5; actuar(c, 0, [[0, { aLx: .6 + b * .3, aRx: .6 + b * .3, aLz: .5, aRz: .5, headX: -.35, lean: -.1 }]], { T: L.T }); cara(c, L.T, { expr: 'relief' }); ventOn(L.T);
   cm([36.6, 7.4, 80, 36, 9, 70, 46], [36.4, 7.2, 78.4, 36, 9.4, 70, 44], L.k); }, [[.1, 'breath_in', .9], [.4, 'air_vent', .6]]);
@@ -471,69 +480,68 @@ shot(49.66, 'Z', null, L => { stadt({ c: V(0, 0, -215), s: 80 }); suck(V(0, 22, 
 // 48 «Er saugt Meerwasser an,» primer plano de la rejilla: el agua y las burbujas entran en espiral
 shot(51.64, 'R', null, L => { stadt({ c: V(0, 0, -215), s: 60 }); suck(V(0, 22, -229), L.T, 110, { r: 18, len: 30, v: .9 }); cm([0, 22, -258, 0, 22, -228, 46], [0, 22, -250, 0, 22, -228, 46], L.k); }, [[.05, 'water_suck', 1]]);
 // 49 «reinigt es,» el Wasserwerk con sus tubos; burbujas limpias suben por las tuberías
-shot(52.81, 'S', null, L => { stadt({ c: V(-60, 0, -200), s: 50 }); bubbles(V(-50, 2, -204), L.T, 70, { r: 5, h: 26, v: .7 }); cm([-40, 14, -160, -60, 12, -200, 46], [-44, 13, -164, -60, 12, -200, 44], L.k);
+shot(52.81, 'S', null, L => { stadt({ c: V(-60, 0, -200), s: 50 }); bubbles(V(-50, 2, -204), L.T, 70, { r: 5, h: 26, v: .7 }); cm([-30, 20, -140, -60, 12, -200, 48], [-34, 19, -146, -60, 12, -200, 46], L.k);
   badge('tag', 'FILTER ✓', W / 2, H * .14, clamp((L.lt - .2) / .3)); }, [[.1, 'filter_hum', .8], [.4, 'bubbles', .6]]);
 // 50 «und Maschinen machen aus dem sauberen Wasser Sauerstoff.» el Sauerstoffwerk: tanques con burbujas, técnico revisa
 shot(53.39, 'I', null, L => { o2w(L.T); const c = put(CREW[1], SAX - 6, 0, 4, -.5); actuar(c, 0, [[0, { aRx: 1.6, aRe: .8, headY: .3 }]], { T: L.T }); cara(c, L.T, { expr: 'smile' }); cm([SAX - 2, 8, 30, SAX - 6, 8, -4, 46], [SAX - 1, 8.5, 26, SAX - 6, 9, -4, 44], L.k); }, [[.1, 'machine_hum', .8], [.5, 'bubbles', .7]]);
 // 51 «Sauerstoff.» primer plano: un tanque O₂ lleno de burbujas
 shot(54.75, 'F', null, L => { o2w(L.T); cm([SAX - 26, 6, -3, SAX - 26, 7, -12, 46], [SAX - 26, 7, -4.5, SAX - 26, 8.5, -12, 44], L.k); badge('cyan', 'O₂', W / 2, H * .14, clamp((L.lt - .1) / .25)); }, [[.05, 'bubbles', .9]]);
-// 52 «Kein sauberes Wasser,» en la fuente del túnel: el grifo gotea y se seca; Jonas mira su vaso vacío
-shot(55.69, 'C', null, L => { tun({ c: V(24, 0, 70) }); put(jonas, 24.8, TY, 68.8, PI - .2); actuar(jonas, 0, [[0, { aRx: 1.4, aRe: 1.5, headX: .35 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' }); attach(KAKAO, jonas.aR.hand, [0, -.7, .4], [PI, 0, 0], .9);
-  TRWAS.visible = L.k < .3; badge('red', '💧✖', W / 2, H * .14, clamp((L.lt - .2) / .3)); cm([28, 5.6, 78, 24.6, 5, 68, 40], [27.4, 5.5, 76.4, 24.6, 5, 68, 38], L.k); }, [[.1, 'drip', .9], [.5, 'hmm', .5]]);
+// 52 «Kein sauberes Wasser,» en la fuente del túnel: el agua se corta; Jonas pone su vaso boca abajo
+shot(55.69, 'C', null, L => { tun({ c: V(24, 0, 70) }); put(jonas, 25.4, TY, 69.4, .5); actuar(jonas, 0, [[0, { aRx: 1.4, aRe: 1.2, headX: .25 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' }); attach(KAKAO, jonas.aR.hand, [0, -.7, .4], [PI, 0, 0], .9);
+  TRWAS.visible = L.k < .3; badge('red', '💧✖', W / 2, H * .14, clamp((L.lt - .2) / .3)); cm([29.5, 5.2, 76, 25, 4.6, 69, 40], [29, 5.1, 74.6, 25, 4.6, 69, 38], L.k); }, [[.1, 'drip', .9], [.5, 'hmm', .5]]);
 // 53 «keine Luft.» Jonas aguanta la respiración: mofletes hinchados, se pone rojo
 shot(56.69, 'Z', 'punch', L => { tun(); put(jonas, -2, TY, 70, .1); actuar(jonas, 0, [[0, { aLx: .3, aRx: .3, aLz: .2, aRz: .2, headX: -.1, lean: -.05 }]], { T: L.T }); cara(jonas, L.T, { eyes: 'closed', mouth: 'o', noBlink: true }); jonas.root.scale.setScalar(.9 * (1 + Math.sin(L.lt * 6) * .01));
   TINT = `rgba(255,40,40,${(clamp(L.k) * .12).toFixed(3)})`; onFace(jonas, 4.6, 0, 0, 40, L.k, 4.2); }, [[.05, 'gulp', .8], [.5, 'heartbeat', .7]]);
 // 54 «„Komisch“, sagte Mira.» Mira frunce el ceño mirando la tablet
-shot(57.35, 'S', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'temp2', (c, w, h) => tempDraw(c, w, h, 1.2)); say(mira, L, 57.35, 58.6, 'confused'); tabFace(mira, L, 5.2, L.k); }, [[.2, 'hmm', .7]]);
+shot(57.35, 'S', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'temp2', (c, w, h) => tempDraw(c, w, h, 1.2)); say(mira, L, 57.35, 58.6, 'confused'); tabFace(mira, L, 5.8, L.k); }, [[.2, 'hmm', .7]]);
 // 55 «„Am Küstencanyon» la cámara baja por el cañón: el agua empieza a enturbiarse
 shot(58.64, 'W', null, L => { cyn({ clear: 1, c: cyp(0, 0, -60) }); MUD2.set(cyp(0, 3, -90), 26, .4 + L.k * .4, L.T, { sy: .3, roll: .3 }); show(SCHILD[0], CYX - 6, 8, -30, PI / 2); SCHILD[0].swim(L.T);
   cm([CYX + 4, 24, 40, CYX, 10, -100, 54], [CYX + 3, 20, 20, CYX, 8, -100, 52], L.k); }, [[.1, 'deep_rumble', .5]]);
 // 56 «wird das Wasser plötzlich trüb.“» primer plano: nubes de lodo suben del fondo del cañón
-shot(59.48, 'C', null, L => { cyn({ clear: 1, c: cyp(0, 0, -70) }); MUD2.set(cyp(0, 2, -70), 16, .6 + L.k * .4, L.T * 1.5, { sy: .8, roll: .6 }); fishBy(L, cyp(0, 10, -60), 60, { r: 10, flee: V(0, 0, 1), fk: L.k * 10 });
-  cm([CYX + 2, 8, -40, CYX, 6, -70, 46], [CYX + 1.5, 7, -46, CYX, 6, -70, 44], L.k); badge('tag', 'TRÜB', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'mud_bubble', .8]]);
-// 57 «Dann blinkte eine Warnung auf ihrem Tablet.» primer plano de la tablet: WARNUNG amarilla parpadea
-shot(61.19, 'F', 'punch', L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, PI); const b = Math.floor(L.T * 4) % 2; holdTab(mira, L, 'warn' + b, (c, w, h) => warnDraw(c, w, h, 'WASSER TRÜB', 'KÜSTENCANYON', '#ffd23f', b)); cara(mira, L.T, { expr: 'shock' }); overTab(mira, L, 2.2); }, [[.05, 'alert_beep', 1], [.5, 'alert_beep', .8]]);
+shot(59.48, 'C', null, L => { cyn({ clear: 1, c: cyp(0, 0, -70) }); MUD2.set(cyp(0, 2, -70), 16, .6 + L.k * .4, L.T * 1.5, { sy: .8, roll: .6 }); fishBy(L, cyp(0, 16, -80), 60, { r: 10, flee: V(0, 0, 1), fk: L.k * 6 });
+  cm([CYX + 6, 14, -10, CYX, 6, -70, 48], [CYX + 5, 13, -18, CYX, 6, -70, 46], L.k); badge('tag', 'TRÜB', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'mud_bubble', .8]]);
+// 57 «Dann blinkte eine Warnung auf ihrem Tablet.» inserto: WARNUNG amarilla parpadea en la tablet
+shot(61.19, 'F', 'punch', L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'x', () => {}); cara(mira, L.T, { expr: 'shock' }); tabFace(mira, L, 6.4, L.k); const b = Math.floor(L.T * 4) % 2; tabUI(L, 'warn' + b, (c, w, h) => warnDraw(c, w, h, 'WASSER TRÜB', 'KÜSTENCANYON', '#ffd23f', b)); }, [[.05, 'alert_beep', 1], [.5, 'alert_beep', .8]]);
 // ---- la marea negra ----
 // 58 «Oben an der Küste hatte ein Vulkan» el volcán ruge en la costa, la pluma de ceniza sube
-shot(63.03, 'Z', null, L => { surf(L.T, { c: sfp(320, 0, -760), s: 300 }); cm([SFX + 140, 30, -200, SFX + 320, 160, -760, 50], [SFX + 150, 34, -230, SFX + 320, 180, -760, 48], L.k); }, [[.05, 'volcano_boom', 1], [.4, 'rumble', .8]]);
+shot(63.03, 'Z', null, L => { surf(L.T, { c: sfp(320, 0, -760), s: 300 }); cm([SFX + 60, 150, -120, SFX + 320, 170, -760, 50], [SFX + 70, 154, -140, SFX + 320, 190, -760, 48], L.k); }, [[.05, 'volcano_boom', 1], [.4, 'rumble', .8]]);
 // 59 «die ganze Nacht Asche gespuckt.» de noche: la ceniza cae sobre las ruinas
 shot(64.35, 'S', null, L => { surf(L.T, { c: sfp(0, 0, -400) }); renderer.toneMappingExposure = .7; setSky([.12, .1, .1], [.26, .2, .18], [.5, .3, .2]); scene.fog.color.setRGB(.28, .22, .2); PART = 'ceniza';
   cm([SFX - 10, 20, -260, SFX + 20, 40, -460, 50], [SFX - 6, 18, -280, SFX + 20, 38, -460, 48], L.k); }, [[.1, 'ash_fall', .8]]);
 // 60 «Der Regen hat tonnenweise Gift» lluvia sobre la costa gris; charcos verdes que brillan
 shot(65.61, 'W', null, L => { surf(L.T, { c: sfp(0, 0, -360), rain: 1 }); cm([SFX + 20, 10, -300, SFX - 10, 2, -370, 50], [SFX + 16, 9, -306, SFX - 10, 2, -370, 48], L.k); badge('red', 'TONNEN GIFT', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.05, 'rain_heavy', 1]]);
-// 61 «vom Land ins Meer gespült.» desde la orilla: el agua verde corre por la arena hacia el mar
-shot(66.89, 'C', null, L => { surf(L.T, { c: sfp(0, 0, -320), rain: 1 }); MUD2.set(sfp(0, .2, -300), 30, .5 + L.k * .3, L.T, { sy: .05, roll: .2 }); cm([SFX + 10, 8, -250, SFX, 0, -320, 48], [SFX + 8, 7, -262, SFX, 0, -320, 46], L.k); }, [[.1, 'water_stream', .9]]);
+// 61 «vom Land ins Meer gespült.» a ras de la orilla: el veneno verde brilla en los charcos y corre hacia el mar gris
+shot(66.89, 'C', null, L => { surf(L.T, { c: sfp(0, 0, -320), rain: 1 }); cm([SFX - 30, 10, -250, SFX - 10, 2, -350, 46], [SFX - 26, 9, -258, SFX - 10, 2, -350, 44], L.k); }, [[.1, 'water_stream', .9]]);
 // 62 «Und das ganze Gift ist gesunken.» bajo la superficie: columnas negras se hunden hacia el fondo
 shot(68.19, 'R', null, L => { cyn({ clear: 1, c: cyp(0, 0, 60) }); MUD.set(cyp(0, lerp(110, 60, L.k), 60), 30, .7, L.T, { sy: 1.6, roll: .3 }); fishBy(L, cyp(0, 40, 60), 80, { r: 20, flee: V(1, 0, 0), fk: L.k * 12 });
   cm([CYX + 40, 40, 140, CYX, 70, 60, 54], [CYX + 36, 36, 132, CYX, 60, 60, 52], L.k); }, [[.1, 'sink_whoosh', .8]]);
-// 63 «Es wurde zu einem Fluss aus schwarzem Wasser,» sobre la repisa: el río negro avanza por el fondo
-shot(69.76, 'S', null, L => { cyn({ clear: 1, c: cyp(0, 70, -300) }); cm([CYX + 30, 90, -230, CYX, 70, -340, 50], [CYX + 26, 88, -240, CYX, 70, -330, 48], L.k); }, [[.1, 'dark_flow', .9]]);
-// 64 «schwerer als das Meer drumherum.» de lado y a ras: la capa negra pegada al suelo, agua clara encima con peces
-shot(71.65, 'F', null, L => { cyn({ clear: 1, c: cyp(0, 70, -280) }); fishBy(L, cyp(0, 84, -280), 60, { r: 10 }); cm([CYX + 46, 74, -280, CYX, 71, -280, 40], [CYX + 42, 74, -282, CYX, 71, -280, 38], L.k); badge('tag', 'SCHWERER ⬇', W / 2, H * .14, clamp((L.lt - .2) / .3)); }, [[.1, 'heavy_flow', .9]]);
-// 65 «Er rollte den Canyon hinunter.» siguiendo el río hacia el borde
-shot(72.95, 'W', null, L => { cyn({ clear: 1, c: cyp(0, 70, -200) }); cm([CYX, 82, -280, CYX, 70, -170, 52], [CYX, 80, -230, CYX, 66, -150, 50], L.k); }, [[.1, 'dark_flow', .9]]);
-// 66 «Und dann stürzte er:» desde el borde: el río negro cae hacia el vacío
-shot(74.31, 'Z', 'punch', L => { cyn({ clear: 1, c: cyp(0, 40, -166) }); cm([CYX + 8, 86, -196, CYX, 30, -150, 56], [CYX + 6, 84, -190, CYX, 20, -140, 56], L.k); }, [[.05, 'waterfall_roar', 1]]);
-// 67 «ein schwarzer Wasserfall,» desde abajo: la cascada negra entera, la nube de lodo en la base
-shot(74.98, 'B', 'slow', L => { cyn({ clear: 1, c: cyp(0, 0, -150) }); MUD.set(cyp(0, 6, -150), 34, .7, L.T, { sy: .5, roll: .5 }); SPOT.intensity = 3000; SPOT.position.set(CYX, 120, -100); SPOT.target.position.set(CYX, 50, -166); SPOT.angle = .45;
-  cm([CYX + 4, 14, -30, CYX, 40, -166, 58], [CYX + 3, 18, -60, CYX, 42, -166, 54], L.k, easeIn); }, [[.1, 'waterfall_roar', .9]]);
-// 68 «dreimal so hoch wie unser Rathaus,» tres Rathäuser fantasma se apilan junto a la cascada
-shot(76.23, 'I', null, L => { cyn({ clear: 1, c: cyp(0, 0, -150) }); for (let i = 0; i < 3; i++) { const k = clamp((L.lt - i * .3) / .25); if (k > 0) { const g = show(RHG[i], CYX + 70, i * 24, -166, 0, .68 * spring(k)); } }
-  cm([CYX + 34, 30, -40, CYX + 36, 36, -166, 56], [CYX + 34, 32, -50, CYX + 36, 38, -166, 54], L.k); badge('gold', '3×', W / 2, H * .14, clamp((L.lt - .9) / .25)); }, [[.1, 'pop', .7], [.4, 'pop', .7], [.7, 'pop', .8]]);
-// 69 «der in Zeitlupe über die Klippe floss.» primer plano del borde: el agua negra cae despacio
-shot(77.71, 'S', null, L => { cyn({ clear: 1, c: cyp(0, 70, -166) }); cm([CYX + 14, 74, -150, CYX, 68, -168, 40], [CYX + 12, 73, -152, CYX, 66, -168, 38], L.k); }, [[.1, 'slow_pour', .9]]);
+// 63 «Es wurde zu einem Fluss aus schwarzem Wasser,» sobre la repisa: el río de lodo negro avanza hacia la cámara
+shot(69.76, 'S', null, L => { cyn({ clear: 1, c: cyp(0, 70, -260) }); flow(L.T); cm([CYX + 16, 92, -200, CYX, 72, -300, 50], [CYX + 14, 90, -208, CYX, 72, -300, 48], L.k); }, [[.1, 'dark_flow', .9]]);
+// 64 «schwerer als das Meer drumherum.» a ras: la capa negra pegada al fondo; encima, agua clara con peces
+shot(71.65, 'F', null, L => { cyn({ clear: 1, c: cyp(0, 70, -260) }); flow(L.T); fishBy(L, cyp(0, 92, -260), 60, { r: 10 }); cm([CYX + 38, 80, -250, CYX, 76, -262, 44], [CYX + 34, 80, -252, CYX, 76, -262, 42], L.k); badge('tag', 'SCHWERER ⬇', W / 2, H * .14, clamp((L.lt - .2) / .3)); }, [[.1, 'heavy_flow', .9]]);
+// 65 «Er rollte den Canyon hinunter.» siguiendo el lodo hacia el borde del acantilado
+shot(72.95, 'W', null, L => { cyn({ clear: 1, c: cyp(0, 70, -200) }); flow(L.T); cm([CYX + 6, 96, -290, CYX, 70, -180, 54], [CYX + 6, 92, -250, CYX, 66, -160, 52], L.k); }, [[.1, 'dark_flow', .9]]);
+// 66 «Und dann stürzte er:» desde el borde: el lodo negro cae al vacío
+shot(74.31, 'Z', 'punch', L => { cyn({ clear: 1, c: cyp(0, 40, -166) }); flow(L.T); cm([CYX + 14, 90, -200, CYX, 30, -150, 58], [CYX + 12, 88, -196, CYX, 22, -146, 58], L.k); }, [[.05, 'waterfall_roar', 1]]);
+// 67 «ein schwarzer Wasserfall,» desde abajo: la cascada negra entera, nube de lodo en la base
+shot(74.98, 'B', 'slow', L => { cyn({ clear: 1, c: cyp(0, 0, -150) }); flow(L.T); cm([CYX + 4, 14, -20, CYX, 40, -166, 58], [CYX + 3, 18, -55, CYX, 42, -166, 54], L.k, easeIn); }, [[.1, 'waterfall_roar', .9]]);
+// 68 «dreimal so hoch wie unser Rathaus,» tres Rathäuser fantasma se apilan delante de la cascada
+shot(76.23, 'I', null, L => { cyn({ clear: 1, c: cyp(0, 0, -150) }); flow(L.T); for (let i = 0; i < 3; i++) { const k = clamp((L.lt - i * .3) / .25); if (k > 0) show(RHG[i], CYX, i * 24 * .7, -140, 0, .7 * spring(k)); }
+  cm([CYX + 3, 30, -40, CYX, 36, -150, 58], [CYX + 3, 32, -48, CYX, 38, -150, 56], L.k); badge('gold', '3×', W / 2, H * .14, clamp((L.lt - .9) / .25)); }, [[.1, 'pop', .7], [.4, 'pop', .7], [.7, 'pop', .8]]);
+// 69 «der in Zeitlupe über die Klippe floss.» en el borde: el lodo se derrama despacio sobre las rocas
+shot(77.71, 'S', null, L => { cyn({ clear: 1, c: cyp(0, 70, -166) }); flow(L.T * .4); cm([CYX + 22, 66, -140, CYX, 64, -170, 46], [CYX + 20, 65, -142, CYX, 62, -170, 44], L.k); }, [[.1, 'slow_pour', .9]]);
 // 70 «Jede Schildkröte am Riff drehte sich um und floh.» las tortugas del arrecife dan la vuelta y huyen hacia cámara
 shot(79.40, 'W', null, L => { cyn({ clear: 1, c: cyp(0, 0, 0) }); for (let i = 0; i < 4; i++) { const k = clamp((L.lt - i * .15) / .5), ry = lerp(PI, 0, easeInOut(k)); show(SCHILD[i], CYX - 9 + i * 6, 6 + i * 2, -20 + k * 10 + L.lt * 4, ry); SCHILD[i].swim(L.T * 2); }
   fishBy(L, cyp(0, 12, -10), 120, { r: 14, flee: V(0, 0, 1), fk: L.k * 14 }); MUD2.set(cyp(0, 4, -70), 22, .6, L.T, { sy: .5 }); cm([CYX + 2, 12, 30, CYX, 9, -14, 50], [CYX + 1.5, 11, 24, CYX, 9, -14, 48], L.k); }, [[.1, 'flee_whoosh', .9], [.5, 'bubbles', .6]]);
 // 71 «„Jonas, schau dir das an“, flüsterte Mira.» en el túnel: Mira tira de la manga de Jonas y le enseña la tablet
-shot(81.89, 'C', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX - 1.2, TY, MZ + .6, .5); holdTab(mira, L, 'map0', (c, w, h) => karte(c, w, h, { screen: 1, tide: .3, title: 'SENSOREN · KÜSTENCANYON' })); say(mira, L, 81.89, 83.4, 'worried');
+shot(81.89, 'C', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX - 1.2, TY, MZ + .6, .5); holdTab(mira, L, 'map0', (c, w, h) => karte(c, w, h, { screen: 1, tide: .3, title: 'SENSOREN · KÜSTENCANYON' }), { pose: { aLx: .5, aRx: .5 } }); say(mira, L, 81.89, 83.4, 'worried');
   put(jonas, MX + 2.2, TY, MZ + 1.4, -.6); actuar(jonas, 0, [[0, { lean: .15, headX: .25, headY: .3 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' });
   cm([MX + .6, 6, MZ + 11, MX + .4, 5.2, MZ + 1, 42], [MX + .5, 5.8, MZ + 9.6, MX + .4, 5.2, MZ + 1, 40], L.k); }, [[.1, 'whisper', .7]]);
-// 72 «„Das ist kein Schlamm.» pantalla de la tablet: la mancha negra crece en el mapa
-shot(83.93, 'F', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, PI); const t = .3 + L.k * .4; holdTab(mira, L, 'map' + Math.round(t * 20), (c, w, h) => karte(c, w, h, { screen: 1, tide: t, title: 'KEIN SCHLAMM' })); cara(mira, L.T, { expr: 'worried' }); overTab(mira, L, 2.3); }, [[.1, 'alert_beep', .6]]);
-// 73 «Das kommt direkt auf unseren Schacht zu.“» la ola negra avanza por el cañón hacia la cámara (hacia el pozo)
-shot(84.85, 'Z', null, L => { cyn({ clear: 1, c: cyp(0, 0, 40) }); MUD.set(cyp(0, 8, lerp(-60, 10, L.k)), 40, .9, L.T, { sy: .6, roll: .8 }); fishBy(L, cyp(0, 10, 50), 100, { r: 16, flee: V(0, 0, 1), fk: 10 + L.k * 10 });
-  cm([CYX + 4, 14, 90, CYX, 12, 0, 54], [CYX + 3, 13, 84, CYX, 12, 0, 52], L.k); }, [[.1, 'deep_rumble', 1], [.5, 'tension_hit', .7]]);
+// 72 «„Das ist kein Schlamm.» inserto: la mancha negra crece en el mapa de la tablet
+shot(83.93, 'F', null, L => { tun({ c: V(MX, 0, 70) }); put(mira, MX, TY, MZ, .1); holdTab(mira, L, 'x', () => {}); cara(mira, L.T, { expr: 'worried' }); tabFace(mira, L, 6.4, L.k); const t = .3 + L.k * .4; tabUI(L, 'map' + Math.round(t * 20), (c, w, h) => karte(c, w, h, { screen: 1, tide: t, title: 'KEIN SCHLAMM' })); }, [[.1, 'alert_beep', .6]]);
+// 73 «Das kommt direkt auf unseren Schacht zu.“» la nube negra avanza por el cañón hacia la cámara; los peces huyen
+shot(84.85, 'Z', null, L => { cyn({ clear: 1, c: cyp(0, 0, 40) }); MUD.set(cyp(0, 12, lerp(-20, 30, L.k)), 30, 1, L.T, { sy: .8, roll: .8, sx: 1.2 }); fishBy(L, cyp(0, 12, 60), 100, { r: 12, flee: V(0, 0, 1), fk: 6 + L.k * 8 });
+  cm([CYX + 3, 14, 100, CYX, 14, 20, 52], [CYX + 3, 14, 94, CYX, 14, 20, 50], L.k); }, [[.1, 'deep_rumble', 1], [.5, 'tension_hit', .7]]);
 // ---- sala de control ----
 // 74 «Auf dem großen Bildschirm» la sala de control: la pantalla gigante con el mapa, técnicos tecleando
 shot(86.53, 'W', null, L => { ctrl({ T: L.T }); CR.BIG.draw('m1', (c, w, h) => karte(c, w, h, { screen: 1, tide: .7, title: 'WASSERWERKE · LAGE' })); airPanels('--', '#2ad8ff'); put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { aRx: 1.2, aRz: .1, aRe: .6, headY: .4 }]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' });
@@ -543,8 +551,9 @@ shot(87.47, 'C', null, L => { ctrl({ T: L.T }); CR.BIG.draw('m1', (c, w, h) => k
   badge('tag', 'DR. BRANDT', W / 2, H * .14, clamp((L.lt - .4) / .3)); onBody(brandt, 13, 0, .05, 40, L.k, 11, null, 3.6); }, [[.2, 'radio_click', .7]]);
 // 76 «„Äußere Filter schließen!» Brandt grita al micro
 shot(90.29, 'Z', 'punch', L => { ctrl({ T: L.T }); put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { aRx: 1.9, aRz: -.3, aRe: 2.2, lean: .12, headX: .05 }]], { T: L.T }); say(brandt, L, 90.29, 91.3, 'shout'); onFace(brandt, 5, 0, .5, 40, L.k, 4.4); }, [[.05, 'radio_click', .8]]);
-// 77 rejillas exteriores del pozo bajan; técnicos pulsan botones
-shot(90.85, 'S', null, L => { ctrl({ T: L.T }); const c = TECH[2]; CR.BIG.draw('f1', (c_, w, h) => warnDraw(c_, w, h, 'FILTER SCHLIESSEN', 'AUSSENFILTER 1 – 6', '#2ad8ff', 0)); cm([CRX + 9, 6.6, 3.5, CRX + 9, 4.4, -1, 40], [CRX + 9, 6.4, 3, CRX + 9, 4.4, -1, 38], L.k); }, [[.1, 'button_press', .9], [.4, 'machine_clunk', .7]]);
+// 77 en la pantalla gigante: los seis filtros exteriores se cierran uno tras otro
+shot(90.85, 'S', null, L => { ctrl({ T: L.T }); const n = Math.min(6, Math.floor(L.k * 7)); CR.BIG.draw('f' + n, (c, w, h) => { ui(c, w, h, 'AUSSENFILTER', '#2ad8ff'); for (let i = 0; i < 6; i++) { const x = w * (.12 + i * .152), on = i < n; c.fillStyle = on ? '#3aff8a' : '#203040'; c.fillRect(x - w * .06, h * .3, w * .12, h * .4); c.fillStyle = '#ffffff'; c.font = `700 ${h * .08}px ${FONT}`; c.textAlign = 'center'; c.fillText(on ? 'ZU' : 'OFFEN', x, h * .82); } });
+  cm([CRX, 8, 10, CRX, 12, -25, 48], [CRX, 8.5, 6, CRX, 12.5, -25, 46], L.k); }, [[.1, 'machine_clunk', .8], [.4, 'machine_clunk', .7], [.7, 'machine_clunk', .7]]);
 // 78 «Alle Teams auf ihre Posten!“» en el hangar: la tripulación corre a sus puestos con los cascos
 shot(91.40, 'W', null, L => { hang(); for (let i = 0; i < 6; i++) { const c = CREW[i]; put(c, HGX - 30 + i * 6 + L.lt * 9, Math.abs(Math.sin(L.T * 13 + i)) * .35, 14 - (i % 2) * 5, PI / 2 - .3); actuar(c, 0, [[0, runP(L.T, i)]], { T: L.T }); cara(c, L.T + i, { expr: 'determined', mouth: 'o' }); }
   cm([HGX + 10, 8, 34, HGX - 6, 5, 10, 50], [HGX + 12, 8, 32, HGX - 2, 5, 10, 48], L.k); }, [[.05, 'alarm_short', .7], [.2, 'footsteps_run', .9]]);
@@ -552,34 +561,144 @@ shot(91.40, 'W', null, L => { hang(); for (let i = 0; i < 6; i++) { const c = CR
 shot(92.67, 'F', 'punch', L => { ctrl({ T: L.T, alarm: 1, mood: 'shock' }); const b = Math.floor(L.T * 4) % 2; CR.BIG.draw('r' + b, (c, w, h) => warnDraw(c, w, h, 'SCHWARZE FLUT', 'KONTAMINATION · HAUPTSCHACHT', '#ff2a1a', b)); TINT = `rgba(255,0,0,${(.08 + b * .05).toFixed(2)})`;
   cm([CRX, 10, 30, CRX, 12, -20, 54], [CRX, 10.5, 24, CRX, 12.5, -20, 52], L.k); }, [[.0, 'alarm', 1]]);
 // 80 «Zwölf Minuten später» reloj: 12 MINUTEN SPÄTER; el pozo en silencio, la nube negra al fondo
-shot(93.94, 'I', null, L => { stadt({ c: V(0, 0, -215), s: 80 }); MUD.set(V(0, 20, lerp(-330, -300, L.k)), 40, 1, L.T, { sy: .6 }); cm([30, 30, -170, 0, 24, -260, 52], [28, 30, -176, 0, 24, -260, 50], L.k); badge('gold', '12 MINUTEN SPÄTER', W / 2, H * .14, clamp((L.lt - .05) / .25)); }, [[.05, 'clock_tick', .9]]);
+shot(93.94, 'I', null, L => { stadt({ c: V(0, 0, -215), s: 80 }); MUD.set(V(-30, 20, lerp(-340, -320, L.k)), 30, 1, L.T, { sy: .6 }); cm([24, 28, -300, 0, 22, -228, 50], [22, 28, -294, 0, 22, -228, 48], L.k); badge('gold', '12 MINUTEN SPÄTER', W / 2, H * .14, clamp((L.lt - .05) / .25)); }, [[.05, 'clock_tick', .9]]);
 // 81 «traf die schwarze Flut unseren Hauptschacht.» la nube negra golpea la boca del pozo; la cámara tiembla
-shot(94.62, 'C', 'punch', L => { stadt({ c: V(0, 0, -215), s: 80 }); MUD.set(V(0, 22, lerp(-280, -236, easeOut(clamp(L.lt / .6)))), 34, 1, L.T * 2, { sy: .8, roll: 1.2 }); SHAKE = clamp(1 - L.lt / 1.2);
-  cm([10, 20, -175, 0, 22, -235, 50], [8, 20, -180, 0, 22, -235, 48], L.k); }, [[.3, 'impact_big', 1], [.35, 'rumble', .8]]);
+shot(94.62, 'C', 'punch', L => { stadt({ c: V(0, 0, -215), s: 80 }); MUD.set(V(lerp(-50, -10, easeOut(clamp(L.lt / .6))), 22, -250), 24, 1, L.T * 2, { sy: .8, roll: 1.2 }); SHAKE = clamp(1 - L.lt / 1.2);
+  cm([40, 24, -300, 0, 22, -232, 50], [38, 24, -296, 0, 22, -232, 48], L.k); }, [[.3, 'impact_big', 1], [.35, 'rumble', .8]]);
 // 82 «Das Sicherheitssystem funktionierte:» pantalla verde SICHERHEITSSYSTEM AKTIV; Brandt asiente
 shot(96.54, 'S', null, L => { ctrl({ T: L.T, alarm: 1 }); CR.BIG.draw('ok', (c, w, h) => { ui(c, w, h, 'SICHERHEITSSYSTEM', '#3aff8a', '#021208'); c.fillStyle = '#3aff8a'; c.font = `700 ${h * .22}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AKTIV ✓', w / 2, h * .55); });
   put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { headX: Math.max(0, Math.sin(L.lt * 9)) * .25, aLx: .4, aRx: .4 }]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' }); onBody(brandt, 12, -.15, .08, 42, L.k, 10.5, null, 3.6); }, [[.1, 'confirm_beep', .9]]);
 // 83 «Die Tore knallten zu.» las compuertas amarillas se cierran de golpe sobre la boca del pozo
-shot(98.05, 'Z', 'punch', L => { stadt({ c: V(0, 0, -215), s: 80 }); const k = clamp((L.lt - .1) / .3); KO.setGate(easeIn(k)); MUD.set(V(0, 22, -250), 30, 1, L.T, { sy: .8 }); SHAKE = k >= 1 ? clamp(1 - (L.lt - .4) / .5) : 0;
+shot(98.05, 'Z', 'punch', L => { stadt({ c: V(0, 0, -215), s: 80 }); const k = clamp((L.lt - .1) / .3); KO.setGate(easeIn(k)); MUD.set(V(-34, 10, -262), 16, 1, L.T, { sy: .8 }); SHAKE = k >= 1 ? clamp(1 - (L.lt - .4) / .5) : 0;
   cm([0, 22, -276, 0, 22, -229, 50], [0, 22, -270, 0, 22, -229, 50], L.k); }, [[.38, 'gate_slam', 1], [.4, 'impact_big', .9]]);
 // 84 «Und dann wurde alles still.» la sala de control se apaga a media luz; todos quietos, mirando arriba (zoom lento)
 shot(99.01, 'B', 'slow', L => { ctrl({ T: 0, mood: 'scared' }); CR.lights(lerp(1, .25, L.k)); hemi.intensity *= lerp(1, .5, L.k); CR.BIG.draw('blank', (c, w, h) => { ui(c, w, h, null); });
   put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { headX: -.2, aLx: .2, aRx: .2 }]], { T: 0 }); cara(brandt, L.T, { expr: 'worried' }); cm([CRX, 9, 30, CRX, 9, -14, 52], [CRX, 8.6, 22, CRX, 8, -14, 50], L.k, easeIn); }, [[.1, 'power_down', 1]]);
 // 85 «Die Pumpen blieben stehen,» el ventilador del pozo se frena hasta pararse
-shot(100.28, 'S', null, L => { stadt({ c: V(0, 0, -215), s: 60 }); KO.setGate(1); KO.FAN.userData.speed = lerp(3, 0, clamp(L.k * 1.4)); KO.FAN.rotation.z = 0; cm([0, 30, -170, 0, 22, -214, 46], [0, 29, -176, 0, 22, -214, 44], L.k); }, [[.05, 'pump_stop', 1]]);
+shot(100.28, 'S', null, L => { stadt({ c: V(0, 0, -215), s: 60 }); KO.setGate(1); KO.FAN.userData.speed = lerp(3, 0, clamp(L.k * 1.4)); KO.FAN.rotation.z = 0; cm([6, 26, -262, 0, 22, -228, 46], [5, 25, -258, 0, 22, -228, 44], L.k); }, [[.05, 'pump_stop', 1]]);
 // 86 «die Wasserreiniger blieben stehen,» las ventanas del Wasserwerk se apagan una a una
-shot(101.50, 'W', null, L => { stadt({ c: V(-60, 0, -200), s: 50 }); wwLights(clamp(1 - L.k * 1.6)); cm([-44, 14, -160, -60, 12, -200, 44], [-46, 13, -166, -60, 12, -200, 42], L.k); }, [[.05, 'machine_stop', 1]]);
+shot(101.50, 'W', null, L => { stadt({ c: V(-60, 0, -200), s: 50 }); wwLights(clamp(1 - L.k * 1.6)); cm([-36, 20, -144, -60, 12, -200, 46], [-38, 19, -150, -60, 12, -200, 44], L.k); }, [[.05, 'machine_stop', 1]]);
 // 87 «und auch die Maschinen, die unseren Sauerstoff machen.» en el Sauerstoffwerk: las burbujas se paran, luces rojas
 shot(102.66, 'C', null, L => { o2w(L.T); SA.run(clamp(1 - L.k * 1.5)); SA.lights(lerp(1, .3, L.k)); const c = put(CREW[1], SAX - 6, 0, 4, PI - .4); actuar(c, 0, [[0, GEST.hands_head]], { T: L.T }); cara(c, L.T, { expr: 'shock' });
   cm([SAX - 2, 8, 30, SAX - 6, 8, -4, 46], [SAX - 2, 8.5, 26, SAX - 6, 9, -4, 44], L.k); }, [[.05, 'machine_stop', 1], [.4, 'gasp', .6]]);
 // 88 «Auf jedem Bildschirm der Stadt» la pantalla pública del túnel se enciende; la gente se para a mirarla
 shot(104.94, 'R', null, L => { tun({ c: V(-40, 0, 70) }); tScreen('n90', (c, w, h) => bigNum(c, w, h, 90, 'MINUTEN NOTLUFT', '#ff3a2a', { size: .5 })); for (let i = 0; i < 5; i++) { const c = BG[i + 2]; put(c, -46 + i * 3, TY, 72 + (i % 2) * 2, PI + (i - 2) * .1); actuar(c, 0, [[0, i % 2 ? GEST.shock : { headX: -.2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'shock' }); }
-  cm([-40, 6, 76, -40, 9, 65, 50], [-40, 6.5, 79, -40, 9, 65, 50], L.k); }, [[.1, 'screen_on', .9], [.5, 'crowd_gasp', .7]]);
+  cm([-40, 8, 78, -40, 8.4, 65, 48], [-40, 8.2, 80, -40, 8.4, 65, 48], L.k); }, [[.1, 'screen_on', .9], [.5, 'crowd_gasp', .7]]);
 // 89 «eine einzige Zahl:» en la cocina, la tablet de casa también muestra el número; Lotte la mira
 shot(106.44, 'S', null, L => { kueche(); sit(lotte, HX + 8, 2.75, HZ + 6.2, PI, L, { aRx: .9, aLx: .9, aLe: 1.3, aRe: 1.3, headX: .3 }); cara(lotte, L.T, { expr: 'scared' }); show(TAB, HX + 8, 4.7, HZ + 3.6, PI); TAB.rotation.x = -1.1; TAB.draw('n90', (c, w, h) => bigNum(c, w, h, 90, 'MIN NOTLUFT', '#ff3a2a'));
-  cm([HX + 8.2, 7.6, HZ - 1.8, HX + 8, 4.6, HZ + 4, 38], [HX + 8.2, 7.2, HZ - .8, HX + 8, 4.6, HZ + 4, 36], L.k); }, [[.1, 'alert_beep', .8]]);
+  cm([HX + 8.2, 7.8, HZ - 5.4, HX + 8, 4.8, HZ + 4, 40], [HX + 8.2, 7.6, HZ - 4.4, HX + 8, 4.8, HZ + 4, 38], L.k); }, [[.1, 'alert_beep', .8]]);
 // 90 «Neunzig Minuten Notluft.» zoom lento a la pantalla gigante: 90
 shot(107.04, 'B', 'slow', L => { ctrl({ T: L.T, alarm: 1, mood: 'scared' }); CR.BIG.draw('n90', (c, w, h) => bigNum(c, w, h, 90, 'MINUTEN NOTLUFT', '#ff3a2a')); airPanels(90); cm([CRX, 12, 20, CRX, 13, -25, 52], [CRX, 13, 0, CRX, 13, -25, 46], L.k, easeIn); }, [[.05, 'heartbeat', .8]]);
+// ===== C: evacuación, «no hay arriba», el archivo y el plan (108.6 – 168.2 s) =====
+// 91 «Die Schulen wurden geräumt.» una profesora guía una fila de niños con mochilas por el túnel
+shot(108.59, 'W', null, L => { tun({ c: V(-10, 0, 70) }); const t = put(BG[1], 4 - L.lt * 2.6, TY + Math.abs(Math.sin(L.T * 9)) * .1, 70, -PI / 2 + .5); actuar(t, 0, [[0, { ...walkP(L.T, 0), aRx: 2.4, aRz: .3, aRe: .3 }]], { T: L.T }); say(t, L, 0, 0, 'determined');
+  for (let i = 0; i < 6; i++) { const c = KIDS[i]; put(c, 8 + i * 2.6 - L.lt * 2.6, TY + Math.abs(Math.sin(L.T * 10 + i)) * .12, 69 + (i % 2) * 1.6, -PI / 2 + .3); actuar(c, 0, [[0, walkP(L.T, i)]], { T: L.T }); cara(c, L.T + i, { expr: 'worried' }); attach(RUCK[i % 4], c.spine, [0, 1.1, -.9]); }
+  cm([-6, 6, 73, 6, 4, 69.5, 46], [-7, 6, 72.6, 4, 4, 69.5, 44], L.k); }, [[.05, 'footsteps_crowd', .9], [.4, 'alarm_far', .5]]);
+// 92 «Omas wurden in Rollstühlen» un vecino empuja a una abuela en silla de ruedas
+shot(109.79, 'S', null, L => { tun({ c: V(10, 0, 70) }); const x = 16 - L.lt * 2.4; show(ROLL[0], x, TY, 69, -PI / 2); ROLL[0].wheels.forEach(w => w.rotation.x = L.T * 3); const o = OMA[0]; sit(o, x, TY + 2.25, 69, -PI / 2, L, { aLx: .6, aRx: .6, aLe: 1.2, aRe: 1.2, headY: .3 }); cara(o, L.T, { expr: 'worried' });
+  const p = put(BG[6], x + 3.6, TY + Math.abs(Math.sin(L.T * 9)) * .1, 69, -PI / 2); actuar(p, 0, [[0, { ...walkP(L.T, 1), aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 }]], { T: L.T }); cara(p, L.T, { expr: 'determined' });
+  onBody(o, 13, .45, .1, 42, L.k, 11.5, null, 2.4); }, [[.05, 'wheelchair_roll', .9]]);
+// 93 «durch die Gänge geschoben,» dos sillas de ruedas y familias con mochilas avanzan por el túnel
+shot(110.99, 'C', null, L => { tun({ c: V(0, 0, 70) }); for (let i = 0; i < 2; i++) { const x = 6 + i * 12 - L.lt * 2.4; show(ROLL[i], x, TY, 68 + i * 3, -PI / 2); ROLL[i].wheels.forEach(w => w.rotation.x = L.T * 3); const o = OMA[i]; sit(o, x, TY + 2.25, 68 + i * 3, -PI / 2, L, { aLx: .6, aRx: .6, aLe: 1.2, aRe: 1.2 }); cara(o, L.T + i, { expr: 'worried' });
+    const p = put(BG[6 + i], x + 3.6, TY, 68 + i * 3, -PI / 2); actuar(p, 0, [[0, { ...walkP(L.T, i), aLx: 1.3, aRx: 1.3, aLe: .4, aRe: .4 }]], { T: L.T }); cara(p, L.T, { expr: 'worried' }); }
+  tunWalk(L, 4, 10, { x: 4, dir: -1, expr: 'worried' }); cm([-14, 9, 72, 6, 4, 70, 46], [-15, 9, 71.6, 4, 4, 70, 44], L.k); }, [[.05, 'crowd_murmur', .8]]);
+// 94 «alle Richtung Schutzkuppeln.» la multitud camina hacia el cartel verde SCHUTZKUPPEL
+shot(112.05, 'Z', null, L => { tun({ c: V(-90, 0, 70) }); tunWalk(L, 10, 0, { x: -84, dir: -1, gap: 4, expr: 'worried' }); cm([-70, 7, 70, -100, 8, 68, 50], [-74, 7, 70, -100, 9, 68, 48], L.k); }, [[.05, 'crowd_murmur', .9]]);
+// 95 «„Jonas, warum schwimmen wir nicht einfach nach oben?“» Lotte tira de la manga de Jonas en medio de la gente
+shot(113.24, 'C', null, L => { tun({ c: V(-30, 0, 70) }); put(jonas, -30, TY, 70.6, .25); actuar(jonas, 0, [[0, { aLx: .5, aLz: -.3, headX: .3, headY: -.3 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' });
+  put(lotte, -32.2, TY, 71.6, .9); actuar(lotte, 0, [[0, { aRx: 1.4 + Math.sin(L.T * 10) * .15, aRz: -.3, aRe: .4, headX: -.35, headY: .4 }]], { T: L.T }); say(lotte, L, 113.24, 115.0, 'worried');
+  tunWalk(L, 6, 4, { x: -30, gap: 6, expr: 'worried' }); cm([-30.6, 4.6, 80, -31, 3.8, 71, 42], [-30.6, 4.5, 78.6, -31, 3.8, 71, 40], L.k); }, [[.1, 'tug', .6]]);
+// 96 «nach oben?» mirando arriba a través del cristal: la luz lejana de la superficie
+shot(114.86, 'R', null, L => { tun({ c: V(-30, 0, 70) }); put(lotte, -31, TY, 70.4, .3); actuar(lotte, 0, [[0, { headX: -.6, aRx: 2.6, aRz: .2 }]], { T: L.T }); cara(lotte, L.T, { expr: 'lookup' }); fishBy(L, V(-30, 40, 60), 80, { r: 20 });
+  cm([-29.6, 2.4, 74, -31, 60, 60, 52], [-29.6, 2.4, 74, -31, 90, 58, 54], L.k); }, [[.1, 'whale_far', .5]]);
+// 97 «Mira holte eine Kamera von der Oberfläche auf den Bildschirm.» Mira teclea y la tablet muestra la imagen de la superficie
+shot(116.10, 'S', null, L => { tun({ c: V(-30, 0, 70) }); put(mira, -28, TY, 70, .2); holdTab(mira, L, 'cam' + Math.floor(L.T * 3), (c, w, h) => { ui(c, w, h, 'KAMERA OBERFLÄCHE 3', '#ffd23f'); c.fillStyle = '#5a5a5a'; c.fillRect(10, 30, w - 20, h - 40); c.fillStyle = '#2a2a2a'; for (let i = 0; i < 9; i++) c.fillRect(20 + i * 30, 90 - (i * 37) % 40, 22, 70 + (i * 37) % 40); });
+  cara(mira, L.T, { expr: 'determined' }); tabFace(mira, L, 5.4, L.k); }, [[.1, 'tablet_tap', .8], [.5, 'static', .5]]);
+// 98 imagen de la cámara: el mar gris y quieto de la superficie, un bote salvavidas vacío
+shot(117.52, 'F', null, L => { surf(L.T, { c: sfp(0, 0, -20) }); feed('KAMERA OBERFLÄCHE 3', { noise: .04 }); show(BOOT, SFX, .3 + Math.sin(L.T * 2) * .3, -20, .4); cm([SFX + 10, 7, 20, SFX, 3, -20, 46], [SFX + 9, 7, 16, SFX, 3, -20, 44], L.k); }, [[.05, 'static', .7], [.2, 'wind_howl', .6]]);
+// 99 «Ein fliegendes Monster schnappte sich ein leeres Rettungsboot» el monstruo baja y agarra el bote con las garras
+shot(118.70, 'Z', null, L => { surf(L.T, { c: sfp(0, 0, -20) }); feed('KAMERA OBERFLÄCHE 3', { noise: .05 }); const k = clamp(L.lt / 1.1); const m = show(MON[0], SFX + lerp(30, 0, k), lerp(50, 9, easeOut(k)), -20, -PI / 2, 1.3); m.flap(L.T * 1.4); m.grab(k); m.bite(.3);
+  show(BOOT, SFX, k > .9 ? (k - .9) * 30 : .3, -20, .4); cm([SFX + 8, 8, 24, SFX, 14, -20, 48], [SFX + 7, 9, 20, SFX, 16, -20, 46], L.k); }, [[.2, 'monster_screech', 1], [.8, 'wood_creak', .7]]);
+// 100 «und zerriss es wie Papier.» el bote se parte en dos en el aire
+shot(121.28, 'C', 'punch', L => { surf(L.T, { c: sfp(0, 0, -20) }); feed('KAMERA OBERFLÄCHE 3', { noise: .08 }); const m = show(MON[0], SFX, 18, -20, -PI / 2, 1.3); m.flap(L.T * 1.4); m.grab(1); m.bite(1);
+  for (const [i, h] of BOOT2.entries()) show(h, SFX + (i ? 1 : -1) * (2 + L.lt * 8), 12 - L.lt * L.lt * 9, -20, i * PI + (i ? 1 : -1) * L.lt * 2); dust(V(SFX, 12, -20), L.t0, L.T, 12, 1.2); cm([SFX + 8, 12, 20, SFX, 14, -20, 46], [SFX + 7, 12, 16, SFX, 13, -20, 44], L.k); }, [[.05, 'rip_crash', 1], [.3, 'monster_roar', .8]]);
+// 101 «Dahinter war die ganze Küste grau.» la cámara gira: la costa entera gris de ceniza
+shot(122.56, 'W', null, L => { surf(L.T, { c: sfp(0, 0, -400), s: 300 }); feed('KAMERA OBERFLÄCHE 3', { noise: .05 }); cm([SFX - 40, 30, 60, SFX - 60, 40, -450, 52], [SFX + 40, 30, 60, SFX + 60, 40, -450, 52], L.k); }, [[.05, 'wind_howl', .9]]);
+// 102 «Es gab kein Oben.» Jonas y Lotte, juntos, miran la tablet en silencio (zoom lento)
+shot(124.18, 'B', 'slow', L => { tun({ c: V(-30, 0, 70) }); put(jonas, -30.6, TY, 70.4, .15); actuar(jonas, 0, [[0, { aLx: .5, aLz: -.4, aLe: .8, headX: .25 }]], { T: L.T }); cara(jonas, L.T, { expr: 'sad' }); put(lotte, -32.6, TY, 71, .5); actuar(lotte, 0, [[0, GEST.hug_self]], { T: L.T }); cara(lotte, L.T, { expr: 'sad' });
+  cm([-31, 4.6, 79, -31.4, 3.8, 70.6, 40], [-31, 4.4, 75.6, -31.4, 3.8, 70.6, 38], L.k, easeIn); }, [[.1, 'sad_pad', .8]]);
+// 103 «Dann hallte die Stimme von Doktor Brandt durch alle Lautsprecher:» los altavoces del túnel; ondas de sonido; la gente se para
+shot(125.06, 'S', null, L => { tun({ c: V(-10, 0, 70) }); tunWalk(L, 6, 2, { x: -10, gap: 5, expr: 'worried' }); for (const [i, l] of LSP.entries()) l.scale.setScalar(1 + Math.max(0, Math.sin(L.T * 12 + i)) * .12);
+  cm([-6, 6, 72, -10, 13, 70, 50], [-7, 6.4, 72, -10, 13.4, 70, 48], L.k); }, [[.05, 'pa_chime', 1]]);
+// 104 «„Das ist ein Notfall für die ganze Stadt.“» Brandt habla al micrófono de la mesa de mando
+shot(127.48, 'C', null, L => { ctrl({ T: L.T, alarm: 1, mood: 'worried' }); put(brandt, CRX, 0, 16, PI); actuar(brandt, 0, [[0, { lean: .2, aLx: .9, aRx: .9, aLe: .6, aRe: .6, headX: .15 }]], { T: L.T }); say(brandt, L, 127.48, 129.0, 'determined');
+  cm([CRX + 1.2, 6.6, 6, CRX, 5.4, 16, 40], [CRX + 1, 6.4, 7.4, CRX, 5.4, 16, 38], L.k); }, [[.05, 'radio_click', .7]]);
+// 105 «Neunzig Minuten.» la pantalla del túnel: 90; gente asustada delante
+shot(129.06, 'Z', null, L => { tun({ c: V(-40, 0, 70) }); tScreen('n90', (c, w, h) => bigNum(c, w, h, 90, 'MINUTEN NOTLUFT', '#ff3a2a', { size: .5 })); for (let i = 0; i < 4; i++) { const c = BG[i + 8]; put(c, -44 + i * 2.8, TY, 72 + (i % 2) * 1.6, PI); actuar(c, 0, [[0, GEST.hug_self]], { T: L.T }); cara(c, L.T + i, { expr: 'scared' }); }
+  cm([-40, 8.4, 74, -40, 9, 65, 44], [-40, 8.8, 71, -40, 9, 65, 40], L.k); }, [[.05, 'heartbeat', .8]]);
+// 106 «Mehr hatte meine Heimat nicht mehr.» la ciudad entera, más oscura; las luces de las cúpulas tiemblan
+shot(130.31, 'B', null, L => { stadt({ c: V(0, 0, -20), s: 140 }); renderer.toneMappingExposure = .8; fishBy(L, V(0, 50, 20), 60, { r: 30 }); cm([40, 60, 150, 0, 20, -50, 52], [36, 56, 140, 0, 20, -50, 50], L.k); }, [[.1, 'sad_pad', .8]]);
+// ---- el archivo ----
+// 107 «Doktor Brandt ließ Mira und mich ihrem Team helfen,» Brandt, en la sala de control, les hace un gesto para que la sigan
+shot(131.63, 'F', null, L => { ctrl({ T: L.T, alarm: 1 }); put(brandt, CRX, 0, 6, PI - .3); actuar(brandt, L.lt, [[0, { aRx: 1.4, aRz: .4, aRe: .8 + Math.sin(L.T * 8) * .4, headY: -.3 }]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' });
+  put(mira, CRX - 1.6, 0, 13, PI - .2); actuar(mira, 0, [[0, walkP(L.T, 0)]], { T: L.T }); cara(mira, L.T, { expr: 'determined' }); put(jonas, CRX + 1.8, 0, 14, PI + .2); actuar(jonas, 0, [[0, walkP(L.T, 2)]], { T: L.T }); cara(jonas, L.T, { expr: 'determined' });
+  cm([CRX - 1, 6, -2, CRX, 5, 10, 46], [CRX - 1, 6, -.6, CRX, 5, 10, 44], L.k); }, [[.1, 'footsteps', .7]]);
+// 108 «das Stadtarchiv zu durchsuchen.» se abre el archivo: estanterías llenas de planos y polvo
+shot(134.06, 'W', null, L => { arch(); put(jonas, ARX - 2, 0, 12 - L.lt * 3, PI); actuar(jonas, 0, [[0, walkP(L.T, 0)]], { T: L.T }); put(mira, ARX + 2, 0, 13 - L.lt * 3, PI); actuar(mira, 0, [[0, walkP(L.T, 1)]], { T: L.T });
+  cm([ARX, 8, 22, ARX, 6, -10, 50], [ARX, 7.6, 18, ARX, 6, -10, 48], L.k); }, [[.05, 'door_creak', 1], [.4, 'dust', .6]]);
+// 109 «Wir brauchten irgendeine andere Quelle für sauberes Wasser.» Jonas saca rollos de la estantería; cae polvo
+shot(135.16, 'C', null, L => { arch(); put(jonas, ARX - 17, 0, -6, -PI / 2); const k = clamp(L.lt / .6); actuar(jonas, 0, [[0, { aRx: lerp(2.4, 1.2, k), aRe: .3, aLx: 1.0, aLe: .8, headX: -.2 }]], { T: L.T }); cara(jonas, L.T, { expr: 'determined' }); attach(ROLLE, jonas.aR.hand, [0, -.6, .3], [0, 0, PI / 2], 1);
+  dust(V(ARX - 19, 8, -6), L.t0 + .3, L.T, 8, .5); cm([ARX - 8, 6, -5, ARX - 17, 5, -6, 44], [ARX - 9, 5.8, -5.4, ARX - 17, 5, -6, 42], L.k); }, [[.2, 'paper_roll', .9], [.5, 'cough', .4]]);
+// 110 «Mira blätterte durch Baupläne,» Mira hojea planos viejos sobre la mesa
+shot(137.58, 'S', null, L => { arch(); AR.MAP.draw('plan0', (c, w, h) => karte(c, w, h, {})); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .25, aRx: 1.2 + Math.sin(L.T * 5) * .3, aRe: .5, aLx: .9, aLe: .6, headX: .45 }]], { T: L.T }); cara(mira, L.T, { expr: 'determined' });
+  cm([ARX + 1, 9, 10, ARX, 5, -2, 44], [ARX + .8, 8.6, 8, ARX, 5, -2, 42], L.k); }, [[.05, 'pages', .9]]);
+// 111 «die älter waren als unsere Großeltern.» primer plano del plano amarillento: VERMESSUNG 1986, telarañas
+shot(139.04, 'F', null, L => { arch(); AR.MAP.draw('plan0', (c, w, h) => karte(c, w, h, {})); cm([ARX + 6, 7.6, 7, ARX + 6, 4.9, 6, 34], [ARX + 6.4, 7.2, 6.8, ARX + 6.4, 4.9, 6, 32], L.k); badge('tag', 'ÄLTER ALS OMA', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'paper', .7]]);
+// 112 «Dann erstarrte sie.» Mira se queda congelada, con los ojos muy abiertos (zoom lento)
+shot(140.63, 'B', 'slow', L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .2, aRx: .9, aLx: .9, aRe: .5, aLe: .5, headX: .2 }]], { T: L.T, breathe: false, weight: false }); cara(mira, L.T, { expr: 'gasp', noBlink: true }); onFace(mira, 6, 0, 0, 40, L.k, 4.6); }, [[.1, 'tension_riser', .6]]);
+// 113 «„Jonas…» Mira, sin apartar la vista, llama a Jonas
+shot(141.59, 'C', null, L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .2, aRx: 1.5, aRe: .2, aLx: .9, headX: .3 }]], { T: L.T }); say(mira, L, 141.59, 142.3, 'gasp'); put(jonas, ARX + 4.4, 0, -4, -.9); actuar(jonas, 0, [[0, { headY: -.6, lean: .1 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' });
+  cm([ARX + 1.6, 6.6, 6, ARX + 1.6, 5, -5, 44], [ARX + 1.4, 6.4, 5, ARX + 1.6, 5, -5, 42], L.k); }, [[.1, 'whisper', .6]]);
+// 114 «was ist die Station Kaltstrom?“» el dedo de Mira sobre STATION KALTSTROM en el mapa
+shot(142.31, 'Z', null, L => { arch(); AR.MAP.draw('plan1', (c, w, h) => { karte(c, w, h, {}); c.strokeStyle = '#c8202a'; c.lineWidth = 8; c.beginPath(); c.arc(w * .56, h * .54, 70, 0, 7); c.stroke(); }); put(mira, ARX + 1, 0, -2.2, 0); actuar(mira, 0, [[0, { lean: .35, aRx: 1.3, aRe: .1, headX: .5 }]], { T: L.T }); cara(mira, L.T, { expr: 'gasp' });
+  cm([ARX + 1, 9.6, 4.8, ARX + 1, 4.9, 2.6, 34], [ARX + 1, 9, 4.2, ARX + 1, 4.9, 2.6, 30], L.k); }, [[.1, 'paper_tap', .7]]);
+// 115 «Doktor Brandt beugte sich über ihre Schulter.» Brandt se inclina sobre el hombro de Mira
+shot(143.61, 'S', null, L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .25, aRx: 1.2, aLx: .9, headX: .4 }]], { T: L.T }); cara(mira, L.T, { expr: 'worried' }); put(brandt, ARX - 2.4, 0, -8.6, .35); actuar(brandt, 0, [[0, { lean: lerp(0, .4, clamp(L.lt / .6)), headX: .3, aLx: .9, aLz: -.4, aLe: .7 }]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' });
+  cm([ARX - .4, 7.6, 6, ARX - 1, 5.6, -6, 44], [ARX - .6, 7.4, 4.6, ARX - 1, 5.6, -6, 42], L.k); }, [[.1, 'cloth', .5]]);
+// 116 «„Ein alter Ansaugschacht hinter dem Felsenkamm.» la Station Kaltstrom en la oscuridad, detrás del Felsenkamm
+shot(145.71, 'W', null, L => { cyn({ c: cyp(95, 0, -290) }); cm([CYX + 60, 50, -160, CYX + 110, 16, -290, 50], [CYX + 70, 48, -170, CYX + 110, 16, -290, 48], L.k); badge('tag', 'STATION KALTSTROM', W / 2, H * .14, clamp((L.lt - .3) / .3)); }, [[.1, 'deep_rumble', .7]]);
+// 117 «Er holte Wasser aus einer tiefen, kalten Strömung.» corriente azul y fría (burbujas y peces) pasando junto a la estación
+shot(147.68, 'S', null, L => { cyn({ clear: 1, c: cyp(130, 0, -290) }); fishBy(L, cyp(135, 14, -290), 120, { r: 12, speed: 1.2 }); bubbles(cyp(135, 2, -290), L.T, 60, { r: 14, h: 26, v: .4 });
+  cm([CYX + 140, 16, -250, CYX + 125, 14, -300, 48], [CYX + 142, 16, -256, CYX + 125, 14, -300, 46], L.k); badge('cyan', 'KALT ❄', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'current_flow', .9]]);
+// 118 «Vor vierzig Jahren» recuerdo en sepia: la estación nueva y limpia; 40 JAHRE
+shot(149.91, 'R', null, L => { cyn({ clear: 1, c: cyp(95, 0, -290) }); CY.PILE.visible = false; grade.uniforms.sepia.value = .85; cm([CYX + 30, 20, -250, CYX + 80, 12, -290, 48], [CYX + 34, 20, -256, CYX + 80, 12, -290, 46], L.k); badge('gold', 'VOR 40 JAHREN', W / 2, H * .14, clamp((L.lt - .05) / .25)); }, [[.05, 'flashback', .9]]);
+// 119 «hat ein Felssturz das Haupttor blockiert.» recuerdo: rocas caen de la pared y tapan la compuerta
+shot(150.77, 'C', 'punch', L => { cyn({ clear: 1, c: cyp(95, 0, -290) }); CY.PILE.visible = false; grade.uniforms.sepia.value = .85; FROCKS.forEach((r, i) => { const t0 = i * .08, k = clamp((L.lt - t0) / .6); show(r, CYX + 55 + (i % 4) * 3, lerp(50, 3 + (i % 3) * 3, easeIn(k)), -296 + (i % 3) * 5, 0, 3 + (i % 3)); r.rotation.set(L.T * 2 + i, i, 0); });
+  dust(cyp(60, 2, -290), L.t0 + .5, L.T, 14, 2); SHAKE = clamp((L.lt - .5) * 2) * clamp(1 - (L.lt - .6)); cm([CYX + 20, 18, -255, CYX + 66, 14, -290, 50], [CYX + 22, 18, -258, CYX + 66, 12, -290, 48], L.k); }, [[.5, 'rockslide', 1]]);
+// 120 «Wir haben die Leitung versiegelt,» recuerdo: un buzo suelda la tapa de la tubería, chispas
+shot(152.46, 'S', null, L => { cyn({ clear: 1, c: cyp(95, 9, 40) }); grade.uniforms.sepia.value = .85; const c = put(CREW[0], CYX + 86, 2, 46, PI / 2 + .3); actuar(c, 0, [[0, { aRx: 1.5 + Math.sin(L.T * 20) * .05, aRe: .4, aLx: 1.3, aLe: .5 }]], { T: L.T }); cara(c, L.T, { expr: 'determined' });
+  const on = Math.sin(L.T * 30) > 0; show(SPARK, CYX + 88.5, 6.6, 46.4, 0, on ? 1 : .5); SPL.intensity = on ? 300 : 120; SPL.position.set(CYX + 88.4, 6.8, 47); cm([CYX + 80, 8, 60, CYX + 88, 6, 45, 42], [CYX + 81, 8, 58, CYX + 88, 6, 45, 40], L.k); }, [[.05, 'welding', 1]]);
+// 121 «und seitdem steht sie voll mit altem Wasser.“» dentro de la tubería: agua quieta, turbia, verdosa
+shot(153.69, 'B', null, L => { cyn({ c: cyp(95, 9, -100) }); grade.uniforms.sepia.value = 0; TINT = 'rgba(60,80,30,.35)'; MUD2.set(cyp(95, 9, -90), 10, .6, L.T * .3, { sy: 1, roll: .1 }); cm([CYX + 95, 10, -60, CYX + 95, 9, -140, 60], [CYX + 95, 10, -70, CYX + 95, 9, -140, 58], L.k); }, [[.1, 'drip_echo', .8]]);
+// 122 «Ich fuhr die alte Leitung mit dem Finger nach.» el dedo de Jonas sigue la línea discontinua del mapa
+shot(155.25, 'F', null, L => { arch(); AR.MAP.draw('pipe' + Math.round(L.k * 10), (c, w, h) => { karte(c, w, h, {}); c.strokeStyle = '#c8202a'; c.lineWidth = 9; c.beginPath(); const P = [[560, 360], [540, 520], [420, 690], [240, 780]]; const s = w / 1000; c.moveTo(P[0][0] * s, P[0][1] * s); const n = L.k * 3; for (let i = 1; i <= 3; i++) { const t = clamp(n - (i - 1)); if (t <= 0) break; c.lineTo(lerp(P[i - 1][0], P[i][0], t) * s, lerp(P[i - 1][1], P[i][1], t) * s); } c.stroke(); });
+  put(jonas, ARX - 1, 0, -2.4, 0); const s = AR.MAP; actuar(jonas, 0, [[0, { lean: .35, aRx: 1.25, aRe: .1, aRz: lerp(-.2, .3, L.k), headX: .5 }]], { T: L.T }); cara(jonas, L.T, { expr: 'determined' });
+  cm([ARX - 1.2, 11, 6, ARX - 1.2, 4.9, 3.6, 38], [ARX - 1.2, 10.4, 5.4, ARX - 1.2, 4.9, 3.6, 34], L.k); }, [[.05, 'paper_slide', .8]]);
+// 123 «Sie lief unter dem Riff hindurch, bis zu unserer Kläranlage.» travelling a lo largo de la tubería oxidada bajo el arrecife, hacia las luces de la ciudad
+shot(157.06, 'W', null, L => { cyn({ clear: 1, c: cyp(95, 0, 0) }); cm([CYX + 112, 20, lerp(-80, 10, L.k), CYX + 95, 9, lerp(-20, 80, L.k), 50], [CYX + 112, 20, lerp(-60, 30, L.k), CYX + 95, 9, lerp(0, 100, L.k), 50], L.k); fishBy(L, cyp(100, 18, lerp(-40, 40, L.k)), 60, { r: 10 }); }, [[.1, 'current_flow', .7]]);
+// 124 «„Sie ist noch verbunden“, sagte ich.» Jonas levanta la vista del mapa, emocionado
+shot(159.54, 'C', null, L => { arch(); put(jonas, ARX - 1, 0, -5.4, 0); actuar(jonas, L.lt, [[0, { lean: .3, aRx: 1.2, headX: .4 }], [.35, { lean: -.05, aRx: 1.6, aRz: -.2, aRe: .8, headX: -.1 }]], { T: L.T }); say(jonas, L, 159.54, 161.1, 'happy'); onFace(jonas, 6, 0, -.6, 40, L.k, 5.2); }, [[.2, 'gasp', .6]]);
+// 125 «„Wenn das Tor aufgeht, kommt das Wasser direkt zu uns.“» el mapa: la tubería se ilumina de la estación a la ciudad, flechas
+shot(161.25, 'Z', null, L => { arch(); AR.MAP.draw('pipeOn', (c, w, h) => karte(c, w, h, { pipe: 1 })); cm([ARX, 13.4, 7, ARX, 4.9, 2.6, 46], [ARX, 12.4, 6.2, ARX, 4.9, 2.6, 42], L.k); badge('green', 'TOR AUF → WASSER', W / 2, H * .14, clamp((L.lt - .3) / .3)); }, [[.1, 'magic_hit', .7]]);
+// 126 «Doktor Brandt lächelte nicht.» Brandt, seria, con los brazos cruzados
+shot(163.50, 'S', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, GEST.cross]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' }); onFace(brandt, 5.4, 0, .4, 40, L.k, 4.8); }, [[.1, 'hmm', .5]]);
+// 127 «Aber sie nickte.» asiente una vez
+shot(165.13, 'C', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, { ...GEST.cross, headX: Math.max(0, Math.sin(L.lt * 8)) * .35 }]], { T: L.T }); cara(brandt, L.T, { expr: 'smile' }); onFace(brandt, 5, 0, -.4, 40, L.k, 4.6); }, [[.1, 'nod', .5]]);
+// 128 «„Schickt den Tauchroboter.“» Brandt habla por la radio
+shot(165.73, 'F', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, { aRx: 2.3, aRz: -.5, aRe: 2.4, headY: .2 }]], { T: L.T }); attach(FUNK, brandt.aR.hand, [0, -.5, .3], [0, 0, 0], 1); say(brandt, L, 165.73, 166.9, 'determined'); onBody(brandt, 11, -.2, .1, 42, L.k, 9.6, null, 3.8); }, [[.05, 'radio_click', .9]]);
+// 129 «Zum ersten Mal hatte ich Hoffnung.» Jonas sonríe; Mira le da un golpe de puño
+shot(167.03, 'S', null, L => { arch(); put(jonas, ARX - 1.6, 0, -2, .3); actuar(jonas, L.lt, [[0, { aRx: .4 }], [.3, { aRx: 1.5, aRe: 1.6, aRz: .3 }]], { T: L.T }); cara(jonas, L.T, { expr: 'smile' }); put(mira, ARX + 1.8, 0, -2.6, -.5); actuar(mira, L.lt, [[.3, { aLx: 1.5, aLe: 1.6, aLz: -.3 }]], { T: L.T }); cara(mira, L.T, { expr: 'happy' });
+  cm([ARX, 6.2, 8, ARX, 4.8, -2.2, 42], [ARX, 6, 6.6, ARX, 4.8, -2.2, 40], L.k); }, [[.4, 'fist_bump', .8], [.5, 'hope_chime', .7]]);
 // ---------- portadas (1080×1920, lo importante entre y = 240 y 1680) — Titan One + Chewy ----------
 function strokeTxt(t, x, y, size, font, fill, stroke, lw, rot = 0, maxW = W * .9) { const c = octx; c.save(); c.translate(x, y); c.rotate(rot); c.font = `${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
   const tw = c.measureText(t).width, k = Math.min(1, maxW / tw); c.scale(k, k); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24; c.shadowOffsetY = 12; c.lineWidth = lw; c.strokeStyle = stroke; c.strokeText(t, 0, 0); c.shadowColor = 'transparent';

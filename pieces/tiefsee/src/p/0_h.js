@@ -84,3 +84,8 @@ const VENT = new THREE.Group(); KO.g.add(VENT); VENT.position.set(36, 12.4, 70);
 const ventOn = (T, k = 1) => VENT.RIB.forEach((r, i) => { r.rotation.x = k * (.5 + Math.sin(T * 9 + i) * .4); r.rotation.y = Math.sin(T * 5 + i) * .3 * k; });
 // fantasmas del Rathaus (para «dreimal so hoch»)
 const RHG = [0, 1, 2].map(i => { const g = KO.RH.clone(true); g.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshBasicMaterial({ color: 0x9af0ff, transparent: true, opacity: .35, depthWrite: false }); o.userData.noAO = true; o.castShadow = false; } }); scene.add(g); return P_(g); });
+
+// río de lodo negro: corre por la repisa (y 72, z -340 → -170), cae por el acantilado (z -166, y 72 → 0) y se extiende en la base
+function flow(T, o = {}) { const n = 160; MUD.visible = true; const r = RNG(31), d = new THREE.Object3D(); for (let i = 0; i < n; i++) { const u = (T * (o.v ?? .08) + r()) % 1, sx = (r() - .5) * 70, sc = 3 + r() * 4; let x = CYX + sx, y, z;
+  if (u < .55) { const k = u / .55; z = lerp(-360, -168, k); y = 71 + r() * 2.5; } else if (u < .8) { const k = (u - .55) / .25; z = -166 + Math.sin(k * PI) * 6 + k * 4; y = lerp(72, 4, k * k); x = CYX + sx * .9; } else { const k = (u - .8) / .2; z = -160 + k * 60; y = 3 + r() * 6 * (1 - k); x = CYX + sx * (1 + k * .6); }
+  d.position.set(x, y, z); d.scale.setScalar(sc); d.rotation.set(T + i, i, 0); d.updateMatrix(); MUD.setMatrixAt(i, d.matrix); } MUD.instanceMatrix.needsUpdate = true; }
