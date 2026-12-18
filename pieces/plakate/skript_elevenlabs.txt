@@ -1,0 +1,60 @@
+[mysterious] In dieser Stadt hängen die Vermisstenplakate schon in der Nacht, bevor ein Kind verschwindet.
+[nervous] Heute Morgen hatte jede Laterne in der Stadt mein Gesicht.
+[annoyed] Sie haben mein Schulfoto genommen. Das, auf dem ich blinzle.
+[serious] Darunter stand in dicken schwarzen Buchstaben: VERMISST. Mats, 14. Zuletzt gesehen: heute Nacht.
+[sad] Mama stand am Küchenfenster und starrte lange auf die Laterne gegenüber.
+[flatly] Dann hat sie ihren Kaffee ausgetrunken. In der Küche roch es nach nassem Hefeteig, obwohl keiner gebacken hatte. Und ich wusste noch nicht, warum sie so ruhig war.
+[calm] Jeder kennt so eine Mutter, die nie die Ruhe verliert. Meine ist genau so.
+[mysterious] Jeder in Krähenfeld weiß, wie es läuft. Einmal im Jahr holt sich etwas aus dem alten Wasserturm am Waldrand ein Kind. Um Mitternacht.
+[whispers] In der Nacht davor hängen die Plakate an jeder Laterne. Noch nass vom Kleister. Und keiner weiß, wer sie aufhängt.
+[serious] Niemand geht in die Nähe von dem Kind auf den Plakaten. Denn wer es um Mitternacht festhält, den holt es auch.
+[serious] Deshalb redet hier keiner darüber. Und deshalb wollte an diesem Tag auch keiner in meiner Nähe sein.
+[sarcastic] An diesem Morgen hat Frau Kessler mich auf dem Schulweg gesehen und ist sofort auf die andere Straßenseite gegangen. Ihre Katze hat sie auf den Arm genommen.
+[amused] Herr Brandt hat mich angeschaut, dann die Laterne, dann wieder mich. Und gesagt: „Wow."
+[sad] In der Schule stand mein Tisch draußen im Flur.
+[hurt] Mein bester Freund Timo hat mir eine einzige Nachricht geschickt: „Sorry." Dann hat er mich blockiert.
+[amused] In der Mensa hat mir die Köchin zwei Schnitzel gegeben und mich nicht angeschaut. In der Geschichte dieser Schule hat noch nie jemand zwei Schnitzel bekommen.
+[warmly] Die Einzige, die den ganzen Tag neben mir gelaufen ist, war meine Schwester Lea. Sie ist 19.
+[proud] Sie hatte die ganze Zeit ihre Hand auf meiner Schulter. Als würde sie die ganze Stadt herausfordern, etwas zu sagen.
+[sad] Aber ich musste die ganze Zeit an Mila Berg denken. Letzten Winter war Milas Gesicht auf den Plakaten. Sie war 11.
+[eerie] Ihre Mutter stand den ganzen Tag im Vorgarten. Sie hat kein einziges Mal geweint.
+[whispers] In der Nacht ging um Mitternacht das Licht in Milas Zimmer aus. Und niemand hat sie je wieder gesehen.
+[sad] Ihr Fahrrad lehnt bis heute am Gartenzaun. Und genau das hat mir am meisten Angst gemacht.
+[determined] Nach der Schule hat Lea ihren Rucksack in ihren alten Golf geworfen, der noch nie liegen geblieben ist, und gesagt: „Keine Plakate, kein Kind."
+[excited] Also sind wir durch die ganze Stadt gefahren und haben jedes einzelne abgerissen. Marktplatz, Schule, Bäckerei, Brücke.
+[serious] 187 Plakate mit meinem blinzelnden Gesicht. Wir haben sie in Müllsäcke gestopft und in den Fluss geworfen.
+[relieved] Zum ersten Mal an diesem Tag konnte ich wieder atmen. Wir dachten, damit ist es vorbei. Aber wir lagen falsch. Denn zu Hause wartete das Nächste.
+[confused] Mama schraubte einen neuen Riegel an die Haustür. Dann einen an die Hintertür. Dann einen an mein Fenster. Von außen.
+[thoughtful] Das hatte sie noch nie gemacht. Meine Mama schließt nie die Haustür ab. Ihr Fahrrad schließt sie nie an.
+[softly] Ich dachte, sie will das Ding aus dem Wasserturm draußen halten.
+[sad] Ich habe sie umarmt. Sie hat es zugelassen. Aber ihre Arme blieben unten.
+[calm] Um halb zehn sagte Mama, sie geht schlafen. Ihre Tür fiel ins Schloss.
+[mysterious] Was ich in dieser Nacht gesehen habe, werde ich nie vergessen.
+[whispers] Um halb elf zog Lea mich in ihr Zimmer und zeigte aus dem Fenster.
+[scared] An der Laterne gegenüber hing wieder ein Plakat. Mein Gesicht. Der Kleister lief noch das Metall hinunter.
+[whispers] „Jemand hängt sie wieder auf", sagte Lea. „Heute Nacht finden wir raus, wer."
+[tense] Mama hatte mein Fenster verriegelt. Aber nicht Leas.
+[excited][fast] Also sind wir aufs Vordach geklettert, in die Büsche gesprungen und zu ihrem Auto gerannt.
+[whispers] Sie parkte mit ausgeschaltetem Licht an der Ecke Lindenstraße und Bahnhofstraße. Von dort sahen wir fünf Laternen auf einmal.
+[calm] Alle fünf waren leer. Dafür hatten wir gesorgt. Lea hatte jede einzelne zweimal kontrolliert.
+[serious] Lea öffnete das Handschuhfach und drückte mir eine rote Leuchtfackel in die Hand.
+[whispers] „Wenn irgendwas in die Nähe vom Auto kommt, zieh die Kappe ab und reib sie an." Sie sagte: „Feuer ist das Einzige, was ich habe."
+[tense] Wir haben eine Stunde gewartet. Dann noch eine halbe. Und genau um elf hörten wir es.
+[shouting] KLATSCH!
+[whispers] Die Straße runter lief jemand in einem langen dunklen Mantel mit Kapuze. Von Laterne zu Laterne.
+[tense] In der einen Hand ein Kleistereimer. Unter dem anderen Arm ein Stapel Plakate.
+[fast] Pinsel eintauchen, Plakat draufklatschen, glattstreichen. Nächste Laterne.
+[shouting] KLATSCH!
+[whispers] Die Person hat sich nie umgeschaut. Sie war schnell. Als hätte sie das schon oft gemacht.
+[shouting] KLATSCH!
+[tense] Die Laterne zwei Autos weiter.
+[shouting] KLATSCH!
+[scared] Die Laterne direkt neben Leas Fenster.
+[whispers] Ich konnte den Kleister durch die Scheibe riechen. Er roch nach nassem Hefeteig.
+[nervous] Genau wie unsere Küche heute Morgen. Und plötzlich wurde mir kalt.
+[tense] Lea kurbelte ihr Fenster runter und sagte:
+[shouting] „Hey!"
+[whispers] Der Pinsel stoppte. Die Person im Mantel drehte sich um, und die Kapuze fiel nach hinten.
+[shocked] Es war meine Mama.
+[eerie] Sie sah mich direkt durch die Windschutzscheibe an. Sie war nicht mal überrascht.
+[eerie][slowly] Sie tauchte ihren Pinsel in den Eimer und klebte mein Gesicht an die Laterne.
