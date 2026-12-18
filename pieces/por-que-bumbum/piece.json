@@ -1,12 +1,12 @@
 {
-  "name": "se-voce-fosse-neymar",
-  "title": "Se você fosse… 4: Neymar",
+  "name": "por-que-bumbum",
+  "title": "Por que os homens são tão atraídos por bumbum?",
   "format": {
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "duration": 116.5,
-    "frames": 3495
+    "duration": 176.6,
+    "frames": 5298
   },
   "storyFormat": "Sobrenomes engine: a life in the second person, a new action every 1.2–2 s cut on the words (hard cuts), a transition when the age changes, a hanging age tag, yellow labels",
   "style": "chibi",
@@ -56,6 +56,9 @@
     "src/neymar-scenes-1.js",
     "src/neymar-scenes-2.js",
     "src/neymar-scenes-0.js",
+    "src/bumbum-cast.js",
+    "src/bumbum-scenes-1.js",
+    "src/bumbum-scenes-2.js",
     "src/timeline.js",
     "kit/morph.js",
     "src/render.js",

@@ -6,7 +6,7 @@
   const T = TIMELINE;
   to = 'm';
   const BT0 = (sc) => { const b = BEAT_SRC.find((x) => x[1] === sc); return b ? b[0] : 0; };
-  const S = { dark: [BT0('copa14'), BT0('virada')], sad: [BT0('seiszero'), BT0('copa26')], up: [BT0('virada'), BT0('catar')], up2: [BT0('madrid'), BT0('copa14')], end: [BT0('fecho'), T.duration + 1] };
+  const S = { dark: [BT0('bmSinal'), BT0('bmSingh')], sad: [0, 0], up: [BT0('bmCultura'), BT0('bmPrograma')], up2: [BT0('bmHook'), BT0('bmPrimata')], end: [BT0('bmFecho'), T.duration + 1] };
   const inR = (t, a) => t >= a[0] && t < a[1];
   const BPM = 100, BEAT = 60 / BPM, BAR = BEAT * 4;
   const CH = [['A1', ['A3', 'C4', 'E4', 'A4']], ['F1', ['A3', 'C4', 'F4', 'A4']], ['C2', ['G3', 'C4', 'E4', 'G4']], ['G1', ['G3', 'B3', 'D4', 'G4']]];

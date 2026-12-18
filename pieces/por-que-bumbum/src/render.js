@@ -4,6 +4,7 @@
 //  A transition runs OUT before the cut (the old shot leaves) and IN after it (the new shot arrives).
 // =====================================================================
 const T_OUT = 0.12, T_IN = 0.24;
+const tOut = (c) => (c && c.slow ? 0.28 : T_OUT), tIn = (c) => (c && c.slow ? 0.55 : T_IN);   // slow and fast transitions, mixed
 const shotIdx = (t) => { let lo = 0; for (let i = 0; i < SHOT_LIST.length; i++) if (t >= SHOT_LIST[i][0] - 1e-6) lo = i; return lo; };
 function drawShot(i, target, t) {   // shot i at time t into a layer canvas (its cards/bubbles included)
   const saved = ctx, keepT = TT, keepE = E0; ctx = target.getContext('2d');
@@ -148,12 +149,12 @@ function renderFrame2(t, canvas, sub) {
   TT = sub ? t : F / FPS;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   const i = shotIdx(TT);
-  const next = CUTS.findIndex((c) => c.type !== 'cut' && TT >= c.tc - T_OUT - 1e-6 && TT < c.tc + T_IN - 1e-6);
+  const next = CUTS.findIndex((c) => c.type !== 'cut' && TT >= c.tc - tOut(c) - 1e-6 && TT < c.tc + tIn(c) - 1e-6);
   if (next < 0) { drawShot(i, layer(0), TT); ctx.drawImage(layer(0), 0, 0); }
   else {
     const c = CUTS[next], ia = next, ib = next + 1;   // CUTS[k] is the cut into shot k+1
-    if (TT < c.tc) { drawShot(ia, layer(0), TT); transOut(c.type, layer(0), clamp((TT - (c.tc - T_OUT)) / T_OUT)); }
-    else { drawShot(ia, layer(0), TT); drawShot(ib, layer(1), TT); transIn(c.type, layer(0), layer(1), clamp((TT - c.tc) / T_IN), next); }
+    if (TT < c.tc) { drawShot(ia, layer(0), TT); transOut(c.type, layer(0), clamp((TT - (c.tc - tOut(c))) / tOut(c))); }
+    else { drawShot(ia, layer(0), TT); drawShot(ib, layer(1), TT); transIn(c.type, layer(0), layer(1), clamp((TT - c.tc) / tIn(c)), next); }
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   E0 = SHOT_LIST[i][0];

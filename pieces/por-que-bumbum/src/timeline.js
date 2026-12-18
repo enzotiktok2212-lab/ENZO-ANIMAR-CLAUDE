@@ -7,20 +7,28 @@
 // [first word, scene, params]; scene '+' = a PANEL cut inside the previous action: a new illustration (p.panel++),
 // same action (p.base stays the action's start, so cue() still finds every word of the sentence).
 const BEAT_WORDS = [
-  ['A', 'hook'], ['Neymar', '+'],
-  ['mais', 'promessa'], ['e', '+', { after: 'história' }], ['num', '+'],
-  ['Mas', 'dribla', { after: 'Unidos' }], ['zagueiro', '+'],
-  ['com', 'serra', { after: 'morte' }], ['sua', '+'], ['Você', '+', { after: 'serra' }],
-  ['Aos', 'madrid', { age: 14 }], ['quer', '+'], ['pai', '+'], ['visto', '+'],
-  ['Aos', 'pai', { after: 'fica', age: 19 }], ['Do', '+'],
-  ['Na', 'copa14', { after: 'nome', age: 22 }], ['quebra', '+'], ['e', '+', { after: 'vértebra' }], ['sete', '+'],
-  ['No', 'virada', { after: 'também', age: 25 }], ['de', '+', { after: 'precisam' }], ['minutos', '+'], ['dois', '+', { after: 'faz' }], ['Seis', '+'], ['virada', '+'],
-  ['E', 'psg', { after: 'Champions', age: 25 }], ['time', '+'], ['Compra', '+'], ['dois', '+', { after: 'vinte' }], ['euros', '+'], ['liga', '+'], ['receber', '+'], ['levam', '+'],
-  ['Na', 'catar', { after: 'Barcelona', age: 30 }], ['golaço', '+'], ['Faltando', '+'], ['Croácia', '+'], ['e', '+', { after: 'empata' }],
-  ['Aí', 'arabia', { age: 31 }], ['com', '+', { after: 'Saudita' }], ['Você', '+', { after: 'planeta' }], ['faz', '+', { after: 'partidas' }], ['abre', '+'], ['milhões', '+', { after: 'quatrocentos' }], ['Só', '+', { after: 'reais' }],
-  ['Só', 'seiszero', { after: 'Santos', age: 33 }], ['seis', '+'], ['de', '+', { after: 'dentro' }], ['Esse', '+'], ['chorando', '+'], ['te', '+', { after: 'Lucca' }], ['você', '+', { after: 'pai' }],
-  ['Aos', 'copa26', { after: 'inspiração', age: 34 }], ['vem', '+'], ['Dois', '+'], ['acréscimos', '+'], ['você', '+', { after: 'pra' }], ['brasileiro', '+'], ['Mas', '+', { after: 'Copa' }], ['chora', '+'], ['num', '+', { after: 'prometido' }],
-  ['O', 'fecho', { after: 'Unidos', age: 34 }], ['nunca', '+'], ['Agora', '+'], ['no', '+', { after: 'acaba' }], ['inteiro', '+'], ['foi', '+'],
+  ['Por', 'bmHook'], ['atraídos', '+'],
+  ['Eles', 'bmLugares'], ['na', '+', { after: 'perceber' }], ['na', '+', { after: 'rua' }], ['na', '+', { after: 'praia' }],
+  ['E', 'bmEducacao', { after: 'academia' }],
+  ['É', 'bmMilhoes', { after: 'educação' }], ['e', '+', { after: 'anos' }], ['pra', '+', { after: 'perfeita' }],
+  ['Primeiro', 'bmPrimata'], ['o', '+', { after: 'estranho' }], ['Um', '+', { after: 'grande' }],
+  ['O', 'bmAndar', { after: 'tem' }], ['e', '+', { after: 'pés' }],
+  ['Porque', 'bmGluteo', { after: 'correr' }], ['é', '+', { after: 'corpo' }],
+  ['Mas', 'bmMulheres', { after: 'passada' }], ['Um', '+', { after: 'mais' }], ['guardar', '+'],
+  ['Nos', 'bmHomens'], ['E', '+', { after: 'barriga' }],
+  ['É', 'bmReserva', { after: 'barriga' }], ['cheia', '+'], ['guardada', '+'], ['a', '+', { after: 'mulher' }],
+  ['Ou', 'bmSinal'], ['Diziam', '+'], ['essa', '+', { after: 'palavra' }],
+  ['Em', 'bmSingh'], ['o', '+', { after: '1993' }], ['Mostrou', '+'], ['perguntou', '+'],
+  ['E', 'bmProporcao', { after: 'atraente' }], ['uma', '+', { after: 'novo' }], ['O', '+', { after: 'quadril' }], ['mas', '+', { after: 'culturas' }],
+  ['Em', 'bmCegos', { after: 'depois' }], ['cientistas', '+'], ['que', '+', { after: 'nascença' }], ['Tocando', '+'], ['Não', '+', { after: 'forma' }], ['Já', '+'],
+  ['Em', 'bmCurva', { after: 'fábrica' }], ['outro', '+'], ['uma', '+', { after: 'preciso' }], ['E', '+', { after: 'graus' }],
+  ['Porque', 'bmEquilibrio', { after: 'ângulo' }], ['carrega', '+'], ['sem', '+'],
+  ['Na', 'bmPre'], ['buscando', '+'], ['acompanhando', '+'],
+  ['Então', 'bmForma'], ['O', '+', { after: 'pensa' }],
+  ['E', 'bmAncestrais', { after: 'proporção' }], ['Quem', '+'],
+  ['Claro', 'bmCultura'], ['No', '+', { after: 'contam' }], ['e', '+', { after: 'bumbum' }],
+  ['Mas', 'bmPrograma', { after: 'reais' }],
+  ['Então', 'bmFecho', { after: 'antigo' }], ['não', '+', { after: 'desculpa' }], ['Mas', '+', { after: 'evolução' }],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [], PANEL_SRC = [];   // actions; panels = [t, actionIndex, panelIndex]
@@ -45,13 +53,13 @@ const BRIDGES = [];
 // TRANSITIONS ONLY WHEN THE NAME CHANGES (or a scene is flagged tr: true); every other cut is a hard cut (type 'cut'),
 // so the transitions read as chapter marks and never pile up. Every transition gets its sound (tools/sfx.py).
 const TRANS_TYPES = ['zoom', 'whipL', 'slideUp', 'iris', 'wipe', 'whipR', 'zoomOut', 'slideDown', 'radial', 'flip', 'blinds', 'bounce', 'drop'];
-const CHAP = (sc) => { const b = BEAT_WORDS.find((x) => x[1] === sc); return 'age' + ((b && b[2] && b[2].age) ?? '-'); };   // a transition when the age changes
+const CHAP = (sc) => sc;   // a transition at every new action (subject), hard cuts inside it
 const CUTS = [];
-{ const R = RNG('cuts-neymar'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
+{ const R = RNG('cuts-bumbum'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc, p], k) => {
   const prev = SHOT_LIST[k][1], chap = p.setup === 1 && (CHAP(sc) !== CHAP(prev) || p.tr);
   if (!chap) { CUTS.push({ tc: t0, type: 'cut', to: sc }); return; }
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
-  last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
+  last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc, slow: CUTS.filter((q) => q.type !== 'cut').length % 3 === 1 }); }); }
 const TIMELINE = {
   width: W, height: H, fps: FPS, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
   format: 'beat-cut',
