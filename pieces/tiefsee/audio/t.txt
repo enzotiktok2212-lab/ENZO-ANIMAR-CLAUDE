@@ -1,0 +1,254 @@
+[  0.00-  1.98] In dieser Stadt müssen wir unter Wasser leben.
+[  2.14-  4.10] Das da ist ein Rochen, so groß wie ein Auto.
+[  4.44-  5.34] Das ist unser Küchenfenster.
+[  5.62-  7.38] Und das, was dahinter leuchtet, ist mein Schulbus.
+[  7.76-  8.24] Ein U-Boot.
+[  8.62- 10.64] Wir leben hier unten, weil da oben das Land giftig ist
+[ 10.64- 11.58] und der Himmel ihn gehört.
+[ 11.86- 13.18] Fliegen den Monstern mit Flügeln,
+[ 13.36- 14.40] so lang wie ein Fußballfeld.
+[ 14.72- 16.32] Sie zerreißen alles, was schwimmt,
+[ 16.58- 17.34] aber sie tauchen nie.
+[ 17.64- 18.74] Deshalb beschützt uns das Meer.
+[ 21.42- 22.28] Dachte ich zumindest.
+[ 22.88- 24.68] Bis ich heute Morgen einen schwarzen Wasserfall
+[ 24.68- 25.80] auf dem Meeresgrund gesehen habe.
+[ 26.22- 26.86] Ich heiße Jonas.
+[ 27.22- 29.14] Bin 15 und meine Stadt heißt Korallenheim.
+[ 29.14- 31.32] Hier unten bringen uns U-Boot Taxis zur Schule.
+[ 31.62- 33.14] Der Bäcker liefert Brötchen mit einer Unterwasserdrohne.
+[ 34.10- 35.60] Und mein Papa arbeitet in der Algenfarm
+[ 35.60- 36.90] unter der großen Glaskuppel.
+[ 37.54- 38.86] Da wächst unser ganzes Essen.
+[ 39.24- 40.42] Wir haben sogar einen Fußballplatz
+[ 40.42- 42.04] mit echtem Rasen unter künstlicher Sonne.
+[ 42.44- 43.66] Das ist meine kleine Schwester Lotte.
+[ 44.20- 46.28] Sie ist acht und malt den ganzen Tag Leuchtquallen.
+[ 46.52- 47.20] Jonas, schau!
+[ 47.40- 48.94] Die Leuchtquallen sind wieder am Wallfelsen.
+[ 49.18- 50.38] Lotte, das sind Quallen.
+[ 50.56- 51.28] Quallen sind überall.
+[ 51.58- 53.60] Meine beste Freundin Mira hat für ihr Physikreferat
+[ 53.60- 54.62] die Wassertemperatur gemessen.
+[ 55.04- 56.46] Unsere ganze Stadt trinkt und atmet
+[ 56.46- 58.44] durch einen einzigen riesigen Ansaugschacht.
+[ 58.44- 60.10] Er saugt mehr Wasser an, reinigt es.
+[ 60.22- 62.30] Und Maschinen machen aus dem sauberen Wasser Sauerstoff.
+[ 62.58- 64.02] Kein sauberes Wasser, keine Luft.
+[ 64.38- 65.48] Komisch, sagte Mira.
+[ 66.36- 68.74] Am Küstenkanyon wird das Wasser plötzlich trüb.
+[ 68.94- 70.58] Dann blinkte eine Warnung auf ihrem Tablet.
+[ 70.84- 73.24] Oben an der Küste hatte ein Vulkan die ganze Nacht Asche gespuckt.
+[ 73.46- 75.86] Der Regen hat tonnenweise Gift vom Land ins Meer gespült.
+[ 76.14- 77.46] Und das ganze Gift ist gesunken.
+[ 77.80- 79.44] Es wurde zu einem Fluss aus schwarzem Wasser.
+[ 79.70- 80.84] Schwerer als das Meer drum herum.
+[ 81.08- 82.18] Er rollte den Canyon hinunter.
+[ 82.56- 84.42] Und dann stürzte er ein schwarzer Wasserfall.
+[ 84.56- 86.04] Dreimal so hoch wie unser Rathaus.
+[ 86.04- 87.76] Der Entzeitlupe über die Klippe floss.
+[ 88.24- 90.68] Jedes Schildkröte am Riff drehte sich um und floh.
+[ 90.82- 92.54] Jonas, schau dir das an, flüsterte Mira.
+[ 92.90- 93.72] Das ist kein Schlamm.
+[ 93.88- 95.46] Das kommt direkt auf unseren Schacht zu.
+[ 95.70- 97.60] Auf dem großen Bildschirm gab Dr. Brandt
+[ 97.60- 99.30] die Chefin der Wasserwerke schon Befehle.
+[ 99.52-101.90] Äußere Filter schließen, alle Teams auf ihre Posten.
+[102.12-103.14] Dann wurde die Warnung rot.
+[103.46-105.86] Zwölf Minuten später traf die schwarze Flut unseren Hauptschacht.
+[106.14-107.42] Das Sicherheitssystem funktionierte.
+[107.72-108.62] Die Tore knallten zu.
+[111.00-112.46] Und dann wurde alles still.
+[112.82-115.22] Die Pumpen blieben stehen, die Wasserreiniger blieben stehen.
+[115.22-117.38] Und auch die Maschinen, die unseren Sauerstoff machen.
+[117.72-119.82] Auf jedem Bildschirm der Stadt erschien eine einzige Zahl.
+[120.08-121.26] 90 Minuten Notluft.
+[121.60-122.72] Die Schulen wurden geräumt.
+[122.92-124.98] Omas wurden in Rollstühlen durch die Gänge geschoben.
+[125.22-126.30] Alle Richtung Schutzkuppel.
+[126.72-128.70] Jonas, warum schwimmen wir nicht einfach nach oben?
+[128.98-129.40] fragte Lotte.
+[130.00-132.54] Mira holte eine Kamera von der Oberfläche auf dem Bildschirm.
+[133.24-135.22] Ein fliegendes Monster schnappte sich ein leeres Rettungsboot
+[135.82-137.04] und zerriss es wie Papier.
+[137.26-138.78] Dahinter war die ganze Küste grau.
+[138.88-139.58] Es gab kein oben.
+[140.02-142.28] Dann halte die Stimme von Dr. Brandt durch alle Lautsprecher.
+[142.62-144.20] Das ist ein Notfall für die ganze Stadt.
+[144.20-145.22] 90 Minuten.
+[145.64-146.96] Mehr hatte meine Heimat nicht mehr.
+[147.32-149.38] Dr. Brandt ließ Mira und mich ihrem Team helfen,
+[149.56-150.50] das Stadtarchiv zu durchsuchen.
+[150.96-153.18] Wir brauchten irgendeine andere Quelle für sauberes Wasser.
+[153.92-155.22] Mira blätterte durch Baupläne.
+[155.38-156.84] Die Eltern waren als unsere Großeltern.
+[157.18-157.94] Dann erstarrte sie.
+[158.18-160.30] Jonas, was ist die Station Kaltstrom?
+[160.82-162.58] Dr. Brandt beugte sich über ihre Schulter.
+[162.84-164.70] Ein alter Ansaugschacht hinter dem Felsenkamm.
+[164.96-167.12] Er holte Wasser aus einer tiefen, kalten Strömung.
+[167.34-169.70] Vor 40 Jahren hat ein Feldsturz das Haupttor blockiert.
+[169.96-171.02] Wir haben die Leitung versiegelt.
+[171.22-172.78] Und seitdem steht sie voll mit altem Wasser.
+[172.78-174.60] Ich fuhr die alte Leitung mit dem Finger nach.
+[175.04-177.54] Sie lief unter dem Riff hindurch, bis zu unserer Kläranlage.
+[177.82-179.38] Sie ist noch verbunden, sagte ich.
+[179.58-181.88] Wenn das Tor aufgeht, kommt das Wasser direkt zu uns.
+[182.18-183.34] Dr. Brandt lächelte nicht.
+[183.58-185.32] Aber sie nickte, schickte den Tauchroboter.
+[185.54-186.64] Zum ersten Mal hatte ich Hoffnung.
+[186.90-188.66] Der kleine Roboter sah aus wie ein Tunfisch
+[188.66-189.96] und tauchte in den dunklen Canyon.
+[190.30-192.00] Seine Lampen fanden die Station ganz langsam.
+[192.26-194.00] Zuerst ein Rohr, so groß wie ein Haus,
+[194.30-195.68] voller Muscheln und grüner Algen.
+[196.18-198.60] Dann umgekippte Stützpfeiler schief wie alte Strommasten.
+[198.80-201.00] Dann riesige Felsaufen, wo die Klippe eingestürzt war.
+[201.00-202.30] Und unter den Felden das Tor.
+[203.08-206.02] Da, sagte Dr. Brandt, der Tormotor sitzt komplett fest.
+[206.20-208.18] Der Roboter testete das Wasser, das vorbeiströmte.
+[208.30-210.34] Es war eiskalt und viel sauberer als unseres.
+[210.56-212.08] Dann machen wir es einfach auf, sagte ich.
+[212.36-213.40] Der Roboter soll es aufdrücken.
+[213.70-215.74] Jonas, der Roboter ist so stark, wie ein Staubsauger.
+[216.22-217.78] Dafür brauchen wir ein Reparatur-U-Boot.
+[217.98-219.56] Eine Crew und den schweren Greifarm.
+[219.78-222.16] Die Lösung war direkt da und wir konnten sie nicht anfassen.
+[222.36-224.16] Der Luftzähler fiel auf 72 Minuten.
+[224.44-226.58] Im Hänger belut die Crew schon das Reparatur-U-Boot.
+[226.78-228.96] Lotte schaute mir über die Schulter auf die Roboter-Bilder.
+[228.96-231.64] Jonas, leucht Qualen da beim Wallfelsen?
+[231.92-233.96] Lotte, nicht jetzt. Wir retten gerade die Stadt.
+[234.22-235.02] Nein, hör doch zu.
+[235.16-237.64] Die Qualen sind nur da, wo kaltes, klares Wasser aus Spalten kommt.
+[237.82-238.02] Immer.
+[238.64-239.38] Mira lachte nicht.
+[239.72-242.28] Sie zoomte heran und öffnete eine alte Karte von vor dem Feldsturz.
+[242.50-243.78] Der Wallfelsen ist auf dieser Karte.
+[243.98-245.94] Da läuft eine Spalte quer durch den Feldenkamm.
+[246.24-248.08] Dr. Brandt glaubte, Lotte nicht einfach so.
+[248.28-249.94] Sie schickte eine Wassersonde zum Wallfelsen.
+[250.16-252.42] Die Werte kamen zurück, kälter, sauberer,
+[252.64-253.64] und es strömte von hinter dem Kamm.
+[253.82-256.00] Lotte hatte recht und ich hatte sie jahrelang ignoriert.
+[256.32-257.60] Tut mir leid, Lotte, sagte ich.
+[257.60-258.86] Du hast es zuerst gesehen.
+[259.20-260.56] Dr. Brandt griff zum Funkgerät.
+[261.28-262.96] Kapitän Holmann, sie haben Starterlaubnis.
+[263.28-265.96] Das U-Boot nahm den kürzesten Weg, direkt dem Canyon hinunter.
+[266.22-268.48] Sein Greifarm klappte aus und hob die Felsen vom Tor.
+[268.70-269.34] Einen nach dem anderen.
+[269.66-271.48] Tor zur Hälfte frei, funkte Kapitän Holmann.
+[271.78-273.12] Für einen Moment klappte es wirklich.
+[275.86-277.30] Dann wurden die Bildschirme grau.
+[277.64-280.40] Die schwarze Flut hatte sich durch eine enge Stelle im Canyon gequetscht
+[280.40-281.38] und war schneller geworden.
+[281.60-284.78] In Sekunden steckte das U-Boot mitten in einer Wolke aus schwarzem Schlamm.
+[284.78-287.30] Die Kamera sahen nichts, nur das Sonar piepte noch.
+[287.68-290.20] Abbrechen, rief Dr. Brandt, holt sie sofort zurück.
+[290.68-292.44] Das U-Boot fuhr blind rückwärts heraus.
+[292.74-294.20] Unsere erste Rettung war gescheitert
+[294.20-296.04] und sie hatte uns 20 Minuten gekostet.
+[296.60-297.94] Die Crew stellte sich neu auf
+[297.94-300.24] und die Stadt schaltete alles ab, was sie nicht brauchte.
+[300.40-303.30] Sogar die Straßenlaternen, noch 31 Minuten Luft.
+[303.58-306.16] Dann sah ich die schwarze Wolke auf die Spielplatzkuppel zu rollen.
+[306.42-306.78] Lottes Lieblingsort.
+[307.52-308.74] Jonas, macht sie das Glas kaputt?
+[309.16-310.74] Ich machte den Mund auf und nichts kam raus.
+[311.10-312.98] Hinter uns holte Mira die alte Karte wieder hoch.
+[312.98-314.78] Sie fuhr die Spalte vom Wallfelsen nach.
+[315.00-317.80] Jonas, die geht durch den ganzen Kamm, direkt bis hinter die Station.
+[318.44-319.82] Ich prüfte die Baupläne der Station
+[319.82-323.14] und da war es ein winziges Quadrat, fast versteckt unter einem Kakaofleck.
+[323.28-324.30] Das ist eine Wartungsluke.
+[324.48-325.86] Die Arbeiter sind von hinten reingekommen.
+[326.06-327.62] Vorne flutete die schwarze Flut den Canyon.
+[327.96-329.86] Aber die Rückseite war sicher hinter dem Kamm.
+[330.22-331.58] Dr. Brandt hetzte trotzdem nicht.
+[331.76-334.20] Sie schickte zuerst das Sonar in die Spalte, dann die Wassersonde.
+[334.44-336.32] Breit genug für das U-Boot, sauberes Wasser.
+[336.74-337.28] Keine Flut.
+[337.68-338.76] Los, sagte sie.
+[339.40-341.70] Diesmal wird das U-Boot am Wallfelsen vorbei in die Spalte
+[341.70-343.02] und das Wasser wurde wieder blau.
+[343.18-344.74] Die Leuchtquallen schwebten direkt daneben.
+[344.88-345.90] Noch 19 Minuten Luft.
+[346.20-347.70] Der Greifarm erreichte den festsitzenden Tormotor
+[348.30-349.80] und seine Stahlfinger schlossen sich darum.
+[350.12-351.06] Kapitän Hollmann zog.
+[351.48-351.92] Nichts.
+[352.08-352.88] Er zog noch mal.
+[353.12-355.98] Der Motor echte und eine Wolke aus Rost- und Muscheln schoss heraus.
+[356.50-358.22] Dann mit einem Knall schwang das Tor auf.
+[358.46-360.74] Eis kaltes, tiefes Wasser rauschte in die alte Station.
+[361.48-363.10] Der Kontrollraum explodierte vor Jubel.
+[363.30-364.92] Ich packte Lotte und wirbelte sie herum.
+[365.16-365.88] Wir haben es geschafft.
+[366.22-367.34] Wir haben die Stadt gerettet.
+[369.74-370.90] Dann ging ein Alarm los.
+[370.90-372.96] Der Sensor an der Leitung, sagte Mira.
+[373.40-374.42] Das Wasser darin ist dreckig.
+[374.64-376.06] Die Leitung war 40 Jahre lang zu gewesen.
+[376.42-377.82] Vollerfauligem Wasser und altem Schlamm.
+[377.98-378.90] Das neue Wasser war sauber.
+[379.18-379.88] Aber die Leitung nicht.
+[380.12-382.04] Statt Ventil bleibt zu, befahl Dr. Brandt.
+[382.20-383.24] Erst spülen wir die Leitung.
+[383.56-384.98] Die Crew drückte das ganze alte Wasser
+[384.98-386.04] in den Abfalltank der Station.
+[386.42-387.74] Schwarz, dann braun, dann trüb.
+[388.00-388.52] Erste Probe.
+[388.84-389.28] Durchgefallen.
+[389.62-390.44] 13 Minuten Luft.
+[390.76-391.44] 2. Probe besser.
+[392.30-393.14] Aber noch nicht sicher.
+[393.44-393.78] 9 Minuten.
+[394.18-395.96] Ich starte auf die 2 Zahlen auf dem Bildschirm.
+[396.12-396.90] Sauberes Wasser rein.
+[397.12-397.94] Dreckiges Wasser raus.
+[398.28-399.90] Das Tor war nie das ganze Problem gewesen.
+[399.90-402.24] Lotte beobachtete die Spielplatzkuppel auf der Kamera.
+[402.58-404.48] Die schwarze Flut rollte wie die Nacht am Glas vorbei.
+[404.76-405.56] Aber die Kuppel hielt.
+[405.92-406.28] 4 Minuten.
+[406.66-407.24] 3. Probe.
+[407.54-408.40] Keiner sagte ein Wort.
+[410.96-412.46] Dann wurde der Bildschirm grün.
+[412.74-414.36] Bestanden, sagte Dr. Brandt leise.
+[414.76-415.52] Statt Ventil öffnen.
+[415.80-417.32] Sauberes Wasser donnerte durch die Rohre.
+[417.54-418.86] Es erreichte die Sauerstoffmaschinen.
+[419.04-419.72] Und sie liefen wieder an.
+[419.96-421.38] Der Luftzähler hörte aufzufallen.
+[421.72-422.90] Und dann fing er an zu steigen.
+[423.20-424.60] Die Straßenlaternen gingen wieder an.
+[424.82-425.52] Viertel für viertel.
+[425.78-427.60] Über Funk kam Papas Stimme aus der Algenfarm.
+[427.78-428.50] Die Luft ist normal.
+[428.50-429.60] Allen geht es gut.
+[429.98-432.22] Lotte umarmte mich so fest, dass ich keine Luft mehr bekam.
+[432.78-434.32] Und ausnahmsweise war mir das egal.
+[434.74-436.52] Am Abend fuhren die U-Boot-Taxes wieder.
+[436.86-438.58] Familien liefen durch die Glastunnel nach Hause.
+[438.94-440.64] Auf dem Fußballplatz rollte wieder ein Ball.
+[441.06-442.94] Hinter dem Kamm lief die Station Kaltstrom wieder.
+[443.20-445.14] Mit einer neuen Crew, die die Tag und Nacht bewacht.
+[445.56-447.64] Die schwarze Flut ist nicht einfach verschwunden.
+[448.04-449.88] Die Oberfläche ist immer noch voller Asche.
+[450.10-452.12] Und die Monster kreisen immer noch über den Wellen
+[452.12-453.48] und warten auf alles, was schwimmt.
+[453.74-455.02] Wir müssen immer noch unter Wasser leben.
+[455.58-456.32] Aber wir sind noch da.
+[456.32-458.32] In der Nacht saßen Lotte und ich an unserem Küchenfenster.
+[459.20-461.42] Und ein Schwarmleuchtquallen schwebte direkt am Glas vorbei.
+[461.84-464.02] Schau, flüsterte Lotte, sie sagen Danke.
+[464.42-466.88] Ich dachte immer, nur Maschinen haben die Antworten, sagte ich.
+[467.18-469.04] Die Maschinen haben ja geholfen, sagte Lotte.
+[469.38-470.48] Du hast einfach beides gebraucht.
+[470.88-471.44] Sie hatte recht.
+[471.76-474.52] Ich dachte immer, das Meer ist nur eine Wand zwischen uns und der Oberfläche.
+[474.94-476.36] Aber da draußen lebt eine ganze Welt.
+[477.02-479.10] Wir haben nicht überlebt, weil einer alles wusste.
+[479.36-481.74] Wir haben überlebt, weil wir endlich einander zugehört haben.
+[482.02-483.98] Und hier unten ist das wichtiger als alles andere.
