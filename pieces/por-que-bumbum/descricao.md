@@ -1,8 +1,9 @@
-Por que os homens são tão atraídos por bumbum? 🍑🧠
-A ciência explica: começou há milhões de anos… e tem até estudo com homens cegos de nascença que escolheram a mesma forma. 😳
+Ele não consegue evitar… e a culpa é de 2 milhões de anos de evolução 🍑🧠
 
-No final tem a desculpa perfeita (mas é melhor não usar 😅).
+Em 1993 um psicólogo descobriu a proporção exata que atrai os homens no mundo inteiro. Em 2010, homens CEGOS DE NASCENÇA escolheram a mesma forma só pelo toque. E em 2015 acharam até o ângulo: 45°. 😳
 
-Comenta: você já foi pego olhando? 👀👇
+Assiste até o final: tem a desculpa perfeita pra quando te pegarem olhando (mas é melhor não usar 😅)
 
-#curiosidades #ciencia #evolucao #psicologia #comportamento #relacionamento #fatos #fyp #foryou #viral
+👇 Comenta: você já foi pego olhando… ou já pegou alguém?
+
+#curiosidades #ciencia #evolucao #psicologia #comportamentohumano #relacionamento #vocesabia #fatoscuriosos #fyp #viral
