@@ -7,3 +7,4 @@
 - Som: tools/score.py (lo-fi emocional 80 BPM sintetizado, seções pela história, queda nos fones), tools/mix.py (voz na frente, música com ducking, ~120 efeitos CC0 de free-sfx-download, −14 LUFS).
 - Render: node tools/export.mjs 6; mux com renders/audio.wav.
 - Vídeo final entregue (88,6 s, 53 cortes), cópia em `episodios/devaneio-excessivo/` com capa e descrição.
+- 2026-12-18: capa v2 pedida pelo usuário (melhor e centralizada): Bia de frente com fones brilhando, bolha de sonho com o casal dançando em cima da cabeça, skyline simétrico, título centralizado.
