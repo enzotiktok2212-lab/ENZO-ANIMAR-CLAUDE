@@ -2,31 +2,31 @@
 // bajo la silla del socorrista (atardecer→anochecer): Leon sentado en la arena con el libro y la linterna; Emil a gatas delante
 const LGX = FBX + 34, LGZ = 6;
 // Leon sentado bajo la silla, en (LGX+.4, LGZ-.6) mirando a -x/+z; Emil a gatas/sentado en (LGX-2, LGZ+1.6) mirándole
-const LP = () => V(LGX + .4, 0, LGZ - .6), EP = () => V(LGX - 1.9, 0, LGZ + 1.7), LRY = -.85, ERY = 2.3;
+const LRY = -.3, ERY = .35;
 function underChair(L, o = {}) { fbSet({ dusk: true, c: V(LGX, 0, LGZ), sh: 20 }); renderer.toneMappingExposure *= .8; sun.intensity = 1.2;
-  sit(leon, LGX + .4, .9, LGZ - .6, LRY, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3, aLz: -.25, aRz: -.25, headX: .3, lLx: 1.5, lRx: 1.5, lLk: 1.9, lRk: 1.9, ...(o.leonPose || {}) }); leon.props.crown.visible = false;
-  if (o.book !== false) POST.push(() => { const a = handW(leon, 'L'), b = handW(leon, 'R'); const h = a.lerp(b, .5); show(BUCH, h.x, h.y + .5, h.z, LRY, .45); BUCH.rotation.x = -.5; });
+  sit(leon, LGX + 1.2, .9, LGZ - .8, LRY, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3, aLz: -.25, aRz: -.25, headX: .3, lLx: 1.5, lRx: 1.5, lLk: 1.9, lRk: 1.9, ...(o.leonPose || {}) }); leon.props.crown.visible = false;
+  if (o.book !== false) POST.push(() => { const a = handW(leon, 'L'), b = handW(leon, 'R'); const h = a.lerp(b, .5); show(BUCH, h.x, h.y + (o.bookUp ? .5 : -.1), h.z, LRY, .45); BUCH.rotation.x = -.7; });
   if (o.lamp !== false) POST.push(() => { const h = handW(leon, 'R'); show(LAMPE, h.x, h.y + .3, h.z, LRY, .7); TL.position.copy(h).add(V(0, 1.4, 0)); TL.intensity = 26; });
-  if (o.emil !== false) { sit(emil, LGX - 1.9, .9, LGZ + 1.7, ERY, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, headX: .1, ...(o.emilPose || {}) }); cara(emil, L.T, { expr: 'neutral', mouth: 'flat' }); }
+  if (o.emil !== false) { sit(emil, LGX - 1.4, .9, LGZ - .4, ERY, L, { aLx: .9, aRx: .9, aLe: 1.4, aRe: 1.4, headX: .1, ...(o.emilPose || {}) }); cara(emil, L.T, { expr: 'neutral', mouth: 'flat' }); }
   show(KRONE, LGX + 1.8, .32, LGZ + 2.4, .4, 1); }
 // cámara frontal a la cara de c (fuera de la silla), a distancia d
-const faceIn = (c, d, L, o = {}) => POST.push(() => { const h = hp(c), a = c.root.rotation.y + (o.yaw ?? 0); const dd = lerp(d, d * .85, L.k); cam([h.x + Math.sin(a) * dd, h.y + (o.dy ?? .5), h.z + Math.cos(a) * dd], [h.x, h.y - .2 + (o.ty ?? 0), h.z], o.fov ?? 40); });
-const two = L => cam([LGX + lerp(-6.5, -6, L.k), 2.6, LGZ + lerp(9, 8, L.k)], [LGX - .6, 1.8, LGZ + .4], 42);
+const faceIn = (c, d, L, o = {}) => POST.push(() => { const h = hp(c), a = c.root.rotation.y + (o.yaw ?? 0); const dd = lerp(d, d * .9, L.k) * 1.35; cam([h.x + Math.sin(a) * dd, h.y + (o.dy ?? .4), h.z + Math.cos(a) * dd], [h.x, h.y - .1 + (o.ty ?? 0) * .3, h.z], o.fov ?? 40); });
+const two = L => cam([LGX + lerp(-.6, .2, L.k), 3.0, LGZ + lerp(12.5, 11.5, L.k)], [LGX, 2.0, LGZ - .6], 44);
 // 96 «Ich kroch hinterher.» Emil se mete a gatas detrás de él
 shot(122.51, 'S', null, L => { fbSet({ dusk: true, c: V(LGX, 0, LGZ) }); const k = clamp(L.lt / .8); put(emil, LGX - 7 + k * 4, .9, LGZ + 1.5, PI / 2); pose(emil, L, { lean: 1.3, aLx: 1.6 + Math.sin(L.T * 8) * .4, aRx: 1.6 - Math.sin(L.T * 8) * .4, lLx: -1.1, lRx: -1.1, lLk: 1.6, lRk: 1.6, headX: -.9 }); emil.blob.visible = false; cara(emil, L.T, { expr: 'sus', mouth: 'flat' });
   show(KRONE, LGX + 1.8, .32, LGZ + 2.4, .4, 1); orb(L.k, V(LGX - 4, 1.8, LGZ + 1.5), null, [11, .3, .08, 42], [9.6, .4, .06, 40]); }, [[.1, 'crawl', .9]]);
 // 97 «Und was ich da sah, hatte noch nie jemand gesehen.» zoom lento al hueco oscuro bajo la silla, un brillo dentro
-shot(123.33, 'Z', 'slow', L => { underChair(L, { emil: false }); TL.intensity = 8 + L.k * 14; cam([LGX - lerp(9, 3.6, easeIn(L.k)), 2.0, LGZ + lerp(8, 3.2, easeIn(L.k))], [LGX + .4, 1.6, LGZ - .6], 40); DOF = 0; });
+shot(123.33, 'Z', 'slow', L => { underChair(L, { emil: false }); TL.intensity = 8 + L.k * 14; cam([LGX + .4, 2.2, LGZ + lerp(16, 6, easeIn(L.k))], [LGX + .6, 1.8, LGZ - .8], 40); DOF = 0; });
 // 98 «Er hatte eine Taschenlampe.» clic: se enciende la linterna
 shot(125.17, 'F', null, L => { underChair(L, { emil: false, book: false }); TL.intensity = L.lt < .3 ? 0 : 30; pose(leon, L, { aRx: 1.6, aRe: 1.0, aLx: .6, aLe: 1.4, headX: .1 });
   faceIn(leon, 4.2, L, { yaw: .3, ty: -1 }); }, [[.3, 'switch', 1]]);
 // 99 «Und er las.» Leon leyendo con la linterna, concentrado
-shot(126.49, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'neutral', eyes: 'down', mouth: 'flat' }); faceIn(leon, 4.6, L, { yaw: -.2, ty: -.6 }); }, [[.1, 'pages', .9]]);
+shot(126.49, 'C', null, L => { underChair(L, { bookUp: true, emil: false }); cara(leon, L.T, { expr: 'neutral', eyes: 'down', mouth: 'flat' }); faceIn(leon, 4.6, L, { yaw: -.2, ty: -.6 }); }, [[.1, 'pages', .9]]);
 // 100 «Ein echtes Buch, dick wie ein Sandwich,» el libro gordo en sus manos
-shot(127.23, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
-  POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 2.4 + .4, p.y + .7, p.z + Math.cos(a) * 2.4], [p.x, p.y, p.z], 36); }); lbl('SANDWICH-DICK', clamp((L.lt - .7) / .3), 'tag', .17); }, [[.2, 'book_thud', .7]]);
+shot(127.23, 'C', null, L => { underChair(L, { bookUp: true, emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
+  POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 3.6 + .4, p.y + .9, p.z + Math.cos(a) * 3.6], [p.x, p.y, p.z], 38); }); lbl('SANDWICH-DICK', clamp((L.lt - .7) / .3), 'tag', .17); }, [[.2, 'book_thud', .7]]);
 // 101 «der Umschlag von der Sonne ausgebleicht.» primer plano de la portada descolorida
-shot(128.9, 'W', null, L => { underChair(L, { emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 1.9 + lerp(-.3, .3, L.k), p.y + .5, p.z + Math.cos(a) * 1.9], [p.x, p.y + .05, p.z], 32); }); }, [[.2, 'paper', .6]]);
+shot(128.9, 'W', null, L => { underChair(L, { bookUp: true, emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 2.8 + lerp(-.3, .3, L.k), p.y + .6, p.z + Math.cos(a) * 2.8], [p.x, p.y + .05, p.z], 34); }); }, [[.2, 'paper', .6]]);
 // 102 «„Du darfst nicht mit mir reden.“» Leon levanta la vista, molesto
 shot(130.98, 'C', null, L => { underChair(L, {}); talk(leon, L.T, 130.98, 133, 'angry'); faceIn(leon, 4.8, L, { yaw: .5 }); }, [[.1, 'hmm', .5]]);
 // 103 «Du bist nicht gesprungen.» señala a Emil
@@ -36,11 +36,11 @@ shot(133.06, 'S', null, L => { underChair(L, { emilPose: { aRx: .9, aRe: .1, aRz
 // 105 «„Deine Krone liegt da unten.“» la corona tirada en la arena
 shot(134.17, 'Z', 'punch', L => { underChair(L, {}); cam([LGX + 1.8 - 1.6, 1.8, LGZ + 2.4 + 2.4], [LGX + 1.8, .45, LGZ + 2.4], 36); talk(emil, L.T, 134.17, 135.2, 'smug'); }, [[0, 'sparkle', .8]]);
 // 106 «Das Buch hieß „Tiere im Winter“.» la portada: TIERE IM WINTER
-shot(135.48, 'C', null, L => { underChair(L, { emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 1.7, p.y + .45, p.z + Math.cos(a) * 1.7], [p.x, p.y + .05, p.z], 34); }); lbl('TIERE IM WINTER', clamp((L.lt - .3) / .3), 'cyan', .17); }, [[.3, 'ding_soft', .8]]);
+shot(135.48, 'C', null, L => { underChair(L, { bookUp: true, emil: false }); POST.push(() => { const p = wpos(BUCH), a = LRY; cam([p.x + Math.sin(a) * 2.6, p.y + .5, p.z + Math.cos(a) * 2.6], [p.x, p.y + .05, p.z], 34); }); lbl('TIERE IM WINTER', clamp((L.lt - .3) / .3), 'cyan', .17); }, [[.3, 'ding_soft', .8]]);
 // 107 «Vor fünf Jahren hätte er es zurückgeben müssen.» ficha de préstamo: RÜCKGABE 1. SEPTEMBER (hace 5 años)
 shot(136.94, 'I', null, L => { underChair(L, { emil: false }); faceIn(leon, 5, L, { yaw: .9, ty: -.8 }); lbl('RÜCKGABE: VOR 5 JAHREN', clamp((L.lt - .2) / .3), 'red', .17, .5, .8); }, [[.2, 'stamp', .9]]);
 // 108 «Er hatte es dreihundert Mal gelesen.» Leon hojea el libro gastadísimo: 300×
-shot(138.65, 'C', null, L => { underChair(L, { emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' }); faceIn(leon, 5, L, { yaw: -.5, ty: -.5 }); lbl('300×', clamp((L.lt - .3) / .3), 'num', .17); }, [[.1, 'pages', 1]]);
+shot(138.65, 'C', null, L => { underChair(L, { bookUp: true, emil: false }); cara(leon, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' }); faceIn(leon, 5, L, { yaw: -.5, ty: -.5 }); lbl('300×', clamp((L.lt - .3) / .3), 'num', .17); }, [[.1, 'pages', 1]]);
 // 109 «Die anderen Wörter hatte er sich selbst beigebracht, von Sonnencremeflaschen» de día: Leon lee un bote de crema solar, moviendo los labios
 shot(140.17, 'B', null, L => { fbSet({ c: fbp(-20, 0, 30) }); sit(leon, FBX - 20, 1.0, 31, PI * .9, L, { aLx: 1.3, aRx: 1.3, aLe: 1.5, aRe: 1.5, headX: .25 }); cara(leon, L.T, { expr: 'confused', eyes: 'down', mouth: Math.sin(L.T * 9) > 0 ? 'o' : 'flat' });
   POST.push(() => { const h = handW(leon, 'R').lerp(handW(leon, 'L'), .5); show(CREME, h.x, h.y - .2, h.z, PI * .9 + PI, 1); }); orb(L.k, fbp(-20, 2.4, 31), null, [8, PI * .9, .12, 42], [7, PI * .9 + .1, .1, 40]); }, [[.2, 'bottle_open', .6]]);
@@ -56,7 +56,7 @@ shot(146.37, 'C', null, L => { underChair(L, {}); talk(emil, L.T, 146.37, 147.7,
 // 114 «„Ich stimme jedes Jahr mit Bereit.“» Leon serio
 shot(148.11, 'C', null, L => { underChair(L, { emil: false }); talk(leon, L.T, 148.11, 149.3, 'determined'); faceIn(leon, 4.4, L, { yaw: .2 }); }, [[.1, 'whoosh_soft', .3]]);
 // 115 «Ich will das zweite Buch.» Leon sostiene el libro, ilusionado: 2
-shot(149.46, 'C', null, L => { underChair(L, { emil: false, leonPose: { aLx: 2.0, aRx: 2.0, aLe: .9, aRe: .9 } }); talk(leon, L.T, 149.46, 150.2, 'happy'); faceIn(leon, 5, L, { yaw: -.3, ty: -.3 }); lbl('BUCH 2', clamp((L.lt - .2) / .3), 'cyan', .17); }, [[.2, 'sparkle', .6]]);
+shot(149.46, 'C', null, L => { underChair(L, { bookUp: true, emil: false, leonPose: { aLx: 2.0, aRx: 2.0, aLe: .9, aRe: .9 } }); talk(leon, L.T, 149.46, 150.2, 'happy'); faceIn(leon, 5, L, { yaw: -.3, ty: -.3 }); lbl('BUCH 2', clamp((L.lt - .2) / .3), 'cyan', .17); }, [[.2, 'sparkle', .6]]);
 // 116 «Aber das kriege ich erst, wenn ich dieses zurückgebe.» la bibliotecaria tras el mostrador niega con la cabeza
 shot(150.34, 'S', null, L => { use('FL'); inside(1, 50, 'school'); put(biblio, FLX + 9, 0, -4.6, 0); pose(biblio, L, { aRx: 1.4, aRe: .2, headY: Math.sin(L.T * 7) * .35 }); cara(biblio, L.T, { expr: 'angry', mouth: 'frown' });
   orb(L.k, V(FLX + 9, 4.4, -3), null, [12, .2, .06, 42], [10, .1, .05, 40]); lbl('ERST ZURÜCKGEBEN!', clamp((L.lt - .3) / .3), 'red', .16, .5, .85); }, [[.2, 'tsk', .7]]);

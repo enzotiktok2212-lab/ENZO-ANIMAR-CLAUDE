@@ -117,9 +117,9 @@ shot(330.9, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); KL.SEATS.sl
   cam([KLX - 21, 6, lerp(14, 10, L.k)], [KLX + 6, 3, -12], 46); }, [[.2, 'chair_roll', .5]]);
 // 253 «Es gibt einen Tisch mit meinem Namen drauf.» Emil sentado ante su tarjeta EMIL
 shot(332.22, 'C', null, L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -2.8 + 2.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); emil.props.hat.visible = true; cara(emil, L.T, { expr: 'happy', eyes: 'down', mouth: 'smile' });
-  cam([KLX - 3 + 1.6, 9.4, -5.4], [KLX - 3, 3.6, -1.2], 40); }, [[.2, 'ding_soft', .7]]);
+  cam([KLX + .6, 7.4, -5.6], [KLX - 3, 3.4, -1.0], 40); }, [[.2, 'ding_soft', .7]]);
 // 254 «Und ich kann ihn lesen.» E-M-I-L: sonrisa enorme
-shot(333.89, 'C', 'punch', L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, aLe: .3, aRe: .3 }); laughF(emil, L.T); POST.push(() => { const h = hp(emil); cam([h.x + 2.2, h.y + 3.6, h.z - 4.6], [h.x, h.y - .2, h.z], 40); }); lbl('EMIL', clamp(L.lt / .2), 'gold', .17); }, [[0, 'sparkle', .8]]);
+shot(333.89, 'C', 'punch', L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, aLe: .3, aRe: .3 }); laughF(emil, L.T); POST.push(() => { const h = hp(emil); cam([h.x + 3.2, h.y + 2.6, h.z - 4.2], [h.x, h.y - .2, h.z], 40); }); lbl('EMIL', clamp(L.lt / .2), 'gold', .17); }, [[0, 'sparkle', .8]]);
 // 255 «Leon brachte sein Buch selbst zum Rückgabeschlitz.» Leon en el pasillo mete el libro en el buzón
 shot(334.87, 'W', null, L => { use('FL'); inside(1, 50, 'school'); put(leon, FLX - 4, 0, -6.2, PI); const k = clamp(L.lt / 1.6); pose(leon, L, { aRx: lerp(1.2, 1.8, k), aRe: .3, aLx: .3 }); grin(leon, L.T); POST.push(() => { const h = handW(leon); show(BUCH, lerp(h.x, FLX - 4, k), lerp(h.y + .6, 5.7, k), lerp(h.z, -8.6, k * k), 0, .6); BUCH.rotation.x = -PI / 2 * k; });
   orb(L.k, V(FLX - 4, 4.6, -6.5), null, [11, .7, .06, 42], [9.6, .6, .05, 40]); }, [[.2, 'steps', .5]]);
@@ -144,7 +144,7 @@ shot(344.38, 'W', null, L => { use('FL'); inside(1, 50, 'school'); put(leon, FLX
 // 263 «„Noch mehr Tiere im Winter“.» la portada del segundo libro
 shot(345.8, 'C', null, L => { use('FL'); inside(1, 50, 'school'); show(BUCH2, FLX + 6, 5, -1, 0, 1.4); cam([FLX + 6.2, 5.3, 3.4], [FLX + 6, 5, -1], 34); lbl('NOCH MEHR TIERE IM WINTER', clamp((L.lt - .2) / .3), 'cyan', .17, .5, .75); }, [[.2, 'ding_soft', .7]]);
 // 264 «Und ich trage immer noch meine Schwimmflügel.» Emil en clase con los manguitos
-shot(346.98, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); POST.push(() => { const h = hp(emil); cam([h.x + 4.6, h.y + 3.4, h.z - 3.6], [h.x, h.y - .4, h.z], 40); }); }, [[.2, 'rubber_squeak', .5]]);
+shot(346.98, 'S', null, L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); cara(emil, L.T, { expr: 'smug', mouth: 'smile' }); POST.push(() => { const h = hp(emil); cam([h.x + 3.4, h.y + 2.8, h.z - 4.6], [h.x, h.y - .4, h.z], 42); }); }, [[.2, 'rubber_squeak', .5]]);
 // 265 «Da passen super Stifte rein.» lápices metidos en los manguitos
 shot(348.44, 'C', 'punch', L => { use('KL'); inside(1.05, 50, 'school'); sit(emil, KLX - 3, 2.25, -.4, PI, L, { aLx: 1.2, aRx: 1.2, aLe: 1.3, aRe: 1.3 }); grin(emil, L.T); POST.push(() => { emil.root.updateMatrixWorld(true); const p = emil.props.floats[1].getWorldPosition(V(0, 0, 0)); STIFTE.forEach((s, i) => { s.visible = true; s.position.copy(p).add(V(-.4 + i * .25, .6, .2 - i * .1)); s.rotation.set(0, 0, -.3 + i * .2); }); cam([p.x + 2.4, p.y + 1, p.z - 2.6], [p.x, p.y + .3, p.z], 36); }); }, [[0, 'pop', .6]]);
 // 266 «Geh zurück zum allerersten Bild.» rebobinado: vuelve la primera imagen (con efecto de cinta)

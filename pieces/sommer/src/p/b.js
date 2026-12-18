@@ -80,7 +80,7 @@ shot(95.84, 'S', null, L => { fbSet({ c: fbp(0, 0, -20) }); const k = easeOut(cl
 // 76 «„Entschuldigung, Eure Majestät.“» Emil hace una reverencia ante el trono
 shot(97.05, 'C', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8.4, 6.2, -PI / 2, L, { aLz: .5, aRz: .5 }); cara(leon, L.T, { expr: 'smug', mouth: 'flat' });
   put(emil, FBX + 29.4, 0, 6.2, PI / 2); pose(emil, L, { lean: .55, aLx: .2, aRx: .2, headX: .3 }); talk(emil, L.T, 97.0, 98.2, 'happy');
-  orb(L.k, fbp(32, 6.0, 6), null, [22, -.75, .04, 46], [20, -.85, .04, 44]); }, [[.1, 'cloth', .5]]);
+  orb(L.k, fbp(32, 6.0, 6), null, [22, PI - .8, .04, 46], [20, PI - .7, .04, 44]); }, [[.1, 'cloth', .5]]);
 // 77 «Leon schaute über meinen Sonnenhut hinweg.» desde detrás del sombrero de Emil: Leon mira por encima, al horizonte
 shot(98.28, 'R', null, L => { fbSet({ c: fbp(34, 0, 6) }); sit(leon, FBX + 34, 8.4, 6.2, -PI / 2, L, { aLz: .5, aRz: .5, headX: -.2, headY: .3 }); cara(leon, L.T, { expr: 'smug', eyes: 'side_l', mouth: 'flat' });
   put(emil, FBX + 30.4, 0, 6.2, PI / 2); pose(emil, L, { headX: -.4 }); cam([FBX + 26.6, 3.2, 6.6], [FBX + 34, 9.6, 6.2], 44); }, [[.2, 'whistle_inno', .5]]);
@@ -127,7 +127,7 @@ shot(115.1, 'C', 'punch', L => { fbSet({ c: fbp(-36, 0, 20) }); put(leon, FBX - 
 shot(115.72, 'B', null, L => { fbSet({ dusk: true }); for (let i = 0; i < 8; i++) { const c = KIDS[i * 3 % 34]; walk(c, L, FBX - 20 + i * 5, 24 + (i % 3), PI + (i % 2 ? .2 : -.2), 1.8, i, 'tired'); }
   orb(L.k, fbp(0, 6, 4), null, [44, .2, .14, 48], [40, .1, .12, 46]); }, [[.2, 'crickets', .6], [.1, 'steps', .5]]);
 // 92 «ging der König nicht.» Leon solo junto a la piscina vacía, contraluz naranja
-shot(117.0, 'S', null, L => { fbSet({ dusk: true, c: fbp(20, 0, 14) }); put(leon, FBX + 22, 0, 15, -2.4); pose(leon, L, { headX: .1 }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); orb(L.k, fbp(22, 3.4, 15), null, [18, -.9, .06, 44], [16, -.8, .05, 42]); }, [[.2, 'water_slosh', .4]]);
+shot(117.0, 'S', null, L => { fbSet({ dusk: true, c: fbp(20, 0, 14) }); put(leon, FBX + 22, 0, 15, -2.4); pose(leon, L, { headX: .1 }); cara(leon, L.T, { expr: 'neutral', mouth: 'flat' }); orb(L.k, fbp(22, 3.4, 15), null, [16, -2.0, .06, 44], [14, -1.9, .05, 42]); }, [[.2, 'water_slosh', .4]]);
 // 93 «Er schaute nach links und nach rechts.» Leon gira la cabeza a un lado y a otro
 shot(118.41, 'C', null, L => { fbSet({ dusk: true, c: fbp(30, 0, 8) }); put(leon, FBX + 30, 0, 8, -.6); pose(leon, L, { headY: L.lt < .7 ? .8 : -.8, crouch: .1 }); cara(leon, L.T, { expr: 'sus', eyes: L.lt < .7 ? 'side_r' : 'side_l', mouth: 'flat' }); face(leon, 6.2, L); }, [[.1, 'swipe', .4], [.7, 'swipe', .4]]);
 // 94 «Er nahm seine Krone ab.» las manos levantan la corona

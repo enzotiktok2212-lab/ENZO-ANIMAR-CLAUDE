@@ -18,13 +18,13 @@ shot(196.67, 'R', null, L => { sgSet(.3, .9, { night: true }); put(emil, SGX + .
 shot(197.63, 'C', null, L => { sgSet(.3, .9, { night: true }); cam([SGX + 2.6 + .1, 4.5, 1.8], [SGX + 2.6, 4.45, -4], 32); const ts = [197.63, 198.17, 198.25, 198.63, 198.78, 199.0]; const n = ts.filter(t => L.T >= t).length;
   FX2D.push(c => { c.save(); c.font = `700 ${150}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; const s = 'BEREIT'; const w = 120; for (let i = 0; i < n; i++) { const x = W / 2 + (i - 2.5) * w, y = H * .22, a = clamp((L.T - ts[i]) / .08); c.globalAlpha = a; c.lineWidth = 22; c.strokeStyle = '#0e1226'; c.strokeText(s[i], x, y); c.fillStyle = '#8aff9a'; c.fillText(s[i], x, y); } c.restore(); }); }, [[0, 'pop', .5], [.54, 'pop', .5], [1.0, 'pop', .5], [1.37, 'pop', .5]]);
 // 151 «Dann das linke.» la cámara salta al tarro de la izquierda (de lado, aún sin leer)
-shot(199.4, 'W', null, L => { sgSet(.3, .9, { night: true }); cam([SGX - 7.6, 4.8, -8.4], [SGX - 2.6, 4.2, -4], 38); }, [[.05, 'whoosh_soft', .4]]);
+shot(199.4, 'W', null, L => { sgSet(.3, .9, { night: true }); cam([SGX - 4.2, 4.8, -7.3], [SGX - 2.6, 4.2, -4], 40); }, [[.05, 'whoosh_soft', .4]]);
 // 152 «Das Glas, das ich nehme, seit ich fünf bin.» recuerdo sepia: Emil pequeño echa su piedra en el tarro de la izquierda
 shot(200.23, 'B', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.3, 0, -1.0, PI); emil.root.scale.setScalar(.6); actuar(emil, 0, [[0, { aRx: lerp(.4, 2.6, clamp(L.lt / .6)), aRe: .2, headX: -.35 }]], { T: L.T }); cara(emil, L.T, { expr: 'happy', mouth: 'open_smile' });
   POST.push(() => fallStone(0, handW(emil), sgp(-2.6, 3.0, -4), L, .7, .4)); orb(L.k, sgp(-2.4, 3, -2), null, [10, -1.0, .2, 42], [9, -.9, .18, 40]); lbl('5', clamp((L.lt - .2) / .3), 'num', .2); }, [[.2, 'film_roll', .6], [.8, 'pebble_drop', .8]]);
 // 153 «Weil ich klein war und nur an dieses rankam.» Emil pequeño de puntillas: el otro tarro queda lejos
 shot(202.14, 'C', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.6, .2 + Math.abs(Math.sin(L.T * 6)) * .2, -1.2, PI); emil.root.scale.setScalar(.6); pose(emil, L, { aRx: 2.8, aLx: 2.8, aRz: -.4, aRe: .1, lLx: -.2, lRx: -.2 }); cara(emil, L.T, { expr: 'determined', mouth: 'grimace' });
-  cam([SGX - 1.2 + lerp(-.5, .5, L.k), 4.4, -12.4], [SGX - 1.2, 3.0, -2], 42); }, [[.2, 'strain', .7]]);
+  cam([SGX - 9.4, 2.0, lerp(-1.0, -.4, L.k)], [SGX - 2.4, 1.6, -1.4], 40); }, [[.2, 'strain', .7]]);
 // 154 «Und weil ich immer der Erste bin,» Emil pequeño el primero de la cola, los tarros vacíos
 shot(203.87, 'S', null, L => { sgSet(0, 0); grade.uniforms.sepia.value = .65; emil.root.scale.setScalar(.6); put(emil, SGX - 2.2, 0, -.8, PI); emil.root.scale.setScalar(.6); pose(emil, L, {}); cara(emil, L.T, { expr: 'happy', mouth: 'smile' }); queue(L, 8, 1.8, 3, { x: -2.2 });
   orb(L.k, sgp(-2, 3, 4), null, [22, -1.2, .2, 46], [20, -1.1, .18, 44]); lbl('ERSTER', clamp((L.lt - .2) / .3), 'gold', .17); }, [[.2, 'kids_chatter', .5]]);

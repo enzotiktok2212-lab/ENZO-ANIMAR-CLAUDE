@@ -566,6 +566,12 @@ for _a, _b in [('baby_laugh', 'baby_coo'), ('bell_shop', 'door_bell'), ('box', '
                ('toilet_flush', 'r_toilet_01'), ('tweezers', 'click_metal')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# --- SOMMER: alias ---
+for _a, _b in [('pebble_drop', 'r_rpg_item_stone'), ('book_thud', 'r_k_bookplace'), ('calculator', 'r_typing'), ('echo_shout', 'shout_m'), ('horn', 'r_barco_tangtang'), ('metal_step', 'r_metal_hit'),
+               ('ow', 'gasp'), ('rubber_squeak', 'squeak'), ('sand_steps', 'r_hand_digging_dirt_leaves_crunch'), ('scratch', 'r_pencil_scratch'), ('shop_bell', 'door_bell'), ('stick', 'r_wood_hit'),
+               ('stone_scrape', 'r_scrape'), ('wave_wash', 'r_sea'), ('wonder', 'sparkle')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 364.0
