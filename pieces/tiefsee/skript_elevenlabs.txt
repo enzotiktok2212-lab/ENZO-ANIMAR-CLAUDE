@@ -1,0 +1,146 @@
+[excited] In dieser Stadt müssen wir unter Wasser leben. Das da ist ein Hai, das ist mein Zimmerfenster, und das Leuchtende dahinter ist der Morgenzug zur Schule.
+[serious] Wir leben hier unten, weil da oben das Land giftig ist und der Himmel ihnen gehört:
+[ominous] fliegenden Monstern mit Flügeln, breiter als eine Straße.
+[tense] Sie zerreißen alles, was schwimmt. Aber sie tauchen nie. Deshalb beschützt uns das Meer.
+[dramatic pause] [mysterious] Dachte ich zumindest. Bis ich heute Morgen einen schwarzen Wasserfall auf dem Meeresgrund gesehen habe.
+
+[cheerful] Ich heiße Jonas, bin fünfzehn, und meine Stadt heißt Korallenheim.
+[proud] Hier unten gleiten Züge durch Glastunnel, U-Boote liefern die Einkäufe, und meine Mama arbeitet in einem Krankenhaus unter einer riesigen, durchsichtigen Kuppel.
+[amazed] Wir haben sogar einen Park mit echten Bäumen unter künstlicher Sonne.
+[warmly] Das ist meine kleine Schwester Lotte. Sie ist acht und total verrückt nach Fischen.
+[excited, childlike] „Jonas, schau! Die Laternenfische sind wieder an der kalten, klaren Spalte!“
+[annoyed] „Lotte! Das sind Fische! Fische sind überall!“
+
+[casually] Meine beste Freundin Mira hat für unser Schulprojekt die Meeressensoren überprüft.
+[serious] Unsere ganze Stadt trinkt und atmet durch einen einzigen, riesigen Ansaugschacht.
+[explaining] Er saugt Meerwasser an, reinigt es, und Maschinen machen aus dem sauberen Wasser Sauerstoff.
+[dramatic] Kein sauberes Wasser, keine Luft.
+[puzzled] „Komisch“, sagte Mira. „Irgendwas wirbelt den Schlamm am Küstencanyon auf.“
+[tense] Dann blinkte eine Warnung auf ihrem Bildschirm.
+
+[ominous] Oben an der Oberfläche hatte die ganze Nacht ein Aschesturm getobt.
+[serious] Der Regen hat tonnenweise Gift vom Land ins Meer gespült. Und das ganze Gift ist gesunken.
+[dark] Es wurde zu einem Fluss aus schwarzem Wasser, schwerer als das Meer drumherum.
+[slowly] Er rollte den Canyon hinunter. Und dann stürzte er:
+[awed] ein schwarzer Wasserfall, höher als unser höchster Turm, der in Zeitlupe über die Klippe floss.
+[tense] Jeder Fisch am Riff drehte sich um und floh.
+[whispers] „Jonas, schau dir das an“, flüsterte Mira. „Das ist kein Schlamm. Das kommt direkt auf unseren Schacht zu.“
+
+[urgent] Auf dem großen Bildschirm gab Doktor Brandt, unsere Chefingenieurin, schon Befehle.
+[shouting] „Äußere Filter schließen! Alle Teams auf ihre Posten!“
+[tense] Dann wurde die Warnung rot.
+[serious] Zwölf Minuten später traf die schwarze Flut unseren Hauptschacht.
+[fast] Das Sicherheitssystem funktionierte: Die Tore knallten zu.
+[dramatic pause] [quietly] Und dann wurde alles still.
+[slowly] Die Pumpen blieben stehen, die Wasserreiniger blieben stehen, und auch die Maschinen, die unseren Sauerstoff machen.
+[tense] Auf jedem Bildschirm der Stadt erschien eine einzige Zahl:
+[dramatic] Neunzig Minuten Notluft.
+
+[urgent] Lehrer brachten die Kinder zu den Schutzkuppeln. Familien trugen Babys und Rucksäcke durch die Gänge.
+[scared, childlike] „Jonas, warum schwimmen wir nicht einfach nach oben?“, fragte Lotte.
+[serious] Mira holte eine Kamera von der Oberfläche auf den Bildschirm.
+[fearful] Ein fliegendes Monster landete auf einer Wetterboje und zerriss sie wie Papier.
+[quietly] Dahinter war die ganze Küste grau. Es gab kein Oben.
+[serious] Dann hallte die Stimme von Doktor Brandt durch die ganze Stadt: „Das ist ein Notfall für die ganze Stadt.“
+[sad] Neunzig Minuten. Mehr hatte meine Heimat nicht mehr.
+
+[determined] Doktor Brandt ließ Mira und mich ihrem Team helfen, das Stadtarchiv zu durchsuchen. Wir brauchten irgendeine andere Quelle für sauberes Wasser.
+[curious] Mira scrollte durch Karten, die älter waren als unsere Eltern. Dann erstarrte sie.
+[whispers] „Jonas… was ist die Station Kaltstrom?“
+[serious] Doktor Brandt beugte sich über ihre Schulter. „Ein alter Ansaugschacht hinter dem Felsenkamm. Er holte Wasser aus einer tiefen, kalten Strömung.
+[sighs] Vor vierzig Jahren hat ein Felssturz das Haupttor blockiert. Wir haben die Leitung versiegelt, und seitdem steht sie voll mit altem Wasser.“
+[thoughtful] Ich fuhr die alte Leitung mit dem Finger nach. Sie lief unter dem Riff hindurch, bis zu unserer Kläranlage.
+[excited] „Sie ist noch verbunden“, sagte ich. „Wenn das Tor aufgeht, kommt das Wasser direkt zu uns.“
+[calm] Doktor Brandt lächelte nicht. Aber sie nickte. „Schickt den Erkundungsroboter.“
+[hopeful] Zum ersten Mal hatte ich Hoffnung.
+
+[mysterious] Der Roboter sank an einem langen, leuchtenden Kabel in den dunklen Canyon. Seine Lichter fanden die Station ganz langsam.
+[awed] Zuerst ein Rohr, so groß, dass ein Zug durchfahren könnte, voller Rost und orangefarbener Schwämme.
+[ominous] Dann gebrochene Stützbalken, schief wie tote Bäume. Dann riesige Felshaufen, wo die Klippe eingestürzt war.
+[dramatic] Und unter den Felsen: das Tor.
+[serious] „Da“, sagte Doktor Brandt. „Der Tormotor sitzt komplett fest.“
+[curious] Der Roboter testete das Wasser, das vorbeiströmte. Es war kalt und viel sauberer als unseres.
+[eager] „Dann machen wir es einfach auf“, sagte ich. „Der Roboter soll es aufdrücken.“
+[dry] „Der Roboter ist eine Kamera an einem Kabel, Jonas. Dafür brauchen wir ein Reparatur-U-Boot, eine Crew und den schweren Greifarm.“
+[frustrated] Die Lösung war direkt da, und wir konnten sie nicht anfassen.
+[tense] Der Luftzähler fiel auf zweiundsiebzig Minuten.
+
+[urgent] Im Hangar belud die Crew schon das Reparatur-U-Boot.
+[casually] Lotte schaute mir über die Schulter auf die Roboterbilder.
+[excited, childlike] „Jonas! Laternenfische, bei dem Felsbogen da!“
+[annoyed] „Lotte, nicht jetzt. Wir retten gerade die Stadt.“
+[insistent, childlike] „Nein, hör doch zu! Die sammeln sich nur da, wo kaltes, klares Wasser aus Spalten kommt. Immer!“
+[serious] Mira lachte nicht. Sie zoomte heran und öffnete eine alte Vermessung von vor dem Felssturz.
+[excited] „Der Bogen ist auf dieser Karte. Da läuft eine Spalte quer durch den Felsenkamm.“
+[calm] Doktor Brandt glaubte Lotte nicht einfach so. Sie schickte eine Wassersonde zum Bogen.
+[amazed] Die Werte kamen zurück: kälter, sauberer, und es strömte von hinter dem Kamm.
+[guilty] Lotte hatte recht. Und ich hatte sie jahrelang ignoriert.
+[softly] „Tut mir leid, Lotte“, sagte ich. „Du hast es zuerst gesehen.“
+
+[serious] Doktor Brandt griff zum Funkgerät. „Reparaturteam, ihr habt Starterlaubnis.“
+[tense] Das U-Boot nahm den üblichen Weg, direkt den Canyon hinunter.
+[focused] Sein Roboterarm klappte aus und zog die Felsen vom Tor, einen nach dem anderen.
+[hopeful] „Tor zur Hälfte frei“, sagte die Pilotin. Für einen Moment klappte es wirklich.
+[dramatic pause] [ominous] Dann wurden die Bildschirme grau.
+[fast] Die schwarze Flut hatte sich durch eine enge Stelle im Canyon gequetscht und war schneller geworden.
+[panicked] In Sekunden steckte das U-Boot mitten in einer Wolke aus schwarzem Schlamm. Die Kameras sahen nichts. Nur das Sonar piepte noch.
+[shouting] „Abbrechen!“, sagte Doktor Brandt. „Holt sie sofort zurück!“
+[tense] Das U-Boot fuhr blind rückwärts heraus.
+[sad] Unsere erste Rettung war gescheitert. Und sie hatte uns zwanzig Minuten gekostet.
+[serious] Die Crew stellte sich neu auf, und die Stadt schaltete alles ab, was sie nicht brauchte.
+[dramatic] Noch einunddreißig Minuten Luft.
+
+[fearful] Dann sah ich die schwarze Wolke auf die Korallengarten-Kuppel zurollen. Lottes Lieblingsort.
+[scared, childlike] „Jonas, macht sie das Glas kaputt?“
+[sad] Ich machte den Mund auf, und nichts kam raus.
+[curious] Hinter uns holte Mira die alte Karte wieder hoch. Sie fuhr die Spalte vom Bogen nach.
+[excited] „Jonas, die geht durch den ganzen Kamm. Direkt bis hinter die Station.“
+[focused] Ich prüfte die Baupläne der Station, und da war es: ein winziges Quadrat, fast versteckt unter einem Kaffeefleck.
+[excited] „Das ist eine Wartungsluke. Die Arbeiter sind von hinten reingekommen!“
+[serious] Vorne flutete die schwarze Flut den Canyon. Aber die Rückseite war sicher, hinter dem Kamm.
+
+[calm] Doktor Brandt hetzte trotzdem nicht. Sie schickte zuerst das Sonar in die Spalte, dann die Wassersonde.
+[focused] Breit genug für das U-Boot. Sauberes Wasser. Keine Flut.
+[firm] „Los“, sagte sie.
+[amazed] Diesmal glitt das U-Boot durch den Felsbogen, und das Wasser wurde wieder blau. Die Laternenfische schwammen direkt daneben.
+[tense] Noch neunzehn Minuten Luft.
+[focused] Der Roboterarm erreichte den festsitzenden Tormotor, und seine Stahlfinger schlossen sich darum.
+[tense] Die Pilotin zog. Nichts. Sie zog noch mal.
+[strained] Der Motor ächzte, und eine Wolke aus Rost schoss heraus.
+[excited] Dann, mit einem Knall, schwang das Tor auf.
+[amazed] Kaltes, tiefes Wasser rauschte in die alte Station.
+[joyful] Der Kontrollraum explodierte vor Jubel. Ich packte Lotte und wirbelte sie herum.
+[shouting, joyful] „Wir haben es geschafft! Wir haben die Stadt gerettet!“
+[dramatic pause] [ominous] Dann ging ein Alarm los.
+
+[worried] „Der Sensor flussabwärts“, sagte Mira. „Das Wasser in der alten Leitung ist dreckig.“
+[serious] Die Leitung war vierzig Jahre lang zu gewesen, voller fauligem Wasser und altem Schlamm.
+[dark] Das neue Wasser war sauber. Aber die Leitung nicht.
+[firm] „Stadtventil bleibt zu“, befahl Doktor Brandt. „Erst spülen wir die Leitung.“
+[tense] Die Crew drückte das ganze alte Wasser in den Abfalltank der Station. Braun, dann grau, dann heller.
+[disappointed] Erste Probe: durchgefallen. Dreizehn Minuten Luft.
+[tense] Zweite Probe: besser. Aber noch nicht sicher. Neun Minuten.
+[thoughtful] Ich starrte auf die zwei Zahlen auf dem Bildschirm. Sauberes Wasser rein, dreckiges Wasser raus.
+[realizing] Das Tor war nie das ganze Problem gewesen.
+[fearful] Lotte beobachtete die Korallenkuppel auf der Kamera. Die schwarze Flut rollte wie die Nacht am Glas vorbei…
+[relieved] aber die Kuppel hielt.
+[whispers] Vier Minuten. Dritte Probe. Keiner sagte ein Wort.
+[dramatic pause] [amazed] Dann wurde der Bildschirm grün.
+[quietly] „Sie ist bestanden“, sagte Doktor Brandt leise. „Stadtventil öffnen.“
+
+[excited] Sauberes Wasser donnerte durch die Rohre. Es erreichte die Sauerstoffmaschinen, und sie liefen wieder an.
+[relieved] Der Luftzähler hörte auf zu fallen. Und dann fing er an zu steigen.
+[happy] Die Lichter gingen wieder an, Viertel für Viertel.
+[emotional] Über den Krankenhausfunk kam Mamas Stimme: „Die Luft ist normal. Allen geht es gut.“
+[laughs softly] Lotte umarmte mich so fest, dass ich keine Luft mehr bekam. Und ausnahmsweise war mir das egal.
+[calm] Am Abend fuhren die Züge wieder. Familien liefen durch die Glastunnel nach Hause. Die Lichter im Krankenhaus blieben hell.
+[warmly] Hinter dem Kamm lief die Station Kaltstrom wieder, mit einer neuen Crew, die sie Tag und Nacht bewacht.
+[serious] Die schwarze Flut ist nicht einfach verschwunden. Die Oberfläche ist immer noch voller Asche, und die Monster kreisen immer noch über den Wellen und warten auf alles, was schwimmt.
+[softly] Wir müssen immer noch unter Wasser leben. Aber wir sind noch da.
+[warmly] In der Nacht saßen Lotte und ich an unserem großen Fenster, und ein Schwarm Laternenfische schwamm direkt am Glas vorbei.
+[whispers, childlike] „Schau“, flüsterte Lotte. „Sie sagen Danke.“
+[thoughtful] „Ich dachte immer, nur Maschinen haben die Antworten“, sagte ich.
+[warmly, childlike] „Die Maschinen haben ja geholfen“, sagte Lotte. „Du hast einfach beides gebraucht.“
+[softly] Sie hatte recht.
+[thoughtful] Ich dachte immer, das Meer ist nur eine Wand zwischen uns und der Oberfläche. Aber da draußen lebt eine ganze Welt.
+[emotional] Wir haben nicht überlebt, weil einer alles wusste. Wir haben überlebt, weil wir endlich einander zugehört haben. Und hier unten ist das wichtiger als alles andere.

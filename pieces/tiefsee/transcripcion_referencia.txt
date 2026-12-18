@@ -1,0 +1,204 @@
+[  0.00-  4.04] In this town we have to live underwater, that's a shark, that's my bedroom window,
+[  4.42-  7.06] and that glowing thing behind it is the morning train to school.
+[  7.54- 11.82] We live down here because up there the land is poison, and the sky belongs to them,
+[ 12.04- 14.28] flying monsters with wings wider than a street.
+[ 14.72- 19.14] They rip apart anything that floats, but they never dive, so the ocean keeps us safe.
+[ 19.44- 23.88] At least I thought it did, until this morning when I saw a black waterfall at the bottom of the sea.
+[ 24.34- 28.06] My name is Max, I'm 16 and my city is called Aquahaven.
+[ 28.06- 31.72] Down here trains glide through glass tunnels, submarines deliver groceries,
+[ 32.12- 34.78] and my mom works in a hospital inside a giant see-through dome.
+[ 35.34- 37.62] We even have a park with real trees under fake sunlight.
+[ 37.96- 39.14] This is my little sister, Ellie.
+[ 39.52- 41.30] She's nine and she's obsessed with fish.
+[ 41.88- 44.76] Max, look! The ribbon fish are back at the cold, clear crack.
+[ 45.38- 47.64] Ellie! They're fish! Fish hang out everywhere!
+[ 48.20- 51.06] My best friend Ava was checking ocean sensors for our school project.
+[ 51.36- 54.02] Our whole city drinks and breathes through one giant intake.
+[ 54.02- 58.00] It pulls seawater in, cleans it, and machines turn that clean water into oxygen.
+[ 58.34- 59.50] No clean water, no air.
+[ 60.00- 63.36] Weird, Ava said, something stirring up the mud near the coastal canyon.
+[ 63.92- 65.28] Then her screen flashed a warning.
+[ 65.74- 68.20] Up on the surface, an ash storm had been raging all night.
+[ 68.64- 71.38] The rain washed tons of poison off the land and into the sea,
+[ 71.64- 72.78] and all that poison sank.
+[ 73.18- 76.20] It became a river of black water, heavier than the ocean around it.
+[ 76.54- 78.92] It rolled down the underwater canyon and then it fell,
+[ 79.22- 83.12] a black waterfall taller than our tallest tower pouring over the cliff in slow motion.
+[ 84.90- 86.76] Every fish on the reef turned and fled.
+[ 87.34- 89.34] Max, look at this, Ava whispered.
+[ 89.66- 91.50] That's not mud, it's heading for our intake.
+[ 92.08- 95.68] On the big screen, Dr. Sarah, our chief engineer, was already giving orders.
+[ 96.22- 98.32] Close the outer filters, all crews to stations.
+[ 98.92-100.12] Then the warning turned red.
+[100.60-102.64] The black tide hit our main intake ten minutes later.
+[103.04-105.38] The safety system worked, the gates slammed shut.
+[106.60-108.04] Then everything went quiet.
+[108.52-110.34] The pumps stopped, the water cleaners stopped,
+[110.64-112.78] and the machines that make our oxygen stopped too.
+[112.78-115.12] One number appeared on every screen in the city.
+[115.34-116.64] 80 minutes of emergency air.
+[116.96-119.18] Teachers started guiding kids toward the shelter domes.
+[119.42-121.46] Families carried babies and backpacks down the corridors.
+[122.18-124.08] Max, why can't we just go up?
+[124.32-124.84] Ellie asked.
+[125.26-125.88] Swim to the top.
+[126.32-127.76] Ava pulled up a surface camera.
+[128.16-131.20] A flying monster landed on a weather buoy and ripped it apart like paper.
+[132.62-134.40] Behind it, the whole coast was gray.
+[134.84-135.72] There was no up.
+[136.10-137.54] Dr. Sarah's voice filled the city.
+[138.04-139.54] This is a city-wide emergency.
+[140.04-140.58] 80 minutes.
+[140.96-142.14] That's all my home had left.
+[142.14-145.44] Dr. Sarah let Ava and me help her team search the city archives.
+[145.86-147.92] We needed any other source of clean water.
+[148.14-150.34] Ava scrolled through maps older than our parents.
+[150.68-151.26] Then she froze.
+[151.94-153.46] Max, what's Deep Blue Station?
+[154.12-155.54] Dr. Sarah leaned over her shoulder.
+[156.08-157.80] An old intake beyond the Rocky Ridge.
+[158.30-160.18] It pulled water from a deep, cold current.
+[160.64-162.98] 30 years ago, a rock slide jammed its main gate.
+[163.40-166.82] We sealed the line and it's been sitting there full of old water ever since.
+[167.32-168.80] I traced the old pipe with my finger.
+[168.80-171.80] It ran under the reef all the way to our purification plant.
+[172.16-173.84] It still connects, I said.
+[174.36-176.68] If that gate opens, the water comes straight to us.
+[177.20-179.08] Dr. Sarah didn't smile, but she nodded.
+[179.60-180.62] Send the survey robot.
+[181.16-182.78] For the first time, I felt hope.
+[183.28-186.08] The robot dropped into the dark canyon on a long glowing cable.
+[186.58-187.96] Its lights found the station slowly.
+[188.40-192.06] First a pipe so big a train could drive through it covered in rust and orange sponges.
+[192.20-194.58] Then broken support beams, leaning like dead trees.
+[194.96-197.32] Then huge piles of rock where the cliff had collapsed.
+[197.32-198.76] And under the rocks, the gate.
+[199.24-202.06] There, Dr. Sarah said, the gate motor is jammed solid.
+[202.62-204.32] The robot tested the water flowing past.
+[204.88-206.68] It was cold and much cleaner than ours.
+[207.20-208.18] So we just opened it.
+[208.30-209.72] I said, make the robot push it.
+[210.18-211.70] That robot is a camera on a cable.
+[211.90-216.56] Max, Dr. Sarah said, this needs a repair sub, a train crew and the heavy arm.
+[217.02-219.24] The answer was right there and we couldn't touch it.
+[219.70-221.22] The air counter dropped to 64 minutes.
+[221.78-223.94] In the hangar, the crew was already loading the repair sub.
+[224.42-226.42] Ellie was watching the robot footage over my shoulder.
+[226.92-229.16] Max ribbon fish by that rock arch.
+[229.50-230.60] Ellie, not now.
+[230.72-232.06] We're kind of busy saving the city.
+[232.60-234.10] No, listen at the coral nursery.
+[234.10-236.84] They only gather where cold, clear water comes out of the cracks.
+[237.10-238.76] Always Ava didn't laugh.
+[238.86-242.08] She zoomed in then opened an old survey from before the rock slide.
+[242.44-243.84] That arch is on this map.
+[243.96-245.56] There's a crack running right through the ridge.
+[245.82-248.06] Dr. Sarah didn't just take Ellie's word for it.
+[248.16-249.58] She sent a water probe to the arch.
+[249.80-253.22] The numbers came back colder cleaner flowing out from beyond the ridge.
+[253.36-255.80] Ellie was right and I'd been ignoring her for years.
+[256.40-256.88] Sorry, Ellie.
+[257.12-258.48] I said, you saw it first.
+[259.20-261.24] Dr. Sarah picked up her radio repair crew.
+[261.58-262.44] You're cleared to launch.
+[262.98-265.36] The repair sub took the usual route straight down the canyon.
+[265.80-269.06] Its robot arm unfolded and started pulling rocks off the gate one by one.
+[269.54-270.40] Gates halfway clear.
+[270.74-272.18] The pilot said for a moment.
+[272.28-273.26] It was actually working.
+[273.26-274.64] Then the screens went gray.
+[275.28-278.32] The black tide had squeezed through a narrow part of the canyon and sped up.
+[278.60-281.10] In seconds, the sub was inside a cloud of black mud.
+[281.40-282.42] The cameras saw nothing.
+[282.76-284.94] Only the sonar still beeped abort.
+[284.94-287.32] Dr. Sarah said, bring them home now.
+[287.92-288.96] The sub backed out blind.
+[289.44-291.32] Our first rescue had failed for 20 minutes.
+[291.48-294.24] The crew repositioned and the city switched off everything it didn't need.
+[294.44-295.26] 30 minutes of air.
+[295.54-298.32] Then I saw the black cloud rolling toward the Coral Garden Dome.
+[298.58-299.44] Ellie's favorite place.
+[299.98-301.56] Max, is it going to break the glass?
+[302.10-303.68] I opened my mouth and nothing came out.
+[304.16-305.96] Behind us, Ava pulled the old map back up.
+[306.32-307.94] Ava traced the crack from Ellie's arch.
+[308.48-311.68] Max, it goes all the way through the ridge, right behind the station.
+[312.18-314.26] I checked the station plans and there it was.
+[314.26-316.82] A tiny square almost hidden under a coffee stain.
+[317.30-318.28] That's a maintenance hatch.
+[318.62-319.90] Workers came in from the back.
+[320.40-322.36] The black tide was flooding the canyon in front,
+[322.58-324.42] but the backside was safe behind the ridge.
+[324.94-326.14] Dr. Sarah still didn't rush.
+[326.60-329.22] She sent sonar into the crack first, then the water probe.
+[329.66-332.24] Wide enough for the sub, clean water, clear of the tide.
+[332.88-333.90] Go, she said.
+[334.32-337.32] This time the sub slid through the rock arch and the water turned blue again.
+[337.78-339.34] The ribbon fish swam right beside it.
+[339.54-340.70] 18 minutes of air left.
+[341.06-342.74] The robot arm reached the jammed gate motor
+[342.74-344.72] and its steel fingers closed around it.
+[345.12-346.40] The pilot pulled nothing.
+[346.84-347.50] She pulled again.
+[347.98-350.38] The motor groaned and a cloud of rust burst out of it.
+[350.70-352.82] Then, with a bang, the gate swung open.
+[353.28-355.30] Cold deep water rushed into the old station.
+[355.90-356.92] The control room exploded.
+[357.54-358.76] I grabbed Ellie and spun her around.
+[359.16-359.60] We did it.
+[359.76-360.44] We saved the city.
+[360.84-362.06] Then an alarm went off.
+[362.60-364.46] Downstream sent soar, Ava said.
+[364.88-366.28] The water in the old pipe is dirty.
+[366.72-368.60] That pipe had been closed for 30 years,
+[368.88-370.36] full of rotten water and old mud.
+[370.36-372.68] The new water was clean, but the pipe wasn't.
+[373.20-375.44] Keep the city valve closed, Dr. Sarah ordered.
+[375.84-376.80] We flushed the line first.
+[377.40-380.42] The crew pushed all that old water out into the station's waste tank.
+[380.88-382.30] Brown, then gray, then lighter.
+[382.76-383.70] First sample, fail.
+[384.20-384.96] 12 minutes of air.
+[385.30-386.32] Second sample, better.
+[386.72-387.30] Still not safe.
+[387.74-388.16] 8 minutes.
+[388.74-390.16] I stared at the two numbers on the screen.
+[390.58-392.70] Clean water going in, dirty water coming out.
+[393.16-394.74] The gate was never the whole problem.
+[395.12-396.72] Ellie watched the coral dome on camera.
+[397.14-399.20] The black tide rolled past the glass like night,
+[399.20-400.28] but the dome held.
+[400.66-401.08] 5 minutes.
+[401.58-402.04] Third sample.
+[402.50-403.10] Nobody spoke.
+[404.96-406.50] Then the screen turned green.
+[407.12-408.78] It passes, Dr. Sarah said quietly.
+[409.28-410.16] Open the city valve.
+[410.60-412.12] Clean water roared through the pipes.
+[412.56-415.12] The water reached the oxygen machines and they started working again.
+[415.46-416.58] The air counter stopped falling.
+[416.94-418.04] Then it started climbing.
+[418.64-420.24] The lights came back district by district.
+[420.72-422.66] My mom's voice came over the hospital channel.
+[423.20-423.68] Air is normal.
+[424.12-424.70] Everyone's okay.
+[425.26-427.04] Ellie hugged me so hard I couldn't breathe.
+[427.04-428.68] And for once, I didn't mind.
+[429.26-430.92] By evening, the trains were running again.
+[431.38-433.10] Families walked home through the glass tunnels.
+[433.62-434.90] The hospital lights stayed bright.
+[435.36-439.20] Out past the ridge, deep blue station was working with a new crew watching it day and night.
+[439.56-441.00] The black tide didn't just disappear.
+[441.34-446.28] The surface is still covered in ash and the monsters still circle above the waves waiting for anything that floats.
+[446.92-449.58] We still have to live underwater, but we're still here.
+[450.08-454.72] That night, Ellie and I sat by our big window and a group of ribbon fish swam right past the glass.
+[455.20-456.42] Look, Ellie whispered.
+[456.42-457.84] They came to say thanks.
+[458.54-460.26] I used to think only machines had the answers.
+[460.56-462.12] I said, machines did help.
+[462.38-463.92] Ellie said, you needed both.
+[464.24-464.96] She was right.
+[465.30-468.36] I always thought the ocean was just a wall between us and the surface.
+[468.62-470.44] But there's a whole world living out there.
+[470.80-473.10] We didn't survive because one person knew everything.
+[473.58-477.86] We survived because we finally listened to each other and down here that matters more than anything.
