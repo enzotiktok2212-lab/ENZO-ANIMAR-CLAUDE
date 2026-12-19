@@ -30,7 +30,7 @@ export function bigNum(c, w, h, n, sub, col = '#ffd23f', o = {}) { ui(c, w, h, o
 export function karte(c, w, h, st = {}) { const paper = st.screen ? null : true; const ink = paper ? '#3a2a1a' : '#9ae8ff', s = w / 1000;
   if (paper) { const g = c.createRadialGradient(w / 2, h / 2, w * .1, w / 2, h / 2, w * .75); g.addColorStop(0, '#f2e2b8'); g.addColorStop(1, '#c8a46a'); c.fillStyle = g; c.fillRect(0, 0, w, h); const r = RNG(4); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(90,60,20,${r() * .08})`; c.beginPath(); c.arc(r() * w, r() * h, r() * 14 * s, 0, 7); c.fill(); } }
   else ui(c, w, h, st.title ?? 'KARTE · KÜSTENCANYON');
-  c.lineJoin = c.lineCap = 'round';
+  c.lineJoin = c.lineCap = 'round'; c.save(); { const k = Math.min(1, (h / 920) / s); if (k < 1) { c.translate(w * (1 - k) / 2, 0); c.scale(k, k); } }
   // cañón (banda sinuosa que baja de arriba hacia la ciudad)
   c.strokeStyle = paper ? 'rgba(60,40,20,.35)' : 'rgba(42,216,255,.25)'; c.lineWidth = 90 * s; c.beginPath(); c.moveTo(380 * s, 0); c.bezierCurveTo(340 * s, 200 * s, 470 * s, 300 * s, 400 * s, 470 * s); c.bezierCurveTo(350 * s, 560 * s, 300 * s, 600 * s, 260 * s, h); c.stroke();
   if (st.tide) { c.strokeStyle = 'rgba(10,10,14,.85)'; c.lineWidth = 70 * s; c.beginPath(); c.moveTo(380 * s, 0); c.bezierCurveTo(340 * s, 200 * s, 470 * s, 300 * s, 400 * s, 470 * s * Math.min(1, st.tide * 1.4)); c.stroke(); }
@@ -57,7 +57,7 @@ export function karte(c, w, h, st = {}) { const paper = st.screen ? null : true;
   // rutas del submarino
   if (st.route1) { c.strokeStyle = '#ff7a1a'; c.lineWidth = 7 * s; c.setLineDash([16 * s, 10 * s]); c.beginPath(); c.moveTo(250 * s, 760 * s); c.bezierCurveTo(330 * s, 600 * s, 420 * s, 480 * s, 515 * s, 335 * s); c.stroke(); c.setLineDash([]); }
   if (st.route2) { c.strokeStyle = '#3aff8a'; c.lineWidth = 7 * s; c.setLineDash([16 * s, 10 * s]); c.beginPath(); c.moveTo(250 * s, 760 * s); c.bezierCurveTo(600 * s, 760 * s, 900 * s, 560 * s, 760 * s, 340 * s); c.lineTo(615 * s, 332 * s); c.stroke(); c.setLineDash([]); }
-  if (paper) { c.strokeStyle = 'rgba(60,40,20,.5)'; c.lineWidth = 3; c.strokeRect(14, 14, w - 28, h - 28); c.font = `700 ${22 * s}px ${FONTN}`; c.fillStyle = '#5a3a1a'; c.textAlign = 'right'; c.fillText('VERMESSUNG 1986', w - 30 * s, h - 30 * s); } }
+  c.restore(); if (paper) { c.strokeStyle = 'rgba(60,40,20,.5)'; c.lineWidth = 3; c.strokeRect(14, 14, w - 28, h - 28); c.font = `700 ${22 * s}px ${FONTN}`; c.fillStyle = '#5a3a1a'; c.textAlign = 'right'; c.fillText('VERMESSUNG 1986', w - 30 * s, h - 30 * s); } }
 
 // ---------- monstruo volador ----------
 export function flugmonster(p, s = 1) { const g = G(p); g.scale.setScalar(s); const skin = mat(0x3a332e, { roughness: .8 }), dark = mat(0x1e1a18, { roughness: .7 }), memb = new THREE.MeshStandardMaterial({ color: 0x4a3a34, roughness: .9, side: THREE.DoubleSide });
@@ -196,11 +196,11 @@ export function archiv(scene, X) { const W = 44, D = 34, Hh = 16; const wood = m
   g.children.at(-1).visible = false; const r = RNG(8);
   for (const [x, z, ry] of [[-21.4, -6, PI / 2], [21.4, -6, -PI / 2], [-12, -16.4, 0], [12, -16.4, 0], [0, -16.4, 0]]) { const sh = G(g, x, 0, z); sh.rotation.y = ry; box(10, 14, 2.6, wood, .1, sh, 0, 7, 0);
     for (let y = 1.4; y < 14; y += 3) { box(9.6, .3, 2.6, wood, .05, sh, 0, y - 1.2, .1); for (let k = 0; k < 9; k++) { if (r() < .5) { const ro = cyl(.42, .42, 2.4, mat([0xf2e2b8, 0xe8d4a0, 0xd8f0ff][k % 3], { roughness: .9 }), 10, sh, -4.2 + k * 1.05, y - .6, .3); ro.rotation.x = PI / 2; } else box(.8, 2.2, 2, mat([0x2a4a8a, 0x8a2a2a, 0x2a6a4a, 0x6a5a2a][k % 4], { roughness: .8 }), .05, sh, -4.2 + k * 1.05, y - .1, .3); } } }
-  const T_ = G(g, 0, 0, 2); box(22, .6, 14, wood, .2, T_, 0, 4.5, 0); for (const a of [-1, 1]) for (const b of [-1, 1]) cyl(.4, .4, 4.4, wood, 8, T_, a * 10, 2.2, b * 6);
-  const MAP = screen(T_, 18, 11, 1000, 610, { frame: 0 }); MAP.rotation.x = -PI / 2; MAP.position.y = 4.85; MAP.material = new THREE.MeshStandardMaterial({ map: MAP.material.map, roughness: .9 }); g.MAP = MAP;
-  const lamp = G(T_, 8, 4.8, -5); cyl(.8, 1, .3, mat(0x2a5a3a), 12, lamp, 0, .15, 0); const arm = cyl(.1, .1, 5, mat(0xc8a040, { metalness: .7 }), 6, lamp, 0, 2.5, 0); arm.rotation.z = .3; const sh2 = new THREE.Mesh(new THREE.ConeGeometry(1.2, 1.4, 14, 1, true), mat(0x2a5a3a, { side: THREE.DoubleSide })); sh2.position.set(-1.2, 5, 0); sh2.rotation.z = .8; lamp.add(sh2); sphere(.4, glow(0xfff0b0, 3), lamp, -1.4, 4.6, 0, 8, 6);
-  const mug = G(T_, -7, 4.8, 3.5); cyl(.6, .55, 1.2, mat(0xd8202a, { roughness: .4 }), 14, mug, 0, .6, 0); const hd = new THREE.Mesh(new THREE.TorusGeometry(.4, .1, 6, 12), mat(0xd8202a)); hd.position.set(.7, .6, 0); mug.add(hd); cyl(.5, .5, .1, mat(0x5a2a10), 12, mug, 0, 1.15, 0);
-  for (let i = 0; i < 4; i++) { const ro = cyl(.4, .4, 6, mat(0xf2e2b8, { roughness: .9 }), 10, T_, -9 + i * .9, 5.2, -5.5); ro.rotation.z = PI / 2; ro.rotation.y = (r() - .5) * .4; }
+  const T_ = G(g, 0, 0, 2); box(22, .6, 14, wood, .2, T_, 0, 2.7, 0); for (const a of [-1, 1]) for (const b of [-1, 1]) cyl(.4, .4, 2.6, wood, 8, T_, a * 10, 1.3, b * 6);
+  const MAP = screen(T_, 18, 11, 1000, 610, { frame: 0 }); MAP.rotation.x = -PI / 2; MAP.position.y = 3.05; MAP.material = new THREE.MeshStandardMaterial({ map: MAP.material.map, roughness: .9 }); g.MAP = MAP;
+  const lamp = G(T_, 8, 3.0, -5); cyl(.8, 1, .3, mat(0x2a5a3a), 12, lamp, 0, .15, 0); const arm = cyl(.1, .1, 5, mat(0xc8a040, { metalness: .7 }), 6, lamp, 0, 2.5, 0); arm.rotation.z = .3; const sh2 = new THREE.Mesh(new THREE.ConeGeometry(1.2, 1.4, 14, 1, true), mat(0x2a5a3a, { side: THREE.DoubleSide })); sh2.position.set(-1.2, 5, 0); sh2.rotation.z = .8; lamp.add(sh2); sphere(.4, glow(0xfff0b0, 3), lamp, -1.4, 4.6, 0, 8, 6);
+  const mug = G(T_, -7, 3.0, 3.5); cyl(.6, .55, 1.2, mat(0xd8202a, { roughness: .4 }), 14, mug, 0, .6, 0); const hd = new THREE.Mesh(new THREE.TorusGeometry(.4, .1, 6, 12), mat(0xd8202a)); hd.position.set(.7, .6, 0); mug.add(hd); cyl(.5, .5, .1, mat(0x5a2a10), 12, mug, 0, 1.15, 0);
+  for (let i = 0; i < 4; i++) { const ro = cyl(.4, .4, 6, mat(0xf2e2b8, { roughness: .9 }), 10, T_, -9 + i * .9, 3.4, -5.5); ro.rotation.z = PI / 2; ro.rotation.y = (r() - .5) * .4; }
   const AL = label(12, 2.4, 'STADTARCHIV', { bg: '#3a2a1a', fg: '#f2d890', border: '#c8a040', glow: .3 }); AL.position.set(0, 14.4, -16.1); g.add(AL);
   g.W = W; g.D = D; return g; }
 // planta de oxígeno: tanques de cristal con burbujas, ventiladores, tuberías, luces de estado

@@ -62,18 +62,18 @@ shot(135.16, 'C', null, L => { arch(); put(jonas, ARX - 17, 0, -6, -PI / 2); con
 shot(137.58, 'S', null, L => { arch(); AR.MAP.draw('plan0', (c, w, h) => karte(c, w, h, {})); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .25, aRx: 1.2 + Math.sin(L.T * 5) * .3, aRe: .5, aLx: .9, aLe: .6, headX: .45 }]], { T: L.T }); cara(mira, L.T, { expr: 'determined' });
   cm([ARX + 1, 9, 10, ARX, 5, -2, 44], [ARX + .8, 8.6, 8, ARX, 5, -2, 42], L.k); }, [[.05, 'pages', .9]]);
 // 111 «die älter waren als unsere Großeltern.» primer plano del plano amarillento: VERMESSUNG 1986, telarañas
-shot(139.04, 'F', null, L => { arch(); AR.MAP.draw('plan0', (c, w, h) => karte(c, w, h, {})); cm([ARX + 6, 7.6, 7, ARX + 6, 4.9, 6, 34], [ARX + 6.4, 7.2, 6.8, ARX + 6.4, 4.9, 6, 32], L.k); badge('tag', 'ÄLTER ALS OMA', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'paper', .7]]);
+shot(139.04, 'F', null, L => { arch(); AR.MAP.draw('plan0', (c, w, h) => karte(c, w, h, {})); cm([ARX + 4, 16, 10, ARX + 4, 3.1, 3, 40], [ARX + 4.2, 15, 9.4, ARX + 4.2, 3.1, 3, 38], L.k); badge('tag', 'ÄLTER ALS OMA', W / 2, H * .14, clamp((L.lt - .4) / .3)); }, [[.1, 'paper', .7]]);
 // 112 «Dann erstarrte sie.» Mira se queda congelada, con los ojos muy abiertos (zoom lento)
-shot(140.63, 'B', 'slow', L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .2, aRx: .9, aLx: .9, aRe: .5, aLe: .5, headX: .2 }]], { T: L.T, breathe: false, weight: false }); cara(mira, L.T, { expr: 'gasp', noBlink: true }); onFace(mira, 6, 0, 0, 40, L.k, 4.6); }, [[.1, 'tension_riser', .6]]);
+shot(140.63, 'B', 'slow', L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .2, aRx: .9, aLx: .9, aRe: .5, aLe: .5, headX: .2 }]], { T: L.T, breathe: false, weight: false }); cara(mira, L.T, { expr: 'gasp', noBlink: true }); arFace(mira, L, 0, 9); }, [[.1, 'tension_riser', .6]]);
 // 113 «„Jonas…» Mira, sin apartar la vista, llama a Jonas
 shot(141.59, 'C', null, L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .2, aRx: 1.5, aRe: .2, aLx: .9, headX: .3 }]], { T: L.T }); say(mira, L, 141.59, 142.3, 'gasp'); put(jonas, ARX + 4.4, 0, -4, -.9); actuar(jonas, 0, [[0, { headY: -.6, lean: .1 }]], { T: L.T }); cara(jonas, L.T, { expr: 'worried' });
-  cm([ARX + 1.6, 6.6, 6, ARX + 1.6, 5, -5, 44], [ARX + 1.4, 6.4, 5, ARX + 1.6, 5, -5, 42], L.k); }, [[.1, 'whisper', .6]]);
+  cm([ARX + 1.6, 10, 7, ARX + 1.6, 4.6, -5, 44], [ARX + 1.4, 9.6, 6, ARX + 1.6, 4.6, -5, 42], L.k); }, [[.1, 'whisper', .6]]);
 // 114 «was ist die Station Kaltstrom?“» el dedo de Mira sobre STATION KALTSTROM en el mapa
 shot(142.31, 'Z', null, L => { arch(); AR.MAP.draw('plan1', (c, w, h) => { karte(c, w, h, {}); c.strokeStyle = '#c8202a'; c.lineWidth = 8; c.beginPath(); c.arc(w * .56, h * .54, 70, 0, 7); c.stroke(); }); put(mira, ARX + 1, 0, -2.2, 0); actuar(mira, 0, [[0, { lean: .35, aRx: 1.3, aRe: .1, headX: .5 }]], { T: L.T }); cara(mira, L.T, { expr: 'gasp' });
-  cm([ARX + 1, 9.6, 4.8, ARX + 1, 4.9, 2.6, 34], [ARX + 1, 9, 4.2, ARX + 1, 4.9, 2.6, 30], L.k); }, [[.1, 'paper_tap', .7]]);
+  cm([ARX + 1, 9.6, 4.8, ARX + 1, 3.1, 2.6, 34], [ARX + 1, 9, 4.2, ARX + 1, 3.1, 2.6, 30], L.k); }, [[.1, 'paper_tap', .7]]);
 // 115 «Doktor Brandt beugte sich über ihre Schulter.» Brandt se inclina sobre el hombro de Mira
 shot(143.61, 'S', null, L => { arch(); put(mira, ARX, 0, -5.6, 0); actuar(mira, 0, [[0, { lean: .25, aRx: 1.2, aLx: .9, headX: .4 }]], { T: L.T }); cara(mira, L.T, { expr: 'worried' }); put(brandt, ARX - 2.4, 0, -8.6, .35); actuar(brandt, 0, [[0, { lean: lerp(0, .4, clamp(L.lt / .6)), headX: .3, aLx: .9, aLz: -.4, aLe: .7 }]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' });
-  cm([ARX - .4, 7.6, 6, ARX - 1, 5.6, -6, 44], [ARX - .6, 7.4, 4.6, ARX - 1, 5.6, -6, 42], L.k); }, [[.1, 'cloth', .5]]);
+  cm([ARX - .6, 11, 7, ARX - 1, 5, -6.5, 44], [ARX - .6, 10.6, 6, ARX - 1, 5, -6.5, 42], L.k); }, [[.1, 'cloth', .5]]);
 // 116 «„Ein alter Ansaugschacht hinter dem Felsenkamm.» la Station Kaltstrom en la oscuridad, detrás del Felsenkamm
 shot(145.71, 'W', null, L => { cyn({ c: cyp(95, 0, -290) }); cm([CYX + 60, 50, -160, CYX + 110, 16, -290, 50], [CYX + 70, 48, -170, CYX + 110, 16, -290, 48], L.k); badge('tag', 'STATION KALTSTROM', W / 2, H * .14, clamp((L.lt - .3) / .3)); }, [[.1, 'deep_rumble', .7]]);
 // 117 «Er holte Wasser aus einer tiefen, kalten Strömung.» corriente azul y fría (burbujas y peces) pasando junto a la estación
@@ -92,19 +92,19 @@ shot(153.69, 'B', null, L => { cyn({ c: cyp(95, 9, -100) }); grade.uniforms.sepi
 // 122 «Ich fuhr die alte Leitung mit dem Finger nach.» el dedo de Jonas sigue la línea discontinua del mapa
 shot(155.25, 'F', null, L => { arch(); AR.MAP.draw('pipe' + Math.round(L.k * 10), (c, w, h) => { karte(c, w, h, {}); c.strokeStyle = '#c8202a'; c.lineWidth = 9; c.beginPath(); const P = [[560, 360], [540, 520], [420, 690], [240, 780]]; const s = w / 1000; c.moveTo(P[0][0] * s, P[0][1] * s); const n = L.k * 3; for (let i = 1; i <= 3; i++) { const t = clamp(n - (i - 1)); if (t <= 0) break; c.lineTo(lerp(P[i - 1][0], P[i][0], t) * s, lerp(P[i - 1][1], P[i][1], t) * s); } c.stroke(); });
   put(jonas, ARX - 1, 0, -2.4, 0); const s = AR.MAP; actuar(jonas, 0, [[0, { lean: .35, aRx: 1.25, aRe: .1, aRz: lerp(-.2, .3, L.k), headX: .5 }]], { T: L.T }); cara(jonas, L.T, { expr: 'determined' });
-  cm([ARX - 1.2, 11, 6, ARX - 1.2, 4.9, 3.6, 38], [ARX - 1.2, 10.4, 5.4, ARX - 1.2, 4.9, 3.6, 34], L.k); }, [[.05, 'paper_slide', .8]]);
+  cm([ARX - 1.2, 16, 9, ARX - 1.2, 3.1, 3, 44], [ARX - 1.2, 15, 8.4, ARX - 1.2, 3.1, 3, 42], L.k); }, [[.05, 'paper_slide', .8]]);
 // 123 «Sie lief unter dem Riff hindurch, bis zu unserer Kläranlage.» travelling a lo largo de la tubería oxidada bajo el arrecife, hacia las luces de la ciudad
 shot(157.06, 'W', null, L => { cyn({ clear: 1, c: cyp(95, 0, 0) }); cm([CYX + 112, 20, lerp(-80, 10, L.k), CYX + 95, 9, lerp(-20, 80, L.k), 50], [CYX + 112, 20, lerp(-60, 30, L.k), CYX + 95, 9, lerp(0, 100, L.k), 50], L.k); fishBy(L, cyp(100, 18, lerp(-40, 40, L.k)), 60, { r: 10 }); }, [[.1, 'current_flow', .7]]);
 // 124 «„Sie ist noch verbunden“, sagte ich.» Jonas levanta la vista del mapa, emocionado
-shot(159.54, 'C', null, L => { arch(); put(jonas, ARX - 1, 0, -5.4, 0); actuar(jonas, L.lt, [[0, { lean: .3, aRx: 1.2, headX: .4 }], [.35, { lean: -.05, aRx: 1.6, aRz: -.2, aRe: .8, headX: -.1 }]], { T: L.T }); say(jonas, L, 159.54, 161.1, 'happy'); onFace(jonas, 6, 0, -.6, 40, L.k, 5.2); }, [[.2, 'gasp', .6]]);
+shot(159.54, 'C', null, L => { arch(); put(jonas, ARX - 1, 0, -5.4, 0); actuar(jonas, L.lt, [[0, { lean: .3, aRx: 1.2, headX: .4 }], [.35, { lean: -.05, aRx: 1.6, aRz: -.2, aRe: .8, headX: -.1 }]], { T: L.T }); say(jonas, L, 159.54, 161.1, 'happy'); arFace(jonas, L, -.8, 9); }, [[.2, 'gasp', .6]]);
 // 125 «„Wenn das Tor aufgeht, kommt das Wasser direkt zu uns.“» el mapa: la tubería se ilumina de la estación a la ciudad, flechas
-shot(161.25, 'Z', null, L => { arch(); AR.MAP.draw('pipeOn', (c, w, h) => karte(c, w, h, { pipe: 1 })); cm([ARX, 13.4, 7, ARX, 4.9, 2.6, 46], [ARX, 12.4, 6.2, ARX, 4.9, 2.6, 42], L.k); badge('green', 'TOR AUF → WASSER', W / 2, H * .14, clamp((L.lt - .3) / .3)); }, [[.1, 'magic_hit', .7]]);
+shot(161.25, 'Z', null, L => { arch(); AR.MAP.draw('pipeOn', (c, w, h) => karte(c, w, h, { pipe: 1 })); cm([ARX, 13.4, 7, ARX, 3.1, 2.6, 46], [ARX, 12.4, 6.2, ARX, 3.1, 2.6, 42], L.k); badge('green', 'TOR AUF → WASSER', W / 2, H * .14, clamp((L.lt - .3) / .3)); }, [[.1, 'magic_hit', .7]]);
 // 126 «Doktor Brandt lächelte nicht.» Brandt, seria, con los brazos cruzados
-shot(163.50, 'S', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, GEST.cross]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' }); onFace(brandt, 5.4, 0, .4, 40, L.k, 4.8); }, [[.1, 'hmm', .5]]);
+shot(163.50, 'S', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, GEST.cross]], { T: L.T }); cara(brandt, L.T, { expr: 'determined' }); arFace(brandt, L, .6, 9); }, [[.1, 'hmm', .5]]);
 // 127 «Aber sie nickte.» asiente una vez
-shot(165.13, 'C', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, { ...GEST.cross, headX: Math.max(0, Math.sin(L.lt * 8)) * .35 }]], { T: L.T }); cara(brandt, L.T, { expr: 'smile' }); onFace(brandt, 5, 0, -.4, 40, L.k, 4.6); }, [[.1, 'nod', .5]]);
+shot(165.13, 'C', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, { ...GEST.cross, headX: Math.max(0, Math.sin(L.lt * 8)) * .35 }]], { T: L.T }); cara(brandt, L.T, { expr: 'smile' }); arFace(brandt, L, -.6, 8.6); }, [[.1, 'nod', .5]]);
 // 128 «„Schickt den Tauchroboter.“» Brandt habla por la radio
 shot(165.73, 'F', null, L => { arch(); put(brandt, ARX + 3, 0, -6.4, -.3); actuar(brandt, 0, [[0, { aRx: 2.3, aRz: -.5, aRe: 2.4, headY: .2 }]], { T: L.T }); attach(FUNK, brandt.aR.hand, [0, -.5, .3], [0, 0, 0], 1); say(brandt, L, 165.73, 166.9, 'determined'); onBody(brandt, 11, -.2, .1, 42, L.k, 9.6, null, 3.8); }, [[.05, 'radio_click', .9]]);
 // 129 «Zum ersten Mal hatte ich Hoffnung.» Jonas sonríe; Mira le da un golpe de puño
-shot(167.03, 'S', null, L => { arch(); put(jonas, ARX - 1.6, 0, -2, .3); actuar(jonas, L.lt, [[0, { aRx: .4 }], [.3, { aRx: 1.5, aRe: 1.6, aRz: .3 }]], { T: L.T }); cara(jonas, L.T, { expr: 'smile' }); put(mira, ARX + 1.8, 0, -2.6, -.5); actuar(mira, L.lt, [[.3, { aLx: 1.5, aLe: 1.6, aLz: -.3 }]], { T: L.T }); cara(mira, L.T, { expr: 'happy' });
-  cm([ARX, 6.2, 8, ARX, 4.8, -2.2, 42], [ARX, 6, 6.6, ARX, 4.8, -2.2, 40], L.k); }, [[.4, 'fist_bump', .8], [.5, 'hope_chime', .7]]);
+shot(167.03, 'S', null, L => { arch(); put(jonas, ARX - 1.6, 0, -6, .3); actuar(jonas, L.lt, [[0, { aRx: .4 }], [.3, { aRx: 1.5, aRe: 1.6, aRz: .3 }]], { T: L.T }); cara(jonas, L.T, { expr: 'smile' }); put(mira, ARX + 1.8, 0, -6.4, -.5); actuar(mira, L.lt, [[.3, { aLx: 1.5, aLe: 1.6, aLz: -.3 }]], { T: L.T }); cara(mira, L.T, { expr: 'happy' });
+  cm([ARX, 10, 9, ARX, 4.6, -2.4, 44], [ARX, 9.6, 8, ARX, 4.6, -2.4, 42], L.k); }, [[.4, 'fist_bump', .8], [.5, 'hope_chime', .7]]);

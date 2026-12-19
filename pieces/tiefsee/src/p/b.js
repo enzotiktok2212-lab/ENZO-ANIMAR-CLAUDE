@@ -104,7 +104,7 @@ shot(87.47, 'C', null, L => { ctrl({ T: L.T }); CR.BIG.draw('m1', (c, w, h) => k
 shot(90.29, 'Z', 'punch', L => { ctrl({ T: L.T }); put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { aRx: 1.9, aRz: -.3, aRe: 2.2, lean: .12, headX: .05 }]], { T: L.T }); say(brandt, L, 90.29, 91.3, 'shout'); onFace(brandt, 5, 0, .5, 40, L.k, 4.4); }, [[.05, 'radio_click', .8]]);
 // 77 en la pantalla gigante: los seis filtros exteriores se cierran uno tras otro
 shot(90.85, 'S', null, L => { ctrl({ T: L.T }); const n = Math.min(6, Math.floor(L.k * 7)); CR.BIG.draw('f' + n, (c, w, h) => { ui(c, w, h, 'AUSSENFILTER', '#2ad8ff'); for (let i = 0; i < 6; i++) { const x = w * (.12 + i * .152), on = i < n; c.fillStyle = on ? '#3aff8a' : '#203040'; c.fillRect(x - w * .06, h * .3, w * .12, h * .4); c.fillStyle = '#ffffff'; c.font = `700 ${h * .08}px ${FONT}`; c.textAlign = 'center'; c.fillText(on ? 'ZU' : 'OFFEN', x, h * .82); } });
-  cm([CRX, 8, 10, CRX, 12, -25, 48], [CRX, 8.5, 6, CRX, 12.5, -25, 46], L.k); }, [[.1, 'machine_clunk', .8], [.4, 'machine_clunk', .7], [.7, 'machine_clunk', .7]]);
+  cm([CRX, 9, 18, CRX, 12, -25, 50], [CRX, 9.5, 14, CRX, 12.5, -25, 48], L.k); }, [[.1, 'machine_clunk', .8], [.4, 'machine_clunk', .7], [.7, 'machine_clunk', .7]]);
 // 78 «Alle Teams auf ihre Posten!“» en el hangar: la tripulación corre a sus puestos con los cascos
 shot(91.40, 'W', null, L => { hang(); for (let i = 0; i < 6; i++) { const c = CREW[i]; put(c, HGX - 30 + i * 6 + L.lt * 9, Math.abs(Math.sin(L.T * 13 + i)) * .35, 14 - (i % 2) * 5, PI / 2 - .3); actuar(c, 0, [[0, runP(L.T, i)]], { T: L.T }); cara(c, L.T + i, { expr: 'determined', mouth: 'o' }); }
   cm([HGX + 10, 8, 34, HGX - 6, 5, 10, 50], [HGX + 12, 8, 32, HGX - 2, 5, 10, 48], L.k); }, [[.05, 'alarm_short', .7], [.2, 'footsteps_run', .9]]);
@@ -126,7 +126,7 @@ shot(98.05, 'Z', 'punch', L => { stadt({ c: V(0, 0, -215), s: 80 }); const k = c
 shot(99.01, 'B', 'slow', L => { ctrl({ T: 0, mood: 'scared' }); CR.lights(lerp(1, .25, L.k)); hemi.intensity *= lerp(1, .5, L.k); CR.BIG.draw('blank', (c, w, h) => { ui(c, w, h, null); });
   put(brandt, CRX, 0, -15, 0); actuar(brandt, 0, [[0, { headX: -.2, aLx: .2, aRx: .2 }]], { T: 0 }); cara(brandt, L.T, { expr: 'worried' }); cm([CRX, 9, 30, CRX, 9, -14, 52], [CRX, 8.6, 22, CRX, 8, -14, 50], L.k, easeIn); }, [[.1, 'power_down', 1]]);
 // 85 «Die Pumpen blieben stehen,» el ventilador del pozo se frena hasta pararse
-shot(100.28, 'S', null, L => { stadt({ c: V(0, 0, -215), s: 60 }); KO.setGate(1); KO.FAN.userData.speed = lerp(3, 0, clamp(L.k * 1.4)); KO.FAN.rotation.z = 0; cm([6, 26, -262, 0, 22, -228, 46], [5, 25, -258, 0, 22, -228, 44], L.k); }, [[.05, 'pump_stop', 1]]);
+shot(100.28, 'S', null, L => { stadt({ c: V(0, 0, -215), s: 60 }); KO.setGate(1); badge('red', 'PUMPEN AUS', W / 2, H * .14, clamp((L.lt - .3) / .3)); cm([44, 24, -196, 16, 6, -150, 48], [42, 23, -192, 16, 6, -150, 46], L.k); }, [[.05, 'pump_stop', 1]]);
 // 86 «die Wasserreiniger blieben stehen,» las ventanas del Wasserwerk se apagan una a una
 shot(101.50, 'W', null, L => { stadt({ c: V(-60, 0, -200), s: 50 }); wwLights(clamp(1 - L.k * 1.6)); cm([-36, 20, -144, -60, 12, -200, 46], [-38, 19, -150, -60, 12, -200, 44], L.k); }, [[.05, 'machine_stop', 1]]);
 // 87 «und auch die Maschinen, die unseren Sauerstoff machen.» en el Sauerstoffwerk: las burbujas se paran, luces rojas

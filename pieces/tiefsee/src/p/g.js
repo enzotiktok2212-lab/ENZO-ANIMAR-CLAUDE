@@ -4,7 +4,7 @@ shot(374.39, 'W', null, L => { o2w(L.T); SA.run(clamp(L.k * .6)); SA.lights(lerp
 // 264 «Es erreichte die Sauerstoffmaschinen, und sie liefen wieder an.» los tanques O₂ se llenan de burbujas, luces verdes
 shot(376.04, 'Z', null, L => { o2w(L.T); SA.run(clamp(.3 + L.k)); const c = put(CREW[1], SAX - 6, 0, 4, PI - .4); actuar(c, 0, [[0, GEST.cheer]], { T: L.T }); laughF(c, L.T); cm([SAX - 2, 8, 30, SAX - 6, 9, -4, 46], [SAX - 1, 8.5, 26, SAX - 6, 9.5, -4, 44], L.k); }, [[.05, 'power_up', 1], [.4, 'bubbles', .8]]);
 // 265 «Der Luftzähler hörte auf zu fallen.» el contador se congela en 3
-shot(378.42, 'S', null, L => { ctrl({ T: L.T }); airPanels(3, '#ffd23f'); CR.BIG.draw('n3', (c, w, h) => bigNum(c, w, h, 3, 'MINUTEN NOTLUFT', '#ffd23f')); cm([CRX, 12, 0, CRX, 13, -25, 46], [CRX, 12.4, -4, CRX, 13, -25, 44], L.k); }, [[.1, 'counter_stop', .9]]);
+shot(378.42, 'S', null, L => { ctrl({ T: L.T }); bigAir(L, 3, '#ffd23f'); }, [[.1, 'counter_stop', .9]]);
 // 266 «Und dann fing er an zu steigen.» los números suben y se ponen verdes
 shot(380.02, 'Z', 'punch', L => { ctrl({ T: L.T, mood: 'happy' }); const n = Math.round(lerp(3, 60, easeIn(L.k))); airPanels(n, '#3aff8a'); CR.BIG.draw('u' + n, (c, w, h) => bigNum(c, w, h, n, 'MINUTEN · STEIGT ↑', '#3aff8a')); cm([CRX, 12, -2, CRX, 13, -25, 46], [CRX, 12.4, -8, CRX, 13, -25, 44], L.k); }, [[.05, 'counter_up', 1]]);
 // 267 «Die Straßenlaternen gingen wieder an, Viertel für Viertel.» las farolas se encienden una tras otra a lo largo del túnel
@@ -17,8 +17,8 @@ shot(385.70, 'C', null, L => { stadt({ c: V(-120, 0, 24), s: 40 }); put(papa, -1
 shot(386.42, 'W', null, L => { ctrl({ T: L.T, techs: false }); TECH.forEach((c, i) => crowdGuy(c, CRX + [-23, -9, 9, 23][i % 4], [-4.4, 4.6][i >> 2] + 1, L, i, { mode: i % 2 ? 'clap' : 'cheer', ry: PI })); airPanels(90, '#3aff8a'); cm([CRX, 10, 22, CRX, 7, -4, 50], [CRX, 9.6, 18, CRX, 7, -4, 48], L.k); }, [[.05, 'applause', 1]]);
 // 271 «Lotte umarmte mich so fest, dass ich keine Luft mehr bekam.» Lotte se cuelga del cuello de Jonas; él pone cara de ahogo, riendo
 shot(387.63, 'C', null, L => { ctrl({ T: L.T, techs: false }); put(jonas, CRX, 0, 8, 0); actuar(jonas, 0, [[0, { aLx: 1.2, aRx: 1.2, aLz: -.3, aRz: -.3, aLe: 1.0, aRe: 1.0, lean: .05 }]], { T: L.T }); cara(jonas, L.T, { eyes: 'closed', mouth: 'grimace_wide' });
-  put(lotte, CRX, 1.6, 9.2, PI); actuar(lotte, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.6, aRe: 1.6, lLx: -.6, lRx: -.4, lLk: .9, lRk: .9 }]], { T: L.T }); cara(lotte, L.T, { expr: 'love', eyes: 'closed' }); lotte.blob.visible = false;
-  onFace(jonas, 4.4, .2, 1.2, 40, L.k, 4); }, [[.05, 'hug', .9], [.4, 'squeak_breath', .7]]);
+  put(lotte, CRX + 1, 2.4, 9.1, PI - .3); actuar(lotte, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.6, aRe: 1.6, lLx: -.6, lRx: -.4, lLk: .9, lRk: .9 }]], { T: L.T }); cara(lotte, L.T, { expr: 'love', eyes: 'closed' }); lotte.blob.visible = false;
+  cm([CRX + 1.4, 6.4, 1.6, CRX, 5, 9.2, 40], [CRX + 1.2, 6.3, 2.4, CRX, 5, 9.2, 38], L.k); }, [[.05, 'hug', .9], [.4, 'squeak_breath', .7]]);
 // 272 «Und ausnahmsweise war mir das egal.» Jonas sonríe y la abraza también
 shot(389.92, 'S', null, L => { ctrl({ T: L.T, techs: false }); put(jonas, CRX, 0, 8, 0); actuar(jonas, 0, [[0, { aLx: 1.4, aRx: 1.4, aLz: -.5, aRz: -.5, aLe: 1.5, aRe: 1.5 }]], { T: L.T }); cara(jonas, L.T, { expr: 'love' });
   put(lotte, CRX, 1.6, 9.2, PI); actuar(lotte, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.6, aRe: 1.6, lLx: -.6, lRx: -.4, lLk: .9, lRk: .9 }]], { T: L.T }); cara(lotte, L.T, { expr: 'love', eyes: 'closed' }); lotte.blob.visible = false;
@@ -32,7 +32,7 @@ shot(393.65, 'S', null, L => { tun({ c: V(0, 0, 70) }); tunWalk(L, 8, 0, { gap: 
 shot(395.58, 'Z', null, L => { stadt({ c: V(120, 0, 10), s: 40 }); show(BALL, 120 + lerp(-8, 6, L.k), .7, 12); BALL.rotation.z = -L.T * 6; const c = put(KIDS[4], 120 + lerp(-12, 2, L.k), Math.abs(Math.sin(L.T * 13)) * .3, 14, PI / 2); actuar(c, 0, [[0, runP(L.T, 1)]], { T: L.T }); cara(c, L.T, { expr: 'joy' });
   cm([120, 4, 30, 120 + lerp(-4, 4, L.k), 2, 12, 42], [120, 4, 28, 120 + lerp(-3, 5, L.k), 2, 12, 40], L.k); }, [[.05, 'kick', .9], [.3, 'kids_cheer', .6]]);
 // 276 «Hinter dem Kamm lief die Station Kaltstrom wieder,» la estación iluminada, con la compuerta abierta y luces nuevas
-shot(397.39, 'W', null, L => { cyn({ clear: 1, c: cyp(95, 0, -290) }); CY.door.rotation.y = -1.35; CY.door.position.z = 4; CY.PILE.visible = false; SPOT.intensity = 2500; SPOT.position.set(CYX + 95, 60, -250); SPOT.target.position.set(CYX + 95, 10, -290); cm([CYX + 160, 40, -220, CYX + 100, 14, -290, 50], [CYX + 156, 38, -226, CYX + 100, 14, -290, 48], L.k); }, [[.1, 'machine_hum', .8]]);
+shot(397.39, 'W', null, L => { cyn({ clear: 1, c: cyp(95, 0, -290) }); CY.door.rotation.y = -1.35; CY.door.position.z = 4; CY.PILE.visible = false; SPOT.intensity = 2500; SPOT.position.set(CYX + 95, 60, -250); SPOT.target.position.set(CYX + 95, 10, -290); cm([CYX + 120, 70, -180, CYX + 100, 14, -290, 50], [CYX + 120, 68, -186, CYX + 100, 14, -290, 48], L.k); }, [[.1, 'machine_hum', .8]]);
 // 277 «mit einer neuen Crew, die sie Tag und Nacht bewacht.» dos de la tripulación hacen guardia junto a la escotilla con linternas
 shot(399.45, 'S', null, L => { cyn({ clear: 1, c: cyp(125, 0, -284) }); for (let i = 0; i < 2; i++) { const c = put(CREW[i + 2], CYX + 126 + i * 3, 0, -280 + i * 4, PI / 2 + .9); actuar(c, 0, [[0, { aRx: 1.4, aRe: .3, headY: Math.sin(L.T + i) * .5 }]], { T: L.T }); cara(c, L.T + i, { expr: 'determined' }); }
   cm([CYX + 140, 8, -268, CYX + 124, 5, -282, 44], [CYX + 139, 8, -270, CYX + 124, 5, -282, 42], L.k); }, [[.1, 'radio_click', .5]]);
@@ -76,7 +76,7 @@ shot(425.19, 'S', null, L => { kueche({ night: 1 }); cm([HX, 8, HZ - 4, HX, 8, H
 shot(428.04, 'Z', null, L => { stadt({ c: V(0, 0, 100) }); renderer.toneMappingExposure = .9; show(ROCHEN, -10 + L.lt * 6, 16, 104, PI / 2); ROCHEN.swim(L.T); for (let i = 0; i < 2; i++) { show(SCHILD[i], 8 - i * 6, 10 + i * 3, 110 - i * 6, -PI / 2); SCHILD[i].swim(L.T); } for (let i = 0; i < 6; i++) { const q = show(QUAL[i], -12 + i * 5, 20 + (i % 3) * 3, 96); q.pulse(L.T, i); }
   fishBy(L, V(0, 12, 110), 180, { r: 18 }); cm([0, 8.6, 136, 0, 12, 90, 50], [0, 10, 126, 0, 13, 90, 52], L.k); }, [[.05, 'whoosh_soft', .5], [.2, 'life_pad', .9]]);
 // 293 «Wir haben nicht überlebt, weil einer alles wusste.» la sala de control vacía; la silla de Brandt, el mapa con la grieta
-shot(429.53, 'W', null, L => { ctrl({ techs: false }); CR.lights(.5); CR.BIG.draw('k1x', (c, w, h) => karte(c, w, h, { screen: 1, crack: 1, pipe: 1 })); cm([CRX - 6, 9, 22, CRX, 11, -25, 50], [CRX - 4, 9, 18, CRX, 11, -25, 48], L.k); }, [[.1, 'soft_pad', .7]]);
+shot(429.53, 'W', null, L => { ctrl({ techs: false }); CR.lights(.5); CR.BIG.draw('k1x', (c, w, h) => karte(c, w, h, { screen: 1, crack: 1, pipe: 1 })); bigCam(L, 4); }, [[.1, 'soft_pad', .7]]);
 // 294 «Wir haben überlebt, weil wir endlich einander zugehört haben.» los cinco juntos: papá, Brandt, Mira, Jonas y Lotte sonríen
 shot(431.68, 'S', null, L => { ctrl({ techs: false }); for (const [c, x, e] of [[papa, -4.4, 'happy'], [brandt, -2.2, 'smile'], [mira, 0, 'happy'], [jonas, 2.2, 'smile'], [lotte, 4, 'joy']]) { put(c, CRX + x, 0, 8 - Math.abs(x) * .2, -x * .05); actuar(c, 0, [[0, { aLx: .2, aRx: .2, headY: Math.sin(L.T * .8 + x) * .2 }]], { T: L.T + x }); cara(c, L.T + x, { expr: e }); }
   cm([CRX, 6, 21, CRX, 4.6, 7.6, 44], [CRX, 5.8, 19, CRX, 4.6, 7.6, 42], L.k); }, [[.1, 'warm_pad', .9]]);

@@ -70,7 +70,7 @@ const FISH = fischSchwarm(scene, 220), FISH2 = fischSchwarm(scene, 120);
 const BUS = P_(schulbus(scene)), TAXIS = [0xff4a6a, 0x2ad8c8, 0xffd23f].map(c => P_(taxi(scene, c))), DROHNE = P_(drohne(scene)), ROBO = P_(thunRobo(scene)), REP = P_(reparaturBoot(scene));
 const TAB = P_(tablet(scene)), BUCH = P_(skizzenbuch(scene)), FUNK = P_(funk(scene)), RUCK = [0xd8202a, 0x2a6ad8, 0x3ab86a, 0xffd23f].map(c => P_(rucksack(scene, c))), ROLL = [0, 1].map(() => P_(rollstuhl(scene)));
 const MON = [0, 1, 2].map(i => P_(flugmonster(scene, 1))), BOOT = P_(rettungsboot(scene)); MON.forEach(m => ocultarEnAO(ao, () => []));
-const MUD = schlamm(scene, 160), MUD2 = schlamm(scene, 90);
+const MUD = schlamm(scene, 420), MUD2 = schlamm(scene, 90);
 const RAIN = regen(scene, 1400); RAIN.visible = false;
 // sonda de agua (torpedo pequeño con luz) y balón
 const SONDE = P_(new THREE.Group()); { const m = new THREE.MeshPhysicalMaterial({ color: 0xffd23f, roughness: .3, clearcoat: .8 }); const b = cyl(.6, .6, 3, m, 14, SONDE); b.rotation.x = PI / 2; sphere(.6, m, SONDE, 0, 0, 1.5, 12, 8); sphere(.3, new THREE.MeshStandardMaterial({ color: 0x5af0ff, emissive: 0x5af0ff, emissiveIntensity: 3 }), SONDE, 0, 0, 2.0, 8, 6); for (let i = 0; i < 4; i++) { const f = box(.08, .9, .9, mat(0x2a2a2a), 0, SONDE, 0, 0, -1.4); f.rotation.z = i * PI / 2; f.geometry = f.geometry.clone(); f.geometry.translate(0, .5, 0); } }
