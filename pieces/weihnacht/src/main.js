@@ -66,8 +66,8 @@ const BAUM = grosserBaum(ST.g, 0, 0); const SCHNEE = schneemann(ST.g, -15, 9); c
 const KRIP = krippe(ST.g, -36, 22, PI / 2 - .25); const GLUE = gluehweinStand(ST.g, 32, 20, -PI / 2 - .55); const LEBK = lebkuchenStand(ST.g, 40, -2, -PI / 2 - .2);
 const AMPEL = ampel(ST.g, -22, 44, .3); const SCHILD = [stopBild(ST.g, 24, 40, -.4), stopBild(ST.g, -46, 12, .8)];
 // balcón nevado en el Rathaus donde duerme Papá Noel (a la izquierda del frontón)
-const BALK = new THREE.Group(); ST.g.add(BALK); BALK.position.set(-19, 26, -66.4); box(14, .8, 6, XM.stone, .1, BALK, 0, 0, 0); box(14, .6, 6, SNOW, .2, BALK, 0, .6, 0); for (let i = 0; i < 8; i++) cyl(.15, .15, 2, mat(0x1a1a1e, { metalness: .6 }), 6, BALK, -6.5 + i * 1.85, 1.4, 2.8); box(14, .2, .2, mat(0x1a1a1e, { metalness: .6 }), .02, BALK, 0, 2.4, 2.8);
-const BALKP = V(-19, 27.1, -66.6);   // donde se tumba Papá Noel (coordenadas de mundo; STX = 0)
+const BALK = new THREE.Group(); ST.g.add(BALK); BALK.position.set(-19, 17.4, -66.4); box(14, .8, 6, XM.stone, .1, BALK, 0, 0, 0); box(14, .6, 6, SNOW, .2, BALK, 0, .6, 0); for (let i = 0; i < 8; i++) cyl(.15, .15, 2, mat(0x1a1a1e, { metalness: .6 }), 6, BALK, -6.5 + i * 1.85, 1.4, 2.8); box(14, .2, .2, mat(0x1a1a1e, { metalness: .6 }), .02, BALK, 0, 2.4, 2.8);
+const BALKP = V(-19, 18.5, -66.6);   // donde se tumba Papá Noel (coordenadas de mundo; STX = 0)
 const ST_GL = 0; const PLAZA = ST.plaza; PLAZA.material = XM.cobble;
 // verano (Sonnhausen / julio): devuelve hierba, tejados de pizarra, árboles de hoja, quita nieve y adornos navideños
 const ROOFMESH = []; scene.traverse(o => { if (o.isMesh && o.material === ROOFW) ROOFMESH.push(o); });
@@ -301,6 +301,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { theo, jonte, BAUM, RB, ST, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
+window.DBG = { THREE, theo, jonte, BAUM, RB, ST, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
