@@ -50,7 +50,7 @@ export function grosserBaum(p, x, z) { const g = G(p, x, 0, z); const r = RNG(77
   const LG = G(g); { const n = 160; for (let i = 0; i < n; i++) { const k = i / n, y = 4 + k * 28, rr = (13 - (y - 4) / 3.6 * 1.45) * .92 + .4, a = k * 6.283 * 7; sphere(.2, lit([0xffd890, 0xfff0c0][i % 2], 2.4), LG, Math.cos(a) * rr, y, Math.sin(a) * rr, 6, 5); } }
   BLINK.push(T => LG.children.forEach((s, i) => { s.material.emissiveIntensity = s.material.userData.k0 * (.6 + .4 * Math.sin(T * 2.5 + i * 1.3)); }));
   // bolas: 1 la de Theo (rama baja, delante izquierda) + 159 por el árbol
-  const BALLS = []; const pos = [V3(-2.6, 3.7, 9.6)];
+  const BALLS = []; const pos = [V3(-2.4, 3.5, 11.6)];
   for (let i = 1; i < 160; i++) { const k = r(), tier = Math.min(tiers - 1, Math.floor(k * tiers)), [rr, y, h] = TIER[tier], hh = r() * h * .8, rad = rr * (1 - (hh + h * .1) / h) * .96 + .3, a = r() * 6.283;
     pos.push(V3(Math.cos(a) * rad, y - h / 2 + hh + .4, Math.sin(a) * rad)); }
   const bm = new THREE.SphereGeometry(.62, 16, 12), gm = new THREE.BoxGeometry(1.1, 1.1, 1.1);

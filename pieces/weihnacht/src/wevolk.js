@@ -40,10 +40,10 @@ const pigtails = (col, bow) => o => { const m = mat(col, { roughness: .6 }); for
 const ponyTail = col => o => { const m = mat(col, { roughness: .6 }); const p = sphere(.38, m, o.head, 0, 1.0, -.78, 10, 8); p.scale.set(.8, 1.3, .8); };
 const bun = col => o => { sphere(.42, mat(col, { roughness: .6 }), o.head, 0, 1.42, -.4, 12, 8); };
 // barba de Papá Noel (grande, por delante de la cara baja) y gorro rojo caído con pompón
-export function santaBeard(o) { const w = fur(); const g = new THREE.Group(); o.head.add(g); const b = sphere(.9, w, g, 0, .08, .42, 18, 12); b.scale.set(1.02, 1.15, .62); for (const s of [-1, 1]) { const m = sphere(.36, w, g, s * .32, .52, .74, 10, 8); m.scale.set(1.2, .55, .6); }
-  sphere(.5, w, g, 0, -.5, .3, 12, 8).scale.set(.9, 1, .6); o.props.beard = g; return g; }
-export function santaHat(o) { const r = mat(0xc8101e, { roughness: .7 }); const g = new THREE.Group(); g.position.set(0, 1.12, -.05); o.head.add(g); const c = new THREE.Mesh(new THREE.ConeGeometry(.82, 1.9, 18), r); c.position.set(0, .8, -.2); c.rotation.x = -.55; g.add(c);
-  const brim = new THREE.Mesh(new THREE.TorusGeometry(.8, .22, 8, 24), fur()); brim.rotation.x = Math.PI / 2; g.add(brim); sphere(.26, fur(), g, 0, 1.25, -1.0, 10, 8); o.props.santaHat = g; return g; }
+export function santaBeard(o) { const w = fur(); const g = new THREE.Group(); o.head.add(g); const b = sphere(.86, w, g, 0, -.35, .4, 18, 12); b.scale.set(1.02, .9, .6); for (const s of [-1, 1]) { const m = sphere(.3, w, g, s * .3, .36, .74, 10, 8); m.scale.set(1.2, .45, .5); }
+  sphere(.5, w, g, 0, -.95, .3, 12, 8).scale.set(.9, 1, .6); o.props.beard = g; return g; }
+export function santaHat(o) { const r = mat(0xc8101e, { roughness: .7 }); const g = new THREE.Group(); g.position.set(0, 1.12, -.05); o.head.add(g); const c = new THREE.Mesh(new THREE.ConeGeometry(.82, 1.9, 18), r); c.position.set(0, .7, -.45); c.rotation.x = -.7; g.add(c);
+  const brim = new THREE.Mesh(new THREE.TorusGeometry(.8, .22, 8, 24), fur()); brim.rotation.x = Math.PI / 2; g.add(brim); sphere(.26, fur(), g, 0, 1.2, -1.2, 10, 8); o.props.santaHat = g; return g; }
 const goggleBand = o => { const g = new THREE.Group(); g.position.y = 1.15; o.head.add(g); const s = new THREE.Mesh(new THREE.TorusGeometry(.8, .06, 6, 24), mat(0x2a2a2a)); s.rotation.x = Math.PI / 2 - .2; g.add(s); for (const x of [-.32, .32]) cyl(.22, .22, .18, new THREE.MeshPhysicalMaterial({ color: 0x9ad8ff, roughness: .05, transparent: true, opacity: .7 }), 14, g, x, .05, .78).rotation.x = Math.PI / 2; };
 const bakerHat = o => { const w = mat(0xffffff, { roughness: .7 }); cyl(.78, .76, .5, w, 20, o.head, 0, 1.3, 0); const t = sphere(.9, w, o.head, 0, 1.85, 0, 16, 10); t.scale.y = .55; };
 const sunglassesUp = o => shades(o.head);
