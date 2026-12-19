@@ -78,7 +78,7 @@ const FW = (() => { const g = new THREE.Group(); scene.add(g); g.position.x = FW
 const RB = rodelberg(scene, RBX, XM);
 // cocina: calendario de Adviento con «Immer noch», radio, tazas de té
 const KAL = adventskalender(KU.g, 24); KAL.position.set(-16.75, 9.5, -3); KAL.rotation.y = PI / 2;
-const RAD = radio(KU.g); RAD.position.set(9, 6.1, -11.2);
+tanne(KU.g, 12, -6, .95, 5, { deco: true }); const RAD = radio(KU.g); RAD.position.set(9, 6.1, -11.2);
 // biblioteca: cartel «zwischen den Jahren geschlossen»
 { const t = textPlane(10, 2.4, 800, 192, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d8202a'; c.lineWidth = 10; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'ZWISCHEN DEN JAHREN', w / 2, 66, 64, '#1a1a1a'); txt(c, 'GESCHLOSSEN', w / 2, 140, 70, '#d8202a'); }); t.position.set(-4, 10, -8.5); FL.g.add(t); }
 const SETS = { ST: ST.g, FB: FB.g, KU: KU.g, FL: FL.g, ZI: ZI.g, FW: FW.g, RB: RB.g };
