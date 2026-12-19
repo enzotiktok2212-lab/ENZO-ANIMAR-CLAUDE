@@ -4,3 +4,6 @@
 
 ## 2026-12-18 — Por que os homens são atraídos por bumbum (remake PT-BR)
 - Referência ES de divulgação científica (157 s) analisada; roteiro v1 em `episodios/por-que-bumbum/`. Falta a voz Will do usuário.
+
+## 2026-12-19 — Três namorados (remake PT-BR)
+- Referência ES de história curta (97 s) analisada; roteiro v1 em `episodios/tres-namorados/` (Dia dos Namorados em 12 de junho). Falta a voz Will do usuário.
