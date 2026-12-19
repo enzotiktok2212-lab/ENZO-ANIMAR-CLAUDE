@@ -1,0 +1,289 @@
+  0.00 [0.0]In dieser Stadt hört Weihnachten erst [1.6]auf, wenn jedes Kind bereit ist [2.9]für das neue Jahr.
+  3.72 [3.7]An Heiligabend hängt nämlich jedes Kind [5.3]eine Kugel an den großen Baum [6.6]auf dem Marktplatz, eingepackt in Geschenkpapier.
+  8.93 [8.9]Grün heißt bereit.
+  9.95 [10.0]Rot heißt nicht bereit.
+ 10.94 [10.9]Um Mitternacht packt der Bürgermeister alle [12.5]aus.
+ 13.02 [13.0]Nur wenn jede Kugel grün ist, [14.4]kommt Silvester.
+ 15.19 [15.2]Aber jedes Jahr hängt da eine [16.4]rote.
+ 16.88 [16.9]Deshalb ist hier seit vier Jahren [18.1]jeden Tag Heiligabend.
+ 19.34 [19.3]Das klingt erst mal toll.
+ 20.39 [20.4]Jeden Abend Geschenke.
+ 21.29 [21.3]Aber nach vier Jahren wird es [22.6]zum Problem.
+ 23.16 [23.2]Der Weihnachtsmann kommt seit tausendvierhundertsechzig Nächten [25.9]hintereinander.
+ 26.64 [26.6]Er schläft jetzt auf dem Dach [27.9]vom Rathaus, weil er es nicht [29.3]mehr nach Hause schafft.
+ 30.29 [30.3]Seine Rentiere haben so viele Kekse [31.8]gefressen, dass sie nicht mehr fliegen [33.0]können.
+ 33.34 [33.3]Deshalb zieht jetzt ein Traktor den [34.7]Schlitten.
+ 35.15 [35.1]Nur der Lebkuchenbäcker ist reich geworden.
+ 36.91 [36.9]Er hat zwei Häuser und einen [38.1]Pferdeschlitten.
+ 38.86 [38.9]Der Schlitten heißt „Danke“.
+ 40.12 [40.1]Die Tannenbäume tragen seit vier Jahren [41.8]ihren Schmuck.
+ 42.53 [42.5]Sie hängen schon ganz schief.
+ 43.79 [43.8]Im Radio läuft „Stille Nacht“ zum [45.2]zehntausendsten Mal.
+ 46.15 [46.2]Meine Oma summt es sogar im [47.4]Schlaf.
+ 47.97 [48.0]Und weil nie Silvester war, hat [49.2]die Feuerwerksfabrik seit vier Jahren keine [50.8]einzige Rakete verkauft.
+ 52.15 [52.1]Die Kisten stapeln sich bis unters [53.8]Dach.
+ 53.78 [53.8]Die Kleinen nehmen ihre Kugel einfach [55.1]aus der Kiste, aus der die [56.2]Großen nehmen.
+ 56.82 [56.8]Aber das Seltsamste steht direkt neben [58.3]dem Baum.
+ 58.73 [58.7]Die Kinder haben einen Schneemann gebaut:
+ 60.43 [60.4]das unbekannte Kind.
+ 61.51 [61.5]Das Kind, das jedes Jahr die [62.7]rote Kugel aufhängt.
+ 63.78 [63.8]Keiner weiß, wer es ist.
+ 64.99 [65.0]Deshalb hat er kein Gesicht.
+ 66.16 [66.2]Und dann ist da Jonte Graf.
+ 67.43 [67.4]Er ist zwölf.
+ 68.17 [68.2]Er ist der König vom Rodelberg.
+ 69.53 [69.5]Er schafft einen Dreifachsalto mit dem [71.1]Schlitten über die Schanze, und trotz [72.5]minus zehn Grad hat ihn niemand [74.1]je mit Mütze gesehen.
+ 75.16 [75.2]Und er ist das einzige Kind [76.0]mit einer Krone.
+ 76.64 [76.6]Aus echtem Gold.
+ 77.66 [77.7]Die lag im allerersten Geschenk vom [79.0]allerersten Heiligabend.
+ 80.38 [80.4]Und dann bin da ich.
+ 81.37 [81.4]Ich bin schlecht im Winter.
+ 82.64 [82.6]Ich bin Theo, neun Jahre alt.
+ 84.23 [84.2]Ich friere sogar neben dem Ofen.
+ 85.82 [85.8]Ich habe Angst vor Eiszapfen, vor [87.2]Schneebällen und vor dem Rodelberg.
+ 88.64 [88.6]Deshalb trage ich meinen Fahrradhelm auch [90.1]im Haus.
+ 90.52 [90.5]Denn ein Eiszapfen kann jederzeit vom [92.2]Dach fallen.
+ 92.78 [92.8]Die Kinder nennen mich „Ofenhocker“.
+ 94.53 [94.5]Ich war fünf, als Weihnachten anfing.
+ 96.16 [96.2]Deshalb kann ich mich an kein [97.1]einziges Silvester erinnern.
+ 98.46 [98.5]Angeblich gibt es da Raketen, die [99.9]den ganzen Himmel bunt machen.
+101.25 [101.2]Um Mitternacht umarmen sich alle.
+102.73 [102.7]Und dann fängt ein neues Jahr [103.7]an.
+104.04 [104.0]Wie ein Geburtstag für die ganze [105.3]Stadt.
+105.77 [105.8]Jeden Heiligabend ziehe ich meine beste [107.4]Jacke an und stehe als Erster [108.9]in der Schlange.
+109.48 [109.5]Ich nehme meine Kugel aus der [110.4]Kiste ganz links und hänge sie [111.7]an den untersten Ast.
+112.73 [112.7]Grün.
+113.14 [113.1]Bereit.
+113.81 [113.8]Und jedes Jahr ruft der Bürgermeister [115.6]um Mitternacht denselben Satz:
+116.94 [116.9]„Eine Kugel ist rot.“
+118.03 [118.0]Dann gehe ich nach Hause und [118.9]packe Socken aus.
+119.72 [119.7]Dieses Jahr war Heiligabend, also die [121.4]Abstimmung, in sieben Tagen.
+122.77 [122.8]Und diesmal wollte ich das Kind [124.0]finden.
+124.39 [124.4]Denn wenn ich es umstimme, kommt [125.6]endlich Silvester.
+126.71 [126.7]Zuerst ging ich zum Weihnachtsmann, weil [128.0]er die Wünsche von allen Kindern [129.1]kennt.
+129.37 [129.4]Aber er schnarchte nur auf dem [130.5]Rathausdach.
+131.33 [131.3]Neben ihm lag sein eigener Wunschzettel.
+133.21 [133.2]Darauf stand nur ein einziges Wort.
+134.89 [134.9]Aber für mich war der Zettel [135.8]leer.
+136.11 [136.1]Also blieb nur ein Verdächtiger.
+137.37 [137.4]Der, der am meisten zu verlieren [138.7]hatte.
+139.12 [139.1]Wer jeden Tag Geschenke kriegt, will [140.5]doch nie, dass Weihnachten aufhört.
+141.80 [141.8]Aber es gab ein Problem.
+142.84 [142.8]Unser Rodelberg hat ein Gesetz:
+144.17 [144.2]Nur wer von der Schanze gefahren [145.3]ist, darf mit dem König sprechen.
+146.83 [146.8]Zur Schanze führen einunddreißig Stufen aus [148.7]Eis.
+149.21 [149.2]Ich schaffte eine.
+149.94 [149.9]Dann zwei.
+150.61 [150.6]Dann rutschte ich auf dem Bauch [151.6]wieder runter.
+152.36 [152.4]„Entschuldigung, Eure Majestät.“
+153.90 [153.9]Jonte schaute über meinen Helm hinweg.
+155.97 [156.0]„Könige diskutieren nicht.“
+157.41 [157.4]Und bevor ich noch etwas sagen [158.6]konnte, schubste mich jemand in den [159.7]großen Schneehaufen.
+160.59 [160.6]Ich fiel nicht mal um.
+161.57 [161.6]Ich steckte einfach senkrecht im Schnee, [163.4]wie eine Karotte mit Helm, während [164.6]hundertsechzig Kinder riefen:
+165.93 [165.9]„Ofenhocker!
+166.76 [166.8]Ofenhocker!“
+167.31 [167.3]Ich hätte aufgeben können.
+168.63 [168.6]Aber in sechs Tagen war die [169.6]Abstimmung.
+170.07 [170.1]Und ich hatte einen Plan.
+170.91 [170.9]Also versuchte ich es anders.
+172.17 [172.2]Ich folgte ihm, um ihn zu [173.2]erwischen.
+173.67 [173.7]Den ganzen Tag war er der [174.7]König.
+174.99 [175.0]Saltos, Winken, Geschenke auspacken, fünf Lebkuchenherzen.
+178.12 [178.1]Ich versteckte mich hinter dem Glühweinstand, [179.9]hinter einem dicken Rentier und einmal [181.5]sogar in einem Geschenkkarton.
+182.85 [182.8]Stundenlang passierte nichts.
+184.21 [184.2]Aber in der Dämmerung, als alle [185.4]zum Heiligabend nach Hause gingen, ging [186.9]der König nicht.
+187.68 [187.7]Er schaute nach links und nach [188.6]rechts.
+189.17 [189.2]Er nahm seine Krone ab.
+190.31 [190.3]Und er kroch in die leere [191.3]Krippe auf dem Weihnachtsmarkt.
+192.50 [192.5]Ich kroch hinterher.
+193.34 [193.3]Und was ich da sah, veränderte [194.5]alles.
+195.06 [195.1]Im Stroh stand eine Rakete.
+196.50 [196.5]Größer als er.
+197.36 [197.4]Gebaut aus Geschenkpapier, Keksdosen und vier [199.5]Jahren Socken.
+200.19 [200.2]Daneben lag ein Buch, dick wie [201.4]ein Christstollen:
+202.03 [202.0]„Feuerwerk für Anfänger“.
+203.31 [203.3]„Du darfst nicht mit mir reden.
+204.48 [204.5]Du bist nicht gefahren.“
+205.52 [205.5]Ich zeigte ins Stroh.
+206.46 [206.5]„Deine Krone liegt da unten.“
+207.62 [207.6]Das Buch war aus der Stadtbibliothek.
+209.15 [209.1]Vor vier Jahren hätte er es [210.1]zurückgeben müssen.
+210.78 [210.8]Er hatte es zweihundertfünfzig Mal gelesen.
+212.61 [212.6]„Aber du liebst doch Weihnachten.
+213.86 [213.9]Du kriegst jeden Tag Geschenke!“
+215.21 [215.2]„Ich kriege jeden Abend dasselbe.
+216.63 [216.6]Socken.
+217.09 [217.1]Seit vier Jahren.“
+217.94 [217.9]„Ich hänge jedes Jahr eine grüne [219.3]Kugel.
+219.77 [219.8]Ich will meine Rakete an Silvester [221.2]steigen lassen.
+221.87 [221.9]Und ich will den zweiten Band.
+223.09 [223.1]Aber die Bibliothek hat zwischen den [224.4]Jahren zu.
+225.00 [225.0]Und zwischen den Jahren sind wir [225.9]seit vier Jahren.“
+226.95 [226.9]Der König war es nicht.
+227.87 [227.9]Er steckte genauso fest wie ich.
+229.44 [229.4]Aber wer war es dann?
+230.38 [230.4]„Ich helfe dir bei der Rakete.
+231.58 [231.6]Und dann finden wir das Kind [232.7]zusammen.“
+233.14 [233.1]Ich hatte keine Ahnung, dass ich [234.2]es schon gefunden hatte.
+235.25 [235.2]Wir arbeiteten drei Nächte hintereinander in [237.1]der Krippe.
+237.58 [237.6]In der letzten Nacht war die [238.5]Lunte fertig.
+239.35 [239.3]Zwei Schnüre.
+240.15 [240.2]Eine grüne zum Zünden, eine rote [241.4]zum Löschen.
+241.95 [242.0]„Nimm die grüne, Ofenhocker.“
+243.12 [243.1]Ich nahm sie.
+243.77 [243.8]Ganz sicher.
+244.47 [244.5]Jonte riss mir die Schnur aus [245.5]der Hand.
+246.05 [246.0]„Das ist die rote.“
+246.94 [246.9]Ich schaute auf die zwei Schnüre.
+248.32 [248.3]Sie sahen genau gleich aus.
+249.51 [249.5]Da hielt Jonte mir zwei Kugeln [250.9]hin.
+251.17 [251.2]Eine rote, eine grüne.
+252.35 [252.3]„Welche ist welche?“
+253.07 [253.1]Ich wusste es nicht.
+253.84 [253.8]Ich hatte es noch nie gewusst.
+255.13 [255.1]Auf dem Heimweg sah ich meine [256.2]Stadt zum ersten Mal richtig.
+257.62 [257.6]Und meine Stadt hatte mich angelogen.
+259.12 [259.1]Ich dachte, die Ampel am Markt [260.3]leuchtet immer gleich.
+261.26 [261.3]Ich bin vier Jahre lang bei [262.2]Rot rübergegangen.
+263.12 [263.1]Die Nase von dem dicken Rentier [264.4]ist gar nicht braun.
+265.35 [265.3]Sie ist knallrot.
+266.35 [266.4]Den Wunschzettel vom Weihnachtsmann hat Jonte [267.9]mir vorgelesen.
+268.81 [268.8]Rote Schrift auf grünem Papier.
+270.17 [270.2]Da stand:
+270.51 [270.5]„Urlaub“.
+271.24 [271.2]Und mein Helm ist nicht grau.
+272.21 [272.2]Er ist rosa.
+273.03 [273.0]Darüber wollte ich lieber nicht nachdenken.
+274.56 [274.6]Denn vor mir stand der große [275.6]Baum.
+276.07 [276.1]Im Mondlicht, voller ausgepackter Kugeln vom [278.1]letzten Jahr.
+278.68 [278.7]Ich musste nie hinschauen.
+279.68 [279.7]Ich wusste, wo meine hängt.
+280.57 [280.6]Ich nahm Jontes rote Schnur und [282.0]hielt sie an jede Kugel.
+282.92 [282.9]Eine nach der anderen.
+283.74 [283.7]Alle anders.
+284.45 [284.4]Dann an die unterste.
+285.45 [285.4]Am untersten Ast.
+286.29 [286.3]Da hänge ich meine hin, seit [287.3]ich fünf bin.
+287.90 [287.9]Aus der Kiste ganz links, weil [289.3]ich klein war und nur an [290.4]die rankam.
+290.91 [290.9]Und weil ich immer der Erste [291.7]bin, konnte ich nie schauen, aus [292.9]welcher Kiste die anderen nehmen.
+294.09 [294.1]Genau gleich.
+294.80 [294.8]Ich war es.
+295.48 [295.5]Vier Jahre lang war ich das [296.8]unbekannte Kind.
+297.93 [297.9]Sie haben mir einen Schneemann gebaut.
+299.23 [299.2]Er hat kein Gesicht, weil nie [300.4]jemand auf die Idee kam, mich [301.6]anzuschauen.
+302.26 [302.3]Und am selben Abend wurde es [303.4]noch schlimmer.
+304.03 [304.0]Unsere Küche war voller müder Eltern.
+305.87 [305.9]Meine Mama ist ihre Anführerin.
+307.12 [307.1]Sie hat keinen Tee mehr ausgetrunken, [308.9]seit ich fünf bin.
+309.76 [309.8]Sie wussten jetzt, wer es war:
+310.98 [311.0]der Graf-Junge.
+311.57 [311.6]Logisch.
+312.14 [312.1]Er trägt eine Krone und kriegt [313.3]jeden Tag Geschenke.
+314.44 [314.4]Deshalb sollte Jonte schon am nächsten [315.8]Morgen zu seinem Onkel nach Sonnhausen, [317.4]wo immer August ist.
+318.44 [318.4]„Nur bis zur Abstimmung.
+319.54 [319.5]Damit es fair ist“, sagte Mama.
+321.14 [321.1]Ich rannte zum Rodelberg.
+322.20 [322.2]Jonte packte schon.
+323.19 [323.2]Er besitzt genau einen Schal.
+324.57 [324.6]„Sag ihnen, dass du es nicht [325.5]warst!“
+325.99 [326.0]Er faltete den Schal.
+327.05 [327.0]„Könige diskutieren nicht.“
+328.25 [328.3]Ich konnte nicht schlafen.
+329.23 [329.2]Ich hätte einfach nichts sagen können.
+330.35 [330.3]Jemand anderen meine Kugel aussuchen lassen, [332.2]und niemand hätte es je erfahren.
+333.39 [333.4]Denn wenn ich es zugebe, hasst [334.9]mich die ganze Stadt.
+335.74 [335.7]Wegen mir gab es vier Jahre [336.8]lang Socken, „Stille Nacht“ und einen [338.3]Weihnachtsmann auf dem Dach.
+339.66 [339.7]Aber wenn ich schweige, ist Jonte [341.0]das Kind, das man dafür weggeschickt [342.5]hat.
+342.86 [342.9]Und seine Rakete steigt nie.
+344.37 [344.4]Ich wollte Silvester mehr als alles [345.8]auf der Welt.
+346.35 [346.3]Aber nicht so.
+347.02 [347.0]Und bis zu Jontes Zug waren [348.2]es noch genau zwölf Stunden.
+349.22 [349.2]Am Morgen war die ganze Stadt [350.3]am Rodelberg, um den König zu [351.8]verabschieden.
+352.44 [352.4]Einem Kind mit rosa Fahrradhelm hört [353.9]keiner zu.
+354.48 [354.5]Also ging ich an den einzigen [355.6]Ort, auf den alle schauen.
+356.52 [356.5]Einunddreißig Stufen aus Eis.
+358.15 [358.1]Eins, zwei, drei.
+359.29 [359.3]Persönlicher Rekord.
+360.27 [360.3]Vier.
+360.51 [360.5]Bei elf fiel ein Eiszapfen direkt [362.2]auf meinen Kopf.
+363.08 [363.1]Zum ersten Mal hat mein Helm [363.9]etwas getan.
+364.40 [364.4]Einunddreißig.
+365.41 [365.4]Von oben sieht man alles.
+366.62 [366.6]Die schiefen Tannen, den Traktor mit [367.9]dem Schlitten, den großen Baum.
+369.01 [369.0]Und die ganze Stadt, die zu [370.1]mir hochschaut.
+370.75 [370.8]Ganz unten stand schon Jontes Onkel [372.5]mit dem Koffer.
+373.24 [373.2]„Es war nicht Jonte.
+374.21 [374.2]Ich war's.
+374.82 [374.8]Ich habe die rote Kugel aufgehängt.
+376.23 [376.2]Ich kann Rot und Grün nicht [377.3]unterscheiden.
+377.99 [378.0]Ich wusste es nicht.“
+378.92 [378.9]Von der Schanze läuft man nicht [379.9]runter.
+380.42 [380.4]So ist das Gesetz.
+381.41 [381.4]Also setzte ich mich auf den [382.5]Schlitten, kniff die Augen zu und [383.6]fuhr los.
+384.19 [384.2]Es war die kürzeste Fahrt in [385.4]der Geschichte des Rodelbergs.
+386.50 [386.5]Nach zwei Metern steckte ich wieder [387.8]im Schnee.
+388.26 [388.3]Wie eine Karotte.
+389.24 [389.2]Mit rosa Helm.
+390.05 [390.0]Keiner sagte etwas.
+391.08 [391.1]Dann jubelte die Hälfte der Kinder.
+392.53 [392.5]Und dann verstanden sie, was jetzt [393.7]kommen würde.
+394.37 [394.4]Lotta ist fünf.
+395.25 [395.3]Sie hat noch nie eine Rakete [396.2]gesehen.
+396.61 [396.6]Sie rief:
+397.07 [397.1]„Mach's nicht, Ofenhocker!“
+397.89 [397.9]Meiner Mama fiel die erste Tasse [399.2]Tee runter, die sie je ausgetrunken [400.6]hätte.
+400.96 [401.0]Und Jonte packte seinen Schal wieder [402.2]aus.
+402.69 [402.7]Er schaute mich lange an.
+403.83 [403.8]„Vier Jahre, Ofenhocker.“
+405.08 [405.1]„Ich weiß.“
+405.78 [405.8]„Gut, dass ich die Rakete hatte.“
+407.09 [407.1]An Heiligabend stand ich als Erster [408.4]in der Schlange.
+409.00 [409.0]Jonte stand direkt hinter mir.
+410.39 [410.4]Er sagte nichts.
+411.24 [411.2]Er nickte nur, als ich die [412.3]richtige Kugel nahm.
+413.18 [413.2]Ich hängte sie an den untersten [414.3]Ast.
+414.67 [414.7]Aber eine Frage blieb.
+415.64 [415.6]Jetzt, wo jeder wusste, wie leicht [417.2]man das unbekannte Kind sein kann:
+418.54 [418.5]Würde wirklich jeder Grün nehmen?
+419.65 [419.7]Hundertneunundfünfzig Kinder kamen nach mir.
+421.80 [421.8]Und jedes einzelne blieb kurz vor [423.1]der roten Kiste stehen.
+424.10 [424.1]Um Mitternacht packte der Bürgermeister aus.
+425.88 [425.9]Eine Kugel nach der anderen.
+426.96 [427.0]Keine war rot.
+427.61 [427.6]Alle wollten, dass es ein unbekanntes [429.0]Kind gibt.
+429.55 [429.6]Aber keiner wollte es sein.
+430.81 [430.8]Grün:
+431.09 [431.1]hundertsechzig.
+431.97 [432.0]Rot:
+432.40 [432.4]keine.
+432.77 [432.8]Dann rief der Bürgermeister einen neuen [434.0]Satz:
+434.50 [434.5]„Frohes neues Jahr!“
+435.52 [435.5]Und dann zündete Jonte die grüne [437.0]Schnur.
+437.45 [437.5]Die erste Rakete seit vier Jahren [438.8]schoss über den Marktplatz.
+439.78 [439.8]Jeder Tannenbaum in der Stadt ließ [441.3]auf einmal seine Kugeln los.
+442.49 [442.5]Und der Weihnachtsmann wachte auf dem [443.5]Rathausdach auf, lächelte und packte seinen [445.3]Koffer.
+445.76 [445.8]Ich habe mein erstes Feuerwerk gesehen.
+447.34 [447.3]Nicht in allen Farben.
+448.35 [448.4]Aber es war das schönste auf [449.5]der Welt.
+450.05 [450.0]Jonte brachte sein Buch selbst zur [451.4]Bibliothek.
+452.09 [452.1]Die Bibliothekarin rechnete die Strafe aus:
+453.87 [453.9]hundertdreiundvierzig Euro.
+455.38 [455.4]Dann musste sie sich hinlegen.
+456.49 [456.5]Der Feuerwerksfabrikant hat bezahlt.
+457.87 [457.9]Er hatte in einer Nacht vier [458.9]Jahre Raketen verkauft.
+459.99 [460.0]Er meinte, das sei das Mindeste.
+461.40 [461.4]Jonte bekam den zweiten Band:
+462.88 [462.9]„Feuerwerk für Profis“.
+464.32 [464.3]Und ich trage immer noch meinen [465.4]rosa Helm.
+466.14 [466.1]Man weiß ja nie.
+466.90 [466.9]Geh zurück zum allerersten Bild.
+468.55 [468.5]Schau auf den untersten Ast.
+469.55 [469.6]Du konntest die rote Kugel sehen.
+470.91 [470.9]Ich nicht.
+471.51 [471.5]Jetzt ist Juli.
+472.43 [472.4]Und am Baum im Rathaus hängt [473.5]schon wieder eine einzige rote Kugel.
+474.89 [474.9]Meine ist es nicht.
+475.82 [475.8]Ich habe Jonte zweimal nachschauen lassen.
+477.54 [477.5]Aber auf dem Rathausdach liegt schon [478.9]wieder ein Mann mit weißem Bart.
+480.30 [480.3]Diesmal in Badehose.
