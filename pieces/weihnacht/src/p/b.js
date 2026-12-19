@@ -53,7 +53,7 @@ shot(82.64, 'C', null, L => { kuSet(); put(theo, KUX, 0, -2, 0); actuar(theo, 0,
 shot(84.23, 'Z', null, L => { kuSet(); put(theo, KUX - 9.5, 0, -9, .35); actuar(theo, 0, [[0, GEST.hug_self]], { T: L.T, extra: shiver(L.T, 2) }); cara(theo, L.T, { expr: 'worried', mouth: 'grimace' }); onBody(theo, 11, .3, .12, 42, L.k, 9); }, [[.1, 'teeth_chatter', .9], [.5, 'fire_crackle', .6]]);
 // 73 «Ich habe Angst vor Eiszapfen, vor» Theo bajo el alero del puesto: carámbanos afilados encima
 shot(85.82, 'S', null, L => { stSet({ day: true, c: V(32, 0, 20) }); put(theo, 27.5, 0, 24, .9); actuar(theo, 0, [[0, GEST.cower]], { T: L.T }); cara(theo, L.T, { expr: 'shock', mouth: 'o' });
-  ICIC.forEach((c, i) => show(c, 26.6 + i * 1.3, 7.2, 23 + i * .3, 0, 1.2)); cm([16, 5, 36, 27, 5, 23.6, 46], [17, 5, 35, 27, 5, 23.6, 44], L.k); }, [[.2, 'ice_creak', .8]]);
+  ICIC.forEach((c, i) => show(c, 26.6 + i * 1.3, 7.2, 23 + i * .3, 0, 1.2)); cm([30, 5, 37, 27, 5, 23.6, 46], [29.6, 5, 36, 27, 5, 23.6, 44], L.k); }, [[.2, 'ice_creak', .8]]);
 // 74 «Schneebällen» una bola de nieve se estrella en el casco de Theo
 shot(87.2, 'C', 'punch', L => { stSet({ day: true, c: V(0, 0, 40) }); put(theo, 0, 0, 40, .4); const k = clamp(L.lt / .25); actuar(theo, 0, [[0, {}], [.22, GEST.recoil]], { T: L.T }); cara(theo, L.T, { expr: k < 1 ? 'neutral' : 'shock', mouth: 'o' });
   if (k < 1) show(SBALL, lerp(10, .2, k), lerp(5, 5.6, k), lerp(44, 40, k)); else dust(hp(theo).add(V(0, 1, 0)), L.t0 + .25, L.T, 10, .5); onFace(theo, 7, 0, .8, 40, L.k); }, [[.22, 'snowball_hit', 1]]);

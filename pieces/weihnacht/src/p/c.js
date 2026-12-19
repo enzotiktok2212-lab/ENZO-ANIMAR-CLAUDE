@@ -69,13 +69,13 @@ shot(150.61, 'F', null, L => { rbSet(); const k = clamp(L.lt / .9), s0 = RB.STEP
 shot(151.6, 'C', 'punch', L => { rbSet(); put(theo, RB.STEPS[0].x, RB.hgt(36), 36, PI); theo.root.rotation.order = 'YXZ'; theo.root.rotation.x = -1.5; theo.root.position.y += .5; actuar(theo, 0, [[0, { aLx: 2.4, aRx: 2.4 }]], { T: L.T, weight: false }); cara(theo, L.T, { expr: 'tired', mouth: 'grimace' }); dust(V(RB.STEPS[0].x, 0, 36), L.t0, L.T, 10, .9);
   cm([RB.STEPS[0].x + 10, RB.hgt(36) + 5, 44, RB.STEPS[0].x, RB.hgt(36) + 1, 36, 42], [RB.STEPS[0].x + 9, RB.hgt(36) + 4.6, 43, RB.STEPS[0].x, RB.hgt(36) + 1, 36, 40], L.k); }, [[0, 'thud', 1], [.2, 'helmet_bonk', .8]]);
 // al pie: Jonte junto al montón de nieve con su corte; Theo se acerca
-const BOT = V(RBX + 16, 0, 38);
+const BOT = V(RBX + 26, 0, 34);
 // 133 «„Entschuldigung, Eure Majestät.“» Theo hace una reverencia torpe ante Jonte
 shot(152.36, 'W', null, L => { rbSet({ c: BOT }); put(jonte, BOT.x, RB.hgt(BOT.z), BOT.z, 0); actuar(jonte, 0, [[0, GEST.cross]], { T: L.T }); cara(jonte, L.T, { expr: 'smug' }); put(theo, BOT.x, RB.hgt(BOT.z + 5), BOT.z + 5, PI); actuar(theo, 0, [[0, { lean: .5, headX: .2, aLx: .3, aRx: .3 }]], { T: L.T }); talk(theo, L.T, L.t0, L.t1, 'worried');
   crowdAt(L, BOT.x, BOT.z, 8, 7, 13, 12, { mode: 'idle', full: true, avoid: [[BOT.x, BOT.z], [BOT.x, BOT.z + 5]], face: V(BOT.x, 3, BOT.z + 2) }); cm([BOT.x + 9, 5, BOT.z + 6, BOT.x, 3.5, BOT.z + 2.5, 44], [BOT.x + 8, 5, BOT.z + 5, BOT.x, 3.5, BOT.z + 2.5, 42], L.k); }, [[.1, 'shuffle', .6]]);
 // 134 «Jonte schaute über meinen Helm hinweg.» cámara baja tras Theo: Jonte mira por encima de él, aburrido
 shot(153.9, 'Z', null, L => { rbSet({ c: BOT }); put(jonte, BOT.x, RB.hgt(BOT.z), BOT.z, 0); actuar(jonte, 0, [[0, { ...GEST.cross, headX: -.25, headY: .3 }]], { T: L.T }); cara(jonte, L.T, { expr: 'tired' }); put(theo, BOT.x, RB.hgt(BOT.z + 3.5), BOT.z + 3.5, PI); cara(theo, L.T, { expr: 'worried' });
-  cm([BOT.x - .8, 3.2, BOT.z + 8, BOT.x, 5.2, BOT.z, 44], [BOT.x - .6, 3.4, BOT.z + 7, BOT.x, 5.4, BOT.z, 42], L.k); }, [[.2, 'wind_soft', .6]]);
+  cm([BOT.x - 2.6, 3.4, BOT.z + 9, BOT.x, 5.2, BOT.z, 44], [BOT.x - 2.4, 3.6, BOT.z + 8.4, BOT.x, 5.4, BOT.z, 42], L.k); }, [[.2, 'wind_soft', .6]]);
 // 135 «„Könige diskutieren nicht.“» Jonte se da la vuelta con la bufanda al viento
 shot(155.97, 'C', null, L => { rbSet({ c: BOT }); put(jonte, BOT.x, RB.hgt(BOT.z), BOT.z, lerp(0, PI * .8, easeInOut(clamp((L.lt - .7) / .5)))); actuar(jonte, 0, [[0, GEST.cross]], { T: L.T }); talk(jonte, L.T, L.t0, L.t1, 'smug'); onFace(jonte, 6, 0, 0, 40, L.k); }, [[.7, 'cloth_whip', .8]]);
 // 136 «Und bevor ich noch etwas sagen» Theo abre la boca, levanta un dedo
@@ -182,7 +182,7 @@ shot(200.19, 'W', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCH
 const STOLLEN = P_(new THREE.Group()); { const b = cyl(1, 1, 3.4, mat(0xd8a868, { roughness: .8 }), 16, STOLLEN, 0, .7, 0); b.rotation.z = PI / 2; b.scale.set(1, .7, 1); const s = cyl(1.02, 1.02, 3.42, mat(0xffffff, { roughness: 1 }), 16, STOLLEN, 0, .78, 0); s.rotation.z = PI / 2; s.scale.set(1, .7, 1); s.material.transparent = true; s.material.opacity = .85; }
 shot(201.4, 'C', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCHP(); show(BUCH, b.x, b.y, b.z, KRY + .3, 1.5).rotation.x = -PI / 2; const s = kp(4.4, 0, .8); show(STOLLEN, s.x, 0, s.z, KRY, .7); kcam(L, [3.6, 3, 4.6, 3.4, .5, .6, 40], [3.6, 2.8, 4.2, 3.4, .5, .6, 38]); badge('tag', '= CHRISTSTOLLEN', W / 2, H * .2, clamp((L.lt - .1) / .3)); }, [[.1, 'ding', .5]]);
 // 179 «„Feuerwerk für Anfänger“.» la portada en primer plano
-shot(202.03, 'Z', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCHP(); show(BUCH, b.x, b.y + 1.6, b.z, KRY, 1.5).rotation.x = -.2; kcam(L, [2.6, 2.2, 3.8, 2.6, 1.9, .6, 38], [2.6, 2.1, 3.4, 2.6, 1.9, .6, 36]); }, [[.1, 'page_turn', .7]]);
+shot(202.03, 'Z', null, L => { krNight({ tl: 22, lx: -1, lz: 3 }); const b = BUCHP(); show(BUCH, b.x, b.y + 1.6, b.z, KRY, 1.5).rotation.x = -.2; kcam(L, [2.6, 2.2, 3.8, 2.6, 1.9, .6, 38], [2.6, 2.1, 3.4, 2.6, 1.9, .6, 36]); }, [[.1, 'page_turn', .7]]);
 // 180 «„Du darfst nicht mit mir reden.» Jonte se gira de golpe con la linterna, enfadado
 shot(203.31, 'F', null, L => { krNight({ tl: 50 }); jonte.props.crown.visible = false; kput(jonte, -1, -.6, lerp(PI * .8, 0, easeOut(clamp(L.lt / .3))), 0); actuar(jonte, 0, [[0, { aRx: 1.5, aRe: .2 }]], { T: L.T }); talk(jonte, L.T, L.t0, L.t1, 'angry'); inHand(LAMPE, jonte, 'R', [0, -.1, .4], 1);
   const h = hp(jonte); cm([h.x + Math.sin(KRY) * 6, h.y + .4, h.z + Math.cos(KRY) * 6, h.x, h.y - .2, h.z, 40], [h.x + Math.sin(KRY) * 5.4, h.y + .4, h.z + Math.cos(KRY) * 5.4, h.x, h.y - .2, h.z, 38], L.k); }, [[.05, 'cloth_whip', .8]]);
@@ -193,13 +193,13 @@ shot(205.52, 'S', null, L => { krNight({ tl: 50 }); kput(theo, 1, 3, PI, 0); act
 // 183 «„Deine Krone liegt da unten.“» la corona de oro tirada en la paja; Jonte la mira y se pone rojo
 shot(206.46, 'Z', null, L => { krNight({ tl: 50 }); const p = kp(0, .3, 1.4); show(KRONE, p.x, .3, p.z, .4, 1); KRONE.rotation.z = .5; kcam(L, [0, 2.4, 4.4, 0, .4, 1.4, 38], [0, 2.2, 4, 0, .4, 1.4, 36]); }, [[.1, 'metal_ting', .9]]);
 // 184 «Das Buch war aus der Stadtbibliothek.» el sello azul de la Stadtbibliothek dentro de la tapa
-shot(207.62, 'C', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCHP(); show(STAMP, b.x, 1.8, b.z, KRY, 1); kcam(L, [2.6, 2, 3.6, 2.6, 1.8, .6, 38], [2.6, 1.9, 3.2, 2.6, 1.8, .6, 36]); }, [[.1, 'stamp', 1]]);
+shot(207.62, 'C', null, L => { krNight({ tl: 22, lx: -1, lz: 3 }); const b = BUCHP(); show(STAMP, b.x, 1.8, b.z, KRY, 1); kcam(L, [2.6, 2, 3.6, 2.6, 1.8, .6, 38], [2.6, 1.9, 3.2, 2.6, 1.8, .6, 36]); }, [[.1, 'stamp', 1]]);
 // 185 «Vor vier Jahren hätte er es» la fecha de devolución: 6. JANUAR — hace 4 años
-shot(209.12, 'Z', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCHP(); show(STAMP, b.x, 1.8, b.z, KRY, 1); kcam(L, [2.6, 1.6, 2.4, 2.6, 1.6, .6, 34], [2.6, 1.6, 2.1, 2.6, 1.6, .6, 32]); badge('red', 'VOR 4 JAHREN', W / 2, H * .22, clamp((L.lt - .1) / .3)); }, [[.1, 'clock_tick', .7]]);
+shot(209.12, 'Z', null, L => { krNight({ tl: 22, lx: -1, lz: 3 }); const b = BUCHP(); show(STAMP, b.x, 1.8, b.z, KRY, 1); kcam(L, [2.6, 1.6, 2.4, 2.6, 1.6, .6, 34], [2.6, 1.6, 2.1, 2.6, 1.6, .6, 32]); badge('red', 'VOR 4 JAHREN', W / 2, H * .22, clamp((L.lt - .1) / .3)); }, [[.1, 'clock_tick', .7]]);
 // 186 «zurückgeben müssen.» Jonte encoge los hombros con el libro bajo el brazo
 shot(210.12, 'W', null, L => { krNight({ tl: 50 }); jonte.props.crown.visible = false; kput(jonte, -1, -.6, 0, 0); actuar(jonte, 0, [[0, GEST.shrug]], { T: L.T }); cara(jonte, L.T, { expr: 'sad' }); onBody(jonte, 10, 0, .12, 42, L.k, 8.6); }, [[.2, 'shrug', .6]]);
 // 187 «Er hatte es zweihundertfünfzig Mal gelesen.» las páginas pasan solas, gastadas: 250
-shot(210.78, 'S', null, L => { krNight({ tl: 50, lx: 2, lz: 2 }); const b = BUCHP(); show(BUCH, b.x, b.y + 1.4, b.z, KRY + Math.sin(L.T * 20) * .1, 1.5).rotation.x = -.3; kcam(L, [2.6, 3, 3.6, 2.6, 1.6, .6, 40], [2.6, 2.8, 3.2, 2.6, 1.6, .6, 38]); badge('gold', '250×', W / 2, H * .2, clamp((L.lt - .2) / .3)); }, [[.05, 'page_flip_fast', 1]]);
+shot(210.78, 'S', null, L => { krNight({ tl: 22, lx: -1, lz: 3 }); const b = BUCHP(); show(BUCH, b.x, b.y + 1.4, b.z, KRY + Math.sin(L.T * 20) * .1, 1.5).rotation.x = -.3; kcam(L, [2.6, 3, 3.6, 2.6, 1.6, .6, 40], [2.6, 2.8, 3.2, 2.6, 1.6, .6, 38]); badge('gold', '250×', W / 2, H * .2, clamp((L.lt - .2) / .3)); }, [[.05, 'page_flip_fast', 1]]);
 // 188 «„Aber du liebst doch Weihnachten.» Theo confundido
 shot(212.61, 'C', null, L => { krNight({ tl: 40, lx: 1, lz: 3 }); kput(theo, 1, 3, PI, 0); actuar(theo, 0, [[0, GEST.shrug]], { T: L.T }); talk(theo, L.T, L.t0, L.t1, 'confused'); const h = hp(theo); cm([h.x - Math.sin(KRY) * 5.6, h.y + .4, h.z - Math.cos(KRY) * 5.6, h.x, h.y - .2, h.z, 40], [h.x - Math.sin(KRY) * 5, h.y + .4, h.z - Math.cos(KRY) * 5, h.x, h.y - .2, h.z, 38], L.k); }, [[.1, 'hmm', .5]]);
 // 189 «Du kriegst jeden Tag Geschenke!“» Theo abre los brazos

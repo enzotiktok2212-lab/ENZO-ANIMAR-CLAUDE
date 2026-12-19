@@ -61,7 +61,7 @@ shot(259.12, 'C', null, L => { stSet({ night: true, c: V(-22, 0, 44) }); AMPEL.s
 // 235 «leuchtet immer gleich.» vista de Theo: rojo, ámbar y verde parecen la misma luz
 shot(260.3, 'F', null, L => { stSet({ night: true, c: V(-22, 0, 44) }); pov(); AMPEL.set(Math.floor(L.lt * 3) % 2 ? 'g' : 'r'); cm([-19, 9, 50, -22, 9.4, 44, 36], [-19.4, 9, 49.4, -22, 9.4, 44, 34], L.k); }, [[.1, 'traffic_beep', .7], [.4, 'traffic_beep', .7]]);
 // 236 «Ich bin vier Jahre lang bei» recuerdo: Theo cruza tan tranquilo y el tractor frena en seco, tocando el claxon
-shot(261.26, 'W', null, L => { stSet({ day: true, c: V(-22, 0, 48) }); sepia(.4); AMPEL.set('r'); walk(theo, L, -28, 50, PI / 2, 2, 0, 'happy'); show(TRAKTOR, -16, 0, lerp(30, 38, easeOut(clamp(L.lt / .6))), 0); cm([-24, 9, 72, -22, 3, 46, 50], [-24, 9, 70, -22, 3, 46, 48], L.k); }, [[.2, 'tractor_horn', 1], [.4, 'brakes', .9]]);
+shot(261.26, 'W', null, L => { stSet({ day: true, c: V(-22, 0, 48) }); sepia(.4); AMPEL.set('r'); walk(theo, L, -28, 50, PI / 2, 2, 0, 'happy'); show(TRAKTOR, -16, 0, lerp(30, 38, easeOut(clamp(L.lt / .6))), 0); cm([-24, 9, 55, -22, 3, 44, 50], [-24, 9, 54, -22, 3, 44, 48], L.k); }, [[.2, 'tractor_horn', 1], [.4, 'brakes', .9]]);
 // 237 «Rot rübergegangen.» el semáforo en rojo en primer plano y Theo detrás, culpable
 shot(262.2, 'C', null, L => { stSet({ night: true, c: V(-22, 0, 44) }); AMPEL.set('r'); put(theo, -21, 0, 40, .3); cara(theo, L.T, { expr: 'worried', mouth: 'grimace' }); actuar(theo, 0, [[0, GEST.hands_face]], { T: L.T }); cm([-23, 9, 50, -21.5, 6, 40, 42], [-23.2, 9, 49, -21.5, 6, 40, 40], L.k); }, [[.1, 'oops', .7]]);
 // 238 «Die Nase von dem dicken Rentier» el reno gordo de cara

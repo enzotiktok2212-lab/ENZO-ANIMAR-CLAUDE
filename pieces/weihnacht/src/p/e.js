@@ -22,7 +22,7 @@ shot(355.6, 'R', null, L => { rbSet(); cm([RBX + 8, RB.hgt(-30) + 4, -30, RBX, R
 // 325 «Einunddreißig Stufen aus Eis.» Theo pone el pie en el primer escalón; la gente se gira
 shot(356.52, 'W', 'slow', L => { rbSet(); climb(L, 1); hillCrowd(L, 16, { mode: 'point' }); const s = STEP(1); cm([s.x + 10, s.y + 6, s.z + 16, s.x, s.y + 3, s.z - 6, 48], [s.x + 6, s.y + 4, s.z + 10, s.x, s.y + 3, s.z - 6, 44], L.k, easeIn); badge('cyan', '31', W * .78, H * .26, clamp((L.lt - .3) / .3)); }, [[.1, 'crowd_gasp', .7]]);
 // 326 «Eins, zwei, drei.» sube rápido: 1, 2, 3
-shot(358.15, 'S', null, L => { rbSet(); const n = 1 + Math.floor(clamp(L.k) * 2.99); const s = climb(L, n); onBody(theo, 10, .4, .12, 42, L.k, 9); badge('cyan', String(n), W * .78, H * .3, 1); }, [[.05, 'step_ice', .8], [.4, 'step_ice', .8], [.75, 'step_ice', .8]]);
+shot(358.15, 'S', null, L => { rbSet(); const n = 1 + Math.floor(clamp(L.k) * 2.99); const s = climb(L, n); onBody(theo, 10, -.5, .12, 42, L.k, 9); badge('cyan', String(n), W * .78, H * .3, 1); }, [[.05, 'step_ice', .8], [.4, 'step_ice', .8], [.75, 'step_ice', .8]]);
 // 327 «Persönlicher Rekord.» Theo se para, sorprendido de sí mismo, sonríe
 shot(359.29, 'C', null, L => { rbSet(); climb(L, 3, { expr: 'happy', mouth: 'open_smile' }); onFace(theo, 5.6, .3, 0, 40, L.k); badge('gold', 'REKORD!', W / 2, H * .2, clamp(L.lt / .3)); }, [[.1, 'ding_good', .7]]);
 // 328 «Vier.»
@@ -40,9 +40,9 @@ shot(364.4, 'R', null, L => { rbSet(); const p = TOP(); put(theo, p.x - 2, p.y, 
 // 334 «Von oben sieht man alles.» desde la Schanze: el pueblo entero, nevado, al fondo
 shot(365.41, 'W', null, L => { rbSet(); const p = TOP(); cm([p.x - 2, p.y + 4, p.z + 6, p.x, p.y - 20, p.z + 120, 56], [p.x - 2, p.y + 5, p.z + 8, p.x, p.y - 20, p.z + 120, 54], L.k); }, [[.1, 'wind_howl', .8]]);
 // 335 «Die schiefen Tannen, den Traktor mit» abajo, los abetos torcidos y el tractor con el trineo
-shot(366.62, 'S', null, L => { stSet({ day: true }); show(TRAKTOR, -6, 0, 38, PI / 2); cm([-40, 80, 110, -20, 4, 20, 50], [-36, 78, 104, -16, 4, 20, 48], L.k); }, [[.1, 'tractor', .5]]);
+shot(366.62, 'S', null, L => { stSet({ day: true }); show(TRAKTOR, -6, 0, 38, PI / 2); cm([-30, 90, 70, -20, 4, 20, 50], [-28, 88, 66, -16, 4, 20, 48], L.k); }, [[.1, 'tractor', .5]]);
 // 336 «dem Schlitten, den großen Baum.» el gran árbol visto desde arriba
-shot(367.92, 'Z', null, L => { stSet({ day: true }); cm([30, 60, 80, 0, 14, 0, 50], [26, 58, 74, 0, 14, 0, 48], L.k); }, [[.1, 'chime', .5]]);
+shot(367.92, 'Z', null, L => { stSet({ day: true }); cm([24, 70, 50, 0, 14, 0, 50], [22, 68, 46, 0, 14, 0, 48], L.k); }, [[.1, 'chime', .5]]);
 // 337 «Und die ganze Stadt, die zu» la multitud desde arriba, mirando hacia él
 shot(369.01, 'C', null, L => { rbSet(); hillCrowd(L, 30, { mode: 'idle' }); const p = TOP(); cm([p.x, p.y + 8, p.z + 6, RBX, 0, 44, 50], [p.x, p.y + 7, p.z + 8, RBX, 0, 44, 46], L.k); }, [[.1, 'crowd_murmur', .6]]);
 // 338 «mir hochschaut.» primeros planos de caras mirando arriba
@@ -67,7 +67,7 @@ shot(377.99, 'C', null, L => { rbSet({ c: V(RBX, 0, 46) }); put(mama, RBX, 0, 46
 // 347 «Von der Schanze läuft man nicht» Theo mira la rampa empinada
 shot(378.92, 'Z', 'slow', L => { rbSet(); const p = TOP(); put(theo, p.x, p.y, p.z + 4, 0); actuar(theo, 0, [[0, { headX: .5 }]], { T: L.T, extra: shiver(L.T, 2) }); cara(theo, L.T, { expr: 'worried', mouth: 'grimace' }); cm([p.x, p.y + 7, p.z - 2, p.x, 0, p.z + 60, 50], [p.x, p.y + 5, p.z + 2, p.x, 0, p.z + 60, 42], L.k, easeIn); }, [[.1, 'gulp', .8]]);
 // 348 «runter.»
-shot(379.92, 'C', null, L => { rbSet(); cm([RBX + 2, RB.hgt(-50) + 3, -50, RBX, 0, 50, 52], [RBX + 2, RB.hgt(-48) + 3, -48, RBX, 0, 50, 50], L.k); }, [[.1, 'wind_howl', .7]]);
+shot(379.92, 'C', null, L => { rbSet(); cm([RBX + 3, RB.hgt(-48) + 7, -48, RBX, 0, 50, 52], [RBX + 3, RB.hgt(-46) + 7, -46, RBX, 0, 50, 50], L.k); }, [[.1, 'wind_howl', .7]]);
 // 349 «So ist das Gesetz.» el pergamino del GESETZ
 shot(380.42, 'F', null, L => { rbSet({ c: V(RBX + 10, 0, 40) }); show(GESETZ, RBX + 10, 5, 40, -.2); cm([RBX + 11.4, 5, 47, RBX + 10, 5, 40, 40], [RBX + 11.2, 5, 46, RBX + 10, 5, 40, 38], L.k); }, [[.1, 'paper_unroll', .7]]);
 // 350 «Also setzte ich mich auf den» Theo se sienta en el trineo, al borde de la rampa
@@ -160,7 +160,7 @@ shot(421.8, 'C', null, L => { stSet({ c: V(9, 0, 15) }); const c = KIDS[3]; put(
 shot(423.1, 'W', null, L => { stSet({ c: V(9, 0, 15) }); const c = KIDS[3]; const k = clamp(L.lt / .6); put(c, lerp(6.2, 12.2, easeInOut(k)), 0, 18.6, PI); actuar(c, 0, [[0, k < 1 ? walkP(L.T, 1) : GEST.reach]], { T: L.T }); cara(c, L.T, { expr: 'happy' }); cm([9, 6, 28, 9, 3, 16, 44], [9, 6, 27, 9, 3, 16, 42], L.k); }, [[.3, 'footsteps_snow', .6], [.7, 'glass_clink', .7]]);
 // 391 «Um Mitternacht packte der Bürgermeister aus.» medianoche: el alcalde desenvuelve, la plaza en silencio
 shot(424.1, 'Z', null, L => { stSet({ night: true }); BAUM.set('wrapped', { wrapFrom: 1 }); ST.RH.setClock(0, 0, 1); put(mayor, -2, 0, 14, PI - .3); actuar(mayor, 0, [[0, { aRx: 1.9, aRe: .6, aLx: 1.6, aLe: .9, headX: -.3 }]], { T: L.T }); cara(mayor, L.T, { expr: 'determined' }); treeCrowd(L, 16, 2, { r0: 22, r1: 34, mode: 'idle', expr: 'worried' });
-  onBody(mayor, 18, .8, .2, 44, L.k, 16); }, [[.05, 'clock_bell', 1], [.4, 'paper_tear', .8]]);
+  cm([8, 7, 34, -2, 4, 14, 46], [7, 7, 32, -2, 4, 14, 44], L.k); }, [[.05, 'clock_bell', 1], [.4, 'paper_tear', .8]]);
 // 392 «Eine Kugel nach der anderen.» montaje: verde, verde, verde
 shot(425.88, 'S', null, L => { stSet({ night: true }); const n = Math.floor(L.k * 4); BAUM.set('wrapped', { wrapFrom: 20 + n * 40 }); const y = [6, 12, 18, 24][Math.min(3, n)]; cm([6, y, 30 - y * .5, 0, y, 0, 40], [6, y, 28 - y * .5, 0, y, 0, 38], L.k); badge('green', '✔', W / 2, H * .22, 1); }, [[.1, 'paper_tear', .8], [.4, 'paper_tear', .7], [.7, 'paper_tear', .6]]);
 // 393 «Keine war rot.» la rama más baja: la bola de Theo, verde
@@ -196,7 +196,7 @@ shot(439.78, 'W', null, L => { stSet({ night: true }); BAUM.set('green'); BAUM.f
 // 407 «auf einmal seine Kugeln los.» las bolas rebotan por la nieve, los niños saltan entre ellas
 shot(441.3, 'S', null, L => { stSet({ night: true }); BAUM.set('green'); BAUM.fall(1, L.T); treeCrowd(L, 10, 4, { mode: 'cheer' }); cm([10, 5, 26, 0, 1, 10, 46], [9, 5, 25, 0, 1, 10, 44], L.k); }, [[.1, 'glass_bounce', .9], [.4, 'kids_laugh', .8]]);
 // 408 «Und der Weihnachtsmann wachte auf dem» Papá Noel abre los ojos en el balcón con los fuegos de fondo
-shot(442.49, 'C', null, L => { stSet({ night: true }); put(santa, BALKP.x, BALKP.y, BALKP.z, .2); actuar(santa, 0, [[0, { ...GEST.slump, crouch: .3 }], [.4, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5 }]], { T: L.T }); cara(santa, L.T, { expr: L.lt < .4 ? 'tired' : 'happy' }); fw(L, [[.1, -30, 60, -90, 1, 2]]);
+shot(442.49, 'C', null, L => { stSet({ night: true }); put(santa, BALKP.x, BALKP.y, BALKP.z, .2); actuar(santa, 0, [[0, { crouch: .2, headX: .1 }], [.4, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5 }]], { T: L.T }); cara(santa, L.T, { expr: L.lt < .4 ? 'tired' : 'happy' }); fw(L, [[.1, -30, 60, -90, 1, 2]]);
   const h = hp(santa); cm([h.x + 3, h.y + 1, h.z + 9, h.x, h.y - 1, h.z, 42], [h.x + 2.6, h.y + 1, h.z + 8.4, h.x, h.y - 1, h.z, 40], L.k); }, [[.1, 'yawn', .8]]);
 // 409 «Rathausdach auf, lächelte und packte seinen» Papá Noel sonríe
 shot(443.5, 'Z', null, L => { stSet({ night: true }); put(santa, BALKP.x, BALKP.y, BALKP.z, .2); actuar(santa, 0, [[0, 'wave']], { T: L.T }); grin(santa, L.T); onFace(santa, 7, 0, 0, 40, L.k); }, [[.1, 'ho_ho', .8]]);
