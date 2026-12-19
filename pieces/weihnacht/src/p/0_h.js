@@ -1,7 +1,7 @@
 // ===== ayudas de WEIHNACHT =====
 const PIs = PI;
 function stSet(o = {}) { use('ST'); if (o.night) night(o.fill ?? 40); else if (o.day) day(); else dusk(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
-function rbSet(o = {}) { use('RB'); if (o.night) night(o.fill ?? 40); else if (o.dusk) dusk(); else day(); sh(o.c ?? V(RBX, 20, 0), o.sh ?? 80); }
+function rbSet(o = {}) { use('RB'); if (o.night) night(o.fill ?? 40); else if (o.dusk) dusk(); else { day(); scene.fog.density = .0008; renderer.toneMappingExposure = .86; } sh(o.c ?? V(RBX, 20, 0), o.sh ?? 80); }
 function kuSet(o = {}) { use('KU'); inside(o.h ?? 1, o.fill ?? 50, 'fire'); FILL.color.setRGB(1, .86, .68); sh(V(KUX, 0, 0), 26); }
 function ziSet(o = {}) { use('ZI'); inside(o.h ?? .8, o.fill ?? 36, 'room'); if (o.night) { hemi.intensity = .5; FILL.intensity = 22; FILL.color.setRGB(.6, .7, 1); } sh(V(ZIX, 0, 0), 26); }
 function flSet(o = {}) { use('FL'); inside(1, 45, 'school'); sh(V(FLX, 0, 0), 26); }

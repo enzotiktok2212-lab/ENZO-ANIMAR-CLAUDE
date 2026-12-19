@@ -13,7 +13,7 @@ import { marktplatz, omaKueche, zimmerX, LITWIN } from './xwelt.js';
 import { freibad, flurS, buch, taschenlampe, tasse, koffer, stopBild } from './sowelt.js';
 import { UPD as UPD2, blink, SNOW, RED, GRN, kugelMat, tanne, grosserBaum, schneemann, kisten, krippe, gluehweinStand, lebkuchenStand, lebkuchenherz, ampel, rentier, traktorSchlitten, pferdeSchlitten, rakete, feuerwerksfabrik, rodelberg, kugel, geschenk, socken, wunschzettel, keksdose, schlitten, eiszapfen, radio, adventskalender, snowT } from './wewelt.js';
 import { UPD } from './sowelt.js';
-import { makeTheo, makeJonte, makeMama, makeOma, makeLotta, makeSanta, makeMayor, makeOnkel, makeBiblio, makeFroehlich, makeBaecker, makeFabrikant, makeKind, makeElter, crown, scarf, HAIR } from './wevolk.js';
+import { makeTheo, makeJonte, makeMama, makeOma, makeLotta, makeSanta, makeMayor, makeOnkel, makeSantaSun, makeBiblio, makeFroehlich, makeBaecker, makeFabrikant, makeKind, makeElter, crown, scarf, HAIR } from './wevolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
@@ -87,12 +87,12 @@ const SETS = { ST: ST.g, FB: FB.g, KU: KU.g, FL: FL.g, ZI: ZI.g, FW: FW.g, RB: R
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
 await loadPelos(Object.values(HAIR).map(h => h[0]));
-const theo = makeTheo(scene), jonte = makeJonte(scene), mama = makeMama(scene), oma = makeOma(scene), lotta = makeLotta(scene), santa = makeSanta(scene), mayor = makeMayor(scene), onkel = makeOnkel(scene), biblio = makeBiblio(scene), froehlich = makeFroehlich(scene), baecker = makeBaecker(scene), fabrikant = makeFabrikant(scene);
+const theo = makeTheo(scene), jonte = makeJonte(scene), mama = makeMama(scene), oma = makeOma(scene), lotta = makeLotta(scene), santa = makeSanta(scene), mayor = makeMayor(scene), onkel = makeOnkel(scene), biblio = makeBiblio(scene), froehlich = makeFroehlich(scene), baecker = makeBaecker(scene), fabrikant = makeFabrikant(scene), santa2 = makeSantaSun(scene);
 ponPelo(mama, ...HAIR.mama);
-kitFace(theo, 'hero'); kitFace(jonte, 'kid'); kitFace(mama, 'girl'); kitFace(oma, 'girl'); kitFace(lotta, 'kid'); kitFace(santa, 'plain'); kitFace(mayor, 'mustache'); kitFace(onkel, 'plain'); kitFace(biblio, 'girl'); kitFace(froehlich, 'mustache'); kitFace(baecker, 'plain'); kitFace(fabrikant, 'hero');
+kitFace(theo, 'hero'); kitFace(jonte, 'kid'); kitFace(mama, 'girl'); kitFace(oma, 'girl'); kitFace(lotta, 'kid'); kitFace(santa, 'plain'); kitFace(mayor, 'mustache'); kitFace(onkel, 'plain'); kitFace(biblio, 'girl'); kitFace(froehlich, 'mustache'); kitFace(baecker, 'plain'); kitFace(fabrikant, 'hero'); kitFace(santa2, 'plain');
 const KIDS = Array.from({ length: 34 }, (_, i) => makeKind(scene, i)); KIDS.forEach((c, i) => kitFace(c, ['kid', 'hero', 'girl', 'kid', 'plain', 'girl'][i % 6]));
 const ELT = Array.from({ length: 12 }, (_, i) => makeElter(scene, i)); ELT.forEach((c, i) => kitFace(c, ['plain', 'girl', 'mustache', 'girl', 'plain', 'girl'][i % 6]));
-const CR = KIDS; const MAIN = [theo, jonte, mama, oma, lotta, santa, mayor, onkel, biblio, froehlich, baecker, fabrikant]; const POOL = [...MAIN, ...KIDS, ...ELT];
+const CR = KIDS; const MAIN = [theo, jonte, mama, oma, lotta, santa, santa2, mayor, onkel, biblio, froehlich, baecker, fabrikant]; const POOL = [...MAIN, ...KIDS, ...ELT];
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
@@ -140,7 +140,7 @@ const SANTA0 = { x: 0 };
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  theo.props.helmet.visible = true; jonte.props.crown.visible = true; if (jonte.props.scarf) jonte.props.scarf.forEach(s => s.visible = true);
+  theo.props.helmet.visible = true; jonte.props.crown.visible = true; if (jonte.props.scarf) jonte.props.scarf.forEach(s => s.visible = true); santa.props.santaHat.visible = true; FW.F.CR.visible = true;
   BAUM.set('old'); BAUM.g.visible = true; AMPEL.set('r'); RAKETE.B.rotation.set(0, 0, 0); RAKETE.B.position.set(0, 0, 0); RB.ICI.forEach(c => c.visible = true); season('w');
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0; TL.intensity = 0; FWL.intensity = 0; SPARK.count = 0;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; day(); }
