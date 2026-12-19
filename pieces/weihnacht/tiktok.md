@@ -13,6 +13,6 @@ Schaut beim zweiten Mal auf den untersten Ast. 👀
 *(ES: La segunda vez, fijaos en la rama más baja.)*
 
 ## Portadas
-- `renders/portada-1.png`: el gran árbol de la plaza de noche con la luna y la torre del Rathaus; abajo, la caja de bolas rojas con círculo rojo. «IN DIESER STADT · IST SEIT 4 JAHREN · WEIHNACHTEN» (Carter One, «WEIHNACHTEN» en dorado) + «…wegen einer roten Kugel» (ES: «En esta ciudad es Navidad desde hace 4 años» / «…por culpa de una bola roja»).
-- `renders/portada-2.png`: el alcalde con chistera levanta la bola roja delante del árbol. «IN DIESER STADT · EINE KUGEL · IST ROT» (Bungee, «IST ROT» en rojo) + «und keiner weiß, wer sie aufhängt» (ES: «Una bola es roja» / «y nadie sabe quién la cuelga»).
-Se rehacen con `node grab.mjs 13.6,117.5` (fotogramas limpios) y `python3 portada.py`.
+Escenas propias del motor (no son fotogramas del vídeo: `src/p/z_cover.js`, `node cover.mjs 0,1`), con el texto montado por `python3 portada.py`.
+- `renders/portada-1.png`: la plaza de noche, el gran árbol con todas las bolas verdes y UNA roja (con círculo rojo); los niños la señalan, enfadados y asustados. «IN DIESER STADT · HÖRT WEIHNACHTEN · NIE AUF» (Titan One, «NIE AUF» en dorado) + «…wegen EINER roten Kugel» (ES: «En esta ciudad la Navidad nunca se acaba» / «…por culpa de UNA bola roja»).
+- `renders/portada-2.png`: la regla del vídeo: delante del árbol, una niña levanta la bola verde («GRÜN = BEREIT») y un niño la roja («ROT = NICHT BEREIT»). «IN DIESER STADT · SEIT 4 JAHREN · WEIHNACHTEN» (Rammetto One) + «…und jedes Jahr ist eine rot» (ES: «Desde hace 4 años es Navidad» / «…y cada año hay una roja»).
