@@ -1,7 +1,7 @@
-[excited] In dieser Stadt hört Weihnachten erst auf, wenn jedes Kind bereit ist, wieder in die Schule zu gehen.
-[mysterious] Am sechsten Januar legt nämlich jedes Kind eine Christbaumkugel in eins von zwei Gläsern am Schultor. Bereit oder nicht bereit?
-[confident] Nur wenn jede Kugel im Bereit-Glas liegt, fängt die Schule an.
-[dramatic pause] [serious] Aber jedes Jahr ist einer nicht bereit.
+[excited] In dieser Stadt hört Weihnachten erst auf, wenn jedes Kind bereit ist für das neue Jahr.
+[mysterious] An Heiligabend hängt nämlich jedes Kind eine Kugel an den großen Baum auf dem Marktplatz. Grün heißt bereit. Rot heißt nicht bereit.
+[confident] Nur wenn jede Kugel grün ist, kommt Silvester.
+[dramatic pause] [serious] Aber jedes Jahr hängt da eine rote.
 [sighs] [tired] Deshalb ist hier seit vier Jahren jeden Tag Heiligabend.
 
 [cheerful] Das klingt erst mal toll. Jeden Abend Geschenke. [serious] Aber nach vier Jahren wird es zum Problem.
@@ -10,12 +10,12 @@
 [amused] Nur der Lebkuchenbäcker ist reich geworden. Er hat zwei Häuser und einen Pferdeschlitten. Der Schlitten heißt „Danke“.
 [sympathetic] Die Tannenbäume tragen seit vier Jahren ihren Schmuck. Sie hängen schon ganz schief.
 [tired] Im Radio läuft „Stille Nacht“ zum zehntausendsten Mal. Meine Oma summt es sogar im Schlaf.
-[matter-of-fact] Und weil nie Schule war, kann keiner unter zwölf lesen. Deshalb sind die Straßenschilder jetzt Bilder.
-[casually] Die Kleinen legen ihre Kugel einfach dahin, wo schon die anderen liegen.
-[mysterious] Aber das Seltsamste steht mitten auf dem Marktplatz.
-[mysterious] Die Kinder haben einen Schneemann gebaut: das unbekannte Kind. Das Kind, das jedes Jahr mit Nicht bereit stimmt. Keiner weiß, wer es ist. Deshalb hat er kein Gesicht.
+[matter-of-fact] Und weil nie Silvester war, hat die Feuerwerksfabrik seit vier Jahren keine einzige Rakete verkauft. Die Kisten stapeln sich bis unters Dach.
+[casually] Die Kleinen nehmen einfach die Farbe, die schon am meisten am Baum hängt.
+[mysterious] Aber das Seltsamste steht direkt neben dem Baum.
+[mysterious] Die Kinder haben einen Schneemann gebaut: das unbekannte Kind. Das Kind, das jedes Jahr die rote Kugel aufhängt. Keiner weiß, wer es ist. Deshalb hat er kein Gesicht.
 
-[impressed] Und dann ist da Jonte Graf. Er ist zwölf und steht seit vier Jahren kurz vor der zweiten Klasse.
+[impressed] Und dann ist da Jonte Graf. Er ist zwölf.
 [admiring] Er ist der König vom Rodelberg. Er schafft einen Dreifachsalto mit dem Schlitten über die Schanze, und trotz minus zehn Grad hat ihn niemand je mit Mütze gesehen.
 [suspicious] Und er ist das einzige Kind mit einer Krone. Aus echtem Gold. Die lag im allerersten Geschenk vom allerersten Heiligabend.
 
@@ -23,15 +23,15 @@
 [nervous laugh] Ich bin Theo, neun Jahre alt. Ich friere sogar neben dem Ofen. Ich habe Angst vor Eiszapfen, vor Schneebällen und vor dem Rodelberg.
 [defensive] Deshalb trage ich meinen Fahrradhelm auch im Haus. Denn ein Eiszapfen kann jederzeit vom Dach fallen.
 [sad] Die Kinder nennen mich „Ofenhocker“.
-[wistful] Ich war fünf, als Weihnachten anfing. Deshalb war ich noch nie in einer Schule.
-[dreamy] Angeblich gibt es dort achtundzwanzig Stühle, die alle in dieselbe Richtung schauen. Einen Tisch mit deinem eigenen Namen drauf. Und etwas, das „Pause“ heißt. Wie Ferien, nur kurz. Deshalb will man sie sogar.
-[hopeful] Jeden sechsten Januar packe ich ein Pausenbrot ein und stehe als Erster in der Schlange. Ich stimme mit Bereit.
-[sad] Und jedes Jahr ruft der Bürgermeister am Abend denselben Satz: „Ein Kind war nicht bereit.“ [sighs] Dann esse ich das Brot auf dem Heimweg.
+[wistful] Ich war fünf, als Weihnachten anfing. Deshalb kann ich mich an kein einziges Silvester erinnern.
+[dreamy] Angeblich gibt es da Raketen, die den ganzen Himmel bunt machen. Um Mitternacht umarmen sich alle. Und dann fängt ein neues Jahr an. Wie ein Geburtstag für die ganze Stadt.
+[hopeful] Jeden Heiligabend ziehe ich meine beste Jacke an und stehe als Erster in der Schlange. Ich hänge meine Kugel an den untersten Ast. Grün. Bereit.
+[sad] Und jedes Jahr ruft der Bürgermeister um Mitternacht denselben Satz: „Eine Kugel ist rot.“ [sighs] Dann gehe ich nach Hause und packe Socken aus.
 
-[determined] Dieses Jahr war die Abstimmung in sieben Tagen. Und diesmal wollte ich das Kind finden.
-[excited] Denn wenn ich es umstimme, fängt endlich die Schule an.
+[determined] Dieses Jahr war Heiligabend, also die Abstimmung, in sieben Tagen. Und diesmal wollte ich das Kind finden.
+[excited] Denn wenn ich es umstimme, kommt endlich Silvester.
 [curious] Zuerst ging ich zum Weihnachtsmann, weil er die Wünsche von allen Kindern kennt.
-[disappointed] Aber er schnarchte nur auf dem Rathausdach. Neben ihm lag sein eigener Wunschzettel. Darauf stand nur ein einziges Wort. [whispers] Lesen konnte ich es nicht.
+[disappointed] Aber er schnarchte nur auf dem Rathausdach. Neben ihm lag sein eigener Wunschzettel. Darauf stand nur ein einziges Wort. [confused] Aber für mich war der Zettel leer.
 [suspicious] Also blieb nur ein Verdächtiger. Der, der am meisten zu verlieren hatte. Wer jeden Tag Geschenke kriegt, will doch nie, dass Weihnachten aufhört.
 [serious] Aber es gab ein Problem. Unser Rodelberg hat ein Gesetz: Nur wer von der Schanze gefahren ist, darf mit dem König sprechen.
 [nervous] Zur Schanze führen einunddreißig Stufen aus Eis. Ich schaffte eine. Dann zwei. Dann rutschte ich auf dem Bauch wieder runter.
@@ -47,35 +47,36 @@
 [mysterious] Aber in der Dämmerung, als alle zum Heiligabend nach Hause gingen, ging der König nicht.
 [whispers] Er schaute nach links und nach rechts. Er nahm seine Krone ab. Und er kroch in die leere Krippe auf dem Weihnachtsmarkt.
 [whispers] Ich kroch hinterher. Und was ich da sah, veränderte alles.
-[amazed] Er hatte eine Taschenlampe. Und er las.
-[amazed] Ein echtes Buch, dick wie ein Christstollen, der Umschlag voller Kakaoflecken.
+[amazed] Im Stroh stand eine Rakete. Größer als er. Gebaut aus Geschenkpapier, Keksdosen und vier Jahren Socken.
+[amazed] Daneben lag ein Buch, dick wie ein Christstollen: „Feuerwerk für Anfänger“.
 [annoyed] „Du darfst nicht mit mir reden. Du bist nicht gefahren.“
 [smug] Ich zeigte ins Stroh. „Deine Krone liegt da unten.“
-[curious] Das Buch hieß „Tiere im Sommer“. Vor vier Jahren hätte er es zurückgeben müssen. Er hatte es zweihundertfünfzig Mal gelesen.
-[impressed] Die anderen Wörter hatte er sich selbst beigebracht, von Keksdosen und der Glühweinkarte. „Nicht für Kinder.“ „Lebkuchenherz, zwei Euro.“
+[curious] Das Buch war aus der Stadtbibliothek. Vor vier Jahren hätte er es zurückgeben müssen. Er hatte es zweihundertfünfzig Mal gelesen.
 [confused] „Aber du liebst doch Weihnachten. Du kriegst jeden Tag Geschenke!“
 [tired] „Ich kriege jeden Abend dasselbe. Socken. Seit vier Jahren.“
-[sad] „Ich stimme jedes Jahr mit Bereit. Ich will das zweite Buch. Aber das kriege ich erst, wenn ich dieses zurückgebe. Und der Rückgabeschlitz ist in der Schule.“
+[sad] „Ich hänge jedes Jahr eine grüne Kugel. Ich will meine Rakete an Silvester steigen lassen. Und ich will den zweiten Band. Aber die Bibliothek hat zwischen den Jahren zu. Und zwischen den Jahren sind wir seit vier Jahren.“
 [surprised] Der König war es nicht. Er steckte genauso fest wie ich. [mysterious] Aber wer war es dann?
-[hopeful] „Kannst du mir das Lesen beibringen? Wenn ich lesen kann, finde ich das Kind vielleicht selbst.“
+[hopeful] „Ich helfe dir bei der Rakete. Und dann finden wir das Kind zusammen.“
 
-[calm] Er nahm einen Stock und ging runter zum zugefrorenen See, wo frischer Schnee liegt. Er schrieb ein Wort, dann kamen neue Flocken und deckten es zu.
-[warmly] „Der Schnee ist mein Radiergummi.“
-[warmly] Wir gingen drei Nächte hintereinander hin.
-[proud] Das erste Wort, das ich je gelesen habe, war „Keks“. Das zweite war „Theo“.
-[softly] In der letzten Nacht schrieb er ganz groß: BEREIT.
-[wistful] Ich schaute es an, so lange ich konnte. Dann deckte es der Schnee zu.
+[calm] Wir arbeiteten drei Nächte hintereinander in der Krippe.
+[warmly] In der letzten Nacht war die Lunte fertig. Zwei Schnüre. Eine grüne zum Zünden, eine rote zum Löschen.
+[warmly] „Nimm die grüne, Ofenhocker.“
+[proud] Ich nahm sie. Ganz sicher.
+[shocked] Jonte riss mir die Schnur aus der Hand. „Das ist die rote.“
+[confused] Ich schaute auf die zwei Schnüre. Sie sahen genau gleich aus.
+[serious] Da hielt Jonte mir zwei Kugeln hin. Eine rote, eine grüne. „Welche ist welche?“
+[softly] Ich wusste es nicht. Ich hatte es noch nie gewusst.
 
-[amazed] Auf dem Heimweg las ich zum ersten Mal meine eigene Stadt. Und meine Stadt hatte mich angelogen.
-[surprised] Auf dem Glühweinstand steht gar nicht „Glühwein“. Da steht „Fröhlich und Töchter“. Er hat überhaupt keine Töchter.
-[shocked] Auf dem Schild am Rodelberg steht nicht „Willkommen“. Da steht „Rodeln verboten“.
-[amused] Auf dem Wunschzettel vom Weihnachtsmann stand nur ein Wort: „Urlaub“.
-[panicked] Und auf meinem Helm steht nicht „meine Größe“. Da steht: „Nur zum Fahrradfahren“.
-[nervous] Darüber wollte ich lieber nicht nachdenken. Denn vor mir lag das Schultor. Und auf dem Tisch, im Mondlicht, standen die zwei Gläser.
-[confident] Ich musste sie nie lesen. Ich kannte mein Glas.
-[slowly] Ich las zuerst das rechte. Be. E. Er. E. I. Te.
-[uneasy] Dann das linke. Das Glas, das ich nehme, seit ich fünf bin. Weil ich klein war und nur an dieses rankam. Und weil ich immer der Erste bin, lagen da nie andere Kugeln, die ich nachmachen konnte.
-[whispers] [slowly] En. I. Ce. Ha. Te.
+[amazed] Auf dem Heimweg sah ich meine Stadt zum ersten Mal richtig. Und meine Stadt hatte mich angelogen.
+[surprised] Ich dachte, die Ampel am Markt leuchtet immer gleich. Ich bin vier Jahre lang bei Rot rübergegangen.
+[shocked] Die Nase von dem dicken Rentier ist gar nicht braun. Sie ist knallrot.
+[amused] Den Wunschzettel vom Weihnachtsmann hat Jonte mir vorgelesen. Rote Schrift auf grünem Papier. Da stand: „Urlaub“.
+[panicked] Und mein Helm ist nicht grau. Er ist rosa.
+[nervous] Darüber wollte ich lieber nicht nachdenken. Denn vor mir stand der große Baum. Im Mondlicht, voller Kugeln vom letzten Jahr.
+[confident] Ich musste nie hinschauen. Ich wusste, wo meine hängt.
+[slowly] Ich nahm Jontes rote Schnur und hielt sie an jede Kugel. Eine nach der anderen. Alle anders.
+[uneasy] Dann an die unterste. Am untersten Ast. Da hänge ich meine hin, seit ich fünf bin. Weil ich klein war und nur da rankam. Und weil ich immer der Erste bin, hing da nie eine andere Kugel, die ich nachmachen konnte.
+[whispers] [slowly] Genau gleich.
 
 [shocked] Ich war es.
 [sad] Vier Jahre lang war ich das unbekannte Kind. Sie haben mir einen Schneemann gebaut. Er hat kein Gesicht, weil nie jemand auf die Idee kam, mich anzuschauen.
@@ -88,45 +89,45 @@
 [desperate] [shouting] „Sag ihnen, dass du es nicht warst!“
 [calm] Er faltete den Schal. „Könige diskutieren nicht.“
 
-[sad] Ich konnte nicht schlafen. Ich hätte einfach nichts sagen können. Meine Kugel ins richtige Glas legen, und niemand hätte es je erfahren.
+[sad] Ich konnte nicht schlafen. Ich hätte einfach nichts sagen können. Jemand anderen meine Kugel aussuchen lassen, und niemand hätte es je erfahren.
 [conflicted] Denn wenn ich es zugebe, hasst mich die ganze Stadt. Wegen mir gab es vier Jahre lang Socken, „Stille Nacht“ und einen Weihnachtsmann auf dem Dach.
-[conflicted] Aber wenn ich schweige, ist Jonte das Kind, das man dafür weggeschickt hat. Und sein zweites Buch kriegt er nie.
-[determined] Ich wollte die Schule mehr als alles auf der Welt. Aber nicht so.
+[conflicted] Aber wenn ich schweige, ist Jonte das Kind, das man dafür weggeschickt hat. Und seine Rakete steigt nie.
+[determined] Ich wollte Silvester mehr als alles auf der Welt. Aber nicht so.
 
 [serious] Am Morgen war die ganze Stadt am Rodelberg, um den König zu verabschieden.
-[determined] Einem Kind mit Fahrradhelm hört keiner zu. Also ging ich an den einzigen Ort, auf den alle schauen.
+[determined] Einem Kind mit rosa Fahrradhelm hört keiner zu. Also ging ich an den einzigen Ort, auf den alle schauen.
 [nervous] [fast] Einunddreißig Stufen aus Eis. Eins, zwei, drei. Persönlicher Rekord. Vier.
 [panicked] Bei elf fiel ein Eiszapfen direkt auf meinen Kopf. [proud] Zum ersten Mal hat mein Helm etwas getan.
 [out of breath] Einunddreißig.
-[awed] Von oben sieht man alles. Die schiefen Tannen, den Traktor mit dem Schlitten, die Schule. Und die ganze Stadt, die zu mir hochschaut.
-[shouting] „Es war nicht Jonte. Ich war's. Ich habe ins falsche Glas gelegt. Vier Jahre lang konnte ich nicht lesen. Jetzt kann ich's. Ein bisschen.“
+[awed] Von oben sieht man alles. Die schiefen Tannen, den Traktor mit dem Schlitten, den großen Baum. Und die ganze Stadt, die zu mir hochschaut.
+[shouting] „Es war nicht Jonte. Ich war's. Ich habe die rote Kugel aufgehängt. Ich kann Rot und Grün nicht unterscheiden. Ich wusste es nicht.“
 [nervous] Von der Schanze läuft man nicht runter. So ist das Gesetz. Also setzte ich mich auf den Schlitten, kniff die Augen zu und fuhr los.
 
 [amused] Es war die kürzeste Fahrt in der Geschichte des Rodelbergs.
-[embarrassed] Nach zwei Metern steckte ich wieder im Schnee. Wie eine Karotte. Mit Helm.
+[embarrassed] Nach zwei Metern steckte ich wieder im Schnee. Wie eine Karotte. Mit rosa Helm.
 [surprised] Keiner sagte etwas. Dann jubelte die Hälfte der Kinder. Und dann verstanden sie, was jetzt kommen würde.
-[amused] Lotta ist fünf. Sie hat noch nie eine Blumenwiese gesehen. Sie rief: [shouting] „Mach's nicht, Ofenhocker!“
+[amused] Lotta ist fünf. Sie hat noch nie eine Rakete gesehen. Sie rief: [shouting] „Mach's nicht, Ofenhocker!“
 [touched] Meiner Mama fiel die erste Tasse Tee runter, die sie je ausgetrunken hätte.
 [softly] Und Jonte packte seinen Schal wieder aus. Er schaute mich lange an.
 [deadpan] „Vier Jahre, Ofenhocker.“
 [sheepish] „Ich weiß.“
-[warmly] „Gut, dass ich das Buch hatte.“
+[warmly] „Gut, dass ich die Rakete hatte.“
 
-[proud] Am sechsten Januar stand ich als Erster in der Schlange. Zwei leere Gläser. Ich las beide. Laut. Zweimal.
-[happy] Dann legte ich meine Kugel ins richtige.
-[suspenseful] Hundertneunundfünfzig Kinder kamen nach mir. Und jedes einzelne schaute auf das linke Glas.
-[touched] Keiner tat es. Alle wollten, dass es ein unbekanntes Kind gibt. Aber keiner wollte es sein.
-[excited] Bereit: hundertsechzig. Nicht bereit: keiner.
-[happy] Der Bürgermeister rief einen neuen Satz: „Morgen beginnt die Schule.“
-[awed] Dann kam der erste warme Wind seit vier Jahren. Jeder Tannenbaum in der Stadt ließ auf einmal seine Kugeln los. Und der Weihnachtsmann wachte auf dem Rathausdach auf, lächelte und packte seinen Koffer.
+[proud] An Heiligabend stand ich als Erster in der Schlange. Jonte stand direkt hinter mir. Er sagte nichts. Er nickte nur, als ich die richtige Kugel nahm.
+[happy] Ich hängte sie an den untersten Ast.
+[suspenseful] Hundertneunundfünfzig Kinder kamen nach mir. Und jedes einzelne schaute auf den untersten Ast.
+[touched] Keiner hängte eine rote. Alle wollten, dass es ein unbekanntes Kind gibt. Aber keiner wollte es sein.
+[excited] Grün: hundertsechzig. Rot: keine.
+[happy] Um Mitternacht rief der Bürgermeister einen neuen Satz: „Frohes neues Jahr!“
+[awed] Und dann zündete Jonte die grüne Schnur. Die erste Rakete seit vier Jahren schoss über den Marktplatz. Jeder Tannenbaum in der Stadt ließ auf einmal seine Kugeln los. Und der Weihnachtsmann wachte auf dem Rathausdach auf, lächelte und packte seinen Koffer.
 
-[happy] Es gibt achtundzwanzig Stühle, und alle schauen in dieselbe Richtung. Es gibt einen Tisch mit meinem Namen drauf. Und ich kann ihn lesen.
-[amused] Jonte brachte sein Buch selbst zum Rückgabeschlitz. Die Bibliothekarin rechnete die Strafe aus: hundertdreiundvierzig Euro. Dann musste sie sich hinlegen.
-[warmly] Herr Fröhlich hat bezahlt. Er meinte, das sei das Mindeste.
-[happy] Jonte bekam das zweite Buch: „Noch mehr Tiere im Sommer“.
-[playful] Und ich trage immer noch meinen Helm. Man weiß ja nie.
+[happy] Ich habe mein erstes Feuerwerk gesehen. Nicht in allen Farben. Aber es war das schönste auf der Welt.
+[amused] Jonte brachte sein Buch selbst zur Bibliothek. Die Bibliothekarin rechnete die Strafe aus: hundertdreiundvierzig Euro. Dann musste sie sich hinlegen.
+[warmly] Der Feuerwerksfabrikant hat bezahlt. Er hatte in einer Nacht vier Jahre Raketen verkauft. Er meinte, das sei das Mindeste.
+[happy] Jonte bekam den zweiten Band: „Feuerwerk für Profis“.
+[playful] Und ich trage immer noch meinen rosa Helm. Man weiß ja nie.
 
-[mysterious] Geh zurück zum allerersten Bild. Schau auf das linke Glas. Du konntest es lesen. Ich nicht.
-[serious] Jetzt ist Juli. Seit fünf Wochen sind Sommerferien. Und irgendjemand stimmt immer wieder mit Nicht bereit.
-[deadpan] Ich bin's nicht. Ich habe zweimal nachgeschaut.
+[mysterious] Geh zurück zum allerersten Bild. Schau auf den untersten Ast. Du konntest die rote Kugel sehen. Ich nicht.
+[serious] Jetzt ist Juli. Und am Baum im Rathaus hängt schon wieder eine einzige rote Kugel.
+[deadpan] Meine ist es nicht. Ich habe Jonte zweimal nachschauen lassen.
 [mysterious] Aber auf dem Rathausdach liegt schon wieder ein Mann mit weißem Bart. Diesmal in Badehose.
