@@ -1,0 +1,121 @@
+[excited] In dieser Stadt hört Weihnachten erst auf, wenn jedes Kind bereit ist, wieder in die Schule zu gehen.
+[mysterious] Am sechsten Januar legt nämlich jedes Kind eine Christbaumkugel in ein Glas am Schultor. Bereit oder nicht bereit?
+[confident] Liegt jede Kugel im Bereit-Glas, fängt die Schule an.
+[dramatic pause] [serious] Aber jedes Jahr ist einer nicht bereit.
+[sighs] [tired] Deshalb ist hier seit vier Jahren Weihnachten.
+
+[amused] Der Lebkuchenbäcker hat inzwischen zwei Häuser und einen Pferdeschlitten. Der Schlitten heißt „Danke“.
+[matter-of-fact] Keiner unter zwölf kann lesen, deshalb sind die Straßenschilder jetzt Bilder.
+[casually] Die Kleinen legen ihre Kugel einfach dahin, wo schon die anderen liegen.
+[sympathetic] Die Tannenbäume tragen seit vier Jahren ihren Schmuck. Sie hängen schon ganz schief.
+[sighs] Im Adventskalender der Eltern steht hinter jedem Türchen dasselbe Wort: „Immer noch.“
+[mysterious] Die Kinder haben sogar einen Schneemann gebaut: das unbekannte Kind. Keiner weiß, wer es ist. Deshalb hat er kein Gesicht.
+
+[impressed] Und dann ist da Jonte Graf. Er ist zwölf und steht seit vier Jahren kurz vor der zweiten Klasse.
+[admiring] Er ist der König vom Rodelberg. Er schafft einen Dreifachsalto mit dem Schlitten über die Schanze, und niemand hat ihn je mit Mütze gesehen.
+
+[sheepish] Und dann bin da ich. Ich bin schlecht im Winter.
+[nervous laugh] Ich bin Theo, neun Jahre alt. Ich friere sogar neben dem Ofen. Ich habe Angst vor Eiszapfen, vor Schneebällen und vor dem Rodelberg.
+[defensive] Und ich trage meinen Fahrradhelm auch im Haus. Man weiß ja nie.
+[sad] Die Kinder nennen mich „Ofenhocker“.
+[wistful] Ich war fünf, als Weihnachten anfing. Deshalb war ich noch nie in einer Schule.
+[dreamy] Angeblich gibt es dort achtundzwanzig Stühle, die alle in dieselbe Richtung schauen. Einen Tisch mit deinem eigenen Namen drauf. Und etwas, das „Pause“ heißt. Wie Ferien, nur kurz. Deshalb will man sie sogar.
+[hopeful] Jeden sechsten Januar packe ich ein Pausenbrot ein und stehe als Erster in der Schlange. Ich stimme mit Bereit. [sighs] Und dann esse ich das Brot auf dem Heimweg.
+
+[determined] Dieses Jahr war die Abstimmung in sieben Tagen.
+[excited] Wenn ich das eine Kind finde, das nicht bereit ist, und es umstimme, fängt die Schule an.
+[suspicious] Und es gab nur einen Verdächtigen. Den, der am meisten zu verlieren hatte.
+[deadpan] Der Weihnachtsmann bekommt keine Kugel. Ich habe gefragt.
+[suspicious] Also musste es das einzige Kind der Stadt mit einer Krone sein.
+[serious] Aber unser Rodelberg hat ein Gesetz: Nur wer von der Schanze gefahren ist, darf mit dem König sprechen.
+[nervous] Zur Schanze führen einunddreißig Stufen. Ich schaffte eine. Dann zwei. Dann rutschte ich wieder runter.
+[timidly] „Entschuldigung, Eure Majestät.“
+[cold] Jonte schaute über meinen Helm hinweg. „Könige diskutieren nicht.“
+[shocked] Dann schubste mich jemand in den großen Schneehaufen.
+[embarrassed] Ich fiel nicht um. Ich steckte einfach senkrecht im Schnee, wie eine Karotte mit Helm, während hundertsechzig Kinder riefen: [shouting] „Ofenhocker! Ofenhocker!“
+
+[determined] Also versuchte ich es anders. Ich folgte ihm, um ihn zu erwischen.
+[annoyed] Den ganzen Tag war er der König. Saltos, Winken, fünf Lebkuchenherzen.
+[mysterious] Aber in der Dämmerung, als alle nach Hause gingen, ging der König nicht.
+[whispers] Er schaute nach links und nach rechts. Er nahm seine Krone ab. Und er kroch in die leere Krippe auf dem Weihnachtsmarkt.
+[whispers] Ich kroch hinterher. Und was ich da sah, hatte noch nie jemand gesehen.
+[amazed] Er hatte eine Taschenlampe. Und er las.
+[amazed] Ein echtes Buch, dick wie ein Christstollen, der Umschlag voller Kakaoflecken.
+[annoyed] „Du darfst nicht mit mir reden. Du bist nicht gefahren.“
+[smug] Ich zeigte ins Stroh. „Deine Krone liegt da unten.“
+[curious] Das Buch hieß „Tiere im Sommer“. Vor vier Jahren hätte er es zurückgeben müssen. Er hatte es zweihundertfünfzig Mal gelesen.
+[impressed] Die anderen Wörter hatte er sich selbst beigebracht, von Keksdosen und der Glühweinkarte. „Nicht für Kinder.“ „Lebkuchenherz, zwei Euro.“
+[confused] „Warum stimmst du dann mit Nicht bereit?“
+[sad] „Ich stimme jedes Jahr mit Bereit. Ich will das zweite Buch. Aber das kriege ich erst, wenn ich dieses zurückgebe. Und der Rückgabeschlitz ist in der Schule.“
+[surprised] Der König war es nicht. Er steckte genauso fest wie ich.
+[hopeful] „Kannst du mir das Lesen beibringen? Falls die Schule nie anfängt.“
+
+[calm] Er nahm einen Stock und ging runter zum zugefrorenen See, wo frischer Schnee liegt. Er schrieb ein Wort, dann kamen neue Flocken und deckten es zu.
+[warmly] „Der Schnee ist mein Radiergummi.“
+[warmly] Wir gingen drei Nächte hintereinander hin.
+[proud] Das erste Wort, das ich je gelesen habe, war „Keks“. Das zweite war „Theo“.
+[softly] In der letzten Nacht schrieb er ganz groß: BEREIT.
+[wistful] Ich schaute es an, so lange ich konnte. Dann deckte es der Schnee zu.
+
+[amazed] Auf dem Heimweg las ich zum ersten Mal meine eigene Stadt.
+[surprised] Auf dem Glühweinstand steht gar nicht „Glühwein“. Da steht „Fröhlich und Töchter“. Er hat überhaupt keine Töchter.
+[shocked] Auf dem Schild am Rodelberg steht nicht „Willkommen“. Da steht „Rodeln verboten“.
+[panicked] Und auf meinem Helm steht nicht „meine Größe“. Da steht: „Nur zum Fahrradfahren“.
+[nervous] Darüber wollte ich lieber nicht nachdenken. Denn vor mir lag das Schultor. Und auf dem Tisch, im Mondlicht, standen die zwei Gläser.
+[confident] Ich musste sie nie lesen. Ich kannte mein Glas.
+[slowly] Ich las zuerst das rechte. Be. E. Er. E. I. Te.
+[uneasy] Dann das linke. Das Glas, das ich nehme, seit ich fünf bin. Weil ich klein war und nur an dieses rankam. Und weil ich immer der Erste bin, lagen da nie andere Kugeln, die ich nachmachen konnte.
+[whispers] [slowly] En. I. Ce. Ha. Te.
+
+[shocked] Ich war es.
+[sad] Vier Jahre lang war ich das unbekannte Kind. Sie haben mir einen Schneemann gebaut. Er hat kein Gesicht, weil nie jemand auf die Idee kam, mich anzuschauen.
+
+[serious] Und am selben Abend wurde es noch schlimmer.
+[tired] Unsere Küche war voller müder Eltern. Meine Mama ist ihre Anführerin. Sie hat keinen Tee mehr ausgetrunken, seit ich fünf bin.
+[sarcastic] Sie wussten jetzt, wer es war: der Graf-Junge. Logisch. Er trägt ja eine Krone.
+[worried] Deshalb sollte Jonte am nächsten Morgen zu seinem Onkel nach Sonnhausen, wo immer August ist. „Nur bis zur Abstimmung. Damit es fair ist“, sagte Mama.
+[panicked] Ich rannte zum Rodelberg. Jonte packte schon. Er besitzt genau einen Schal.
+[desperate] [shouting] „Sag ihnen, dass du es nicht warst!“
+[calm] Er faltete den Schal. „Könige diskutieren nicht.“
+
+[sad] Ich konnte nicht schlafen. Ich hätte einfach nichts sagen können. Meine Kugel ins richtige Glas legen, und niemand hätte es je erfahren.
+[conflicted] Ich hätte meinen Tisch bekommen. Und Jonte wäre das Kind gewesen, das man dafür weggeschickt hat. Und das zweite Buch hätte er nie bekommen.
+[determined] Ich wollte die Schule mehr als alles auf der Welt. Aber nicht so.
+
+[serious] Am Morgen war die ganze Stadt am Rodelberg, um den König zu verabschieden.
+[determined] Einem Kind mit Fahrradhelm hört keiner zu. Also ging ich an den einzigen Ort, auf den alle schauen.
+[nervous] [fast] Einunddreißig Stufen. Eins, zwei, drei. Persönlicher Rekord. Vier.
+[panicked] Bei elf fiel ein Eiszapfen direkt neben mir runter.
+[out of breath] Einunddreißig.
+[awed] Von oben sieht man alles. Die schiefen Tannen, den Schlitten, die Schule. Und die ganze Stadt, die zu mir hochschaut.
+[shouting] „Es war nicht Jonte. Ich war's. Ich habe ins falsche Glas gelegt. Vier Jahre lang konnte ich nicht lesen. Jetzt kann ich's. Ein bisschen.“
+[nervous] Von der Schanze läuft man nicht runter. So ist das Gesetz. Also setzte ich mich auf den Schlitten, kniff die Augen zu und fuhr los.
+
+[amused] Es war die kürzeste Fahrt in der Geschichte des Rodelbergs.
+[embarrassed] Nach zwei Metern steckte ich im Schnee. Wie eine Karotte. Aber mein Helm hat gehalten. Nur zum Fahrradfahren. Das hat ihm nur keiner gesagt.
+[surprised] Die Hälfte der Kinder jubelte. Dann verstanden sie, was jetzt kommen würde.
+[amused] Lotta ist fünf. Sie hat noch nie eine Blumenwiese gesehen. Sie rief: [shouting] „Mach's nicht, Ofenhocker!“
+[touched] Meiner Mama fiel die erste Tasse Tee runter, die sie je ausgetrunken hätte.
+[softly] Und Jonte packte seinen Schal wieder aus. Er schaute mich lange an.
+[deadpan] „Vier Jahre, Ofenhocker.“
+[sheepish] „Ich weiß.“
+[warmly] „Gut, dass ich das Buch hatte.“
+
+[proud] Am sechsten Januar stand ich als Erster in der Schlange. Zwei leere Gläser. Ich las beide. Laut. Zweimal.
+[happy] Dann legte ich meine Kugel ins richtige.
+[suspenseful] Hundertneunundfünfzig Kinder kamen nach mir. Und jedes einzelne schaute auf das linke Glas.
+[touched] Keiner tat es. Alle wollten, dass es ein unbekanntes Kind gibt. Aber keiner wollte es sein.
+[excited] Bereit: hundertsechzig. Nicht bereit: keiner.
+[happy] Auf der Tafel am Tor stand: „Morgen beginnt die Schule.“
+[awed] Dann kam der erste warme Wind seit vier Jahren. Und jeder Tannenbaum in der Stadt ließ auf einmal seine Kugeln los.
+
+[happy] Es gibt achtundzwanzig Stühle, und alle schauen in dieselbe Richtung. Es gibt einen Tisch mit meinem Namen drauf. Und ich kann ihn lesen.
+[amused] Jonte brachte sein Buch selbst zum Rückgabeschlitz. Die Bibliothekarin rechnete die Strafe aus: hundertdreiundvierzig Euro. Dann musste sie sich hinlegen.
+[warmly] Herr Fröhlich hat bezahlt. Er meinte, das sei das Mindeste.
+[happy] Jonte bekam das zweite Buch: „Noch mehr Tiere im Sommer“.
+[playful] Und ich trage immer noch meinen Helm. Im Unterricht hält er super warm.
+
+[mysterious] Geh zurück zum allerersten Bild. Schau auf das linke Glas. Du konntest es lesen. Ich nicht.
+[serious] Jetzt ist Juli. Seit fünf Wochen sind Sommerferien. Und irgendjemand stimmt immer wieder mit Nicht bereit.
+[deadpan] Ich bin's nicht. Ich habe zweimal nachgeschaut.
+[warmly] Jonte sagt, er hatte vergessen, wie ein Sommer aussieht. Er schaut ihn sich immer noch an.
