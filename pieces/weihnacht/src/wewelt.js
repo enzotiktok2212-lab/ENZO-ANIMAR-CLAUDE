@@ -191,7 +191,7 @@ export function rodelberg(scene, X, M) { const g = G(scene, X); plane(2400, 2400
     c.fillStyle = '#1a1a1a'; c.beginPath(); c.moveTo(150, 190); c.lineTo(250, 150); c.lineTo(255, 165); c.lineTo(155, 205); c.fill(); c.beginPath(); c.arc(200, 140, 18, 0, 7); c.fill(); c.strokeStyle = '#d8202a'; c.lineWidth = 14; c.beginPath(); c.arc(200, 170, 70, 0, 7); c.moveTo(150, 120); c.lineTo(250, 220); c.stroke();
     txt(c, 'RODELN', 450, 110, 72, '#1a1a1a'); txt(c, 'VERBOTEN', 450, 190, 72, '#d8202a'); }); sgn.position.set(0, 5.4, .1); SG_.add(sgn);
   // bosque y pueblo detrás
-  for (let i = 0; i < 70; i++) { const a = i / 70 * 6.283, d = 70 + (i * 37) % 60; const x = Math.cos(a) * d, z = Math.sin(a) * d - 30; if (Math.abs(x) < 48 && z > -110 && z < 50) continue; tanne(g, x, z, 1.3 + (i % 4) * .3, i); }
+  for (let i = 0; i < 70; i++) { const a = i / 70 * 6.283, d = 70 + (i * 37) % 60; const x = Math.cos(a) * d, z = Math.sin(a) * d - 30; if (Math.abs(x) < 60 && z > -110 && z < 100) continue; tanne(g, x, z, 1.3 + (i % 4) * .3, i); }
   for (let i = 0; i < 16; i++) tanne(g, -40 + (i % 8) * 11, -100 - Math.floor(i / 8) * 12, 1.6 + (i % 3) * .3, 100 + i);
   for (let q = 0; q < 14; q++) { const x = -110 + q * 17; giebelHaus(g, x, 130 + (q % 3) * 8, 15, 2 + q % 2, q % 2 ? 'curve' : 'step', q, PI, M); }
   for (let q = 0; q < 10; q++) giebelHaus(g, (q < 5 ? -1 : 1) * (70 + (q % 5) * 2), 40 + (q % 5) * 18, 14, 2, q % 2 ? 'step' : 'curve', q + 3, q < 5 ? PI / 2 : -PI / 2, M);

@@ -8,3 +8,4 @@
 - 19-12-2026: planos A (0–66 s, 56 planos) en `src/p/a.js` + ayudas `src/p/0_h.js`; revisión 1 hecha y corregida (cámaras dentro de la Krippe/puestos, barba y gorro de Papá Noel, caída de regalos). Sigue: `b.js` (66–126 s).
 - 19-12-2026: planos B (66–126 s, 52 planos) en `src/p/b.js`; revisión 1 corregida. Sigue: `c.js` (126–235 s: Papá Noel, Rodelberg, seguimiento, Krippe).
 - 19-12-2026: planos C (126–235 s, 101 planos) en `src/p/c.js`; revisión 1 corregida (balcón de Papá Noel bajado a y 17,4 porque el tejado del Rathaus lo tapaba; luz de linterna en la Krippe más suave; cámaras fuera de abetos y montón de nieve). Sigue: `d.js` (235–349 s).
+- 19-12-2026: planos D (235–349 s, 108 planos) en `src/p/d.js` (vista de Theo «pov()»: rojo y verde iguales con GRAY+TINT); revisión 1 corregida; ventanas con cristal semitransparente (de noche se ve la luz). Sigue: `e.js` (349–481,6 s: confesión, final, epílogo).
