@@ -8,24 +8,21 @@ function tagBox(t, x, y, size, bg, fg, rot = 0) { const c = octx; c.save(); c.tr
 function ringAt(p3, r) { const [x, y] = proj(p3), c = octx; c.save(); c.lineWidth = 30; c.strokeStyle = '#111'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.lineWidth = 18; c.strokeStyle = '#ff1a1a'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.restore(); }
 function finishCover(T) { while (POST.length) POST.shift()(); for (const u of UPD) u(T); grade.uniforms.sharp.value = 1.5; grade.uniforms.vig.value = .55; grade.uniforms.sat.value = 1.55; grade.uniforms.blurAmt.value = 0; grade.uniforms.flash.value = 0; camera.updateProjectionMatrix();
   sky.sky.position.copy(camera.position); ao.enabled = true; bokeh.enabled = false; composer.render(); ao.enabled = false; octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.imageSmoothingQuality = 'high'; octx.drawImage(renderer.domElement, 0, 0, W, H); }
-// 1: el Schultor: Emil (sombrero, manguitos) entre los dos tarros, con su piedra en alto, la cola de niños; círculo en el tarro NICHT BEREIT. «IN DIESER STADT · 5 JAHRE SOMMER»
-// 2: el Freibad: Emil en la punta del Sprungturm, la ciudad entera mirando, Leon con la corona abajo. «IN DIESER STADT · DER STUBENHOCKER»
+// 1: desde fuera, la ventana redonda de la cocina: Jonas y Lotte pegados al cristal, la raya, medusas y peces alrededor. «IN DIESER STADT · LEBEN WIR UNTER WASSER»
+// 2: la sala de control: la pantalla gigante en rojo «90 MINUTEN NOTLUFT», Jonas, Lotte y Mira asustados delante. «IN DIESER STADT · NUR 90 MINUTEN LUFT»
 window.renderCover = async v => { for (const f of ['Titan', 'Chewy']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
-  const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); BIRDSON = 0; DOF = 0;
-  if (v === 0) { sgSet(.06, .75); put(emil, SGX, 0, 1.2, 0); actuar(emil, 0, [[0, { aRx: 2.7, aRz: .15, aRe: .2, aLx: .4, aLz: .5, lean: -.05 }]], { T }); cara(emil, T, { expr: 'shock', eyes: 'wide', mouth: 'o', noBlink: 1 });
-    POST.push(() => { const h = handW(emil); show(STEINE[0], h.x, h.y + .5, h.z, 0, 1.6); });
-    for (let i = 0; i < 6; i++) { const c = KIDS[i * 5 % 34]; kid(c, SGX + (i % 2 ? 1 : -1) * (3.6 + (i >> 1) * 1.6), 3.2 + (i >> 1) * 1.4, L, i, i % 3 ? 'point' : 'shock', { face: V(SGX, 3, 1) }); }
-    cam([SGX + .4, 5.8, 21], [SGX, 4.2, -1], 48); sh(V(SGX, 0, -2), 34);
-    finishCover(T);
-    strokeTxt('IN DIESER STADT', W / 2, H * .155, 72, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 20, -.02);
-    strokeTxt('5 JAHRE SOMMER', W / 2, H * .222, 108, 'Titan', ['#ffe680', '#ffc81a', '#ff7a1a'], '#3a1000', 26, .02);
-    ringAt(sgp(-2.6, 4.2, -4), 125);
-    tagBox('…weil einer nicht bereit ist', W / 2, H * .862, 54, '#e8202a', '#ffffff', -.02);
-  } else { fbSet(); put(emil, FBX, 16.1, -10.4, 0); actuar(emil, 0, [[0, { aRx: 2.3, aRe: 2.4, aRz: -.3, aLx: .6, aLz: .7 }]], { T }); cara(emil, T, { expr: 'determined', eyes: 'closed', mouth: 'flat', noBlink: 1 });
-    for (let i = 0; i < 12; i++) { const c = i < 10 ? KIDS[i * 3 % 34] : ELT[i]; kid(c, FBX - 12.5 + (i % 6) * 5, 14.2 + (i >= 6 ? 2.2 : 0), L, i, i % 2 ? 'point' : 'shock', { face: V(FBX, 16, -10) }); applyPose(c, { headX: -.5, aRx: i % 2 ? 2.6 : .9, aRe: .1 }); }
-    put(leon, FBX + 1, 0, 12.6, PI); applyPose(leon, { headX: -.6 }); cara(leon, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
-    cam([FBX + 4, 3.4, 30], [FBX + .6, 14.6, -9], 50); sh(V(FBX, 0, 0), 50);
+  const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); DOF = 0;
+  if (v === 0) { kueche(); kneel(jonas, HX + 1.3, BY, BZ + .6, PI, L, { aRx: 2.6, aRz: .4, aRe: .4 }); cara(jonas, T, { expr: 'joy', noBlink: 1 }); kneel(lotte, HX - 1.4, BY, BZ + .6, PI, L, { aLx: 2.0, aLz: -.3, aLe: .2, aRx: 2.0, aRz: .3, aRe: .2 }); cara(lotte, T, { expr: 'joy', noBlink: 1 });
+    show(ROCHEN, HX - 6, 18, HZ - 22, PI / 2 + .4); ROCHEN.swim(1.1); for (let i = 0; i < 8; i++) { const q = show(QUAL[i], HX - 8 + (i % 4) * 5.4, 4 + Math.floor(i / 4) * 12 + (i % 2) * 2, HZ - 18 - (i % 3) * 2, 0, 1.1); q.pulse(T, i); }
+    cam([HX + .4, 9.4, HZ - 33], [HX, 9.6, HZ - 9], 52); sh(V(HX, 0, HZ - 10), 40);
     finishCover(T);
     strokeTxt('IN DIESER STADT', W / 2, H * .155, 72, 'Titan', ['#ffffff', '#dff4ff'], '#04182a', 20, -.02);
-    strokeTxt('DER STUBENHOCKER', W / 2, H * .222, 100, 'Titan', ['#bff4ff', '#2ad8ff', '#1a6ad8'], '#02102a', 26, .02);
-    tagBox('…muss springen', W / 2, H * .862, 60, '#ffc81a', '#1a1200', .02); } };
+    strokeTxt('LEBEN WIR UNTER WASSER', W / 2, H * .222, 92, 'Titan', ['#bff4ff', '#2ad8ff', '#1a6ad8'], '#02102a', 24, .02);
+    tagBox('…bis die Luft knapp wird', W / 2, H * .862, 58, '#ffc81a', '#1a1200', -.02);
+  } else { use('CR'); tech(.75, 45); sh(crp(0, 0, 0), 50); seatTechs(T, 8, 'shock'); CR.alarm(true, T); CR.BIG.draw('cov90b', (c, w, h) => { ui(c, w, h, null); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `700 ${h * .44}px ${FONT}`; c.fillStyle = '#ff3a2a'; c.shadowColor = '#ff3a2a'; c.shadowBlur = 30; c.fillText('90', w / 2, h * .62); c.shadowBlur = 0; c.font = `700 ${h * .08}px ${FONT}`; c.fillStyle = '#ffffff'; c.fillText('MINUTEN NOTLUFT', w / 2, h * .9); }); airPanels(90);
+    for (const [c, x, e] of [[lotte, -2.6, 'scared'], [jonas, 0, 'shock'], [mira, 2.6, 'shock']]) { put(c, CRX + x, 0, -13, -x * .08); actuar(c, 0, [[0, c === jonas ? GEST.hands_head : c === lotte ? GEST.hug_self : GEST.shock]], { T }); cara(c, T, { expr: e, noBlink: 1 }); }
+    cam([CRX, 13, 8], [CRX, 6.4, -18], 54); TINT = 'rgba(255,0,0,.06)';
+    finishCover(T); octx.fillStyle = TINT; octx.fillRect(0, 0, W, H);
+    strokeTxt('IN DIESER STADT', W / 2, H * .145, 72, 'Titan', ['#ffffff', '#ffe0e0'], '#2a0000', 20, -.02);
+    strokeTxt('NUR 90 MINUTEN LUFT', W / 2, H * .205, 98, 'Titan', ['#ffd0c0', '#ff5a3a', '#d81a1a'], '#2a0000', 26, .02);
+    tagBox('…und die schwarze Flut kommt', W / 2, H * .87, 54, '#111111', '#ffffff', .02); } };
