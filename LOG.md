@@ -7,3 +7,4 @@
 
 ## 2026-12-19 — Três namorados (remake PT-BR)
 - Referência ES de história curta (97 s) analisada; roteiro v1 em `episodios/tres-namorados/` (Dia dos Namorados em 12 de junho). Falta a voz Will do usuário.
+- Voz Will recebida; vídeo v1 montado (1:46) com ângulos variados, sfx, transições e zoom inicial: `episodios/tres-namorados/tres-namorados.mp4`, capa e descrição. Código em `pieces/tres-namorados/`.
