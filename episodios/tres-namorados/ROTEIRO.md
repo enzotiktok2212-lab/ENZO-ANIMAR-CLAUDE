@@ -16,7 +16,7 @@
 ## O que muda no remake
 - Nomes brasileiros: **Bia** (ela), **Rafa** (academia), **Diego** (trabalho), **Léo** (aplicativo).
 - **Dia dos Namorados no Brasil é 12 de junho**, não 14 de fevereiro: calendário com «12 JUNHO».
-- **Promessa do final logo no começo** («fica até o final… ela esqueceu justo a mais importante»), paga no fecho.
+- **Promessa do final logo no começo** («só presta atenção pra não cometer o erro que ela comete no final»), paga no fecho.
 - Frases parafraseadas, com gírias leves («amiga fofoqueira», «tô sem muita fome»).
 - ~330 palavras ≈ 1 min 45 com a voz Will (a referência tem 1 min 37).
 - Estilo visual: o nosso (personagens com contorno, pulos e rebotes, legenda grande amarela, etiquetas), não a vista de cima da referência.
@@ -29,7 +29,7 @@ Ver `elevenlabs-completo.txt`.
 |---|------|------|
 | 1 | Como alguém consegue ter três namorados… | Bia no centro, três rapazes entram com rebote em volta, corações sobre cada um |
 | 2 | faz isso há um ano / tem regras | Etiqueta «1 ano» ✔; Bia abre um caderninho «REGRAS» |
-| 3 | fica até o final | Página com «Regra ???» em vermelho, cadeado |
+| 3 | o erro que ela comete no final | Bia sorri confiante; atrás dela, uma casca de banana com «ERRO» piscando em vermelho |
 | 4 | Regra 1 / «amor» | Placa «REGRA 1»; Bia fala «amor» com balão para os três ao mesmo tempo |
 | 5 | escapa o nome errado / acabou tudo | Balão «Diego?» na frente do Rafa; vidro rachando, tela treme |
 | 6 | Regra 2: agenda | Agenda semanal na parede; nomes se escrevem nos dias, cada um com sua cor |
