@@ -149,7 +149,7 @@ export function himmelDecke(parent, y = 170, o = {}) { const g = G(parent, 0, y,
   // agujero: alphaMap con un círculo transparente en (hx, hz)
   const S_ = 2400, hx = o.hx ?? -30, hz = o.hz ?? -110, R = o.R ?? 6;
   const aCv = document.createElement('canvas'); aCv.width = aCv.height = 2048; const aT = new THREE.CanvasTexture(aCv);
-  const setHole = r => { const c = aCv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 2048, 2048); if (r > 0) { const px = (hx / S_ + .5) * 2048, py = (hz / S_ + .5) * 2048, pr = r / S_ * 2048; c.fillStyle = '#000'; c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * PI * 2, rr = pr * (1 + Math.sin(i * 7.3) * .12); c.lineTo(px + Math.cos(a) * rr, py + Math.sin(a) * rr); } c.fill(); } aT.needsUpdate = true; };
+  const setHole = r => { const c = aCv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 2048, 2048); if (r > 0) { const px = (hx / S_ + .5) * 2048, py = (.5 - hz / S_) * 2048, pr = r / S_ * 2048; c.fillStyle = '#000'; c.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * PI * 2, rr = pr * (1 + Math.sin(i * 7.3) * .12); c.lineTo(px + Math.cos(a) * rr, py + Math.sin(a) * rr); } c.fill(); } aT.needsUpdate = true; };
   setHole(0);
   const m = new THREE.MeshStandardMaterial({ map: t, alphaMap: aT, alphaTest: .5, roughness: 1, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: .42, emissiveMap: t, color: 0x9098a2 });
   const ceil = plane(S_, S_, m, g, 0, 0, 0, PI / 2); ceil.receiveShadow = false; ceil.userData.noAO = true;
@@ -157,7 +157,7 @@ export function himmelDecke(parent, y = 170, o = {}) { const g = G(parent, 0, y,
   const cr = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ map: crackT(7, 'rgba(240,244,250,.95)', 'rgba(40,44,54,.8)'), transparent: true, depthWrite: false, side: THREE.DoubleSide })); cr.rotation.x = PI / 2; cr.position.set(o.cx ?? hx + 26, -.3, o.cz ?? hz - 4); cr.userData.noAO = true; g.add(cr);
   // arriba: cielo azul brillante (solo se ve por el agujero) y el borde de hielo del agujero
   const blue = plane(900, 900, new THREE.MeshBasicMaterial({ color: 0x4ab4ff, toneMapped: false }), g, hx, 140, hz, PI / 2); blue.userData.noAO = true;
-  const above = plane(S_, S_, mat(0xf4f8ff, { roughness: .9 }), g, 0, 1.2, 0, -PI / 2); above.material = above.material.clone(); above.material.alphaMap = aT; above.material.alphaTest = .5;
+  const above = plane(S_, S_, mat(0xf4f8ff, { roughness: .9, side: THREE.DoubleSide }), g, 0, 1.2, 0, PI / 2); above.material = above.material.clone(); above.material.alphaMap = aT; above.material.alphaTest = .5;
   const rim = new THREE.Mesh(new THREE.TorusGeometry(R, .9, 8, 30), mat(0xe8f6ff, { roughness: .1 })); rim.rotation.x = PI / 2; rim.position.set(hx, .5, hz); rim.visible = false; g.add(rim);
   // rayos de luz que bajan por el agujero (cono aditivo)
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(R * .9, R * 3.2, y - 76, 28, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfeaff, transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
