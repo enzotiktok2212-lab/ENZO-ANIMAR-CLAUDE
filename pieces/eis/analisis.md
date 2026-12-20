@@ -1,4 +1,4 @@
-# glas — análisis de la referencia
+# eis (antes glas) — análisis de la referencia
 
 - Referencia: storytime en inglés (TikTok), 175,5 s (contenido hasta ~170 s + cierre de TikTok), 576×1024.
 - 110 cortes → **1,58 s por plano**. ~660 palabras (≈ 3,9 palabras/s).
@@ -41,3 +41,8 @@ Fantasía con regla mágica + niño diferente + final con giro (+); tono de terr
 - Alcalde: «duerme con lamparita» → **duerme con una lamparita de patito** (detalle propio).
 - Puerta 100 años → **127 años**. Las calles: «Straße für Straße».
 - Libros del cielo azul → **las postales viejas del Oma**, y la profe dice «error de impresión».
+
+## Versión 2 (aprobada la idea por el usuario): «Eis»
+Mismo esqueleto, otro mundo: ciudad sobre un lago helado; bajo el hielo «Geister» (pálidos y azules, manos contra el hielo); la tapa es **nieve** (cada familia la echa con pala; el alcalde compra una **Schneekanone** de 12 m); juego en el **vaho** del hielo; la bajada por un **agujero de pesca con tapa de hierro** en el cobertizo de barcas (127 años); abajo **no hay agua, hay una ciudad**; giro: el cielo es hielo visto desde abajo; la **grieta con forma de hombre gordo** (callback del carnicero que saltó) aparece en el cielo; él da **tres golpes** (callback de Hilde/Günther); arriba una niña con **taladro de pesca y caña** abre un agujero, grita y lo tapa con nieve.
+Sorpresas cada ~15 s: grieta del carnicero (12 s), Günther contesta a los golpes (25 s), gana porque dibuja al revés (38 s), cañón de 12 m / lamparita (50 s), «Licht» (60 s), no hay agua: hay una ciudad (78 s), Günther real (92 s), otro nivel debajo (105 s), tres golpes y la nieve (128 s), la grieta en el cielo (145 s), el taladro y la niña (160 s).
+Bucles abiertos: Günther (25→92), grieta (12→145), postales (138), tres golpes (25→128→150).
