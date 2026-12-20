@@ -60,3 +60,10 @@ fuera el Winterschlussverkauf (ya lo usa Januar) → nueva promesa y final: con 
 y cobras lo mismo, así que en tu mes ganas más por día que en cualquier otro. Nacimiento en Karneval con la Hebamme con
 nariz de payaso y papá disfrazado de pirata; Weiberfastnacht con los 30 Berliner (12 €) y la broma del Berliner con mostaza;
 etapas no todas «Mit X» (Grundschule, 11, 18, 24). Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-februar/voice/`.
+
+## März v3 (2026-12-20)
+Siguiente tras Februar. Para que no sea igual que Januar/Februar: nada de vuelo low cost (ya en Februar y Widder) ni Führerschein;
+el «lado malo» es que Ostern cae tan cerca que la Oma junta los dos regalos (Lindt-Goldhase + un sobre «para dos fiestas»),
+y el giro es que a los 18 el sobre trae 100 €. Valor comercial: Spaghettieis 4,50 €, Lindt, 100 €, Biergärten.
+Se mantienen: crocus lilas, Frühlingsfest, Zeitumstellung (ahora la noche DESPUÉS de la fiesta), equinoccio y la promesa de la Pascua
+calculada desde el 21 de marzo. Siguiente: voz ElevenLabs del usuario → `pieces/geboren-im-maerz/voice/`.
