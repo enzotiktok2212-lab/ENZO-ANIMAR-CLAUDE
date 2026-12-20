@@ -6,7 +6,7 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1, o = {}) => ({ title: n + ' JAHRE', age: n, c1, ...o });
 const BEAT_WORDS = [
-  ['Am', 'hook'], ['Du', 'born'], ['mitten', 'spring'], ['Und', 'leave'], ['flüstert', 'whisper'], ['Die', 'dickkopf'],
+  ['Am', 'hook'], ['zu', 'stork'], ['gar', 'drop'], ['Du', 'born'], ['mitten', 'spring'], ['Und', 'leave'], ['flüstert', 'whisper'], ['Die', 'dickkopf'],
   ['Halb', 'halb'], ['Sternzeichen', 'quatsch'], ['Die', 'astro'], ['Die', 'stur'], ['und', 'treu'],
   ['Mit', 'ageCard', AGE(8, MAI, { sub: 'KALENDER-TRICK', subAt: 'Kalender' })], ['Muttertag', 'muttertag'], ['Und', 'brunch'], ['rutscht', 'slide'], ['und', 'ownDay'],
   ['Mit', 'ageCard', AGE(28, '#2a8ad0', { sub: 'REISE-TRICK', subAt: 'Reise', subBg: '#3fae5e' })], ['Zwei', 'pfingsten'], ['Die', 'fewo'], ['im', 'juli'], ['Du', 'strand'], ['während', 'sommerkids'], ['aus', 'stau'],

@@ -24,7 +24,6 @@
 "laughs-applause/protest-crowd-shouting",
 "laughs-applause/teens-cheering-yeah",
 "laughs-applause/toddler-tickle-laugh",
-"meta:DOORWood_FrontDoorOpen_OS_01",
 "meta:FEETHmn_ShoeWoodRun_OS_01",
 "meta:MUSCStngr_VictoryMallet_OS_01",
 "meta:SWSH_Swoosh_OS_01",
@@ -32,7 +31,8 @@
 "meta:UIMisc_BelltreeUp_OS_01",
 "meta:WHSH_WhooshSmall_OS_02",
 "money-coins/cash-register-beep",
-"money-coins/coins-falling",
+"money-coins/coin-drop-clink",
+"money-coins/coins-handful",
 "nature-weather/fireplace-crackling",
 "nature-weather/forest-birds-ambience",
 "nature-weather/ocean-waves",
@@ -75,5 +75,6 @@
 "whooshes-transitions/rope-slide-swish",
 "whooshes-transitions/rope-whoosh-short",
 "whooshes-transitions/soft-sheet-whoosh",
-"whooshes-transitions/whip-whoosh-snap"
+"whooshes-transitions/whip-whoosh-snap",
+"whooshes-transitions/wings-flap-whoosh"
 ]

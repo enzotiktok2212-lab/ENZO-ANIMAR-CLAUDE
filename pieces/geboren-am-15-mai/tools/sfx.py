@@ -117,16 +117,19 @@ birds = lambda t, db=-22, d=1.6, pan=0.0: place(A + rng.choice(['songbird-chirp'
 # 1 the hook: the newborn's cry in the May morning, birds outside, the title pops
 place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15, buf=TRANS)
 place(H + 'baby-crying', 0.05, -5, start=1.80, dur=2.6, fade_out=0.35)
-place(N + 'magic-chime-sparkle', W('hook', 'Mai'), -17, dur=1.0); place('pops/mouth-pop', W('hook', 'gar') - 0.03, -15); birds(0.4, -26, 1.8, 0.4)
+land = W('hook', 'Mai') - 0.12
+for k in range(4): place('typing-paper/page-turn' if k % 2 else 'typing-paper/book-page-flip', 0.05 + k * (land - 0.05) / 4, -15, dur=0.35, fade_out=0.1, pan=(-0.3, 0.3)[k % 2])
+place('impacts-hits/wood-knock-hit', land, -10); place(N + 'magic-chime-sparkle', land + 0.05, -17, dur=1.0)
+place(WH + 'wings-flap-whoosh', B('stork') - 0.05, -12, dur=0.7, fade_out=0.2); place(WH + 'air-swipe-whoosh', B('stork'), -15, dur=0.6, buf=TRANS)
+place('pops/mouth-pop', B('drop') + 0.5, -13); place(C + 'baby-giggle', B('drop') + 0.6, -16, dur=1.0); place('cartoon-funny/crowd-cheer-yeah', B('drop') + 0.55, -22, dur=1.0, fade_out=0.3); birds(B('drop'), -24, 1.6, 0.4)
 # punch-ins on the key word: a short whoosh-hit
 for sc, w in [('born', '15'), ('spring', 'Frühling'), ('dickkopf', 'Dickkopf'), ('quatsch', 'Quatsch'), ('stur', 'Sturköpfe'), ('ownDay', 'großen'), ('strand', 'Hälfte'), ('grad', 'dreiundzwanzig'), ('lucky', 'Glücklichsten'), ('finale', 'beste')]:
     try: place(WH + rng.choice(['air-swipe-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -14, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
     except KeyError: pass
 # 2 born on the 15th: the calendar flaps in, Papa's running steps and the door, the baby giggles
-place('typing-paper/page-turn', W('born', '15') - 0.15, -14); place('meta:DOORWood_FrontDoorOpen_OS_01', B('born') + 0.2, -19, dur=0.8)
-place('meta:FEETHmn_ShoeWoodRun_OS_01', B('born') + 0.3, -16, dur=0.9, fade_out=0.3); place(C + 'baby-giggle', W('born', 'Welt') + 0.1, -18, dur=1.0)
+place('typing-paper/page-turn', W('born', '15') - 0.15, -14); place(L + 'toddler-tickle-laugh', B('born') + 0.2, -19, dur=1.2, fade_out=0.3); place(C + 'baby-giggle', W('born', 'Welt') + 0.1, -18, dur=1.0)
 # 3 the most beautiful spring: birds, a bee, a sparkle
-bed(NW + 'forest-birds-ambience', B('spring'), END('spring'), -22); place(A + 'bee-buzzing', B('spring') + 0.2, -27, dur=1.8, fade_in=0.3, fade_out=0.5, pan=-0.3)
+bed(NW + 'forest-birds-ambience', B('spring'), END('spring'), -22); place('meta:FEETHmn_ShoeWoodRun_OS_01', B('spring') + 0.05, -18, dur=1.6, fade_out=0.3); place(WH + 'soft-sheet-whoosh', B('spring') + 0.4, -18, dur=0.8)
 place(N + 'wind-chime-sparkle', W('spring', 'Frühling') - 0.05, -15, dur=1.3)
 # 4/5 the corridor (steps), the aunt's whisper
 place('meta:FEETHmn_ShoeWoodRun_OS_01', B('leave') + 0.1, -22, dur=1.6, fade_out=0.4); place('human-reactions/shush-quiet-please', W('whisper', 'Tante') + 0.1, -16, dur=1.2, fade_out=0.3)

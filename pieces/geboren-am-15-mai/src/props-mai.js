@@ -240,7 +240,7 @@ function setBrunchCafe(lt) {   // the packed Muttertag brunch: hearts banner, fl
 }
 function setMaiPark(lt) {   // the park on 15 May: the Maibaum, a picnic, rapeseed on the horizon, deep blue sky
   L25(0.15, () => { skyG('#5ab4ff', '#cdeeff', 760); cbCloudW(220, 230, 0.8, lt); cbCloudW(820, 320, 0.6, lt + 2); cbRaps(700, 820, lt, 'pk'); }, 3, 'pk1');
-  L25(0.4, () => { ctx.fillStyle = '#6ccf5a'; ctx.fillRect(-400, 800, W + 800, 500); cbMaibaum(880, 1060, 0.95, lt); for (let i = 0; i < 3; i++) cbTree(60 + i * 140, 900, 0.7, lt); }, 1, 'pk2');
+  L25(0.4, () => { ctx.fillStyle = '#6ccf5a'; ctx.fillRect(-400, 800, W + 800, 500); cbMaibaum(880, 1060, 0.95, lt); for (let i = 0; i < 3; i++) cbLeafTree(60 + i * 140, 930, 0.8, lt, i === 1); }, 1, 'pk2');
   floorG('#7ad86a', '#5cbf4a', FLOOR); for (let i = 0; i < 9; i++) cbFlower(60 + i * 120, FLOOR + 60 + (i % 2) * 40, 0.5, [RAPS, '#ffffff', BLOSS][i % 3], 1, i);
 }
 function setSlideCafe(lt) {   // outside the café: the line of brunch guests, a long playground slide past it
@@ -300,3 +300,35 @@ function setRapsHammock(lt) {   // 42: a hammock between two blossoming apple tr
   floorG('#7ad06a', '#5cbf4a', FLOOR - 40);
 }
 function setGoldMai(lt) { setRadial('#fff0a8', '#ffd36a', { cy: 900 }); ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + lt * 0.25; ctx.fillStyle = 'rgba(255,255,230,0.22)'; ctx.beginPath(); ctx.moveTo(540, 900); ctx.arc(540, 900, 1600, a, a + 0.12); ctx.fill(); } ctx.restore(); }
+// the Klapperstorch: white body, black wing tips, red beak and legs; wings flap with lt; o.bundle draws the baby in a cloth from the beak
+function cbStork(x, y, s, lt, o = {}) {
+  const f = Math.sin(lt * (o.flap || 11));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s); ctx.rotate(o.rot || 0);
+  for (const k of [0, 1]) { ctx.save(); ctx.translate(10 + k * 20, -24); ctx.rotate(-0.5 - f * (k ? 0.75 : 0.6) - (k ? 0.1 : 0));
+    cbShape(cbP.smooth([[0, -18], [90, -34], [190, -22], [230, 0], [190, 22], [90, 30], [0, 18]]), k ? '#ffffff' : '#e8eef4', { bb: [-34, 30], shade: 6, lw: 5 });
+    cbShape(cbP.smooth([[150, -26], [230, 0], [150, 24], [170, 0]]), '#1d1d2a', { flat: true, shade: 0, lw: 4 }); ctx.restore(); }
+  cbShape(cbP.ell(0, 0, 120, 52, -0.08), '#ffffff', { bb: [-52, 52], shade: 8, lw: 5 });
+  cbShape(cbP.smooth([[90, -20], [140, -60], [170, -80], [190, -70], [150, -30], [110, 10]]), '#ffffff', { bb: [-80, 10], shade: 5, lw: 5 });
+  cbShape(cbP.ell(190, -80, 30, 26), '#ffffff', { bb: [-106, -54], shade: 5, lw: 5 }); cbShape(cbP.ell(198, -86, 6, 6), '#1d1d2a', { flat: true, shade: 0, line: false });
+  cbShape(cbP.poly([[214, -88], [330, -66], [214, -70]]), '#ff5a3a', { flat: true, shade: 0, lw: 4 });
+  for (const dy of [0, 14]) ln25([[-90, 20 + dy * 0.2], [-210, 40 + dy]], 7, '#ff5a3a');
+  cbShape(cbP.smooth([[-110, -10], [-170, 10], [-110, 20]]), '#1d1d2a', { flat: true, shade: 0, lw: 3 });
+  if (o.bundle) { const sw = Math.sin(lt * 4) * 0.25; ctx.save(); ctx.translate(300, -70); ctx.rotate(sw);
+    ln25([[-20, 0], [-60, 110]], 5, '#ffffff'); ln25([[20, 0], [60, 110]], 5, '#ffffff');
+    ctx.scale(o.flip ? -1 : 1, 1); o.bundle(0, 190); ctx.restore(); }
+  ctx.restore();
+}
+// a pram (Kinderwagen) with the hood up
+function cbPram(x, y, s, lt, c = MAI, fn) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const wx of [-110, 110]) { ctx.save(); ctx.translate(wx, 60); ctx.rotate(lt * 8); cbShape(cbP.ell(0, 0, 46, 46), '#3a3f4a', { bb: [-46, 46], shade: 5, lw: 5 }); ln25([[-36, 0], [36, 0]], 4, '#9aa0aa'); ln25([[0, -36], [0, 36]], 4, '#9aa0aa'); ctx.restore(); }
+  cbShape(cbP.smooth([[-170, -110], [160, -110], [150, 10], [-150, 10]]), c, { bb: [-110, 10], shade: 8, lw: 5 });
+  if (fn) fn(-10, -110);
+  cbShape(cbP.smooth([[-170, -110], [-180, -240], [-60, -280], [10, -110]]), cbTone(c, -0.12), { bb: [-280, -110], shade: 8, lw: 5 });
+  ln25([[160, -110], [230, -230]], 8, '#3a3f4a'); ln25([[200, -230], [260, -230]], 12, '#3a3f4a');
+  ctx.restore(); }
+// a round leafy deciduous tree (optionally in blossom)
+function cbLeafTree(x, y, s, lt, bloss = false) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(Math.sin(lt * 1.3 + x) * 0.015);
+  cbShape(cbP.rr(-20, -180, 40, 180, 10), '#7a5236', { bb: [-180, 0], shade: 6, lw: 4 });
+  cbShape(cbP.multi(cbP.ell(-70, -220, 90, 80), cbP.ell(60, -230, 95, 85), cbP.ell(0, -310, 110, 90), cbP.ell(0, -200, 120, 70)), bloss ? '#ffd8e4' : '#4cae4c', { bb: [-400, -130], shade: 10, lw: 5 });
+  if (bloss) for (let i = 0; i < 9; i++) cbShape(cbP.ell(-90 + (i * 47) % 180, -330 + (i * 61) % 170, 10, 10), '#ffffff', { flat: true, shade: 0, lw: 2 });
+  ctx.restore(); }

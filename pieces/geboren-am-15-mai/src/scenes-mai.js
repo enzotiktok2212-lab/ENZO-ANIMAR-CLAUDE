@@ -44,42 +44,72 @@ function sophieBaby(x, y, s, lt, o = {}) {
 }
 const euro = (lt, t0, n = 22, seed = 'eu') => { if (lt > t0) cbDefer(() => cbEuroRain(lt - t0, n, seed)); };
 
-// ---------------------------------------------------------------- 1 HOOK: the delivery room on a May morning — baby Maja cries, the title slams in
-scene('hook', { z1: 1.1, ty: 990 }, (p, lt) => {
-  setMaiDelivery(lt);
-  const mai = cue(p, 'Mai'), ga = cue(p, 'gar');
-  person(880, FEET + 140 + bounceY(lt, 0.15, 30), 0.8, MALIK({ eyes: 'happy', mouth: 'shout', arms: ['high', 'wave'], look: -0.6, focus: undefined }));
-  const cry = Math.sin(lt * 8) > -0.25;
-  sophieBaby(450 + shake(lt, 0.05, 10), FEET + 130, 1.0, lt, { eyes: 'closed', mouth: 'smile', babyEyes: 'closed', babyMouth: cry ? 'shout' : 'open', rock: true, look: 0.3 });
-  cbDefer(() => { const k = clamp((lt - mai + 0.2) / 0.5); for (let i = 0; i < 4; i++) cbMaiglocke(90 + i * 40, H - 360, 1.2, clamp(k - i * 0.1), i);
-    bigText('AM 15. MAI', 540 + shake(lt, mai, 10), 390, 130, inK(lt, 0.1, 0.22), { color: RAPS, rot: -0.04 });
-    bigText('GEBOREN ZU SEIN…', 540, 515, 66, inK(lt, mai + 0.3, 0.22), { color: '#fff', rot: 0.02 });
-    bigText('GAR NICHT SO SCHLIMM!', 540, 620, 64, inK(lt, ga - 0.1, 0.22), { color: SKY, rot: -0.03 }); });
-  mayAir(lt, clamp((lt - mai) / 0.6), 'hk');
-  flashOver(lt, 0.05, 0.2, 0.7, '255,250,230');
+// ---------------------------------------------------------------- 1 HOOK (3 quick shots): the calendar rips Jan→Apr in a blur and
+// MAI 15 slams down; a stork races over the rapeseed fields with the crying baby; it drops her into Mama's and Papa's arms
+scene('hook', { z1: 1.0, ty: 960 }, (p, lt) => {
+  setRadial('#8fd0ff', '#4aa8ff', { cy: 900 });
+  const mai = cue(p, 'Mai');
+  const land = mai - 0.12, months = ['JAN', 'FEB', 'MÄR', 'APR'], per = Math.max(0.1, (land - 0.05) / months.length);
+  months.forEach((m, i) => { const t0 = i * per, u = clamp((lt - t0 - per * 0.55) / 0.35); if (lt < t0) return; if (u >= 1) return;   // each page shows, then rips off up and away
+    ctx.save(); ctx.translate(540 + u * (i % 2 ? 520 : -520), 900 - u * 900); ctx.rotate((i % 2 ? 1 : -1) * u * 1.4); cbCal(0, 0, 1.2, m, ['3', '27', '9', '30'][i], { head: ['#8a96a6', '#d94a8a', '#8e5bd9', '#3fae5e'][i] }); ctx.restore(); });
+  const k = lt > land ? EZ.back(clamp((lt - land) / 0.2)) : 0;
+  if (k > 0) { ctx.save(); ctx.translate(540 + shake(lt, land, 16), 900 + bounceY(lt, land + 0.2, 0)); ctx.scale(1.25 * (2 - k), 1.25 * (2 - k)); ctx.globalAlpha = clamp(k * 1.5); cbCal(0, 0, 1, 'MAI', '15', { head: MAI }); ctx.restore(); sparkRing(540, 900, 300, 10, 22); }
+  focusAt(540, 900, 230, 'cal');
+  if (lt < land) speedLines(lt, 0.45, 1);
+  flashOver(lt, land, 0.22, 0.85, '255,250,230');
+  cbDefer(() => { cbPetals(lt, 22, 'hk', { a: 0.9, wind: 160 }); bigText('AM 15. MAI', 540 + shake(lt, mai, 10), 410, 140, inK(lt, 0.05, 0.2), { color: RAPS, rot: -0.04 }); });
 });
-// 2 born on 15 May: the calendar leaf flies in, Papa runs in with a bunch of lily of the valley
-scene('born', { z1: 1.0, z2: 1.2, closeKey: 'sophie', punch: '15' }, (p, lt) => {
+scene('stork', { z1: 1.0, ty: 960 }, (p, lt) => {
+  skyG('#3ea0ff', '#cfeeff', 1500);
+  for (let i = 0; i < 4; i++) cbCloudW(mod(900 - lt * 1400 + i * 420, 1600) - 250, 300 + (i % 2) * 260, 0.8 + (i % 2) * 0.3, 0);
+  ctx.save(); ctx.translate(0, 1250); for (let r = 0; r < 4; r++) { ctx.fillStyle = r % 2 ? '#ffd21a' : '#7ad06a'; ctx.fillRect(-400, r * 170, W + 800, 170); } ctx.restore();
+  for (let i = 0; i < 8; i++) { const x = mod(i * 190 - lt * 900, W + 300) - 150; cbLeafTree(x, 1300, 0.6, lt, i % 3 === 0); }
+  const y = 760 + Math.sin(lt * 6) * 30, x = 600 - lt * 60;
+  cbStork(x, y, 1.3, lt, { flip: true, rot: 0.06, bundle: (bx, by) => { majaBaby(bx, by, 0.75, { eyes: 'closed', mouth: Math.sin(lt * 9) > -0.3 ? 'shout' : 'open', blanket: '#cfe8ff' }); } });
+  focusAt(x - 120, y + 40, 120, 'stork');
+  speedLines(lt, 0.5, 1);
+  cbDefer(() => bigText('GEBOREN ZU SEIN…', 540, 410, 82, inK(lt, 0.0, 0.2), { color: '#ffffff', rot: 0.03 }));
+});
+scene('drop', { z1: 1.0, ty: 1000, punch: 'schlimm' }, (p, lt) => {
+  setGardenEvening(lt);
+  const sch = cue(p, 'schlimm');
+  const u = clamp(lt / 0.55), by = lerp(-100, FEET - 150, EZ.io(u)), caught = u >= 1;
+  person(330, FEET + 160 - (caught ? 0 : 60 * Math.sin(u * Math.PI)), 0.92, SOPHIE({ top: { type: 'cardigan', color: '#ffe08a', inner: '#ffffff' }, eyes: 'happy', mouth: 'shout', arms: ['up', 'up'], look: 0.6, lean: 0.08, focus: undefined }));
+  person(750, FEET + 160 - (caught ? 0 : 60 * Math.sin(u * Math.PI + 0.4)), 0.92, MALIK({ eyes: 'happy', mouth: 'shout', arms: ['up', 'up'], look: -0.6, lean: -0.08, focus: undefined }));
+  majaBaby(540, by + (caught ? bounceY(lt, 0.55, 30) : 0), 1.0, { eyes: caught ? 'happy' : 'closed', mouth: caught ? 'grin' : 'shout', blanket: '#cfe8ff' }); focusAt(540, by - 40, 70, 'baby');
+  if (!caught) { ctx.save(); ctx.globalAlpha = 0.6; for (let i = 0; i < 3; i++) cbLine([[500 + i * 40, by - 140], [500 + i * 40, by - 240]], { w: 6, c: '#ffffff' }); ctx.restore(); }
+  cbStork(900 + lt * 500, 360 - lt * 120, 0.6, lt, { flip: false });
+  if (caught) { sparkRing(540, by - 30, 180, 8, 18); cbHearts(540, by - 120, lt - 0.55, 4); }
+  flashOver(lt, 0.55, 0.2, 0.5, '255,240,210');
+  mayAir(lt, 1, 'dr', { bf: 1 });
+  bigTextS('GAR NICHT SO SCHLIMM!', 540 + shake(lt, sch, 8), 430, 76, inK(lt, 0.0, 0.22), { color: RAPS, rot: -0.03 });
+});
+// 2 born on 15 May: Papa twirls the baby round the room, the calendar leaf flies in, Mama laughs from the bed
+scene('born', { z1: 1.0, z2: 1.2, closeKey: 'malik', punch: '15' }, (p, lt) => {
   setMaiBedroom(lt);
   const nr = cue(p, '15'), we = cue(p, 'Welt');
-  sophieBaby(380, FEET + 140, 0.95, lt, { eyes: 'happy', mouth: 'grin', look: 0.5, babyEyes: 'happy', babyMouth: lt > we ? 'grin' : 'smile' });
-  if (lt > 0.3) { const x = sp(p, 0.3, 1300, 800, 'smooth'); const b = person(x, FEET + 150 + walkY(lt, 3.5, x > 830 ? 22 : 0), 0.95, MALIK({ eyes: 'happy', mouth: 'shout', arms: ['front', 'front'], look: -0.6, lean: x > 830 ? -0.12 : wig(lt, 6, 0.04), focus: undefined }));
-    for (let i = 0; i < 4; i++) cbMaiglocke(x - 60 + i * 22, b.chest + 120, 0.55, 1, i); }
-  cbDefer(() => { const k = inK(lt, nr - 0.25, 0.3); if (k > 0) { ctx.save(); ctx.translate(sp(p, nr - 0.25, -260, 760), 700); ctx.rotate(0.08 + wig(lt, 4, 0.05)); ctx.scale(0.6 * k, 0.6 * k); cbCal(0, 0, 1, 'MAI', '15', { head: MAI }); ctx.restore(); } });
-  if (lt > nr) sparkRing(760, 700, 170, 6, 14);
+  person(200, FEET + 200, 0.78, SOPHIE({ eyes: 'happy', mouth: lt > we ? 'shout' : 'grin', arms: ['wave', 'front'], look: 0.7, focus: undefined }));
+  const sw = Math.sin(lt * 4.5), x = 600 + sw * 70;
+  const b = person(x, FEET + 150 + Math.abs(Math.cos(lt * 4.5)) * -26, 0.98, MALIK({ eyes: 'happy', mouth: 'shout', arms: ['high', 'high'], look: -sw * 0.6, lean: sw * 0.14 }));
+  majaBaby(x + sw * 30, b.head[1] - b.r * 1.55 + Math.cos(lt * 9) * 8, 0.85, { eyes: 'happy', mouth: 'grin' }); focusAt(x, b.head[1] - 120, 140, 'malik');
+  cbDefer(() => { const k = inK(lt, nr - 0.25, 0.3); if (k > 0) { ctx.save(); ctx.translate(sp(p, nr - 0.25, -260, 820), 640); ctx.rotate(0.08 + wig(lt, 4, 0.05)); ctx.scale(0.5 * k, 0.5 * k); cbCal(0, 0, 1, 'MAI', '15', { head: MAI }); ctx.restore(); } });
+  if (lt > nr) sparkRing(820, 640, 150, 6, 14);
+  if (lt > we) cbConfetti('bn', 30);
   bigTextS('15. MAI', 540 + shake(lt, nr, 8), 420, 120, inK(lt, nr - 0.1, 0.25), { color: RAPS, rot: -0.03 });
   mayAir(lt, 0.5, 'bn');
 });
-// 3 "mitten im schönsten Frühling": the window bursts open, blossom blows in, a bird lands on the sill
+// 3 "mitten im schönsten Frühling": Papa runs the pram down an avenue of blossoming trees, petals storm past
 scene('spring', { z1: 1.0, z2: 1.2, ty: 1000, punch: 'Frühling' }, (p, lt) => {
-  L25(0.2, () => { skyG('#5ab4ff', '#dff4ff', 1000); cbSun(820, 300, 80, lt); cbRaps(760, 1000, lt, 'sp'); cbCloudW(260, 300, 0.7, lt); }, 2, 'sp1');
+  L25(0.2, () => { skyG('#5ab4ff', '#dff4ff', 1000); cbSun(820, 300, 80, lt); cbRaps(760, 1000, lt, 'sp'); }, 2, 'sp1');
   const fr = cue(p, 'Frühling');
-  cbBlossomBranch(-80, 380, 1.3, lt, 1, 'spa'); cbBlossomBranch(1160, 560, 1.1, lt, -1, 'spb');
-  floorG('#7ad06a', '#5cbf4a', 1000);
-  const b = person(540, FEET + 160 + bounceY(lt, fr, 40), 0.98, SOPHIE({ top: { type: 'coat', color: '#ffe08a' }, eyes: lt > fr ? 'happy' : 'wide', mouth: lt > fr ? 'shout' : 'o', arms: ['front', 'front'], look: Math.sin(lt * 1.4) * 0.5 }));
-  majaBaby(540, b.chest + 36, 0.93, { eyes: lt > fr ? 'happy' : 'wide', mouth: lt > fr ? 'grin' : 'o' }); focusAt(540, b.chest - 4, 56, 'baby');
-  cbBird(840, 820, 0.9, lt, 1, true, true); cbBee(260, 900, 0.8, lt, 2);
-  mayAir(lt, clamp((lt - fr + 0.4) / 0.6), 'spr', { bf: 2 });
+  floorG('#7ad06a', '#5cbf4a', 1000); ctx.fillStyle = '#e8d8b8'; ctx.fillRect(-400, 1180, W + 800, 220);
+  for (let i = 0; i < 6; i++) { const tx = mod(i * 260 - lt * 700, W + 520) - 260; cbShape(cbP.rr(tx - 16, 760, 32, 420, 10), '#7a5236', { bb: [760, 1180], shade: 6 }); for (let j = 0; j < 6; j++) cbShape(cbP.ell(tx + Math.cos(j * 1.1) * 100, 720 + Math.sin(j * 1.7) * 70, 80, 60), j % 3 ? '#ffd8e4' : '#ffffff', { bb: [650, 790], shade: 5, lw: 4 }); }
+  const x = 600 + Math.sin(lt * 2) * 20;
+  person(x + 230, FEET + 160 + walkY(lt, 6, 26), 0.9, MALIK({ eyes: 'happy', mouth: 'shout', arms: ['front', 'front'], look: -0.6, lean: -0.16, focus: undefined }));
+  cbPram(x - 40, FEET + 30 + Math.abs(Math.sin(lt * 12)) * -6, 0.95, lt, MAI, (bx, by) => { majaBaby(bx, by - 10, 0.6, { eyes: lt > fr ? 'happy' : 'wide', mouth: lt > fr ? 'grin' : 'o' }); });
+  focusAt(x - 50, FEET - 120, 110, 'pram');
+  speedLines(lt, 0.3, -1); cbBird(300, 560, 0.9, lt, 1, false, true);
+  cbDefer(() => cbPetals(lt, 40, 'spr', { a: 1, wind: 260 }));
   bigTextS('SCHÖNSTER FRÜHLING', 540 + shake(lt, fr, 6), 430, 84, inK(lt, fr - 0.1, 0.25), { color: '#ffffff', rot: -0.03 });
   sunWash(1);
 });
