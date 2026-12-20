@@ -67,3 +67,10 @@ mini-ganchos añadidos en la v2. `roteiro-elevenlabs.txt` de März, Juni y Juli 
 original PT-BR (solo cambia lo que en Alemania no existe: jacarandás → crocus, feriadão → Osterferien, Kibon → Langnese…).
 La v2 queda guardada como `roteiro-v2-con-promesa.txt`.
 Hechos: September, Januar, Februar (`claude/laughing-fermi-k34gc9`). Siguientes: März, Juni, Juli.
+
+## 15. Mai (2026-12-20)
+Referencia nueva subida por el usuario: vídeo inglés de @medvision34 «Being born on May 15th doesn't actually suck» (94 s,
+transcripción en `15-mai/referencia-transcripcion-en.txt`). Guion fiel al original, solo pasado a Alemania:
+Half of America → halb Deutschland; Mother's Day → Muttertag (también 2.º domingo de mayo); Memorial Day → Pfingsten;
+beach towns $89 / July $178 → Ferienwohnung en la Ostsee 89 € / 178 €; atasco → A7; 74 °F → 23 Grad; 100 °F → 35 Grad;
+holiday credit card debt → Dispo de los regalos de Navidad. Siguiente: voz ElevenLabs del usuario → `pieces/geboren-am-15-mai/voice/`.
