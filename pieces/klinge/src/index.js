@@ -168,6 +168,9 @@ function crowdGuy(c, x, z, L, i, o) { const T = L.T + i * .37, face = o.face || 
   if (m === 'walk' || m === 'run') { const run = m === 'run', d = (o.speed ?? (run ? 9 : 2.2)) * L.lt, a = ry + (o.dir ?? 0); c.root.rotation.y = a; c.root.position.x += Math.sin(a) * d; c.root.position.z += Math.cos(a) * d; c.root.position.y = (o.y ?? 0) + Math.abs(Math.sin(L.T * (run ? 13 : 9) + i)) * (run ? .35 : .12); actuar(c, 0, [[0, run ? runP(L.T, i) : walkP(L.T, i)]], { T: L.T }); cara(c, T, { expr: o.expr || (run ? 'determined' : 'neutral'), mouth: run ? 'o' : undefined }); }
   else if (m === 'talk') { actuar(c, 0, [[0, { aRx: .9 + Math.sin(L.T * 3 + i) * .3, aRz: .2, aRe: 1.2, aLx: .3, headY: Math.sin(L.T * .8 + i) * .4 }]], { T: L.T }); cara(c, T, { expr: 'happy', mouth: Math.sin(L.T * 9 + i) > 0 ? 'talk' : 'smile' }); }
   else if (m === 'shock') { actuar(c, 0, [[0, { aLx: .9, aRx: .9, aLz: .5, aRz: .5, aLe: 1.9, aRe: 1.9, lean: -.08, headX: -.06 }]], { T: L.T }); cara(c, T, { expr: 'shock', mouth: i % 2 ? 'o' : 'grimace' }); }
+  else if (m === 'laugh') { const j = Math.abs(Math.sin(L.T * 9 + i)); actuar(c, 0, [[0, i % 2 ? { aRx: 1.6, aRz: .05, aRe: .1, aLx: .9, aLz: -.4, aLe: 1.6, lean: .12 + j * .08, headX: -.1 } : { aLx: 1.1, aRx: 1.1, aLz: -.3, aRz: -.3, aLe: 1.8, aRe: 1.8, lean: .2 + j * .15, crouch: .05 }]], { T: L.T }); laughF(c, T); }
+  else if (m === 'kneel') { actuar(c, 0, [[0, { crouch: .9, lLx: 1.3, lLk: 1.6, lRx: -.2, lRk: 1.6, lean: .3, headX: .3, aLx: .3, aRx: .3 }]], { T: L.T }); cara(c, T, { expr: 'neutral' }); }
+  else if (m === 'back') { actuar(c, 0, [[0, GEST.recoil]], { T: L.T }); cara(c, T, { expr: 'worried', mouth: 'o' }); c.root.position.x += Math.sin(c.root.rotation.y) * -L.lt * 2; c.root.position.z += Math.cos(c.root.rotation.y) * -L.lt * 2; }
   else if (m === 'point') { actuar(c, 0, [[0, { aRx: 1.6, aRz: .05, aRe: .1, aLx: .5, aLz: -.6, aLe: 1.5, lean: -.08 }]], { T: L.T }); cara(c, T, { expr: o.expr || 'shock', mouth: 'o' }); }
   else if (m === 'cheer') { const j = Math.abs(Math.sin(L.T * 7 + i)); c.root.position.y = (o.y ?? 0) + j * .45 * (c.spec.scale || 1); actuar(c, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .45 + j * .2, aRz: .45 + j * .2, aLe: .3, aRe: .3, crouch: .05 + j * .08 }]], { T: L.T }); laughF(c, T); }
   else if (m === 'wave') { actuar(c, 0, [[0, 'wave']], { T: L.T }); cara(c, T, { expr: 'happy', mouth: 'open_smile' }); }
@@ -220,7 +223,7 @@ const fmt = v => v >= 1000 ? Math.round(v).toLocaleString('de-DE') : v >= 10 ? M
 const countUp = (a, b, k, e = easeOut) => fmt(lerp(a, b, e(clamp(k))));
 // ---------- espada en la mano ----------
 // grip: la espada sale del puño hacia delante/arriba; rx inclina la hoja
-function holdSw(sw, ch, side = 'R', rx = 1.4, o = {}) { const h = (side === 'L' ? ch.aL : ch.aR).hand; attach(sw, h, [0, -.32, .18], [rx, 0, o.rz ?? 0], o.s ?? .78); return sw; }
+function holdSw(sw, ch, side = 'R', rx = 1.4, o = {}) { const h = (side === 'L' ? ch.aL : ch.aR).hand; attach(sw, h, [0, -.32, .18], [rx, 0, o.rz ?? 0], o.s ?? 1); return sw; }
 // golpe con la espada: k 0 = arriba (preparado), .4 = impacto, 1 = recuperado
 const swingP = (k, ex = {}) => { const a = k < .35 ? lerp(.9, 2.9, easeOut(k / .35)) : k < .5 ? lerp(2.9, .2, easeIn((k - .35) / .15)) : lerp(.2, .7, easeOut((k - .5) / .5)); return { aRx: a, aRz: .1, aRe: .4, aLx: .5, aLe: 1, lean: k > .35 && k < .7 ? .22 : -.05, twist: k < .35 ? -.25 : .2, lLx: .4, lRx: -.3, lRk: .3, crouch: .1, ...ex }; };
 const guardP = (ex = {}) => ({ aRx: 1.2, aRz: -.15, aRe: 1.1, aLx: .9, aLz: -.3, aLe: 1.4, lLx: .35, lRx: -.3, lRk: .25, crouch: .18, lean: .06, ...ex });
@@ -258,13 +261,34 @@ const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.pu
 function stSet(o = {}) { use('ST'); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
 function waSet(o = {}) { use('WA'); if (o.night) night(o.fill ?? 26, { fog: .004 }); else forest(); sh(o.c ?? V(WAX, 0, 0), o.sh ?? 40); }
 function keSet(o = {}) { use('KE'); dungeon(o.fill ?? 18); sh(o.c ?? V(KEX, 0, 0), o.sh ?? 40); }
-shot(0, 'Z', null, L => { stSet({ c: V(0, 0, 20) }); put(held, 0, 0, 20, 0); actuar(held, 0, [[0, guardP()]], { T: L.T }); holdSw(HSW, held); cara(held, L.T, { expr: 'determined' }); put(freund, 5, 0, 20, -.3); actuar(freund, 0, [[0, raiseP()]], { T: L.T }); holdSw(FSW, freund); put(ritter, -5.5, 0, 20, .3); holdSw(RSW, ritter); actuar(ritter, 0, [[0, guardP()]], { T: L.T });
-  cm([0, 7, 36, 0, 5, 20, 40], [0, 7, 34, 0, 5, 20, 40], L.k); });
-shot(2, 'F', null, L => { keSet(); show(DR.g, KEX, 0, -60, 0); DR.pose(L.T, { lower: 0, open: .3 }); cm([KEX + 30, 18, -10, KEX, 18, -60, 50], [KEX + 28, 18, -12, KEX, 18, -60, 50], L.k); });
-shot(4, 'R', null, L => { keSet(); show(DR.g, KEX, 0, -60, 0); DR.pose(L.T, { lower: 1, open: .8 }); cm([KEX + 6, 8, -20, KEX, 8, -50, 50], [KEX + 6, 8, -20, KEX, 8, -50, 50], L.k); });
-shot(6, 'C', null, L => { stSet({ gold: true, c: V(0, 0, -86) }); sit(koenig, 0, ESTR.seat.y, -89, 0, L, { aRx: .6, aRe: 1 }); holdSw(KSW, koenig, 'R', .2); cara(koenig, L.T, { expr: 'smug' }); for (let i = 0; i < 2; i++) { put(WACH[i], (i ? 1 : -1) * 8, 3, -84, 0); }
-  cm([0, 10, -60, 0, 9, -89, 44], [0, 10, -62, 0, 9, -89, 44], L.k); });
-shot(8, 'C', null, L => { stSet({ c: V(0, 0, 0) }); put(held, 0, 0, 10, 0); holdSw(HSW, held, 'R', 1.2); actuar(held, 0, [[0, { aRx: 1.3, aRe: .6 }]], { T: L.T }); onBody(held, 7, .3, .1, 40, L.k); });
+// estatuas de piedra de los reyes antepasados (9 generaciones)
+const STONE = mat(0xc8c2b4, { roughness: .85, flatShading: false });
+const STAT = Array.from({ length: 3 }, () => { const k = makeKoenig(scene); k.root.traverse(m => { if (m.isMesh && m !== k.blob) m.material = STONE; }); k.setFace = () => {}; P_(k.root); k.root.visible = false; return k; });
+function statue(k, x, z, ry, s = 1.6) { const r = k.root; r.visible = true; r.position.set(x, 3, z); r.rotation.set(0, ry, 0); r.scale.setScalar(s); applyPose(k, { aRx: 1.0, aRe: 1.2, aLx: .2 }); return r; }
+const SOCK = Array.from({ length: 3 }, () => P_(box(5, 3, 5, M.stone2, .2, scene, 0, 0, 0)));
+// muro de bloques que se derrumba (golpe del rey)
+const WALLB = Array.from({ length: 24 }, (_, i) => P_(box(3.8, 2.4, 3, M.wall, .15, scene, 0, 0, 0)));
+function muro(L, x, z, t0 = 99) { WALLB.forEach((b, i) => { const c = i % 6, r = Math.floor(i / 6), bx = x - 9.5 + c * 3.9 + (r % 2) * 1.9, by = 1.2 + r * 2.45; const t = L.lt - t0, R = RNG(i * 9 + 1);
+  if (t <= 0) show(b, bx, by, z, 0, 1); else { const vx = (R() - .5) * 18, vz = -8 - R() * 14, vy = 6 + R() * 10; let y = by + vy * t - 16 * t * t; if (y < 1.2) y = 1.2; show(b, bx + vx * t, y, z + vz * t, 0, 1).rotation.set(R() * 6 * t, R() * 4 * t, R() * 5 * t); } }); }
+// pancarta «16» sobre el altar
+const BAN16 = P_(textPlane(16, 3.6, 960, 216, (c, w, h) => { c.fillStyle = '#5a1a7a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ffd23f'; c.lineWidth = 14; c.strokeRect(10, 10, w - 20, h - 20); txt(c, '16. GEBURTSTAG', w / 2, h / 2 + 6, 120, '#ffd23f'); }, .25));
+// espada de madera (el chico que se rinde)
+const HOLZ = P_(espada({ kind: 'steel', len: 2.6 })); HOLZ.userData.bladeM.color.setHex(0xb88a52); HOLZ.userData.bladeM.metalness = 0; HOLZ.userData.bladeM.roughness = .8;
+// persona con arma y su etiqueta ×N
+function armed(c, sw, x, z, ry, L, pose = {}, rx = 1.3) { put(c, x, 0, z, ry); actuar(c, 0, [[0, { aRx: 1.2, aRe: .6, aLx: .2, ...pose }]], { T: L.T }); holdSw(sw, c, 'R', rx); return c; }
+const ALT0 = V(0, 0, 0);
+// rey en el trono
+const kingSit = (L, pose = {}, expr = 'smug') => { sit(koenig, 0, ESTR.seat.y, -89, 0, L, { aRx: .55, aRe: .9, aLx: .5, aLe: .9, ...pose }); cara(koenig, L.T, { expr }); };
+// guardias a los lados del estrado
+const guards = L => [-1, 1].forEach((s, i) => { put(WACH[i], s * 9, 3, -82, 0); actuar(WACH[i], 0, [[0, { aRx: .2, aLx: .2 }]], { T: L.T }); cara(WACH[i], L.T + i, { expr: 'neutral' }); });
+// cola de jóvenes delante del altar (z>13)
+function cola(L, n = 6, from = 0, o = {}) { for (let i = 0; i < n; i++) { const c = JUNG[from + i]; const z = 18 + i * 3.6, x = Math.sin(i * 1.9) * 1.2; put(c, x, Math.abs(Math.sin(L.T * 6 + i)) * (o.hop ?? .1), z, PI + Math.sin(i) * .2); actuar(c, 0, [[0, o.pose ?? { aLx: .2, aRx: .2, headY: Math.sin(L.T + i) * .3 }]], { T: L.T }); cara(c, L.T + i, { expr: o.expr ?? 'happy', mouth: o.mouth }); } }
+// ciudad viva: gente alrededor del altar mirando
+const plazaCrowd = (L, n = 16, mode = 'idle', o = {}) => crowdAt(L, o.cx ?? 0, o.cz ?? 0, n, o.r0 ?? 18, o.r1 ?? 34, o.seed ?? 5, { mode, face: o.face ?? V(0, 4, 0), gap: o.gap ?? 1.0, list: o.list ?? VOLK, expr: o.expr });
+shot(0, 'C', null, L => { stSet({ c: V(0, 0, 30), sh: 60 }); show(DR.g, 0, 0, 20, -.7); DR.pose(L.T, { lower: 0, open: .3 }); cm([50, 18, 60, 0, 20, 20, 50], [50, 18, 60, 0, 20, 20, 50], L.k); });
+shot(2, 'C', null, L => { stSet({ c: V(0, 0, 30), sh: 60 }); show(DR.g, 0, 0, 10, 0); DR.pose(L.T, { lower: 1, open: .7, wide: true }); const e = DR.snoutP(); cm([e.x + 8, e.y + 5, e.z + 18, e.x, e.y + 1, e.z - 4, 44], [e.x + 8, e.y + 5, e.z + 18, e.x, e.y + 1, e.z - 4, 44], L.k); });
+shot(4, 'C', null, L => { stSet({ c: V(0, 0, 30), sh: 60 }); show(DR.g, 0, 0, 0, 0); DR.pose(L.T, { lower: 0, wing: 1, raise: 1, open: .4 }); cm([0, 14, 66, 0, 22, 0, 50], [0, 14, 66, 0, 22, 0, 50], L.k); });
+shot(6, 'C', null, L => { stSet({ c: V(0, 0, 0) }); show(WOLF[0].g, 0, 0, 20, .5); WOLF[0].snarl(L.T); cm([6, 5, 32, 0, 3.6, 20, 40], [6, 5, 32, 0, 3.6, 20, 40], L.k); });
 
 
 // ---------- transiciones, sonidos, render ----------

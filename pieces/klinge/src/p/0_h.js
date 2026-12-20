@@ -2,3 +2,27 @@
 function stSet(o = {}) { use('ST'); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
 function waSet(o = {}) { use('WA'); if (o.night) night(o.fill ?? 26, { fog: .004 }); else forest(); sh(o.c ?? V(WAX, 0, 0), o.sh ?? 40); }
 function keSet(o = {}) { use('KE'); dungeon(o.fill ?? 18); sh(o.c ?? V(KEX, 0, 0), o.sh ?? 40); }
+// estatuas de piedra de los reyes antepasados (9 generaciones)
+const STONE = mat(0xc8c2b4, { roughness: .85, flatShading: false });
+const STAT = Array.from({ length: 3 }, () => { const k = makeKoenig(scene); k.root.traverse(m => { if (m.isMesh && m !== k.blob) m.material = STONE; }); k.setFace = () => {}; P_(k.root); k.root.visible = false; return k; });
+function statue(k, x, z, ry, s = 1.6) { const r = k.root; r.visible = true; r.position.set(x, 3, z); r.rotation.set(0, ry, 0); r.scale.setScalar(s); applyPose(k, { aRx: 1.0, aRe: 1.2, aLx: .2 }); return r; }
+const SOCK = Array.from({ length: 3 }, () => P_(box(5, 3, 5, M.stone2, .2, scene, 0, 0, 0)));
+// muro de bloques que se derrumba (golpe del rey)
+const WALLB = Array.from({ length: 24 }, (_, i) => P_(box(3.8, 2.4, 3, M.wall, .15, scene, 0, 0, 0)));
+function muro(L, x, z, t0 = 99) { WALLB.forEach((b, i) => { const c = i % 6, r = Math.floor(i / 6), bx = x - 9.5 + c * 3.9 + (r % 2) * 1.9, by = 1.2 + r * 2.45; const t = L.lt - t0, R = RNG(i * 9 + 1);
+  if (t <= 0) show(b, bx, by, z, 0, 1); else { const vx = (R() - .5) * 18, vz = -8 - R() * 14, vy = 6 + R() * 10; let y = by + vy * t - 16 * t * t; if (y < 1.2) y = 1.2; show(b, bx + vx * t, y, z + vz * t, 0, 1).rotation.set(R() * 6 * t, R() * 4 * t, R() * 5 * t); } }); }
+// pancarta «16» sobre el altar
+const BAN16 = P_(textPlane(16, 3.6, 960, 216, (c, w, h) => { c.fillStyle = '#5a1a7a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ffd23f'; c.lineWidth = 14; c.strokeRect(10, 10, w - 20, h - 20); txt(c, '16. GEBURTSTAG', w / 2, h / 2 + 6, 120, '#ffd23f'); }, .25));
+// espada de madera (el chico que se rinde)
+const HOLZ = P_(espada({ kind: 'steel', len: 2.6 })); HOLZ.userData.bladeM.color.setHex(0xb88a52); HOLZ.userData.bladeM.metalness = 0; HOLZ.userData.bladeM.roughness = .8;
+// persona con arma y su etiqueta ×N
+function armed(c, sw, x, z, ry, L, pose = {}, rx = 1.3) { put(c, x, 0, z, ry); actuar(c, 0, [[0, { aRx: 1.2, aRe: .6, aLx: .2, ...pose }]], { T: L.T }); holdSw(sw, c, 'R', rx); return c; }
+const ALT0 = V(0, 0, 0);
+// rey en el trono
+const kingSit = (L, pose = {}, expr = 'smug') => { sit(koenig, 0, ESTR.seat.y, -89, 0, L, { aRx: .55, aRe: .9, aLx: .5, aLe: .9, ...pose }); cara(koenig, L.T, { expr }); };
+// guardias a los lados del estrado
+const guards = L => [-1, 1].forEach((s, i) => { put(WACH[i], s * 9, 3, -82, 0); actuar(WACH[i], 0, [[0, { aRx: .2, aLx: .2 }]], { T: L.T }); cara(WACH[i], L.T + i, { expr: 'neutral' }); });
+// cola de jóvenes delante del altar (z>13)
+function cola(L, n = 6, from = 0, o = {}) { for (let i = 0; i < n; i++) { const c = JUNG[from + i]; const z = 18 + i * 3.6, x = Math.sin(i * 1.9) * 1.2; put(c, x, Math.abs(Math.sin(L.T * 6 + i)) * (o.hop ?? .1), z, PI + Math.sin(i) * .2); actuar(c, 0, [[0, o.pose ?? { aLx: .2, aRx: .2, headY: Math.sin(L.T + i) * .3 }]], { T: L.T }); cara(c, L.T + i, { expr: o.expr ?? 'happy', mouth: o.mouth }); } }
+// ciudad viva: gente alrededor del altar mirando
+const plazaCrowd = (L, n = 16, mode = 'idle', o = {}) => crowdAt(L, o.cx ?? 0, o.cz ?? 0, n, o.r0 ?? 18, o.r1 ?? 34, o.seed ?? 5, { mode, face: o.face ?? V(0, 4, 0), gap: o.gap ?? 1.0, list: o.list ?? VOLK, expr: o.expr });
