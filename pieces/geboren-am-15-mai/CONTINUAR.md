@@ -1,21 +1,24 @@
-# Geboren im März — estado (para retomar)
+# Geboren am 15. Mai — estado (para retomar)
 
-Motor de Januar/Februar (2.5D chibi, cortes ~1,25 s), con reparto y decorados PROPIOS (`src/props-maerz.js`, `src/scenes-maerz.js`):
-Ida (trenzas castañas, diadema lila, verde primavera), mamá Nadia, papá Tom, la Hebamme Birgit, Frau Sommer (Kita), niños de la Kita,
-los amigos de Pascua, los de 15 y 18 (Can, Pia), los compañeros grises de 25 (Herr Grau, Jana).
-Pedido del usuario 2026-12-18: guion fiel a «Nascer em março não é tão ruim»; muy dinámico, mejor ambiente, transiciones y acciones.
-→ primavera en el aire (pétalos, polen, mariposas, abejas, pájaros), luz que se calienta, nadie quieto (corren, saltan, buscan huevos,
-estornudan, bostezan), 3 transiciones nuevas en `src/render.js` (bloom = flor, doors = puertas, dots = círculos), edades en una
-insignia-flor, subtítulos con chip verde, etiqueta lila, música en Sol a 126 BPM.
+Referencia: vídeo inglés de @medvision34 «Being born on May 15th doesn't actually suck» (transcripción en
+`episodios/geboren-im/15-mai/`). Guion fiel, pasado a Alemania. Motor de März (2.5D chibi, cortes ~1,25 s) con reparto y
+decorados PROPIOS (`src/props-mai.js`, `src/scenes-mai.js`): Maja (piel morena, moño negro con cinta amarilla, azul cielo +
+coral, parche de Tauro), mamá Sophie, papá Malik, Tante Heike (la del «Dickkopf»), Opa Günther (Stammtisch), la astróloga Luna,
+los niños de principios de mayo, los amigos de 8 (Emre, Lotte), Fiete el casero de la Ostsee, los Sommerkinder en el coche
+(Ben, Lea), los amigos cansados de 36 (Jonas con el bebé, Sarah, Kemal), los Winterkinder de los comentarios.
+Decorados: paritorio con manzano en flor, habitación con Maiglöckchen, pasillo hacia el AUSGANG, Kneipe, carpa de astróloga,
+cocina con calendario, brunch del Muttertag, parque con Maibaum, Ostseebad, Ferienwohnung (89 € / 178 €), playa con
+Strandkörbe, atasco en la A7, sofá con la encuesta, jardín al atardecer con parrilla, encuesta 40.000, comentarios con nieve,
+hamaca sobre campo de colza. Edades en insignia-sol, etiqueta azul, subtítulos con chip coral, música en La a 120 BPM.
 
-## Hecho (2026-12-18)
-- Voz ElevenLabs del usuario (Tristan) → `voice/voice.wav` (pausas recortadas, tempo 1,10; 61,0 s). Palabras alineadas con
-  parakeet v3 (sherpa-onnx; Hugging Face no está permitido en esta red): `tools/word_times.py` + `tools/align_words.py`.
-- 22 acciones / 56 planos, sonidos de escena (`tools/sfx.py`; pájaros, abeja, estornudo, bostezo, niños, avioneta bajados del
-  repo CC0 mydevspace2/free-sfx-download → `SFX_LIB`), portada `capa-vertical.jpg` / `capa-3x4.jpg`, `descricao.md`.
-- Render: `renders/geboren-im-maerz.mp4` (no versionado; 61,0 s, 1080×1920).
+## Hecho (2026-12-20)
+- Voz ElevenLabs del usuario → `voice/voice.wav` (pausas recortadas, tempo 1,10; 96,6 s), palabras con faster-whisper small
+  (`tools/words.py align`; descarga de Hugging Face con HF_HUB_DISABLE_XET=1).
+- 38 acciones / 86 planos, revisados (`tools/check.mjs --stills`).
+- Sonidos (`tools/sfx.py`, 209 efectos reales; librería CC0 clonada de github.com/mydevspace2/free-sfx-download → SFX_LIB).
+- Portada `capa-vertical.jpg` / `capa-3x4.jpg` (fuente Bowlby One SC, OFL, en `fonts/`), `descricao.md`.
 
 ## Rehacer el render
-(desde la raíz) node plugins/animate/skills/animate/tools/export.mjs pieces/geboren-im-maerz --workers 4 --no-captions
+(desde la raíz) node plugins/animate/skills/animate/tools/export.mjs pieces/geboren-am-15-mai --workers 4 --no-captions
 luego (desde la pieza) node tools/dump_cuts.mjs && SFX_LIB=<sfxlib>/sounds python3 tools/sfx.py && python3 tools/mix_dynamic.py &&
-ffmpeg -i renders/final.mp4 -i renders/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest renders/geboren-im-maerz.mp4
+ffmpeg -i renders/final.mp4 -i renders/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest renders/geboren-am-15-mai.mp4

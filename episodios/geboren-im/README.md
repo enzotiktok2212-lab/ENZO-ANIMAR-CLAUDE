@@ -73,4 +73,5 @@ Referencia nueva subida por el usuario: vídeo inglés de @medvision34 «Being b
 transcripción en `15-mai/referencia-transcripcion-en.txt`). Guion fiel al original, solo pasado a Alemania:
 Half of America → halb Deutschland; Mother's Day → Muttertag (también 2.º domingo de mayo); Memorial Day → Pfingsten;
 beach towns $89 / July $178 → Ferienwohnung en la Ostsee 89 € / 178 €; atasco → A7; 74 °F → 23 Grad; 100 °F → 35 Grad;
-holiday credit card debt → Dispo de los regalos de Navidad. Siguiente: voz ElevenLabs del usuario → `pieces/geboren-am-15-mai/voice/`.
+holiday credit card debt → Dispo de los regalos de Navidad. Hecho el mismo día: `pieces/geboren-am-15-mai` (96,6 s), rama `claude/relaxed-lovelace-hntgyp`.
+Estado de la serie en alemán: hechos September, Januar, Februar, März (`claude/awesome-ride-pkx7sk`) y 15. Mai; pendientes Juni, Juli, August, Widder, 2010.
