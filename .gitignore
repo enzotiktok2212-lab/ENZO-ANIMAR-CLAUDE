@@ -140,3 +140,6 @@ pieces/ballon/renders/
 pieces/ballon/partes-render/
 pieces/taler/review*/
 pieces/taler/partes-render-*/
+
+# paquetes zip de la skill (se entregan aparte, no van al repo)
+/in-dieser-stadt-*.zip
