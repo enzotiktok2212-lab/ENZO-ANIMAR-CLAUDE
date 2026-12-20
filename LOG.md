@@ -5,5 +5,5 @@
 - v3 do roteiro: Brasil 1.º, Argentina 2.ª (Peru menos; 5.º México, 4.º Chile, 3.º Colômbia).
 - v4: retenção (causalidade, mini-ganchos, promessa no gancho paga no IBGE), cortes.
 - v5: CTA final trocado por pergunta "2,9 milhões ou mais de 20?" (sem amigo argentino).
-- v6: "gostam da fruta" no lugar de LGBT no Peru e no Brasil.
+- v6 descartada: volta à v5 ("LGBT").
 - Próximo: voz do usuário (Will Brasil) → motor de mapa + cenas.

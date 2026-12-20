@@ -44,6 +44,7 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 O usuário pediu trocar "LGBT" em algumas frases por "les gusta el palo". Em PT-BR usou-se a gíria equivalente "gostam da fruta"
 (Peru e Brasil); a tradução literal ("pau") é vulgar e pode limitar a monetização. No México continua "LGBT" (é o dado oficial do INEGI).
 Texto anterior em `elevenlabs-v5.txt`.
+**Descartada:** o usuário pediu voltar à v5 ("LGBT" em todas). O `elevenlabs.txt` é a v5.
 
 ## Versão 5 (2026-12-20)
 
