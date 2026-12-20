@@ -1,52 +1,61 @@
 [confident] In dieser Stadt habe ich immer nur ein Prozent meiner Kraft benutzt.
 [serious] Heute hat mich jemand gezwungen, zwei Prozent zu benutzen.
 Mit einem Prozent habe ich noch nie einen Kampf verloren.
-Ich sehe nie so aus, als würde ich mich anstrengen. Deshalb nennt mich die ganze Akademie nur Glückspilz.
+Aber ich sehe nie so aus, als würde ich mich anstrengen. Deshalb nennt mich die ganze Akademie nur Glückspilz.
 [mischievously] Im Trainingskampf musste ich niesen. Mein Gegner flog aus dem Ring.
 Glückspilz.
 Ein Feuerball flog auf mein Gesicht zu. Ich habe ihn ausgepustet wie eine Geburtstagskerze.
 So ein Glückspilz.
+[amused] Beim Kraftmesser habe ich nur draufgetippt. Die Anzeige ist explodiert. Der Lehrer meinte: Wackelkontakt.
 [whispers] Wenn ein Prozent das schafft, stell dir hundert vor.
-Dabei will ich nur eins: meinen Abschluss machen, ohne etwas kaputt zu machen.
+[mysterious] Und es gibt einen Grund, warum ich nie mehr benutze.
+[nervous] Mit fünf Jahren war ich einmal richtig wütend. Ich habe mit dem Fuß aufgestampft. Mit drei Prozent.
+[deadpan] Seitdem steht der Kirchturm unserer Stadt schief.
+Deshalb will ich nur eins: meinen Abschluss machen, ohne etwas kaputt zu machen.
 Aber Falk, der Sohn des Direktors, will mich rauswerfen lassen.
-Er ist ungeschlagen. Seine Kraft ist ein Feuerdrache.
+Er ist ungeschlagen. Seine Kraft ist ein Feuerdrache, so groß wie ein Bus.
 [sad] Jeden Tag in der Mensa schlägt er mir das Tablett aus der Hand.
 [mocking] „Heb's auf, Glückspilz.“
-Und ich hebe es auf.
-Sein Vater hat noch nie für ihn geklatscht. Also lässt er es an mir aus.
-Meine kleine Schwester hat mir ein Plakat für das Turnier der Akademie gemalt.
-[warmly] Sie hat Bruder falsch geschrieben. Sie ist sechs.
+Und ich hebe es auf. Jeden Tag.
+Denn sein Vater hat noch nie für ihn geklatscht. Also lässt er es an mir aus.
+Meine kleine Schwester hat mir ein Plakat für das Turnier der Akademie gemalt. Die Stifte hat sie von ihrem Taschengeld gekauft.
+Sie hat Bruder falsch geschrieben. Sie ist sechs.
 Sie ist die Einzige, die mich nie Glückspilz nennt.
 [sad] Falk hat ihr Plakat vor ihren Augen zerrissen.
 Sie hat erst geweint, als er weg war.
-Dann hat er eine Wette gemacht. So laut, dass die ganze Akademie es hörte.
+[ominous] Das war sein größter Fehler.
+Denn dann hat er eine Wette gemacht. So laut, dass die ganze Akademie es hörte.
 [mocking] „Verlierst du morgen, verlässt du die Schule.“
 [calm] „Und wenn ich gewinne?“
 [mocking] „Dann trage ich dir ein Jahr lang die Tasche.“
 Alle lachten.
-[excited] Turniertag. Die ganze Akademie auf der Tribüne.
+Am Schwarzen Brett hingen sofort die Wettquoten. Falk gegen mich: eins zu fünfzig.
+[softly] In der Nacht hörte ich durch die Wand, wie meine Schwester Klebeband abriss. Stundenlang.
+[excited] Turniertag. Die ganze Akademie auf der Tribüne. Dreitausend Schüler.
 Der Direktor schaute aus der VIP-Loge zu.
 Runde eins: der größte Junge der Schule. Zwei Meter zehn.
-„Ich falte dich zusammen.“
+[threatening] „Ich falte dich zusammen.“
 [confident] Ein Schnipser. Ein Prozent.
-Er landete draußen vor dem Ring.
-Die Menge fing an zu jubeln.
+Er landete draußen vor dem Ring. Auf dem Würstchenstand.
+[excited] Die Menge fing an zu jubeln.
 Runde zwei: ein Mädchen, das Eisspeere wirft.
 Ich habe ihren Speer gefangen und über die Mauer geworfen.
-Der Jubel verstummte.
-[serious] Dann Falks Runde.
+[serious] Der Jubel verstummte. Denn jetzt sah es nicht mehr nach Glück aus.
+Dann Falks Runde.
 Sein Feuerdrache fraß den Schild seines Gegners mit einem Biss.
 [excited] Die Menge rastete aus.
 Oben in der VIP-Loge klatschte sein Vater nicht.
 [mocking] Falk zeigte auf mich. „Du bist der Nächste, Glückspilz.“
 [dramatic] Das Finale.
 [tense] Falk traf mich mit dem Drachen. Volle Kraft. Überall Rauch.
-Als er sich verzog, hatte ich mich nicht bewegt.
+Die Zuschauer in der ersten Reihe hielten sich die Augen zu.
+Als sich der Rauch verzog, hatte ich mich nicht bewegt.
 [bored] Ich gähnte.
 Auf der Tribüne ließ jemand seine Brezel fallen.
-Falk traf mich wieder. Und wieder. Nichts.
+[deadpan] Falk traf mich wieder. Und wieder. Nichts. Nur meine Jacke war ein bisschen warm.
 [serious] Also drehte er sich um und richtete den Drachen auf die Tribüne.
 [scared] Auf meine Schwester.
+[emotional] Jetzt wusste ich, was sie in der Nacht gemacht hatte.
 Sie hielt das Plakat, das Falk zerrissen hatte. Mit Klebeband wieder zusammengeklebt.
 [determined] Ich benutzte zwei Prozent.
 Ich war bei ihr, bevor das Feuer es war.
@@ -55,8 +64,12 @@ Dann schnipste ich Falk.
 [excited] Er flog durch die Wand der Arena. Dann durch die nächste. Und durch die nächste.
 Ich warf ihm meine Tasche durch das Loch hinterher.
 [calm] „Heb sie auf, Falk.“
+Dreitausend Schüler, und keiner sagte ein Wort.
+[emotional] Dann klatschte jemand. Meine Schwester.
 Keiner sagte mehr Glückspilz.
-[serious] In der VIP-Loge stand der Direktor auf.
+[ominous] Aber der gefährlichste Mensch in der Arena war nicht Falk.
+In der VIP-Loge stand der Direktor auf.
+[whispers] Niemand an der Akademie hatte je seine Kraft gesehen. Und wer sie gesehen hatte, war nicht mehr hier.
 Er sah seinen Sohn nicht an. Er sah mich an.
 Er sprang herunter, und der Boden zerbrach unter ihm.
 [serious] Der stärkste Mann der Stadt.
@@ -69,5 +82,7 @@ Er fing meinen Finger mit zwei von seinen.
 [determined] Ich traf ihn mit zehn Prozent. Er lachte.
 [mocking] „War das alles?“
 Dann drehte er sich zu meiner Schwester um.
+Sie hielt immer noch das Plakat hoch.
 [sarcastic] So viel zum Abschluss, ohne etwas kaputt zu machen.
-[intense] Fünf Prozent. [shouting] Fünfzig Prozent.
+[intense] Fünf Prozent. Zwanzig. [shouting] Fünfzig Prozent!
+[deadpan] Und draußen in der Stadt fiel der Kirchturm endgültig um.
