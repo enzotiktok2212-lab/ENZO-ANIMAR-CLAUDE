@@ -1,3 +1,4 @@
 # klinge — LOG
 - 2026-12-20: referencia recibida (espada con multiplicador, 2:01). Análisis, transcripción y guion v1 (alemán + español). Datos cambiados: 30×, 40.000×, 9 generaciones, 16 años, 90×, 0,3→0,33, 10/30/70 %, 4 meses → 500×, kerker bajo la vieja mühle. Base del motor: `pieces/weihnacht` (último terminado).
 - Siguiente: el usuario genera la voz en ElevenLabs con `skript.txt`.
+- 2026-12-20: guion v2 a petición del usuario: más largo (~590 palabras, ≈3:00), causalidad (denn, deshalb, weil, also), mini-ganchos y escenas nuevas: ceremonia en el altar, amigo y rey aplaudiendo, altar que se apaga, «menos daño que con las manos», amigo que también se ríe, escapadas nocturnas, lobos de piedra y gólems, roca partida, «500 contra 40.000», suelo que se hunde, mismas runas en las armas antiguas. `skript_elevenlabs.txt` con etiquetas v3.
