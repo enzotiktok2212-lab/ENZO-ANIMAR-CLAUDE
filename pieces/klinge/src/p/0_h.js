@@ -1,5 +1,6 @@
 // ===== ayudas de KLINGE =====
-function stSet(o = {}) { use('ST'); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
+const PUP0 = ST.PUP.map(d => [d.position.clone(), d.rotation.clone()]);
+function stSet(o = {}) { use('ST'); ST.PUP.forEach((d, i) => { d.position.copy(PUP0[i][0]); d.rotation.copy(PUP0[i][1]); }); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); if (!o.night) FILL.intensity = o.fill ?? 22; sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
 function waSet(o = {}) { use('WA'); if (o.night) night(o.fill ?? 26, { fog: .004 }); else forest(); sh(o.c ?? V(WAX, 0, 0), o.sh ?? 40); }
 function keSet(o = {}) { use('KE'); dungeon(o.fill ?? 18); sh(o.c ?? V(KEX, 0, 0), o.sh ?? 40); }
 // estatuas de piedra de los reyes antepasados (9 generaciones)

@@ -121,7 +121,7 @@ export function altar(p, x, z, M) { const g = G(p, x, 0, z); const st = M.stone2
   const ring = new THREE.Mesh(new THREE.PlaneGeometry(19, 19), ringM); ring.rotation.x = -PI / 2; ring.position.y = 2.03; ring.userData.noAO = true; g.add(ring);
   // columna de luz (cuando entrega un arma)
   const beamM = new THREE.MeshBasicMaterial({ color: 0x6ae8ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 60, 24, 1, true), beamM); beam.position.y = 35; beam.userData.noAO = true; g.add(beam);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.8, 60, 24, 1, true), beamM); beam.position.set(0, 35, -.4); beam.userData.noAO = true; g.add(beam);
   const L = new THREE.PointLight(0x6ae8ff, 0, 60, 1.4); L.position.set(0, 8, 0); g.add(L);
   // cuatro pebeteros con fuego
   const fire = []; for (let i = 0; i < 4; i++) { const a = PI / 4 + i * PI / 2; const b = G(g, Math.cos(a) * 10.8, 1, Math.sin(a) * 10.8); cyl(.5, .7, 3, dk, 10, b, 0, 1.5, 0); cyl(1.2, .6, .8, mat(0x2a2a2e, { metalness: .7 }), 12, b, 0, 3.3, 0);
@@ -130,7 +130,7 @@ export function altar(p, x, z, M) { const g = G(p, x, 0, z); const st = M.stone2
   const A = { g, ring, ringM, beam, beamM, L, top: new THREE.Vector3(x, 5.8, z),
     set(mode, k = 1, T = 0) { // 'idle' | 'blue' | 'flicker' | 'off'
       if (mode === 'idle') { ringM.opacity = .55 + Math.sin(T * 2) * .1; ringM.color.setHex(0x4ad8ff); beamM.opacity = 0; L.intensity = 0; }
-      if (mode === 'blue') { ringM.opacity = 1; ringM.color.setHex(0x6ae8ff); beamM.opacity = .55 * k; L.intensity = 2600 * k; L.color.setHex(0x6ae8ff); }
+      if (mode === 'blue') { ringM.opacity = 1; ringM.color.setHex(0x6ae8ff); beamM.opacity = .28 * k; L.intensity = 900 * k; L.color.setHex(0x6ae8ff); }
       if (mode === 'flicker') { const on = Math.sin(T * 40) > 0 && k < .7; ringM.opacity = on ? .7 : .08; ringM.color.setHex(0x8aa8c0); beamM.opacity = on ? .15 : 0; L.intensity = on ? 600 : 0; }
       if (mode === 'off') { ringM.opacity = .06; ringM.color.setHex(0x607080); beamM.opacity = 0; L.intensity = 0; } } };
   A.set('idle'); return A; }
@@ -253,7 +253,7 @@ export async function kerker(scene, X, M) { const g = G(scene, X); const wall = 
 const RUST = () => mat(0xffffff, { map: noiseTex('#8a8a86', ['#b8642a', '#6a3a22', '#d87a2a', '#9a9a96', '#7a7a76', '#c86a1a', '#5a3020'], 2400, 4, 1), roughness: .85, metalness: .45 });
 export function espada(o = {}) { const g = new THREE.Group(); const L = o.len ?? 3.6, kind = o.kind ?? 'steel';
   const bladeM = kind === 'rust' ? RUST() : kind === 'legend' ? new THREE.MeshStandardMaterial({ color: 0xbaf4ff, emissive: 0x4ad8ff, emissiveIntensity: 1.2, metalness: .6, roughness: .15 })
-    : kind === 'ancient' ? mat(0x4a4a52, { metalness: .8, roughness: .35 }) : kind === 'gold' ? mat(0xffd860, { metalness: 1, roughness: .15, emissive: 0x6a4a00, emissiveIntensity: .5 }) : mat(0xe8eef4, { metalness: 1, roughness: .14 });
+    : kind === 'ancient' ? mat(0x4a4a52, { metalness: .8, roughness: .35 }) : kind === 'gold' ? mat(0xffd860, { metalness: 1, roughness: .15, emissive: 0x6a4a00, emissiveIntensity: .5 }) : mat(0xeef2f8, { metalness: .75, roughness: .22 });
   const pts = kind === 'rust' ? [[-.24, 0], [.24, 0], [.23, L * .3], [.15, L * .34], [.23, L * .4], [.21, L - .5], [0, L - .1], [-.18, L - .55], [-.21, L * .6], [-.13, L * .56], [-.23, L * .5]] : [[-.24, 0], [.24, 0], [.21, L - .55], [0, L], [-.21, L - .55]];
   const sh = new THREE.Shape(); sh.moveTo(...pts[0]); pts.slice(1).forEach(q => sh.lineTo(...q)); sh.closePath();
   const bg = new THREE.ExtrudeGeometry(sh, { depth: .06, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 1 }); bg.translate(0, 0, -.03);
