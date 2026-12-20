@@ -11,7 +11,7 @@ function ziSet(o = {}) { use('ZI'); if (o.day) { inside(1, 40, 'room'); FILL.col
 const handW = (c, side = 'R') => { c.root.updateMatrixWorld(true); return (side === 'L' ? c.aL : c.aR).hand.getWorldPosition(V(0, 0, 0)).add(V(0, -.35, 0)); };
 const inHand = (o, c, side = 'R', d = [0, -.5, 0], s = 1, r = null) => { POST.push(() => { const h = handW(c, side); o.visible = true; o.position.copy(h).add(V(...d)); o.scale.setScalar(s); if (r) o.rotation.set(...r); }); return o; };
 // gradas: personajes de verdad sentados en las filas cercanas a la cámara (ang = ángulo del sector, por defecto el de la cámara); el público instanciado se oculta ahí
-function stands(L, o = {}) { POST.push(() => { const seats = AR.cr.seats(); const cx = camera.position.x - ARX, cz = camera.position.z; const ang = o.ang ?? Math.atan2(cz, cx); const w = o.w ?? .32, rows = o.rows ?? 4;
+function stands(L, o = {}) { POST.push(() => { const seats = AR.cr.seats(); const vx = CAMT.x - camera.position.x, vz = CAMT.z - camera.position.z; const ang = Math.atan2(vz, vx); const w = o.w ?? .32, rows = o.rows ?? 4;
   const pick = []; seats.forEach((s, i) => { if (s[4] >= rows) return; let d = Math.atan2(Math.sin(s[3] - ang), Math.cos(s[3] - ang)); if (Math.abs(d) < w) pick.push([i, Math.abs(d) + s[4] * .02]); }); pick.sort((a, b) => a[1] - b[1]);
   const list = (o.list || SCH).filter(c => !c.root.visible); const skip = new Set(); const n = Math.min(list.length, pick.length, o.n ?? 40);
   for (let k = 0; k < n; k++) { const [i] = pick[k]; const [x, y, z, a] = seats[i]; skip.add(i); const c = list[k]; const ry = Math.atan2(-x, -z) + Math.sin(k * 7.1) * .12; const m = typeof o.mode === 'function' ? o.mode(k) : (o.mode ?? 'sit');

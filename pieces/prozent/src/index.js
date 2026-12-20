@@ -77,7 +77,7 @@ const BALLF = P_(sphere(1.1, mat(0xffffff, { map: canvasTex(128, 64, (c, w, h) =
 const TAFEL = P_(new THREE.Group()); const TAFELC = document.createElement('canvas'); TAFELC.width = 768; TAFELC.height = 400; const TAFELT = new THREE.CanvasTexture(TAFELC); TAFELT.colorSpace = THREE.SRGBColorSpace;
 { box(13, 7.4, .8, mat(0x1a1a1e, { roughness: .4 }), .2, TAFEL, 0, 0, -.45); const p = new THREE.Mesh(new THREE.PlaneGeometry(12, 6.25), new THREE.MeshStandardMaterial({ map: TAFELT, emissive: 0xffffff, emissiveMap: TAFELT, emissiveIntensity: .7 })); TAFEL.add(p); box(13.4, .4, 1, mat(0xe8b830, { metalness: .8, roughness: .3 }), .1, TAFEL, 0, 3.9, -.4); }
 let TAFELK = ''; function tafel(lines, col = '#ffd23f') { const k = lines.join('|') + col; if (k === TAFELK) return; TAFELK = k; const c = TAFELC.getContext('2d'); c.fillStyle = '#0a0f0c'; c.fillRect(0, 0, 768, 400); c.strokeStyle = '#e8b830'; c.lineWidth = 10; c.strokeRect(8, 8, 752, 384);
-  lines.forEach((l, i) => { c.font = `700 ${i ? 78 : 60}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = i ? col : '#ffffff'; c.shadowColor = c.fillStyle; c.shadowBlur = i ? 18 : 0; c.fillText(l, 384, 80 + i * 120); }); c.shadowBlur = 0; TAFELT.needsUpdate = true; }
+  lines.forEach((l, i) => { c.font = `700 ${i ? 78 : 60}px ${FONT}`; const tw = c.measureText(l).width; if (tw > 700) c.font = `700 ${Math.floor((i ? 78 : 60) * 700 / tw)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = i ? col : '#ffffff'; c.shadowColor = c.fillStyle; c.shadowBlur = i ? 18 : 0; c.fillText(l, 384, 80 + i * 120); }); c.shadowBlur = 0; TAFELT.needsUpdate = true; }
 const CAKE = P_(new THREE.Group()); { cyl(2.2, 2.2, 1.6, mat(0xfff0f4, { roughness: .6 }), 28, CAKE, 0, .8, 0); cyl(2.26, 2.26, .3, mat(0xff6aa0, { roughness: .5 }), 28, CAKE, 0, 1.5, 0); cyl(2.8, 2.8, .12, mat(0xfafafa, { roughness: .2 }), 28, CAKE, 0, .06, 0); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; sphere(.22, mat([0xd8202a, 0xffd23f, 0x2a8ad8][i % 3]), CAKE, Math.cos(a) * 1.8, 1.7, Math.sin(a) * 1.8, 8, 6); } }
 const BUS = P_(new THREE.Group()); { const y = mat(0xffc81a, { roughness: .4, metalness: .2 }); box(10, 9, 44, y, 1, BUS, 0, 6.5, 0); box(10.2, 1, 44.2, mat(0x1a1a1a), .2, BUS, 0, 4.6, 0); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) box(.2, 3.2, 4, mat(0x2a3a4a, { roughness: .1, metalness: .4 }), .05, BUS, s * 5.05, 8, -17 + i * 4.8); box(9, 3.4, .2, mat(0x2a3a4a, { roughness: .1 }), .05, BUS, 0, 8.2, 22.05);
   for (const z of [-14, 14]) for (const s of [-1, 1]) { const w = cyl(2, 2, 1.4, mat(0x1a1a1a, { roughness: .8 }), 18, BUS, s * 4.6, 2, z); w.rotation.z = Math.PI / 2; } const sg = textPlane(8, 1.4, 512, 96, (c, w, h) => { c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, w, h); txt(c, 'SCHULBUS', w / 2, h / 2 + 4, 70, '#ffc81a'); }); sg.position.set(0, 10.6, 22.12); BUS.add(sg); }
@@ -235,7 +235,7 @@ function ziSet(o = {}) { use('ZI'); if (o.day) { inside(1, 40, 'room'); FILL.col
 const handW = (c, side = 'R') => { c.root.updateMatrixWorld(true); return (side === 'L' ? c.aL : c.aR).hand.getWorldPosition(V(0, 0, 0)).add(V(0, -.35, 0)); };
 const inHand = (o, c, side = 'R', d = [0, -.5, 0], s = 1, r = null) => { POST.push(() => { const h = handW(c, side); o.visible = true; o.position.copy(h).add(V(...d)); o.scale.setScalar(s); if (r) o.rotation.set(...r); }); return o; };
 // gradas: personajes de verdad sentados en las filas cercanas a la cámara (ang = ángulo del sector, por defecto el de la cámara); el público instanciado se oculta ahí
-function stands(L, o = {}) { POST.push(() => { const seats = AR.cr.seats(); const cx = camera.position.x - ARX, cz = camera.position.z; const ang = o.ang ?? Math.atan2(cz, cx); const w = o.w ?? .32, rows = o.rows ?? 4;
+function stands(L, o = {}) { POST.push(() => { const seats = AR.cr.seats(); const vx = CAMT.x - camera.position.x, vz = CAMT.z - camera.position.z; const ang = Math.atan2(vz, vx); const w = o.w ?? .32, rows = o.rows ?? 4;
   const pick = []; seats.forEach((s, i) => { if (s[4] >= rows) return; let d = Math.atan2(Math.sin(s[3] - ang), Math.cos(s[3] - ang)); if (Math.abs(d) < w) pick.push([i, Math.abs(d) + s[4] * .02]); }); pick.sort((a, b) => a[1] - b[1]);
   const list = (o.list || SCH).filter(c => !c.root.visible); const skip = new Set(); const n = Math.min(list.length, pick.length, o.n ?? 40);
   for (let k = 0; k < n; k++) { const [i] = pick[k]; const [x, y, z, a] = seats[i]; skip.add(i); const c = list[k]; const ry = Math.atan2(-x, -z) + Math.sin(k * 7.1) * .12; const m = typeof o.mode === 'function' ? o.mode(k) : (o.mode ?? 'sit');
@@ -272,7 +272,7 @@ shot(1.37, 'W', null, L => { stSet({ c: V(STX, 0, 10) }); const by = 12 + L.lt *
   for (let i = 0; i < 4; i++) { const c = SCH[i]; put(c, STX - 4 + i * 3, 0, 14 + (i % 2) * 2, PI + (i - 1.5) * .2); actuar(c, 0, [[0, { headX: -.6, aRx: i % 2 ? 1.8 : .3, aRe: .2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); }
   put(ich, STX + 3, 0, 10, PI - .3); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T); cm([STX + 1, 6, 30, STX + 1, 14, 0, 56], [STX + 1, 6, 29, STX + 1, 22, -4, 56], L.k); pct('1 %', (L.T - 1.37) / .25, H * .2); }, [[.1, 'whoosh_far', .6], [.4, 'twinkle', .6]]);
 // 3 «Heute hat mich jemand gezwungen,» la arena al anochecer, focos encendidos: una silueta enorme (el director) de espaldas entre el humo, el suelo agrietado
-shot(2.91, 'F', 'slow', L => { arSet({ dusk: true }); put(dir, ARX, 1.2, -4, PI); actuar(dir, 0, [[0, { aLx: .1, aRx: .1, aLz: .15, aRz: .15 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry' }); stands(L, { mode: 'shock', n: 26, ang: -PI / 2 });
+shot(2.91, 'F', 'slow', L => { arSet({ dusk: true }); put(dir, ARX, 1.2, -4, PI); actuar(dir, 0, [[0, { aLx: .1, aRx: .1, aLz: .15, aRz: .15 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry' }); stands(L, { mode: 'shock', n: 26});
   DOF = 0; SMOKE.userData.set(V(ARX, 1.2, -8), .6, L.T, { r: 7, h: 3, a: .3 }); cm([ARX + 3, 4, 14, ARX, 7, -4, 46], [ARX + 2, 4.5, 10, ARX, 7.5, -4, 44], L.k, easeIn); }, [[.1, 'wind_dark', .7], [.6, 'crowd_murmur', .4]]);
 // 4 «2 %.» golpe: mi cara de cerca, los ojos se abren, estalla el aura dorada. 2 %
 shot(3.95, 'C', 'punch', L => { arSet({ dusk: true, c: V(ARX, 0, 0) }); put(ich, ARX, 1.2, 0, 0); actuar(ich, 0, [[0, { aLx: .3, aRx: .3, aLz: .3, aRz: .3, aLe: .4, aRe: .4, crouch: .05 }]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'flat' });
@@ -283,7 +283,7 @@ shot(4.63, 'W', null, L => { arSet({ dusk: true }); put(ich, ARX, 1.2, 0, 0); ac
 // 6 «Mit 1 % habe ich» la arena de día: yo en el centro con las manos en los bolsillos y cuatro rivales tirados a mi alrededor. 1 %
 shot(5.29, 'Z', null, L => { arSet(); put(ich, ARX, 1.2, 0, .1); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T);
   [[-4.5, 3, 1.2], [4.2, 4, -1.4], [-3, -4.5, .4], [4.4, -3.5, -2.2]].forEach(([x, z, r], i) => { const c = SCH[10 + i]; lie(c, ARX + x, 1.6, z, r, L, { aLx: .3 + i * .2, aRx: 2.4, lLx: .2, lRx: -.3 }, i % 2 ? .3 : -.3); cara(c, L.T + i, { eyes: 'closed', mouth: 'o', noBlink: true }); });
-  stands(L, { mode: 'cheer', n: 28, ang: PI / 2 }); orb(L.k, V(ARX, 3, 0), null, [24, .1, .3, 50], [20, .25, .28, 48]); pct('1 %', (L.T - 5.43) / .25, H * .2); }, [[.1, 'crowd_cheer', .5], [.3, 'groan', .6]]);
+  stands(L, { mode: 'cheer', n: 28}); orb(L.k, V(ARX, 3, 0), null, [24, .1, .3, 50], [20, .25, .28, 48]); pct('1 %', (L.T - 5.43) / .25, H * .2); }, [[.1, 'crowd_cheer', .5], [.3, 'groan', .6]]);
 // 7 «noch nie einen Kampf verloren.» marcador de la arena: SIEGE 147 · NIEDERLAGEN 0
 shot(6.47, 'S', null, L => { arSet(); show(TAFEL, ARX + 16, 16, -24, -.6, 1.4); tafel(['GLÜCKSPILZ', 'SIEGE 147', 'NIEDERLAGEN 0'], '#ffd23f'); const p = V(ARX + 16, 16, -24);
   cm([p.x - 14, p.y - 2, p.z + 28, p.x, p.y, p.z, 46], [p.x - 11, p.y - 1, p.z + 24, p.x, p.y, p.z, 44], L.k); }, [[.1, 'beep', .6], [.5, 'ding_good', .5]]);
@@ -387,7 +387,7 @@ shot(42.32, 'Z', null, L => { arSet(); put(falk, ARX, 1.2, 0, 0); actuar(falk, 0
   stands(L, { mode: 'cheer', n: 30 }); onBody(falk, 16, .2, .2, 44, L.k, 14); badge('gold', 'UNGESCHLAGEN', W / 2, H * .2, (L.lt - .1) / .25); }, [[.1, 'crowd_cheer', .6], [.3, 'confetti', .5]]);
 // 40 «Seine Kraft ist ein Feuerdrache,» el Feuerdrache surge detrás de Falk entre llamas, abre las alas: zoom lento
 shot(43.28, 'C', 'slow', L => { arSet({ dusk: false }); const r = easeOut(clamp(L.lt / 1.1)); dra(ARX, 1.2, -10, 0, L, { s: .55, rise: -6 + r * 6, jaw: .5, pitch: 0, spread: .4 + r * .6, flap: .3 }); put(falk, ARX, 1.2, 6, 0); actuar(falk, 0, [[0, { aLx: .5, aRx: .5, aLz: .6, aRz: .6, aLe: .3, aRe: .3 }]], { T: L.T }); grin(falk, L.T);
-  stands(L, { mode: 'shock', n: 24, ang: PI / 2 }); cm([ARX - 26, 7, 18, ARX - 2, 11, -4, 56], [ARX - 23, 7, 16, ARX - 2, 11.5, -4, 54], L.k, easeIn); }, [[.1, 'dragon_roar', 1], [.4, 'fire_whoosh', .7]]);
+  stands(L, { mode: 'shock', n: 24}); cm([ARX - 26, 7, 18, ARX - 2, 11, -4, 56], [ARX - 23, 7, 16, ARX - 2, 11.5, -4, 54], L.k, easeIn); }, [[.1, 'dragon_roar', 1], [.4, 'fire_whoosh', .7]]);
 // 41 «so groß wie ein Bus.» el dragón junto al autobús escolar amarillo: más grande que él
 shot(44.6, 'W', null, L => { stSet({ gold: true, c: V(STX, 0, 0) }); show(BUS, STX - 14, 0, 4, .05, 1); dra(STX + 14, 0, 0, -.25, L, { s: .55, jaw: .3, pitch: .2 }); crowdAt(L, STX, 20, 8, 4, 12, 11, { mode: 'shock' }); cm([STX + 2, 9, 54, STX + 4, 11, 0, 64], [STX + 3, 9, 52, STX + 4, 11, 0, 62], L.k); }, [[.1, 'bus_horn', .6], [.4, 'dragon_growl', .7]]);
 // ===== B: la Mensa, la hermana y el cartel, la apuesta, las cuotas, la noche del celo (45,7 – 83,4 s) =====
@@ -428,7 +428,7 @@ shot(53.85, 'I', null, L => { ziSet({ day: true }); const sx = ZIX + 2, sz = 2; 
 shot(55.5, 'Z', null, L => { ziSet({ day: true }); const sx = ZIX + 2, sz = 2; show(SIGN, sx, .2, sz, 0); SIGN.rotation.set(-PI / 2, 0, 0); SIGN.scale.setScalar(.8); SIGN.userData.mode('ok');
   cm([sx, 9, sz + 2.4, sx, 0, sz, 42], [sx, 7.6, sz + 2.1, sx, 0, sz, 42], L.k); }, [[.1, 'marker_squeak', .7]]);
 // 53 «Die Stifte hat sie von ihrem Taschengeld gekauft.» ella vacía su hucha de cerdito: monedas rebotando sobre el escritorio
-shot(56.94, 'W', null, L => { ziSet({ day: true }); put(schw, ZIX, 0, 1, 0); actuar(schw, 0, [[0, { aLx: 1.6, aRx: 1.6, aLe: .9, aRe: .9, headX: .35, crouch: .2 }]], { T: L.T }); cara(schw, L.T, { expr: 'happy', mouth: 'open_smile' }); coins(V(ZIX, -2.6, 3.4), L, .05, 14);
+shot(56.94, 'W', null, L => { ziSet({ day: true }); put(schw, ZIX, 0, 1, 0); actuar(schw, 0, [[0, { aLx: 1.6, aRx: 1.6, aLe: .9, aRe: .9, headX: .35, crouch: .2 }]], { T: L.T }); cara(schw, L.T, { expr: 'happy', mouth: 'open_smile' }); coins(V(ZIX, -1, 3.2), L, .05, 14);
   cm([ZIX + 1, 5.5, 10.5, ZIX, 2.4, 2, 44], [ZIX + 1, 5.3, 10, ZIX, 2.4, 2, 42], L.k); }, [[.1, 'coins_pour', .9]]);
 // 54 «Sie hat Bruder falsch geschrieben.» el cartel de cerca: «BRUDA!» con un círculo rojo
 shot(58.84, 'S', null, L => { ziSet({ day: true }); const sx = ZIX + 2, sz = 2; show(SIGN, sx, .2, sz, 0); SIGN.rotation.set(-PI / 2, 0, 0); SIGN.scale.setScalar(.8); cm([sx - .4, 5, sz + 1.8, sx - .4, 0, sz + .1, 42], [sx - .4, 4.6, sz + 1.6, sx - .4, 0, sz + .1, 42], L.k);
@@ -451,7 +451,7 @@ shot(64.12, 'C', 'punch', L => { hoSet({ c: V(HOX + 2, 0, 20) }); put(falk, HOX 
   cm([HOX - 2, 4.6, 28, HOX + 2.4, 4.8, 23, 42], [HOX - 1.8, 4.6, 27.4, HOX + 2.4, 4.8, 23, 40], L.k); }, [[.2, 'paper_rip', 1]]);
 // 60 «Sie hat erst geweint,» ella quieta con los dos trozos en las manos, el labio temblando; Falk se aleja riendo al fondo
 shot(65.21, 'B', null, L => { hoSet({ c: V(HOX, 0, 20) }); put(schw, HOX, 0, 22, 0); actuar(schw, 0, [[0, { aLx: 1.1, aRx: 1.1, aLe: 1.2, aRe: 1.2, headX: .25 }]], { T: L.T }); cara(schw, L.T, { expr: 'sad', mouth: Math.sin(L.T * 30) > 0 ? 'grimace' : 'flat' });
-  show(SIGN, HOX, 2.2, 23.6, 0, .45); SIGN.userData.mode('torn', .25); walk(falk, L, HOX + 5, 18, PI - .3, 2.6, 0, 'smug'); laughF(falk, L.T); onBody(schw, 10, .1, .12, 42, L.k, 9, null, 3.4); }, [[.2, 'sniff', .6]]);
+  show(SIGN, HOX, 1.2, 23.6, 0, .4); SIGN.userData.mode('torn', .5); walk(falk, L, HOX + 5, 18, PI - .3, 2.6, 0, 'smug'); laughF(falk, L.T); onBody(schw, 10, .1, .12, 42, L.k, 9, null, 3.4); }, [[.2, 'sniff', .6]]);
 // 61 «als er weg war.» ella sola en el patio enorme, lágrimas, los trozos en el suelo; la cámara se aleja (triste)
 shot(66.05, 'B', null, L => { hoSet({ c: V(HOX, 0, 20) }); put(schw, HOX, 0, 22, 0); actuar(schw, 0, [[0, { aLx: 2.4, aRx: 2.4, aLz: .2, aRz: .2, aLe: 2.2, aRe: 2.2, headX: .4, crouch: .1 }]], { T: L.T }); cara(schw, L.T, { expr: 'cry', mouth: 'grimace' }); tears(schw, L.T);
   show(SIGN, HOX + 1.6, .1, 23.8, 0, .5); SIGN.rotation.set(-PI / 2, 0, .3); SIGN.userData.mode('torn', .6); cm([HOX + 2, 5, 32, HOX, 3, 22, 42], [HOX + 3, 9, 40, HOX, 3, 22, 46], L.k); }, [[.1, 'cry_soft', .7], [.4, 'wind_soft', .4]]);
@@ -473,9 +473,9 @@ shot(74.23, 'W', null, L => { meSet({ c: V(MEX - 18, 0, -10) }); put(falk, MEX -
 shot(75.9, 'I', null, L => { meSet({ c: V(MEX, 0, 0) }); crowdAt(L, MEX - 4, 0, 16, 5, 16, 8, { mode: i => i % 2 ? 'point' : 'cheer', face: V(MEX - 18, 4, -2) }); POST.push(() => SCH.filter(c => c.root.visible).forEach((c, i) => laughF(c, L.T + i))); cm([MEX - 16, 7, -2, MEX - 2, 4.5, 0, 52], [MEX - 15, 7, -3, MEX - 2, 4.5, 0, 50], L.k); }, [[.05, 'crowd_laugh', .8]]);
 // 69 «Am Schwarzen Brett hingen sofort die Wettquoten.» el tablón del patio con un corro de alumnos delante
 shot(76.69, 'S', null, L => { hoSet({ c: V(HOX - 24, 0, 14) }); for (let i = 0; i < 5; i++) { const c = SCH[i + 30]; put(c, HOX - 23 + (i % 2) * 2.4, 0, 9 + i * 2.4, -PI / 2 + (i - 2) * .12); actuar(c, 0, [[0, i % 2 ? { aRx: 1.7, aRe: .1 } : { headY: Math.sin(L.T + i) * .2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); }
-  cm([HOX - 11, 8, 10, HOX - 27, 6.5, 13, 48], [HOX - 11.5, 8, 10.4, HOX - 27, 6.5, 13, 46], L.k); }, [[.1, 'paper_pin', .7], [.4, 'kids_chatter', .5]]);
+  cm([HOX - 12, 8, 3.5, HOX - 27, 6.5, 13, 48], [HOX - 12.5, 8, 4, HOX - 27, 6.5, 13, 46], L.k); }, [[.1, 'paper_pin', .7], [.4, 'kids_chatter', .5]]);
 // 70 «Falk gegen mich: 1 zu 50.» el papel de las cuotas de cerca: FALK 1 : 50 GLÜCKSPILZ
-shot(78.47, 'Z', null, L => { hoSet({ c: V(HOX - 24, 0, 14) }); const p = HO.SBP; cm([p.x + 8.4, p.y + .2, p.z - 3.2, p.x, p.y, p.z, 42], [p.x + 7.4, p.y + .2, p.z - 2.8, p.x, p.y, p.z, 40], L.k); pct('1 : 50', (L.T - 79.06) / .25, H * .15, 'red', 1.4); }, [[.6, 'cash_register', .7]]);
+shot(78.47, 'Z', null, L => { hoSet({ c: V(HOX - 24, 0, 14) }); const p = HO.SBP; cm([p.x + 8, p.y + .2, p.z - 4.6, p.x, p.y, p.z, 42], [p.x + 7, p.y + .2, p.z - 4, p.x, p.y, p.z, 40], L.k); pct('1 : 50', (L.T - 79.06) / .25, H * .15, 'red', 1.4); }, [[.6, 'cash_register', .7]]);
 // 71 «In der Nacht hörte ich durch die Wand,» de noche: yo en la cama con los ojos abiertos mirando la pared
 shot(79.89, 'B', null, L => { ziSet(); lie(ich, ZIX - 8, 3.6, -7, PI, L, { aLx: .2, aRx: .2, aLz: .2, aRz: .2 }); cara(ich, L.T, { expr: 'neutral', eyes: 'side_l', noBlink: true }); TL.color.setRGB(.55, .65, 1); TL.intensity = 22; TL.position.set(ZIX - 4, 9, -10);
   cm([ZIX - 1, 8, 6, ZIX - 8, 3.6, -6, 44], [ZIX - 2, 7.6, 4.6, ZIX - 8, 3.6, -6, 42], L.k); }, [[.1, 'night_crickets', .5], [.6, 'clock_tick', .5]]);
@@ -485,6 +485,110 @@ shot(81.35, 'F', null, L => { ziSet(); lie(ich, ZIX - 8, 3.6, -7, PI, L, { aLx: 
 // 73 «Stundenlang.» el reloj de la mesilla: 23:58 → 03:12
 shot(82.86, 'R', null, L => { ziSet(); show(TAFEL, ZIX + 8, 5.6, -10, 0, .22); const m = Math.floor(lerp(23 * 60 + 58, 27 * 60 + 12, easeOut(L.k))); tafel(['', String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')], '#ff3a3a');
   cm([ZIX + 8, 6.2, -6.4, ZIX + 8, 5.6, -10, 40], [ZIX + 8, 6.2, -6.8, ZIX + 8, 5.6, -10, 40], L.k); }, [[.05, 'clock_tick_fast', .7]]);
+// ===== C: el torneo — ronda 1, ronda 2, la ronda de Falk, la final con el fuego (83,4 – 126,8 s) =====
+const HERO = V(ARX, 1.2, 6), FALKP = V(ARX, 1.2, -9), DRAP = V(ARX, 1.2, -19);
+// ataque del dragón hacia mí: dragón detrás de Falk, chorro de fuego desde la boca hacia el pecho
+function finalSet(L, o = {}) { arSet({ c: V(ARX, 0, -4) }); put(ich, HERO.x, HERO.y, HERO.z, PI); put(falk, FALKP.x, FALKP.y, FALKP.z, 0); dra(DRAP.x, DRAP.y, DRAP.z, 0, L, { s: .55, jaw: o.jaw ?? .2, pitch: o.pitch ?? -.15, spread: 1, lunge: o.lunge ?? 0 }); }
+function fireAt(L, t0, to, o = {}) { const t = L.lt - t0; if (t < 0) return; POST.push(() => { const m = DRA.userData.mouth(); FIRE.userData.stream(m, to.clone().sub(m).normalize(), t, { reach: m.distanceTo(to) * 1.05, spread: o.spread ?? .16, size: o.size ?? 1.2, n: o.n ?? 260, rise: 2 }); }); }
+// 74 «Turniertag.» golpe de zoom: la arena dorada desde lo alto, gradas llenas, banderas
+shot(83.42, 'Z', 'punch', L => { arSet(); stands(L, { mode: 'cheer', n: 20}); AR.cr.set(L.T, 'cheer'); put(ich, ARX, 1.2, 6, PI); put(riese, ARX, 1.2, -6, 0); cm([ARX + 30, 60, 70, ARX, 0, 0, 56], [ARX + 26, 54, 62, ARX, 0, 0, 54], L.k, easeOut); }, [[0, 'crowd_roar', .7], [.1, 'fanfare', .6]]);
+// 75 «Die ganze Akademie auf der Tribüne.» las gradas de cerca: alumnos de pie gritando, banderines
+shot(83.98, 'W', null, L => { arSet(); stands(L, { mode: k => k % 3 ? 'cheer' : 'chant', n: 40, rows: 5 }); cm([ARX - 8, 9, 12, ARX - 18, 14, 34, 50], [ARX - 6, 9, 13, ARX - 16, 14, 35, 48], L.k); }, [[.1, 'crowd_cheer', .7]]);
+// 76 «3000 Schüler.» grúa por encima de las gradas: toda la arena llena. 3000
+shot(85.41, 'R', null, L => { arSet(); stands(L, { mode: 'cheer', n: 30}); AR.cr.set(L.T, 'cheer'); cm([ARX, 14, 28, ARX, 16, -40, 58], [ARX, 30, 30, ARX, 12, -40, 58], L.k); pct('3000', (L.T - 85.41) / .25, H * .17); }, [[.1, 'crowd_roar', .6]]);
+// 77 «Der Direktor schaute aus der VIP-Loge zu.» el director sentado en el trono del palco, sin moverse
+shot(86.31, 'S', null, L => { arSet(); const p = AR.VIPP; FILL.intensity = 40; sit(dir, p.x, p.y + 1.4, p.z, 0, L, { aLx: .7, aRx: .7, aLe: 1.3, aRe: 1.3 }); cara(dir, L.T, { expr: 'neutral', mouth: 'flat' }); cm([p.x - 4, p.y + 3, p.z + 20, p.x, p.y + 4.5, p.z, 44], [p.x - 3, p.y + 3.4, p.z + 16, p.x, p.y + 4.5, p.z, 42], L.k); }, [[.1, 'low_drone', .5]]);
+// 78 «Runde 1:» el marcador: RUNDE 1
+shot(88.28, 'F', null, L => { arSet(); show(TAFEL, ARX + 16, 16, -24, -.6, 1.4); tafel(['TURNIER', 'RUNDE 1', ''], '#ffd23f'); const p = V(ARX + 16, 16, -24); cm([p.x - 14, p.y - 2, p.z + 28, p.x, p.y, p.z, 46], [p.x - 12, p.y - 1.6, p.z + 25, p.x, p.y, p.z, 44], L.k); }, [[.05, 'bell_ring', .8]]);
+// 79 «der größte Junge der Schule.» el gigante entra en el ring: contrapicado, sombra enorme
+shot(89.0, 'W', null, L => { arSet(); walk(riese, L, ARX, -10, 0, 1.6, 0, 'angry'); cara(riese, L.T, { expr: 'angry', mouth: 'flat' }); stands(L, { mode: 'cheer', n: 24}); const p = riese.root.position; cam([p.x + 3, 2.2, p.z + 10], [p.x, 7.6, p.z], 54); }, [[.1, 'heavy_steps', .9]]);
+// 80 «2 Meter 10.» al lado de una regla de medir enorme: 2,10 m
+shot(90.25, 'C', null, L => { arSet(); put(riese, ARX, 1.2, -6, 0); actuar(riese, 0, [[0, { aLx: .2, aRx: .2, aLz: .25, aRz: .25 }]], { T: L.T }); cara(riese, L.T, { expr: 'smug' }); put(ich, ARX + 4.6, 1.2, -5, -.4); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T);
+  onBody(riese, 17, .15, .06, 44, L.k, 15.5, null, 3.4); pct('2,10 m', (L.T - 90.25) / .25, H * .14); }, [[.1, 'pop', .6]]);
+// 81 «„Ich falte dich zusammen.“» hace crujir los nudillos encima de mí
+shot(91.07, 'Z', null, L => { arSet(); put(riese, ARX, 1.2, -6, 0); actuar(riese, 0, [[0, { aLx: 1.4, aRx: 1.4, aLz: -.5, aRz: -.5, aLe: 1.6, aRe: 1.6, lean: .12, headX: .25 }]], { T: L.T }); talk(riese, L.T, L.t0, L.t1, 'angry'); onFace(riese, 5, -.4, .4, 44, L.k, 4.4); bubble(riese, 'ICH FALTE DICH!', (L.lt - .05) / .2, 1.8); }, [[.05, 'knuckle_crack', .9]]);
+// 82 «1 %.» un toque con el dedo en su frente. 1 %
+shot(92.03, 'C', 'punch', L => { arSet(); put(riese, ARX, 1.2, -5.2, 0); actuar(riese, 0, [[0, { aLx: .8, aRx: .8, headX: .25, lean: .12 }]], { T: L.T }); cara(riese, L.T, { expr: 'shock', mouth: 'o' }); put(ich, ARX, 1.2, -1, PI); actuar(ich, 0, [[0, { ...flickP(1), aRx: 2.2, aRe: .2 }]], { T: L.T }); sleepy(ich, L.T);
+  sparks(hp(riese).add(V(0, .6, 1)), L, 0, 30, .5); cm([ARX + 8, 6, -1.5, ARX, 6.4, -3.4, 46], [ARX + 7.2, 6, -1.6, ARX, 6.4, -3.4, 44], L.k); pct('1 %', L.lt / .15, H * .14); }, [[0, 'flick', 1], [.05, 'impact', .8]]);
+// 83 «Er landete draußen vor dem Ring.» el gigante vuela por encima del borde del ring dando vueltas
+shot(92.86, 'W', null, L => { arSet(); const t = L.lt; put(riese, ARX + t * 18, 1.2 + 12 * t - 9 * t * t, -5 + t * 15, 0); riese.root.rotation.x = -t * 5; actuar(riese, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5, lLx: .5, lRx: -.4 }]], { T: L.T }); cara(riese, L.T, { expr: 'shock', mouth: 'grimace' });
+  stands(L, { mode: 'shock', n: 20}); const p = riese.root.position; cam([p.x - 8, 8, p.z + 22], [p.x - 2, p.y + 1, p.z], 54); }, [[0, 'whoosh', .8], [.3, 'scream_far', .5]]);
+// 84 «Auf dem Würstchenstand.» se estrella en el puesto de salchichas: salchichas por el aire
+shot(94.16, 'C', 'punch', L => { arSet({ c: V(ARX + 24, 0, 14) }); lie(riese, ARX + 24, 5.4, 15, -.4, L, { aLx: 2.4, aRx: 2.6, lLx: .4, lRx: -.3 }); cara(riese, L.T, { eyes: 'closed', mouth: 'o', noBlink: true }); confetti(V(ARX + 24, 4, 14), L.t0, L.T, 40, .5); dust(V(ARX + 24, 3, 14), L.t0, L.T, 8, .6);
+  cm([ARX + 17, 12, 25, ARX + 24, 4, 14, 48], [ARX + 17.6, 11.5, 24, ARX + 24, 4, 14, 46], L.k); }, [[0, 'crash_wood', 1], [.2, 'sizzle', .5]]);
+// 85 «Die Menge fing an zu jubeln.» las gradas en pie gritando
+shot(95.2, 'I', null, L => { arSet(); stands(L, { mode: 'cheer', n: 40, rows: 5 }); cm([ARX + 6, 10, 14, ARX + 10, 15, 36, 52], [ARX + 5, 10, 13, ARX + 10, 15, 36, 50], L.k); }, [[0, 'crowd_cheer', .8]]);
+// 86 «Runde 2:» el marcador: RUNDE 2
+shot(96.44, 'F', null, L => { arSet(); show(TAFEL, ARX + 16, 16, -24, -.6, 1.4); tafel(['TURNIER', 'RUNDE 2', ''], '#4ac8ff'); const p = V(ARX + 16, 16, -24); cm([p.x - 13, p.y - 1.6, p.z + 26, p.x, p.y, p.z, 46], [p.x - 11, p.y - 1.3, p.z + 23, p.x, p.y, p.z, 44], L.k); }, [[.05, 'bell_ring', .8]]);
+// 87 «ein Mädchen, das Eisspeere wirft.» la chica del hielo levanta una lanza de cristal; escarcha a su alrededor
+shot(97.08, 'W', null, L => { arSet(); put(eis, ARX, 1.2, -6, 0); actuar(eis, 0, [[0, { aRx: 2.8, aRe: .3, aLx: .8, aLz: .4 }]], { T: L.T }); cara(eis, L.T, { expr: 'determined', mouth: 'smile' }); SPEER.visible = true; inHand(SPEER, eis, 'R', [0, .9, 0], 1, [PI / 2, 0, 0]);
+  sparks(V(ARX, 3, -6), L, 0, 30, .6); onBody(eis, 14, .2, .1, 44, L.k, 12.5); }, [[.05, 'ice_form', .9], [.4, 'wind_cold', .5]]);
+// 88 «Ich habe ihren Speer gefangen» la lanza vuela hacia mí; la cojo con una mano sin mirar
+shot(98.52, 'C', null, L => { arSet(); put(ich, ARX, 1.2, 6, PI); const k = clamp(L.lt / .55); actuar(ich, L.lt, [[0, lazyP], [.45, { aRx: 2.0, aRz: .2, aRe: .5, aLx: -.1 }]], { T: L.T }); sleepy(ich, L.T); const h = handW(ich, 'R');
+  SPEER.visible = true; if (k < 1) { SPEER.position.set(ARX, 5, lerp(-5, h.z, k)); SPEER.rotation.set(0, 0, 0); } else { SPEER.position.copy(h); SPEER.rotation.set(0, 0, 0); } cm([ARX + 7, 5.5, -3, ARX, 5, 5, 46], [ARX + 6.4, 5.5, -2.4, ARX, 5, 5, 44], L.k); }, [[.0, 'whoosh_ice', .9], [.5, 'catch', 1]]);
+// 89 «und über die Mauer geworfen.» la tiro por encima de las gradas: se pierde en el cielo
+shot(99.54, 'W', null, L => { arSet(); put(ich, ARX, 1.2, 6, PI); actuar(ich, L.lt, [[0, { aRx: 2.6, aRe: 1.2 }], [.2, { aRx: 2.8, aRe: .1, lean: .1 }]], { T: L.T }); sleepy(ich, L.T); const t = Math.max(0, L.lt - .2);
+  SPEER.visible = true; SPEER.position.set(ARX, 7 + t * 40, 4 + t * 70); SPEER.rotation.set(-.6, 0, 0); stands(L, { mode: 'shock', n: 30}); cm([ARX + 4, 3, -10, ARX, 18, 30, 56], [ARX + 4, 3, -11, ARX, 22, 34, 56], L.k); }, [[.2, 'throw', .9], [.5, 'whoosh_far', .6]]);
+// 90 «Der Jubel verstummte.» silencio: filas de alumnos quietos con la boca abierta
+shot(100.74, 'S', null, L => { arSet(); stands(L, { mode: 'shock', n: 40, rows: 5 }); AR.cr.set(L.T, 'shock'); cm([ARX + 8, 9, -10, ARX + 18, 14, -34, 48], [ARX + 8, 9, -11, ARX + 18, 14, -34, 46], L.k); }, [[0, 'record_scratch', .7], [.3, 'silence_wind', .5]]);
+// 91 «Denn jetzt sah es nicht mehr nach Glück aus.» zoom lento a Falk, que me mira serio desde la entrada
+shot(101.7, 'Z', 'slow', L => { arSet({ c: V(ARX - 18, 0, -18) }); put(falk, ARX - 18, 1.2, -18, .8); actuar(falk, 0, [[0, { aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.8, aRe: 1.8 }]], { T: L.T }); cara(falk, L.T, { expr: 'sus', mouth: 'flat' }); onFace(falk, 5, .1, .3, 42, L.k, 3.6); }, [[.1, 'tension', .6]]);
+// 92 «Dann Falks Runde.» Falk entra al ring con los brazos en alto, el público enloquece. FALK
+shot(103.29, 'F', 'punch', L => { arSet(); walk(falk, L, ARX, -12, 0, 2, 0, 'smug'); actuar(falk, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .4, aRz: .4 }]], { T: L.T }); grin(falk, L.T); stands(L, { mode: 'cheer', n: 24}); confetti(V(ARX, 6, -10), L.t0, L.T, 50, .8);
+  cm([ARX + 3, 3, 4, ARX, 6, -10, 50], [ARX + 2.5, 3, 2.5, ARX, 6, -10, 48], L.k); badge('tag', 'FALK', W / 2, H * .17, L.lt / .2); }, [[0, 'crowd_roar', .7], [.1, 'bass_drop', .6]]);
+// 93 «Sein Feuerdrache fraß» el dragón se lanza hacia delante con la boca abierta
+shot(104.17, 'W', null, L => { arSet({ c: V(ARX, 0, -6) }); const k = clamp(L.lt / 1.1); dra(ARX - 2, 1.2, -16 + k * 6, .1, L, { s: .55, jaw: .9, pitch: -.1, lunge: k, spread: 1 }); put(falk, ARX - 10, 1.2, -12, .6); actuar(falk, 0, [[0, { aRx: 1.6, aRz: -.5, aRe: .1 }]], { T: L.T }); grin(falk, L.T);
+  cm([ARX + 22, 8, 12, ARX, 9, -6, 54], [ARX + 20, 8, 10, ARX, 9, -4, 52], L.k); }, [[.05, 'dragon_roar', .9], [.4, 'heavy_steps', .6]]);
+// 94 «den Schild seines Gegners» el rival agachado detrás de su escudo azul de hexágonos
+shot(105.31, 'C', null, L => { arSet({ c: V(ARX, 0, 6) }); const c = SCH[50]; put(c, ARX, 1.2, 6, PI); actuar(c, 0, [[0, { aLx: 1.6, aRx: 1.6, aLz: .4, aRz: .4, aLe: .8, aRe: .8, crouch: .3, headX: .2 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'grimace' }); SCHILD.userData.set(V(ARX, 1.2, 5), L.T, 0); sweat(c, L.T);
+  cm([ARX + 6, 5, -4, ARX, 4, 6, 48], [ARX + 5.4, 5, -3.4, ARX, 4, 6, 46], L.k); }, [[.05, 'shield_hum', .8]]);
+// 95 «mit einem Biss.» ¡ÑAM! las fauces se cierran sobre el escudo: se hace pedazos
+shot(106.11, 'C', 'punch', L => { arSet({ c: V(ARX, 0, 0) }); const b = clamp(L.lt / .3); dra(ARX, 1.2, -12, 0, L, { s: .55, jaw: b < .5 ? .9 : .05, pitch: -.4, lunge: 1, spread: 1 }); const hw = DRA.userData.headW(); SCHILD.userData.set(V(ARX, 1.2, 5), L.T, .5 + L.lt * 1.2);
+  const c = SCH[50]; put(c, ARX + L.lt * 6, 1.2, 6 + L.lt * 10, PI); c.root.rotation.x = -L.lt * 2; actuar(c, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .5, aRz: .5 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'o' }); cam([ARX + 24, (hw.y + 4) / 2 + 3, 12], [ARX, (hw.y + 4) / 2, (hw.z + 5) / 2], 58); }, [[0, 'chomp', 1], [.1, 'glass_shatter', .8]]);
+// 96 «Die Menge rastete aus.» las gradas explotan de alegría, confeti verde y dorado
+shot(106.67, 'R', null, L => { arSet(); stands(L, { mode: 'cheer', n: 40, rows: 5 }); AR.cr.set(L.T, 'cheer'); confetti(V(ARX + 6, 14, 20), L.t0, L.T, 90, 1.2); cm([ARX - 4, 9, 6, ARX + 6, 15, 36, 54], [ARX - 3, 9, 5, ARX + 6, 15, 36, 52], L.k); }, [[0, 'crowd_roar', .9], [.2, 'confetti', .6]]);
+// 97 «Oben in der VIP-Loge klatschte sein Vater nicht.» el director con los brazos cruzados; abajo todos aplauden
+shot(108.03, 'S', 'slow', L => { arSet(); const p = AR.VIPP; FILL.intensity = 40; put(dir, p.x, p.y - .6, p.z + 2, 0); actuar(dir, 0, [[0, { aLx: 1.2, aRx: 1.2, aLz: -.5, aRz: -.5, aLe: 1.8, aRe: 1.8 }]], { T: L.T }); cara(dir, L.T, { expr: 'neutral', mouth: 'flat' }); stands(L, { mode: 'cheer', n: 20, rows: 3 });
+  cm([p.x + 6, p.y + 2, p.z + 24, p.x, p.y + 4, p.z, 46], [p.x + 3, p.y + 3, p.z + 15, p.x, p.y + 4.4, p.z, 42], L.k, easeIn); }, [[.1, 'clapping_crowd', .5]]);
+// 98 «Falk zeigte auf mich.» Falk se gira y me señala con el brazo estirado
+shot(110.35, 'W', null, L => { arSet(); put(falk, ARX, 1.2, -8, 0); actuar(falk, L.lt, [[0, { aRx: .3 }], [.25, { aRx: 1.65, aRz: -.05, aRe: .05, lean: .05 }]], { T: L.T }); cara(falk, L.T, { expr: 'smug' }); dra(ARX - 2, 1.2, -18, .1, L, { s: .55, jaw: .2, pitch: -.1 });
+  cm([ARX + 2, 6, 10, ARX, 6, -8, 46], [ARX + 1.6, 6, 8.5, ARX, 6, -8, 44], L.k); }, [[.25, 'whoosh_soft', .5]]);
+// 99 «„Du bist der Nächste, Glückspilz.“» Falk de cerca; la cabeza del dragón gruñe detrás
+shot(111.25, 'C', null, L => { arSet(); put(falk, ARX, 1.2, -8, 0); actuar(falk, 0, [[0, { aRx: 1.65, aRe: .05 }]], { T: L.T }); talk(falk, L.T, L.t0, L.t1, 'smug'); dra(ARX - 2, 1.2, -18, .1, L, { s: .55, jaw: .4, pitch: -.3 });
+  onFace(falk, 5.4, .4, .9, 44, L.k, 4.8); bubble(falk, 'DU BIST DER NÄCHSTE!', (L.lt - .1) / .2, 1.8); }, [[.05, 'dragon_growl', .7]]);
+// 100 «Das Finale.» el marcador en rojo: FINALE; el sol más bajo
+shot(112.83, 'F', 'punch', L => { arSet(); setSky([.16, .2, .5], [.9, .5, .36], [1, .6, .3]); show(TAFEL, ARX + 16, 16, -24, -.6, 1.4); tafel(['FALK  vs  GLÜCKSPILZ', 'FINALE', ''], '#ff4a3a'); const p = V(ARX + 16, 16, -24);
+  cm([p.x - 13, p.y - 1.4, p.z + 25, p.x, p.y, p.z, 46], [p.x - 11, p.y - 1.2, p.z + 22, p.x, p.y, p.z, 44], L.k); }, [[0, 'gong', .9]]);
+// 101 «Falk traf mich mit dem Drachen.» el dragón escupe un chorro de fuego hacia mí
+shot(113.48, 'W', null, L => { finalSet(L, { jaw: .9, pitch: -.25 }); actuar(falk, 0, [[0, { aRx: 1.7, aLx: 1.7, aRe: .1, aLe: .1, lean: .1 }]], { T: L.T }); talk(falk, L.T, 0, 0, 'angry', { mouth: 'shout' }); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T);
+  fireAt(L, .15, HERO.clone().add(V(0, 4, 0))); const hw = DRA.userData.headW(); cam([ARX + 30, hw.y * .55, -2 + L.k], [ARX, hw.y * .5, -4], 62); }, [[.1, 'dragon_roar', .9], [.2, 'fire_breath', 1]]);
+// 102 «Volle Kraft.» el fuego me envuelve entero
+shot(114.63, 'C', 'punch', L => { finalSet(L, { jaw: 1, pitch: -.25, lunge: .4 }); fireAt(L, -.5, HERO.clone().add(V(0, 3, 0)), { spread: .26, size: 1.3, n: 320 }); cm([ARX - 26, 6, 18, ARX, 7, 2, 54], [ARX - 25, 6, 17, ARX, 7, 2, 52], L.k); }, [[0, 'fire_roar', 1]]);
+// 103 «Überall Rauch.» el humo llena la arena
+shot(115.2, 'W', null, L => { arSet(); SMOKE.userData.set(V(ARX, 1.2, 6), .8, L.T, { r: 9, h: 9, s: 1, a: .9 }); stands(L, { mode: 'shock', n: 20 }); cm([ARX + 18, 13, -16, ARX, 7, 4, 56], [ARX + 17, 13, -17, ARX, 7, 4, 54], L.k); }, [[0, 'smoke_hiss', .8]]);
+// 104 «Die Zuschauer in der ersten Reihe hielten sich die Augen zu.» la primera fila tapándose los ojos
+shot(116.16, 'S', null, L => { arSet(); stands(L, { mode: 'cover', n: 40, rows: 3 }); SMOKE.userData.set(V(ARX, 1.2, 10), .9, L.T, { r: 12, h: 8, s: 1, a: .5 }); cm([ARX + 4, 8.5, 18, ARX + 10, 11.5, 38, 48], [ARX + 4, 8.5, 19, ARX + 10, 11.5, 38, 46], L.k); }, [[.1, 'crowd_gasp', .7]]);
+// 105 «Als sich der Rauch verzog,» el humo se abre poco a poco: una silueta quieta en el centro
+shot(118.14, 'B', 'slow', L => { arSet(); put(ich, HERO.x, HERO.y, HERO.z, PI); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T); SMOKE.userData.set(V(ARX, 1.2, 6), 1, L.T, { r: 8, h: 7, s: .9, a: .85, clear: .25 + L.k * .6 }); cm([ARX + 4, 6, -16, ARX, 5, 6, 46], [ARX + 3.5, 6, -12, ARX, 5, 6, 44], L.k, easeIn); }, [[.1, 'wind_soft', .6]]);
+// 106 «hatte ich mich nicht bewegt.» yo exactamente en el mismo sitio, manos en los bolsillos; el ring negro y humeante alrededor
+shot(119.25, 'C', 'punch', L => { arSet(); put(ich, HERO.x, HERO.y, HERO.z, PI); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T); SMOKE.userData.set(V(ARX, 1.2, 6), .6, L.T, { r: 10, h: 3, s: .5, a: .35 }); onBody(ich, 14, 0, .2, 44, L.k, 12.5); }, [[0, 'impact', .7], [.2, 'crowd_gasp', .6]]);
+// 107 «Ich gähnte.» un bostezo enorme
+shot(120.31, 'Z', null, L => { arSet(); put(ich, HERO.x, HERO.y, HERO.z, PI); const y = Math.sin(clamp(L.lt / .65) * PI); actuar(ich, 0, [[0, { aRx: .4 + y * 1.8, aRe: .4 + y * 1.4, aLx: -.15, aLz: .12, aLe: .5, headX: -y * .2 }]], { T: L.T }); cara(ich, L.T, { eyes: y > .3 ? 'closed' : 'half', mouth: y > .3 ? 'o' : 'flat', noBlink: true });
+  onFace(ich, 4, .1, .4, 42, L.k, 3.6); }, [[.05, 'yawn', 1]]);
+// 108 «Auf der Tribüne ließ jemand seine Brezel fallen.» a un alumno de la primera fila se le cae la Brezel de la mano
+shot(120.99, 'S', null, L => { arSet(); stands(L, { mode: 'shock', n: 30, rows: 3 }); POST.push(() => { const c = SCH.find(c => c.root.visible); if (!c) return; const h = handW(c, 'R'), k = clamp((L.lt - .5) / .7); BREZEL.visible = true; BREZEL.position.set(h.x, h.y - k * k * 10, h.z); BREZEL.rotation.set(k * 6, 0, k * 3); BREZEL.scale.setScalar(1.5);
+    camera.position.set(h.x - 2.6, h.y + 1.2, h.z - 4.6); camera.lookAt(h.x, h.y + .6, h.z); camera.fov = 44; }); cam([ARX, 12, 20], [ARX, 12, 38], 44); }, [[.5, 'drop_soft', .7]]);
+// 109 «Falk traf mich wieder.» otro chorro de fuego, desde otro ángulo
+shot(123.09, 'F', null, L => { finalSet(L, { jaw: .9, pitch: -.25 }); actuar(falk, 0, [[0, { aRx: 1.7, aLx: 1.7, aRe: .1, aLe: .1 }]], { T: L.T }); cara(falk, L.T, { expr: 'angry', mouth: 'shout' }); actuar(ich, 0, [[0, lazyP]], { T: L.T }); fireAt(L, 0, HERO.clone().add(V(0, 4, 0)), { spread: .2 });
+  cm([ARX - 22, 6, 14, ARX, 6, -2, 56], [ARX - 21, 6, 13, ARX, 6, -2, 54], L.k); }, [[0, 'fire_breath', 1]]);
+// 110 «Und wieder.» y otro, desde detrás de mí
+shot(123.89, 'C', 'punch', L => { finalSet(L, { jaw: 1, pitch: -.25 }); actuar(falk, 0, [[0, { aRx: 2.4, aLx: 2.4, aRe: .3, aLe: .3 }]], { T: L.T }); cara(falk, L.T, { expr: 'angry', mouth: 'shout' }); actuar(ich, 0, [[0, lazyP]], { T: L.T }); fireAt(L, -.3, HERO.clone().add(V(0, 4, 0)), { spread: .22, size: 1.2 });
+  cm([ARX + 26, 5, 14, ARX, 8, -2, 56], [ARX + 25, 5, 13, ARX, 8, -2, 54], L.k); }, [[0, 'fire_breath', 1]]);
+// 111 «Nichts.» el humo se va; yo intacto, quitándome una pelusa del hombro
+shot(124.7, 'S', null, L => { arSet(); put(ich, HERO.x, HERO.y, HERO.z, PI); actuar(ich, 0, [[0, { aRx: 1.6, aRz: -1.2, aRe: 2.2, aLx: -.15, aLz: .12, aLe: .5, headY: .4 }]], { T: L.T }); sleepy(ich, L.T); onBody(ich, 12, -.3, .15, 44, L.k, 11); }, [[.1, 'brush_off', .7]]);
+// 112 «Nur meine Jacke war ein bisschen warm.» primer plano de la manga humeando un poco; la sacudo
+shot(125.2, 'C', null, L => { arSet(); put(ich, HERO.x, HERO.y, HERO.z, PI); actuar(ich, 0, [[0, { aLx: 1.2, aLe: 1.4, aRx: 1.4, aRz: -.6, aRe: 1.4 + Math.sin(L.T * 18) * .3 }]], { T: L.T }); cara(ich, L.T, { expr: 'tired', mouth: 'flat' });
+  SMOKE.userData.set(hp(ich).add(V(0, -3, 0)), .2, L.T, { r: 1, h: 3, s: .1, a: .5 }); onFace(ich, 5, -.8, .6, 44, L.k, 4.6); }, [[.1, 'pat_cloth', .7], [.4, 'sizzle', .4]]);
 
 
 // ---------- transiciones, sonidos, render ----------

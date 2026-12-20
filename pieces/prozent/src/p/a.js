@@ -9,7 +9,7 @@ shot(1.37, 'W', null, L => { stSet({ c: V(STX, 0, 10) }); const by = 12 + L.lt *
   for (let i = 0; i < 4; i++) { const c = SCH[i]; put(c, STX - 4 + i * 3, 0, 14 + (i % 2) * 2, PI + (i - 1.5) * .2); actuar(c, 0, [[0, { headX: -.6, aRx: i % 2 ? 1.8 : .3, aRe: .2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'shock', mouth: 'o' }); }
   put(ich, STX + 3, 0, 10, PI - .3); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T); cm([STX + 1, 6, 30, STX + 1, 14, 0, 56], [STX + 1, 6, 29, STX + 1, 22, -4, 56], L.k); pct('1 %', (L.T - 1.37) / .25, H * .2); }, [[.1, 'whoosh_far', .6], [.4, 'twinkle', .6]]);
 // 3 «Heute hat mich jemand gezwungen,» la arena al anochecer, focos encendidos: una silueta enorme (el director) de espaldas entre el humo, el suelo agrietado
-shot(2.91, 'F', 'slow', L => { arSet({ dusk: true }); put(dir, ARX, 1.2, -4, PI); actuar(dir, 0, [[0, { aLx: .1, aRx: .1, aLz: .15, aRz: .15 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry' }); stands(L, { mode: 'shock', n: 26, ang: -PI / 2 });
+shot(2.91, 'F', 'slow', L => { arSet({ dusk: true }); put(dir, ARX, 1.2, -4, PI); actuar(dir, 0, [[0, { aLx: .1, aRx: .1, aLz: .15, aRz: .15 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry' }); stands(L, { mode: 'shock', n: 26});
   DOF = 0; SMOKE.userData.set(V(ARX, 1.2, -8), .6, L.T, { r: 7, h: 3, a: .3 }); cm([ARX + 3, 4, 14, ARX, 7, -4, 46], [ARX + 2, 4.5, 10, ARX, 7.5, -4, 44], L.k, easeIn); }, [[.1, 'wind_dark', .7], [.6, 'crowd_murmur', .4]]);
 // 4 «2 %.» golpe: mi cara de cerca, los ojos se abren, estalla el aura dorada. 2 %
 shot(3.95, 'C', 'punch', L => { arSet({ dusk: true, c: V(ARX, 0, 0) }); put(ich, ARX, 1.2, 0, 0); actuar(ich, 0, [[0, { aLx: .3, aRx: .3, aLz: .3, aRz: .3, aLe: .4, aRe: .4, crouch: .05 }]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'flat' });
@@ -20,7 +20,7 @@ shot(4.63, 'W', null, L => { arSet({ dusk: true }); put(ich, ARX, 1.2, 0, 0); ac
 // 6 «Mit 1 % habe ich» la arena de día: yo en el centro con las manos en los bolsillos y cuatro rivales tirados a mi alrededor. 1 %
 shot(5.29, 'Z', null, L => { arSet(); put(ich, ARX, 1.2, 0, .1); actuar(ich, 0, [[0, lazyP]], { T: L.T }); sleepy(ich, L.T);
   [[-4.5, 3, 1.2], [4.2, 4, -1.4], [-3, -4.5, .4], [4.4, -3.5, -2.2]].forEach(([x, z, r], i) => { const c = SCH[10 + i]; lie(c, ARX + x, 1.6, z, r, L, { aLx: .3 + i * .2, aRx: 2.4, lLx: .2, lRx: -.3 }, i % 2 ? .3 : -.3); cara(c, L.T + i, { eyes: 'closed', mouth: 'o', noBlink: true }); });
-  stands(L, { mode: 'cheer', n: 28, ang: PI / 2 }); orb(L.k, V(ARX, 3, 0), null, [24, .1, .3, 50], [20, .25, .28, 48]); pct('1 %', (L.T - 5.43) / .25, H * .2); }, [[.1, 'crowd_cheer', .5], [.3, 'groan', .6]]);
+  stands(L, { mode: 'cheer', n: 28}); orb(L.k, V(ARX, 3, 0), null, [24, .1, .3, 50], [20, .25, .28, 48]); pct('1 %', (L.T - 5.43) / .25, H * .2); }, [[.1, 'crowd_cheer', .5], [.3, 'groan', .6]]);
 // 7 «noch nie einen Kampf verloren.» marcador de la arena: SIEGE 147 · NIEDERLAGEN 0
 shot(6.47, 'S', null, L => { arSet(); show(TAFEL, ARX + 16, 16, -24, -.6, 1.4); tafel(['GLÜCKSPILZ', 'SIEGE 147', 'NIEDERLAGEN 0'], '#ffd23f'); const p = V(ARX + 16, 16, -24);
   cm([p.x - 14, p.y - 2, p.z + 28, p.x, p.y, p.z, 46], [p.x - 11, p.y - 1, p.z + 24, p.x, p.y, p.z, 44], L.k); }, [[.1, 'beep', .6], [.5, 'ding_good', .5]]);
@@ -124,6 +124,6 @@ shot(42.32, 'Z', null, L => { arSet(); put(falk, ARX, 1.2, 0, 0); actuar(falk, 0
   stands(L, { mode: 'cheer', n: 30 }); onBody(falk, 16, .2, .2, 44, L.k, 14); badge('gold', 'UNGESCHLAGEN', W / 2, H * .2, (L.lt - .1) / .25); }, [[.1, 'crowd_cheer', .6], [.3, 'confetti', .5]]);
 // 40 «Seine Kraft ist ein Feuerdrache,» el Feuerdrache surge detrás de Falk entre llamas, abre las alas: zoom lento
 shot(43.28, 'C', 'slow', L => { arSet({ dusk: false }); const r = easeOut(clamp(L.lt / 1.1)); dra(ARX, 1.2, -10, 0, L, { s: .55, rise: -6 + r * 6, jaw: .5, pitch: 0, spread: .4 + r * .6, flap: .3 }); put(falk, ARX, 1.2, 6, 0); actuar(falk, 0, [[0, { aLx: .5, aRx: .5, aLz: .6, aRz: .6, aLe: .3, aRe: .3 }]], { T: L.T }); grin(falk, L.T);
-  stands(L, { mode: 'shock', n: 24, ang: PI / 2 }); cm([ARX - 26, 7, 18, ARX - 2, 11, -4, 56], [ARX - 23, 7, 16, ARX - 2, 11.5, -4, 54], L.k, easeIn); }, [[.1, 'dragon_roar', 1], [.4, 'fire_whoosh', .7]]);
+  stands(L, { mode: 'shock', n: 24}); cm([ARX - 26, 7, 18, ARX - 2, 11, -4, 56], [ARX - 23, 7, 16, ARX - 2, 11.5, -4, 54], L.k, easeIn); }, [[.1, 'dragon_roar', 1], [.4, 'fire_whoosh', .7]]);
 // 41 «so groß wie ein Bus.» el dragón junto al autobús escolar amarillo: más grande que él
 shot(44.6, 'W', null, L => { stSet({ gold: true, c: V(STX, 0, 0) }); show(BUS, STX - 14, 0, 4, .05, 1); dra(STX + 14, 0, 0, -.25, L, { s: .55, jaw: .3, pitch: .2 }); crowdAt(L, STX, 20, 8, 4, 12, 11, { mode: 'shock' }); cm([STX + 2, 9, 54, STX + 4, 11, 0, 64], [STX + 3, 9, 52, STX + 4, 11, 0, 62], L.k); }, [[.1, 'bus_horn', .6], [.4, 'dragon_growl', .7]]);
