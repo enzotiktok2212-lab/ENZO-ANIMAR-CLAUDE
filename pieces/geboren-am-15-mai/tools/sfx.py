@@ -114,61 +114,68 @@ def END(sc, k=0):
 coin = lambda t, db=-15, pan=0.0: place(M + rng.choice(['coins-handful', 'coins-falling', 'coin-drop-clink', 'coins-jingle']), t, db + rng.uniform(-1.5, 0.5), pan=pan)
 A = 'animals/'
 birds = lambda t, db=-22, d=1.6, pan=0.0: place(A + rng.choice(['songbird-chirp', 'blackbird-song']), t, db + rng.uniform(-1.5, 0.5), dur=d, fade_in=0.05, fade_out=0.3, pan=pan)
-# 1 the hook: sunrise, the newborn's cry, a crocus shoots up (spring twang + sparkle), the title pops
+# 1 the hook: the newborn's cry in the May morning, birds outside, the title pops
 place(WH + 'metal-tube-whoosh-bright', 0.0, -13, dur=0.5, fade_in=0.002, fade_out=0.15, buf=TRANS)
-place(H + 'baby-crying', 0.05, -5, start=1.80, dur=2.2, fade_out=0.35)
-place(C + 'cartoon-spring-twang-long', W('hook', 'März') - 0.1, -17, dur=0.8, fade_out=0.3); place(N + 'magic-chime-sparkle', W('hook', 'März'), -17, dur=1.0)
-place('pops/mouth-pop', W('hook', 'gar') - 0.03, -15); birds(0.4, -26, 1.8, 0.4)
+place(H + 'baby-crying', 0.05, -5, start=1.80, dur=2.6, fade_out=0.35)
+place(N + 'magic-chime-sparkle', W('hook', 'Mai'), -17, dur=1.0); place('pops/mouth-pop', W('hook', 'gar') - 0.03, -15); birds(0.4, -26, 1.8, 0.4)
 # punch-ins on the key word: a short whoosh-hit
-for sc, w in [('born', '21'), ('crocus', 'lila'), ('costume', 'Blume'), ('garden', 'blüht'), ('pyramid', 'Schlange'), ('duNicht', 'nicht'), ('longer', 'länger')]:
-    try: place(WH + rng.choice(['air-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -14, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
+for sc, w in [('born', '15'), ('spring', 'Frühling'), ('dickkopf', 'Dickkopf'), ('quatsch', 'Quatsch'), ('stur', 'Sturköpfe'), ('ownDay', 'großen'), ('strand', 'Hälfte'), ('grad', 'dreiundzwanzig'), ('lucky', 'Glücklichsten'), ('finale', 'beste')]:
+    try: place(WH + rng.choice(['air-swipe-whoosh', 'whip-whoosh-snap', 'quick-swipe-transition']), W(sc, w) + 0.04, -14, dur=0.6, fade_out=0.15, peak_at=True, buf=TRANS)
     except KeyError: pass
-# 2 born on the 21st: a calendar flap, Papa's running steps and the door, the baby giggles
-place('typing-paper/page-turn', W('born', '21') - 0.15, -14); place('meta:DOORWood_FrontDoorOpen_OS_01', W('born', 'Welt') - 0.45, -19, dur=0.8)
-place('meta:FEETHmn_ShoeWoodRun_OS_01', W('born', 'Welt') - 0.35, -16, dur=0.9, fade_out=0.3); place(C + 'baby-giggle', W('born', 'Welt') + 0.1, -18, dur=1.0)
-# 3 boring: rain on the window, a big yawn, a snore
-bed(NW + 'rain-on-puddles', B('boring'), END('boring'), -26); place(H + 'big-yawn', W('boring', 'langweilig') - 0.25, -16, dur=1.4, fade_out=0.4); place(C + 'cartoon-snore', W('boring', 'langweilig') + 0.6, -22, dur=0.8)
-# 4 no holidays / no party (two stamps), the grey cloud rumbles, the sneeze
-place('impacts-hits/wood-knock-hit', W('noFun', 'Ferien') - 0.05, -12, pan=-0.3); place('impacts-hits/wood-knock-hit', W('noFun', 'Fest') - 0.05, -12, pan=0.0)
-place(NW + 'distant-thunder-rumble', W('noFun', 'grau') - 0.05, -22, dur=1.2, fade_out=0.4); place(C + 'sneeze-achoo', W('noFun', 'Pollen') + 0.2, -10, peak_at=False)
-# 5 the crocus meadow: birds everywhere, bees, a sparkle as it turns purple
-bed(NW + 'forest-birds-ambience', B('crocus'), END('crocus'), -24); place(A + 'bee-buzzing', B('crocus') + 0.3, -27, dur=2.5, fade_in=0.3, fade_out=0.5, pan=0.3)
-place(N + 'wind-chime-sparkle', W('crocus', 'färben') - 0.05, -15, dur=1.4); place(N + 'magic-chime-sparkle', W('crocus', 'lila') - 0.05, -16, dur=1.0)
-# 6 only for you: a soft belltree, a kiss
-place('meta:UIMisc_BelltreeUp_OS_01', B('forYou') + 0.02, -15); place(C + 'kiss-smooch', B('forYou') + 0.35, -19)
-# age cards: the flower badge pops (pluck + knock), a different little sound each
+# 2 born on the 15th: the calendar flaps in, Papa's running steps and the door, the baby giggles
+place('typing-paper/page-turn', W('born', '15') - 0.15, -14); place('meta:DOORWood_FrontDoorOpen_OS_01', B('born') + 0.2, -19, dur=0.8)
+place('meta:FEETHmn_ShoeWoodRun_OS_01', B('born') + 0.3, -16, dur=0.9, fade_out=0.3); place(C + 'baby-giggle', W('born', 'Welt') + 0.1, -18, dur=1.0)
+# 3 the most beautiful spring: birds, a bee, a sparkle
+bed(NW + 'forest-birds-ambience', B('spring'), END('spring'), -22); place(A + 'bee-buzzing', B('spring') + 0.2, -27, dur=1.8, fade_in=0.3, fade_out=0.5, pan=-0.3)
+place(N + 'wind-chime-sparkle', W('spring', 'Frühling') - 0.05, -15, dur=1.3)
+# 4/5 the corridor (steps), the aunt's whisper
+place('meta:FEETHmn_ShoeWoodRun_OS_01', B('leave') + 0.1, -22, dur=1.6, fade_out=0.4); place('human-reactions/shush-quiet-please', W('whisper', 'Tante') + 0.1, -16, dur=1.2, fade_out=0.3)
+# 6 Dickkopf: a bull snorts (moo), a stamp
+place('animals/cow-moo', W('dickkopf', 'Dickkopf') - 0.05, -17, dur=1.1, fade_out=0.3); place('typing-paper/office-stapler', W('dickkopf', 'immer') - 0.05, -13)
+# 7/8 half of Germany splits; the pub, the table bang
+place('typing-paper/paper-rip-long' if os.path.exists('sfx/typing-paper--paper-rip-long.flac') else 'typing-paper/page-turn', W('halb', 'Deutschland') - 0.05, -15)
+place(L + 'crowd-chatter-walla', B('quatsch'), -27, dur=END('quatsch') - B('quatsch'), fade_in=0.2, fade_out=0.3); place('impacts-hits/door-slam', W('quatsch', 'Quatsch') - 0.02, -12); place('doors-household/glass-clink-cheers', W('quatsch', 'Quatsch') + 0.12, -18)
+# 9 the astrologer: magic shimmer
+place('meta:UIMisc_BelltreeUp_OS_01', B('astro') + 0.05, -15); place(N + 'magic-chime-sparkle', W('astro', 'schwört') - 0.05, -15, dur=1.2)
+# 10/11 the stubborn head (a huff, the bull steam), loyalty (rain, a kiss)
+place(H + 'nose-sigh', W('stur', 'Sturköpfe') - 0.05, -13); bed(NW + 'rain-on-umbrella', B('treu'), END('treu'), -24); place(C + 'kiss-smooch', W('treu', 'treuesten') + 0.1, -18)
+# age cards: the sun badge pops, a different sound each
 ages = [b['t'] for b in BEATS if b['sc'] == 'ageCard']
 for k, a in enumerate(ages): place('impacts-hits/wood-knock-hit', a + 0.08, -13, pan=(-0.3, 0.3)[k % 2]); place('pops/pluck-pop', a + 0.02, -15)
-place(L + 'kids-screaming-playing', ages[0] + 0.1, -24, dur=2.4, fade_out=0.5)
-place(N + 'counter-bell-ding', W('ageCard', 'Osterferien', 1) - 0.05, -14)
-place('meta:DOORWood_FrontDoorOpen_OS_01', ages[2] + 0.2, -19, dur=0.8); birds(ages[2] + 0.6, -24, 1.6, 0.4)
-place('vehicles-horns/propeller-plane-pass', ages[3], -20, dur=END('ageCard', 3) - ages[3], fade_in=0.2, fade_out=0.4)
-bed(NW + 'rain-on-umbrella', ages[4], END('ageCard', 4), -25); place(H + 'nose-sigh', W('ageCard', 'jammern', 4), -15)
-# Kita: applause for the flower, the birthday song with party horns
-place(C + 'squeaky-toy-squeeze', W('costume', 'Blume') - 0.05, -18); place(L + 'small-audience-applause', W('costume', 'Blume') + 0.1, -18, dur=1.2, fade_out=0.3)
-place(C + 'party-horn-blower', W('sing', 'Geburtstag') - 0.05, -15); place(C + 'kids-laughing', B('sing') + 0.05, -21, dur=1.6, fade_out=0.4)
-# 11 the egg hunt: kids running, pops as eggs are found, cheers
-place(L + 'kids-screaming-playing', B('party'), -24, dur=END('party') - B('party'), fade_in=0.2, fade_out=0.4)
-for k in range(6): place('pops/' + ['drop-pop', 'pluck-pop', 'bubble-wrap-pop'][k % 3], B('party') + 0.5 + k * 0.4, -17, pan=-0.4 + (k % 3) * 0.4)
-place(L + 'teens-cheering-yeah', W('party', 'kommen'), -20, dur=1.2, fade_out=0.3)
-# 15 the garden: birds come back (wing flaps + song), everything blooms (chimes)
-bed(NW + 'forest-birds-ambience', B('garden'), END('garden'), -26)
-place(WH + 'wings-flap-whoosh', W('garden', 'Vögel') - 0.2, -15); birds(W('garden', 'Vögel'), -16, 1.8, -0.3)
-place(N + 'success-chime', W('garden', 'blüht') - 0.05, -15); place(N + 'wind-chime-sparkle', W('garden', 'Sonne') - 0.05, -19, dur=1.0)
-# 18 the pyramid: the crowd murmurs, a deep swell as the serpent crawls, the crowd gasps and cheers
-place(L + 'crowd-chatter-walla', B('pyramid'), -25, dur=END('pyramid') - B('pyramid'), fade_in=0.3, fade_out=0.5)
-place(WH + 'metal-tube-whoosh-deep', W('pyramid', 'Schlange') - 0.1, -16, dur=1.4, fade_out=0.5); place(N + 'magic-chime-sparkle', W('pyramid', 'hinunter'), -15, dur=1.2)
-place(H + 'surprised-wah-exclamation', W('pyramid', 'tausende') - 0.05, -18); place(L + 'big-crowd-applause', W('pyramid', 'tausende') + 0.3, -20, dur=1.6, fade_out=0.5)
-# the fact: the clock ticks, the scale wobbles and settles
-for k in range(10): place('ui-clicks/ui-scroll-tick', B('equinox') + 0.15 + k * 0.3, -22)
-place(N + 'idea-ding', W('equinox', 'gleich') - 0.05, -14)
-place(C + 'cartoon-tiptoe-woodblock', B('balance') + 0.05, -19, dur=1.0); place('meta:UIMisc_BelltreeUp_OS_01', W('balance', 'Nacht') - 0.1, -15)
-# 25: Du nicht! — sunglasses snap on, a victory stinger; the sun rises (sparkle), the day bar grows
-place(C + 'record-scratch-short', B('duNicht') - 0.02, -16); place('meta:MUSCStngr_VictoryMallet_OS_01', W('duNicht', 'nicht'), -14, dur=1.2)
-place(N + 'wind-chime-sparkle', B('longer') + 0.2, -18, dur=1.4); place(N + 'success-confirmation', W('longer', 'länger') - 0.05, -15); birds(B('longer') + 0.5, -24, 1.6, 0.3)
-# the finale: birds and the park, petals (sparkle), the party horn and cheers
-bed(NW + 'forest-birds-ambience', B('finale'), END('finale'), -24); place(N + 'magic-chime-sparkle', W('finale', 'aufblüht') - 0.05, -15, dur=1.0)
-place(C + 'party-horn-blower', W('finale', 'Geburtstag') - 0.05, -15); place(L + 'teens-cheering-yeah', W('finale', 'Geburtstag') + 0.1, -17, dur=1.3, fade_out=0.3)
+place('vehicles-horns/bicycle-brake-squeal', ages[0] + 0.5, -20, dur=0.8); place(N + 'counter-bell-ding', W('ageCard', 'Kalender', 0) - 0.05, -15)
+place('nature-weather/small-waves-on-beach', ages[1], -24, dur=END('ageCard', 1) - ages[1], fade_in=0.3, fade_out=0.4)
+place(N + 'message-received-tone', ages[2] + 0.4, -16); birds(ages[3] + 0.3, -22, 1.8, 0.3)
+# 8: the calendar cross, the brunch chatter, the sad candle, the slide whoosh and the cheer
+place(C + 'record-scratch-short', W('muttertag', 'vorbei') - 0.1, -15)
+place(L + 'crowd-chatter-walla', B('brunch'), -21, dur=END('brunch') - B('brunch'), fade_in=0.2, fade_out=0.4); place(H + 'nose-sigh', W('brunch', 'teilen'), -16)
+place(WH + 'rope-slide-swish', B('slide') + 0.3, -12, dur=1.4, fade_out=0.3); place(L + 'kids-screaming-playing', W('slide', 'vorbei') - 0.2, -22, dur=1.2, fade_out=0.3)
+place(C + 'party-horn-blower', W('ownDay', 'großen') - 0.05, -14); place(L + 'teens-cheering-yeah', W('ownDay', 'großen') + 0.1, -18, dur=1.3, fade_out=0.3); birds(B('ownDay') + 0.2, -25, 1.6, -0.3)
+# 28: the seaside, the prices (cash register + coins), the stamp of 178, the beach, the jam (horns)
+bed('nature-weather/small-waves-on-beach', B('pfingsten'), END('pfingsten'), -24); place(N + 'success-chime', W('pfingsten', 'verdoppelt') - 0.05, -16)
+place(M + 'cash-register-beep', W('fewo', 'neunundachtzig') - 0.05, -12); coin(W('fewo', 'neunundachtzig') + 0.2, -15)
+place('impacts-hits/door-slam', W('juli', 'hundertachtundsiebzig') - 0.05, -13); place(N + 'error-buzz', W('juli', 'hundertachtundsiebzig') + 0.1, -20, dur=0.6)
+bed('nature-weather/ocean-waves', B('strand'), END('strand'), -21); place(N + 'wind-chime-sparkle', W('strand', 'Hälfte') - 0.05, -16, dur=1.0)
+bed('nature-weather/fireplace-crackling', B('sommerkids'), END('stau'), -34)
+place('vehicles-horns/car-horn-honk', B('sommerkids') + 0.3, -20, pan=-0.4); place('vehicles-horns/car-horn-honks-triple', W('stau', 'Stau') - 0.1, -18, pan=0.4); place('vehicles-horns/bus-horn-honks', B('stau') + 0.2, -23, pan=-0.2)
+place('horror-suspense/clock-ticking-tension', W('stau', 'vier') - 0.1, -22, dur=1.6, fade_out=0.3)
+# 36: phone pings, NEIN buzzes, the garden: grill crackle, friends arrive, cheers
+place(N + 'notification-ping-3', B('poll') + 0.1, -15); place(N + 'error-buzz', W('nein', 'nein') - 0.05, -18, dur=0.5)
+for k in range(4): place(N + 'notification-ping-2', W('nein', 'nein') + 0.15 + k * 0.22, -24, pan=-0.4 + k * 0.25)
+birds(B('grad') + 0.2, -22, 1.8, 0.3); place(N + 'success-confirmation', W('grad', 'dreiundzwanzig') - 0.05, -15)
+bed('nature-weather/fireplace-crackling', B('grill'), END('grill'), -20); place('pops/juice-bottle-open-hiss' if os.path.exists('sfx/pops--juice-bottle-open-hiss.flac') else 'pops/suction-cup-release', W('grill', 'Grill') - 0.05, -16)
+place('notifications-alerts/doorbell-ding-dong' if os.path.exists('sfx/notifications-alerts--doorbell-ding-dong.flac') else N + 'counter-bell-ding', B('friends') + 0.1, -16); place('cartoon-funny/crowd-cheer-yeah', W('friends', 'auftauchen') - 0.05, -17, dur=1.4, fade_out=0.3); place(L + 'toddler-tickle-laugh', B('friends') + 0.8, -24, dur=1.0)
+# the survey (ticks as people appear), the medal, the angry comments
+for k in range(10): place('ui-clicks/ui-scroll-tick', B('survey') + 0.15 + k * 0.12, -22, pan=-0.4 + (k % 5) * 0.2)
+place('meta:MUSCStngr_VictoryMallet_OS_01', W('lucky', 'Glücklichsten') - 0.05, -14, dur=1.2); place('cartoon-funny/crowd-applause', W('lucky', 'Glücklichsten') + 0.2, -20, dur=1.4, fade_out=0.3)
+for k in range(5): place(N + 'message-received-tone', B('comments') + 0.3 + k * 0.45, -20, pan=-0.3 + (k % 3) * 0.3)
+place(L + 'protest-crowd-shouting', W('comments', 'ausrasten') - 0.2, -22, dur=1.3, fade_out=0.3)
+# 42: three stamps (no shovel / no Dispo / no heat), coins for the Dispo, waves for the heat
+for sc, w in [('noSnow', 'Schneeschippen'), ('noDispo', 'Dispo'), ('noHeat', 'fünfunddreißig')]:
+    place('typing-paper/office-stapler', W(sc, w) - 0.05, -12); place('pops/drop-pop', W(sc, w) + 0.1, -17)
+coin(W('noDispo', 'Dispo') + 0.2, -16); bed('nature-weather/small-waves-on-beach', B('noHeat'), END('noHeat'), -26)
+# the finale: birds, a bee, the crown chime
+bed(NW + 'forest-birds-ambience', B('finale'), END('finale'), -22); place(A + 'bee-buzzing', B('finale') + 0.4, -28, dur=2.0, fade_in=0.4, fade_out=0.5, pan=0.3)
+place(N + 'magic-chime-sparkle', W('finale', 'Kalender') - 0.05, -14, dur=1.2)
 t = B('question')
 for k in range(12): place('ui-clicks/ui-select' if k % 2 else 'ui-clicks/ui-click-soft', t + 0.05 + k * 0.06, -20, pan=-0.3 + (k % 3) * 0.3)
 place(N + 'notification-ping-2', t + 0.9, -14)

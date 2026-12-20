@@ -1,12 +1,12 @@
-# Beschreibung für TikTok — «Im März geboren zu sein ist gar nicht so schlimm»
+# Beschreibung für TikTok — «Am 15. Mai geboren zu sein ist gar nicht so schlimm»
 
-Im März geboren zu sein ist gar nicht so schlimm 🌷☀️
-Krokusse vor dem Krankenhaus, als Blume beim Frühlingsfest, Geburtstag in den Osterferien (alle kommen! 🥚) und mit 18 die Schatten-Schlange von Chichén Itzá 🐍
-Und das Beste: Ab deinem Geburtstag sind die Tage länger als die Nächte 🌞
+Am 15. Mai geboren zu sein ist gar nicht so schlimm 🌸☀️
+Muttertag ist schon vorbei (dein Tag gehört nur dir 🎂), Ostsee zwei Wochen vor Pfingsten für 89 € statt 178 € 🏖️ – während die Sommerkinder auf der A7 im Stau stehen 🚗😅
+Und mit 36: 23 Grad, Grill im Garten und alle kommen 🔥
 
-Und du, in welchem Monat bist du geboren? 👇
+Und du, an welchem Tag bist du geboren? 👇
 
-#märz #geburtstag #märzkind #frühling #krokusse #ostern #osterferien #tagundnachtgleiche #chichenitza #frühlingsanfang #fakten #animation #fyp #fürdich #foryou
+#15mai #geburtstag #maikind #stier #sternzeichen #muttertag #ostsee #pfingsten #frühling #fakten #animation #fyp #fürdich #foryou
 
 ---
-Soundeffekte: CC0 (BigSoundBank, Kenney, OpenGameArt) und "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0.
+Soundeffekte: CC0 (BigSoundBank, Kenney, OpenGameArt) und "Oculus Audio Pack 01" by Oculus VR, LLC, CC BY 4.0. Schrift der Titelseite: Bowlby One SC (SIL OFL).

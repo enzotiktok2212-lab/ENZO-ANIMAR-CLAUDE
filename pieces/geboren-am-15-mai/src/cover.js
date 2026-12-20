@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------- the cover (not part of the timeline)
-// Spring at sunrise: Ida (25) in a crocus meadow with a crocus cake. The title is
-// extruded 3D lettering on a tilted green banner. The top 300 px and the bottom ~420 px stay calm for TikTok's UI.
+// The Baltic beach in May: Maja (28) holding the May calendar with the 15th crowned. The title is
+// Bowlby One SC, extruded in blue. The top 300 px and the bottom ~420 px stay calm for TikTok's UI.
 function cv3D(str, x, y, size, o = {}) {   // extruded lettering: side layers, dark outline, gradient face, shine
   ctx.save(); ctx.font = `900 ${size}px ${CB.font}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
   const w = ctx.measureText(str).width, sc = Math.min(1, (o.maxW || 960) / w); ctx.translate(x, y); ctx.scale(sc, sc);
@@ -13,38 +13,42 @@ function cv3D(str, x, y, size, o = {}) {   // extruded lettering: side layers, d
   ctx.save(); ctx.beginPath(); ctx.rect(-w, -size, w * 2, size * 0.42); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, 0); ctx.restore();
   ctx.restore();
 }
+function cvTitle(str, x, y, size, o = {}) {   // Bowlby One SC (loaded by tools/cover.mjs), extruded in blue, gradient face
+  ctx.save(); const fam = '"CoverFont", ' + CB.font; ctx.font = `400 ${size}px ${fam}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  const w = ctx.measureText(str).width, sc = Math.min(1, (o.maxW || 940) / w); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(o.rot || 0);
+  const d = Math.round(size * 0.1);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 16; ctx.fillStyle = o.side || MAI2; ctx.fillText(str, d * 0.4, d); ctx.restore();
+  for (let i = d; i >= 1; i--) { ctx.lineWidth = size * 0.12; ctx.strokeStyle = '#14203a'; ctx.strokeText(str, i * 0.4, i); ctx.fillStyle = o.side || MAI2; ctx.fillText(str, i * 0.4, i); }
+  ctx.lineWidth = size * 0.12; ctx.strokeStyle = '#14203a'; ctx.strokeText(str, 0, 0);
+  const g = ctx.createLinearGradient(0, -size * 0.75, 0, 0); (o.face || [['0', '#ffffff'], ['0.5', '#fff2a8'], ['1', '#ffc81a']]).forEach(([k, c]) => g.addColorStop(+k, c)); ctx.fillStyle = g; ctx.fillText(str, 0, 0);
+  ctx.restore();
+}
 function drawCover(cv) {
-  // Spring at sunrise: Ida (25) bursts out of a purple crocus meadow with a crocus birthday cake, her friends cheer
-  // behind, petals and butterflies in the air, the sun rising; a round "21. MÄRZ" badge.
+  // The Baltic beach on a May afternoon: grown-up Maja (28) in front, sunglasses on her head, holding up the May
+  // calendar page with the 15th crowned; a striped Strandkorb, apple blossom framing the top, gulls, the sun.
   ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); TT = 0.55; F = 16; B = 8; DEFER = null; E0 = -1; CAM25 = { dx: 0, dy: 0, z: 1 };
   const lt = 0.55;
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a2fa8'); g.addColorStop(0.45, '#c98ae8'); g.addColorStop(0.62, '#ffd0a8'); g.addColorStop(1, '#ffe8c0'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  L25(0.2, () => { cbSun(540, 1080, 170, 0.3); for (let i = 0; i < 3; i++) cbJacaranda(90 + i * 450, 1180, 1.0, { key: 'cv' + i, c: ['#ffc0d8', '#d9c2ff', '#ffe0a8'][i] }); }, 6, 'cvsky');
-  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.translate(540, 1080); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; ctx.fillStyle = 'rgba(255,240,200,0.13)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1500, a, a + 0.14); ctx.fill(); } ctx.restore();
-  floorG('#86d070', '#4a9a44', 1180); cbCrocusField(1200, 1900, 1, 'cvf', 40, 1.0);
-  L25(0.85, () => { personAt(190, 1500, 0.78, TEEN(1, { age: 'adult', eyes: 'happy', mouth: 'shout', arms: ['high', 'wave'], look: 0.6, focus: undefined }));
-    personAt(890, 1500, 0.78, TEEN(0, { age: 'adult', eyes: 'happy', mouth: 'grin', arms: ['wave', 'high'], look: -0.6, focus: undefined })); }, 2, 'cvpals');
-  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbGlow(540, 1150, 560, '#ffe6a0', 0.5); ctx.restore();
-  const b = personAt(540, 1530, 1.02, IDA(25, { top: { type: 'jacket', color: MZ, inner: '#fff8e8' }, eyes: 'happy', mouth: 'shout', arms: ['front', 'high'], noShadow: true }));
-  cbCrocusCake(b.head[0] - 10, b.chest + 200, 0.42, lt, 1);
-  sparkRing(b.head[0], b.head[1], b.r * 2.2, 9, 22);
-  cbPetals(1.3, 60, 'cvp', { a: 1, s: 1.3 });
-  [[110, 1660], [980, 1640], [170, 870]].forEach(([bx, by], i) => cbButterfly(bx, by, 1.2, 0.4 + i, i * 2, [SUNY, '#ff9fc8', '#5bc0ff'][i]));
-  // the round badge: 21. MÄRZ
-  ctx.save(); ctx.translate(880, 930); ctx.rotate(0.14); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 10; cbShape(cbP.ell(0, 0, 112, 112), SUNY, { flat: true, shade: 0, lw: 7 }); ctx.shadowColor = 'transparent';
-  cbText('21.', 0, 10, 84, { color: CB.line, stroke: 0 }); cbText('MÄRZ', 0, 62, 34, { color: CB.line, stroke: 0 }); ctx.restore();
-  const tg = ctx.createLinearGradient(0, 0, 0, 330); tg.addColorStop(0, 'rgba(40,10,70,0.8)'); tg.addColorStop(1, 'rgba(40,10,70,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 330);
-  const bg = ctx.createLinearGradient(0, 1500, 0, H); bg.addColorStop(0, 'rgba(20,40,20,0)'); bg.addColorStop(0.45, 'rgba(20,40,20,0.75)'); bg.addColorStop(1, 'rgba(20,40,20,0.92)'); ctx.fillStyle = bg; ctx.fillRect(0, 1500, W, H - 1500);
-  // the title on a tilted green banner: IM MÄRZ (lilac 3D), GEBOREN… (white), GAR NICHT SO SCHLIMM (on a white strip)
-  ctx.save(); ctx.translate(540, 470); ctx.rotate(-0.06); ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 14;
-  ctx.fillStyle = MZ; ctx.beginPath(); ctx.moveTo(-520, -130); ctx.lineTo(520, -150); ctx.lineTo(500, 120); ctx.lineTo(-500, 140); ctx.closePath(); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 8; ctx.strokeStyle = CB.line; ctx.stroke(); ctx.restore();
-  ctx.save(); ctx.translate(540, 0); ctx.rotate(-0.06); ctx.translate(-540, 0);
-  cv3D('IM MÄRZ', 540, 510, 190, { face: [['0', '#ffffff'], ['0.5', '#e2ccff'], ['1', '#b48cf0']], side: '#3a1a6e', glow: 'rgba(220,190,255,0.6)', maxW: 900 });
-  ctx.restore();
-  ctx.save(); ctx.translate(540, 640); ctx.rotate(0.03); cbText('GEBOREN ZU SEIN…', 0, 0, 62, { color: '#ffffff', stroke: 12 }); ctx.restore();
-  ctx.save(); ctx.translate(540, 742); ctx.rotate(-0.02); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-390, -52, 780, 100, 50); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 6; ctx.strokeStyle = CB.line; ctx.stroke();
-  cbText('GAR NICHT SO SCHLIMM!', 0, 20, 60, { color: CROC, stroke: 0 }); ctx.restore();
-  vignette25(0.25);
+  L25(0.15, () => { const g = ctx.createLinearGradient(0, 0, 0, 1150); g.addColorStop(0, '#2f8ae8'); g.addColorStop(1, '#bfe8ff'); ctx.fillStyle = g; ctx.fillRect(-400, -400, W + 800, 1600);
+    cbSun(860, 760, 110, 0.3); cbCloudW(220, 820, 0.9, 0); const s = ctx.createLinearGradient(0, 1080, 0, 1260); s.addColorStop(0, '#1f6fc0'); s.addColorStop(1, '#5ab8e8'); ctx.fillStyle = s; ctx.fillRect(-400, 1080, W + 800, 200);
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 30; i++) { ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect((i * 97) % W, 1100 + (i * 37) % 160, 34, 5); } ctx.restore();
+    const sand = ctx.createLinearGradient(0, 1260, 0, H); sand.addColorStop(0, '#f6e2b0'); sand.addColorStop(1, '#e2c07a'); ctx.fillStyle = sand; ctx.fillRect(-400, 1260, W + 800, H); }, 5, 'cvsky');
+  L25(0.6, () => { cbStrandkorb(170, 1420, 0.75, CORAL); cbStrandkorb(930, 1400, 0.65, '#3fae5e'); }, 3, 'cvkorb');
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; cbGlow(540, 1000, 620, '#fff0b0', 0.45); ctx.restore();
+  const b = personAt(560, 1560, 1.08, MAJA(28, { top: { type: 'tee', color: RAPS }, eyes: 'happy', mouth: 'shout', arms: ['high', 'front'], look: -0.15, noShadow: true }));
+  // the May calendar held up, the 15th with a crown
+  ctx.save(); ctx.translate(250, 1010); ctx.rotate(-0.1); ctx.scale(0.5, 0.5); cbMaiCal(0, 0, 1, { crown: 1.4, k15: 1 }); ctx.restore();
+  sparkRing(250, 1000, 200, 9, 22);
+  cbBlossomBranch(-80, 300, 1.25, 0.5, 1, 'cvb1'); cbBlossomBranch(1160, 360, 1.05, 0.5, -1, 'cvb2');
+  [[760, 880], [380, 780]].forEach(([x, y], i) => cbGull(x, y, 1.1, 0.3 + i, i * 2));
+  cbPetals(1.3, 50, 'cvp', { a: 1, s: 1.2 });
+  const tg = ctx.createLinearGradient(0, 0, 0, 300); tg.addColorStop(0, 'rgba(10,30,70,0.75)'); tg.addColorStop(1, 'rgba(10,30,70,0)'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 300);
+  const bg = ctx.createLinearGradient(0, 1500, 0, H); bg.addColorStop(0, 'rgba(40,30,10,0)'); bg.addColorStop(0.45, 'rgba(40,30,10,0.7)'); bg.addColorStop(1, 'rgba(40,30,10,0.9)'); ctx.fillStyle = bg; ctx.fillRect(0, 1500, W, H - 1500);
+  // the title: AM 15. MAI (big, yellow on blue), GEBOREN ZU SEIN… (white), a coral pill: GAR NICHT SO SCHLIMM!
+  cvTitle('AM 15. MAI', 540, 470, 168, { rot: -0.04 });
+  ctx.save(); ctx.translate(540, 572); ctx.rotate(-0.02); ctx.font = `400 58px "CoverFont", ${CB.font}`; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = '#14203a'; ctx.strokeText('GEBOREN ZU SEIN…', 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillText('GEBOREN ZU SEIN…', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(540, 672); ctx.rotate(0.025); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 8; ctx.fillStyle = CORAL; ctx.beginPath(); ctx.roundRect(-410, -54, 820, 104, 52); ctx.fill(); ctx.shadowColor = 'transparent'; ctx.lineWidth = 7; ctx.strokeStyle = '#14203a'; ctx.stroke();
+  ctx.font = `400 50px "CoverFont", ${CB.font}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText('GAR NICHT SO SCHLIMM!', 0, 18); ctx.restore();
+  vignette25(0.22);
   STYLE.post();
 }
 window.renderCover = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; drawCover(c); return c.toDataURL('image/png'); };
