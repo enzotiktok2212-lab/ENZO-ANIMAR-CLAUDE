@@ -1,43 +1,45 @@
-[excited] In diesem Dorf hört niemand auf zu rennen. [serious] Denn hinter uns rollt eine Walze aus Stein, höher als die Berge. [ominous] Alles, was sie berührt, wird flacher als ein Blatt Papier. Sie rollt Tag und Nacht, immer im gleichen Tempo. So schnell wie jemand, der joggt. [matter-of-fact] Wenn du joggst, holt sie dich nicht ein. [dramatic pause] [whispers] Wenn du stehen bleibst … schon.
+[excited] In diesem Dorf darfst du nie stehen bleiben. [serious] Nie. Denn hinter uns rollt eine Walze aus Stein, höher als die Berge. [ominous] Alles, was sie berührt, wird flacher als ein Blatt Papier. Und sie rollt Tag und Nacht, genau so schnell wie jemand, der joggt. [matter-of-fact] Solange du joggst, holt sie dich nicht ein. [dramatic pause] [whispers] Aber wenn du stehen bleibst … dann schon.
 
-[cheerful] Deshalb machen wir hier alles im Laufen. Wir schlafen auf Pferden. Abwechselnd. [amused] Mal schläfst du, und das Pferd trabt. Mal schläft das Pferd, und du trägst es.
+[cheerful] Deshalb machen wir hier alles im Laufen. Sogar schlafen. Unsere Betten haben Räder, und die Nachbarn schieben sie abwechselnd. [amused] Heute schiebst du, morgen wirst du geschoben.
 
-[cheerful] Der Bäcker backt ganz vorne, auf einem Wagen mit Ofen. Wenn die Brezeln fertig sind, sind wir schon vorbei. Also wirft er sie nach hinten. [mischievously] Fängst du sie nicht, frühstückt die Walze.
+[excited] Ein Video von unserem Dorf hat auf TikTok vierzig Millionen Aufrufe. Alle halten es für eine Challenge. [amused] Darunter steht: „Wie lange machen die das noch?“ [dramatic pause] [serious] Die Antwort: seit dreihundert Jahren.
 
-[matter-of-fact] Die Schule hat keine Wände. Die Lehrerin schreibt den Unterricht auf Schilder am Straßenrand. [amused] Wenn du blinzelst, hast du das Achter-Einmaleins verpasst.
+[cheerful] Sogar Hochzeiten feiern wir im Laufen. Als meine Tante geheiratet hat, warf sie den Brautstrauß nach hinten. [mischievously] Gefangen hat ihn … die Walze.
 
-[warmly] Meine Oma kann nicht mehr joggen. Deshalb reitet sie auf einer Ziege. [amused] Vor ihrer Nase hängt ein Apfel an einer Angel.
+[matter-of-fact] Die Schule hat keine Wände. Die Lehrerin schreibt den Unterricht auf Schilder am Straßenrand. [amused] Wer blinzelt, verpasst das Achter-Einmaleins.
+
+[warmly] Meine Oma kann nicht mehr joggen. Deshalb reitet sie auf einer Ziege, [amused] und vor deren Nase hängt ein Apfel an einer Angel.
 
 [sad] Und niemand pflanzt Bäume. Wozu auch? Du siehst sie ja nie wachsen.
 
-[annoyed] Die Reichen wohnen ganz vorne, zwei Tage vor der Walze. Dort gehen sie spazieren, ganz entspannt. Sie sagen, das haben sie sich verdient. [tired] Ich wohne ganz hinten, direkt an der Walze. In meiner Straße klebt dir der Staub im Nacken.
+[annoyed] Die Reichen fahren ganz vorne, in einem Porsche Cabrio, mit zehn Kilometern pro Stunde. [cheerful] Wer will denn bitte keinen Porsche? [annoyed] Sie trinken Kaffee und sagen, das haben sie sich verdient.
 
-[curious] Mein ganzes Leben hatte ich eine Frage. [mysterious] Wer schiebt die Walze? Niemand hatte je nachgesehen. [whispers] Denn rückwärts gehen ist das Einzige, was in diesem Dorf verboten ist.
+[tired] Und ich? Ich bin Paul, der Langsamste im ganzen Dorf. Deshalb laufe ich immer ganz hinten, direkt an der Walze. Mir klebt der Staub im Nacken.
 
-[mysterious] Eines Nachts, als alle auf ihren Pferden schliefen, drehte ich mich um. [tense] Ich rannte auf die Walze zu. Ich sprang auf einen Stein, der herausragte, und kletterte hoch. [awe] Von oben sah ich es endlich.
+[curious] Aber gerade weil ich so nah dran war, hatte ich eine Frage, die sich sonst keiner stellte: [mysterious] Wer schiebt die Walze eigentlich? Niemand hatte je nachgesehen. [whispers] Denn rückwärts gehen ist das Einzige, was in diesem Dorf verboten ist.
 
-[shocked] Die Walze war gar nicht aus Stein. Sie war der Boden. [awe] Der ganze Boden, den wir hinter uns gelassen hatten. Aufgerollt wie ein Teppich. Und zwischen den Schichten waren Häuser. Gärten. Riesige Bäume. Gartenbänke vor den Häusern. Ganze Dörfer. [sad] Von früher, bevor sie anfing zu rollen.
+[mysterious] Also drehte ich mich eines Nachts um, während alle in ihren Betten geschoben wurden. [tense] Ich rannte auf die Walze zu, sprang auf einen Stein, der herausragte, und kletterte hoch. [awe] Und von oben sah ich es endlich.
 
-[serious] Unten rannte das Dorf weiter. Und mit jedem Schritt schob es den Boden nach hinten. Zur Walze. Und die Walze rollte ihn auf. [realizing] Niemand schob die Walze. Wir zogen sie selbst. [dramatic] Je schneller wir rannten, desto schneller holte sie uns ein.
+[shocked] Die Walze war gar nicht aus Stein. Sie war der Boden. [awe] Der ganze Boden, den wir hinter uns gelassen hatten, aufgerollt wie ein Teppich. Und zwischen den Schichten steckten Häuser, Gärten, riesige Bäume und Gartenbänke. [sad] Ganze Dörfer, von früher, bevor sie anfing zu rollen.
 
-[urgent] Ich kletterte runter und schrie das ganze Dorf an: [shouting] „Bleibt stehen! Es liegt an uns!“ [sad] Sie lachten. Einer sagte: [mocking] „Bleib du doch zuerst stehen!“ [determined] Und ich blieb stehen. [tense] Aber die anderen rannten weiter. Und die Walze kam genauso schnell. [panicked] Ich sprang gerade noch zur Seite.
+[realizing] Und dann verstand ich es. [serious] Unten rannte das Dorf weiter, und mit jedem Schritt schob es den Boden nach hinten, direkt in die Walze. Niemand schob die Walze. Wir zogen sie selbst. [dramatic] Je schneller wir rannten, desto schneller holte sie uns ein.
 
-[serious] Einer allein reicht nicht. Wir müssen alle gleichzeitig stehen bleiben.
+[urgent] Ich kletterte runter und schrie: [shouting] „Bleibt stehen! Es liegt an uns!“ [sad] Aber sie lachten nur. Einer rief: [mocking] „Bleib du doch zuerst stehen!“ [determined] Also blieb ich stehen. [tense] Doch die anderen rannten weiter, und die Walze kam genauso schnell. [panicked] Ich sprang gerade noch zur Seite. [serious] Da wurde mir klar: Einer allein reicht nicht. Wir müssen alle gleichzeitig stehen bleiben.
 
-[determined] Also zählte ich jeden Morgen, wenn hinter der Walze die Sonne aufging, ganz laut: [shouting] „Drei. Zwei. Eins.“ [calm] Und ich blieb einen Schritt lang stehen.
+[determined] Deshalb zählte ich ab da jeden Morgen, wenn hinter der Walze die Sonne aufging, ganz laut: [shouting] „Drei. Zwei. Eins.“ [calm] Und blieb einen Schritt lang stehen.
 
-[sad] Am ersten Morgen stand ich allein. [hopeful] Am zweiten blieb Lotta aus meiner Straße mit mir stehen. [warmly] Am dritten stieg meine Oma von ihrer Ziege. [mysterious] Und etwas veränderte sich. Mit jedem, der stehen blieb, rollte die Walze ein kleines bisschen langsamer. [whispers] Alle hörten es.
+[sad] Am ersten Morgen stand ich allein. [hopeful] Am zweiten blieb Lotta aus meiner Straße mit mir stehen. [warmly] Am dritten stieg sogar meine Oma von ihrer Ziege. [mysterious] Und genau da passierte etwas: Mit jedem, der stehen blieb, rollte die Walze ein kleines bisschen langsamer. [whispers] Alle hörten es.
 
-[excited] Dann waren wir zwölf. Dann dreihundert. [amused] Sogar die Reichen da vorne blieben stehen, um zu sehen, was los war.
+[excited] Plötzlich waren wir zwölf. Dann dreihundert. Sogar das Fernsehen kam. In den Nachrichten hieß es: „Das Dorf, das nicht mehr rennt.“ [amused] Und die Reichen hielten ihren Porsche an, um zu sehen, was los war.
 
-[determined] Eines Morgens zählte ich: [shouting] „Drei. Zwei. Eins.“ [awe] Und das ganze Dorf blieb stehen. Die Walze drehte sich noch eine halbe Runde. [whispers] Und dann stand sie still.
+[determined] Eines Morgens zählte ich: [shouting] „Drei. Zwei. Eins.“ [awe] Und das ganze Dorf blieb stehen. Die Walze drehte sich noch eine halbe Runde … [whispers] und dann stand sie still.
 
 [softly] Zum ersten Mal in der Geschichte hörte man nichts. Keine Schritte. Keinen Stein. [warmly] Nur Vögel.
 
-[hopeful] Dann machten wir einen Schritt zurück. Alle zusammen. Und die Walze rollte sich ein kleines Stück ab. [awe] Ein Haus kam zum Vorschein. Noch ein Schritt. Eine ganze Straße. Mit Gärten und Gartenbänken. Und einem Baum, so riesig, dass niemand wusste, wie er heißt.
+[hopeful] Dann machten wir einen Schritt zurück, alle zusammen. Und die Walze rollte sich ein Stück ab. [awe] Ein Haus kam zum Vorschein. [emotional] Meine Oma fing an zu weinen, denn über der Tür stand ihr Name. Es war das Haus, in dem sie geboren wurde. [awe] Noch ein Schritt: eine ganze Straße, mit Gärten und Bänken, und ein Baum, so riesig, dass niemand wusste, wie er heißt.
 
-[warmly] In dieser Nacht schlief ich in einem echten Bett. Und am nächsten Morgen wachte ich am selben Ort auf.
+[warmly] In dieser Nacht schlief ich in einem Bett ohne Räder. Und am nächsten Morgen wachte ich am selben Ort auf.
 
-[happy] Meine Oma hat vor unserer Tür einen Apfelbaum gepflanzt. Sie sagt, diesmal sehen wir ihn wachsen.
+[happy] Meine Oma hat vor ihrem alten Haus einen Apfelbaum gepflanzt. Sie sagt, diesmal sehen wir ihn wachsen.
 
-[serious] Die Walze ist immer noch da hinten. [whispers] Ganz still. Falls jemand vergisst, warum.
+[serious] Die Walze liegt immer noch da hinten. [whispers] Ganz still. Falls jemand vergisst, warum.
