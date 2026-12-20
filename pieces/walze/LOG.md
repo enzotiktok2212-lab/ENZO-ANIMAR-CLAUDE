@@ -1,0 +1,16 @@
+# walze — LOG
+
+Referencia: pueblo que corre delante de un rodillo de piedra (ES, 2:40, 111 cortes, 1,43 s/plano).
+
+## Estado
+- [x] Análisis (`analisis.md`)
+- [x] Guion DE / ES / ElevenLabs (esperando voz del usuario)
+- [ ] Voz, sincronía, mundo, reparto, planos, revisión, mezcla, render, portadas, descripción
+
+## Mejoras respecto a `weihnacht` (a aplicar)
+1. Escenario nuevo: valle abierto con la Walze de piedra gigante (escala enorme, polvo y piedras que vuelan).
+2. Cielo y luz por actos: día gris bajo la Walze → noche azul → atardecer rosa desde arriba → amanecer dorado (3-2-1) → día limpio.
+3. Física nueva: Brezeln lanzadas en parábola, valla y puente aplastados, piedrecitas que caen y rebotan.
+4. Partículas: polvo constante detrás de la multitud, hojas al desenrollarse.
+5. Interior de la Walze en capas (casas, jardines, bancos, árboles) con PBR de tierra/roca.
+6. Multitud Roblox real corriendo (makeExtra), caballos y cabra animados.
