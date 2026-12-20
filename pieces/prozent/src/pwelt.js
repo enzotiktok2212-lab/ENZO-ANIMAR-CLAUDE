@@ -205,7 +205,7 @@ export async function arena(scene, X) { const g = G(scene, X); const R = 20, RS 
   for (let i = 0; i < 14; i++) { const [r, y] = rows[i], n = Math.floor(6.283 * r / 2.7); for (let k = 0; k < n; k++) { const a = k / n * 6.283; if (Math.abs(a - 4.712) < .32) continue; if (r0() < .04) continue; seats.push([Math.cos(a) * r, y, Math.sin(a) * r, a, i]); } }
   seats.length = Math.min(seats.length, N); cr.place(seats);
   shade(g); ring.castShadow = false;
-  return { g, R, RS, rows, cr, vip, VIPP: V(X, 21.2, -(RS + 14) + 1.5), wurst, setLights: k => { LUZ.forEach(l => { if (l.isSpotLight) l.intensity = k * 700; else l.material.emissiveIntensity = k * 2.2; }); vipL.intensity = k ? 60 : 30; } }; }
+  return { g, R, RS, rows, cr, vip, VIPP: V(X, 21.2, -(RS + 14) + 1.5), wurst, setLights: k => { LUZ.forEach(l => { if (l.isSpotLight) l.intensity = k * 240; else l.material.emissiveIntensity = k * 2.2; }); vipL.intensity = k ? 50 : 30; } }; }
 // público sencillo instanciado (solo para filas lejanas): cuerpo con americana verde, cabeza con cara, pelo, brazos que se levantan
 export function crowdInst(p, n) { const g = G(p); const fT = canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; c.fillRect(16, 24, 8, 12); c.fillRect(40, 24, 8, 12); c.fillRect(22, 46, 20, 4); });
   const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 2.2, 1.2), mat(0xffffff, { roughness: .8 }), n), head = new THREE.InstancedMesh(new THREE.BoxGeometry(1.25, 1.25, 1.2), new THREE.MeshStandardMaterial({ color: 0xffffff, map: fT, roughness: .6 }), n),

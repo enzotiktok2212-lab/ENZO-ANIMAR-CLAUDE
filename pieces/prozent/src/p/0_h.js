@@ -12,8 +12,8 @@ const handW = (c, side = 'R') => { c.root.updateMatrixWorld(true); return (side 
 const inHand = (o, c, side = 'R', d = [0, -.5, 0], s = 1, r = null) => { POST.push(() => { const h = handW(c, side); o.visible = true; o.position.copy(h).add(V(...d)); o.scale.setScalar(s); if (r) o.rotation.set(...r); }); return o; };
 // gradas: personajes de verdad sentados en las filas cercanas a la cámara (ang = ángulo del sector, por defecto el de la cámara); el público instanciado se oculta ahí
 function stands(L, o = {}) { POST.push(() => { const seats = AR.cr.seats(); const vx = CAMT.x - camera.position.x, vz = CAMT.z - camera.position.z; const ang = Math.atan2(vz, vx); const w = o.w ?? .32, rows = o.rows ?? 4;
-  const pick = []; seats.forEach((s, i) => { if (s[4] >= rows) return; let d = Math.atan2(Math.sin(s[3] - ang), Math.cos(s[3] - ang)); if (Math.abs(d) < w) pick.push([i, Math.abs(d) + s[4] * .02]); }); pick.sort((a, b) => a[1] - b[1]);
-  const list = (o.list || SCH).filter(c => !c.root.visible); const skip = new Set(); const n = Math.min(list.length, pick.length, o.n ?? 40);
+  const pick = []; const skip = new Set(); seats.forEach((s, i) => { if (o.clear && Math.hypot(ARX + s[0] - o.clear[0].x, s[2] - o.clear[0].z) < o.clear[1]) { skip.add(i); return; } if (s[4] >= rows) return; let d = Math.atan2(Math.sin(s[3] - ang), Math.cos(s[3] - ang)); if (Math.abs(d) < w) pick.push([i, Math.abs(d) + s[4] * .02]); }); pick.sort((a, b) => a[1] - b[1]);
+  const list = (o.list || SCH).filter(c => !c.root.visible); const n = Math.min(list.length, pick.length, o.n ?? 40);
   for (let k = 0; k < n; k++) { const [i] = pick[k]; const [x, y, z, a] = seats[i]; skip.add(i); const c = list[k]; const ry = Math.atan2(-x, -z) + Math.sin(k * 7.1) * .12; const m = typeof o.mode === 'function' ? o.mode(k) : (o.mode ?? 'sit');
     seatGuy(c, ARX + x, y, z, ry, L, k, m, o); }
   AR.cr.set(L.T, o.far ?? (o.mode === 'cheer' ? 'cheer' : o.mode === 'shock' ? 'shock' : o.mode === 'chant' ? 'chant' : 'sit'), skip); }); }
