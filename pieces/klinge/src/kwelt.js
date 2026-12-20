@@ -315,10 +315,10 @@ export function steinwolf(p, s = 1) { const g = G(p); g.scale.setScalar(s); cons
   const W = { g: shade(g), body, head, jaw, legs, tail, run(T, v = 1) { legs.forEach((l, i) => { const ph = T * 14 + (i % 2 ? PI : 0) + (i > 1 ? PI / 2 : 0); l.rotation.x = Math.sin(ph) * .7 * v; l.userData.kn.rotation.x = Math.max(0, -Math.cos(ph)) * .8 * v; }); body.position.y = 3.4 + Math.abs(Math.sin(T * 14)) * .3 * v; tail.rotation.y = Math.sin(T * 9) * .4; head.rotation.x = Math.sin(T * 14) * .05 * v; },
     snarl(T, k = 1) { head.rotation.x = -.15 * k + Math.sin(T * 20) * .03; jaw.rotation.x = (.35 + Math.sin(T * 18) * .08) * k; }, die(k) { g.rotation.z = k * PI / 2; g.position.y = 0; } }; return W; }
 // Felsgolem: racimo de rocas con musgo y cristales, grietas de lava, núcleo que brilla, puños enormes
-export function felsgolem(p, s = 1) { const g = G(p); g.scale.setScalar(s); const st = mat(0x8a8478, { roughness: .9, flatShading: true }), st2 = mat(0x6e6a62, { roughness: .9, flatShading: true }), lava = glow(0xffa020, 2.6), moss = mat(0x4a7a2e, { roughness: 1 }), cry = new THREE.MeshStandardMaterial({ color: 0x8af0ff, emissive: 0x3ab8d8, emissiveIntensity: 1.2, roughness: .1, metalness: .2, flatShading: true });
+export function felsgolem(p, s = 1) { const g = G(p); g.scale.setScalar(s); const st = mat(0x8a8478, { roughness: .9, flatShading: true }), st2 = mat(0x6e6a62, { roughness: .9, flatShading: true }), lava = glow(0xffa020, 1.4), moss = mat(0x4a7a2e, { roughness: 1 }), cry = new THREE.MeshStandardMaterial({ color: 0x8af0ff, emissive: 0x3ab8d8, emissiveIntensity: 1.2, roughness: .1, metalness: .2, flatShading: true });
   const hips = G(g, 0, 5, 0), torso = G(hips, 0, 2, 0);
   for (let i = 0; i < 7; i++) rockG(2.4 + (i % 3) * .5, i % 2 ? st : st2, torso, (i % 3 - 1) * 2.4, 1.6 + Math.floor(i / 3) * 2.2, (i % 2 - .5) * 1.4, 1.1, .9, .9, i + 11);
-  const core = sphere(1.1, glow(0xff8a1a, 3), torso, 0, 3, 1.9, 12, 10); const CL = new THREE.PointLight(0xff8a2a, 120, 14, 2); CL.position.set(0, 3, 3); torso.add(CL);
+  const core = sphere(1.1, glow(0xff8a1a, 1.1), torso, 0, 3, 1.9, 12, 10); const CL = new THREE.PointLight(0xff8a2a, 30, 12, 2); CL.position.set(0, 3, 3); torso.add(CL);
   for (let i = 0; i < 7; i++) box(.3, 1.6 + i % 3, .1, lava, .05, torso, -3 + i, 2 + (i % 3) * 1.2, 2.3 - Math.abs(i - 3) * .25).rotation.z = (i - 3) * .35;
   for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(.6 + (i % 2) * .4, 0), cry); c.position.set((i % 2 ? 1 : -1) * (2 + i * .4), 6 + (i % 2), -1 - i * .3); c.scale.y = 2; c.rotation.z = (i % 2 ? -1 : 1) * .5; torso.add(c); }
   for (const s2 of [-1, 1]) box(3, .6, 2.6, moss, .3, torso, s2 * 3.6, 6.5, 0);
@@ -327,7 +327,7 @@ export function felsgolem(p, s = 1) { const g = G(p); g.scale.setScalar(s); cons
   const legs = [-1, 1].map(s2 => { const l = G(hips, s2 * 2, 0, 0); rockG(1.6, st2, l, 0, -1.2, 0, 1, 1.2, 1, s2 + 50); rockG(1.6, st, l, 0, -3.6, .2, 1.1, 1, 1.2, s2 + 51); return l; });
   const GO = { g: shade(g), hips, torso, head, arms, legs, core, smash(k) { arms.forEach(a => a.rotation.x = -lerp(0, 2.6, Math.sin(clamp(k) * PI))); torso.rotation.x = Math.sin(clamp(k) * PI) * .3; },
     walk(T) { legs.forEach((l, i) => l.rotation.x = Math.sin(T * 4 + i * PI) * .4); arms.forEach((a, i) => a.rotation.x = Math.sin(T * 4 + i * PI + PI) * .3); hips.position.y = 5 + Math.abs(Math.sin(T * 4)) * .3; },
-    crumble(k) { torso.rotation.z = k * .4; head.position.y = 7.4 - k * 9; head.rotation.x = k * 2; arms.forEach((a, i) => { a.position.y = 5.4 - k * 8; a.rotation.z = (i ? 1 : -1) * k; }); hips.position.y = 5 - k * 3.5; core.material.emissiveIntensity = 3 * (1 - k); CL.intensity = 120 * (1 - k); } }; return GO; }
+    crumble(k) { torso.rotation.z = k * .4; head.position.y = 7.4 - k * 9; head.rotation.x = k * 2; arms.forEach((a, i) => { a.position.y = 5.4 - k * 8; a.rotation.z = (i ? 1 : -1) * k; }); hips.position.y = 5 - k * 3.5; core.material.emissiveIntensity = 1.1 * (1 - k); CL.intensity = 30 * (1 - k); } }; return GO; }
 
 // ---------- el dragón ----------
 // azul noche con placas, vetas rojas que brillan, ojos rojos con pupila de rendija, cuernos curvos, alas con huesos y membrana, garras, cola con punta de hoja

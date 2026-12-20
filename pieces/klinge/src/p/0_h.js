@@ -27,3 +27,11 @@ const guards = L => [-1, 1].forEach((s, i) => { put(WACH[i], s * 9, 3, -82, 0); 
 function cola(L, n = 6, from = 0, o = {}) { for (let i = 0; i < n; i++) { const c = JUNG[from + i]; const z = 18 + i * 3.6, x = Math.sin(i * 1.9) * 1.2; put(c, x, Math.abs(Math.sin(L.T * 6 + i)) * (o.hop ?? .1), z, PI + Math.sin(i) * .2); actuar(c, 0, [[0, o.pose ?? { aLx: .2, aRx: .2, headY: Math.sin(L.T + i) * .3 }]], { T: L.T }); cara(c, L.T + i, { expr: o.expr ?? 'happy', mouth: o.mouth }); } }
 // ciudad viva: gente alrededor del altar mirando
 const plazaCrowd = (L, n = 16, mode = 'idle', o = {}) => crowdAt(L, o.cx ?? 0, o.cz ?? 0, n, o.r0 ?? 18, o.r1 ?? 34, o.seed ?? 5, { mode, face: o.face ?? V(0, 4, 0), gap: o.gap ?? 1.0, list: o.list ?? VOLK, expr: o.expr });
+// barra de vida de un monstruo (como en la referencia): nombre + barra
+function hpbar(name, frac, col = '#3aff6a', k = 1) { if (k <= 0) return; FX2D.push(c => { const s = spring(clamp(k) * 1.4), w = 560, y = H * .17; c.save(); c.translate(W / 2, y); c.scale(s, s);
+  c.fillStyle = 'rgba(16,18,30,.85)'; c.beginPath(); c.roundRect(-w / 2 - 20, -70, w + 40, 130, 18); c.fill(); c.lineWidth = 5; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke();
+  c.font = '400 46px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(name, 0, -34);
+  c.fillStyle = '#3a0a10'; c.beginPath(); c.roundRect(-w / 2, 0, w, 38, 10); c.fill(); const f = clamp(frac); c.fillStyle = f > .3 ? col : '#ff3a3a'; c.beginPath(); c.roundRect(-w / 2, 0, Math.max(10, w * f), 38, 10); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-w / 2 + 6, 4, Math.max(0, w * f - 12), 9); c.restore(); }); }
+// puesto en el bosque: posición relativa al claro
+const WP = (x, z) => V(WAX + x, 0, z);

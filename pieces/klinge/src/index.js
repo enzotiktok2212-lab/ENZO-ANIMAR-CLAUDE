@@ -179,7 +179,7 @@ function crowdGuy(c, x, z, L, i, o) { const T = L.T + i * .37, face = o.face || 
   else if (m === 'sitcheer') { const j = Math.abs(Math.sin(L.T * 7 + i)); sit(c, x, o.seat ?? 2.4, z, ry, L, { aLx: 2.8, aRx: 2.8, aLz: .45 + j * .2, aRz: .45 + j * .2, aLe: .3, aRe: .3 }); laughF(c, T); }
     else { actuar(c, 0, [[0, { headX: Math.sin(L.T * 1.3 + i) * .06, headY: Math.sin(L.T * .9 + i * 2) * .2, aLx: .1 + Math.sin(L.T * 2 + i) * .08 }]], { T: L.T }); cara(c, T, { expr: o.expr || 'neutral', mouth: o.mouth }); } }
 // plano medio/entero de un personaje: cámara delante (yaw relativo a su ry), centro a la altura del pecho
-function onBody(ch, dist, yaw = 0, pitch = .12, fov = 42, k = 0, dist2 = null, yaw2 = null, dy = 3.3) { const s = ch.spec.scale || 1, p = ch.root.position, c = V(p.x, p.y + dy * s, p.z); const q = easeInOut(clamp(k)); orbit(c, lerp(dist, dist2 ?? dist * .88, q) * s, ch.root.rotation.y + lerp(yaw, yaw2 ?? yaw, q), pitch, fov); }
+function onBody(ch, dist, yaw = 0, pitch = .12, fov = 42, k = 0, dist2 = null, yaw2 = null, dy = 4.3) { const s = ch.spec.scale || 1, p = ch.root.position, c = V(p.x, p.y + dy * s, p.z); const q = easeInOut(clamp(k)); orbit(c, lerp(dist, dist2 ?? dist * .88, q) * s, ch.root.rotation.y + lerp(yaw, yaw2 ?? yaw, q), pitch, fov); }
 const _hb = new THREE.Box3(); function heightTo(ch, m) { ch.root.updateMatrixWorld(true); _hb.makeEmpty(); ch.root.traverseVisible(o => { if (o.isMesh && o !== ch.blob) _hb.expandByObject(o, false); }); const t = _hb.max.y - ch.root.position.y; ch.root.scale.multiplyScalar(m * M2U / t); return ch; }
 const toCam = ch => { const p = ch.root.position; ch.root.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); };
 // ---------- escenarios por plano ----------
@@ -259,7 +259,7 @@ const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.pu
 
 // ===== ayudas de KLINGE =====
 const PUP0 = ST.PUP.map(d => [d.position.clone(), d.rotation.clone()]);
-function stSet(o = {}) { use('ST'); ST.PUP.forEach((d, i) => { d.position.copy(PUP0[i][0]); d.rotation.copy(PUP0[i][1]); }); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
+function stSet(o = {}) { use('ST'); ST.PUP.forEach((d, i) => { d.position.copy(PUP0[i][0]); d.rotation.copy(PUP0[i][1]); }); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); if (!o.night) FILL.intensity = o.fill ?? 22; sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
 function waSet(o = {}) { use('WA'); if (o.night) night(o.fill ?? 26, { fog: .004 }); else forest(); sh(o.c ?? V(WAX, 0, 0), o.sh ?? 40); }
 function keSet(o = {}) { use('KE'); dungeon(o.fill ?? 18); sh(o.c ?? V(KEX, 0, 0), o.sh ?? 40); }
 // estatuas de piedra de los reyes antepasados (9 generaciones)
@@ -286,6 +286,14 @@ const guards = L => [-1, 1].forEach((s, i) => { put(WACH[i], s * 9, 3, -82, 0); 
 function cola(L, n = 6, from = 0, o = {}) { for (let i = 0; i < n; i++) { const c = JUNG[from + i]; const z = 18 + i * 3.6, x = Math.sin(i * 1.9) * 1.2; put(c, x, Math.abs(Math.sin(L.T * 6 + i)) * (o.hop ?? .1), z, PI + Math.sin(i) * .2); actuar(c, 0, [[0, o.pose ?? { aLx: .2, aRx: .2, headY: Math.sin(L.T + i) * .3 }]], { T: L.T }); cara(c, L.T + i, { expr: o.expr ?? 'happy', mouth: o.mouth }); } }
 // ciudad viva: gente alrededor del altar mirando
 const plazaCrowd = (L, n = 16, mode = 'idle', o = {}) => crowdAt(L, o.cx ?? 0, o.cz ?? 0, n, o.r0 ?? 18, o.r1 ?? 34, o.seed ?? 5, { mode, face: o.face ?? V(0, 4, 0), gap: o.gap ?? 1.0, list: o.list ?? VOLK, expr: o.expr });
+// barra de vida de un monstruo (como en la referencia): nombre + barra
+function hpbar(name, frac, col = '#3aff6a', k = 1) { if (k <= 0) return; FX2D.push(c => { const s = spring(clamp(k) * 1.4), w = 560, y = H * .17; c.save(); c.translate(W / 2, y); c.scale(s, s);
+  c.fillStyle = 'rgba(16,18,30,.85)'; c.beginPath(); c.roundRect(-w / 2 - 20, -70, w + 40, 130, 18); c.fill(); c.lineWidth = 5; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke();
+  c.font = '400 46px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(name, 0, -34);
+  c.fillStyle = '#3a0a10'; c.beginPath(); c.roundRect(-w / 2, 0, w, 38, 10); c.fill(); const f = clamp(frac); c.fillStyle = f > .3 ? col : '#ff3a3a'; c.beginPath(); c.roundRect(-w / 2, 0, Math.max(10, w * f), 38, 10); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-w / 2 + 6, 4, Math.max(0, w * f - 12), 9); c.restore(); }); }
+// puesto en el bosque: posición relativa al claro
+const WP = (x, z) => V(WAX + x, 0, z);
 // ===== A: gancho, el rey, la ceremonia, la espada oxidada (0 – 53,5 s) =====
 // 1 «In dieser Stadt hat jede Waffe» golpe de zoom sobre la plaza soleada: el castillo con la espada de oro, gente armada con etiquetas ×N flotando
 shot(0, 'Z', null, L => { stSet({ c: V(0, 0, 10), sh: 70 }); ALT.set('idle', 1, L.T);
@@ -311,11 +319,11 @@ shot(4.45, 'S', null, L => { stSet({ c: V(0, 0, 20) }); put(ritter, 0, 0, 20, .1
   const t = swMid(RSW); cm([t.x + 5, t.y - 1, t.z + 7, t.x, t.y, t.z, 38], [t.x + 4, t.y - .5, t.z + 6, t.x, t.y + .4, t.z, 36], L.k); panel('DAMAGE CHECK', '×30', 'y', (L.lt - .05) / .25); }, [[.1, 'ding_good', .7]]);
 // 6 «Das heißt, jeder Schlag von ihm» golpe contra un muñeco de entrenamiento (de tres cuartos, se le ve la cara)
 shot(5.44, 'W', null, L => { stSet({ c: V(34, 0, -40) }); put(ritter, 30.5, 0, -36.5, 2.4); const k = clamp(L.lt / 1.1); actuar(ritter, 0, [[0, swingP(k)]], { T: L.T }); holdSw(RSW, ritter, 'R', 1.5); cara(ritter, L.T, { expr: 'angry', mouth: 'grimace' });
-  cm([24, 6.5, -44, 32, 4.8, -38.5, 44], [25, 6.5, -45, 32, 4.8, -38.5, 42], L.k); }, [[.3, 'whoosh', .7], [.62, 'hit_wood', .9]]);
+  cm([27, 6.5, -52, 32, 4.8, -38.5, 46], [27.6, 6.5, -52.6, 32, 4.8, -38.5, 44], L.k); }, [[.3, 'whoosh', .7], [.62, 'hit_wood', .9]]);
 // 7 «trifft dreißigmal härter als normal.» el muñeco sale volando hecho astillas; panel comparación
 shot(6.72, 'Z', 'punch', L => { stSet({ c: V(34, 0, -40) }); put(ritter, 30.5, 0, -36.5, 2.4); actuar(ritter, 0, [[0, swingP(.75)]], { T: L.T }); holdSw(RSW, ritter, 'R', 1.5); cara(ritter, L.T, { expr: 'smug' });
   const d = ST.PUP[0]; d.position.set(34 + L.lt * 9, Math.max(0, L.lt * 14 - 16 * L.lt * L.lt), -40 - L.lt * 6); d.rotation.z = -L.lt * 4; dust(V(34, 0, -40), 0, L.lt, 8, 1); sparks(L, V(33, 4.5, -39.5), 0, { n: 60, col: 0xd8b070, v: 9, s: .4 });
-  cm([22, 7, -48, 34, 5, -40, 48], [21, 7.5, -49, 35, 5, -41, 50], L.k); panel('NORMAL: 10   ×30: 300', null, 'y', (L.lt - .15) / .25, { w: 760 }); }, [[0, 'impact', 1], [.1, 'wood_break', .8]]);
+  cm([26, 7, -55, 33, 5, -39, 50], [25.4, 7.5, -55.6, 34, 5, -40, 52], L.k); panel('NORMAL: 10   ×30: 300', null, 'y', (L.lt - .15) / .25, { w: 760 }); }, [[0, 'impact', 1], [.1, 'wood_break', .8]]);
 // 8 «Deshalb traut sich niemand,» la gente baja la mirada; el caballero de brazos cruzados
 shot(8.18, 'R', null, L => { stSet({ c: V(0, 0, 24) }); put(ritter, 0, 0, 24, 0); actuar(ritter, 0, [[0, GEST.cross]], { T: L.T }); holdSw(RSW, ritter, 'R', -1.4); cara(ritter, L.T, { expr: 'smug' });
   plazaCrowd(L, 10, 'back', { cz: 24, r0: 7, r1: 14, face: V(0, 4, 24), gap: 1.6 }); onBody(ritter, 14, 0, .2, 44, L.k, 12); }, [[.2, 'crowd_murmur', .5]]);
@@ -330,9 +338,9 @@ shot(11.0, 'Z', null, L => { stSet({ c: V(0, 0, -86) }); kingSit(L); holdSw(KSW,
 // 12 «Sein legendäres Schwert» el rey se levanta y alza la espada de oro: rayos de luz
 shot(12.15, 'F', null, L => { stSet({ c: V(0, 0, -86) }); put(koenig, 0, 3, -84, 0); const k = easeOut(clamp(L.lt / .5)); actuar(koenig, 0, [[0, raiseP({ aRx: lerp(.6, 3, k) })]], { T: L.T }); holdSw(KSW, koenig, 'R', .1); cara(koenig, L.T, { expr: 'determined' });
   SL.color.setHex(0xffd060); SL.intensity = 120 * k; SL.position.copy(swTip(KSW)); aura(L, swMid(KSW), 0xffe070, 50, 2); guards(L); onBody(koenig, 15, .15, .05, 46, L.k, 14, .05, 5.4); }, [[.1, 'magic_hit', .8], [.3, 'choir', .5]]);
-// 13 «hat einen unglaublichen» la hoja de oro con gemas, de abajo arriba
-shot(13.4, 'S', null, L => { stSet({ c: V(0, 0, -86) }); put(koenig, 0, 3, -84, 0); actuar(koenig, 0, [[0, raiseP()]], { T: L.T }); holdSw(KSW, koenig, 'R', .1); cara(koenig, L.T, { expr: 'determined' }); SL.color.setHex(0xffd060); SL.intensity = 120; SL.position.copy(swTip(KSW));
-  const t = swMid(KSW), h = hp(koenig); aura(L, t, 0xffe070, 40, 2); cm([h.x + 3, h.y - 1, h.z + 9, h.x, lerp(h.y + 1, t.y, .7), h.z, 44], [h.x + 2.4, h.y - .5, h.z + 8, h.x, lerp(h.y + 1, t.y, .9), h.z, 42], L.k); }, [[.1, 'shimmer', .7]]);
+// 13 «hat einen unglaublichen» la hoja de oro con gemas de cerca, de lado
+shot(13.4, 'S', null, L => { stSet({ c: V(0, 0, -86) }); put(koenig, 0, 3, -84, 0); actuar(koenig, 0, [[0, raiseP()]], { T: L.T }); holdSw(KSW, koenig, 'R', .1); cara(koenig, L.T, { expr: 'determined' }); SL.color.setHex(0xffd060); SL.intensity = 80; SL.position.copy(swTip(KSW));
+  const t = swMid(KSW); aura(L, t, 0xffe070, 40, 2); cm([t.x + 7, t.y - 2.5, t.z + 5, t.x, t.y - .5, t.z, 40], [t.x + 6.4, t.y - 1.5, t.z + 5.6, t.x, t.y + .5, t.z, 38], L.k); }, [[.1, 'shimmer', .7]]);
 // 14 «vierzigtausendfachen Multiplikator,» la gente se arrodilla; panel LEGENDARY HEIRLOOM con la cuenta
 shot(14.5, 'Z', null, L => { stSet({ c: V(0, 0, -70) }); put(koenig, 0, 3, -84, 0); actuar(koenig, 0, [[0, raiseP()]], { T: L.T }); holdSw(KSW, koenig, 'R', .1); SL.color.setHex(0xffd060); SL.intensity = 300; SL.position.copy(swTip(KSW)); guards(L);
   crowdAt(L, 0, -58, 14, 4, 18, 9, { mode: 'kneel', face: V(0, 6, -86), gap: 2.2 }); cm([12, 6, -40, 0, 9, -84, 46], [9, 7, -46, 0, 9, -84, 44], L.k);
@@ -346,7 +354,7 @@ shot(17.1, 'R', null, L => { stSet({ c: V(0, 0, -60) }); STAT.forEach((k, i) => 
   cm([0, 7, -26, 0, 8, -60, 48], [0, 7.5, -30, 0, 8, -60, 46], L.k); panel('FAMILY HEIRLOOM', '9 GENERATIONEN', 'y', (L.lt - .1) / .25, { vs: 70 }); }, [[.2, 'choir', .5], [.4, 'stone_scrape', .4]]);
 // 17 «Ein einziger Schlag damit,» el rey da un tajo al aire: onda dorada
 shot(18.2, 'F', null, L => { stSet({ c: V(0, 0, -86) }); put(koenig, 0, 3, -84, 0); const k = clamp(L.lt / 1.0); actuar(koenig, 0, [[0, swingP(k)]], { T: L.T }); holdSw(KSW, koenig, 'R', .1); cara(koenig, L.T, { expr: 'angry', mouth: 'grimace' });
-  SL.color.setHex(0xffd060); SL.intensity = 400; SL.position.copy(swTip(KSW)); if (k > .4) sparks(L, swTip(KSW), .42, { n: 90, col: 0xffd060, v: 14, g: 0, s: .5, dur: .7 });
+  SL.color.setHex(0xffd060); SL.intensity = 120; SL.position.copy(swTip(KSW)); if (k > .4) sparks(L, swTip(KSW), .42, { n: 90, col: 0xffd060, v: 14, g: 0, s: .5, dur: .7 });
   onBody(koenig, 12, -.4, .02, 44, L.k, 11, -.2, 4.2); }, [[.3, 'whoosh_big', 1], [.45, 'magic_hit', .9]]);
 // 18 «und eine ganze Burgmauer stürzt ein.» un muro de bloques se derrumba: piedras, polvo
 shot(19.45, 'Z', 'punch', L => { stSet({ gold: true, c: V(-40, 0, -60) }); muro(L, -40, -62, .08); dust(V(-40, 1, -62), .1, L.lt, 20, 2.4); rocks(L, V(-40, 4, -62), .1, 14, 1.4);
@@ -364,10 +372,10 @@ shot(23.2, 'W', null, L => { stSet({ c: V(0, 0, -86) }); kingSit(L, { aRx: 1.9, 
 shot(24.28, 'S', null, L => { stSet({ c: V(0, 0, 10) }); show(BAN16, 0, 15, -4, 0); ALT.set('idle', 1, L.T); cola(L, 7, 0, { hop: .3 }); cm([0, 9, 46, 0, 9, 0, 46], [0, 10, 40, 0, 10, 0, 44], L.k); }, [[.1, 'fanfare', .7], [.4, 'crowd_cheer', .4]]);
 // 23 «bekommt jeder eine» una chica delante del altar: la luz baja y le entrega un escudo
 shot(25.6, 'F', null, L => { stSet({ c: V(0, 0, 0) }); const c = JUNG[1]; put(c, 0, 2, 5.6, 0); actuar(c, 0, [[0, { aLx: 1.4, aRx: 1.4, aLe: .6, aRe: .6, headX: -.15 }]], { T: L.T }); cara(c, L.T, { expr: 'shock', mouth: 'open_smile' });
-  ALT.set('blue', clamp(L.lt / .3), L.T); show(SHLD[1], 0, lerp(16, 6.4, easeOut(clamp(L.lt / .7))), 7.4, L.T * 2, 1.1); onBody(c, 13, .25, .14, 46, L.k, 11.5, .2, 4); }, [[.05, 'magic_beam', .8]]);
+  ALT.set('blue', clamp(L.lt / .3), L.T); show(SHLD[1], 0, lerp(16, 6.4, easeOut(clamp(L.lt / .7))), 7.4, Math.sin(L.T * 3) * .5, 1.1); onBody(c, 13, .25, .14, 46, L.k, 11.5, .2, 4); }, [[.05, 'magic_beam', .8]]);
 // 24 «zufällige Waffe.» armas girando sobre el altar como una ruleta: ?
 shot(26.4, 'R', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('blue', 1, L.T); const ws = [SW[0], SW[2], SHLD[0], SW[5], SHLD[1]];
-  ws.forEach((w, i) => { const a = L.T * 5 + i / ws.length * 2 * PI; show(w, Math.cos(a) * 4, 9 + Math.sin(L.T * 3 + i) * .3, 4 + Math.sin(a) * 4, a, 1.1); }); badge('q', '?', W / 2, H * .22, clamp(L.lt / .2));
+  ws.forEach((w, i) => { const a = L.T * 4 + i / ws.length * 2 * PI; show(w, Math.cos(a) * 4.4, 9 + Math.sin(L.T * 3 + i) * .3, Math.sin(a) * 4.4, Math.sin(L.T * 2 + i) * .4, 1.1); }); badge('q', '?', W / 2, H * .22, clamp(L.lt / .2));
   cm([0, 8, 22, 0, 9, 4, 44], [0, 8.5, 20, 0, 9, 4, 42], L.k); }, [[.05, 'spin', .8], [.6, 'tick', .5]]);
 // 25 «Die ganze Stadt versammelt sich dafür» gran plano de la plaza llena, desde lo alto de una torre
 shot(27.4, 'W', null, L => { stSet({ c: V(0, 0, 10), sh: 80 }); show(BAN16, 0, 15, -4, 0); ALT.set('idle', 1, L.T); plazaCrowd(L, 24, i => ['cheer', 'talk', 'wave', 'idle'][i % 4], { r0: 16, r1: 44, gap: .5 }); cola(L, 6);
@@ -396,9 +404,9 @@ shot(36.59, 'W', null, L => { stSet({ c: V(0, 0, 18) }); plazaCrowd(L, 18, 'chee
 // 33 «und sogar der König klatschte.» el rey aplaude en el trono
 shot(37.33, 'C', null, L => { stSet({ c: V(0, 0, -86) }); const j = Math.sin(L.T * 14); sit(koenig, 0, ESTR.seat.y, -89, 0, L, { aLx: 1.3, aRx: 1.3, aLz: -.25 - j * .25, aRz: -.25 - j * .25, aLe: 1.3, aRe: 1.3 }); cara(koenig, L.T, { expr: 'happy', mouth: 'open_smile' }); guards(L);
   onFace(koenig, 7, -.2, .5, 40, L.k, 6.2); }, [[.05, 'clap', .9]]);
-// 34 «Dann war ich dran.» subo al altar, trago saliva, sudor
-shot(38.58, 'S', null, L => { stSet({ c: V(0, 0, 6) }); ALT.set('idle', 1, L.T); caminar(held, L.lt, { x: 0, y: 2, z: 9.5, ry: PI, speed: 3, stopAt: .5, T: L.T }); held.root.rotation.y = PI - lerp(0, PI, easeInOut(clamp((L.lt - .5) / .4))); cara(held, L.T, { expr: 'worried', mouth: 'flat' }); sweat(held, L.T);
-  cm([3, 5.5, 20, 0, 4.6, 7, 42], [2.4, 5.5, 18.5, 0, 4.6, 7, 40], L.k); }, [[.1, 'gulp', .8], [.3, 'footsteps', .5]]);
+// 34 «Dann war ich dran.» doy un paso al frente en el altar, trago saliva, sudor
+shot(38.58, 'S', null, L => { stSet({ c: V(0, 0, 6) }); ALT.set('idle', 1, L.T); caminar(held, L.lt, { x: 0, y: 2, z: 4.6, ry: 0, speed: 2, stopAt: .45, T: L.T }); cara(held, L.T, { expr: 'worried', mouth: 'flat' }); sweat(held, L.T);
+  cm([2.5, 5.5, 18, 0, 4.8, 6, 42], [2, 5.5, 16.5, 0, 4.8, 6, 40], L.k); }, [[.1, 'gulp', .8], [.3, 'footsteps', .5]]);
 // 35 «Der Altar flackerte…» las runas parpadean detrás de mí
 shot(39.51, 'F', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('flicker', L.k * .6, L.T); put(held, 0, 2, 5.6, 0); actuar(held, 0, [[0, { aLx: 1.4, aRx: 1.4, aLe: .6, aRe: .6, headX: -.1 }]], { T: L.T }); cara(held, L.T, { expr: 'worried', mouth: 'o' });
   cm([0, 6, 22, 0, 4.6, 4, 46], [0, 5.8, 20, 0, 4.6, 4, 44], L.k); }, [[.05, 'electric_flicker', .8]]);
@@ -417,11 +425,11 @@ shot(43.8, 'C', 'punch', L => { stSet({ c: V(0, 0, 0) }); ALT.set('off'); put(he
 // 40 «Das heißt, ich machte weniger Schaden» golpeo un muñeco: la espada rebota, ni lo mueve (cámara del lado del muñeco)
 shot(45.2, 'W', null, L => { stSet({ c: V(42, 0, -46) }); const d = ST.PUP[1]; put(held, 38.4, 0, -42.6, 2.4); const k = clamp(L.lt / 1.2); actuar(held, 0, [[0, k < .5 ? swingP(k) : { ...swingP(.5), aRx: 2.2 - (k - .5) * 2, lean: -.2 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.4);
   cara(held, L.T, { expr: k > .5 ? 'shock' : 'determined', mouth: k > .5 ? 'grimace' : 'flat' }); d.rotation.z = k > .45 ? Math.sin(L.lt * 40) * .02 * Math.exp(-(L.lt - .55) * 6) : 0;
-  cm([31, 6.5, -50, 40.5, 4.6, -44.2, 44], [31.6, 6.5, -50.6, 40.5, 4.6, -44.2, 42], L.k); if (k > .45) badge('red', '-0,3', W * .62, H * .3, (L.lt - .55) / .2); }, [[.3, 'whoosh', .6], [.6, 'tink', 1]]);
+  cm([35.6, 6.5, -55, 40, 4.6, -44.2, 44], [36, 6.5, -54.4, 40, 4.6, -44.2, 42], L.k); if (k > .45) badge('red', '-0,3', W * .62, H * .3, (L.lt - .55) / .2); }, [[.3, 'whoosh', .6], [.6, 'tink', 1]]);
 // 41 «als mit meinen bloßen Händen.» suelto la espada y le pego un puñetazo: se mueve más; panel HÄNDE ×1 > SCHWERT ×0,3
 shot(46.9, 'Z', null, L => { stSet({ c: V(42, 0, -46) }); const d = ST.PUP[1]; put(held, 38.4, 0, -42.6, 2.4); const k = clamp(L.lt / .6); actuar(held, 0, [[0, { aRx: 1.6, aRe: lerp(1.8, .1, easeOut(k)), aLx: .4, lean: .2 * k, twist: -.3 * k, lLx: .4, lRx: -.3 }]], { T: L.T }); cara(held, L.T, { expr: 'determined', mouth: 'grimace' });
   show(HSW, 36.8, .2, -41, 0, 1).rotation.set(PI / 2, 0, 1); d.rotation.z = k >= 1 ? Math.sin((L.lt - .6) * 20) * .25 * Math.exp(-(L.lt - .6) * 3) : 0;
-  cm([31, 6.5, -50, 40, 4.6, -44, 44], [30.6, 7, -50.4, 40, 4.6, -44, 46], L.k); panel('HÄNDE ×1   >   SCHWERT ×0,3', null, 'o', (L.lt - .3) / .25, { w: 820 }); }, [[.55, 'punch', .9], [.8, 'cartoon_boing', .5]]);
+  cm([35.6, 6.5, -55, 40, 4.6, -44, 44], [35.2, 7, -55.6, 40, 4.6, -44, 46], L.k); panel('HÄNDE ×1   >   SCHWERT ×0,3', null, 'o', (L.lt - .3) / .25, { w: 820 }); }, [[.55, 'punch', .9], [.8, 'cartoon_boing', .5]]);
 // 42 «Alle haben mich ausgelacht.» la plaza entera se ríe y me señala
 shot(48.27, 'C', null, L => { stSet({ c: V(0, 0, 10) }); put(held, 0, 2, 5.6, 0); actuar(held, 0, [[0, GEST.slump]], { T: L.T }); holdSw(HSW, held, 'R', .4); cara(held, L.T, { expr: 'sad' });
   plazaCrowd(L, 18, 'laugh', { cz: 4, r0: 13, r1: 26, gap: .8, face: V(0, 4, 5) }); cm([0, 12, 38, 0, 4, 5, 48], [0, 11, 35, 0, 4, 5, 46], L.k); }, [[.05, 'crowd_laugh', 1]]);
@@ -437,6 +445,129 @@ shot(51.77, 'W', null, L => { waSet({ c: V(WAX, 0, 20) }); caminar(held, L.lt, {
 // 46 «um zu trainieren.» tajos al aire en el claro; caen hojas
 shot(52.81, 'F', null, L => { waSet({ c: V(WAX, 0, 0) }); put(held, WAX, 0, 0, .3); const k = (L.lt * 1.6) % 1; actuar(held, 0, [[0, swingP(k)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'determined', mouth: 'grimace' });
   onBody(held, 14, .2, .12, 44, L.k, 13, .2, 4); }, [[.25, 'whoosh', .5], [.4, 'whoosh', .4]]);
+// ===== B: el slime, la notificación, el secreto, las cacerías (53,5 – 100,5 s) =====
+// 47 «Aber sogar der schwächste Schleim» un slime sale saltando de los helechos, muy mono
+shot(53.47, 'Z', null, L => { waSet(); const sl = SLIME[0]; const hop = Math.max(0, Math.sin(L.lt * 7)) * 1.6; show(sl.g, WAX + lerp(5, 2, L.k), 0, 4, -.3, 1); sl.set(L.T, { hop, squash: hop > .1 ? -.1 : .14 });
+  cm([WAX + 5, 3, 16, WAX + 3, 1.8, 4, 40], [WAX + 4.6, 2.8, 14.5, WAX + 2.6, 1.8, 4, 38], L.k); }, [[.2, 'slime_hop', .8], [.6, 'slime_hop', .7]]);
+// 48 «im Wald war» yo frente al slime con la espada; barra SLIME llena
+shot(54.7, 'W', null, L => { waSet(); put(held, WAX - 2.2, 0, 0, .9); actuar(held, 0, [[0, guardP()]], { T: L.T }); holdSw(HSW, held, 'R', 1.4); cara(held, L.T, { expr: 'determined' });
+  const sl = SLIME[0]; show(sl.g, WAX + 3, 0, 1, -1.2, 1); sl.set(L.T); cm([WAX + .4, 4.5, 15, WAX + .4, 2.8, .5, 42], [WAX + .4, 4.5, 14, WAX + .4, 2.8, .5, 40], L.k); hpbar('SLIME', 1, '#3aff6a', L.lt / .2); }, [[.1, 'slime_squish', .5]]);
+// 49 «fast unbesiegbar.» el slime me embiste y caigo de culo
+shot(55.6, 'C', 'punch', L => { waSet(); const k = clamp(L.lt / .3); put(held, WAX - 2.2 - easeOut(clamp((L.lt - .2) / .3)) * 2.5, 0, 0, .9); actuar(held, 0, [[0, L.lt < .2 ? guardP() : { crouch: .9, lLx: 1.4, lRx: 1.4, lLk: .3, lRk: .3, lean: -.4, aLx: .6, aRx: .9, aLz: .6, aRz: .6, headX: -.2 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.4); cara(held, L.T, { expr: 'shock', mouth: 'o' });
+  const sl = SLIME[0]; show(sl.g, WAX + 3 - Math.sin(k * PI) * 3, 0, 1, -1.2, 1); sl.set(L.T, { hop: Math.sin(k * PI) * 1.2, squash: -.1 }); badge3('q', '!', hp(held).add(V(0, 2.4, 0)), (L.lt - .25) / .2);
+  cm([WAX, 4.2, 14, WAX, 2.5, .5, 42], [WAX - .3, 4, 13, WAX, 2.5, .5, 42], L.k); }, [[.15, 'boing', .9], [.35, 'thud', .7]]);
+// 50 «Jeder Schlag» tajo contra el slime: la hoja se hunde en la gelatina
+shot(56.45, 'W', null, L => { waSet(); put(held, WAX - 2.2, 0, 0, .9); const k = clamp(L.lt / 1); actuar(held, 0, [[0, swingP(k)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  const sl = SLIME[0]; show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T, { squash: k > .38 ? .35 * Math.exp(-(L.lt - .4) * 4) * Math.cos((L.lt - .4) * 22) : 0 });
+  cm([WAX + 3, 4.5, 13, WAX + .2, 3, .5, 40], [WAX + 2.6, 4.5, 12.2, WAX + .2, 3, .5, 38], L.k); }, [[.3, 'whoosh', .6], [.42, 'slime_squish', 1]]);
+// 51 «prallte einfach an ihm ab.» primer plano: la espada rebota, el slime sonríe; la barra casi ni baja
+shot(57.5, 'S', null, L => { waSet(); put(held, WAX - 2.2, 0, 0, .9); const k = clamp(.45 + L.lt * .5); actuar(held, 0, [[0, { ...swingP(.5), aRx: lerp(.4, 2.2, easeOut(clamp(L.lt / .3))), lean: -.2 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'shock', mouth: 'grimace' });
+  const sl = SLIME[0]; show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T, { squash: .25 * Math.exp(-L.lt * 4) * Math.cos(L.lt * 22) }); cm([WAX + 6, 3, 6, WAX + 2.4, 1.8, 1, 38], [WAX + 5.6, 3, 5.6, WAX + 2.4, 1.8, 1, 36], L.k); hpbar('SLIME', .99, '#3aff6a', 1); badge3('big', 'BOING!', V(WAX + 2.4, 4.2, 1), L.lt / .2, .8); }, [[.05, 'boing', 1]]);
+// 52 «Ich brauchte fast eine Stunde,» lapso de tiempo: el sol baja, golpe tras golpe; reloj de arena
+shot(58.59, 'F', null, L => { waSet(); const g = L.k; if (g > .5) golden(); put(held, WAX - 2.2, 0, 0, .9); actuar(held, 0, [[0, swingP((L.lt * 4) % 1)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'tired', mouth: 'grimace' }); sweat(held, L.T);
+  const sl = SLIME[0]; show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T * 3); sh(V(WAX, 0, 0), 40); sun.position.add(V(lerp(-60, 60, g), lerp(0, -70, g), 0));
+  cm([WAX - 1, 5, 14, WAX, 2.8, .5, 42], [WAX + 1, 5, 14, WAX, 2.8, .5, 42], L.k); badge('tag', '⏳ 1 STUNDE', W / 2, H * .2, L.lt / .25); hpbar('SLIME', lerp(.95, .08, g), '#3aff6a', 1); }, [[.1, 'clock_tick', .6], [.5, 'whoosh', .4], [.9, 'whoosh', .4]]);
+// 53 «nur um einen einzigen zu besiegen.» último golpe: el slime estalla en gotas; yo agotado al atardecer
+shot(59.94, 'Z', 'punch', L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .9); actuar(held, 0, [[0, L.lt < .4 ? swingP(.4 + L.lt) : { crouch: .25, lean: .35, aRx: .4, aLx: .3, aLe: .4, headX: .2 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'tired', mouth: 'o' }); sweat(held, L.T);
+  const sl = SLIME[0]; if (L.lt < .08) { show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T); } goo(L, V(WAX + 2.4, 1, 1), .06, 16); hpbar('SLIME', 0, '#3aff6a', 1 - (L.lt - .6) / .3);
+  cm([WAX + 2, 5, 13, WAX + .4, 2.6, .5, 42], [WAX + 2.2, 5.2, 12.4, WAX + .4, 2.6, .5, 42], L.k); }, [[.05, 'slime_pop', 1], [.4, 'pant', .6]]);
+// 54 «Doch genau in diesem Moment» zoom lento a mí, quieto; la espada titila
+shot(61.26, 'C', 'slow', L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: .5, aRe: .3, headX: .1 }]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'confused' });
+  if (L.lt > .9) sparks(L, swMid(HSW), .9, { n: 14, col: 0x8affff, v: 1.2, g: 0, up: 1, s: .2, dur: .8 }); onBody(held, 12, .2, .12, 42, L.k, 8, .1); });
+// 55 «passierte etwas,» destellos cian suben de la hoja oxidada
+shot(62.2, 'W', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: .5, aRe: .3, headX: .25 }]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'shock', mouth: 'o' });
+  const m = swMid(HSW); aura(L, m, 0x8affff, 50, 1); SL.color.setHex(0x8affff); SL.intensity = 40; SL.position.copy(m); cm([m.x + 3, m.y + .5, m.z + 4, m.x, m.y, m.z, 40], [m.x + 2.6, m.y + .5, m.z + 3.6, m.x, m.y, m.z, 38], L.k); }, [[.1, 'shimmer', .8]]);
+// 56 «das mein ganzes Leben verändern sollte.» contrapicado: rayos de sol entre los árboles, hojas cayendo
+shot(62.93, 'S', 'slow', L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: .5, aRe: .3, headX: -.1 }]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'determined' }); aura(L, swMid(HSW), 0x8affff, 30, 1);
+  onBody(held, 10, -.3, -.35, 46, L.k, 7, -.2, 4); });
+// 57 «Vor mir erschien eine seltsame Nachricht.» un panel SYSTEM aparece flotando delante de mí
+shot(64.93, 'F', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, GEST.recoil]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'shock', mouth: 'o' });
+  onBody(held, 11, .15, .1, 42, L.k, 10); panel('SYSTEM', 'NEUE NACHRICHT', 'c', (L.lt - .1) / .25, { vs: 70 }); }, [[.1, 'notification', 1]]);
+// 58 «Monster besiegt.»
+shot(66.75, 'Z', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: .5, aRe: .3, headX: -.15 }]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'shock', mouth: 'open_smile' });
+  onFace(held, 6, -.6, .5, 40, L.k, 5.4); panel('MONSTER BESIEGT', null, 'g', L.lt / .2); }, [[.02, 'ding_good', .9]]);
+// 59 «Schadensmultiplikator dauerhaft» el panel se amplía: DAUERHAFTER SCHADEN
+shot(67.91, 'S', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: .5, aRe: .3, headX: -.15 }]], { T: L.T }); holdSw(HSW, held, 'R', .6); cara(held, L.T, { expr: 'shock', mouth: 'o' });
+  onBody(held, 13, -.3, .14, 42, L.k, 12); panel('MONSTER BESIEGT', 'DAUERHAFTER SCHADEN', 'g', 1, { vs: 56 }); }, [[.05, 'click_set', .6]]);
+// 60 «um zehn Prozent erhöht.» +10 % y una explosión de chispas verdes en la espada
+shot(69.0, 'Z', 'punch', L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.3, aRe: .4, headX: -.1 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.3); cara(held, L.T, { expr: 'happy', mouth: 'open_smile' });
+  const m = swMid(HSW); sparks(L, m, 0, { n: 70, col: 0x3aff8a, v: 6, g: 1, s: .3 }); onBody(held, 10, .3, .08, 42, L.k, 9); panel('MONSTER BESIEGT', '+10 %', 'g', 1); }, [[0, 'level_up', 1]]);
+// 61 «Ich schaute sofort auf mein Schwert.» levanto la espada delante de la cara
+shot(70.11, 'W', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); const k = easeOut(clamp(L.lt / .4)); actuar(held, 0, [[0, { aRx: lerp(.5, 1.7, k), aRz: -.25 * k, aRe: lerp(.3, 1.5, k), headX: .05 }]], { T: L.T }); holdSw(HSW, held, 'R', lerp(.6, 2.2, k)); cara(held, L.T, { expr: 'confused' });
+  onBody(held, 9, .4, .08, 40, L.k, 8, .3, 3.9); }, [[.1, 'sword_draw', .5]]);
+// 62 «Der Multiplikator war von null Komma drei» la hoja oxidada de cerca, etiqueta ×0,3
+shot(71.54, 'S', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.7, aRz: -.25, aRe: 1.5 }]], { T: L.T }); holdSw(HSW, held, 'R', 2.2); cara(held, L.T, { expr: 'confused' });
+  const m = swMid(HSW); cm([m.x + 4, m.y + .6, m.z + 3, m.x, m.y, m.z, 40], [m.x + 3.5, m.y + .5, m.z + 2.6, m.x, m.y, m.z, 38], L.k); mult('×0,3', swTip(HSW), L.lt / .2, '#ff6a6a'); }, [[.1, 'tick', .5]]);
+// 63 «auf null Komma drei drei gestiegen.» la etiqueta cambia a ×0,33 en verde, mi sonrisa
+shot(73.2, 'C', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.7, aRz: -.25, aRe: 1.5 }]], { T: L.T }); holdSw(HSW, held, 'R', 2.2); cara(held, L.T, { expr: 'happy', mouth: 'open_smile' });
+  const up = L.lt > .45; onFace(held, 6.4, .2, -1.2, 40, L.k, 5.8); mult(up ? '×0,33' : '×0,3', swTip(HSW), 1, up ? '#3aff8a' : '#ff6a6a'); if (up) sparks(L, swTip(HSW), .45, { n: 30, col: 0x3aff8a, v: 3, g: 1, s: .25 }); }, [[.45, 'ding_good', 1]]);
+// 64 «Genau da entdeckte ich» primer plano: ojos abiertos de par en par
+shot(74.88, 'Z', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.7, aRz: -.25, aRe: 1.5 }]], { T: L.T }); holdSw(HSW, held, 'R', 2.2); cara(held, L.T, { expr: 'shock', eyes: 'wide', mouth: 'o' });
+  onFace(held, 4.2, 0, 0, 38, L.k, 3.6); }, [[.05, 'whoosh_in', .7]]);
+// 65 «die geheime Fähigkeit meiner Waffe.» la espada emana un aura morada; panel GEHEIME FÄHIGKEIT
+shot(75.9, 'F', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.3, aRe: .4, headX: -.05 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.3); cara(held, L.T, { expr: 'determined' });
+  const m = swMid(HSW); aura(L, m, 0xd84aff, 60, 1.4); SL.color.setHex(0xd84aff); SL.intensity = 20; SL.position.copy(m); onBody(held, 11, -.25, .1, 42, L.k, 10); panel('GEHEIME FÄHIGKEIT', 'KEIN LIMIT', 'p', (L.lt - .1) / .25, { vs: 74 }); }, [[.1, 'magic_hum', .8]]);
+// 66 «Jedes Monster, das ich besiegte,» corto un slime de un tajo: estalla
+shot(77.08, 'W', null, L => { waSet(); put(held, WAX - 2, 0, 6, 1.0); const k = clamp(L.lt / .9); actuar(held, 0, [[0, swingP(k)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  const sl = SLIME[1]; if (k < .42) { show(sl.g, WAX + 2.4, 0, 7, -1.2, 1); sl.set(L.T); } goo(L, V(WAX + 2.4, 1, 7), .4, 14); cm([WAX + 1, 4.5, 19, WAX + .3, 2.8, 6.5, 42], [WAX + .6, 4.5, 18, WAX + .3, 2.8, 6.5, 40], L.k); }, [[.35, 'whoosh', .7], [.4, 'slime_pop', 1]]);
+// 67 «machte sie für immer stärker.» la etiqueta sube: ×0,36 → ×0,40; la hoja brilla un instante
+shot(78.82, 'Z', null, L => { waSet(); put(held, WAX - 2, 0, 6, .3); actuar(held, 0, [[0, raiseP()]], { T: L.T }); holdSw(HSW, held, 'R', .1); cara(held, L.T, { expr: 'happy', mouth: 'open_smile' });
+  const v = lerp(.36, .48, clamp(L.lt / .8)); mult('×' + v.toFixed(2).replace('.', ','), swTip(HSW), 1, '#3aff8a'); sparks(L, swTip(HSW), 0, { n: 40, col: 0x3aff8a, v: 4, g: .5, s: .25, dur: 1 }); onBody(held, 13, .2, .02, 44, L.k, 12, .1, 4.4); }, [[.05, 'level_up', .8]]);
+// 68 «Und anders als alle anderen Waffen» las armas de la ciudad tienen un tope: MAX
+shot(80.14, 'S', null, L => { stSet({ c: V(40, 0, 30) }); const sws = [SW[0], SW[1], SW[2]]; sws.forEach((w, i) => { show(w, 37 + i * 2.4, 4.6, 28, 0, 1.2).rotation.set(0, -.5, (i - 1) * .08); mult(['MAX ×50', 'MAX ×100', 'MAX ×200'][i], V(39.4, 3.2 + i * 1.5, 28), (L.lt - i * .15) / .2, '#ff6a6a'); });
+  cm([39.4, 6, 44, 39.4, 6.2, 28, 44], [39.4, 6.2, 42, 39.4, 6.2, 28, 42], L.k); }, [[.1, 'tick', .5], [.3, 'tick', .5], [.45, 'tick', .5]]);
+// 69 «hatte meine kein Limit.» panel WAFFENLIMIT → KEINS en rojo vibrante
+shot(81.3, 'F', 'punch', L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.3, aRe: .4 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.3); cara(held, L.T, { expr: 'grin', mouth: 'grin', eyes: 'happy' });
+  onBody(held, 10, .2, .1, 42, L.k, 9); panel('WAFFENLIMIT', L.lt > .3 ? 'KEINS' : '…', 'r', 1, { vc: '#ff3a4a' }); }, [[.3, 'impact', .7], [.32, 'dark_hit', .5]]);
+// 70 «Aber das durfte niemand erfahren.» me llevo el dedo a los labios: ¡chist!
+shot(82.4, 'C', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2.2, 0, 0, .1); actuar(held, 0, [[0, { aLx: 2.0, aLz: -.4, aLe: 2.4, aRx: .3, headY: Math.sin(L.T * 3) * .3 }]], { T: L.T }); holdSw(HSW, held, 'R', .4); cara(held, L.T, { expr: 'sus', mouth: 'o' });
+  onFace(held, 6, .2, .6, 40, L.k, 5.4); badge('tag', 'PSST!', W * .5, H * .22, L.lt / .25); }, [[.1, 'shh', .8]]);
+// 71 «Also schlich ich mich jede Nacht heimlich» de noche por la calle, agachado, junto a las ventanas encendidas
+shot(83.67, 'W', null, L => { stSet({ night: true, c: V(-60, 0, 20) }); const p = caminar(held, L.lt, { x: -62, z: 30, ry: PI, speed: 2.6, T: L.T, extra: GEST.sneak }); holdSw(HSW, held, 'R', .5); cara(held, L.T, { expr: 'sus' });
+  cm([-58, 5, 14, -62, 3.4, 26, 44], [-58.4, 5, 13.5, -62, 3.4, 25, 42], L.k); }, [[.1, 'sneak_steps', .7], [.5, 'owl', .5]]);
+// 72 «aus dem Haus und jagte Monster.» corro por el bosque de noche con la espada; luciérnagas
+shot(85.0, 'S', null, L => { waSet({ night: true }); caminar(held, L.lt, { x: WAX - 4, z: 20, ry: PI - .2, run: true, T: L.T }); holdSw(HSW, held, 'R', 1.1); cara(held, L.T, { expr: 'determined' }); const h = held.root.position;
+  cm([h.x - 5, 4.5, h.z - 12, h.x, 3.2, h.z, 46], [h.x - 5, 4.5, h.z - 11, h.x, 3.2, h.z, 46], L.k); }, [[.05, 'run_steps', .7], [.4, 'night_forest', .5]]);
+// 73 «Normale Monster» de noche, un slime: tajo, estalla
+shot(86.62, 'W', null, L => { waSet({ night: true }); put(held, WAX - 2, 0, 0, .9); const k = clamp(L.lt / .7); actuar(held, 0, [[0, swingP(k)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  const sl = SLIME[2]; if (k < .42) { show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T); } goo(L, V(WAX + 2.4, 1, 1), .3, 12); cm([WAX + 1, 4.5, 13, WAX + .2, 2.8, .5, 42], [WAX + .8, 4.5, 12.4, WAX + .2, 2.8, .5, 41], L.k); }, [[.25, 'whoosh', .6], [.3, 'slime_pop', .9]]);
+// 74 «brachten mir zehn Prozent,» panel NORMALES MONSTER +10 %
+shot(87.4, 'Z', null, L => { waSet({ night: true }); put(held, WAX - 2, 0, 0, .5); actuar(held, 0, [[0, { aRx: 1.3, aRe: .4 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.3); cara(held, L.T, { expr: 'happy' }); sparks(L, swMid(HSW), 0, { n: 40, col: 0x3aff8a, v: 4, g: 1, s: .25 });
+  onBody(held, 11, .3, .1, 42, L.k, 10); panel('NORMALES MONSTER', '+10 %', 'g', L.lt / .2); }, [[.05, 'ding_good', .8]]);
+// 75 «seltene, wie die Steinwölfe,» un lobo de piedra salta de entre los árboles, ojos azules
+shot(88.22, 'C', null, L => { waSet({ night: true }); const w = WOLF[0]; const k = clamp(L.lt / 1.3); show(w.g, WAX + lerp(14, 4, k), Math.sin(k * PI) * 3, lerp(-8, 2, k), -2.2 + k * .4, 1); w.run(L.T, 1); w.snarl(L.T);
+  cm([WAX - 6, 4, 14, WAX + 6, 4, -2, 46], [WAX - 5, 4, 13, WAX + 4, 4, 0, 44], L.k); }, [[.05, 'growl', 1], [.6, 'rocks_step', .6]]);
+// 76 «dreißig Prozent,» lo parto con la espada: se desmorona; panel SELTENES MONSTER +30 %
+shot(89.8, 'Z', 'punch', L => { waSet({ night: true }); put(held, WAX - 2, 0, 0, .9); actuar(held, 0, [[0, swingP(clamp(.38 + L.lt))]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  const w = WOLF[0]; show(w.g, WAX + 3.4, 0, 1, -1.4, 1); w.die(easeOut(clamp(L.lt / .5))); rocks(L, V(WAX + 3.4, 3, 1), 0, 10, .8); cm([WAX + .5, 5, 16, WAX + 1, 3, .5, 44], [WAX + .3, 5.2, 15, WAX + 1, 3, .5, 44], L.k); panel('SELTENES MONSTER', '+30 %', 'c', (L.lt - .1) / .2); }, [[0, 'rocks_crash', .9], [.1, 'ding_good', .7]]);
+// 77 «und starke, wie die Felsgolems,» un gólem enorme se levanta: contrapicado, el suelo tiembla
+shot(90.79, 'S', 'slow', L => { waSet({ night: true }); const g = GOLEM[0]; show(g.g, WAX + 4, -lerp(6, 0, easeOut(clamp(L.lt / 1.2))), -12, -.3, 1.1); g.walk(L.T * .5); dust(V(WAX + 4, 0, -12), 0, L.lt, 12, 2); SHAKE = .5;
+  put(held, WAX - 1, 0, 2, PI - .3); actuar(held, 0, [[0, GEST.recoil]], { T: L.T }); holdSw(HSW, held, 'R', 1.4); cara(held, L.T, { expr: 'shock', mouth: 'o' });
+  cm([WAX - 4, 2, 14, WAX + 3, 10, -10, 52], [WAX - 4, 2, 12, WAX + 3, 11, -10, 50], L.k); }, [[.05, 'rumble', 1], [.4, 'golem_roar', .8]]);
+// 78 «sogar siebzig Prozent.» panel STARKES MONSTER +70 % sobre el núcleo de lava
+shot(92.39, 'Z', null, L => { waSet({ night: true }); const g = GOLEM[0]; show(g.g, WAX + 4, 0, -12, -.3, 1.1); g.walk(L.T * .5); cm([WAX, 6, 6, WAX + 4, 9, -12, 46], [WAX, 6.5, 5, WAX + 4, 9.5, -12, 44], L.k); panel('STARKES MONSTER', '+70 %', 'p', L.lt / .2); }, [[.05, 'ding_good', .8]]);
+// 79 «Beim ersten Golem» el puño del gólem cae, me tiro a un lado
+shot(93.46, 'W', null, L => { waSet({ night: true }); const g = GOLEM[0]; show(g.g, WAX + 4, 0, -6, -.5, 1.1); g.smash(clamp(L.lt / .8)); put(held, WAX - 1 - easeOut(clamp((L.lt - .3) / .3)) * 3, 0, 2, PI * .8); actuar(held, 0, [[0, L.lt < .3 ? guardP() : GEST.cower]], { T: L.T }); holdSw(HSW, held, 'R', 1.4); cara(held, L.T, { expr: 'shock', mouth: 'grimace' });
+  if (L.lt > .5) { dust(V(WAX + 1, 0, 0), .5, L.lt, 12, 1.6); rocks(L, V(WAX + 1, .5, 0), .5, 8, .8); SHAKE = 1; } cm([WAX - 14, 5, -2, WAX + 1, 6, -2, 50], [WAX - 14.5, 5, -1.5, WAX + 1, 6, -2, 50], L.k); }, [[.4, 'whoosh_big', .7], [.55, 'impact', 1], [.6, 'rocks_fall', .7]]);
+// 80 «wäre ich fast gestorben.» salgo despedido contra un árbol; destello rojo
+shot(94.3, 'C', 'punch', L => { waSet({ night: true }); const k = easeOut(clamp(L.lt / .35)); put(held, WAX - 4 - k * 5, Math.sin(k * PI) * 2, 2, PI * .6); held.root.rotation.z = k * .6; actuar(held, 0, [[0, { ...GEST.recoil, aLz: 1.4, aRz: 1.4 }]], { T: L.T }); cara(held, L.T, { expr: 'shock', mouth: 'grimace', eyes: 'squint' });
+  TINT = L.lt < .25 ? 'rgba(160,0,0,.28)' : null; dust(V(WAX - 9, 2, 2), .3, L.lt, 8, 1); cm([WAX - 5, 5, 18, WAX - 7, 3.5, 2, 46], [WAX - 5.5, 5, 17.5, WAX - 7.5, 3.5, 2, 46], L.k); }, [[.05, 'hit_heavy', 1], [.3, 'thud', .8], [.35, 'groan', .6]]);
+// 81 «Aber mit jedem Sieg» me levanto, me limpio la cara; decidido
+shot(95.24, 'S', null, L => { waSet({ night: true }); put(held, WAX - 2, 0, 2, .4); const k = easeOut(clamp(L.lt / .6)); actuar(held, 0, [[0, { crouch: lerp(.7, 0, k), lean: lerp(.5, 0, k), aLx: lerp(.6, 2.2, k), aLe: 2.2 * k, aLz: -.3, aRx: 1.0 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.4); cara(held, L.T, { expr: 'determined', mouth: 'grimace' });
+  onBody(held, 9, .2, .05, 40, L.k, 8, .1, 3.6); }, [[.1, 'cloth', .6], [.5, 'breath_in', .6]]);
+// 82 «wurde mein Schlag härter.» un gran tajo: el gólem se desmorona en rocas
+shot(96.2, 'Z', 'punch', L => { waSet({ night: true }); const g = GOLEM[0]; show(g.g, WAX + 4, 0, -6, -.5, 1.1); g.crumble(easeIn(clamp((L.lt - .2) / .8))); put(held, WAX - 1.5, 0, 1, PI * .85 + .5); actuar(held, 0, [[0, swingP(clamp(.3 + L.lt * .8))]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  sparks(L, V(WAX + 3, 7, -4), .1, { n: 60, col: 0xffa020, v: 9, s: .4 }); rocks(L, V(WAX + 4, 6, -6), .2, 14, 1.4); dust(V(WAX + 4, 0, -6), .4, L.lt, 14, 2); cm([WAX - 15, 6, -3, WAX + 1, 6, -3, 52], [WAX - 15.5, 6.5, -2.5, WAX + 1, 6, -3, 54], L.k); }, [[.1, 'whoosh_big', 1], [.25, 'rocks_crash', 1]]);
+// 83 «Nach Dutzenden Siegen» montaje: un lobo y slimes caen uno tras otro; contador de victorias
+shot(97.29, 'R', null, L => { waSet({ night: true }); put(held, WAX - 2, 0, 0, .9); actuar(held, 0, [[0, swingP((L.lt * 2.2) % 1)]], { T: L.T }); holdSw(HSW, held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' });
+  const n = Math.floor(L.lt * 2.2); const sl = SLIME[n % 3]; if ((L.lt * 2.2) % 1 < .42) { show(sl.g, WAX + 2.4, 0, 1, -1.2, 1); sl.set(L.T); } else goo(L, V(WAX + 2.4, 1, 1), n / 2.2 + .42 / 2.2, 10);
+  cm([WAX + 1, 4.5, 13, WAX + .2, 2.8, .5, 42], [WAX + .6, 4.5, 12.6, WAX + .2, 2.8, .5, 42], L.k); badge('tag', 'SIEGE: ' + (20 + Math.floor(L.k * 26)), W / 2, H * .2, L.lt / .2); }, [[.2, 'slime_pop', .7], [.65, 'slime_pop', .7], [1.1, 'slime_pop', .7]]);
+// 84 «erreichte mein Multiplikator» panel WEAPON STATUS contando hacia ×10; amanece
+shot(98.65, 'Z', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2, 0, 0, .3); actuar(held, 0, [[0, { aRx: 1.3, aRe: .4 }]], { T: L.T }); holdSw(HSW, held, 'R', 1.3); cara(held, L.T, { expr: 'determined' });
+  onBody(held, 12, -.2, .1, 42, L.k, 11); panel('WAFFENSTATUS', '×' + countUp(1.2, 9.9, L.lt / .8, easeIn), 'o', L.lt / .2); }, [[.05, 'counter', .7]]);
+// 85 «endlich das Zehnfache.» alzo la espada al amanecer: ×10 en dorado, rayos de sol
+shot(99.6, 'F', null, L => { waSet(); golden(); FILL.intensity = 20; put(held, WAX - 2, 0, 0, .3); actuar(held, 0, [[0, raiseP()]], { T: L.T }); holdSw(HSW, held, 'R', .1); grin(held, L.T); HSW.userData.morph(.12);
+  sparks(L, swTip(HSW), 0, { n: 60, col: 0xffd23f, v: 5, g: 1, s: .3 }); onBody(held, 14, .1, -.05, 46, L.k, 13, .05, 4.6); panel('WAFFENSTATUS', '×10', 'y', 1, { vc: '#ffe23a' }); }, [[.02, 'level_up', 1], [.1, 'choir', .5]]);
 
 
 // ---------- transiciones, sonidos, render ----------
