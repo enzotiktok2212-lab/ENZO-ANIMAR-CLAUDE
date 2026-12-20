@@ -1,0 +1,128 @@
+[  0.00-  3.00] In dieser Stadt habe ich immer nur ein Prozent meiner Kraft benutzt.
+[  3.20-  5.40] Heute hat mich jemand gezwungen, zwei Prozent zu benutzen.
+[  5.74-  7.96] Mit einem Prozent habe ich noch nie einen Kampf verloren.
+[  8.34- 10.50] Aber ich sehe nie so aus, als würde ich mich anstrengen.
+[ 10.74- 12.74] Deshalb nennt mich die ganze Akademie nur Glückspilz.
+[ 12.84- 14.16] Im Trainingskampf musste ich niesen.
+[ 14.46- 15.48] Mein Gegner flog aus dem Ring.
+[ 16.12- 18.54] Glückspilz, ein Feuerball, flog auf mein Gesicht zu.
+[ 18.74- 20.82] Ich habe ihn ausgepustet wie eine Geburtstagskerze.
+[ 21.14- 22.02] So ein Glückspilz.
+[ 22.64- 24.64] Beim Kraftmesser habe ich nur draufgetippt.
+[ 24.80- 26.10] Die Anzeige ist explodiert.
+[ 26.44- 27.78] Der Lehrer meinte, Wackelkontakt.
+[ 27.88- 29.64] Wenn ein Prozent das schafft, stell dir 100 vor.
+[ 29.64- 31.74] Und es gibt einen Grund, warum ich nie mehr benutze.
+[ 32.02- 34.02] Mit fünf Jahren war ich einmal richtig wütend.
+[ 34.48- 35.96] Ich habe mit dem Fuß aufgestampft.
+[ 36.16- 36.82] Mit drei Prozent.
+[ 37.18- 39.14] Seitdem steht der Kirchturm unserer Stadt schief.
+[ 39.54- 41.38] Deshalb will ich nur eins meinen Abschluss machen,
+[ 41.46- 42.40] ohne etwas kaputt zu machen.
+[ 43.12- 45.76] Aber Falk, der Sohn des Direktors, will mich rauswerfen lassen.
+[ 46.12- 46.90] Er ist ungeschlagen.
+[ 47.20- 49.32] Seine Kraft ist ein Feuerdrache so groß wie ein Bus.
+[ 49.66- 51.80] Jeden Tag in der Mensa schlägt er mir das Tablett aus der Hand.
+[ 52.06- 53.36] Hebs auf, Glückspilz.
+[ 53.56- 55.12] Und ich hebe es auf, jeden Tag.
+[ 55.46- 57.10] Denn sein Vater hat noch nie für ihn geklatscht.
+[ 57.22- 58.22] Also lässt er es an mir aus.
+[ 58.22- 61.36] Meine kleine Schwester hat mir ein Plakat für das Turnier der Akademie gemalt.
+[ 61.64- 63.46] Die Stifte hat sie von ihrem Taschengeld gekauft.
+[ 64.06- 65.16] Sie hat Bruder falsch geschrieben.
+[ 65.48- 65.98] Sie ist sechs.
+[ 66.38- 68.54] Sie ist die Einzige, die mich nie Glückspilz nennt.
+[ 68.74- 70.48] Falk hat ihr Plakat vor ihren Augen zerrissen.
+[ 70.76- 72.40] Sie hat erst geweint, als er weg war.
+[ 72.62- 73.48] Das war sein größter Fehler.
+[ 73.82- 75.10] Denn dann hat er eine Wette gemacht.
+[ 75.38- 77.30] So laut, dass die ganze Akademie ist, hörte.
+[ 77.60- 78.20] Verlirst du morgen?
+[ 78.50- 79.10] Verlässt du die Schule?
+[ 79.46- 80.10] Und wenn ich gewinne?
+[ 80.44- 81.94] Dann trage ich dir ein Jahr lang die Tasche.
+[ 82.24- 82.82] Alle lachten.
+[ 83.20- 84.98] Am schwarzen Brett hing sofort die Wettquoten.
+[ 85.48- 87.08] Fall gegen mich, eins zu fünfzig.
+[ 87.08- 89.76] In der Nacht hörte ich durch die Wand wie meine Schwester Klebeband Abriss.
+[ 90.06- 91.16] Stundenlang. Turniertag.
+[ 91.42- 92.64] Die ganze Akademie auf der Tribüne.
+[ 92.90- 93.60] 3000 Schüler.
+[ 93.80- 95.60] Der Direktor schaute aus der VIP-Losch zu.
+[ 96.16- 97.84] Runde eins. Der größte Junge der Schule.
+[ 98.14- 98.58] 2,10 Meter.
+[ 99.04- 99.84] Ich falte dich zusammen.
+[100.00-100.48] 1%!
+[100.86-102.02] Er landete draußen vor dem Ring.
+[102.22-103.04] Auf dem Würstchen stand.
+[103.46-104.52] Die Menge fing an zu jubeln.
+[104.72-105.16] Runde zwei.
+[105.50-106.88] Ein Mädchen, das Eissperre wirft.
+[107.52-109.62] Ich habe ihren Speer gefangen und über die Mauer geworfen.
+[109.90-110.74] Der Jubel verstummte.
+[111.04-112.36] Denn jetzt sah es nicht mehr nach Glück aus.
+[112.66-113.36] Dann falks Runde.
+[113.76-116.26] Sein Feuerdrache frasst den Schild seines Gegners mit einem Biss.
+[116.26-117.44] Die Menge rastete aus.
+[117.72-119.78] Oben in der VIP-Losche klatschte sein Vater nicht.
+[120.06-120.82] Falk zeigte auf mich.
+[121.10-122.36] Du bist der nächste Glückspilz.
+[122.74-123.22] Das Finale.
+[123.44-124.42] Falk traf mich mit dem Drachen.
+[124.62-125.54] Volle Kraft. Überall.
+[125.84-126.04] Rauch.
+[126.26-128.18] Die Zuschauer in der ersten Reihe hielten sich die Augen zu.
+[128.86-130.94] Als sich der Rauch verzog, hatte ich mich nicht bewegt.
+[131.18-131.62] Ich gähnte.
+[131.86-133.80] Auf der Tribüne ließ jemand seine Brezel fallen.
+[134.14-135.50] Falk traf mich wieder und wieder.
+[135.88-136.32] Nichts.
+[136.44-137.84] Nur meine Jacke war ein bisschen warm.
+[138.14-140.56] Also drehte er sich um und richtete den Drachen auf die Tribüne.
+[140.92-141.54] Auf meine Schwester.
+[141.90-143.74] Jetzt wusste ich, was sie in der Nacht gemacht hatte.
+[143.74-145.78] Sie hielt das Plakat, das Falk zerrissen hatte.
+[146.08-147.54] Mit Klebeband wieder zusammengeklebt.
+[147.66-148.84] Ich benutzte 2%.
+[148.84-150.56] Ich war bei ihr, bevor das Feuer...
+[150.98-152.74] Ich pustete den Drachen aus wie eine Geburtstagskerze.
+[153.58-154.36] Dann schnippste ich Falk.
+[154.64-155.80] Er flog durch die Wand der Arena.
+[156.16-156.84] Dann durch die nächste.
+[157.14-157.72] Und durch die nächste.
+[158.14-159.80] Ich warf ihm meine Tasche durch das Loch hinterher.
+[160.00-160.44] Heb sie auf.
+[160.76-160.92] Falk.
+[161.26-161.96] 3000 Schüler.
+[162.26-163.20] Und keiner sagte ein Wort.
+[163.62-164.42] Dann klatschte jemand.
+[164.78-165.30] Meine Schwester.
+[165.56-166.78] Keiner sagte mehr Glückspilz.
+[167.10-169.12] Aber der gefährlichste Mensch in der Arena war nicht Falk.
+[169.32-171.22] In der VIP-Losche stand der Direktor auf.
+[171.78-173.72] Niemand an der Akademie hatte je seine Kraft gesehen.
+[173.72-175.46] Und wer sie gesehen hatte, war nicht mehr hier.
+[175.62-176.64] Er sah seinen Sohn nicht an.
+[176.84-177.46] Er sah mich an.
+[177.72-178.36] Er sprang herunter.
+[178.60-179.92] Und der Boden zerbrach unter ihm.
+[180.22-181.26] Der stärkste Mann der Stadt.
+[181.74-183.42] Du hast meine Familie schwach aussehen lassen.
+[183.70-184.62] Die Wette gilt nicht.
+[184.92-185.84] Du fliegst von der Schule.
+[186.28-186.98] Dann schlug er zu.
+[187.26-188.58] Ich rutschte quer durch die ganze Arena.
+[188.92-190.10] Noch nie hatte mich jemand bewegt.
+[190.32-190.96] Ich schnippste ihn.
+[191.40-191.80] 5%.
+[191.80-193.66] Er fing meinen Finger mit 2 von sein.
+[194.22-195.24] Ich traf ihm mit 10%.
+[195.24-196.04] Er lachte.
+[196.38-196.90] War das alles?
+[197.22-198.70] Dann drehte er sich zu meiner Schwester um.
+[198.94-200.08] Sie hielt immer noch das Plakat hoch.
+[200.26-201.82] So viel zum Abschluss, ohne etwas kaputt zu machen.
+[201.82-202.42] 5%.
+[202.42-203.36] 20%.
+[203.36-204.02] 50%.
+[204.02-206.92] Und draußen in der Stadt fiel der Kirchturm endgültig um.
