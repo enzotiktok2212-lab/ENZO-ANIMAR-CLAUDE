@@ -78,3 +78,6 @@ export function makeSchueler(scene, i) { const r = k => (i * 7 + k * 13 + Math.f
     face: { iris: ['#3a2410', '#3a6a8a', '#4a7a4a', '#5a3a1a'][i % 4], browColor: hex(hair), blush: .5, freckles: i % 6 === 0 ? 1 : 0 } }),
     [[], [o => glasses(o.head)], [bag([0x2a6ad8, 0xd8202a, 0xffd23f, 0x2a2a2a][i % 4])], [], [o => headphones(o.head, [0xffffff, 0x2a2a2a][i % 2])], [o => cap(o.head, GREEN, GOLD)], [], [bag(0x8a5aff)]][i % 8]);
   return o; }
+// yo con 5 años (recuerdo): camiseta de rayas verde, peto vaquero, el mismo pelo castaño
+export function makeIchKlein(scene) { return mk(scene, S({ seed: 7009, scale: .56, skin: 0xf6d0b4, shirt: 0x3ab86a, shirt2: 0x3ab86a, cuffs: 0x2a9a5a, pants: 0x3a5a9a, shoes: 0xd8202a, sole: 0xffffff, sleeveShort: true, hair: 0x9a6a44, hairBuild: () => {},
+  torsoDetail: s => { box(2.04, 2.02, 1.1, mat(0xffffff, { map: canvasTex(32, 32, (c, w, h) => { c.fillStyle = '#3ab86a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; for (let i = 0; i < 4; i++) c.fillRect(0, i * 8, w, 3); }, true), roughness: .9 }), .12, s, 0, 1.0, -.02); box(1.5, 1.2, 1.16, mat(0x3a5a9a), .1, s, 0, .5, 0); for (const k of [-1, 1]) box(.2, 1.4, .1, mat(0x3a5a9a), .02, s, k * .5, 1.5, .58); }, face: { iris: '#5a8a4a', browColor: '#6a4a2a', blush: 1 } }), []); }

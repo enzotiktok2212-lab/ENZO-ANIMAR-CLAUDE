@@ -101,8 +101,8 @@ export function fuego(scene, n = 420) { const geo = new THREE.IcosahedronGeometr
     L.position.copy(p).addScaledVector(d, reach * .4); L.intensity = Math.max(L.intensity, (o.light ?? 260)); I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true; return I.count - k0; };
   // ball: bola de fuego en p con radio rad (núcleo blanco, capas naranjas que laten)
   I.userData.ball = (p, rad, T, o = {}) => { const r = RNG(o.seed ?? 9); for (let i = 0; i < (o.n ?? 40) && I.count < n; i++) { const a = r() * 6.283, b = r() * 3.14, k = r(); const rr = rad * (.2 + k * .9) * (1 + Math.sin(T * 18 + i) * .1);
-      D.position.set(p.x + Math.cos(a) * Math.sin(b) * rr, p.y + Math.cos(b) * rr + k * rad * .4, p.z + Math.sin(a) * Math.sin(b) * rr); D.scale.setScalar(rad * (.5 - k * .25)); D.updateMatrix(); I.setMatrixAt(I.count, D.matrix); I.setColorAt(I.count, C.setHex(cols[Math.min(3, Math.floor(k * 4))]).multiplyScalar(.6)); I.count++; }
-    L.position.copy(p); L.intensity = Math.max(L.intensity, o.light ?? 160); I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true; };
+      D.position.set(p.x + Math.cos(a) * Math.sin(b) * rr, p.y + Math.cos(b) * rr + k * rad * .4, p.z + Math.sin(a) * Math.sin(b) * rr); D.scale.setScalar(rad * (.5 - k * .25)); D.updateMatrix(); I.setMatrixAt(I.count, D.matrix); I.setColorAt(I.count, C.setHex(cols[Math.min(3, Math.floor(k * 4 + .5))]).multiplyScalar(.38)); I.count++; }
+    L.position.copy(p); L.intensity = Math.max(L.intensity, o.light ?? 45); I.instanceMatrix.needsUpdate = true; if (I.instanceColor) I.instanceColor.needsUpdate = true; };
   I.userData.reset = () => { I.count = 0; L.intensity = 0; };
   return I; }
 
@@ -120,9 +120,9 @@ export function aura(scene) { const g = G(scene); const t = canvasTex(64, 256, (
   const sparks = Array.from({ length: 40 }, () => { const s = sphere(.12, new THREE.MeshBasicMaterial({ color: 0xfff0a0, toneMapped: false }), g, 0, 0, 0, 6, 4); return s; });
   const L = new THREE.PointLight(0xffc860, 0, 50, 1.4); L.position.y = 4; g.add(L); g.traverse(o => o.userData.noAO = true);
   g.userData.set = (p, T, k = 1, o = {}) => { g.visible = true; g.position.copy(p); const s = (o.s ?? 1); g.scale.setScalar(s);
-    fl.forEach((f, i) => { const h = 1 + Math.sin(T * 9 + i * 1.7) * .35 + (o.big ? .8 : 0); f.scale.set(1, h * k, 1); f.position.y = 4.5 * h * k; f.material.opacity = k; });
-    const w = ((T * 1.5) % 1); ring.scale.setScalar(1 + w * (o.wave ?? 8)); ring.material.opacity = (1 - w) * k * .9;
-    sparks.forEach((sp, i) => { const r = RNG(i * 7 + 1), ph = (T * (.6 + r() * .6) + r()) % 1, a = r() * 6.283; sp.position.set(Math.cos(a) * (1.5 + r() * 2), ph * 11, Math.sin(a) * (1.5 + r() * 2)); sp.scale.setScalar((1 - ph) * k * 1.5); }); L.intensity = 120 * k * (o.big ? 2.2 : 1); };
+    const cd = o.cam ? clamp((o.cam.distanceTo(p) - 7 * s) / (5 * s)) : 1; fl.forEach((f, i) => { const h = 1 + Math.sin(T * 9 + i * 1.7) * .35 + (o.big ? .8 : 0); f.visible = cd > .02; f.scale.set(1, h * k, 1); f.position.y = 4.5 * h * k; f.material.opacity = .3 * k * cd; });
+    const w = ((T * 1.5) % 1); ring.scale.setScalar(1 + w * (o.wave ?? 8)); ring.material.opacity = (1 - w) * k * .45;
+    sparks.forEach((sp, i) => { const r = RNG(i * 7 + 1), ph = (T * (.6 + r() * .6) + r()) % 1, a = r() * 6.283; sp.position.set(Math.cos(a) * (1.5 + r() * 2), ph * 11, Math.sin(a) * (1.5 + r() * 2)); sp.scale.setScalar((1 - ph) * k * 1.5); }); L.intensity = 22 * k * (o.big ? 1.6 : 1); };
   g.visible = false; return g; }
 
 // escudo de energía (hexágonos azules) que el dragón se come de un bocado
@@ -205,7 +205,7 @@ export async function arena(scene, X) { const g = G(scene, X); const R = 20, RS 
   for (let i = 0; i < 14; i++) { const [r, y] = rows[i], n = Math.floor(6.283 * r / 2.7); for (let k = 0; k < n; k++) { const a = k / n * 6.283; if (Math.abs(a - 4.712) < .32) continue; if (r0() < .04) continue; seats.push([Math.cos(a) * r, y, Math.sin(a) * r, a, i]); } }
   seats.length = Math.min(seats.length, N); cr.place(seats);
   shade(g); ring.castShadow = false;
-  return { g, R, RS, rows, cr, vip, VIPP: V(X, 21.2, -(RS + 14) + 1.5), wurst, setLights: k => { LUZ.forEach(l => { if (l.isSpotLight) l.intensity = k * 9000; else l.material.emissiveIntensity = k * 4; }); vipL.intensity = k ? 80 : 30; } }; }
+  return { g, R, RS, rows, cr, vip, VIPP: V(X, 21.2, -(RS + 14) + 1.5), wurst, setLights: k => { LUZ.forEach(l => { if (l.isSpotLight) l.intensity = k * 700; else l.material.emissiveIntensity = k * 2.2; }); vipL.intensity = k ? 60 : 30; } }; }
 // público sencillo instanciado (solo para filas lejanas): cuerpo con americana verde, cabeza con cara, pelo, brazos que se levantan
 export function crowdInst(p, n) { const g = G(p); const fT = canvasTex(64, 64, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; c.fillRect(16, 24, 8, 12); c.fillRect(40, 24, 8, 12); c.fillRect(22, 46, 20, 4); });
   const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 2.2, 1.2), mat(0xffffff, { roughness: .8 }), n), head = new THREE.InstancedMesh(new THREE.BoxGeometry(1.25, 1.25, 1.2), new THREE.MeshStandardMaterial({ color: 0xffffff, map: fT, roughness: .6 }), n),
@@ -307,7 +307,7 @@ export async function hof(scene, X) { const g = G(scene, X); const fl = await pb
 
 // ================= CASTILLO DE LA ACADEMIA (exterior) sobre la colina, con la ciudad abajo =================
 export async function burg(scene, X) { const g = G(scene, X); const stone = await pbrMat('stone_wall_04', 10, { color: 0xe8dcc8 }), stone2 = await pbrMat('mossy_brick', 6, { color: 0xd8d0c0 }), roof = await pbrMat('roof_slates_02', 6, { color: 0x7a8aa8 }), grass = await pbrMat('leafy_grass', 80), path = await pbrMat('cobblestone_pavement', 8, { color: 0xe0d8c8 });
-  plane(3000, 3000, grass, g, 0, -.05, 0);
+  grass.color.setHex(0x8ac070); plane(3000, 3000, grass, g, 0, -.05, 0);
   // colina: varios montículos suaves
   for (const [x, z, r, h] of [[0, -40, 140, 26], [-90, 40, 80, 10], [110, 20, 90, 12]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 16, 0, PI * 2, 0, PI / 2), grass); m.scale.y = h / r; m.position.set(x, -.5, z); m.receiveShadow = true; g.add(m); }
   const C = G(g, 0, 25, -60);

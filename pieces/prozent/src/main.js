@@ -11,7 +11,7 @@ import { FONT, txt } from './props.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
 import { marktplatz, zimmerX, LITWIN } from './xwelt.js';
 import { UPD, banner, drache, fuego, humo, aura, schild, eisspeer, plakat, tablett, brezel, kerze, arena, mauern, halle, mensa, hof, burg, kirche } from './pwelt.js';
-import { makeIch, makeFalk, makeDirektor, makeSchwester, makeRiese, makeEis, makeLehrer, makeKoechin, makeSchueler, HAIRP, HAIRIDS } from './pvolk.js';
+import { makeIchKlein, makeIch, makeFalk, makeDirektor, makeSchwester, makeRiese, makeEis, makeLehrer, makeKoechin, makeSchueler, HAIRP, HAIRIDS } from './pvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
@@ -49,7 +49,7 @@ const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pb
 const ARX = 0, WBX = 1500, HAX = 3000, MEX = 4000, HOX = 5000, BGX = 6500, STX = 9000, ZIX = 11000;
 const AR = await arena(scene, ARX); const WB = await mauern(scene, WBX); const HA = await halle(scene, HAX); const ME = await mensa(scene, MEX); const HO = await hof(scene, HOX); const BG = await burg(scene, BGX);
 const ST = await marktplatz(scene, STX, XM); ST.GL.visible = false; ST.BU.g.visible = false; ST.ST.forEach(s => s.visible = false);
-const KIRCHE = await kirche(ST.g, -52, -112, .5);
+const KIRCHE = await kirche(ST.g, -46, -58, PI / 2);
 const ZI = zimmerX(scene, ZIX, '#d8e0f0', '#c8d4e8', { duvet: 0x2a6a4a });
 // ventanas: el cristal deja ver la luz cálida de dentro
 scene.traverse(o => { if (o.isMesh && o.material?.isMeshPhysicalMaterial && o.material.color?.getHex() === 0x2a4058) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .42; o.material.depthWrite = false; } });
@@ -57,12 +57,12 @@ const SETS = { AR: AR.g, WB: WB.g, HA: HA.g, ME: ME.g, HO: HO.g, BG: BG.g, ST: S
 for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
 await loadPelos(HAIRIDS);
-const ich = makeIch(scene), falk = makeFalk(scene), dir = makeDirektor(scene), schw = makeSchwester(scene), riese = makeRiese(scene), eis = makeEis(scene), lehrer = makeLehrer(scene), koechin = makeKoechin(scene);
-ponPelo(ich, ...HAIRP.ich); ponPelo(falk, ...HAIRP.falk); ponPelo(dir, ...HAIRP.dir); ponPelo(schw, ...HAIRP.schw); ponPelo(eis, ...HAIRP.eis);
+const klein = makeIchKlein(scene), ich = makeIch(scene), falk = makeFalk(scene), dir = makeDirektor(scene), schw = makeSchwester(scene), riese = makeRiese(scene), eis = makeEis(scene), lehrer = makeLehrer(scene), koechin = makeKoechin(scene);
+ponPelo(ich, ...HAIRP.ich); ponPelo(klein, ...HAIRP.ich); kitFace(klein, 'kid'); ponPelo(falk, ...HAIRP.falk); ponPelo(dir, ...HAIRP.dir); ponPelo(schw, ...HAIRP.schw); ponPelo(eis, ...HAIRP.eis);
 kitFace(ich, 'hero'); kitFace(falk, 'hero'); kitFace(dir, 'mustache'); kitFace(schw, 'kid'); kitFace(riese, 'plain'); kitFace(eis, 'girl'); kitFace(lehrer, 'mustache'); kitFace(koechin, 'girl');
 const SPH = ['12401269941', '4829021752', '5435023554', '4599157519', '8273742858', '10644617308', '11268431947', '16878193624', '8169113830', '2283903158', '15896152563', '115860934341949', '6580281577'];
 const SCH = Array.from({ length: 56 }, (_, i) => { const c = makeSchueler(scene, i); if (i % 3 !== 2) { ponPelo(c, SPH[(i * 5) % SPH.length], { tint: [0x2a1a10, 0x6a3a1e, 0xf0d070, 0xc8642a, 0x1a1a1a, 0x8a5a2a][(i * 7) % 6], y: 0 }); } kitFace(c, ['kid', 'girl', 'hero', 'girl', 'plain', 'girl'][i % 6]); return c; });
-const CR = SCH; const MAIN = [ich, falk, dir, schw, riese, eis, lehrer, koechin]; const POOL = [...MAIN, ...SCH];
+const CR = SCH; const MAIN = [klein, ich, falk, dir, schw, riese, eis, lehrer, koechin]; const POOL = [...MAIN, ...SCH];
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
@@ -72,6 +72,18 @@ const DRA = P_(drache(scene)); const FIRE = fuego(scene); const SMOKE = P_(humo(
 const SIGN = P_(plakat(scene)); const TRAY = P_(tablett(scene)); const TRAY2 = P_(tablett(scene)); const BREZEL = P_(brezel(scene)); const KERZE = P_(kerze(scene));
 const BALL = P_(new THREE.Group());   // bola de fuego del entrenamiento: se dibuja con FIRE.ball
 const BAG = P_(new THREE.Group()); { const m = mat(0x3a4a5a, { roughness: .8 }); box(2.4, 2.8, 1, m, .3, BAG, 0, 0, 0); box(2, 1.2, .2, mat(0x2a2a2a), .1, BAG, 0, -.4, .55); for (const s of [-1, 1]) box(.3, 2.6, .2, mat(0x1a1a1a), .05, BAG, s * .7, .1, -.6); }
+// balón, marcador, tarta con vela, autobús escolar, trofeo, diploma
+const BALLF = P_(sphere(1.1, mat(0xffffff, { map: canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#1a1a1a'; for (let i = 0; i < 10; i++) { const x = (i * 29) % w, y = (i * 23) % h; c.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; c.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); } c.fill(); } }), roughness: .4 }), scene, 0, 0, 0, 20, 14));
+const TAFEL = P_(new THREE.Group()); const TAFELC = document.createElement('canvas'); TAFELC.width = 768; TAFELC.height = 400; const TAFELT = new THREE.CanvasTexture(TAFELC); TAFELT.colorSpace = THREE.SRGBColorSpace;
+{ box(13, 7.4, .8, mat(0x1a1a1e, { roughness: .4 }), .2, TAFEL, 0, 0, -.45); const p = new THREE.Mesh(new THREE.PlaneGeometry(12, 6.25), new THREE.MeshStandardMaterial({ map: TAFELT, emissive: 0xffffff, emissiveMap: TAFELT, emissiveIntensity: .7 })); TAFEL.add(p); box(13.4, .4, 1, mat(0xe8b830, { metalness: .8, roughness: .3 }), .1, TAFEL, 0, 3.9, -.4); }
+let TAFELK = ''; function tafel(lines, col = '#ffd23f') { const k = lines.join('|') + col; if (k === TAFELK) return; TAFELK = k; const c = TAFELC.getContext('2d'); c.fillStyle = '#0a0f0c'; c.fillRect(0, 0, 768, 400); c.strokeStyle = '#e8b830'; c.lineWidth = 10; c.strokeRect(8, 8, 752, 384);
+  lines.forEach((l, i) => { c.font = `700 ${i ? 78 : 60}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = i ? col : '#ffffff'; c.shadowColor = c.fillStyle; c.shadowBlur = i ? 18 : 0; c.fillText(l, 384, 80 + i * 120); }); c.shadowBlur = 0; TAFELT.needsUpdate = true; }
+const CAKE = P_(new THREE.Group()); { cyl(2.2, 2.2, 1.6, mat(0xfff0f4, { roughness: .6 }), 28, CAKE, 0, .8, 0); cyl(2.26, 2.26, .3, mat(0xff6aa0, { roughness: .5 }), 28, CAKE, 0, 1.5, 0); cyl(2.8, 2.8, .12, mat(0xfafafa, { roughness: .2 }), 28, CAKE, 0, .06, 0); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; sphere(.22, mat([0xd8202a, 0xffd23f, 0x2a8ad8][i % 3]), CAKE, Math.cos(a) * 1.8, 1.7, Math.sin(a) * 1.8, 8, 6); } }
+const BUS = P_(new THREE.Group()); { const y = mat(0xffc81a, { roughness: .4, metalness: .2 }); box(10, 9, 44, y, 1, BUS, 0, 6.5, 0); box(10.2, 1, 44.2, mat(0x1a1a1a), .2, BUS, 0, 4.6, 0); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) box(.2, 3.2, 4, mat(0x2a3a4a, { roughness: .1, metalness: .4 }), .05, BUS, s * 5.05, 8, -17 + i * 4.8); box(9, 3.4, .2, mat(0x2a3a4a, { roughness: .1 }), .05, BUS, 0, 8.2, 22.05);
+  for (const z of [-14, 14]) for (const s of [-1, 1]) { const w = cyl(2, 2, 1.4, mat(0x1a1a1a, { roughness: .8 }), 18, BUS, s * 4.6, 2, z); w.rotation.z = Math.PI / 2; } const sg = textPlane(8, 1.4, 512, 96, (c, w, h) => { c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, w, h); txt(c, 'SCHULBUS', w / 2, h / 2 + 4, 70, '#ffc81a'); }); sg.position.set(0, 10.6, 22.12); BUS.add(sg); }
+const POKAL = P_(new THREE.Group()); { const g2 = mat(0xffd23f, { metalness: .9, roughness: .15, emissive: 0x6a4a00, emissiveIntensity: .3 }); box(1.6, .6, 1.6, mat(0x2a1a10), .1, POKAL, 0, .3, 0); cyl(.25, .4, 1.4, g2, 12, POKAL, 0, 1.3, 0); const cup = new THREE.Mesh(new THREE.CylinderGeometry(1.2, .5, 1.8, 20, 1, true), g2); cup.position.y = 2.9; cup.material.side = THREE.DoubleSide; POKAL.add(cup); for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.45, .1, 6, 14), g2); h.position.set(s * 1.3, 3, 0); POKAL.add(h); } }
+const ROLLE = P_(new THREE.Group()); { const r2 = cyl(.3, .3, 2.6, mat(0xfbf6e8, { roughness: .9 }), 12, ROLLE, 0, 0, 0); r2.rotation.z = Math.PI / 2; const b = cyl(.33, .33, .3, mat(0xd8202a), 12, ROLLE, 0, 0, 0); b.rotation.z = Math.PI / 2; }
+const ICE = P_(new THREE.Group()); { const c = new THREE.Mesh(new THREE.ConeGeometry(.35, 1.2, 12), mat(0xd8a050, { roughness: .8 })); c.rotation.z = 1.4; ICE.add(c); const b = sphere(.5, mat(0xffc8d8, { roughness: .5 }), ICE, -.7, .1, 0, 12, 8); b.scale.y = .6; }
 const COINS = Array.from({ length: 30 }, (_, i) => P_(cyl(.4, .4, .1, mat(0xffd23f, { metalness: .9, roughness: .2 }), 14, scene, 0, 0, 0)));
 // confeti, polvo, chispas, sudor, lágrimas
 const CONF = Array.from({ length: 90 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .45), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0x1f4a32, 0xe8b830, 0xff4a8a, 0x2a6ad8][i % 6], side: THREE.DoubleSide })); scene.add(p); return P_(p); });
