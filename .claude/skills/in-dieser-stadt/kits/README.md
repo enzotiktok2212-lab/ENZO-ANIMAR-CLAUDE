@@ -1,6 +1,6 @@
 # Kits — todas las caras, pelos, ropa, muebles, vehículos, texturas, luces y sonidos
 
-**Dentro de la skill** (copia): `caras-kit/` (caras del motor: `plain hero girl kid mustache villain hero_blood`, ojos y bocas), `caras-roblox/` (decals y ojos Roblox: Normal, Angry, Blush, TearDrop… + `catalog.json`), `pelos-index.json` (los 28 pelos 3D con su nombre).
+**Dentro de la skill** (copia): `../motor/src/caras/` (caras del motor: `plain hero girl kid mustache villain hero_blood`, ojos y bocas), `caras-roblox/` (decals y ojos Roblox: Normal, Angry, Blush, TearDrop… + `catalog.json`), `pelos-index.json` (los 28 pelos 3D con su nombre).
 
 **En el repo** (la fuente; no se duplica en git por tamaño). El paquete `in-dieser-stadt-COMPLETA.zip` lo trae todo junto, en `recursos/`:
 | ruta del repo | qué | tamaño |
