@@ -399,8 +399,8 @@ shot(27.4, 'W', null, L => { stSet({ c: V(0, 0, 10), sh: 80 }); show(BAN16, 0, 1
 // 26 «auf dem Marktplatz,» banderines, puestos y gente animando a pie de calle
 shot(28.5, 'S', null, L => { stSet({ c: V(30, 0, 24) }); crowdAt(L, 30, 22, 10, 3, 12, 14, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 4, 0), gap: 1.2 }); cm([18, 5, 46, 34, 7, 18, 46], [22, 5, 44, 34, 7, 18, 44], L.k); }, [[.1, 'crowd_cheer', .5]]);
 // 27 «vor dem alten Altar.» el altar de cerca: runas brillando, el guardián con su túnica blanca
-shot(29.62, 'Z', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('idle', 1, L.T); put(waechter, 0, 2, -4, 0); actuar(waechter, 0, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.3, aRz: -.3, aLe: .4, aRe: .4, headX: -.1 }]], { T: L.T }); cara(waechter, L.T, { expr: 'neutral' });
-  cm([6, 4, 18, 0, 4, -2, 44], [5, 4.6, 16, 0, 4.6, -2, 42], L.k); }, [[.1, 'magic_hum', .6]]);
+shot(29.62, 'Z', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('idle', 1, L.T); put(waechter, 0, 2, 5.6, 0); actuar(waechter, 0, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.3, aRz: -.3, aLe: .4, aRe: .4, headX: -.1 }]], { T: L.T }); cara(waechter, L.T, { expr: 'neutral' });
+  cm([6, 5, 24, 0, 5, 3, 44], [5, 5.4, 22, 0, 5.4, 3, 42], L.k); }, [[.1, 'magic_hum', .6]]);
 // 28 «Mein bester Freund war vor mir dran.» mi amigo sube al altar y se gira hacia mí con el pulgar arriba; yo en la cola
 shot(30.57, 'W', null, L => { stSet({ c: V(0, 0, 8) }); ALT.set('idle', 1, L.T); put(freund, -1, 2, 5.6, .3); actuar(freund, 0, [[0, { aRx: 1.4, aRz: .2, aRe: 1.5, headY: .2 }]], { T: L.T }); grin(freund, L.T);
   put(held, 2.2, 0, 13, PI + .3); actuar(held, 0, [[0, { aRx: 2.5, aRz: .3, aRe: .4 }]], { T: L.T }); cara(held, L.T, { expr: 'happy', mouth: 'open_smile' });
@@ -617,11 +617,11 @@ shot(109.63, 'F', null, L => { stSet({ c: V(0, 0, 0), sh: 70 }); ALT.set('idle',
 shot(110.7, 'Z', null, L => { stSet({ c: V(0, 0, 20) }); put(held, 0, 0, 20, 0); actuar(held, 0, [[0, raiseP({ aRx: 2.8 })]], { T: L.T }); holdSw(blackSw(), held, 'R', .2); grin(held, L.T); swGlow(L, 1); aura(L, swMid(HSW), 0xff2a2a, 40, 1.2);
   onBody(held, 15, .2, .02, 44, L.k, 14, .1); panel('VERFLUCHTE KLINGE', '×' + countUp(10, 500, L.lt / .7), 'r', L.lt / .2, { vc: '#ff4a4a' }); }, [[.05, 'counter', .7], [.7, 'dark_hit', .8]]);
 // 96 «Mit einem einzigen Schlag» frente al peñasco del patio (lleno de marcas de golpes), levanto la espada
-shot(112.07, 'W', null, L => { stSet({ c: V(36, 0, -60) }); ST.PUP[0].visible = false; put(held, 36, 0, -51.5, PI); const k = clamp(L.lt * .5); actuar(held, 0, [[0, swingP(k * .7)]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.5); cara(held, L.T, { expr: 'determined' }); swGlow(L, 1);
-  cm([48, 7, -42, 37, 4.5, -54, 46], [48.5, 7, -42.5, 37, 4.5, -54, 44], L.k); }, [[.3, 'sword_draw', .7]]);
+shot(112.07, 'W', null, L => { stSet({ c: V(36, 0, -60) }); ST.PUP.forEach(d => d.visible = false); put(held, 36, 0, -51.5, PI); const k = clamp(L.lt * .5); actuar(held, 0, [[0, swingP(k * .7)]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.5); cara(held, L.T, { expr: 'determined' }); swGlow(L, 1);
+  cm([58, 8, -40, 36.5, 4.5, -55.5, 44], [58.5, 8, -40.5, 36.5, 4.5, -55.5, 42], L.k); }, [[.3, 'sword_draw', .7]]);
 // 97 «spaltete ich einen Felsen,» el peñasco se parte en dos con un destello rojo
-shot(113.2, 'Z', 'punch', L => { stSet({ c: V(36, 0, -60) }); ST.PUP[0].visible = false; FELS.split(easeOut(clamp((L.lt - .12) / .6))); put(held, 36, 0, -51.5, PI); actuar(held, 0, [[0, swingP(clamp(.36 + L.lt))]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' }); swGlow(L, 1.5);
-  sparks(L, V(36, 4, -58), .1, { n: 80, col: 0xff3a2a, v: 10, s: .4 }); rocks(L, V(36, 3, -60), .12, 12, 1); dust(V(36, 0, -60), .15, L.lt, 10, 1.4); cm([50, 8, -42, 37, 4, -55, 50], [50.5, 8.5, -41.5, 37, 4, -55, 52], L.k); }, [[.1, 'whoosh_big', 1], [.15, 'rock_split', 1]]);
+shot(113.2, 'Z', 'punch', L => { stSet({ c: V(36, 0, -60) }); ST.PUP.forEach(d => d.visible = false); FELS.split(easeOut(clamp((L.lt - .12) / .6))); put(held, 36, 0, -51.5, PI); actuar(held, 0, [[0, swingP(clamp(.36 + L.lt))]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.5); cara(held, L.T, { expr: 'angry', mouth: 'grimace' }); swGlow(L, 1.5);
+  sparks(L, V(36, 4, -58), .1, { n: 80, col: 0xff3a2a, v: 10, s: .4 }); rocks(L, V(36, 3, -60), .12, 12, 1); dust(V(36, 0, -60), .15, L.lt, 10, 1.4); cm([59, 9, -40, 36.5, 4, -56, 46], [59.5, 9.5, -39.5, 36.5, 4, -56, 48], L.k); }, [[.1, 'whoosh_big', 1], [.15, 'rock_split', 1]]);
 // 98 «an dem sogar der Ritter gescheitert war.» el caballero, al lado, deja caer la espada; boquiabierto
 shot(114.35, 'C', null, L => { stSet({ c: V(36, 0, -60) }); FELS.split(1); put(ritter, 42, 0, -52, -2.3); actuar(ritter, 0, [[0, GEST.shock]], { T: L.T }); show(RSW, 42.5, .2, -50.5, 0, 1).rotation.set(PI / 2, 0, .3); if (ritter.props.visor) ritter.props.visor.rotation.x = -1.2; cara(ritter, L.T, { expr: 'shock', mouth: 'o' });
   onBody(ritter, 12, -.1, .08, 42, L.k, 11); }, [[.1, 'metal_drop', .9], [.3, 'gasp', .6]]);
@@ -656,7 +656,7 @@ shot(124.9, 'Z', 'punch', L => { keSet({ fill: 10 }); put(held, KEX, 0, 22, PI);
 shot(126.38, 'W', null, L => { keSet({ fill: 10 }); KE.TL.forEach((l, i) => l.userData.base = 220 * clamp((L.lt - (i >> 1) * .12) / .2)); put(held, KEX, 0, 22, PI); actuar(held, 0, [[0, { aRx: .8, aRe: .4, headY: Math.sin(L.T) * .4 }]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.2); cara(held, L.T, { expr: 'shock', mouth: 'o' }); swGlow(L, .8);
   cm([KEX - 4, 6, 34, KEX, 7, -30, 50], [KEX - 4, 6.5, 32, KEX, 7, -30, 48], L.k); }, [[.05, 'torch_ignite', .8], [.3, 'torch_ignite', .6], [.6, 'torch_ignite', .6]]);
 // 109 «legendäre Waffen an den Wänden.» travelling por la pared llena de armas antiguas
-shot(127.58, 'S', null, L => { keSet({ fill: 10 }); KE.TL.forEach(l => l.userData.base = 220); cm([KEX + 14, 13, 18 - L.lt * 6, KEX + 28, 13, 8 - L.lt * 6, 46], [KEX + 14, 13, 12 - L.lt * 6, KEX + 28, 13, 2 - L.lt * 6, 46], L.k); }, [[.05, 'whoosh_soft', .5], [.3, 'metal_ring', .4]]);
+shot(127.58, 'S', null, L => { keSet({ fill: 10 }); KE.TL.forEach(l => l.userData.base = 220); cm([KEX + 19, 13, 16 - L.lt * 6, KEX + 29, 13, 8 - L.lt * 6, 44], [KEX + 19, 13, 10 - L.lt * 6, KEX + 29, 13, 2 - L.lt * 6, 44], L.k); }, [[.05, 'whoosh_soft', .5], [.3, 'metal_ring', .4]]);
 // 110 «Und auf jeder leuchteten genau dieselben roten Zeichen» las runas de las armas brillan, pulsando
 shot(128.72, 'Z', null, L => { keSet({ fill: 8 }); KE.TL.forEach(l => l.userData.base = 220); const p = firstWeapR().getWorldPosition(V(0, 0, 0)); RUNEM.forEach(m => { if (m !== HSW.userData.rm) m.opacity = .6 + Math.sin(L.T * 6) * .4; }); RL.color.setHex(0xff2a2a); RL.intensity = 8; RL.position.copy(p).add(V(-3, 0, 0));
   cm([p.x - 9, p.y + 1, p.z + 3, p.x, p.y + 1, p.z, 40], [p.x - 8, p.y + 1, p.z + 2.4, p.x, p.y + 1, p.z, 38], L.k); }, [[.05, 'rune_glow', .9], [.5, 'heartbeat', .6]]);
@@ -714,7 +714,7 @@ shot(151.72, 'S', null, L => { keSet({ fill: 10 }); KE.TL.forEach(l => l.userDat
   cm([KEX + 18, 6, 4, KEX, 6, -6, 48], [KEX + 17, 5, 3, KEX, 5, -6, 46], L.k); }, [[.1, 'dragon_breath', .8]]);
 // 127 «und sah mir direkt in die Augen.» cara a cara de perfil: su ojo enorme y mi cara
 shot(153.2, 'C', null, L => { keSet({ fill: 10 }); KE.TL.forEach(l => l.userData.base = 220); const D = drAt(-26); D.pose(L.T, { lower: 1, eyeL: 1.2 }); KE.RED.intensity = 66; put(held, KEX, 0, 2, PI); actuar(held, 0, [[0, guardP({ headX: -.1 })]], { T: L.T }); holdSw(blackSw(), held, 'R', 1.4); cara(held, L.T, { expr: 'shock', mouth: 'o' }); swGlow(L, 1);
-  const h = hp(held), s = DR.snoutP(); const mid = h.clone().lerp(s, .45); cm([mid.x + 13.5, mid.y + 1, mid.z + 3, mid.x, mid.y, mid.z, 50], [mid.x + 13, mid.y + 1, mid.z + 3, mid.x, mid.y, mid.z, 48], L.k); }, [[.1, 'heartbeat', .8]]);
+  const h = hp(held), s = DR.snoutP(); const mid = h.clone().lerp(s, .6); cm([mid.x + 13.5, mid.y + 1, mid.z + 3, mid.x, mid.y, mid.z, 50], [mid.x + 13, mid.y + 1, mid.z + 3, mid.x, mid.y, mid.z, 48], L.k); }, [[.1, 'heartbeat', .8]]);
 // 128 «Dann öffnete er langsam sein Maul.» la mandíbula se abre: dientes, brillo rojo en la garganta
 shot(154.79, 'Z', 'slow', L => { keSet({ fill: 8 }); KE.TL.forEach(l => l.userData.base = 200); const D = drAt(-26); D.pose(L.T, { lower: 1, open: easeInOut(clamp(L.lt / 1.4)) * .9 }); KE.RED.intensity = 75;
   drCam(L, 26, .3, 1, 44, 23); }, [[.1, 'jaw_creak', .9], [.6, 'fire_build', .8]]);

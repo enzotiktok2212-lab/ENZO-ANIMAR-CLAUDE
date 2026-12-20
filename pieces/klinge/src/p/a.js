@@ -87,8 +87,8 @@ shot(27.4, 'W', null, L => { stSet({ c: V(0, 0, 10), sh: 80 }); show(BAN16, 0, 1
 // 26 «auf dem Marktplatz,» banderines, puestos y gente animando a pie de calle
 shot(28.5, 'S', null, L => { stSet({ c: V(30, 0, 24) }); crowdAt(L, 30, 22, 10, 3, 12, 14, { mode: i => ['cheer', 'clap', 'wave'][i % 3], face: V(0, 4, 0), gap: 1.2 }); cm([18, 5, 46, 34, 7, 18, 46], [22, 5, 44, 34, 7, 18, 44], L.k); }, [[.1, 'crowd_cheer', .5]]);
 // 27 «vor dem alten Altar.» el altar de cerca: runas brillando, el guardián con su túnica blanca
-shot(29.62, 'Z', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('idle', 1, L.T); put(waechter, 0, 2, -4, 0); actuar(waechter, 0, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.3, aRz: -.3, aLe: .4, aRe: .4, headX: -.1 }]], { T: L.T }); cara(waechter, L.T, { expr: 'neutral' });
-  cm([6, 4, 18, 0, 4, -2, 44], [5, 4.6, 16, 0, 4.6, -2, 42], L.k); }, [[.1, 'magic_hum', .6]]);
+shot(29.62, 'Z', null, L => { stSet({ c: V(0, 0, 0) }); ALT.set('idle', 1, L.T); put(waechter, 0, 2, 5.6, 0); actuar(waechter, 0, [[0, { aLx: 1.6, aRx: 1.6, aLz: -.3, aRz: -.3, aLe: .4, aRe: .4, headX: -.1 }]], { T: L.T }); cara(waechter, L.T, { expr: 'neutral' });
+  cm([6, 5, 24, 0, 5, 3, 44], [5, 5.4, 22, 0, 5.4, 3, 42], L.k); }, [[.1, 'magic_hum', .6]]);
 // 28 «Mein bester Freund war vor mir dran.» mi amigo sube al altar y se gira hacia mí con el pulgar arriba; yo en la cola
 shot(30.57, 'W', null, L => { stSet({ c: V(0, 0, 8) }); ALT.set('idle', 1, L.T); put(freund, -1, 2, 5.6, .3); actuar(freund, 0, [[0, { aRx: 1.4, aRz: .2, aRe: 1.5, headY: .2 }]], { T: L.T }); grin(freund, L.T);
   put(held, 2.2, 0, 13, PI + .3); actuar(held, 0, [[0, { aRx: 2.5, aRz: .3, aRe: .4 }]], { T: L.T }); cara(held, L.T, { expr: 'happy', mouth: 'open_smile' });
