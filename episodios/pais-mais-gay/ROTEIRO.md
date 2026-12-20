@@ -39,6 +39,31 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 - Mapa com mais qualidade: relevo, oceano com brilho, sombras, bandeira "pintada" no país em 3D, câmera que voa de país em país.
 - Corte a cada ~1,4–1,8 s; cada frase muda o que se ilustra.
 
+## Versão 4 (2026-12-20): retenção
+
+Pedido do usuário: palavras de causalidade, mini-ganchos, cortar o que não aporta, tudo interessante; cada ideia abre antes de fechar
+a anterior; o espectador não sabe o que vem e tem um motivo para assistir até o fim. Mesma ordem da v3. Texto anterior em `elevenlabs-v3.txt`.
+
+| Momento | Técnica |
+|---|---|
+| Gancho (0–6 s) | Pergunta + "não é a Argentina, chegou perto" + **promessa**: "o primeiro lugar esconde um número que nem o governo conseguiu explicar" (paga no final, no IBGE) |
+| Peru | Dado + piada ("ou o peruano só não contou pra pesquisa") |
+| 5.º México | "**Porque** o governo foi contar…", virada "**Só que** … só 5 em cada 100", mini-gancho "**E o próximo país tem o dobro**" |
+| 4.º Chile | Paga o dobro (10 %), "**Tanto que**…", mini-gancho "**Mas o terceiro passou o Chile por muito pouco**" |
+| 3.º Colômbia | Paga (11 %), abre a Argentina: "**não chega nem perto do que a Argentina fez**" |
+| 2.º Argentina | "**Porque** em 2010…", pergunta aberta "**por que ela ficou em segundo?**" + piada do boludo |
+| CTA | Comentar antes do 1.º, "Já escreveu? Então lá vai." |
+| 1.º Brasil | "**Porque** esse país tem…" (responde a pergunta da Argentina), revelação, e "**lembra do número do começo?**" paga a promessa: 2,9 milhões contra mais de 20 milhões, "cadê o resto? ainda tá no armário" |
+| Fecho | Mandar pro amigo argentino / amigo que todo mundo sabe |
+
+Cortado da v3: o bloco de autoridade ("pesquisas, leis e contagens"), a repetição da pergunta do gancho, "o menor número da região",
+o casamento de 2009 no México e "mais que o Chile". ~320 palavras → ~100 s.
+Conta do final: 15 % dos ~160 milhões de adultos do Brasil ≈ 24 milhões, por isso "mais de 20 milhões".
+
+Mudanças no plano de cenas: saem as cenas 5 (cartões de autoridade) e 6 (pergunta de novo) e o casamento no Zócalo; entram
+"de casa em casa" (recenseador do INEGI batendo na porta), a seta "x2" do México para o Chile, e no final o contador do IBGE parado em
+2,9 M ao lado de um contador fantasma de 20 M+ e uma fila de gente dentro de um armário gigante.
+
 ## Versão 3 (2026-12-20): Brasil 1.º, Argentina 2.ª
 
 Pedidos do usuário: **o Brasil em primeiro** e depois **a Argentina em segundo**, os demais em ordem adequada.
@@ -86,7 +111,7 @@ O gancho virou "não é a Argentina, mas passou perto", e a piada do argentino f
 
 ## Texto para o ElevenLabs
 
-Em `elevenlabs.txt` (inteiro, com tags v3). v2: ~290 palavras → ~95 s.
+Em `elevenlabs.txt` (inteiro, com tags v3). v4: ~320 palavras → ~100 s.
 
 ## Descrição para postar
 
