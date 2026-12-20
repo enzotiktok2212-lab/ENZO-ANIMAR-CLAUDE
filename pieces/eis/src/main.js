@@ -1,7 +1,7 @@
-// WEIHNACHT — «In dieser Stadt hört Weihnachten erst auf, wenn jedes Kind bereit ist für das neue Jahr.»
-// Tannfeld en una Nochebuena de cuatro años: Marktplatz nevado con el gran árbol de la votación (bolas verdes/rojas), la Krippe, el Glühweinstand,
-// el Rathaus con Papá Noel durmiendo en el tejado, la Feuerwerksfabrik; el Rodelberg con la Schanze y sus 31 escalones de hielo; la cocina de padres cansados.
-// Motor de SOMMER/TIEFSEE (HDRI, nubes, PBR, AO). Mundo en wewelt.js (+ xwelt.js, sowelt.js), reparto en wevolk.js.
+// EIS — «In dieser Stadt ist der Boden aus Eis. Und unter dem Eis sind Geister. Tausende.»
+// Una ciudad alemana sobre un lago helado (hielo transparente con escarcha); debajo, otra ciudad gris-azul cuyo cielo es nuestro hielo; y debajo, otra más.
+// El cielo de arriba tampoco es cielo: hielo pintado de nubes que no se mueven (himmelDecke), con la grieta del hombre gordo y el agujero de pesca.
+// Motor de WEIHNACHT/SOMMER/TIEFSEE (HDRI, nubes, PBR, AO). Mundo en eiswelt.js (+ xwelt.js), reparto en eisvolk.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
@@ -9,17 +9,18 @@ import { nightSky } from './sets.js';
 import { rimLight } from './roblox.js';
 import { FONT, txt } from './props.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
-import { marktplatz, omaKueche, zimmerX, LITWIN } from './xwelt.js';
-import { freibad, flurS, buch, taschenlampe, tasse, koffer, stopBild } from './sowelt.js';
-import { UPD as UPD2, blink, SNOW, RED, GRN, kugelMat, tanne, grosserBaum, schneemann, kisten, krippe, gluehweinStand, lebkuchenStand, lebkuchenherz, ampel, rentier, traktorSchlitten, pferdeSchlitten, rakete, feuerwerksfabrik, rodelberg, kugel, geschenk, socken, wunschzettel, keksdose, schlitten, eiszapfen, radio, adventskalender, snowT } from './wewelt.js';
-import { UPD } from './sowelt.js';
-import { makeTheo, makeJonte, makeMama, makeOma, makeLotta, makeSanta, makeMayor, makeOnkel, makeSantaSun, makeBiblio, makeFroehlich, makeBaecker, makeFabrikant, makeKind, makeElter, crown, scarf, HAIR } from './wevolk.js';
+import { marktplatz, omaKueche, LITWIN } from './xwelt.js';
+import { klasse, buch, taschenlampe, tasse, UPD } from './sowelt.js';
+import { UPD as UPD2, blink, SNOW, tanne, snowT } from './wewelt.js';
+import { makeKind, makeElter } from './wevolk.js';
+import { UPDE, iceMat, murk, tintUnder, frostT, crackT, fogPad, metzgerei, schneekanone, bootshaus, kirchturm, himmelDecke, zimmer, schneehaufen, schneeDecke, schaufel, angel, eisbohrer, decke, entchen, postkarte, badewanne, fussball, tafel } from './eiswelt.js';
+import { makeMats, makeFreund, makeHilde, makeGuenther, makeWamsler, makeDuerr, makeMayor, makeMayorPJ, makeLehrerin, makeMaedchen, makeGeist } from './eisvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await loadKitFaces();
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 481.6, U = W / 720;
+const DUR = 178.6, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -38,112 +39,125 @@ const FILL = new THREE.PointLight(0xfff4e8, 0, 0, 1.3); scene.add(FILL);
 function sh(p0, s = 30) { const q = 2 * s / 2048 * 4, p = V(Math.round(p0.x / q) * q, Math.round(p0.y / q) * q, Math.round(p0.z / q) * q); const c = sun.shadow.camera; Object.assign(c, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 900 }); c.updateProjectionMatrix(); sun.target.position.copy(p); sun.position.copy(p).add(V(-95, 105, 85)); rim.target.position.copy(p); rim.position.copy(p).add(V(70, 45, -100)); }
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 const M2U = 3.95;
-// nubes y luz de HDRI de invierno (plaza nevada, parque nevado, atardecer de invierno, noche, interiores cálidos)
-const NUBEN = await cloudLayer({ n: 30, y: 230, r: 780, size: [150, 300], opacity: .85 }); scene.add(NUBEN.group); ocultarEnAO(ao, () => NUBEN.sprites);
-const ENV = await loadEnv(renderer, ['snowy_park_01', 'winter_evening', 'snowy_forest_path_01', 'qwantani_night_puresky', 'fireplace', 'comfy_cafe', 'small_empty_house', 'dresden_square', 'eilenriede_park', 'school_hall']);
-const ENVK = { day: ENV.snowy_park_01, eve: ENV.winter_evening, forest: ENV.snowy_forest_path_01, night: ENV.qwantani_night_puresky, fire: ENV.fireplace, cafe: ENV.comfy_cafe, room: ENV.small_empty_house, summer: ENV.dresden_square, park: ENV.eilenriede_park, school: ENV.school_hall };
+// nubes (que NUNCA se mueven: el cielo es hielo pintado) y luz de HDRI de invierno
+const NUBEN = await cloudLayer({ n: 34, y: 220, r: 760, size: [160, 320], opacity: .9 }); scene.add(NUBEN.group); ocultarEnAO(ao, () => NUBEN.sprites); NUBEN.update(0);
+NUBEN.sprites.forEach(s => s.material.color && s.material.color.setRGB(.82, .84, .88));
+const ENV = await loadEnv(renderer, ['snowy_park_01', 'winter_evening', 'snowy_forest_path_01', 'qwantani_night_puresky', 'fireplace', 'comfy_cafe', 'small_empty_house', 'school_hall', 'kloppenheim_06_puresky']);
+const ENVK = { day: ENV.snowy_park_01, eve: ENV.winter_evening, forest: ENV.snowy_forest_path_01, night: ENV.qwantani_night_puresky, fire: ENV.fireplace, cafe: ENV.comfy_cafe, room: ENV.small_empty_house, school: ENV.school_hall, blue: ENV.kloppenheim_06_puresky || ENV.snowy_park_01 };
 const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] || ENVK.day; scene.environmentIntensity = i; };
 // ---------- escenarios ----------
 const ROOFW = mat(0xffffff, { map: (() => { const t = snowT(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t; })(), roughness: .9 });
 const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pbrMat('medieval_red_brick', 3, { color: 0xe0b8a8 })],
   plaster: [0xf2d27a, 0x9ac8d8, 0xf0a890, 0xb8d8a0, 0xe8c4d8, 0xf4ece0].map(c => mat(c, { roughness: .85 })), stone: mat(0xa8a49c, { roughness: .85 }),
   roof: ROOFW, roofCu: mat(0x7ab0a0, { roughness: .6, metalness: .3 }), cobble: await pbrMat('cobblestone_square', 30, { color: 0xdfe6f0 }), pavers: await pbrMat('square_pavers', 12, { color: 0xe8eef6 }) };
-const ROOFS = await pbrMat('red_slate_roof_tiles_01', 4); const COBS = await pbrMat('cobblestone_square', 30);
-const STX = 0, FBX = 2000, KUX = 4000, FLX = 5000, ZIX = 5500, FWX = 7000, RBX = 8000;
-const ST = await marktplatz(scene, STX, XM); ST.GL.visible = false; ST.BU.g.visible = false; ST.ST.forEach(s => s.visible = false);
-// invierno en la plaza: suelo de nieve, árboles de hoja sustituidos por abetos torcidos de adornos, montones de nieve junto a las fachadas
-const GRASS = ST.g.children[0]; const GRASSM = GRASS.material; const SNOWG = mat(0xffffff, { map: (() => { const t = snowT(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(160, 160); return t; })(), roughness: .92 }); GRASS.material = SNOWG;
+const STX = 0, BHX = 3000, KUX = 4000, KLX = 4600, ZIX = 5500, MBX = 6500, BAX = 7000;
+const UY = -36;   // suelo de la ciudad de abajo
+// ===== ARRIBA: la ciudad sobre el lago helado =====
+const ST = await marktplatz(scene, STX, XM); ST.GL.visible = false; ST.BU.g.visible = false; ST.ST.forEach(s => s.visible = false); (ST.BR.g || ST.BR).visible = false;
+const ICE = iceMat({ rep: 120 }), ICEP = iceMat({ rep: 9, seed: 5 });
+const GROUND = ST.g.children[0]; GROUND.material = ICE; GROUND.receiveShadow = true; const PLAZA = ST.plaza; PLAZA.material = ICEP; PLAZA.position.y = .03; PLAZA.visible = false;
+// el hielo visto desde abajo: el «cielo» gris lechoso de los de abajo (solo en planos de abajo)
+const ICEUNDER = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), iceMat({ rep: 120, side: THREE.BackSide, base: 'rgba(200,214,228,.62)', fk: 1, env: .2, cc: 0 })); ICEUNDER.rotation.x = -PI / 2; ICEUNDER.position.y = -.05; ICEUNDER.userData.noAO = true; ST.g.add(ICEUNDER);
+ST.g.children.forEach(o => { if (o.geometry?.type === 'RingGeometry') o.visible = false; });
 const SUMTREES = []; ST.g.traverse(o => { if (o.userData?.leaves) SUMTREES.push(o.parent); }); SUMTREES.forEach(t => t.visible = false);
 const WINT = new THREE.Group(); ST.g.add(WINT);
-const SCHIEF = [[-50, 0, .16], [50, -14, -.2], [-12, 40, .12], [14, 42, -.14], [-56, 30, .22], [56, 20, -.18], [-30, -44, .1], [34, -46, -.2]].map(([x, z, t], i) => tanne(WINT, x, z, 1.5, 40 + i, { deco: true, tilt: t }));
+[[-58, -48], [58, -48], [-58, 50], [58, 50]].forEach(([x, z], i) => tanne(WINT, x, z, 1.4, 60 + i, { deco: false, tilt: 0 }));
 for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, z = 50 - (i >> 1) * 5.6; const d = sphere(1, SNOW, WINT, s * 58.6, 0, z, 12, 8); d.scale.set(2 + (i % 3), .9 + (i % 2) * .4, 2.2); }
 for (let i = 0; i < 22; i++) { const x = -55 + i * 5.2; const d = sphere(1, SNOW, WINT, x, 0, 56.5, 12, 8); d.scale.set(2.4, .8 + (i % 3) * .3, 1.6); }
-(ST.BR.g || ST.BR).visible = false;
-// polvo de nieve sobre los adoquines (manchas blancas con transparencia) y nieve amontonada en los bordes de la plaza
-{ const t = canvasTex(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); const r = RNG(12); for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, rr = 8 + r() * 46; const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.6, 'rgba(245,248,255,.7)'); g.addColorStop(1, 'rgba(245,248,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); } });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 8); const pm = new THREE.Mesh(new THREE.PlaneGeometry(150, 170), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2 })); pm.rotation.x = -PI / 2; pm.position.set(0, .05, -8); pm.receiveShadow = true; pm.userData.noAO = true; WINT.add(pm); }
-const BAUM = grosserBaum(ST.g, 0, 0); const SCHNEE = schneemann(ST.g, -15, 9); const KIST = kisten(ST.g, 9, 15); KIST.g.rotation.y = -.15;
-const KRIP = krippe(ST.g, -36, 22, PI / 2 - .25); const GLUE = gluehweinStand(ST.g, 32, 20, -PI / 2 - .55); const LEBK = lebkuchenStand(ST.g, 40, -2, -PI / 2 - .2);
-const AMPEL = ampel(ST.g, -22, 44, .3); const SCHILD = [stopBild(ST.g, 24, 40, -.4), stopBild(ST.g, -46, 12, .8)];
-// balcón nevado en el Rathaus donde duerme Papá Noel (a la izquierda del frontón)
-const BALK = new THREE.Group(); ST.g.add(BALK); BALK.position.set(-19, 17.4, -66.4); box(14, .8, 6, XM.stone, .1, BALK, 0, 0, 0); box(14, .6, 6, SNOW, .2, BALK, 0, .6, 0); for (let i = 0; i < 8; i++) cyl(.15, .15, 2, mat(0x1a1a1e, { metalness: .6 }), 6, BALK, -6.5 + i * 1.85, 1.4, 2.8); box(14, .2, .2, mat(0x1a1a1e, { metalness: .6 }), .02, BALK, 0, 2.4, 2.8);
-const BALKP = V(-19, 18.5, -66.6);   // donde se tumba Papá Noel (coordenadas de mundo; STX = 0)
-const ST_GL = 0; const PLAZA = ST.plaza; PLAZA.material = XM.cobble;
-// verano (Sonnhausen / julio): devuelve hierba, tejados de pizarra, árboles de hoja, quita nieve y adornos navideños
-const ROOFMESH = []; scene.traverse(o => { if (o.isMesh && o.material === ROOFW) ROOFMESH.push(o); });
-let SEASON = 'w'; function season(s) { if (s === SEASON) return; SEASON = s; const su = s === 's'; GRASS.material = su ? GRASSM : SNOWG; ROOFMESH.forEach(m => m.material = su ? ROOFS : ROOFW); PLAZA.material = su ? COBS : XM.cobble; WINT.visible = !su; SUMTREES.forEach(t => t.visible = su); BAUM.g.visible = !su; SCHNEE.visible = !su; KIST.g.visible = !su; KRIP.g.visible = !su; GLUE.visible = !su; LEBK.visible = !su; BALK.children[1].visible = !su; }
-const FB = freibad(scene, FBX, { ...XM, roof: ROOFS }); const KU = omaKueche(scene, KUX); const FL = flurS(scene, FLX); const ZI = zimmerX(scene, ZIX, '#d8e8f8', '#c8dcf0', { duvet: 0x2a8ad8 });
-const FW = (() => { const g = new THREE.Group(); scene.add(g); g.position.x = FWX; const gp = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), SNOWG); gp.rotation.x = -PI / 2; gp.receiveShadow = true; g.add(gp); const F = feuerwerksfabrik(g, 0, -20, 0, XM);
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(400, 16), mat(0xc8d0dc, { roughness: .7 })); road.rotation.x = -PI / 2; road.position.set(0, .02, 8); g.add(road); for (let i = 0; i < 10; i++) tanne(g, -60 + i * 13 + (i > 4 ? 30 : 0), -48 - (i % 3) * 8, 1.4, 200 + i); return { g, F }; })();
-const RB = rodelberg(scene, RBX, XM);
-// cocina: calendario de Adviento con «Immer noch», radio, tazas de té
-const KAL = adventskalender(KU.g, 24); KAL.position.set(-16.75, 9.5, -3); KAL.rotation.y = PI / 2;
-tanne(KU.g, 12, -6, .95, 5, { deco: true }); const RAD = radio(KU.g); RAD.position.set(9, 6.1, -11.2);
-// biblioteca: cartel «zwischen den Jahren geschlossen»
-{ const t = textPlane(10, 2.4, 800, 192, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d8202a'; c.lineWidth = 10; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'ZWISCHEN DEN JAHREN', w / 2, 66, 64, '#1a1a1a'); txt(c, 'GESCHLOSSEN', w / 2, 140, 70, '#d8202a'); }); t.position.set(-4, 10, -8.5); FL.g.add(t); }
-// ventanas: el cristal deja ver la luz cálida de dentro (de noche se ven encendidas)
+const MURK = murk(ST.g, 2400, -12, .3);
+// la grieta con forma de Herr Wamsler en mitad de la plaza
+const RISS = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ map: crackT(7), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); RISS.rotation.x = -PI / 2; RISS.position.set(6, .08, 16); RISS.userData.noAO = true; ST.g.add(RISS);
+const METZ = metzgerei(ST.g, 58.2, 8, -PI / 2);
+const KANONE = schneekanone(ST.g, 0, -40, 0); KANONE.g.visible = false;
+const TURM = kirchturm(ST.g, -40, -116, XM, 78); const TURMTOP = V(-40, 80, -116);
+const BHA = bootshaus(ST.g, 34, -122, -.3, false);
+const HIM = himmelDecke(ST.g, 88.6, { hx: -40, hz: -116, R: 5, cx: -12, cz: -98 }); HIM.g.visible = false;
+// nieve que tapa el hielo calle a calle (franjas), y el último trozo libre (donde se pone Oma Hilde)
+const LAST = V(4, 0, 18);
+const STREIF = Array.from({ length: 9 }, (_, i) => { const m = schneeDecke(ST.g, 150, 19); m.position.set(0, .25, 58 - i * 19); m.visible = false; return m; });
+const LETZT = (() => { const g = new THREE.Group(); ST.g.add(g); const r = 7;
+  const a = schneeDecke(g, 150, 80); a.position.set(0, .26, LAST.z - 40 - r); const b = schneeDecke(g, 150, 80); b.position.set(0, .26, LAST.z + 40 + r);
+  const wl = LAST.x - r + 75, wr = 75 - LAST.x - r; const c = schneeDecke(g, wl, r * 2); c.position.set((-75 + LAST.x - r) / 2, .26, LAST.z); const d = schneeDecke(g, wr, r * 2); d.position.set((LAST.x + r + 75) / 2, .26, LAST.z);
+  g.visible = false; return g; })();
+const FOGP = fogPad(ST.g, 8); FOGP.position.set(0, .09, 0); FOGP.visible = false;
+// ===== ABAJO: la ciudad bajo el hielo (misma plaza, gris-azul, sin sol) =====
+const XM2 = { ...XM, roof: mat(0xb8c4d0, { roughness: .9 }) };
+const UT = await marktplatz(scene, STX, XM2); UT.g.position.y = UY; UT.GL.visible = false; UT.BU.g.visible = false; (UT.BR.g || UT.BR).visible = false;
+UT.g.children.forEach(o => { if (o.geometry?.type === 'RingGeometry') o.visible = false; }); UT.g.traverse(o => { if (o.userData?.leaves) o.parent.visible = false; });
+UT.g.children[0].material = mat(0x3a5470, { roughness: .3, map: (() => { const t = frostT(21, 'rgba(120,150,180,1)'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120, 120); return t; })() });
+const UMETZ = metzgerei(UT.g, 58.2, 8, -PI / 2, 'METZGEREI'); const USCHULE = (() => { const s = textPlane(12, 2, 960, 160, (c, w, h) => { c.fillStyle = '#3a4a5e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c8d4e0'; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'SCHULE', w / 2, h / 2 + 4, 100, '#e8eef4'); }); s.position.set(-58.1, 11, -20); s.rotation.y = PI / 2; UT.g.add(s); return s; })();
+tintUnder(UT.g, .6, .72);
+const ULAMP = new THREE.PointLight(0x9ac0ff, 0, 90, 1.2); scene.add(ULAMP);
+// ===== interiores =====
+const BH = (() => { const g = new THREE.Group(); scene.add(g); g.position.x = BHX; const lake = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), iceMat({ rep: 60, opacity: 1 })); lake.material.transparent = false; lake.rotation.x = -PI / 2; lake.receiveShadow = true; g.add(lake);
+  const B = bootshaus(g, 0, 0, 0, true); for (let i = 0; i < 8; i++) tanne(g, -70 + i * 20, -60 - (i % 3) * 10, 1.4, 300 + i); return { g, B }; })();
+const KU = omaKueche(scene, KUX); const PK = [postkarte(KU.g, true), postkarte(KU.g, true), postkarte(KU.g, false)]; PK.forEach((p, i) => { p.position.set(-5 + i * 3.6, 9, -12.7); p.rotation.z = (i - 1) * .08; });
+const KL = klasse(scene, KLX); KL.nm.visible = false; const TAFEL = tafel(KL.g, (c, w, h) => { c.fillStyle = '#26382c'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f4f4ec'; c.lineWidth = 6; c.beginPath(); c.moveTo(40, 120); c.lineTo(760, 120); c.stroke();
+  for (let i = 0; i < 5; i++) { const x = 120 + i * 140; c.beginPath(); c.arc(x, 200, 26, 0, 7); c.stroke(); c.beginPath(); c.moveTo(x, 226); c.lineTo(x, 290); c.moveTo(x - 30, 160); c.lineTo(x, 236); c.lineTo(x + 30, 160); c.stroke(); }
+  txt(c, 'DIE GEISTER', w / 2, 66, 62, '#f4f4ec'); txt(c, 'HUNGER?', 640, 300, 44, '#ffe07a'); }); TAFEL.position.set(0, 8.6, -16.3);
+const ZI = zimmer(scene, ZIX, 0, { ice: true, iceOp: 1, duvet: 0x2a8a4a, poster: (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); txt(c, 'EIS', w / 2, 120, 110, '#1a3a8a'); txt(c, 'HOCKEY', w / 2, 230, 80, '#1a3a8a'); c.fillStyle = '#1a3a8a'; c.fillRect(60, 280, 180, 20); } });
+const ZU = zimmer(scene, ZIX, -18, { ice: true, iceOp: 1, wall: '#7e90a6', wall2: '#72849a', duvet: 0x5a6e88, ceilCol: 0x8a9aae, night: true, seed: 8 }); ZU.g.children.forEach(o => { if (o.isMesh && o.position.y > 14) o.visible = false; });
+tintUnder(ZU.g, .5, .8); const ZUSCHNEE = schneeDecke(ZU.g, 29, 21); ZUSCHNEE.position.y = .3;
+const ZD = zimmer(scene, ZIX, -36, { wall: '#4a586a', wall2: '#424e60', duvet: 0x3a4658, night: true }); ZD.g.children.forEach(o => { if (o.isMesh && o.position.y > 14) o.visible = false; }); tintUnder(ZD.g, .6, .55);
+const FOGZ = fogPad(ZI.g, 7); FOGZ.position.set(2, .1, 4);
+const MB = zimmer(scene, MBX, 0, { wall: '#f0e0c8', wall2: '#e4d0b4', duvet: 0x8a1a2a, night: true }); const ENTE = entchen(MB.g); ENTE.position.set(-14, 3.2, -9); box(3, 3.2, 3, mat(0x6a4a2a), .1, MB.g, -14, 1.6, -9);
+const BA = zimmer(scene, BAX, 0, { ice: true, iceOp: 1, wall: '#dff0f0', wall2: '#cfe6ea', seed: 9 }); [BA.bed, BA.chair, BA.desk].forEach(o => o.visible = false); const WANNE = badewanne(BA.g); WANNE.position.set(-4, 0, -3);
+const BASCHNEE = schneeDecke(BA.g, 14, 20); BASCHNEE.position.set(7.5, .3, 0); BASCHNEE.visible = false;
+const SETS = { ST: ST.g, UT: UT.g, BH: BH.g, KU: KU.g, KL: KL.g, ZI: ZI.g, ZU: ZU.g, ZD: ZD.g, MB: MB.g, BA: BA.g };
+for (const k of ['ST', 'UT', 'BH', 'KU', 'KL', 'ZI', 'MB', 'BA']) outline(SETS[k], OS);
+// ventanas con luz cálida de noche
 scene.traverse(o => { if (o.isMesh && o.material?.isMeshPhysicalMaterial && o.material.color?.getHex() === 0x2a4058) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .42; o.material.depthWrite = false; } });
-const SETS = { ST: ST.g, FB: FB.g, KU: KU.g, FL: FL.g, ZI: ZI.g, FW: FW.g, RB: RB.g };
-for (const k in SETS) outline(SETS[k], OS);
 // ---------- reparto ----------
-await loadPelos(Object.values(HAIR).map(h => h[0]));
-const theo = makeTheo(scene), jonte = makeJonte(scene), mama = makeMama(scene), oma = makeOma(scene), lotta = makeLotta(scene), santa = makeSanta(scene), mayor = makeMayor(scene), onkel = makeOnkel(scene), biblio = makeBiblio(scene), froehlich = makeFroehlich(scene), baecker = makeBaecker(scene), fabrikant = makeFabrikant(scene), santa2 = makeSantaSun(scene);
-ponPelo(mama, ...HAIR.mama);
-kitFace(theo, 'hero'); kitFace(jonte, 'kid'); kitFace(mama, 'girl'); kitFace(oma, 'girl'); kitFace(lotta, 'kid'); kitFace(santa, 'plain'); kitFace(mayor, 'mustache'); kitFace(onkel, 'plain'); kitFace(biblio, 'girl'); kitFace(froehlich, 'mustache'); kitFace(baecker, 'plain'); kitFace(fabrikant, 'hero'); kitFace(santa2, 'plain');
-const KIDS = Array.from({ length: 34 }, (_, i) => makeKind(scene, i)); KIDS.forEach((c, i) => kitFace(c, ['kid', 'hero', 'girl', 'kid', 'plain', 'girl'][i % 6]));
+const mats = makeMats(scene), freund = makeFreund(scene), hilde = makeHilde(scene), guenther = makeGuenther(scene), wamsler = makeWamsler(scene), duerr = makeDuerr(scene), mayor = makeMayor(scene), mayorPJ = makeMayorPJ(scene), lehrerin = makeLehrerin(scene), maedchen = makeMaedchen(scene);
+kitFace(mats, 'hero'); kitFace(freund, 'kid'); kitFace(hilde, 'girl'); kitFace(guenther, 'mustache'); kitFace(wamsler, 'mustache'); kitFace(duerr, 'plain'); kitFace(mayor, 'mustache'); kitFace(mayorPJ, 'mustache'); kitFace(lehrerin, 'girl'); kitFace(maedchen, 'kid');
+const KIDS = Array.from({ length: 22 }, (_, i) => makeKind(scene, i)); KIDS.forEach((c, i) => kitFace(c, ['kid', 'hero', 'girl', 'kid', 'plain', 'girl'][i % 6]));
 const ELT = Array.from({ length: 12 }, (_, i) => makeElter(scene, i)); ELT.forEach((c, i) => kitFace(c, ['plain', 'girl', 'mustache', 'girl', 'plain', 'girl'][i % 6]));
-const CR = KIDS; const MAIN = [theo, jonte, mama, oma, lotta, santa, santa2, mayor, onkel, biblio, froehlich, baecker, fabrikant]; const POOL = [...MAIN, ...KIDS, ...ELT];
+const GEIST = Array.from({ length: 34 }, (_, i) => makeGeist(scene, i)); GEIST.forEach((c, i) => kitFace(c, ['plain', 'kid', 'girl', 'mustache', 'plain', 'girl'][i % 6]));
+const PALE = Array.from({ length: 3 }, (_, i) => makeGeist(scene, 40 + i, 1)); PALE.forEach(c => kitFace(c, 'plain'));
+const CR = KIDS; const MAIN = [mats, freund, hilde, guenther, wamsler, duerr, mayor, mayorPJ, lehrerin, maedchen]; const POOL = [...MAIN, ...KIDS, ...ELT, ...GEIST, ...PALE];
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
-POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
+POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .1; b.renderOrder = 4; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
 const PROPS = [];
 function P_(o) { if (!o.parent) scene.add(o); PROPS.push(o); return o; }
-const KUG = Array.from({ length: 6 }, (_, i) => P_(kugel(scene, i % 2 ? RED : GRN))), BUCH = P_(buch(scene, 'FEUERWERK FÜR ANFÄNGER', '#d85a1a')), BUCH2 = P_(buch(scene, 'FEUERWERK FÜR PROFIS', '#2a3a8a')), LAMPE = P_(taschenlampe(scene)), TASSE = P_(tasse(scene, 0xf4f0e8)), TASSE2 = P_(tasse(scene, 0x2a6ad8));
-const KOFFER = P_(koffer(scene)), KOFFER2 = P_(koffer(scene)), RAKETE = P_(rakete(scene)), ZETTEL = P_(wunschzettel(scene, 'URLAUB')), ZETTEL0 = P_(wunschzettel(scene, '')), DOSE = P_(keksdose(scene)), DOSE2 = P_(keksdose(scene));
-const SOCK = Array.from({ length: 8 }, (_, i) => P_(socken(scene, [0xd8202a, 0x2a8a3a, 0x2a6ad8, 0xffd23f][i % 4]))), GESCH = Array.from({ length: 10 }, (_, i) => P_(geschenk(scene, i))), HERZ = Array.from({ length: 5 }, () => P_(lebkuchenherz(scene, 1.3)));
-const SLED = P_(schlitten(scene)), SLED2 = P_(schlitten(scene, 0x2a6ad8)), ICIC = Array.from({ length: 3 }, () => P_(eiszapfen(scene, 1.2)));
-const KRONE = P_(new THREE.Group()); crown(KRONE).position.set(0, 0, 0);
-const REN = [P_(rentier(scene, 1.5)), P_(rentier(scene, 1.35)), P_(rentier(scene, 1.6))], TRAKTOR = P_(traktorSchlitten(scene)), PSCHL = P_(pferdeSchlitten(scene));
-const SCHAL = P_(new THREE.Group()); { const m = mat(0x1a8a3a, { roughness: 1 }); box(4.2, .3, 1, m, .1, SCHAL, 0, .15, 0); box(1, .32, 1.02, mat(0x0e5a26), 0, SCHAL, 1.2, .16, 0); }
-const STOFFTIER = null;
-const GELD = P_(new THREE.Group()); { const t = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#f4ecd8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1a1a1a'; c.lineWidth = 4; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'MAHNUNG', w / 2, 34, 30, '#d8202a'); txt(c, '143 €', w / 2, 84, 52, '#1a1a1a'); }); const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide })); GELD.add(p); }
-// confeti, polvo de nieve, chispas de fuegos artificiales, sudor, lágrimas, bolas que caen (las del gran árbol se animan en BAUM.fall)
+const SCHAUF = Array.from({ length: 4 }, () => P_(schaufel(scene))), ANGEL = P_(angel(scene)), BOHR = P_(eisbohrer(scene)), DECKE = P_(decke(scene)), BALL = P_(fussball(scene)), STOCK2 = null;
+const HAUF = Array.from({ length: 6 }, (_, i) => P_(schneehaufen(scene, 1 + (i % 3) * .4)));
+const PKH = P_(new THREE.Group()); postkarte(PKH, true); const PKS = P_(new THREE.Group()); postkarte(PKS, true, true);
+const TASSE = P_(tasse(scene, 0xf4f0e8)), LAMPE = P_(taschenlampe(scene)), BUCH = P_(buch(scene, 'TIERE IM EIS', '#2a6ad8'));
 const CONF = Array.from({ length: 90 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .45), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0xd8202a, 0x1aa83a, 0xff4a8a, 0x2a6ad8][i % 6], side: THREE.DoubleSide })); scene.add(p); return P_(p); });
 const DUST = Array.from({ length: 20 }, () => P_(sphere(1, mat(0xf4f8ff, { roughness: 1, transparent: true, opacity: .7, depthWrite: false }), scene, 0, 0, 0, 10, 8)));
-const SPARKM = [0xffd23f, 0xff4a5a, 0x5aff8a, 0x5ac8ff, 0xff8aff, 0xffffff].map(c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false }));
-const SPARK = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 6, 4), new THREE.MeshBasicMaterial({ toneMapped: false }), 900); SPARK.userData.noAO = true; SPARK.frustumCulled = false; scene.add(SPARK); P_(SPARK);
-{ const c = new THREE.Color(); for (let i = 0; i < 900; i++) { c.setHex([0xffd23f, 0xff4a5a, 0x5aff8a, 0x5ac8ff, 0xff8aff, 0xffffff][i % 6]); SPARK.setColorAt(i, c); } }
 const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .85 }), scene, 0, 0, 0, 10, 8)));
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
 const BREATH = Array.from({ length: 8 }, () => P_(sphere(.5, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .3, depthWrite: false }), scene, 0, 0, 0, 10, 8)));
+const ICESH = Array.from({ length: 24 }, (_, i) => P_(box(.5 + (i % 3) * .3, .12, .4 + (i % 2) * .3, new THREE.MeshPhysicalMaterial({ color: 0xe8f6ff, roughness: .05, transparent: true, opacity: .8 }), .04, scene, 0, 0, 0)));
 const SNOWF = aire(scene, 900);
 const TL = new THREE.PointLight(0xfff0c8, 0, 26, 1.4); scene.add(TL);
-const FWL = new THREE.PointLight(0xffd8a0, 0, 220, 1.2); scene.add(FWL);
+const KNOCK = new THREE.PointLight(0xbfe0ff, 0, 18, 1.4); scene.add(KNOCK);
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
 let MODE = 'day', BIRDSON = 0, SNOWK = 0;
 const winLit = k => LITWIN.forEach(m => m.emissiveIntensity = k);
-// día de invierno: cielo gris-azul claro, sol bajo y frío, nieve cayendo suave, niebla de profundidad
-function day(o = {}) { MODE = 'day'; NUBEN.group.visible = true; renderer.toneMappingExposure = o.exp ?? .96; setSky([.36, .5, .74], [.62, .72, .86], [.9, .9, .92]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = o.cloud ?? 1; sky.sky.material.uniforms.starK.value = 0;
-  hemi.intensity = 1.1; hemi.color.setRGB(.86, .9, 1); hemi.groundColor.setRGB(.78, .8, .86); sun.intensity = 2.2; sun.color.setRGB(1, .9, .78); rim.intensity = 1.6; rim.color.setRGB(.9, .94, 1);
-  scene.fog.color.setRGB(.86, .88, .92); scene.fog.density = .0016; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; setEnv(o.env ?? 'day', .5); SNOWK = o.snow ?? .55; winLit(.15); BIRDSON = 0; }
-// Nochebuena al atardecer: cielo rosado-violeta, sol bajo naranja, ventanas encendidas
-function dusk(o = {}) { day({ env: 'eve', ...o }); sun.color.setRGB(1, .58, .34); sun.intensity = 1.9; setSky([.18, .2, .46], [.74, .48, .62], [1, .68, .46]); hemi.color.setRGB(.86, .76, .86); hemi.intensity = .9; scene.fog.color.setRGB(.78, .66, .72); rim.color.setRGB(1, .6, .4); renderer.toneMappingExposure = .98; winLit(1.1); SNOWK = o.snow ?? .5; }
-// noche de invierno: azul profundo con estrellas y luna, faroles y ventanas cálidas, nieve cayendo
-function night(fill = 40, o = {}) { MODE = 'night'; NUBEN.group.visible = false; renderer.toneMappingExposure = 1.06; setSky([.03, .05, .16], [.08, .12, .3], [.22, .24, .42]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = true; sky.moon.position.set(-500, 600, -1200); hemi.intensity = 1.05; hemi.color.setRGB(.6, .7, 1); hemi.groundColor.setRGB(.4, .42, .56); sun.intensity = 1.2; sun.color.setRGB(.72, .8, 1); rim.intensity = 1.8; rim.color.setRGB(1, .8, .56);
-  scene.fog.color.setRGB(.12, .14, .28); scene.fog.density = .0012; bloom.strength = .32; bloom.threshold = .8; FILL.intensity = fill; FILL.color.setRGB(1, .86, .66); BIRDSON = 0; setEnv('night', .4); winLit(1.6); SNOWK = o.snow ?? .6; }
+// día gris de invierno: cielo encapotado gris (las nubes NO se mueven), luz suave y fría, nieve fina, niebla de profundidad
+function day(o = {}) { MODE = 'day'; NUBEN.group.visible = true; renderer.toneMappingExposure = o.exp ?? .98; setSky([.5, .54, .6], [.66, .7, .75], [.84, .86, .88]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = o.cloud ?? 1; sky.sky.material.uniforms.starK.value = 0;
+  hemi.intensity = 1.2; hemi.color.setRGB(.88, .92, 1); hemi.groundColor.setRGB(.7, .76, .86); sun.intensity = 1.6; sun.color.setRGB(1, .94, .86); rim.intensity = 1.4; rim.color.setRGB(.86, .92, 1);
+  scene.fog.color.setRGB(.8, .83, .87); scene.fog.density = .0018; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; setEnv(o.env ?? 'day', .55); SNOWK = o.snow ?? .45; winLit(.2); BIRDSON = 0; MURK.visible = true; }
+function dusk(o = {}) { day({ env: 'eve', ...o }); sun.color.setRGB(1, .62, .4); sun.intensity = 1.5; setSky([.24, .26, .44], [.62, .5, .6], [.9, .66, .52]); hemi.color.setRGB(.84, .78, .88); hemi.intensity = .95; scene.fog.color.setRGB(.66, .6, .68); rim.color.setRGB(1, .66, .46); winLit(1.1); }
+function night(fill = 40, o = {}) { MODE = 'night'; NUBEN.group.visible = false; renderer.toneMappingExposure = 1.06; setSky([.03, .05, .14], [.07, .1, .24], [.18, .2, .34]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 0; sky.moon.visible = false; hemi.intensity = 1.0; hemi.color.setRGB(.6, .7, 1); hemi.groundColor.setRGB(.4, .44, .58); sun.intensity = 1.0; sun.color.setRGB(.7, .8, 1); rim.intensity = 1.7; rim.color.setRGB(1, .82, .6);
+  scene.fog.color.setRGB(.1, .12, .22); scene.fog.density = .0014; bloom.strength = .3; bloom.threshold = .8; FILL.intensity = fill; FILL.color.setRGB(1, .86, .66); BIRDSON = 0; setEnv('night', .4); winLit(1.6); SNOWK = o.snow ?? .5; MURK.visible = true; }
+// bajo el hielo: luz gris-azul que baja difusa por el techo de hielo, niebla azul densa, sin sol
+function under(o = {}) { MODE = 'under'; NUBEN.group.visible = false; renderer.toneMappingExposure = o.exp ?? .95; setSky([.5, .54, .6], [.6, .64, .7], [.7, .72, .76]); sky.sky.material.uniforms.cloud.value = .6; sky.sky.material.uniforms.starK.value = 0; sky.moon.visible = false;
+  hemi.intensity = o.h ?? 1.15; hemi.color.setRGB(.74, .84, 1); hemi.groundColor.setRGB(.3, .38, .5); sun.intensity = o.sun ?? .7; sun.color.setRGB(.8, .9, 1); rim.intensity = 1.6; rim.color.setRGB(.7, .86, 1);
+  scene.fog.color.setRGB(...(o.fog ?? [.28, .38, .5])); scene.fog.density = o.fd ?? .007; bloom.strength = .2; bloom.threshold = .85; FILL.intensity = o.fill ?? 26; FILL.color.setRGB(.78, .88, 1); setEnv('forest', .35); SNOWK = 0; winLit(.3); BIRDSON = 0; MURK.visible = false; ICEUNDER.visible = true; }
 function inside(h = 1.0, fill = 50, env = 'fire') { MODE = 'in'; NUBEN.group.visible = false; renderer.toneMappingExposure = .95; hemi.intensity = h; hemi.color.setRGB(1, .95, .88); hemi.groundColor.setRGB(.55, .46, .4); sun.intensity = 0; rim.intensity = .6; bloom.strength = .22; bloom.threshold = .86; scene.fog.density = .0002; FILL.intensity = fill; BIRDSON = 0; setEnv(env, .5); SNOWK = 0; }
-function summer(o = {}) { MODE = 'day'; NUBEN.group.visible = true; renderer.toneMappingExposure = .98; setSky([.1, .36, .9], [.38, .66, .98], [.92, .9, .84]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = .8; sky.sky.material.uniforms.starK.value = 0;
-  hemi.intensity = .95; hemi.color.setRGB(.82, .9, 1); hemi.groundColor.setRGB(.62, .56, .4); sun.intensity = 3.3; sun.color.setRGB(1, .9, .72); rim.intensity = 1.9; rim.color.setRGB(1, .92, .78); scene.fog.color.setRGB(.9, .9, .86); scene.fog.density = .00075; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; setEnv('summer', .45); SNOWK = 0; BIRDSON = 1; winLit(0); }
-const SANTA0 = { x: 0 };
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  theo.props.helmet.visible = true; jonte.props.crown.visible = true; if (jonte.props.scarf) jonte.props.scarf.forEach(s => s.visible = true); santa.props.santaHat.visible = true; FW.F.CR.visible = true;
-  BAUM.set('old'); BAUM.g.visible = true; AMPEL.set('r'); RAKETE.B.rotation.set(0, 0, 0); RAKETE.B.position.set(0, 0, 0); RB.ICI.forEach(c => c.visible = true); season('w');
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0; TL.intensity = 0; FWL.intensity = 0; SPARK.count = 0;
-  FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; day(); }
+  mayor.props.hat.visible = true; mayor.props.cap.visible = false;
+  KANONE.g.visible = false; KANONE.P.count = 0; KANONE.P.visible = false; HIM.g.visible = false; HIM.setHole(0); HIM.DR.visible = false; HIM.rim.visible = false; HIM.beam.material.opacity = 0; RISS.visible = true; METZ.visible = true;
+  STREIF.forEach(s => s.visible = false); LETZT.visible = false; GROUND.material = ICE; ICEUNDER.visible = false; FOGP.visible = false; FOGP.set(0); FOGZ.set(0); FOGZ.visible = true; ZUSCHNEE.visible = true; ZUSCHNEE.scale.set(1, 1, 1); ZUSCHNEE.position.x = 0; BASCHNEE.visible = false; ENTE.userData.L.intensity = 0;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SNOWK = 0; TL.intensity = 0; KNOCK.intensity = 0; ULAMP.intensity = 0; MURK.visible = true;
+  FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; FROST = 0; day(); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -235,7 +249,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Weihnachten|bereit|neue|Jahr|Heiligabend|Kugel|Baum|Marktplatz|Grün|Rot|Mitternacht|Bürgermeister|Silvester|rote|vier|Geschenke|Problem|Weihnachtsmann|tausendvierhundertsechzig|Nächten|Dach|Rathaus|Rentiere|Kekse|Traktor|Schlitten|Lebkuchenbäcker|zwei|Häuser|Pferdeschlitten|Danke|Tannenbäume|Schmuck|schief|Radio|Stille|Nacht|zehntausendsten|Oma|Feuerwerksfabrik|Rakete|Kisten|Kiste|Schneemann|unbekannte|Kind|Gesicht|Jonte|Graf|zwölf|König|Rodelberg|Dreifachsalto|Schanze|zehn|Grad|Mütze|Krone|Gold|Theo|neun|Ofen|Eiszapfen|Schneebällen|Fahrradhelm|Ofenhocker|fünf|Raketen|Himmel|bunt|Geburtstag|Jacke|Erster|untersten|Ast|Socken|sieben|Wunschzettel|Wort|leer|Verdächtiger|Gesetz|einunddreißig|Einunddreißig|Stufen|Eis|Majestät|Helm|Schneehaufen|Karotte|hundertsechzig|sechs|Plan|Saltos|Lebkuchenherzen|Glühweinstand|Rentier|Geschenkkarton|Dämmerung|Krippe|Weihnachtsmarkt|veränderte|alles|Geschenkpapier|Keksdosen|Buch|Christstollen|Feuerwerk|Anfänger|Stroh|Stadtbibliothek|zweihundertfünfzig|Bibliothek|Jahren|Lunte|Schnüre|grüne|Ampel|Nase|knallrot|Urlaub|rosa|Mondlicht|Schnur|gleich|Küche|Mama|Tee|Sonnhausen|August|Schal|Zug|zwölf|Stunden|elf|Kopf|Rot|Grün|unterscheiden|Fahrt|Metern|Lotta|Tasse|hundertneunundfünfzig|keine|Frohes|Koffer|schönste|hundertdreiundvierzig|Euro|Feuerwerksfabrikant|Band|Profis|Bild|Juli|zweimal|Bart|Badehose)$/;
+const KEY = /^(Stadt|Boden|Eis|Geister|Tausende|Hände|Wamsler|Metzger|schwerste|springen|Fußball|Marktplatz|Riss|Kinder|Grimassen|Nachts|stöhnen|Lehrerin|Hunger|Oma|Hilde|dreimal|zurück|Günther|alt|Baden|Schnee|außer|Mats|Bett|schwebt|Rücken|Bauch|Käsekästchen|gewinnt|spiegelverkehrt|Klasse|Geisterjunge|Bürgermeister|Schneekanone|Welt|Zwölf|Meter|Straße|Ruhe|Entchen-Nachtlicht|Freund|Wort|Licht|dunkel|rausholen|Nacht|Bootshaus|Rathaus|Loch|Deckel|Eisen|oben|hundertsiebenundzwanzig|Jahren|sprang|kalt|plötzlich|Seiten|Augen|Decke|Wasser|Häuser|Schule|spindeldürr|blass|blau|Sonne|Stöhnen|Wörter|Bitte|alter|wirklich|Zimmer|Stuhl|Darunter|grauer|blasser|ausgestreckten|zurück|ansehen|daran|keiner|Sache|Stück|frei|ganzen|jedes|nächsten|klatschten|letzte|wegtragen|Himmel|grau|Postkarten|Druckfehler|Wolken|bewegt|Grau|dicken|Mann|Kirchturm|rief|bohrte|Mädchen|Angel|Blasses|schrie|gewöhnen)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -245,7 +259,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur 
 
 // ---------- planos ----------
 const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
-let DARK = 0, TINT = null, SHAKE = 0, GRAY = 0; let HUD = null; const FX2D = [];
+let DARK = 0, TINT = null, SHAKE = 0, GRAY = 0, FROST = 0; let HUD = null; const FX2D = [];
 //@@PLANOS@@
 
 // ---------- transiciones, sonidos, render ----------
@@ -264,7 +278,7 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces(); for (const u of UPD) u(T); for (const u of UPD2) u(T); blink(T);
+  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces(); for (const u of UPD) u(T); for (const u of UPD2) u(T); for (const u of UPDE) u(T); blink(T);
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.max(bloom.strength, .22); bloom.threshold = .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
   if (GRAY) grade.uniforms.sat.value = GRAY;
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
@@ -285,6 +299,10 @@ function renderShot(i, T, tr, a) {
   composer.render(); BLUR = 0;
 }
 let BLUR = 0;
+// escarcha en los bordes del encuadre (frío): cristales de hielo dibujados una vez
+const FROSTC = (() => { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'); const g = x.createRadialGradient(270, 480, 260, 270, 480, 620); g.addColorStop(0, 'rgba(220,240,255,0)'); g.addColorStop(1, 'rgba(220,240,255,.85)'); x.fillStyle = g; x.fillRect(0, 0, 540, 960);
+  const r = RNG(77); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.4; for (let i = 0; i < 160; i++) { const e = i % 4; let px = e === 0 ? r() * 540 : e === 1 ? 540 - r() * 60 : e === 2 ? r() * 540 : r() * 60, py = e === 0 ? r() * 70 : e === 1 ? r() * 960 : 960 - r() * 70, py2 = py; if (e === 3) py = r() * 960;
+    const a = Math.atan2(480 - py, 270 - px); for (let k = 0; k < 3; k++) { const L = 20 + r() * 50; x.beginPath(); x.moveTo(px, py); const qx = px + Math.cos(a + (r() - .5) * 1.4) * L, qy = py + Math.sin(a + (r() - .5) * 1.4) * L; x.lineTo(qx, qy); x.stroke(); px = qx; py = qy; } } return c; })();
 function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;
   if (s.tr && fO < TRW[s.tr] && i + 1 < S.length) { tr = s.tr; a = 1 - fO / TRW[s.tr]; ph = -1; } else if (i > 0 && S[i - 1].tr && fI < TRW[S[i - 1].tr]) { tr = S[i - 1].tr; a = 1 - fI / TRW[S[i - 1].tr]; ph = 1; }
@@ -301,9 +319,10 @@ function renderAt(T) {
   if (tr === 'B') { octx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; octx.fillRect(0, 0, W, H); }   // fundido a negro suave (momentos tristes)
   if (TINT) { octx.fillStyle = TINT; octx.fillRect(0, 0, W, H); }
   if (DARK > 0) { octx.fillStyle = `rgba(0,0,0,${DARK})`; octx.fillRect(0, 0, W, H); }
+  if (FROST > 0) { octx.save(); octx.globalAlpha = FROST; octx.drawImage(FROSTC, 0, 0, W, H); octx.restore(); }
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, theo, jonte, BAUM, RB, ST, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
+window.DBG = { THREE, mats, freund, ST, UT, HIM, KANONE, applyPose, hp, renderer, composer, bloom, sun, grade, scene, camera };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
