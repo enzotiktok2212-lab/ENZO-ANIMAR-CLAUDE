@@ -40,7 +40,7 @@ export const skyCeilT = (seams = 1) => { const t = canvasTex(512, 512, (c, w, h)
   if (seams) { c.strokeStyle = 'rgba(70,78,90,.45)'; c.lineWidth = 3; c.strokeRect(1, 1, w - 2, h - 2); c.strokeStyle = 'rgba(230,236,242,.35)'; c.lineWidth = 1; c.strokeRect(4, 4, w - 8, h - 8); } }, true); return t; };
 // manchas de vaho (niebla de aliento) + dibujo encima: modo 'kk' (Käsekästchen 5×5), 'licht' (texto)
 export function fogPad(parent, w = 6, o = {}) { const cv = document.createElement('canvas'); cv.width = cv.height = 512; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -6 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6 }));
   m.rotation.x = -PI / 2; m.userData.noAO = true; m.renderOrder = 3; parent.add(m);
   // fog: 0..1 cantidad de vaho; draw: 0..1 progreso del dibujo
   m.set = (fog, draw = 0, mode = 'kk', flip = false) => { const c = cv.getContext('2d'), W = 512; c.clearRect(0, 0, W, W); if (fog <= 0) { t.needsUpdate = true; return; }
@@ -172,6 +172,7 @@ export function zimmer(parent, X, Y, o = {}) { const g = G(parent, X, Y, 0); con
   const wm = mat(0xffffff, { map: wallT, roughness: .9 }); box(w, h, .4, wm, 0, g, 0, h / 2, -d / 2); for (const s of [-1, 1]) box(.4, h, d, wm, 0, g, s * w / 2, h / 2, 0);
   box(w, .4, d, mat(o.ceilCol ?? 0xf4f0e8, { roughness: .95 }), 0, g, 0, h + .2, 0);
   const floor = o.ice ? plane(w, d, iceMat({ rep: 3, opacity: o.iceOp ?? .5, seed: o.seed ?? 4 }), g, 0, .02, 0) : box(w, .4, d, mat(0x9a6a42, { roughness: .7 }), 0, g, 0, -.2, 0);
+  if (o.ice) { const ub = plane(w, d, iceMat({ rep: 3, side: THREE.BackSide, base: 'rgba(190,210,228,.3)', fk: .8, env: .2, cc: 0 }), g, 0, .0, 0); ub.userData.noAO = true; g.userData.under = ub; }
   if (o.ice) { const fr = mat(0x5a4a3a, { roughness: .7 }); for (const s of [-1, 1]) { box(w, .5, .8, fr, 0, g, 0, .1, s * d / 2); box(.8, .5, d, fr, 0, g, s * w / 2, .1, 0); } }
   // cama, mesilla, silla, escritorio, estantería, ventana con nieve, póster
   const bed = G(g, o.bedX ?? -8, 0, -4); const wood = mat(0x8a5a32, { roughness: .7 }); for (const sx of [-3.2, 3.2]) for (const sz of [-6, 6]) box(.6, 3, .6, wood, .05, bed, sx, 1.5, sz); box(7, .6, 13, wood, .05, bed, 0, 2.8, 0); box(7.2, 4.4, .6, wood, .1, bed, 0, 3.8, -6.5);
