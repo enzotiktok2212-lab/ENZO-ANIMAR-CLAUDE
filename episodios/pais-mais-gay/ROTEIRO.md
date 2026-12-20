@@ -39,6 +39,12 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 - Mapa com mais qualidade: relevo, oceano com brilho, sombras, bandeira "pintada" no país em 3D, câmera que voa de país em país.
 - Corte a cada ~1,4–1,8 s; cada frase muda o que se ilustra.
 
+## Versão 5 (2026-12-20)
+
+O usuário não gostou do CTA final ("manda pro teu amigo argentino… ou praquele amigo que todo mundo sabe"). Trocado por uma
+pergunta que gera debate nos comentários sobre o próprio número do vídeo. A Argentina fica só no gancho, no adiantamento da Colômbia e no
+bloco dela (2.º). Texto anterior em `elevenlabs-v4.txt`.
+
 ## Versão 4 (2026-12-20): retenção
 
 Pedido do usuário: palavras de causalidade, mini-ganchos, cortar o que não aporta, tudo interessante; cada ideia abre antes de fechar
@@ -54,7 +60,7 @@ a anterior; o espectador não sabe o que vem e tem um motivo para assistir até 
 | 2.º Argentina | "**Porque** em 2010…", pergunta aberta "**por que ela ficou em segundo?**" + piada do boludo |
 | CTA | Comentar antes do 1.º, "Já escreveu? Então lá vai." |
 | 1.º Brasil | "**Porque** esse país tem…" (responde a pergunta da Argentina), revelação, e "**lembra do número do começo?**" paga a promessa: 2,9 milhões contra mais de 20 milhões, "cadê o resto? ainda tá no armário" |
-| Fecho | Mandar pro amigo argentino / amigo que todo mundo sabe |
+| Fecho | (v5) Pergunta para comentar: "no Brasil são 2,9 milhões ou mais de 20?" — o usuário não gostou do CTA do amigo argentino |
 
 Cortado da v3: o bloco de autoridade ("pesquisas, leis e contagens"), a repetição da pergunta do gancho, "o menor número da região",
 o casamento de 2009 no México e "mais que o Chile". ~320 palavras → ~100 s.
@@ -97,7 +103,7 @@ O gancho virou "não é a Argentina, mas passou perto", e a piada do argentino f
 12. **Pistas do 1.º** — silhueta escura com "?"; contador 15 %; troféu do Guinness; Parada na Avenida Paulista (MASP, trios, bandeiras) com centenas de pessoas.
 13. **Revelação** — o Brasil acende com a bandeira, medalha de ouro 1 cai, confete, a multidão pula.
 14. **IBGE** — recenseador do IBGE de colete com tablet, contador para em 2,9 M; um cara se escondendo dentro de um armário de verdade.
-15. **Fecho** — argentino bravo apontando "MENTIRA!"; no fim, um amigo de óculos escuros assobiando enquanto os outros olham para ele.
+15. **Fecho** (v5) — dois contadores lado a lado, 2,9 M × 20 M+, com um "?" pulando entre eles e caixas de comentário subindo.
 
 ## Fontes (dados do texto)
 

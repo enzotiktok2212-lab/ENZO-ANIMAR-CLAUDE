@@ -4,4 +4,5 @@
 - Roteiro PT-BR + texto ElevenLabs em `episodios/pais-mais-gay/`. Estilo: «Sobrenomes» + «Onde você vai nascer» (motores trazidos para `pieces/onde-favela`, `pieces/sobrenomes-5`, `pieces/por-que-bumbum`); mapa Natural Earth 1:50m.
 - v3 do roteiro: Brasil 1.º, Argentina 2.ª (Peru menos; 5.º México, 4.º Chile, 3.º Colômbia).
 - v4: retenção (causalidade, mini-ganchos, promessa no gancho paga no IBGE), cortes.
+- v5: CTA final trocado por pergunta "2,9 milhões ou mais de 20?" (sem amigo argentino).
 - Próximo: voz do usuário (Will Brasil) → motor de mapa + cenas.
