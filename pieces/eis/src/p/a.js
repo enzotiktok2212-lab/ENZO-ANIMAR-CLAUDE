@@ -48,13 +48,12 @@ shot(16.44, 'S', null, L => { stSet({ c: V(-10, 0, 20) }); for (let i = 0; i < 3
   cm([-2, 4, 32, -10, 1, 20, 46], [-4, 3.4, 30, -10, 1, 20, 44], L.k); }, [[.1, 'body_fall', .7], [.35, 'body_fall', .6], [.6, 'kids_laugh', .6]]);
 // 15 «und schneiden Grimassen nach unten.» cenital: un niño saca la lengua y bizquea contra el hielo; debajo, un Geist lo mira serio
 shot(17.86, 'F', null, L => { stSet(); const c = KIDS[12]; put(c, 0, .6, 0, PI); c.root.rotation.order = 'YXZ'; c.root.rotation.set(PI / 2, PI, 0); actuar(c, 0, [[0, { aLx: 1.8, aRx: 1.8, aLe: 2.4, aRe: 2.4, aLz: -.4, aRz: -.4, headX: -.7 }]], { T: L.T }); c.blob.visible = false;
-  cara(c, L.T, { eyes: Math.sin(L.T * 5) > 0 ? 'squint' : 'wide', mouth: Math.sin(L.T * 7) > 0 ? 'grimace_wide' : 'laugh', noBlink: true }); lie(GEIST[9], 2.6, -4.2, 2.4, PI, L, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3 }); GEIST[9].blob.visible = false; ICEUNDER.visible = true; MURK.visible = false;
-  cm([.6, -7.5, -3.2, 0, .8, .4, 46], [.4, -6.6, -2.6, 0, .8, .4, 44], L.k); }, [[.1, 'raspberry', .8], [.6, 'kids_laugh', .5]]);
+  cara(c, L.T, { eyes: Math.sin(L.T * 5) > 0 ? 'squint' : 'wide', mouth: Math.sin(L.T * 7) > 0 ? 'grimace_wide' : 'laugh', noBlink: true }); lie(GEIST[9], 2.6, -4.2, 2.4, PI, L, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3 }); GEIST[9].blob.visible = false; faceCamLying(c, 3.4, -.25, L.k); }, [[.1, 'raspberry', .8], [.6, 'kids_laugh', .5]]);
 // 16 «Nachts hört man die Geister stöhnen.» de noche: la plaza oscura, ventanas cálidas; bajo el hielo brillan azules los Geister
 shot(19.38, 'B', 'slow', L => { stSet({ night: true, fill: 0 }); unterEis(L, 0, 10, 24, { sp: 7, cols: 6, var: 2 }); ULAMP.intensity = 900; ULAMP.position.set(0, -10, 10); cm([18, 18, 52, 0, -2, 6, 50], [14, 14, 44, 0, -2, 6, 46], L.k, easeIn); }, [[.05, 'moan_crowd', .9], [.6, 'wind_cold', .6]]);
 // 17 «Meine Lehrerin sagt,» la Lehrerin en clase señala la pizarra (DIE GEISTER — HUNGER?)
-shot(20.79, 'W', null, L => { klSet(); put(lehrerin, KLX + 6, 0, -12, -.4); actuar(lehrerin, 0, [[0, 'point_l']], { T: L.T }); talk(lehrerin, L.T, L.t0, L.t1, 'talk'); for (let i = 0; i < 4; i++) { const s = KL.SEATS[i * 2 + 7]; sit(KIDS[i], KLX + s[0], 2.4, s[1], PI, L, { headX: -.1 }); cara(KIDS[i], L.T + i, { expr: 'neutral' }); }
-  onBody(lehrerin, 18, .25, .06, 44, L.k, 16); }, [[.1, 'chalk', .8]]);
+shot(20.79, 'W', null, L => { klSet(); put(lehrerin, KLX + 5, 0, -12.5, .4); actuar(lehrerin, 0, [[0, 'point_l']], { T: L.T }); talk(lehrerin, L.T, L.t0, L.t1, 'talk');
+  cm([KLX + 9, 7, -2, KLX + 4, 6.6, -13, 46], [KLX + 8.4, 7, -3, KLX + 4, 6.6, -13, 44], L.k); }, [[.1, 'chalk', .8]]);
 // 18 «das liegt daran, dass sie Hunger haben.» bajo el hielo un Geist se frota la barriga; arriba, alguien deja caer migas que se quedan en el hielo
 shot(21.72, 'C', null, L => { stSet(); const g = GEIST[2]; lie(g, 0, -3.4, 0, PI, L, { aLx: 1.3, aRx: 1.3, aLe: 1.6, aRe: 1.6, aLz: -.5, aRz: -.5 }); g.blob.visible = false; cara(g, L.T, { expr: 'sad', mouth: Math.sin(L.T * 4) > 0 ? 'o' : 'frown' });
   badge3('q', '?', hp(g).add(V(1.6, 3.4, 0)), clamp((L.lt - .2) / .3), .7); cm([1.2, 9, 3, 0, -2, 0, 42], [1, 7.6, 2.4, 0, -2, 0, 40], L.k); }, [[.1, 'stomach_growl', 1], [.6, 'moan', .5]]);
@@ -64,11 +63,11 @@ shot(22.92, 'S', null, L => { stSet({ dusk: true, c: V(-50, 0, 30) }); put(hilde
 // 20 «dreimal aufs Eis.» primer plano: el bastón golpea el hielo tres veces (3×)
 shot(24.34, 'I', null, L => { stSet({ dusk: true, c: V(-48, 0, 30) }); put(hilde, -48, 0, 30, PI / 2); const kt = [.0, .25, .5]; let d = 1; for (const t of kt) { const x = L.lt - t; if (x >= 0 && x < .22) d = Math.min(d, x / .22); }
   actuar(hilde, 0, [[0, { aRx: lerp(.2, .8, d), aRe: .3, lean: .25, headX: .45 }]], { T: L.T }); cara(hilde, L.T, { expr: 'warm', mouth: 'smile' }); knockFx(V(-45.6, 0, 30.4), L, kt); unterEis(L, -45.4, 30.4, 1, { list: [guenther], var: 0, expr: 'neutral', mouth: 'flat' });
-  kt.forEach((t, i) => badge('cyan', `${i + 1}×`, W * (.32 + i * .18), H * .22, clamp((L.lt - t) / .15), 1, .7)); cm([-43, 4.4, 39, -46, 1, 30.3, 42], [-43.4, 3.8, 38, -46, 1, 30.3, 40], L.k); }, [[0, 'knock_ice', 1], [.25, 'knock_ice', 1], [.5, 'knock_ice', 1]]);
+  kt.forEach((t, i) => badge('cyan', `${i + 1}×`, W * (.32 + i * .18), H * .22, clamp((L.lt - t) / .15), 1, .7)); cm([-41.5, 2.2, 36, -46, .8, 30.4, 44], [-41.8, 2, 35.4, -46, .8, 30.4, 42], L.k); }, [[0, 'knock_ice', 1], [.25, 'knock_ice', 1], [.5, 'knock_ice', 1]]);
 // 21 «Und jeden Morgen klopft einer zurück.» desde abajo: un puño azul golpea el hielo tres veces; arriba se ve la sombra de Hilde
 shot(25.1, 'Z', null, L => { utSet({ fd: .003 }); const g = guenther; put(g, -46, -8.6, 30.6, PI / 2 + .2); const kt = [.35, .6, .85]; let d = 1; for (const t of kt) { const x = L.lt - t; if (x >= 0 && x < .2) d = Math.min(d, x / .2); }
   actuar(g, 0, [[0, { aRx: lerp(3.1, 2.6, d), aRz: .2, aRe: lerp(.6, 1.2, d), aLx: .3, headX: -.8 }]], { T: L.T }); cara(g, L.T, { expr: 'warm', mouth: 'smile' }); put(hilde, -48, 0, 30, PI / 2); cara(hilde, L.T, {}); knockFx(V(-45.4, -1, 30.6), L, kt);
-  cm([-40, -6.5, 36, -45.5, -1.5, 30.6, 46], [-41, -6, 35, -45.5, -1.3, 30.6, 44], L.k); }, [[.35, 'knock_ice_under', 1], [.6, 'knock_ice_under', 1], [.85, 'knock_ice_under', 1]]);
+  cm([-39, -9, 40, -46, -4, 30.6, 50], [-40, -8.6, 39, -46, -3.6, 30.6, 48], L.k); KNOCK.intensity *= .4; }, [[.35, 'knock_ice_under', 1], [.6, 'knock_ice_under', 1], [.85, 'knock_ice_under', 1]]);
 // 22 «Sie nennt ihn Günther.» Hilde agachada saluda hacia el hielo; debajo, Günther le sonríe. Bocadillo «Morgen, Günther!»
 shot(26.99, 'F', null, L => { stSet({ dusk: true, c: V(-46, 0, 30) }); put(hilde, -47, 0, 29, PI / 2 + .3); actuar(hilde, 0, [[0, { crouch: .3, lean: .45, headX: .5, aLx: 2.2, aLz: .3, aLe: .4, aRx: .5 }]], { T: L.T }); grin(hilde, L.T);
   lie(guenther, -44, -3.3, 30, -PI / 2, L, { aRx: 2.8, aRz: .3, aLx: .4 }); guenther.blob.visible = false; grin(guenther, L.T); bubble(hilde, 'Morgen, Günther!', clamp((L.lt - .1) / .25), 1.4);

@@ -582,9 +582,22 @@ for _a, _b in {'bell_tiny': 'bell_shop', 'bells_church': 'church_bells', 'bells_
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
 
+# alias de EIS
+for _a, _b in {'birds_summer': 'summer_birds', 'birds_winter': 'birds_morning', 'body_fall': 'thud_snow', 'boing_thin': 'boing', 'braam_low': 'braam', 'button_big': 'button_click', 'choir_ah': 'angel_choir', 'clap_small': 'clap', 'cloth_wrap': 'cloth_rustle',
+  'crowd_murmur_low': 'murmur_soft', 'curious_hm': 'hmm', 'door_bell_dull': 'door_bell', 'drill_ice': 'drill', 'echo_please': 'echo_shout', 'fail_horn': 'sad_trombone', 'flashlight_flicker': 'switch_click', 'footsteps_drag': 'drag_snow',
+  'footsteps_heavy': 'snow_steps', 'footsteps_ice': 'footsteps_snow', 'footsteps_kids': 'footsteps_wood', 'footsteps_stairs': 'footstep_wood', 'gasp_woman': 'gasp_f', 'giggle_low': 'giggle', 'giggle_old': 'gasp_old', 'goal_horn': 'goal_crowd',
+  'hand_ice': 'hand_glass', 'hand_slam_ice': 'glass_knock', 'hmm_crowd': 'crowd_murmur', 'ice_break': 'ice_shatter', 'ice_splash': 'r_splash_03', 'kids_scream': 'screams', 'kids_whisper': 'whisper', 'knock_air': 'knock', 'knock_ice': 'glass_knock',
+  'knock_ice_under': 'window_knock', 'light_burst': 'spotlight', 'light_off': 'power_down', 'machine_start': 'engine_start', 'metal_creak_long': 'metal_creak', 'metal_hum': 'machine_hum', 'metal_tap': 'cane_tap', 'moan': 'r_ghostmoan01',
+  'moan_crowd': 'r_ghostmoan', 'moan_deep': 'r_ghostmoan03', 'moan_far': 'r_ghostmoan05', 'pen_sign': 'pencil', 'raspberry': 'giggle', 'reel_click': 'click_metal', 'rooster_far': 'rooster', 'run_snow': 'running_snow', 'sad_note': 'sad_piano_hit',
+  'school_bell_dull': 'school_bell', 'scribble_fast': 'r_pencil_scratch_1', 'scribble_slow': 'r_pencil_scratch', 'shout_echo': 'echo_shout', 'skate': 'squeak_wipe', 'snow_blast': 'wind_howl', 'snow_brush': 'brush', 'snow_pour': 'pour', 'snow_push': 'drag_snow',
+  'snow_shovel': 'shovel', 'squeak_glass': 'squeak_wipe', 'squeak_toy': 'toy', 'stomach_growl': 'stomach', 'town_ambience': 'r_loop_ambient_02', 'water_splash': 'r_splash_05', 'whisper_crowd': 'whisper', 'wind_cold': 'wind', 'wind_high': 'wind_howl',
+  'wind_hole': 'wind_rise', 'wind_low': 'wind_soft'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 481.6
+    cues = json.load(open(cues_f)); DUR = 178.6
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)

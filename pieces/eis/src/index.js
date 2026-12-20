@@ -300,6 +300,8 @@ function snowUpTo(n, L) { STREIF.forEach((s, i) => { const k = clamp(n - i); s.v
 const SNOWGM = mat(0xffffff, { map: (() => { const t = snowT(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(160, 160); return t; })(), roughness: .92 });
 // Herr Wamsler con su barriga (rebote de barriga al moverse)
 function bellyBounce(c, L, k = 1) { c.spine.children[1] && (c.spine.children[1].scale.y = 1 + Math.sin(L.T * 14) * .04 * k); }
+// cámara delante de la cara de alguien tumbado (sigue la dirección cuello→cabeza)
+function faceCamLying(c, d = 3.4, up = .7, k = 0, fov = 42) { c.root.updateMatrixWorld(true); const h = hp(c), r = c.root.position.clone(); const dir = h.clone().sub(r); dir.y = 0; dir.normalize(); const p = h.clone().addScaledVector(dir, d * (1 - .1 * k)); p.y += up; cam([p.x, p.y, p.z], [h.x, h.y - .2, h.z], fov); }
 // ===== A: gancho y mundo (0 – 35,1 s) =====
 // 1 «In dieser Stadt ist der Boden aus Eis.» golpe de zoom sobre la plaza helada: gente patinando y paseando, bajo el hielo cientos de Geister con las manos arriba
 shot(0, 'Z', null, L => { stSet(); iceCrowd(L, 0, 14, 12, 6, 24, 2, { mode: i => ['walk', 'walk', 'talk', 'wave'][i % 4] }); unterEis(L, 0, 4, 30, { sp: 6.5, cols: 6 });
@@ -350,13 +352,12 @@ shot(16.44, 'S', null, L => { stSet({ c: V(-10, 0, 20) }); for (let i = 0; i < 3
   cm([-2, 4, 32, -10, 1, 20, 46], [-4, 3.4, 30, -10, 1, 20, 44], L.k); }, [[.1, 'body_fall', .7], [.35, 'body_fall', .6], [.6, 'kids_laugh', .6]]);
 // 15 «und schneiden Grimassen nach unten.» cenital: un niño saca la lengua y bizquea contra el hielo; debajo, un Geist lo mira serio
 shot(17.86, 'F', null, L => { stSet(); const c = KIDS[12]; put(c, 0, .6, 0, PI); c.root.rotation.order = 'YXZ'; c.root.rotation.set(PI / 2, PI, 0); actuar(c, 0, [[0, { aLx: 1.8, aRx: 1.8, aLe: 2.4, aRe: 2.4, aLz: -.4, aRz: -.4, headX: -.7 }]], { T: L.T }); c.blob.visible = false;
-  cara(c, L.T, { eyes: Math.sin(L.T * 5) > 0 ? 'squint' : 'wide', mouth: Math.sin(L.T * 7) > 0 ? 'grimace_wide' : 'laugh', noBlink: true }); lie(GEIST[9], 2.6, -4.2, 2.4, PI, L, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3 }); GEIST[9].blob.visible = false; ICEUNDER.visible = true; MURK.visible = false;
-  cm([.6, -7.5, -3.2, 0, .8, .4, 46], [.4, -6.6, -2.6, 0, .8, .4, 44], L.k); }, [[.1, 'raspberry', .8], [.6, 'kids_laugh', .5]]);
+  cara(c, L.T, { eyes: Math.sin(L.T * 5) > 0 ? 'squint' : 'wide', mouth: Math.sin(L.T * 7) > 0 ? 'grimace_wide' : 'laugh', noBlink: true }); lie(GEIST[9], 2.6, -4.2, 2.4, PI, L, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3 }); GEIST[9].blob.visible = false; faceCamLying(c, 3.4, -.25, L.k); }, [[.1, 'raspberry', .8], [.6, 'kids_laugh', .5]]);
 // 16 «Nachts hört man die Geister stöhnen.» de noche: la plaza oscura, ventanas cálidas; bajo el hielo brillan azules los Geister
 shot(19.38, 'B', 'slow', L => { stSet({ night: true, fill: 0 }); unterEis(L, 0, 10, 24, { sp: 7, cols: 6, var: 2 }); ULAMP.intensity = 900; ULAMP.position.set(0, -10, 10); cm([18, 18, 52, 0, -2, 6, 50], [14, 14, 44, 0, -2, 6, 46], L.k, easeIn); }, [[.05, 'moan_crowd', .9], [.6, 'wind_cold', .6]]);
 // 17 «Meine Lehrerin sagt,» la Lehrerin en clase señala la pizarra (DIE GEISTER — HUNGER?)
-shot(20.79, 'W', null, L => { klSet(); put(lehrerin, KLX + 6, 0, -12, -.4); actuar(lehrerin, 0, [[0, 'point_l']], { T: L.T }); talk(lehrerin, L.T, L.t0, L.t1, 'talk'); for (let i = 0; i < 4; i++) { const s = KL.SEATS[i * 2 + 7]; sit(KIDS[i], KLX + s[0], 2.4, s[1], PI, L, { headX: -.1 }); cara(KIDS[i], L.T + i, { expr: 'neutral' }); }
-  onBody(lehrerin, 18, .25, .06, 44, L.k, 16); }, [[.1, 'chalk', .8]]);
+shot(20.79, 'W', null, L => { klSet(); put(lehrerin, KLX + 5, 0, -12.5, .4); actuar(lehrerin, 0, [[0, 'point_l']], { T: L.T }); talk(lehrerin, L.T, L.t0, L.t1, 'talk');
+  cm([KLX + 9, 7, -2, KLX + 4, 6.6, -13, 46], [KLX + 8.4, 7, -3, KLX + 4, 6.6, -13, 44], L.k); }, [[.1, 'chalk', .8]]);
 // 18 «das liegt daran, dass sie Hunger haben.» bajo el hielo un Geist se frota la barriga; arriba, alguien deja caer migas que se quedan en el hielo
 shot(21.72, 'C', null, L => { stSet(); const g = GEIST[2]; lie(g, 0, -3.4, 0, PI, L, { aLx: 1.3, aRx: 1.3, aLe: 1.6, aRe: 1.6, aLz: -.5, aRz: -.5 }); g.blob.visible = false; cara(g, L.T, { expr: 'sad', mouth: Math.sin(L.T * 4) > 0 ? 'o' : 'frown' });
   badge3('q', '?', hp(g).add(V(1.6, 3.4, 0)), clamp((L.lt - .2) / .3), .7); cm([1.2, 9, 3, 0, -2, 0, 42], [1, 7.6, 2.4, 0, -2, 0, 40], L.k); }, [[.1, 'stomach_growl', 1], [.6, 'moan', .5]]);
@@ -366,11 +367,11 @@ shot(22.92, 'S', null, L => { stSet({ dusk: true, c: V(-50, 0, 30) }); put(hilde
 // 20 «dreimal aufs Eis.» primer plano: el bastón golpea el hielo tres veces (3×)
 shot(24.34, 'I', null, L => { stSet({ dusk: true, c: V(-48, 0, 30) }); put(hilde, -48, 0, 30, PI / 2); const kt = [.0, .25, .5]; let d = 1; for (const t of kt) { const x = L.lt - t; if (x >= 0 && x < .22) d = Math.min(d, x / .22); }
   actuar(hilde, 0, [[0, { aRx: lerp(.2, .8, d), aRe: .3, lean: .25, headX: .45 }]], { T: L.T }); cara(hilde, L.T, { expr: 'warm', mouth: 'smile' }); knockFx(V(-45.6, 0, 30.4), L, kt); unterEis(L, -45.4, 30.4, 1, { list: [guenther], var: 0, expr: 'neutral', mouth: 'flat' });
-  kt.forEach((t, i) => badge('cyan', `${i + 1}×`, W * (.32 + i * .18), H * .22, clamp((L.lt - t) / .15), 1, .7)); cm([-43, 4.4, 39, -46, 1, 30.3, 42], [-43.4, 3.8, 38, -46, 1, 30.3, 40], L.k); }, [[0, 'knock_ice', 1], [.25, 'knock_ice', 1], [.5, 'knock_ice', 1]]);
+  kt.forEach((t, i) => badge('cyan', `${i + 1}×`, W * (.32 + i * .18), H * .22, clamp((L.lt - t) / .15), 1, .7)); cm([-41.5, 2.2, 36, -46, .8, 30.4, 44], [-41.8, 2, 35.4, -46, .8, 30.4, 42], L.k); }, [[0, 'knock_ice', 1], [.25, 'knock_ice', 1], [.5, 'knock_ice', 1]]);
 // 21 «Und jeden Morgen klopft einer zurück.» desde abajo: un puño azul golpea el hielo tres veces; arriba se ve la sombra de Hilde
 shot(25.1, 'Z', null, L => { utSet({ fd: .003 }); const g = guenther; put(g, -46, -8.6, 30.6, PI / 2 + .2); const kt = [.35, .6, .85]; let d = 1; for (const t of kt) { const x = L.lt - t; if (x >= 0 && x < .2) d = Math.min(d, x / .2); }
   actuar(g, 0, [[0, { aRx: lerp(3.1, 2.6, d), aRz: .2, aRe: lerp(.6, 1.2, d), aLx: .3, headX: -.8 }]], { T: L.T }); cara(g, L.T, { expr: 'warm', mouth: 'smile' }); put(hilde, -48, 0, 30, PI / 2); cara(hilde, L.T, {}); knockFx(V(-45.4, -1, 30.6), L, kt);
-  cm([-40, -6.5, 36, -45.5, -1.5, 30.6, 46], [-41, -6, 35, -45.5, -1.3, 30.6, 44], L.k); }, [[.35, 'knock_ice_under', 1], [.6, 'knock_ice_under', 1], [.85, 'knock_ice_under', 1]]);
+  cm([-39, -9, 40, -46, -4, 30.6, 50], [-40, -8.6, 39, -46, -3.6, 30.6, 48], L.k); KNOCK.intensity *= .4; }, [[.35, 'knock_ice_under', 1], [.6, 'knock_ice_under', 1], [.85, 'knock_ice_under', 1]]);
 // 22 «Sie nennt ihn Günther.» Hilde agachada saluda hacia el hielo; debajo, Günther le sonríe. Bocadillo «Morgen, Günther!»
 shot(26.99, 'F', null, L => { stSet({ dusk: true, c: V(-46, 0, 30) }); put(hilde, -47, 0, 29, PI / 2 + .3); actuar(hilde, 0, [[0, { crouch: .3, lean: .45, headX: .5, aLx: 2.2, aLz: .3, aLe: .4, aRx: .5 }]], { T: L.T }); grin(hilde, L.T);
   lie(guenther, -44, -3.3, 30, -PI / 2, L, { aRx: 2.8, aRz: .3, aLx: .4 }); guenther.blob.visible = false; grin(guenther, L.T); bubble(hilde, 'Morgen, Günther!', clamp((L.lt - .1) / .25), 1.4);
@@ -406,7 +407,7 @@ shot(37.63, 'C', null, L => { ziSet(); matsBauch(L); cara(mats, L.T, { expr: 'ha
 // 30 «Er liegt auf dem Rücken,» desde abajo (cuarto de abajo): el amigo tumbado boca arriba flotando bajo el hielo
 shot(38.73, 'S', null, L => { zuSet(); freundRuecken(L); cara(freund, L.T, {}); matsBauch(L); cara(mats, L.T, { expr: 'happy' }); cm([ZP.x + 10, -9, ZP.z + 14, ZP.x, -2, ZP.z + 3, 46], [ZP.x + 9, -8, ZP.z + 12, ZP.x, -2, ZP.z + 3, 44], L.k); }, [[.1, 'whoosh_soft', .4]]);
 // 31 «ich auf dem Bauch.» Mats boca abajo sobre el hielo, barbilla en las manos, los pies balanceándose
-shot(39.58, 'W', null, L => { ziSet(); matsBauch(L, { pose: { lLk: .8 + Math.sin(L.T * 4) * .5, lRk: .8 - Math.sin(L.T * 4) * .5 } }); grin(mats, L.T); freundRuecken(L); cm([ZP.x - 9, 3, ZP.z + 6, ZP.x, 1, ZP.z + 4, 44], [ZP.x - 8, 2.6, ZP.z + 5, ZP.x, 1, ZP.z + 4, 42], L.k); }, [[.1, 'cloth', .5]]);
+shot(39.58, 'W', null, L => { ziSet(); matsBauch(L, { pose: { lLk: .8 + Math.sin(L.T * 4) * .5, lRk: .8 - Math.sin(L.T * 4) * .5 } }); grin(mats, L.T); freundRuecken(L); cm([ZP.x + 9, 3, ZP.z + 7, ZP.x, 1, ZP.z + 4, 44], [ZP.x + 8, 2.6, ZP.z + 6.4, ZP.x, 1, ZP.z + 4, 42], L.k); }, [[.1, 'cloth', .5]]);
 // 32 «Dann hauchen wir beide gegen das Eis» los dos soplan: el vaho blanco se extiende sobre el hielo
 shot(40.29, 'Z', null, L => { ziSet(); matsBauch(L); cara(mats, L.T, { expr: 'neutral', mouth: 'o' }); freundRuecken(L); cara(freund, L.T, { mouth: 'o' }); FOGZ.set(easeOut(clamp(L.lt / 1.2)), 0); breath(mats, L);
   cm([ZP.x + 4, 6, ZP.z + 6, ZP.x, 0, ZP.z + 2, 42], [ZP.x + 3, 5, ZP.z + 5, ZP.x, 0, ZP.z + 2, 40], L.k); }, [[.1, 'breath_out', .9], [.6, 'breath_out', .7]]);
@@ -417,7 +418,7 @@ shot(41.95, 'F', null, L => { ziSet(); matsBauch(L, { pose: { aRx: 1.2, aRe: 1.2
 shot(43.17, 'C', null, L => { ziSet(); matsBauch(L, { pose: { aRx: 2.3, aRz: -.45, aRe: 2.35 } }); cara(mats, L.T, { expr: 'sad', mouth: 'grimace' }); freundRuecken(L, { aL: 2.9, aR: 1.2 }); FOGZ.set(1, .7 + L.k * .3, 'kk');
   cm([ZP.x + 6, 7, ZP.z + 5, ZP.x, -.5, ZP.z + 2.5, 44], [ZP.x + 5.4, 6.4, ZP.z + 4.6, ZP.x, -.5, ZP.z + 2.5, 42], L.k); }, [[.1, 'giggle_low', .8]]);
 // 35 «Denn er malt spiegelverkehrt» desde abajo: la garra del amigo dibuja rapidísima, letras al revés
-shot(44.4, 'R', null, L => { zuSet(); freundRuecken(L, { aL: 2.9, aR: 3.0, pose: { aRz: Math.sin(L.T * 18) * .25 } }); FOGZ.set(1, .5, 'kk'); cm([ZP.x + 3, -5.5, ZP.z + 5, ZP.x - .4, 0, ZP.z + .6, 42], [ZP.x + 2.4, -4.8, ZP.z + 4.2, ZP.x - .4, 0, ZP.z + .6, 40], L.k); }, [[.05, 'scribble_fast', 1]]);
+shot(44.4, 'R', null, L => { ziSet(); freundRuecken(L, { aL: 2.9, aR: 3.0, pose: { aRz: Math.sin(L.T * 18) * .25 } }); FOGZ.set(1, .5, 'kk'); cm([ZP.x + 2.6, 6.5, ZP.z + 3.2, ZP.x, -1, ZP.z + 1, 42], [ZP.x + 2.2, 5.8, ZP.z + 2.8, ZP.x, -1, ZP.z + 1, 40], L.k); }, [[.05, 'scribble_fast', 1]]);
 // 36 «schneller als ich normal.» Mats dibuja una raya lentísimo, con la lengua fuera; contador 1 contra 8
 shot(45.5, 'W', null, L => { ziSet(); matsBauch(L, { pose: { aRx: 1.3, aRe: 1.0, aRz: .1 + L.k * .2 } }); cara(mats, L.T, { expr: 'determined', mouth: 'grimace' }); freundRuecken(L); FOGZ.set(1, .9, 'kk');
   cm([ZP.x - 4, 5, ZP.z + 9, ZP.x, 1.5, ZP.z + 4.5, 40], [ZP.x - 3.4, 4.6, ZP.z + 8.2, ZP.x, 1.5, ZP.z + 4.5, 38], L.k); badge('red', '1 : 8', W / 2, H * .18, clamp((L.lt - .2) / .25)); }, [[.1, 'squeak_glass', .5], [.5, 'fail_horn', .5]]);
@@ -460,13 +461,13 @@ shot(61.93, 'Z', 'punch', L => { mbSet(); lie(mayorPJ, MBX - 8, 4.4, -2.5, 0, L,
 shot(63.17, 'W', null, L => { ziSet({ night: true }); matsBauch(L); cara(mats, L.T, { expr: 'worried' }); lie(freund, ZP.x + 1.5, -2.4, ZP.z + 3.4, 0, L, { aLx: 1.4, aRx: 1.4, aLe: 2.2, aRe: 2.2, lLx: 1.2, lRx: 1.2, lLk: 1.6, lRk: 1.6 }, PI / 2); freund.blob.visible = false; FOGZ.set(.6, 0);
   cm([ZP.x + 8, 7, ZP.z + 10, ZP.x, -.5, ZP.z + 3.4, 46], [ZP.x + 7, 6.4, ZP.z + 9, ZP.x, -.5, ZP.z + 3.4, 44], L.k); }, [[.1, 'clock_tick', .6], [.7, 'sigh', .5]]);
 // 51 «Stattdessen hauchte er von unten gegen das Eis» desde abajo: la cara de monstruo pegada al hielo, su aliento lo empaña
-shot(65.2, 'Z', null, L => { zuSet({ fill: 18 }); freundRuecken(L, { y: -1.3, aL: .5, aR: .5 }); FOGZ.set(easeOut(clamp(L.lt / 1)), 0); const h = hp(freund); cm([h.x + 2.4, h.y - 3.4, h.z + 2.6, h.x, h.y + .4, h.z, 42], [h.x + 2, h.y - 2.8, h.z + 2.2, h.x, h.y + .4, h.z, 40], L.k); }, [[.1, 'breath_out', 1], [.6, 'ice_creak', .5]]);
+shot(65.2, 'Z', null, L => { ziSet({ night: true }); freundRuecken(L, { y: -1.3, aL: .5, aR: .5 }); FOGZ.set(.45 * easeOut(clamp(L.lt / 1)), 0); FOGZ.visible = false; const h = hp(freund); cm([h.x + .8, 4.6, h.z + 1.6, h.x, h.y, h.z, 42], [h.x + .7, 4, h.z + 1.4, h.x, h.y, h.z, 40], L.k); breath(freund, L); }, [[.1, 'breath_out', 1], [.6, 'ice_creak', .5]]);
 // 52 «und schrieb ein einziges Wort.» una garra escribe en el vaho, letra a letra
 shot(66.86, 'S', null, L => { ziSet({ night: true }); freundRuecken(L, { aL: .5, aR: 3.0, pose: { aRz: Math.sin(L.T * 10) * .2 } }); FOGZ.set(1, L.k * .8, 'licht', false); cm([ZP.x + .5, 8, ZP.z + 1.4, ZP.x, 0, ZP.z, 40], [ZP.x + .4, 7.2, ZP.z + 1.2, ZP.x, 0, ZP.z, 38], L.k); }, [[.1, 'scribble_slow', 1]]);
 // 53 «Spiegelverkehrt,» desde abajo se ve al revés (THCIL)
-shot(67.94, 'R', null, L => { zuSet({ fill: 18 }); freundRuecken(L, { aL: .5, aR: 2.2 }); FOGZ.set(1, 1, 'licht', false); cm([ZP.x + .4, -6, ZP.z + 1.2, ZP.x, 0, ZP.z, 40], [ZP.x + .3, -5.2, ZP.z + 1, ZP.x, 0, ZP.z, 38], L.k); badge('tag', 'SPIEGELVERKEHRT', W / 2, H * .17, clamp((L.lt - .2) / .25), 1, .85); }, [[.1, 'whoosh_soft', .4]]);
+shot(67.94, 'R', null, L => { ziSet({ night: true }); freundRuecken(L, { aL: .5, aR: 2.2 }); FOGZ.set(1, 1, 'licht', true); cm([ZP.x + .4, 7, ZP.z + 1, ZP.x, 0, ZP.z, 40], [ZP.x + .3, 6.4, ZP.z + .9, ZP.x, 0, ZP.z, 38], L.k); badge('tag', 'SPIEGELVERKEHRT', W / 2, H * .17, clamp((L.lt - .2) / .25), 1, .85); }, [[.1, 'whoosh_soft', .4]]);
 // 54 «damit ich es lesen konnte.» Mats, linterna en mano, se acerca con los ojos muy abiertos
-shot(68.98, 'C', null, L => { ziSet({ night: true }); matsBauch(L, { pose: { headX: -.6 } }); cara(mats, L.T, { expr: 'gasp' }); FOGZ.set(1, 1, 'licht'); TL.intensity = 60; TL.position.copy(hp(mats)).add(V(0, 1, -2)); onFace(mats, 4.4, 1.6, .6, 40, L.k, 3.8); }, [[.1, 'gasp', .7]]);
+shot(68.98, 'C', null, L => { ziSet({ night: true }); matsBauch(L, { pose: { headX: -1.1 } }); cara(mats, L.T, { expr: 'gasp' }); FOGZ.set(1, 1, 'licht'); TL.intensity = 60; TL.position.copy(hp(mats)).add(V(0, 1, -2)); faceCamLying(mats, 3.2, -.2, L.k); }, [[.1, 'gasp', .7]]);
 // 55 «Licht.» cenital: LICHT escrito en el vaho; golpe de zoom
 shot(69.94, 'F', 'punch', L => { ziSet({ night: true }); FOGZ.set(1, 1, 'licht'); freundRuecken(L, { aL: .5, aR: .5 }); TL.intensity = 50; TL.position.set(ZP.x, 4, ZP.z + 2); cm([ZP.x, 6.4, ZP.z + .4, ZP.x, 0, ZP.z, 40], [ZP.x, 6.0, ZP.z + .3, ZP.x, 0, ZP.z, 38], L.k); badge('gold', 'LICHT', W / 2, H * .2, clamp((L.lt - .05) / .2)); }, [[0, 'hit_dark', .9]]);
 // 56 «Denn sobald der Schnee kam,» de noche, la Schneekanone con sus focos; operarios cargando
@@ -528,10 +529,10 @@ shot(90.39, 'I', null, L => { darkUnder({ fd: .006, fill: 26 }); put(mats, 0, UY
   const d = clamp(L.lt / .5); attach(DECKE, mats.spine, [0, lerp(3.2, .8, d), 0], [0, 0, 0], 1); geistStand(guenther, 1.6, UY, 27.4, -.6, L, 0, { up: .1, headX: .2 });
   actuar(guenther, 0, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.3, aRz: -.4, aLe: .5, aRe: .5, lean: .2 }]], { T: L.T }); onBody(mats, 11, .5, .12, 42, L.k, 10); }, [[.2, 'cloth_wrap', 1]]);
 // 74 «Unter dem Eis war kein Wasser.» plano general: calle seca bajo el techo de hielo; la luz gris baja de arriba
-shot(91.76, 'R', null, L => { utSet({ fd: .004 }); put(mats, 0, UY, 34, PI); attach(DECKE, mats.spine, [0, .8, 0], [0, 0, 0], 1); cara(mats, L.T, { expr: 'gasp' }); geistRing(L, V(0, UY, 40), 6, 8, 14, { up: 0, headX: 0, seed: 7 });
-  cm([10, UY + 4, 58, 0, UY + 12, 0, 54], [8, UY + 6, 54, 0, UY + 16, 0, 54], L.k); badge('cyan', 'KEIN WASSER', W / 2, H * .2, clamp((L.lt - .2) / .25)); }, [[.1, 'whoosh_soft', .5], [.4, 'drip', .6]]);
+shot(91.76, 'R', null, L => { utSet({ fd: .004 }); put(mats, 0, UY, 30, PI); attach(DECKE, mats.spine, [0, .8, 0], [0, 0, 0], 1); cara(mats, L.T, { expr: 'gasp' }); geistRing(L, V(0, UY, 40), 6, 8, 14, { up: 0, headX: 0, seed: 7 });
+  cm([10, UY + 4, 46, 0, UY + 12, 0, 54], [8, UY + 6, 44, 0, UY + 16, 0, 54], L.k); badge('cyan', 'KEIN WASSER', W / 2, H * .2, clamp((L.lt - .2) / .25)); }, [[.1, 'whoosh_soft', .5], [.4, 'drip', .6]]);
 // 75 «Da war eine Stadt.» grúa: la ciudad de abajo entera, con su Rathaus, faroles fríos y gente gris
-shot(92.98, 'Z', 'punch', L => { utSet({ fd: .003 }); geistRing(L, V(0, UY, 10), 16, 6, 40, { up: 0, headX: 0, walk: 1, seed: 9 }); cm([30, UY + 12, 60, 0, UY + 6, 0, 54], [36, UY + 26, 66, 0, UY + 4, -10, 56], L.k); }, [[0, 'impact_soft', .6], [.2, 'town_ambience', .6]]);
+shot(92.98, 'Z', 'punch', L => { utSet({ fd: .003 }); geistRing(L, V(0, UY, 10), 16, 6, 40, { up: 0, headX: 0, walk: 1, seed: 9 }); cm([26, UY + 12, 44, 0, UY + 6, 0, 54], [30, UY + 24, 46, 0, UY + 4, -10, 56], L.k); }, [[0, 'impact_soft', .6], [.2, 'town_ambience', .6]]);
 // 76 «Sie hatten Häuser.» fachadas con ventanas: Geister asomados, uno sacude una alfombra
 shot(93.85, 'W', null, L => { utSet({ fd: .003, c: V(-60, UY, 0) }); for (let i = 0; i < 3; i++) geistStand(GEIST[10 + i], -60 + 4, UY, -10 + i * 9, PI / 2, L, i, { up: 0, headX: 0 }); cm([-34, UY + 9, 10, -64, UY + 10, -2, 50], [-36, UY + 9, 6, -64, UY + 10, -2, 48], L.k); }, [[.1, 'door_creak', .5]]);
 // 77 «Sie hatten eine Schule.» el cartel SCHULE; niños-Geist con mochilas caminando en fila
@@ -610,7 +611,7 @@ shot(124.17, 'W', null, L => { utSet({ fd: .004 }); put(mats, 0, UY, 22, PI); at
 // 105 «Sie wollten nur eine Sache:» Günther levanta un dedo largo con garra
 shot(125.64, 'C', null, L => { utSet({ fd: .004 }); geistStand(guenther, 0, UY, 16, 0, L, 0, { up: 0, headX: 0 }); actuar(guenther, 0, [[0, { aRx: 2.2, aRz: -.1, aRe: 1.4, headX: .1 }]], { T: L.T }); onBody(guenther, 9, .3, .05, 40, L.k, 8, null, 3.8); }, [[.1, 'whoosh_soft', .4]]);
 // 106 «dass wir ein kleines Stück Eis frei lassen.» todos miran arriba a un trozo de techo por el que entra luz; EIN STÜCK EIS
-shot(126.8, 'S', null, L => { utSet({ fd: .004 }); geistRing(L, V(0, UY, 6), 12, 4, 12, { up: .5, headX: -.9, seed: 5 }); ULAMP.intensity = 450; ULAMP.position.set(0, -6, 6); cm([10, UY + 3, 30, 0, -6, 4, 56], [9, UY + 2.6, 28, 0, -4, 4, 56], L.k); badge('cyan', 'EIN STÜCK EIS', W / 2, H * .62, clamp((L.lt - .2) / .25)); }, [[.1, 'chime_soft', .6]]);
+shot(126.8, 'S', null, L => { utSet({ fd: .004 }); geistRing(L, V(0, UY, 6), 12, 4, 12, { up: .5, headX: -.9, seed: 5 }); ULAMP.intensity = 220; ULAMP.position.set(0, -8, 6); cm([10, UY + 3, 30, 0, -6, 4, 56], [9, UY + 2.6, 28, 0, -4, 4, 56], L.k); badge('cyan', 'EIN STÜCK EIS', W / 2, H * .62, clamp((L.lt - .2) / .25)); }, [[.1, 'chime_soft', .6]]);
 // 107 «Für das Licht.» un rayo de luz toca la cara de un niño-Geist, que cierra los ojos
 shot(128.27, 'F', null, L => { utSet({ fd: .004, fill: 6 }); const g = GEIST[3]; geistStand(g, 0, UY, 10, 0, L, 0, { up: .1, headX: -.5 }); TL.intensity = 150; TL.position.copy(hp(g)).add(V(0, 7, 2)); const h = hp(g); cm([h.x + .8, h.y + .3, h.z + 5.2, h.x, h.y + .7, h.z, 40], [h.x + .6, h.y + .3, h.z + 4.6, h.x, h.y + .7, h.z, 38], L.k); }, [[.05, 'shimmer', .8]]);
 // 108 «Also erzählte ich der ganzen Stadt, was ich gesehen hatte.» Mats subido a un banco en la plaza habla a la gente
@@ -693,7 +694,7 @@ shot(162.24, 'C', null, L => { towerSet(); const kt = [.4, .9, 1.4]; let d = 1; 
 // 135 «und rief, so laut ich konnte:» manos en la boca, gritando hacia arriba
 shot(164.06, 'S', null, L => { towerSet(); matsTop(L, { aLx: 2.0, aRx: 2.0, aLz: -.3, aRz: -.3, aLe: 2.0, aRe: 2.0, headX: -.6 }, 'shout'); const h = hp(mats); cm([h.x + 1.6, h.y + .2, h.z + 4.6, h.x, h.y + 1.2, h.z, 46], [h.x + 1.4, h.y + .2, h.z + 4, h.x, h.y + 1.2, h.z, 44], L.k); }, [[.1, 'shout_echo', .7]]);
 // 136 «Bitte.» primer plano con los brazos abiertos hacia arriba; golpe
-shot(164.71, 'Z', 'punch', L => { towerSet(); matsTop(L, { aLx: 2.9, aRx: 2.9, aLz: .4, aRz: .4, headX: -.7 }, 'shout'); cara(mats, L.T, { eyes: 'up', mouth: 'talk_wide' }); const h = hp(mats); cm([h.x + 1, h.y + 1, h.z + 5, h.x, h.y + 1.8, h.z, 46], [h.x + 1, h.y + 1.2, h.z + 4.4, h.x, h.y + 2, h.z, 44], L.k); badge('cyan', 'BITTE', W / 2, H * .2, clamp((L.lt - .02) / .15)); }, [[0, 'echo_please', .6]]);
+shot(164.71, 'Z', 'punch', L => { towerSet(); matsTop(L, { aLx: 2.9, aRx: 2.9, aLz: .4, aRz: .4, headX: -.7 }, 'shout'); cara(mats, L.T, { eyes: 'up', mouth: 'talk_wide' }); const h = hp(mats); cm([h.x + 1, h.y + .9, h.z + 5.2, h.x, h.y + .5, h.z, 46], [h.x + 1, h.y + 1, h.z + 4.6, h.x, h.y + .6, h.z, 44], L.k); badge('cyan', 'BITTE', W / 2, H * .2, clamp((L.lt - .02) / .15)); }, [[0, 'echo_please', .6]]);
 // 137 «Plötzlich bohrte sich von oben etwas durch das Grau.» una barrena de acero atraviesa el techo girando; caen esquirlas
 shot(165.14, 'F', null, L => { towerSet(); const k = clamp(L.lt / 1.6); HIM.DR.visible = true; HIM.DR.position.y = lerp(3.5, -1.5, k); HIM.DR.rotation.y = L.T * 18; HIM.setHole(k > .7 ? 1.5 : 0); shards(V(HC.x, HOLEY - .5, HC.z), L, .8, 12, .4);
   matsTop(L, { ...GEST.recoil, headX: -.7 }, 'shock'); cm([TOP.x + 5, TOP.y + 1.5, TOP.z + 9, HC.x, HOLEY - 1, HC.z, 52], [TOP.x + 4.4, TOP.y + 1.8, TOP.z + 8, HC.x, HOLEY - 1, HC.z, 50], L.k); }, [[.05, 'drill_ice', 1], [.9, 'ice_crack', .9]]);

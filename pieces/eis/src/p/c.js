@@ -45,10 +45,10 @@ shot(90.39, 'I', null, L => { darkUnder({ fd: .006, fill: 26 }); put(mats, 0, UY
   const d = clamp(L.lt / .5); attach(DECKE, mats.spine, [0, lerp(3.2, .8, d), 0], [0, 0, 0], 1); geistStand(guenther, 1.6, UY, 27.4, -.6, L, 0, { up: .1, headX: .2 });
   actuar(guenther, 0, [[0, { aLx: 1.3, aRx: 1.3, aLz: -.3, aRz: -.4, aLe: .5, aRe: .5, lean: .2 }]], { T: L.T }); onBody(mats, 11, .5, .12, 42, L.k, 10); }, [[.2, 'cloth_wrap', 1]]);
 // 74 «Unter dem Eis war kein Wasser.» plano general: calle seca bajo el techo de hielo; la luz gris baja de arriba
-shot(91.76, 'R', null, L => { utSet({ fd: .004 }); put(mats, 0, UY, 34, PI); attach(DECKE, mats.spine, [0, .8, 0], [0, 0, 0], 1); cara(mats, L.T, { expr: 'gasp' }); geistRing(L, V(0, UY, 40), 6, 8, 14, { up: 0, headX: 0, seed: 7 });
-  cm([10, UY + 4, 58, 0, UY + 12, 0, 54], [8, UY + 6, 54, 0, UY + 16, 0, 54], L.k); badge('cyan', 'KEIN WASSER', W / 2, H * .2, clamp((L.lt - .2) / .25)); }, [[.1, 'whoosh_soft', .5], [.4, 'drip', .6]]);
+shot(91.76, 'R', null, L => { utSet({ fd: .004 }); put(mats, 0, UY, 30, PI); attach(DECKE, mats.spine, [0, .8, 0], [0, 0, 0], 1); cara(mats, L.T, { expr: 'gasp' }); geistRing(L, V(0, UY, 40), 6, 8, 14, { up: 0, headX: 0, seed: 7 });
+  cm([10, UY + 4, 46, 0, UY + 12, 0, 54], [8, UY + 6, 44, 0, UY + 16, 0, 54], L.k); badge('cyan', 'KEIN WASSER', W / 2, H * .2, clamp((L.lt - .2) / .25)); }, [[.1, 'whoosh_soft', .5], [.4, 'drip', .6]]);
 // 75 «Da war eine Stadt.» grúa: la ciudad de abajo entera, con su Rathaus, faroles fríos y gente gris
-shot(92.98, 'Z', 'punch', L => { utSet({ fd: .003 }); geistRing(L, V(0, UY, 10), 16, 6, 40, { up: 0, headX: 0, walk: 1, seed: 9 }); cm([30, UY + 12, 60, 0, UY + 6, 0, 54], [36, UY + 26, 66, 0, UY + 4, -10, 56], L.k); }, [[0, 'impact_soft', .6], [.2, 'town_ambience', .6]]);
+shot(92.98, 'Z', 'punch', L => { utSet({ fd: .003 }); geistRing(L, V(0, UY, 10), 16, 6, 40, { up: 0, headX: 0, walk: 1, seed: 9 }); cm([26, UY + 12, 44, 0, UY + 6, 0, 54], [30, UY + 24, 46, 0, UY + 4, -10, 56], L.k); }, [[0, 'impact_soft', .6], [.2, 'town_ambience', .6]]);
 // 76 «Sie hatten Häuser.» fachadas con ventanas: Geister asomados, uno sacude una alfombra
 shot(93.85, 'W', null, L => { utSet({ fd: .003, c: V(-60, UY, 0) }); for (let i = 0; i < 3; i++) geistStand(GEIST[10 + i], -60 + 4, UY, -10 + i * 9, PI / 2, L, i, { up: 0, headX: 0 }); cm([-34, UY + 9, 10, -64, UY + 10, -2, 50], [-36, UY + 9, 6, -64, UY + 10, -2, 48], L.k); }, [[.1, 'door_creak', .5]]);
 // 77 «Sie hatten eine Schule.» el cartel SCHULE; niños-Geist con mochilas caminando en fila

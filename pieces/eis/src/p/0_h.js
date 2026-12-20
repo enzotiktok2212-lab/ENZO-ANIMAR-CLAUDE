@@ -38,3 +38,5 @@ function snowUpTo(n, L) { STREIF.forEach((s, i) => { const k = clamp(n - i); s.v
 const SNOWGM = mat(0xffffff, { map: (() => { const t = snowT(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(160, 160); return t; })(), roughness: .92 });
 // Herr Wamsler con su barriga (rebote de barriga al moverse)
 function bellyBounce(c, L, k = 1) { c.spine.children[1] && (c.spine.children[1].scale.y = 1 + Math.sin(L.T * 14) * .04 * k); }
+// cámara delante de la cara de alguien tumbado (sigue la dirección cuello→cabeza)
+function faceCamLying(c, d = 3.4, up = .7, k = 0, fov = 42) { c.root.updateMatrixWorld(true); const h = hp(c), r = c.root.position.clone(); const dir = h.clone().sub(r); dir.y = 0; dir.normalize(); const p = h.clone().addScaledVector(dir, d * (1 - .1 * k)); p.y += up; cam([p.x, p.y, p.z], [h.x, h.y - .2, h.z], fov); }
