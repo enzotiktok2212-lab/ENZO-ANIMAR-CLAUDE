@@ -33,7 +33,7 @@ const mayorCoat = sp => { box(2.14, 2.08, 1.18, mat(0x141418, { roughness: .6 })
 const pajama = sp => { box(2.1, 2.06, 1.12, M(stripesT('#8ab8e8', '#f4f8ff', 8), .9), .14, sp, 0, 1.0, -.02); };
 
 // ---------- accesorios ----------
-const pompomBeanie = (col, col2 = 0xffffff) => o => { const m = M(knitT(hex(col), hex(col2))); const b = sphere(.8, m, o.head, 0, 1.12, -.04, 18, 10); b.scale.y = .82; box(1.64, .36, 1.52, mat(col, { roughness: 1 }), .15, o.head, 0, .92, -.04); sphere(.32, mat(col2, { roughness: 1 }), o.head, 0, 1.86, -.06, 10, 8); };
+const pompomBeanie = (col, col2 = 0xffffff) => o => { const m = M(knitT(hex(col), hex(col2))); const b = sphere(.8, m, o.head, 0, 1.3, -.06, 18, 10); b.scale.y = .8; box(1.62, .32, 1.5, mat(col, { roughness: 1 }), .15, o.head, 0, 1.14, -.06); sphere(.32, mat(col2, { roughness: 1 }), o.head, 0, 2.02, -.08, 10, 8); };
 const paperHat = o => { const w = mat(0xffffff, { roughness: .8 }); const c = box(1.5, .7, 1.1, w, .05, o.head, 0, 1.45, 0); box(1.52, .14, 1.12, mat(0xc81a2a), .02, o.head, 0, 1.18, 0); };
 const nightcap = o => { const g = new THREE.Group(); g.position.set(0, 1.12, -.05); o.head.add(g); const c = new THREE.Mesh(new THREE.ConeGeometry(.8, 2.2, 16), M(stripesT('#8ab8e8', '#ffffff', 6))); c.position.set(0, .8, -.4); c.rotation.x = -.6; g.add(c); sphere(.24, mat(0xffffff, { roughness: 1 }), g, 0, 1.5, -1.2, 10, 8); g.visible = false; o.props.cap = g; };
 const hat = o => { const g = new THREE.Group(); o.head.add(g); topHat(g); o.props.hat = g; };

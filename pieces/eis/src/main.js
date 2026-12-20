@@ -82,7 +82,7 @@ const LETZT = (() => { const g = new THREE.Group(); ST.g.add(g); const r = 7;
 const FOGP = fogPad(ST.g, 8); FOGP.position.set(0, .09, 0); FOGP.visible = false;
 // ===== ABAJO: la ciudad bajo el hielo (misma plaza, gris-azul, sin sol) =====
 const XM2 = { ...XM, roof: mat(0xb8c4d0, { roughness: .9 }) };
-const UT = await marktplatz(scene, STX, XM2); UT.g.position.y = UY; UT.GL.visible = false; UT.BU.g.visible = false; (UT.BR.g || UT.BR).visible = false;
+const UT = await marktplatz(scene, STX, XM2); UT.g.position.y = UY; UT.GL.visible = false; UT.ST.forEach(s => s.visible = false); UT.BU.g.visible = false; (UT.BR.g || UT.BR).visible = false;
 UT.g.children.forEach(o => { if (o.geometry?.type === 'RingGeometry') o.visible = false; }); UT.g.traverse(o => { if (o.userData?.leaves) o.parent.visible = false; });
 UT.g.children[0].material = mat(0x3a5470, { roughness: .3, map: (() => { const t = frostT(21, 'rgba(120,150,180,1)'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120, 120); return t; })() });
 const UMETZ = metzgerei(UT.g, 58.2, 8, -PI / 2, 'METZGEREI'); const USCHULE = (() => { const s = textPlane(12, 2, 960, 160, (c, w, h) => { c.fillStyle = '#3a4a5e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c8d4e0'; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'SCHULE', w / 2, h / 2 + 4, 100, '#e8eef4'); }); s.position.set(-58.1, 11, -20); s.rotation.y = PI / 2; UT.g.add(s); return s; })();
