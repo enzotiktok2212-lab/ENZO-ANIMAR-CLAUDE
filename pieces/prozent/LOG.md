@@ -1,0 +1,3 @@
+# prozent — registro
+- 19-12-2026: referencia (inglés, 127,9 s, 168 planos, media 0,76 s): academia de poderes, el protagonista solo usa el 1 % («Lucky»), hermana con cartel, apuesta con Falk (dragón de fuego), torneo, 2 %, el director lo expulsa, 5 % → 10 % → 50 % (cliffhanger). `analisis.md`, `transcripcion_referencia.txt`.
+- 19-12-2026: guion v1 `skript.txt` (565 palabras ≈ 2:10), `skript_es.txt`, `skript_elevenlabs.txt` (v3, números en letra, etiquetas de tono). Cambios: Blake→Falk, hermana 6 años («BRUDA»), palomitas→Brezel, rayos→lanzas de hielo, mochila 1 año, 2,10 m. Espera: aprobación del guion y voz de ElevenLabs. Motor previsto: `pieces/weihnacht/` (último terminado).
