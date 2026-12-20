@@ -4,8 +4,13 @@ Remake de uma referência em espanhol (84 s, 1080×1920, 30 fps) mandada pelo us
 Transcrição em `referencia/transcricao-es.txt`.
 
 **Formato novo:** ranking regressivo (5.º → 1.º, com o "menos" antes) sobre um **mapa 3D da América Latina**,
-mas com **o estilo das séries «Onde você vai nascer» / «Nascer em… não é tão ruim»**: personagens chibi,
-cenários detalhados, ação em cada plano, efeitos e música alegre.
+mas com **o estilo de «Sobrenomes» e «Onde você vai nascer»** (pedido do usuário, 2026-12-20):
+- de «Onde você vai nascer» (`pieces/onde-favela/`): globo da série com alfinete, pílula no alto, cartões tipo
+  "Bilhete pra vida", grades de bonequinhos, legendas karaokê em Lilita One, vetor limpo com contorno;
+- de «Sobrenomes» (`pieces/sobrenomes-5/`, corpo `s5-body.js`; versão mais nova do mesmo motor em `pieces/por-que-bumbum/`):
+  personagens de altura humana com braços contínuos e física, cenários detalhados, corte a cada ~1,5–2 s com transição,
+  música alegre, SFX discretos.
+- Mapa: Natural Earth 1:50m (domínio público) das Américas em `geo/americas50.json`, desenhado com o d3-geo da série.
 
 ## Estrutura da referência (mantida)
 
