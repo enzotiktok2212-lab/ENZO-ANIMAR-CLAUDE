@@ -162,6 +162,18 @@ P_('pmFinal', '2,9', UI + 'ui-select', 0.0, -20); P_('pmFinal', 'mais', UI + 'ui
 for k in range(3): P_('pmFinal', 'Comenta', NA + 'notification-ping-2', 0.25 + k * 0.25, -22)
 S_(NA + 'success-confirmation', DUR - 0.9, -20)
 
+# ---------------------------------------------------------------- energy: a punch on the strong hit words, a whoosh on every entrance
+HITSND = [I + 'punch-impact-dry', I + 'soft-thud-impact', I + 'deep-tom-drum-hit']; ENTSND = {'drop': C + 'boing-jump-short', 'slide': WH + 'quick-swipe-transition', 'spring': C + 'cartoon-boing-short'}
+for k_, h in enumerate(meta.get('hits', [])):
+    if h['k'] < 3 or any(abs(h['t'] - x) < 0.12 for x in SCENE_T): continue
+    place(HITSND[k_ % 3], h['t'], -24, dur=0.6, fade_out=0.15)
+for e in meta.get('entries', []):
+    if e.get('kind') in ENTSND and not any(abs(e['t'] + 0.2 - x) < 0.15 for x in SCENE_T): place(ENTSND[e['kind']], e['t'] + 0.2, -26, dur=0.6, fade_out=0.15)
+# the new hook (show stage, stadium, vault, press room)
+bed(L + 'crowd-chatter-walla', 0.0, B('pmSegredo'), -30)
+P_('mArgNo', 'Argentina', NA + 'error-buzz', 0.0, -18); P_('pmPodioPerto', 'perto', CS + 'paparazzi-shutters-short', 0.0, -26, dur=0.8)
+P_('pmSegredo', 'governo', CS + 'paparazzi-camera-flashes', 0.0, -26, dur=1.2, fade_out=0.3)
+
 # ---------------------------------------------------------------- transitions: EVERY transition gets its own sound
 # (the hard cuts inside a name stay dry, so the transitions read as chapter marks). One family per type, never the
 # same recording on two transitions in a row, its loudest moment on the cut.

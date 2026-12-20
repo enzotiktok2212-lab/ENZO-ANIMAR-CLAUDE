@@ -11,3 +11,8 @@
 - Capa: tools/cover_pmg.mjs (Bowlby One, Brasil escuro com «?» e medalha 1, argentino espantado, drag queen comemorando).
 - Export: frames com plugins/animate export.mjs (--no-mux); o passo de stems travou → renders/audio.wav (trilha) usado como stem-music;
   tools/mix_dynamic.py (−14 LUFS) → renders/mix.wav; vídeo com ffmpeg (frames + mix). Final: 118,0 s, cópia em episodios/pais-mais-gay/.
+- 2026-12-20 v2 (usuário: o gancho «muito simples», falta movimento, zooms, dinamismo e música de fundo): src/pmg-hook.js (gancho novo:
+  palco de show com holofotes, telão de LED, névoa e plateia; 6 concorrentes com bandeiras; «NÃO» vermelho na Argentina; pódio num estádio
+  com flashes; cofre escuro com pasta CONFIDENCIAL; coletiva de imprensa com microfones e flashes) + palavras de impacto em todas as ações
+  (soco de câmera, tremor, pulo) e entradas dos personagens; src/pmg-cam.js (zoom de impacto em cada corte, empurrão contínuo, giro leve);
+  música mais alta (mix_dynamic 2 −4 4) e sem a parte só de pad no final; som: golpes nos impactos e nas entradas.
