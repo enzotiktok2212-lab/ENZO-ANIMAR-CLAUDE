@@ -13,7 +13,7 @@ import { marktplatz, omaKueche, LITWIN } from './xwelt.js';
 import { klasse, buch, taschenlampe, tasse, UPD } from './sowelt.js';
 import { UPD as UPD2, blink, SNOW, tanne, snowT } from './wewelt.js';
 import { makeKind, makeElter } from './wevolk.js';
-import { UPDE, iceMat, murk, tintUnder, frostT, crackT, fogPad, metzgerei, schneekanone, bootshaus, kirchturm, himmelDecke, zimmer, schneehaufen, schneeDecke, schaufel, angel, eisbohrer, decke, entchen, postkarte, badewanne, fussball, tafel } from './eiswelt.js';
+import { platzDeko, UPDE, iceMat, murk, tintUnder, frostT, crackT, fogPad, metzgerei, schneekanone, bootshaus, kirchturm, himmelDecke, zimmer, schneehaufen, schneeDecke, schaufel, angel, eisbohrer, decke, entchen, postkarte, badewanne, fussball, tafel } from './eiswelt.js';
 import { makeMats, makeFreund, makeHilde, makeGuenther, makeWamsler, makeDuerr, makeMayor, makeMayorPJ, makeLehrerin, makeMaedchen, makeGeist } from './eisvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
@@ -64,7 +64,7 @@ const WINT = new THREE.Group(); ST.g.add(WINT);
 [[-58, -48], [58, -48], [-58, 50], [58, 50]].forEach(([x, z], i) => tanne(WINT, x, z, 1.4, 60 + i, { deco: false, tilt: 0 }));
 for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, z = 50 - (i >> 1) * 5.6; const d = sphere(1, SNOW, WINT, s * 58.6, 0, z, 12, 8); d.scale.set(2 + (i % 3), .9 + (i % 2) * .4, 2.2); }
 for (let i = 0; i < 22; i++) { const x = -55 + i * 5.2; const d = sphere(1, SNOW, WINT, x, 0, 56.5, 12, 8); d.scale.set(2.4, .8 + (i % 3) * .3, 1.6); }
-const MURK = murk(ST.g, 2400, -12, .3);
+const MURK = murk(ST.g, 2400, -12, .3); const DEKO = platzDeko(ST.g);
 // la grieta con forma de Herr Wamsler en mitad de la plaza
 const RISS = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ map: crackT(7), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); RISS.rotation.x = -PI / 2; RISS.position.set(6, .08, 16); RISS.userData.noAO = true; ST.g.add(RISS);
 const METZ = metzgerei(ST.g, 58.2, 8, -PI / 2);
@@ -86,7 +86,7 @@ const UT = await marktplatz(scene, STX, XM2); UT.g.position.y = UY; UT.GL.visibl
 UT.g.children.forEach(o => { if (o.geometry?.type === 'RingGeometry') o.visible = false; }); UT.g.traverse(o => { if (o.userData?.leaves) o.parent.visible = false; });
 UT.g.children[0].material = mat(0x3a5470, { roughness: .3, map: (() => { const t = frostT(21, 'rgba(120,150,180,1)'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120, 120); return t; })() });
 const UMETZ = metzgerei(UT.g, 58.2, 8, -PI / 2, 'METZGEREI'); const USCHULE = (() => { const s = textPlane(12, 2, 960, 160, (c, w, h) => { c.fillStyle = '#3a4a5e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c8d4e0'; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); txt(c, 'SCHULE', w / 2, h / 2 + 4, 100, '#e8eef4'); }); s.position.set(-58.1, 11, -20); s.rotation.y = PI / 2; UT.g.add(s); return s; })();
-tintUnder(UT.g, .6, .72);
+platzDeko(UT.g, true); tintUnder(UT.g, .6, .72);
 const ULAMP = new THREE.PointLight(0x9ac0ff, 0, 90, 1.2); scene.add(ULAMP);
 // ===== interiores =====
 const BH = (() => { const g = new THREE.Group(); scene.add(g); g.position.x = BHX; const lake = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), iceMat({ rep: 60, opacity: 1 })); lake.material.transparent = false; lake.rotation.x = -PI / 2; lake.receiveShadow = true; g.add(lake);
@@ -141,14 +141,14 @@ const winLit = k => LITWIN.forEach(m => m.emissiveIntensity = k);
 // día gris de invierno: cielo encapotado gris (las nubes NO se mueven), luz suave y fría, nieve fina, niebla de profundidad
 function day(o = {}) { MODE = 'day'; NUBEN.group.visible = true; renderer.toneMappingExposure = o.exp ?? .98; setSky([.5, .54, .6], [.66, .7, .75], [.84, .86, .88]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = o.cloud ?? 1; sky.sky.material.uniforms.starK.value = 0;
   hemi.intensity = 1.2; hemi.color.setRGB(.88, .92, 1); hemi.groundColor.setRGB(.7, .76, .86); sun.intensity = 1.6; sun.color.setRGB(1, .94, .86); rim.intensity = 1.4; rim.color.setRGB(.86, .92, 1);
-  scene.fog.color.setRGB(.8, .83, .87); scene.fog.density = .0018; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; setEnv(o.env ?? 'day', .55); SNOWK = o.snow ?? .45; winLit(.2); BIRDSON = 0; MURK.visible = true; }
+  scene.fog.color.setRGB(.8, .83, .87); scene.fog.density = .0009; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = 0; setEnv(o.env ?? 'day', .55); SNOWK = o.snow ?? .45; winLit(.2); BIRDSON = 0; MURK.visible = true; }
 function dusk(o = {}) { day({ env: 'eve', ...o }); sun.color.setRGB(1, .62, .4); sun.intensity = 1.5; setSky([.24, .26, .44], [.62, .5, .6], [.9, .66, .52]); hemi.color.setRGB(.84, .78, .88); hemi.intensity = .95; scene.fog.color.setRGB(.66, .6, .68); rim.color.setRGB(1, .66, .46); winLit(1.1); }
 function night(fill = 40, o = {}) { MODE = 'night'; NUBEN.group.visible = false; renderer.toneMappingExposure = 1.06; setSky([.03, .05, .14], [.07, .1, .24], [.18, .2, .34]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 0; sky.moon.visible = false; hemi.intensity = 1.0; hemi.color.setRGB(.6, .7, 1); hemi.groundColor.setRGB(.4, .44, .58); sun.intensity = 1.0; sun.color.setRGB(.7, .8, 1); rim.intensity = 1.7; rim.color.setRGB(1, .82, .6);
   scene.fog.color.setRGB(.1, .12, .22); scene.fog.density = .0014; bloom.strength = .3; bloom.threshold = .8; FILL.intensity = fill; FILL.color.setRGB(1, .86, .66); BIRDSON = 0; setEnv('night', .4); winLit(1.6); SNOWK = o.snow ?? .5; MURK.visible = true; }
 // bajo el hielo: luz gris-azul que baja difusa por el techo de hielo, niebla azul densa, sin sol
 function under(o = {}) { MODE = 'under'; NUBEN.group.visible = false; renderer.toneMappingExposure = o.exp ?? .95; setSky([.5, .54, .6], [.6, .64, .7], [.7, .72, .76]); sky.sky.material.uniforms.cloud.value = .6; sky.sky.material.uniforms.starK.value = 0; sky.moon.visible = false;
   hemi.intensity = o.h ?? 1.15; hemi.color.setRGB(.74, .84, 1); hemi.groundColor.setRGB(.3, .38, .5); sun.intensity = o.sun ?? .7; sun.color.setRGB(.8, .9, 1); rim.intensity = 1.6; rim.color.setRGB(.7, .86, 1);
-  scene.fog.color.setRGB(...(o.fog ?? [.28, .38, .5])); scene.fog.density = o.fd ?? .007; bloom.strength = .2; bloom.threshold = .85; FILL.intensity = o.fill ?? 26; FILL.color.setRGB(.78, .88, 1); setEnv('forest', .35); SNOWK = 0; winLit(.3); BIRDSON = 0; MURK.visible = false; ICEUNDER.visible = true; }
+  scene.fog.color.setRGB(...(o.fog ?? [.28, .38, .5])); scene.fog.density = o.fd ?? .0035; bloom.strength = .2; bloom.threshold = .85; FILL.intensity = o.fill ?? 26; FILL.color.setRGB(.78, .88, 1); setEnv('forest', .35); SNOWK = 0; winLit(.3); BIRDSON = 0; MURK.visible = false; ICEUNDER.visible = true; }
 function inside(h = 1.0, fill = 50, env = 'fire') { MODE = 'in'; NUBEN.group.visible = false; renderer.toneMappingExposure = .95; hemi.intensity = h; hemi.color.setRGB(1, .95, .88); hemi.groundColor.setRGB(.55, .46, .4); sun.intensity = 0; rim.intensity = .6; bloom.strength = .22; bloom.threshold = .86; scene.fog.density = .0002; FILL.intensity = fill; BIRDSON = 0; setEnv(env, .5); SNOWK = 0; }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
@@ -279,7 +279,7 @@ let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
   hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces(); for (const u of UPD) u(T); for (const u of UPD2) u(T); for (const u of UPDE) u(T); blink(T);
-  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.max(bloom.strength, .22); bloom.threshold = .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
+  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.min(bloom.strength, .14); bloom.threshold = .92; ao.enabled = QS.get('ao') !== '0'; DOF = 0; grade.uniforms.sharp.value = .7; }
   if (GRAY) grade.uniforms.sat.value = GRAY;
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
   if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e)); }
@@ -295,7 +295,7 @@ function renderShot(i, T, tr, a) {
   AIR.update(T, ctr, MODE === 'night' ? 'noche' : 'polvo', MODE === 'in' ? .3 : .25); SNOWF.update(T, ctr, 'nieve', SNOWK);
   if (BIRDS.update) BIRDS.update(T, camera.position.clone().addScaledVector(dir, 60).add(V(0, 25, 0)), (MODE === 'day') && BIRDSON ? 1 : 0);
   sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
-  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
+  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && DOF > 0 && QS.get('dof') !== '0'; }
   composer.render(); BLUR = 0;
 }
 let BLUR = 0;

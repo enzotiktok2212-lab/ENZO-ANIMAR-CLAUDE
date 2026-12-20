@@ -5,7 +5,7 @@
 // Herr Wamsler (Metzger): enorme barriga, delantal de rayas rojas, gorro de papel, bigote castaño. El Metzger de abajo: spindeldürr.
 // Bürgermeister: abrigo negro, banda dorada, chistera (y gorro de dormir). Lehrerin: chaqueta de punto turquesa, moño castaño, gafas.
 // Das Mädchen von oben: mono de nieve rojo, gorro blanco, trenzas rubias.
-import { THREE, mat, box, cyl, sphere, canvasTex } from './engine.js';
+import { THREE, mat, box, cyl, sphere, canvasTex, outline } from './engine.js';
 import { mk, hairS, glasses, mustache, topHat } from './props.js';
 import { beanie, earmuffs, scarf } from './wevolk.js';
 
@@ -50,6 +50,10 @@ export function monsterFace(o, teeth = true) { const g = new THREE.Group(); g.po
   const mo = new THREE.Mesh(new THREE.PlaneGeometry(.52, teeth ? .2 : .1), SOCK); mo.position.set(0, -.28, .002); g.add(mo);
   if (teeth) for (let i = 0; i < 6; i++) { const tt = new THREE.Mesh(new THREE.ConeGeometry(.035, .09, 3), new THREE.MeshBasicMaterial({ color: 0xe8eef0 })); tt.rotation.z = (i % 2 ? 0 : Math.PI); tt.position.set(-.21 + i * .084, i % 2 ? -.215 : -.345, .006); g.add(tt); }
   o.face.visible = false; o.props.monster = g; return g; }
+const CLAW = mat(0x1a2230, { roughness: .4 });
+export function geistShape(o, k = 1) { const t0 = o.spine.children[0]; t0.scale.set(.82, 1.12, .86); o.neck.position.y = 2.05 + .55 * k; cyl(.28, .34, .7 * k, o.head.children[0].material, 8, o.neck, 0, -.3 * k, 0);
+  o.head.scale.set(.92, 1.22, .95); for (const a of [o.aL, o.aR]) { a.sh.scale.set(.78, 1.3, .8); a.el.scale.set(.85, 1.5, .85); for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.08, .55, 5), CLAW); c.position.set(-.25 + i * .25, -.62, .2); c.rotation.x = -.35; a.hand.add(c); } }
+  for (const l of [o.lL, o.lR]) { l.hp.scale.set(.72, 1.08, .78); l.kn.scale.set(.75, 1, .8); } }
 const longArms = o => { for (const a of [o.aL, o.aR]) { a.el.scale.y = 1.35; a.hand.scale.setScalar(1.25); } };
 const rags = col => sp => { box(2.1, 2.06, 1.12, M(canvasTex(64, 64, (c, w, h) => { c.fillStyle = hex(col); c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(i * 8, h); c.lineTo(i * 8 + 4, h - 10 - (i * 7) % 14); c.lineTo(i * 8 + 8, h); c.fill(); } c.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 6; i++) c.fillRect((i * 17) % w, (i * 23) % h, 9, 3); }), .95), .14, sp, 0, 1.0, -.02);
   for (let i = 0; i < 4; i++) { const f = box(.4, .5, .08, mat(col, { roughness: 1 }), .02, sp, -.75 + i * .5, -.18, .52); f.rotation.z = (i % 2 ? .3 : -.3); } };
@@ -59,16 +63,16 @@ const thin = o => { const t = o.spine.children[0]; t.scale.x = .62; for (const a
 export function makeMats(scene) { const o = mk(scene, S({ seed: 9901, scale: .82, skin: 0xf6d6c0, shirt: 0x2a6a3a, shirt2: 0x2a6a3a, cuffs: 0x1a4a28, pants: 0x3a3e4a, shoes: 0x5a3a22, sole: 0x2a1a10, gloves: 0xd8202a,
   hair: 0x6a3a1e, hairBuild: hairS(0x6a3a1e, 'swoop'), torsoDetail: parka(0x2a6a3a), face: { iris: '#5a8a4a', browColor: '#5a321a', blush: 1.1, freckles: 1 } }), [pompomBeanie(0xff8a1a, 0xfff4e0)]); scarf(o, 0xf2b81a, 0xd8901a); return o; }
 export function makeFreund(scene) { const o = mk(scene, S({ seed: 9902, scale: .82, skin: 0x96b0c6, shirt: 0x7a8ea8, shirt2: 0x7a8ea8, cuffs: 0x6a7e98, pants: 0x5a6a80, shoes: 0xdce4ee, sole: 0xb8c4d0,
-  hair: 0xe4eef8, hairBuild: hairS(0xe4eef8, 'fringe'), torsoDetail: hoodieG(0x6a7e98), face: { iris: '#8ab0d0', browColor: '#c8d8e8', blush: .15 } }), []); glow(o, .08, 0x4a7aa8); monsterFace(o, false); longArms(o); return o; }
+  hair: 0xe4eef8, hairBuild: hairS(0xe4eef8, 'fringe'), torsoDetail: hoodieG(0x6a7e98), face: { iris: '#8ab0d0', browColor: '#c8d8e8', blush: .15 } }), []); glow(o, .08, 0x4a7aa8); monsterFace(o, false); geistShape(o, .7); outline(o.root, 4.2, 0x02060c); return o; }
 export function makeHilde(scene) { return mk(scene, S({ seed: 9903, scale: .92, skin: 0xf4d0b8, shirt: 0x8a5aa8, shirt2: 0x8a5aa8, cuffs: 0x6a3a88, pants: 0x3a3a4a, shoes: 0x2a2a2a, hair: 0xeeeef2, hairBuild: hairS(0xeeeef2, 'plain'), skirt: 0x4a3a5a,
   torsoDetail: woolCoat(0x8a5aa8), face: { iris: '#5a6a7a', browColor: '#c8c8cc', blush: .8, lips: '#b8606a' } }), [bun(0xeeeef2), o => glasses(o.head), o => scarf(o, 0xd8202a, 0xffffff), stick]); }
 export function makeGuenther(scene) { const o = mk(scene, S({ seed: 9904, scale: .94, skin: 0x8ea8be, shirt: 0x6a7a90, shirt2: 0x6a7a90, cuffs: 0x5a6a80, pants: 0x4a5668, shoes: 0x3a4250, hair: 0xe8eef4, hairBuild: hairS(0xe8eef4, 'bald'),
-  torsoDetail: cardigan(0x6a7a90, 0xc8d4e0), face: { iris: '#7a9ab8', browColor: '#e0e8f0', blush: .1 } }), [o => mustache(o.head, 0xe8eef4)]); glow(o, .07, 0x4a7aa8); monsterFace(o, true); longArms(o); return o; }
+  torsoDetail: cardigan(0x6a7a90, 0xc8d4e0), face: { iris: '#7a9ab8', browColor: '#e0e8f0', blush: .1 } }), [o => mustache(o.head, 0xe8eef4)]); glow(o, .07, 0x4a7aa8); monsterFace(o, true); geistShape(o, .8); outline(o.root, 4.2, 0x02060c); return o; }
 export function makeWamsler(scene) { const o = mk(scene, S({ seed: 9905, scale: 1.12, skin: 0xf2b894, shirt: 0xfafafa, shirt2: 0xfafafa, cuffs: 0xfafafa, pants: 0x3a3a4a, shoes: 0x1a1a1a, hair: 0x5a3a22, hairBuild: hairS(0x5a3a22, 'bald'),
   torsoDetail: apronStr(1.25), face: { iris: '#3a2a1a', browColor: '#4a2a14', blush: 1.2 } }), [paperHat, o => mustache(o.head, 0x5a3a22)]);
   for (const a of [o.aL, o.aR]) a.sh.position.x *= 1.32; for (const l of [o.lL, o.lR]) { l.hp.position.x *= 1.25; l.hp.scale.set(1.25, 1, 1.2); } return o; }
 export function makeDuerr(scene) { const o = mk(scene, S({ seed: 9906, scale: 1.08, skin: 0x8ea8be, shirt: 0xd8e0ea, shirt2: 0xd8e0ea, cuffs: 0xd8e0ea, pants: 0x4a5668, shoes: 0x2a3240, hair: 0xb8c8d8, hairBuild: hairS(0xb8c8d8, 'bald'),
-  torsoDetail: apronStr(0), face: { iris: '#7a9ab8', browColor: '#a8b8c8', blush: .05 } }), [paperHat, o => mustache(o.head, 0xb8c8d8)]); thin(o); glow(o, .07, 0x4a7aa8); monsterFace(o, true); return o; }
+  torsoDetail: apronStr(0), face: { iris: '#7a9ab8', browColor: '#a8b8c8', blush: .05 } }), [paperHat, o => mustache(o.head, 0xb8c8d8)]); thin(o); glow(o, .07, 0x4a7aa8); monsterFace(o, true); o.neck.position.y += .4; outline(o.root, 4.2, 0x02060c); return o; }
 export function makeMayor(scene) { return mk(scene, S({ seed: 9907, scale: 1.06, skin: 0xf0c0a0, shirt: 0x141418, shirt2: 0x141418, cuffs: 0x141418, pants: 0x141418, shoes: 0x0a0a0a, hair: 0xb8b8b8, hairBuild: hairS(0xb8b8b8, 'bald'),
   torsoDetail: mayorCoat, face: { iris: '#3a3a3a', browColor: '#9a9a9a', blush: .6 } }), [hat, nightcap, o => mustache(o.head, 0xd8d8d8)]); }
 export function makeMayorPJ(scene) { const o = mk(scene, S({ seed: 9917, scale: 1.06, skin: 0xf0c0a0, shirt: 0x8ab8e8, shirt2: 0x8ab8e8, cuffs: 0xf4f8ff, pants: 0x8ab8e8, shoes: 0xf0c0a0, hair: 0xb8b8b8, hairBuild: hairS(0xb8b8b8, 'bald'),
@@ -85,4 +89,4 @@ const GHS = ['spiky', 'plain', 'fringe', 'swoop', 'long', 'bald'];
 export function makeGeist(scene, i, pale = 0) { const skin = pale ? 0xdce8f4 : GSK[i % GSK.length], cl = pale ? 0x9aa8b8 : GCL[(i * 3 + 1) % GCL.length], hr = GHR[(i * 2 + 1) % GHR.length];
   const kid = i % 3 === 0; const o = mk(scene, S({ seed: 9950 + i, scale: kid ? .7 + (i % 4) * .04 : .94 + (i % 3) * .05, skin, shirt: cl, shirt2: cl, cuffs: cl, pants: GCL[(i + 4) % GCL.length], shoes: 0x3a4250, hair: hr, hairBuild: hairS(hr, GHS[i % GHS.length]),
     torsoDetail: rags(cl), face: { iris: '#8ab0d0', browColor: hex(hr), blush: .05 } }), [[], [], [o => mustache(o.head, hr)], [bun(hr)], [], []][i % 6]);
-  glow(o, pale ? .2 : .07, 0x4a7aa8); monsterFace(o, true); longArms(o); return o; }
+  glow(o, pale ? .2 : .07, 0x4a7aa8); monsterFace(o, true); geistShape(o); outline(o.root, 4.2, 0x02060c); return o; }
