@@ -1,0 +1,66 @@
+[  0.00-  2.66] In dieser Stadt hat jede Waffe einen Schadensmultiplikator.
+[  2.96-  5.88] Siehst du den Ritter da? Sein Schwert hat einen 30-fachen Multiplikator.
+[  6.24-  8.74] Das heißt, jeder Schlag von ihm trifft 30-mal härter als normal.
+[  9.18- 11.04] Deshalb traut sich niemand, ihn herauszufordern.
+[ 11.72- 13.48] Aber die stärkste Waffe gehört dem König.
+[ 13.84- 17.50] Sein legendäres Schwert hat einen unglaublichen 40.000-fachen Multiplikator.
+[ 17.78- 19.92] Und seine Familie bewacht es seit neun Generationen.
+[ 20.14- 23.02] Ein einziger Schlag damit. Und eine ganze Burgmauer stürzt ein.
+[ 23.60- 26.98] Doch niemand ahnte, dass ausgerechnet ich ihm eines Tages gefährlich werden würde.
+[ 26.98- 30.00] Denn an deinem 16. Geburtstag bekommt jeder eine zufällige Waffe.
+[ 30.32- 32.34] Die ganze Stadt versammelt sich dafür auf dem Marktplatz.
+[ 32.54- 34.92] Vor dem alten Altar. Mein bester Freund war vor mir dran.
+[ 35.24- 39.78] Der Altar leuchtete blau. Und er bekam ein legendäres Schwert mit einem 90-fachen Multiplikator.
+[ 40.12- 41.94] Die Leute jubelten und sogar der König klatschte.
+[ 42.26- 45.10] Dann war ich dran. Der Altar flackerte und ging aus.
+[ 45.78- 49.70] Und ich bekam ein rostiges Schwert mit einem lächerlichen Multiplikator von 0,3.
+[ 49.94- 52.94] Das heißt, ich machte weniger Schaden als mit meinen bloßen Händen.
+[ 53.12- 55.58] Alle haben mich ausgelacht. Sogar mein bester Freund.
+[ 55.58- 58.48] Weil ich mich so schämte, ging ich allein in den Wald, um zu trainieren.
+[ 58.76- 61.56] Aber sogar der schwächste Schleim im Wald war für mich fast unbesiegbar.
+[ 61.76- 63.82] Jeder Schlag prallte einfach an ihm ab.
+[ 64.08- 66.64] Ich brauchte fast eine Stunde, nur um einen einzigen zu besiegen.
+[ 67.32- 70.86] Doch genau in diesem Moment passierte etwas, dass mein ganzes Leben verändern sollte.
+[ 71.22- 72.80] Vor mir erschien eine seltsame Nachricht.
+[ 73.22- 76.50] Monster besiegt. Schadensmultiplikator dauerhaft um 10% erhöht.
+[ 76.88- 78.12] Ich schaute sofort auf mein Schwert.
+[ 78.46- 81.68] Der Multiplikator war von 0,3 auf 0,33 gestiegen.
+[ 81.98- 84.18] Genau da entdeckte ich die geheime Fähigkeit meiner Waffe.
+[ 84.18- 87.14] Jedes Monster, das ich besiegte, machte sie für immer stärker.
+[ 87.54- 89.80] Und anders als alle anderen Waffen hatte meine kein Limit.
+[ 90.38- 91.50] Aber das durfte niemand erfahren.
+[ 91.80- 94.54] Also schlich ich mich jede Nacht heimlich aus dem Haus und jagte Monster.
+[ 95.04- 99.42] Normale Monster brachten mir 10% seltene, wie die Steinwölfe, 30%
+[ 99.42-102.16] und starke, wie die Felskulims, sogar 70%.
+[102.16-103.94] Beim ersten Golem wäre ich fast gestorben.
+[104.10-105.98] Aber mit jedem Sieg wurde mein Schlag härter.
+[106.26-109.30] Nach dutzenden Siegen erreichte mein Multiplikator endlich das Zehnfache.
+[109.62-111.80] Und dann begann mein rostiges Schwert sich zu verwandeln.
+[111.80-114.64] Der Rost bröckelte ab, die Klinge wurde schwarz
+[114.64-116.98] und seltsame rote Zeichen leuchteten darauf auf.
+[117.18-119.34] Zeichen, die niemand in der ganzen Stadt lesen konnte.
+[119.72-121.90] Vier Monate später lag mein Multiplikator bei 500.
+[122.24-124.44] Mit einem einzigen Schlag spaltete ich einen Felsen,
+[124.54-125.94] an dem sogar der Ritter gescheitert war.
+[126.16-128.30] Aber vom König war ich immer noch meilenweit entfernt.
+[128.52-129.88] 540.000 gegen 40.000.
+[130.10-132.08] Eines Nachts, als ich ein starkes Monster jagte,
+[132.38-134.14] brach plötzlich der Boden unter mir ein.
+[134.92-137.52] Ich stürzte unter der alten Mühle in einen versteckten Kerker.
+[137.90-140.26] Darin hingen uralte, legendäre Waffen an den Wänden
+[140.26-143.62] und auf jeder leuchteten genau dieselben roten Zeichen wie auf meinem Schwert.
+[143.92-146.86] Plötzlich leuchteten in der Dunkelheit zwei riesige rote Augen auf.
+[147.18-149.38] Der Boden bebte und ein legendärer Drache kam heraus.
+[149.72-152.88] Es war derselbe Drache, der eins die Vorfahren des Königs herausgefordert hatte.
+[153.08-155.42] Ich hob mein Schwert, denn ich dachte, das wäre mein Ende.
+[156.06-158.36] Aber statt mich anzugreifen, starte er auf mein Schwert.
+[158.60-160.46] Seine riesigen roten Augen wurden groß.
+[160.80-161.94] Dann kam er langsam auf mich zu.
+[162.20-163.32] Woher hast du dieses Schwert?
+[163.66-164.68] Ich wich einen Schritt zurück.
+[164.96-167.88] Der Drache senkte seinen gewaltigen Kopf und sah mir direkt in die Augen.
+[168.16-169.66] Dann öffnete er langsam sein Maul.
+[169.66-171.48] Ich war sicher, jetzt würde er mich verbrennen.
+[171.66-173.22] Aber statt mich anzugreifen, sprach er.
+[173.50-175.60] Ich warte seit tausenden Jahren auf jemanden wie dich.
+[175.94-176.70] Teil zwei kommt bald.
