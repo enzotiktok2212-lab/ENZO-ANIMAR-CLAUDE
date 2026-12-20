@@ -39,26 +39,45 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 - Mapa com mais qualidade: relevo, oceano com brilho, sombras, bandeira "pintada" no país em 3D, câmera que voa de país em país.
 - Corte a cada ~1,4–1,8 s; cada frase muda o que se ilustra.
 
-## Plano de cenas (por frase)
+## Versão 2 (2026-12-20): o Brasil em 1.º
 
-1. **Gancho** — globo noturno com luzes das cidades, câmera desce até a América Latina; bandeira arco-íris tremulando.
-2. **"Não é o Brasil"** — Brasil sobe em 3D com a bandeira; carimbo vermelho "NÃO" + placa; sussurro "mas passou perto": o Brasil treme e quase sobe no pódio.
-3. **Peru** — câmera voa até o Peru; grade de 100 bonequinhos, 4 acendem em arco-íris.
-4. **"Guarda segredo"** — cena chibi: peruano de poncho em Machu Picchu com o dedo nos lábios, uma lhama olha desconfiada; o Peru fica escuro com um cadeado.
-5. **Autoridade** — três cartões entrando com som: IPSOS (pesquisa 2023) / LEIS (casamento igualitário) / IBGE · INEGI (contagens oficiais).
-6. **Pergunta de novo** — globo girando rápido, pódio vazio aparece.
-7. **5.º Chile 10%** — Chile 3D + placa. Cena chibi: casamento de dois noivos em Valparaíso (casas coloridas no morro), mesa com empanadas.
-8. **4.º Colômbia 11%** — Colômbia 3D + placa; barras comparando Colômbia > Chile > Argentina, e México piscando.
-9. **3.º Argentina** — Argentina 3D + placa "2010". Cena chibi: Congresso em Buenos Aires, multidão comemorando; depois argentino de camisa da seleção digitando no celular, bolha "Como assim terceiro, boludo?".
-10. **2.º Brasil 15%** — Brasil 3D + placa (a maior). Cena chibi: Parada na Avenida Paulista (MASP, bandeiras, trio elétrico) com centenas de pessoas.
-11. **IBGE** — recenseador do IBGE de colete com tablet batendo de porta em porta; contador 0,0 M → 2,9 M.
-12. **CTA** — tela de comentários falsos subindo: "Brasil, óbvio", "Argentina e não se discute", "Colômbia, parceiro", "Eu digo México 👀".
-13. **Pistas** — México em silhueta escura com "?"; contador 5,0 M; cena chibi: casamento na Cidade do México 2009 (Zócalo, papel picado).
-14. **Revelação** — México acende com a bandeira, medalha de ouro 1 cai, confete.
-15. **Fecho** — argentino bravo apontando "MENTIRA!" e, no fim, um amigo de óculos escuros assobiando enquanto os outros olham para ele.
+Pedido do usuário: **o Brasil em primeiro e os demais em ordem adequada**. Texto v1 guardado em `elevenlabs-v1.txt`.
+
+| Lugar | País | Critério / dado |
+|---|---|---|
+| Menos | Peru | Ipsos 2023: 4 %, o menor da região |
+| 5.º | Argentina | Ipsos abaixo da Colômbia (conforme a referência); pioneira do casamento em 2010 |
+| 4.º | México | Ipsos abaixo da Colômbia (conforme a referência); maior contagem oficial (INEGI, 5 milhões) |
+| 3.º | Chile | Ipsos 10 % (conforme a referência) |
+| 2.º | Colômbia | Ipsos 11 % (conforme a referência) |
+| **1.º** | **Brasil** | **Ipsos 15 %, a maior da região; Parada de SP no Guinness (2006) como a maior do mundo** |
+
+Ressalva: Brasil 15 % e Peru 4 % estão confirmados pela Ipsos; o resto do ranking vem dos números da referência. Os percentuais exatos de
+México e Argentina na Ipsos não foram encontrados (o site da Ipsos não abre a partir daqui), então a ordem entre 3.º, 4.º e 5.º não está confirmada por número.
+
+Gancho: "não é a Colômbia, mas passou perto" (a Colômbia é a 2.ª). O IBGE (2,9 milhões) virou a piada final do Brasil: "o resto ainda tá no armário".
+
+## Plano de cenas (v2, por frase)
+
+1. **Gancho** — globo noturno da série com luzes das cidades, câmera desce até a América Latina; bandeira arco-íris tremulando.
+2. **"Não é a Colômbia"** — Colômbia sobe em 3D com a bandeira; carimbo vermelho "NÃO"; sussurro "passou perto": ela quase sobe no pódio.
+3. **Peru** — alfinete cai no Peru; grade de 100 bonequinhos, 4 acendem em arco-íris.
+4. **"Guarda segredo"** — peruano de poncho em Machu Picchu com o dedo nos lábios, uma lhama olhando desconfiada.
+5. **Autoridade** — três cartões entrando: IPSOS (pesquisa 2023) / LEIS (casamento igualitário) / IBGE · INEGI (contagens oficiais).
+6. **Pergunta de novo** — globo girando, pódio vazio de 5 degraus.
+7. **5.º Argentina** — Argentina 3D + placa "2010"; Congresso em Buenos Aires com multidão comemorando; argentino de camisa da seleção digitando "Como assim quinto, boludo?".
+8. **4.º México** — México 3D + placa "5 milhões"; recenseador do INEGI contando gente; casamento na Cidade do México 2009 (Zócalo, papel picado).
+9. **3.º Chile 10 %** — Chile 3D + placa; casamento em Valparaíso (casas coloridas no morro), mesa de empanadas.
+10. **2.º Colômbia 11 %** — Colômbia 3D + placa; barras Colômbia > Chile > Argentina > México.
+11. **CTA** — comentários falsos subindo: "Colômbia, parceiro", "Argentina e não se discute", "Eu digo México 👀", "Brasil, óbvio".
+12. **Pistas do 1.º** — silhueta escura com "?"; contador 15 %; troféu do Guinness; Parada na Avenida Paulista (MASP, trios, bandeiras) com centenas de pessoas.
+13. **Revelação** — o Brasil acende com a bandeira, medalha de ouro 1 cai, confete, a multidão pula.
+14. **IBGE** — recenseador do IBGE de colete com tablet, contador para em 2,9 M; um cara se escondendo dentro de um armário de verdade.
+15. **Fecho** — argentino bravo apontando "MENTIRA!"; no fim, um amigo de óculos escuros assobiando enquanto os outros olham para ele.
 
 ## Fontes (dados do texto)
 
+- Guinness: Parada de São Paulo 2006 reconhecida como a maior parada LGBT do mundo.
 - Ipsos, *LGBT+ Pride 2023 Global Survey* (fev–mar 2023): Brasil 15 % (o maior), Peru 4 % (o menor). Chile 10 % e Colômbia 11 % tirados da referência (mesma pesquisa), não reconferidos um a um.
 - IBGE, PNS 2019 (divulgada em 2022): 2,9 milhões de adultos se declararam homossexuais ou bissexuais.
 - INEGI, ENDISEG 2021: 5,0 milhões de pessoas LGBTI+ com 15 anos ou mais no México.
@@ -68,9 +87,9 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 
 ## Texto para o ElevenLabs
 
-Em `elevenlabs.txt` (inteiro, com tags v3). ~255 palavras → ~85–90 s.
+Em `elevenlabs.txt` (inteiro, com tags v3). v2: ~290 palavras → ~95 s.
 
 ## Descrição para postar
 
-Qual é o país mais gay da América Latina? 🏳️‍🌈 O Brasil ficou perto… mas não levou. Comenta qual você achava que era 👇
+Qual é o país mais gay da América Latina? 🏳️‍🌈 Deu Brasil… mas o IBGE tem uma coisa pra contar. Comenta qual você achava que era 👇
 #americalatina #curiosidades #ranking #brasil #mexico #argentina #lgbt #paises
