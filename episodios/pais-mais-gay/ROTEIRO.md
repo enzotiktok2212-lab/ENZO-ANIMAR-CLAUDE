@@ -39,6 +39,12 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 - Mapa com mais qualidade: relevo, oceano com brilho, sombras, bandeira "pintada" no país em 3D, câmera que voa de país em país.
 - Corte a cada ~1,4–1,8 s; cada frase muda o que se ilustra.
 
+## Versão 6 (2026-12-20)
+
+O usuário pediu trocar "LGBT" em algumas frases por "les gusta el palo". Em PT-BR usou-se a gíria equivalente "gostam da fruta"
+(Peru e Brasil); a tradução literal ("pau") é vulgar e pode limitar a monetização. No México continua "LGBT" (é o dado oficial do INEGI).
+Texto anterior em `elevenlabs-v5.txt`.
+
 ## Versão 5 (2026-12-20)
 
 O usuário não gostou do CTA final ("manda pro teu amigo argentino… ou praquele amigo que todo mundo sabe"). Trocado por uma
