@@ -8,3 +8,6 @@
   Valparaíso, rua mexicana com papel picado, Avenida Paulista com o MASP), src/pmg-scenes.js (33 ações, 67 planos), src/pmg-ui.js (pílula + selo do lugar).
 - Som: tools/sfx_pmg.py (efeitos nas palavras + transições), música: src/score.js (seções novas).
 - Revisão: bash tools/review.sh 1 200 1 → review/sheet_*.jpg
+- Capa: tools/cover_pmg.mjs (Bowlby One, Brasil escuro com «?» e medalha 1, argentino espantado, drag queen comemorando).
+- Export: frames com plugins/animate export.mjs (--no-mux); o passo de stems travou → renders/audio.wav (trilha) usado como stem-music;
+  tools/mix_dynamic.py (−14 LUFS) → renders/mix.wav; vídeo com ffmpeg (frames + mix). Final: 118,0 s, cópia em episodios/pais-mais-gay/.

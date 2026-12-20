@@ -6,4 +6,4 @@
 - v4: retenção (causalidade, mini-ganchos, promessa no gancho paga no IBGE), cortes.
 - v5: CTA final trocado por pergunta "2,9 milhões ou mais de 20?" (sem amigo argentino).
 - v6 descartada: volta à v5 ("LGBT").
-- Próximo: voz do usuário (Will Brasil) → motor de mapa + cenas.
+- 2026-12-20: vídeo final entregue (118 s, 67 planos): `pieces/pais-mais-gay/`, cópia em `episodios/pais-mais-gay/`.
