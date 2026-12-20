@@ -80,3 +80,49 @@ Orden cronológico. Dur = duración de la voz recortada (s). RPM según lo que c
 6. **Clímax rítmico** (cuenta, repetición) y **final circular** que usa la regla del principio.
 7. Final emotivo con la familia (madre, padre, hermana) → comentarios «lloré», guardados.
 8. Onomatopeya/estribillo pegadizo (HUSS) o acertijo → comentarios y re-visionado.
+
+## Piezas de finales de noviembre y diciembre de 2026 (gancho del `skript.txt`)
+| carpeta | gancho (alemán) |
+|---|---|
+| `aura` | In dieser Stadt ist Aura-Farmen verboten. |
+| `ballon` | Wenn dein Ballon jemals wegfliegt, stirbst du. (motor HDRI/PBR/nubes, base de `sommer`) |
+| `besuch` | Jeder, der stirbt, bekommt noch einen Tag mehr: der Besuchstag. |
+| `dickkopf` | Dein Kopf wird mit jedem HUSS größer. (saga HUSS) |
+| `draussen` | Die Eltern schicken ihre Kinder jede Nacht nach draußen. |
+| `ebbe` | Alle hundert Jahre zieht sich das Meer zurück. (Möwensand, Mar del Norte; cielo con nubes) |
+| `exglas` | Jedes Mal, wenn du über deinen Ex redest, ein Euro ins Ex-Glas. |
+| `fast` | Jeder gewinnt fast. Außer mir. |
+| `fenster` | In diesem Dorf darf jedes Kind raus. Nur ich nicht. |
+| `fieber` | Jede Katze hat das Recht auf einen Wunsch. |
+| `goldberg` | Ein Berg aus Papa Fritas, einer ist golden und 1.000 Mio. $ wert. |
+| `goodboy` | Jede Frau hat einen Good Boy — ihren Mann. |
+| `hase` | Nach deinem Tod kommst du als Hase zurück. |
+| `himmel` | Es ist verboten, in den Himmel zu schauen. |
+| `hirte` | Am zwölften Geburtstag springst du in einen von zwei Brunnen. |
+| `keller` | In dieser Stadt gibt es eine Stadt. |
+| `kette` | In dieser Stadt gibt es keinen Boden. |
+| `kevin` | Hier heißen alle Patrick. (saga HUSS) |
+| `klatschen` | Du darfst nicht in die Hände klatschen. |
+| `koenigin` | Frauen regieren die Welt. |
+| `kruemel` | Alle sind Krümelsammler. |
+| `letzte` | In dieser Welt bist du die letzte Frau. |
+| `lila` | Das Monster sieht nur eine Farbe: Rot. |
+| `linie` | Petryk! (meme) |
+| `nachbarn` | Niemand husst lauter als unsere Nachbarn. (saga HUSS) |
+| `namen` | Jedes Mal, wenn jemand deinen Namen sagt, ein Euro. (física de monedas) |
+| `plakate` | Die Vermisstenplakate hängen schon in der Nacht davor. |
+| `schweissband` | In dieser Stadt husst einfach jeder. (saga HUSS) |
+| `seil` | Wir springen alle neun Sekunden. |
+| `sommer` | Die Sommerferien hören erst auf, wenn jedes Kind bereit ist. |
+| `spuren` | Nachts leuchten die Fußspuren; die Farbe verrät, was sie sind. |
+| `taler` | Jedes Jahr gewinnt eine Familie den Glückstaler — und die Stadt jagt sie. |
+| `tanz` | In dieser Stadt tanzt jeder. |
+| `tiefsee` | Wir müssen unter Wasser leben. |
+| `tiere` | In dieser Welt leben Menschen mit Tieren. |
+| `uhrmann` | Nur zehnmal im Jahr Nein sagen (nueva versión). |
+| `vergleich` | Links deutsch, rechts österreichisch. |
+| `weihnacht` | Weihnachten hört erst auf, wenn jedes Kind bereit ist für das neue Jahr. (8 min, 440 planos, render en 8 sesiones; **plantilla actual**) |
+| `wolke` | Jeder bekommt zum 18. Geburtstag eine Vape. |
+| `wunsch` | Wer morgens als Erster aufwacht, darf sich alles wünschen. |
+| `zocken` | Jeder zockt GTA 6, außer mir. (saga HUSS) |
+| `zuschauer` | «Moment! Er schaut schon wieder zu.» |

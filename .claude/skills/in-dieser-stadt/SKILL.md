@@ -1,11 +1,17 @@
 ---
 name: in-dieser-stadt
-description: Produce a German TikTok storytime for the channel «In dieser Stadt» — 3D Roblox-style block characters, 9:16 1080×1920 30 fps, one-word yellow captions — from a viral reference video and the user's ElevenLabs voice. Covers analysis, German script with Spanish translation, ElevenLabs tags, silence trimming, word sync, shot-by-shot 3D build in the repo's three.js engine, full frame review, SFX/music mix, render, TikTok description and covers. Use for any request about these storytimes, a new viral reference, a script, a voice to sync, covers or RPM.
+description: Produce a German TikTok storytime for the channel «In dieser Stadt» — 3D Roblox-style block characters, 9:16 1080×1920 30 fps, one-word yellow captions — from a viral reference video and the user's ElevenLabs voice. Covers analysis, German script with Spanish translation, ElevenLabs tags, silence trimming, word sync, shot-by-shot 3D build in the repo's three.js engine, full frame review, SFX/music mix, render, TikTok description and covers, with real examples of the most viral videos (scripts, analyses, shot code, covers). Use for any request about these storytimes, a new viral reference, a script, a voice to sync, covers, style, animation or RPM.
 ---
 
 # «In dieser Stadt» — storytimes 3D en alemán
 
-Esta skill recoge **todo lo aprendido en los ~55 vídeos** del canal (de `schlafstadt`, el primero, a `namen`, `wunsch` y `wolke`, los últimos, 28-11-2026). Catálogo con temas, duraciones, RPM y lecciones de cada uno: [references/catalogo.md](references/catalogo.md). API del motor y recetas de código: [references/motor.md](references/motor.md). Checklist de revisión: [references/checklist.md](references/checklist.md).
+Esta skill recoge **todo lo aprendido en los ~90 vídeos** del canal (de `schlafstadt`, el primero, a `weihnacht`, el último, 20-12-2026). Catálogo con temas, duraciones, RPM y lecciones de cada uno: [references/catalogo.md](references/catalogo.md). API del motor y recetas de código: [references/motor.md](references/motor.md). Checklist de revisión: [references/checklist.md](references/checklist.md).
+
+**Guías por tema** (empieza por aquí si no conoces el formato):
+- [ejemplos/README.md](ejemplos/README.md) — **los vídeos más virales** (adrian 8 M, mauern 5 M, kevin/huss memes, dampf 500 k, schluck, zehn-neins y meins ≈3–3,6 $ RPM, weihnacht el más reciente) con su análisis, guion DE/ES/ElevenLabs, código real de los planos del gancho y portadas.
+- [references/guion.md](references/guion.md) — estructura, reglas de escritura, ElevenLabs, descripción de TikTok.
+- [references/animacion.md](references/animacion.md) — cómo se construye cada plano: `shot`, cámara, poses, caras, física, pop-ups, transiciones, render.
+- [references/estilo.md](references/estilo.md) — look, encuadre, texto, sonido y portadas.
 
 Documentos del repo que siguen siendo la referencia detallada (léelos al empezar):
 - `CLAUDE.md`, `ENCARGO-NUEVO-CHAT.md` (lecciones), `MENSAJE-NUEVO-CHAT.md`
@@ -68,7 +74,7 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 
 ## 3. Plantilla y motor
 - **Al empezar un chat nuevo**: `./preparar.sh` (raíz del repo) instala faster-whisper, el modelo Whisper small en `/home/user/whisper-small/model` y `node_modules` de la plantilla, y comprueba ffmpeg/playwright (idempotente).
-- Copia **la última pieza terminada** (mira `git log` en `pieces/`; hoy **`pieces/wolke/`** —cadena de motores `schluck`/`frauenstadt` → `schutzengel` → `ebbe` (cielo con nubes) → `namen` (física de monedas/balón, lluvia de billetes) → `wolke` (humo de vape de `dampf`, arreglo del AO)—; alternativas `pieces/namen/` o `pieces/wunsch/`): `serve.mjs, rango.sh, trozos.sh, juntar.sh, watchdog.sh, rv.sh, armar_cover.py, index_cover.html,` `index.html, render.sh, render2.mjs, mids.mjs, sheet.py, cues.mjs, sfx.py, mezclar.sh, marca.py, finish.sh, cover.mjs, prep_audio.py, armar.py, package.json`, `src/*.js`, `src/caras/`, `audio/{campanita-recortada.wav,musica.mp3,musica-fondo.wav}`, y `node_modules` (o `npm install`).
+- Copia **la última pieza terminada** (mira `git log` en `pieces/`; a 20-12-2026 es **`pieces/weihnacht/`**, que viene de `sommer` ← `tiefsee` ← `ballon`; antes era **`pieces/wolke/`** —cadena de motores `schluck`/`frauenstadt` → `schutzengel` → `ebbe` (cielo con nubes) → `namen` (física de monedas/balón, lluvia de billetes) → `wolke` (humo de vape de `dampf`, arreglo del AO)—; alternativas `pieces/namen/` o `pieces/wunsch/`): `serve.mjs, rango.sh, trozos.sh, juntar.sh, watchdog.sh, rv.sh, armar_cover.py, index_cover.html,` `index.html, render.sh, render2.mjs, mids.mjs, sheet.py, cues.mjs, sfx.py, mezclar.sh, marca.py, finish.sh, cover.mjs, prep_audio.py, armar.py, package.json`, `src/*.js`, `src/caras/`, `audio/{campanita-recortada.wav,musica.mp3,musica-fondo.wav}`, y `node_modules` (o `npm install`).
 - Cambia: `DUR` en `src/main.js`, la duración en `render.sh`/`mezclar.sh`/`sfx.py` (`DUR =`), el **puerto** (`render.sh`, `cues.mjs`, `cover.mjs`, servidor `python3 -m http.server <puerto>`), el nombre en `finish.sh`, las horas de campanita en `marca.py` (0 s y cada ≤10 s al empezar frase).
 - **Motor de máxima calidad** (el de `schutzengel` → `namen` → `wolke`): supermuestreo `?ss=1.5` por defecto, AO (`?ao=0` lo apaga), contornos (`outline`), grade HQ (sat 1,38, nitidez .6, viñeta ≤.32, bloom suave), bokeh opcional `?dof=1`. Si el render va justo de tiempo: `?ss=1.25` sin AO (`statue`) o `ss=1` sin AO (`wolke`, ≈5× más rápido; `render.sh`/`rango.sh` de `wolke` lo traen así: **para el render final de máxima calidad quita `?ss=1&ao=0`** si hay tiempo).
 - **Render repartido** (≈6 s/fotograma en HQ): `./rango.sh A B 4` renderiza un tramo (idempotente); sesiones hijas hacen otros tramos y suben `partes-render/p*.mp4` (`./trozos.sh A B`, CRF 12) a ramas `claude/<pieza>-render-N`; aquí `./juntar.sh partes-render` y `./finish.sh`. `watchdog.sh` relanza el render si se para y llama a `finish.sh` al acabar.
@@ -119,3 +125,9 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 
 ## 12. Lección de `spuren` (01-12-2026, dicho por el usuario)
 - **La esencia del original no se toca**: la regla/mecánica central (en `spuren`, las huellas de colores, qué significa cada color, que crezcan, las criaturas) se cuenta igual. Solo se cambian **datos irrelevantes** (edades, horas, años, excusas, objetos) y **algunos ambientes** donde pasan escenas (parking → gasolinera + vías + pinar; árbol → tronco caído). Parafrasear el resto sin inventar detalles nuevos sobre la mecánica.
+
+## 13. Ejemplos virales (dónde mirar antes de cada vídeo)
+- Tema parecido a un ejemplo de [ejemplos/README.md](ejemplos/README.md) → lee su `analisis.md` y `skript.txt` y copia **la estructura**, no el texto.
+- Gancho visual → abre su `planos-ejemplo.js` (los 15–25 primeros planos reales) y el de `weihnacht` (motor actual).
+- Portadas → `ejemplos/schluck/`, `ejemplos/kevin/`, `ejemplos/portadas/`.
+- Hoja de revisión correcta → `ejemplos/schluck/revision-planos.jpg`.
