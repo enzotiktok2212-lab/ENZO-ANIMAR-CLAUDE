@@ -29,3 +29,6 @@ Reglas fijas de este formato:
 
 ## Encargo fijo del usuario (27-11-2026) para todos los vídeos siguientes
 Motor de los vídeos de mejor calidad (cerveza `schluck`, vape `dampf`, `frauenstadt`, `statue` → plantilla `schutzengel`) y mejorarlo un poco cada vez: más sombra, luz y ambiente, cielo y ambiente mucho más realistas, casas y todo más detallado, ambientes variados, físicas añadidas poco a poco. Cambio de escena cada 1,2–1,3 s; 4 cambios en los primeros 5 s; la 1.ª escena en la ciudad con zoom rápido y una acción concreta que explique el vídeo; todo centrado; transición distinta en cada corte con su sonido; revisar siempre que no haya errores. Detalle en la skill `in-dieser-stadt` §0b.
+
+## Encargo fijo del usuario (20-12-2026)
+Cada vídeo tiene que salir **mejor que el anterior**: más calidad y más esfuerzo (≥5 mejoras concretas apuntadas en `LOG.md` antes de empezar y comparadas antes del render). Detalle en la skill `in-dieser-stadt` §0c; personajes en `references/personajes.md`, kits en `kits/README.md`.

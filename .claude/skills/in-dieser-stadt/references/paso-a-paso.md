@@ -19,6 +19,9 @@ python3 plugins/animate/skills/animate/tools/transcribir.py $SCRATCH/ref.mp4 $SC
 ## 2. Guion → [guion.md](guion.md)
 `skript.txt`, `skript_es.txt`, `skript_elevenlabs.txt`. El usuario lo aprueba y genera la voz en ElevenLabs v3 → `pieces/<p>/audio/voz-original.mp3`.
 
+## 2b. Mejoras sobre el anterior
+Escribe en `LOG.md` las ≥5 mejoras respecto al último vídeo (SKILL §0c) antes de tocar código.
+
 ## 3. Copiar la plantilla
 ```bash
 mkdir -p pieces/<p> && cd pieces/<p>
@@ -37,7 +40,7 @@ Salen `audio/voz-sin-silencios.wav` y `audio/words.json` (cada palabra con su se
 
 ## 5. Mundo y reparto
 - `src/<x>welt.js`: escenarios (pueblo, interiores) con PBR, relieves, atrezo; cada escenario en su X lejana y `use('KEY')`.
-- `src/<x>volk.js`: personajes nuevos (ropa, pelo 3D `ponPelo`, accesorio, color dominante), extras Roblox reales.
+- `src/<x>volk.js`: personajes nuevos — paso a paso en [personajes.md](personajes.md); (ropa, pelo 3D `ponPelo`, accesorio, color dominante), extras Roblox reales.
 - Cabecera de `main.js`: imports del mundo, luz del lugar (HDRI), moodes. → [calidad-imagen.md](calidad-imagen.md)
 
 ## 6. Planos

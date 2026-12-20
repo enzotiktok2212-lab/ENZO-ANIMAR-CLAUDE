@@ -15,6 +15,8 @@ Esta skill recoge **todo lo aprendido en los ~90 vídeos** del canal (de `schlaf
 - [references/paso-a-paso.md](references/paso-a-paso.md) — **todos los comandos**, de la referencia al MP4 entregado.
 - [references/calidad-imagen.md](references/calidad-imagen.md) — luz, sombras, cielo, HDRI/PBR, AO, bloom, grade y supermuestreo con **valores exactos**.
 - [references/movimiento-natural.md](references/movimiento-natural.md) — movimiento constante en cada plano y personajes que no se ven robóticos.
+- [references/personajes.md](references/personajes.md) — **paso a paso para crear personajes** que queden bien (diseño, ropa, pelo 3D, caras, accesorios, extras, comprobación).
+- [kits/README.md](kits/README.md) — **todos los kits**: caras (copiadas aquí), pelos 3D, ropa, muebles, vehículos, texturas, HDRI, efectos.
 - [motor/README.md](motor/README.md) — copia del código del motor y de los scripts del último vídeo.
 
 Documentos del repo que siguen siendo la referencia detallada (léelos al empezar):
@@ -38,6 +40,14 @@ Documentos del repo que siguen siendo la referencia detallada (léelos al empeza
 - **Todo centrado** en todas las escenas (lo principal en el centro).
 - **Transición distinta en cada cambio de escena** (barrido, zoom, destello, deslizamiento, giro, iris, golpe de zoom…), cada una con su sonido.
 - **Revisar siempre que no haya errores** antes de enseñar o renderizar.
+
+## 0c. Cada vídeo, MEJOR que el anterior (regla fija del usuario, 20-12-2026)
+Cada vídeo nuevo tiene que tener **más calidad y más esfuerzo** que el último entregado. No basta con copiar la plantilla:
+1. **Antes de empezar**: abre el último vídeo entregado (sus planos, `LOG.md`, portadas) y apunta en `pieces/<p>/LOG.md` una sección «Mejoras respecto a `<anterior>`» con **al menos 5 mejoras concretas** elegidas de esta lista: luz/sombras/ambiente, cielo y nubes, HDRI/PBR nuevos, más detalle en casas y atrezo, escenarios nuevos (otro lugar u hora), personajes con más detalle (ropa, pelo 3D, accesorios), caras más expresivas, actuación más rica (anticipación → acción → reacción), física nueva, partículas, transiciones, efectos de sonido grabados, portadas.
+2. **Durante**: aplícalas y no bajes nada de lo que ya funcionaba (ritmo 1,2–1,3 s, centrado, nitidez, mezcla).
+3. **Antes del render**: compara a la vez 3 planos parecidos del vídeo nuevo y del anterior (mismo tipo: gancho, primer plano, plano general). Si el nuevo no se ve claramente mejor, sigue mejorando.
+4. **Al entregar**: dile al usuario en una línea qué se mejoró. Lo que funcionó pasa a la plantilla y a esta skill (motor, `personajes.md`, `calidad-imagen.md`) para que el siguiente parta de ahí.
+5. **Revisar todo**: cada plano, sin errores (checklist), y un esfuerzo extra en el gancho (los primeros 5 s deciden las vistas).
 
 ## 1. Flujo completo
 1. **Referencia** (MP4 que manda el usuario; los links de TikTok no se pueden abrir aquí):
