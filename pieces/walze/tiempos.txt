@@ -1,0 +1,150 @@
+   0.00-   1.71 In dieser Stadt darfst du nie stehen bleiben.
+   1.93-   2.17 Nie.
+   2.34-   3.98 Denn hinter uns rollt eine Walze aus Stein,
+   4.10-   4.78 höher als die Berge.
+   4.94-   5.12 Alles,
+   5.24-   5.70 was sie berührt,
+   5.96-   7.18 wird flacher als ein Blatt Papier.
+   7.35-   8.35 Und sie rollt Tag und Nacht,
+   8.47-   9.43 genau so schnell wie jemand,
+   9.57-   9.95 der joggt.
+  10.12-  10.86 Solange du joggst,
+  11.02-  11.80 holt sie dich nicht ein.
+  11.80-  13.40 Aber wenn du stehen bleibst … dann schon.
+  13.54-  14.96 Deshalb machen wir hier alles im Laufen.
+  15.17-  15.83 Sogar schlafen.
+  16.08-  17.20 Unsere Betten haben Räder,
+  17.20-  18.68 und die Nachbarn schieben sie abwechselnd.
+  18.78-  19.46 Heute schiebst du,
+  19.61-  20.47 morgen wirst du geschoben.
+  20.62-  22.04 Sogar Hochzeiten feiern wir im Laufen.
+  22.18-  23.30 Als meine Tante geheiratet hat,
+  23.46-  24.54 warf sie den Brautstrauß nach hinten.
+  24.67-  25.98 Gefangen hat ihn … die Walze.
+  26.13-  27.13 Die Schule hat keine Wände.
+  27.36-  29.54 Die Lehrerin schreibt den Unterricht auf Schilder am Straßenrand.
+  29.73-  30.39 Wer blinzelt,
+  30.39-  31.61 verpasst das Achter-Einmaleins.
+  31.61-  32.75 Meine Oma kann nicht mehr joggen.
+  32.86-  34.20 Deshalb reitet sie auf einer Ziege,
+  34.41-  36.17 und vor deren Nase hängt ein Apfel an einer Angel.
+  36.36-  37.30 Und niemand pflanzt Bäume.
+  37.48-  37.92 Wozu auch?
+  38.10-  38.90 Du siehst sie ja nie wachsen.
+  39.21-  40.37 Die Reichen fahren ganz vorne,
+  40.55-  41.51 in einem Porsche Cabrio,
+  41.70-  42.94 mit zehn Kilometern pro Stunde.
+  43.20-  44.26 Wer will denn bitte keinen Porsche?
+  44.51-  45.63 Sie trinken Kaffee und sagen,
+  45.85-  46.72 das haben sie sich verdient.
+  46.85-  47.16 Und ich?
+  47.32-  47.92 Ich bin Paul,
+  48.10-  49.54 der Langsamste im ganzen Dorf.
+  49.62-  50.84 Deshalb laufe ich immer ganz hinten,
+  51.05-  51.81 direkt an der Walze.
+  51.88-  53.04 Mir klebt der Staub im Nacken.
+  53.16-  54.50 Aber gerade weil ich so nah dran war,
+  54.70-  55.26 hatte ich eine Frage,
+  55.38-  56.50 die sich sonst keiner stellte:
+  56.67-  57.81 Wer schiebt die Walze eigentlich?
+  58.21-  59.31 Niemand hatte je nachgesehen.
+  59.50-  60.84 Denn rückwärts gehen ist das Einzige,
+  60.92-  62.30 was in diesem Dorf verboten ist.
+  62.44-  63.98 Also drehte ich mich eines Nachts um,
+  64.14-  65.60 während alle in ihren Betten geschoben wurden.
+  65.82-  66.92 Ich rannte auf die Walze zu,
+  67.08-  67.84 sprang auf einen Stein,
+  68.02-  68.82 der herausragte,
+  68.82-  69.69 und kletterte hoch.
+  69.86-  71.08 Und von oben sah ich es endlich.
+  71.38-  72.52 Die Walze war gar nicht aus Stein.
+  72.59-  73.14 Sie war der Boden.
+  73.46-  74.10 Der ganze Boden,
+  74.24-  75.40 den wir hinter uns gelassen hatten,
+  75.60-  76.52 aufgerollt wie ein Teppich.
+  76.63-  78.21 Und zwischen den Schichten steckten Häuser,
+  78.21-  78.76 Gärten,
+  78.90-  80.28 riesige Bäume und Gartenbänke.
+  80.50-  81.04 Ganze Dörfer,
+  81.04-  81.64 von früher,
+  81.74-  82.97 bevor sie anfing zu rollen.
+  83.01-  83.93 Und dann verstand ich es.
+  84.09-  85.49 Unten rannte das Dorf weiter,
+  85.49-  87.31 und mit jedem Schritt schob es den Boden nach hinten,
+  87.45-  88.21 direkt in die Walze.
+  88.41-  89.51 Niemand schob die Walze.
+  89.65-  90.39 Wir zogen sie selbst.
+  90.66-  91.48 Je schneller wir rannten,
+  91.71-  92.91 desto schneller holte sie uns ein.
+  92.95-  94.06 Ich kletterte runter und schrie:
+  94.23-  94.71 „Bleibt stehen!
+  94.87-  95.43 Es liegt an uns!“
+  95.70-  96.36 Aber sie lachten nur.
+  96.56-  96.96 Einer rief:
+  96.96-  98.04 „Bleib du doch zuerst stehen!“
+  98.12-  99.00 Also blieb ich stehen.
+  99.08- 100.06 Doch die anderen rannten weiter,
+ 100.06- 101.49 und die Walze kam genauso schnell.
+ 101.59- 102.69 Ich sprang gerade noch zur Seite.
+ 102.89- 103.50 Da wurde mir klar:
+ 103.73- 104.87 Einer allein reicht nicht.
+ 104.87- 106.51 Wir müssen alle gleichzeitig stehen bleiben.
+ 106.67- 108.27 Deshalb zählte ich ab da jeden Morgen,
+ 108.45- 109.77 wenn hinter der Walze die Sonne aufging,
+ 109.93- 110.33 ganz laut:
+ 110.33- 110.73 „Drei.
+ 110.73- 111.23 Zwei.
+ 111.23- 111.66 Eins.“
+ 111.66- 112.82 Und blieb einen Schritt lang stehen.
+ 112.92- 114.10 Am ersten Morgen stand ich allein.
+ 114.26- 116.26 Am zweiten blieb Lotta aus meiner Straße mit mir stehen.
+ 116.39- 118.53 Am dritten stieg sogar meine Oma von ihrer Ziege.
+ 118.70- 119.94 Und genau da passierte etwas:
+ 120.20- 120.52 Mit jedem,
+ 120.52- 121.16 der stehen blieb,
+ 121.35- 123.13 rollte die Walze ein kleines bisschen langsamer.
+ 123.31- 123.95 Alle hörten es.
+ 124.12- 125.12 Plötzlich waren wir zwölf.
+ 125.27- 126.08 Dann dreihundert.
+ 126.08- 128.60 Ein Video davon bekam auf TikTok vierzig Millionen Aufrufe.
+ 128.60- 129.87 Und sogar das Fernsehen kam.
+ 130.11- 131.08 In den Nachrichten hieß es:
+ 131.08- 131.67 „Das Dorf,
+ 131.67- 132.33 das nicht mehr rennt.“
+ 132.39- 133.98 Und die Reichen hielten ihren Porsche an,
+ 134.08- 134.50 um zu sehen,
+ 134.56- 135.08 was los war.
+ 135.21- 136.11 Eines Morgens zählte ich:
+ 136.11- 136.59 „Drei.
+ 136.59- 137.06 Zwei.
+ 137.06- 137.53 Eins.“
+ 137.53- 138.78 Und das ganze Dorf blieb stehen.
+ 139.00- 141.55 Die Walze drehte sich noch eine halbe Runde … und dann stand sie still.
+ 141.68- 143.28 Zum ersten Mal in der Geschichte hörte man nichts.
+ 143.52- 144.00 Keine Schritte.
+ 144.18- 144.68 Keinen Stein.
+ 144.92- 145.42 Nur Vögel.
+ 145.55- 146.59 Dann machten wir einen Schritt zurück,
+ 146.77- 147.25 alle zusammen.
+ 147.50- 148.75 Und die Walze rollte sich ein Stück ab.
+ 148.87- 149.91 Ein Haus kam zum Vorschein.
+ 150.00- 151.06 Meine Oma fing an zu weinen,
+ 151.24- 152.32 denn über der Tür stand ihr Name.
+ 152.37- 153.00 Es war das Haus,
+ 153.12- 154.10 in dem sie geboren wurde.
+ 154.27- 154.83 Noch ein Schritt:
+ 155.04- 155.76 eine ganze Straße,
+ 155.76- 156.86 mit Gärten und Bänken,
+ 156.86- 157.38 und ein Baum,
+ 157.54- 158.00 so riesig,
+ 158.02- 158.76 dass niemand wusste,
+ 158.76- 159.24 wie er heißt.
+ 159.43- 161.51 In dieser Nacht schlief ich in einem Bett ohne Räder.
+ 161.65- 163.59 Und am nächsten Morgen wachte ich am selben Ort auf.
+ 163.77- 166.33 Meine Oma hat vor ihrem alten Haus einen Apfelbaum gepflanzt.
+ 166.47- 166.79 Sie sagt,
+ 166.97- 168.01 diesmal sehen wir ihn wachsen.
+ 168.22- 169.68 Die Walze liegt immer noch da hinten.
+ 169.68- 170.12 Ganz still.
+ 170.24- 171.00 Falls jemand vergisst,
+ 171.18- 171.36 warum.

@@ -1,45 +1,41 @@
-// ===== ayudas de WEIHNACHT =====
-const PIs = PI;
-function stSet(o = {}) { use('ST'); if (o.night) night(o.fill ?? 40); else if (o.day) day(); else dusk(); sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
-function rbSet(o = {}) { use('RB'); if (o.night) night(o.fill ?? 40); else if (o.dusk) dusk(); else { day(); scene.fog.density = .0008; renderer.toneMappingExposure = .86; } sh(o.c ?? V(RBX, 20, 0), o.sh ?? 80); }
-function kuSet(o = {}) { use('KU'); inside(o.h ?? 1, o.fill ?? 50, 'fire'); FILL.color.setRGB(1, .86, .68); sh(V(KUX, 0, 0), 26); }
-function ziSet(o = {}) { use('ZI'); inside(o.h ?? .8, o.fill ?? 36, 'room'); if (o.night) { hemi.intensity = .5; FILL.intensity = 22; FILL.color.setRGB(.6, .7, 1); } sh(V(ZIX, 0, 0), 26); }
-function flSet(o = {}) { use('FL'); inside(1, 45, 'school'); sh(V(FLX, 0, 0), 26); }
-function fwSet(o = {}) { use('FW'); o.night ? night() : dusk(); sh(o.c ?? V(FWX, 0, -15), 50); }
-function fbSet(o = {}) { use('FB'); summer(); sh(o.c ?? V(FBX, 0, 0), 40); }
-function summerSt(o = {}) { use('ST'); summer(); season('s'); sh(o.c ?? V(0, 0, 0), 50); }
-// posición local de la Krippe → mundo
-const KR = { x: -36, z: 22, ry: PI / 2 - .25 }; const kp = (lx, ly, lz) => { const c = Math.cos(KR.ry), s = Math.sin(KR.ry); return V(KR.x + lx * c + lz * s, ly, KR.z - lx * s + lz * c); };
+// ===== ayudas de WALZE =====
+// carteles de prohibición del pueblo (redondos, borde rojo) en un poste
+const verbot = (t1, t2, icon) => P_((() => { const g = new THREE.Group(); cyl(.25, .25, 9, mat(0x8a8e96, { metalness: .7, roughness: .3 }), 8, g, 0, 4.5, 0);
+  const s = textPlane(6, 6, 600, 600, (c, w, h) => { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 6, 0, 7); c.fill(); c.lineWidth = 46; c.strokeStyle = '#d8101a'; c.beginPath(); c.arc(w / 2, h / 2, w / 2 - 30, 0, 7); c.stroke();
+    c.save(); c.translate(w / 2, h * .42); c.fillStyle = '#1a1a1a'; if (icon === 'stand') { c.beginPath(); c.arc(0, -90, 34, 0, 7); c.fill(); c.fillRect(-30, -52, 60, 110); c.fillRect(-30, 58, 24, 90); c.fillRect(6, 58, 24, 90); }
+    else { c.lineWidth = 34; c.strokeStyle = '#1a1a1a'; c.beginPath(); c.moveTo(110, 0); c.lineTo(-90, 0); c.stroke(); c.beginPath(); c.moveTo(-130, 0); c.lineTo(-50, -60); c.lineTo(-50, 60); c.closePath(); c.fill(); } c.restore();
+    c.strokeStyle = '#d8101a'; c.lineWidth = 40; c.beginPath(); c.moveTo(w * .2, h * .2); c.lineTo(w * .8, h * .66); c.stroke();
+    c.fillStyle = '#1a1a1a'; c.font = `700 62px ${FONT}`; c.textAlign = 'center'; c.fillText(t1, w / 2, h * .78); c.font = `700 46px ${FONT}`; c.fillText(t2, w / 2, h * .86); });
+  s.position.set(0, 9.5, .3); g.add(s); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; })());
+const SCHILD_STEH = verbot('STEHEN', 'VERBOTEN!', 'stand'), SCHILD_RUECK = verbot('RÜCKWÄRTS', 'VERBOTEN!', 'back');
+// el valle: modo de luz, Walze en zW (rodando con el tiempo si v), polvo y piedras en el contacto
+function valle(L, o = {}) { use('TAL'); ({ day, grau, dusk, dawn, night: () => night(o.fill ?? 40) })[o.m ?? 'day'](o.mo ?? {}); const v = o.v ?? 7; const zW = (o.zW ?? -60) + v * L.lt;
+  WALZE.set(zW, o.ang); if (o.staub !== false) staub(L, o.sx ?? 0, zW, o.n ?? 30, o.spread ?? 70, o.ss ?? 1); if (o.steine) steine(L, o.sx ?? 0, zW, o.steine, o.spread ?? 50); return zW; }
+// corredor que va a +z por el camino; el plano sigue al grupo con la cámara (camF = posición relativa)
+const fwd = (L, z0, v = 7) => z0 + v * L.lt;
+// cama con ruedas avanzando a +z con alguien dormido y un vecino empujando por detrás
+function bettZug(L, b, x, z, ry = 0, o = {}) { const B = BETT[b]; const v = o.v ?? 7, zz = z + v * L.lt; show(B, x, 0, zz, ry + PI); B.wheels.forEach(w => w.rotation.x = -L.T * v / 1.1);
+  if (o.lamp) B.lamp.material.emissiveIntensity = 1.6;
+  if (o.sleeper) { const c = o.sleeper, s = c.spec.scale || 1; lie(c, x, 3.55, zz + 3.2 - 5.4 * s, ry + PI, L, { aLx: .1, aRx: .1 }); if (o.awake) cara(c, L.T, { expr: o.awake }); else sleepF(c, L.T); }
+  if (o.pusher) { const c = o.pusher; put(c, x, Math.abs(Math.sin(L.T * 11 + (o.i ?? 0))) * .2, zz - 7.6, ry); actuar(c, 0, [[0, { ...runK(L.T, o.i ?? 0), aLx: 1.45, aRx: 1.45, aLe: .25, aRe: .25, aLz: -.1, aRz: -.1, lean: .38 }]], { T: L.T }); cara(c, L.T + (o.i ?? 0), { expr: o.pexpr ?? 'tired' }); }
+  return zz; }
+// casa sobre ruedas tirada por dos caballos, avanzando a +z
+function zugHaus(L, i, x, z, v = 7, ry = 0) { const zz = z + v * L.lt, R = RHAUS[i]; show(R, x, 0, zz, ry); R.wheels.forEach(w => w.rotation.x = L.T * v / 2.4); for (const s of [-1, 1]) { const P = PFERD[(i * 2 + (s > 0 ? 1 : 0)) % PFERD.length]; show(P, x + s * 2.4, 0, zz + 15, ry); trab(P, L.T + s * .2 + i); } return zz; }
+// jinete sentado en un animal (cabra o caballo): silla a la altura seat
+function reiten(c, A, x, z, ry, L, seat, pose = {}) { show(A, x, 0, z, ry); trab(A, L.T, A === ZIEGE ? 1.3 : 1); const y = (A.body.position.y - A.bodyY) || 0; sit(c, x, seat + y, z - .2, ry, L, { lLz: .5, lRz: .5, lLx: 1.1, lRx: 1.1, lLk: 1.2, lRk: 1.2, ...pose }); return c; }
+// el Porsche avanzando despacio con los ricos dentro (conduce él, ella con el café)
+function porsche(L, x, z, ry = 0, v = 2.8, o = {}) { const zz = z + v * L.lt; show(PORSCHE, x, 0, zz, ry); PORSCHE.wheels.forEach(w => w.rotation.x = L.T * v / 1.05);
+  sit(reich, x - 1.05 * Math.cos(ry), 2.6, zz - .6, ry, L, { aLx: 1.2, aRx: 1.2, aLe: .5, aRe: .5, ...(o.p1 || {}) }); cara(reich, L.T, { expr: o.e1 ?? 'smug' });
+  sit(reiche, x + 1.05 * Math.cos(ry), 2.6, zz - .6, ry, L, { aRx: 1.5, aRe: 1.7, aRz: -.2, ...(o.p2 || {}) }); cara(reiche, L.T + .5, { expr: o.e2 ?? 'smug' });
+  if (o.cup !== false) { inHand(TASSE[1], reiche, 'R', [0, -.2, 0], 1); } return zz; }
+// objeto en la mano (R/L) de un personaje (se coloca después de posar al personaje)
 const handW = (c, side = 'R') => { c.root.updateMatrixWorld(true); return (side === 'L' ? c.aL : c.aR).hand.getWorldPosition(V(0, 0, 0)).add(V(0, -.35, 0)); };
-// un objeto en la mano (se coloca después de posar al personaje)
 const inHand = (o, c, side = 'R', d = [0, -.5, 0], s = 1) => { POST.push(() => { const h = handW(c, side); o.visible = true; o.position.copy(h).add(V(...d)); o.scale.setScalar(s); }); return o; };
-// niño que cuelga su bola en el gran árbol: ángulo a alrededor del árbol (0 = delante, +z), sube el brazo en t0
-function hanger(c, a, L, i, o = {}) { const r = o.r ?? 14.4, x = Math.sin(a) * r, z = Math.cos(a) * r; put(c, x, 0, z, a + PI); const up = clamp((L.lt - (o.t0 ?? .15)) / .35);
-  actuar(c, 0, [[0, { aRx: lerp(.5, o.hi ?? 2.0, easeOut(up)), aRz: .12, aRe: .3, aLx: .35, aLe: .5, headX: -.3, lean: .05 }]], { T: L.T }); cara(c, L.T + i, { expr: o.expr ?? 'happy', mouth: o.mouth ?? 'smile' }); if (o.ball) inHand(o.ball, c, 'R', [0, -.6, 0], o.bs ?? 1); return c; }
-// gente alrededor del árbol mirando hacia arriba
-function treeCrowd(L, n, from = 0, o = {}) { crowdAt(L, 0, 0, n, o.r0 ?? 17, o.r1 ?? 30, from + 3, { list: o.list ?? KIDS, from, face: V(0, 8, 0), mode: o.mode ?? 'idle', expr: o.expr, gap: o.gap ?? 1.0 }); }
-// Papá Noel dormido en el balcón del Rathaus, roncando
-function santaSleep(L, o = {}) { lie(santa, BALKP.x, BALKP.y + .9, BALKP.z, o.ry ?? PI / 2, L, { aLx: .3, aRx: 2.4, aRe: 1.4, lLx: .1, lRx: -.1 }); sleepF(santa, L.T); const k = (L.T * .8) % 1; badge3('q', 'Z', hp(santa).add(V(.6 + k * 2, 2 + k * 3, 0)), 1, .6 + k * .4); }
-// Zz y notas musicales
-const notes = (p, L, n = 3) => { for (let i = 0; i < n; i++) { const k = (L.T * .7 + i / n) % 1; badge3('q', '♪', p.clone().add(V(Math.sin(i * 2 + L.T) * 1.5, k * 4, 0)), 1, .7 + k * .3); } };
-// fuegos artificiales: bursts = [[t0, x, y, z, escala, color]]
-const _fd = new THREE.Object3D(), _fc = new THREE.Color(); const FWCOL = [0xffd23f, 0xff3a4a, 0x4aff7a, 0x4ac8ff, 0xff7aff, 0xffffff];
-function fw(L, bursts, o = {}) { let n = SPARK.count; const r = RNG(o.seed ?? 5);
-  for (const [t0, x, y, z, s = 1, ci = 0] of bursts) { const t = L.lt - t0; if (t < 0 || t > 2.4) continue; _fc.setHex(FWCOL[ci % 6]);
-    for (let i = 0; i < 110 && n < 900; i++, n++) { const a = r() * 6.283, b = Math.acos(2 * r() - 1), v = (13 + r() * 5) * s, k = 1 - Math.exp(-t * 2.4);
-      _fd.position.set(x + Math.sin(b) * Math.cos(a) * v * k, y + Math.cos(b) * v * k - 3.5 * t * t, z + Math.sin(b) * Math.sin(a) * v * k); _fd.scale.setScalar(Math.max(.01, 1 - t / 2.4) * 1.1 * s * (.6 + r() * .6)); _fd.updateMatrix(); SPARK.setMatrixAt(n, _fd.matrix); SPARK.setColorAt(n, _fc); }
-    if (s > .3) FWL.intensity = Math.max(FWL.intensity, 900 * Math.max(0, 1 - t * .8)); FWL.color.setHex(FWCOL[ci % 6]); FWL.position.set(x, y, z); }
-  SPARK.count = n; SPARK.instanceMatrix.needsUpdate = true; if (SPARK.instanceColor) SPARK.instanceColor.needsUpdate = true; SPARK.visible = n > 0; }
-// estela de un cohete que sube de a a b entre t0 y t1
-function trail(L, a, b, t0, t1) { let n = SPARK.count; const k = clamp((L.lt - t0) / (t1 - t0)); if (L.lt < t0 || k >= 1) return; const p = a.clone().lerp(b, easeOut(k)); _fc.setHex(0xffd890);
-  for (let i = 0; i < 30 && n < 900; i++, n++) { const q = i / 30; _fd.position.copy(p).add(V(Math.sin(i * 7.1) * .3, -q * 6, Math.cos(i * 5.3) * .3)); _fd.scale.setScalar((1 - q) * .8); _fd.updateMatrix(); SPARK.setMatrixAt(n, _fd.matrix); SPARK.setColorAt(n, _fc); }
-  SPARK.count = n; SPARK.instanceMatrix.needsUpdate = true; if (SPARK.instanceColor) SPARK.instanceColor.needsUpdate = true; SPARK.visible = true; return p; }
-// aliento visible en el frío (vaho) delante de la cara
-function breath(c, L, slot = 0) { const h = hp(c), s = c.spec.scale || 1, a = c.root.rotation.y; for (let i = 0; i < 2; i++) { const k = (L.T * .9 + i * .5) % 1, b = BREATH[slot * 2 + i]; b.visible = true; b.position.set(h.x + Math.sin(a) * (1 + k * 2) * s, h.y + (.4 + k * .6) * s, h.z + Math.cos(a) * (1 + k * 2) * s); b.scale.setScalar((.4 + k * 1.2) * s); b.material.opacity = .35 * (1 - k); } }
-// lluvia de monedas/€ (2D) para el panadero rico y la fábrica
-function coins(L, n = 8, t0 = 0) { for (let i = 0; i < n; i++) { const k = clamp((L.lt - t0 - i * .07) / .5); if (k > 0) badge('gold', '€', W * (.15 + (i * .37) % .7), H * (.08 + (1 - k) * .06) - k * H * .02, k, 1 - clamp((L.lt - t0 - i * .07 - .7) / .3), .7); } }
-// regalos que caen y rebotan (física sencilla) sobre el punto c
-function giftRain(c, L, t0 = 0, n = 10) { GESCH.slice(0, n).forEach((g, i) => { const r = RNG(i * 11 + 3); const t = L.lt - t0 - i * .06; if (t < 0) return; const x = c.x + (r() - .5) * 6, z = c.z + (r() - .5) * 4, y0 = 12 + r() * 6; let y = y0 - 40 * t * t; if (y < 0) { const tt = Math.sqrt(y0 / 40), o = t - tt; y = Math.max(0, Math.sin(o * 10) * 1.6 * Math.exp(-o * 5)); }
-  show(g, x, y, z, i + t * (y > .1 ? 4 : 0), .7 + r() * .5); }); }
-// la cámara a la altura de la bola de Theo (rama más baja)
-const LOWP = () => wpos(BAUM.LOW.g);
+// barra de velocidad 2D (km/h) arriba
+function tacho(v, k, y = H * .17) { badge('num', v + ' KM/H', W / 2, y, k); }
+// Walze rodando atrás de unos corredores, vista lateral (para planos de escala)
+const WZ = -60;
+const smoothstep01 = k => k * k * (3 - 2 * k);
+// pétalos que caen revoloteando alrededor de c
+function petals(L, c, n = 30) { PETALS.forEach((p, i) => { if (i >= n) return; const r = RNG(i * 11 + 2), per = 2 + r() * 1.5, t = (L.T + r() * per) % per; p.visible = true;
+  p.position.set(c.x + (r() - .5) * 18 + Math.sin(L.T * 2 + i) * 1.2, c.y + 6 - t * 4, c.z + (r() - .5) * 18); p.rotation.set(L.T * 3 + i, L.T * 2 + i * .7, 0); }); }
