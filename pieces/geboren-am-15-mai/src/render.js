@@ -114,10 +114,10 @@ function glitch(src, amt, key) {   // RGB split + shifted slices
 }
 
 // ---- the screen-space layer
-const TAG = 'IM MÄRZ GEBOREN';
+const TAG = 'AM 15. MAI GEBOREN';
 function drawTag() {
   const size = 34, w = cbTextW(TAG, size) + 60, x = (W - w) / 2, y = 228;
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = '#8e5bd9'; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.fillStyle = '#3d9be9'; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.fill(); ctx.restore();
   ctx.save(); ctx.lineWidth = 5; ctx.strokeStyle = CB.line; ctx.beginPath(); ctx.roundRect(x, y, w, 60, 30); ctx.stroke(); ctx.restore();
   cbText(TAG, W / 2, y + 42, size, { color: '#fff' });
 }
@@ -157,7 +157,7 @@ function drawCaption(t) {   // karaoke captions: white words with a deep plum ou
     const cx = lerp(xs[pv] + ws[pv] / 2, xs[cur] + ws[cur] / 2, cur ? u : 1), cw = lerp(ws[pv], ws[cur], cur ? u : 1) + 40;
     ctx.save(); ctx.translate(cx, CAP_Y - size * 0.34); ctx.rotate(-0.03);
     ctx.shadowColor = 'rgba(20,20,50,0.45)'; ctx.shadowOffsetY = 10; ctx.shadowBlur = 6;
-    ctx.fillStyle = '#3fae5e'; ctx.beginPath(); ctx.roundRect(-cw / 2, -size * 0.66, cw, size * 1.22, 26); ctx.fill();
+    ctx.fillStyle = '#ff6b5a'; ctx.beginPath(); ctx.roundRect(-cw / 2, -size * 0.66, cw, size * 1.22, 26); ctx.fill();
     ctx.shadowColor = 'transparent'; ctx.lineWidth = 7; ctx.strokeStyle = '#23243f'; ctx.stroke(); ctx.restore();
   }
   grp.forEach((w, n) => {

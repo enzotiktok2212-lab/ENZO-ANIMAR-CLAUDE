@@ -6,15 +6,14 @@
 // [first word of the action (searched after the previous action), scene, params]
 const AGE = (n, c1, o = {}) => ({ title: n + ' JAHRE', age: n, c1, ...o });
 const BEAT_WORDS = [
-  ['Im', 'hook'], ['Du', 'born'], ['Alle', 'boring'], ['Keine', 'noFun'], ['Aber', 'crocus'], ['Nur', 'forYou'],
-  ['Mit', 'ageCard', AGE(6, MZ2, { title: '6 JAHRE', sub: 'FRÜHLINGSFEST!', subAt: 'Frühlingsfest', subBg: CROC })], ['Du', 'costume'], ['Und', 'sing'],
-  ['Mit', 'ageCard', AGE(11, CROC, { sub: 'OSTERFERIEN!', subAt: 'Osterferien', subBg: '#ff7aa8' })], ['Alle', 'party'],
-  ['Mit', 'ageCard', AGE(15, MZ2, { sub: 'DRAUSSEN IM GARTEN', subAt: 'draußen' })],
-  ['Die', 'garden'],
-  ['Mit', 'ageCard', AGE(18, '#ff7a3a', { sub: 'CHICHÉN ITZÁ', subAt: 'Chichén', subBg: '#ff7a3a' })], ['Zur', 'pyramid'],
-  ['Und', 'equinox'], ['Zwölf', 'balance'],
-  ['Mit', 'ageCard', AGE(25, '#6a707a', { sub: 'GRAUER MÄRZ…', subAt: 'grauen', subBg: '#8a909a' })], ['Du', 'duNicht'], ['Ab', 'longer'],
-  ['Wenn', 'finale'], ['Und', 'question'],
+  ['Am', 'hook'], ['Du', 'born'], ['mitten', 'spring'], ['Und', 'leave'], ['flüstert', 'whisper'], ['Die', 'dickkopf'],
+  ['Halb', 'halb'], ['Sternzeichen', 'quatsch'], ['Die', 'astro'], ['Die', 'stur'], ['und', 'treu'],
+  ['Mit', 'ageCard', AGE(8, MAI, { sub: 'KALENDER-TRICK', subAt: 'Kalender' })], ['Muttertag', 'muttertag'], ['Und', 'brunch'], ['rutscht', 'slide'], ['und', 'ownDay'],
+  ['Mit', 'ageCard', AGE(28, '#2a8ad0', { sub: 'REISE-TRICK', subAt: 'Reise', subBg: '#3fae5e' })], ['Zwei', 'pfingsten'], ['Die', 'fewo'], ['im', 'juli'], ['Du', 'strand'], ['während', 'sommerkids'], ['aus', 'stau'],
+  ['Mit', 'ageCard', AGE(36, CORAL, { sub: 'DIE DEBATTE', subAt: 'Debatte', subBg: MAI2 })], ['Sollte', 'poll'], ['Das', 'nein'], ['bis', 'grad'], ['einen', 'grill'], ['und', 'friends'],
+  ['Sogar', 'survey'], ['Wer', 'lucky'], ['Eine', 'comments'],
+  ['Mit', 'ageCard', AGE(42, '#3fae5e', { sub: 'ENTSPANNT', subAt: 'kein', subBg: CORAL })], ['kein', 'noSnow'], ['kein', 'noDispo'], ['keine', 'noHeat'],
+  ['Ganz', 'finale'], ['Und', 'question'],
 ];
 const _n = (s) => s.replace(/[^\p{L}\p{N}]/gu, '');   // case-sensitive: 'Sua' (a new sentence) is not 'sua'
 const BEAT_SRC = [];
@@ -37,7 +36,7 @@ const BRIDGES = [];
 const TRANS_TYPES = ['bloom', 'doors', 'dots', 'zoom', 'whipL', 'flash', 'spin', 'slideUp', 'iris', 'glitch', 'whipR', 'star', 'wipe', 'bounce', 'zoomOut', 'slideDown', 'heart', 'radial', 'flip', 'drop', 'blinds'];
 // a seeded shuffle: never the same transition as any of the last 5 cuts
 const CUTS = [];
-{ const R = RNG('cuts-mar'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
+{ const R = RNG('cuts-mai15'), last = []; SHOT_LIST.slice(1).forEach(([t0, sc], i) => {
   let ty, guard = 0; do { ty = TRANS_TYPES[Math.floor(R.r(0, TRANS_TYPES.length))]; } while (last.includes(ty) && guard++ < 50);
   last.push(ty); if (last.length > 5) last.shift(); CUTS.push({ tc: t0, type: ty, to: sc }); }); }
 const TIMELINE = {
@@ -48,11 +47,12 @@ const TIMELINE = {
   morphs: [],
   cues: { payoff: BEAT_SRC[BEAT_SRC.length - 1][0] + 1.5 },
   acts: [
-    { name: '1 Hook + born on 21 March, the crocuses', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 6)[0] },
-    { name: '2 Kita, Easter holidays, the garden', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 6)[0], t1: BEAT_SRC.find((b) => b[2].age === 18)[0] },
-    { name: '3 Chichén Itzá, the equinox fact', role: 'turn', t0: BEAT_SRC.find((b) => b[2].age === 18)[0], t1: BEAT_SRC.find((b) => b[2].age === 25)[0] },
-    { name: '4 Du nicht! Longer days, everything blooms', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 25)[0], t1: DURATION },
+    { name: '1 Hook, born on 15 May, the aunt: Dickkopf, horoscope halves', role: 'setup', t0: 0, t1: BEAT_SRC.find((b) => b[2].age === 8)[0] },
+    { name: '2 8: the calendar trick (Muttertag is over)', role: 'journey', t0: BEAT_SRC.find((b) => b[2].age === 8)[0], t1: BEAT_SRC.find((b) => b[2].age === 28)[0] },
+    { name: '3 28: the Ostsee travel trick, 89 vs 178 €, the A7 jam', role: 'turn', t0: BEAT_SRC.find((b) => b[2].age === 28)[0], t1: BEAT_SRC.find((b) => b[2].age === 36)[0] },
+    { name: '4 36: the birthday debate, grill, the survey; 42: the best day', role: 'gift', t0: BEAT_SRC.find((b) => b[2].age === 36)[0], t1: DURATION },
   ],
+
   board: [],
   narration: WORDS.map((w) => ({ t: w.t0, t0: w.t0, t1: w.t1, text: w.w })),
 };

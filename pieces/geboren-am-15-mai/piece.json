@@ -1,6 +1,6 @@
 {
-  "name": "geboren-im-maerz",
-  "title": "Im März geboren zu sein ist gar nicht so schlimm",
+  "name": "geboren-am-15-mai",
+  "title": "Am 15. Mai geboren zu sein ist gar nicht so schlimm",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -31,7 +31,8 @@
     "src/props-januar.js",
     "src/props-februar.js",
     "src/props-maerz.js",
-    "src/scenes-maerz.js",
+    "src/props-mai.js",
+    "src/scenes-mai.js",
     "src/timeline.js",
     "kit/morph.js",
     "src/render.js",
