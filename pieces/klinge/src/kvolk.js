@@ -55,8 +55,8 @@ export function makeRitter(scene) { return mk(scene, S({ seed: 7103, scale: 1.12
   hair: 0x3a2414, hairBuild: hairS(0x3a2414, 'plain'), torsoDetail: plate(0x1a3a8a), face: { iris: '#3a2a1a', browColor: '#2a1a10', blush: .2 } }), [helmK]); }
 export function makeKoenig(scene) { return mk(scene, S({ seed: 7104, scale: 1.18, skin: 0xf0c4a2, shirt: 0x9a1020, shirt2: 0x9a1020, cuffs: 0xfbfbf6, pants: 0x6a0a18, shoes: 0x2a1a10, hair: 0xf2f2f2, hairBuild: hairS(0xf2f2f2, 'plain'),
   torsoDetail: sp => { robe(0x9a1020, 0xe0b040, true)(sp); chainG(sp); }, face: { iris: '#4a6a8a', browColor: '#e8e8e8', blush: .5 } }), [crownK, beardL(0xf4f4f4)]); }
-export function makeWaechter(scene) { return mk(scene, S({ seed: 7105, scale: 1.04, skin: 0xe8c0a0, shirt: 0xf4f0e8, shirt2: 0xf4f0e8, cuffs: 0xe0b040, pants: 0xf4f0e8, shoes: 0x8a6a40, hair: 0x9a9a9a, hairBuild: hairS(0x9a9a9a, 'bald'),
-  torsoDetail: robe(0xf4f0e8, 0xe0b040, false), face: { iris: '#5a5a6a', browColor: '#8a8a8a', blush: .3 } }), [hood(0xf4f0e8), beardL(0xb8b8b8)]); }
+export function makeWaechter(scene) { return mk(scene, S({ seed: 7105, scale: 1.04, skin: 0xe8c0a0, shirt: 0xd8d0c0, shirt2: 0xd8d0c0, cuffs: 0xe0b040, pants: 0xf4f0e8, shoes: 0x8a6a40, hair: 0x9a9a9a, hairBuild: hairS(0x9a9a9a, 'bald'),
+  torsoDetail: robe(0xd8d0c0, 0xe0b040, false), face: { iris: '#5a5a6a', browColor: '#8a8a8a', blush: .3 } }), [hood(0xb8a888), beardL(0xb8b8b8)]); }
 export function makeWache(scene, i) { return mk(scene, S({ seed: 7200 + i, scale: 1.06, skin: [0xe8b48c, 0xc68b5e, 0xf0c4a2][i % 3], shirt: 0x6a6e78, shirt2: 0x6a6e78, cuffs: 0x4a2a6a, pants: 0x3a2a4a, shoes: 0x2a1a10,
   hair: 0x2a1a10, hairBuild: hairS(0x2a1a10, 'plain'), torsoDetail: mailTabard(0x5a1a8a), face: { iris: '#3a2a1a', browColor: '#2a1a10', blush: .2 } }), [helmW]); }
 // gente de la ciudad y jóvenes de 16 (variaciones de ropa, sombreros, peinados)

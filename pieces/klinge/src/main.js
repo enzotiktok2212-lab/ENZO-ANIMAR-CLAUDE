@@ -8,7 +8,7 @@ import { nightSky } from './sets.js';
 import { rimLight } from './roblox.js';
 import { FONT, txt } from './props.js';
 import { loadEnv, cloudLayer, ocultarEnAO, loadPelos, ponPelo, pbrMat } from '../recursos/recursos.js';
-import { UPD, LIT, burgstadt, wald, kerker, espada, espadaRey, schleim, steinwolf, felsgolem, drache, schild, glow } from './kwelt.js';
+import { UPD, LIT, RUNEM, burgstadt, wald, kerker, espada, espadaRey, schleim, steinwolf, felsgolem, drache, schild, glow } from './kwelt.js';
 import { makeHeld, makeFreund, makeRitter, makeKoenig, makeWaechter, makeWache, makeVolk, HAIR } from './kvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
@@ -79,7 +79,7 @@ const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roug
 const ROCKS = Array.from({ length: 14 }, (_, i) => P_(new THREE.Mesh(new THREE.DodecahedronGeometry(.6 + (i % 3) * .4, 0), mat(0x8a8478, { roughness: .9, flatShading: true }))));
 const GOO = Array.from({ length: 16 }, () => P_(sphere(.4, new THREE.MeshPhysicalMaterial({ color: 0x5ae84a, roughness: .15, transparent: true, opacity: .85 }), scene, 0, 0, 0, 8, 6)));
 const SL = new THREE.PointLight(0x6ae8ff, 0, 30, 1.4); scene.add(SL);   // luz de espada (azul o roja)
-const RL = new THREE.PointLight(0xff2a2a, 0, 40, 1.4); scene.add(RL);   // luz roja (ojos/runas)
+const RL = new THREE.PointLight(0xff2a2a, 0, 14, 2); scene.add(RL);   // luz roja (ojos/runas)
 // ---------- ambiente ----------
 const AIR = aire(scene, 300); const FLIES = aire(scene, 400); const BIRDS = bandada(scene, 9);
 function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }

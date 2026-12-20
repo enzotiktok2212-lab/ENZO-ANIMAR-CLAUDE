@@ -1,6 +1,6 @@
 // ===== ayudas de KLINGE =====
 const PUP0 = ST.PUP.map(d => [d.position.clone(), d.rotation.clone()]);
-function stSet(o = {}) { use('ST'); ST.PUP.forEach((d, i) => { d.position.copy(PUP0[i][0]); d.rotation.copy(PUP0[i][1]); }); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); if (!o.night) FILL.intensity = o.fill ?? 22; sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
+function stSet(o = {}) { use('ST'); ST.PUP.forEach((d, i) => { d.visible = true; d.position.copy(PUP0[i][0]); d.rotation.copy(PUP0[i][1]); }); if (o.night) night(o.fill ?? 30); else if (o.gold) golden(); else day(); if (!o.night) FILL.intensity = o.fill ?? 22; sh(o.c ?? V(0, 0, 0), o.sh ?? 50); }
 function waSet(o = {}) { use('WA'); if (o.night) night(o.fill ?? 26, { fog: .004 }); else forest(); sh(o.c ?? V(WAX, 0, 0), o.sh ?? 40); }
 function keSet(o = {}) { use('KE'); dungeon(o.fill ?? 18); sh(o.c ?? V(KEX, 0, 0), o.sh ?? 40); }
 // estatuas de piedra de los reyes antepasados (9 generaciones)
@@ -35,3 +35,19 @@ function hpbar(name, frac, col = '#3aff6a', k = 1) { if (k <= 0) return; FX2D.pu
   c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(-w / 2 + 6, 4, Math.max(0, w * f - 12), 9); c.restore(); }); }
 // puesto en el bosque: posición relativa al claro
 const WP = (x, z) => V(WAX + x, 0, z);
+// hoguera en el claro (noche de la transformación)
+const FEUER = P_(new THREE.Group()); { for (let i = 0; i < 5; i++) { const l = cyl(.25, .25, 3, mat(0x5a3a22, { roughness: .9 }), 8, FEUER, 0, .3, 0); l.rotation.set(PI / 2, i * 1.25, 0); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI; sphere(.5, mat(0x7a7670, { roughness: .9 }), FEUER, Math.cos(a) * 1.7, .2, Math.sin(a) * 1.7, 8, 6); }
+  const fl = [0, 1, 2].map(i => { const c = new THREE.Mesh(new THREE.ConeGeometry(.7 - i * .18, 2 - i * .4, 7), glow([0xff6a1a, 0xffa030, 0xffe070][i], 2.6)); c.position.y = 1 + i * .2; c.userData.noAO = true; FEUER.add(c); return c; });
+  const fL = new THREE.PointLight(0xff8a3a, 35, 22, 1.8); fL.position.y = 2; FEUER.add(fL); UPD.push(T => { fl.forEach((c, i) => c.scale.set(1 + Math.sin(T * 13 + i) * .12, 1 + Math.sin(T * 17 + i * 2) * .22, 1)); fL.intensity = 35 * (.85 + Math.sin(T * 11) * .15); }); }
+// el dragón dentro del Kerker (escala .7, avanza a lo largo de -z → +z)
+const DRS = .72; const drAt = (z, ry = 0) => { show(DR.g, KEX, 0, z, ry, DRS); return DR; };
+// boca que habla (mandíbula siguiendo las palabras de un tramo)
+const talkJaw = (T, a, b) => { const w = spoken(a, b).find(w => T >= w[0] && T < w[1]); return w ? .25 + Math.abs(Math.sin((T - w[0]) * 18)) * .35 : .08; };
+// el Held con la espada negra (después de la transformación)
+const blackSw = () => { HSW.userData.morph(1); return HSW; };
+const swGlow = (L, k = 1) => { const m = swMid(HSW); RL.color.setHex(0xff2a2a); RL.intensity = 14 * k; RL.position.copy(m); };
+// cámara sobre la cabeza del dragón: d = distancia delante del hocico, side = ángulo lateral, up = altura extra
+function drCam(L, d, side = 0, up = 0, fov = 42, d2 = null, k = L.k) { DR.head.updateMatrixWorld(true); const h = DR.head.localToWorld(V(0, .5, 3)), f = DR.head.localToWorld(V(0, .5, 8)).sub(h).normalize(); f.y = 0; f.normalize();
+  const dd = lerp(d, d2 ?? d * .92, easeInOut(k)), c = Math.cos(side), s = Math.sin(side), dir = V(f.x * c - f.z * s, 0, f.x * s + f.z * c); cam([h.x + dir.x * dd, h.y + up, h.z + dir.z * dd], [h.x, h.y - .5, h.z], fov); }
+const firstWeapR = () => KE.WEAP.find(w => w.position.x > 0 && w.userData && w.userData.rm);

@@ -241,12 +241,12 @@ export async function kerker(scene, X, M) { const g = G(scene, X); const wall = 
     const w = kind === 'sword' ? espada({ kind: 'ancient' }) : kind === 'axe' ? axt() : speer(); w.scale.setScalar(kind === 'spear' ? 1.4 : 1.6); w.position.set(s * 28.8, 10 + (i % 2) * 6, z); w.rotation.set(0, s * PI / 2 * -1 + (s > 0 ? PI : 0), (i % 3 - 1) * .35); g.add(w); WEAP.push(w);
     const sh = schild([0x3a1a1a, 0x1a1a3a, 0x2a2a2a][i % 3]); sh.position.set(s * 28.9, 22, z); sh.rotation.y = -s * PI / 2; sh.scale.setScalar(1.3); g.add(sh); }
   // fondo: oscuridad y escombros; luz roja que se enciende con los ojos del dragón
-  const RED = new THREE.PointLight(0xff2a2a, 0, 90, 1.4); RED.position.set(0, 14, -130); g.add(RED);
+  const RED = new THREE.PointLight(0xff2a2a, 0, 70, 1.8); RED.position.set(0, 14, -130); g.add(RED);
   for (let i = 0; i < 30; i++) { const r = RNG(i + 5); const b = box(1 + r() * 2, .6 + r(), 1 + r() * 2, M.stone2, .2, g, (r() - .5) * 50, .4, 30 - r() * 180); b.rotation.y = r() * 3; }
   // el agujero del techo por el que cae (rayo de luna)
   const hole = new THREE.Mesh(new THREE.CircleGeometry(4, 16), new THREE.MeshBasicMaterial({ color: 0x8aa0d8, toneMapped: false })); hole.rotation.x = PI / 2; hole.position.set(0, 29.9, 22); g.add(hole);
-  const moonM = new THREE.MeshBasicMaterial({ color: 0xaac0ff, transparent: true, opacity: .14, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
-  const moonBeam = new THREE.Mesh(new THREE.CylinderGeometry(4, 6, 30, 20, 1, true), moonM); moonBeam.position.set(0, 15, 22); moonBeam.userData.noAO = true; g.add(moonBeam);
+  const moonM = new THREE.MeshBasicMaterial({ color: 0xaac0ff, transparent: true, opacity: .06, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+  const moonBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.6, 30, 20, 1, true), moonM); moonBeam.position.set(0, 15, 22); moonBeam.userData.noAO = true; moonBeam.visible = false; g.add(moonBeam);
   return { g: shade(g), WEAP, RED, TL, moonBeam }; }
 
 // ---------- espadas y armas ----------
@@ -364,6 +364,6 @@ export function drache(p, s = 1) { const g = G(p); g.scale.setScalar(s);
       neck.forEach((n, i) => { n.rotation.x = (i < 3 ? lerp(-.06 + br, .26, low) - raise * .08 : lerp(.11, .28, low)); n.rotation.y = (o.look ?? 0) / 9 + Math.sin(T * .8 + i * .4) * .015; });
       head.rotation.x = lerp(-.15, -1.6, low) - raise * .15; jaw.rotation.x = lerp(.06, .8, o.open ?? 0) + Math.sin(T * 1.6) * .02;
       tail.forEach((t, i) => t.rotation.y = Math.sin(T * 1.4 - i * .5) * .1); wings.forEach((w, i) => { const sx = i ? 1 : -1; w.rotation.z = sx * lerp(-1.05, .2, o.wing ?? 0) + Math.sin(T * 2 + i) * .03; w.userData.fore.rotation.y = sx * lerp(-2.4, 0, o.wing ?? 0); });
-      body.position.y = 10 + br * 6; const gk = (o.glow ?? 2.6) * (.85 + Math.sin(T * 3) * .15); red.emissiveIntensity = gk; eyes.forEach(e => e.scale.set(1, o.wide ? 1.6 : 1, 1)); EYL.intensity = (o.eyeL ?? 1) * 140; throat.intensity = (o.open ?? 0) * 260; },
+      body.position.y = 10 + br * 6; const gk = (o.glow ?? 1.7) * (.85 + Math.sin(T * 3) * .15); red.emissiveIntensity = gk; eyes.forEach(e => e.scale.set(1, o.wide ? 1.6 : 1, 1)); EYL.intensity = (o.eyeL ?? 1) * 22; throat.intensity = (o.open ?? 0) * 60; },
     walk(T, v = 1) { legs.forEach((l, i) => l.rotation.x = Math.sin(T * 3 + (i === 0 || i === 3 ? 0 : PI)) * .35 * v); },
     eyeP() { head.updateMatrixWorld(true); return head.localToWorld(new THREE.Vector3(0, 1.4, 3.4)); }, snoutP() { head.updateMatrixWorld(true); return head.localToWorld(new THREE.Vector3(0, 0, 8)); } }; D.pose(0); return D; }
