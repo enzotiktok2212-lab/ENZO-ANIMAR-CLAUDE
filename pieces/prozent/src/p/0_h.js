@@ -7,7 +7,7 @@ function meSet(o = {}) { use('ME'); inside(o.h ?? 1, o.fill ?? 50, 'mensa'); FIL
 function hoSet(o = {}) { use('HO'); if (o.night) night(o.fill ?? 30); else if (o.gold) gold({ env: 'hof' }); else day({ env: 'hof' }); sh(o.c ?? V(HOX, 0, 0), o.sh ?? 50); }
 function bgSet(o = {}) { use('BG'); if (o.gold) gold(); else if (o.dusk) dusk(); else day({ env: 'day' }); sh(o.c ?? V(BGX, 30, -40), o.sh ?? 120); }
 function stSet(o = {}) { use('ST'); if (o.gold) gold({ env: 'town' }); else if (o.dusk) dusk(); else day(); sh(o.c ?? V(STX, 0, 0), o.sh ?? 60); }
-function ziSet(o = {}) { use('ZI'); inside(o.h ?? .5, o.fill ?? 26, 'room'); hemi.color.setRGB(.6, .7, 1); FILL.color.setRGB(.7, .78, 1); sh(V(ZIX, 0, 0), 26); }
+function ziSet(o = {}) { use('ZI'); if (o.day) { inside(1, 40, 'room'); FILL.color.setRGB(1, .94, .86); } else { inside(.22, 9, 'room'); hemi.color.setRGB(.5, .6, 1); FILL.color.setRGB(.6, .7, 1); renderer.toneMappingExposure = .78; scene.environmentIntensity = .15; } sh(V(ZIX, 0, 0), 26); }
 const handW = (c, side = 'R') => { c.root.updateMatrixWorld(true); return (side === 'L' ? c.aL : c.aR).hand.getWorldPosition(V(0, 0, 0)).add(V(0, -.35, 0)); };
 const inHand = (o, c, side = 'R', d = [0, -.5, 0], s = 1, r = null) => { POST.push(() => { const h = handW(c, side); o.visible = true; o.position.copy(h).add(V(...d)); o.scale.setScalar(s); if (r) o.rotation.set(...r); }); return o; };
 // gradas: personajes de verdad sentados en las filas cercanas a la cámara (ang = ángulo del sector, por defecto el de la cámara); el público instanciado se oculta ahí
