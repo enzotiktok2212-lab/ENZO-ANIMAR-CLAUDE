@@ -582,6 +582,11 @@ for _a, _b in {'bell_tiny': 'bell_shop', 'bells_church': 'church_bells', 'bells_
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
 
+# alias de PROZENT
+for _a, _b in {'apple_roll': 'ball_roll', 'arcade_bell': 'bell', 'bag_drop': 'box_drop', 'bell_ring': 'bell_big', 'bells_far': 'bell_far', 'birds_flap': 'birds', 'boom_deep': 'boom_grave', 'brush_off': 'brush', 'choir_dark': 'choir', 'chomp': 'crunch', 'clap_hand': 'clap', 'clap_single': 'clap_solo', 'clapping_crowd': 'applause', 'clock_tick_fast': 'clock_fast', 'cloth_flap': 'cloth_whip', 'coins_pour': 'coins', 'creak_big': 'creak', 'crowd_far': 'crowd_murmur', 'crowd_roar': 'crowd_stadium', 'crowd_scream': 'crowd_panic', 'cry_soft': 'cry_girl', 'dash': 'dive_whoosh', 'dragon_growl': 'r_rpg_creature_monster_02', 'dragon_inhale': 'breath_in', 'dragon_roar': 'r_rpg_creature_roar_01', 'drop_soft': 'cae_objeto', 'explosion_big': 'explosion', 'explosion_small': 'explosion', 'fanfare_small': 'fanfare', 'fire_breath': 'fire_roar', 'fire_out': 'fizz', 'fizzle': 'fizz', 'flick': 'finger_snap', 'floodlights_on': 'clack', 'glass_shatter': 'glass_break', 'ground_crack': 'collapse', 'gym_squeak': 'squeak', 'heart_soft': 'chime_soft', 'heavy_steps': 'steps_heavy', 'ice_form': 'glass_crack', 'kid_hum': 'giggle', 'knuckle_crack': 'back_crack', 'laugh_evil': 'evil_laugh', 'low_drone': 'drone_low', 'marker_circle': 'draw_line', 'paper_grab': 'crumple', 'paper_pin': 'click', 'paper_rip': 'paper_tear', 'pat_cloth': 'cloth', 'pickup': 'cloth_rustle', 'plate_break': 'dishes', 'punch_heavy': 'impact_big', 'riser_dark': 'deep_hum', 'scoff': 'chuckle_m', 'scream_far': 'crowd_panic', 'shield_hum': 'deep_hum', 'shout_echo': 'echo_shout', 'slide_gravel': 'dig', 'smoke_hiss': 'fuse_hiss', 'sneeze': 'fake_sneeze', 'snicker': 'chuckle', 'table_step': 'footstep_wood', 'tap': 'click', 'tape_soft': 'tape', 'tension': 'tense', 'tower_crash': 'collapse', 'tray_clatter': 'cutlery', 'twinkle': 'sparkle', 'wall_crash': 'crash', 'whoosh_big': 'whoosh', 'whoosh_far': 'whoosh_soft', 'whoosh_ice': 'whoosh', 'wind_cold': 'blizzard', 'wind_dark': 'wind_howl', 'wind_gust': 'wind'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 189.7

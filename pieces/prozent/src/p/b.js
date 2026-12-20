@@ -92,4 +92,4 @@ shot(81.35, 'F', null, L => { ziSet(); lie(ich, ZIX - 8, 3.6, -7, PI, L, { aLx: 
   cm([ZIX + 4, 6, 4, ZIX - 15.5, 6, -3, 46], [ZIX + 3, 6, 3, ZIX - 15.5, 6, -3, 44], L.k); badge('q', 'RRRITSCH', W / 2, H * .3, (L.lt - .1) / .2); }, [[.1, 'tape_rip', 1], [.5, 'tape_rip', .8]]);
 // 73 «Stundenlang.» el reloj de la mesilla: 23:58 → 03:12
 shot(82.86, 'R', null, L => { ziSet(); show(TAFEL, ZIX + 8, 5.6, -10, 0, .22); const m = Math.floor(lerp(23 * 60 + 58, 27 * 60 + 12, easeOut(L.k))); tafel(['', String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')], '#ff3a3a');
-  cm([ZIX + 8, 6.2, -6.4, ZIX + 8, 5.6, -10, 40], [ZIX + 8, 6.2, -6.8, ZIX + 8, 5.6, -10, 40], L.k); }, [[.05, 'clock_tick_fast', .7]]);
+  cm([ZIX + 8, 6, -1.4, ZIX + 8, 5.6, -10, 40], [ZIX + 8, 6, -1.8, ZIX + 8, 5.6, -10, 40], L.k); }, [[.05, 'clock_tick_fast', .7]]);

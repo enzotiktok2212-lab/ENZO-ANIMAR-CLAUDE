@@ -89,7 +89,7 @@ shot(25.94, 'S', null, L => { haSet({ c: V(HAX + 14, 0, 0) }); HA.km.userData.se
 // 26 «stell dir 100 vor.» zoom lento a mis ojos; 100 % en rojo dorado
 shot(27.04, 'Z', 'slow', L => { haSet(); put(ich, HAX, .3, 0, 0); actuar(ich, 0, [[0, lazyP]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'flat' }); onFace(ich, 3.6, .2, 0, 40, L.k, 2.6); pct('100 %', (L.T - 27.22) / .25, H * .13, 'red', 1.6); }, [[.1, 'heartbeat', .7]]);
 // 27 «Und es gibt einen Grund, warum ich nie mehr benutze.» la plaza de la ciudad: la cámara sube hacia la torre de la iglesia, torcida
-shot(27.7, 'R', 'slow', L => { stSet({ gold: true, c: V(STX - 30, 0, -60) }); crowdAt(L, STX - 10, -40, 10, 6, 22, 7, { mode: 'walk' }); cm([STX + 30, 5, -20, STX - 46, 36, -58, 50], [STX + 18, 10, -34, STX - 46, 56, -58, 46], L.k); }, [[.2, 'bells_far', .5]]);
+shot(27.7, 'R', 'slow', L => { stSet({ gold: true, c: V(STX - 30, 0, -60) }); crowdAt(L, STX - 10, -40, 10, 6, 22, 7, { mode: 'walk' }); cm([STX + 30, 5, -38, STX - 46, 36, -58, 50], [STX + 18, 10, -44, STX - 46, 56, -58, 46], L.k); }, [[.2, 'bells_far', .5]]);
 // 28 «Mit 5 Jahren war ich einmal richtig wütend.» recuerdo (sepia): yo con 5 años en la plaza, mi helado en el suelo, rabia
 shot(29.84, 'B', null, L => { stSet({ c: V(STX, 0, 0) }); grade.uniforms.sepia.value = .7; put(klein, STX, 0, 0, .2); actuar(klein, 0, [[0, { aLx: .4, aRx: .4, aLz: .3, aRz: .3, aLe: 1.6, aRe: 1.6, crouch: .05, headX: .1 }]], { T: L.T }); cara(klein, L.T, { expr: 'angry', mouth: 'shout' }); tears(klein, L.T);
   show(ICE, STX + 2.2, .25, .6, .4, .8); onBody(klein, 14, .35, .08, 42, L.k, 13, null, 3.2); badge('tag', '5 JAHRE', W / 2, H * .15, (L.lt - .1) / .25); }, [[.1, 'kid_cry', .6]]);

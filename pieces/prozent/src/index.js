@@ -352,7 +352,7 @@ shot(25.94, 'S', null, L => { haSet({ c: V(HAX + 14, 0, 0) }); HA.km.userData.se
 // 26 «stell dir 100 vor.» zoom lento a mis ojos; 100 % en rojo dorado
 shot(27.04, 'Z', 'slow', L => { haSet(); put(ich, HAX, .3, 0, 0); actuar(ich, 0, [[0, lazyP]], { T: L.T }); cara(ich, L.T, { expr: 'determined', mouth: 'flat' }); onFace(ich, 3.6, .2, 0, 40, L.k, 2.6); pct('100 %', (L.T - 27.22) / .25, H * .13, 'red', 1.6); }, [[.1, 'heartbeat', .7]]);
 // 27 «Und es gibt einen Grund, warum ich nie mehr benutze.» la plaza de la ciudad: la cámara sube hacia la torre de la iglesia, torcida
-shot(27.7, 'R', 'slow', L => { stSet({ gold: true, c: V(STX - 30, 0, -60) }); crowdAt(L, STX - 10, -40, 10, 6, 22, 7, { mode: 'walk' }); cm([STX + 30, 5, -20, STX - 46, 36, -58, 50], [STX + 18, 10, -34, STX - 46, 56, -58, 46], L.k); }, [[.2, 'bells_far', .5]]);
+shot(27.7, 'R', 'slow', L => { stSet({ gold: true, c: V(STX - 30, 0, -60) }); crowdAt(L, STX - 10, -40, 10, 6, 22, 7, { mode: 'walk' }); cm([STX + 30, 5, -38, STX - 46, 36, -58, 50], [STX + 18, 10, -44, STX - 46, 56, -58, 46], L.k); }, [[.2, 'bells_far', .5]]);
 // 28 «Mit 5 Jahren war ich einmal richtig wütend.» recuerdo (sepia): yo con 5 años en la plaza, mi helado en el suelo, rabia
 shot(29.84, 'B', null, L => { stSet({ c: V(STX, 0, 0) }); grade.uniforms.sepia.value = .7; put(klein, STX, 0, 0, .2); actuar(klein, 0, [[0, { aLx: .4, aRx: .4, aLz: .3, aRz: .3, aLe: 1.6, aRe: 1.6, crouch: .05, headX: .1 }]], { T: L.T }); cara(klein, L.T, { expr: 'angry', mouth: 'shout' }); tears(klein, L.T);
   show(ICE, STX + 2.2, .25, .6, .4, .8); onBody(klein, 14, .35, .08, 42, L.k, 13, null, 3.2); badge('tag', '5 JAHRE', W / 2, H * .15, (L.lt - .1) / .25); }, [[.1, 'kid_cry', .6]]);
@@ -484,7 +484,7 @@ shot(81.35, 'F', null, L => { ziSet(); lie(ich, ZIX - 8, 3.6, -7, PI, L, { aLx: 
   cm([ZIX + 4, 6, 4, ZIX - 15.5, 6, -3, 46], [ZIX + 3, 6, 3, ZIX - 15.5, 6, -3, 44], L.k); badge('q', 'RRRITSCH', W / 2, H * .3, (L.lt - .1) / .2); }, [[.1, 'tape_rip', 1], [.5, 'tape_rip', .8]]);
 // 73 «Stundenlang.» el reloj de la mesilla: 23:58 → 03:12
 shot(82.86, 'R', null, L => { ziSet(); show(TAFEL, ZIX + 8, 5.6, -10, 0, .22); const m = Math.floor(lerp(23 * 60 + 58, 27 * 60 + 12, easeOut(L.k))); tafel(['', String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')], '#ff3a3a');
-  cm([ZIX + 8, 6.2, -6.4, ZIX + 8, 5.6, -10, 40], [ZIX + 8, 6.2, -6.8, ZIX + 8, 5.6, -10, 40], L.k); }, [[.05, 'clock_tick_fast', .7]]);
+  cm([ZIX + 8, 6, -1.4, ZIX + 8, 5.6, -10, 40], [ZIX + 8, 6, -1.8, ZIX + 8, 5.6, -10, 40], L.k); }, [[.05, 'clock_tick_fast', .7]]);
 // ===== C: el torneo — ronda 1, ronda 2, la ronda de Falk, la final con el fuego (83,4 – 126,8 s) =====
 const HERO = V(ARX, 1.2, 6), FALKP = V(ARX, 1.2, -9), DRAP = V(ARX, 1.2, -19);
 // ataque del dragón hacia mí: dragón detrás de Falk, chorro de fuego desde la boca hacia el pecho
@@ -678,7 +678,7 @@ shot(162.98, 'W', null, L => { arSet({ dusk: true }); const p = AR.VIPP, k = cla
   stands(L, { mode: 'shock', n: 20, rows: 3 }); const q = dir.root.position; cam([q.x + 18, q.y + 3, q.z + 10], [q.x, q.y + 3, q.z], 54); }, [[0, 'whoosh_big', .9], [.3, 'cloth_flap', .6]]);
 // 141 «und der Boden zerbrach unter ihm.» aterriza: el ring se raja, onda de polvo, todo tiembla
 shot(163.82, 'C', 'punch', L => { arSet({ dusk: true, c: DIRP }); put(dir, DIRP.x, DIRP.y, DIRP.z, 0); actuar(dir, L.lt, [[0, { crouch: .45, aRx: .2, aLx: .2, aLz: .9, aRz: .9, lean: .2 }], [.6, { crouch: .05, aLz: .3, aRz: .3 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry' }); SHAKE = .6;
-  dust(V(DIRP.x, 1.4, DIRP.z), L.t0, L.T, 8, .55); AURA.userData.set(V(DIRP.x, 1.25, DIRP.z), L.T * .4, .4, { wave: 10, cam: camera.position }); cm([DIRP.x + 9, 3, DIRP.z + 16, DIRP.x, 4, DIRP.z, 54], [DIRP.x + 9.5, 3, DIRP.z + 17, DIRP.x, 4, DIRP.z, 56], L.k); }, [[0, 'ground_crack', 1], [.1, 'boom_deep', .9]]);
+  dust(V(DIRP.x + 3, 1.4, DIRP.z + 2), L.t0, L.T, 5, .4); AURA.userData.set(V(DIRP.x, 1.25, DIRP.z), L.T * .4, .4, { wave: 10, cam: camera.position }); cm([DIRP.x + 9, 3, DIRP.z + 16, DIRP.x, 4, DIRP.z, 54], [DIRP.x + 9.5, 3, DIRP.z + 17, DIRP.x, 4, DIRP.z, 56], L.k); }, [[0, 'ground_crack', 1], [.1, 'boom_deep', .9]]);
 // 142 «Der stärkste Mann der Stadt.» contrapicado del director entre los focos: enorme
 shot(165.24, 'S', 'slow', L => { arSet({ dusk: true, c: DIRP }); put(dir, DIRP.x, DIRP.y, DIRP.z, 0); actuar(dir, 0, [[0, { aLx: .2, aRx: .2, aLz: .25, aRz: .25 }]], { T: L.T }); cara(dir, L.T, { expr: 'angry', mouth: 'flat' }); const h = hp(dir); cm([h.x + 3, 2, h.z + 9, h.x, h.y + 1, h.z, 58], [h.x + 2.6, 2.2, h.z + 8, h.x, h.y + 1.2, h.z, 54], L.k, easeIn); }, [[.1, 'choir_dark', .7]]);
 // 143 «„Du hast meine Familie schwach aussehen lassen.» el director de cerca, hablando con rabia contenida
@@ -729,7 +729,7 @@ shot(185.38, 'C', 'punch', L => { arSet({ dusk: true }); put(ich, ARX, 1.2, HERO
   dust(V(ARX, 1.3, HERO.z + 10), L.t0, L.T, 12, 1.4); onBody(ich, 22, .4, .12, 50, L.k, 20); pct('20 %', L.lt / .12, H * .15); }, [[0, 'power_up', .9], [.1, 'rumble', .8]]);
 // 160 «50 %.» columna de luz dorada hasta el cielo, la arena entera tiembla. 50 %
 shot(186.22, 'F', 'punch', L => { arSet({ dusk: true }); put(ich, ARX, 1.2, HERO.z + 10, PI); actuar(ich, 0, [[0, { aLx: .4, aRx: .4, aLz: .9, aRz: .9, aLe: .2, aRe: .2, crouch: .15, headX: -.1 }]], { T: L.T }); cara(ich, L.T, { expr: 'angry', mouth: 'shout' });
-  AURA.userData.set(V(ARX, 1.2, HERO.z + 10), L.T, 1, { s: 2.4, big: true, wave: 14, cam: camera.position }); SHAKE = 1; stands(L, { mode: 'cover', n: 20, rows: 3 }); cm([ARX - 7, 2.5, HERO.z, ARX, 12, HERO.z + 10, 66], [ARX - 7.5, 2.5, HERO.z - 1.5, ARX, 13, HERO.z + 10, 68], L.k); pct('50 %', L.lt / .12, H * .15, 'red', 1.8); }, [[0, 'explosion_big', 1], [.1, 'earthquake', .9]]);
+  AURA.userData.set(V(ARX, 1.2, HERO.z + 10), L.T, 1, { s: 2.4, big: true, wave: 14, cam: camera.position }); SHAKE = 1; stands(L, { mode: 'cover', n: 20, rows: 3 }); cm([ARX - 8, 5, HERO.z - 3, ARX, 8.5, HERO.z + 10, 62], [ARX - 8.5, 5, HERO.z - 4.5, ARX, 9, HERO.z + 10, 64], L.k); pct('50 %', L.lt / .12, H * .15, 'red', 1.8); }, [[0, 'explosion_big', 1], [.1, 'earthquake', .9]]);
 // 161 «Und draußen in der Stadt» la ciudad al anochecer: la luz dorada en el castillo a lo lejos, la torre torcida empieza a crujir
 shot(186.88, 'W', null, L => { stSet({ dusk: true, c: V(STX - 46, 0, -58) }); SHAKE = .5; KIRCHE.userData.tilt(.12 + easeIn(clamp(L.lt / 1.5)) * .15); crowdAt(L, STX - 10, -30, 10, 6, 18, 12, { mode: 'shock', face: V(STX - 46, 30, -58) });
   cm([STX + 10, 6, -30, STX - 46, 40, -58, 58], [STX + 9, 6, -31, STX - 46, 40, -58, 56], L.k); }, [[0, 'rumble', .8], [.4, 'creak_big', 1]]);
