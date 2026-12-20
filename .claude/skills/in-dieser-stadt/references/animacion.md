@@ -56,6 +56,7 @@ Recetas:
 `confetti(c, L.t0, L.T, n)`, `confRain`, `dust`, `fw(L, [[t0,x,y,z,escala,color]])` (fuegos), `trail` (estela de cohete), `breath` (vaho), `giftRain`/monedas que caen y **rebotan**, lluvia de billetes + caja registradora (dinero), humo de vape (ocultarlo en el pase AO), caídas con rebote, telas/pelo que se mueven, empujones con reacción.
 
 ## 6. Texto 2D en pantalla (todo en alemán)
+- **Ojo en primeros planos**: a `H*.2` el cartel cae justo sobre la cara (pasó en `weihnacht`, plano 7 «BEREIT», ver `../ejemplos/weihnacht/fotogramas-motor.jpg`): ahí ponlo a `H*.1` o a `H*.62`, o aleja la cámara.
 - `badge(kind, texto, x, y, k)` con `kind` = `big red green gold cyan num tag bubble q heart`. Siempre a `H*.15–.3` (arriba) o `H*.62` — **nunca tapando caras** ni la franja del subtítulo (74 %).
 - `badge3(kind, texto, posición3D, k)` pegado a algo del mundo; `bubble(ch, texto, k)` bocadillo sobre un personaje.
 - **Todo número dicho aparece** (cartel, contador en el pecho, móvil, pop-up `1460 NÄCHTE`, `4 JAHRE`).

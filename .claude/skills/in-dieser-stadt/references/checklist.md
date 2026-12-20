@@ -14,6 +14,7 @@
 - [ ] La cámara se mueve (acercar/alejar/lateral/grúa).
 - [ ] Todos los personajes hacen una acción concreta; caras con la emoción de la frase.
 - [ ] Nadie de espaldas sin motivo.
+- [ ] Pop-ups/carteles (`badge` a `H*.2`) fuera de la cara en primeros planos.
 - [ ] Nadie tapado (objetos, cajas, dinero, mesas, carteles, números, pop-ups, otros personajes).
 - [ ] Nadie cortado por los bordes; personajes enteros cuando importa.
 - [ ] Cámara no dentro de paredes, casas, coches, furgonetas ni muebles (imagen negra o de un color).

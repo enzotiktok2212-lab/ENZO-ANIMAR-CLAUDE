@@ -12,6 +12,10 @@ Esta skill recoge **todo lo aprendido en los ~90 vídeos** del canal (de `schlaf
 - [references/guion.md](references/guion.md) — estructura, reglas de escritura, ElevenLabs, descripción de TikTok.
 - [references/animacion.md](references/animacion.md) — cómo se construye cada plano: `shot`, cámara, poses, caras, física, pop-ups, transiciones, render.
 - [references/estilo.md](references/estilo.md) — look, encuadre, texto, sonido y portadas.
+- [references/paso-a-paso.md](references/paso-a-paso.md) — **todos los comandos**, de la referencia al MP4 entregado.
+- [references/calidad-imagen.md](references/calidad-imagen.md) — luz, sombras, cielo, HDRI/PBR, AO, bloom, grade y supermuestreo con **valores exactos**.
+- [references/movimiento-natural.md](references/movimiento-natural.md) — movimiento constante en cada plano y personajes que no se ven robóticos.
+- [motor/README.md](motor/README.md) — copia del código del motor y de los scripts del último vídeo.
 
 Documentos del repo que siguen siendo la referencia detallada (léelos al empezar):
 - `CLAUDE.md`, `ENCARGO-NUEVO-CHAT.md` (lecciones), `MENSAJE-NUEVO-CHAT.md`
