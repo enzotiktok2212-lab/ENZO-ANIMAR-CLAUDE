@@ -39,37 +39,36 @@ Legendas tipo karaokê no alto (palavra atual em amarelo), selo fixo no canto su
 - Mapa com mais qualidade: relevo, oceano com brilho, sombras, bandeira "pintada" no país em 3D, câmera que voa de país em país.
 - Corte a cada ~1,4–1,8 s; cada frase muda o que se ilustra.
 
-## Versão 2 (2026-12-20): o Brasil em 1.º
+## Versão 3 (2026-12-20): Brasil 1.º, Argentina 2.ª
 
-Pedido do usuário: **o Brasil em primeiro e os demais em ordem adequada**. Texto v1 guardado em `elevenlabs-v1.txt`.
+Pedidos do usuário: **o Brasil em primeiro** e depois **a Argentina em segundo**, os demais em ordem adequada.
+Textos anteriores: `elevenlabs-v1.txt` (ordem da referência) e `elevenlabs-v2.txt` (Brasil 1.º, Colômbia 2.ª).
 
 | Lugar | País | Critério / dado |
 |---|---|---|
 | Menos | Peru | Ipsos 2023: 4 %, o menor da região |
-| 5.º | Argentina | Ipsos abaixo da Colômbia (conforme a referência); pioneira do casamento em 2010 |
-| 4.º | México | Ipsos abaixo da Colômbia (conforme a referência); maior contagem oficial (INEGI, 5 milhões) |
-| 3.º | Chile | Ipsos 10 % (conforme a referência) |
-| 2.º | Colômbia | Ipsos 11 % (conforme a referência) |
+| 5.º | México | INEGI: 5 milhões, mas só 5,1 % da população; capital com casamento em 2009 |
+| 4.º | Chile | Ipsos 10 % (conforme a referência); casamento desde 2022 |
+| 3.º | Colômbia | Ipsos 11 % (conforme a referência): mais que o Chile, o dobro do México (INEGI) |
+| 2.º | Argentina | Leis: 1.º país da AL com casamento igualitário nacional (Lei 26.618, 2010) e Lei de Identidade de Gênero 26.743 (2012) |
 | **1.º** | **Brasil** | **Ipsos 15 %, a maior da região; Parada de SP no Guinness (2006) como a maior do mundo** |
 
-Ressalva: Brasil 15 % e Peru 4 % estão confirmados pela Ipsos; o resto do ranking vem dos números da referência. Os percentuais exatos de
-México e Argentina na Ipsos não foram encontrados (o site da Ipsos não abre a partir daqui), então a ordem entre 3.º, 4.º e 5.º não está confirmada por número.
+O ranking mistura critérios (pesquisa, leis, contagens oficiais), como a própria referência. A Argentina sobe pelas leis, não pelo percentual.
+O gancho virou "não é a Argentina, mas passou perto", e a piada do argentino ficou "Como assim segundo, boludo?".
 
-Gancho: "não é a Colômbia, mas passou perto" (a Colômbia é a 2.ª). O IBGE (2,9 milhões) virou a piada final do Brasil: "o resto ainda tá no armário".
-
-## Plano de cenas (v2, por frase)
+## Plano de cenas (v3, por frase)
 
 1. **Gancho** — globo noturno da série com luzes das cidades, câmera desce até a América Latina; bandeira arco-íris tremulando.
-2. **"Não é a Colômbia"** — Colômbia sobe em 3D com a bandeira; carimbo vermelho "NÃO"; sussurro "passou perto": ela quase sobe no pódio.
+2. **"Não é a Argentina"** — Argentina sobe em 3D com a bandeira; carimbo vermelho "NÃO"; sussurro "passou perto": ela quase sobe no pódio.
 3. **Peru** — alfinete cai no Peru; grade de 100 bonequinhos, 4 acendem em arco-íris.
 4. **"Guarda segredo"** — peruano de poncho em Machu Picchu com o dedo nos lábios, uma lhama olhando desconfiada.
 5. **Autoridade** — três cartões entrando: IPSOS (pesquisa 2023) / LEIS (casamento igualitário) / IBGE · INEGI (contagens oficiais).
 6. **Pergunta de novo** — globo girando, pódio vazio de 5 degraus.
-7. **5.º Argentina** — Argentina 3D + placa "2010"; Congresso em Buenos Aires com multidão comemorando; argentino de camisa da seleção digitando "Como assim quinto, boludo?".
-8. **4.º México** — México 3D + placa "5 milhões"; recenseador do INEGI contando gente; casamento na Cidade do México 2009 (Zócalo, papel picado).
-9. **3.º Chile 10 %** — Chile 3D + placa; casamento em Valparaíso (casas coloridas no morro), mesa de empanadas.
-10. **2.º Colômbia 11 %** — Colômbia 3D + placa; barras Colômbia > Chile > Argentina > México.
-11. **CTA** — comentários falsos subindo: "Colômbia, parceiro", "Argentina e não se discute", "Eu digo México 👀", "Brasil, óbvio".
+7. **5.º México** — México 3D + placa "5 milhões"; recenseador do INEGI contando; grade 5 em 100; casamento no Zócalo 2009 (papel picado).
+8. **4.º Chile 10 %** — Chile 3D + placa; casamento em Valparaíso (casas coloridas no morro), mesa de empanadas.
+9. **3.º Colômbia 11 %** — Colômbia 3D + placa; barras Colômbia > Chile > México (o dobro).
+10. **2.º Argentina** — Argentina 3D + placa "2010"; Congresso em Buenos Aires com multidão comemorando; 2012: documento novo entregue; argentino de camisa da seleção digitando "Como assim segundo, boludo?".
+11. **CTA** — comentários falsos subindo: "Argentina e não se discute", "Colômbia, parceiro", "Eu digo México 👀", "Brasil, óbvio".
 12. **Pistas do 1.º** — silhueta escura com "?"; contador 15 %; troféu do Guinness; Parada na Avenida Paulista (MASP, trios, bandeiras) com centenas de pessoas.
 13. **Revelação** — o Brasil acende com a bandeira, medalha de ouro 1 cai, confete, a multidão pula.
 14. **IBGE** — recenseador do IBGE de colete com tablet, contador para em 2,9 M; um cara se escondendo dentro de um armário de verdade.
@@ -80,8 +79,8 @@ Gancho: "não é a Colômbia, mas passou perto" (a Colômbia é a 2.ª). O IBGE 
 - Guinness: Parada de São Paulo 2006 reconhecida como a maior parada LGBT do mundo.
 - Ipsos, *LGBT+ Pride 2023 Global Survey* (fev–mar 2023): Brasil 15 % (o maior), Peru 4 % (o menor). Chile 10 % e Colômbia 11 % tirados da referência (mesma pesquisa), não reconferidos um a um.
 - IBGE, PNS 2019 (divulgada em 2022): 2,9 milhões de adultos se declararam homossexuais ou bissexuais.
-- INEGI, ENDISEG 2021: 5,0 milhões de pessoas LGBTI+ com 15 anos ou mais no México.
-- Argentina: Lei 26.618, julho de 2010, primeiro país da América Latina com casamento igualitário nacional.
+- INEGI, ENDISEG 2021: 5,0 milhões de pessoas LGBTI+ com 15 anos ou mais no México (5,1 %).
+- Argentina: Lei 26.618, julho de 2010, primeiro país da América Latina com casamento igualitário nacional; Lei 26.743 de Identidade de Gênero, maio de 2012.
 - Cidade do México: casamento igualitário aprovado em dezembro de 2009.
 - Chile: lei aprovada em dezembro de 2021, em vigor desde março de 2022.
 
