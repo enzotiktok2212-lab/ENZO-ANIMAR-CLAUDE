@@ -16,6 +16,7 @@ hamaca sobre campo de colza. Edades en insignia-sol, etiqueta azul, subtítulos 
   (`tools/words.py align`; descarga de Hugging Face con HF_HUB_DISABLE_XET=1).
 - 38 acciones / 86 planos, revisados (`tools/check.mjs --stills`).
 - Sonidos (`tools/sfx.py`, 209 efectos reales; librería CC0 clonada de github.com/mydevspace2/free-sfx-download → SFX_LIB).
+- Render final: `renders/geboren-am-15-mai.mp4` (no versionado; 96,6 s, 1080×1920, −14 LUFS).
 - Portada `capa-vertical.jpg` / `capa-3x4.jpg` (fuente Bowlby One SC, OFL, en `fonts/`), `descricao.md`.
 
 ## Rehacer el render
