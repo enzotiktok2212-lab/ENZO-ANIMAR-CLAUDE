@@ -26,3 +26,4 @@ Referencia: pueblo que corre delante de un rodillo de piedra (ES, 2:40, 111 cort
 - Mezcla: 443 efectos, 19 campanitas, −12,8 LUFS (`renders/mezcla-final.wav`). Portadas `renders/portada-1/2.png`, descripción `tiktok.md`.
 - Render HQ (5148 fotogramas, 4 procesos, ~5–6 s/fotograma) con `watchdog.sh` → `finish.sh` → `renders/walze.mp4`.
 - Mejoras respecto a `weihnacht` aplicadas: escenario nuevo (valle de verano con Walze de roca), cielo y luz por actos (gris, noche, atardecer rosa, amanecer con sol tras la Walze), física nueva (piedras que caen y rebotan, cobertizo aplastado, ramo lanzado en parábola), partículas de polvo con sprites, corte de capas y espiral con casas atrapadas, animales nuevos (caballos, cabra con manzana), Porsche cabrio.
+- 21-12-2026 18:58: render completo (5148 fotogramas) → renders/walze.mp4 (171,6 s, −12,8 LUFS); copia renders/walze-tiktok.mp4 (CRF 20, 246 MB) entregada con portadas y descripción.
