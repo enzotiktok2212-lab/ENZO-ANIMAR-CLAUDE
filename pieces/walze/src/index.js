@@ -679,7 +679,7 @@ shot(148.87, 'C', null, L => { STR.g.visible = true; STR.H.forEach((h, i) => h.s
   ver(L, V(-26, 6, -20), [40, 1.0, .1, 48], [36, .95, .1, 48]); sh(V(-26, 0, -20), 40); }, [[.1, 'house_pop', .9], [.4, 'ding_reveal', .6]]);
 // 132 «Meine Oma fing an zu weinen,» la Oma delante de la casa, lágrimas
 shot(150.0, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'dawn', zW: -340, v: 0, staub: false }); put(oma, -14, 0, -16, -PI / 2 + .3); actuar(oma, 0, [[0, { aLx: 1.7, aRx: 1.7, aLe: 1.6, aRe: 1.6, headX: .1 }]], { T: L.T }); cara(oma, L.T, { expr: 'cry' }); tears(oma, L.T);
-  onBody(oma, 14, .6, .06, 44, L.k, 12); sh(V(-14, 0, -16), 30); }, [[.1, 'sob_old', .7], [.4, 'music_swell', .5]]);
+  ver(L, V(-14, 3, -16), [18, PI / 2 + .5, .08, 44], [16, PI / 2 + .45, .08, 44]); sh(V(-14, 0, -16), 30); }, [[.1, 'sob_old', .7], [.4, 'music_swell', .5]]);
 // 133 «denn über der Tür stand ihr Name.» la puerta con el letrero GRETA (fachada entera)
 shot(151.24, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'dawn', zW: -340, v: 0, staub: false }); ver(L, V(-21, 5, -16.5), [22, 1.5, .02, 44], [19, 1.5, .02, 44]); sh(V(-26, 0, -20), 30); badge('gold', 'GRETA', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.2, 'ding_soft', .7]]);
 // 134 «Es war das Haus,» la Oma toca la puerta de su casa natal, Paul y Lotta detrás
@@ -699,7 +699,7 @@ shot(155.76, 'S', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -3
 shot(156.86, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); [paul, lotta, oma].forEach((c, i) => { put(c, -6 + i * 4, 0, -218, PI); cara(c, L.T + i, { expr: 'shock' }); actuar(c, 0, [[0, { headX: -.5 }]], { T: L.T }); });
   ver(L, V(0, 20, -232), [80, .2, .05, 52], [74, .2, .05, 52]); sh(V(0, 0, -230), 60); }, [[.1, 'leaves', .7]]);
 // 140 «so riesig,» grúa hasta la copa enorme
-shot(157.54, 'F', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); cm([6, 4, -150, 0, 40, -250, 70], [6, 4, -150, 0, 100, -250, 70], L.k); sh(V(0, 0, -250), 80); badge('big', 'RIESIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'whoosh_up', .6]]);
+shot(157.54, 'F', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); cm([6, 4, -188, 0, 60, -250, 76], [6, 4, -188, 0, 150, -250, 76], L.k); sh(V(0, 0, -250), 80); badge('big', 'RIESIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'whoosh_up', .6]]);
 // 141 «dass niemand wusste, wie er heißt.» la gente bajo el árbol rascándose la cabeza: ?
 shot(158.02, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); [paul, lotta, oma, ...RUN.slice(0, 4)].forEach((c, i) => { put(c, -12 + i * 4, 0, -214 + (i % 2) * 2, PI + (i - 3) * .1); actuar(c, 0, [[0, i % 2 ? GEST.think : GEST.shrug]], { T: L.T }); cara(c, L.T + i, { expr: 'confused' }); });
   ver(L, V(0, 4, -218), [36, .1, .1, 46], [33, .05, .1, 46]); sh(V(0, 0, -218), 40); badge('q', '?', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.1, 'hmm', .6], [.4, 'confused', .5]]);
@@ -712,10 +712,10 @@ shot(161.65, 'S', null, L => { use('ZIM'); inside(1.1, 40, 'garden'); sit(paul, 
 // 144 «Meine Oma hat vor ihrem alten Haus einen Apfelbaum gepflanzt.» la Oma planta el manzano con la pala, Paul riega
 shot(163.77, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); show(APFEL, -14, 0, -10, 0, .45); put(oma, -11, 0, -10, -PI / 2 + .2); actuar(oma, 0, [[0, { aRx: 1.2 + Math.sin(L.T * 4) * .2, aLx: 1.1, lean: .25 }]], { T: L.T }); grin(oma, L.T); inHand(SPATEN, oma, 'R', [0, -1, .2], .7);
   put(paul, -14, 0, -5.5, PI); actuar(paul, 0, [[0, { aRx: 1.3, aRe: .4, lean: .1 }]], { T: L.T }); grin(paul, L.T); inHand(KANNE, paul, 'R', [0, -.4, .3], .8);
-  ver(L, V(-13.5, 2.4, -9), [22, -1.3, .1, 44], [20, -1.25, .1, 44]); sh(V(-14, 0, -9), 30); badge('red', 'APFELBAUM', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'dig', .8], [.5, 'pour', .6]]);
+  ver(L, V(-13.5, 4.5, -9), [22, -1.3, .1, 44], [20, -1.25, .1, 44]); sh(V(-14, 0, -9), 30); badge('red', 'APFELBAUM', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'dig', .8], [.5, 'pour', .6]]);
 // 145 «Sie sagt, diesmal sehen wir ihn wachsen.» lapso: el manzano crece y se llena de manzanas; la Oma sonríe
 shot(166.47, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); show(APFEL, -14, 0, -10, 0, lerp(.45, 1.6, easeInOut(L.k))); put(oma, -9.5, 0, -10, -PI / 2 + .4); actuar(oma, 0, [[0, { aLx: .3, aRx: .3, headX: -.2 }]], { T: L.T }); talk(oma, L.T, 166.4, 168.1, 'warm');
-  ver(L, V(-12, 4, -10), [26, 1.0, .1, 46], [28, .95, .12, 46]); sh(V(-12, 0, -10), 30); badge('green', 'DIESMAL', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'magic_rise', .6], [.6, 'birds', .5]]);
+  ver(L, V(-12, 6, -10), [26, 1.0, .1, 46], [28, .95, .12, 46]); sh(V(-12, 0, -10), 30); badge('green', 'DIESMAL', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'magic_rise', .6], [.6, 'birds', .5]]);
 // 146 «Die Walze liegt immer noch da hinten.» plano general al atardecer: la calle, el árbol y la Walze quieta al fondo
 shot(168.22, 'S', null, L => { STR.g.visible = true; const zW = valle(L, { m: 'dusk', zW: -340, v: 0, staub: false }); SUNDISK.position.set(-700, 240, -1600); ver(L, V(0, 60, -200), [330, .25, .12, 50], [320, .22, .12, 50]); sh(V(0, 0, -200), 160); }, [[.1, 'evening_pad', .6], [.5, 'birds_evening', .5]]);
 // 147 «Ganz still.» la Walze quieta contra el cielo del atardecer
@@ -739,14 +739,14 @@ window.renderCover = async v => { for (const f of ['Titan', 'Chewy']) await docu
   const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); BIRDSON = 0; DOF = 0;
   if (v === 0) { valle(L, { m: 'grau', zW: -60, v: 0, n: 30, spread: 120, steine: 12 }); pueblo(L, 0, 52, 24, 26, 22, { seed: 3, expr: 'scared' }); RUN.concat(KIDS).forEach(c => { if (c.root.visible && Math.abs(c.root.position.x) < 4 && c.root.position.z > 52) c.root.position.x += 7; });
     put(paul, 0, 0, 62, 0); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T }); cara(paul, T, { expr: 'determined', noBlink: 1 });
-    cam([0, 7, 92, 0, 16, 40, 54], [0, 7, 92, 0, 16, 40, 54], 0); sh(V(0, 0, 60), 50);
+    cm([0, 7, 84, 0, 4.5, 50, 50], [0, 7, 84, 0, 4.5, 50, 50], 0); sh(V(0, 0, 60), 50);
     finishCover(T);
     strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 20, -.02);
     strokeTxt('NIE STEHEN BLEIBEN!', W / 2, H * .24, 96, 'Titan', ['#ffe680', '#ffc81a', '#ff3a1a'], '#3a0000', 26, .02);
-    ringAt(hp(paul).add(V(0, -1.6, 0)), 150);
+    ringAt(hp(paul).add(V(0, -1.0, 0)), 240);
     tagBox('…außer mir', W / 2, H * .84, 64, '#d8141e', '#ffffff', -.02);
-  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 720, top, zW + 4, .9); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
-    cm([790, top + 6, zW + 44, 735, top - 6, zW, 52], [790, top + 6, zW + 44, 735, top - 6, zW, 52], 0); sh(V(720, top, zW), 30);
+  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 738, top, zW + 4, 1.1); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
+    cm([762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], [762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], 0); sh(V(738, top, zW), 30);
     finishCover(T);
     strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#ffe8f4'], '#2a0016', 20, -.02);
     strokeTxt('WER SCHIEBT', W / 2, H * .235, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, .02);

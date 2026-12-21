@@ -14,14 +14,14 @@ window.renderCover = async v => { for (const f of ['Titan', 'Chewy']) await docu
   const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); BIRDSON = 0; DOF = 0;
   if (v === 0) { valle(L, { m: 'grau', zW: -60, v: 0, n: 30, spread: 120, steine: 12 }); pueblo(L, 0, 52, 24, 26, 22, { seed: 3, expr: 'scared' }); RUN.concat(KIDS).forEach(c => { if (c.root.visible && Math.abs(c.root.position.x) < 4 && c.root.position.z > 52) c.root.position.x += 7; });
     put(paul, 0, 0, 62, 0); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T }); cara(paul, T, { expr: 'determined', noBlink: 1 });
-    cam([0, 7, 92, 0, 16, 40, 54], [0, 7, 92, 0, 16, 40, 54], 0); sh(V(0, 0, 60), 50);
+    cm([0, 7, 84, 0, 4.5, 50, 50], [0, 7, 84, 0, 4.5, 50, 50], 0); sh(V(0, 0, 60), 50);
     finishCover(T);
     strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 20, -.02);
     strokeTxt('NIE STEHEN BLEIBEN!', W / 2, H * .24, 96, 'Titan', ['#ffe680', '#ffc81a', '#ff3a1a'], '#3a0000', 26, .02);
-    ringAt(hp(paul).add(V(0, -1.6, 0)), 150);
+    ringAt(hp(paul).add(V(0, -1.0, 0)), 240);
     tagBox('…außer mir', W / 2, H * .84, 64, '#d8141e', '#ffffff', -.02);
-  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 720, top, zW + 4, .9); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
-    cm([790, top + 6, zW + 44, 735, top - 6, zW, 52], [790, top + 6, zW + 44, 735, top - 6, zW, 52], 0); sh(V(720, top, zW), 30);
+  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 738, top, zW + 4, 1.1); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
+    cm([762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], [762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], 0); sh(V(738, top, zW), 30);
     finishCover(T);
     strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#ffe8f4'], '#2a0016', 20, -.02);
     strokeTxt('WER SCHIEBT', W / 2, H * .235, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, .02);
