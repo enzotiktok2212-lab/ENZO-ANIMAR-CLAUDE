@@ -2,7 +2,7 @@
 import wave,sys,numpy as np
 from piper import PiperVoice, SynthesisConfig
 v=PiperVoice.load(sys.argv[1])
-F=["Anoche, la Luna se apagó.","Así que Nila subió a arreglarla.","Pero adentro no había bombilla.","¡Había una estrella dormida!","Shhhh."]
+F=["¿Y si vieras cuántos días le quedan a cada persona contigo?","Tu mejor amigo, nueve mil.","Tu perro, cuatrocientos.","Tu mamá...","Uno."]
 for i,x in enumerate(F):
   for k in range(3):
     a=b''.join(b.audio_int16_bytes for b in v.synthesize(x,SynthesisConfig(length_scale=.97,noise_scale=.55,noise_w_scale=.5)))
