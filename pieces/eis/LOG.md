@@ -12,3 +12,4 @@
 4. Efecto nuevo: dibujar en el vaho del hielo (texturas vivas Käsekästchen / «LICHT» espejado).
 5. Física nueva: esquirlas de hielo con rebote, chorro de nieve del cañón con gravedad, nieve que cubre la plaza por franjas.
 6. Escarcha 2D en los bordes del encuadre en las escenas de frío.
+- 20/21-12-2026: planos B–E (148 en total), Geister orgánicos (cráneo esculpido, piel con venas y grietas, garras, túnica rota, contorno), revisión completa al 12 %, cues + 70 alias de efectos, mezcla −12,7 LUFS con 20 campanitas. Render local 4 procesos (≈47 fotogramas/min, 5358 fotogramas) → `./finish.sh` → `renders/eis.mp4` (178,6 s, 271 MB). Portadas `src/p/z_cover.js` → `renders/portada-1/2.png`. Descripción en `tiktok.md`. Entregado.
