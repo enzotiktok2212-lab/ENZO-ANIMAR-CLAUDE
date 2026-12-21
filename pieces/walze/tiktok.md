@@ -15,5 +15,5 @@ Wer schiebt eigentlich die Walze? 🤔 Achtet mal darauf, was beim Klettern zu s
 *(ES: ¿Quién empuja el rodillo? Fijaos en lo que se ve cuando sube.)*
 
 ## Portadas
-- `renders/portada-1.png`: el pueblo corriendo con la Walze gigante detrás; Paul, el único parado, con círculo rojo. «IN DIESER STADT · NIE STEHEN BLEIBEN!» + «…außer mir» (ES: «NUNCA TE PARES» / «…menos yo»).
-- `renders/portada-2.png`: atardecer, Paul en lo alto de la Walze señalando. «IN DIESER STADT · WER SCHIEBT DIE WALZE?» + «…niemand hat nachgesehen» (ES: «¿QUIÉN EMPUJA EL RODILLO?» / «…nadie fue a mirar»).
+- `renders/portada-1.png`: la Walze de piedra gigante (se ve redonda, contra el cielo) detrás del pueblo que huye corriendo con sus casas sobre ruedas; Paul, el único parado, con círculo rojo. «IN DIESER STADT DARFST DU · NIE STEHEN BLEIBEN!» + «…sonst kommt DIE WALZE» (ES: «EN ESTA CIUDAD NUNCA PUEDES PARARTE» / «…si no, llega EL RODILLO»).
+- `renders/portada-2.png`: el corte de capas del suelo enrollado: una casa entera atrapada dentro de la Walze y Paul señalándola, asombrado. «IN DIESER STADT · HÄUSER IN DER WALZE?!» + «…ganze Dörfer!» (ES: «¿CASAS DENTRO DEL RODILLO?» / «…¡pueblos enteros!»).

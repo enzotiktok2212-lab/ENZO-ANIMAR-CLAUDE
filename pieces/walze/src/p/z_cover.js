@@ -8,22 +8,28 @@ function tagBox(t, x, y, size, bg, fg, rot = 0) { const c = octx; c.save(); c.tr
 function ringAt(p3, r) { const [x, y] = proj(p3), c = octx; c.save(); c.lineWidth = 30; c.strokeStyle = '#111'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.lineWidth = 18; c.strokeStyle = '#ff1a1a'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.restore(); }
 function finishCover(T) { while (POST.length) POST.shift()(); for (const u of UPD) u(T); grade.uniforms.sharp.value = 1.5; grade.uniforms.vig.value = .55; grade.uniforms.sat.value = 1.55; grade.uniforms.blurAmt.value = 0; grade.uniforms.flash.value = 0; camera.updateProjectionMatrix();
   sky.sky.position.copy(camera.position); ao.enabled = true; bokeh.enabled = false; composer.render(); ao.enabled = false; octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.imageSmoothingQuality = 'high'; octx.drawImage(renderer.domElement, 0, 0, W, H); }
-// 1: el valle: el pueblo corre hacia cámara, la Walze gigante detrás; Paul es el único parado, con el círculo rojo. «IN DIESER STADT · NIE STEHEN BLEIBEN!»
-// 2: atardecer: Paul en lo alto de la Walze, la espiral de capas a su lado. «IN DIESER STADT · WER SCHIEBT DIE WALZE?»
+// 1: la Walze de piedra gigante rodando por el valle, vista de tres cuartos (se ve que es un rodillo), polvo y piedras; delante el pueblo huye corriendo
+//    con las casas sobre ruedas; Paul, el único que se para, con círculo rojo. «IN DIESER STADT · DARFST DU NIE STEHEN BLEIBEN» + «SONST…» con flecha a la Walze
+// 2: el secreto: la cara lateral de la Walze con la espiral y casas atrapadas entre las capas; Paul arriba señalando. «WAS IST IN DER WALZE?»
 window.renderCover = async v => { for (const f of ['Titan', 'Chewy']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
   const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); BIRDSON = 0; DOF = 0;
-  if (v === 0) { valle(L, { m: 'grau', zW: -60, v: 0, n: 30, spread: 120, steine: 12 }); pueblo(L, 0, 52, 24, 26, 22, { seed: 3, expr: 'scared' }); RUN.concat(KIDS).forEach(c => { if (c.root.visible && Math.abs(c.root.position.x) < 4 && c.root.position.z > 52) c.root.position.x += 7; });
-    put(paul, 0, 0, 62, 0); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T }); cara(paul, T, { expr: 'determined', noBlink: 1 });
-    cm([0, 7, 84, 0, 4.5, 50, 50], [0, 7, 84, 0, 4.5, 50, 50], 0); sh(V(0, 0, 60), 50);
+  if (v === 0) { const zW = valle(L, { m: 'day', zW: -100, v: 0, n: 34, spread: 120, ss: 2.2, steine: 20, mo: { fog: .0004 } }); SUNDISK.visible = false; TAL.deco.visible = false; WALZE.scale.x = .14;
+    zugHaus(L, 0, -16, 120); zugHaus(L, 1, 14, 132); pueblo(L, 0, 182, 30, 30, 34, { seed: 3, expr: 'scared', k: 1.2 });
+    RUN.concat(KIDS).forEach(c => { if (c.root.visible) { c.root.rotation.y = .15; if (Math.abs(c.root.position.x - 15) < 5 && c.root.position.z > 195) c.root.position.x -= 10; cara(c, T, { expr: 'scared', mouth: 'o', noBlink: 1 }); } });
+    put(paul, 15, 0, 206, .45); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T }); cara(paul, T, { expr: 'determined', noBlink: 1 });
+    cm([34, 7, 246, -6, 26, 150, 62], [34, 7, 246, -6, 26, 150, 62], 0); sh(V(0, 0, 190), 60);
     finishCover(T);
-    strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 20, -.02);
-    strokeTxt('NIE STEHEN BLEIBEN!', W / 2, H * .24, 96, 'Titan', ['#ffe680', '#ffc81a', '#ff3a1a'], '#3a0000', 26, .02);
-    ringAt(hp(paul).add(V(0, -1.0, 0)), 240);
-    tagBox('…außer mir', W / 2, H * .84, 64, '#d8141e', '#ffffff', -.02);
-  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 738, top, zW + 4, 1.1); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
-    cm([762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], [762, top + 4, zW + 22, 736, top + .5, zW + 1, 50], 0); sh(V(738, top, zW), 30);
+    strokeTxt('IN DIESER STADT DARFST DU', W / 2, H * .145, 64, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 18, -.02);
+    strokeTxt('NIE STEHEN BLEIBEN!', W / 2, H * .21, 100, 'Titan', ['#ffe680', '#ffc81a', '#ff3a1a'], '#3a0000', 26, .02);
+    ringAt(hp(paul).add(V(0, -1.2, 0)), 120);
+    tagBox('…sonst kommt DIE WALZE', W / 2, H * .868, 60, '#d8141e', '#ffffff', -.02);
+  } else { use('SCH'); dusk(); renderer.toneMappingExposure = 1.15; hemi.intensity = 1.6; const hs = []; SCH.g.updateMatrixWorld(true); SCH.g.traverse(o => { if (o.door) { const p = o.getWorldPosition(V(0, 0, 0)); if (Math.abs(p.y - 22.4) < 1 && Math.abs(p.x - SCHX) < 120) hs.push(p); } });
+    hs.sort((a, b) => Math.abs(a.x - SCHX) - Math.abs(b.x - SCHX)); const h0 = hs[0] || V(SCHX, 22.4, -18); const cx = h0.x;
+    FILL.intensity = 140; FILL.color.setRGB(1, .86, .66); FILL.position.set(cx + 2, 30, 6);
+    put(paul, cx + 6, 22.4, -4, -.5); actuar(paul, 0, [[0, { aLx: 2.4, aLz: .5, aLe: .1, aRx: .3, headX: .1, headY: .5 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
+    cm([cx + 8, 29, 26, cx + 3, 26.5, -12, 50], [cx + 8, 29, 26, cx + 3, 26.5, -12, 50], 0); sh(V(cx, 22, -10), 30);
     finishCover(T);
-    strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#ffe8f4'], '#2a0016', 20, -.02);
-    strokeTxt('WER SCHIEBT', W / 2, H * .235, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, .02);
-    strokeTxt('DIE WALZE?', W / 2, H * .3, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, -.01);
-    tagBox('…niemand hat nachgesehen', W / 2, H * .84, 58, '#ffc81a', '#1a1200', .02); } };
+    strokeTxt('IN DIESER STADT', W / 2, H * .14, 72, 'Titan', ['#ffffff', '#ffe8f4'], '#2a0016', 20, -.02);
+    strokeTxt('HÄUSER IN', W / 2, H * .205, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, .02);
+    strokeTxt('DER WALZE?!', W / 2, H * .27, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, -.01);
+        tagBox('…ganze Dörfer!', W / 2, H * .845, 62, '#ffc81a', '#1a1200', .02); } };
