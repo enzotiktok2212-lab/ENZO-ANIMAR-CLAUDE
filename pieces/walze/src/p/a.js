@@ -18,10 +18,10 @@ shot(2.34, 'R', null, L => { const zW = valle(L, { m: 'grau', zW: -40, n: 30, sp
 shot(3.4, 'F', null, L => { valle(L, { m: 'day', zW: -40, n: 24, spread: 400, ss: 3 }); pueblo(L, 0, 60, 30, 26, 120, { seed: 6 });
   ver(L, V(0, 150, -40), [1150, 1.25, .08, 50], [1100, 1.2, .1, 50]); sh(V(0, 0, 0), 300); badge('big', 'HÖHER ALS DIE BERGE', W / 2, H * .15, clamp((L.lt - .5) / .3)); }, [[.1, 'wind_strong', .6], [.6, 'deep_rumble', .7]]);
 // 6 «Alles, was sie berührt,» la Walze llega al cobertizo y a su valla (vista lateral, todo entero)
-shot(4.94, 'S', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; valle(L, { m: 'day', zW: -24, v: 5, n: 24, spread: 60, steine: 10 });
+shot(4.94, 'S', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; valle(L, { m: 'day', zW: -24, v: 5, n: 5, spread: 60, steine: 6 });
   ver(L, V(-22, 6, -2), [70, 1.15, .12, 50], [64, 1.1, .12, 50]); sh(V(-20, 0, 0), 60); }, [[.2, 'wood_creak', .8], [.6, 'rocks_fall', .6]]);
 // 7 «wird flacher als ein Blatt Papier.» el cobertizo y la valla quedan finos como papel bajo la Walze
-shot(5.96, 'C', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; const k = easeIn(clamp(L.lt / .45)); TAL.squash.scale.set(1, lerp(1, .02, k), 1); valle(L, { m: 'day', zW: -18, v: 6, n: 30, spread: 60 });
+shot(5.96, 'C', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; const k = easeIn(clamp(L.lt / .45)); TAL.squash.scale.set(1, lerp(1, .02, k), 1); valle(L, { m: 'day', zW: -18, v: 6, n: 6, spread: 60 });
   ver(L, V(-22, 5, 2), [60, 1.0, .14, 50], [56, .95, .14, 50]); sh(V(-22, 0, 0), 60); badge('red', 'FLACH WIE PAPIER', W / 2, H * .16, clamp((L.lt - .5) / .3)); }, [[.05, 'crash_wood', 1], [.4, 'paper_slap', .9]]);
 // 8 «Und sie rollt Tag und Nacht,» lapso: el cielo pasa de día a noche, el pueblo sigue corriendo (las camas encienden sus faroles)
 shot(7.35, 'I', null, L => { const nk = smoothstep01(L.k); const zc = 60 + 7 * L.lt; if (nk < .5) valle(L, { m: 'day', zW: -60, n: 20 }); else valle(L, { m: 'night', zW: -60, n: 12, fill: 30 }); pueblo(L, 0, 60, 26, 24, 50, { seed: 13 });
@@ -29,7 +29,7 @@ shot(7.35, 'I', null, L => { const nk = smoothstep01(L.k); const zc = 60 + 7 * L
   ver(L, V(0, 14, zc), [150, .45, .2, 52], [140, .4, .2, 52]); sh(V(0, 0, zc), 120); badge('tag', nk < .5 ? 'TAG' : 'NACHT', W / 2, H * .15, 1); }, [[.1, 'clock_fast', .7], [.5, 'night_crickets', .6]]);
 // 9 «genau so schnell wie jemand, der joggt.» travelling lateral: Bernd trota de cuerpo entero y la Walze detrás a su mismo ritmo (7 km/h)
 shot(8.47, 'W', null, L => { valle(L, { m: 'day', zW: -40, n: 26 }); const z = jog(bernd, L, 0, 40, 0, 7, 0, 'neutral').root.position.z;
-  ver(L, V(0, 3.6, z - 3), [14, 1.2, .06, 46], [13.5, 1.15, .06, 46]); sh(V(0, 0, z), 50); tacho(7, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.5, 'deep_rumble', .5]]);
+  ver(L, V(0, 3.4, z), [16, .8, .06, 46], [15, .75, .06, 46]); sh(V(0, 0, z), 50); tacho(7, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.5, 'deep_rumble', .5]]);
 // 10 «Solange du joggst, holt sie dich nicht ein.» Lotta trota tranquila; la Walze lejos detrás no se acerca: SICHER
 shot(10.12, 'Z', null, L => { valle(L, { m: 'day', zW: -80, n: 22 }); jog(lotta, L, 0, 60, 0, 7, 0, 'happy'); grin(lotta, L.T); onBody(lotta, 17, .2, .08, 40, L.k, 15, .1, 2.4); sh(V(0, 0, 64), 40);
   badge('green', '✓ SICHER', W / 2, H * .16, clamp((L.lt - .3) / .3)); }, [[.2, 'ding_good', .6], [.5, 'footsteps_run', .6]]);
@@ -49,7 +49,7 @@ shot(15.17, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const zz 
   ver(L, V(0, 3.2, zz - 3), [28, .9, .18, 46], [26, .8, .18, 46]); sh(V(0, 0, zz), 40); badge('bubble', 'Zzz', W / 2, H * .2, clamp((L.lt - .2) / .3)); }, [[.1, 'snore', .8], [.5, 'bed_creak', .5]]);
 // 15 «Unsere Betten haben Räder,» la cama entera de lado, a la altura de las ruedas que giran
 shot(16.08, 'S', null, L => { valle(L, { m: 'day', zW: -520, n: 6 }); const zz = bettZug(L, 1, 0, 30, 0, { sleeper: RUN[9] });
-  ver(L, V(0, 3, zz), [14, 1.45, .04, 50], [13.5, 1.35, .04, 50]); sh(V(0, 0, zz), 20); badge('gold', '4 RÄDER', W / 2, H * .18, clamp((L.lt - .3) / .3)); }, [[.05, 'wheel_roll', .8], [.4, 'gravel', .5]]);
+  ver(L, V(0, 3, zz - 1), [20, .75, .06, 50], [19, .7, .06, 50]); sh(V(0, 0, zz), 20); badge('gold', '4 RÄDER', W / 2, H * .18, clamp((L.lt - .3) / .3)); }, [[.05, 'wheel_roll', .8], [.4, 'gravel', .5]]);
 // 16 «und die Nachbarn schieben sie abwechselnd.» dos vecinos se cambian el sitio en el asa (cama entera)
 shot(17.2, 'Z', null, L => { valle(L, { m: 'day', zW: -520, n: 8 }); const sw = L.k < .5; const zz = bettZug(L, 2, 0, 30, 0, { sleeper: RUN[11], pusher: sw ? RUN[4] : RUN[5], i: 1 }); const o = sw ? RUN[5] : RUN[4]; jog(o, L, 4.5, 30 - 9, 0, 7, 3, 'happy'); actuar(o, 0, [[0, { ...runK(L.T, 3), aRx: 2.4, aRz: .3 }]], { T: L.T });
   ver(L, V(0, 3.2, zz - 4), [28, -.8, .16, 46], [26, -.7, .16, 46]); sh(V(0, 0, zz), 30); badge('tag', 'SCHICHTWECHSEL', W / 2, H * .16, clamp((L.lt - .5) / .3)); }, [[.4, 'clap_solo', .6], [.5, 'bed_creak', .5]]);
@@ -69,7 +69,7 @@ shot(22.18, 'W', null, L => { valle(L, { m: 'day', zW: -520, n: 6 }); jog(tante,
 shot(23.46, 'S', null, L => { valle(L, { m: 'day', zW: -520, n: 12 }); const z = jog(tante, L, 0, 50, 0, 7, 0, 'happy').root.position.z; const t = clamp(L.lt / .35);
   actuar(tante, 0, [[0, { ...runK(L.T, 0, .6), aRx: lerp(1.4, 3.1, easeOut(t)), aRe: .3, headX: .2 }]], { T: L.T }); grin(tante, L.T);
   const u = Math.max(0, L.lt - .3); show(STRAUSS, 0, 7 + u * 12 - u * u * 9, z - 1 - u * 16, u * 3, 1.3); STRAUSS.rotation.x = u * 9;
-  ver(L, V(0, 5, z - 4), [14, 1.42, .08, 60], [14, 1.38, .08, 60]); sh(V(0, 0, z - 8), 40); }, [[.25, 'whoosh_soft', .8], [.3, 'crowd_ooh', .5]]);
+  ver(L, V(0, 5, z - 4), [24, .9, .08, 54], [24, .85, .08, 54]); sh(V(0, 0, z - 8), 40); }, [[.25, 'whoosh_soft', .8], [.3, 'crowd_ooh', .5]]);
 // 22 «Gefangen hat ihn …» los invitados saltan con los brazos arriba… y el ramo les pasa por encima
 shot(24.67, 'R', null, L => { valle(L, { m: 'day', zW: -100, n: 14 }); for (let i = 0; i < 5; i++) { const c = RUN[12 + i]; const j = Math.abs(Math.sin(L.T * 6 + i)); put(c, -8 + i * 4, j * 1.2, 20 + (i % 2) * 3, PI * .05); actuar(c, 0, [[0, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3, lean: -.1, headX: -.3 }]], { T: L.T }); cara(c, L.T + i, { expr: 'happy', mouth: 'open_smile' }); }
   show(STRAUSS, 0, 14 - L.lt * 5, 26 - L.lt * 14, L.lt * 3, 1.3); STRAUSS.rotation.x = L.lt * 9;
@@ -85,7 +85,7 @@ shot(27.36, 'W', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); sh
   ver(L, V(1.5, 5, 60), [22, .2, .04, 44], [20, .15, .04, 44]); sh(V(0, 0, 60), 30); }, [[.1, 'chalk', .8], [.6, 'chalk', .7]]);
 // 26 «auf Schilder am Straßenrand.» fila de letreros en el borde del camino; los niños los leen al pasar
 shot(28.6, 'F', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); SCHILD.forEach((s, i) => show(s, 19, 0, 40 + i * 16, -.6)); for (let i = 0; i < 6; i++) { const c = jog(KIDS[i], L, 6 + (i % 3) * 3, 40 + i * 5, 0, 7, i, 'neutral'); c.head.rotation.y = -.6; }
-  ver(L, V(11, 5, 62), [30, .45, .12, 46], [27, .4, .12, 46]); sh(V(12, 0, 66), 50); }, [[.1, 'kids_chatter', .6], [.5, 'footsteps_run', .5]]);
+  ver(L, V(8, 4, 58), [30, .2, .12, 46], [27, .15, .12, 46]); sh(V(12, 0, 66), 50); }, [[.1, 'kids_chatter', .6], [.5, 'footsteps_run', .5]]);
 // 27 «Wer blinzelt,» un niño trotando parpadea (plano medio, cara clara)
 shot(29.73, 'C', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); const c = KIDS[3]; jog(c, L, 0, 40, 0, 7, 0, 'neutral'); cara(c, L.T, { eyes: L.lt > .2 && L.lt < .5 ? 'closed' : 'normal', mouth: 'flat', noBlink: true });
   onBody(c, 12, .1, .06, 40, L.k, 11, .05, 2.6); sh(V(0, 0, 44), 20); badge('tag', 'BLINZELN', W / 2, H * .08, clamp((L.lt - .2) / .3)); }, [[.25, 'blink', .9]]);
@@ -105,17 +105,17 @@ shot(36.36, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const c =
   onBody(c, 17, .3, .08, 40, L.k, 15); sh(V(0, 0, 33), 30); }, [[.2, 'sigh', .6]]);
 // 33 «Wozu auch?» se encoge de hombros y deja el arbolito en el camino
 shot(37.48, 'C', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const c = RUN[18]; jog(c, L, 0, 38, 0, 6, 0, 'sad', .5); actuar(c, 0, [[0, { ...runK(L.T, 0, .4), ...GEST.shrug }]], { T: L.T }); show(APFEL, -2, 0, 36, 0, .35);
-  onBody(c, 16, -.3, .08, 40, L.k, 15); sh(V(0, 0, 40), 20); badge('q', '?', W / 2, H * .17, clamp((L.lt - .2) / .3)); }, [[.1, 'hmm', .6]]);
+  onBody(c, 16, -.3, .08, 40, L.k, 15); sh(V(0, 0, 40), 20); badge('q', '?', W / 2, H * .08, clamp((L.lt - .2) / .3)); }, [[.1, 'hmm', .6]]);
 // 34 «Du siehst sie ja nie wachsen.» el arbolito queda solo en el camino… y la Walze se lo traga
 shot(38.1, 'F', null, L => { const zW = valle(L, { m: 'day', zW: 2, v: 7, n: 26, spread: 40 }); show(APFEL, 0, 0, 14, 0, .6 * (1 - clamp((zW - 12) / 2)));
-  ver(L, V(0, 10, 10), [56, 1.1, .1, 48], [52, 1.05, .1, 48]); sh(V(0, 0, 14), 40); }, [[.4, 'crunch', .7], [.5, 'rocks_fall', .5]]);
+  ver(L, V(0, 40, 0), [130, 1.1, .1, 52], [120, 1.05, .1, 52]); sh(V(0, 0, 14), 40); }, [[.4, 'crunch', .7], [.5, 'rocks_fall', .5]]);
 // 35 «Die Reichen fahren ganz vorne,» plano aéreo muy adelante: el Porsche rojo encabeza la fila
 shot(39.21, 'S', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); pueblo(L, 0, 330, 20, 24, 60, { seed: 51, v: 7 });
   ver(L, V(0, 0, z - 34), [110, .25, .55, 48], [100, .2, .55, 48]); sh(V(0, 0, z), 60); badge('gold', 'DIE REICHEN', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .6], [.4, 'birds', .5]]);
 // 36 «in einem Porsche Cabrio,» el descapotable rojo entero, contrapicado suave
 shot(40.55, 'Z', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 3, z), [24, .5, .06, 44], [22, .4, .06, 44]); sh(V(0, 0, z), 30); }, [[.1, 'engine_rev', .6], [.5, 'sparkle', .6]]);
 // 37 «mit zehn Kilometern pro Stunde.» travelling lateral lento: el coche entero, 10 KM/H
-shot(41.7, 'W', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 2.5, z), [14, 1.5, .08, 50], [14, 1.45, .08, 50]); sh(V(0, 0, z), 30); tacho(10, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .5], [.4, 'ding', .5]]);
+shot(41.7, 'W', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 2.5, z), [20, .8, .08, 50], [20, .75, .08, 50]); sh(V(0, 0, z), 30); tacho(10, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .5], [.4, 'ding', .5]]);
 // 38 «Wer will denn bitte keinen Porsche?» Herr Goldmann sonríe al volante (coche y los dos a la vista)
 shot(43.2, 'C', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8, { e1: 'happy' }); grin(reich, L.T); ver(L, V(-.6, 3, z), [18, .25, .14, 42], [16, .2, .14, 42]); sh(V(0, 0, z), 20); }, [[.2, 'sparkle', .8], [.5, 'chuckle_m', .5]]);
 // 39 «Sie trinken Kaffee und sagen,» Frau Goldmann toma café con el meñique levantado

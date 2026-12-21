@@ -85,8 +85,8 @@ const KAM = P_(tvKamera(scene)), MIK = P_(mikro(scene)), HANDY = P_(handy(scene)
 const APFEL = P_(apfelbaum(scene)), SPATEN = P_(spaten(scene)), KANNE = P_(giesskanne(scene));
 const SPRUNG = P_((() => { const g = new THREE.Group(); box(6, 4, 5, WM.rock.clone(), 1.2, g, 0, 2, 0); return g; })());   // piedra que sobresale (para el salto)
 // polvo grande (nubes de tierra en el contacto con la Walze) y piedras que caen y rebotan
-const DUSTM = Array.from({ length: 40 }, (_, i) => P_(sphere(1, mat(0xb8a890, { roughness: 1, transparent: true, opacity: .55, depthWrite: false }), scene, 0, 0, 0, 10, 8)));
-DUSTM.forEach(d => { d.userData.noAO = true; d.castShadow = false; });
+const PUFFT = canvasTex(128, 128, (c, w, h) => { const r = RNG(3); for (let i = 0; i < 9; i++) { const x = w * (.3 + r() * .4), y = h * (.3 + r() * .4), rr = w * (.18 + r() * .16); const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); } });
+const DUSTM = Array.from({ length: 40 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFFT, color: 0xc8b8a0, transparent: true, opacity: .55, depthWrite: false })); s.userData.noAO = true; scene.add(s); return P_(s); });
 const ROCKS = Array.from({ length: 24 }, (_, i) => P_(box(1, 1, 1, mat([0x8a847c, 0x9a948c, 0x7a6a5a][i % 3], { roughness: .95 }), .2, scene, 0, 0, 0)));
 // confeti, polvo pequeño, sudor, lágrimas
 const CONF = Array.from({ length: 90 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .45), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0xd8202a, 0x1aa83a, 0xff4a8a, 0x2a6ad8][i % 6], side: THREE.DoubleSide })); scene.add(p); return P_(p); });
@@ -109,20 +109,20 @@ function grau(o = {}) { day({ env: 'storm', ...o }); setSky([.36, .42, .52], [.6
 // atardecer rosa (desde arriba de la Walze)
 function dusk(o = {}) { day({ env: 'dusk', ...o }); sun.color.setRGB(1, .6, .4); sun.intensity = 2.0; setSky([.22, .2, .5], [.8, .52, .66], [1, .72, .52]); hemi.color.setRGB(.9, .78, .86); hemi.intensity = .85; scene.fog.color.setRGB(.86, .7, .72); rim.color.setRGB(1, .6, .4); renderer.toneMappingExposure = 1.0; SUNDISK.visible = true; BIRDSON = 0; }
 // amanecer dorado: el sol sale por detrás de la Walze
-function dawn(o = {}) { day({ env: 'dawn', ...o }); sun.color.setRGB(1, .7, .42); sun.intensity = 2.3; setSky([.3, .42, .74], [.94, .72, .6], [1, .78, .5]); hemi.color.setRGB(1, .86, .76); hemi.intensity = .9; scene.fog.color.setRGB(.98, .82, .66); scene.fog.density = .0007; rim.color.setRGB(1, .7, .4); rim.intensity = 2.2; renderer.toneMappingExposure = 1.0; SUNOFF = V(20, 70, -160); SUNDISK.visible = true; BIRDSON = 1; }
+function dawn(o = {}) { day({ env: 'dawn', ...o }); sun.color.setRGB(1, .7, .42); sun.intensity = 2.3; setSky([.3, .42, .74], [.94, .72, .6], [1, .78, .5]); hemi.color.setRGB(1, .86, .76); hemi.intensity = .9; scene.fog.color.setRGB(.98, .82, .66); scene.fog.density = .0007; rim.color.setRGB(1, .7, .4); rim.intensity = 2.2; renderer.toneMappingExposure = 1.0; SUNOFF = V(60, 90, -140); SUNDISK.visible = true; BIRDSON = 1; FILL.intensity = 30; FILL.color.setRGB(1, .85, .7); }
 // noche: azul profundo con estrellas y luna, faroles en las camas
-function night(fill = 40, o = {}) { MODE = 'night'; NUBEN.group.visible = false; SUNDISK.visible = false; renderer.toneMappingExposure = 1.08; setSky([.03, .05, .16], [.08, .12, .3], [.22, .24, .42]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = true; sky.moon.position.set(-500, 700, -1300); hemi.intensity = 1.1; hemi.color.setRGB(.6, .7, 1); hemi.groundColor.setRGB(.4, .42, .56); sun.intensity = 1.3; sun.color.setRGB(.72, .8, 1); rim.intensity = 1.8; rim.color.setRGB(1, .8, .56); SUNOFF = V(-95, 105, 85);
-  scene.fog.color.setRGB(.12, .14, .28); scene.fog.density = .0008; bloom.strength = .32; bloom.threshold = .8; FILL.intensity = fill; FILL.color.setRGB(1, .86, .66); BIRDSON = 0; setEnv('night', .45); }
+function night(fill = 40, o = {}) { MODE = 'night'; NUBEN.group.visible = false; SUNDISK.visible = false; renderer.toneMappingExposure = 1.08; setSky([.03, .05, .16], [.08, .12, .3], [.22, .24, .42]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = true; sky.moon.position.set(-500, 700, -1300); hemi.intensity = .55; hemi.color.setRGB(.5, .6, 1); hemi.groundColor.setRGB(.25, .26, .36); sun.intensity = .7; sun.color.setRGB(.66, .76, 1); rim.intensity = 1.8; rim.color.setRGB(1, .8, .56); SUNOFF = V(-95, 105, 85);
+  scene.fog.color.setRGB(.12, .14, .28); scene.fog.density = .0008; bloom.strength = .32; bloom.threshold = .8; FILL.intensity = fill; FILL.color.setRGB(1, .86, .66); BIRDSON = 0; setEnv('night', .25); }
 function inside(h = 1.0, fill = 50, env = 'room') { MODE = 'in'; NUBEN.group.visible = false; SUNDISK.visible = false; renderer.toneMappingExposure = .95; hemi.intensity = h; hemi.color.setRGB(1, .95, .88); hemi.groundColor.setRGB(.55, .46, .4); sun.intensity = 0; rim.intensity = .6; bloom.strength = .22; bloom.threshold = .86; scene.fog.density = .0002; FILL.intensity = fill; BIRDSON = 0; setEnv(env, .5); }
 function hideAll() {
-  for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
+  for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.head.rotation.set(0, 0, 0); c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; STR.g.visible = false; STR.H.forEach(h => h.scale.set(1, 1, 1)); STR.BAUM.scale.set(1, 1, 1); STR.BANK.forEach(b => b.scale.set(1, 1, 1));
-  TAL.squash.scale.set(1, 1, 1); TAL.squash.visible = false; TAL.bridge.scale.set(1, 1, 1); TAL.bridge.visible = false; WALZE.visible = true; WALZE.set(-200); BETT.forEach(b => b.lamp.material.emissiveIntensity = 0);
+  TAL.squash.scale.set(1, 1, 1); TAL.squash.visible = false; TAL.deco.visible = true; SUNDISK.scale.set(380, 380, 1); TAL.bridge.scale.set(1, 1, 1); TAL.bridge.visible = false; WALZE.visible = true; WALZE.set(-200); BETT.forEach(b => b.lamp.material.emissiveIntensity = 0);
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; day(); }
 // polvo y piedras en el contacto de la Walze (z0 = línea de contacto, x0 = centro del trozo visible)
 function staub(L, x0, z0, n = 30, spread = 60, s = 1) { DUSTM.forEach((d, i) => { if (i >= n) return; const r = RNG(i * 7 + 3); const ph = (L.T * (.35 + r() * .3) + r()) % 1; d.visible = true;
-  d.position.set(x0 + (r() - .5) * spread, 1 + ph * (8 + r() * 14) * s, z0 + 4 + ph * (6 + r() * 10)); d.scale.setScalar((2 + ph * 7 + r() * 3) * s); d.material.opacity = .5 * (1 - ph); }); }
+  d.position.set(x0 + (r() - .5) * spread, 1 + ph * (8 + r() * 14) * s, z0 + 4 + ph * (6 + r() * 10)); const sc = (4 + ph * 12 + r() * 5) * s; d.scale.set(sc, sc, 1); d.material.opacity = .6 * (1 - ph); }); }
 function steine(L, x0, z0, n = 12, spread = 40) { ROCKS.forEach((k, i) => { if (i >= n) return; const r = RNG(i * 13 + 5); const per = 1.1 + r() * .7, t = ((L.T + r() * per) % per); const vz = 8 + r() * 10, vy = 6 + r() * 8; let y = 30 + r() * 40 + vy * t - 22 * t * t; k.visible = true;
   if (y < .5) { y = .5 + Math.abs(Math.sin(t * 9)) * .6 * Math.max(0, 1 - (t - .8)); } k.position.set(x0 + (r() - .5) * spread, y, z0 + 2 + vz * t); k.rotation.set(t * 6 + i, t * 4, 0); k.scale.setScalar(.6 + r() * 1.6); }); }
 // trotar: corredor que avanza hacia +z (dirección de huida) a velocidad v; i desfasa el paso
@@ -245,14 +245,14 @@ const verbot = (t1, t2, icon) => P_((() => { const g = new THREE.Group(); cyl(.2
   s.position.set(0, 9.5, .3); g.add(s); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; })());
 const SCHILD_STEH = verbot('STEHEN', 'VERBOTEN!', 'stand'), SCHILD_RUECK = verbot('RÜCKWÄRTS', 'VERBOTEN!', 'back');
 // el valle: modo de luz, Walze en zW (rodando con el tiempo si v), polvo y piedras en el contacto
-function valle(L, o = {}) { use('TAL'); for (const t of ['map', 'normalMap', 'roughnessMap']) if (TAL.road.material[t]) TAL.road.material[t].offset.y = 0; ({ day, grau, dusk, dawn, night: () => night(o.fill ?? 40) })[o.m ?? 'day'](o.mo ?? {}); const v = o.v ?? 7; const zW = (o.zW ?? -60) + v * L.lt;
+function valle(L, o = {}) { use('TAL'); if (STR.g.visible) TAL.deco.visible = false; for (const t of ['map', 'normalMap', 'roughnessMap']) if (TAL.road.material[t]) TAL.road.material[t].offset.y = 0; ({ day, grau, dusk, dawn, night: () => night(o.fill ?? 40) })[o.m ?? 'day'](o.mo ?? {}); const v = o.v ?? 7; const zW = (o.zW ?? -60) + v * L.lt;
   WALZE.set(zW, o.ang); const zF = wSurf(zW, 3); if (o.staub !== false) staub(L, o.sx ?? 0, zF, o.n ?? 30, o.spread ?? 70, o.ss ?? 1); if (o.steine) steine(L, o.sx ?? 0, zF, o.steine, o.spread ?? 50); return zW; }
 // corredor que va a +z por el camino; el plano sigue al grupo con la cámara (camF = posición relativa)
 const fwd = (L, z0, v = 7) => z0 + v * L.lt;
 // cama con ruedas avanzando a +z con alguien dormido y un vecino empujando por detrás
 function bettZug(L, b, x, z, ry = 0, o = {}) { const B = BETT[b]; const v = o.v ?? 7, zz = z + v * L.lt; show(B, x, 0, zz, ry + PI); B.wheels.forEach(w => w.rotation.x = -L.T * v / 1.1);
   if (o.lamp) B.lamp.material.emissiveIntensity = 1.6;
-  if (o.sleeper) { const c = o.sleeper, s = c.spec.scale || 1; lie(c, x, 3.55, zz + 3.2 - 5.4 * s, ry + PI, L, { aLx: .1, aRx: .1 }); if (o.awake) cara(c, L.T, { expr: o.awake }); else sleepF(c, L.T); }
+  if (o.sleeper) { const c = o.sleeper, s = c.spec.scale || 1; lie(c, x, 3.9, zz + 3.0 - 5.4 * s, ry + PI, L, { aLx: .1, aRx: .1 }); if (o.awake) cara(c, L.T, { expr: o.awake }); else sleepF(c, L.T); }
   if (o.pusher) { const c = o.pusher; put(c, x, Math.abs(Math.sin(L.T * 11 + (o.i ?? 0))) * .2, zz - 7.6, ry); actuar(c, 0, [[0, { ...runK(L.T, o.i ?? 0), aLx: 1.45, aRx: 1.45, aLe: .25, aRe: .25, aLz: -.1, aRz: -.1, lean: .38 }]], { T: L.T }); cara(c, L.T + (o.i ?? 0), { expr: o.pexpr ?? 'tired' }); }
   return zz; }
 // casa sobre ruedas tirada por dos caballos, avanzando a +z
@@ -304,10 +304,10 @@ shot(2.34, 'R', null, L => { const zW = valle(L, { m: 'grau', zW: -40, n: 30, sp
 shot(3.4, 'F', null, L => { valle(L, { m: 'day', zW: -40, n: 24, spread: 400, ss: 3 }); pueblo(L, 0, 60, 30, 26, 120, { seed: 6 });
   ver(L, V(0, 150, -40), [1150, 1.25, .08, 50], [1100, 1.2, .1, 50]); sh(V(0, 0, 0), 300); badge('big', 'HÖHER ALS DIE BERGE', W / 2, H * .15, clamp((L.lt - .5) / .3)); }, [[.1, 'wind_strong', .6], [.6, 'deep_rumble', .7]]);
 // 6 «Alles, was sie berührt,» la Walze llega al cobertizo y a su valla (vista lateral, todo entero)
-shot(4.94, 'S', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; valle(L, { m: 'day', zW: -24, v: 5, n: 24, spread: 60, steine: 10 });
+shot(4.94, 'S', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; valle(L, { m: 'day', zW: -24, v: 5, n: 5, spread: 60, steine: 6 });
   ver(L, V(-22, 6, -2), [70, 1.15, .12, 50], [64, 1.1, .12, 50]); sh(V(-20, 0, 0), 60); }, [[.2, 'wood_creak', .8], [.6, 'rocks_fall', .6]]);
 // 7 «wird flacher als ein Blatt Papier.» el cobertizo y la valla quedan finos como papel bajo la Walze
-shot(5.96, 'C', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; const k = easeIn(clamp(L.lt / .45)); TAL.squash.scale.set(1, lerp(1, .02, k), 1); valle(L, { m: 'day', zW: -18, v: 6, n: 30, spread: 60 });
+shot(5.96, 'C', null, L => { TAL.squash.visible = true; TAL.squash.position.z = 0; const k = easeIn(clamp(L.lt / .45)); TAL.squash.scale.set(1, lerp(1, .02, k), 1); valle(L, { m: 'day', zW: -18, v: 6, n: 6, spread: 60 });
   ver(L, V(-22, 5, 2), [60, 1.0, .14, 50], [56, .95, .14, 50]); sh(V(-22, 0, 0), 60); badge('red', 'FLACH WIE PAPIER', W / 2, H * .16, clamp((L.lt - .5) / .3)); }, [[.05, 'crash_wood', 1], [.4, 'paper_slap', .9]]);
 // 8 «Und sie rollt Tag und Nacht,» lapso: el cielo pasa de día a noche, el pueblo sigue corriendo (las camas encienden sus faroles)
 shot(7.35, 'I', null, L => { const nk = smoothstep01(L.k); const zc = 60 + 7 * L.lt; if (nk < .5) valle(L, { m: 'day', zW: -60, n: 20 }); else valle(L, { m: 'night', zW: -60, n: 12, fill: 30 }); pueblo(L, 0, 60, 26, 24, 50, { seed: 13 });
@@ -315,7 +315,7 @@ shot(7.35, 'I', null, L => { const nk = smoothstep01(L.k); const zc = 60 + 7 * L
   ver(L, V(0, 14, zc), [150, .45, .2, 52], [140, .4, .2, 52]); sh(V(0, 0, zc), 120); badge('tag', nk < .5 ? 'TAG' : 'NACHT', W / 2, H * .15, 1); }, [[.1, 'clock_fast', .7], [.5, 'night_crickets', .6]]);
 // 9 «genau so schnell wie jemand, der joggt.» travelling lateral: Bernd trota de cuerpo entero y la Walze detrás a su mismo ritmo (7 km/h)
 shot(8.47, 'W', null, L => { valle(L, { m: 'day', zW: -40, n: 26 }); const z = jog(bernd, L, 0, 40, 0, 7, 0, 'neutral').root.position.z;
-  ver(L, V(0, 3.6, z - 3), [14, 1.2, .06, 46], [13.5, 1.15, .06, 46]); sh(V(0, 0, z), 50); tacho(7, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.5, 'deep_rumble', .5]]);
+  ver(L, V(0, 3.4, z), [16, .8, .06, 46], [15, .75, .06, 46]); sh(V(0, 0, z), 50); tacho(7, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.5, 'deep_rumble', .5]]);
 // 10 «Solange du joggst, holt sie dich nicht ein.» Lotta trota tranquila; la Walze lejos detrás no se acerca: SICHER
 shot(10.12, 'Z', null, L => { valle(L, { m: 'day', zW: -80, n: 22 }); jog(lotta, L, 0, 60, 0, 7, 0, 'happy'); grin(lotta, L.T); onBody(lotta, 17, .2, .08, 40, L.k, 15, .1, 2.4); sh(V(0, 0, 64), 40);
   badge('green', '✓ SICHER', W / 2, H * .16, clamp((L.lt - .3) / .3)); }, [[.2, 'ding_good', .6], [.5, 'footsteps_run', .6]]);
@@ -335,7 +335,7 @@ shot(15.17, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const zz 
   ver(L, V(0, 3.2, zz - 3), [28, .9, .18, 46], [26, .8, .18, 46]); sh(V(0, 0, zz), 40); badge('bubble', 'Zzz', W / 2, H * .2, clamp((L.lt - .2) / .3)); }, [[.1, 'snore', .8], [.5, 'bed_creak', .5]]);
 // 15 «Unsere Betten haben Räder,» la cama entera de lado, a la altura de las ruedas que giran
 shot(16.08, 'S', null, L => { valle(L, { m: 'day', zW: -520, n: 6 }); const zz = bettZug(L, 1, 0, 30, 0, { sleeper: RUN[9] });
-  ver(L, V(0, 3, zz), [14, 1.45, .04, 50], [13.5, 1.35, .04, 50]); sh(V(0, 0, zz), 20); badge('gold', '4 RÄDER', W / 2, H * .18, clamp((L.lt - .3) / .3)); }, [[.05, 'wheel_roll', .8], [.4, 'gravel', .5]]);
+  ver(L, V(0, 3, zz - 1), [20, .75, .06, 50], [19, .7, .06, 50]); sh(V(0, 0, zz), 20); badge('gold', '4 RÄDER', W / 2, H * .18, clamp((L.lt - .3) / .3)); }, [[.05, 'wheel_roll', .8], [.4, 'gravel', .5]]);
 // 16 «und die Nachbarn schieben sie abwechselnd.» dos vecinos se cambian el sitio en el asa (cama entera)
 shot(17.2, 'Z', null, L => { valle(L, { m: 'day', zW: -520, n: 8 }); const sw = L.k < .5; const zz = bettZug(L, 2, 0, 30, 0, { sleeper: RUN[11], pusher: sw ? RUN[4] : RUN[5], i: 1 }); const o = sw ? RUN[5] : RUN[4]; jog(o, L, 4.5, 30 - 9, 0, 7, 3, 'happy'); actuar(o, 0, [[0, { ...runK(L.T, 3), aRx: 2.4, aRz: .3 }]], { T: L.T });
   ver(L, V(0, 3.2, zz - 4), [28, -.8, .16, 46], [26, -.7, .16, 46]); sh(V(0, 0, zz), 30); badge('tag', 'SCHICHTWECHSEL', W / 2, H * .16, clamp((L.lt - .5) / .3)); }, [[.4, 'clap_solo', .6], [.5, 'bed_creak', .5]]);
@@ -355,7 +355,7 @@ shot(22.18, 'W', null, L => { valle(L, { m: 'day', zW: -520, n: 6 }); jog(tante,
 shot(23.46, 'S', null, L => { valle(L, { m: 'day', zW: -520, n: 12 }); const z = jog(tante, L, 0, 50, 0, 7, 0, 'happy').root.position.z; const t = clamp(L.lt / .35);
   actuar(tante, 0, [[0, { ...runK(L.T, 0, .6), aRx: lerp(1.4, 3.1, easeOut(t)), aRe: .3, headX: .2 }]], { T: L.T }); grin(tante, L.T);
   const u = Math.max(0, L.lt - .3); show(STRAUSS, 0, 7 + u * 12 - u * u * 9, z - 1 - u * 16, u * 3, 1.3); STRAUSS.rotation.x = u * 9;
-  ver(L, V(0, 5, z - 4), [14, 1.42, .08, 60], [14, 1.38, .08, 60]); sh(V(0, 0, z - 8), 40); }, [[.25, 'whoosh_soft', .8], [.3, 'crowd_ooh', .5]]);
+  ver(L, V(0, 5, z - 4), [24, .9, .08, 54], [24, .85, .08, 54]); sh(V(0, 0, z - 8), 40); }, [[.25, 'whoosh_soft', .8], [.3, 'crowd_ooh', .5]]);
 // 22 «Gefangen hat ihn …» los invitados saltan con los brazos arriba… y el ramo les pasa por encima
 shot(24.67, 'R', null, L => { valle(L, { m: 'day', zW: -100, n: 14 }); for (let i = 0; i < 5; i++) { const c = RUN[12 + i]; const j = Math.abs(Math.sin(L.T * 6 + i)); put(c, -8 + i * 4, j * 1.2, 20 + (i % 2) * 3, PI * .05); actuar(c, 0, [[0, { aLx: 2.9, aRx: 2.9, aLz: .3, aRz: .3, lean: -.1, headX: -.3 }]], { T: L.T }); cara(c, L.T + i, { expr: 'happy', mouth: 'open_smile' }); }
   show(STRAUSS, 0, 14 - L.lt * 5, 26 - L.lt * 14, L.lt * 3, 1.3); STRAUSS.rotation.x = L.lt * 9;
@@ -371,7 +371,7 @@ shot(27.36, 'W', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); sh
   ver(L, V(1.5, 5, 60), [22, .2, .04, 44], [20, .15, .04, 44]); sh(V(0, 0, 60), 30); }, [[.1, 'chalk', .8], [.6, 'chalk', .7]]);
 // 26 «auf Schilder am Straßenrand.» fila de letreros en el borde del camino; los niños los leen al pasar
 shot(28.6, 'F', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); SCHILD.forEach((s, i) => show(s, 19, 0, 40 + i * 16, -.6)); for (let i = 0; i < 6; i++) { const c = jog(KIDS[i], L, 6 + (i % 3) * 3, 40 + i * 5, 0, 7, i, 'neutral'); c.head.rotation.y = -.6; }
-  ver(L, V(11, 5, 62), [30, .45, .12, 46], [27, .4, .12, 46]); sh(V(12, 0, 66), 50); }, [[.1, 'kids_chatter', .6], [.5, 'footsteps_run', .5]]);
+  ver(L, V(8, 4, 58), [30, .2, .12, 46], [27, .15, .12, 46]); sh(V(12, 0, 66), 50); }, [[.1, 'kids_chatter', .6], [.5, 'footsteps_run', .5]]);
 // 27 «Wer blinzelt,» un niño trotando parpadea (plano medio, cara clara)
 shot(29.73, 'C', null, L => { valle(L, { m: 'day', zW: -520, staub: false }); const c = KIDS[3]; jog(c, L, 0, 40, 0, 7, 0, 'neutral'); cara(c, L.T, { eyes: L.lt > .2 && L.lt < .5 ? 'closed' : 'normal', mouth: 'flat', noBlink: true });
   onBody(c, 12, .1, .06, 40, L.k, 11, .05, 2.6); sh(V(0, 0, 44), 20); badge('tag', 'BLINZELN', W / 2, H * .08, clamp((L.lt - .2) / .3)); }, [[.25, 'blink', .9]]);
@@ -391,17 +391,17 @@ shot(36.36, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const c =
   onBody(c, 17, .3, .08, 40, L.k, 15); sh(V(0, 0, 33), 30); }, [[.2, 'sigh', .6]]);
 // 33 «Wozu auch?» se encoge de hombros y deja el arbolito en el camino
 shot(37.48, 'C', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const c = RUN[18]; jog(c, L, 0, 38, 0, 6, 0, 'sad', .5); actuar(c, 0, [[0, { ...runK(L.T, 0, .4), ...GEST.shrug }]], { T: L.T }); show(APFEL, -2, 0, 36, 0, .35);
-  onBody(c, 16, -.3, .08, 40, L.k, 15); sh(V(0, 0, 40), 20); badge('q', '?', W / 2, H * .17, clamp((L.lt - .2) / .3)); }, [[.1, 'hmm', .6]]);
+  onBody(c, 16, -.3, .08, 40, L.k, 15); sh(V(0, 0, 40), 20); badge('q', '?', W / 2, H * .08, clamp((L.lt - .2) / .3)); }, [[.1, 'hmm', .6]]);
 // 34 «Du siehst sie ja nie wachsen.» el arbolito queda solo en el camino… y la Walze se lo traga
 shot(38.1, 'F', null, L => { const zW = valle(L, { m: 'day', zW: 2, v: 7, n: 26, spread: 40 }); show(APFEL, 0, 0, 14, 0, .6 * (1 - clamp((zW - 12) / 2)));
-  ver(L, V(0, 10, 10), [56, 1.1, .1, 48], [52, 1.05, .1, 48]); sh(V(0, 0, 14), 40); }, [[.4, 'crunch', .7], [.5, 'rocks_fall', .5]]);
+  ver(L, V(0, 40, 0), [130, 1.1, .1, 52], [120, 1.05, .1, 52]); sh(V(0, 0, 14), 40); }, [[.4, 'crunch', .7], [.5, 'rocks_fall', .5]]);
 // 35 «Die Reichen fahren ganz vorne,» plano aéreo muy adelante: el Porsche rojo encabeza la fila
 shot(39.21, 'S', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); pueblo(L, 0, 330, 20, 24, 60, { seed: 51, v: 7 });
   ver(L, V(0, 0, z - 34), [110, .25, .55, 48], [100, .2, .55, 48]); sh(V(0, 0, z), 60); badge('gold', 'DIE REICHEN', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .6], [.4, 'birds', .5]]);
 // 36 «in einem Porsche Cabrio,» el descapotable rojo entero, contrapicado suave
 shot(40.55, 'Z', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 3, z), [24, .5, .06, 44], [22, .4, .06, 44]); sh(V(0, 0, z), 30); }, [[.1, 'engine_rev', .6], [.5, 'sparkle', .6]]);
 // 37 «mit zehn Kilometern pro Stunde.» travelling lateral lento: el coche entero, 10 KM/H
-shot(41.7, 'W', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 2.5, z), [14, 1.5, .08, 50], [14, 1.45, .08, 50]); sh(V(0, 0, z), 30); tacho(10, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .5], [.4, 'ding', .5]]);
+shot(41.7, 'W', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8); ver(L, V(0, 2.5, z), [20, .8, .08, 50], [20, .75, .08, 50]); sh(V(0, 0, z), 30); tacho(10, clamp((L.lt - .2) / .3)); }, [[.1, 'engine', .5], [.4, 'ding', .5]]);
 // 38 «Wer will denn bitte keinen Porsche?» Herr Goldmann sonríe al volante (coche y los dos a la vista)
 shot(43.2, 'C', null, L => { valle(L, { m: 'day', zW: -900, staub: false }); const z = porsche(L, 0, 400, 0, 2.8, { e1: 'happy' }); grin(reich, L.T); ver(L, V(-.6, 3, z), [18, .25, .14, 42], [16, .2, .14, 42]); sh(V(0, 0, z), 20); }, [[.2, 'sparkle', .8], [.5, 'chuckle_m', .5]]);
 // 39 «Sie trinken Kaffee und sagen,» Frau Goldmann toma café con el meñique levantado
@@ -415,32 +415,32 @@ shot(46.85, 'W', null, L => { valle(L, { m: 'grau', zW: -10, n: 30, spread: 60, 
   ver(L, V(0, 3, z), [24, .35, .08, 46], [21, .25, .08, 46]); sh(V(0, 0, z), 40); }, [[.05, 'whoosh_soft', .6], [.3, 'breath_run', .6]]);
 // 42 «Ich bin Paul,» Paul de cuerpo entero trotando: PAUL
 shot(47.32, 'Z', null, L => { valle(L, { m: 'grau', zW: -30, n: 20 }); jog(paul, L, 0, 46, 0, 6.6, 0, 'happy'); grin(paul, L.T); onBody(paul, 16, .2, .08, 40, L.k, 14, .1, 2.6); sh(V(0, 0, 48), 30);
-  badge('big', 'PAUL', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.1, 'pop', .7]]);
+  badge('big', 'PAUL', W / 2, H * .08, clamp((L.lt - .1) / .25)); }, [[.1, 'pop', .7]]);
 // 43 «der Langsamste im ganzen Dorf.» de lado: todos le adelantan a Paul (hasta una señora con bastón)
 shot(48.1, 'S', null, L => { valle(L, { m: 'grau', zW: -40, n: 16 }); const z = jog(paul, L, 0, 46, 0, 5, 0, 'tired').root.position.z; sweat(paul, L.T);
   for (let i = 0; i < 6; i++) jog(RUN[22 + i], L, (i % 2 ? 4 : -4) + (i % 3), 30 - i * 4, 0, 10, i * 1.3, 'happy');
-  ver(L, V(0, 3, z), [30, 1.35, .1, 46], [30, 1.3, .1, 46]); sh(V(0, 0, z), 40); badge('red', 'DER LANGSAMSTE', W / 2, H * .15, clamp((L.lt - .3) / .3)); }, [[.1, 'whoosh_soft', .5], [.5, 'laugh_kid', .4]]);
+  ver(L, V(0, 3, z + 4), [24, .6, .1, 46], [22, .55, .1, 46]); sh(V(0, 0, z), 40); badge('red', 'DER LANGSAMSTE', W / 2, H * .15, clamp((L.lt - .3) / .3)); }, [[.1, 'whoosh_soft', .5], [.5, 'laugh_kid', .4]]);
 // 44 «Deshalb laufe ich immer ganz hinten,» aéreo sobre el pueblo: Paul el último de todos, con una etiqueta encima
 shot(49.62, 'F', null, L => { valle(L, { m: 'grau', zW: -40, n: 26 }); const z = jog(paul, L, 0, 44, 0, 7, 0, 'tired').root.position.z; pueblo(L, 0, 100, 36, 26, 90, { seed: 63 });
   ver(L, V(0, 0, z + 30), [96, .25, .6, 48], [88, .2, .6, 48]); sh(V(0, 0, z + 30), 80); badge3('tag', 'PAUL', hp(paul).add(V(0, 4, 0)), clamp((L.lt - .2) / .3)); }, [[.1, 'crowd_run', .6]]);
 // 45 «direkt an der Walze.» Paul trota con la Walze justo detrás (cuerpo entero, la roca llenando el fondo)
 shot(51.05, 'I', null, L => { const zW = valle(L, { m: 'grau', zW: 0, n: 30, spread: 40, steine: 10 }); const z = jog(paul, L, 0, 48, 0, 7, 0, 'worried').root.position.z;
-  ver(L, V(0, 6, z - 4), [30, .45, .08, 54], [27, .4, .08, 54]); sh(V(0, 0, z), 50); }, [[.05, 'deep_rumble', .9], [.4, 'rocks_fall', .5]]);
+  ver(L, V(0, 5, z - 2), [20, .45, .08, 54], [18, .4, .08, 54]); sh(V(0, 0, z), 50); }, [[.05, 'deep_rumble', .9], [.4, 'rocks_fall', .5]]);
 // 46 «Mir klebt der Staub im Nacken.» Paul tose, el polvo le cae en la nuca (plano entero, nubecitas a su alrededor)
 shot(51.88, 'C', null, L => { valle(L, { m: 'grau', zW: 0, n: 12, spread: 30, steine: 6 }); const z = jog(paul, L, 0, 46, 0, 7, 0, 'tired').root.position.z; actuar(paul, 0, [[0, { ...runK(L.T, 0, .6), headX: .35 + Math.sin(L.T * 14) * .1, aRx: 1.4, aRe: 1.8 }]], { T: L.T });
   dust(V(0, 4.5, z - 1), L.t0, L.T, 10, .5); onBody(paul, 15, .7, .08, 40, L.k, 13, .6, 2.6); sh(V(0, 0, z), 30); }, [[.1, 'cough', .9], [.4, 'dust_puff', .6]]);
 // 47 «Aber gerade weil ich so nah dran war,» Paul mira atrás, a la Walze, curioso (de lado: Paul y la roca)
 shot(53.16, 'W', null, L => { valle(L, { m: 'grau', zW: 0, n: 20 }); const z = jog(paul, L, 0, 48, 0, 7, 0, 'curious').root.position.z; paul.head.rotation.y = 1.3; cara(paul, L.T, { expr: 'sus' });
-  ver(L, V(0, 8, z - 8), [34, 1.3, .1, 54], [32, 1.25, .1, 54]); sh(V(0, 0, z), 40); }, [[.2, 'hmm', .5]]);
+  ver(L, V(0, 4, z - 3), [22, .9, .1, 50], [20, .85, .1, 50]); sh(V(0, 0, z), 40); }, [[.2, 'hmm', .5]]);
 // 48 «hatte ich eine Frage,» Paul con un gran ? encima
 shot(54.7, 'R', null, L => { valle(L, { m: 'grau', zW: -10, n: 14 }); jog(paul, L, 0, 48, 0, 6, 0, 'sus', .7); actuar(paul, 0, [[0, { ...runK(L.T, 0, .5), ...GEST.think }]], { T: L.T });
-  onBody(paul, 16, -.2, .08, 40, L.k, 14, -.1, 2.6); sh(V(0, 0, 50), 30); badge('q', '?', W / 2, H * .16, clamp((L.lt - .1) / .25)); }, [[.1, 'question', .7]]);
+  onBody(paul, 16, -.2, .08, 40, L.k, 14, -.1, 2.6); sh(V(0, 0, 50), 30); badge('q', '?', W / 2, H * .08, clamp((L.lt - .1) / .25)); }, [[.1, 'question', .7]]);
 // 49 «die sich sonst keiner stellte:» el pueblo trota mirando al frente, aburrido; solo Paul mira atrás
 shot(55.38, 'S', null, L => { valle(L, { m: 'grau', zW: -60, n: 14 }); const zc = 60 + 7 * L.lt; pueblo(L, 0, 64, 18, 22, 24, { seed: 65, expr: 'tired' }); const z = jog(paul, L, 2, 48, 0, 7, 0, 'sus').root.position.z; paul.head.rotation.y = 2;
   ver(L, V(0, 4, zc - 4), [40, .15, .14, 46], [36, .1, .14, 46]); sh(V(0, 0, zc), 40); }, [[.1, 'crowd_murmur', .4]]);
-// 50 «Wer schiebt die Walze eigentlich?» zoom lento subiendo por la Walze hasta su cima contra el cielo: WER?
-shot(56.67, 'Z', 'slow', L => { valle(L, { m: 'grau', zW: -40, n: 26, spread: 80 }); jog(paul, L, 0, 30, 0, 7, 0, 'sus'); paul.head.rotation.y = PI;
-  cm([0, 6, 60, 0, 40, -40, 60], [0, 30, 120, 0, 240, -40, 56], L.k, easeIn); sh(V(0, 0, 30), 60); badge('big', 'WER SCHIEBT?', W / 2, H * .16, clamp((L.lt - .4) / .3)); }, [[.1, 'mystery', .6]]);
+// 50 «Wer schiebt die Walze eigentlich?» zoom lento: la Walze entera de lado, enorme, y nadie detrás de ella: WER SCHIEBT?
+shot(56.67, 'Z', 'slow', L => { valle(L, { m: 'grau', zW: -40, n: 26, spread: 300, ss: 2.5 }); pueblo(L, 0, 60, 30, 26, 80, { seed: 77 });
+  ver(L, V(0, 150, -120), [900, 1.15, .06, 50], [700, 1.1, .06, 50], easeIn); sh(V(0, 0, 0), 300); badge('big', 'WER SCHIEBT?', W / 2, H * .15, clamp((L.lt - .3) / .3)); badge('q', '?', W / 2, H * .3, clamp((L.lt - .6) / .3)); }, [[.1, 'mystery', .6]]);
 // 51 «Niemand hatte je nachgesehen.» el pueblo entero de espaldas a la Walze, nadie mira atrás (plano general)
 shot(58.21, 'F', null, L => { valle(L, { m: 'grau', zW: -40, n: 26 }); const zc = 70 + 7 * L.lt; pueblo(L, 0, zc, 36, 28, 80, { seed: 67, expr: 'neutral' });
   ver(L, V(0, 6, zc), [110, .55, .22, 50], [100, .5, .22, 50]); sh(V(0, 0, zc), 80); badge('red', 'NIEMAND', W / 2, H * .15, clamp((L.lt - .3) / .3)); }, [[.1, 'crowd_run', .6]]);
@@ -451,52 +451,52 @@ shot(59.5, 'C', null, L => { valle(L, { m: 'grau', zW: -520, n: 12 }); show(SCHI
 shot(60.92, 'W', null, L => { valle(L, { m: 'grau', zW: -520, n: 10 }); const z = 50 + 7 * L.lt; const k = KIDS[4]; put(k, 3, Math.abs(Math.sin(L.T * 11)) * .2, z, PI); actuar(k, 0, [[0, runK(L.T, 1)]], { T: L.T }); cara(k, L.T, { expr: 'shock' });
   jog(lehrerin, L, -3, 50, 0, 7, 2, 'angry'); actuar(lehrerin, 0, [[0, { ...runK(L.T, 2, .5), aRx: 2.4, aRe: .2, aRz: -.2 + Math.sin(L.T * 14) * .15 }]], { T: L.T });
   ver(L, V(0, 3.4, z), [22, .3, .1, 44], [20, .25, .1, 44]); sh(V(0, 0, z), 30); badge('red', 'VERBOTEN', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.1, 'whistle', .7], [.4, 'tsk', .5]]);
-// 54 «Also drehte ich mich» noche: Paul, en su cama con ruedas, abre los ojos (cama entera, farolito)
-shot(62.44, 'I', null, L => { valle(L, { m: 'night', zW: -520, n: 8, fill: 34 }); const zz = bettZug(L, 4, 0, 40, 0, { sleeper: paul, awake: 'sus', pusher: RUN[6], lamp: true });
-  ver(L, V(0, 3.2, zz - 3), [24, .8, .18, 46], [22, .7, .18, 46]); sh(V(0, 0, zz), 30); }, [[.1, 'night_crickets', .7], [.5, 'blanket', .6]]);
+// 54 «Also drehte ich mich» noche: Paul se incorpora en su cama con ruedas, despierto (cama y Paul enteros, farolito)
+shot(62.44, 'I', null, L => { valle(L, { m: 'night', zW: -520, n: 8, fill: 34 }); const zz = bettZug(L, 4, 0, 40, 0, { pusher: RUN[6], lamp: true }); sit(paul, 0, 3.7, zz + 1.2, 0, L, { aLx: .4, aRx: .4, lLx: 1.4, lRx: 1.4, lLk: .1, lRk: .1, headY: .4 }); cara(paul, L.T, { expr: 'sus' });
+  ver(L, V(0, 3.6, zz - 2), [24, .8, .18, 46], [22, .7, .18, 46]); sh(V(0, 0, zz), 30); }, [[.1, 'night_crickets', .7], [.5, 'blanket', .6]]);
 // 55 «eines Nachts um,» Paul se baja de la cama y se da la vuelta hacia la Walze, de noche (cuerpo entero)
 shot(63.3, 'Z', null, L => { valle(L, { m: 'night', zW: -100, n: 8, fill: 40 }); const zz = bettZug(L, 4, 3, 40, 0, { pusher: RUN[6], lamp: true }); const t = easeInOut(clamp(L.lt / .6));
-  put(paul, -3, 0, 40 + 2 * L.lt, lerp(0, PI, t)); actuar(paul, 0, [[0, { aLx: .3, aRx: .3, headY: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
-  ver(L, V(-1, 3, 41), [22, .5, .1, 46], [20, .4, .1, 46]); sh(V(0, 0, 40), 30); }, [[.2, 'footsteps_grass', .6], [.6, 'breath_in', .6]]);
+  put(paul, -8, 0, 40 + 2 * L.lt, lerp(0, PI * .8, t)); actuar(paul, 0, [[0, { aLx: .3, aRx: .3, headY: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
+  ver(L, V(-6, 3, 40), [22, PI - .6, .1, 46], [20, PI - .55, .1, 46]); sh(V(0, 0, 40), 30); }, [[.2, 'footsteps_grass', .6], [.6, 'breath_in', .6]]);
 // 56 «während alle in ihren Betten geschoben wurden.» noche: la fila de camas con farolillos, todos dormidos, los vecinos empujando
 shot(64.14, 'S', null, L => { valle(L, { m: 'night', zW: -520, n: 8, fill: 30 }); for (let i = 0; i < 6; i++) bettZug(L, i, (i % 2 ? 6 : -6), 30 + i * 14, 0, { sleeper: RUN[30 + i], pusher: RUN[24 + i], i, lamp: true });
-  ver(L, V(0, 3, 66), [66, .75, .3, 46], [60, .7, .3, 46]); sh(V(0, 0, 66), 60); }, [[.1, 'snore', .6], [.4, 'wheel_roll', .5], [.6, 'night_crickets', .5]]);
-// 57 «Ich rannte auf die Walze zu,» de lado: Paul corre HACIA la Walze, de noche; la roca enorme delante de él
-shot(65.82, 'W', null, L => { const zW = valle(L, { m: 'night', zW: -30, n: 20, fill: 40 }); const z = 70 - 9 * L.lt; put(paul, 0, Math.abs(Math.sin(L.T * 13)) * .3, z, PI); actuar(paul, 0, [[0, runK(L.T, 0, 1.2)]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
-  ver(L, V(0, 10, z - 10), [44, 1.35, .1, 56], [42, 1.3, .1, 56]); sh(V(0, 0, z), 50); }, [[.05, 'footsteps_run', .8], [.4, 'deep_rumble', .7]]);
-// 58 «sprang auf einen Stein,» salta a una piedra que sobresale de la Walze (Paul y la piedra enteros)
-shot(67.08, 'C', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, n: 16, fill: 46 }); const zs = wSurf(zW, 5); show(SPRUNG, 0, 3, zs + 2); const j = clamp(L.lt / .5);
-  put(paul, 0, lerp(0, 5.2, Math.sin(j * PI / 2)) + Math.sin(j * PI) * 2, lerp(zs + 10, zs + 2.5, j), PI); actuar(paul, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, lLx: 1.2, lLk: 1.4, lRx: -.4, lRk: .6, lean: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
-  ver(L, V(0, 5, zs + 5), [24, 1.1, .12, 50], [22, 1.05, .12, 50]); sh(V(0, 0, zs), 30); }, [[.2, 'jump', .8], [.5, 'land', .8]]);
+  ver(L, V(0, 3, 62), [46, .7, .3, 46], [42, .65, .3, 46]); sh(V(0, 0, 66), 60); }, [[.1, 'snore', .6], [.4, 'wheel_roll', .5], [.6, 'night_crickets', .5]]);
+// 57 «Ich rannte auf die Walze zu,» de noche Paul corre hacia el extremo de la Walze (la cara lateral con la espiral detrás)
+shot(65.82, 'W', null, L => { const zW = valle(L, { m: 'night', zW: -20, v: 0, staub: false, fill: 40 }); const z = zW + 60 - 12 * L.lt; put(paul, 768, Math.abs(Math.sin(L.T * 13)) * .3, z, PI - .3); actuar(paul, 0, [[0, runK(L.T, 0, 1.2)]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
+  ver(L, V(764, 5, z - 6), [30, PI - .9, .08, 54], [28, PI - .85, .08, 54]); sh(V(764, 0, z), 40); }, [[.05, 'footsteps_run', .8], [.4, 'deep_rumble', .5]]);
+// 58 «sprang auf einen Stein,» salta a una piedra que sobresale de la cara lateral (Paul y la piedra enteros)
+shot(67.08, 'C', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, staub: false, fill: 46 }); const zs = zW - 25; show(SPRUNG, 753, 3, zs, 0); const j = clamp(L.lt / .5);
+  put(paul, lerp(764, 754, j), lerp(0, 7, Math.sin(j * PI / 2)) + Math.sin(j * PI) * 2, zs, -PI / 2); actuar(paul, 0, [[0, { aLx: 2.6, aRx: 2.6, aLz: .3, aRz: .3, lLx: 1.2, lLk: 1.4, lRx: -.4, lRk: .6, lean: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
+  ver(L, V(758, 6, zs), [26, PI / 2 + .7, .1, 50], [24, PI / 2 + .65, .1, 50]); sh(V(756, 0, zs), 30); }, [[.2, 'jump', .8], [.5, 'land', .8]]);
 // 59 «der herausragte,» la piedra le sube con el giro de la Walze; él agarrado, mirando arriba
-shot(68.02, 'R', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, n: 10, fill: 46 }); const h = 6 + 8 * L.k, zs = wSurf(zW, h); show(SPRUNG, 0, h - 2, zs + 2); put(paul, 0, h + 1.2, zs + 2.4, PI); actuar(paul, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .2, aRz: .2, headX: -.4 }]], { T: L.T }); cara(paul, L.T, { expr: 'scared' });
-  ver(L, V(0, h + 3, zs + 4), [26, .9, .05, 50], [26, .9, .05, 50]); sh(V(0, h, zs), 30); }, [[.1, 'stone_grind', .7]]);
-// 60 «und kletterte hoch.» grúa: Paul trepa por la superficie de roca hacia la cima
-shot(68.82, 'F', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, staub: false, fill: 50 }); const h = lerp(40, 120, L.k), zs = wSurf(zW, h); put(paul, 0, h, zs + 1.2, PI); paul.root.rotation.x = -Math.asin(Math.min(1, (zs - zW) / WALZE.R)) * .9;
-  actuar(paul, 0, [[0, { aLx: 2.8 + Math.sin(L.T * 9) * .3, aRx: 2.8 - Math.sin(L.T * 9) * .3, lLx: .8 + Math.sin(L.T * 9) * .4, lRx: .8 - Math.sin(L.T * 9) * .4, lLk: 1, lRk: 1 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
-  ver(L, V(0, h + 2, zs), [24, 1.2, .05, 50], [24, 1.2, .05, 50]); sh(V(0, h, zs), 30); }, [[.1, 'ladder_climb', .7], [.5, 'pebble_drop', .5]]);
+shot(68.02, 'R', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, staub: false, fill: 46 }); const h = 3 + 8 * L.k, zs = zW - 25 - 4 * L.k; show(SPRUNG, 753, h, zs, 0); put(paul, 754, h + 4, zs, -PI / 2); actuar(paul, 0, [[0, { aLx: 2.8, aRx: 2.8, aLz: .2, aRz: .2, headX: .4 }]], { T: L.T }); cara(paul, L.T, { expr: 'scared' });
+  ver(L, V(756, h + 5, zs), [26, PI / 2 + .5, .05, 50], [26, PI / 2 + .45, .05, 50]); sh(V(756, h, zs), 30); }, [[.1, 'stone_grind', .7]]);
+// 60 «und kletterte hoch.» grúa: Paul trepa por la cara lateral hacia la cima
+shot(68.82, 'F', null, L => { const zW = -20; valle(L, { m: 'night', zW, v: 0, staub: false, fill: 50 }); const h = lerp(60, 160, L.k); put(paul, 751.6, h, zW - 12, -PI / 2);
+  actuar(paul, 0, [[0, { aLx: 2.8 + Math.sin(L.T * 9) * .3, aRx: 2.8 - Math.sin(L.T * 9) * .3, lLx: .8 + Math.sin(L.T * 9) * .4, lRx: .8 - Math.sin(L.T * 9) * .4, lLk: 1, lRk: 1, headX: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
+  ver(L, V(752, h + 2, zW - 12), [26, PI / 2 + .45, .05, 50], [26, PI / 2 + .45, .05, 50]); sh(V(752, h, zW - 12), 30); }, [[.1, 'ladder_climb', .7], [.5, 'pebble_drop', .5]]);
 // 61 «Und von oben sah ich es endlich.» amanecer rosa: Paul de pie en la cima de la Walze, el valle entero abajo
-shot(69.86, 'Z', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 260, -1400); put(paul, 0, 2 * WALZE.R, zW, PI * .1); actuar(paul, 0, [[0, { aLx: .2, aRx: .2, headX: .15 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
-  ver(L, V(0, 2 * WALZE.R + 3, zW), [24, .6, .12, 46], [20, .5, .12, 46]); sh(V(0, 2 * WALZE.R, zW), 30); }, [[.1, 'wind_strong', .7], [.5, 'ding_reveal', .6]]);
+shot(69.86, 'Z', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 260, -1400); put(paul, 740, 2 * WALZE.R, zW, PI * .1 + .5); actuar(paul, 0, [[0, { aLx: .2, aRx: .2, headX: .15 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
+  ver(L, V(740, 2 * WALZE.R + 3, zW), [24, 1.1, .12, 46], [20, 1.0, .12, 46]); sh(V(740, 2 * WALZE.R, zW), 30); }, [[.1, 'wind_strong', .7], [.5, 'ding_reveal', .6]]);
 // 62 «Die Walze war gar nicht aus Stein.» Paul se agacha y quita el polvo: debajo hay hierba con flores
-shot(71.38, 'W', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 0, top + .1, zW - 2.6, 0); actuar(paul, 0, [[0, { crouch: .4, lean: .5, aRx: 1.6 + Math.sin(L.T * 10) * .3, aRe: .4, aLx: 1.2, headX: .5 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
-  show(GRASP, 0, top - .05, zW + .6, 0, clamp(L.lt / .5)); dust(V(0, top, zW + .6), L.t0, L.T, 6, .4); ver(L, V(0, top + 2, zW - .5), [16, .7, .3, 44], [14, .6, .3, 44]); sh(V(0, top, zW), 20); }, [[.1, 'brush', .8], [.5, 'ding_reveal', .5]]);
+shot(71.38, 'W', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 740, top + .1, zW - 2.6, 0); actuar(paul, 0, [[0, { crouch: .4, lean: .5, aRx: 1.6 + Math.sin(L.T * 10) * .3, aRe: .4, aLx: 1.2, headX: .5 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
+  show(GRASP, 740, top - .05, zW + .6, 0, clamp(L.lt / .5)); dust(V(740, top, zW + .6), L.t0, L.T, 6, .4); ver(L, V(740, top + 2, zW - .5), [16, .7, .3, 44], [14, .6, .3, 44]); sh(V(740, top, zW), 20); }, [[.1, 'brush', .8], [.5, 'ding_reveal', .5]]);
 // 63 «Sie war der Boden.» golpe: la cara lateral de la Walze entera: la espiral de capas de suelo
 shot(72.59, 'C', 'punch', L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 260, -1400); cm([1250, 170, zW + 140, 750, 150, zW, 50], [1200, 165, zW + 130, 750, 150, zW, 50], L.k); sh(V(750, 150, zW), 200); badge('big', 'BODEN', W / 2, H * .15, clamp((L.lt - .2) / .25)); }, [[0, 'impact', .9], [.2, 'deep_rumble', .5]]);
 // 64 «Der ganze Boden,» más cerca de la espiral: tierra, hierba y casitas atrapadas
 shot(73.46, 'S', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); cm([1000, 150, zW + 40, 750, 150, zW, 50], [960, 150, zW + 30, 750, 150, zW, 50], L.k); sh(V(750, 150, zW), 200); }, [[.2, 'earth_rumble', .6]]);
 // 65 «den wir hinter uns gelassen hatten,» aéreo detrás de la Walze: solo roca desnuda hasta el horizonte (allí ya no hay suelo)
-shot(74.24, 'R', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); put(paul, 0, 2 * WALZE.R, zW, PI); cara(paul, L.T, { expr: 'sad' });
-  ver(L, V(0, 2 * WALZE.R + 2, zW - 4), [26, PI - .4, .25, 54], [24, PI - .3, .3, 54]); sh(V(0, 2 * WALZE.R, zW), 30); }, [[.1, 'wind_strong', .5]]);
+shot(74.24, 'R', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); put(paul, 740, 2 * WALZE.R, zW, PI - .6); cara(paul, L.T, { expr: 'sad' });
+  ver(L, V(740, 2 * WALZE.R + 2, zW - 4), [26, PI - 1.1, .25, 54], [24, PI - 1.0, .3, 54]); sh(V(740, 2 * WALZE.R, zW), 30); }, [[.1, 'wind_strong', .5]]);
 // 66 «aufgerollt wie ein Teppich.» plano general: la Walze entera con Paul diminuto encima, espiral a la vista: TEPPICH
 shot(75.6, 'I', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 260, -1400); put(paul, 600, 2 * WALZE.R, zW, 1.4); cm([1500, 260, zW + 600, 400, 150, zW, 46], [1450, 250, zW + 560, 400, 150, zW, 46], L.k); sh(V(600, 300, zW), 40);
   badge('gold', 'WIE EIN TEPPICH', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'paper_unroll', .7]]);
 // 67 «Und zwischen den Schichten steckten Häuser,» el corte de capas: en un hueco, casas enteras atrapadas
-shot(76.63, 'Z', null, L => { use('SCH'); dusk(); FILL.intensity = 60; FILL.color.setRGB(1, .82, .6); cm([SCHX - 20, 11, 34, SCHX - 20, 11, -14, 48], [SCHX - 6, 11, 32, SCHX - 6, 11, -14, 48], L.k); sh(V(SCHX - 10, 11, -14), 40); }, [[.1, 'earth_rumble', .6], [.4, 'ding_soft', .5]]);
+shot(76.63, 'Z', null, L => { use('SCH'); dusk(); FILL.intensity = 70; FILL.color.setRGB(1, .82, .6); hemi.intensity = 1.3; cm([SCHX - 20, 11, 34, SCHX - 20, 11, -14, 48], [SCHX - 6, 11, 32, SCHX - 6, 11, -14, 48], L.k); sh(V(SCHX - 10, 11, -14), 40); }, [[.1, 'earth_rumble', .6], [.4, 'ding_soft', .5]]);
 // 68 «Gärten,» otra capa: jardines con valla blanca y flores
-shot(78.21, 'W', null, L => { use('SCH'); dusk(); FILL.intensity = 60; FILL.color.setRGB(1, .82, .6); cm([SCHX + 40, 27, 26, SCHX + 40, 27, -14, 46], [SCHX + 50, 27, 25, SCHX + 50, 27, -14, 46], L.k); sh(V(SCHX + 45, 27, -14), 40); }, [[.1, 'birds', .4]]);
+shot(78.21, 'W', null, L => { use('SCH'); dusk(); FILL.intensity = 70; FILL.color.setRGB(1, .82, .6); hemi.intensity = 1.3; cm([SCHX + 40, 27, 26, SCHX + 40, 27, -14, 46], [SCHX + 50, 27, 25, SCHX + 50, 27, -14, 46], L.k); sh(V(SCHX + 45, 27, -14), 40); }, [[.1, 'birds', .4]]);
 // 69 «riesige Bäume und Gartenbänke.» capa con árboles y bancos
-shot(78.9, 'F', null, L => { use('SCH'); dusk(); FILL.intensity = 60; FILL.color.setRGB(1, .82, .6); cm([SCHX - 80, 44, 30, SCHX - 80, 44, -14, 48], [SCHX - 66, 44, 29, SCHX - 66, 44, -14, 48], L.k); sh(V(SCHX - 72, 44, -14), 40); }, [[.1, 'leaves', .6], [.5, 'bench_creak', .4]]);
+shot(78.9, 'F', null, L => { use('SCH'); dusk(); FILL.intensity = 70; FILL.color.setRGB(1, .82, .6); hemi.intensity = 1.3; cm([SCHX - 80, 44, 30, SCHX - 80, 44, -14, 48], [SCHX - 66, 44, 29, SCHX - 66, 44, -14, 48], L.k); sh(V(SCHX - 72, 44, -14), 40); }, [[.1, 'leaves', .6], [.5, 'bench_creak', .4]]);
 // 70 «Ganze Dörfer,» se aleja: capa sobre capa, todas llenas de pueblos
 shot(80.5, 'S', null, L => { use('SCH'); dusk(); FILL.intensity = 50; cm([SCHX, 50, 70, SCHX, 50, -14, 54], [SCHX, 50, 110, SCHX, 50, -14, 54], L.k); sh(V(SCHX, 50, -14), 80); badge('gold', 'GANZE DÖRFER', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.1, 'whoosh_soft', .6]]);
 // 71 «von früher,» en sepia: una casa antigua en su hueco con su farol
@@ -504,40 +504,40 @@ shot(81.04, 'C', null, L => { use('SCH'); dusk(); FILL.intensity = 60; GRAY = .3
 // 72 «bevor sie anfing zu rollen.» en sepia: sillas fuera de una casa, como si alguien acabara de levantarse
 shot(81.74, 'R', null, L => { use('SCH'); dusk(); FILL.intensity = 60; GRAY = .35; grade.uniforms.sepia.value = .6; cm([SCHX - 150, 78, 24, SCHX - 150, 78, -14, 46], [SCHX - 142, 78, 23, SCHX - 142, 78, -14, 46], L.k); sh(V(SCHX - 146, 78, -14), 40); }, [[.1, 'clock_tick', .6]]);
 // 73 «Und dann verstand ich es.» zoom lento a la cara de Paul en lo alto de la Walze
-shot(83.01, 'I', 'slow', L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 0, top, zW + 2, .2); cara(paul, L.T, { expr: 'shock' }); actuar(paul, 0, [[0, { aLx: .2, aRx: .2, headX: -.05 }]], { T: L.T });
-  onBody(paul, 16, .1, .06, 42, L.k, 10, .05, 3.2); sh(V(0, top, zW), 20); }, [[.1, 'riser_soft', .5]]);
-// 74 «Unten rannte das Dorf weiter,» desde la cima: abajo, el pueblo entero trotando hacia delante
-shot(84.09, 'W', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 7, n: 30 }); const top = 2 * WALZE.R; put(paul, 0, top, zW, 0); cara(paul, L.T, { expr: 'worried' }); pueblo(L, 0, 120, 36, 28, 100, { seed: 71 });
-  cm([3, top + 12, zW - 18, 0, 0, 150, 50], [3, top + 12, zW - 14, 0, 0, 160, 50], L.k); sh(V(0, 0, 130), 120); }, [[.1, 'crowd_run', .6]]);
+shot(83.01, 'I', 'slow', L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 740, top, zW + 2, .2); cara(paul, L.T, { expr: 'shock' }); actuar(paul, 0, [[0, { aLx: .2, aRx: .2, headX: -.05 }]], { T: L.T });
+  onBody(paul, 16, .1, .06, 42, L.k, 10, .05, 3.2); sh(V(740, top, zW), 20); }, [[.1, 'riser_soft', .5]]);
+// 74 «Unten rannte das Dorf weiter,» plano aéreo por delante: Paul diminuto en la cima de la Walze y, abajo, el pueblo que sigue trotando
+shot(84.09, 'W', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, n: 30 }); const top = 2 * WALZE.R; put(paul, 0, top, zW + 2, .2); cara(paul, L.T, { expr: 'worried' }); pueblo(L, 0, 200, 40, 30, 120, { seed: 71 });
+  ver(L, V(0, 150, zW + 160), [520, .55, .12, 56], [500, .5, .12, 56]); sh(V(0, 0, 200), 160); badge3('tag', 'PAUL', V(0, top + 8, zW), 1); }, [[.1, 'crowd_run', .6]]);
 // 75 «und mit jedem Schritt schob es den Boden nach hinten,» a ras del suelo: los pies empujan el camino hacia atrás (el suelo se desliza): ← BODEN
 shot(85.49, 'Z', null, L => { valle(L, { m: 'day', zW: -100, n: 10 }); bodenZieht(L, 3); const zc = 40; for (let i = 0; i < 6; i++) { const c = RUN[i]; put(c, -7 + (i % 3) * 7, Math.abs(Math.sin(L.T * 11 + i)) * .25, zc + Math.floor(i / 3) * 6, 0); actuar(c, 0, [[0, runK(L.T, i * 1.7)]], { T: L.T }); cara(c, L.T + i, { expr: 'neutral' }); }
-  ver(L, V(0, 3, zc + 3), [28, 1.35, .1, 46], [28, 1.3, .1, 46]); sh(V(0, 0, zc), 30); badge('red', '← BODEN', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.4, 'gravel', .6]]);
+  ver(L, V(0, 2.5, zc + 3), [30, .55, .1, 46], [28, .5, .1, 46]); sh(V(0, 0, zc), 30); badge('red', '← BODEN', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'footsteps_run', .8], [.4, 'gravel', .6]]);
 // 76 «direkt in die Walze.» de lado: el camino entra en la Walze y se enrolla en el contacto
 shot(87.45, 'S', null, L => { const zW = valle(L, { m: 'day', zW: -20, v: 0, n: 20, spread: 40 }); bodenZieht(L, 3); WALZE.set(zW, L.T * .05);
   ver(L, V(0, 30, zW + 20), [110, 1.45, .1, 50], [104, 1.4, .1, 50]); sh(V(0, 0, zW), 80); }, [[.1, 'earth_rumble', .8]]);
 // 77 «Niemand schob die Walze.» Paul arriba niega con la cabeza
-shot(88.41, 'C', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 0, top, zW, .3); actuar(paul, 0, [[0, { headY: Math.sin(L.T * 10) * .4, aLx: .2, aRx: .2 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
-  onBody(paul, 16, .3, .1, 40, L.k, 14, .2, 2.6); sh(V(0, top, zW), 20); badge('red', 'NIEMAND', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.2, 'hmm', .5]]);
+shot(88.41, 'C', null, L => { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); const top = 2 * WALZE.R; put(paul, 740, top, zW, .3); actuar(paul, 0, [[0, { headY: Math.sin(L.T * 10) * .4, aLx: .2, aRx: .2 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
+  onBody(paul, 16, .3, .1, 40, L.k, 14, .2, 2.6); sh(V(740, top, zW), 20); badge('red', 'NIEMAND', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.2, 'hmm', .5]]);
 // 78 «Wir zogen sie selbst.» aéreo: el pueblo corriendo y la Walze detrás, unidos: WIR
 shot(89.65, 'F', null, L => { const zW = valle(L, { m: 'grau', zW: -40, n: 30, spread: 100 }); const zc = 100 + 7 * L.lt; pueblo(L, 0, zc, 36, 28, 100, { seed: 73 });
-  ver(L, V(0, 40, zc - 60), [300, .9, .35, 50], [280, .85, .35, 50]); sh(V(0, 0, zc), 140); badge('big', 'WIR ZIEHEN SIE', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'deep_rumble', .7]]);
+  ver(L, V(0, 20, zc - 40), [170, .7, .3, 50], [160, .65, .3, 50]); sh(V(0, 0, zc), 140); badge('big', 'WIR ZIEHEN SIE', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'deep_rumble', .7]]);
 // 79 «Je schneller wir rannten,» el pueblo acelera (sprint, todos con la cara apurada)
 shot(90.66, 'W', null, L => { valle(L, { m: 'grau', zW: -60, v: 12, n: 30 }); const zc = 50 + 12 * L.lt; pueblo(L, 0, 50, 22, 24, 30, { seed: 75, v: 12, expr: 'scared', k: 1.3 });
   ver(L, V(0, 4, zc), [40, .3, .1, 46], [36, .25, .1, 46]); sh(V(0, 0, zc), 40); }, [[.1, 'crowd_run', .8], [.3, 'breath_run', .6]]);
 // 80 «desto schneller holte sie uns ein.» golpe: la Walze acelera y se les echa encima, polvo y piedras
 shot(91.71, 'C', 'punch', L => { valle(L, { m: 'grau', zW: -36, v: 16, n: 40, spread: 80, ss: 1.4, steine: 20 }); const zc = 50 + 12 * L.lt; pueblo(L, 0, 50, 22, 24, 30, { seed: 75, v: 12, expr: 'scared', k: 1.3 });
-  ver(L, V(0, 14, zc - 20), [80, .5, .08, 58], [72, .45, .08, 58]); sh(V(0, 0, zc), 60); }, [[0, 'impact_big', .9], [.2, 'rocks_fall', .8], [.4, 'crowd_panic', .5]]);
+  ver(L, V(0, 8, zc - 6), [46, .4, .08, 58], [40, .35, .08, 58]); sh(V(0, 0, zc), 60); }, [[0, 'impact_big', .9], [.2, 'rocks_fall', .8], [.4, 'crowd_panic', .5]]);
 // ===== C: el grito, el fracaso, el 3-2-1 y el pueblo que se para (92,9 – 135,2 s) =====
-// 81 «Ich kletterte runter und schrie:» Paul baja deslizándose por la roca y aterriza delante del pueblo
-shot(92.95, 'W', null, L => { const zW = valle(L, { m: 'day', zW: -40, v: 7, n: 20 }); const h = Math.max(0, 40 * (1 - L.k * 1.6)), zs = wSurf(zW, Math.max(.5, h)); put(paul, 0, h, zs + 1.5, 0); if (h > 0) paul.root.rotation.x = .5;
-  actuar(paul, 0, [[0, h > 0 ? { aLx: 2.6, aRx: 2.6, aLz: .4, aRz: .4, lLx: .6, lRx: .6 } : { crouch: .3, aLx: .8, aRx: .8 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
-  ver(L, V(0, Math.max(4, h * .6), zs), [40, 1.1, .08, 50], [30, 1.0, .08, 50]); sh(V(0, 0, zs), 40); }, [[.1, 'slide', .7], [.6, 'land', .8]]);
+// 81 «Ich kletterte runter und schrie:» Paul baja deslizándose por la cara lateral y aterriza en la hierba
+shot(92.95, 'W', null, L => { const zW = valle(L, { m: 'day', zW: -20, v: 0, staub: false }); const h = Math.max(0, 50 * (1 - L.k * 1.5)); put(paul, h > 0 ? 751.6 : 754, h, zW - 12, -PI / 2);
+  actuar(paul, 0, [[0, h > 0 ? { aLx: 2.6, aRx: 2.6, aLz: .4, aRz: .4, lLx: .6, lRx: .6, headX: .3 } : { crouch: .3, aLx: .8, aRx: .8 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
+  ver(L, V(753, Math.max(4, h + 2), zW - 12), [30, PI / 2 + .5, .06, 50], [26, PI / 2 + .45, .06, 50]); sh(V(753, h, zW - 12), 30); }, [[.1, 'slide', .7], [.6, 'land', .8]]);
 // 82 «„Bleibt stehen!» Paul grita con las manos en la boca al pueblo que pasa
-shot(94.23, 'C', 'punch', L => { valle(L, { m: 'day', zW: -300, n: 10 }); const z = jog(paul, L, 0, 40, PI * .02, 6, 0, 'angry', .4).root.position.z; actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, headX: -.15 }]], { T: L.T }); talk(paul, L.T, 94.2, 95.5, 'angry');
-  pueblo(L, 0, 52, 14, 26, 18, { seed: 81 }); onBody(paul, 16, .15, .06, 42, L.k, 14); sh(V(0, 0, z), 30); badge('red', 'BLEIBT STEHEN!', W / 2, H * .15, clamp(L.lt / .2)); }, [[.05, 'shout_kid', .6]]);
+shot(94.23, 'C', 'punch', L => { valle(L, { m: 'day', zW: -300, n: 10 }); const z = jog(paul, L, 0, 40, PI * .02, 6, 0, 'angry', .4).root.position.z; actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headX: .15 }]], { T: L.T }); talk(paul, L.T, 94.2, 95.5, 'angry');
+  pueblo(L, 0, 24, 14, 26, 14, { seed: 81 }); onBody(paul, 16, .15, .06, 42, L.k, 14); sh(V(0, 0, z), 30); badge('red', 'BLEIBT STEHEN!', W / 2, H * .15, clamp(L.lt / .2)); }, [[.05, 'shout_kid', .6]]);
 // 83 «Es liegt an uns!“» Paul señala a la Walze detrás; los corredores lo miran al pasar
 shot(94.87, 'Z', null, L => { valle(L, { m: 'day', zW: -200, n: 12 }); const z = jog(paul, L, 0, 44, 0, 6, 0, 'angry', .4).root.position.z; actuar(paul, 0, [[0, { ...GEST.point, aRz: -.3 }]], { T: L.T }); paul.root.rotation.y = .5; talk(paul, L.T, 94.8, 95.5, 'angry');
-  pueblo(L, 0, 50, 12, 26, 14, { seed: 83 }); ver(L, V(0, 4, z - 4), [32, .5, .1, 48], [28, .4, .1, 48]); sh(V(0, 0, z), 40); }, [[.1, 'shout_kid', .5]]);
+  pueblo(L, 0, 26, 12, 26, 10, { seed: 83 }); ver(L, V(0, 4, z - 4), [32, .5, .1, 48], [28, .4, .1, 48]); sh(V(0, 0, z), 40); }, [[.1, 'shout_kid', .5]]);
 // 84 «Aber sie lachten nur.» el pueblo pasa trotando y se ríe de él
 shot(95.7, 'F', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); const zc = 50 + 7 * L.lt; for (let i = 0; i < 8; i++) { const c = jog(RUN[i + 2], L, -8 + (i % 4) * 5, 44 + Math.floor(i / 4) * 6, 0, 7, i, 'happy'); laughF(c, L.T + i); actuar(c, 0, [[0, { ...runK(L.T, i, .6), aLx: .9, aLe: 1.6, headX: -.2 }]], { T: L.T }); }
   ver(L, V(0, 3.5, zc), [34, .2, .1, 46], [31, .15, .1, 46]); sh(V(0, 0, zc), 40); }, [[.1, 'crowd_laugh', .8]]);
@@ -546,7 +546,7 @@ shot(96.56, 'S', null, L => { valle(L, { m: 'day', zW: -520, n: 8 }); jog(bernd,
   onBody(bernd, 16, .2, .08, 42, L.k, 14); sh(V(0, 0, 52), 30); }, [[.1, 'hey', .6]]);
 // 86 «„Bleib du doch zuerst stehen!“» Bernd se burla, con su bocadillo
 shot(96.96, 'C', null, L => { valle(L, { m: 'day', zW: -520, n: 8 }); jog(bernd, L, 0, 52, 0, 6, 0, 'smug', .6); actuar(bernd, 0, [[0, { ...runK(L.T, 0, .5), aRx: 1.2, aRe: 1.4, aLx: .4 }]], { T: L.T }); talk(bernd, L.T, 96.9, 98.1, 'smug');
-  onBody(bernd, 15, -.25, .08, 42, L.k, 13); sh(V(0, 0, 54), 30); badge('bubble', 'Bleib du doch zuerst stehen!', W / 2, H * .15, clamp((L.lt - .05) / .2)); }, [[.1, 'laugh_m', .6]]);
+  onBody(bernd, 15, -.25, .08, 42, L.k, 13); sh(V(0, 0, 54), 30); badge('bubble', 'Bleib du doch zuerst stehen!', W / 2, H * .07, clamp((L.lt - .05) / .2)); }, [[.1, 'laugh_m', .6]]);
 // 87 «Also blieb ich stehen.» Paul se planta en medio del camino, decidido; los demás le pasan
 shot(98.12, 'Z', null, L => { valle(L, { m: 'day', zW: -300, n: 10 }); put(paul, 0, 0, 40, 0); actuar(paul, L.lt, [[0, runK(L.T, 0, .5)], [.2, { ...GEST.fists, lLx: .1, lRx: -.1, crouch: .05 }, { dur: .2 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' });
   for (let i = 0; i < 6; i++) jog(RUN[10 + i], L, (i % 2 ? 6 : -6) + (i % 3), 30 - i * 3, 0, 7, i, 'shock'); onBody(paul, 18, .3, .1, 42, L.k, 16); sh(V(0, 0, 40), 30); }, [[.2, 'step_stop', .8], [.5, 'whoosh_soft', .5]]);
@@ -556,35 +556,35 @@ shot(99.08, 'W', null, L => { valle(L, { m: 'day', zW: -200, n: 10 }); put(paul,
 // 89 «und die Walze kam genauso schnell.» zoom lento: la Walze enorme viene hacia Paul, que está quieto
 shot(100.06, 'I', 'slow', L => { const zW = valle(L, { m: 'grau', zW: -40, v: 9, n: 34, spread: 60, steine: 12 }); put(paul, 0, 0, 40, PI * .05); actuar(paul, 0, [[0, { ...GEST.brace, ...shiver(L.T, .4) }]], { T: L.T }); cara(paul, L.T, { expr: 'scared' });
   ver(L, V(0, 6, 34), [44, .4, .05, 56], [32, .3, .05, 54], easeIn); sh(V(0, 0, 40), 50); }, [[.1, 'deep_rumble', 1]]);
-// 90 «Ich sprang gerade noch zur Seite.» Paul se tira de lado; la Walze pasa rozándole, polvo
-shot(101.59, 'C', 'punch', L => { const zW = valle(L, { m: 'grau', zW: 20, v: 8, n: 34, spread: 50, steine: 14 }); const t = clamp(L.lt / .4); put(paul, lerp(0, 16, easeOut(t)), Math.sin(t * PI) * 2, 46, -PI / 2); paul.root.rotation.z = -t * 1.2;
-  actuar(paul, 0, [[0, { aLx: 2.6, aRx: 2.6, lLx: .8, lRx: -.4 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' }); ver(L, V(8, 6, 44), [54, 2.0, .1, 54], [50, 2.0, .1, 54]); sh(V(8, 0, 44), 50); }, [[0, 'impact_big', .9], [.2, 'dive_whoosh', .7], [.5, 'land', .7]]);
+// 90 «Ich sprang gerade noch zur Seite.» Paul se tira de lado a la hierba; la Walze pasa rozándole (polvo detrás)
+shot(101.59, 'C', 'punch', L => { const zW = valle(L, { m: 'grau', zW: -10, v: 8, n: 16, spread: 40, steine: 8 }); const t = clamp(L.lt / .4); put(paul, lerp(2, 12, easeOut(t)), Math.sin(t * PI) * 2, 46, -PI / 2); paul.root.rotation.z = -t * 1.2;
+  actuar(paul, 0, [[0, { aLx: 2.6, aRx: 2.6, lLx: .8, lRx: -.4 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' }); ver(L, V(8, 3, 46), [22, -.2, .1, 50], [20, -.25, .1, 50]); sh(V(8, 0, 46), 30); }, [[0, 'impact_big', .9], [.2, 'dive_whoosh', .7], [.5, 'land', .7]]);
 // 91 «Da wurde mir klar:» Paul sentado en la hierba, lleno de polvo, pensando
-shot(102.89, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); sit(paul, 18, .6, 46, -.3, L, { aLx: .6, aRx: 1.5, aRe: 2.0, headX: .15 }); cara(paul, L.T, { expr: 'sus' });
-  ver(L, V(18, 2, 46), [16, -.3, .12, 44], [14, -.25, .12, 44]); sh(V(18, 0, 46), 20); }, [[.2, 'hmm', .6]]);
+shot(102.89, 'R', null, L => { valle(L, { m: 'day', zW: -520, n: 10 }); sit(paul, 11, .6, 46, -.3, L, { aLx: .6, aRx: 1.5, aRe: 2.0, headX: .15 }); cara(paul, L.T, { expr: 'sus' });
+  ver(L, V(11, 2, 46), [16, -.3, .12, 44], [14, -.25, .12, 44]); sh(V(11, 0, 46), 20); }, [[.2, 'hmm', .6]]);
 // 92 «Einer allein reicht nicht.» plano general: un solo Paul parado, diminuto, frente a la Walze: 1
 shot(103.73, 'F', null, L => { const zW = valle(L, { m: 'grau', zW: -60, v: 7, n: 26 }); put(paul, 0, 0, 60, PI); actuar(paul, 0, [[0, { aLx: .2, aRx: .2 }]], { T: L.T }); cara(paul, L.T, { expr: 'sad' });
-  ver(L, V(0, 30, 30), [150, .5, .12, 56], [140, .45, .12, 56]); sh(V(0, 0, 50), 80); badge('red', 'EINER = ZU WENIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'deep_rumble', .5]]);
+  ver(L, V(0, 12, 50), [80, .5, .12, 56], [74, .45, .12, 56]); sh(V(0, 0, 50), 80); badge('red', 'EINER = ZU WENIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'deep_rumble', .5]]);
 // 93 «Wir müssen alle gleichzeitig stehen bleiben.» la idea: todo el pueblo parado a la vez en una línea (en sueño, tono claro)
 shot(104.87, 'S', null, L => { valle(L, { m: 'day', zW: -300, staub: false }); GRAY = .7; for (let i = 0; i < 26; i++) { const c = (i < 20 ? RUN[i] : KIDS[i - 20]); put(c, -30 + (i % 13) * 5, 0, 50 + Math.floor(i / 13) * 5, PI); actuar(c, 0, [[0, { aLx: .1, aRx: .1 }]], { T: L.T }); cara(c, L.T + i, { expr: 'determined' }); }
   put(paul, 0, 0, 44, PI); cara(paul, L.T, { expr: 'determined' }); ver(L, V(0, 3, 50), [70, .2, .25, 46], [64, .15, .25, 46]); sh(V(0, 0, 50), 60); badge('gold', 'ALLE ZUSAMMEN', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'dream', .6], [.5, 'chime', .5]]);
 // 94 «Deshalb zählte ich ab da jeden Morgen,» amanecer: Paul se pone delante del pueblo, de cara a la Walze
 shot(106.67, 'Z', null, L => { const zW = valle(L, { m: 'dawn', zW: -140, n: 14 }); SUNDISK.position.set(0, 320 + 60 * L.k, -1400); put(paul, 0, 0, 40, PI * .9); actuar(paul, 0, [[0, { aLx: .3, aRx: .3 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' }); pueblo(L, 0, 80, 16, 26, 30, { seed: 87 });
-  ver(L, V(0, 4, 44), [28, .5, .08, 48], [25, .4, .08, 48]); sh(V(0, 0, 44), 40); }, [[.1, 'birds_morning', .7], [.5, 'rooster', .5]]);
-// 95 «wenn hinter der Walze die Sonne aufging,» el sol asoma por encima de la Walze; rayos dorados
-shot(108.45, 'W', null, L => { const zW = valle(L, { m: 'dawn', zW: -140, n: 12 }); SUNDISK.position.set(0, 300 + 90 * L.k, -900); put(paul, 0, 0, 40, PI); cara(paul, L.T, { expr: 'warm' });
-  cm([0, 4, 110, 0, 160, -140, 58], [0, 4, 104, 0, 170, -140, 58], L.k); sh(V(0, 0, 40), 60); }, [[.1, 'sunrise_swell', .7]]);
+  ver(L, V(0, 4, 40), [22, PI - .5, .08, 48], [20, PI - .45, .08, 48]); sh(V(0, 0, 44), 40); }, [[.1, 'birds_morning', .7], [.5, 'rooster', .5]]);
+// 95 «wenn hinter der Walze die Sonne aufging,» plano general: el sol asoma por encima de la Walze; el pueblo delante, diminuto
+shot(108.45, 'W', null, L => { const zW = valle(L, { m: 'dawn', zW: -140, n: 12 }); SUNDISK.position.set(60, 900 + 160 * L.k, -1500); SUNDISK.scale.set(520, 520, 1); put(paul, 0, 0, 40, PI); cara(paul, L.T, { expr: 'warm' }); pueblo(L, 0, 80, 26, 26, 50, { seed: 89 });
+  cm([0, 10, 640, 0, 210, -140, 58], [0, 10, 620, 0, 220, -140, 58], L.k); sh(V(0, 0, 40), 120); }, [[.1, 'sunrise_swell', .7]]);
 // 96 «ganz laut:» Paul coge aire, manos a la boca
-shot(109.93, 'C', null, L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, lean: -.1, headX: -.2 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined', mouth: 'o' });
+shot(109.93, 'C', null, L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, lean: -.1, headX: .15 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined', mouth: 'o' });
   onBody(paul, 15, .15, .06, 42, L.k, 13); sh(V(0, 0, 40), 30); }, [[.1, 'breath_in', .8]]);
 // 97 «„Drei.» 3
-shot(110.33, 'F', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, headX: -.2 }]], { T: L.T }); talk(paul, L.T, 110.3, 110.7, 'angry');
+shot(110.33, 'F', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headX: .15 }]], { T: L.T }); talk(paul, L.T, 110.3, 110.7, 'angry');
   onBody(paul, 15, -.2, .06, 42, L.k, 13); sh(V(0, 0, 40), 30); badge('big', '3', W / 2, H * .17, clamp(L.lt / .12), 1, 1.6); }, [[0, 'count', .8]]);
 // 98 «Zwei.» 2
-shot(110.73, 'Z', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, headX: -.2 }]], { T: L.T }); talk(paul, L.T, 110.7, 111.2, 'angry');
+shot(110.73, 'Z', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headX: .15 }]], { T: L.T }); talk(paul, L.T, 110.7, 111.2, 'angry');
   onBody(paul, 13, .3, .06, 42, L.k, 11.5); sh(V(0, 0, 40), 30); badge('big', '2', W / 2, H * .17, clamp(L.lt / .12), 1, 1.6); }, [[0, 'count', .8]]);
 // 99 «Eins.“» 1
-shot(111.23, 'C', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, headX: -.2 }]], { T: L.T }); talk(paul, L.T, 111.2, 111.7, 'angry');
+shot(111.23, 'C', 'punch', L => { valle(L, { m: 'dawn', zW: -300, n: 10 }); put(paul, 0, 0, 40, .1); actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headX: .15 }]], { T: L.T }); talk(paul, L.T, 111.2, 111.7, 'angry');
   onBody(paul, 11, 0, .06, 42, L.k, 10); sh(V(0, 0, 40), 30); badge('big', '1', W / 2, H * .17, clamp(L.lt / .12), 1, 1.6); }, [[0, 'count', .9]]);
 // 100 «Und blieb einen Schritt lang stehen.» Paul planta los pies; polvo bajo sus zapatillas
 shot(111.66, 'S', null, L => { valle(L, { m: 'dawn', zW: -200, n: 12 }); put(paul, 0, 0, 40, PI * .05); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T: L.T }); cara(paul, L.T, { expr: 'determined' }); dust(V(0, 0, 40), L.t0, L.T, 6, .5);
@@ -599,9 +599,9 @@ shot(114.26, 'W', null, L => { valle(L, { m: 'dawn', zW: -200, n: 12 }); put(pau
 shot(116.39, 'Z', null, L => { valle(L, { m: 'dawn', zW: -200, n: 10 }); const t = clamp(L.lt / .8); put(paul, -4, 0, 40, PI * .05); put(lotta, -1, 0, 40, 0); grin(paul, L.T); grin(lotta, L.T); show(ZIEGE, 6, 0, 41, -.4); trab(ZIEGE, 0, 1, 0);
   put(oma, lerp(4.5, 2.8, t), lerp(2.6, 0, easeIn(t)), 40, -.2); actuar(oma, 0, [[0, t < 1 ? { lLx: .6, lRx: .3, aLx: .8, aRx: .8 } : { aLx: .3, aRx: .3 }]], { T: L.T }); grin(oma, L.T);
   ver(L, V(1, 2.6, 40), [26, .35, .1, 44], [23, .3, .1, 44]); sh(V(0, 0, 40), 30); badge('gold', 'TAG 3', W / 2, H * .15, clamp((L.lt - .1) / .25)); }, [[.1, 'goat', .6], [.5, 'land', .5]]);
-// 104 «Und genau da passierte etwas:» zoom lento hacia la Walze al amanecer; un temblor
-shot(118.7, 'F', 'slow', L => { valle(L, { m: 'dawn', zW: -200, n: 14 }); SUNDISK.position.set(0, 420, -1200); [paul, lotta, oma].forEach((c, i) => { put(c, -3 + i * 3, 0, 40, PI); cara(c, L.T + i, { expr: 'shock' }); });
-  cm([0, 6, 76, 0, 60, -100, 56], [0, 8, 60, 0, 110, -200, 50], L.k, easeIn); sh(V(0, 0, 40), 60); }, [[.1, 'riser_soft', .5]]);
+// 104 «Und genau da passierte etwas:» zoom lento de lado: los tres plantados frente a la Walze; algo cambia
+shot(118.7, 'F', 'slow', L => { valle(L, { m: 'dawn', zW: -60, v: 3, n: 14 }); [paul, lotta, oma].forEach((c, i) => { put(c, -3 + i * 3, 0, 40, PI); cara(c, L.T + i, { expr: 'shock' }); });
+  ver(L, V(0, 30, 10), [110, 1.2, .08, 56], [70, 1.15, .06, 54], easeIn); sh(V(0, 0, 40), 60); }, [[.1, 'riser_soft', .5]]);
 // 105 «Mit jedem, der stehen blieb,» uno a uno más gente se para y se pone en fila con ellos
 shot(120.2, 'S', null, L => { valle(L, { m: 'dawn', zW: -200, n: 10 }); const n = 3 + Math.floor(L.k * 7); [paul, lotta, oma].forEach((c, i) => { put(c, -3 + i * 3, 0, 40, PI * .05); grin(c, L.T + i); });
   for (let i = 0; i < 10; i++) { const c = RUN[i]; if (i < n) { put(c, (i % 2 ? 1 : -1) * (6 + Math.floor(i / 2) * 3), 0, 40 + (i % 3), PI * .05); actuar(c, 0, [[0, { aLx: .2, aRx: .2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'determined' }); } else jog(c, L, (i % 2 ? 7 : -7), 24 - i * 2, 0, 7, i, 'neutral'); }
@@ -617,9 +617,9 @@ shot(124.12, 'F', 'punch', L => { valle(L, { m: 'dawn', zW: -200, n: 10 }); cons
 // 109 «Dann dreihundert.» aéreo: cientos parados en el valle: 300
 shot(125.27, 'Z', null, L => { valle(L, { m: 'dawn', zW: -200, n: 10, staub: false }); const all = [...RUN, ...KIDS, paul, lotta, oma]; all.forEach((c, i) => { put(c, -28 + (i % 12) * 5 + (Math.floor(i / 12) % 2) * 2, 0, 40 + Math.floor(i / 12) * 6, PI * .05); actuar(c, 0, [[0, { aLx: .2, aRx: .2 }]], { T: L.T }); cara(c, L.T + i, { expr: 'determined' }); });
   ver(L, V(0, 0, 54), [110, .2, .7, 48], [100, .15, .7, 48]); sh(V(0, 0, 54), 60); badge('big', '300', W / 2, H * .15, clamp(L.lt / .2), 1, 1.4); }, [[.1, 'crowd_murmur', .7], [.3, 'ding', .5]]);
-// 110 «Ein Video davon bekam auf TikTok» un niño graba con el móvil a la gente parada (móvil y niño enteros)
-shot(126.08, 'W', null, L => { valle(L, { m: 'dawn', zW: -200, staub: false }); const k = KIDS[5]; put(k, 0, 0, 30, PI); actuar(k, 0, [[0, { aRx: 1.7, aLx: 1.7, aRe: .6, aLe: .6, aRz: .2, aLz: .2 }]], { T: L.T }); cara(k, L.T, { expr: 'happy' }); inHand(HANDY, k, 'R', [-.4, .5, -.6], 1); HANDY.S.draw(.05, L.T); HANDY.rotation.y = PI;
-  [paul, lotta, oma, ...RUN.slice(0, 6)].forEach((c, i) => { put(c, -12 + i * 3, 0, 14, 0); grin(c, L.T + i); }); ver(L, V(-2, 3, 22), [26, 2.6, .12, 46], [24, 2.65, .12, 46]); sh(V(0, 0, 22), 30); }, [[.1, 'camera_beep', .6]]);
+// 110 «Ein Video davon bekam auf TikTok» un niño, de espaldas a cámara, graba con el móvil a Paul, Lotta y la Oma parados
+shot(126.08, 'W', null, L => { valle(L, { m: 'dawn', zW: -200, staub: false }); const k = KIDS[5]; put(k, 0, 0, 30, PI); actuar(k, 0, [[0, { aRx: 1.7, aLx: 1.7, aRe: .6, aLe: .6, aRz: .2, aLz: .2 }]], { T: L.T }); cara(k, L.T, { expr: 'happy' }); inHand(HANDY, k, 'R', [-.4, .6, -.8], 1); HANDY.S.draw(.05, L.T); HANDY.rotation.y = PI;
+  [paul, lotta, oma, ...RUN.slice(0, 6)].forEach((c, i) => { put(c, -12 + i * 3, 0, 16, 0); grin(c, L.T + i); }); ver(L, V(0, 3, 22), [28, .25, .15, 46], [26, .2, .15, 46]); sh(V(0, 0, 22), 30); badge('red', 'TIKTOK', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'camera_beep', .6]]);
 // 111 «vierzig Millionen Aufrufe.» la pantalla del móvil entera: el contador sube a 40 Mio.
 shot(127.32, 'C', 'punch', L => { use('ZIM'); inside(1, 40); show(HANDY, ZIMX, 6, 0, 0, 3.4); HANDY.S.draw(clamp(L.lt / .9), L.T); cm([ZIMX, 6, 12.5, ZIMX, 6, 0, 40], [ZIMX, 6, 11.5, ZIMX, 6, 0, 40], L.k); badge('gold', '40 MIO.', W / 2, H * .1, clamp((L.lt - .7) / .3)); }, [[0, 'notif', .7], [.3, 'counter_fast', .7], [.9, 'ding_good', .7]]);
 // 112 «Und sogar das Fernsehen kam.» el equipo de la tele llega: cámara en trípode, reportera con micrófono
@@ -642,7 +642,7 @@ const FRONT = (L, n = 40, o = {}) => { const all = [paul, lotta, oma, ...RUN, ..
 shot(135.21, 'S', null, L => { valle(L, { m: 'dawn', zW: -60, v: 2, n: 14 }); SUNDISK.position.set(0, 330, -1300); FRONT(L, 52, { z: 44 }); put(paul, 0, 0, 36, PI);
   ver(L, V(0, 4, 44), [70, .25, .3, 48], [64, .2, .3, 48]); sh(V(0, 0, 44), 60); }, [[.1, 'birds_morning', .6], [.4, 'crowd_murmur', .4]]);
 // 118 «„Drei.» 3 (Paul de frente, el pueblo detrás)
-shot(136.11, 'C', 'punch', L => { valle(L, { m: 'dawn', zW: -60, v: 2, n: 10 }); FRONT(L, 30, { z: 46, ry: 0 }); put(paul, 0, 0, 38, 0); actuar(paul, 0, [[0, { aLx: 2.0, aRx: 2.0, aLz: -.6, aRz: -.6, aLe: 1.9, aRe: 1.9, headX: -.2 }]], { T: L.T }); talk(paul, L.T, 136.1, 136.6, 'angry');
+shot(136.11, 'C', 'punch', L => { valle(L, { m: 'dawn', zW: -60, v: 2, n: 10 }); FRONT(L, 30, { z: 18, ry: 0 }); put(paul, 0, 0, 38, 0); actuar(paul, 0, [[0, { aLx: 1.5, aRx: 1.5, aLz: -.5, aRz: -.5, aLe: 2.0, aRe: 2.0, headX: .15 }]], { T: L.T }); talk(paul, L.T, 136.1, 136.6, 'angry');
   onBody(paul, 15, .2, .06, 44, L.k, 13); sh(V(0, 0, 40), 30); badge('big', '3', W / 2, H * .17, clamp(L.lt / .12), 1, 1.6); }, [[0, 'count', .8]]);
 // 119 «Zwei.» 2 (desde el lado: la fila entera conteniendo el aire)
 shot(136.59, 'F', 'punch', L => { valle(L, { m: 'dawn', zW: -60, v: 2, n: 10 }); FRONT(L, 40, { z: 44, ry: PI, expr: 'worried' }); put(paul, 0, 0, 38, PI); ver(L, V(0, 3, 44), [50, 1.25, .1, 46], [46, 1.2, .1, 46]); sh(V(0, 0, 44), 50); badge('big', '2', W / 2, H * .17, clamp(L.lt / .12), 1, 1.6); }, [[0, 'count', .8]]);
@@ -655,12 +655,12 @@ shot(137.53, 'I', null, L => { valle(L, { m: 'dawn', zW: -60, v: 1, n: 10, ss: .
 shot(139.0, 'W', 'slow', L => { const zW = valle(L, { m: 'dawn', zW: -40, v: lerp(3, .2, L.k), n: 10, ss: .5 }); FRONT(L, 40, { z: 44, ry: PI, expr: 'scared' });
   ver(L, V(0, 12, 20), [110, .9, .12, 56], [70, .8, .12, 54], easeIn); sh(V(0, 0, 30), 60); }, [[.1, 'stone_grind', .8], [.6, 'heartbeat', .6]]);
 // 123 «und dann stand sie still.» golpe y silencio: la Walze quieta justo delante de la punta de las zapatillas de Paul
-shot(140.4, 'C', 'punch', L => { const zW = -10; valle(L, { m: 'dawn', zW, v: 0, staub: false }); const zs = wSurf(zW, 1); put(paul, 0, 0, zs + 3, PI); actuar(paul, 0, [[0, { aLx: .1, aRx: .1, lean: -.05 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
-  ver(L, V(0, 3, zs + 2), [20, 1.2, .06, 48], [19, 1.15, .06, 48]); sh(V(0, 0, zs), 30); badge('green', 'STILL', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[0, 'impact_deep', .7]]);
+shot(140.4, 'C', 'punch', L => { const zW = -10; valle(L, { m: 'dawn', zW, v: 0, staub: false }); const zs = wSurf(zW, 6); put(paul, 0, 0, zs + 2.5, PI); actuar(paul, 0, [[0, { aLx: .1, aRx: .1, lean: -.05 }]], { T: L.T }); cara(paul, L.T, { expr: 'shock' });
+  ver(L, V(0, 5, zs), [17, .9, .06, 54], [15, .85, .06, 54]); sh(V(0, 0, zs), 30); badge('green', 'STILL', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[0, 'impact_deep', .7]]);
 // 124 «Zum ersten Mal in der Geschichte hörte man nichts.» plano general en calma, sin polvo, la luz dorada
-shot(141.68, 'S', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false }); FRONT(L, 55, { z: 44, expr: 'shock' }); ver(L, V(0, 30, 20), [260, .6, .12, 52], [250, .58, .12, 52]); sh(V(0, 0, 30), 120); }, [[.1, 'silence_air', .5]]);
+shot(141.68, 'S', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false }); FRONT(L, 55, { z: 44, expr: 'shock' }); ver(L, V(0, 14, 40), [150, .3, .14, 52], [140, .28, .14, 52]); sh(V(0, 0, 30), 120); }, [[.1, 'silence_air', .5]]);
 // 125 «Keine Schritte.» los pies de la fila, quietos
-shot(143.52, 'F', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false }); FRONT(L, 20, { z: 44 }); ver(L, V(0, 2, 44), [24, .6, .05, 44], [22, .55, .05, 44]); sh(V(0, 0, 44), 30); badge('tag', 'KEINE SCHRITTE', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.2, 'silence_air', .4]]);
+shot(143.52, 'F', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false }); FRONT(L, 20, { z: 44 }); ver(L, V(0, 2, 44), [24, PI + .5, .05, 44], [22, PI + .45, .05, 44]); sh(V(0, 0, 44), 30); badge('tag', 'KEINE SCHRITTE', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.2, 'silence_air', .4]]);
 // 126 «Keinen Stein.» la Walze entera quieta, ni una piedra cae
 shot(144.18, 'Z', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false }); ver(L, V(0, 150, -10), [600, .9, .08, 50], [580, .88, .08, 50]); sh(V(0, 0, 0), 200); badge('tag', 'KEIN STEIN', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.2, 'silence_air', .4]]);
 // 127 «Nur Vögel.» una bandada cruza; la Oma sonríe mirando arriba
@@ -668,18 +668,18 @@ shot(144.92, 'W', null, L => { valle(L, { m: 'dawn', zW: -10, v: 0, staub: false
   onBody(oma, 16, .2, .02, 46, L.k, 14); sh(V(0, 0, 40), 30); }, [[.05, 'birds', .9]]);
 // 128 «Dann machten wir einen Schritt zurück,» todos dan un paso atrás, hacia la Walze
 shot(145.55, 'S', null, L => { valle(L, { m: 'dawn', zW: -40, v: 0, staub: false }); const t = easeInOut(clamp(L.lt / .6)); const all = [paul, lotta, oma, ...RUN.slice(0, 15)]; all.forEach((c, i) => { put(c, -26 + i * 3, 0, 44 - t * 3, PI * .97); actuar(c, 0, [[0, { lLx: Math.sin(t * PI) * .6, lLk: Math.sin(t * PI) * .5, aLx: .3, aRx: .3 }]], { T: L.T }); cara(c, L.T + i, { expr: 'determined' }); });
-  ver(L, V(0, 3, 42), [30, 1.2, .1, 46], [28, 1.15, .1, 46]); sh(V(0, 0, 42), 40); }, [[.2, 'step_stop', .8]]);
+  ver(L, V(0, 3, 42), [30, PI + .6, .1, 46], [28, PI + .55, .1, 46]); sh(V(0, 0, 42), 40); }, [[.2, 'step_stop', .8]]);
 // 129 «alle zusammen.» aéreo: la fila entera retrocede a la vez
 shot(146.77, 'Z', null, L => { valle(L, { m: 'dawn', zW: -40, v: 0, staub: false }); FRONT(L, 55, { z: 44 - easeInOut(clamp(L.lt / .5)) * 3 }); ver(L, V(0, 0, 48), [100, .1, .6, 48], [96, .1, .6, 48]); sh(V(0, 0, 48), 60); badge('gold', 'ALLE ZUSAMMEN', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.1, 'crowd_step', .8]]);
 // 130 «Und die Walze rollte sich ein Stück ab.» la Walze rueda hacia atrás: detrás aparece hierba en vez de roca
 shot(147.5, 'I', null, L => { STR.g.visible = true; STR.H.forEach(h => h.scale.y = .02); STR.BAUM.scale.setScalar(.02); STR.BANK.forEach(b => b.scale.y = .02); const zW = valle(L, { m: 'dawn', zW: -40, v: -10, n: 10, ss: .5 });
-  ver(L, V(0, 30, zW), [260, 1.0, .15, 50], [250, .98, .15, 50]); sh(V(0, 0, zW), 120); }, [[.1, 'stone_grind', .8], [.5, 'earth_rumble', .6]]);
+  ver(L, V(0, 90, zW), [520, 1.25, .05, 50], [500, 1.22, .05, 50]); sh(V(0, 0, zW), 200); }, [[.1, 'stone_grind', .8], [.5, 'earth_rumble', .6]]);
 // 131 «Ein Haus kam zum Vorschein.» la casa sale del suelo y se levanta entera
 shot(148.87, 'C', null, L => { STR.g.visible = true; STR.H.forEach((h, i) => h.scale.y = i === 0 ? spring(clamp(L.lt / .5)) : .02); STR.BAUM.scale.setScalar(.02); STR.BANK.forEach(b => b.scale.y = .02); valle(L, { m: 'dawn', zW: -340, v: 0, staub: false });
   ver(L, V(-26, 6, -20), [40, 1.0, .1, 48], [36, .95, .1, 48]); sh(V(-26, 0, -20), 40); }, [[.1, 'house_pop', .9], [.4, 'ding_reveal', .6]]);
 // 132 «Meine Oma fing an zu weinen,» la Oma delante de la casa, lágrimas
 shot(150.0, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'dawn', zW: -340, v: 0, staub: false }); put(oma, -14, 0, -16, -PI / 2 + .3); actuar(oma, 0, [[0, { aLx: 1.7, aRx: 1.7, aLe: 1.6, aRe: 1.6, headX: .1 }]], { T: L.T }); cara(oma, L.T, { expr: 'cry' }); tears(oma, L.T);
-  onBody(oma, 16, .2, .06, 44, L.k, 14); sh(V(-14, 0, -16), 30); }, [[.1, 'sob_old', .7], [.4, 'music_swell', .5]]);
+  onBody(oma, 14, .6, .06, 44, L.k, 12); sh(V(-14, 0, -16), 30); }, [[.1, 'sob_old', .7], [.4, 'music_swell', .5]]);
 // 133 «denn über der Tür stand ihr Name.» la puerta con el letrero GRETA (fachada entera)
 shot(151.24, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'dawn', zW: -340, v: 0, staub: false }); ver(L, V(-21, 5, -16.5), [22, 1.5, .02, 44], [19, 1.5, .02, 44]); sh(V(-26, 0, -20), 30); badge('gold', 'GRETA', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.2, 'ding_soft', .7]]);
 // 134 «Es war das Haus,» la Oma toca la puerta de su casa natal, Paul y Lotta detrás
@@ -699,7 +699,7 @@ shot(155.76, 'S', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -3
 shot(156.86, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); [paul, lotta, oma].forEach((c, i) => { put(c, -6 + i * 4, 0, -218, PI); cara(c, L.T + i, { expr: 'shock' }); actuar(c, 0, [[0, { headX: -.5 }]], { T: L.T }); });
   ver(L, V(0, 20, -232), [80, .2, .05, 52], [74, .2, .05, 52]); sh(V(0, 0, -230), 60); }, [[.1, 'leaves', .7]]);
 // 140 «so riesig,» grúa hasta la copa enorme
-shot(157.54, 'F', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); cm([0, 6, -170, 0, 30, -250, 60], [0, 60, -150, 0, 110, -250, 58], L.k); sh(V(0, 0, -250), 80); badge('big', 'RIESIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'whoosh_up', .6]]);
+shot(157.54, 'F', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); cm([6, 4, -150, 0, 40, -250, 70], [6, 4, -150, 0, 100, -250, 70], L.k); sh(V(0, 0, -250), 80); badge('big', 'RIESIG', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'whoosh_up', .6]]);
 // 141 «dass niemand wusste, wie er heißt.» la gente bajo el árbol rascándose la cabeza: ?
 shot(158.02, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); [paul, lotta, oma, ...RUN.slice(0, 4)].forEach((c, i) => { put(c, -12 + i * 4, 0, -214 + (i % 2) * 2, PI + (i - 3) * .1); actuar(c, 0, [[0, i % 2 ? GEST.think : GEST.shrug]], { T: L.T }); cara(c, L.T + i, { expr: 'confused' }); });
   ver(L, V(0, 4, -218), [36, .1, .1, 46], [33, .05, .1, 46]); sh(V(0, 0, -218), 40); badge('q', '?', W / 2, H * .15, clamp((L.lt - .1) / .3)); }, [[.1, 'hmm', .6], [.4, 'confused', .5]]);
@@ -711,8 +711,8 @@ shot(161.65, 'S', null, L => { use('ZIM'); inside(1.1, 40, 'garden'); sit(paul, 
   cm([ZIMX + 4, 7, 10, ZIMX - 3, 4, -5, 46], [ZIMX + 3.5, 7, 9, ZIMX - 3, 4, -5, 46], L.k); badge('tag', 'AM SELBEN ORT', W / 2, H * .15, clamp((L.lt - .3) / .3)); }, [[.1, 'birds_morning', .7], [.4, 'yawn', .5]]);
 // 144 «Meine Oma hat vor ihrem alten Haus einen Apfelbaum gepflanzt.» la Oma planta el manzano con la pala, Paul riega
 shot(163.77, 'W', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); show(APFEL, -14, 0, -10, 0, .45); put(oma, -11, 0, -10, -PI / 2 + .2); actuar(oma, 0, [[0, { aRx: 1.2 + Math.sin(L.T * 4) * .2, aLx: 1.1, lean: .25 }]], { T: L.T }); grin(oma, L.T); inHand(SPATEN, oma, 'R', [0, -1, .2], .7);
-  put(paul, -16.5, 0, -7, PI * .75); actuar(paul, 0, [[0, { aRx: 1.3, aRe: .4, lean: .1 }]], { T: L.T }); grin(paul, L.T); inHand(KANNE, paul, 'R', [0, -.4, .3], .8);
-  ver(L, V(-13.5, 2.4, -9), [22, 1.2, .1, 44], [20, 1.15, .1, 44]); sh(V(-14, 0, -9), 30); badge('red', 'APFELBAUM', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'dig', .8], [.5, 'pour', .6]]);
+  put(paul, -14, 0, -5.5, PI); actuar(paul, 0, [[0, { aRx: 1.3, aRe: .4, lean: .1 }]], { T: L.T }); grin(paul, L.T); inHand(KANNE, paul, 'R', [0, -.4, .3], .8);
+  ver(L, V(-13.5, 2.4, -9), [22, -1.3, .1, 44], [20, -1.25, .1, 44]); sh(V(-14, 0, -9), 30); badge('red', 'APFELBAUM', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'dig', .8], [.5, 'pour', .6]]);
 // 145 «Sie sagt, diesmal sehen wir ihn wachsen.» lapso: el manzano crece y se llena de manzanas; la Oma sonríe
 shot(166.47, 'Z', null, L => { STR.g.visible = true; valle(L, { m: 'day', zW: -340, v: 0, staub: false }); show(APFEL, -14, 0, -10, 0, lerp(.45, 1.6, easeInOut(L.k))); put(oma, -9.5, 0, -10, -PI / 2 + .4); actuar(oma, 0, [[0, { aLx: .3, aRx: .3, headX: -.2 }]], { T: L.T }); talk(oma, L.T, 166.4, 168.1, 'warm');
   ver(L, V(-12, 4, -10), [26, 1.0, .1, 46], [28, .95, .12, 46]); sh(V(-12, 0, -10), 30); badge('green', 'DIESMAL', W / 2, H * .15, clamp((L.lt - .2) / .3)); }, [[.1, 'magic_rise', .6], [.6, 'birds', .5]]);
@@ -723,6 +723,35 @@ shot(169.68, 'F', null, L => { STR.g.visible = true; valle(L, { m: 'dusk', zW: -
 // 148 «Falls jemand vergisst, warum.» zoom lento final: Paul, Lotta y la Oma bajo el manzano miran a la Walze al fondo
 shot(170.24, 'Z', 'slow', L => { STR.g.visible = true; valle(L, { m: 'dusk', zW: -340, v: 0, staub: false }); SUNDISK.position.set(-700, 240, -1600); show(APFEL, -14, 0, -10, 0, 1.6); [paul, lotta, oma].forEach((c, i) => { put(c, -6 + i * 3, 0, 6, PI); cara(c, L.T + i, { expr: 'warm' }); });
   cm([2, 6, 40, 0, 40, -340, 54], [1, 5, 30, 0, 60, -340, 50], L.k, easeIn); sh(V(0, 0, 0), 60); }, [[.1, 'music_swell', .6]]);
+// ---------- portadas (1080×1920, lo importante entre y = 240 y 1680) — Titan One + Chewy ----------
+function strokeTxt(t, x, y, size, font, fill, stroke, lw, rot = 0, maxW = W * .9) { const c = octx; c.save(); c.translate(x, y); c.rotate(rot); c.font = `${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const tw = c.measureText(t).width, k = Math.min(1, maxW / tw); c.scale(k, k); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 24; c.shadowOffsetY = 12; c.lineWidth = lw; c.strokeStyle = stroke; c.strokeText(t, 0, 0); c.shadowColor = 'transparent';
+  if (Array.isArray(fill)) { const g = c.createLinearGradient(0, -size / 2, 0, size / 2); fill.forEach((f, i) => g.addColorStop(i / (fill.length - 1), f)); c.fillStyle = g; } else c.fillStyle = fill; c.fillText(t, 0, 0); c.restore(); }
+function tagBox(t, x, y, size, bg, fg, rot = 0) { const c = octx; c.save(); c.translate(x, y); c.rotate(rot); c.font = `${size}px Chewy`; const w = c.measureText(t).width + size * .9, h = size * 1.4; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12, h * .3); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = bg; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, h * .26); c.fill();
+  c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 0, 4); c.restore(); }
+function ringAt(p3, r) { const [x, y] = proj(p3), c = octx; c.save(); c.lineWidth = 30; c.strokeStyle = '#111'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.lineWidth = 18; c.strokeStyle = '#ff1a1a'; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.restore(); }
+function finishCover(T) { while (POST.length) POST.shift()(); for (const u of UPD) u(T); grade.uniforms.sharp.value = 1.5; grade.uniforms.vig.value = .55; grade.uniforms.sat.value = 1.55; grade.uniforms.blurAmt.value = 0; grade.uniforms.flash.value = 0; camera.updateProjectionMatrix();
+  sky.sky.position.copy(camera.position); ao.enabled = true; bokeh.enabled = false; composer.render(); ao.enabled = false; octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.imageSmoothingQuality = 'high'; octx.drawImage(renderer.domElement, 0, 0, W, H); }
+// 1: el valle: el pueblo corre hacia cámara, la Walze gigante detrás; Paul es el único parado, con el círculo rojo. «IN DIESER STADT · NIE STEHEN BLEIBEN!»
+// 2: atardecer: Paul en lo alto de la Walze, la espiral de capas a su lado. «IN DIESER STADT · WER SCHIEBT DIE WALZE?»
+window.renderCover = async v => { for (const f of ['Titan', 'Chewy']) await document.fonts.load(`80px ${f}`); out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+  const T = 70.5, L = { T, lt: .5, k: .5, t0: 70, t1: 71, d: 1 }; hideAll(); SHAKE = 0; BAD_.length = 0; NUBEN.update(T); BIRDSON = 0; DOF = 0;
+  if (v === 0) { valle(L, { m: 'grau', zW: -60, v: 0, n: 30, spread: 120, steine: 12 }); pueblo(L, 0, 52, 24, 26, 22, { seed: 3, expr: 'scared' }); RUN.concat(KIDS).forEach(c => { if (c.root.visible && Math.abs(c.root.position.x) < 4 && c.root.position.z > 52) c.root.position.x += 7; });
+    put(paul, 0, 0, 62, 0); actuar(paul, 0, [[0, { ...GEST.fists, lLx: .15, lRx: -.15 }]], { T }); cara(paul, T, { expr: 'determined', noBlink: 1 });
+    cam([0, 7, 92, 0, 16, 40, 54], [0, 7, 92, 0, 16, 40, 54], 0); sh(V(0, 0, 60), 50);
+    finishCover(T);
+    strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#fff0c0'], '#1a0e00', 20, -.02);
+    strokeTxt('NIE STEHEN BLEIBEN!', W / 2, H * .24, 96, 'Titan', ['#ffe680', '#ffc81a', '#ff3a1a'], '#3a0000', 26, .02);
+    ringAt(hp(paul).add(V(0, -1.6, 0)), 150);
+    tagBox('…außer mir', W / 2, H * .84, 64, '#d8141e', '#ffffff', -.02);
+  } else { const zW = valle(L, { m: 'dusk', zW: -20, v: 0, staub: false }); SUNDISK.position.set(-900, 330, -1400); const top = 2 * WALZE.R; put(paul, 720, top, zW + 4, .9); actuar(paul, 0, [[0, { aRx: 2.4, aRz: .2, aRe: .2, aLx: .3, headX: -.1 }]], { T }); cara(paul, T, { expr: 'shock', mouth: 'o', noBlink: 1 });
+    cm([790, top + 6, zW + 44, 735, top - 6, zW, 52], [790, top + 6, zW + 44, 735, top - 6, zW, 52], 0); sh(V(720, top, zW), 30);
+    finishCover(T);
+    strokeTxt('IN DIESER STADT', W / 2, H * .17, 72, 'Titan', ['#ffffff', '#ffe8f4'], '#2a0016', 20, -.02);
+    strokeTxt('WER SCHIEBT', W / 2, H * .235, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, .02);
+    strokeTxt('DIE WALZE?', W / 2, H * .3, 104, 'Titan', ['#ffd0ec', '#ff7ab8', '#d8146a'], '#2a0016', 26, -.01);
+    tagBox('…niemand hat nachgesehen', W / 2, H * .84, 58, '#ffc81a', '#1a1200', .02); } };
 
 
 // ---------- transiciones, sonidos, render ----------

@@ -9,14 +9,14 @@ const verbot = (t1, t2, icon) => P_((() => { const g = new THREE.Group(); cyl(.2
   s.position.set(0, 9.5, .3); g.add(s); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; })());
 const SCHILD_STEH = verbot('STEHEN', 'VERBOTEN!', 'stand'), SCHILD_RUECK = verbot('RÜCKWÄRTS', 'VERBOTEN!', 'back');
 // el valle: modo de luz, Walze en zW (rodando con el tiempo si v), polvo y piedras en el contacto
-function valle(L, o = {}) { use('TAL'); for (const t of ['map', 'normalMap', 'roughnessMap']) if (TAL.road.material[t]) TAL.road.material[t].offset.y = 0; ({ day, grau, dusk, dawn, night: () => night(o.fill ?? 40) })[o.m ?? 'day'](o.mo ?? {}); const v = o.v ?? 7; const zW = (o.zW ?? -60) + v * L.lt;
+function valle(L, o = {}) { use('TAL'); if (STR.g.visible) TAL.deco.visible = false; for (const t of ['map', 'normalMap', 'roughnessMap']) if (TAL.road.material[t]) TAL.road.material[t].offset.y = 0; ({ day, grau, dusk, dawn, night: () => night(o.fill ?? 40) })[o.m ?? 'day'](o.mo ?? {}); const v = o.v ?? 7; const zW = (o.zW ?? -60) + v * L.lt;
   WALZE.set(zW, o.ang); const zF = wSurf(zW, 3); if (o.staub !== false) staub(L, o.sx ?? 0, zF, o.n ?? 30, o.spread ?? 70, o.ss ?? 1); if (o.steine) steine(L, o.sx ?? 0, zF, o.steine, o.spread ?? 50); return zW; }
 // corredor que va a +z por el camino; el plano sigue al grupo con la cámara (camF = posición relativa)
 const fwd = (L, z0, v = 7) => z0 + v * L.lt;
 // cama con ruedas avanzando a +z con alguien dormido y un vecino empujando por detrás
 function bettZug(L, b, x, z, ry = 0, o = {}) { const B = BETT[b]; const v = o.v ?? 7, zz = z + v * L.lt; show(B, x, 0, zz, ry + PI); B.wheels.forEach(w => w.rotation.x = -L.T * v / 1.1);
   if (o.lamp) B.lamp.material.emissiveIntensity = 1.6;
-  if (o.sleeper) { const c = o.sleeper, s = c.spec.scale || 1; lie(c, x, 3.55, zz + 3.2 - 5.4 * s, ry + PI, L, { aLx: .1, aRx: .1 }); if (o.awake) cara(c, L.T, { expr: o.awake }); else sleepF(c, L.T); }
+  if (o.sleeper) { const c = o.sleeper, s = c.spec.scale || 1; lie(c, x, 3.9, zz + 3.0 - 5.4 * s, ry + PI, L, { aLx: .1, aRx: .1 }); if (o.awake) cara(c, L.T, { expr: o.awake }); else sleepF(c, L.T); }
   if (o.pusher) { const c = o.pusher; put(c, x, Math.abs(Math.sin(L.T * 11 + (o.i ?? 0))) * .2, zz - 7.6, ry); actuar(c, 0, [[0, { ...runK(L.T, o.i ?? 0), aLx: 1.45, aRx: 1.45, aLe: .25, aRe: .25, aLz: -.1, aRz: -.1, lean: .38 }]], { T: L.T }); cara(c, L.T + (o.i ?? 0), { expr: o.pexpr ?? 'tired' }); }
   return zz; }
 // casa sobre ruedas tirada por dos caballos, avanzando a +z
