@@ -56,7 +56,7 @@ export function haus(p, x, z, ry, ci, M, o = {}) { const g = G(p, x, 0, z); g.ro
 // ---------- la WALZE ----------
 // cilindro de radio R y largo L con el eje en x; g.position.z = posición del contacto; set(z) la hace rodar (ángulo = z/R)
 export function walze(p, M, R = 150, L = 1500) { const g = G(p); const rot = G(g, 0, R, 0); g.R = R; g.L = L;
-  const rock = clone(M.rockW, 16, 24, 0xe8e4dc); const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, L, 96, 6), rock); body.rotation.z = PI / 2; body.castShadow = true; body.receiveShadow = true; rot.add(body);
+  const rock = clone(M.rockW, 16, 24, 0xc8d4f0); rock.emissive = new THREE.Color(0x3a3836); rock.emissiveIntensity = 1; rock.roughness = 1; const body = new THREE.Mesh(new THREE.CylinderGeometry(R, R, L, 96, 6), rock); body.rotation.z = PI / 2; body.castShadow = true; body.receiveShadow = true; rot.add(body);
   // franjas de tierra y hierba asomando por fuera (la capa de fuera es la cara de abajo del suelo enrollado)
   // piedras que sobresalen (en una salta Paul)
   const r = RNG(7); const KN = [];
@@ -93,7 +93,7 @@ export function tal(scene, X, M) { const g = G(scene, X);
   // cobertizo + valla que la Walze aplasta (plano 4)
   const squash = G(g, 0, 0, 0); haus(squash, -30, 0, PI / 2, 3, M, { w: 10, d: 8, h: 7, garden: false }); for (let i = 0; i < 8; i++) box(.4, 2.4, .4, WOOD2, .05, squash, -18 + i * 3, 1.2, 10); box(24, .3, .3, WOOD, .03, squash, -7.5, 1.8, 10);
   const bridge = G(g, 0, 0, 0); { box(14, 1.2, 30, WOOD, .1, bridge, 0, 1.2, 0); for (const s of [-1, 1]) { for (let i = 0; i < 7; i++) box(.4, 2.6, .4, WOOD2, .05, bridge, s * 6.6, 2.8, -14 + i * 4.6); box(.3, .3, 30, WOOD, .03, bridge, s * 6.6, 3.8, 0); } const water = plane(80, 30, new THREE.MeshPhysicalMaterial({ color: 0x3a7ab8, roughness: .1, metalness: .2, transmission: 0, clearcoat: 1 }), bridge, 0, .3, 0); water.rotation.z = PI / 2; }
-  return { g: shadowAll(g), bare, squash, bridge, deco }; }
+  return { g: shadowAll(g), bare, squash, bridge, deco, road }; }
 
 // ---------- corte de capas: el suelo enrollado visto de lado ----------
 // bandas horizontales de roca y tierra con huecos donde quedan casas, jardines, árboles, bancos y farolas; frente en z = 0, la cámara pasa de lado (x)
