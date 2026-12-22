@@ -15,3 +15,6 @@
 4. 13 escenarios nuevos: calle de entramado, guardería que revienta con física, aula infinita, mantel infinito, campo de 540 espadas…
 5. 40 personajes nuevos con ropa detallada.
 6. 11 sonidos de batalla nuevos (`an_*` en `sfx.py`).
+- [x] Voz  [x] Mundo y reparto  [x] Planos (127)  [x] Revisión al 12 %, 50 % y 85 %  [x] Mezcla (−12,7 LUFS, 497 efectos, 11 campanitas)  [ ] Render  [x] Portadas y descripción
+- Render: `./watchdog.sh > renders/watchdog.log` (3292 fotogramas, idempotente) → `finish.sh` → `renders/domaene.mp4`. NO tocar `src/index.js` mientras corre. Portadas aparte: `armar_cover.py` + `cover.mjs`. Tarea programada «Retomar domaene» (trig_01LK6EynALJbxofB34YinkDz).
+- Revisar una lista de planos: `./rl.sh dir frac "1 5 9"`; hojas de 21: `python3 gross.py dir`.
