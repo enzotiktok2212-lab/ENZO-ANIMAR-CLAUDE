@@ -590,9 +590,25 @@ for _a, _b in {'anvil': 'r_metal_hit_03', 'armor_step': 'r_metal_05', 'campfire'
 for _a, _b in {'argument': 'argue', 'armor_crash': 'r_metal_falling_03', 'armor_rattle': 'r_metal_03', 'army_drums': 'r_djembe2', 'baby_giggle': 'baby_laugh', 'blabla': 'r_murmur', 'body_fall': 'thud', 'boo': 'crowd_boo', 'car_creak': 'metal_creak', 'chest_open': 'suitcase_open', 'clipper': 'buzz', 'clipper_soft': 'hum', 'crowd_scream': 'crowd_panic', 'deflate': 'whoosh_down', 'dun_dun': 'suspense_sting', 'dungeon_boom': 'boom_grave', 'evil_sting': 'tension_hit', 'fail': 'trombone_fail', 'girl_cry': 'cry_girl', 'girl_scream': 'scream_girl', 'glass_squeak': 'rubber_squeak', 'hair_stroke': 'hair_ruffle', 'harp': 'magic_chime', 'heart_pop': 'pop', 'heave': 'strain_grunt', 'heels': 'heel_steps', 'hmpf': 'hmph', 'ice_rattle': 'glass_rattle', 'jingle': 'success_chime', 'kid_laugh': 'laugh_girl', 'kids_playing': 'kids_chatter', 'knees_drop': 'thud_soft', 'knock_soft': 'knock', 'leather': 'r_k_handlesmallleather', 'love': 'warm_chime', 'man_scream': 'scream_m', 'march': 'footsteps_crowd', 'metal_snap': 'r_metal_hit_04', 'mirror_shimmer': 'shimmer', 'romantic': 'warm_pad', 'rope_snap': 'snap', 'scissors_big': 'scissors', 'scratch_fast': 'scratch', 'scribble': 'pencil', 'skid': 'scrape', 'slurp': 'sip', 'splash_big': 'r_splash_01', 'splash_small': 'splash', 'step_heavy': 'steps_heavy', 'stone_crack': 'r_rock_breaking_02', 'stone_grind': 'rock_grind', 'stone_touch': 'stone_scrape', 'twinkle': 'sparkle', 'violin_sad': 'sad_pad', 'water_drip': 'drip_echo', 'whistle_fall': 'down_whistle'}.items():
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# PFEIFER: efectos propios
+def _L(n): return LIB[n][0]
+def _hu(s, k): return shift(_L('r_wood_hit_0%d' % (1 + (s + k) % 3))(s, {}), 1.35 + .12 * (k % 4))
+def _mixs(d, items):
+    o = np.zeros(int(d * SR))
+    for x, t, g in items: i = int(t * SR); m = min(len(x), len(o) - i); o[i:i + m] += norm(x)[:m] * g if m > 0 else 0
+    return norm(o)
+LIB['klack'] = (lambda s, c: _mixs(.5, [(_hu(s, 0), 0, 1), (_hu(s, 2), .075, .55), (impact(.3, 90, 50, .2, s), 0, .35)]), .95)
+LIB['bones_rattle'] = (lambda s, c: _mixs(.8, [(_hu(s, k), .05 * k + .02 * ((k * 7) % 3), .9 - .08 * k) for k in range(9)]), .6)
+LIB['bone_drop'] = LIB['klack']
+LIB['giant_step'] = (lambda s, c: _mixs(.8, [(impact(.7, 62, 28, .15, s), 0, 1), (_L('r_mud')(s, {}), .03, .3)]), .85)
+LIB['thud_heavy'] = (lambda s, c: _mixs(1.2, [(impact(1.1, 70, 26, .4, s), 0, 1), (_L('cloth')(s, {}), .02, .3), (_hu(s, 1), .1, .3)]), 1.0)
+LIB['hiss'] = (lambda s, c: norm(bp(noise(.6, s), 2500, 7000) * env(.6, .04, .4)), .4)
+for _a, _b in {'bark_small': 'bark', 'dish_shake': 'coins', 'dog_pant': 'breath', 'flicker_out': 'zap', 'howl': 'bark', 'kid_call': 'shout_m', 'pointer_tap': 'r_wood_hit_02', 'puff': 'whoosh_soft', 'whistle_kid': 'whistle', 'wood_hit_big': 'r_wood_hit_03bb'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+LIB['bark_small'] = (lambda s, c: shift(_L('bark')(s, c), 1.5), LIB['bark'][1]); LIB['kid_call'] = (lambda s, c: shift(_L('shout_m')(s, c), 1.6), .4)
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = json.load(open(cues_f)); DUR = 151.2
+    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 105.3
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
