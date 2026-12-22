@@ -135,7 +135,7 @@ function renderShot(i, T, tr, a) {
   AIR.update(T, ctr, 'polvo', AIRK); SNOWF.update(T, ctr, 'nieve', SNOWK);
   DOM.position.copy(camera.position); DOM.u.t.value = T;
   sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
-  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
+  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') === '1'; }
   composer.render(); BLUR = 0;
 }
 let BLUR = 0;

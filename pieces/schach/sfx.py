@@ -584,6 +584,12 @@ for _a, _b in {'bell_tiny': 'bell_shop', 'bells_church': 'church_bells', 'bells_
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
 
+# alias de SCHACH
+for _a, _b in {'blinds': 'paper_flutter', 'camera_flash': 'foto', 'chair_scrape': 'r_wood_squeak', 'chess_piece': 'r_wood_hit_02', 'clap_boom': 'impact_big', 'click_empty': 'click', 'clock_press': 'r_wood_close_01', 'dissolve': 'sparkle', 'film_projector': 'r_loopable_ticking_clock', 'finger_tap': 'r_wood_misc_03', 'fish_slap': 'r_mud', 'flick': 'snap', 'king_fall': 'r_wood_falling_03', 'march': 'footsteps_crowd', 'paper_storm': 'pages_flip', 'pieces_slam': 'r_wood_slam_02', 'poof': 'whoosh_magic', 'scream_man': 'gasp_crowd', 'shield_hit': 'metal_hit', 'steps_echo': 'r_reverb_step', 'steps_wood': 'footsteps_wood', 'sword_clash': 'r_metal_hit_03', 'sword_draw': 'r_k_drawknife1', 'ui_open': 'pop', 'whoosh_big': 'whoosh_down', 'wood_tap': 'r_wood_hit_05'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+    elif _b not in LIB: print('falta', _b)
+
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 156.4

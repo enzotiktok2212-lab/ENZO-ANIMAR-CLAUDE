@@ -97,7 +97,7 @@ const k1 = (p, col, i) => { K1.position.copy(p); K1.color.setRGB(...col); K1.int
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.head.rotation.set(0, 0, 0); c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); if (!SHARD.includes(p)) p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; TI.g.visible = false; TI.g.rotation.set(0, 0, 0); TI.ST.forEach(s => { s.visible = true; s.position.x = 0; }); TI.uhr.visible = true; K1.intensity = K2.intensity = 0; eyeN = 0; EVAL = null; PRE.mics.forEach((m, i) => { m.position.set([-5.5, -4.7, -1.3, 1.3, 4.7, 5.5][i], 3.4, 1.3); m.rotation.set(0, 0, 0); }); RIMOFF = V(40, 45, -70); fluchBruch(0); FLU.BU.forEach(b => b.visible = false); FLU.PA.forEach(b => b.visible = false); ERD.net.material.opacity = 0; GRA.F64.forEach(p => p.visible = false); DOM.u.crack.value = 0; DOM.u.front.value = 0; BUE.pod.visible = true;
+  for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; TI.g.visible = false; TI.g.rotation.set(0, 0, 0); TI.ST.forEach(s => { s.visible = true; s.position.x = 0; }); TI.uhr.visible = true; K1.intensity = K2.intensity = 0; eyeN = 0; EVAL = null; PRE.mics.forEach((m, i) => { m.position.set([-5.5, -4.7, -1.3, 1.3, 4.7, 5.5][i], 3.4, 1.3); m.rotation.set(0, 0, 0); }); RIMOFF = V(40, 45, -70); fluchBruch(0); FLU.g.position.y = 0; TI.setUhr('1:30', '1:30'); FLU.BU.forEach(b => b.visible = false); FLU.PA.forEach(b => b.visible = false); ERD.net.material.opacity = 0; GRA.F64.forEach(p => p.visible = false); DOM.u.crack.value = 0; DOM.u.front.value = 0; BUE.pod.visible = true;
   grade.uniforms.vig.value = .3; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; SNOWK = 0; AIRK = .3; SHAKE = 0; DOF = 1; licht('arena'); }
 // romper el dominio de Fischer: cada pieza gigante sale volando y gira
 const BR = FLU.g.children.filter(o => o !== FLU.fl && !FLU.BU.includes(o) && !FLU.PA.includes(o)).map((o, i) => { const r = RNG(i * 31 + 7); return { o, p: o.position.clone(), q: o.quaternion.clone(), v: V((r() - .5) * 60, 12 + r() * 46, 10 + r() * 34), w: V(r() - .5, r() - .5, r() - .5).multiplyScalar(5) }; }); let brk = 0;
@@ -240,7 +240,7 @@ function renderShot(i, T, tr, a) {
   AIR.update(T, ctr, 'polvo', AIRK); SNOWF.update(T, ctr, 'nieve', SNOWK);
   DOM.position.copy(camera.position); DOM.u.t.value = T;
   sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
-  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
+  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') === '1'; }
   composer.render(); BLUR = 0;
 }
 let BLUR = 0;
