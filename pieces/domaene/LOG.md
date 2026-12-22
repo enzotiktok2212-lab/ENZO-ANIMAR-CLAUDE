@@ -20,3 +20,4 @@
 - Revisar una lista de planos: `./rl.sh dir frac "1 5 9"`; hojas de 21: `python3 gross.py dir`.
 - 22-12-2026, pedido del usuario: desde la pelea suena la música de `schach` (SETHRON) en vez de la de siempre. `python3 musica.py` → `renders/musica-domaene.wav` (cambio en 81,06 s, bajada en «Domain Expansion!» 83,08 s, mismos −24 LUFS). Mezcla: `TENSION=renders/mezcla-tension.wav ./mezclar.sh audio/voz-sin-silencios.wav renders/musica-domaene.wav renders/mezcla-sfx.wav renders/mezcla.wav` y `marca.py`.
 - Corregido tras el render: esquinas negras en la transición de giro (la escala ahora cubre el cuadro) y pata de la mesa del comedor negra (`lathe` con los puntos de arriba abajo = normales invertidas; ponerlos de abajo arriba). Fotogramas sueltos: `nach.mjs k P` con `renders/faltan.json`.
+- [x] Render final (3292 fotogramas, 109,7 s, −12,7 LUFS)  [x] Entregado el 22-12-2026 con 2 portadas y descripción. Tarea programada borrada.
