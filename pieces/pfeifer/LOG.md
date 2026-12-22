@@ -14,5 +14,6 @@
 4. Seis perros articulados y Krümel (orejas, cola, lengua, collar con chapa).
 5. Sonido que cuenta la regla: silbido sintetizado cuyo volumen sube y baja con la historia, y silencio real al final.
 6. Tensión: viñeta que late, sacudidas por pisada y cámara inclinada.
-- [x] Voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render y entrega (en marcha)
+- [x] Voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render y entrega
 - 22-12-2026: el usuario aprobó el gancho.
+- 22-12-2026: **ENTREGADO** (3159 fotogramas, 105,3 s, −12,5 LUFS; 2 portadas; descripción). Render repartido: `lokal.sh` aquí + 9 sesiones hijas (ramas `claude/pfeifer-render-1…9`). Lección: las sesiones hijas arrancan en segundos con `sparse_checkout_paths` y `clone_depth 1`; repartir desde el principio en 9 deja el render en ~15 min. El MP4 no se sube.
