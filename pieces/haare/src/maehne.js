@@ -9,7 +9,7 @@ export function maehne(scene, o = {}) {
   const pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3), col = new Float32Array(NV * 3), idx = [];
   const LK = Array.from({ length: n }, (_, i) => { const f = o.pony && i < o.pony; const lay = i % 3; let a = ((i * .618034) % 1) * 2 - 1;
     if (f) a = (i / Math.max(1, o.pony - 1)) * 2 - 1;
-    const bn = !o.pony && !o.noBang && i < 22; return { bn: bn ? i : -1, fringe: f, a: f ? Math.PI + a * .85 : a * spread, lay, L: .82 + r() * .3 - (f ? 0 : Math.abs(a) * .1), w: (.21 + r() * .11) * (o.w ?? 1), ph: r() * 6.28, sp: .85 + r() * .4, tw: r() - .5, tone: r(), px: (r() - .5) * .16 }; });
+    const bn = false; return { bn: bn ? i : -1, fringe: f, a: f ? Math.PI + a * .85 : a * spread, lay, L: .82 + r() * .3 - (f ? 0 : Math.abs(a) * .1), w: (.21 + r() * .11) * (o.w ?? 1), ph: r() * 6.28, sp: .85 + r() * .4, tw: r() - .5, tone: r(), px: (r() - .5) * .16 }; });
   const c = new THREE.Color();
   LK.forEach((l, i) => { for (let s = 0; s <= SEG; s++) for (let k = 0; k < SIDES; k++) { const v = (i * (SEG + 1) + s) * SIDES + k, u = s / SEG;
       c.copy(base).lerp(l.tone > .6 ? hi : dk, l.tone > .6 ? (l.tone - .6) * 1.6 : (.6 - l.tone) * .75 * (l.lay === 2 ? 1.25 : .8)); c.lerp(dk, (k % 2) * .16 + sm(.75, 1, u) * .1); c.lerp(hi, Math.max(0, Math.sin(u * 9 + l.ph)) * .16);
@@ -21,6 +21,11 @@ export function maehne(scene, o = {}) {
   // gorro interior (tapa huecos entre mechones), va pegado a la cabeza
   const cap = new THREE.Mesh(new THREE.LatheGeometry([[.7, 1.04], [.72, 1.12], [.705, 1.24], [.63, 1.34], [.46, 1.41], [.22, 1.44], [0, 1.45]].map(([a, b]) => new THREE.Vector2(a, b)), 32), new THREE.MeshStandardMaterial({ color: dk.clone().lerp(base, .45), roughness: .6 })); cap.castShadow = true;
   const back = new THREE.Mesh(new THREE.CylinderGeometry(.71, .69, .62, 24, 1, true, Math.PI - 1.95, 3.9), cap.material); const capG = new THREE.Group(); cap.material.side = THREE.DoubleSide; back.position.y = .63; capG.add(cap, back); capG.visible = false;
+  // flequillo de una pieza: raya al medio, mechones peinados hacia los lados con puntas
+  if (!o.noBang && !o.pony) { const PR = [[.02, 1.5], [.26, 1.49], [.47, 1.45], [.64, 1.37], [.735, 1.25], [.765, 1.12], [.775, .97]], NU = 96, NVV = 22, p2 = [], c2 = [], i2 = [], A = 1.3, prof = v => { const q = Math.min(.9999, v) * (PR.length - 1), k = q | 0, f = q - k; return [lerp(PR[k][0], PR[k + 1][0], f), lerp(PR[k][1], PR[k + 1][1], f)]; };
+    for (let j = 0; j <= NVV; j++) for (let i = 0; i <= NU; i++) { const ph = (i / NU * 2 - 1) * A, v = j / NVV, sd = Math.sign(ph) || 1, a = Math.abs(ph), sw = ph + sd * v * v * .16 * (1 - a / A) ; let [R, y] = prof(v); const st = a * 6.2 - v * 1.1, g_ = Math.abs(Math.sin(st * 1.57)), hem = v * v * v; y += hem * (.1 * (1 - g_) - .05 * a + .05 * Math.max(0, 1 - a * 5)); R += .03 + .03 * g_ * Math.min(1, v * 2.5) + .012 * Math.sin(st * 7) * v - .03 * Math.max(0, 1 - a * 9) * v;
+      p2.push(Math.sin(sw) * R, y, Math.cos(sw) * R); c.copy(base).lerp(dk, (1 - g_) * .38 + .1 * (Math.sin(st * 9) > .3 ? 1 : 0)).lerp(hi, Math.max(0, Math.sin(v * 3.1) - .55) * .55 * g_); c2.push(c.r, c.g, c.b); if (j < NVV && i < NU) { const q = j * (NU + 1) + i; i2.push(q, q + NU + 1, q + 1, q + 1, q + NU + 1, q + NU + 2); } }
+    const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(p2, 3)); bg.setAttribute('color', new THREE.Float32BufferAttribute(c2, 3)); bg.setIndex(i2); bg.computeVertexNormals(); const bm = new THREE.Mesh(bg, m); bm.castShadow = bm.receiveShadow = true; capG.add(bm); }
   const S = { ch: null, len: 3, wind: 0, windX: 0, floor: -1e9, hide: true, sway: 1, back: .8, curl: o.curl ?? .045, wet: 0, from: 0, lift: 0 }, DEF = { ...S };
   const P = Array.from({ length: SEG + 1 }, () => new THREE.Vector3()), q = new THREE.Vector3(), d = new THREE.Vector3(), t = new THREE.Vector3(), nx = new THREE.Vector3(), ny = new THREE.Vector3(), G_ = new THREE.Vector3(0, -1, 0), inv = new THREE.Matrix4(), hinv = new THREE.Matrix4(), out = new THREE.Vector3();
   const H = { mesh, capG, S, mat: m, LK,
