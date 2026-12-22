@@ -1,0 +1,102 @@
+0.00 | In<0.00> dieser<0.12> Welt<0.34> ist<0.58> Schach<0.82> Macht.<1.08>
+   1.34 | Und<1.34> heute<1.62> Nacht<1.82> spielt<2.10> der<2.42> stärkste<2.56> Schachspieler<3.12> von<3.60> heute<3.72> gegen<3.94> den<4.16> stärksten<4.30> Schachspieler<4.82> der<5.36> Geschichte.<5.42>
+   5.96 | Das<5.96> ist<6.16> Magnus<6.36> Carlsen.<6.86>
+   7.62 | Seit<7.62> über<7.66> fünfzehn<7.82> Jahren<8.29> die<8.71> Nummer<8.91> eins<9.05> der<9.28> Welt.<9.46>
+   9.82 | Kein<9.82> lebender<10.04> Mensch<10.32> kann<10.48> ihn<10.62> noch<10.70> schlagen.<10.82>
+  11.34 | Deshalb<11.34> setzt<11.58> er<11.82> sich<12.00> jeden<12.08> Abend<12.34> allein<12.58> ans<12.88> Brett<13.08> und<13.28> spielt<13.48> gegen<13.68> sich<13.84> selbst.<14.04>
+  14.52 | Und<14.52> sogar<14.64> dann<14.82> gewinnt<15.02> er.<15.28>
+  15.62 | Und<15.62> das<15.72> ist<15.94> Bobby<16.14> Fischer.<16.34>
+  16.94 | Der<16.94> größte<17.00> amerikanische<17.52> Schachspieler<18.12> aller<18.72> Zeiten.<18.92>
+  19.52 | Er<19.52> hat<19.68> die<19.86> gesamte<20.07> Sowjetunion<20.54> besiegt.<21.02>
+  21.47 | Ganz<21.47> allein.<21.66>
+  22.19 | Doch<22.19> dann<22.29> stand<22.47> er<22.63> auf,<22.79> ging<23.19> weg<23.25> vom<23.43> Schach<23.61> und<23.87> kam<24.01> nie<24.15> wieder<24.41> zurück.<24.63>
+  24.97 | Bis<24.97> heute<25.25> Nacht.<25.47>
+  25.95 | Am<25.95> Abend<26.05> vor<26.35> dem<26.49> Finale<26.57> saßen<26.97> beide<27.27> am<27.47> selben<27.67> Tisch.<27.93>
+  28.37 | Eine<28.37> Reporterin<28.51> fragte:<28.99>
+  29.45 | Was<29.45> fühlen<29.59> Sie,<29.89> wenn<30.21> Sie<30.27> an<30.39> dieses<30.51> Spiel<30.65> denken?<30.93>
+  31.43 | Magnus<31.43> sagte:<31.71>
+  32.19 | Ehrlich<32.19> gesagt<32.35> macht<32.67> mir<32.85> Schach<33.01> keinen<33.21> Spaß<33.43> mehr.<33.63>
+  34.07 | Fischer<34.07> sagte:<34.33>
+  34.82 | Ich<34.82> hasse<34.96> Schach.<35.22>
+  35.69 | Denn<35.69> ich<35.77> weiß<35.87> genau,<35.97> was<36.37> dahintersteckt.<36.45>
+  37.21 | Und<37.21> für<37.34> einen<37.48> kurzen<37.58> Moment<37.86> waren<38.08> sich<38.32> die<38.46> beiden<38.58> fast<38.74> ähnlich.<38.94>
+  39.36 | Dann<39.36> fragte<39.51> ein<39.83> anderer<39.95> Reporter:<40.15>
+  40.85 | Magnus,<40.85> wie<41.39> ist<41.45> es,<41.63> gegen<41.75> Fischer<41.93> zu<42.25> spielen?<42.39>
+  42.80 | Magnus<42.80> sagte:<43.18>
+  43.72 | Bobby<43.72> Fischer.<43.88>
+  44.35 | Ein<44.35> Genie.<44.44>
+  44.84 | Ein<44.84> Schachgott.<44.94>
+  45.48 | In<45.48> der<45.52> goldenen<45.62> Zeit<45.96> des<46.06> Schachs<46.22> haben<46.50> die<46.64> Sowjets<46.78> ihre<47.06> besten<47.28> Köpfe<47.54> gegen<47.92> ihn<48.08> geschickt.<48.26>
+  48.74 | Und<48.74> alle<48.84> sind<49.06> gescheitert.<49.18>
+  49.83 | Er<49.83> ist<49.93> ohne<50.07> Zweifel<50.27> der<50.63> König<50.75> seiner<50.99> Zeit.<51.19>
+  51.49 | Der<51.49> Reporter<51.78> fragte:<52.04>
+  52.79 | Also<52.79> würden<52.99> Sie<53.19> verlieren?<53.31>
+  53.85 | Nö.<53.85>
+  54.26 | Ich<54.26> würde<54.44> gewinnen.<54.64>
+  55.07 | Da<55.07> beugte<55.21> sich<55.51> Fischer<55.65> ganz<55.91> langsam<56.09> zum<56.47> Mikrofon.<56.67>
+  57.28 | Ich<57.28> heiße<57.40> Fischer.<57.66>
+  58.03 | Und<58.03> du,<58.17> Magnus<58.55> Carlsen,<58.81> bist<59.25> nur<59.33> ein<59.49> Fisch<59.67> auf<59.97> meinem<60.09> Schneidebrett.<60.23>
+  60.91 | Ich<60.91> freue<61.01> mich<61.19> schon<61.33> auf<61.47> den<61.61> Moment,<61.71> in<62.11> dem<62.17> dein<62.23> Ego<62.41> zerbricht,<62.63> Kleiner.<63.25>
+  63.33 | Neunzehn<63.33> Uhr<63.99> neunundfünfzig.<64.19>
+  65.17 | Bobby<65.17> Fischer<65.35> kommt<65.59> an.<65.77>
+  65.93 | Zwanzig<65.93> Uhr.<66.33>
+  66.86 | Magnus<66.86> Carlsen<67.14> kommt<67.44> an.<67.60>
+  67.98 | Eine<67.98> Minute<68.14> zu<68.34> spät.<68.54>
+  69.01 | Wie<69.01> immer.<69.13>
+  69.47 | Dann<69.47> begann<69.56> die<69.83> Partie.<69.92>
+  70.27 | Und<70.27> sie<70.42> war<70.60> perfekt.<70.74>
+  71.33 | Kein<71.33> Fehler.<71.53>
+  71.99 | Kein<71.99> Patzer.<72.13>
+  72.68 | Kein<72.68> einziger<72.80> schlechter<73.16> Zug.<73.48>
+  73.98 | Jeder<73.98> Angriff<74.22> wurde<74.54> abgewehrt.<74.76>
+  75.43 | Jede<75.43> Falle<75.69> wurde<75.95> zwölf<76.07> Züge<76.43> vorher<76.73> erkannt.<76.99>
+  77.40 | Deshalb<77.40> bewegte<77.63> sich<78.01> der<78.11> Bewertungsbalken<78.23> keinen<78.95> Millimeter.<79.23>
+  80.08 | Es<80.08> war<80.08> ein<80.23> totes<80.31> Remis.<80.61>
+  81.15 | Aber<81.15> keiner<81.27> von<81.53> beiden<81.73> brachte<81.93> es<82.19> über<82.33> sich,<82.47> es<82.73> anzubieten.<82.81>
+  83.55 | Und<83.55> dann,<83.65> genau<84.10> im<84.26> selben<84.42> Moment,<84.60> verstanden<84.98> es<85.16> beide:<85.34>
+  85.87 | Züge<85.87> sind<86.07> überflüssig.<86.25>
+  87.22 | Fischer<87.22> legte<87.44> die<87.70> Hände<87.80> zusammen.<87.96>
+  88.65 | Domain<88.65> Expansion!<88.91>
+  89.51 | Verfluchtes<89.51> Brett.<90.11>
+  90.62 | Es<90.62> entstand<90.74> aus<91.06> Fischers<91.28> Hass<91.78> auf<91.92> auswendig<92.10> gelernte<92.54> Züge.<92.82>
+  93.40 | Deshalb<93.40> setzt<93.70> es<93.90> die<94.04> Partie<94.16> auf<94.42> null<94.56> und<94.80> mischt<94.92> die<95.12> ganze<95.26> hintere<95.54> Reihe<95.94> neu.<96.18>
+  96.56 | Jede<96.56> Eröffnung,<96.78> die<97.28> je<97.36> ein<97.45> Mensch<97.59> gelernt<97.73> hat,<98.02> ist<98.33> damit<98.45> wertlos.<98.61>
+  99.09 | Den<99.09> Spielern<99.24> bleibt<99.62> nur<99.80> noch<99.96> eine<100.08> einzige<100.28> Sache.<100.58>
+ 100.99 | Reines<100.99> Können.<101.23>
+ 101.70 | Aber<101.70> nur<101.84> null<102.00> Komma<102.21> zwei<102.41> Sekunden<102.62> später<102.92> legte<103.16> auch<103.52> Magnus<103.66> die<104.02> Hände<104.16> zusammen.<104.32>
+ 104.64 | Domain<104.64> Expansion!<105.15>
+ 105.91 | Endloses<105.91> Endspiel.<106.36>
+ 107.05 | Es<107.05> überspringt<107.09> die<107.45> Eröffnung<107.57> und<107.91> das<108.07> Mittelspiel.<108.19>
+ 108.61 | Und<108.61> wirft<108.83> beide<109.05> Spieler<109.20> direkt<109.48> in<109.84> ein<110.03> ausgeglichenes<110.14> Endspiel.<110.70>
+ 111.21 | Also<111.21> genau<111.42> dorthin,<111.66> wo<112.06> Magnus<112.16> am<112.50> stärksten<112.60> ist.<113.04>
+ 113.42 | Die<113.42> beiden<113.50> Welten<113.70> krachten<114.04> ineinander!<114.46>
+ 115.17 | Magnus<115.17> sagte:<115.49>
+ 115.97 | Hier<115.97> bist<116.08> du<116.22> der<116.38> Herausforderer.<116.47>
+ 117.25 | Fischer<117.25> sagte:<117.42>
+ 117.80 | Ich?<117.80>
+ 118.14 | Der<118.14> Herausforderer?<118.17>
+ 118.91 | Du<118.91> bist<119.02> ja<119.16> ganz<119.28> schön<119.50> zufrieden<119.70> mit<120.12> dir.<120.24>
+ 120.47 | Gib<120.47> lieber<120.62> auf,<120.83> Bauer.<121.19>
+ 121.46 | Doch<121.46> das<121.60> Verfluchte<121.76> Brett<122.20> löschte<122.40> nur<122.76> die<122.94> Eröffnung.<123.04>
+ 123.47 | Das<123.47> Endlose<123.59> Endspiel<123.99> löschte<124.35> alles<124.59> außer<124.77> dem<124.94> Ende.<125.11>
+ 125.57 | Und<125.57> deshalb<125.63> gab<125.89> es<126.05> keine<126.19> Eröffnung<126.35> mehr,<126.77> die<127.05> man<127.11> mischen<127.23> konnte.<127.47>
+ 127.91 | Das<127.91> Verfluchte<128.01> Brett<128.59> zersprang!<128.75>
+ 129.33 | Jetzt<129.33> waren<129.55> sie<129.73> in<129.89> Magnus'<129.99> Welt.<130.25>
+ 130.69 | Fischers<130.69> Dame<130.93> drang<131.13> bei<131.35> ihm<131.49> ein.<131.59>
+ 131.79 | Aber<131.79> Magnus<131.99> ließ<132.35> zu,<132.55> dass<132.83> sein<132.89> eigener<133.01> König<133.37> angegriffen<133.61> wurde.<134.09>
+ 134.44 | Denn<134.44> genau<134.52> da<134.78> sah<134.90> er<135.06> es.<135.20>
+ 135.57 | Dame<135.57> auf<135.75> h<135.95> sechs.<136.36>
+ 136.69 | Schach.<136.69>
+ 137.17 | König<137.17> schlägt<137.47> h<137.71> sechs.<138.06>
+ 138.35 | Turm<138.35> auf<138.51> h<138.57> acht.<139.05>
+ 139.47 | Schachmatt.<139.47>
+ 139.53 | Magnus<139.53> stand<139.90> auf<140.02> und<140.24> sagte:<140.38>
+ 140.84 | Ich<140.84> werde<140.96> dich<141.08> nie<141.26> vergessen,<141.38> solange<141.96> ich<142.16> lebe,<142.30> Bobby<142.82> Fischer.<142.82>
+ 143.35 | Nach<143.35> dieser<143.47> Partie<143.67> war<143.99> Fischer<144.09> nie<144.39> wieder<144.65> derselbe.<144.89>
+ 145.47 | Er<145.47> verschwand.<145.56>
+ 146.12 | Er<146.12> vertraute<146.24> niemandem<146.58> mehr.<147.08>
+ 147.51 | Denn<147.51> überall<147.57> sah<148.01> er<148.31> nur<148.47> noch<148.63> Feinde.<148.77>
+ 149.36 | Jahre<149.36> später<149.54> starb<149.86> Bobby<150.20> Fischer.<150.48>
+ 150.80 | Mit<150.80> vierundsechzig.<151.03>
+ 151.90 | Genau<151.90> so<152.08> viele<152.34> Felder<152.58> hat<152.88> ein<153.00> Schachbrett.<153.12>
+ 153.73 | Und<153.73> Magnus<153.81> Carlsen<154.15> wurde<154.49> der<154.65> größte<154.81> Schachspieler<155.17> aller<155.69> Zeiten.<155.87>
