@@ -14,3 +14,4 @@
 4. Seis perros articulados y Krümel (orejas, cola, lengua, collar con chapa).
 5. Sonido que cuenta la regla: silbido sintetizado cuyo volumen sube y baja con la historia, y silencio real al final.
 6. Tensión: viñeta que late, sacudidas por pisada y cámara inclinada.
+- [x] Voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render y entrega (en marcha)
