@@ -1,0 +1,73 @@
+# parte 1 (0 s)
+[  0.00-  7.20] In this world, chess is power, and tonight, the strongest chess player of today plays the strongest chess player in history.
+[  7.58- 11.66] This is Magnus Carlson, world number one for over 15 years.
+[ 12.04- 13.80] Nobody alive can beat him anymore.
+[ 14.20- 18.54] Every night, he sits at the chess board alone and plays with himself. He still wins.
+[ 19.06- 23.20] This is Bobby Fisher, the greatest American chess player of all time.
+[ 23.52- 25.90] He beat the entire Soviet Union by himself.
+[ 25.90- 30.06] Then, he walked away from chess and never came back until tonight.
+[ 30.50- 32.96] The night before the finals, they sat at the same table.
+[ 33.32- 35.76] A reporter asked them both, how do you feel about the game?
+[ 36.12- 38.84] Magnus said, I don't really enjoy playing chess anymore.
+[ 39.26- 42.56] Fisher said, I hate chess. I know what chess is all about.
+[ 42.88- 44.94] For a second, they seemed almost the same.
+[ 45.26- 48.46] Then, a reporter asked Magnus, how do you feel about playing Fisher?
+[ 48.82- 52.54] Magnus said, Bobby Fisher, a genius, a chess god.
+[ 52.54- 57.62] In the golden age of chess, the Soviets gathered all their might to challenge him and failed.
+[ 58.02- 60.86] Without a doubt, he is the king of the post-war era.
+[ 61.22- 64.56] The reporter said, but would you lose? Nah, I'd win.
+[ 65.14- 66.12] Fisher leaned into the microphone.
+[ 66.68- 69.78] You are but a fish atop my chopping board, Magnus Carlson.
+[ 70.12- 72.76] I will love the moment when I break your ego, punk.
+[ 73.18- 74.88] 830, Bobby Fisher arrives.
+[ 75.44- 77.52] 831, Magnus Carlson arrives.
+[ 78.14- 79.78] One minute late, like always.
+[ 79.78- 82.22] The game started and it was perfect.
+[ 82.66- 85.88] No mistakes, no blunders, not a single bad move.
+[ 86.22- 87.98] Every attack, perfectly defended.
+[ 88.34- 90.84] Every trap, seen ten moves before it happened.
+[ 91.26- 92.84] The evaluation bar didn't move.
+[ 93.20- 96.82] It was a dead draw, but neither of them could bring themselves to offer it.
+[ 97.04- 99.78] Then, at the exact same moment, they both realized,
+[100.36-101.58] moves are unnecessary.
+[102.38-103.36] Fisher put his hands together.
+[103.92-107.04] Domain expansion, malevolent form.
+[108.04-112.34] It was born from Fisher's hatred of memorization and analysis.
+[113.20-116.56] It resets the game and shuffles the back rank.
+
+# parte 2 (sumar 117 s)
+[  0.00-  4.62] Every opening anyone ever memorized becomes useless.
+[  5.42-  8.66] The players can only rely on one thing.
+[  9.38- 10.98] Pure chess skill.
+[ 11.82- 16.94] But 0.1 seconds later, Magnus put his hands together.
+[ 17.50- 18.82] Domain expansion.
+[ 19.78- 21.18] Infinite endgame.
+[ 21.70- 25.00] It skips the opening and middle game of every game.
+[ 25.50- 30.30] And drops both players straight into an equal endgame.
+[ 30.90- 33.88] The place where Magnus shines the most.
+[ 34.54- 37.38] The two domains clashed into each other.
+[ 37.98- 40.88] Magnus said, you're the challenger here.
+[ 41.42- 43.88] Fisher said, I'm the challenger?
+[ 44.42- 46.70] You seem pretty pleased with yourself.
+[ 47.38- 49.78] I suggest you resign, pawn.
+[ 50.52- 53.56] But malevolent board only erased the opening.
+[ 53.56- 58.18] Infinite endgame erased everything except the ending.
+[ 58.74- 61.28] There was no opening left to shuffle.
+[ 61.92- 63.72] Malevolent board shattered.
+[ 64.44- 66.78] Now they were in Magnus' world.
+[ 67.50- 69.08] Fisher's queen invaded.
+[ 69.82- 72.60] Magnus let his own king be attacked.
+[ 73.46- 75.10] Then Magnus saw it.
+[ 75.68- 77.14] Queen H6.
+[ 77.62- 77.94] Check.
+[ 78.62- 80.40] King takes H6.
+[ 81.02- 82.24] Rook H8.
+[ 82.24- 83.50] Checkmate.
+[ 84.20- 90.66] Magnus stood up and said, I won't forget you for as long as I live, Bobby Fisher.
+[ 91.34- 94.34] Fisher was never the same after that game.
+[ 94.96- 95.68] He disappeared.
+[ 96.54- 98.28] He stopped trusting anyone.
+[ 98.84-100.66] He saw enemies everywhere.
+[101.72-105.40] Years later, Bobby Fisher died at 64.
+[106.22-109.14] The same number of squares on a chessboard.
+[109.14-114.84] And Magnus Carlson became the greatest chess player of all time.
