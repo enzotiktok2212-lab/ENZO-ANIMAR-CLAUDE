@@ -1,10 +1,12 @@
-[serious] Ricos Regel: Wer Angst hat, kann sich nicht bewegen.
-[arrogant] Stellas Regel: Alle müssen tun, was sie sagt.
+[normal voice][serious] Ricos Regel: Wer Angst hat, kann sich nicht bewegen.
+Stellas Regel: Alle müssen tun, was sie sagt.
 [whispers] Und meine? Nur Erde und alte Schwerter.
 [sad] Ich konnte mich nicht bewegen. [nervous] Also griff ich nach dem Einzigen, was da war. Nach einem Schwert.
-[mysteriously] Und plötzlich hörte ich eine Stimme. [shouting] Vokabeltest!
-[excited] Da verstand ich es. Das waren gar keine alten Schwerter. Jedes Schwert war eine Regel, die ich nachgemacht hatte!
+[mysteriously] Und plötzlich hörte ich eine Stimme.
+[strict older woman voice][shouting] Vokabeltest!
+[normal voice][excited] Da verstand ich es. Das waren gar keine alten Schwerter. Jedes Schwert war eine Regel, die ich nachgemacht hatte!
 [laughing] Zuerst mussten Rico und Stella einen Test schreiben. Beide bekamen eine Sechs.
-[normal] Dann zog ich das zweite Schwert. [excited] Du siehst hungrig aus!
-[warmly] Den letzten Döner habe ich mit meiner Schwester geteilt.
+[normal voice] Dann zog ich das zweite Schwert.
+[old grandma voice][shaky, sweetly] Du siehst hungrig aus!
+[normal voice][warmly] Den letzten Döner habe ich mit meiner Schwester geteilt.
 [mischievously] Und Rico und Stella? Die essen immer noch.
