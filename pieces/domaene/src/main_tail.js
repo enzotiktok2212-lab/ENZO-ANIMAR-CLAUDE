@@ -154,7 +154,7 @@ function renderAt(T) {
   octx.save(); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.translate(W / 2, H / 2); const a2 = a * a;
   if (tr === 'W') octx.translate(ph * a2 * W * .45, 0); if (tr === 'S') octx.translate(0, ph * a2 * H * .35);
   if (tr === 'Z') { const sc = ph < 0 ? 1 + a2 * .6 : 1 + a2 * .35; octx.scale(sc, sc); octx.filter = `blur(${(a * 8).toFixed(1)}px)`; }
-  if (tr === 'R') { octx.rotate((ph < 0 ? 1 : -1) * a2 * .55); octx.scale(1 + a2 * .3, 1 + a2 * .3); octx.filter = `blur(${(a * 7).toFixed(1)}px)`; }
+  if (tr === 'R') { octx.rotate((ph < 0 ? 1 : -1) * a2 * .55); { const g = a2 * .55, sc = (Math.cos(g) + Math.sin(g) * H / W) * (1 + a * .04); octx.scale(sc, sc); } octx.filter = `blur(${(a * 7).toFixed(1)}px)`; }
   if (tr === 'C' && ph > 0) { const sc = 1 + a * .22; octx.scale(sc, sc); }
   if (tr === 'I') { octx.beginPath(); octx.arc(0, 0, Math.max(1, (1 - a2) * H * .62), 0, 7); octx.clip(); }
   octx.drawImage(SRC, -W / 2, -H / 2, W, H);
