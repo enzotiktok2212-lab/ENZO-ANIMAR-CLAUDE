@@ -38,7 +38,7 @@ const schein = (k, x, z, col, i = 90, y = 9) => k1(V(X[k] + x, y, z), col, i), s
 // ===== EFECTOS DE ANIME =====
 for (const o of AURA) o.face = T => { o.u.t.value = T; const p = o.position, dx = camera.position.x - p.x, dz = camera.position.z - p.z, l = Math.hypot(dx, dz) || 1; o.rotation.set(0, Math.atan2(dx, dz), 0); p.x -= dx / l * .95; p.z -= dz / l * .95; };
 // aura(c, col, col2, k): llamas detrás del personaje, pies en el suelo; con anillo y luz propia
-const aura = (c, a, b = a, k = 1, w = 7.6, h = 9.4) => POST.push(() => { const s = c.spec.scale || 1, p = c.root.position; AURA[aN++ % 6].set(V(p.x, p.y + h * s * .5 - .5, p.z), a, b, k, w * s, h * s, c.seed % 17); });
+const aura = (c, a, b = a, k = 1, w = 7.4, h = 10.4) => POST.push(() => { const s = c.spec.scale || 1, p = c.root.position; AURA[aN++ % 6].set(V(p.x, p.y + h * s * .5 - .5, p.z), a, b, k, w * s, h * s, c.seed % 17); });
 // bogen: arcos eléctricos que saltan alrededor del cuerpo (cambian cada 2 fotogramas)
 const bogen = (c, L, col, n = 3, R = 1.9) => { const s = c.spec.scale || 1, p = c.root.position, f = Math.floor(L.T * 15); for (let i = 0; i < n; i++) { const r = RNG(f * 131 + i * 977 + c.seed); r(); r(); const a = r() * 6.283, b = a + 1 + r() * 1.6, y0 = .5 + r() * 5, y1 = .5 + r() * 5; blitz(f + i * 7, V(p.x + Math.cos(a) * R * s, p.y + y0 * s, p.z + Math.sin(a) * R * s * .7 + .5), V(p.x + Math.cos(b) * R * s, p.y + y1 * s, p.z + Math.sin(b) * R * s * .7 + .5), .05 * s, col.map(v => v * 1.7)); } };
 // felsen: piedras que se arrancan del suelo y suben girando

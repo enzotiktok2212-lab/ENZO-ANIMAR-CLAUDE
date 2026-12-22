@@ -604,11 +604,15 @@ LIB['an_wave'] = (lambda s, c: norm(mx(bp(noise(.9, s), 160, 1300) * adsr(.9, .0
 LIB['an_rocks'] = (lambda s, c: norm(mx(seq([(lp(noise(.12, s + i), 1400) * env(.12, .002, .05), i * .09) for i in range(9)], 1.0), lp(noise(1.0, s + 20), 110) * adsr(1.0, .1, .3) * 1.4)), .55)
 LIB['an_shatter'] = (lambda s, c: norm(mx(hp(noise(1.1, s), 3000) * env(1.1, .001, .18), seq([(sine(2400 + 370 * ((i * 7) % 11), .3) * env(.3, .001, .09), .02 + i * .045) for i in range(16)], 1.1) * .8, sine(glide(160, 45, 1.1), 1.1) * env(1.1, .001, .25))), .7)
 
+for _a, _b in {'laugh_crowd': 'crowd_laugh'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b] if _b in LIB else LIB['kids_laugh']
+LIB['disco'] = (lambda s, c: norm(seq([(sine(glide(120, 45, .16), .16) * env(.16, .002, .1), i * .435) for i in range(3)] + [(hp(noise(.05, s + i), 6000) * env(.05, .001, .03) * .5, .217 + i * .435) for i in range(3)], 1.4)), .55)  # bombo y charles
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 109.73
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
-    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
+    TEN = {'riser', 'braam', 'riser_short', 'braam_short', 'an_impact', 'an_burst', 'an_shatter', 'an_charge'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
     sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
     for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):

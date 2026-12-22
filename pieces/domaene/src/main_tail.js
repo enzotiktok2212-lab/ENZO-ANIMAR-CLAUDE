@@ -145,8 +145,8 @@ function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;
   if (s.tr && fO < TRW[s.tr] && i + 1 < S.length) { tr = s.tr; a = 1 - fO / TRW[s.tr]; ph = -1; } else if (i > 0 && S[i - 1].tr && fI < TRW[S[i - 1].tr]) { tr = S[i - 1].tr; a = 1 - fI / TRW[S[i - 1].tr]; ph = 1; }
   let SRC = renderer.domElement; PART = 0;
-  if (s.split) { const { n, mode } = s.split, lt = T - s.t0; spx.fillStyle = '#000'; spx.fillRect(0, 0, W, H);
-    for (PART = 0; PART < n; PART++) { renderShot(i, T, tr, a); const q = easeOut(clamp((lt - PART * .07) / .16)), sl = mode === 'h' ? 70 : 110, g = 9; spx.save(); spx.beginPath();
+  if (s.split) { const { n, mode } = s.split, lt = T - s.t0; { const g = spx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a0f5a'); g.addColorStop(1, '#0a0618'); spx.fillStyle = g; spx.fillRect(0, 0, W, H); }
+    for (PART = 0; PART < n; PART++) { renderShot(i, T, tr, a); const q = easeOut(clamp((lt - PART * .045) / .13)), sl = mode === 'h' ? 70 : 110, g = 9; spx.save(); spx.beginPath();
       if (mode === 'h') { const y0 = PART * H * .74 / n - (PART ? 0 : 90), y1 = PART === n - 1 ? H + 90 : (PART + 1) * H * .74 / n, ym = (PART + .5) * H * .74 / n, dx = (PART % 2 ? 1 : -1) * (1 - q) * W * 1.1; spx.translate(dx, 0); spx.moveTo(-40, y0 + sl * .5 + g); spx.lineTo(W + 40, y0 - sl * .5 + g); spx.lineTo(W + 40, y1 - sl * .5 - g); spx.lineTo(-40, y1 + sl * .5 - g); spx.clip(); spx.drawImage(renderer.domElement, 0, ym - H / 2, W, H); }
       else { const x0 = PART * W / n, x1 = x0 + W / n, dy = (PART % 2 ? 1 : -1) * (1 - q) * H * 1.1; spx.translate(0, dy); const e0 = PART ? 0 : -400, e1 = PART === n - 1 ? 400 : 0; spx.moveTo(x0 + sl + g + e0, -20); spx.lineTo(x1 + sl - g + e1, -20); spx.lineTo(x1 - sl - g + e1, H + 20); spx.lineTo(x0 - sl + g + e0, H + 20); spx.clip(); spx.drawImage(renderer.domElement, (x0 + x1) / 2 - W / 2, 0, W, H); }
       spx.restore(); } SRC = SPL; PART = 0; }
