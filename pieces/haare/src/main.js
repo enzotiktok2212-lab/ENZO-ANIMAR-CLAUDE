@@ -111,6 +111,7 @@ function innen(o = {}) { MODE = 'in'; NUBEN.group.visible = false; sky.moon.visi
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
+  for (const c of MAIN) if (c.props.rockG) { c.props.rockG.rotation.x = 0; c.props.rockG.position.set(0, 0, 0); c.props.rockG.scale.set(1, 1, 1); }
   for (const k in HM) HM[k].off(); HERDE.off(); ich.kraft(1); heber.kraft(1); ichP.kraft(0); VOLK.concat(KIND).forEach(c => c.glatze(0)); GLAS.forEach(g => { g.userData.lid.position.y = 1.5; g.userData.lid.rotation.set(0, 0, 0); }); baby.props.curl.visible = true; baby.props.curl.scale.setScalar(1); SEIL.userData.burst(0); SA.PA.forEach(p => p.userData.crack(0)); KOF.userData.lid(0); LOCK.count = 0; WASS.count = 0; KU.TI.visible = true; KU.ST.forEach(s => s.visible = true); ZI.B.visible = true; ZI.set({ hour: 2.2 }); SCH.forEach(s => s.userData.open(.35)); KI.K.visible = true; SA.TH.forEach(t => t.visible = true); STUHL.visible = false;
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SPARK.count = 0;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; day(); }
@@ -158,7 +159,7 @@ const walkP = (T, i) => { const p = Math.sin(T * 9 + i); return { aLx: p * .6, a
 const runP = (T, i) => { const p = Math.sin(T * 13 + i); return { aLx: p * 1.1, aRx: -p * 1.1, aLe: 1.3, aRe: 1.3, lLx: -p * .9, lRx: p * .9, lLk: .3 + Math.max(0, p) * 1.1, lRk: .3 + Math.max(0, -p) * 1.1, lean: .25, headX: -.15 }; };
 const sitPose = (extra = {}) => ({ lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...extra });
 const sitY = (c, seat) => seat + .1 - 2.05 * (c.spec.scale || 1);
-function sit(c, x, seat, z, ry, L, pose = {}) { put(c, x, sitY(c, seat), z, ry); actuar(c, 0, [[0, sitPose(pose)]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
+function sit(c, x, seat, z, ry, L, pose = {}) { put(c, x, sitY(c, seat), z, ry); actuar(c, 0, [[0, sitPose(pose)]], { T: L.T, weight: false }); c.blob.visible = false; if (c.props.rockG) { c.props.rockG.rotation.x = -1.32; c.props.rockG.position.set(0, .12, .1); c.props.rockG.scale.set(1, .78, .8); } return c; }
 // tumbado boca arriba (cama/colchón) a la altura y; cabeza hacia -z local (ry) 
 function lie(c, x, y, z, ry, L, pose = {}, side = 0) { put(c, x, y, z, ry); c.root.rotation.order = 'YXZ'; c.root.rotation.set(-PI / 2, ry, side); actuar(c, 0, [[0, { aLx: .1, aRx: .1, aLz: .1, aRz: .1, ...pose }]], { T: L.T, weight: false }); c.blob.visible = false; return c; }
 // andar en línea: desde (x0,z0) hacia ry a velocidad v

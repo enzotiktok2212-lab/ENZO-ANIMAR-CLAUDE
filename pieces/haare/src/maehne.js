@@ -9,7 +9,7 @@ export function maehne(scene, o = {}) {
   const pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3), col = new Float32Array(NV * 3), idx = [];
   const LK = Array.from({ length: n }, (_, i) => { const f = o.pony && i < o.pony; const lay = i % 3; let a = ((i * .618034) % 1) * 2 - 1;
     if (f) a = (i / Math.max(1, o.pony - 1)) * 2 - 1;
-    return { fringe: f, a: f ? Math.PI + a * .85 : a * spread, lay, L: .82 + r() * .3 - (f ? 0 : Math.abs(a) * .1), w: (.21 + r() * .11) * (o.w ?? 1), ph: r() * 6.28, sp: .85 + r() * .4, tw: r() - .5, tone: r(), px: (r() - .5) * .16 }; });
+    const bn = !o.pony && i < 10; return { bn: bn ? i : -1, fringe: f, a: f ? Math.PI + a * .85 : a * spread, lay, L: .82 + r() * .3 - (f ? 0 : Math.abs(a) * .1), w: (.21 + r() * .11) * (o.w ?? 1), ph: r() * 6.28, sp: .85 + r() * .4, tw: r() - .5, tone: r(), px: (r() - .5) * .16 }; });
   const c = new THREE.Color();
   LK.forEach((l, i) => { for (let s = 0; s <= SEG; s++) for (let k = 0; k < SIDES; k++) { const v = (i * (SEG + 1) + s) * SIDES + k, u = s / SEG;
       c.copy(base).lerp(l.tone > .6 ? hi : dk, l.tone > .6 ? (l.tone - .6) * 1.6 : (.6 - l.tone) * .75 * (l.lay === 2 ? 1.25 : .8)); c.lerp(dk, (k % 2) * .16 + sm(.75, 1, u) * .1); c.lerp(hi, Math.max(0, Math.sin(u * 9 + l.ph)) * .16);
@@ -30,7 +30,8 @@ export function maehne(scene, o = {}) {
       const ch = S.ch, head = ch.head, sc = ch.root.scale.y; if (capG.parent !== head) head.add(capG); const cs = Math.min(1, S.len / .25); capG.scale.setScalar(.97 + .03 * cs); capG.visible = !S.noCap && S.len > .05; mesh.visible = S.len > .02; ch.root.updateMatrixWorld(true);
       const M = head.matrixWorld, SP = ch.spine.matrixWorld; inv.copy(SP).invert(); hinv.copy(M).invert(); m.roughness = lerp(.42, .12, S.wet); m.sheen = .6 + S.wet;
       for (let i = 0; i < n; i++) { const l = LK[i], sA = Math.sin(l.a), cA = -Math.cos(l.a), R = .735 + (2 - l.lay) * .035;
-        const SK = l.fringe ? 9 : 6; const exitY = l.fringe ? .93 + .05 * Math.abs(l.a - Math.PI) : .72; const L = l.fringe ? Math.min(.3, S.len * .2) : S.len * l.L * (Math.abs(l.a) > 1.72 ? .66 : 1); const skK = Math.min(1, .25 + S.len / .5);
+        if (l.bn >= 0) { const sd = l.bn % 2 ? 1 : -1, row = l.bn >> 1, on = S.len > .2 ? 1 : 0; for (let s = 0; s <= SEG; s++) { const u = s / SEG, an = Math.PI - sd * (.02 + u * (1.12 + row * .03)), y = lerp(1.41 - row * .07, 1.0 - row * .012, Math.pow(u, 1.25)) + Math.sin(u * 3.14) * .035, rr = lerp(.5 + row * .055, .765, Math.min(1, u * 2.2)); P[s].set(Math.sin(an) * rr * on, y, -Math.cos(an) * rr * on - (on ? 0 : 0)).applyMatrix4(M); } out.set(0, .2, 1).transformDirection(M); } else {
+        const SK = l.fringe ? 9 : 6; const exitY = l.fringe ? 1.06 + .02 * Math.abs(l.a - Math.PI) : .72; const L = l.fringe ? Math.min(.09, S.len * .1) : S.len * l.L * (Math.abs(l.a) > 1.72 ? .66 : 1); const skK = Math.min(1, .25 + S.len / .5);
         // tramo del cráneo: de la raya (arriba) al borde
         for (let s = 0; s <= SK; s++) { const u = s / SK * skK, th = u * (Math.PI / 2) * 1.0; const rr = Math.sin(th) * R, yy = lerp(exitY, 1.44 + (2 - l.lay) * .03, Math.cos(th)); const sidePart = (1 - u) * .12 * Math.sign(sA || 1);
           const b = S.from ? Math.max(0, 0) : 0; P[s].set(sA * rr + sidePart + b, yy + (S.wet ? 0 : Math.sin(u * 3.1) * .035), cA * rr - (1 - u) * .05).applyMatrix4(M); }
@@ -42,13 +43,14 @@ export function maehne(scene, o = {}) {
           t.copy(q).applyMatrix4(hinv); if (t.y > -.1 && t.y < 1.3) { const rr = Math.hypot(t.x, t.z), mn = R * .99; if (rr < mn && rr > .01) { t.x *= mn / rr; t.z *= mn / rr; } if (l.fringe) t.z = Math.max(t.z, .7); q.copy(t).applyMatrix4(M); }
           // torso, brazos: mechones de atrás a la espalda, los de la cara al pecho
           if (!S.free) { t.copy(q).applyMatrix4(inv); const kk = sm(2.75, 2.05, t.y); if (kk > 0 && Math.abs(t.x) < 2.3) { const lim = S.back + (2 - l.lay) * .06 + (1 - Math.abs(t.x) / 2.6) * .04; if (front) { t.z = Math.max(t.z, lerp(t.z, lim, kk)); if (t.y < 1.9) t.x = lerp(t.x, clamp(t.x, -.98, .98), .5); } else t.z = Math.min(t.z, lerp(t.z, -lim, kk)); q.copy(t).applyMatrix4(SP); } }
-          if (q.y < S.floor + .1 * sc) { const over = S.floor + .1 * sc - q.y; q.y = S.floor + (.08 + l.lay * .05) * sc; q.addScaledVector(out, Math.min(st, over) * .9); if (S.spill) q.addScaledVector(S.spill, st * .55); }
+          if (q.y < S.floor + .1 * sc) { const over = S.floor + .1 * sc - q.y; q.y = S.floor + (.08 + l.lay * .05) * sc; q.addScaledVector(out, Math.min(st, over) * .9); if (S.fan) { q.x += (sA * 1.2 + l.tw * 1.6) * S.fan[0] * st; q.z += (S.fan[1] + l.tw * .5) * st; } }
           P[s].copy(q); }
         for (let s = SK + 1; s <= SEG; s++) { const u = (s - SK) / (SEG - SK), am = (S.free ? .1 : .16) * S.sway * Math.pow(u, 1.4) * Math.min(1, S.len / 2) * sc; P[s].x += Math.sin(T * 2.2 * l.sp + u * 2.4 + l.ph * .35) * am; P[s].z -= S.free ? 0 : Math.abs(Math.cos(T * 1.8 * l.sp + u * 2 + l.ph)) * am * (front ? -.4 : .7);
           if (S.curl) { const cr = S.curl * Math.min(1, u * 4) * sc, an = u * L * (S.curl > .1 ? 5.2 : 2.1) + l.ph; P[s].x += Math.cos(an) * cr; P[s].z += Math.sin(an) * cr; } }
+        }
         // tubo aplanado con puntas finas
         for (let s = 0; s <= SEG; s++) { t.copy(P[Math.min(SEG, s + 1)]).sub(P[Math.max(0, s - 1)]).normalize(); nx.copy(out).addScaledVector(t, -out.dot(t)); if (nx.lengthSq() < .001) nx.set(1, 0, 0); nx.normalize(); ny.crossVectors(t, nx);
-          const u = s / SEG, w = l.w * sc * (1 - .72 * sm(.72, 1, u)) * (S.wet ? .72 : 1) * (s < 2 ? .75 : 1), th = w * .5;
+          const u = s / SEG, w = (l.bn >= 0 ? 1.15 : 1) * l.w * sc * (1 - .72 * sm(.72, 1, u)) * (S.wet ? .72 : 1) * (s < 2 ? .75 : 1), th = w * .5;
           for (let k = 0; k < SIDES; k++) { const v = ((i * (SEG + 1) + s) * SIDES + k) * 3, an = k / SIDES * 6.2832, cx = Math.cos(an), sy = Math.sin(an); pos[v] = P[s].x + nx.x * cx * th + ny.x * sy * w; pos[v + 1] = P[s].y + nx.y * cx * th + ny.y * sy * w; pos[v + 2] = P[s].z + nx.z * cx * th + ny.z * sy * w;
             const ax = nx.x * cx + ny.x * sy * .5, ay = nx.y * cx + ny.y * sy * .5, az = nx.z * cx + ny.z * sy * .5, q_ = Math.hypot(ax, ay, az) || 1; nor[v] = ax / q_; nor[v + 1] = ay / q_; nor[v + 2] = az / q_; } } }
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; } };
