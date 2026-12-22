@@ -23,7 +23,7 @@
 Carlsen n.º 1 desde julio de 2011; Fischer 1943–2008, 64 años; Dh6+ es el remate de Carlsen–Kariakin 2016.
 
 ## Cambios
-«Mundo» → «Stadt»; 19:59/20:00; 12 jugadas; 0,2 s; reportera y reportero; juego de palabras Fischer/Fisch; dominios «Verfluchtes Brett» y «Endloses Endspiel»; decorados propios (no copiar el templo ni el agujero negro tal cual).
+El gancho conserva «In dieser Welt» (pedido del usuario; escena 1 = la Tierra con corona, no la ciudad); 19:59/20:00; 12 jugadas; 0,2 s; reportera y reportero; juego de palabras Fischer/Fisch; dominios «Verfluchtes Brett» y «Endloses Endspiel»; decorados propios (no copiar el templo ni el agujero negro tal cual).
 
 ## RPM
 Según el catálogo, los memes y el deporte pagan menos que la regla mágica con final familiar. A favor: >3 min y tema de ajedrez. Potencial viral alto, RPM incierto.
