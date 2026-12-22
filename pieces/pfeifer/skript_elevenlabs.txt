@@ -1,6 +1,6 @@
 [mysteriously] In dieser Stadt gilt: Wenn du ein lautes Pfeifen hörst, bist du sicher. [whispers] Aber wenn das Pfeifen weit weg klingt, ist er schon ganz nah bei dir.
 
-[serious] Wir nennen ihn den Moorpfeifer.
+[serious] Wir nennen ihn El Silbón, den Pfeifer.
 
 Seit über dreihundert Jahren zieht diese Kreatur durch das Moor rund um unsere Stadt. Er ist dreimal so groß wie jeder Mann, trägt einen alten Hut und schleppt einen Sack voller Menschenknochen.
 
@@ -8,7 +8,7 @@ Seit über dreihundert Jahren zieht diese Kreatur durch das Moor rund um unsere 
 
 [warmly] Ich heiße Jannis. [serious] Und bis vorgestern hatte ich ihn noch nie gehört.
 
-[curious] Unsere Lehrerin, Frau Harms, zeigte uns einmal ein uraltes Buch. Darin stand: Der Moorpfeifer war früher ein ganz normaler Junge. So wie ich.
+[curious] Unsere Lehrerin, Frau Harms, zeigte uns einmal ein uraltes Buch. Darin stand: El Silbón war früher ein ganz normaler Junge. So wie ich.
 
 [serious] Doch eines Abends kam sein Vater vom Fischen zurück, und das Netz war leer. Da wurde der Junge so wütend, dass er ihn in die eiskalte Nacht aussperrte. [sad] Und am nächsten Morgen lebte sein Vater nicht mehr.
 
