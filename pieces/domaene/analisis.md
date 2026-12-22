@@ -29,7 +29,7 @@ Español, 128,8 s (≈124 s sin el cierre de TikTok), 576×576 cuadrado, 30 fps.
 Se mantiene la mecánica (dominio = mundo + regla, imitador, campo de espadas). Cambian: columpio → tobogán y guardería; Lee → Frau Dornfeld; repartidor de pizza → de paquetes; abuelo → abuela; 22 → 19 años; estornudo → hipo; viernes de pizza → jueves de döner; baño → vestuario; nombres Benno, Fine, Stella, Rico.
 
 ## RPM
-A favor: regla mágica, niño débil que gana. En contra: meme de anime. El original no tiene final; la pelea y el ganador (guion v3) son invención nuestra y resuelven las dos pistas sembradas (imitador y campo de espadas).
+A favor: regla mágica, niño débil que gana. En contra: meme de anime. El original no tiene final; la pelea y el ganador (guion v4) son invención nuestra y resuelven las dos pistas sembradas (imitador y campo de espadas).
 
 ## Ojo
 `schach` (hoy mismo) ya usa «Domain Expansion». Conviene separar las publicaciones unos días.
