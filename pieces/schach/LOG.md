@@ -5,6 +5,7 @@
 - 22-12-2026: voz recibida (167,7 → 156,3 s sin silencios, ninguna frase saltada). Música elegida por el usuario: «MONTAGEM SETHRON (alt, super slowed)», montada con `musica.py` (cortes en 88,9 / 128,7 / 139,55 / 153,75 s), a −22 LUFS.
 - Mundo `src/scwelt.js`, reparto `src/scvolk.js`, 164 planos (`src/p/a…d.js`), revisados todos al 12 % y al 60 %. 512 efectos, 17 campanitas, mezcla −12,6 LUFS (`renders/mezcla-final.wav`; se rehace con cues.mjs → sfx.py → marca.py).
 - Render: `nohup ./watchdog.sh > renders/watchdog.log` (4692 fotogramas, 4 procesos; si se para, relanzar: es idempotente) → `renders/schach.mp4`. Faltan portadas (`src/p/z_cover.js`) y `tiktok.md`.
+- 22-12-2026: render terminado y revisado (156,4 s, 4692 fotogramas, −12,6 LUFS). Entregado: `schach.mp4` (227 MB), 2 portadas y descripción.
 
 ## Mejoras respecto a `walze`
 1. Piezas de ajedrez torneadas y tablero con posiciones reales (el mate es el de Carlsen–Kariakin 2016).
