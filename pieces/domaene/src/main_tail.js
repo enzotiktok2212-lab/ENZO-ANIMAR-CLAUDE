@@ -36,7 +36,7 @@ const faceTo = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
 const sweat = (ch, T, n = 2) => { const h = hp(ch), s = ch.spec.scale || 1; for (let i = 0; i < n; i++) { const k = (T * .8 + i * .5) % 1; SWEAT[i].visible = true; SWEAT[i].position.copy(h).add(V((i ? -.55 : .55) * s, (1.3 - k * .9) * s, .5 * s)); SWEAT[i].scale.set(s, 1.4 * s, s); } };
 const tears = (ch, T, slot = 0) => { const h = hp(ch), s = ch.spec.scale || 1, a = ch.root.rotation.y, fx = Math.sin(a), fz = Math.cos(a); for (let i = 0; i < 2; i++) { const k = (T * 1.1 + i * .5) % 1, sd = i ? -.3 : .3; const t = TEAR[slot * 2 + i]; t.visible = true; t.position.set(h.x + (fz * sd + fx * .68) * s, h.y + (.72 - k * 1.0) * s, h.z + (-fx * sd + fz * .68) * s); t.scale.setScalar(s); } };
 function confetti(c, T0, T, n = 60, spread = 1) { CONF.forEach((f, i) => { if (i >= n) return; const r = RNG(i * 3 + 9), t = T - T0; if (t < 0) return; f.visible = true; const a = r() * 6.283, v = (3 + r() * 6) * spread; f.position.set(c.x + Math.cos(a) * v * Math.min(t, .4) * 2.4, c.y + 6 + v * Math.min(t, .3) * 2.4 - t * t * 2.5, c.z + Math.sin(a) * v * Math.min(t, .4) * 2.4); f.rotation.set(T * 6 + i, T * 4 + i, 0); }); }
-function dust(c, T0, T, n = 10, s = 1) { DUST.forEach((d, i) => { if (i >= n) return; const r = RNG(i * 5 + 3), t = T - T0; if (t < 0 || t > 1.2) return; d.visible = true; const a = r() * 6.283, v = (3 + r() * 3) * s; d.position.set(c.x + Math.cos(a) * v * Math.sqrt(t), c.y + .5 + t * 1.6 * s, c.z + Math.sin(a) * v * Math.sqrt(t)); d.scale.setScalar((.5 + t * 1.4) * s * (.8 + r() * .5)); d.material.opacity = .4 * (1 - t / 1.2); }); }
+function dust(c, T0, T, n = 10, s = 1) { DUST.forEach((d, i) => { if (i >= n) return; const r = RNG(i * 5 + 3), t = T - T0; if (t < 0 || t > 1.2) return; d.visible = true; const a = r() * 6.283, v = (3 + r() * 3) * s; d.position.set(c.x + Math.cos(a) * v * Math.sqrt(t), c.y + .5 + t * 1.6 * s, c.z + Math.sin(a) * v * Math.sqrt(t)); d.scale.setScalar((2 + t * 4.4) * s * (.8 + r() * .5)); d.material.rotation = i + t * (i % 2 ? .8 : -.8); d.material.opacity = .85 * (1 - t / 1.2); }); }
 const walkP = (T, i) => { const p = Math.sin(T * 9 + i); return { aLx: p * .6, aRx: -p * .6, lLx: -p * .5, lRx: p * .5, lLk: Math.max(0, p) * .5, lRk: Math.max(0, -p) * .5, lean: .08 }; };
 const runP = (T, i) => { const p = Math.sin(T * 13 + i); return { aLx: p * 1.1, aRx: -p * 1.1, aLe: 1.3, aRe: 1.3, lLx: -p * .9, lRx: p * .9, lLk: .3 + Math.max(0, p) * 1.1, lRk: .3 + Math.max(0, -p) * 1.1, lean: .25, headX: -.15 }; };
 const sitPose = (extra = {}) => ({ lLx: 1.5, lRx: 1.5, lLk: 1.5, lRk: 1.5, ...extra });
@@ -98,7 +98,9 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur 
   c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 14; c.shadowOffsetY = 6; c.lineWidth = size * .24; c.strokeStyle = '#000'; c.strokeText(cur.txt, 0, 0); c.shadowColor = 'transparent'; c.fillStyle = '#E2FD07'; c.fillText(cur.txt, 0, 0); c.restore(); }
 
 // ---------- planos ----------
-const POST = []; const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
+const POST = []; const S = []; let PART = 0; const SPL = document.createElement('canvas'); SPL.width = W; SPL.height = H; const spx = SPL.getContext('2d');
+// plano partido: el mismo plano se dibuja n veces (PART = 0..n-1) y se monta en franjas inclinadas ('h' miradas, 'v' tres rivales)
+const split = (n, mode, ...a) => { shot(...a); S[S.length - 1].split = { n, mode }; }; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 let DARK = 0, TINT = null, SHAKE = 0, GRAY = 0; let HUD = null; let EVAL = null; const FX2D = [];
 //@@PLANOS@@
 
@@ -133,7 +135,7 @@ function renderShot(i, T, tr, a) {
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const ctr = camera.position.clone().addScaledVector(dir, 14);
   FILL.position.copy(camera.position).add(V(0, 3, 0)).addScaledVector(dir, 2);
   AIR.update(T, ctr, 'polvo', AIRK); SNOWF.update(T, ctr, 'nieve', SNOWK);
-  DOM.position.copy(camera.position); DOM.u.t.value = T; for (const d of DOME) d.u.t.value = T; for (const d of RING) d.u.t.value = T;
+  for (const o of AURA) if (o.visible) o.face(T); DOM.position.copy(camera.position); DOM.u.t.value = T; for (const d of DOME) d.u.t.value = T; for (const d of RING) d.u.t.value = T;
   sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') === '1'; }
   composer.render(); BLUR = 0;
@@ -142,15 +144,21 @@ let BLUR = 0;
 function renderAt(T) {
   const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS;
   if (s.tr && fO < TRW[s.tr] && i + 1 < S.length) { tr = s.tr; a = 1 - fO / TRW[s.tr]; ph = -1; } else if (i > 0 && S[i - 1].tr && fI < TRW[S[i - 1].tr]) { tr = S[i - 1].tr; a = 1 - fI / TRW[S[i - 1].tr]; ph = 1; }
-  renderShot(i, T, tr, a);
+  let SRC = renderer.domElement; PART = 0;
+  if (s.split) { const { n, mode } = s.split, lt = T - s.t0; spx.fillStyle = '#000'; spx.fillRect(0, 0, W, H);
+    for (PART = 0; PART < n; PART++) { renderShot(i, T, tr, a); const q = easeOut(clamp((lt - PART * .07) / .16)), sl = mode === 'h' ? 70 : 110, g = 9; spx.save(); spx.beginPath();
+      if (mode === 'h') { const y0 = PART * H * .74 / n - (PART ? 0 : 90), y1 = PART === n - 1 ? H + 90 : (PART + 1) * H * .74 / n, ym = (PART + .5) * H * .74 / n, dx = (PART % 2 ? 1 : -1) * (1 - q) * W * 1.1; spx.translate(dx, 0); spx.moveTo(-40, y0 + sl * .5 + g); spx.lineTo(W + 40, y0 - sl * .5 + g); spx.lineTo(W + 40, y1 - sl * .5 - g); spx.lineTo(-40, y1 + sl * .5 - g); spx.clip(); spx.drawImage(renderer.domElement, 0, ym - H / 2, W, H); }
+      else { const x0 = PART * W / n, x1 = x0 + W / n, dy = (PART % 2 ? 1 : -1) * (1 - q) * H * 1.1; spx.translate(0, dy); const e0 = PART ? 0 : -400, e1 = PART === n - 1 ? 400 : 0; spx.moveTo(x0 + sl + g + e0, -20); spx.lineTo(x1 + sl - g + e1, -20); spx.lineTo(x1 - sl - g + e1, H + 20); spx.lineTo(x0 - sl + g + e0, H + 20); spx.clip(); spx.drawImage(renderer.domElement, (x0 + x1) / 2 - W / 2, 0, W, H); }
+      spx.restore(); } SRC = SPL; PART = 0; }
+  else renderShot(i, T, tr, a);
   octx.save(); octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H); octx.translate(W / 2, H / 2); const a2 = a * a;
   if (tr === 'W') octx.translate(ph * a2 * W * .45, 0); if (tr === 'S') octx.translate(0, ph * a2 * H * .35);
   if (tr === 'Z') { const sc = ph < 0 ? 1 + a2 * .6 : 1 + a2 * .35; octx.scale(sc, sc); octx.filter = `blur(${(a * 8).toFixed(1)}px)`; }
   if (tr === 'R') { octx.rotate((ph < 0 ? 1 : -1) * a2 * .55); octx.scale(1 + a2 * .3, 1 + a2 * .3); octx.filter = `blur(${(a * 7).toFixed(1)}px)`; }
   if (tr === 'C' && ph > 0) { const sc = 1 + a * .22; octx.scale(sc, sc); }
   if (tr === 'I') { octx.beginPath(); octx.arc(0, 0, Math.max(1, (1 - a2) * H * .62), 0, 7); octx.clip(); }
-  octx.drawImage(renderer.domElement, -W / 2, -H / 2, W, H);
-  if (tr === 'W') octx.drawImage(renderer.domElement, -W / 2 - ph * W, -H / 2, W, H); if (tr === 'S') octx.drawImage(renderer.domElement, -W / 2, -H / 2 - ph * H, W, H);
+  octx.drawImage(SRC, -W / 2, -H / 2, W, H);
+  if (tr === 'W') octx.drawImage(SRC, -W / 2 - ph * W, -H / 2, W, H); if (tr === 'S') octx.drawImage(SRC, -W / 2, -H / 2 - ph * H, W, H);
   octx.restore(); octx.filter = 'none';
   if (tr === 'B') { octx.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; octx.fillRect(0, 0, W, H); }   // fundido a negro suave (momentos tristes)
   if (TINT) { octx.fillStyle = TINT; octx.fillRect(0, 0, W, H); }

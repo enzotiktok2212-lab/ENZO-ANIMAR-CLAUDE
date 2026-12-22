@@ -5,3 +5,13 @@
 - 22-12-2026: el usuario pide un tono de voz distinto por personaje, indicado con etiquetas. Guion v2: cada diálogo en su línea, con etiqueta de voz fija (Dornfeld, Oma, Papa, Fine, Stella, Rico, Benno) y `[normal voice]` al volver al narrador.
 - 22-12-2026: el usuario pide que la pelea siga más y quede un ganador. Guion v3 (versión única, con final): gana Benno; la orden de Stella anula la parálisis de Rico, tres espadas = Vokabeltest, Oma, regla de Stella copiada. Se retiran los archivos «final opcional».
 - 22-12-2026: el usuario ve la pelea v3 demasiado larga; quiere algo dinámico y directo. Guion v4: pelea de 11 líneas, dos espadas, gana Benno.
+- 22-12-2026: voz recibida (118,7 s → 109,73 s; quitada una sílaba suelta «sechs» tras «Schule»). Motor de `schach`, mundo `src/dowelt.js`, reparto `src/dovolk.js`, ayudas y kit de efectos `src/p/0_h.js`, planos `src/p/a…d.js`.
+- 22-12-2026, pedido del usuario: efectos de batalla **como los de anime**, bien colocados, con su sonido; todo cinematográfico, siempre con acción y movimiento; los primeros 3 s muy interesantes y que enseñen de qué va.
+
+## Mejoras respecto a `haare` / `schach`
+1. Kit de efectos de anime: auras, arcos eléctricos, piedras que levitan, energía que se concentra, ondas de choque, fotogramas de impacto en negativo, tajos, líneas de velocidad, onomatopeyas y hit-stop.
+2. Pantalla partida real (`split`): cada franja es otro escenario con su cámara.
+3. Cúpulas geodésicas con shader (hexágonos, golpes, rotura) y seis cielos de dominio.
+4. 13 escenarios nuevos: calle de entramado, guardería que revienta con física, aula infinita, mantel infinito, campo de 540 espadas…
+5. 40 personajes nuevos con ropa detallada.
+6. 11 sonidos de batalla nuevos (`an_*` en `sfx.py`).

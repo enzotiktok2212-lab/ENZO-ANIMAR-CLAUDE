@@ -590,6 +590,20 @@ for _a, _b in {'blinds': 'paper_flutter', 'camera_flash': 'foto', 'chair_scrape'
     elif _b not in LIB: print('falta', _b)
 
 
+# --- DOMAENE: efectos de batalla de anime ---
+def _seqn(L, d): return seq(L, d)
+LIB['an_charge'] = (lambda s, c: norm(mx(saw(glide(70, 420, .9), .9) * adsr(.9, .5, .06) * .35, bp(noise(.9, s), 600, 5200) * adsr(.9, .6, .05) * .7, sine(glide(300, 2400, .9), .9) * adsr(.9, .7, .04) * .4)), .5)
+LIB['an_burst'] = (lambda s, c: norm(mx(lp(noise(1.1, s), 180) * env(1.1, .003, .5) * 2.4, sine(glide(150, 34, 1.1), 1.1) * env(1.1, .002, .45) * 1.6, bp(noise(1.1, s + 1), 900, 7000) * env(1.1, .002, .16))), .75)
+LIB['an_slash'] = (lambda s, c: norm(mx(hp(noise(.42, s), 2600) * env(.42, .012, .1), sine(glide(5200, 1500, .42), .42) * env(.42, .004, .14) * .5, sine(3950, .42) * env(.42, .03, .22) * .22)), .55)
+LIB['an_zing'] = (lambda s, c: norm(sum(sine(f_, .9) * np.exp(-T(.9) * (4 + i * 2)) for i, f_ in enumerate([2637, 3951, 5274, 7040]))), .4)
+LIB['an_aura'] = (lambda s, c: norm(mx(lp(noise(1.2, s), 420) * adsr(1.2, .08, .4) * (1 + .4 * np.sin(2 * np.pi * 17 * T(1.2))), bp(noise(1.2, s + 2), 700, 2600) * adsr(1.2, .1, .5) * .35, saw(62, 1.2) * adsr(1.2, .1, .4) * .14)), .5)
+LIB['an_arc'] = (lambda s, c: norm(seq([(hp(noise(.05, s + i), 2500) * env(.05, .001, .03) + saw(120 + 40 * (i % 3), .05) * env(.05, .001, .03) * .5, i * .055 + (i % 3) * .012) for i in range(8)], .6)), .5)
+LIB['an_impact'] = (lambda s, c: norm(mx(sine(glide(210, 40, .7), .7) * env(.7, .001, .3) * 1.8, noise(.7, s) * env(.7, .001, .035) * 1.1, lp(noise(.7, s + 1), 900) * env(.7, .002, .14))), .8)
+LIB['an_freeze'] = (lambda s, c: norm(mx(sine(glide(1800, 5200, .25), .25) * adsr(.25, .1, .1) * .4, hp(noise(.25, s), 5000) * adsr(.25, .02, .2))), .35)
+LIB['an_wave'] = (lambda s, c: norm(mx(bp(noise(.9, s), 160, 1300) * adsr(.9, .04, .7), sine(glide(90, 45, .9), .9) * adsr(.9, .02, .7) * .8)), .6)
+LIB['an_rocks'] = (lambda s, c: norm(mx(seq([(lp(noise(.12, s + i), 1400) * env(.12, .002, .05), i * .09) for i in range(9)], 1.0), lp(noise(1.0, s + 20), 110) * adsr(1.0, .1, .3) * 1.4)), .55)
+LIB['an_shatter'] = (lambda s, c: norm(mx(hp(noise(1.1, s), 3000) * env(1.1, .001, .18), seq([(sine(2400 + 370 * ((i * 7) % 11), .3) * env(.3, .001, .09), .02 + i * .045) for i in range(16)], 1.1) * .8, sine(glide(160, 45, 1.1), 1.1) * env(1.1, .001, .25))), .7)
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = json.load(open(cues_f)); DUR = 109.73
