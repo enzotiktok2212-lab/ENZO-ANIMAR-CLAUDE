@@ -16,4 +16,4 @@
 - 23-12-2026: el usuario ve la v3 larga para lo que cuenta y pide resumir. Guion v4: misma trama y casi todos los chistes, sin repeticiones. **Sustituye a la v3**; espera voz.
 - 23-12-2026: guion v4 aprobado; voz recibida (152,7 s → **140,38 s**, 586 palabras, completa). `audio/words.json` listo.
 - 23-12-2026 (usuario): «en los primeros 3–4 s las dos colinas más grandes y más pegadas, con el pueblo entre ellas; se tiene que ver claramente dónde viven». Set nuevo `AN` (`auftakt` en `riwelt.js`) para los planos 1–3 y también 128, 129 y 150. Lección: el primer plano enseña el sitio entero y la idea del vídeo de un vistazo.
-- Render repartido: `lokal.sh` 0–360 + 9 sesiones hijas de 428 fotogramas (ramas `claude/riese-render-1…9`).
+- Render repartido: `lokal.sh` 0–360 + 9 sesiones hijas de 428 fotogramas (ramas `claude/riese-lukas-render-1…9`; las `claude/riese-render-*` son de OTRO vídeo de otra sesión).
