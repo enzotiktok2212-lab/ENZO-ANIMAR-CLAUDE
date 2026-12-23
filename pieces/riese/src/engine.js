@@ -9,6 +9,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+// NaN de sombreado → gris oscuro (si no, el bloom lo extiende en rectángulos negros)
+THREE.ShaderChunk.opaque_fragment += '\nif (!(gl_FragColor.r >= 0. && gl_FragColor.r < 1e3) || !(gl_FragColor.g >= 0. && gl_FragColor.g < 1e3) || !(gl_FragColor.b >= 0. && gl_FragColor.b < 1e3)) gl_FragColor = vec4(.12, .12, .13, 1.);\n';
 export { THREE };
 
 export const W = 1080, H = 1920, FPS = 30;

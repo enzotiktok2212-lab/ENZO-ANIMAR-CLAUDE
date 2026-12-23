@@ -89,7 +89,7 @@ function drawBadge(b) {
   else if (b.kind === 'q') { c.font = `700 120px ${FONT}`; c.lineWidth = 18; c.strokeStyle = '#0e1226'; c.strokeText(b.text || '?', 0, 0); c.fillStyle = '#ffd23f'; c.fillText(b.text || '?', 0, 0); }
   else if (b.kind === 'heart') { c.fillStyle = '#ff3a5a'; c.strokeStyle = '#4a0010'; c.lineWidth = 10; c.beginPath(); c.moveTo(0, 40); c.bezierCurveTo(-90, -20, -50, -90, 0, -40); c.bezierCurveTo(50, -90, 90, -20, 0, 40); c.fill(); c.stroke(); }
   c.restore(); }
-const KEY = /^(Stadt|Streit|Domänen-Schlacht|entschieden|erste|Domäne|Welt|Regel|alle|gewinnt|Kleinsten|Rutsche|Domänen|größer|Kindergarten|keiner|überlebt|Dornfeld|Vokabeltest|sofort|Test|Paketbote|Oma|hungrig|niemand|Teller|neunzehn|Benno|nach|Fine|Papa|Hicks|nachzumachen|leeres|Feld|Schwerter|Erde|keine|nichts|nie|Angst|verlieren|vordrängelt|bedanke|Schule|Donnerstag|Dönertag|fest|Mensa|einziger|Döner|Stella|beliebteste|Rico|Schläger|nimmt|mir|Beliebten|zuerst|Beliebt|Du|Getränkeautomaten|raus|Nachmacher|zitterten|stehen|überflüssig|Domain|Expansion|Drei|Welten|bewegen|riesige|Zieh|Schwertern|Fehler|Jeder|Schwert|Sechs|zweite|zersprangen|Glas|gewonnen|letzte|immer)$/;
+const KEY = /^(Stadt|Kind|Riesen|Riese|ansehen|geboren|Rücken|alles|Hand|Fußballtraining|bewegt|letzten|Platz|dreihundertzwölf|312|Emil|angeschrien|Trompete|Laubbläser|Nichts|mein|auswendig|Gesicht|nie|eins|Magnus|Gold|schnippt|sofort|gefährlich|Regel|Kampf|Nebel|Leuchtturm|keiner|Neun|gestern|meinen|Sonne|goldene|hart|Fenster|zersprangen|Schlag|Knie|nicht|lieb|Schlimmste|rannte|zwischen|Faust|Bitte|um|einziges|riesige|Hauswand|abgefangen|zurück|Hafenwasser|Stein|endlich|Angst|Spinne|weg|verstand|ignoriert|Leben|bewacht|wegzuschauen|noch|Alle|alle|zudrehten|Fingern|auf|ich)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -120,8 +120,8 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces(); for (const u of UPD) u(T); for (const u of UPD2) u(T); blink(T);
-  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.min(bloom.strength, .13); bloom.threshold = .93; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
+  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); clearFaces(); for (const u of UPD) u(T); for (const r of RIL) if (r.root.visible) r.update(T); for (const u of UPD2) u(T); blink(T);
+  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? 1.12); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.06); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); bloom.strength = Math.min(bloom.strength, .13); bloom.threshold = .93; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
   if (GRAY) grade.uniforms.sat.value = GRAY;
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
   if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e)); }
@@ -135,7 +135,7 @@ function renderShot(i, T, tr, a) {
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const ctr = camera.position.clone().addScaledVector(dir, 14);
   FILL.position.copy(camera.position).add(V(0, 3, 0)).addScaledVector(dir, 2);
   AIR.update(T, ctr, 'polvo', AIRK); SNOWF.update(T, ctr, 'nieve', SNOWK);
-  for (const o of AURA) if (o.visible) o.face(T); DOM.position.copy(camera.position); DOM.u.t.value = T; for (const d of DOME) d.u.t.value = T; for (const d of RING) d.u.t.value = T;
+  DOM.position.copy(camera.position); DOM.u.t.value = T; for (const d of RING) d.u.t.value = T;
   sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
   { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') === '1'; }
   composer.render(); BLUR = 0;
@@ -166,6 +166,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); if (EVAL) drawEval(octx, EVAL); for (const b of BAD_) drawBadge(b); if (HUD) drawHUD(octx, W / 2, H * .085, 1.05, HUD.n, HUD.e, HUD.col, HUD.a ?? 1); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, scene, camera, renderer, loadPelos, ponPelo, benno, X };
+window.DBG = { THREE, scene, camera, renderer, loadPelos, ponPelo, emil, X, RI, HAF };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@
