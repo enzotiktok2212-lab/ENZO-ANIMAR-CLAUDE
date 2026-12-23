@@ -1,4 +1,4 @@
-# flickenstadt — análisis de la referencia (23-12-2026)
+# flickenwelt — análisis de la referencia (23-12-2026)
 Referencia **obligatoria** del usuario: 178 s, 576×1024, 24 fps, en inglés, ~126 cortes detectados (1,4 s de media; los destellos cuentan como corte).
 
 | tiempo | bloque | escenas |
@@ -20,7 +20,6 @@ Referencia **obligatoria** del usuario: 178 s, 576×1024, 24 fps, en inglés, ~1
 3. Problema con trampa (vencerlo nos mata) y redención del villano con su familia.
 4. Final abierto con imagen repetible: el cielo que parpadea.
 
-## Adaptación
-- Los personajes del original son de Marvel → **todos propios**, en nombre y en diseño (sin escudo de estrella, casco rojo y dorado, máscara gris con capucha, cuernos dorados, etc.).
-- Planeta → **ciudad cosida** (encaja con el canal); un año → mil días; gigantes rojos en dinosaurios → ogros azules en mamuts; tarde → noche.
-- Mecánica, orden y escenas iguales.
+## Adaptación (pedido del usuario: «copia la historia, solo cambia los nombres»)
+- Historia, orden, datos y escenas **idénticos** al original: planeta cosido, un año, gigantes rojos en dinosaurios, por la tarde.
+- Solo cambian los nombres, y con ellos el diseño de los personajes (los del original son de Marvel): Kummer, Flickenwelt, Donnerritter, Kapitän Anker/Wanderer, Jonte Funke, Mirakel, Brocken, Flitz, Luna, Magnus, Sturmkinder, Sonnenstein (Robert, Mika), Aurel, Weltenherz, Greta, Ben.
