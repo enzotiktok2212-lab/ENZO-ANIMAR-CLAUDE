@@ -19,3 +19,4 @@
 - Comparado con `tresor` en 3 planos: más detalle, sin velos ni destellos.
 - Mezcla: 659 efectos (hueco máx. 1,06 s), 27 campanitas (≤ 9 s), −12,2 LUFS.
 - Portadas en `portadas/`, textos en `tiktok.md`.
+- Render en 7 sesiones (`claude/verstecken-render-1…7`) + local: 5.993 fotogramas; uniones sin salto; `fallos.py` solo marca transiciones. CRF 20 para no pasar de 400 MB.

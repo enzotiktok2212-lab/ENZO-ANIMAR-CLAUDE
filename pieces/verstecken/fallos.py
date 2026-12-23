@@ -1,6 +1,6 @@
 # busca fotogramas con un bloque de color que aparece y desaparece (fallo de dibujo)
 from PIL import Image; import numpy as np; from multiprocessing import Pool; import glob,sys
-F=sys.argv[1] if len(sys.argv)>1 else '/home/user/enzo-animar-claude/pieces/verstecken/renders/frames'
+F=sys.argv[1] if len(sys.argv)>1 else '/home/user/ENZO-ANIMAR-CLAUDE/pieces/verstecken/renders/frames'
 def l(n):
     im=Image.open(f'{F}/f{n:05d}.jpg'); im.draft('RGB',(135,240)); return np.asarray(im.convert('RGB').resize((36,64),Image.BOX)).astype(np.int16)
 if __name__=='__main__':
