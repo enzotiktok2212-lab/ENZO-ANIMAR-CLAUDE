@@ -38,7 +38,7 @@ export function giebelHaus(parent, x, z, wid, floors, style, ci, ry, M) {
     const rf = new THREE.Mesh(new THREE.CylinderGeometry(.01, wid * .62, 10, 4, 1), M.roof); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, d / wid * 1.2); rf.position.set(0, 5, -d * .2); top.add(rf); }
   else { // frontón curvo barroco con volutas y óculo
     box(wid * .82, 4.6, .8, wallM, .1, top, 0, 2.3, fz - .2); const cap = new THREE.Mesh(new THREE.CylinderGeometry(wid * .26, wid * .26, .8, 20, 1, false, -Math.PI / 2, Math.PI), wallM); cap.rotation.x = Math.PI / 2; cap.rotation.z = 0; cap.position.set(0, 4.6, fz - .2); top.add(cap);
-    for (const s of [-1, 1]) { const v = new THREE.Mesh(new THREE.TorusGeometry(1.2, .35, 8, 16, Math.PI * 1.3), mat(0xffffff, { roughness: .6 })); v.position.set(s * wid * .41, 1.2, fz + .3); v.rotation.z = s > 0 ? Math.PI * .1 : Math.PI * .6; top.add(v); }
+    for (const s of [-1, 1]) { const v = new THREE.Mesh(new THREE.TorusGeometry(1.2, .35, 8, 16, Math.PI * 1.3), mat(0xffffff, { roughness: .6 })); v.visible = false; v.position.set(s * wid * .41, 1.2, fz + .3); v.rotation.z = s > 0 ? Math.PI * .1 : Math.PI * .6; top.add(v); }
     const oc = new THREE.Mesh(new THREE.TorusGeometry(1.0, .22, 8, 20), mat(0xffffff)); oc.position.set(0, 3.8, fz + .3); top.add(oc); cyl(.95, .95, .2, glassM(), 16, top, 0, 3.8, fz + .2).rotation.x = Math.PI / 2;
     sphere(.5, mat(0xd8b040, { metalness: .9, roughness: .25 }), top, 0, 4.6 + wid * .26 + .3, fz - .2, 10, 8);
     const rf = new THREE.Mesh(new THREE.CylinderGeometry(.01, wid * .62, 7, 4, 1), M.roof); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, d / wid * 1.2); rf.position.set(0, 3.5, -d * .25); top.add(rf); }
