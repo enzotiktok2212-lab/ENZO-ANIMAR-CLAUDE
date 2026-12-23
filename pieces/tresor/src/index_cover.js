@@ -70,7 +70,7 @@ POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), 
 // ---------- atrezo ----------
 const PROPS = [];
 function P_(o) { if (!o.parent) scene.add(o); PROPS.push(o); return o; }
-const ZI7 = P_(ziffer(null, 7, 0xffe23a, 0xe8501a)), Z202 = ['2', '0', '2'].map(n => P_(ziffer(null, n))), Z6 = P_(ziffer(null, 6)), TV = P_(tv(null)), TURM = turm(null), RAH = rahmen(null), _tg = P_(TURM.g), _rg = P_(RAH.g), KNL = P_(knopf(null, 'like')), KNF = P_(knopf(null, 'folg')), KNK = P_(knopf(null, 'komm')), PORT = P_(portal(null)), KAL = P_(kalender(null)), STIFT = P_(stift(null)), HAND = Array.from({ length: 4 }, () => P_(handy(null)));
+const ZI7 = P_(ziffer(null, 7, 0xffe23a, 0xe8501a)), Z202 = [['2', 0xff2f5e, 0xb8103a], ['0', 0x16c95a, 0x0b7a38], ['2', 0x1f86ff, 0x0d4bb8]].map(([n, a, b]) => P_(ziffer(null, n, a, b))), Z6 = P_(ziffer(null, 6, 0xa44dff, 0x6a1fc0)), TV = P_(tv(null)), TURM = turm(null), RAH = rahmen(null), _tg = P_(TURM.g), _rg = P_(RAH.g), KNL = P_(knopf(null, 'like')), KNF = P_(knopf(null, 'folg')), KNK = P_(knopf(null, 'komm')), PORT = P_(portal(null)), KAL = P_(kalender(null)), STIFT = P_(stift(null)), HAND = Array.from({ length: 4 }, () => P_(handy(null)));
 const SCH = Array.from({ length: 26 }, (_, i) => P_(schuessel(null, i))), KA = Array.from({ length: 64 }, (_, i) => P_(karte(null, i % 14))), KSAL = P_(karte(null, 14)), KDU = P_(karte(null, 15)), KEKS = P_(keksdose(scene));
 const TELLER = P_((() => { const g = G(null); cyl(1.5, 1.1, .2, mat(0xffffff, { roughness: .2 }), 36, g, 0, .1, 0); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .25 + (i % 4) * .22; const n = new THREE.Mesh(new THREE.TorusGeometry(.42 - (i % 3) * .06, .07, 8, 22), mat(0xf4d06a, { roughness: .5 })); n.rotation.x = PI / 2 + (i % 3 - 1) * .3; n.position.set(Math.cos(a) * r, .28 + i * .035, Math.sin(a) * r); g.add(n); } sphere(.5, mat(0xc8281a, { roughness: .35 }), g, 0, .6, 0, 18, 12).scale.y = .6; for (const [x, z] of [[.3, .2], [-.3, .15], [0, -.3]]) sphere(.26, mat(0x6a3218, { roughness: .6 }), g, x, .85, z, 14, 10); return shade(g); })());
 const LEERK = P_(karte(null, 16));
@@ -297,6 +297,24 @@ const fw = (L, bs) => bs.forEach(([t, x, y, z, s = 1, c = 0], i) => sparks(L, V(
 const VID = new Image(); await new Promise(r => { VID.onload = VID.onerror = r; VID.src = './src/video.jpg'; });
 const tvBild = k => TV.S.set(k, (c, w, h) => { if (VID.width) { const s = Math.max(w / VID.width, h / VID.height); c.drawImage(VID, (w - VID.width * s) / 2, (h - VID.height * s) / 2, VID.width * s, VID.height * s); } else { c.fillStyle = '#6ab8f0'; c.fillRect(0, 0, w, h); } c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(0, h - 22, w, 22); c.fillStyle = '#ff2a4a'; c.fillRect(0, h - 22, w * .3, 22); });
 
+// ---------- golpes de efecto ----------
+// onda de choque: anillo que se expande por el suelo
+const WELLE = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.userData.nosh = m.userData.noAO = true; const g = P_(new THREE.Group()); m.rotation.x = -PI / 2; g.add(m); g.M = m; return g; });
+const ring = (L, c, t0, o = {}) => { const t = (L.lt - t0) / (o.dur ?? .45); if (t <= 0 || t >= 1) return; const w = WELLE.find(g => !g.visible); if (!w) return; show(w, c.x, c.y + .12, c.z, 0, .5 + easeOut(t) * (o.r ?? 10)); w.M.material.color.setHex(o.col ?? 0xffffff); w.M.material.opacity = (1 - t) * (o.a ?? .8); };
+// nieve que salta en pedazos
+const spritz = (L, c, t0, o = {}) => sparks(L, c, t0, { n: 130, v: 11, s: .25, up: 9, g: 13, dur: .85, col: 0xf4f9ff, seed: 12, ...o });
+// líneas de velocidad hacia el centro
+const tempo = (L, a = 1, cy = .45) => { if (a <= .02) return; const r = RNG(Math.floor(L.T * 30) + 3); FX2D.push(c => { c.save(); c.translate(W / 2, H * cy); c.fillStyle = `rgba(255,255,255,${(.5 * a).toFixed(3)})`; for (let i = 0; i < 34; i++) { const g = r() * 6.283, r0 = W * (.62 + r() * .3), w = .006 + r() * .012; c.beginPath(); c.moveTo(Math.cos(g) * r0, Math.sin(g) * r0); c.lineTo(Math.cos(g - w) * H, Math.sin(g - w) * H); c.lineTo(Math.cos(g + w) * H, Math.sin(g + w) * H); c.fill(); } c.restore(); }); };
+// rayos de luz que salen de un punto (la cámara abierta)
+const strahl = (L, p, a = 1, col = '255,214,120') => { if (a <= .02) return; FX2D.unshift(c => { const [x, y, z] = proj(p); if (z >= 1) return; c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); c.rotate(L.T * .25); for (let i = 0; i < 13; i++) { const w = .05 + .05 * Math.sin(i * 2.7 + L.T * 3), g = c.createRadialGradient(0, 0, 60, 0, 0, H * .62); g.addColorStop(0, `rgba(${col},${(.3 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`); c.rotate(6.283 / 13); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(H * .7, -H * w); c.lineTo(H * .7, H * w); c.fill(); } c.restore(); }); };
+// alarma: luz roja giratoria delante de la puerta + pulso rojo en los bordes
+const alarmR = (L, a = 1) => { const b = .5 + .5 * Math.sin(L.T * 19); LAMP.color.setHex(0xff2414); LAMP.intensity = (30 + 105 * b) * a; LAMP.position.set(Math.sin(L.T * 9) * 7, 13, TZ + 5); FX2D.unshift(c => { const g = c.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .45, H * .68); g.addColorStop(0, 'rgba(255,20,20,0)'); g.addColorStop(1, `rgba(255,16,16,${(.36 * a * b).toFixed(3)})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }); };
+const blitz = (L, t0, a = .5) => { const t = L.lt - t0; if (t >= 0 && t < .12) grade.uniforms.flash.value = Math.max(grade.uniforms.flash.value, a * (1 - t / .12)); };
+const ALARM = L => ({ lamp: 1, txt: 'SCHLIESST!', blink: Math.sin(L.T * 24) > 0 ? 1 : .25 });
+// lawine: un montón de nieve cae del tejado sobre (x, z)
+const lawine = (L, x, z, t0, s = .7, y0 = 15) => { const t = L.lt - t0; if (t < 0) return 0; const q = clamp(t / .2), k = q < 1 ? 1 : 1 - .2 * Math.exp(-(t - .2) * 12) * Math.cos((t - .2) * 40); show(HAUFEN, x, (1 - easeIn(q)) * y0, z, 0, s).scale.y = s * k; if (q >= 1) { dust(V(x, .5, z + 1), t0 + .2, L.lt, 20, 1.1); spritz(L, V(x, 1.5, z + 1), t0 + .2); } return q; };
+const renn = (L, list, o = {}) => list.forEach(([c, x, z, k], i) => { const zz = z - L.lt * (o.v ?? 13); put(c, x * (1 - L.k * .12), hop(L, i, 14, .4), zz, PI); A(c, L, lauP(L.T, i, { aRx: 2.8, aLx: 2.6 }), 'shock'); if (k !== undefined) trag(KA[k], c, [0, .8, 0], .8, PI); });
+
 shot(0,'',null,L=>{});
 
 
@@ -320,7 +338,7 @@ function renderShot(i, T, tr, a) {
   if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); const hell = MODE === 'day' || MODE === 'dusk'; bloom.strength = hell ? .13 : Math.max(bloom.strength, .22); bloom.threshold = hell ? .96 : .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
   if (GRAY) grade.uniforms.sat.value = GRAY;
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
-  if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e)); }
+  if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e));  tempo(L, .8 * (1 - lt / .22)); }
   if (i === 0) { const k = clamp(T / .22); camera.fov *= lerp(.58, 1, easeOut(k)); }
   let sh_ = SHAKE; for (const c of CUES) { if (c.t > T) break; if (['impact', 'braam', 'zoom_fast', 'slam', 'boom', 'thud', 'kick'].includes(c.s) && T - c.t < .14) sh_ = Math.max(sh_, 1 - (T - c.t) / .14); }
   if (sh_) { const r = RNG(Math.floor(T * FPS) + 1); camera.position.x += (r() - .5) * .3 * sh_; camera.position.y += (r() - .5) * .3 * sh_; }
