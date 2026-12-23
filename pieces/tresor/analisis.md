@@ -17,6 +17,6 @@ Inglés, 32,3 s, 576×1024, 30 fps; ~32 cortes detectados → ≈1 s por plano. 
 ## Adaptación
 - No se toca: fecha, encierro, comentarios guardados, viajero del tiempo, un año dentro.
 - Cambia: 24.000 → 19.000, contado como récord **del pueblo** (no del canal: sería falso); madre → abuela con galletas; comida → cena; pradera → plaza alemana nevada.
-- Añadido para pasar de 1 min: alcalde y excavadora, paso de las estaciones, hermana y cerradura, punto del párroco, estantería, vecino de la ensalada de patata.
+- Añadido (v2, el usuario pidió razones y nada de relleno): a medianoche el pueblo olvida el año y solo queda lo que hay en la cámara. Eso explica el encierro, el comentario y el viajero del tiempo. Alcalde (no comentó → olvidado) y vecino (comentó → famoso) son la prueba.
 - Lleva llamada a la acción porque es la esencia de la referencia (excepción a la regla del canal; pendiente de aprobación).
 - Hay que publicarlo antes del 31-12-2026.
