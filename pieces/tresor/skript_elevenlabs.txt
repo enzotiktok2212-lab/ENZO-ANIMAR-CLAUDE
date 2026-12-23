@@ -1,9 +1,10 @@
 [excited] Schau dir das an, bevor 2027 beginnt!
 [mysteriously] Wenn dich dieses Video gefunden hat, bist du gerade noch rechtzeitig.
-[serious] Denn in dieser Stadt vergessen an Silvester um Mitternacht alle das ganze Jahr. Nur was im Tresor liegt, bleibt.
-[dramatically] Deshalb schließe ich dieses Video am 31. Dezember 2026 dort ein. Und dann kann es niemand mehr sehen, bis Ende 2027.
-[serious] Du nicht. Deine Freunde nicht. [mischievously] Nicht mal meine Oma, obwohl sie mich mit Plätzchen bestechen wollte.
-[ominous] Denn wenn die Tür auch nur einmal zu früh aufgeht, ist alles darin gelöscht.
+[serious] Am 31. Dezember 2026 schließe ich dieses Video ein.
+[dramatically] Und niemand kann es wieder sehen, bis Ende 2027.
+[serious] Du nicht. Deine Freunde nicht. [mischievously] Nicht mal meine Mama.
+[mysteriously] Denn in dieser Stadt vergessen an Silvester um Mitternacht alle das ganze Jahr. Nur was in unserem Tresor eingeschlossen ist, bleibt.
+[ominous] Und wenn die Tür auch nur einmal zu früh aufgeht, ist alles darin gelöscht.
 [mysteriously] Aber bis dahin darf jeder noch etwas hineinlegen: einen Kommentar. Und der entscheidet, ob man sich an dich erinnert.
 [normal] Unser Bürgermeister hielt das beim letzten Mal für Quatsch und schrieb nichts. [laughing] Als der Tresor aufging, erinnerten sich alle an alle. Nur an ihn nicht. Er musste an seinem eigenen Rathaus klingeln!
 [mischievously] Mein Nachbar dagegen schrieb ein einziges Wort: „Kartoffelsalat“. [laughing] Deshalb kennt ihn jetzt die ganze Stadt, und jeder bringt ihm eine Schüssel vorbei.
