@@ -13,3 +13,4 @@
 5. Reparto nuevo: guardián de la llave, mamá, vecino, tú (el espectador), viajeros de 2027 y comentaristas con barba de un año.
 6. Fuegos artificiales y campanario a medianoche; portal del tiempo.
 - 23-12-2026: 84 planos revisados al 14, 50 y 86 %; comparado con `pfeifer`; mezcla con 392 efectos y 10 campanitas; portadas y `tiktok.md` listos. Render repartido en 10 tramos de 219 fotogramas (`claude/tresor-render-1…9` + local).
+- 23-12-2026 (v2): el usuario pide más movimiento, efectos y que el gancho explique el tema. La cámara acorazada se cierra con alarma y «SCHLIESST!» desde el fotograma 0 y el pueblo corre hacia ella; segunda acción física en ~45 planos (avalanchas del tejado, resbalón del alcalde, amigos despedidos, ondas de choque, rayos, líneas de velocidad, chispas); 470 efectos (195 distintos). Medir el movimiento por plano (diferencia media entre fotogramas) antes del render y reforzar los más quietos.
