@@ -17,3 +17,4 @@
 - Portadas y `tiktok.md` hechos. Render: tramos 0-1081, 3 y 5 en local; 4, 6, 7, 8, 9 en sesiones hijas (`tramo.sh N` → rama `claude/riese-render-N`).
 - **Aviso para otras piezas:** el `sparse_checkout_paths` de las hijas debe llevar `pieces/<pieza>`, `recursos` **y** `plugins/roblox-shorts/skills/roblox-shorts/template` (`recursos/roblox` es un enlace a esa carpeta; sin ella el render se queda en 0 fotogramas sin dar error).
 - **Entregado 23-12**: 3441 fotogramas completos (tramos 4, 6, 7, 8, 9 de las hijas), `finish.sh` con tope de 12 Mb/s (175 MB; sin tope pasaba de 280 MB y el usuario eligió la ligera). Portadas en `portadas/`, textos en `tiktok.md`.
+- Portada 1 rehecha a petición del usuario: se ve la cara del gigante y hay más espacio arriba y abajo (todo entre y≈260 y 1540).

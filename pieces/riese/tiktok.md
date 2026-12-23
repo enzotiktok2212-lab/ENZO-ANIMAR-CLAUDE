@@ -15,5 +15,5 @@ Achtet mal darauf, wohin er die ganze Zeit schaut. 🌫️
 *(ES: Fijaos en hacia dónde mira todo el tiempo.)*
 
 ## Portadas
-- `portadas/portada-1.jpg`: «JEDES KIND HAT EINEN RIESEN. MEINER DREHT SICH NIE UM!» (ES: «Cada niño tiene un gigante. ¡El mío nunca se da la vuelta!»)
+- `portadas/portada-1.jpg`: «MEIN RIESE DREHT SICH NIE UM… BIS HEUTE!» (ES: «Mi gigante nunca se da la vuelta… ¡hasta hoy!»)
 - `portadas/portada-2.jpg`: «PLATZ 1 GEGEN MICH UND PLATZ 312» (ES: «El puesto 1 contra mí y el puesto 312»)
