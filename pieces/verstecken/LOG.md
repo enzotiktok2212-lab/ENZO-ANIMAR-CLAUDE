@@ -13,3 +13,9 @@
 5. Vehículos y barco modelados con curvas (casco de tablas, jarcias, cañones, mascarón de lobo, velas con costuras).
 6. Interiores vestidos: vigas, parqué en espiga, vajilla, libros, plantas, cuadros.
 7. Página del Dienstbuch viva (círculo rojo que se dibuja).
+
+## Revisión y render (23-12-2026)
+- 171 planos vistos al 15 %, 50 % y 85 %; corregidos los que tenían a alguien tapado, cortado o de espaldas; cristales sin reflejo (vista pintada tras la ventana); delantal de mamá; última toma de Frieda de frente en la escalera.
+- Comparado con `tresor` en 3 planos: más detalle, sin velos ni destellos.
+- Mezcla: 659 efectos (hueco máx. 1,06 s), 27 campanitas (≤ 9 s), −12,2 LUFS.
+- Portadas en `portadas/`, textos en `tiktok.md`.

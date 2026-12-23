@@ -608,7 +608,7 @@ for _a, _b in {'bark_small': 'bark', 'dish_shake': 'coins', 'dog_pant': 'breath'
 LIB['bark_small'] = (lambda s, c: shift(_L('bark')(s, c), 1.5), LIB['bark'][1]); LIB['kid_call'] = (lambda s, c: shift(_L('shout_m')(s, c), 1.6), .4)
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 73
+    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 199.75
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
