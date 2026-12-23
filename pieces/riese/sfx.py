@@ -606,9 +606,37 @@ LIB['hiss'] = (lambda s, c: norm(bp(noise(.6, s), 2500, 7000) * env(.6, .04, .4)
 for _a, _b in {'bark_small': 'bark', 'dish_shake': 'coins', 'dog_pant': 'breath', 'flicker_out': 'zap', 'howl': 'bark', 'kid_call': 'shout_m', 'pointer_tap': 'r_wood_hit_02', 'puff': 'whoosh_soft', 'whistle_kid': 'whistle', 'wood_hit_big': 'r_wood_hit_03bb'}.items():
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['bark_small'] = (lambda s, c: shift(_L('bark')(s, c), 1.5), LIB['bark'][1]); LIB['kid_call'] = (lambda s, c: shift(_L('shout_m')(s, c), 1.6), .4)
+# ---------- RIESE: vientos, pato, vaca, silbato de tobogán, sacos… ----------
+def _pups(d, f0, f1, s=1, buzz=26, wet=.25):
+    n = int(d * SR); t = T(d); rng = np.random.default_rng(s); w = np.interp(t, np.linspace(0, d, 14), 1 + rng.normal(0, .09, 14)); f = np.linspace(f0, f1, n) * w
+    x = np.tanh(2.4 * saw(f, d)) * (.62 + .38 * np.sign(sine(buzz * w, d))) + wet * noise(d, s) * (.5 + .5 * saw(f, d)); return norm(lp(bp(x, 60, 1500), 1300) * adsr(d, .012, d * .28))
+LIB['r_fart'] = (lambda s, c: _pups(.8, 118, 74, s + 3), .8)
+LIB['toot_small'] = (lambda s, c: _pups(.24, 250 + 40 * (s % 3), 330, s + 5, 38, .12), .75)
+LIB['toot_start'] = (lambda s, c: _mixs(.95, [(_pups(.95, 66, 88, s + 9, 17, .4), 0, 1), (impact(.8, 60, 30, .3, s), 0, .5)]), 1.0)
+LIB['slide_down'] = (lambda s, c: norm(sine(np.geomspace(1500, 330, int(.8 * SR)) * (1 + .012 * np.sin(2 * np.pi * 7 * T(.8))), .8) * adsr(.8, .03, .12) + .04 * noise(.8, s) * adsr(.8, .03, .12)), .5)
+def _nas(d, f, fc, s=1): x = saw(f, d); return norm(svf_bp(x, fc, 5) + .5 * svf_bp(x, fc * 2.3, 6))
+LIB['duck'] = (lambda s, c: _mixs(.42, [(_nas(.14, np.linspace(430, 560, int(.14 * SR)), 1500) * adsr(.14, .01, .05), 0, .7), (_nas(.2, np.linspace(620, 400, int(.2 * SR)), 1300) * adsr(.2, .01, .08), .17, 1)]), .6)
+LIB['moo'] = (lambda s, c: norm(lp(_nas(1.1, np.interp(T(1.1), [0, .25, .8, 1.1], [120, 175, 165, 110]), 560), 1500) * adsr(1.1, .12, .3)), .7)
+LIB['cowbell'] = (lambda s, c: _mixs(.7, [(norm((np.sign(sine(587, .35)) * .5 + np.sign(sine(845, .35)) * .5) * env(.35, .001, .22)), t, g) for t, g in ((0, 1), (.21, .6), (.36, .4))]), .4)
+LIB['giant_scream'] = (lambda s, c: norm(shift(_L('man_scream')(s, c), .52)), 1.0)
+LIB['hmm_deep'] = (lambda s, c: norm(shift(_L('hmm')(s, c), .6)), .7)
+LIB['strain_deep'] = (lambda s, c: norm(shift(_L('strain')(s, c), .6)), .8)
+LIB['gate_hit'] = (lambda s, c: _mixs(.9, [(_L('metal_hit')(s, {}), 0, 1), (_L('chain_rattle')(s, {}), .06, .5)]), .8)
+LIB['needle_click'] = (lambda s, c: _mixs(.4, [(shift(_L('click_metal')(s + k, {}), 1.5 + .2 * (k % 2)), .09 * k, .9 - .1 * k) for k in range(4)]), .5)
+LIB['chair_squeak'] = (lambda s, c: shift(_L('wood_creak')(s, c), 1.4), .5)
+LIB['neck_creak'] = (lambda s, c: shift(_L('wood_creak')(s, c), .8), .6)
+LIB['bubble_pop'] = (lambda s, c: shift(_L('pop')(s, c), 1.3), .6)
+LIB['plop'] = (lambda s, c: _mixs(.5, [(norm(sine(np.geomspace(240, 700, int(.09 * SR)), .09) * env(.09, .004, .08)), .0, .8), (_L('r_mud')(s, {}), .02, .8)]), .8)
+LIB['sack'] = (lambda s, c: _mixs(.6, [(impact(.4, 95, 45, .25, s), 0, .9), (_L('cloth')(s, {}), 0, .7)]), .8)
+LIB['puff_small'] = (lambda s, c: norm(bp(noise(.3, s), 600, 3000) * env(.3, .02, .2)), .4)
+LIB['run_wood'] = (lambda s, c: _mixs(.7, [(_hu(s, k), .13 * k, .9) for k in range(5)]), .5)
+LIB['gasp_m'] = (lambda s, c: shift(_L('gasp')(s, c), .85), LIB['gasp'][1])
+LIB['hawk'] = (lambda s, c: norm(sine(np.interp(T(.9), [0, .12, .9], [2100, 2900, 1700]) * (1 + .02 * np.sin(2 * np.pi * 31 * T(.9))), .9) * adsr(.9, .04, .5)), .25)
+LIB['horn_big'] = (lambda s, c: norm(lp(saw(np.interp(T(.6), [0, .1, .6], [180, 233, 233]), .6) + saw(349, .6) * .5, 1800) * adsr(.6, .04, .15)), .6)
+LIB['party_horn_sad'] = (lambda s, c: norm(lp(saw(np.interp(T(.8), [0, .1, .8], [420, 440, 190]), .8), 2600) * adsr(.8, .03, .2)), .5)
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 105.3
+    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 140.38
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
     ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
