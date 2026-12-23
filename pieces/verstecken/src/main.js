@@ -1,22 +1,23 @@
-// TRESOR — «Schau dir das an, bevor 2027 beginnt.» El vídeo encerrado en una cámara acorazada hasta finales de 2027.
-// Plaza nevada de Tannfeld con la cámara redonda, archivo de comentarios, puerta del ayuntamiento y cocina. Motor de PFEIFER + plaza de WEIHNACHT. Mundo en trwelt.js, reparto en trvolk.js.
+// VERSTECKEN — «In dieser Stadt spielen wir jeden Abend Verstecken.» Hohentann, otoño: farolas rojas, los Sucher con máscara y linterna, el barco pirata y la página del Dienstbuch.
+// Mundo en vshaus.js / vswelt.js / vswelt2.js, reparto en vsvolk.js. Planos en src/p/*.js; armar.py los une en src/index.js.
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, applyPose, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex, outline } from './engine.js';
-import { nightSky } from './sets.js';
+import { himmel } from './vsnatur.js';
 import { rimLight } from './roblox.js';
 import { FONT, txt } from './props.js';
-import { loadEnv, cloudLayer, ocultarEnAO, pbrMat } from '../recursos/recursos.js';
-import { marktplatz, omaKueche, LITWIN } from './xwelt.js';
-import { UPD as UPD2, blink, SNOW, tanne, grosserBaum, schneemann, gluehweinStand, lebkuchenStand, geschenk, keksdose, snowT } from './wewelt.js';
-import { G, shade, glow, gold, steel, steelD, steelL, red, dark, tresor, archiv, regal, karte, kartGlow, KTXT, ziffer, tv, turm, rahmen, knopf, schuessel, rathausTuer, portal, kalender, stift, handy, schirm, WEB, boxUV } from './trwelt.js';
-import { makeBo, makeDu, makeDuZ, makeMama, makeOma, makeKnolle, makeMayor, makeKind, makeElter, bart } from './trvolk.js';
+import { loadEnv, cloudLayer, ocultarEnAO, loadPelos } from '../recursos/recursos.js';
+import { cargar, M_, G, shade, WINM, WINM2, LAMPM, glowM } from './vshaus.js';
+import { gasse, spielplatz, versteck, rotlicht, tonne, SPX, VSX, HMX, ZIX, SHX, THX, GTX, OMX, PAX, SCHIFFZ } from './vswelt.js';
+import * as K2 from './vswelt2.js';
+import { schirm } from './trwelt.js';
+import { makeTill, makeFrieda, makeMama, makeOskar, makeNele, makeJonas, makeSucher, bartP, makeKind, makeElter, ranzen, PELOIDS } from './vsvolk.js';
 import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar, saltar, aire, bandada, camaraEnMano, shiver } from './vivo.js';
 
 const PI = Math.PI;
-await document.fonts.load('700 40px Cap'); await document.fonts.load('400 40px Lilita'); await loadKitFaces();
+await document.fonts.load('700 40px Cap'); await document.fonts.load('400 40px Lilita'); await loadKitFaces(); await document.fonts.load('400 40px Chewy'); await cargar(); await loadPelos(PELOIDS);
 const WORDS = await (await fetch('./audio/words.json')).json();
-const DUR = 73, U = W / 720;
+const DUR = 199.75, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .0008);
@@ -27,7 +28,7 @@ const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur
 let CAMT = new THREE.Vector3(); { const la = camera.lookAt.bind(camera); camera.lookAt = (...a) => { if (a.length === 3) CAMT.set(...a); else CAMT.copy(a[0]); la(...a); }; }
 const SS = +(QS.get('ss') ?? 1.5); if (SS > 1) { renderer.setPixelRatio(SS); renderer.setSize(W, H); composer.setPixelRatio(SS); composer.setSize(W, H); grade.uniforms.px.value.set(1 / W, 1 / H); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; }
 if (HQ) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = +(QS.get('env') ?? .2); renderer.toneMapping = { agx: THREE.AgXToneMapping, aces: THREE.ACESFilmicToneMapping, neutral: THREE.NeutralToneMapping }[QS.get('tm') ?? 'neutral']; }
-const sky = nightSky(scene); sky.sky.material.depthWrite = !HQ; sky.clouds.forEach(c => c.visible = false); sky.moon.visible = false;
+const HI = himmel(scene), SU = HI.u;
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0x8aa070, 1.2); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2e0, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0003; sun.shadow.normalBias = .12; sun.shadow.radius = 2.5; scene.add(sun, sun.target);
 const rim = rimLight(scene);
@@ -35,47 +36,26 @@ const FILL = new THREE.PointLight(0xfff4e8, 0, 0, 1.3); scene.add(FILL);
 let SUNV = V(-95, 120, 85); function sh(p0, s = 30) { const q = 2 * s / 2048 * 4, p = V(Math.round(p0.x / q) * q, Math.round(p0.y / q) * q, Math.round(p0.z / q) * q); const c = sun.shadow.camera; Object.assign(c, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 900 }); c.updateProjectionMatrix(); sun.target.position.copy(p); sun.position.copy(p).add(SUNV); rim.target.position.copy(p); rim.position.copy(p).add(V(70, 45, -100)); }
 const OLF = HQ ? 0 : 1; const OC = 3 * SS * OLF, OS = 2.2 * SS * OLF, OP = 1.8 * SS * OLF;
 const M2U = 3.95;
-const NUBEN = await cloudLayer({ n: 34, y: 300, r: 900, size: [150, 300], opacity: .9 }); scene.add(NUBEN.group); ocultarEnAO(ao, () => NUBEN.sprites);
-const ENV = await loadEnv(renderer, ['snowy_park_01', 'winter_evening', 'qwantani_night_puresky', 'qwantani_sunset_puresky', 'fireplace', 'comfy_cafe']);
-const ENVK = { day: ENV.snowy_park_01, cold: ENV.winter_evening, eve: ENV.qwantani_sunset_puresky, night: ENV.qwantani_night_puresky, room: ENV.fireplace, cafe: ENV.comfy_cafe };
+const ENV = await loadEnv(renderer, ['cobblestone_street_night', 'autumn_park', 'qwantani_sunset_puresky', 'fireplace', 'comfy_cafe', 'german_town_street']);
+const ENVK = { day: ENV.autumn_park, cold: ENV.german_town_street, eve: ENV.qwantani_sunset_puresky, night: ENV.cobblestone_street_night, room: ENV.fireplace, cafe: ENV.comfy_cafe };
 const setEnv = (k, i = .42) => { if (!HQ) return; scene.environment = ENVK[k] || ENVK.day; scene.environmentIntensity = i; };
-const AVG = {"clay_plaster": [0.1697, 0.1019, 0.0452], "stone_wall_04": [0.1698, 0.145, 0.126], "white_bricks": [0.2724, 0.2233, 0.157], "grey_roof_tiles": [0.1221, 0.109, 0.0737], "cobblestone_square": [0.2285, 0.1985, 0.1415], "patterned_cobblestone": [0.0835, 0.072, 0.0576], "gravel_road": [0.1918, 0.0985, 0.0511], "velour_velvet": [0.4205, 0.0267, 0.0621], "cobblestone_floor_08": [0.2956, 0.2689, 0.225], "leafy_grass": [0.3111, 0.2292, 0.101], "yellow_plaster": [0.2594, 0.1883, 0.0744], "rock_wall_08": [0.0847, 0.0712, 0.0568], "marble_tiles": [0.2646, 0.2224, 0.1699], "mossy_cobblestone": [0.1941, 0.1548, 0.0837], "square_pavers": [0.1048, 0.0454, 0.0336], "weathered_planks": [0.0804, 0.0571, 0.0435], "wood_table": [0.1273, 0.0517, 0.0216], "floral_jacquard": [0.0533, 0.0513, 0.06], "painted_plaster_wall": [0.4064, 0.3654, 0.3508], "herringbone_parquet": [0.2926, 0.1623, 0.0746], "red_slate_roof_tiles_01": [0.3197, 0.2811, 0.1587], "clay_roof_tiles": [0.1063, 0.0346, 0.0119], "white_stucco": [0.6842, 0.6517, 0.629], "mossy_rock": [0.1561, 0.1499, 0.0975], "thatch_roof_angled":[0.0910,0.0809,0.0682], "medieval_red_brick":[0.2254,0.1297,0.0848], "medieval_wood":[0.1798,0.1442,0.1133], "old_wood_floor":[0.0947,0.0663,0.0487], "wood_plank_wall":[0.0562,0.0330,0.0262], "park_dirt":[0.1931,0.1296,0.0472], "forest_ground_04":[0.1467,0.1029,0.0586], "snow_02":[0.3785,0.3779,0.3891], "sparse_grass":[0.0797,0.0477,0.0078], "grey_plaster":[0.2645,0.2416,0.1788], "bark_brown_01":[0.1805,0.1192,0.0427], "wood_shutter":[0.1881,0.0680,0.0191], "knitted_fleece":[0.0910,0.0707,0.0498], "kitchen_wood":[0.1632,0.1125,0.0690], "gingham_check":[.35,.2,.2]};
-const pm_ = async (n, r, c, o = {}) => { const m = await pbrMat(n, r, { ...o }); const t = new THREE.Color(c), a = AVG[n]; m.color.setRGB(Math.min(6, t.r / a[0]), Math.min(6, t.g / a[1]), Math.min(6, t.b / a[2])); return m; };
-const M = { stein: await pm_('stone_wall_04', 1, 0xa39a8c), ziegel: await pm_('medieval_red_brick', 1, 0xb8604a), tuer: await pm_('kitchen_wood', 1, 0x7a4a2a), schnee: await pm_('snow_02', 60, 0xdfe8f6) };
-const rep_ = (t, n) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n, n); return t; };
-const XM = { brick: [await pbrMat('red_brick', 3, { color: 0xd8b0a0 }), await pbrMat('medieval_red_brick', 3, { color: 0xe0b8a8 })], plaster: [0xf2c95a, 0x6ab8d8, 0xf08a70, 0x9ad080, 0xe0a0c8, 0xf4ece0].map(c => mat(c, { roughness: .85 })), stone: mat(0xa8a49c, { roughness: .85 }), roof: mat(0xffffff, { map: rep_(snowT(), 3), roughness: .9 }), roofCu: mat(0x7ab0a0, { roughness: .6, metalness: .3 }), cobble: await pbrMat('cobblestone_square', 30, { color: 0xdfe6f0 }), pavers: await pbrMat('square_pavers', 12, { color: 0xe8eef6 }) };
-const KUX = 4000, ARX = 6000, RTX = 8000, TZ = -14;
-const ST = await marktplatz(scene, 0, XM); ST.GL.visible = false; ST.BU.g.visible = false; ST.ST.forEach(s => s.visible = false); (ST.BR.g || ST.BR).visible = false; ST.plaza.material = XM.cobble; ST.g.children[0].material = mat(0xffffff, { map: rep_(snowT(), 160), roughness: .92 });
-ST.g.traverse(o => { if (o.userData?.leaves) o.parent.visible = false; });
-ST.BENCH = []; ST.g.children.forEach(o => { if (o.isGroup && Math.abs(o.position.x) < 60) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(V()); if (s.y < 6 && s.y > 1 && Math.max(s.x, s.z) < 9) ST.BENCH.push(o); } }); ST.g.traverse(o => { if (o.isMesh && o.geometry.type === 'TorusGeometry' && o.geometry.parameters.arc < 6 && o.position.y > 8) { let q = o; while (q.parent && q.parent !== ST.g) q = q.parent; if (q !== ST.RH.g) o.visible = false; } });
-const WINT = new THREE.Group(); ST.g.add(WINT); [[-50, 0], [52, -16], [-56, 30], [56, 34], [-30, -50], [31, -52]].forEach(([x, z], i) => tanne(WINT, x, z, 1.6, 40 + i, { deco: true }));
-for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, z = 50 - (i >> 1) * 5.6; const d = sphere(1, SNOW, WINT, s * 58.6, 0, z, 12, 8); d.scale.set(2 + (i % 3), .9 + (i % 2) * .4, 2.2); }
-for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1; const d = sphere(1, SNOW, WINT, s * (16.5 + (i % 3)), 0, TZ + 2 - (i >> 1) * 5, 14, 9); d.scale.set(2.6, 1 + (i % 3) * .4, 3.2); }
-{ const t = canvasTex(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); const r = RNG(12); for (let i = 0; i < 260; i++) { const x = r() * w, y = r() * h, rr = 8 + r() * 46; const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.6, 'rgba(245,248,255,.7)'); g.addColorStop(1, 'rgba(245,248,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 8); const pm = new THREE.Mesh(new THREE.PlaneGeometry(150, 170), new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2 })); pm.rotation.x = -PI / 2; pm.position.set(0, .05, -8); pm.receiveShadow = true; pm.userData.noAO = true; WINT.add(pm); }
-const BAUM = grosserBaum(ST.g, -35, -24); BAUM.BALLS.forEach((b, i) => { b.m.material.color.setHex([0xe02030, 0xf2b82a, 0x2a7ae0, 0xe02030, 0xf4f4f4][i % 5]); });
-const SCHNEE = schneemann(ST.g, -25, 8), GLUE = gluehweinStand(ST.g, 34, 14, -PI / 2 - .5), LEBK = lebkuchenStand(ST.g, 41, -8, -PI / 2 - .2);
-const TR = tresor(ST.g, 0, TZ, M), AR = archiv(scene, ARX, M), KU = omaKueche(scene, KUX), RT = rathausTuer(scene, RTX, M);
-scene.traverse(o => { if (o.isMesh && o.material?.isMeshPhysicalMaterial && o.material.color?.getHex() === 0x2a4058) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .42; o.material.depthWrite = false; } });
-boxUV(TR.g, new Map([[M.stein, 7]])); boxUV(AR.g, new Map([[M.stein, 7]])); boxUV(RT.g, new Map([[M.stein, 7], [M.ziegel, 6]]));
-const SETS = { ST: ST.g, AR: AR.g, KU: KU.g, RT: RT.g }; for (const k in SETS) SETS[k].updateMatrixWorld(true);
+const ST = gasse(scene), SP = spielplatz(scene), VS = versteck(scene), HM = K2.haus1(scene), ZI = K2.zimmer(scene), SH = K2.schule(scene), TH = K2.turnhalle(scene), GT = K2.garten(scene), OM = K2.salon(scene), PA = K2.tischP(scene);
+const LITWIN = [WINM, WINM2];
+const SETS = { ST: ST.g, SP: SP.g, VS: VS.g, HM: HM.g, ZI: ZI.g, SH: SH.g, TH: TH.g, GT: GT.g, OM: OM.g, PA: PA.g }; for (const k in SETS) SETS[k].updateMatrixWorld(true);
 // ---------- reparto ----------
-const bo = makeBo(scene), du = makeDu(scene), duz = makeDuZ(scene), mama = makeMama(scene), oma = makeOma(scene), knolle = makeKnolle(scene), mayor = makeMayor(scene);
-kitFace(bo, 'hero'); kitFace(du, 'kid'); kitFace(duz, 'kid'); kitFace(mama, 'girl'); kitFace(oma, 'girl'); kitFace(knolle, 'plain'); kitFace(mayor, 'mustache');
-const KIDS = Array.from({ length: 20 }, (_, i) => makeKind(scene, i)); KIDS.forEach((c, i) => kitFace(c, ['kid', 'hero', 'girl', 'kid', 'plain', 'girl'][i % 6]));
-const ELT = Array.from({ length: 12 }, (_, i) => makeElter(scene, i)); ELT.forEach((c, i) => kitFace(c, ['plain', 'girl', 'mustache', 'girl', 'plain', 'girl'][i % 6]));
-[KIDS[0], KIDS[1], KIDS[3], KIDS[4], KIDS[6], KIDS[7], KIDS[9], ELT[0], ELT[2], ELT[4], bo].forEach(c => bart(c)); const BART = [bo, KIDS[0], KIDS[1], KIDS[3], KIDS[4], KIDS[6], KIDS[7], KIDS[9], ELT[0], ELT[2], ELT[4]];
-const VOLK = KIDS.flatMap((c, i) => i < 12 ? [c, ELT[i]] : [c]); const CR = VOLK, MAIN = [bo, du, duz, mama, oma, knolle, mayor], POOL = [...MAIN, ...KIDS, ...ELT];
+const till = makeTill(scene), tillK = makeTill(scene, .5, 7102), tillM = makeTill(scene, .68, 7103), frieda = makeFrieda(scene), mama = makeMama(scene), oskar = makeOskar(scene), nele = makeNele(scene), jonas = makeJonas(scene), papa = makeSucher(scene, 0), such = makeSucher(scene, 1), such2 = makeSucher(scene, 2); bartP(papa);
+for (const [c, f] of [[till, 'hero'], [tillK, 'kid'], [tillM, 'kid'], [frieda, 'girl'], [mama, 'girl'], [oskar, 'hero'], [nele, 'girl'], [jonas, 'hero'], [papa, 'plain'], [such, 'plain'], [such2, 'plain']]) kitFace(c, f);
+const KIDS = Array.from({ length: 12 }, (_, i) => makeKind(scene, i)); KIDS.forEach((c, i) => kitFace(c, ['kid', 'hero', 'girl', 'kid', 'girl', 'plain'][i % 6]));
+const ELT = Array.from({ length: 6 }, (_, i) => makeElter(scene, i)); ELT.forEach((c, i) => kitFace(c, ['girl', 'plain'][i % 2]));
+[[till, 0xe8a02a], [oskar, 0x2a3a5a], [nele, 0xf2c83a], [KIDS[0], 0x3a8ad8], [KIDS[3], 0xe8503a], [KIDS[5], 0x4aa85a], [KIDS[8], 0x9a5ac8]].forEach(([c, k]) => ranzen(c, k));
+const SUCHER = [papa, such, such2], VOLK = KIDS, CR = VOLK, MAIN = [till, tillK, tillM, frieda, mama, oskar, nele, jonas, papa, such, such2], POOL = [...MAIN, ...KIDS, ...ELT];
 const BLOBT = canvasTex(128, 128, (c, w, h) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.5, 'rgba(0,0,0,.26)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
 POOL.forEach(c => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ map: BLOBT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); b.rotation.x = -Math.PI / 2; b.position.y = .06; b.renderOrder = 1; c.root.add(b); c.blob = b; });
 // ---------- atrezo ----------
 const PROPS = [];
 function P_(o) { if (!o.parent) scene.add(o); PROPS.push(o); return o; }
-const ZI7 = P_(ziffer(null, 7, 0xffe23a, 0xe8501a)), Z202 = [['2', 0xff2f5e, 0xb8103a], ['0', 0x16c95a, 0x0b7a38], ['2', 0x1f86ff, 0x0d4bb8]].map(([n, a, b]) => P_(ziffer(null, n, a, b))), Z6 = P_(ziffer(null, 6, 0xa44dff, 0x6a1fc0)), TV = P_(tv(null)), TURM = turm(null), RAH = rahmen(null), _tg = P_(TURM.g), _rg = P_(RAH.g), KNL = P_(knopf(null, 'like')), KNF = P_(knopf(null, 'folg')), KNK = P_(knopf(null, 'komm')), PORT = P_(portal(null)), KAL = P_(kalender(null)), STIFT = P_(stift(null)), HAND = Array.from({ length: 4 }, () => P_(handy(null)));
-const SCH = Array.from({ length: 26 }, (_, i) => P_(schuessel(null, i))), KA = Array.from({ length: 64 }, (_, i) => P_(karte(null, i % 14))), KSAL = P_(karte(null, 14)), KDU = P_(karte(null, 15)), KEKS = P_(keksdose(scene));
-const TELLER = P_((() => { const g = G(null); cyl(1.5, 1.1, .2, mat(0xffffff, { roughness: .2 }), 36, g, 0, .1, 0); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .25 + (i % 4) * .22; const n = new THREE.Mesh(new THREE.TorusGeometry(.42 - (i % 3) * .06, .07, 8, 22), mat(0xf4d06a, { roughness: .5 })); n.rotation.x = PI / 2 + (i % 3 - 1) * .3; n.position.set(Math.cos(a) * r, .28 + i * .035, Math.sin(a) * r); g.add(n); } sphere(.5, mat(0xc8281a, { roughness: .35 }), g, 0, .6, 0, 18, 12).scale.y = .6; for (const [x, z] of [[.3, .2], [-.3, .15], [0, -.3]]) sphere(.26, mat(0x6a3218, { roughness: .6 }), g, x, .85, z, 14, 10); return shade(g); })());
-const LEERK = P_(karte(null, 16));
-const SOCKEL = P_((() => { const g = G(null); cyl(1.5, 1.9, 1, M.stein, 40, g, 0, .5, 0); cyl(1.1, 1.3, 2, M.stein, 40, g, 0, 2, 0); cyl(1.5, 1.3, .5, gold, 40, g, 0, 3.2, 0); return shade(g); })());
-const HAUFEN = P_((() => { const g = G(null); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = Math.sqrt(i) * .8; const s = sphere(1, SNOW, g, Math.cos(a) * r, .2, Math.sin(a) * r, 16, 10); s.scale.set(1.9, 1.5 - r * .3, 1.8); } return shade(g); })());
+const LAT = SUCHER.map(() => P_(K2.laterneH(null))), LATX = P_(K2.laterneH(null)), MASKE = P_(K2.maske(null)), SEITE = P_(K2.seite(null)), SEITEK = P_(K2.seite(null, 1.5, 2.1)), AUSF = P_(K2.ausflug(null)), KARTE = P_(K2.karteG(null)), ZEUG = P_(K2.zeugnis(null)), DBUCH = P_(K2.dienstbuch(null)), BUCH = P_(K2.buchOffen(null)), TONNE = P_(tonne(null)), PFANN = P_(K2.pfannkuchen(null)), SCHERB = P_(K2.scherben(null)), POKALE = [0, 1, 2].map(() => P_(K2.pokal(null))), ZEIT = [0, 1, 2].map(() => P_(K2.zeitung(null))), KIST = [P_(K2.kiste(null, 1, 'TILL', 1)), P_(K2.kiste(null, 1, 'TILL')), P_(K2.kiste(null, 1, 'TILL'))], ZAHN = P_(K2.zahnbuerste(null)), MESSER = P_(K2.messer(null)), KART = P_(K2.kartoffeln(null)), PUZ = P_(K2.puzzle(null)), EIS = P_(K2.eis(null)), HUHN = [0, 1, 2].map(i => P_(K2.huhn(null, [0xf4ead8, 0xb8743a, 0xf4ead8][i]))), KLEID = Array.from({ length: 5 }, (_, i) => P_((() => { const g = G(null); for (let k = 0; k < 3; k++) box(2.2, .34, 1.7, mat([0x1f7f78, 0xe8a82a, 0xf4ecd8, 0x34558c, 0xc8443a][(i + k) % 5], { roughness: 1 }), .14, g, 0, .2 + k * .34, 0); return shade(g); })()));
+[...LAT, LATX].forEach(l => l.traverse(o => { if (o.isMesh) o.castShadow = false; }));
 const CONF = Array.from({ length: 90 }, (_, i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .45), new THREE.MeshBasicMaterial({ color: [0xffd23f, 0xffffff, 0xd8202a, 0x6a2a9a, 0xff4a8a, 0x2a6ad8][i % 6], side: THREE.DoubleSide })); scene.add(p); return P_(p); });
 const PUFFT = canvasTex(128, 128, (c, w, h) => { const r = RNG(3); for (let i = 0; i < 9; i++) { const x = w * (.32 + r() * .36), y = h * (.32 + r() * .36), rr = w * (.16 + r() * .16); const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); } });
 const DUST = Array.from({ length: 24 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFFT, color: 0xe8dcc8, transparent: true, depthWrite: false })); s.userData.noAO = true; return P_(s); });
@@ -85,6 +65,10 @@ const SWEAT = Array.from({ length: 3 }, () => P_(sphere(.16, mat(0x9fd8ff, { rou
 const TEAR = Array.from({ length: 4 }, () => P_(sphere(.14, mat(0x9fd8ff, { roughness: .05, transparent: true, opacity: .9 }), scene, 0, 0, 0, 10, 8)));
 const ROCKS = Array.from({ length: 14 }, (_, i) => P_(new THREE.Mesh(new THREE.DodecahedronGeometry(.6 + (i % 3) * .4, 0), mat(0xc4baa8, { roughness: .85, flatShading: true }))));
 const LAMP = new THREE.PointLight(0xffbe82, 0, 50, 1.5); scene.add(LAMP);
+const ROT = [0, 1].map(() => { const l = new THREE.PointLight(0xff3a1c, 0, 46, 1.5); scene.add(l); return l; });   // luz roja de farola; siempre en escena (no recompila)
+// hojas al viento
+const BLATT = (() => { const s = new THREE.Shape(); s.moveTo(0, -.3); s.quadraticCurveTo(.26, 0, 0, .34); s.quadraticCurveTo(-.26, 0, 0, -.3); const m = new THREE.InstancedMesh(new THREE.ShapeGeometry(s, 4), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .8 }), 46); const C = new THREE.Color(); for (let i = 0; i < 46; i++) m.setColorAt(i, C.setHex([0xd86a1e, 0xe89a24, 0xb8421a, 0xd8b02a][i % 4])); m.frustumCulled = false; m.userData.noAO = true; m.castShadow = false; scene.add(m); return P_(m); })(); const _bd = new THREE.Object3D();
+let LAUBK = 0; function blaetter(T, c, k) { if (!k) return; BLATT.visible = true; const n = Math.round(46 * Math.min(1, k)); BLATT.count = n; for (let i = 0; i < n; i++) { const r = RNG(i * 17 + 3); r(); const sp = 1.6 + r() * 1.8, y = 16 - ((T * sp + r() * 18) % 18), x = (r() - .5) * 34 + Math.sin(T * 1.3 + i) * 1.8 + ((T * 1.7 + r() * 20) % 20 - 10) * .6, z = (r() - .5) * 30; _bd.position.set(c.x + x, Math.max(.12, y), c.z + z); _bd.rotation.set(T * (1 + r() * 2) + i, T * (1.4 + r()) + i * 2, i); _bd.scale.setScalar(.8 + r() * .5); _bd.updateMatrix(); BLATT.setMatrixAt(i, _bd.matrix); } BLATT.instanceMatrix.needsUpdate = true; }
 // niebla baja a la deriva
 const NEBT = canvasTex(256, 256, (c, w, h) => { const r = RNG(9); for (let i = 0; i < 16; i++) { const x = w * (.26 + r() * .48), y = h * (.36 + r() * .28), rr = w * (.12 + r() * .16); const g = c.createRadialGradient(x, y, 0, x, y, rr); g.addColorStop(0, 'rgba(255,255,255,.26)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); } });
 const NEB = Array.from({ length: 44 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: NEBT, transparent: true, depthWrite: false, fog: false })); s.userData.noAO = true; return P_(s); });
@@ -92,30 +76,30 @@ function nebel(L, c, r, o = {}) { const n = o.n ?? 26; NEB.forEach((s, i) => { i
 let NCOL = [.8, .85, .95]; const nebelFade = () => NEB.forEach(s => { if (!s.visible) return; const d = camera.position.distanceTo(s.position); s.material.opacity = s.userData.op * clamp((d - 7) / 12); });
 
 // ---------- ambiente ----------
-const AIR = aire(scene, 700); const FLIES = aire(scene, 900); const BIRDS = bandada(scene, 9);
-function setSky(top, mid, hor) { const u = sky.sky.material.uniforms; u.top.value.setRGB(...top); u.mid.value.setRGB(...mid); u.hor.value.setRGB(...hor); }
-let MODE = 'day', BIRDSON = 0, FLYK = 0, SNOWK = 0;
+const BIRDS = bandada(scene, 9);
+const cielo = (top, mid, hor, o = {}) => { SU.top.value.setRGB(...top); SU.mid.value.setRGB(...mid); SU.hor.value.setRGB(...hor); SU.cloud.value = o.cloud ?? .5; SU.starK.value = o.star ?? 0; SU.moonK.value = o.moon ?? 0; SU.sunK.value = o.sunK ?? 1; SU.sunCol.value.setRGB(...(o.sc ?? [1, .97, .9])); SU.dunkel.value.setRGB(...(o.dk ?? [.5, .58, .72])); SU.sunDir.value.copy(SUNV).normalize(); };
+const mond = (x = -160, y = 330, z = -900, r = .05) => { SU.moonDir.value.set(x, y, z).normalize(); SU.mR.value = r; };
+let _M0; let MODE = 'day', BIRDSON = 0, SNOWK = 0;
 const winLit = k => LITWIN.forEach(m => m.emissiveIntensity = k);
-// día de invierno despejado: azul intenso, sol bajo dorado, nieve limpia
-function day(o = {}) { MODE = 'day'; NUBEN.group.visible = true; SUNV = V(...(o.sun ?? [-80, 105, 110])); renderer.toneMappingExposure = o.exp ?? .98; setSky([.1, .36, .82], [.36, .64, .94], [.92, .93, .92]); sky.moon.visible = false; sky.sky.material.uniforms.cloud.value = .7; sky.sky.material.uniforms.starK.value = 0;
-  hemi.intensity = .9; hemi.color.setRGB(.8, .9, 1); hemi.groundColor.setRGB(.66, .68, .76); sun.intensity = 2.7; sun.color.setRGB(1, .88, .7); rim.intensity = 1.8; rim.color.setRGB(1, .94, .84);
-  scene.fog.color.setRGB(.78, .86, .95); scene.fog.density = o.fog ?? .0016; bloom.strength = .16; bloom.threshold = .9; FILL.intensity = o.fill ?? 0; setEnv('day', .45); winLit(.2); BIRDSON = 1; FLYK = 0; SNOWK = o.snow ?? .35; }
-// hora dorada → violeta, ventanas encendidas
-function dusk(o = {}) { day(o); MODE = 'dusk'; SUNV = V(...(o.sun ?? [-100, 60, 90])); sun.color.setRGB(1, .62, .36); sun.intensity = 2.8; setSky([.12, .14, .44], [.62, .36, .6], [1, .62, .36]); sky.sky.material.uniforms.cloud.value = .6; hemi.color.setRGB(.74, .72, 1); hemi.groundColor.setRGB(.56, .46, .56); hemi.intensity = .9; scene.fog.color.setRGB(.74, .54, .6); rim.color.setRGB(1, .6, .4); rim.intensity = 2.4; renderer.toneMappingExposure = 1.06; bloom.strength = .26; setEnv('eve', .45); winLit(1.3); BIRDSON = 0; }
-// noche: azul profundo con luna, faroles y ventanas cálidas
-function night(fill = 30, o = {}) { MODE = 'night'; NUBEN.group.visible = false; SUNV = V(...(o.sun ?? [-70, 120, 80])); renderer.toneMappingExposure = o.exp ?? 1.2; setSky([.02, .05, .2], [.07, .14, .38], [.26, .3, .54]); sky.sky.material.uniforms.cloud.value = 0; sky.sky.material.uniforms.starK.value = 1; sky.moon.visible = o.moon !== false; sky.moon.position.set(...(o.mp ?? [-300, 620, -1500]));
-  hemi.intensity = 1.0; hemi.color.setRGB(.56, .68, 1); hemi.groundColor.setRGB(.34, .38, .54); sun.intensity = 1.7; sun.color.setRGB(.64, .76, 1); rim.intensity = 2.4; rim.color.setRGB(1, .78, .52);
-  scene.fog.color.setRGB(.1, .14, .3); scene.fog.density = o.fog ?? .002; bloom.strength = .36; bloom.threshold = .78; FILL.intensity = fill; FILL.color.setRGB(1, .88, .72); BIRDSON = 0; setEnv('night', .42); winLit(1.9); FLYK = 0; SNOWK = o.snow ?? .6; }
-// amanecer de 2027: rosa y oro
-function morgen(o = {}) { day(o); SUNV = V(...(o.sun ?? [-105, 58, 90])); setSky([.2, .4, .78], [.76, .66, .82], [1, .8, .62]); sun.color.setRGB(1, .76, .54); sun.intensity = 2.7; hemi.color.setRGB(.8, .84, 1); scene.fog.color.setRGB(.9, .8, .82); setEnv('cold', .5); winLit(.8); BIRDSON = 0; SNOWK = o.snow ?? .6; }
-function innen(o = {}) { MODE = 'in'; NUBEN.group.visible = false; sky.moon.visible = false; scene.fog.density = .0002; BIRDSON = 0; FLYK = 0; SNOWK = 0; SUNV = V(...(o.sun ?? [-60, 110, 90])); renderer.toneMappingExposure = o.exp ?? 1.06; hemi.intensity = o.h ?? .8; hemi.color.setRGB(...(o.hc ?? [1, .94, .86])); hemi.groundColor.setRGB(.5, .4, .34); sun.intensity = o.s ?? 1.4; sun.color.setRGB(1, .9, .76); rim.intensity = 1.2; rim.color.setRGB(1, .84, .6); FILL.intensity = o.fill ?? 30; FILL.color.setRGB(1, .9, .76); bloom.strength = .26; bloom.threshold = .84; setEnv(o.env ?? 'room', .5); winLit(1); }
+// día de otoño: sol dorado lateral, sombras largas, cielo azul con cúmulos
+function day(o = {}) { MODE = 'day'; HI.sky.visible = true; SUNV = V(...(o.sun ?? [-85, 100, 95])); renderer.toneMappingExposure = o.exp ?? 1.08; cielo([.055, .23, .6], [.24, .5, .84], [.74, .83, .9], { cloud: o.cloud ?? .55, sunK: .8 });
+  hemi.intensity = .7; hemi.color.setRGB(.74, .86, 1); hemi.groundColor.setRGB(.5, .42, .3); sun.intensity = 3.5; sun.color.setRGB(1, .87, .66); rim.intensity = 1.3; rim.color.setRGB(1, .88, .68);
+  scene.fog.color.setRGB(.7, .78, .85); scene.fog.density = o.fog ?? .0011; FILL.intensity = o.fill ?? 0; setEnv('day', .4); winLit(.1); LAMPM.emissiveIntensity = .15; rotlicht(0); BIRDSON = 1; LAUBK = o.laub ?? .6; }
+function dusk(o = {}) { day(o); MODE = 'dusk'; SUNV = V(...(o.sun ?? [-100, 58, 80])); sun.color.setRGB(1, .56, .28); sun.intensity = 3.4; cielo([.07, .09, .3], [.42, .24, .42], [1, .5, .22], { cloud: o.cloud ?? .7, sc: [1, .6, .36], dk: [.26, .19, .36], sunK: .7, star: .25 }); hemi.color.setRGB(.66, .62, 1); hemi.groundColor.setRGB(.46, .34, .36); hemi.intensity = .85; scene.fog.color.setRGB(.6, .38, .38); rim.color.setRGB(1, .5, .3); rim.intensity = 2; renderer.toneMappingExposure = o.exp ?? 1.12; setEnv('eve', .4); winLit(.9); LAMPM.emissiveIntensity = 1; BIRDSON = 0; }
+// noche del juego: luna fría y nítida, sombras azules; el rojo sale solo de las farolas (charcos de luz), sin halos
+function night(fill = 20, o = {}) { MODE = 'night'; HI.sky.visible = true; const rk = o.rot ?? 1; SUNV = V(...(o.sun ?? [-70, 110, 70])); renderer.toneMappingExposure = o.exp ?? 1.32; cielo([.008, .02, .075], [.025, .06, .17], [.09, .12, .24], { cloud: o.cloud ?? .42, star: 1, moon: 1, sc: [.4, .47, .66], dk: [.035, .05, .11], sunK: 0 });
+  hemi.intensity = .95; hemi.color.setRGB(.42, .56, 1); hemi.groundColor.setRGB(.2, .2, .3); sun.intensity = 2.5; sun.color.setRGB(.56, .7, 1); rim.intensity = 2.2; rim.color.setRGB(lerp(.6, 1, rk), lerp(.7, .26, rk), lerp(1, .16, rk));
+  scene.fog.color.setRGB(.055, .075, .16); scene.fog.density = o.fog ?? .0034; FILL.intensity = fill; FILL.color.setRGB(1, .88, .78); setEnv('night', .4); winLit(.95); LAMPM.emissiveIntensity = 1.1; rotlicht(rk); BIRDSON = 0; LAUBK = o.laub ?? .5; }
+function morgen(o = {}) { day({ sun: [-105, 66, 80], ...o }); cielo([.1, .27, .62], [.44, .55, .78], [1, .78, .56], { cloud: o.cloud ?? .6, sc: [1, .86, .7], dk: [.5, .5, .66], sunK: .8 }); sun.color.setRGB(1, .78, .52); hemi.color.setRGB(.8, .84, 1); scene.fog.color.setRGB(.84, .74, .66); scene.fog.density = o.fog ?? .0018; setEnv('cold', .4); winLit(.4); }
+function innen(o = {}) { MODE = 'in'; scene.fog.density = .0001; BIRDSON = 0; LAUBK = 0; rotlicht(o.rot ?? 0); SNOWK = 0; SUNV = V(...(o.sun ?? [-60, 110, 90])); renderer.toneMappingExposure = o.exp ?? 1.06; hemi.intensity = o.h ?? .8; hemi.color.setRGB(...(o.hc ?? [1, .94, .86])); hemi.groundColor.setRGB(.5, .4, .34); sun.intensity = o.s ?? 1.4; sun.color.setRGB(1, .9, .76); rim.intensity = 1.2; rim.color.setRGB(1, .84, .6); FILL.intensity = o.fill ?? 30; FILL.color.setRGB(1, .9, .76); setEnv(o.env ?? 'room', .5); winLit(1); }
 function hideAll() {
   for (const c of POOL) { c.root.visible = false; c.head.visible = true; c.root.rotation.order = 'XYZ'; c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(c.spec.scale || 1); applyPose(c, {}); c.setFace({}); if (c.root.parent !== scene) { c.root.parent.remove(c.root); scene.add(c.root); } c.blob.visible = true; }
   for (const p of PROPS) { p.visible = false; p.rotation.order = 'XYZ'; p.rotation.set(0, 0, 0); p.scale.setScalar(1); if (p.parent !== scene) { p.parent.remove(p); scene.add(p); } }
-  for (const c of BART) c.props.bart.visible = false; TR.set({}); TR.g.visible = TR.T.SB.visible = true; ST.g.position.set(0, 0, 0); ST.g.rotation.y = 0; ST.BENCH.forEach(b => { b.visible = true; }); BAUM.g.visible = SCHNEE.visible = GLUE.visible = LEBK.visible = true; TR.EW.visible = true; AR.set({}); AR.PO.visible = true; RT.ring(0); RT.luk(0); kartGlow(.22); ZI7.position.set(0, 0, 0); KNL.druck(0); KNF.druck(0); KNK.druck(0); KNF.PLUS.visible = true; KNF.OK.visible = false; KAL.B.forEach(b => { b.rotation.x = 0; }); RAH.voll(20); TURM.wieg(0, 0); LAMP.intensity = 0; SNOWK = 0; ST.H && 0;
+  for (const c of SUCHER) { c.props.mask.visible = true; c.props.kap.visible = true; c.props.haar.visible = false; attach(c.props.mask, c.head, [0, .66, .56], [0, 0, 0], .92); c.props.saum.forEach((k, j) => { const a = k.userData.a; k.rotation.order = 'YXZ'; k.rotation.set(-.1 - Math.sin(NOWT * 2.6 + j) * .03, a, 0); }); } for (const c of POOL) if (c.props.ranzen) c.props.ranzen.visible = false;
+  ST.T.zeit(8, 0); ST.T.licht(.1); SP.zu(0); VS.zu(0); VS.FW.visible = false; VS.OUT.visible = false; HM.tuer(0); OM.tuer(0); OM.pendel(0); TONNE.userData.deckel(0); SEITE.zeig(); SEITEK.zeig(); LAMP.intensity = 0; LAMP.color.setHex(0xffb468); LAMP.distance = 50; ROT.forEach(l => { l.intensity = 0; l.color.setHex(0xff3a1c); }); SNOWK = 0; LAUBK = 0; K2.fensterlicht('nacht');
   for (const k in SETS) SETS[k].visible = false; FX2D.length = 0; SPARK.count = 0;
   FILL.color.setRGB(1, .96, .91); sun.color.setRGB(1, .95, .86); grade.uniforms.vig.value = .4; grade.uniforms.flash.value = 0; grade.uniforms.lift.value = 0; grade.uniforms.sat.value = 1.22; grade.uniforms.sharp.value = .5; grade.uniforms.sepia.value = 0; DARK = 0; TINT = null; GRAY = 0; BIRDSON = 0; SHAKE = 0; DOF = 1; day(); }
-let DARK = 0, TINT = null, SHAKE = 0, GRAY = 0; const FX2D = [];
+let DARK = 0, TINT = null, SHAKE = 0, GRAY = 0; const FX2D = []; let NOWT = 0;
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 function put(ch, x, y, z, ry = 0) { ch.root.visible = true; ch.root.position.set(x, y, z); ch.root.rotation.set(0, ry, 0); return ch; }
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
@@ -248,8 +232,7 @@ function aura(L, c, col, n = 40, r0 = 1.5, seed = 3) { let k = SPARK.count; cons
 function rocks(L, c, t0, n = 10, s = 1) { ROCKS.forEach((m, i) => { if (i >= n) return; const r = RNG(i * 7 + 2), t = L.lt - t0; if (t < 0 || t > 1.6) return; const a = r() * 6.283, v = (5 + r() * 6) * s; let y = c.y + (6 + r() * 5) * t - 14 * t * t; if (y < .4) y = .4;
   show(m, c.x + Math.cos(a) * v * t, y, c.z + Math.sin(a) * v * t, t * 6 + i, s * (.6 + r() * .6)); }); }
 // gotas de baba del slime
-function goo(L, c, t0, n = 12) { GOO.forEach((m, i) => { if (i >= n) return; const r = RNG(i * 5 + 1), t = L.lt - t0; if (t < 0 || t > 1.2) return; const a = r() * 6.283, v = 4 + r() * 4; let y = c.y + 1 + (5 + r() * 3) * t - 12 * t * t; if (y < .3) y = .3; show(m, c.x + Math.cos(a) * v * t, y, c.z + Math.sin(a) * v * t, 0, .6 + r() * .6); }); }
-const KEY = /^(2027|2026|gerade|rechtzeitig|Dezember|Video|niemand|Ende|Freunde|nicht|Mama|vergessen|Silvester|Mitternacht|Jahr|Tresor|bleibt|früh|gelöscht|jeder|Kommentar|dich|erinnert|Bürgermeister|Quatsch|nichts|alle|ihn|Rathaus|klingeln|Nachbar|Wort|Kartoffelsalat|Schüssel|Neunzehntausend|Woche|sofort|Like|Folg|kommentier|drinstehst|Buchstaben|Emoji|Abendessen|keiner|finden|Zeitreisender|siehst|Hallo)$/;
+const KEY = /^(Verstecken|Mama|verraten|Leben|gefunden|acht|Laternen|rot|Sucher|Elf|Piratenschiff|roten|Gummistiefeln|Gummistiefel|Papiertonne|Papa|Maske|Junge|zweite|Laterne|Leer|Sicher|Frieda|weg|Kisten|Fußballpokale|ausgeräumt|Zahnbürste|Oskar|achtzehn|Drei|Versteck|Till|Namen|Nele|Turnhalle|Dienstbuch|Adressen|Standuhr|Hühnerstall|Gewächshaus|Adresse|Gartenlaube|Brandt|Spielplatz|eingekreist|Datum|Abholen|Reihe|mitnehmen|Bruder|nie|Liste|niemals|Unterschrift|Zeugnis|Katrin|Gleiches|Hause|Kartoffeln|Seite|Messer|nickte|holen|Möglichkeiten|du|Schwester)$/;
 const CAPS = WORDS.map(w => { const t = w[2].replace(/[„“"”.,:…–?!]/g, '').replace(/^-|-$/g, '').trim(); return { t: w[0], txt: t, key: KEY.test(t) }; }).filter(w => w.txt);
 function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T) cur = w; else break; } if (!cur) return;
   const f = (T - cur.t) * FPS, s = f < 1 ? .2 : f < 2 ? 1.12 : 1, size = H * .046 * (cur.key ? 1.35 : 1), c = octx;
@@ -277,8 +260,8 @@ const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return
 let COVER = null;
 function renderShot(i, T, tr, a) {
   const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1 };
-  hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); NUBEN.update(T); s.fn(L); while (POST.length) POST.shift()(); nebelFade(); blink && blink(T); PORT.upd(T);
-  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .45; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .3); const hell = MODE === 'day' || MODE === 'dusk'; bloom.strength = hell ? .13 : Math.max(bloom.strength, .22); bloom.threshold = hell ? .96 : .8; ao.enabled = QS.get('ao') !== '0'; DOF = 1; }
+  NOWT = T; hideAll(); SHAKE = 0; BAD_.length = 0; updFlags(T); SU.t.value = T; mond(); s.fn(L); while (POST.length) POST.shift()(); nebelFade();
+  if (HQ) { renderer.toneMappingExposure *= +(QS.get('exp') ?? .85); grade.uniforms.sat.value = +(QS.get('sat') ?? 1.2); grade.uniforms.sharp.value = .62; grade.uniforms.vig.value = Math.min(grade.uniforms.vig.value, .32); bloom.enabled = false; }
   if (GRAY) grade.uniforms.sat.value = GRAY;
   if (s.zoom === 'slow') { const e = easeIn(L.k); grade.uniforms.vig.value = lerp(grade.uniforms.vig.value, .8, e); camera.fov *= lerp(1, .86, e); }
   if (s.zoom === 'punch') { const e = clamp(lt / .18); camera.fov *= lerp(.72, 1, easeOut(e));  tempo(L, .8 * (1 - lt / .22)); }
@@ -291,10 +274,10 @@ function renderShot(i, T, tr, a) {
   if (tr === 'F') grade.uniforms.flash.value = Math.max(grade.uniforms.flash.value, a * .95);
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir); const ctr = camera.position.clone().addScaledVector(dir, 14);
   FILL.position.copy(camera.position).add(V(0, 3, 0)).addScaledVector(dir, 2);
-  if (SNOWK) { AIR.update(T, ctr, 'nieve', SNOWK); FLIES.update(T, ctr.clone().addScaledVector(dir, 16), 'nieve', SNOWK); } else { AIR.update(T, ctr, 'polvo', .3); FLIES.update(T, ctr, 'luciernagas', 0); }
+  blaetter(T, ctr, LAUBK);
   if (BIRDS.update) BIRDS.update(T, camera.position.clone().addScaledVector(dir, 60).add(V(0, 25, 0)), (MODE === 'day') && BIRDSON ? 1 : 0);
-  sun.castShadow = sun.intensity >= .45; sky.sky.position.copy(camera.position);
-  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = HQ && QS.get('dof') !== '0'; }
+  sun.castShadow = sun.intensity >= .45; HI.sky.position.copy(camera.position);
+  { const fd = camera.position.distanceTo(CAMT); bokeh.uniforms.focus.value = fd; bokeh.uniforms.aperture.value = DOF * .0022 * clamp((26 - fd) / 14); bokeh.enabled = false; }
   composer.render(); BLUR = 0;
 }
 let BLUR = 0;
@@ -317,6 +300,6 @@ function renderAt(T) {
   for (const f of FX2D) f(octx); for (const b of BAD_) drawBadge(b); caption(T);
 }
 window.renderAt = renderAt; window.DUR = DUR; window.FPS = FPS; window.CUES = CUES; window.SHOTS = S.map(s => [s.t0, s.t1, s.tr, s.zoom]); window.__ready = true;
-window.DBG = { THREE, scene, camera, renderer, TR, AR, bo };
+window.DBG = { THREE, scene, camera, renderer, SETS, till };
 // ---------- portadas (1080×1920; lo importante entre y = 240 y 1680) ----------
 //@@COVER@@

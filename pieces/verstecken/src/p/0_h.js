@@ -1,18 +1,40 @@
-// ===== ayudas de TRESOR =====
+// ===== ayudas de VERSTECKEN =====
+const at_ = X => (x, z, y = 0) => V(X + x, y, z); const S_ = at_(SPX), V_ = at_(VSX), H_ = at_(HMX), Z_ = at_(ZIX), C_ = at_(SHX), T_ = at_(THX), J_ = at_(GTX), O_ = at_(OMX), P0_ = at_(PAX);
+const TAG = { day, dusk, night, morgen }; const licht = (m, o) => m === 'night' ? night(o.fill ?? 26, o) : TAG[m]({ fill: 14, ...o });
+const rotL = (i, x, y, z, k = 75) => { ROT[i].position.set(x, y, z); ROT[i].intensity = k; };
+// calle: cx,cz = centro de la acción
+const st = (m, o = {}) => { use('ST'); licht(m, o); const c = o.c ?? V(0, 0, 0); if (m === 'night') { ST.T.licht(.75); const L6 = [47, 24, 1, -22, -45, -68].map((z, i) => [z, i % 2 ? -1 : 1]).sort((a, b) => Math.abs(a[0] - c.z) - Math.abs(b[0] - c.z)); L6.slice(0, 2).forEach(([z, s], i) => rotL(i, s * 9.6, 8.6, z)); } sh(c, o.sh ?? 34); };
+const sp = (m, o = {}) => { use('SP'); licht(m, o); if (m === 'night') { rotL(0, SPX - 14, 8.6, 14); rotL(1, SPX + 16, 8.6, 12); } SP.SW.forEach((q, i) => { q.rotation.x = Math.sin(NOWT * 1.5 + i) * .14; }); sh(o.c ?? S_(0, 8), o.sh ?? 36); };
+// escondite por dentro; o.vorn = se ve la pared con la escotilla (cámara mira hacia fuera)
+const vs = (o = {}) => { use('VS'); if (o.vorn) { night(o.fill ?? 12, { moon: false, laub: 0, ...o }); VS.FW.visible = VS.OUT.visible = true; rotL(0, VSX - 7, 8.4, 19, 80); } else { innen({ h: .55, s: o.s ?? .7, fill: o.fill ?? 14, hc: [1, .84, .7], exp: 1.12, ...o }); if (o.rot) rotL(0, VSX + 2, 4, 9, o.rot); } LAMP.position.set(VSX + 2.4, 3.4, -.6); LAMP.intensity = o.lamp ?? 26; LAMP.color.setHex(0xffc080); sh(V_(0, 0), 14); };
+const hm = (o = {}) => { use('HM'); innen({ h: .95, s: 1.3, fill: 24, exp: 1.04, hc: [1, .97, .92], ...o }); K2.fensterlicht(o.f ?? 'nacht'); LAMP.position.set(HMX + (o.lx ?? 5.4), 8.2, o.lz ?? -1); LAMP.intensity = o.lamp ?? 80; LAMP.color.setHex(0xffe0b8); sh(o.c ?? H_(0, -3), o.sh ?? 26); };
+const zi = (o = {}) => { use('ZI'); innen({ h: .75, s: 1, fill: 18, hc: [.86, .9, 1], exp: 1.05, ...o }); K2.fensterlicht(o.f ?? 'nacht'); LAMP.position.set(ZIX, 8.6, 1); LAMP.intensity = o.lamp ?? 80; LAMP.color.setHex(0xffe4c0); sh(Z_(0, -2), 22); };
+const sc = (o = {}) => { use('SH'); licht(o.m ?? 'morgen', { sun: [-50, 120, 80], ...o }); sh(o.c ?? C_(0, 0), o.sh ?? 32); };
+const th = (o = {}) => { use('TH'); licht(o.m ?? 'day', { sun: [-60, 110, 90], ...o }); sh(o.c ?? T_(-6, 0), o.sh ?? 26); };
+const gt = (o = {}) => { use('GT'); licht(o.m ?? 'day', o); sh(o.c ?? J_(0, 0), o.sh ?? 30); };
+const om = (o = {}) => { use('OM'); innen({ h: .95, s: 1.3, fill: 24, exp: 1.05, hc: [1, .97, .92], ...o }); K2.fensterlicht(o.f ?? 'abend'); LAMP.position.set(OMX + (o.lx ?? 0), 8, -1); LAMP.intensity = o.lamp ?? 80; LAMP.color.setHex(0xffe0b8); OM.pendel(Math.sin(NOWT * 4.5) * .2); sh(O_(0, -4), 22); };
+// página sobre la mesa: centro (fila) y luz
+const pa = (o = {}) => { use('PA'); innen({ h: .8, s: 1.5, fill: 0, exp: 1.02, sun: [-60, 90, 40], ...o }); LAMP.position.set(PAX - 7, 9, -4); LAMP.intensity = 60; LAMP.color.setHex(0xffe8cc); show(SEITE, PAX, .05, 0).rotation.set(-Math.PI / 2, 0, o.rz ?? -.04); SEITE.zeig(o.z ?? {}); sh(P0_(0, 0), 14); };
+const YP = [330, 510, 690, 870, 1050].map(y => (y - 700) / 100);   // z de cada fila de la página en PA
+// Sucher: abrigo con vuelo al andar; linterna en la mano; o.mask 'on' | 'off' (en la otra mano) | 'up'
+const saum = (c, v = 0, i = 0) => c.props.saum.forEach((k, j) => { const a = k.userData.a, f = Math.cos(a); k.rotation.set(-.1 - v * (.16 + Math.max(0, -f) * .32) - Math.sin(NOWT * 9 + j * .8 + i) * .13 * v, a, 0); });
+const LICHTM = () => { LAMP.color.setHex(0xffb050); LAMP.distance = 34; };
+const lat = (c, n = 0, side = 'R', k = 34, off = 0) => POST.push(() => { const m = handW(c, side); const g = [...LAT, LATX][n]; show(g, m.x, m.y - .85, m.z, c.root.rotation.y, 1.35); g.rotation.x = Math.sin(NOWT * 5 + n) * .1; if (k && !off) { LICHTM(); LAMP.position.set(m.x + Math.sin(c.root.rotation.y) * .8, m.y - 1.2, m.z + Math.cos(c.root.rotation.y) * .8); LAMP.intensity = k; } });
+const LP = { lean: .1, aRx: 1.25, aRz: .12, aRe: .35, aLx: .15, aLz: .1, aLe: .3 };
+const maskOff = (c, side = 'L') => { c.props.mask.visible = false; if (side) POST.push(() => { const m = handW(c, side); show(MASKE, m.x, m.y - .3, m.z, c.root.rotation.y + .3, 1.05); }); };
+const kapOff = c => { c.props.kap.visible = false; c.props.haar.visible = true; };
+// el Sucher anda: de p0 a p1 (V) en todo el plano
+const geht = (c, L, p0, p1, i = 0, ex = {}, v = 1) => { const p = p0.clone().lerp(p1, L.k); put(c, p.x, p.y + Math.abs(Math.sin(L.T * 9 + i)) * .1, p.z, Math.atan2(p1.x - p0.x, p1.z - p0.z)); actuar(c, 0, [[0, gehP(L.T, i, ex)]], { T: L.T }); if (c.props.saum) saum(c, v, i); return c; };
+const rennt = (c, L, p0, p1, i = 0, ex = {}, e = 'worried') => { const p = p0.clone().lerp(p1, L.k); put(c, p.x, p.y + Math.abs(Math.sin(L.T * 13 + i)) * .3, p.z, Math.atan2(p1.x - p0.x, p1.z - p0.z)); actuar(c, 0, [[0, lauP(L.T, i, ex)]], { T: L.T }); cara(c, L.T + i, { expr: e, mouth: 'o' }); return c; };
+const HOCK = { crouch: 1.0, lLx: 1.75, lRx: 1.6, lLk: 2.0, lRk: 1.9, lean: .3, aLx: 1.0, aRx: 1.0, aLz: -.3, aRz: -.3, aLe: 1.3, aRe: 1.3 };   // en cuclillas abrazando las rodillas
+const hockt = (c, L, x, y, z, ry, ex = {}, e = 'worried', em) => { put(c, x, y, z, ry); actuar(c, 0, [[0, { ...HOCK, ...ex }]], { T: L.T, weight: false }); cara(c, L.T, { expr: e, mouth: em }); return c; };
+// sentado en el suelo del escondite
+const boden_ = (c, L, x, z, ry, ex = {}, e = 'worried', em) => { sit(c, x, .1 + .1, z, ry, L, { lLx: 1.45, lRx: 1.45, lLk: .5, lRk: .7, aLx: .7, aRx: .7, aLz: -.1, aRz: -.1, aLe: .7, aRe: .7, ...ex }); cara(c, L.T, { expr: e, mouth: em }); return c; };
+const cx = (X, a, b, k, e) => { const q = [...a], r = [...b]; q[0] += X; q[3] += X; r[0] += X; r[3] += X; cm(q, r, k, e); };   // cámara en coordenadas del escenario
 const RN = s => { const r = RNG(s * 7919 + 131); r(); r(); r(); return r; };
-const TAG = { day, dusk, night, morgen };
-const VP = (x, z, y = 0) => V(x, y, TZ + z), AP = (x, z, y = 0) => V(ARX + x, y, z), KP = (x, z, y = 0) => V(KUX + x, y, z), RP = (x, z, y = 0) => V(RTX + x, y, z);
-// plaza: hora m, estado de la puerta v (ver tresor().set)
-// ort: gira y desplaza el pueblo bajo los actores → otro fondo con las mismas coordenadas [x, z del pueblo, dirección de la vista]
-const ORT = { baum: [-19, -3, -16, -21], glue: [18, 24, 16, -8], haus: [-28, 22, -1, -.12], sued: [2, 24, .1, 1], markt: [20, 6, 20, -13], rat: [-24, -36, .1, -1] };
-const pl = (m, v, o = {}) => { use('ST'); if (o.ort) { TR.g.visible = false; if (o.ort === 'baum') { SCHNEE.visible = false; ST.BENCH.forEach(b => { b.visible = false; }); } const [x, z, dx, dz] = ORT[o.ort], a = Math.atan2(dx, -dz); ST.g.rotation.y = a; ST.g.position.set(-(x * Math.cos(a) + z * Math.sin(a)), 0, 11 - (-x * Math.sin(a) + z * Math.cos(a))); } m === 'night' ? night(o.fill ?? 30, o) : TAG[m]({ fill: 26, ...o }); TR.set(v || {}); sh(o.c ?? V(0, 0, TZ + 8), o.sh ?? 34); };
-const ar = (o = {}) => { use('AR'); innen({ h: .55, s: .9, fill: 34, hc: [.9, .9, 1], ...o }); AR.set(o); if (o.po === false) AR.PO.visible = false; sh(V(ARX, 0, o.z ?? 0), o.sh ?? 30); };
-const ku = (o = {}) => { use('KU'); innen({ h: 1, s: .5, fill: 40, exp: 1, ...o }); sh(V(KUX, 0, 0), 26); };
-const rt = (m = 'day', o = {}) => { use('RT'); m === 'night' ? night(o.fill ?? 34, o) : TAG[m]({ fill: 26, ...o }); if (sky.moon.visible) sky.moon.position.x += RTX; sh(V(RTX, 0, 4), o.sh ?? 26); };
 const A = (c, L, p, e) => { actuar(c, 0, [[0, p]], { T: L.T }); if (e) cara(c, L.T, typeof e === 'string' ? { expr: e } : e); return c; };
 const AA = (c, L, seq, e) => { actuar(c, L.lt, seq, { T: L.T }); if (e) cara(c, L.T, typeof e === 'string' ? { expr: e } : e); return c; };
 const handW = (c, s = 'R') => { c.root.updateMatrixWorld(true); return (s === 'L' ? c.aL : c.aR).hand.getWorldPosition(V(0, 0, 0)); };
-// objeto llevado delante con las dos manos: se coloca en el punto medio entre las manos, mirando como el personaje
 const trag = (o, c, d = [0, .3, .2], s = 1, ry = 0) => POST.push(() => { const m = handW(c, 'R').add(handW(c, 'L')).multiplyScalar(.5), a = c.root.rotation.y; show(o, m.x + Math.sin(a) * d[2] + Math.cos(a) * d[0], m.y + d[1], m.z + Math.cos(a) * d[2] - Math.sin(a) * d[0], a + ry, s); });
 const inR = (o, c, d = [0, .3, .2], s = 1, side = 'R', ry = 0) => POST.push(() => { const m = handW(c, side), a = c.root.rotation.y; show(o, m.x + Math.sin(a) * d[2] + Math.cos(a) * d[0], m.y + d[1], m.z + Math.cos(a) * d[2] - Math.sin(a) * d[0], a + ry, s); });
 const TRAG = { aLx: 1.15, aRx: 1.15, aLz: -.12, aRz: -.12, aLe: .7, aRe: .7 }, HOCHK = { aLx: 2.5, aRx: 2.5, aLz: -.1, aRz: -.1, aLe: .5, aRe: .5 };
@@ -28,28 +50,8 @@ const rand = (L, k, r = .5) => { const b = Math.pow(Math.max(0, Math.sin(L.T * 7
 const stampf = (L, ts, k = 1.6) => { for (const t of ts) { const d = L.lt - t; if (d >= 0 && d < .24) SHAKE = Math.max(SHAKE, k * (1 - d / .24)); } };
 const seg = (L, a, b, e = easeInOut) => e(clamp((L.lt - a) / (b - a)));
 const volk = (L, cx, cz, n, r0, r1, mode, o = {}) => crowdAt(L, cx, cz, n, r0, r1, o.seed ?? 5, { mode, list: VOLK, gap: 1, ...o });
-const zahlen = (x, y, z, s = 1, o = {}) => { [-15, -5, 5].forEach((d, i) => show(Z202[i], x + d * s, y, z, 0, s)); if (o.sechs) show(Z6, x + 15 * s, y, z, 0, s); if (o.sieben) show(ZI7, x + 15 * s, y, z, 0, s); };
-const boden = (L, y = 0) => y;
-const FWC = [0xffd23f, 0xff3a4a, 0x4aff7a, 0x4ac8ff, 0xff7aff, 0xffffff];
-const fw = (L, bs) => bs.forEach(([t, x, y, z, s = 1, c = 0], i) => sparks(L, V(x, y, z), t, { n: 110, v: 17 * s, g: 3, dur: 1.9, s: 1.1 * s, col: FWC[c % 6], seed: i + 3 }));
-// el propio vídeo en el televisor
-const VID = new Image(); await new Promise(r => { VID.onload = VID.onerror = r; VID.src = './src/video.jpg'; });
-const tvBild = k => TV.S.set(k, (c, w, h) => { if (VID.width) { const s = Math.max(w / VID.width, h / VID.height); c.drawImage(VID, (w - VID.width * s) / 2, (h - VID.height * s) / 2, VID.width * s, VID.height * s); } else { c.fillStyle = '#6ab8f0'; c.fillRect(0, 0, w, h); } c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(0, h - 22, w, 22); c.fillStyle = '#ff2a4a'; c.fillRect(0, h - 22, w * .3, 22); });
-
-// ---------- golpes de efecto ----------
-// onda de choque: anillo que se expande por el suelo
 const WELLE = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(.86, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.userData.nosh = m.userData.noAO = true; const g = P_(new THREE.Group()); m.rotation.x = -PI / 2; g.add(m); g.M = m; return g; });
 const ring = (L, c, t0, o = {}) => { const t = (L.lt - t0) / (o.dur ?? .45); if (t <= 0 || t >= 1) return; const w = WELLE.find(g => !g.visible); if (!w) return; show(w, c.x, c.y + .12, c.z, 0, .5 + easeOut(t) * (o.r ?? 10)); w.M.material.color.setHex(o.col ?? 0xffffff); w.M.material.opacity = (1 - t) * (o.a ?? .8); };
-// nieve que salta en pedazos
 const spritz = (L, c, t0, o = {}) => sparks(L, c, t0, { n: 130, v: 11, s: .25, up: 9, g: 13, dur: .85, col: 0xf4f9ff, seed: 12, ...o });
-// líneas de velocidad hacia el centro
 const tempo = (L, a = 1, cy = .45) => { if (a <= .02) return; const r = RNG(Math.floor(L.T * 30) + 3); FX2D.push(c => { c.save(); c.translate(W / 2, H * cy); c.fillStyle = `rgba(255,255,255,${(.5 * a).toFixed(3)})`; for (let i = 0; i < 34; i++) { const g = r() * 6.283, r0 = W * (.62 + r() * .3), w = .006 + r() * .012; c.beginPath(); c.moveTo(Math.cos(g) * r0, Math.sin(g) * r0); c.lineTo(Math.cos(g - w) * H, Math.sin(g - w) * H); c.lineTo(Math.cos(g + w) * H, Math.sin(g + w) * H); c.fill(); } c.restore(); }); };
-// rayos de luz que salen de un punto (la cámara abierta)
-const strahl = (L, p, a = 1, col = '255,214,120') => { if (a <= .02) return; FX2D.unshift(c => { const [x, y, z] = proj(p); if (z >= 1) return; c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x, y); c.rotate(L.T * .25); for (let i = 0; i < 13; i++) { const w = .05 + .05 * Math.sin(i * 2.7 + L.T * 3), g = c.createRadialGradient(0, 0, 60, 0, 0, H * .62); g.addColorStop(0, `rgba(${col},${(.3 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`); c.rotate(6.283 / 13); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(H * .7, -H * w); c.lineTo(H * .7, H * w); c.fill(); } c.restore(); }); };
-// alarma: luz roja giratoria delante de la puerta + pulso rojo en los bordes
-const alarmR = (L, a = 1) => { const b = .5 + .5 * Math.sin(L.T * 19); LAMP.color.setHex(0xff2414); LAMP.intensity = (30 + 105 * b) * a; LAMP.position.set(Math.sin(L.T * 9) * 7, 13, TZ + 5); FX2D.unshift(c => { const g = c.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .45, H * .68); g.addColorStop(0, 'rgba(255,20,20,0)'); g.addColorStop(1, `rgba(255,16,16,${(.36 * a * b).toFixed(3)})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }); };
 const blitz = (L, t0, a = .5) => { const t = L.lt - t0; if (t >= 0 && t < .12) grade.uniforms.flash.value = Math.max(grade.uniforms.flash.value, a * (1 - t / .12)); };
-const ALARM = L => ({ lamp: 1, txt: 'SCHLIESST!', blink: Math.sin(L.T * 24) > 0 ? 1 : .25 });
-// lawine: un montón de nieve cae del tejado sobre (x, z)
-const lawine = (L, x, z, t0, s = .7, y0 = 15) => { const t = L.lt - t0; if (t < 0) return 0; const q = clamp(t / .2), k = q < 1 ? 1 : 1 - .2 * Math.exp(-(t - .2) * 12) * Math.cos((t - .2) * 40); show(HAUFEN, x, (1 - easeIn(q)) * y0, z, 0, s).scale.y = s * k; if (q >= 1) { dust(V(x, .5, z + 1), t0 + .2, L.lt, 20, 1.1); spritz(L, V(x, 1.5, z + 1), t0 + .2); } return q; };
-const renn = (L, list, o = {}) => list.forEach(([c, x, z, k], i) => { const zz = z - L.lt * (o.v ?? 13); put(c, x * (1 - L.k * .12), hop(L, i, 14, .4), zz, PI); A(c, L, lauP(L.T, i, { aRx: 2.8, aLx: 2.6 }), 'shock'); if (k !== undefined) trag(KA[k], c, [0, .8, 0], .8, PI); });
