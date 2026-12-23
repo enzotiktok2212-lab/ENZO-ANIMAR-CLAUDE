@@ -12,3 +12,4 @@
 4. Física nueva: el 7 gigante que cae y aplasta la nieve, personaje lanzado por los aires, torre de comentarios que se mece, cuencos que se apilan.
 5. Reparto nuevo: guardián de la llave, mamá, vecino, tú (el espectador), viajeros de 2027 y comentaristas con barba de un año.
 6. Fuegos artificiales y campanario a medianoche; portal del tiempo.
+- 23-12-2026: 84 planos revisados al 14, 50 y 86 %; comparado con `pfeifer`; mezcla con 392 efectos y 10 campanitas; portadas y `tiktok.md` listos. Render repartido en 10 tramos de 219 fotogramas (`claude/tresor-render-1…9` + local).
