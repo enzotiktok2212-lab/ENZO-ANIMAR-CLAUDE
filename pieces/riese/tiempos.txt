@@ -1,0 +1,71 @@
+  1    0.00-   1.94  0:In@0.00 1:dieser@0.15 2:Stadt@0.38 3:hat@0.71 4:jedes@0.94 5:Kind@1.18 6:einen@1.42 7:Riesen.@1.64
+  2    2.05-   3.23  0:Nur@2.05 1:meiner@2.21 2:will@2.45 3:mich@2.63 4:nicht@2.73 5:ansehen.@2.89
+  3    3.36-   5.14  0:Seit@3.36 1:ich@3.56 2:geboren@3.66 3:bin,@3.96 4:dreht@4.30 5:er@4.42 6:mir@4.50 7:den@4.58 8:Rücken@4.70 9:zu.@4.90
+  4    5.22-   8.90  0:Die@5.22 1:anderen@5.32 2:Riesen@5.54 3:schauen@5.90 4:ihr@6.20 5:Kind@6.36 6:den@6.58 7:ganzen@6.78 8:Tag@7.06 9:an@7.32 10:und@7.56 11:tun@7.68 12:alles,@7.86 13:was@8.38 14:es@8.50 15:sagt.@8.62
+  5    9.06-  12.29  0:Der@9.06 1:Riese@9.19 2:meiner@9.43 3:Nachbarin@9.59 4:trägt@10.13 5:sie@10.39 6:jeden@10.51 7:Morgen@10.75 8:auf@11.01 9:der@11.21 10:Hand@11.31 11:zum@11.45 12:Fußballtraining.@11.61
+  6   12.35-  13.41  0:Meiner@12.35 1:bewegt@12.63 2:sich@12.89 3:nicht@13.01 4:mal.@13.19
+  7   13.52-  14.94  0:Deshalb@13.52 1:steht@13.82 2:er@14.06 3:auf@14.18 4:dem@14.32 5:letzten@14.40 6:Platz.@14.62
+  8   15.16-  17.20  0:Platz@15.16 1:dreihundertzwölf@15.36 2:von@15.98 3:dreihundertzwölf.@16.28
+  9   17.20-  19.12  0:Ich@17.20 1:heiße@17.34 2:Emil,@17.58 3:und@17.78 4:ich@18.06 5:habe@18.16 6:wirklich@18.26 7:alles@18.56 8:versucht.@18.74
+ 10   19.34-  20.20  0:Ich@19.34 1:habe@19.42 2:ihn@19.56 3:angeschrien.@19.68
+ 11   20.25-  21.49  0:Ich@20.25 1:habe@20.39 2:ihm@20.51 3:Trompete@20.63 4:vorgespielt.@20.99
+ 12   21.65-  23.39  0:Ich@21.65 1:habe@21.79 2:ihn@21.91 3:sogar@22.05 4:mit@22.19 5:einem@22.35 6:Laubbläser@22.49 7:gekitzelt.@22.97
+ 13   23.62-  24.06  0:Nichts.@23.62
+ 14   24.06-  27.23  0:Trotzdem@24.06 1:setze@24.43 2:ich@24.65 3:mich@24.79 4:jeden@24.87 5:Abend@25.09 6:auf@25.33 7:seinen@25.49 8:Fuß@25.65 9:und@25.91 10:erzähle@26.15 11:ihm@26.55 12:von@26.65 13:meinem@26.79 14:Tag.@26.95
+ 15   27.40-  28.10  0:Denn@27.40 1:er@27.46 2:ist@27.56 3:mein@27.68 4:Riese.@27.82
+ 16   28.30-  29.92  0:Seinen@28.30 1:Hinterkopf@28.58 2:kenne@29.12 3:ich@29.30 4:auswendig.@29.42
+ 17   30.02-  31.28  0:Aber@30.02 1:sein@30.10 2:Gesicht@30.26 3:habe@30.48 4:ich@30.66 5:noch@30.76 6:nie@30.86 7:gesehen.@31.00
+ 18   31.44-  33.24  0:Auf@31.44 1:Platz@31.58 2:eins@31.74 3:steht@32.04 4:der@32.26 5:Riese@32.42 6:von@32.64 7:Magnus.@32.84
+ 19   33.40-  34.44  0:Er@33.40 1:ist@33.52 2:aus@33.66 3:purem@33.80 4:Gold.@34.22
+ 20   34.65-  36.94  0:Magnus@34.65 1:schnippt@35.05 2:nur@35.34 3:mit@35.46 4:den@35.56 5:Fingern,@35.68 6:und@35.98 7:er@36.22 8:gehorcht@36.32 9:sofort.@36.62
+ 21   37.15-  38.35  0:Und@37.15 1:genau@37.27 2:das@37.49 3:ist@37.67 4:gefährlich.@37.85
+ 22   38.42-  39.31  0:Denn@38.42 1:hier@38.55 2:gilt@38.75 3:eine@38.93 4:Regel:@39.09
+ 23   39.44-  41.38  0:Verliert@39.44 1:dein@39.80 2:Riese@39.86 3:einen@40.08 4:Kampf,@40.24 5:muss@40.78 6:er@40.86 7:in@40.98 8:den@41.06 9:Nebel.@41.16
+ 24   41.38-  42.49  0:Weit@41.38 1:hinter@41.54 2:den@41.93 3:Leuchtturm.@42.07
+ 25   42.62-  43.62  0:Und@42.62 1:von@42.68 2:dort@42.80 3:ist@42.92 4:noch@43.06 5:keiner@43.18 6:zurückgekommen.@43.42
+ 26   44.13-  46.33  0:Neun@44.13 1:Riesen@44.41 2:hat@44.71 3:Magnus@44.97 4:schon@45.39 5:in@45.53 6:den@45.65 7:Nebel@45.75 8:geschickt.@46.01
+ 27   46.53-  47.93  0:Und@46.53 1:gestern@46.65 2:zeigte@47.05 3:er@47.47 4:auf@47.59 5:meinen.@47.73
+ 28   48.14-  49.22  0:„Der@48.14 1:da@48.28 2:steht@48.42 3:mir@48.60 4:in@48.80 5:der@48.88 6:Sonne.“@48.98
+ 29   49.37-  50.19  0:Dann@49.37 1:schnippte@49.53 2:er.@49.99
+ 30   50.19-  54.18  0:Der@50.19 1:goldene@50.44 2:Riese@50.76 3:schlug@51.02 4:ihm@51.28 5:so@51.40 6:hart@51.60 7:in@51.80 8:den@51.88 9:Rücken,@51.96 10:dass@52.36 11:in@52.44 12:meiner@52.56 13:ganzen@52.70 14:Straße@52.92 15:die@53.28 16:Fenster@53.46 17:zersprangen.@53.76
+ 31   54.29-  55.31  0:Aber@54.29 1:meiner@54.47 2:fiel@54.73 3:nicht@54.93 4:um.@55.13
+ 32   55.46-  56.50  0:Und@55.46 1:er@55.56 2:drehte@55.64 3:sich@55.88 4:auch@56.02 5:nicht@56.18 6:um.@56.32
+ 33   56.60-  59.34  0:Er@56.60 1:stemmte@56.72 2:nur@56.98 3:die@57.14 4:Füße@57.28 5:in@57.56 6:den@57.68 7:Boden@57.76 8:und@57.98 9:starrte@58.26 10:weiter@58.62 11:in@58.80 12:den@58.98 13:Nebel.@59.08
+ 34   59.43-  60.13  0:Noch@59.43 1:ein@59.65 2:Schlag!@59.79
+ 35   60.34-  61.40  0:Diesmal@60.34 1:sank@60.62 2:er@60.80 3:auf@60.90 4:ein@61.02 5:Knie.@61.14
+ 36   61.58-  62.78  0:Aber@61.58 1:den@61.70 2:Blick@61.84 3:senkte@62.02 4:er@62.42 5:nicht.@62.58
+ 37   63.04-  63.58  0:Magnus@63.04 1:lachte.@63.32
+ 38   63.74-  64.70  0:„Der@63.74 1:hat@63.88 2:dich@64.01 3:nicht@64.14 4:mal@64.26 5:lieb!“@64.40
+ 39   64.75-  65.53  0:Und@64.75 1:das@64.87 2:Schlimmste@65.01 3:war:@65.33
+ 40   65.71-  67.19  0:Genau@65.71 1:das@65.93 2:hatte@66.17 3:ich@66.35 4:mich@66.45 5:auch@66.53 6:immer@66.71 7:gefragt.@66.87
+ 41   67.46-  68.26  0:Trotzdem@67.46 1:rannte@67.74 2:ich@68.00 3:los.@68.10
+ 42   68.50-  70.74  0:Ich@68.50 1:stellte@68.60 2:mich@68.88 3:zwischen@68.96 4:die@69.16 5:beiden@69.34 6:und@69.54 7:breitete@69.76 8:die@70.14 9:Arme@70.32 10:aus.@70.50
+ 43   70.93-  72.35  0:Die@70.93 1:goldene@71.03 2:Faust@71.31 3:kam@71.57 4:schon@71.71 5:auf@71.85 6:mich@71.97 7:runter.@72.09
+ 44   72.51-  73.37  0:Ich@72.51 1:kniff@72.61 2:die@72.81 3:Augen@72.93 4:zu.@73.13
+ 45   73.47-  73.65  0:„Bitte.@73.47
+ 46   73.88-  74.34  0:Dreh@73.88 1:dich@74.06 2:um.@74.16
+ 47   74.50-  75.22  0:Nur@74.50 1:ein@74.59 2:einziges@74.69 3:Mal.“@74.97
+ 48   75.22-  76.28  0:Dann@75.22 1:machte@75.44 2:ich@75.72 3:die@75.76 4:Augen@75.84 5:auf.@76.02
+ 49   76.38-  77.67  0:Über@76.38 1:mir@76.55 2:war@76.77 3:eine@76.95 4:riesige@77.09 5:Hand.@77.45
+ 50   77.81-  78.95  0:So@77.81 1:groß@78.05 2:wie@78.29 3:eine@78.43 4:Hauswand.@78.57
+ 51   79.27-  80.75  0:Mein@79.27 1:Riese@79.41 2:hatte@79.67 3:den@79.83 4:Schlag@79.99 5:abgefangen!@80.31
+ 52   80.96-  81.62  0:Dann@80.96 1:schlug@81.04 2:er@81.24 3:zurück.@81.34
+ 53   81.78-  82.48  0:Ein@81.78 1:einziges@81.86 2:Mal.@82.24
+ 54   82.65-  85.37  0:Und@82.65 1:der@82.69 2:goldene@82.83 3:Riese@83.13 4:hüpfte@83.45 5:über@83.77 6:das@83.91 7:Hafenwasser@84.07 8:wie@84.51 9:ein@84.65 10:flacher@84.79 11:Stein.@85.01
+ 55   85.49-  86.67  0:Und@85.49 1:da@85.59 2:sah@85.69 3:ich@85.83 4:endlich@85.97 5:sein@86.21 6:Gesicht.@86.45
+ 56   86.97-  87.47  0:Er@86.97 1:hatte@87.07 2:Angst.@87.21
+ 57   87.78-  89.62  0:So@87.78 1:wie@87.94 2:du@88.08 3:guckst,@88.16 4:wenn@88.52 5:eine@88.52 6:Spinne@88.70 7:an@88.98 8:deiner@89.10 9:Wand@89.28 10:sitzt.@89.40
+ 58   90.08-  92.43  0:Du@90.08 1:schaust@90.19 2:nur@90.42 3:kurz@90.58 4:weg,@90.69 5:und@91.17 6:plötzlich@91.21 7:ist@91.49 8:sie@91.69 9:nicht@91.89 10:mehr@92.03 11:da.@92.23
+ 59   92.66-  93.62  0:Da@92.66 1:verstand@92.78 2:ich@93.28 3:es.@93.46
+ 60   93.76-  94.74  0:Er@93.76 1:hatte@93.90 2:mich@94.04 3:nie@94.16 4:ignoriert.@94.30
+ 61   94.88-  96.99  0:Er@94.88 1:hatte@95.01 2:mein@95.15 3:ganzes@95.27 4:Leben@95.63 5:lang@95.83 6:etwas@96.01 7:da@96.23 8:draußen@96.37 9:bewacht.@96.65
+ 62   97.08-  99.03  0:Und@97.08 1:ich@97.21 2:hatte@97.31 3:ihn@97.45 4:gerade@97.57 5:dazu@97.77 6:gebracht,@98.07 7:wegzuschauen.@98.53
+ 63   99.19- 101.29  0:So@99.19 1:schnell@99.37 2:er@99.59 3:konnte,@99.73 4:drehte@100.19 5:er@100.37 6:sich@100.49 7:zurück@100.61 8:zum@100.85 9:Nebel.@101.05
+ 64  101.29- 102.90  0:Dann@101.29 1:drehte@101.60 2:sich@101.86 3:der@102.00 4:nächste@102.12 5:Riese@102.40 6:um.@102.72
+ 65  103.05- 103.59  0:Und@103.05 1:noch@103.13 2:einer.@103.35
+ 66  103.86- 106.32  0:Bis@103.86 1:alle@103.94 2:Riesen@104.18 3:der@104.44 4:Stadt@104.56 5:ihren@104.74 6:Kindern@104.98 7:den@105.32 8:Rücken@105.48 9:zudrehten.@105.70
+ 67  106.32- 108.99  0:Und@106.32 1:dann,@106.42 2:ganz@106.87 3:weit@106.99 4:draußen@107.19 5:im@107.41 6:Nebel,@107.61 7:schnippte@108.01 8:etwas@108.27 9:mit@108.41 10:den@108.59 11:Fingern.@108.69
+ 68  109.10- 110.80  0:Im@109.10 1:Hafen@109.20 2:stand@109.56 3:der@109.72 4:goldene@109.86 5:Riese@110.18 6:wieder@110.44 7:auf.@110.56
+ 69  111.00- 111.90  0:Ich@111.00 1:schaute@111.12 2:zu@111.40 3:Magnus.@111.52
+ 70  112.05- 113.25  0:Aber@112.05 1:der@112.19 2:starrte@112.31 3:nur@112.64 4:auf@112.75 5:seine@112.84 6:Hand.@113.00
+ 71  113.40- 114.02  0:„Das@113.40 1:war@113.56 2:ich@113.72 3:nicht.“@113.86
