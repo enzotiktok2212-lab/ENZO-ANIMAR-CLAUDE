@@ -1,6 +1,7 @@
 #!/bin/bash
 # Sesión hija del render: ./tramo.sh N (1..9) → instala three, renderiza su tramo, lo codifica y lo sube a claude/riese-render-N. Idempotente.
 cd "$(dirname "$0")"; N=$1; A=$((405 + (N-1)*338)); B=$((A + 338)); [ $B -gt 3441 ] && B=3441
+[ -e recursos/roblox/hair/index.json ] || git sparse-checkout add plugins/roblox-shorts/skills/roblox-shorts/template
 [ -e node_modules/three ] || npm ci --silent || npm install --silent || exit 1
 ./rango.sh $A $B 4
 n=0; for f in $(seq $A $((B-1))); do [ -f renders/frames/f$(printf %05d $f).jpg ] || n=$((n+1)); done; [ $n -eq 0 ] || { echo "FALTAN $n"; exit 1; }

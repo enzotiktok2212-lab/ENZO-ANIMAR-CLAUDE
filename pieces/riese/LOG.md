@@ -12,3 +12,7 @@
 7. Arreglo de motor: los NaN de sombreado ya no crean rectángulos negros con el bloom.
 
 - 23-12-2026: voz 114,16 s; 3441 fotogramas; mezcla −12,8 LUFS. Render: `./rango.sh A B 4` en 9 sesiones hijas (ramas `claude/riese-render-1…9`) + tramo local; luego `./juntar.sh partes-render` y `./finish.sh`.
+
+## Render (23-12)
+- Portadas y `tiktok.md` hechos. Render: tramos 0-1081, 3 y 5 en local; 4, 6, 7, 8, 9 en sesiones hijas (`tramo.sh N` → rama `claude/riese-render-N`).
+- **Aviso para otras piezas:** el `sparse_checkout_paths` de las hijas debe llevar `pieces/<pieza>`, `recursos` **y** `plugins/roblox-shorts/skills/roblox-shorts/template` (`recursos/roblox` es un enlace a esa carpeta; sin ella el render se queda en 0 fotogramas sin dar error).
