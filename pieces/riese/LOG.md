@@ -12,3 +12,4 @@
 5. Talco que se acumula: ciudad y personajes pasan poco a poco a blanco.
 6. Día soleado y saturado (los dos últimos eran de tono oscuro), con sombras de nubes sobre las colinas.
 7. Cara del gigante con expresiones (alivio, apuro) hecha de tierra, roca y arbustos.
+- 23-12-2026: el usuario pide un guion sin puntos bajos, muy retentivo, con causalidad y un dato interesante o gracioso cada 10–15 s. Guion v3: 11 chistes o datos nuevos (supermercados, hormigas, alquiler de la derecha, pinza, vainilla, bañera…), siembras que se pagan (derecha barata → estadio; viento diario → «solo los pequeños») y causas encadenadas. **Sustituye a la v2**; espera voz.
