@@ -1,9 +1,9 @@
 // ===== ayudas de RIESE =====
 const RN = s => { const r = RNG(s * 7919 + 131); r(); r(); r(); return r; };
 const TAG = { day, gold: gold_, alarm, weiss, stink };
-const SX = { TA: TAX, OM: OMX, BA: BAX, GE: GEX, TF: TFX, HO: HOX, FE: FEX, GI: GIX, FA: FAX, ST: STX, WA: WAX, AU: AUX, KL: KLX };
+const SX = { TA: TAX, OM: OMX, BA: BAX, GE: GEX, TF: TFX, HO: HOX, FE: FEX, GI: GIX, FA: FAX, ST: STX, WA: WAX, AU: AUX, KL: KLX, AN: 0 };
 // escenario + luz + sombras. o: {c: centro de la sombra, sh: radio, w: viento, …luz}
-const FOG = { GI: .00025, FA: .0008, AU: .001, TA: .0014 };
+const FOG = { AN: .00045, GI: .00025, FA: .0008, AU: .001, TA: .0014 };
 const setze = (key, m = 'day', o = {}) => { use(key); if (FOG[key] && o.fog == null) o = { ...o, fog: FOG[key] * (m === 'day' ? 1 : m === 'weiss' ? 2 : 1.5) }; m === 'innen' ? innen(o) : TAG[m](o); const X = SX[key], c = o.c ?? [0, 0, 0]; NUBEN.group.position.x = X; if (o.w != null) WIND.value = o.w; sh(V(X + c[0], c[1], c[2]), o.sh ?? 46); return X; };
 const A = (c, L, p, e) => { actuar(c, 0, [[0, p]], { T: L.T }); if (e) cara(c, L.T, typeof e === 'string' ? { expr: e } : e); return c; };
 const AA = (c, L, seq, e) => { actuar(c, L.lt, seq, { T: L.T }); if (e) cara(c, L.T, typeof e === 'string' ? { expr: e } : e); return c; };
