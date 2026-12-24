@@ -1,9 +1,14 @@
 #!/bin/bash
-# sesión hija del render repartido: ./hijo.sh N A B → fotogramas [A, B) en trozos MP4 a la rama NUEVA claude/bumbum-render-N (sin forzar)
-cd "$(dirname "$0")"; N=$1; A=$2; B=$3; set -e
-[ -d ../pfeifer/node_modules/three ] || (cd ../pfeifer && npm install --no-audit --no-fund >/dev/null 2>&1); [ -e node_modules/three ] || ln -sfn ../pfeifer/node_modules node_modules
-mkdir -p partes-render; ./rango.sh $A $B 4
-for f in $(seq $A $((B - 1))); do [ -s renders/frames/f$(printf %05d $f).jpg ] || { echo "HIJO $N FALTA $f"; exit 1; }; done
-./trozos.sh $A $B; cp renders/partes/p*.mp4 partes-render/
-git checkout -q -B claude/bumbum-render-$N; git add -f -A partes-render; git -c user.name=render -c user.email=noreply@anthropic.com commit -qm "bumbum: render $A-$B"
-for i in 1 2 3 4; do git push origin claude/bumbum-render-$N && { echo "HIJO $N LISTO"; exit 0; }; sleep $((i * 4)); done; echo "HIJO $N SIN SUBIR"; exit 1
+# Sesión hija del render repartido: ./hijo.sh N A B [A2 B2] → renderiza los fotogramas [A, B) (y [A2, B2)) y sube los trozos MP4 a la rama claude/bumbum-render-N (sin forzar). Idempotente.
+cd "$(dirname "$0")"; N=$1; shift; R=claude/bumbum-render-$N; mkdir -p renders partes-v1
+[ -f node_modules/three/build/three.module.js ] || npm ci --no-audit --no-fund --silent || npm install --no-audit --no-fund --silent
+[ -f node_modules/three/build/three.module.js ] || { echo "HIJO $N ERROR: falta three (npm)"; exit 1; }
+[ "$(git branch --show-current)" = $R ] || git checkout -q -B $R; git config user.email >/dev/null || { git config user.name Claude; git config user.email noreply@anthropic.com; }
+while [ $# -ge 2 ]; do A=$1; B=$2; shift 2; ./rango.sh $A $B 4 > renders/rango.log 2>&1; f=0; for i in $(seq $A $((B - 1))); do [ -s renders/frames/f$(printf %05d $i).jpg ] || f=$((f + 1)); done
+  [ $f -eq 0 ] || { echo "HIJO $N ERROR: faltan $f fotogramas en $A-$B"; tail -3 renders/rlog*.txt; exit 1; }
+  ./trozos.sh $A $B partes-v1 || { echo "HIJO $N ERROR: ffmpeg"; exit 1; }; git add -f partes-v1/*.mp4; git diff --cached --quiet || git commit -qm "bumbum: render $A-$B
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01URfvwbyM6aSKDFEv6yKhhX"
+  for i in 1 2 3 4 5; do git push -q origin $R 2> renders/push.log && break; sleep $((i * 5)); done; echo "$(date +%T) $A-$B subido"; done
+[ "$(git ls-remote origin refs/heads/$R | cut -f1)" = "$(git rev-parse HEAD)" ] && { echo "HIJO $N LISTO"; exit 0; }; echo "HIJO $N ERROR: sin subir"; tail -3 renders/push.log; exit 1
