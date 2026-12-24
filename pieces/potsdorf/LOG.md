@@ -18,3 +18,5 @@
 ## Revisión (24-12-2026)
 - 168 planos (luego reducidos a 136) vistos al 12 % y al 60 %; corregidos los tapados o cortados.
 - Mezcla: 625 efectos (hueco máx. 0,97 s), 18 campanitas (hueco máx. 9,4 s).
+- Render final HQ: 4716 fotogramas, 157,2 s, H.264 1080×1920, 322 MB, −13,7 LUFS, pico −2,1 dBFS. Sin errores de página; los «negros» de `fallos.py` son los iris.
+- Corregido tras el render: cartel «DONNERSTAG» de la cocina cortado por su marco (letra .56 → .47) y repetidos los fotogramas 436–518. Para la próxima: mirar los carteles a tamaño real antes del render.
