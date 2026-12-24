@@ -1,5 +1,5 @@
 // ===== 27,8–41,2 s: un gigante se para, la oreja, el perro, el hipo =====
-shot(27.76, 'W', '', L => { licht('tag', .8, { fog: .00005 }); calle(); // hasta hoy siempre pasaban por encima
+shot(27.76, 'W', '', L => { licht('tag', .8, { fog: .00005, hemi: 1.1 }); calle(); // hasta hoy siempre pasaban por encima
   const go = weg({ x: -46, z: -8, ry: PI / 2, v: 44, sc: 19, ab: -.3, y: 15.4, run: 0 }); riesig(0, 0, 0, L, [[0, { headX: -.1 }]], { s: 19, bahn: go }); mimik(riese, L.T, L.lt, 'froh');
   volk(L, { z: 5.6, n: 6, pr: 3, dx: 3.4, ab: 3, mas: 4, K: i => i === 1 ? 'pst' : 'schlafen', M: i => i === 1 && L.lt > .3 ? 'angst' : 'zu', dazu: (i, t) => ({ crouch: Math.max(0, Math.sin((t - .1) * 6.6)) * .16, headX: i === 1 ? -.12 : .08, headZ: Math.sin(t * 6.6 + i) * .05 }) }); for (const q of [.36, 1.04, 1.7]) stoss(L, q, 1, .35); flug('blatt', L, V(0, 15, 0), .3, { n: 16, br: 16, v: 2, up: 1, fall: 5, s: .9, boden: .3 });
   rahm([NB[3], NB[4], NB[5], { x: 0, y: 10, z: -8, w: 13, h: 13, d: 6 }], { yaw: [.09, -.07], pitch: [-.05, -.01], fov: 62, z: [1.0, 1.05], miny: .9, rect: { t: .1 } }, L); sh([0, 10, -6], 34, 180); muss(NB[3], NB[4], NB[5]); }, [[0, 'whoosh', .8], [.36, 'impact', .9], [1.04, 'impact', .9], [1.7, 'impact', .7], [.5, 'leaves', .4]]);

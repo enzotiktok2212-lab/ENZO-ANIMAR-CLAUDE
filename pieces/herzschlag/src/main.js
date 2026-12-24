@@ -15,7 +15,8 @@ const out = document.createElement('canvas'); out.width = W; out.height = H; sta
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .001);
 const camera = new THREE.PerspectiveCamera(40, W / H, .3, 6000); const { composer, bloom, grade, ao } = makeComposer(renderer, scene, camera); ao.enabled = QS.get('ao') !== '0'; bloom.enabled = false;
 ao.overrideVisibility = function () { const cache = this._visibilityCache; this.scene.traverse(o => { cache.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO || (o.isMesh && o.material?.transparent)) o.visible = false; }); };
-const AO = r => ao.updateGtaoMaterial({ radius: r, distanceExponent: 1.4, thickness: r * .75, scale: 1.35, samples: 12 });
+{ const m = ao.gtaoMaterial, f = m.fragmentShader; m.uniforms.fern = { value: 1e6 }; m.fragmentShader = f.replace('uniform float radius;', 'uniform float radius; uniform float fern;').replace('vec3 viewNormal = getViewNormal(vUv);', 'if (-viewPos.z > fern) { gl_FragColor = vec4(1.); return; } vec3 viewNormal = getViewNormal(vUv);').replace('ao = pow(ao, scale);', 'ao = mix(pow(ao, scale), 1., smoothstep(fern * .6, fern, -viewPos.z));'); if (m.fragmentShader.split('fern').length !== 5) console.log('AO sin corte', m.fragmentShader.split('fern').length); m.needsUpdate = true; } // sombra de contacto solo cerca: en montañas lejanas deja ruido negro
+const AO = r => { ao.gtaoMaterial.uniforms.fern.value = r * 118; ao.updateGtaoMaterial({ radius: r, distanceExponent: 1.4, thickness: r * .75, scale: 1.35, samples: 12 }); };
 const SS = +(QS.get('ss') ?? 1.5); if (SS > 1) { renderer.setPixelRatio(SS); renderer.setSize(W, H); composer.setPixelRatio(SS); composer.setSize(W, H); grade.uniforms.px.value.set(1 / W, 1 / H); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; }
 renderer.toneMapping = THREE.NeutralToneMapping;
 // ---------- luz ----------
