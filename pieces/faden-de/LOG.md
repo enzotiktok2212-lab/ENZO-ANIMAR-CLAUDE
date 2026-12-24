@@ -1,0 +1,4 @@
+# faden-de · «Der rote Faden» (alemán, 50–60 s, stickman)
+- Guion v1 escrito (skript.txt, skript_elevenlabs.txt). Espera el visto bueno y la voz del usuario (ElevenLabs).
+- Al llegar la voz: `src/voz.py propia toma.mp3` y `src/voz.py mide` → audio/palabras.json (tiempos por palabra).
+- Plan visual: ~33 planos de ~1,7 s, un escenario y una acción por plano, sobre el motor de stickman-cine (skia).
