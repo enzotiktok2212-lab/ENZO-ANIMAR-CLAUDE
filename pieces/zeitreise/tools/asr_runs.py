@@ -3,7 +3,7 @@ import sys, wave, numpy as np, sherpa_onnx
 from multiprocessing import Pool
 M = sys.argv[1]; G = int(sys.argv[2]) if len(sys.argv) > 2 else 11
 def load(p): w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768, w.getframerate()
-x, sr = load('voice/vo.wav'); y, _ = load('voice/vo16.wav'); hop = sr // 100; n = len(x) // hop
+x, sr = load('voice/vo.wav'); y, _ = load(sys.argv[3] if len(sys.argv) > 3 else 'voice/vo16.wav'); hop = sr // 100; n = len(x) // hop
 sil = 20 * np.log10(np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, 1) + 1e-12)) < -38
 runs = []; i = 0; st = None; q = 0
 for i in range(n):
