@@ -65,7 +65,7 @@ def fig(x,u,keys,t=0,lado=1,who='sie',dist=None,paso=30,y=0,s_=1,near=None,far=N
     dx,flex,ln,_,_,_,_,bx,by,_=pose(keys,u);_,_,_,hang,eye,*_=pose(keys,u+.05)
     ax,ay,_,_,ang=pose(keys,u-.035)[5:]
     face=cara or next(k for k in reversed(keys) if k[0]<=max(u,keys[0][0]))[2];ln+=lean
-    ln+=1.6*sin(t*3.1+ch);ay+=2.5*sin(t*4.3+ch);by+=2.5*sin(t*4.3+ch+1)
+    ln+=3*sin(t*4.1+ch);dx+=3*sin(t*4.1+ch);flex+=2.6*abs(sin(t*4.1+ch));hang+=3.5*sin(t*5.3+ch);ay+=5*sin(t*6.7+ch);ax+=3.5*cos(t*5.9+ch);by+=5*sin(t*6.7+ch+1.4)
     ft=[[-15,-9,0],[15,-9,0]]
     if dist is not None:
         for j in (0,1):
@@ -111,12 +111,12 @@ def fig(x,u,keys,t=0,lado=1,who='sie',dist=None,paso=30,y=0,s_=1,near=None,far=N
     s.start(*pel,1,ln)
     T=s.P().moveTo(-14,3).quadTo(-10,-24,-18,-49).quadTo(-22,-69,0,-70).quadTo(21,-69,18,-51).quadTo(11,-25,15,2).quadTo(0,11,-14,3).close()
     s.fill(T,s.grad(-66,4,*R['top']),4.4)
-    s.path(s.P().moveTo(-11,-58).quadTo(-14,-30,-9,-4),'ffffff',.22,3)
+    s.C.save();s.C.clipPath(T,doAntiAlias=True);s.path(s.P().moveTo(-24,-72).quadTo(-6,-40,-12,8).lineTo(-30,8).close(),'0a0d28',.2);s.path(s.P().moveTo(13,-60).quadTo(7,-30,10,-4),'ffffff',.32,3.4);s.C.restore()
     if who=='sie':
         v=9*sin(t*7+ch)
         s.fill(s.P().moveTo(-13,-23).quadTo(-24,-6,-32-v*.4,15).quadTo(-14,22,0,17).quadTo(16,22,31-v*.4,14).quadTo(22,-8,13,-23).close(),s.grad(-24,16,'ff6d72','c9314c'),4)
         s.line(-12,-23,12,-23,'ffe0b8',4)
-    elif who=='er':s.line(4,-56,5,-44,'e9edff',2);s.line(-3,-56,-4,-46,'e9edff',2);s.path(s.P().moveTo(-9,-16).quadTo(2,-12,12,-16),'1b2c63',1,2.4)
+    elif who=='er':s.path(s.P().moveTo(-17,-60).quadTo(0,-48,17,-60).quadTo(12,-70,0,-70).quadTo(-14,-70,-17,-60).close(),'233a86');s.line(4,-56,5,-44,'e9edff',2);s.line(-3,-56,-4,-46,'e9edff',2);s.path(s.P().moveTo(-9,-16).quadTo(2,-12,12,-16),'1b2c63',1,2.4)
     elif who=='neu':
         for k in (-44,-34,-24):s.line(-13,k,14,k,'fff0cf',3,.75)
     s.C.restore()

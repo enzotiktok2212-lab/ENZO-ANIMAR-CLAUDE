@@ -141,7 +141,10 @@ def head(x,y,s,t,g,f,a,m,eye=0,tear=0,dad=False,back=0):
   p=P().moveTo(2,1).cubicTo(-36,-3,-5,48,-27,65).cubicTo(13,63,20,23,10,3)
   fill(p,grad(0,64,'b5533c','7d2f2a'),4)
   C.restore()
+ if not g and back<.5:
+  dot(-37*f,4,9.5,ink);dot(-37*f,4,7.2,'e3e9f6');dot(-37*f,4,3.6,'b9c5dd')
  dot(0,0,40,ink);dot(0,0,37.6,grad(-10,40,'ffffff','eff3fc','cdd8eb'))
+ C.save();C.clipPath(P().addCircle(0,0,37.6),doAntiAlias=True);dot(-20*f,14,40,'8fa3cf',.20);dot(10*f,-6,41,white,.55);C.restore()
  if g and back<.84:
   dot(-30*f,-23,8,red)
   start(-32*f,-26,f,10*sin(t*9),1)
@@ -159,11 +162,13 @@ def head(x,y,s,t,g,f,a,m,eye=0,tear=0,dad=False,back=0):
   if m in ('love','laugh','cry','close') or blink>.76:
    path(P().moveTo(ex-6,ey).quadTo(ex,ey+(8 if m in ('cry','close') else -8),ex+6,ey),ink,1,3.2)
   else:
-   rx=5.2 if m in ('shock','wow','sad') else 3.9
-   oval(ex,ey,rx,(rx+1)*(1-blink),ink)
-   dot(ex+1.5,ey-2,1.6,white)
-   if g:line(ex+2*d,-4,ex+5*d,-7,ink,1.7)
-  brow= -16-(4 if m in ('shock','wow') else 0)
+   big=m in ('shock','wow','sad');rx=7 if big else 5.7;ry=(9.4 if big else 7.8)*(1-blink)*(.72 if m in ('smug','firm') else 1)
+   oval(ex,ey,rx,ry,ink);oval(ex+.6,ey+ry*.42,rx*.62,ry*.4,'5a3a4c' if g else '34508f')
+   dot(ex+2,ey-ry*.36,rx*.36,white);dot(ex-1.8,ey+ry*.36,rx*.18,white)
+   if g:
+    line(ex+4*d,ey-ry*.6,ex+9*d,ey-ry*.95,ink,2.2);line(ex+5*d,ey-ry*.2,ex+10*d,ey-ry*.35,ink,1.8)
+  if g and m not in ('love','laugh','shy'):oval(ex+4*d,9,5.6,3,'ff7f8c',.38)
+  brow= -17-(5 if m in ('shock','wow') else 0)
   sl=5 if m in ('sad','cry','shy') else -6 if m in ('smug','firm') else 1
   path(P().moveTo(ex-5*d,brow-sl/2).quadTo(ex,brow-3,ex+5*d,brow+sl/2),ink,1,2.5)
   if dad:oval(ex,ey,10,10,'524148',1,1.9)
@@ -172,7 +177,8 @@ def head(x,y,s,t,g,f,a,m,eye=0,tear=0,dad=False,back=0):
  elif m in ('laugh','talk'):
   ry=9 if m=='laugh' else 3+5*abs(sin(t*14))
   path(P().moveTo(-8,9).quadTo(0,12,8,9).cubicTo(6,10+ry*1.25,-6,10+ry*1.25,-8,9),ink)
-  oval(0,10+ry*.74,4,ry*.22,'fe6b80')
+  oval(0,10+ry*.74,4.4,ry*.26,'fe6b80')
+  if ry>5:rect(-5.5,10.4,11,2.8,white,1,1.2)
  else:path(P().moveTo(-7,12).quadTo(0,5 if m in ('sad','cry') else 12 if m in ('think','firm') else 21,7,12),ink,1,3)
  if dad:
   for d in (-1,1):path(P().moveTo(0,8).quadTo(7*d,5,12*d,10),ink,1,3)
@@ -252,7 +258,7 @@ def platform():
  for x in [61,633]:
   panel(x-94,294,188,42,'0d111a','414658',5)
   rect(x-86,300,29,29,'b97738',1,4);txt(x-71,322,'2',21,ink)
-  txt(x+16,322,'CENTRAL',21,'babcc6')
+  txt(x+16,322,'GLEIS',21,'babcc6')
  for x in (267,-225,756):
   rect(x-42,278,84,10,'2f2f36',1,5)
   glow(x,289,104,'ffbe73',.44)

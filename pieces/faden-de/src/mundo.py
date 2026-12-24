@@ -7,11 +7,11 @@ BG={}
 def bg(f):BG[f.__name__]=f;return f
 @lru_cache(40)
 def capa(n):
-    old=s.C;sf=s.sk.Surface(1020*s.R,s.H);s.C=sf.getCanvas();s.C.scale(s.R,s.R);s.C.translate(240,0);s.C.clear(0)
+    old=s.C;sf=s.sk.Surface(1020*s.R,1080*s.R);s.C=sf.getCanvas();s.C.scale(s.R,s.R);s.C.translate(240,0);s.C.clear(0)
     BG[n]();s.C=old;return sf.makeImageSnapshot()
-def pon(n,x=0,a=1):s.C.drawImageRect(capa(n),s.sk.Rect.MakeXYWH(-240+x,0,1020,960),s.sm,s.sk.Paint(Alphaf=a))
-def cielo(*c):rect(-240,0,1020,960,grad(0,700,*c))
-def piso(a,b,y=664):rect(-240,y,1020,960-y,grad(y,900,a,b));line(-240,y,780,y,'ffffff',2,.12)
+def pon(n,x=0,a=1):s.C.drawImageRect(capa(n),s.sk.Rect.MakeXYWH(-240+x,0,1020,1080),s.sm,s.sk.Paint(Alphaf=a))
+def cielo(*c):rect(-240,0,1020,1080,grad(0,700,*c))
+def piso(a,b,y=664):rect(-240,y,1020,1080-y,grad(y,900,a,b));line(-240,y,780,y,'ffffff',2,.12)
 def casa(x,w,h,c1,c2,luz='ffd88a',dia=False,n=2):
     y=664-h;fill(P().moveTo(x-12,y).lineTo(x+w*.5,y-w*.42).lineTo(x+w+12,y).close(),grad(y-60,y,c2,'14152a' if not dia else c2),3)
     rect(x-2,y-1,w+4,h+2,s.ink);rect(x,y,w,h,grad(y,664,c1,c2))
@@ -43,7 +43,7 @@ def parque(cols,hoja,hoja2,p1,p2,sol=None):
     if sol:glow(400,250,260,sol,.8);dot(400,250,46,'fff6d2')
     for j in range(7):
         x=-240+j*160;path(P().moveTo(x-140,664).quadTo(x,480-24*(j%3),x+150,664).close(),hoja2,.55)
-    arbol(-40,190,hoja,hoja2,84);arbol(520,205,hoja,hoja2,92);arbol(-190,160,hoja,hoja2,70);arbol(690,170,hoja,hoja2,70)
+    arbol(66,215,hoja,hoja2,86);arbol(462,235,hoja,hoja2,94);arbol(-190,160,hoja,hoja2,70);arbol(690,170,hoja,hoja2,70)
     piso(p1,p2)
     for j in range(60):
         x=-230+j*17.3;line(x,668+j%5*6,x+3,660+j%5*6,hoja,2.4,.6)
@@ -81,7 +81,7 @@ def lluvia():parque(('3b4a66','62748f','8c9ab0'),'5f9a72','36664f','5c7f69','254
 def verano():parque(('ff9d4d','ffc45e','ffe99a'),'6cc24e','3d8d3c','d9c25a','8a7a33','fff2a0');banco(270)
 @bg
 def estacion():
-    s.C.clear(s.color('0a0f22'));glow(267,464,476,'4a5a94',.6);s.platform();rect(-240,719,1020,241,grad(719,900,'1b1c30','07080f'))
+    s.C.clear(s.color('0a0f22'));glow(267,464,476,'4a5a94',.6);s.platform();rect(-240,719,1020,361,grad(719,900,'1b1c30','07080f'))
 @bg
 def teatro():
     s.C.clear(s.color('180a1c'));rect(-240,0,1020,664,grad(0,664,'3a1230','6e1d3c','3a1028'))
@@ -151,7 +151,7 @@ def frente():
         rect(x-4,356,70,92,s.ink,1,4);rect(x,360,62,84,grad(360,444,'d5f1ff','7fbfe6'));line(x+31,360,x+31,444,s.ink,3);line(x,402,x+62,402,s.ink,3);box(x-6,450,74,18,'a5603f',3,3)
         for k in range(6):dot(x+k*12,446-3*(k%2),7,('ff6f7f','ffd166')[k%2])
     rect(208,430,126,236,s.ink,1,6);rect(214,436,114,230,'2a1722')
-    piso('8bcf6b','3a7a48');path(P().moveTo(212,664).lineTo(330,664).lineTo(420,960).lineTo(110,960).close(),grad(664,900,'e6d3b8','a58f7a'));box(196,664,150,14,'c9b59c',3,3)
+    piso('8bcf6b','3a7a48');path(P().moveTo(212,664).lineTo(330,664).lineTo(461,1080).lineTo(69,1080).close(),grad(664,900,'e6d3b8','a58f7a'));box(196,664,150,14,'c9b59c',3,3)
     for x in (20,520):
         for a,b in ((-24,0),(24,0),(0,-20)):dot(x+a,650+b,26,'3f8f4f');dot(x+a-5,644+b,18,'5fb763')
 @bg
@@ -208,6 +208,10 @@ def maleta(x,y,rot=0):
     s.C.restore()
 def paraguas(x,y,rot=0,vuelto=0,c='ffcf4d',k=1):
     start(x,y,k,rot);line(0,10,0,-88,s.ink,7);line(0,10,0,-88,'cfd3e0',3.5);h=-46*(1-2.1*vuelto)
+    if vuelto>.5:
+        for w,c_ in ((8,s.ink),(3.5,'cfd3e0')):
+            for X in (-62,-22,22,62):line(0,-74,X,-128-abs(X)*.3,c_,w)
+        fill(P().moveTo(-70,-146).quadTo(-46,-92,0,-86).quadTo(46,-92,70,-146).quadTo(54,-128,36,-132).quadTo(18,-116,0,-120).quadTo(-18,-116,-36,-132).quadTo(-54,-128,-70,-146).close(),c,5);s.C.restore();return
     p=P().moveTo(-72,-88+(-34*vuelto)).quadTo(-50,-88+h*1.25,0,-88+h*(1-vuelto)-0).quadTo(50,-88+h*1.25,72,-88-34*vuelto).quadTo(54,-100,36,-88).quadTo(18,-100,0,-88).quadTo(-18,-100,-36,-88).quadTo(-54,-100,-72,-88).close()
     fill(p,c,5);s.C.restore()
 def gotas(t,n=70,a=.6,viento=.25,c='cfe4ff'):
@@ -216,7 +220,7 @@ def gotas(t,n=70,a=.6,viento=.25,c='cfe4ff'):
 def polvo(x,y,u,n=8,d=1,c='ffffff',r=9):
     if 0<u<.6:
         for j in range(n):
-            q=u/.6;oval(x+d*(12+j*11)*q**.6+6*sin(j*5),y-16*q*abs(sin(j*2.1)),r*(1-q)*(0.6+.5*abs(sin(j))),r*(1-q)*.8,c,.7*(1-q))
+            q=u/.6;oval(x+d*(10+j*9)*q**.6+6*sin(j*5),y-(6+34*abs(sin(j*2.1)))*q,1.5*r*(1-q)*(0.6+.6*abs(sin(j))),1.3*r*(1-q)*(.6+.5*abs(sin(j*3))),c,.8*(1-q)**2)
 def lineas(t,d=1,a=.35,y0=380,y1=690,c='ffffff'):
     for j in range(16):
         y=y0+(j*71)%(y1-y0);x=(j*211-d*t*1700)%1000-230;line(x,y,x+90+j%4*30,y,c,2.6,a*(.4+.6*(j%3)/2))

@@ -31,6 +31,9 @@ def frame(t):
     t=min(t,FIN-.001);i=bisect.bisect_right(T,t+1e-6)-1;L=p.L[i];u=t-L['t'];d=(T[i+1] if i+1<len(T) else FIN)-L['t']
     sf=s.sk.Surface(s.W,s.H);C=s.C=sf.getCanvas();C.scale(s.R,s.R);C.clear(s.color('05070e'))
     cx,cy,z=s.V(min(1,u/d),*L['cam']);k=exp(-u*15);cx+=(70 if i%2 else -70)*k*(i>0);z*=1+.10*k
+    for a,g,q in p.GOLPE.get(L['n'],()):
+        if u>a:v=u-a;z*=1+g*(1-exp(-v*16)*cos(v*20));cy-=0;cx+=q*exp(-v*9)*sin(v*70)/z*1.4;cy+=q*exp(-v*9)*cos(v*61)/z*1.4
+    cy+=44/max(1,z*.8)
     cx+=2.2*sin(t*1.9);cy+=1.8*cos(t*2.3)
     C.save();C.translate(270,480);C.scale(z,z);C.translate(-cx,-cy);pon(L['bg']);L['f'](u,d,t);C.restore()
     if L['refl']:
