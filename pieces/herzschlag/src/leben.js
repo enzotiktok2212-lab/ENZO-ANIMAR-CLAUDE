@@ -24,6 +24,7 @@ export const GE = {
   kreuz: { aLx: .95, aLz: -.42, aRx: .95, aRz: -.42, aLe: 1.75, aRe: 1.75, lean: -.05, headX: -.05, sx: .07 },
   huefte: { aLx: -.25, aLz: .75, aRx: -.25, aRz: .75, aLe: 1.55, aRe: 1.55, lean: -.04, fL: 'faust', fR: 'faust', sx: .09, aLy: .9, aRy: -.9 },
   pst: { aRx: 1.5, aRz: -.34, aRe: 2.05, aLz: .12, aLe: .4, lean: .12, headX: .05, fR: 'zeig', crouch: .12 },
+  pstL: { aLx: 1.5, aLz: -.34, aLe: 2.05, aRz: .12, aRe: .4, lean: .12, headX: .05, fL: 'zeig', crouch: .12 },
   winken: { aRx: 2.6, aRz: .55, aRe: .7, aLz: .1, aLe: .3, fR: 'flach', sx: .07 },
   halt: { aLx: 1.5, aLz: .25, aRx: 1.5, aRz: .25, aLe: .25, aRe: .25, lean: .06, wL: -1.1, wR: -1.1, fL: 'flach', fR: 'flach', Lz: .3, Rz: -.25 },
   hocken: { aLx: 2.1, aLz: .15, aRx: 2.1, aRz: .15, aLe: 2.25, aRe: 2.25, lean: .42, headX: .35, crouch: .85, fL: 'flach', fR: 'flach', Lz: .12, Rz: -.1 },
