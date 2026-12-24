@@ -1,4 +1,4 @@
-# drache — análisis de la referencia
+# herzschlag — análisis de la referencia
 2:07 (historia hasta 2:03), español, 576×1024, 30 fps; ≈169 cortes detectados → ≈0,75 s de media (umbral 12; puede contar movimientos rápidos como corte).
 Premisa: un millón de personas fingen ser un gigante dormido; uno de verdad se acerca, nota que no late el corazón e intenta reanimarlo.
 
@@ -9,5 +9,7 @@ Premisa: un millón de personas fingen ser un gigante dormido; uno de verdad se 
 4. Planos alternos entre escala enorme y cara del protagonista.
 
 ## Qué se hace aquí
-Historia PROPIA, no traducción. Se conserva solo el mecanismo (ciudad que finge ser una criatura, siembra y pago, amenaza que no era lo que parecía). Son nuevos: mundo, motivo, personajes, conflicto, chistes, trama y final. No repetir planos ni diseños de la referencia (hombre de rojo, barrio corazón, alcalde con té, gigante de musgo).
-Siembras: 20 segundos → descubre a la niña → «einundzwanzig»; farolas; alergia; whirlpool en vez de fuego.
+El usuario pidió dejar la historia del gigante. Se conserva: ciudad que finge ser un gigante dormido, respiran a la vez, oreja en el pecho, no late el corazón, barrio rico en el corazón, reanimación.
+Texto escrito de nuevo, no traducido. Propio: Frieda y Pelle, hipo como primer latido, perro salchicha, tambor-piscina, conde que cae en el tambor, «Bruder», final del hipo.
+Diseños y encuadres propios: no copiar al hombre de rojo, al alcalde del té ni al gigante de musgo.
+Siembras: hipo → latido → final; perro → vuelve; tambor-piscina → BUMM.
