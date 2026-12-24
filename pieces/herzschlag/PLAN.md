@@ -1,0 +1,5 @@
+# herzschlag — plan de producción (para retomar sin perder nada)
+**Idea visual:** la ciudad es un gigante dormido en PIJAMA de rayas azul-blancas y gorro rojo con borla: colinas con forma de cuerpo, miles de casas con tejados de rayas y vecinos en pijama. El gigante de verdad es un niño gigante de bloques, jersey de punto verde con parche, pelo castaño con árboles y un nido, pecas; primero da miedo (contraluz), luego llora.
+**Reparto:** Frieda (trenzas, pijama amarillo con lunas, bata), Pelle (pequeño, pijama de osito con capucha), Briefträger (uniforme de cartero sobre pijama) + Dackel «Wurst», Graf Goldmann (bañador dorado, bigote, gafas de sol), vecinos en pijama.
+**Escenarios:** KOERPER (maqueta aérea), STRASSE (Brustbein-Allee con Knopfplatz = botón gigante), FUSS (dedos-casas de queso), ZUHAUSE (cuarto, baúl de Pelle), TROMMEL (tambor-corazón con piscina), WIESE (hace 200 años), WOLKEN (sobre las nubes).
+**Zona segura:** cabeza ≥16 %, pies ≤69 %, x 8–92 %. Subtítulos al 74 %. Carteles y cifras 15–30 %.
