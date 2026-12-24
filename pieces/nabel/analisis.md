@@ -1,4 +1,4 @@
-# zehen — análisis de la referencia (24-12-2026)
+# nabel — análisis de la referencia (24-12-2026)
 Portugués, ~155 s útiles, 576×1024, 30 fps; ~193 cortes detectados (algunos son movimiento) → ≈0,8 s por plano.
 
 | s | tramo | escenas |
@@ -16,9 +16,7 @@ Portugués, ~155 s útiles, 576×1024, 30 fps; ~193 cortes detectados (algunos s
 3. El defecto (no pesar nada) es la solución; la frase de la abuela vuelve en el clímax.
 4. Dos bandos que se unen: final emotivo.
 
-## Adaptación
-- El original transcurre en el trasero de una mujer en tanga: contenido sexualizado, con un niño de protagonista. NO se usa.
-- Cambio de mundo: entre los dedos del pie del abuelo Günther. Cielo = calcetín; hilo = tira de la chancla; picor = cosquillas; uña rosa → uña amarilla.
-- Playa brasileña → Mallorca; 10 → 12 años; sacos → colchones; cola → cinta adhesiva; pan de queso → brezels; mil → dos mil; Fiete, Bruno, Oma Hilde.
-- Günther va vestido (camisa hawaiana, bermudas).
-- RPM esperado: medio-alto (regla mágica, número, niño héroe, familia, >2:15).
+## Adaptación (v2, pedida por el usuario)
+- Mismo guion que la referencia; María → Sabine (nombre muy común en Alemania); más causalidad, mini-ganchos y sorpresas; relleno fuera.
+- Lo único que no se usa es el trasero y el tanga (contenido sexualizado, con niño protagonista): ahora es el ombligo, y el hilo es el cordón de su falda de playa. Sabine: camiseta corta y falda de playa, nada sexualizado.
+- Se mantienen uña rosa con purpurina, verde neón, sacos de arena, pegamento, 7 olas, 10 años, mil cuerdas, lazo.
