@@ -25,3 +25,6 @@
 4. Física y efectos: gas verde, casas que salen volando y aterrizan con rebote, inundación con frente de ola, cuerda trenzada con punta deshilachada, láser con haz y pelos que caen.
 5. Sonido: pedos sintetizados de cuatro tamaños, láser, grito de Tarzan; campanitas automáticas al inicio de frase.
 6. Broma visual a oscuras (solo ojos que parpadean) y final con gag del láser.
+- [x] Render: 24-12-2026, repartido (2644 fotogramas aquí + 7 sesiones hijas `claude/bumbum-render-1…7`, ~15 min). 5419 fotogramas, 3:00,6, 278 MB, −13,8 LUFS, pico −2,0 dBFS. Entregado con 2 portadas y descripción.
+- **Para la próxima (usuario)**: repartir SIEMPRE el render en 7 sesiones hijas desde el principio (`hijo.sh`, `recoger.sh`, `final.sh`). La ciudad está DENTRO: nunca casas por fuera del vaquero.
+- Estimar la duración del guion con la velocidad real de la voz del usuario en portugués (≈13–15 caracteres/s sin recortar).
