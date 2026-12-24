@@ -1,4 +1,4 @@
-// GRAF ZWÖLF — villano original. Porcelana negra con grietas doradas y un solo ojo; el otro es una esfera de reloj parada.
+// GRAF ZWÖLF — villano original. Máscara de acero gris en punta, sin boca, con un ojo de media luna; el otro es un reloj parado atornillado.
 // Corona de agujas de reloj, abrigo blanco cruzado en diagonal con forro carmesí, cuello muy alto, hombreras de cristal roto, péndulo al cinturón.
 import { THREE, mat, box, cyl, sphere, canvasTex, RNG } from './engine.js';
 import { mk } from './props.js';
@@ -16,19 +16,35 @@ const reloj = (c, x, y, R, col) => { c.strokeStyle = c.fillStyle = col; c.lineWi
 function mascara(o) {
   o.head.children.forEach(m => { m.visible = false; });
   const g = new THREE.Group(); o.head.add(g); o.props.mask = g;
-  const pr = [[0, -.1], [.3, -.08], [.52, .04], [.66, .26], [.72, .6], [.71, .95], [.6, 1.2], [.36, 1.34], [0, 1.38]].map(p => new THREE.Vector2(...p));
-  const casco = new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pr).getPoints(40), 64), BLACK); g.add(casco);
-  // el dibujo se proyecta de frente sobre la porcelana, así sigue la curva
-  const dib = brillo => canvasTex(CW, CH, c => { if (!brillo) { c.fillStyle = '#141118'; c.fillRect(0, 0, CW, CH); } else { c.fillStyle = '#000'; c.fillRect(0, 0, CW, CH); }
-    const oro = '#ffc23c'; grietas(c, oro, 1); reloj(c, 320, 345, 140, oro);
-    c.save(); c.translate(700, 350); c.rotate(.14); c.scale(1.5, 1.5); if (!brillo) { c.fillStyle = '#050407'; c.beginPath(); c.ellipse(0, 0, 118, 66, 0, 0, 7); c.fill(); }
-    const gr = c.createRadialGradient(0, 0, 4, 0, 0, 56); gr.addColorStop(0, '#fff6d0'); gr.addColorStop(.35, '#ffb52a'); gr.addColorStop(1, '#8a1408'); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 50, 0, 7); c.fill(); c.fillStyle = '#120608'; c.beginPath(); c.ellipse(0, 0, 10, 38, 0, 0, 7); c.fill(); c.restore();
-    c.fillStyle = '#141118'; c.beginPath(); c.moveTo(540, 215); c.lineTo(880, 285); c.lineTo(880, 230); c.lineTo(540, 180); c.fill();   // párpado pesado
-    c.strokeStyle = oro; c.lineWidth = 9; c.beginPath(); c.moveTo(545, 235); c.lineTo(870, 300); c.stroke();
-    c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(410, 610); c.quadraticCurveTo(520, 634, 640, 588); c.stroke(); });
-  const geo = new THREE.LatheGeometry(new THREE.SplineCurve(pr.map(p => new THREE.Vector2(p.x + .008, p.y))).getPoints(40), 48, -1.05, 2.1), pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / 1.3 + .5, (pos.getY(i) - .08) / 1.15);
-  const fm = P(0xffffff, { map: dib(0), emissive: 0xffffff, emissiveMap: dib(1), emissiveIntensity: .85, roughness: .16, clearcoat: 1, clearcoatRoughness: .06 }), f = new THREE.Mesh(geo, fm); f.userData.noOutline = true; g.add(f); o.props.maskMat = fm;
+  // cabeza cubierta por una malla negra; encima, la máscara de acero como pieza aparte
+  const pr = [[0, -.02], [.3, 0], [.5, .1], [.61, .3], [.655, .6], [.65, .92], [.56, 1.14], [.34, 1.28], [0, 1.32]].map(p => new THREE.Vector2(...p));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pr).getPoints(40), 48), mat(0x17141c, { roughness: .9 })));
+  const ACERO = { metalness: .82, roughness: .36, clearcoat: .25, clearcoatRoughness: .3 }, gs = (x, y, a, b) => Math.exp(-(x * x) / (a * a) - (y * y) / (b * b));
+  const A = 1.2, half = y => A * Math.min(1, .3 + Math.pow(clamp01((y + .22) / .62), .75) * .72), clamp01 = k => Math.min(1, Math.max(0, k));
+  // superficie: óvalo que acaba en punta en la barbilla, con nariz, ceja y pómulos en relieve
+  const pt = (u, v, d = 0) => { const y = -.22 + v * 1.4, a = u * half(y), x0 = Math.sin(a); let r = .75 + d - .1 * Math.pow(clamp01((.3 - y) / .55), 2) - .06 * Math.pow(clamp01((y - .85) / .35), 2);
+    r += .15 * gs(x0, y - .5, .1, .15) + .08 * gs(x0, y - .68, .07, .2) + .07 * gs(Math.abs(x0) - .42, y - .92, .3, .055) + .05 * gs(Math.abs(x0) - .5, y - .4, .16, .12) - .07 * gs(Math.abs(x0) - .42, y - .72, .2, .1) + .05 * gs(x0, y + .1, .14, .12);
+    return new THREE.Vector3(Math.sin(a) * r, y, Math.cos(a) * r); };
+  const dib = capa => canvasTex(CW, CH * 2, (c, w, h) => { const X = x => (x / 1.7 + .5) * w, Y = y => (1 - (y + .22) / 1.4) * h, oro = '#ffb52a';
+    c.fillStyle = capa ? '#000' : '#a9adb5'; c.fillRect(0, 0, w, h);
+    if (!capa) { const r = RNG(5); for (let i = 0; i < 900; i++) { c.strokeStyle = r() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(20,24,34,.08)'; c.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40 + r() * 150, y + (r() - .5) * 8); c.stroke(); }
+      c.strokeStyle = '#4a4e58'; c.lineWidth = 7; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(X(i * .062), Y(.2 - Math.abs(i) * .012)); c.lineTo(X(i * .045), Y(i % 2 ? .1 : .02)); c.stroke(); }   // marcas de minutero en la barbilla, sin boca
+      c.beginPath(); c.moveTo(X(-.62), Y(.34)); c.quadraticCurveTo(X(-.3), Y(.24), X(0), Y(.27)); c.quadraticCurveTo(X(.3), Y(.24), X(.62), Y(.34)); c.stroke(); }
+    // ojo: media luna inclinada
+    c.save(); c.translate(X(.3), Y(.72)); c.rotate(-.2); c.beginPath(); c.moveTo(-125, 25); c.quadraticCurveTo(10, -78, 150, -8); c.quadraticCurveTo(20, 74, -125, 25); c.closePath(); if (!capa) { c.fillStyle = '#08070a'; c.fill(); c.strokeStyle = '#3a3d46'; c.lineWidth = 9; c.stroke(); } c.clip();
+    const q = c.createRadialGradient(12, 0, 4, 12, 0, 58); q.addColorStop(0, '#fff3c8'); q.addColorStop(.4, oro); q.addColorStop(1, '#7a1808'); c.fillStyle = q; c.beginPath(); c.arc(12, 0, 52, 0, 7); c.fill(); c.fillStyle = '#100406'; c.beginPath(); c.ellipse(12, 0, 10, 46, 0, 0, 7); c.fill(); c.restore();
+    // una sola grieta dorada, de la frente al ojo
+    c.strokeStyle = capa ? '#e0901c' : oro; c.lineJoin = 'round'; c.lineWidth = 9; c.beginPath(); [[.12, 1.18], [.17, 1.08], [.11, 1.0], [.2, .92], [.17, .84]].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](X(x), Y(y))); c.stroke(); });
+  const N = 72, M = 72, PO = [], UV = [], IX = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) { const p = pt(i / N * 2 - 1, j / M); PO.push(p.x, p.y, p.z); UV.push(p.x / 1.7 + .5, j / M); } for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const p = j * (N + 1) + i; IX.push(p, p + 1, p + N + 1, p + 1, p + N + 2, p + N + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(PO, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setIndex(IX); geo.computeVertexNormals();
+  const fm = P(0xffffff, { ...ACERO, side: THREE.DoubleSide, map: dib(0), emissive: 0xffffff, emissiveMap: dib(1), emissiveIntensity: 1 }), f = new THREE.Mesh(geo, fm); f.userData.noOutline = true; g.add(f); o.props.maskMat = fm;
+  const ST = P(0x6f747e, { ...ACERO, roughness: .3 }), bd = []; for (let k = 0; k <= 30; k++) bd.push(pt(1, k / 30)); for (let k = 30; k >= 0; k--) bd.push(pt(-1, k / 30)); for (let k = 1; k < 8; k++) bd.push(pt(-1 + k / 4, 0)); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bd, true), 160, .035, 8, true), ST));
+  // el otro ojo: esfera de reloj de acero, atornillada como un monóculo
+  const mo = new THREE.Group(), mp = pt(-.36, .67); mo.position.set(mp.x - .02, mp.y, mp.z + .05); mo.rotation.y = -.42; g.add(mo); const ds = cyl(.215, .215, .06, mat(0x15171f, { roughness: .35 }), 36, mo); ds.rotation.x = PI / 2; mo.add(new THREE.Mesh(new THREE.TorusGeometry(.225, .042, 10, 40), ST));
+  for (let i = 0; i < 12; i++) { const a = i * PI / 6, b = box(i % 3 ? .014 : .024, .045, .02, GOLD, 0, mo, Math.sin(a) * .165, Math.cos(a) * .165, .035); b.rotation.z = -a; const d = box(.06, .06, .07, ST, .01, mo, Math.sin(a) * .275, Math.cos(a) * .275, 0); d.rotation.z = -a; }
+  for (const [a, L] of [[-.35, .14], [-.95, .1]]) { const h = box(.024, L, .02, GOLD, 0, mo, Math.sin(a) * L / 2, Math.cos(a) * L / 2, .045); h.rotation.z = -a; }
+  // correas
+  for (const y of [.42, .86]) { const c = new THREE.Mesh(new THREE.TorusGeometry(.67, .045, 8, 48, PI * 2 - 2.3), mat(0x5a2a22, { roughness: .7 })); c.rotation.set(PI / 2, 0, 1.15 - PI / 2 + PI); c.position.y = y; c.scale.z = 1.6; g.add(c); }
   // corona: aro + doce agujas, dos mucho más largas (la hora parada)
   const cr = new THREE.Group(); cr.position.y = 1.16; cr.rotation.x = -.1; g.add(cr); const aro = new THREE.Mesh(new THREE.TorusGeometry(.66, .075, 12, 48), GOLD); aro.rotation.x = PI / 2; cr.add(aro);
   for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2, L = i === 1 ? 1.75 : i === 10 ? 1.2 : .5 + (i % 2) * .22, h = new THREE.Group(); h.position.set(Math.sin(a) * .66, 0, Math.cos(a) * .66); h.rotation.set(Math.cos(a) * .24, a, 0, 'YXZ'); h.rotation.x = .24; cr.add(h);
