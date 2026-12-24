@@ -5,3 +5,4 @@
 - **La referencia viral de `potsdorf` ya era en portugués** (ver `../nabel/analisis.md`): cambiar datos para no duplicarla.
 - Cambios que afectan a la imagen: hilo verde → naranja neón; uña rosa → morada; brezels → pão de queijo; sopa → feijoada; DONNERSTAG → QUARTA; Gran Canaria → Copacabana; 10 → 12 años; 1000 → 500 varais; Fiete → Téo, Bruno → Caio; casas alemanas → calle brasileña; todos los carteles y portadas a portugués.
 - Se mantiene: Yasmin adulta y siempre vestida con vaquero; nunca se ve el trasero desnudo.
+- v2 (usuario): el gancho dice «no cu da Yasmin». El resto del guion no cambia (ciudad Bumbumlândia, «laço no bumbum» al final).
