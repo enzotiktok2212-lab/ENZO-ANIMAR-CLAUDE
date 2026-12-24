@@ -122,3 +122,14 @@ Was hättest DU genommen? 💰 100 Millionen oder ⏳ 2010? Und wer zahlt jetzt 
 - Escenarios: máquina del tiempo, fan zone, parque de atracciones vacío, desván, cuarto de 2010 con monitor de tubo, vertedero.
 - El billete de 100 € de Kevin es de la serie antigua (el nuevo es de 2019).
 - Portada: a la izquierda Jonas con montaña de billetes («100 MIO.»), a la derecha Kevin entrando en un portal «2010» con un billete de 100 €; todo entre y=320 y y=2240 (recorte 3:4).
+
+## Producción (2026-12-24)
+
+- Voz ElevenLabs (Tristan): 108,4 s → 95,2 s sin silencios. Whisper-small tramo a tramo (`tools/asr_runs.py`): coincide entera con el guion;
+  hay un ruido de tragar saliva en 74,4 s («-» en `voice/runs.txt`). Vídeo: 96 s, 2.880 fotogramas.
+- 79 planos (`src/shots.js`) con los tiempos de cada palabra. Escenarios y objetos nuevos en `src/zeit.js`: portal, túnel del tiempo, fan zone, casa de apuestas,
+  gol, JONASLAND, desván, paquete, cubo de basura, cuarto de 2010 con foro, buzón, vertedero y Gales.
+- Dos épocas, dos looks: 2010 cálido con marco de videocámara (`look2010`), 2026 neón frío. HUD: año que gira en cada salto.
+- Subtítulos nuevos: la frase entera y la palabra hablada en una pastilla (ámbar Kevin, violeta Jonas, blanco narrador).
+- Música propia: marimba y percusión a 126 BPM en 2010 (`samba10`), sintetizador a 120 BPM en 2026 (`neon26`); se corta en el gol, el paquete y la «Stille».
+- `tools/psheet.sh 0.3` saca un fotograma de cada plano en paralelo; `tools/finish.sh mix` rehace solo la mezcla (MUS y SFX en dB).
