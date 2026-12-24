@@ -1,6 +1,6 @@
 #!/bin/bash
 # Espera los trozos de las sesiones hijas (ramas claude/schurke-render-1…7), los junta con lo renderizado aquí, comprueba y monta el vídeo.
-cd "$(dirname "$0")"; mkdir -p renders/recogido; T=5993
+cd "$(dirname "$0")"; mkdir -p renders/recogido; T=4101
 for m in $(seq 1 110); do
   for n in 1 2 3 4 5 6 7; do [ -f renders/recogido/$n ] && continue
     git ls-remote --exit-code origin refs/heads/claude/schurke-render-$n >/dev/null 2>&1 || continue

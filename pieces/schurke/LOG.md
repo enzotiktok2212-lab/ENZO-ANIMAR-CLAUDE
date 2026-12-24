@@ -1,6 +1,6 @@
 # schurke — LOG
 - 24-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs. Base prevista: `riese`.
-- [x] Análisis [x] Guion v1 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (162) [x] Revisión (10-50-90 %) [x] Mezcla [x] Portadas y descripción [ ] Render
 
 - 24-12-2026: voz recibida (148,46 s → 136,67 s sin silencios, 563 palabras; la grabación omite «Dann vier.», quitado de los tres guiones; en la imagen los ojos pasan 2 → 4 → 6). Tiempo de cada palabra: `tiempos.txt`. Motor y utilidades copiados de `verstecken`.
 
