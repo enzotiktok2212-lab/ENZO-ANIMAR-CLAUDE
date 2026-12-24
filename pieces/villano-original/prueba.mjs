@@ -1,0 +1,4 @@
+import { createRequire } from 'module'; import { serve } from './serve.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright'); const L = process.argv.slice(2);
+await Promise.all(L.map(async n => { const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd()); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 400)));
+  await p.goto('http://pieza/prueba.html?ss=1.5'); await p.waitForFunction('window.__ready', null, { timeout: 80000 }); await p.evaluate(n => window.toma(n), n); await (await p.$('#stage')).screenshot({ path: `renders/v-${n}.png` }); await br.close(); }));
