@@ -17,6 +17,7 @@ import { loadKitFaces, kitFace, kitLips, eyesAlive, GEST, actuar, mirar, caminar
 
 const PI = Math.PI;
 await document.fonts.load('700 40px Cap'); await document.fonts.load('400 40px Lilita'); await loadKitFaces(); await document.fonts.load('400 40px Chewy'); await cargar(); await loadPelos(PELOIDS);
+const DENTRO = new Image(); DENTRO.src = './src/dentro.jpg'; await DENTRO.decode().catch(() => {});   // la ciudad por dentro, para la lupa
 const WORDS = await (await fetch('./audio/words.json')).json();
 const DUR = 180.62, U = W / 720;
 const stage = document.getElementById('stage'); const renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';

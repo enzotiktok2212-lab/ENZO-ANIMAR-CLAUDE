@@ -13,5 +13,5 @@ Reparem nos três puxões. 👀🧵
 *(ES: Fijaos en los tres tirones.)*
 
 ## Portadas
-1. «A GENTE MORA AQUI!» (ES: «¡Vivimos aquí!»)
+1. «A GENTE MORA AQUI DENTRO!» (ES: «¡Vivimos aquí dentro!»)
 2. «NOSSO FURACÃO É UM PUM!» (ES: «¡Nuestro huracán es un pedo!»)
