@@ -1,4 +1,4 @@
-// GRAF ZWÖLF — villano original. Máscara de acero gris en punta, sin boca, con un ojo de media luna; el otro es un reloj parado atornillado.
+// GRAF ZWÖLF — villano original. Máscara de acero gris en punta, sin boca, dos ojos de media luna, plumas de acero superpuestas, filigrana dorada y gema carmesí.
 // Corona de agujas de reloj, abrigo blanco cruzado en diagonal con forro carmesí, cuello muy alto, hombreras de cristal roto, péndulo al cinturón.
 import { THREE, mat, box, cyl, sphere, canvasTex, RNG } from './engine.js';
 import { mk } from './props.js';
@@ -28,21 +28,32 @@ function mascara(o) {
   const dib = capa => canvasTex(CW, CH * 2, (c, w, h) => { const X = x => (x / 1.7 + .5) * w, Y = y => (1 - (y + .22) / 1.4) * h, oro = '#ffb52a';
     c.fillStyle = capa ? '#000' : '#a9adb5'; c.fillRect(0, 0, w, h);
     if (!capa) { const r = RNG(5); for (let i = 0; i < 900; i++) { c.strokeStyle = r() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(20,24,34,.08)'; c.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40 + r() * 150, y + (r() - .5) * 8); c.stroke(); }
-      c.strokeStyle = '#4a4e58'; c.lineWidth = 7; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(X(i * .062), Y(.2 - Math.abs(i) * .012)); c.lineTo(X(i * .045), Y(i % 2 ? .1 : .02)); c.stroke(); }   // marcas de minutero en la barbilla, sin boca
+      c.strokeStyle = '#4a4e58'; c.lineWidth = 7;
       c.beginPath(); c.moveTo(X(-.62), Y(.34)); c.quadraticCurveTo(X(-.3), Y(.24), X(0), Y(.27)); c.quadraticCurveTo(X(.3), Y(.24), X(.62), Y(.34)); c.stroke(); }
     // ojo: media luna inclinada
-    c.save(); c.translate(X(.3), Y(.72)); c.rotate(-.2); c.beginPath(); c.moveTo(-125, 25); c.quadraticCurveTo(10, -78, 150, -8); c.quadraticCurveTo(20, 74, -125, 25); c.closePath(); if (!capa) { c.fillStyle = '#08070a'; c.fill(); c.strokeStyle = '#3a3d46'; c.lineWidth = 9; c.stroke(); } c.clip();
-    const q = c.createRadialGradient(12, 0, 4, 12, 0, 58); q.addColorStop(0, '#fff3c8'); q.addColorStop(.4, oro); q.addColorStop(1, '#7a1808'); c.fillStyle = q; c.beginPath(); c.arc(12, 0, 52, 0, 7); c.fill(); c.fillStyle = '#100406'; c.beginPath(); c.ellipse(12, 0, 10, 46, 0, 0, 7); c.fill(); c.restore();
+    for (const s of [-1, 1]) { c.save(); c.translate(X(s * .3), Y(.7)); c.scale(s, 1); c.rotate(-.2); c.beginPath(); c.moveTo(-125, 25); c.quadraticCurveTo(10, -78, 150, -8); c.quadraticCurveTo(20, 74, -125, 25); c.closePath(); if (!capa) { c.fillStyle = '#08070a'; c.fill(); c.strokeStyle = '#3a3d46'; c.lineWidth = 9; c.stroke(); } c.clip();
+    const q = c.createRadialGradient(12, 0, 4, 12, 0, 58); q.addColorStop(0, '#fff3c8'); q.addColorStop(.4, oro); q.addColorStop(1, '#7a1808'); c.fillStyle = q; c.beginPath(); c.arc(12, 0, 52, 0, 7); c.fill(); c.fillStyle = '#100406'; c.beginPath(); c.ellipse(12, 0, 10, 46, 0, 0, 7); c.fill(); c.restore(); }
+    const vol = (x, y, R, d, n = 2.2) => { for (const s of [-1, 1]) { c.beginPath(); for (let i = 0; i <= 60; i++) { const k = i / 60, a = d + k * n * PI, r = R * (1 - k * .82); const px = X(s * (x + Math.cos(a) * r)), py = Y(y + Math.sin(a) * r); c[i ? 'lineTo' : 'moveTo'](px, py); } c.stroke(); } };
+    for (const [col, lw, dx] of capa ? [['#5a3808', 5, 0]] : [['#3c4049', 11, .004], ['#e9b23a', 5, 0]]) { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; vol(.2 + dx, .4, .075, 1.2); vol(.33 + dx, .33, .055, 2.6); vol(.1 + dx, .1, .075, 0); vol(.24 + dx, .17, .045, 2.2); vol(.09 + dx, 1.05, .05, 3.4);
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * .1), Y(.56)); c.quadraticCurveTo(X(s * .3), Y(.5), X(s * .56), Y(.66)); c.stroke(); } }
     // una sola grieta dorada, de la frente al ojo
     c.strokeStyle = capa ? '#e0901c' : oro; c.lineJoin = 'round'; c.lineWidth = 9; c.beginPath(); [[.12, 1.18], [.17, 1.08], [.11, 1.0], [.2, .92], [.17, .84]].forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](X(x), Y(y))); c.stroke(); });
   const N = 72, M = 72, PO = [], UV = [], IX = []; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) { const p = pt(i / N * 2 - 1, j / M); PO.push(p.x, p.y, p.z); UV.push(p.x / 1.7 + .5, j / M); } for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const p = j * (N + 1) + i; IX.push(p, p + 1, p + N + 1, p + 1, p + N + 2, p + N + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(PO, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); geo.setIndex(IX); geo.computeVertexNormals();
   const fm = P(0xffffff, { ...ACERO, side: THREE.DoubleSide, map: dib(0), emissive: 0xffffff, emissiveMap: dib(1), emissiveIntensity: 1 }), f = new THREE.Mesh(geo, fm); f.userData.noOutline = true; g.add(f); o.props.maskMat = fm;
   const ST = P(0x6f747e, { ...ACERO, roughness: .3 }), bd = []; for (let k = 0; k <= 30; k++) bd.push(pt(1, k / 30)); for (let k = 30; k >= 0; k--) bd.push(pt(-1, k / 30)); for (let k = 1; k < 8; k++) bd.push(pt(-1 + k / 4, 0)); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bd, true), 160, .035, 8, true), ST));
-  // el otro ojo: esfera de reloj de acero, atornillada como un monóculo
-  const mo = new THREE.Group(), mp = pt(-.36, .67); mo.position.set(mp.x - .02, mp.y, mp.z + .05); mo.rotation.y = -.42; g.add(mo); const ds = cyl(.215, .215, .06, mat(0x15171f, { roughness: .35 }), 36, mo); ds.rotation.x = PI / 2; mo.add(new THREE.Mesh(new THREE.TorusGeometry(.225, .042, 10, 40), ST));
-  for (let i = 0; i < 12; i++) { const a = i * PI / 6, b = box(i % 3 ? .014 : .024, .045, .02, GOLD, 0, mo, Math.sin(a) * .165, Math.cos(a) * .165, .035); b.rotation.z = -a; const d = box(.06, .06, .07, ST, .01, mo, Math.sin(a) * .275, Math.cos(a) * .275, 0); d.rotation.z = -a; }
-  for (const [a, L] of [[-.35, .14], [-.95, .1]]) { const h = box(.024, L, .02, GOLD, 0, mo, Math.sin(a) * L / 2, Math.cos(a) * L / 2, .045); h.rotation.z = -a; }
+  // plumas de acero superpuestas: abanico sobre las cejas y tres filas en las mejillas, con nervio dorado
+  const pluma = (u, v, L, w, rot, m, alza) => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.quadraticCurveTo(w, L * .35, w * .55, L * .75); sh.lineTo(0, L); sh.lineTo(-w * .55, L * .75); sh.quadraticCurveTo(-w, L * .35, 0, 0);
+    const e = .012, a = pt(u, v), nx = pt(u + e, v).sub(pt(u - e, v)), ny = pt(u, v + e).sub(pt(u, v - e)), n = nx.clone().cross(ny).normalize(), q = new THREE.Group(); q.position.copy(a).addScaledVector(n, alza); q.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(nx.clone().normalize(), n.clone().cross(nx).normalize(), n)); g.add(q);
+    const h = new THREE.Group(); h.rotation.set(.12, 0, rot); q.add(h); const me = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .012, bevelEnabled: true, bevelSize: .008, bevelThickness: .01, bevelSegments: 2 }), m); me.userData.noOutline = true; h.add(me);
+    const ne = box(.01, L * .72, .012, GOLD, 0, h, 0, L * .46, .026); ne.userData.noOutline = true; for (const k of [.35, .5, .65]) for (const t of [-1, 1]) { const b = box(.006, w * .8, .008, ST, 0, h, t * w * .24, L * k, .024); b.rotation.z = -t * .8; b.userData.noOutline = true; } };
+  const S2 = P(0x8d929c, { ...ACERO }), S3 = P(0xb4b8c0, { ...ACERO, roughness: .28 });
+  for (const s of [-1, 1]) {
+    for (let k = 0; k < 6; k++) pluma(s * (.16 + k * .125), .815 + k * .012, .2 + k * .022, .052, -s * (.25 + k * .17), k % 2 ? S2 : S3, .012 + k * .003);
+    for (let f = 0; f < 3; f++) for (let k = 0; k < 3; k++) pluma(s * (.93 - k * .15 - f * .03), .5 - f * .115 - k * .035, .19, .05, -s * (1.0 + f * .25), (f + k) % 2 ? S3 : S2, .012 + (2 - k) * .008);
+  }
+  // cresta central de la frente a la nariz y gema carmesí
+  { const cr2 = []; for (let k = 0; k <= 12; k++) { const q = pt(0, .56 + k * .03); q.z += .012; cr2.push(q); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cr2), 40, .016, 8), GOLD)); const q = pt(0, .87), ge = new THREE.Mesh(new THREE.OctahedronGeometry(.075), GLASS); ge.scale.set(.75, 1.35, .6); ge.position.set(q.x, q.y, q.z + .035); g.add(ge); }
   // correas
   for (const y of [.42, .86]) { const c = new THREE.Mesh(new THREE.TorusGeometry(.67, .045, 8, 48, PI * 2 - 2.3), mat(0x5a2a22, { roughness: .7 })); c.rotation.set(PI / 2, 0, 1.15 - PI / 2 + PI); c.position.y = y; c.scale.z = 1.6; g.add(c); }
   // corona: aro + doce agujas, dos mucho más largas (la hora parada)
