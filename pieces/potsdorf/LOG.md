@@ -5,3 +5,16 @@
 - v4 (usuario): fuera el bolsillo y la camiseta; el cielo es un montón de pelos = la melena larguísima de Sabine sobre su vaquero (vestida).
 - v5 (usuario): los pelos son los de su trasero, que no se afeita. En imagen: selva de pelos gigantes sobre la ciudad y tela vaquera detrás; nunca se ve el trasero desnudo; Sabine siempre con vaquero.
 - v6: tormenta de pedos (jueves, sopa de alubias) tras el invierno: alarma, vecinos agarrados a farolas, pelos doblados, tejados y brezels volando. Aprobado por el usuario; falta la voz.
+
+## Mejoras frente a `verstecken`
+1. Cielo vivo de color piel por shader con pelo 3D real en cuatro peinados (ondulado, rizado con rulos, liso, denso de invierno) que se mece con el viento.
+2. Hilo gigante deformado por fórmula: tensión, vibración, inclinación, caída, fibras que se rompen y boquete de piedras donde se hunde.
+3. Calle llena: hasta 230 vecinos sencillos con ropa, cara y pelo distintos que pasean, saludan, saltan o se asustan (antes: 6–10 por plano), más puestos, terrazas y toldos.
+4. Cuerdas que salen de las manos de verdad: tirón de cuerda, tendedero, nudo y lazo que se forma.
+5. Escala gigante contra diminuto: dedo con uña de purpurina que barre colchones, vuelca el camión de bomberos y arranca una panadería entera.
+6. Siete ambientes (día, verano, invierno, tormenta verde, noche de fiesta, playa de día y de noche) y mar animado con siete olas, cada una con otra cámara.
+7. Ritmo más rápido: 9 escenas en 5,5 s; media 0,94 s por plano.
+
+## Revisión (24-12-2026)
+- 168 planos vistos al 12 % y al 60 %; corregidos los tapados o cortados.
+- Mezcla: 625 efectos (hueco máx. 0,97 s), 18 campanitas (hueco máx. 9,4 s).

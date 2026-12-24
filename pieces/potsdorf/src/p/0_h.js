@@ -37,7 +37,7 @@ const Fs = (c, L, ...a) => { for (const m of MAIN) if (m !== c) m.root.visible =
 
 // ===== ayudas de POTSDORF =====
 const at_ = X => (x, z, y = 0) => V(X + x, y, z), B_ = at_(ZBX), R_ = at_(ARX), GC_ = at_(GCX);
-const kam = (L, a, b, e) => cm(a, b, L.k, e);
+const kam = (L, a, b, e) => { if (a[1] > 24 && a[0] < 500 && FD.g.visible) FD.lang(); return cm(a, b, L.k, e); };
 // calle. m: tag (cielo + pelos) | sommer (dentro del vaquero) | nacht (Nochevieja) | winter | sturm. o.f = hilo {r, span, riss, zit, kipp}; o.h = [peinado, {…}]
 const str = (m, o = {}) => { use('ST'); const c = o.c ?? V(0, 0, 0); let hh = 1.5;
   if (m === 'tag') { day({ sun: [-60, 130, 90], exp: 1.12, fill: 20, laub: .5, ...o }); hemi.intensity = .95; }
@@ -73,7 +73,7 @@ const wickel = (n = 4) => { const p = knoten(), R = FD.radius(Z0) + .16; for (le
 const LQ = ['LINKS', 'RECHTS'], seiten = (L, y = .24) => { badge('cyan', '← LINKS', W * .27, H * y, L.lt / .25, 1, .62); badge('red', 'RECHTS →', W * .73, H * y, (L.lt - .1) / .25, 1, .62); };
 const LINKSV = () => [KIDS[0], ELT[0], KIDS[2], bml, KIDS[4], ELT[2]], RECHTSV = () => [bruno, oma, bmr, ELT[1], KIDS[1], ELT[3]];
 const RI = { r: 1.75, span: .22 };   // hilo gastado de Nochevieja
-const welleS = (L, n, o = {}) => { const k = L.k, d = L.d, w = lerp(-20, 7, clamp(L.lt / Math.max(.5, d * .98))); gcN({ w: o.w ?? w, wh: o.h ?? 3 }); feuerw(L, GCX, -150, 4, { y: 58, w: 70 }); const y = Math.sin(clamp((L.lt - d * .22) / (d * .74)) * PI) * (o.y ?? 5.2); put(sabine, GCX, y - .5, -2.6, o.ry ?? .12); A(sabine, L, y > .3 ? { aLx: 2.7, aRx: 2.7, aLz: .6, aRz: .6, lLx: .7, lRx: .3, lLk: 1.2, lRk: 1, headX: -.12 } : { crouch: .4, lLx: .4, lRx: .4, lLk: .8, lRk: .8, aLx: -.4, aRx: -.4, lean: .2 }, { expr: 'joy', mouth: 'laugh' }); sabine.blob.visible = false; if (n) { badge('gold', `WELLE ${n}`, W / 2, H * .17, L.lt / .22, 1, .95); } };
+const welleS = (L, n, o = {}) => { const k = L.k, d = L.d, w = lerp(-20, 7, clamp(L.lt / Math.max(.5, d * .98))); gcN({ w: o.w ?? w, wh: o.h ?? 3 }); feuerw(L, GCX, -150, 4, { y: 58, w: 70 }); const y = Math.sin(clamp((L.lt - d * .22) / (d * .74)) * PI) * (o.y ?? 5.2); put(sabine, GCX, y - .5, -2.6, o.ry ?? .12); A(sabine, L, y > .3 ? { aLx: 2.7, aRx: 2.7, aLz: .6, aRz: .6, lLx: .7, lRx: .3, lLk: 1.2, lRk: 1, headX: -.12 } : { crouch: .4, lLx: .4, lRx: .4, lLk: .8, lRk: .8, aLx: -.4, aRx: -.4, lean: .2 }, { expr: 'joy', mouth: 'laugh' }); sabine.blob.visible = false; if (o.mit) o.mit.forEach((c, i) => { const s = i % 2 ? 1 : -1, yy = Math.sin(clamp((L.lt - d * (.16 + i * .04)) / (d * .74)) * PI) * 3.6; put(c, GCX + s * (4.6 + Math.floor(i / 2) * 3), yy, -1.4 + (i % 3), 0); A(c, L, yy > .3 ? { ...GEST.cheer, lLx: .6, lRx: .2, lLk: 1, lRk: .8 } : GEST.brace, 'joy'); c.blob.visible = false; }); if (n) { badge('gold', `WELLE ${n}`, W / 2, H * .17, L.lt / .22, 1, .95); } };
 const jucken = (L, amp = 1) => { A(sabine, L, { aRx: -.75, aRz: .1, aRe: .9 + Math.sin(L.T * 24) * .25 * amp, aLx: .7, aLz: .7, aLe: 1.5, lean: .16, twist: .35 + Math.sin(L.T * 12) * .12, headX: -.05, headZ: Math.sin(L.T * 10) * .12, lLx: .25, lLk: .5, sx: Math.sin(L.T * 12) * .1 }, { expr: 'worried', eyes: 'squint', mouth: 'grimace' }); };
 
 const NA = o => str('nacht', { f: RI, ...o });
