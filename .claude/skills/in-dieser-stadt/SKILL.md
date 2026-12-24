@@ -61,6 +61,7 @@ Cada vídeo nuevo tiene que tener **más calidad y más esfuerzo** que el últim
    - frases cortas, conectores (denn, deshalb, aber, dann, als, während, plötzlich, jetzt), nada de relleno;
    - cada número del guion se verá en pantalla;
    - si hay onomatopeyas o gritos (p. ej. «HUSS!»), escribe el guion de ElevenLabs con **etiquetas solo en esas partes**: `[excited][shouting][very fast]` delante, y repite `[very fast]` cada dos repeticiones. Las etiquetas requieren **Eleven v3**.
+   - **Etiquetas en todo el guion** (petición del usuario, 24-12-2026, `herzschlag`): una emoción por frase o cambio de tono, no solo en gritos y onomatopeyas.
    - Entrega el guion **en un bloque para copiar**.
    - **NUNCA añadas preguntas al espectador ni llamadas a la acción** (el usuario lo prohibió en `codewort`: «no la agregues más, no cuadraba»). Nada de «¿quién de tu familia…?», ni frases-pensamiento para que comenten. Solo lo que cuenta la historia del original.
    - **Marcas reales sí**, pero siempre **hablando bien de ellas** (le da valor comercial al vídeo), p. ej. «Wer will denn bitte keinen Porsche?».
