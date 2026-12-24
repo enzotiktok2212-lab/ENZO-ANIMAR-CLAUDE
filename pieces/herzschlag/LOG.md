@@ -13,6 +13,8 @@
 6. «Realista» no es que parezcan humanos: siguen en su estilo de bloques Roblox, pero mejor hechos (también el gigante).
 7. (De `potsdorf`) «va muy rápido»: ~5 escenas en los primeros 5 s, media ≥1,2 s por plano.
 
+8. (13:16) «Acuérdate de los zooms y acercamientos largos como cortos, que sea un poco más interesante; no es necesario que sea parecido al original.» (13:21) «Se tienen que utilizar moderadamente, de la manera correcta, y al principio, en el primer milisegundo, un zoom rápido.» (13:27) «Para que no se vea plano»; permite 3 sesiones hijas más (10 en total).
+
 ## Mejoras frente a `verstecken` (compromiso)
 1. Cielos con nubes volumétricas precalculadas (panorama HDR propio) que además iluminan la escena (IBL) con el sol en el mismo sitio que las sombras.
 2. Personajes nuevos (`figur.js`): tela PBR con costuras, puños y cuello, manos con dedos que agarran y señalan, pies con talón y punta (se ponen de puntillas de verdad), orejas y nariz 3D.
@@ -36,3 +38,6 @@
   1 = 0-433 (session_01URfvwacUCmG7arRG2Z8sRY), 2 = 433-866 (session_01URfvwaE7o6FisPFxoZqsiF), 3 = 866-1299 (session_01URfvwYrsa5wsfp3KpvHo3j), 4 = 1299-1732 (session_01URfvwbPaLApEnAnMSTc1pG), 5 = 1732-2165 (session_01URfvwcKihFVrqrzeNBA69Y), 6 = 2165-2598 (session_01URfvwabWucz5c4XMe8ctJX), 7 = 2598-3027 (session_01URfvwb3QPspABPXsKTXDDe).
 - Ojo memoria: cada proceso de render ocupa ~2,4 GB; con más de 5 a la vez el sistema los mata (16 GB).
 - Color: los trozos y el vídeo final van en BT.709 marcado (comprobado: error medio de color < 0,1); antes salía en BT.601 sin marcar y algunos reproductores lo desviaban.
+- **Zooms con motivo (petición 8)**: solo 20 de 86 planos. P1 zoom rápido desde el fotograma 0 (el 0 va nítido; desenfoque de zoom en los 6 siguientes) mientras el gigante cae del cielo, y luego sigue acercándose; P2 acercamiento largo por debajo de la ropa tendida y un vecino espía con un ojo. Corto en los sustos (P22, P35, P49); retroceso en los golpes (P33, P69, P85); largo en tensión o emoción (P2, P25, P28, P36, P40, P52, P68, P78, P80, P84); alejamiento para revelar (P9, P45, P73). El resto, cámara suave. En `main.js`: `schnapp` (corto), `rueck` (retroceso), `flott` (curva del largo) y `zoom:` en `rahm` (solo óptico, para calles con ropa tendida o tejados delante). Regla: z ≥ 1, así nunca se corta nada.
+- El río se alarga hasta perderse en las colinas (se veían sus dos puntas); suelo de rayas más grande en P68.
+- **Render v2 en 10 sesiones hijas** (trozos en `partes-v2/`; los de `partes-render/` son de la cámara antigua): tramos de 303 fotogramas; 8 = session_01URfvwaT2gF4BJAqkE67Brn, 9 = session_01URfvwZmkHAgCUdJDro4jgA, 10 = session_01URfvwcz9zZbdx9QGMYsUX9 (el resto, las 7 de antes).
