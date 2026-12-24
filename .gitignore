@@ -146,3 +146,9 @@ pieces/taler/partes-render-*/
 pieces/walze/review/
 pieces/walze/review60/
 pieces/walze/renders/
+
+# herzschlag: audio generado y portadas ensambladas
+pieces/herzschlag/audio/voz-riese.wav
+pieces/herzschlag/renders/
+pieces/herzschlag/src/index_cover.js
+pieces/herzschlag/__pycache__/

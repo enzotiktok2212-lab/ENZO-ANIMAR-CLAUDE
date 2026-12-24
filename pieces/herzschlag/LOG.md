@@ -21,3 +21,10 @@
 5. Gigante propio del mismo estilo de bloques, esculpido: jersey de punto, ojos húmedos con párpados, oreja detallada, manos con cinco dedos y uñas, lágrimas.
 6. Cámara con encuadre calculado (`rahmen`): los sujetos caen siempre en la zona segura (x 8–92 %, y 16–69 %) y control automático `encuadre.mjs` en todos los planos.
 7. Multitud: vecinos Roblox reales horneados e instanciados (cientos en la calle, miles en la vista aérea), con respiración de puntillas sincronizada.
+
+## Producción (24-12-2026)
+- 86 planos (media 1,17 s; cortes a 0 / 1,24 / 2,30 / 3,60 / 4,86). Revisión completa en hojas + `pruefe` (recorte, subtítulo, tapado) + `bewegung.mjs` (tiras de 10 fotogramas por plano para ver que nadie se queda quieto).
+- Correcciones de la revisión: ciudad y gigante enteros en todas las vistas aéreas; fondos de la piscina con ciudad, dedos y montañas (`trom({d})`); gotas nunca delante de la cara; nadie tapa a nadie en el borde del tambor; sin brillos blancos en suelo y río; carteles por debajo de cortinas, nubes y agua; cortinillas más cortas (5–6 fotogramas por lado).
+- P9: el gigante hecho de personas saluda con el brazo. P14: el contador sube de 1× a 12× PRO MINUTE.
+- Sonido: `drama.py` (86 capas de tensión y golpes), `riesenstimme.py` (voz grave del gigante bajo «Bruder.» y «HICKS!»), efectos en estéreo que cruzan de lado a lado, ambiente por escenario, 14 campanitas (hueco máx. 9,7 s). `ton.sh` hace toda la cadena.
+- Filtros de `sfx.py` acelerados con scipy/numba si están instalados (resultado idéntico); sin ellos usa el bucle de siempre.

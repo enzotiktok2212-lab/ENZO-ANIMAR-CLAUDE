@@ -10,17 +10,30 @@ def env(d, a=0.005, r=0.2, hold=0.0):
 def adsr(d, a, s_end):
     t = T(d); e = np.minimum(1, t / a); return e * np.clip((d - t) / max(s_end, 1e-3), 0, 1)
 def noise(d, seed=0): return np.random.default_rng(seed).normal(0, 1, int(d * SR))
-def lp(x, fc):   # paso bajo de 1 polo (fc puede ser array)
-    fc = np.broadcast_to(np.asarray(fc, float), x.shape); a = np.exp(-2 * np.pi * fc / SR); y = np.empty_like(x); s = 0.0
+try:   # filtros rápidos (mismo resultado); sin scipy/numba usa el bucle de siempre
+    from scipy.signal import lfilter as _lf
+except Exception: _lf = None
+try:
+    from numba import njit as _nj
+except Exception: _nj = lambda f: f
+@_nj
+def _lpv(x, a):
+    y = np.empty_like(x); s = 0.0
     for i in range(len(x)): s = (1 - a[i]) * x[i] + a[i] * s; y[i] = s
     return y
+@_nj
+def _svf(x, g, q):
+    y = np.empty_like(x); lo = 0.0; band = 0.0
+    for i in range(len(x)): f = g[i]; hi = x[i] - lo - band / q; band += f * hi; lo += f * band; y[i] = band
+    return y
+def lp(x, fc):   # paso bajo de 1 polo (fc puede ser array)
+    x = np.asarray(x, float)
+    if np.ndim(fc) == 0 and _lf is not None: a = float(np.exp(-2 * np.pi * float(fc) / SR)); return _lf([1 - a], [1, -a], x)
+    return _lpv(x, np.exp(-2 * np.pi * np.array(np.broadcast_to(np.asarray(fc, float), x.shape)) / SR))
 def hp(x, fc): return x - lp(x, fc)
 def bp(x, lo, hi): return hp(lp(x, hi), lo)
 def svf_bp(x, fc, q=4.0):   # paso banda resonante (filtro de estado variable)
-    fc = np.broadcast_to(np.asarray(fc, float), x.shape); y = np.empty_like(x); lo = band = 0.0
-    for i in range(len(x)):
-        f = 2 * np.sin(np.pi * min(fc[i], SR / 6) / SR); hi = x[i] - lo - band / q; band += f * hi; lo += f * band; y[i] = band
-    return y
+    fc = np.broadcast_to(np.asarray(fc, float), x.shape); return _svf(np.asarray(x, float), 2 * np.sin(np.pi * np.minimum(fc, SR / 6) / SR), float(q))
 def sine(f, d, ph=0):
     f = np.broadcast_to(np.asarray(f, float), (int(d * SR),)); return np.sin(2 * np.pi * np.cumsum(f) / SR + ph)
 def saw(f, d):
@@ -683,18 +696,63 @@ def d_fall(s, c): d = c.get('d', 1.5); t = T(d); return norm(sine(glide(1500, 21
 DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck, .6), 'd_puls': (d_puls, .6), 'd_streicher': (d_streicher, .55), 'd_traurig': (d_traurig, .6), 'd_chor': (d_chor, .6), 'd_wunder': (d_wunder, .5), 'd_herz': (d_herz, .9), 'd_uhr': (d_uhr, .55), 'd_blech': (d_blech, .7), 'd_fall': (d_fall, .4)}
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
+LIB['hiccup'] = LIB['hicks']
+# --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
+FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
+def render2(cues, dur, breite=.3):
+    out = np.zeros((2, int((dur + 3) * SR)))
+    for i, c in enumerate(cues):
+        name = c['s']
+        if name not in LIB: print('falta', name); continue
+        seed = int(hashlib.md5(f"{name}{i}".encode()).hexdigest()[:8], 16) % 100000; gen, lvl = LIB[name]; x = gen(seed, c)
+        if name not in ('riser', 'lullaby', 'lullaby2', 'bells7', 'braam', 'monitor_beep', 'flatline') and name not in FEST: x = shift(x, R(seed, 0.92, 1.09))
+        x = np.asarray(x, float) * lvl * c.get('g', 1); n = len(x); r = np.random.default_rng(seed)
+        if name in REC: y = rec(REC[name]) * lvl * .8 * c.get('g', 1); m = max(n, len(y)); x = np.pad(x, (0, m - n)); x[:len(y)] += y; n = m
+        p = c['p'] if 'p' in c else 0 if name in ('bumm', 'taiko', 'hicks_riese') or name.startswith('d_h') else r.uniform(-breite, breite)
+        if name in FEGER: d = r.choice([-1, 1]); p = d * np.linspace(-.75, .75, n)
+        a = (np.clip(p, -1, 1) + 1) * np.pi / 4; at(out[0], x * np.cos(a) * 1.414, max(0, c['t'])); at(out[1], x * np.sin(a) * 1.414, max(0, c['t'] + .0006 * (0 if np.ndim(p) else p)))
+    return out[:, :int(dur * SR)]
+# --- ambientes continuos (muy bajos) ---
+def _fb(x, lo, hi, k=4):   # filtro por FFT: rápido en pistas largas
+    n = len(x); f = np.fft.rfftfreq(n, 1 / SR); return np.fft.irfft(np.fft.rfft(x) / np.sqrt((1 + (lo / np.maximum(f, 1e-3)) ** k) * (1 + (f / hi) ** k)), n)
+def amb(dur, plan):
+    N = int(dur * SR); o = np.zeros((2, N)); t = np.arange(N) / SR; rn = lambda s: np.random.default_rng(s).normal(0, 1, N)
+    def wind(s, lo, hi): return norm(_fb(rn(s), lo, hi)) * (.6 + .4 * np.sin(2 * np.pi * .11 * t + s) * np.sin(2 * np.pi * .27 * t + s * 2))
+    def vogel(s, n):   # pájaros: trinos cortos
+        r = np.random.default_rng(s); x = np.zeros(N)
+        for _ in range(n):
+            t0 = r.uniform(0, dur - 1); f = r.uniform(2600, 4600); k = r.integers(2, 6); g = r.uniform(.25, 1)
+            for j in range(k): d = r.uniform(.05, .11); at(x, sine(glide(f * r.uniform(.9, 1.1), f * r.uniform(.95, 1.35), d), d) * np.sin(np.pi * T(d) / d) * g, t0 + j * r.uniform(.09, .15))
+        return norm(x)
+    def grille(s): return norm(_fb(rn(s), 3900, 4700)) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 27 * t))) * np.clip(np.sin(2 * np.pi * .9 * t) * 3, 0, 1)
+    def uhr(s):
+        x = np.zeros(N)
+        for k in range(int(dur / .5)): at(x, click(.02, 1900 if k % 2 else 1500, s + k % 7), k * .5)
+        return norm(x)
+    W = {'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
+         'zimmer': lambda s: norm(_fb(rn(s), 40, 260)) * .5 + .12 * uhr(s), 'pool': lambda s: .8 * norm(_fb(rn(s), 300, 1700)) * (.45 + .55 * np.sin(2 * np.pi * .55 * t + s) ** 2) + .12 * vogel(s + 3, 50),
+         'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
+    for k, f in W.items():
+        m = np.zeros(N)
+        for a, b, n in plan:
+            if n == k: m = np.maximum(m, np.clip(np.minimum((t - a) / .18 + .5, (b - t) / .18 + .5), 0, 1))
+        if m.max() > 0:
+            for ch in (0, 1): o[ch] += f(11 + 40 * ch) * m
+    return o / (np.abs(o).max() + 1e-9)
+def wav2(fn, arr):
+    w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 199.75
-    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
-    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
-    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
-    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
-    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
-        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
-    sfx_f = out_f.replace('.wav', '-sfx.wav')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
-    import os
-    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
+    import os; from drama import DRAMA, AMB
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 100.9; B = out_f.replace('.wav', '')
+    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
+    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
+    TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)
+    ten = render2([c for c in cues if c['s'] in TEN and c['s'] not in DRAMA_], DUR) * .35 + render2([{'t': t, 's': n, 'g': g, **x} for t, n, g, x in DRAMA], DUR, .15)
+    sfx = render2([c for c in cues if c['s'] not in TEN], DUR)
+    # compresor suave para que un golpe enorme no hunda el resto
+    for a in (ten, sfx):
+        e = np.maximum(np.abs(a[0]), np.abs(a[1])); k = max(1, int(.012 * SR)); m = np.maximum.reduceat(e, np.arange(0, len(e), k)); m = np.convolve(np.pad(m, (4, 4), 'edge'), np.ones(9) / 9, 'valid'); g = np.interp(np.arange(len(e)), np.arange(len(m)) * k, m); q = np.percentile(m[m > 1e-4], 82); a *= np.where(g > q, (np.maximum(g, 1e-9) / q) ** -.45, 1); a /= np.abs(a).max() + 1e-9; a *= .9
+    wav2(B + '-tension.wav', ten); wav2(B + '-sfx.wav', sfx); wav2(B + '-amb.wav', amb(DUR, AMB) * .9)
+    if '--solo' in sys.argv: sys.exit()
+    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, B + '-sfx.wav', out_f], check=True, env={**os.environ, 'TENSION': B + '-tension.wav', 'AMB': B + '-amb.wav'})
     print('ok', out_f)
