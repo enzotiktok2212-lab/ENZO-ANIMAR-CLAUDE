@@ -2,7 +2,9 @@
 # python3 marca.py renders/mezcla.wav audio/campanita-recortada.wav renders/mezcla-final.wav
 import sys, subprocess
 mix, snd, out = sys.argv[1:4]
-T = [0.0, 9.31, 18.55, 26.41, 34.83, 43.97, 53.04, 61.88, 71.18, 79.28, 88.4, 97.59, 106.95, 114.8, 123.43, 132.81, 141.95, 149.53]
+import json
+W = json.load(open('audio/words.json')); F = [min(q[0] for q in W if q[3] == n) for n in sorted({q[3] for q in W})]; T = [0.0]   # inicio de frase, como mucho cada 10 s
+while T[-1] < 172: T.append(round(max(f for f in F if T[-1] + 4 < f <= T[-1] + 9.9), 2))
 gaps = [b - a for a, b in zip(T, T[1:])]; assert max(gaps) <= 10, gaps
 f = ';'.join(f'[1:a]adelay={int(t*1000)}|{int(t*1000)},volume=-4.5dB[m{i}]' for i, t in enumerate(T))
 f += ';' + ''.join(f'[m{i}]' for i in range(len(T))) + f'amix=inputs={len(T)}:normalize=0[mk];[0:a][mk]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.8,volume=-2.4dB[o]'

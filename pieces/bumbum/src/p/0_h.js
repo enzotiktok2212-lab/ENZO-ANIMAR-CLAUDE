@@ -99,7 +99,7 @@ const estN = (o = {}) => { use('ES'); innen({ h: .9, s: 1.7, fill: 30, exp: 1.08
 const salN = (o = {}) => { use('SL'); innen({ h: .95, s: 1.9, fill: 28, exp: 1.06, sun: [-40, 80, 90], ...o }); sh(V(SLX, 0, 0), 20); };
 const joeN = (o = {}) => { use('KN'); day({ sun: [-60, 120, 80], exp: 1.12, fill: 12, cloud: .6, fog: .0005, ...o }); sh(V(KNX, 24, 0), 34); };
 const bolN = (o = {}) => { use('BO'); night(o.fill ?? 40, { fog: .0004, exp: 1.6, ...o }); hemi.intensity = 1.5; hemi.color.setRGB(.72, .76, 1); hemi.groundColor.setRGB(.5, .4, .4); sun.intensity = 2.6; sun.color.setRGB(.8, .84, 1); winLit(1.4); sh(V(BOX, 26, 0), 42); };
-const bo = (c, x, z = -3.4, ry = 0) => put(c, BOX + x, BRIM - 3.3, z, ry);
+const bo = (c, x, z = -3.4, ry = 0) => put(c, BOX + x, BRIM - 1.9, z, ry);
 const rufen = (c, L, sp = 16) => cara(c, L.T, { expr: 'shout', eyes: 'closed', mouth: Math.sin(L.T * sp) > -.2 ? 'scream' : 'talk_wide', noBlink: true });
 const pfeil = (L, x, y, t0, s = 1, rot = 0, col = '#ffd23f') => FX2D.push(c => { const k = spring(clamp((L.lt - t0) / .25) * 1.5); if (k <= 0) return; const b = Math.sin(L.lt * 14) * 14; c.save(); c.translate(x, y + b); c.rotate(rot); c.scale(k * s, k * s); c.beginPath(); c.moveTo(-28, -84); c.lineTo(28, -84); c.lineTo(28, 0); c.lineTo(74, 0); c.lineTo(0, 88); c.lineTo(-74, 0); c.lineTo(-28, 0); c.closePath(); c.fillStyle = col; c.lineWidth = 16; c.lineJoin = 'round'; c.strokeStyle = '#3a2400'; c.stroke(); c.fill(); c.restore(); });
 // cuerda trenzada de tres cabos (LEIN 0–2) con la punta deshilachada

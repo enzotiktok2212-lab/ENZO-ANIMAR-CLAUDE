@@ -14,3 +14,14 @@
 - v6 (usuario): fuera lo que no aporta y frases resumidas. Nuevo: «cabo preto» gigante = palo del cepillo de baño, cada domingo derriba casas (el usuario pidió manguera/palo/tubo negro). En imagen se ve claramente que es un cepillo de baño con espuma; nada de doble sentido sexual. Quitado: ombligo y músculo, wifi, lluvia de arena, bomberos con peine, novia de blanco, calle doblada.
 - v7 (usuario): quitadas las partes bajas. Fuera: explicación de la calcinha, todo doble, pelo en la sopa, colchones y bomberos (repetía el fallo del chicle), segunda aparición de la abuela, 500 varais, «la calça dá sorte». Los bomberos en la espalda ya no salen.
 - v8 (usuario): la voz del v7 dura casi 5 min (≈13,7 car/s, no los 23,8 de la voz alemana: usar la velocidad real para estimar). Recorte fuerte: fuera Caio, el varal y el refrán; la abuela grita «fede dos dois lados»; la uña hace el lazo. Menos etiquetas (alargan la voz).
+
+- [x] Voz (3:26 → 2:59,7 sin silencios) [x] Mundo y reparto [x] 159 planos revisados al 12, 62 y 88 % [x] Mezcla [x] Portadas y descripción [ ] Render
+- 24-12-2026 (usuario): el «cabo preto» NO es una escova: palo normal. Viga cuadrada de madera negra (`pau`), extremos aserrados rectos. Rechazado el tubo con venas y punta redondeada (lectura sexual, con niños en escena). `corte_voz.py` quita «a escova de banho» (0,98 s) de la voz; `CORTE` en `main.js` adelanta los planos siguientes.
+
+## Mejoras frente a `herzschlag`/`potsdorf`
+1. Ciudad brasileña propia: casas coloniales con balcones y tejas, calçadão de ondas, igreja barroca, morro con casitas, palmeras; Copacabana con Pão de Açúcar.
+2. Cinco escenarios nuevos: estúdio de TV, sala do vô, rodilla gigante de vaquero, inundación marrón animada y ciudad dentro del bolsillo.
+3. Seis personajes nuevos con ropa propia (cabeleireiro, vô, tio, noiva con máscara antigás, padre, vizinho).
+4. Física y efectos: gas verde, casas que salen volando y aterrizan con rebote, inundación con frente de ola, cuerda trenzada con punta deshilachada, láser con haz y pelos que caen.
+5. Sonido: pedos sintetizados de cuatro tamaños, láser, grito de Tarzan; campanitas automáticas al inicio de frase.
+6. Broma visual a oscuras (solo ojos que parpadean) y final con gag del láser.
