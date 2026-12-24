@@ -2,3 +2,4 @@
 - 24-12-2026: guion v3 (misma referencia que `nabel`, ver `../nabel/analisis.md`). Bolsillo trasero del vaquero de Sabine, siempre vestida; hilo = costura. Sin tanga ni trasero desnudo.
 - Escenas distintas: colchones, chicle, báscula del médico, pantalón que revienta (calzones largos de corazones).
 - [x] Guion v3 [ ] Aprobación y voz
+- v4 (usuario): fuera el bolsillo y la camiseta; el cielo es un montón de pelos = la melena larguísima de Sabine sobre su vaquero (vestida).
