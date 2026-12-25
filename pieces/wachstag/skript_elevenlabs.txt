@@ -2,11 +2,11 @@
 
 [matter-of-factly] Die Stadt heißt Haarburg: zwölftausend Einwohner, eine Kirche und eine Pommesbude.
 
-[cheerfully] Draußen ist Vanessa Fitnesstrainerin. [playful] Macht sie Kniebeugen, fährt die ganze Stadt hoch und runter wie ein Aufzug. [nervous] Einmal im Monat rollt ein roter Tsunami durch alle Straßen! [deadpan] Deshalb parkt hier vor jedem Haus ein Schlauchboot. [exhausted] Geht sie in die Sauna, haben wir sechzig Grad. [shouting] Und springt sie ins Eisbad, schreit die ganze Stadt!
+[cheerfully] Draußen ist Vanessa Fitnesstrainerin. [playful] Macht sie Kniebeugen, fährt die ganze Stadt hoch und runter wie ein Aufzug. [nervous] Einmal im Monat rollt ein roter Tsunami durch alle Straßen! [deadpan] Deshalb parkt hier vor jedem Haus ein Schlauchboot. [playful] Trinkt sie zwei Liter Wasser, rauscht nebenan der Wasserfall. [exhausted] Geht sie in die Sauna, haben wir sechzig Grad. [shouting] Und springt sie ins Eisbad, schreit die ganze Stadt!
 
-[amazed] Wir leben mitten im Wald. Einem Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [happy] Daraus bauen wir Seile, Brücken und Schaukeln.
+[amazed] Wir leben mitten im Wald. Einem Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [happy] Daraus bauen wir Seile, Brücken und Schaukeln. [deadpan] Nur Touristen verlaufen sich ständig. [chuckles] Einer sucht seit drei Jahren den Eingang.
 
-[cheerfully] Und unser Baumeister João macht die Stadt jedes Jahr größer. [amazed] Dafür schleppt er einen riesigen Holzbalken auf der Schulter. [deadpan] Aber immer wenn er sich umdreht, reißt er damit die halbe Straße ab.
+[mischievously] Und wenn João anruft, wird es in der ganzen Stadt plötzlich warm. [excited] Dann gehen alle Laternen an, und zwölftausend Leute putzen ihre Häuser. [whispers] Nur für den Fall, dass er vorbeikommt.
 
 [serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald. [whispers] Nicht mal ein Härchen. [mysteriously] Denn die Alten sagen: Ohne den Wald fällt die Stadt runter.
 

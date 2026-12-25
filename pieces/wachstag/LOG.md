@@ -5,4 +5,5 @@
 - 25-12-2026: guion v4: el tsunami pasa a ser rojo cereza y una vez al mes. Sustituye a la v3; espera voz.
 - 25-12-2026: guion v5: el tsunami rojo pasa al segundo dato (tras las sentadillas). Sustituye a la v4. «João, tubo negro» descartado por ser un pene; se propone João, obrero con bola de demolición (pendiente de respuesta).
 - 25-12-2026: guion v6: João, obrero con viga al hombro. Sustituye a la v5; espera voz.
-- [x] Análisis [x] Guion v6 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- 25-12-2026: guion v7: dobles sentidos en la voz (cascada, turista, llamada de João); fuera el obrero. Sustituye a la v6; espera voz.
+- [x] Análisis [x] Guion v7 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
