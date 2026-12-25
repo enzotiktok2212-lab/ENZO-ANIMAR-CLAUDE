@@ -40,6 +40,9 @@ export const GE = {
   faust: { aLx: .9, aLz: .3, aRx: .9, aRz: .3, aLe: 1.95, aRe: 1.95, lean: .1, crouch: .14, fL: 'faust', fR: 'faust', Lz: .25, Rz: -.2 },
   stramm: { aLz: .02, aRz: .02, aLe: .02, aRe: .02, fL: 'flach', fR: 'flach', headX: -.04 },
   schlafen: { headX: .3, headZ: .18, aLz: .04, aRz: .04, aLe: .1, aRe: .1, lean: .06 },
+  sitzboden: { crouch: 1.42, lean: -.2, aLx: -.62, aLz: .42, aRx: -.62, aRz: .42, aLe: .1, aRe: .1, wL: -.9, wR: -.9, fL: 'flach', fR: 'flach', Lz: 1.62, Rz: 1.5, Lp: -1.0, Rp: -1.15, Lx: -.12, Rx: .16, headX: .08 },
+  sitzkante: { crouch: 1.55, lean: .04, aLx: -.1, aLz: .42, aRx: -.1, aRz: .42, aLe: .12, aRe: .12, wL: -.8, wR: -.8, fL: 'flach', fR: 'flach', Lz: 1.05, Rz: 1.0, Ly: -1.42, Ry: -1.38, Lp: .1, Rp: .16 },
+  hand: { aRx: 1.42, aRz: .08, aRe: .2, fR: 'offen', aLz: .12, aLe: .3, lean: .1, twist: -.16, sx: .05, Rz: .25 },
   liegen: { aLx: 2.7, aLz: .55, aRx: 2.7, aRz: .55, aLe: 1.9, aRe: 1.9, headX: .25 },
 };
 const zu = v => typeof v === 'string' ? FP[v] ?? FP.locker : typeof v === 'number' ? [v, v, v, v, v * .8] : v; const PO = (p, t) => { let q = typeof p === 'function' ? p(t) : typeof p === 'string' ? GE[p] ?? {} : p; if (q.wie) { const b = PO(q.wie, t); q = { ...b, ...q }; delete q.wie; } if (typeof q.fL === 'string' || typeof q.fL === 'number') q = { ...q, fL: zu(q.fL) }; if (typeof q.fR === 'string' || typeof q.fR === 'number') q = { ...q, fR: zu(q.fR) }; return q; };
