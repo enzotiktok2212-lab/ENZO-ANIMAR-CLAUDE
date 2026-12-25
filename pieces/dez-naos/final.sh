@@ -2,11 +2,11 @@
 # Espera a los fotogramas de aquí y a los trozos de las hijas, para el render local sobrante, codifica, mezcla el sonido y monta renders/dez-naos.mp4
 cd "$(dirname "$0")"; T=5598; LOCAL="0 700"
 falta() { local n=0 a=($LOCAL) i f; for ((i = 0; i < ${#a[@]}; i += 2)); do for f in $(seq ${a[i]} $((a[i + 1] - 1))); do [ -s renders/frames/f$(printf %05d $f).jpg ] || n=$((n + 1)); done; done; echo $n; }
-for m in $(seq 1 300); do n=$(falta); [ $n -eq 0 ] && break; sleep 10; done; [ $(falta) -eq 0 ] || { echo "ERROR: faltan $(falta) locales"; exit 1; }
+for m in $(seq 1 900); do n=$(falta); [ $n -eq 0 ] && break; sleep 10; done; [ $(falta) -eq 0 ] || { echo "ERROR: faltan $(falta) locales"; exit 1; }
 [ -n "$RPID" ] && { pkill -P $RPID 2>/dev/null; kill $RPID 2>/dev/null; pkill -f "render2.mjs http://pieza/index.html renders/frames"; }; echo "$(date +%T) locales listos"
 a=($LOCAL); for ((i = 0; i < ${#a[@]}; i += 2)); do ./trozos.sh ${a[i]} ${a[i + 1]} renders/partes || exit 1; done; echo "$(date +%T) codificados"
 ./ton.sh > renders/ton.log 2>&1 || { echo "ERROR de sonido"; tail -3 renders/ton.log; exit 1; }; echo "$(date +%T) sonido listo"
-for m in $(seq 1 300); do grep -q COMPLETO renders/recoger.log && break; sleep 10; done; grep -q COMPLETO renders/recoger.log || { echo "ERROR: faltan trozos de las hijas"; exit 1; }
+for m in $(seq 1 900); do grep -q COMPLETO renders/recoger.log && break; sleep 10; done; grep -q COMPLETO renders/recoger.log || { echo "ERROR: faltan trozos de las hijas"; exit 1; }
 python3 - $T <<'P' || exit 1
 import glob, subprocess, sys
 T = int(sys.argv[1]); L = sorted(glob.glob('renders/partes/p*.mp4')); q = 0
