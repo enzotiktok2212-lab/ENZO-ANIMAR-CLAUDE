@@ -1,0 +1,8 @@
+// node ver.mjs <salida> "t1,t2,…" [pagina index_t.html] [ss] [extra] : captura rápida en instantes sueltos
+import { createRequire } from 'module'; import fs from 'fs'; import { serve } from './serve.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright'); const [out, ts, pag = 'index_t.html', ss = '1', ex = ''] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const t00 = Date.now();
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd());
+p.on('pageerror', async e => { console.log('pageerror:', e.message, (e.stack || '').split('\n').slice(0, 6).join(' | ')); await br.close(); process.exit(1); }); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('console:', m.text().slice(0, 900)); }); p.on('response', r => { if (r.status() >= 400) console.log('404:', r.url()); });
+await p.goto(`http://pieza/${pag}?ss=${ss}${pag.includes('_t') ? '&test=1' : ''}${ex}`); await p.waitForFunction('window.__ready === true', null, { timeout: 300000 }); console.log('listo', ((Date.now() - t00) / 1000).toFixed(1) + 's'); const el = await p.$('#stage');
+for (const t of ts.split(',')) { const a = Date.now(); await p.evaluate(t => window.renderAt(t), +t); await el.screenshot({ path: `${out}/t${String(t).replace('.', '_').padStart(6, '0')}.jpg`, type: 'jpeg', quality: 88 }); console.log(t, ((Date.now() - a) / 1000).toFixed(1) + 's', await p.evaluate(() => { const i = window.DBG.renderer.info; return i.memory.geometries + ' geo ' + i.programs.length + ' prog'; })); }
+await br.close();

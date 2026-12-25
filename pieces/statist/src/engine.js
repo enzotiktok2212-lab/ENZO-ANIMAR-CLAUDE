@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
@@ -67,14 +68,18 @@ export function makeRenderer(stage) {
   return renderer;
 }
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) }, tGlow: { value: null }, tRay: { value: null }, glow: { value: 0 }, ray: { value: 0 }, rayC: { value: new THREE.Vector3(1, .9, .7) }, schat: { value: new THREE.Vector3(1, 1, 1) }, lich: { value: new THREE.Vector3(1, 1, 1) }, kon: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; uniform sampler2D tGlow, tRay; uniform float glow, ray, kon; uniform vec3 rayC, schat, lich; varying vec2 vUv;
   void main(){
     vec4 c = vec4(0.);
     if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, vUv + dir*blurAmt*float(i)/6.); } c/=13.; }
     else { c = texture2D(tDiffuse, vUv); vec3 nb = texture2D(tDiffuse, vUv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv + vec2(0., px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0., px.y)).rgb; c.rgb = clamp(c.rgb + (c.rgb - nb * .25) * sharp, 0., 1.); }
+    if (glow > .001) { vec3 g_ = texture2D(tGlow, vUv).rgb * glow; c.rgb = 1. - (1. - c.rgb) * (1. - clamp(g_, 0., .9)); }
+    if (ray > .001) { vec3 r_ = texture2D(tRay, vUv).r * ray * rayC; c.rgb = 1. - (1. - c.rgb) * (1. - clamp(r_, 0., .8)); }
     float l = dot(c.rgb, vec3(.299,.587,.114));
+    c.rgb *= mix(schat, lich, smoothstep(.12, .78, l)); c.rgb = mix(c.rgb, c.rgb * c.rgb * (3. - 2. * c.rgb), kon);
+    l = dot(c.rgb, vec3(.299,.587,.114));
     c.rgb = mix(vec3(l), c.rgb, sat);
     c.rgb += lift;
     vec3 sp = vec3(dot(c.rgb, vec3(.393,.769,.189)), dot(c.rgb, vec3(.349,.686,.168)), dot(c.rgb, vec3(.272,.534,.131)));
@@ -84,17 +89,24 @@ const GradeShader = {
     c.rgb = mix(c.rgb, vec3(1.), flash);
     gl_FragColor = c; }`
 };
+// resplandor suave y rayos de sol: todo a 270×480 (barato), se suma en el etalonaje
+class LichtPass extends Pass { constructor() { super(); this.needsSwap = false; const rt = () => new THREE.WebGLRenderTarget(270, 480, { type: THREE.HalfFloatType, depthBuffer: false }); this.A = rt(); this.B = rt(); this.C = rt(); this.sonne = new THREE.Vector2(.5, .8); this.k = 0; this.an = true; const VS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }'; const M = (f, u) => new THREE.ShaderMaterial({ uniforms: { t: { value: null }, ...u }, vertexShader: VS, fragmentShader: 'uniform sampler2D t; varying vec2 vUv;' + f, depthTest: false, depthWrite: false }); this.hell = M('uniform float s; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++) for(int j=0;j<4;j++){ vec3 q=texture2D(t,vUv+(vec2(float(i),float(j))-1.5)*vec2(1./1080.,1./1920.)).rgb; c+=min(q,vec3(6.)); } c/=16.; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(s,s+.7,l),1.); }', { s: { value: .95 } }); this.bl = M('uniform vec2 d; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-9;i<=9;i++){ float g=exp(-float(i*i)/32.); c+=texture2D(t,vUv+d*float(i)).rgb*g; w+=g; } gl_FragColor=vec4(c/w,1.); }', { d: { value: new THREE.Vector2() } }); this.st = M('uniform vec2 so; void main(){ vec2 d=(so-vUv)/40.; vec2 p=vUv; float a=0.,w=1.,z=0.; for(int i=0;i<40;i++){ p+=d; vec3 c=texture2D(t,p).rgb; float l=dot(c,vec3(.3,.59,.11)); vec2 q=(p-so)*vec2(1.,1.78); a+=smoothstep(.62,1.05,l)*exp(-dot(q,q)*3.)*w; z+=w; w*=.965; } gl_FragColor=vec4(vec3(a/z),1.); }', { so: { value: this.sonne } }); this.q = new FullScreenQuad(this.hell); }
+  render(r, wb, rb) { if (!this.an) return; const o = r.getRenderTarget(), go = (m, t, z) => { m.uniforms.t.value = t; this.q.material = m; r.setRenderTarget(z); this.q.render(r); }; go(this.hell, rb.texture, this.A); this.bl.uniforms.d.value.set(1.6 / 270, 0); go(this.bl, this.A.texture, this.B); this.bl.uniforms.d.value.set(0, 1.6 / 480); go(this.bl, this.B.texture, this.A); this.bl.uniforms.d.value.set(3.4 / 270, 0); go(this.bl, this.A.texture, this.C); this.bl.uniforms.d.value.set(0, 3.4 / 480); go(this.bl, this.C.texture, this.B); if (this.k > 0) go(this.st, rb.texture, this.C); r.setRenderTarget(o); } }
+// niebla con sol (más cálida hacia el sol) y bruma baja a ras de agua: uniformes compartidos por todos los materiales
+export const DUNST = { d: { x: 0, y: 1, z: 0 }, c: { x: 1, y: .8, z: .6 }, q: { x: 0, y: 4, z: 6 } };
+{ const F = THREE.ShaderChunk; F.fog_pars_vertex = '#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vFogW;\n#endif'; F.fog_vertex = '#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vFogW = transpose(mat3(viewMatrix)) * mvPosition.xyz;\n#endif'; F.fog_pars_fragment = '#ifdef USE_FOG\n uniform vec3 fogColor; varying float vFogDepth; varying vec3 vFogW; uniform vec3 duD, duC, duQ;\n #ifdef FOG_EXP2\n uniform float fogDensity;\n #else\n uniform float fogNear; uniform float fogFar;\n #endif\n#endif'; F.fog_fragment = '#ifdef USE_FOG\n #ifdef FOG_EXP2\n float fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );\n #else\n float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );\n #endif\n { float fd_ = length(vFogW); vec3 fv_ = vFogW / max(fd_, 1e-3); float fy_ = cameraPosition.y + vFogW.y * .7; float mi_ = 1. - exp(-fd_ * duQ.x * exp(-max(fy_ + 2.4, 0.) / duQ.y)); fogFactor = 1. - (1. - fogFactor) * (1. - clamp(mi_, 0., .85)); float so_ = pow(max(dot(fv_, duD), 0.), duQ.z); gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(fogColor, duC, so_), fogFactor); }\n#endif'; for (const k in THREE.ShaderLib) { const u = THREE.ShaderLib[k].uniforms; if (u.fogColor) { u.duD = { value: DUNST.d }; u.duC = { value: DUNST.c }; u.duQ = { value: DUNST.q }; } } }
 export function makeComposer(renderer, scene, camera) {
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('ms') ?? 0) }));
   const rp = new RenderPass(scene, camera); composer.addPass(rp);
   const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = 1.0; ao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 1.6, scale: 1.5, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); composer.addPass(ao);
   // limpia píxeles inválidos (NaN/infinito) antes del desenfoque y el resplandor: si no, uno solo tiñe un bloque entero de verde o azul
   composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; float s(float x){ return isnan(x) ? 0. : (isinf(x) ? 100. : clamp(x, 0., 100.)); } void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(s(c.r), s(c.g), s(c.b), 1.); }' }));
+  const licht = new LichtPass(); composer.addPass(licht);
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.6, 0.78); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   if (new URLSearchParams(location.search).get('smaa') !== '0' && +(new URLSearchParams(location.search).get('ms') ?? 0) === 0) composer.addPass(new SMAAPass(W, H));
-  const grade = new ShaderPass(GradeShader); composer.addPass(grade);
-  return { composer, bloom, grade, rp, ao };
+  const grade = new ShaderPass(GradeShader); composer.addPass(grade); grade.uniforms.tGlow.value = licht.B.texture; grade.uniforms.tRay.value = licht.C.texture;
+  return { composer, bloom, grade, rp, ao, licht };
 }
 
 // ---------- caras ----------
