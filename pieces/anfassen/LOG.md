@@ -1,3 +1,4 @@
 # LOG · anfassen
 
 - 25.12.2026 · Voz de ElevenLabs recibida, silencios recortados (95,5 → 80,9 s), transcrita y verificada contra el guion. Vídeo: 81,6 s.
+- Decorados, utilería, 81 planos y partitura escritos (`src/anfassen.js`, `src/shots.js`, `src/score.js`); primera revisión de planos corregida (zancada de carrera, estadio nocturno, rótulos fuera del marcador).

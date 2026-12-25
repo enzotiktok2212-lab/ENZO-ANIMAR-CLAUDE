@@ -68,11 +68,11 @@ function armHD(L, side, [a1, a2], prop, id, ex, shape, front, shrug = 0) {
   relief(hx - 90, hy - 90, hx + 90, hy + 90, () => { ctx.save(); ctx.translate(hx - d2[0] * 6, hy - d2[1] * 6); ctx.rotate(ang); handHD(L, side, shape); ctx.restore(); }, { r: 15, drop: front ? 1 : 0.6, rim: 0.6, dark: '#8a2f22', light: '#fff0d6', ka: 0.5, kl: 0.42 });
   relief(Math.min(sx, x1, wx) - 60, Math.min(sy, y1, wy) - 60, Math.max(sx, x1, wx) + 60, Math.max(sy, y1, wy) + 60, () => {
     const pts = crPts([[sx, sy], [(sx + x1) / 2, (sy + y1) / 2], [x1, y1], [(x1 + wx) / 2, (y1 + wy) / 2], [wx, wy]], 26), n = pts.length; ctx.lineCap = 'round';
-    for (let i = 0; i < n - 1; i++) { const u = i / (n - 1); line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], lerp(62, 47, u) + Math.sin(u * Math.PI) * 4, L.top); }
+    for (let i = 0; i < n - 1; i++) { const u = i / (n - 1); line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], lerp(62, 47, u) + Math.sin(u * Math.PI) * 4 - (L.jersey && u > 0.42 ? 14 : 0), L.jersey && u > 0.42 ? L.skin : L.top); }
     const bend = Math.sign(a2 || 1) * side; for (const [u, w, al] of [[0.5, 20, 0.26]]) { const i = Math.round(u * (n - 1)), p = pts[i], q0 = pts[i - 1], q1 = pts[i + 1], L2 = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) || 1, nx = -(q1[1] - q0[1]) / L2, ny = (q1[0] - q0[0]) / L2; ctx.save(); ctx.globalAlpha = al * clamp(Math.abs(a2) * 1.2 + 0.25); ctx.beginPath(); ctx.moveTo(p[0] - nx * (w + 6) * bend, p[1] - ny * (w + 6) * bend); ctx.lineTo(p[0] - nx * w * 0.1 * bend, p[1] - ny * w * 0.1 * bend); ctx.lineWidth = 6; ctx.strokeStyle = L.topD; ctx.stroke(); ctx.restore(); }
-    ctx.save(); ctx.translate(wx, wy); ctx.rotate(ang); if (L.blazer) { fillRR(-24, 2, 48, 18, 6, '#ffffff'); fillRR(-27, -12, 54, 18, 6, L.topD); for (let i = 0; i < 2; i++) circ(side * 15, -8 + i * 9, 3.4, '#ffd76a'); } else { fillRR(-27, -12, 54, 27, 10, L.topD); for (let i = -3; i <= 3; i++) line(i * 7, -9, i * 7, 12, 2.4, 'rgba(0,0,0,0.25)'); } ctx.restore();
+    if (!L.jersey) { ctx.save(); ctx.translate(wx, wy); ctx.rotate(ang); if (L.blazer) { fillRR(-24, 2, 48, 18, 6, '#ffffff'); fillRR(-27, -12, 54, 18, 6, L.topD); for (let i = 0; i < 2; i++) circ(side * 15, -8 + i * 9, 3.4, '#ffd76a'); } else { fillRR(-27, -12, 54, 27, 10, L.topD); for (let i = -3; i <= 3; i++) line(i * 7, -9, i * 7, 12, 2.4, 'rgba(0,0,0,0.25)'); } ctx.restore(); }
   }, { r: 27, drop: front ? 1 : 0.8 });
-  if (prop) { ctx.save(); ctx.translate(hx, hy); prop(side, tot); ctx.restore(); if (shape === 'hold' || shape === 'fist') relief(hx - 60, hy - 60, hx + 60, hy + 70, () => { ctx.save(); ctx.translate(hx - d2[0] * 6, hy - d2[1] * 6); ctx.rotate(ang); ctx.scale(side * 1.12, 1.12); for (let i = 0; i < 4; i++) { ell(-14 + i * 9.6, 31, 7.6, 12, L.skinD); ell(-14.6 + i * 9.6, 29.5, 6.4, 10.4, L.skin); } ctx.restore(); }, { r: 10, drop: 0.6, dark: '#8a2f22', light: '#fff0d6', ka: 0.5, kl: 0.42 }); }
+  if (prop) { ctx.save(); ctx.translate(hx, hy); prop(side, tot); ctx.restore(); if (shape === 'hold' || shape === 'fist') relief(hx - 60, hy - 60, hx + 60, hy + 70, () => { ctx.save(); ctx.translate(hx - d2[0] * 6, hy - d2[1] * 6); ctx.rotate(ang); ctx.scale(side * 1.12, 1.12); for (let i = 0; i < 4; i++) { ell(-14 + i * 9.6, 31, 7.6, 12, L.gloveD || L.skinD); ell(-14.6 + i * 9.6, 29.5, 6.4, 10.4, L.glove || L.skin); } ctx.restore(); }, { r: 10, drop: 0.6, dark: '#8a2f22', light: '#fff0d6', ka: 0.5, kl: 0.42 }); }
 }
 // ---------------------------------------------------------------- torso
 const TORSO = pathOf('M-90 0 C-101 -50 -106 -112 -101 -158 C-98 -204 -80 -222 -48 -231 L48 -231 C80 -222 98 -204 101 -158 C106 -112 101 -50 90 0 C50 13 -50 13 -90 0 Z');
@@ -88,6 +88,9 @@ function torsoHD(L, id, ex, K) {
       line(0, -92, 0, 6, 4, L.topD); for (const sd of [-1, 1]) { ctx.save(); ctx.scale(sd, 1); ctx.fillStyle = mixHex(L.top, L.topD, 0.45); ctx.fill(pathOf('M52 -236 C72 -226 86 -206 84 -188 L58 -180 L70 -166 L2 -88 L-2 -96 Z')); ctx.lineWidth = 3; ctx.strokeStyle = L.topL; ctx.globalAlpha = 0.7; ctx.stroke(pathOf('M84 -188 L58 -180 L70 -166 L2 -88')); ctx.restore(); }
       for (const y of [-72, -36]) { circ(12, y + 2, 9, 'rgba(0,0,0,0.3)'); circ(12, y, 8.5, '#d9a52c'); circ(12, y, 5.5, '#ffdf86'); circ(10, y - 2, 2, '#ffffff'); }
       line(38, -146, 78, -150, 5, L.topD); ctx.fillStyle = '#ffffff'; ctx.fill(pathOf('M42 -147 L46 -166 L58 -159 L68 -169 L76 -150 Z')); line(58, -159, 59, -149, 1.6, 'rgba(60,80,120,0.4)'); for (const sd of [-1, 1]) { fillRR(sd * 58 - 22, -52, 44, 9, 3, L.topD); }
+    } else if (L.jersey) {
+      if (L.jersey === 'ref') { for (const x of [-66, -22, 22, 66]) fillRR(x - 9, -240, 18, 250, 0, 'rgba(20,20,26,0.88)'); fillRR(26, -160, 46, 50, 6, '#17181f'); circ(49, -135, 13, '#ffffff'); } else { for (const x of [-70, 70]) fillRR(x - 13, -240, 26, 250, 0, '#ffffff'); tText(L.jersey, 0, -100, 104, { color: '#ffffff', shadow: false }); }
+      ctx.fillStyle = L.skin; ctx.fill(pathOf('M-40 -238 L0 -186 L40 -238 Z')); ctx.lineWidth = 9; ctx.strokeStyle = '#ffffff'; ctx.stroke(pathOf('M-42 -238 L0 -184 L42 -238'));
     } else {
       line(0, -205, 0, -96, 3, 'rgba(0,0,0,0.12)');
       ctx.fillStyle = mixHex(L.top, L.topD, 0.3); ctx.fill(pathOf('M-52 -104 L52 -104 L74 -62 L70 -34 L-70 -34 L-74 -62 Z')); ctx.save(); ctx.setLineDash([8, 6]); ctx.lineWidth = 3; ctx.strokeStyle = L.topL; ctx.globalAlpha = 0.8; ctx.stroke(pathOf('M-47 -98 L47 -98 L67 -61 L64 -40 L-64 -40 L-67 -61 Z')); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = L.topD; ctx.stroke(pathOf('M-52 -104 L-74 -62')); ctx.stroke(pathOf('M52 -104 L74 -62'));
@@ -95,7 +98,7 @@ function torsoHD(L, id, ex, K) {
     }
     ctx.restore();
   }, { r: 58, drop: 0.8 });
-  if (!L.blazer) {   // the hood lying on the shoulders + drawstrings that swing
+  if (!L.blazer && !L.jersey) {   // the hood lying on the shoulders + drawstrings that swing
     relief(-120, -275, 120, -90, () => { ctx.fillStyle = L.top; ctx.fill(pathOf('M-92 -214 C-88 -250 -52 -262 0 -262 C52 -262 88 -250 92 -214 C78 -190 44 -184 26 -176 L0 -150 L-26 -176 C-44 -184 -78 -190 -92 -214 Z')); ctx.fillStyle = mixHex(L.topD, '#000000', 0.35); ctx.fill(pathOf('M-56 -230 C-50 -250 50 -250 56 -230 C44 -204 18 -196 0 -176 C-18 -196 -44 -204 -56 -230 Z')); ctx.lineWidth = 4; ctx.strokeStyle = L.topD; ctx.globalAlpha = 0.8; ctx.stroke(pathOf('M-70 -212 C-54 -198 -30 -190 -14 -170')); ctx.stroke(pathOf('M70 -212 C54 -198 30 -190 14 -170')); ctx.globalAlpha = 1; }, { r: 26, drop: 0.7 });
     for (const sd of [-1, 1]) { const sw = Math.sin(TT * 3.1 + sd) * 5 - (K?.lean ?? 0) * 60; relief(sd * 24 - 40, -196, sd * 24 + 40, -96, () => { ctx.beginPath(); ctx.moveTo(sd * 20, -180); ctx.quadraticCurveTo(sd * 27, -150, sd * 26 + sw, -122); ctx.lineWidth = 7; ctx.strokeStyle = '#fbfbfb'; ctx.stroke(); fillRR(sd * 26 + sw - 5, -126, 10, 20, 4, '#cfd6e4'); }, { r: 7, drop: 0.7, rim: 0 }); }
   }
@@ -122,7 +125,7 @@ function headHD(L, id, E, T, ex) {
     ctx.fillStyle = rad(tx - 30, -30, 10, R * 1.3, [[0, L.skinL], [0.5, 'rgba(255,236,214,0)'], [1, 'rgba(255,236,214,0)']]); ctx.fillRect(-R, -R, 2 * R, 2 * R);
     for (const sd of [-1, 1]) { const c = E.smile > 0.5 ? 0.62 : 0.34; ctx.fillStyle = rad(sd * 66 + tx, 40, 2, 34, [[0, `rgba(255,92,96,${c})`], [1, 'rgba(255,92,96,0)']]); ctx.fillRect(sd * 66 + tx - 40, 0, 80, 80); }
     ctx.fillStyle = 'rgba(120,50,20,0.20)'; ctx.fillRect(-R, -R, 2 * R, jo || id === 'wales' ? 56 : 66); if (ex.red) { ctx.fillStyle = `rgba(255,40,20,${0.36 * Math.min(1, +ex.red)})`; ctx.fillRect(-R, -R, R * 2, R * 2.2); }
-    if (id === 'wales') { ctx.save(); ctx.globalAlpha = 0.75; ctx.fillStyle = L.hair; ctx.fill(pathOf('M-118 2 C-104 48 -78 40 -52 40 C-30 34 30 34 52 40 C78 40 104 48 118 2 L118 140 L-118 140 Z')); ctx.restore(); const Q = RNG('bd'); for (let i = 0; i < 70; i++) { const x = (Q.f() - 0.5) * 210, y = 44 + Q.f() * 76; line(x, y, x + Q.n(3), y + 8, 2, i % 2 ? L.hairL : L.hairD); } }
+    if (id === 'wales' && !L.nobeard) { ctx.save(); ctx.globalAlpha = 0.75; ctx.fillStyle = L.hair; ctx.fill(pathOf('M-118 2 C-104 48 -78 40 -52 40 C-30 34 30 34 52 40 C78 40 104 48 118 2 L118 140 L-118 140 Z')); ctx.restore(); const Q = RNG('bd'); for (let i = 0; i < 70; i++) { const x = (Q.f() - 0.5) * 210, y = 44 + Q.f() * 76; line(x, y, x + Q.n(3), y + 8, 2, i % 2 ? L.hairL : L.hairD); } }
     ctx.restore();
   }, { r: 74, drop: 0.7, dark: '#8a2f22', light: '#fff0d6', ka: 0.5, kl: 0.42 });
   faceHD(L, id, E, T, ex, R, tx);
@@ -177,15 +180,17 @@ function char(id, x, y, s, T = {}) {
   if (!['jonas', 'kevin', 'wales'].includes(id)) return;
   const K = skel(id, T), P = K.pose, E = blendKeys(T.emo || [[0, 'neutral']], EMOS, 0.18), ph = (hash(id) % 100) / 17, talk = talkSmooth(id), breath = Math.sin(TT * 2.2 + ph) * 0.013, sway = Math.sin(TT * 0.9 + ph);
   let la = [K.la0 + sway * 0.03 + K.gl * talk * 0.2, K.la1 + Math.sin(TT * 1.3 + ph) * 0.05 - K.gl * talk * 0.5], ra = [K.ra0 - sway * 0.03 + K.gr * talk * 0.2, K.ra1 + Math.sin(TT * 1.2 + ph + 1) * 0.05 - K.gr * talk * 0.6];
-  const wk = T.walk ? trackAt(T.walk, TT) : 0, wph = TT * 9, cr = K.crouch; la[0] -= Math.sin(wph) * 0.3 * wk; ra[0] += Math.sin(wph) * 0.3 * wk;
-  const ll = [K.ll0 + Math.sin(wph) * 0.42 * wk + cr * 0.55, K.ll1 + Math.max(0, -Math.sin(wph)) * 0.5 * wk + cr * 1.1], rl = [K.rl0 - Math.sin(wph) * 0.42 * wk + cr * 0.55, K.rl1 + Math.max(0, Math.sin(wph)) * 0.5 * wk + cr * 1.1];
+  const wk = T.walk ? trackAt(T.walk, TT) : 0, wph = TT * 9, cr = K.crouch; const dir = (T.turn ?? 0) < 0 ? -1 : 1, rph = TT * (wk > 1.2 ? 14 : 10), rb = clamp((wk - 0.9) / 0.4), amp = Math.min(0.85, 0.46 * wk);
+  const gait = (sd, base) => { const f = rph + (sd > 0 ? Math.PI : 0), th = Math.sin(f) * amp, bend = clamp(wk) * (0.15 + 1.25 * Math.max(0, Math.cos(f)) * (0.4 + 0.6 * rb)); return [lerp(base[0] + cr * 0.55, sd * dir * th, clamp(wk)), lerp(base[1] + cr * 1.1, sd * dir * bend, clamp(wk))]; };   // a real stride: the legs swing in opposite directions, the knee folds backwards
+  for (const [sd, a] of [[-1, la], [1, ra]]) { const th = -Math.sin(rph + (sd > 0 ? Math.PI : 0)) * 0.85; if (rb > 0) { a[0] = lerp(a[0], sd * dir * th, rb); a[1] = lerp(a[1], sd * dir * 1.6, rb); } else a[0] += sd * dir * th * 0.4 * wk; }
+  const ll = T.sit ? [1.12, 1.12] : gait(-1, [K.ll0, K.ll1]), rl = T.sit ? [1.12, 1.12] : gait(1, [K.rl0, K.rl1]);
   const legH = ([a1, a2]) => 168 * Math.cos(a1) + 160 * Math.cos(a1 - a2), hipY = T.sit ? -230 : -Math.max(legH(ll), legH(rl)) - 2, jump = T.jump ? trackAt(T.jump, TT) : 0, vj = T.jump ? (trackAt(T.jump, TT + 0.03) - trackAt(T.jump, TT - 0.03)) / 900 : 0, sq = clamp(vj, -0.12, 0.12);
   ctx.save(); ctx.translate(x, y); const fT = ctx.getTransform(); if (!T.noShadow) { shadowEll(0, 8, 175 * s * (1 - clamp(jump / 600) * 0.4), 34 * s, 0.5); shadowEll(0, 6, 95 * s, 15 * s, 0.45); }
   ctx.translate(0, -jump * s); ctx.scale(s * (1 - sq * 0.5), s * (1 + sq)); if (T.lie != null) ctx.rotate(T.lie); if (T.flip) ctx.scale(-1, 1); ctx.translate(0, -Math.abs(Math.sin(wph)) * 14 * wk);
   const paint = () => {
     ctx.save(); if (!T.noLegs) { legHD(L, -1, ll, hipY, id); legHD(L, 1, rl, hipY, id); relief(-90, hipY - 45, 90, hipY + 45, () => fillRR(-76, hipY - 32, 152, 62, 26, L.pants), { r: 26, rim: 0 }); }
     ctx.translate(0, hipY); ctx.rotate(K.lean + Math.sin(TT * 1.3 + ph) * 0.012); ctx.scale(1 + breath * 0.5, 1 + breath);
-    const front = []; for (const [side, a] of [[-1, la], [1, ra]]) { const f = (a[0] > 1.6 && a[1] < -3) || (a[0] > 0.25 && a[1] < -1.0 && a[1] > -3 && !(a[0] > 0.68 && a[0] < 0.82 && a[1] < -2)); if (f) front.push([side, a]); else armHD(L, side, a, side < 0 ? T.holdL : T.holdR, id, ex, side < 0 ? P.hl : P.hr, false, K.shrug); }
+    const front = []; for (const [side, a] of [[-1, la], [1, ra]]) { const f = rb > 0.5 ? side === -dir : (a[0] > 1.6 && a[1] < -3) || (a[0] > 0.25 && a[1] < -1.0 && a[1] > -3 && !(a[0] > 0.68 && a[0] < 0.82 && a[1] < -2)); if (f) front.push([side, a]); else armHD(L, side, a, side < 0 ? T.holdL : T.holdR, id, ex, side < 0 ? P.hl : P.hr, false, K.shrug); }
     torsoHD(L, id, ex, K);
     ctx.save(); ctx.translate(0, -255 - K.shrug * 6); const nod = K.nod + talk * 0.05 * Math.sin(TT * 9.5); ctx.rotate(K.tilt + Math.sin(TT * 1.7 + ph) * 0.02 - K.lean * 0.4); ctx.translate(0, nod * 30); const turn = clamp(K.turn, -1, 1); headHD(L, id, E, { turn, look: T.look ?? [turn * 0.7 + Math.sin(TT * 0.8 + ph) * 0.12, nod * 1.4] }, ex); ctx.restore();
     for (const [side, a] of front) armHD(L, side, a, side < 0 ? T.holdL : T.holdR, id, ex, side < 0 ? P.hl : P.hr, true, K.shrug); ctx.restore();
