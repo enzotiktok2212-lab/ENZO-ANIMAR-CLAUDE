@@ -9,7 +9,7 @@ const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('te
 const FONT = 'Cap';
 await Promise.all([document.fonts.load('700 40px Cap'), document.fonts.load('400 40px Lilita'), document.fonts.load('400 40px Chewy')]);
 const WORDS = await (await fetch('./audio/words.json')).json(), HUELLE = await (await fetch('./audio/huelle.json')).json(); setStimme(WORDS, HUELLE, 100);
-const DUR = 100.9, U = W / 720;
+const DUR = 115.6, U = W / 720;
 const stage = document.getElementById('stage'), renderer = makeRenderer(stage); renderer.domElement.style.display = 'none';
 const out = document.createElement('canvas'); out.width = W; out.height = H; stage.appendChild(out); const octx = out.getContext('2d');
 const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xcfe6ff, .001);

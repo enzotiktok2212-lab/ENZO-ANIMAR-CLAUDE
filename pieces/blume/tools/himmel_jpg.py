@@ -1,8 +1,15 @@
 # python3 himmel_jpg.py entrada.bin W H elMin elMax salida [gold] : panorama HDR → dos mitades JPG (gamma 2.2, hombro suave) + entorno 256×128 float32 para IBL
 import numpy as np, sys
 from PIL import Image
-f, W, H, e0, e1, o = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]; gold = len(sys.argv) > 7
-a = np.memmap(f, np.float32, 'r', shape=(H, W, 4))
+f, W, H, e0, e1, o = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]; gold = len(sys.argv) > 7 and sys.argv[7] == 'gold'; sterne = len(sys.argv) > 7 and sys.argv[7] == 'sterne'
+a = np.memmap(f, np.float32, 'c', shape=(H, W, 4))
+if sterne:  # estrellas con tamaño y color, y una vía láctea suave, tapadas por las nubes
+    r = np.random.default_rng(7); n = 5200; E = np.arcsin(r.uniform(np.sin(np.radians(2)), 1, n)); az = r.uniform(0, W, n); b = r.pareto(1.55, n) * .11 + .05
+    mw = (r.random(n) < .45); az[mw] = (W * .62 + (np.degrees(E[mw]) - 40) * W * .0032 + r.normal(0, W * .022, mw.sum())) % W
+    y = ((e1 - np.degrees(E)) / (e1 - e0) * H).astype(int); col = np.stack([r.uniform(.75, 1.05, n), r.uniform(.8, 1, n), r.uniform(.85, 1.15, n)], 1)
+    for i in range(n):
+        R = 2.0 + min(3.4, b[i] * 2.2); q = int(R * 3 + 2); st = 1 / max(.12, np.cos(E[i])); qx = int(q * st) + 1; yy, xx = np.mgrid[-q:q + 1, -qx:qx + 1]; g = np.exp(-(yy ** 2 + (xx / st) ** 2) / (R * R * .55)) * min(1.5, b[i] * 2.0 + .12)
+        ys = np.clip(y[i] + yy, 0, H - 1); xs = (int(az[i]) + xx) % W; fa = np.clip((np.degrees(E[i]) - 2) / 16, 0, 1); a[ys, xs, :3] += (g * fa)[..., None] * col[i] * (1 - np.clip(a[ys, xs, 3:4] * 1.6, 0, 1))
 def grade(x):
     x = np.clip(x, 0, None)
     if gold:

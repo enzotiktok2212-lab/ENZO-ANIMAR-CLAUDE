@@ -3,3 +3,14 @@
 - 25-12-2026: el usuario pide la MISMA flor que el original y dejar «Papa hat Läuse». Guion v2. El deseo final se apoya ahora en el deseo de cumpleaños. Espera aprobación y voz.
 - 25-12-2026: guion v3: vuelven el corazón débil y la vecina espía del original; reescrito con conectores de causa y consecuencia (deshalb, denn, weil, also, damit, obwohl, trotzdem), sin abusar. Espera aprobación y voz.
 - 25-12-2026: guion v4: más breve a petición del usuario (587 → 485 palabras), mismas pistas y conectores. Espera aprobación y voz.
+- 25-12-2026: guion v4 **aprobado**; voz recibida (124,1 s → 114,6 s, 485 palabras, completa). `audio/words.json` listo. El usuario: «usarás el esfuerzo extra, espero una animación buenísima y un estilo visual increíble y cinematográfico».
+
+## Mejoras frente a `herzschlag` (compromiso, antes de empezar)
+1. **La luz cuenta la historia**: el vídeo va de la mañana a la noche. 4 cielos nuevos dirigidos (`tools/cielos.sh`: mañana, hora dorada, atardecer en llamas, crepúsculo con estrellas) con cirros, sol grande que se hunde de verdad y nubes iluminadas por él.
+2. **Rayos de luz**: haces de sol en cocina, dormitorio y colina, polvo flotando, resplandor alrededor del sol.
+3. **Sombras protagonistas**: la sombra de la flor, los conejos de la pared y las sombras larguísimas hasta la ciudad se leen y se mueven.
+4. **La flor** como pieza maestra: tallo que crece y se enrosca, hojas, capullo, pétalos finos y translúcidos que se abren uno a uno, polen que brilla.
+5. **Gorros de lana de verdad**: canalé tejido, vuelta gruesa, pompón de hebras con física; el pelo asoma por debajo sin atravesarlo.
+6. **Ropa moderna nueva** (`mode.js`): sudadera con capucha, camiseta estampada, peto vaquero, delantal, chaqueta de punto, tirantes, zapatillas con cordones que se atan.
+7. **Pueblo nuevo** (`stadt.js`): plaza empedrada con fuente, café, tiendas, banderines, torre y la colina del molino al fondo; colina con miles de briznas de hierba al viento, flores, molino y la ciudad encendiéndose abajo.
+8. **Cámara de cine**: primeros términos fuera de foco, travellings con paralaje, contraluces; zooms con motivo, el primero desde el fotograma 0.
