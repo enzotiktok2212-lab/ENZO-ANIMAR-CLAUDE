@@ -22,7 +22,7 @@ function setStudio(o = {}) {
     for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(540, 1250, 620 + i * 120, Math.PI, TAU); ctx.lineWidth = 18; ctx.strokeStyle = `rgba(160,110,255,${0.25 - i * 0.06})`; ctx.stroke(); }
     for (let i = 0; i < 15; i++) { const a = Math.PI + (i / 14) * Math.PI, on = (Math.floor(TT * 6) + i) % 3 !== 0;
       const bx = 540 + Math.cos(a) * 640, by = 1250 + Math.sin(a) * 640; circ(bx, by, 14, on ? '#fff3b0' : '#7a64b8'); if (on) glow(bx, by, 46, '#ffd86b', 0.5); }
-    ledScreen(-120, 520, 260, 360, '€', PAL.green); ledScreen(940, 520, 260, 360, '1€', PAL.orange);
+    ledScreen(-120, 520, 260, 360, o.ledL ?? '€', PAL.green); ledScreen(940, 520, 260, 360, o.ledR ?? '1€', PAL.orange);
     // floor
     ctx.fillStyle = lin(0, 1380, 0, 1920, [[0, '#2a1170'], [1, '#12073a']]); ctx.fillRect(-600, 1380, 2300, 900);
     ell(540, 1600, 760, 150, '#3b1a9c'); ell(540, 1600, 620, 110, '#4a24c0');

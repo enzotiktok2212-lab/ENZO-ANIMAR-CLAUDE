@@ -28,22 +28,21 @@ function windowDusk(x, y, w, h, o = {}) {   // a window frame with an evening ci
 }
 
 // ---------------------------------------------------------------- eras: the year chip (HUD) and the 2010 camcorder frame
-function yearHud(from, to, t0) {   // a flip display at the top: 2026 <-> 2010
-  const u = t0 == null ? 1 : clamp((TT - t0) / 0.7), v = u >= 1 ? to : Math.round(lerp(from, to, EZ.io(u))), old = v < 2018;
-  ctx.save(); ctx.translate(540, 268); const k = u < 1 ? 1.25 - 0.25 * u : 1; ctx.scale(k, k);
-  fillRR(-150 + 5, -46 + 8, 300, 92, 20, 'rgba(0,0,0,0.4)'); fillRR(-150, -46, 300, 92, 20, old ? '#3a2208' : '#0b1030');
-  rrPath(-145, -41, 290, 82, 16); ctx.lineWidth = 4; ctx.strokeStyle = old ? '#ffb347' : '#4fd8ff'; ctx.stroke();
-  String(v).split('').forEach((d, i) => { const x = -99 + i * 66; fillRR(x - 28, -34, 56, 68, 9, old ? '#5e3a10' : '#18224f'); tText(d, x, 3, 58, { color: old ? '#ffd48a' : '#9beaff', shadow: false }); line(x - 28, 0, x + 28, 0, 2, 'rgba(0,0,0,0.45)', 'butt'); });
-  ctx.restore();
+function yearHUD(from, to, t0) {   // the calendar page of the series: JAHR 2010 <-> 2026, the digits run at every jump
+  const u = t0 == null ? 1 : clamp((TT - t0) / 0.6), v = u >= 1 ? to : Math.round(lerp(from, to, EZ.io(u))), k = t0 == null ? 1 : springEase(TT - t0, 300, 14);
+  ctx.save(); ctx.translate(175, 250); ctx.scale(0.95 * k, 0.95 * k); ctx.rotate(-0.04);
+  fillRR(-122, -78, 256, 170, 22, 'rgba(0,0,0,0.35)'); fillRR(-130, -90, 260, 170, 22, '#ffffff'); fillRR(-130, -90, 260, 52, 22, v < 2018 ? PAL.orange : PAL.red); ctx.fillStyle = v < 2018 ? PAL.orange : PAL.red; ctx.fillRect(-130, -60, 260, 22);
+  for (let i = -2; i <= 2; i++) circ(i * 46, -90, 8, '#2b2b36'); tText('JAHR', 0, -62, 30, { color: '#fff', shadow: false, letter: 4 }); tText(String(v), 0, 22, 84, { color: '#1b1530', shadow: false }); ctx.restore();
 }
-function look2010() {   // warm grade + camcorder corners + REC; drawn in screen space over the picture, under the captions' zone
-  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,60,0.42)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-  ctx.save(); ctx.globalAlpha = 0.07; for (let y = 0; y < H; y += 8) { ctx.fillStyle = '#000'; ctx.fillRect(0, y, W, 3); } ctx.restore();
-  const a = 70, L = 90; ctx.save(); ctx.globalAlpha = 0.8; for (const [x, y, sx, sy] of [[a, 190, 1, 1], [W - a, 190, -1, 1], [a, H - 240, 1, -1], [W - a, H - 240, -1, -1]]) { line(x, y, x + sx * L, y, 6, '#ffffff'); line(x, y, x, y + sy * L, 6, '#ffffff'); }
-  if (Math.floor(TT * 2) % 2 === 0) circ(110, 240, 13, '#ff2e2e'); tText('REC', 170, 241, 32, { color: '#ffffff', align: 'center', shadow: false }); ctx.restore();
+function konto(name, val, keys) {   // the account box: value changes pop
+  const last = keys.filter((t) => TT >= t).pop(), k = last == null ? 1 : 1 + 0.18 * (1 - springEase(TT - last, 300, 11)), jo = name === 'JONAS', w = Math.max(380, textW(val, 58, 900) + 80);
+  ctx.save(); ctx.translate(800, 250); ctx.scale(k, k); fillRR(-w / 2 + 6, -60, w, 150, 24, 'rgba(0,0,0,0.35)'); fillRR(-w / 2, -70, w, 150, 24, jo ? '#0b2a24' : '#2e1f05'); fillRR(-w / 2, -70, w, 44, 20, jo ? '#0f5a48' : '#7a5208');
+  tText('KONTO · ' + name, 0, -48, 23, { color: '#ffffff', shadow: false, letter: 3 }); tText(val, 0, 28, 58, { color: '#41f08a', stroke: '#06180c', strokeW: 10, maxW: w - 30 }); ctx.restore();
 }
-const HUD10 = (from, t0) => () => { look2010(); yearHud(from ?? 2010, 2010, from ? t0 : null); };
-const HUD26 = (from, t0) => () => yearHud(from ?? 2026, 2026, from ? t0 : null);
+const kontoK = () => { const w = (i) => WORDS[i].s, S = [[0, '100 €'], [w(57), '0 €'], [w(123), '500 €'], [w(129) + 0.25, '0 €'], [w(136), '10.000 ₿']], c = S.filter(([t]) => TT >= t).pop(); konto('KEVIN', c[1], S.slice(1).map(([t]) => t)); };
+const kontoJ = () => konto('JONAS', TT >= WORDS[87].s ? '70 MIO. €' : '100 MIO. €', [WORDS[87].s]);
+const HUD10 = (from, t0) => () => { yearHUD(from ?? 2010, 2010, from ? t0 : null); kontoK(); };
+const HUD26 = (from, t0) => () => { yearHUD(from ?? 2026, 2026, from ? t0 : null); if (TT < WORDS[198].s) kontoJ(); };
 
 // ---------------------------------------------------------------- flags, cups, coins
 function flagDE(x, y, w, h, wave = 0) { ctx.save(); ctx.translate(x, y); ['#1a1a1a', '#dd1c1c', '#ffcf1f'].forEach((c, i) => { ctx.beginPath(); for (let k = 0; k <= 12; k++) ctx.lineTo(k / 12 * w, i * h / 3 + Math.sin(k * 0.7 + TT * 7) * wave * k / 12); for (let k = 12; k >= 0; k--) ctx.lineTo(k / 12 * w, (i + 1) * h / 3 + 1 + Math.sin(k * 0.7 + TT * 7) * wave * k / 12); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }); ctx.restore(); }

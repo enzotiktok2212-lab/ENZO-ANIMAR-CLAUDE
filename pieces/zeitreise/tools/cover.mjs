@@ -18,17 +18,16 @@ const d = await p.evaluate(async ([font, guides]) => {
   SHOTS.length = 0;
   S(0, { tr: 'cut', lift: 0, raise: 0, noCap: true, cam: [[0, 540, 1060, 1.0]],
     draw() {
-      setChoice(); cashMountain(215, FY - 160, 0.62); portal(850, 1130, 300, {}); cash('cv', -1.5, 12, { x1: 480 });
-      jn(270, FY - 90, 0.98, { pose: [[0, 'cheer']], emo: [[0, 'laugh']], turn: 0.1, enter: false }); cashMountain(230, FY + 20, 0.44);
-      kv(775, FY - 60, 0.98, { pose: [[0, { la: [0.75, -2.15], ra: [1.45, -1.75], hl: 'fist', hr: 'hold' }]], emo: [[0, 'sly']], turn: -0.15, holdR: () => { ctx.save(); ctx.rotate(0.12); euro100(-50, 0, 235, 0); ctx.restore(); }, enter: false });
-      glow(540, 1600, 420, '#ffffff', 0.35); parcel(540, FY + 30, 0.74, { rot: -0.05 });
+      setStudio({ ...STUDIO, blur: 3 }); glow(270, 1150, 520, '#41f08a', 0.35); portal(805, 1190, 300, {}); cash('cv', -1.5, 14, { x1: 480 });
+      jn(275, FLOOR + 40, 0.96, { pose: [[0, 'cheer']], emo: [[0, 'laugh']], turn: 0.1, enter: false });
+      kv(795, FLOOR + 40, 0.96, { pose: [[0, { la: [0.75, -2.15], ra: [1.45, -1.75], hr: 'hold' }]], emo: [[0, 'sly']], turn: -0.15, holdR: () => { ctx.save(); ctx.rotate(0.12); euro100(-50, 0, 235, 0); ctx.restore(); }, enter: false });
+      podium(275, FLOOR + 370, 1.12, PAL.green, 0, 0.5); podium(795, FLOOR + 370, 1.12, PAL.orange, 0, 0.5); parcel(540, FLOOR + 110, 0.52, { rot: -0.05 });
       let g = ctx.createLinearGradient(0, 1700, 0, 2000); g.addColorStop(0, 'rgba(8,6,24,0)'); g.addColorStop(1, '#080618'); ctx.fillStyle = g; ctx.fillRect(-700, 1700, 2500, 1400);
-      g = ctx.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, '#0a0618'); g.addColorStop(1, 'rgba(10,6,24,0)'); ctx.fillStyle = g; ctx.fillRect(-700, -400, 2500, 730);
     },
     ui() {
       title('100 MIO. €', 275, 350, 104, '#fff3b0', '#ffae1a', -0.04, 470); title('SOFORT', 275, 480, 104, '#fff3b0', '#ffae1a', -0.04, 470);
       title('ZURÜCK INS', 805, 350, 104, '#ffffff', '#5fdcff', 0.04, 470); title('JAHR 2010', 805, 480, 104, '#ffffff', '#5fdcff', 0.04, 470);
-      title('ODER?', 540, 650, 128, '#ffffff', '#ff6a6a', -0.05, 520);
+      title('ODER?', 540, 640, 124, '#ffffff', '#ff6a6a', -0.05, 520);
       if (guides) { ctx.save(); ctx.fillStyle = 'rgba(255,0,0,0.25)'; ctx.fillRect(0, 0, 1080, 240); ctx.fillRect(0, 1680, 1080, 240); ctx.restore(); }
     } });
   SHOTS[0].t1 = null; finalizeShots(); window.renderFrame(1.2); return document.getElementById('c').toDataURL('image/png'); }, [font, guides]);

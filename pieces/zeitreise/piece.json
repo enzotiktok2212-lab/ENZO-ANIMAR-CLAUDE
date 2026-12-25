@@ -9,7 +9,7 @@
     "frames": 2880
   },
   "storyFormat": "Kevin vs Jonas, two options, time travel; a cut every ~1.3 s",
-  "style": "2.5D skeleton rig (src/hq25.js)",
+  "style": "original series look with volume and light (src/flat2d.js + src/hd.js)",
   "build": [
     "src/head.html",
     "src/data.js",
@@ -43,6 +43,8 @@
     "src/kuli.js",
     "src/monat.js",
     "src/zeit.js",
+    "src/flat2d.js",
+    "src/hd.js",
     "src/main.js",
     "src/shots.js",
     "src/timeline.js",

@@ -133,3 +133,14 @@ Was hättest DU genommen? 💰 100 Millionen oder ⏳ 2010? Und wer zahlt jetzt 
 - Subtítulos nuevos: la frase entera y la palabra hablada en una pastilla (ámbar Kevin, violeta Jonas, blanco narrador).
 - Música propia: marimba y percusión a 126 BPM en 2010 (`samba10`), sintetizador a 120 BPM en 2026 (`neon26`); se corta en el gol, el paquete y la «Stille».
 - `tools/psheet.sh 0.3` saca un fotograma de cada plano en paralelo; `tools/finish.sh mix` rehace solo la mezcla (MUS y SFX en dB).
+
+## Estilo definitivo (2026-12-25): el original, mejorado
+
+- El usuario rechazó la primera versión (rig 2.5D de monat/sparplan: «no tiene el estilo original mejorado») y luego la plana («sigue siendo plano»).
+- Diseño = el original de la serie (zwei / tokenrennen / zehn): Jonas con pelo naranja en punta, gafas redondas y traje; Kevin con gorro negro y sudadera;
+  plató con botones, tarjetas «WAS NIMMST DU?», hoja de calendario «JAHR», cuenta, subtítulos amarillos y final en pantalla partida.
+- Calidad = `src/hd.js`: `relief()` ilumina cada pieza desde su propia silueta (luz clave, sombra, contraluz, sombra proyectada) en personajes Y objetos;
+  gorro de punto, mechones, iris, reflejos en las gafas, costuras, manos con dedos; labios por letras (visemas); reflejos en el suelo, neblina,
+  primeros planos desenfocados, resplandor y tipografía con brillo. `src/flat2d.js` es la base plana original.
+- Para próximas piezas: partir de estos dos archivos.
+- `tools/stem.mjs sfx` genera solo la pista de efectos (la música no cambia).

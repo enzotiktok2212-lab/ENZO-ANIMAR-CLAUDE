@@ -10,7 +10,7 @@
 const SHOTS = [];
 function S(t0, o) { SHOTS.push({ t0, ...o }); }
 const TR_DUR = { cut: 0, flash: 0.28, whipL: 0.26, whipR: 0.26, whipU: 0.26, zoomIn: 0.3, zoomOut: 0.32, glitch: 0.24, spin: 0.34, slide: 0.3, iris: 0.36, slash: 0.3, blinds: 0.34, push: 0.3, ink: 0.36, rgb: 0.22 };
-const CAPCOL = { name: '#ff8fb3', money: '#5dffa0', neg: '#ff5a5a', obj: '#6cc6ff', pos: '#ffd23f', plain: '#ffffff' };
+const CAPCOL = { name: '#ff63b8', money: '#4dff8a', neg: '#ff4545', obj: '#52b8ff', pos: '#ffa53c', plain: '#ffffff' };
 
 function finalizeShots() {
   SHOTS.sort((a, b) => a.t0 - b.t0);
@@ -42,7 +42,7 @@ function drawShot(s, c) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#120e22'; ctx.fillRect(0, 0, PW, PH);
   const cm = camAt(s);
-  ENT_N = 0;
+  ENT_N = 0; CAMZ = cm.z; CAMX = cm.x; CURSET = '';
   // scene entrance (varied per shot) + a light handheld drift, so no shot sits still
   const eu = s.i ? 1 - EZ.o3(clamp((TT - s.t0) / 0.5)) : 0, kind = s.enter ?? ['settle', 'rise', 'driftL', 'pull', 'driftR', 'tilt'][s.i % 6];
   let ek = 1, ex = 0, ey = 0, er = 0;
@@ -52,6 +52,7 @@ function drawShot(s, c) {
   ctx.transform(cm.z, 0, 0, cm.z, W / 2 - cm.x * cm.z + cm.sx, H / 2 - cm.y * cm.z + cm.sy);
   ctx.save(); s.draw && s.draw(); ctx.restore();
   ctx.setTransform(SC, 0, 0, SC, cm.sx * 0.5 * SC, cm.sy * 0.5 * SC);
+  if (s.fg !== false) foreground();
   ctx.save(); s.ui && s.ui(); ctx.restore();
 }
 
@@ -116,28 +117,25 @@ function composeTransition(g, A, B, type, u) {
 }
 
 // ---------------------------------------------------------------- captions (karaoke)
-function captions(g) {   // monat: words appear one by one as spoken; the spoken word grows in the speaker's colour over a bar; a name tag when Kevin/Jonas talk
+function captions(g) {   // words appear one by one as they are spoken; the current word is yellow and bounces
   const c = CHUNKS.find((k, i) => TT >= k.t0 - 0.02 && (TT < k.t1 || i === CHUNKS.length - 1)); if (!c) return;
   const s = shotAt(TT); if (s.noCap) return;
-  const size = 80, y0 = s.capY ?? 1470, ws = [];
+  const size = 82, y0 = s.capY ?? 1480, ws = [];
   ctx = g; ctx.setTransform(SC, 0, 0, SC, 0, 0);
   for (let i = c.a; i <= c.b; i++) ws.push({ ...WORDS[i], txt: WORDS[i].w.toUpperCase().replace(/[,;:]$/, '') });
-  const who = (SPEAK.find(([, a, b]) => TT >= a - 0.05 && TT <= b + 0.1) || ['nar'])[0];
-  const box = who === 'kevin' ? '#ffb52e' : who === 'jonas' ? '#b78cff' : '#ffffff';
-  const sp = size * 0.5, wid = ws.map((w) => textW(w.txt, size, 900));
+  const sp = size * 0.42, wid = ws.map((w) => textW(w.txt, size, 900));
   let lines = [[0, ws.length]], total = wid.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
-  if (total > 860 && ws.length > 1) { let acc = 0, cut = 1, best = 1e9; for (let i = 1; i < ws.length; i++) { acc += wid[i - 1] + sp; const d = Math.abs(acc - total / 2); if (d < best) { best = d; cut = i; } } lines = [[0, cut], [cut, ws.length]]; }
-  const lh = size * 1.42, k = springEase(TT - c.t0, 420, 17);
-  const maxLw = Math.max(...lines.map(([a, b]) => wid.slice(a, b).reduce((p, q) => p + q, 0) + sp * (b - a - 1))), fit = Math.min(1, 900 / maxLw);
-  if (who !== 'nar') { const nm = who.toUpperCase(), tw = textW(nm, 32) + 46, ty = y0 - (lines.length * lh) / 2 - 34; ctx.save(); fillRR(W / 2 - tw / 2, ty - 26, tw, 52, 26, who === 'kevin' ? '#a8720e' : '#6a35d8'); tText(nm, W / 2, ty + 1, 32, { color: '#ffffff', shadow: false, letter: 3 }); ctx.restore(); }
-  ctx.save(); ctx.translate(W / 2, y0); ctx.scale((0.88 + 0.12 * k) * fit, (0.88 + 0.12 * k) * fit);
+  if (total > 920 && ws.length > 1) { let acc = 0, cut = 1; for (let i = 0; i < ws.length; i++) { acc += wid[i] + sp; if (acc > total / 2) { cut = Math.max(1, i); break; } } lines = [[0, cut], [cut, ws.length]]; }
+  const lh = size * 1.15;
+  ctx.save(); ctx.translate(W / 2, y0);
   lines.forEach(([a, b], li) => {
     const lw = wid.slice(a, b).reduce((p, q) => p + q, 0) + sp * (b - a - 1);
     let x = -lw / 2; const y = (li - (lines.length - 1) / 2) * lh;
     for (let i = a; i < b; i++) {
-      const w = ws[i], nx = ws[i + 1], act = TT >= w.s - 0.03 && TT < (nx ? nx.s - 0.03 : w.e + 0.2);
-      if (act) { const ap = springEase(TT - w.s + 0.03, 520, 20), pw = wid[i] + 34, ph = size * 1.2; ctx.save(); ctx.translate(x + wid[i] / 2, y); ctx.scale(0.8 + 0.2 * ap, 0.8 + 0.2 * ap); fillRR(-pw / 2 + 4, -ph / 2 + 8, pw, ph, 20, 'rgba(0,0,0,0.45)'); fillRR(-pw / 2, -ph / 2, pw, ph, 20, box); tText(w.txt, 0, 4, size, { color: '#140c24', shadow: false }); ctx.restore(); }
-      else tText(w.txt, x + wid[i] / 2, y + 4, size, { color: w.c === 'plain' ? '#ffffff' : CAPCOL[w.c], stroke: '#0b0912', strokeW: 16, shadowC: 'rgba(0,0,0,0.6)' });
+      const w = ws[i], t = TT - (w.s - 0.04); if (t >= 0) {
+        const act = TT < w.e + 0.05, k = springEase(t, 520, 14), col = act ? '#ffe14d' : (w.c === 'plain' ? '#ffffff' : CAPCOL[w.c]);
+        ctx.save(); ctx.translate(x + wid[i] / 2, y + (1 - k) * 26); ctx.scale(0.7 + 0.3 * k + (act ? 0.06 : 0), 0.7 + 0.3 * k + (act ? 0.06 : 0)); ctx.rotate(act ? -0.03 : 0);
+        tText(w.txt, 0, 0, size, { color: col, stroke: '#0b0912', strokeW: 16, shadowC: 'rgba(0,0,0,0.6)' }); ctx.restore(); }
       x += wid[i] + sp;
     }
   });
@@ -146,6 +144,7 @@ function captions(g) {   // monat: words appear one by one as spoken; the spoken
 
 // ---------------------------------------------------------------- grade: saturation, contrast, vignette, grain
 let GRAIN = null;
+let CAMX = 540, CAMZ = 1;   // zoom of the shot being drawn (sets blur themselves behind close-ups, as in the original episodes)
 let ENT_N = 0;   // index of the next entering element in the shot being drawn
 function grainTile() {
   if (GRAIN) return GRAIN; GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256;
@@ -175,11 +174,11 @@ function renderFrame(t, target) {
   // a hard cut lands with a small punch
   const out = main.getContext('2d');
   out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over';
-  out.filter = 'saturate(1.3) contrast(1.07)';
+  out.filter = 'saturate(1.22) contrast(1.08)';
   const cutK = s.tr === 'cut' && s.i > 0 ? 1 + 0.06 * (1 - springEase(t - s.t0, 300, 16)) : 1;
   out.setTransform(SC, 0, 0, SC, 0, 0);
   out.save(); out.translate(W / 2, H / 2); out.scale(cutK, cutK); out.drawImage(M, -W / 2, -H / 2, W, H); out.restore();
-  out.filter = 'none';
+  out.filter = 'none'; bloom(out, M);
   captions(out);
   if (s.hud) { ctx = out; out.setTransform(SC, 0, 0, SC, 0, 0); out.save(); s.hud(); out.restore(); }
   ctx = out; vignette(0.62, 0.4);
