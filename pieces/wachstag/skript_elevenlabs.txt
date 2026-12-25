@@ -6,7 +6,9 @@
 
 [amazed] Wir leben mitten im Wald. Einem Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [happy] Daraus bauen wir Seile, Brücken und Schaukeln. [deadpan] Nur Touristen verlaufen sich ständig. [chuckles] Einer sucht seit drei Jahren den Eingang.
 
-[mischievously] Und wenn João anruft, wird es in der ganzen Stadt plötzlich warm. [excited] Dann gehen alle Laternen an, und zwölftausend Leute putzen ihre Häuser. [whispers] Nur für den Fall, dass er vorbeikommt.
+[mischievously] Und wenn João anruft, wird es in der ganzen Stadt plötzlich warm. [excited] Dann gehen alle Laternen an, und zwölftausend Leute putzen ihre Häuser. [whispers] Nur für den Fall, dass er vorbeikommt. [amazed] Denn nach jedem Besuch ist die Stadt ein Stück größer. [deadpan] Der Bürgermeister bestellt schon neue Ortsschilder.
+
+[mysteriously] Und an manchen Abenden regnet es hier, ganz ohne Wolken. [whispers] Der Wetterbericht schweigt dazu.
 
 [serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald. [whispers] Nicht mal ein Härchen. [mysteriously] Denn die Alten sagen: Ohne den Wald fällt die Stadt runter.
 
