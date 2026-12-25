@@ -2,4 +2,5 @@
 - 25-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs. La ciudad pasa de los genitales a la axila. Base prevista: `blume`.
 - 25-12-2026: el usuario rechaza la axila y quiere el mismo sitio que el original, con otra imagen. Guion v2: texto como el original, imagen sin anatomía (ver `analisis.md`), reparto adulto. Espera aprobación y voz.
 - 25-12-2026: guion v3: tsunami cada tres días (agua gris tormenta; la blanca o blanquecina, descartada). Espera aprobación y voz.
-- [x] Análisis [x] Guion v3 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- 25-12-2026: guion v4: el tsunami pasa a ser rojo cereza y una vez al mes. Sustituye a la v3; espera voz.
+- [x] Análisis [x] Guion v4 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
