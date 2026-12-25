@@ -30,3 +30,4 @@
 - Mejoras conseguidas además de las 8 comprometidas: grietas y burbujas en la cera endurecida; transiciones propias (rizos negros `P`, telón de cera `L`); la cámara no entra en la iglesia ni en el parterre (`grenze` en `welt.js`).
 - `ordenq.mjs`: prueba rápida de orden. Encontró que `HBG.T.position` y `FIT.BA` no volvían a su sitio entre planos (roto en el render repartido); corregido en `weltNull`.
 - Sonido: 378 efectos, 91 capas de tensión, −13,7 LUFS. Portadas en `portadas/`, textos en `tiktok.md`.
+- 20:22 UTC: render repartido lanzado (código 5623f80a): 8 sesiones «wachstag render N» (377 fotogramas cada una) + 3016–3393 aquí. Después: `recoger.sh` → `kontrolle.py` → `finish.sh` → entregar.
