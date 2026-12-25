@@ -23,6 +23,7 @@ RPM: a favor, regla, niño débil que se vuelve héroe, abuela y 2:20; en contra
 - **El texto dice lo mismo que el original; la IMAGEN no** (acordado con el usuario, 25-12-2026). Nunca se ven genitales, entrepierna, orificios ni paredes de carne.
 - Gancho: Vanessa gigante, vestida, saluda detrás de la ciudad; zoom rápido a la plaza bajo un bosque negro y rizado. La ciudad es un pueblo normal en un claro del bosque, con cielo tapado por las copas.
 - Cita de la cera: solo la esteticista, el cartel y la tira; Vanessa vestida y de cintura para arriba.
+- Tsunami cada 3 días (pedido por el usuario): ola de agua AZUL y transparente, nunca blanca; gente en lanchas, alcalde surfeando.
 - **Todo el reparto es adulto** (Ole 25, Bruno vecino); no sale ningún niño.
 - Yasmin → Vanessa; Matagal → Haarburg; 20.000 → 12.000; pastelería → Pommesbude; Tuco → Ole; Guto → Bruno; 50° → 60°; 3 → 4 años; 1.000 → 2.000 bidones.
 - Igual que el original: orden de escenas, cuenta 1-2-3, refrán, los tres intentos, final.
