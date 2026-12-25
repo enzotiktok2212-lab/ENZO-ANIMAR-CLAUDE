@@ -3,4 +3,5 @@
 - 25-12-2026: el usuario rechaza la axila y quiere el mismo sitio que el original, con otra imagen. Guion v2: texto como el original, imagen sin anatomía (ver `analisis.md`), reparto adulto. Espera aprobación y voz.
 - 25-12-2026: guion v3: tsunami cada tres días (agua gris tormenta; la blanca o blanquecina, descartada). Espera aprobación y voz.
 - 25-12-2026: guion v4: el tsunami pasa a ser rojo cereza y una vez al mes. Sustituye a la v3; espera voz.
-- [x] Análisis [x] Guion v4 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- 25-12-2026: guion v5: el tsunami rojo pasa al segundo dato (tras las sentadillas). Sustituye a la v4. «João, tubo negro» descartado por ser un pene; se propone João, obrero con bola de demolición (pendiente de respuesta).
+- [x] Análisis [x] Guion v5 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
