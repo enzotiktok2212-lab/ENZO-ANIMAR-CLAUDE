@@ -8,7 +8,7 @@ In dieser Stadt schwebt über jedem Kopf ein Wort. 👑 Held. Bürgermeister. B�
 *(ES: En esta ciudad flota una palabra sobre cada cabeza. Héroe. Alcalde. Panadero. Sobre la mía pone: extra. Y la única palabra que nadie puede ver es la suya. Entonces, el viernes, arriba en la montaña se rompió una cuerda…)*
 
 ## Comentario fijado (sin spoiler)
-Ruhe in Frieden an meinen Platz auf dem Klassenfoto. Die Topfpflanze stand da besser. 🪴
+RIP an meinen Platz auf dem Klassenfoto. Die Topfpflanze stand da besser. 🪴
 
 *(ES: Descanse en paz mi sitio en la foto de clase. La planta quedaba mejor ahí.)*
 
