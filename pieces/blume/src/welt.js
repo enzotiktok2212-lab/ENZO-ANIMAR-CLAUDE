@@ -11,5 +11,5 @@ const RA_ = await import('./raeume.js'); const { pfannkuchen, tasse, ballon, WAE
 const AUS = NURSET && !NURSET.some(k => 'KUE FLU ZIM FRI KRA'.includes(k)) ? null : RA_.baueAussen(scene); if (AUS) SETS.AUS = AUS.g; const raum_ = (k, f) => { if (!will(k)) return null; const r = f(scene); SETS[k] = r.g; return r; };
 const KUE = raum_('KUE', RA_.baueKueche), FLU = raum_('FLU', RA_.baueFlur), ZIM = raum_('ZIM', RA_.baueZimmer), FRI = raum_('FRI', RA_.baueFriseur), KRA = raum_('KRA', RA_.baueKranken), LAU = raum_('LAU', RA_.baueLaus);
 // habitación(clave, {az, el, sun…}): luz de día que entra por la ventana
-const zimmer = (k, o = {}) => { use(k, 'AUS'); innen({ az: PI * .86, el: 34, ...o }); AO(1.5); };
+const zimmer = (k, o = {}) => { use(k, 'AUS'); if (k === 'FLU') { FLU.BANK.visible = false; FLU.D.rotation.y = 0; } innen({ az: PI * .86, el: 34, ...o }); AO(1.5); };
 const wandAus = () => { for (const w of WAENDE) { const p = w.userData.p, n = w.userData.n; const in_ = (camera.position.x - p.x) * n.x + (camera.position.y - p.y) * n.y + (camera.position.z - p.z) * n.z > .02; w.visible = w.userData.fest ?? (w.userData.inv ? !in_ : in_); } };

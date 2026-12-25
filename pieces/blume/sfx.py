@@ -693,6 +693,29 @@ def d_uhr(s, c):   # reloj + zumbido grave: nadie se mueve
 def d_blech(s, c):   # metales: acorde corto y épico
     d = c.get('d', .9); fs = c.get('f', [110, 164.8, 220, 277.2, 329.6]); t = T(d); x = sum(lp(saw(f * (1 + .002 * i), d), 500 + 2600 * np.exp(-t * 3.2)) for i, f in enumerate(fs)); return _rev(norm(x) * _ad(d, .02, .3), 1.7, .35, s, 140, 3600)
 def d_fall(s, c): d = c.get('d', 1.5); t = T(d); return norm(sine(glide(1500, 210, d, 1.5) * (1 + .01 * np.sin(2 * np.pi * 6 * t)), d) * _ad(d, .08, .03) * (.35 + .65 * t / d) + bp(noise(d, s), 500, 4500) * (t / d) ** 2 * .6)
+# --- BLUME: latidos, silbido, flor, recuerdo… y alias ---
+def _lub(s, f=62, k=1.0, gap=.17, d=.6): return norm(_mixs(d, [(norm(sine(glide(f * 1.7, f, .16), .16) * np.exp(-T(.16) * 20) + lp(noise(.16, s), 300) * np.exp(-T(.16) * 60) * .4), 0, 1), (norm(sine(glide(f * 2.0, f * 1.2, .13), .13) * np.exp(-T(.13) * 26)), gap, .72 * k)]))
+def heart_weak_f(s): return _tel(_rev(_lub(s, 74, .45, .2, .7), 1.0, .2, s, 80, 1200), .5) * .7
+def heart_strong_f(s): return _tel(_rev(norm(np.tanh(_lub(s, 56, 1.0, .19, .9) * 1.8)), 1.7, .32, s, 70, 1500), .8)
+def heart_fast_f(s): return _tel(seq([(_lub(s + i, 70, .9, .13, .34), i * .33) for i in range(3)], 1.2), .6)
+def pfeif_f(s): return _rev(norm(seq([(sine(glide(f * .97, f, .16) + 12 * np.sin(2 * np.pi * 6 * T(.16)), .16) * adsr(.16, .02, .05) + hp(noise(.16, s), 3000) * .03, i * .17) for i, f in enumerate([1318, 1568, 1760, 1568, 2093])], 1.0)), 1.0, .2, s, 500, 8000)
+def winsel_f(s): return norm(seq([(sine(glide(900, 1250, .14, .6), .14) * adsr(.14, .03, .06), 0), (sine(glide(1200, 760, .3), .3) * adsr(.3, .02, .16), .15)], .55) + 0)
+def bluete_f(s):   # la flor se abre: arpa + aire + brillo
+    return _rev(_mixs(1.5, [(norm(bp(noise(.9, s), glide(500, 3800, .9), 7500) * np.sin(np.pi * T(.9) / .9) ** 2), 0, .3)] + [(bell(f, 1.0, (1, 2, 3.01), 3.4), .07 * i, .42 + .05 * i) for i, f in enumerate([523, 659, 784, 988, 1175, 1568])]), 1.8, .38, s, 300, 8000)
+def erinner_f(s): d = .9; t = T(d); return _rev(norm(sum(bell(f, d, (1, 2, 3), 3)[::-1] * .4 for f in [784, 988, 1319]) + bp(noise(d, s), 800, 5000) * (t / d) ** 3 * .4), 1.6, .4, s, 300, 7000)
+def tropf_f(s): return _rev(norm(sine(glide(700, 1700, .07, .6), .07) * np.exp(-T(.07) * 26)), 1.0, .4, s, 400, 6000)
+def wachs_f(s, d=.6): t = T(d); return norm(sine(glide(260, 900, d, 1.4) * (1 + .02 * np.sin(2 * np.pi * 14 * t)), d) * adsr(d, .04, .12) * .6 + bp(noise(d, s), 700, 3500) * (t / d) * .3)
+def sum_f(s, d=1.2): t = T(d); return norm(np.tanh(3 * sine(210 + 14 * np.sin(2 * np.pi * 3 * t), d)) * (.6 + .4 * np.sin(2 * np.pi * 23 * t)) * adsr(d, .2, .3))
+def roll_f(s, d=1.0): return _mixs(d, [(norm(lp(noise(d, s), 420) * (.6 + .4 * np.sin(2 * np.pi * 11 * T(d)) * np.sin(2 * np.pi * 2.3 * T(d)))) * adsr(d, .08, .25), 0, .7)] + [(_hu(s, k), .11 * k + .03 * ((k * 7) % 3) / 3, .28) for k in range(int(d / .13))] + [(shift(_L('squeak')(s, {}), .8), .3, .18)])
+for _n, _f, _g in [('heart_weak', heart_weak_f, .8), ('heart_strong', heart_strong_f, 1.0), ('heart_fast', heart_fast_f, .85), ('whistle_tune', pfeif_f, .4), ('dog_whine', winsel_f, .35), ('magic_open', bluete_f, .6), ('memory', erinner_f, .5), ('drop', tropf_f, .55), ('grow', wachs_f, .4), ('insects', sum_f, .35), ('wagon_roll', roll_f, .6),
+                   ('choir_soft', lambda s: _rev(chord_pad([261.6, 329.6, 392, 523.3], 2.2, .5, .9, 1900), 1.6, .3, s), .4), ('dream', lambda s: _rev(norm(sum(bell(f, 1.1, (1, 2, 3), 2.6) * .4 for f in [659, 880, 1108])), 1.6, .4, s, 300, 7000), .4),
+                   ('heart_monitor', lambda s: seq([(sine(980, .1) * adsr(.1, .004, .03), 0), (sine(980, .1) * adsr(.1, .004, .03), .52)], .7), .3), ('clock_tick_fast', lambda s: seq([(click(.025, 2400 if i % 2 else 1800, s + i), i * .065) for i in range(12)], .85), .45),
+                   ('ice_crack', lambda s: seq([(hp(noise(.05, s + i), 2600) * np.exp(-T(.05) * 90) * (.4 + .6 * ((i * 37) % 10) / 10), .035 * i + .02 * ((i * 13) % 4) / 4) for i in range(14)], .7), .5), ('pop_multi', lambda s: seq([(_L('pop')(s + i, {}), i * .07) for i in range(5)], .7), .5)]:
+    LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+for _a, _b in {'bird_chirp': 'birds', 'boing_soft': 'boing', 'child_oh': 'gasp', 'creep': 'tiptoe', 'crowd_happy': 'crowd_cheer', 'crowd_nervous': 'crowd_murmur', 'curtain_soft': 'curtain', 'drawer': 'laden', 'effort': 'breath', 'giggle_soft': 'kids_laugh', 'grass_step': 'r_grassy_footstep', 'heat_rise': 'whoosh_up', 'leaf_rustle': 'r_grass_footsteps',
+               'metal_clang': 'r_metal_falling', 'pad_soft': 'steps_soft', 'pills': 'r_pill_bottle', 'pling_soft': 'pling', 'plop': 'r_plop', 'rubber_stretch': 'squeak', 'running': 'steps_run', 'slap_soft': 'slap', 'snow_step': 'steps_snow', 'squeak_many': 'squeak', 'sweat_drop': 'drop', 'waves_soft': 'r_sea', 'whoosh_low': 'whoosh', 'crickets': 'cricket'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+LIB['rubber_stretch'] = (lambda s, c: rubber_f(s), .45); LIB['teeth_chatter'] = (lambda s, c: seq([(click(.02, 2600, s + i), i * .055) for i in range(12)], .75), .4)
 DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck, .6), 'd_puls': (d_puls, .6), 'd_streicher': (d_streicher, .55), 'd_traurig': (d_traurig, .6), 'd_chor': (d_chor, .6), 'd_wunder': (d_wunder, .5), 'd_herz': (d_herz, .9), 'd_uhr': (d_uhr, .55), 'd_blech': (d_blech, .7), 'd_fall': (d_fall, .4)}
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
@@ -743,7 +766,7 @@ def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 100.9; B = out_f.replace('.wav', '')
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 115.6; B = out_f.replace('.wav', '')
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)
