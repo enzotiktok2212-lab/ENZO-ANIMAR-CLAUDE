@@ -18,3 +18,4 @@
 ## Estado (25-12-2026)
 - 95 planos (media 1,22 s) escritos y revisados; abrazo final rehecho (`arm` en `5_huegel.js`: piernas en V, las dos caras visibles). `probe.mjs` prueba variantes de un plano en una sola carga (`window.PQ`); `orden.mjs` + `orden.py` comprueban que ningún plano dependa de lo dibujado antes (importante en el render repartido).
 - Portadas: `src/cover/z_cover.js` (1: letras de lana y flor con círculo rojo; 2: el sol es la flor). Sonido: `./ton.sh`. Falta: revisión final, render repartido (`hijo.sh`, 3468 fotogramas), montaje y entrega.
+- 25-12-2026, 16:27 UTC: **render repartido lanzado** en 10 sesiones (etiqueta `blume-render`, 347 fotogramas cada una, código del commit `09bd19e`), que suben a `claude/blume-render-1…10`. Aquí: `./recoger.sh` → `python3 kontrolle.py` (mirar todo) → `./finish.sh` → entregar MP4 + 2 portadas + `tiktok.md`. Mezcla: `renders/mezcla-final.wav` (si falta, `./ton.sh`).
