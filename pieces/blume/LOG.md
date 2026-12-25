@@ -25,3 +25,4 @@
   Lección para los siguientes: el objeto que da título al vídeo tiene que verse grande en el fotograma 0.
 - Revisión con los fotogramas definitivos (planos 8–78): bien; se rehacen además el 18 (abuelo cortado; `./nach.sh 476 528`) y el 28 (palomas delante de Emil; `./nach.sh 844 908`), con `ersetzen.py` para los tres tramos antes de `./finish.sh`.
 - También el plano 80 (zapato cortado): `./nach.sh 2780 2842`. Al final: `ersetzen.py` de los 4 tramos (0–232, 476–528, 844–908, 2780–2842) → `./finish.sh`.
+- **25-12-2026, 17:10 UTC: ENTREGADO** (`renders/blume.mp4`, 115,6 s, 3468 fotogramas, −13,7 LUFS, pico −2,1 dBTP) con las 2 portadas y `tiktok.md`. Control final: sin negros, congelados ni silencios; uniones de los trozos invisibles.
