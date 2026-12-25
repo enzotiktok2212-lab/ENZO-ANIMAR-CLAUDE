@@ -15,3 +15,5 @@
 - [x] Mundo y reparto [x] 100 planos (media 1,19 s) [x] Revisión por tandas (`rvA`…`rvX`) y márgenes (`rand.mjs`) [x] Sonido (`./ton.sh`: 411 efectos, hueco máx. 1,02 s) [ ] Portadas (`node cover.mjs`) [ ] Render repartido (`hijo.sh` en 7 sesiones, `recoger.sh`) [ ] Entrega
 - Descripción y comentario fijado: `tiktok.md`.
 - Para seguir si se corta: `python3 armar.py` → `hijo.sh N A B` por tramos (T = 3522 fotogramas) → `recoger.sh` → `finish.sh`.
+- 07:44 UTC: render lanzado en 7 sesiones hijas (sonnet), `./hijo.sh N A B`, tramos de 505 fotogramas desde el commit 18e642d: 1 = session_017B1yBrH6tzXmuVBcsr6wHa, 2 = session_017B1yBnMjqift8UinJxoV1Q, 3 = session_017B1yBpiWJY4Ru8s9haRcKK, 4 = session_017B1yBr49XvuyVWB6gJfWdR, 5 = session_017B1yBnd8HxARvLUsnq9P2W, 6 = session_017B1yBr261pA8dg1q5AQkzq, 7 = session_017B1yBomoDanYYKD43FqbXc. Aquí: `./recoger.sh` → revisar `renders/frames` → retoques con `nach.sh` + `ersetzen.py` → `./finish.sh`.
+- Mezcla: −13,7 LUFS, pico −2,1 dBFS (`renders/mezcla-final.wav`, se rehace con `./ton.sh`).
