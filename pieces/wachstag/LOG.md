@@ -8,4 +8,5 @@
 - 25-12-2026: guion v7: dobles sentidos en la voz (cascada, turista, llamada de João); fuera el obrero. Sustituye a la v6; espera voz.
 - 25-12-2026: guion v8: la ciudad crece tras cada visita y llueve sin nubes (solo en la voz). Sustituye a la v7; espera voz.
 - 25-12-2026: guion v9: se nombra a João en la visita y el dedo con la frase hecha «einen Finger rühren» (en imagen no sale el dedo). Sustituye a la v8; espera voz.
-- [x] Análisis [x] Guion v9 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- 25-12-2026: guion v10: más corto (678 → 491 palabras) y todos los dobles sentidos en el primer minuto. Fuera: sauna, baño de hielo, cuerdas, olor a miel, bota del padre y el primer bidón. Sustituye a la v9; espera voz.
+- [x] Análisis [x] Guion v10 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render

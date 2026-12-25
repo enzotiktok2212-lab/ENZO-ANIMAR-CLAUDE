@@ -2,43 +2,35 @@
 
 [matter-of-factly] Die Stadt heißt Haarburg: zwölftausend Einwohner, eine Kirche und eine Pommesbude.
 
-[cheerfully] Draußen ist Vanessa Fitnesstrainerin. [playful] Macht sie Kniebeugen, fährt die ganze Stadt hoch und runter wie ein Aufzug. [nervous] Einmal im Monat rollt ein roter Tsunami durch alle Straßen! [deadpan] Deshalb parkt hier vor jedem Haus ein Schlauchboot. [playful] Trinkt sie zwei Liter Wasser, rauscht nebenan der Wasserfall. [exhausted] Geht sie in die Sauna, haben wir sechzig Grad. [shouting] Und springt sie ins Eisbad, schreit die ganze Stadt!
+[playful] Macht Vanessa Kniebeugen, fährt die ganze Stadt hoch und runter wie ein Aufzug. [nervous] Einmal im Monat rollt ein roter Tsunami durch alle Straßen! [deadpan] Deshalb parkt vor jedem Haus ein Schlauchboot. [playful] Und trinkt sie zwei Liter Wasser, rauscht nebenan der Wasserfall.
 
-[amazed] Wir leben mitten im Wald. Einem Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [happy] Daraus bauen wir Seile, Brücken und Schaukeln. [deadpan] Nur Touristen verlaufen sich ständig. [chuckles] Einer sucht seit drei Jahren den Eingang.
-
-[mischievously] Und wenn João anruft, wird es in der ganzen Stadt plötzlich warm. [excited] Dann gehen alle Laternen an, und zwölftausend Leute putzen ihre Häuser. [whispers] Nur für den Fall, dass er vorbeikommt. [amazed] Denn nach jedem Besuch von João ist die Stadt ein Stück größer. [deadpan] Der Bürgermeister bestellt schon neue Ortsschilder.
+[mischievously] Wenn João anruft, wird es plötzlich warm, und alle putzen ihre Häuser. [whispers] Nur für den Fall, dass er vorbeikommt. [amazed] Denn nach jedem Besuch von João ist die Stadt ein Stück größer.
 
 [mysteriously] Und rührt Vanessa abends nur einen Finger, regnet es hier, ganz ohne Wolken. [whispers] Der Wetterbericht schweigt dazu.
 
-[serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald. [whispers] Nicht mal ein Härchen. [mysteriously] Denn die Alten sagen: Ohne den Wald fällt die Stadt runter.
+[amazed] Rundherum wächst ein Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [deadpan] Touristen verlaufen sich ständig. [chuckles] Einer sucht seit drei Jahren den Eingang.
 
-[curious] Doch eine Sache kann keiner erklären. [worried] Der Wald wächst jedes Jahr, deshalb wird es immer dunkler. [deadpan] Der Hahn kräht seit vier Jahren nicht mehr, weil er nicht weiß, dass Tag ist.
+[serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald. [mysteriously] Denn die Alten sagen: Ohne ihn fällt die Stadt runter. [worried] Aber er wächst jedes Jahr, deshalb wird es immer dunkler. [deadpan] Der Hahn kräht seit vier Jahren nicht mehr, weil er nicht weiß, dass Tag ist.
 
-[cheerfully] Ich bin Ole, fünfundzwanzig, und wohne über Omas Pommesbude. [matter-of-factly] Jeden Nachmittag frittiere ich, deshalb bin ich immer voller Öl. [chuckles] Haare, Arme, sogar die Ohren. [mischievously] Beim Fangen auf dem Stadtfest kriegt mich keiner, denn ich flutsche jedem durch die Finger.
+[cheerfully] Ich bin Ole, fünfundzwanzig, und frittiere in Omas Pommesbude. [chuckles] Deshalb bin ich immer voller Öl. [mischievously] Beim Fangen auf dem Stadtfest kriegt mich keiner, weil ich jedem durch die Finger flutsche. [sad] Aber mein Nachbar Bruno nannte mich „Fritte“, und jetzt nennt mich die ganze Stadt so.
 
-[annoyed] Aber mein Nachbar Bruno, der stärkste Kerl der Straße, nannte mich „Fritte“. [sad] Und jetzt nennt mich die ganze Stadt so.
-
-[mysteriously] Im Keller hortet Oma zweitausend Kanister Öl. [whispers] „Für den Notfall“, sagt sie. [warmly] Und sie sagt immer: „Wer flutscht, den hält nichts fest.“
+[mysteriously] Im Keller hortet Oma zweitausend Kanister Öl für den Notfall. [warmly] Und sie sagt immer: „Wer flutscht, den hält nichts fest.“
 
 [serious] Doch eines Tages hatte Vanessa einen Termin zum Waxing.
 
-[nervous] Erst kam die Hitze. [curious] Dann roch es nach Honig. [shocked] Und dann fiel Wachs vom Himmel! [fast] Orange, heiß und klebrig. [worried] Es floss über den Wald, die Straßen und die Häuser. [serious] Und wer reintrat, blieb stecken.
+[nervous] Erst kam die Hitze. [shocked] Dann fiel Wachs vom Himmel! [worried] Orange, heiß und klebrig. Und wer reintrat, blieb stecken.
 
-[cheerfully] Draußen sagte die Kosmetikerin: „Jetzt der Streifen!“ [amazed] Und ein weißes Tuch kam herunter, so groß wie der Himmel. [shouting] KLATSCH! [worried] Es klebte am Wald, an den Dächern und an uns.
+[cheerfully] Draußen sagte die Kosmetikerin: „Jetzt der Streifen!“ [amazed] Und ein weißes Tuch kam herunter, so groß wie der Himmel. [shouting] KLATSCH! [cheerfully] „Ich ziehe bei drei!“ [panicked] Aber wenn sie zieht, reißt sie die ganze Stadt mit!
 
-[cheerfully] „Ich ziehe bei drei!“ [panicked] Aber wenn sie zieht, reißt sie die ganze Stadt mit!
-
-[shouting] Der Bürgermeister rief: „Regenschirme auf!“ [deadpan] Also klebten auch die Regenschirme. [excited] Die Feuerwehr spritzte Eiswasser. [deadpan] Dadurch wurde das Wachs hart wie Stein. [serious] Brunos Vater, der stärkste Mann der Stadt, zog an seinem Bein. [surprised] Der Stiefel kam raus. [deadpan] Der Fuß blieb stecken. [chuckles] Und Bruno wollte springen und klebte kopfüber fest.
+[shouting] Der Bürgermeister rief: „Regenschirme auf!“ [deadpan] Also klebten auch die Regenschirme. [excited] Die Feuerwehr spritzte Eiswasser. [deadpan] Dadurch wurde das Wachs hart wie Stein. [chuckles] Und Bruno wollte springen und klebte kopfüber fest.
 
 [cheerfully][shouting] „Eins!“
 
-[surprised] Da merkte ich es: Ich war der Einzige, der nicht klebte. [amazed] Das Wachs rutschte einfach an mir ab. [determined] Wer flutscht, den hält nichts fest!
+[surprised] Da merkte ich es: Ich war der Einzige, der nicht klebte. [determined] Wer flutscht, den hält nichts fest!
 
-[curious] Dann hob sich am Rand der Streifen ein kleines Stück, [amazed] und Licht fiel herein. [whispers] Da verstand ich alles. [serious] Der Wald hat die Stadt nie festgehalten. Er hat nur die Sonne verdeckt. [determined] Und das Wachs wollte gar nicht uns, sondern den Wald!
+[curious] Dann hob sich der Streifen am Rand, [amazed] und Licht fiel herein. [whispers] Da verstand ich alles. [serious] Der Wald hat die Stadt nie festgehalten. Er hat nur die Sonne verdeckt. [determined] Und das Wachs wollte gar nicht uns, sondern den Wald!
 
-[fast] Also rannte ich in den Keller, schnappte mir einen Kanister und kippte ihn aus. [worried] Aber er reichte nur für eine Straße. [shouting] Deshalb schrie ich: „Oma! Notfall!“
-
-[excited] Da machte Oma den ganzen Keller auf. [shouting] Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! Öl auf Brunos Vater! [softly] Und ganz zum Schluss: Bruno. [sad] Kopfüber sah er mich an. [pleading] „Mich auch, Fritte?“
+[shouting] Also schrie ich: „Oma! Notfall!“ [excited] Da machte sie den ganzen Keller auf. [shouting] Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! [softly] Und ganz zum Schluss: Bruno. [pleading] „Mich auch, Fritte?“
 
 [cheerfully][shouting] „Zwei!“
 
@@ -48,10 +40,10 @@
 
 [shouting] RRRATSCH!
 
-[excited] Der Streifen flog hoch. Er nahm das Wachs mit. Er nahm den ganzen Wald mit. [relieved] Aber keinen von uns.
+[excited] Der Streifen nahm das Wachs mit. Er nahm den ganzen Wald mit. [relieved] Aber keinen von uns.
 
-[whispers] Und die Stadt fiel nicht. [softly] Alle standen still, trieften vor Öl und schauten nach oben. [warmly] Denn zum ersten Mal seit Jahren schien die Sonne herein. [happy] Und der Hahn krähte!
+[whispers] Und die Stadt fiel nicht. [warmly] Zum ersten Mal seit Jahren schien die Sonne herein. [happy] Und der Hahn krähte!
 
 [curious] Draußen roch die Kosmetikerin am Streifen: [confused] „Hä? Riecht nach Pommes.“
 
-[cheerfully] Seitdem geht Vanessa jeden Monat zum Waxing. [serious] Deshalb haben wir jetzt eine neue Regel: Am Wachstag wird geölt. [laughs] Und beim Fangen auf dem Stadtfest kriegt keiner mehr irgendwen.
+[serious] Seitdem gibt es eine neue Regel: Am Wachstag wird geölt. [laughs] Und beim Fangen kriegt keiner mehr irgendwen.
