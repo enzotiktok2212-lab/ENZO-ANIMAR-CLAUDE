@@ -27,3 +27,4 @@
 - También el plano 80 (zapato cortado): `./nach.sh 2780 2842`. Al final: `ersetzen.py` de los 4 tramos (0–232, 476–528, 844–908, 2780–2842) → `./finish.sh`.
 - **25-12-2026, 17:10 UTC: ENTREGADO** (`renders/blume.mp4`, 115,6 s, 3468 fotogramas, −13,7 LUFS, pico −2,1 dBTP) con las 2 portadas y `tiktok.md`. Control final: sin negros, congelados ni silencios; uniones de los trozos invisibles.
 - 25-12-2026: el usuario **rechazó las dos primeras portadas** (collage con mucha gente, círculo rojo, frase que no contaba el tema). Rehechas en `src/cover/z_cover.js`: un protagonista grande y nítido, fondo desenfocado (máscara en dos capas), Bowlby One blanco + dorado, todo entre y 300 y 1500.
+- 25-12-2026: portada 1 rehecha otra vez (al usuario no le gustó la cara del abuelo ni que la imagen no explicara nada): chica sonriente con la flor, un vecino la señala y una vecina llora. Portada 2: nube de pensamiento con la flor y familia horrorizada.
