@@ -7,7 +7,7 @@ const knospe = (L, o = {}) => blu(emil, L.T, { o: 0, L: 1.5, k: 1.35, w: 1, ...o
 shot(82.85, 'F', '', L => { licht('glut', PI, { el: 6 }); sonne(lerp(6.6, 5.2, L.k), 8.6, { st: .5 }); huegel(); const y = hy(3.4, 6); // el sol enorme, rozando el horizonte
   wagen(2.5, hy(2.5, 4), 4, PI - .75, 0, .2); kruemel(L, -1.6, 4.2, PI - .5, { kopf: [-.12 + Math.sin(L.T * 1.5) * .05, .15, 0], ohr: 1 }); flug('bluete', L, V(-4, y + 1, 2), .05, { n: 10, v: 1.2, up: 2, s: .5, wx: 4 });
   rahm([{ x: .4, y: hy(0, 4), z: 4, w: 8.6, h: 7.2, d: 3 }], { yaw: [.1, -.06], pitch: [-.05, -.07], fov: 36, z: [1.14, .96], rect: { t: .2, b: .67 }, miny: hy(0, 16) + .5 }, L); sh([0, y, 3], 14, 160); VIG = .4; }, [[.1, 'wind_soft', .7]]);
-shot(83.88, 'R', '', L => { sonnig({ el: 6.5 }); const u = easeInOut(clamp((L.lt - .02) / 1.25)); // las sombras crecen y crecen… hasta la ciudad
+shot(83.88, 'R', '', L => { HUE.GR2.visible = false; sonnig({ el: 6.5 }); const u = easeInOut(clamp((L.lt - .02) / 1.25)); // las sombras crecen y crecen… hasta la ciudad
   HUE.LA.forEach((e, i) => { e.visible = true; e.geometry.setDrawRange(0, Math.max(24, Math.floor(90 * u) * 24)); }); const k = easeInOut(L.k); flug('blatt', L, V(4, 4, 20), .1, { n: 14, v: 2, up: 2, s: .5 });
   cam([lerp(1.6, -1.4, k), lerp(6.5, 13.5, k), lerp(2, -7, k)], [0, lerp(-7, -18.5, k), lerp(46, 108, k)], 44, .02); sh([0, -12, 90], 110, 400); VIG = .3; }, [[.1, 'riser_short', .8], [.9, 'whoosh', .5]]);
 shot(85.5, 'L', '', L => { sonnig({ el: 9 }); const w = Math.sin(L.T * 9) * .5; // Nele junta las manos: un conejo
