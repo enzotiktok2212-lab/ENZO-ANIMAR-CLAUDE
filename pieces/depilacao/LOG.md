@@ -5,3 +5,4 @@
 - Gancho con «virilha» en lugar de la palabra vulgar de la referencia (riesgo de moderación y narrador niño).
 - Yasmin adulta y siempre vestida; nada anatómico en imagen: el cielo es una bóveda rosa con pelos-liana. Humor de depilación, nunca sexual.
 - Gags propios: peluca del alcalde (hecha de mata) con remate, pan para la miel, abrazo resbaloso, gallo con 7 años atrasados, frango de padaria.
+- v1 recortada de 588 palabras para acercarla a 2:40 (ritmo real: `dez-naos`, 550 palabras = 3:06 sin silencios).
