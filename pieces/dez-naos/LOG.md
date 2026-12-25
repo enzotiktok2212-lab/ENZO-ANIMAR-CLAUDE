@@ -16,3 +16,4 @@
 7. Azulejos portugueses y ladrillo hidráulico dibujados; relámpagos; fuegos artificiales con estelas y resplandor.
 - Render: tramos en `tramos.txt` (hijas) y 0–700 aquí; `espero.txt` lista los trozos; `./recoger.sh espero.txt` y `./final.sh`.
 - Herramientas nuevas: `ver.sh` (hoja rápida), `full.sh` (calidad final), `tira.mjs` (tira de movimiento), `maos.mjs` (busca la pose de brazos para una mano en un punto de la cabeza).
+- [x] Render: 25-12-2026, repartido (700 fotogramas aquí + 7 sesiones hijas `claude/dez-naos-render-1…7`, 36 min en total). 5598 fotogramas, 3:06,6, 277 MB, −13,8 LUFS, pico −2,1 dBFS, sin negros ni congelados; voz a 12 ms de la original en la mezcla. Entregado con 2 portadas y descripción.
