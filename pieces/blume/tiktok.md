@@ -13,5 +13,5 @@ Achtet beim zweiten Mal auf Neles Hände. 🧶🤍
 *(ES: La segunda vez, fijaos en las manos de Nele.)*
 
 ## Portadas
-- `portadas/portada-1.jpg`: «SAG ES IHM NIEMALS!» (ES: «¡No se lo digas nunca!»)
-- `portadas/portada-2.jpg`: «HEUTE IST IHR LETZTER TAG» (ES: «Hoy es su último día»)
+- `portadas/portada-1.jpg`: «BLUME AM KOPF? LETZTER TAG!» (ES: «¿Flor en la cabeza? ¡Último día!»)
+- `portadas/portada-2.jpg`: «MÜTZE AUF? LETZTER TAG!» (ES: «¿Gorro puesto? ¡Último día!»)
