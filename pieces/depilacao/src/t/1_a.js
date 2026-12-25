@@ -1,0 +1,4 @@
+shot(2, '', '', L => { haarburg('gold', { az: .7 }); [[nando, -3], [pai, .5], [pref, 4]].forEach(([c, x]) => { steht(c, x, 6, 0, L, 'ruhe'); mimik(c, L.T, L.lt, 'froh'); }); rahm([nando, pai, pref], { yaw: .2, pitch: .05, fov: 36 }, L); sh([0, 0, 6], 14, 150); });
+shot(3, '', '', L => { haarburg('gold', { az: .7 }); [[padre, -3], [barb, .5], [depi, 4]].forEach(([c, x]) => { steht(c, x, 6, 0, L, 'ruhe'); mimik(c, L.T, L.lt, 'froh'); }); rahm([padre, barb, depi], { yaw: .2, pitch: .05, fov: 36 }, L); sh([0, 0, 6], 14, 150); });
+shot(4, '', '', L => { haarburg('gold', { az: .7 }); [[tiao, -3], [dudu, 0], [cida, 3]].forEach(([c, x]) => { steht(c, x, 6, 0, L, 'ruhe'); mimik(c, L.T, L.lt, 'froh'); }); rahm([tiao, dudu, cida], { yaw: .2, pitch: .05, fov: 36 }, L); sh([0, 0, 6], 14, 150); });
+shot(6, '', '', L => { haarburg('gold', { az: .7 }); volk(L, { n: 16, pr: 5, dx: 3, x: 0, z: 10, K: 'jubel', M: 'lach' }); cam([0, 7, 30], [0, 4, 0], 46); sh([0, 0, 6], 20, 150); });

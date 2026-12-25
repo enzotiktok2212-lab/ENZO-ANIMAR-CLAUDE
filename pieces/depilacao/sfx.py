@@ -10,17 +10,30 @@ def env(d, a=0.005, r=0.2, hold=0.0):
 def adsr(d, a, s_end):
     t = T(d); e = np.minimum(1, t / a); return e * np.clip((d - t) / max(s_end, 1e-3), 0, 1)
 def noise(d, seed=0): return np.random.default_rng(seed).normal(0, 1, int(d * SR))
-def lp(x, fc):   # paso bajo de 1 polo (fc puede ser array)
-    fc = np.broadcast_to(np.asarray(fc, float), x.shape); a = np.exp(-2 * np.pi * fc / SR); y = np.empty_like(x); s = 0.0
+try:   # filtros rápidos (mismo resultado); sin scipy/numba usa el bucle de siempre
+    from scipy.signal import lfilter as _lf
+except Exception: _lf = None
+try:
+    from numba import njit as _nj
+except Exception: _nj = lambda f: f
+@_nj
+def _lpv(x, a):
+    y = np.empty_like(x); s = 0.0
     for i in range(len(x)): s = (1 - a[i]) * x[i] + a[i] * s; y[i] = s
     return y
+@_nj
+def _svf(x, g, q):
+    y = np.empty_like(x); lo = 0.0; band = 0.0
+    for i in range(len(x)): f = g[i]; hi = x[i] - lo - band / q; band += f * hi; lo += f * band; y[i] = band
+    return y
+def lp(x, fc):   # paso bajo de 1 polo (fc puede ser array)
+    x = np.asarray(x, float)
+    if np.ndim(fc) == 0 and _lf is not None: a = float(np.exp(-2 * np.pi * float(fc) / SR)); return _lf([1 - a], [1, -a], x)
+    return _lpv(x, np.exp(-2 * np.pi * np.array(np.broadcast_to(np.asarray(fc, float), x.shape)) / SR))
 def hp(x, fc): return x - lp(x, fc)
 def bp(x, lo, hi): return hp(lp(x, hi), lo)
 def svf_bp(x, fc, q=4.0):   # paso banda resonante (filtro de estado variable)
-    fc = np.broadcast_to(np.asarray(fc, float), x.shape); y = np.empty_like(x); lo = band = 0.0
-    for i in range(len(x)):
-        f = 2 * np.sin(np.pi * min(fc[i], SR / 6) / SR); hi = x[i] - lo - band / q; band += f * hi; lo += f * band; y[i] = band
-    return y
+    fc = np.broadcast_to(np.asarray(fc, float), x.shape); return _svf(np.asarray(x, float), 2 * np.sin(np.pi * np.minimum(fc, SR / 6) / SR), float(q))
 def sine(f, d, ph=0):
     f = np.broadcast_to(np.asarray(f, float), (int(d * SR),)); return np.sin(2 * np.pi * np.cumsum(f) / SR + ph)
 def saw(f, d):
@@ -450,7 +463,7 @@ def render(cues, dur):
         seed = int(hashlib.md5(f"{name}{i}".encode()).hexdigest()[:8], 16) % 100000
         gen, lvl = LIB[name]
         x = gen(seed, c)
-        if name not in ('riser', 'lullaby', 'lullaby2', 'bells7', 'braam', 'monitor_beep', 'flatline'): x = shift(x, R(seed, 0.9, 1.1))   # variación
+        if name not in ('riser', 'lullaby', 'lullaby2', 'bells7', 'braam', 'monitor_beep', 'flatline') and name not in FEST: x = shift(x, R(seed, 0.9, 1.1))   # variación
         at(out, x * lvl * c.get('g', 1), max(0, c['t']))
         if name in REC: at(out, rec(REC[name]) * lvl * .8 * c.get('g', 1), max(0, c['t']))
     return out[:int(dur * SR)]
@@ -606,52 +619,178 @@ LIB['hiss'] = (lambda s, c: norm(bp(noise(.6, s), 2500, 7000) * env(.6, .04, .4)
 for _a, _b in {'bark_small': 'bark', 'dish_shake': 'coins', 'dog_pant': 'breath', 'flicker_out': 'zap', 'howl': 'bark', 'kid_call': 'shout_m', 'pointer_tap': 'r_wood_hit_02', 'puff': 'whoosh_soft', 'whistle_kid': 'whistle', 'wood_hit_big': 'r_wood_hit_03bb'}.items():
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['bark_small'] = (lambda s, c: shift(_L('bark')(s, c), 1.5), LIB['bark'][1]); LIB['kid_call'] = (lambda s, c: shift(_L('shout_m')(s, c), 1.6), .4)
-# BUMBUM: pedos sintetizados (pulsos irregulares de los labios + formantes + aire), láser, Tarzan y alias
-def pum(d, f0, f1, wob=.18, aire=.25, seed=1, q=1.0):
-    r = np.random.default_rng(seed); n = int(d * SR); k = np.arange(n) / n; w = np.interp(np.arange(n), np.linspace(0, n, max(4, int(d * 16))), r.uniform(-1, 1, max(4, int(d * 16))))
-    f = (f0 + (f1 - f0) * k) * (1 + wob * w + .06 * np.sin(2 * np.pi * 9 * T(d)[:n])); ph = np.cumsum(f) / SR; p = ph % 1; pul = np.where(p < .34, np.clip(np.sin(np.pi * p / .34), 0, 1) ** .6, -.25) * (1 + .35 * r.uniform(-1, 1, int(ph[-1]) + 2)[ph.astype(int)])
-    x = svf_bp(pul, 320 * q, 1.6) * 1.0 + svf_bp(pul, 820 * q, 2.2) * .75 + svf_bp(pul, 1700 * q, 2.4) * .35 + pul * .4; x += bp(noise(d, seed + 5), 300, 2600)[:n] * aire * (.4 + .6 * (p < .4)); g = np.minimum(1, np.arange(n) / (.012 * SR)) * np.clip((n - np.arange(n)) / (.09 * SR), 0, 1) * (.8 + .2 * w)
-    return norm(np.tanh(norm(x) * 2.4 * g))
-LIB['fart_tiny'] = (lambda s, c: pum(.34, 330, 520, .1, .12, s, 1.9), .8)
-LIB['fart_small'] = (lambda s, c: pum(.26 + .06 * (s % 4), 150 + 22 * (s % 5), 110 + 35 * (s % 4), .2, .2, s, 1.25), .75)
-LIB['fart_mid'] = (lambda s, c: pum(.55, 125, 82, .24, .26, s, 1.05), .85)
-LIB['fart_big'] = (lambda s, c: _mixs(1.9, [(pum(1.45, 96, 58, .26, .34, s, .85), 0, 1), (impact(.9, 60, 28, .1, s), 0, .5), (whoosh(1.5, False, 150, 1400, s), .1, .4)]), 1.0)
-LIB['laser_charge'] = (lambda s, c: norm(sine(glide(180, 1900, .66, 2), .66) * (.4 + .6 * T(.66) / .66) * (1 + .5 * np.sin(2 * np.pi * 34 * T(.66)))), .5)
-LIB['laser_beam'] = (lambda s, c: norm((lp(saw(118, 1.1), 1500) + .5 * sine(1180 + 60 * np.sin(2 * np.pi * 26 * T(1.1)), 1.1) + .35 * bp(noise(1.1, s), 2500, 8000)) * adsr(1.1, .01, .25)), .65)
-def _tarz(s):
-    seq = [(.0, .16, 392), (.16, .1, 523), (.26, .22, 659), (.48, .09, 523), (.57, .09, 659), (.66, .09, 523), (.75, .1, 659), (.85, .12, 523), (.97, .22, 392)]; o = np.zeros(int(1.25 * SR))
-    for t, d, f in seq: v = svf_bp(saw(f * (1 + .012 * np.sin(2 * np.pi * 6 * T(d))), d), 1050, 1.8) + .5 * svf_bp(saw(f, d), 2500, 3); at(o, norm(v) * adsr(d, .012, .02), t)
-    return norm(o)
-LIB['tarzan'] = (lambda s, c: _tarz(s), .6)
-LIB['news_sting'] = (lambda s, c: _mixs(.9, [(bell(f, .5, (1, 2, 3), 6), t, .8) for f, t in ((784, 0), (988, .11), (1175, .22), (1568, .36))]), .4)
-LIB['knock_big'] = (lambda s, c: _mixs(.7, [(_L('knock_wood')(s, {}), 0, 1), (impact(.6, 95, 40, .5, s), 0, .9)]), 1.0)
-LIB['scrub'] = (lambda s, c: _mixs(.7, [(_L('brush')(s + k, {}), .17 * k, .9) for k in range(4)]), .6)
-LIB['breath_mask'] = (lambda s, c: _mixs(1.1, [(lp(_L('breath_in')(s, {}), 900), 0, 1), (lp(_L('breath_out')(s, {}), 700), .5, .9)]), .75)
-LIB['violin_screech'] = (lambda s, c: norm(sum(saw(f * (1 + .01 * np.sin(2 * np.pi * 7 * T(.6))), .6) for f in (1245, 1319, 1397)) * env(.6, .01, .5)), .32)
-for _a, _b in {'balloon': 'rubber_squeak', 'run_sand': 'run_grass', 'shout_old': 'shout_f', 'throat': 'cough', 'tire_skid': 'skid', 'wrapper': 'paper_crumple'}.items():
-    if _a not in LIB: LIB[_a] = LIB[_b] if _b in LIB else LIB['cloth_rustle']
-# ---------- DEZ NÃOS ----------
-def _batucada(s):   # surdo, tamborim y ganzá
-    d = 1.05; b = .125; L = [(impact(.35, 78, 44, .1, s), k * 4 * b, .9 if k else .7) for k in range(2)]
-    L += [(norm(bp(noise(.05, s + k), 1800, 5200) * env(.05, .001, .012)), k * b, .55) for k in (0, 1, 3, 4, 6, 7)]
-    L += [(norm(hp(noise(.07, s + 40 + k), 6000) * env(.07, .01, .02)), k * b / 2, .22) for k in range(16)]
-    return _mixs(d, L)
-LIB['samba'] = (lambda s, c: _batucada(s), .8)
-for _a, _b in dict(shout_kid='kid_shout', sleigh_bells='bells_sleigh', phone_pickup='switch_click', switchboard='office_amb', headset_beep='confirm_beep', electric_hum='r_hum', beep_soft='beep', glint='pling', creepy_laugh='evil_laugh', ding_wrong='error_beep', poof='snow_poof', slide_knees='slide_whoosh', puppy_whine='whimper', dog_whine='whimper', counter_roll='counter_fast', cloth_whoosh='cloth_whip', love_sigh='sigh_happy', mirror_shine='mirror_shimmer', old_laugh='laugh_old', music_sting='sting_end', door_slam_open='door_slam', man_shout='shout_m', magic_burst='explosion_gold', mmm='relief_sigh', firework_rocket='firework_launch', firework_burst='firework_boom').items():
-    LIB.setdefault(_a, LIB[_b])
-
+# ---------- HERZSCHLAG: tambor gigante, hipo, garras, transiciones (corazón, nube, tela, agua, contraventana) y capas dramáticas ----------
+def _rev(x, d=1.6, mix=.35, s=0, lo=180, hi=5200, pre=.018):   # sala: respuesta de ruido que se apaga (convolución)
+    n = int(d * SR); t = np.arange(n) / SR; ir = bp(np.random.default_rng(900 + s % 9).normal(0, 1, n) * np.exp(-t * 6.2 / d), lo, hi); ir = np.pad(ir, (int(pre * SR), 0))
+    L = len(x) + len(ir); N = 1 << int(np.ceil(np.log2(L))); y = np.fft.irfft(np.fft.rfft(x, N) * np.fft.rfft(ir, N), N)[:L]; o = np.zeros(L); o[:len(x)] += x
+    return norm(o + y / (np.abs(y).max() + 1e-9) * np.abs(x).max() * mix)
+def _tel(x, k=.75):   # armónicos de los graves: que el tambor se oiga también en el altavoz de un móvil
+    x = norm(x); g = lp(lp(x, 170), 170); h = norm(np.tanh(g / (np.abs(g).max() + 1e-9) * 5) - .25 * np.tanh(g / (np.abs(g).max() + 1e-9) * 2) + .5 * np.abs(g / (np.abs(g).max() + 1e-9))); h = bp(bp(h, 130, 620), 130, 700); return norm(x - .62 * lp(x, 62) + norm(h) * k)
+def taiko_f(s, big=1.0, d=1.5):   # parche enorme: golpe de baqueta, caída de tono, modos de membrana y sala
+    r = np.random.default_rng(s); f = 64 * r.uniform(.96, 1.05) / big ** .35; t = T(d)
+    body = sine(f * (1 + .9 * np.exp(-t * 34) + .12 * np.exp(-t * 6)), d) * np.exp(-t * 4.4 / big)
+    ov = sum(a * sine(f * m * (1 + .35 * np.exp(-t * 40)), d, r.uniform(0, 6)) * np.exp(-t * k) for m, a, k in [(1.59, .5, 8), (2.14, .32, 11), (2.65, .22, 14), (3.16, .14, 18), (4.2, .08, 24)])
+    return _rev(norm(np.tanh(norm(body + ov * .95 + lp(noise(d, s), 900) * np.exp(-t * 46) * 1.1 + bp(noise(d, s + 1), 900, 4200) * np.exp(-t * 170) * .55) * 2.2)), 1.4 * big ** .4, .3, s, 90, 2600) if big < .7 else _tel(_rev(norm(np.tanh(norm(body + ov * .95 + lp(noise(d, s), 900) * np.exp(-t * 46) * 1.1 + bp(noise(d, s + 1), 900, 4200) * np.exp(-t * 170) * .55) * 2.2)), 1.4 * big ** .4, .3, s, 90, 2600))
+def bumm_f(s):   # EL golpe: el tambor más grande del mundo
+    d = 2.6; t = T(d); sub = sine(26 + 30 * np.exp(-t * 7), d) * np.exp(-t * 1.9); o = np.zeros(int(3.4 * SR)); at(o, taiko_f(s, 2.2, 2.4)[:int(3.3 * SR)], 0); at(o, taiko_f(s + 3, 1.2, 1.2) * .5, .012); at(o, sub * .9, 0); at(o, norm(bp(noise(.5, s), 300, 2600) * np.exp(-T(.5) * 14)) * .4, 0)
+    return _tel(np.tanh(o * 1.5), .9)
+def hic2_f(s, f=430):   # hipo de niño: aspiración corta + «hic» agudo + cierre
+    d = .3; o = np.zeros(int(d * SR)); at(o, norm(bp(noise(.05, s), 900, 4200) * env(.05, .02, .03)) * .35, 0); v = voice([f * .9, f * 1.75, f * 1.35], [I_, I_, E], .17, .22, s); at(o, v * np.exp(-T(len(v) / SR)[:len(v)] * 9), .035); at(o, click(.025, 900, s) * .5, .2); return norm(o)
+def hic_riese_f(s):   # hipo del gigante: voz enorme, golpe de aire y eco de valle
+    d = .8; v = voice([92, 178, 140, 88], [I_, I_, E, E], .42, .3, s); o = np.zeros(int(1.4 * SR)); at(o, v, .02); at(o, impact(1.1, 74, 26, .4, s) * .9, .04); at(o, norm(lp(noise(.7, s), 700) * env(.7, .02, .35)) * .5, .05); return _tel(_rev(norm(o), 2.6, .5, s, 80, 2400), .5)
+def claws_f(s, n=9, gap=.062): r = np.random.default_rng(s); return norm(seq([(click(.016, r.uniform(2200, 4200), s + i) * r.uniform(.5, 1) + np.pad(norm(sine(r.uniform(700, 1000), .012) * np.exp(-T(.012) * 260)) * .5, (0, 0))[:int(.016 * SR)] if False else click(.016, r.uniform(2200, 4200), s + i) * r.uniform(.5, 1), i * gap + r.uniform(-.012, .012) + .02) for i in range(n)], n * gap + .1))
+def slide_f(s, d=.8, f0=520, f1=1700): t = T(d); f = glide(f0, f1, d, 1.3) * (1 + .012 * np.sin(2 * np.pi * 7 * t)); return norm((sine(f, d) + .22 * sine(f * 2, d) + .08 * sine(f * 3, d)) * adsr(d, .03, .08) + bp(noise(d, s), 1500, 5000) * adsr(d, .03, .1) * .07)
+def rubber_f(s, d=.55): r = np.random.default_rng(s); t = T(d); f = 300 + 160 * np.sin(2 * np.pi * 2.6 * t + r.uniform(0, 3)) + 60 * np.sin(2 * np.pi * 11 * t); return norm(svf_bp(saw(f, d) * (.6 + .4 * np.sign(np.sin(2 * np.pi * (26 + 9 * t) * t))), 1500, 5) * adsr(d, .03, .12))
+def squirt_f(s, d=.42): t = T(d); return norm(bp(noise(d, s), 350, 2600) * (.55 + .45 * np.sin(2 * np.pi * (38 - 30 * t) * t)) * adsr(d, .03, .1) + sine(glide(240, 120, d), d) * adsr(d, .02, .2) * .25)
+def splash_big_f(s, d=1.7): t = T(d); return norm(bp(noise(d, s), 180, 5200) * (np.exp(-t * 2.6) + .5 * np.exp(-((t - .55) / .22) ** 2)) + lp(noise(d, s + 1), 220) * np.exp(-t * 5) * 2.2 + seq([(water_bloop_f(s + k) * (.35 - k * .02), .5 + k * .075) for k in range(12)], d)[:int(d * SR)])
+def geyser_f(s, d=2.0): t = T(d); e = np.minimum(1, t / .06) * np.exp(-np.clip(t - 1.0, 0, None) * 3.0); return norm(bp(noise(d, s), glide(260, 900, d), 6500) * e + lp(noise(d, s + 1), 160) * e * 1.5)
+for _n, (_f, _g) in {'taiko': (lambda s, c: taiko_f(s), 1.0), 'taiko_klein': (lambda s, c: taiko_f(s, .55, .7), .8), 'bumm': (lambda s, c: bumm_f(s), 1.25), 'hicks': (lambda s, c: hic2_f(s), .8), 'hicks_riese': (lambda s, c: hic_riese_f(s), 1.2), 'claws': (lambda s, c: claws_f(s), .5), 'slide_whistle': (lambda s, c: slide_f(s, c.get('d', .8), *( (1700, 420) if c.get('ab') else (480, 1700))), .32),
+    'balloon': (lambda s, c: rubber_f(s), .3), 'squirt': (lambda s, c: squirt_f(s), .5), 'platsch': (lambda s, c: splash_big_f(s), .85), 'geyser': (lambda s, c: geyser_f(s), .85),
+    # transiciones propias
+    'herz_auf': (lambda s, c: _mixs(.62, [(taiko_f(s, .5, .4), 0, 1), (taiko_f(s + 1, .42, .4), .15, .75), (whoosh(.4, True, 400, 4200, s), .12, .5)]), .75),
+    'wolke': (lambda s, c: norm(bp(noise(.55, s), 260, 2400) * np.sin(np.pi * T(.55) / .55) ** 2 + lp(noise(.55, s + 1), 300) * np.sin(np.pi * T(.55) / .55) ** 3), .55),
+    'stoff_zug': (lambda s, c: norm(bp(noise(.42, s), glide(700, 2600, .42), 7000) * np.sin(np.pi * T(.42) / .42) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 34 * T(.42))) + .5 * np.pad(click(.03, 1500, s), (int(.33 * SR), 0))[:int(.42 * SR)] if False else bp(noise(.42, s), 900, 6500) * np.sin(np.pi * T(.42) / .42) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 34 * T(.42)))), .55),
+    'wasser_zug': (lambda s, c: _mixs(.7, [(norm(bp(noise(.6, s), 250, 3600) * np.sin(np.pi * T(.6) / .6) ** 1.5), 0, .9), (water_bloop_f(s), .2, .4), (water_bloop_f(s + 1), .34, .5), (water_bloop_f(s + 2), .45, .35)]), .6),
+    'laden': (lambda s, c: _mixs(.5, [(_hu(s, k), .032 * k, .55 + .05 * k) for k in range(9)]), .55)}.items(): LIB[_n] = (_f, _g)
+LIB['bell_ding'] = LIB['ding']
+# --- capas dramáticas y de tensión (van a la pista de tensión; c['d'] = duración) ---
+def _ad(d, a, r): t = T(d); return np.minimum(1, t / a) * np.clip((d - t) / r, 0, 1)
+def _str(fs, d, s, trem=0, hi=2200, gl=1.0):   # sección de cuerdas: sierras desafinadas filtradas, con trémolo
+    r = np.random.default_rng(s); t = T(d); x = np.zeros(int(d * SR)); 
+    for f in fs:
+        for k in range(4): x += saw(f * r.uniform(.994, 1.006) * glide(1, gl, d, 1.4) * (1 + .003 * np.sin(2 * np.pi * r.uniform(4.6, 6.2) * t + r.uniform(0, 6))), d) * .25
+    x = lp(lp(x, hi), hi * 1.6); x = hp(x, 90)
+    return norm(x * ((.55 + .45 * np.abs(np.sin(np.pi * trem * t + .4))) if trem else 1))
+def d_riser(s, c):   # sube: cuerdas en trémolo que resbalan hacia arriba + aire + latido que se acelera; corta seco
+    d = c.get('d', 1.6); t = T(d); k = t / d; x = _str([110, 116.5, 165, 233], d, s, 13, 2600, 1.9) * k ** 1.5 + norm(bp(noise(d, s), 400 + 100, 7000)) * k ** 2.6 * .5 + sine(glide(60, 150, d, 1.5), d) * k ** 1.3 * .5
+    tt = 0; i = 0; o = np.zeros(int(d * SR))
+    while tt < d - .06: at(o, norm(sine(glide(120, 60, .09), .09) * np.exp(-T(.09) * 30)) * (.25 + .6 * tt / d), tt); tt += max(.07, .36 * (1 - tt / d)); i += 1
+    return norm(x + o * .7) * np.clip((d - t) / .012, 0, 1)
+def d_hit(s, c):   # golpe de cine: sub + metal + sala larga
+    d = 1.6; t = T(d); x = sine(30 + 55 * np.exp(-t * 11), d) * np.exp(-t * 2.4) * 1.2 + sum(sine(f, d, i) * np.exp(-t * (5 + i)) * .14 for i, f in enumerate([147, 155.6, 220, 311, 466])) + bp(noise(d, s), 200, 2400) * np.exp(-t * 22) * .8 + _str([55, 58.3, 82.4], d, s, 0, 900) * np.exp(-t * 2.6) * .7
+    return _tel(_rev(norm(np.tanh(x * 1.3)), 2.4, .45, s, 80, 3000), .8)
+def d_rueck(s, c):   # soplo al revés que desemboca en el golpe
+    d = c.get('d', .9); t = T(d); k = t / d; return norm((bp(noise(d, s), 600, 8000) * k ** 3 + sum(sine(f, d) * k ** 2.4 * .2 for f in [440, 466, 659])) * np.clip((d - t) / .01, 0, 1))
+def d_puls(s, c):   # bajo que late: tensión contenida
+    d = c.get('d', 2.0); g = c.get('gap', .25); o = np.zeros(int(d * SR)); tt = 0; i = 0
+    while tt < d - .12: f = [41.2, 41.2, 43.65, 41.2][i % 4]; at(o, norm((saw(f * 2, .2) * .5 + sine(f * 2, .2) + sine(f, .2)) * np.exp(-T(.2) * 13)) * (1 if i % 4 == 0 else .62), tt); tt += g; i += 1
+    return norm(lp(o, 620) * _ad(d, .05, .15))
+def d_streicher(s, c): d = c.get('d', 2.0); return norm(_str(c.get('f', [146.8, 155.6, 220]), d, s, 11, 2300, c.get('gl', 1.0)) * _ad(d, d * .55, .16))
+def d_traurig(s, c):   # violonchelo solo: melodía que baja
+    n = c.get('n', [293.7, 277.2, 220]); L = c.get('d', 1.8) / len(n); o = np.zeros(int((c.get('d', 1.8) + .5) * SR))
+    for i, f in enumerate(n): at(o, _str([f, f / 2], L + .3, s, 0, 1700) * _ad(L + .3, .09, .3), i * L)
+    return _rev(norm(o), 1.8, .4, s, 160, 3600)
+def d_chor(s, c):   # coro «aah» con cuerdas: asombro (mayor) o amenaza (menor)
+    d = c.get('d', 2.0); fs = c.get('f', [220, 277.2, 329.6, 440]); x = sum(voice([f, f * 1.002, f], [A, A, A], d, .12, s + i * 3, .012)[:int(d * SR)] for i, f in enumerate(fs)); return _rev(norm(norm(x) + _str([f / 2 for f in fs], d, s, 0, 1500) * .5) * _ad(d, min(.5, d * .35), .35), 2.0, .4, s)
+def d_wunder(s, c):   # arpa que sube + brillo
+    n = c.get('n', [392, 493.9, 587.3, 784, 987.8, 1174.7]); g = c.get('gap', .085); o = np.zeros(int((len(n) * g + 1.4) * SR))
+    for i, f in enumerate(n): at(o, bell(f, 1.2, (1, 2, 3.01, 4.02), 3.2) * (.6 + .07 * i), i * g)
+    return _rev(norm(o), 1.8, .35, s, 300, 7000)
+def d_herz(s, c):   # latido enorme y sordo (bum-bum)
+    return _rev(_mixs(.75, [(taiko_f(s, 1.1, .5), 0, 1), (taiko_f(s + 2, .8, .45), .2, .7)]), 1.6, .3, s, 90, 900)
+def d_uhr(s, c):   # reloj + zumbido grave: nadie se mueve
+    d = c.get('d', 1.4); g = c.get('gap', .25); o = seq([(click(.03, 2600 if i % 2 else 1900, s + i) * .9, i * g) for i in range(int(d / g))], d + .05)[:int(d * SR)]; return norm(_rev(norm(o), .9, .4, s, 600, 5000)[:int(d * SR)] + (sine(48, d) + .5 * sine(51, d)) * _ad(d, .2, .2) * .5)
+def d_blech(s, c):   # metales: acorde corto y épico
+    d = c.get('d', .9); fs = c.get('f', [110, 164.8, 220, 277.2, 329.6]); t = T(d); x = sum(lp(saw(f * (1 + .002 * i), d), 500 + 2600 * np.exp(-t * 3.2)) for i, f in enumerate(fs)); return _rev(norm(x) * _ad(d, .02, .3), 1.7, .35, s, 140, 3600)
+def d_fall(s, c): d = c.get('d', 1.5); t = T(d); return norm(sine(glide(1500, 210, d, 1.5) * (1 + .01 * np.sin(2 * np.pi * 6 * t)), d) * _ad(d, .08, .03) * (.35 + .65 * t / d) + bp(noise(d, s), 500, 4500) * (t / d) ** 2 * .6)
+# --- BLUME: latidos, silbido, flor, recuerdo… y alias ---
+def _lub(s, f=62, k=1.0, gap=.17, d=.6): return norm(_mixs(d, [(norm(sine(glide(f * 1.7, f, .16), .16) * np.exp(-T(.16) * 20) + lp(noise(.16, s), 300) * np.exp(-T(.16) * 60) * .4), 0, 1), (norm(sine(glide(f * 2.0, f * 1.2, .13), .13) * np.exp(-T(.13) * 26)), gap, .72 * k)]))
+def heart_weak_f(s): return _tel(_rev(_lub(s, 74, .45, .2, .7), 1.0, .2, s, 80, 1200), .5) * .7
+def heart_strong_f(s): return _tel(_rev(norm(np.tanh(_lub(s, 56, 1.0, .19, .9) * 1.8)), 1.7, .32, s, 70, 1500), .8)
+def heart_fast_f(s): return _tel(seq([(_lub(s + i, 70, .9, .13, .34), i * .33) for i in range(3)], 1.2), .6)
+def pfeif_f(s): return _rev(norm(seq([(sine(glide(f * .97, f, .16) + 12 * np.sin(2 * np.pi * 6 * T(.16)), .16) * adsr(.16, .02, .05) + hp(noise(.16, s), 3000) * .03, i * .17) for i, f in enumerate([1318, 1568, 1760, 1568, 2093])], 1.0)), 1.0, .2, s, 500, 8000)
+def winsel_f(s): return norm(seq([(sine(glide(900, 1250, .14, .6), .14) * adsr(.14, .03, .06), 0), (sine(glide(1200, 760, .3), .3) * adsr(.3, .02, .16), .15)], .55) + 0)
+def bluete_f(s):   # la flor se abre: arpa + aire + brillo
+    return _rev(_mixs(1.5, [(norm(bp(noise(.9, s), glide(500, 3800, .9), 7500) * np.sin(np.pi * T(.9) / .9) ** 2), 0, .3)] + [(bell(f, 1.0, (1, 2, 3.01), 3.4), .07 * i, .42 + .05 * i) for i, f in enumerate([523, 659, 784, 988, 1175, 1568])]), 1.8, .38, s, 300, 8000)
+def erinner_f(s): d = .9; t = T(d); return _rev(norm(sum(bell(f, d, (1, 2, 3), 3)[::-1] * .4 for f in [784, 988, 1319]) + bp(noise(d, s), 800, 5000) * (t / d) ** 3 * .4), 1.6, .4, s, 300, 7000)
+def tropf_f(s): return _rev(norm(sine(glide(700, 1700, .07, .6), .07) * np.exp(-T(.07) * 26)), 1.0, .4, s, 400, 6000)
+def wachs_f(s, d=.6): t = T(d); return norm(sine(glide(260, 900, d, 1.4) * (1 + .02 * np.sin(2 * np.pi * 14 * t)), d) * adsr(d, .04, .12) * .6 + bp(noise(d, s), 700, 3500) * (t / d) * .3)
+def sum_f(s, d=1.2): t = T(d); return norm(np.tanh(3 * sine(210 + 14 * np.sin(2 * np.pi * 3 * t), d)) * (.6 + .4 * np.sin(2 * np.pi * 23 * t)) * adsr(d, .2, .3))
+def roll_f(s, d=1.0): return _mixs(d, [(norm(lp(noise(d, s), 420) * (.6 + .4 * np.sin(2 * np.pi * 11 * T(d)) * np.sin(2 * np.pi * 2.3 * T(d)))) * adsr(d, .08, .25), 0, .7)] + [(_hu(s, k), .11 * k + .03 * ((k * 7) % 3) / 3, .28) for k in range(int(d / .13))] + [(shift(_L('squeak')(s, {}), .8), .3, .18)])
+for _n, _f, _g in [('heart_weak', heart_weak_f, .8), ('heart_strong', heart_strong_f, 1.0), ('heart_fast', heart_fast_f, .85), ('whistle_tune', pfeif_f, .4), ('dog_whine', winsel_f, .35), ('magic_open', bluete_f, .6), ('memory', erinner_f, .5), ('drop', tropf_f, .55), ('grow', wachs_f, .4), ('insects', sum_f, .35), ('wagon_roll', roll_f, .6),
+                   ('choir_soft', lambda s: _rev(chord_pad([261.6, 329.6, 392, 523.3], 2.2, .5, .9, 1900), 1.6, .3, s), .4), ('dream', lambda s: _rev(norm(sum(bell(f, 1.1, (1, 2, 3), 2.6) * .4 for f in [659, 880, 1108])), 1.6, .4, s, 300, 7000), .4),
+                   ('heart_monitor', lambda s: seq([(sine(980, .1) * adsr(.1, .004, .03), 0), (sine(980, .1) * adsr(.1, .004, .03), .52)], .7), .3), ('clock_tick_fast', lambda s: seq([(click(.025, 2400 if i % 2 else 1800, s + i), i * .065) for i in range(12)], .85), .45),
+                   ('ice_crack', lambda s: seq([(hp(noise(.05, s + i), 2600) * np.exp(-T(.05) * 90) * (.4 + .6 * ((i * 37) % 10) / 10), .035 * i + .02 * ((i * 13) % 4) / 4) for i in range(14)], .7), .5), ('pop_multi', lambda s: seq([(_L('pop')(s + i, {}), i * .07) for i in range(5)], .7), .5)]:
+    LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+for _a, _b in {'bird_chirp': 'birds', 'boing_soft': 'boing', 'child_oh': 'gasp', 'creep': 'tiptoe', 'crowd_happy': 'crowd_cheer', 'crowd_nervous': 'crowd_murmur', 'curtain_soft': 'curtain', 'drawer': 'laden', 'effort': 'breath', 'giggle_soft': 'kids_laugh', 'grass_step': 'r_grassy_footstep', 'heat_rise': 'whoosh_up', 'leaf_rustle': 'r_grass_footsteps',
+               'metal_clang': 'r_metal_falling', 'pad_soft': 'steps_soft', 'pills': 'r_pill_bottle', 'pling_soft': 'pling', 'plop': 'r_plop', 'rubber_stretch': 'squeak', 'running': 'steps_run', 'slap_soft': 'slap', 'snow_step': 'steps_snow', 'squeak_many': 'squeak', 'sweat_drop': 'drop', 'waves_soft': 'r_sea', 'whoosh_low': 'whoosh', 'crickets': 'cricket'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+LIB['rubber_stretch'] = (lambda s, c: rubber_f(s), .45); LIB['teeth_chatter'] = (lambda s, c: seq([(click(.02, 2600, s + i), i * .055) for i in range(12)], .75), .4)
+DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck, .6), 'd_puls': (d_puls, .6), 'd_streicher': (d_streicher, .55), 'd_traurig': (d_traurig, .6), 'd_chor': (d_chor, .6), 'd_wunder': (d_wunder, .5), 'd_herz': (d_herz, .9), 'd_uhr': (d_uhr, .55), 'd_blech': (d_blech, .7), 'd_fall': (d_fall, .4)}
+for _n, _v in DRAMA_.items(): LIB[_n] = _v
+FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
+LIB['hiccup'] = LIB['hicks']; LIB['leaf_swirl'] = LIB['leaf_rustle']
+# Wachstag: efectos nuevos
+_Lx = lambda n, s=1: LIB[n][0](s, {})
+def _env(d, a, r): return adsr(d, a, r)
+def eis_f(s, d=.75): t = T(d); return norm(bp(noise(d, s), glide(1800, 5200, d), 8200) * (.35 + .65 * np.abs(np.sin(2 * np.pi * 2.4 * t)) ** .6) * _env(d, .04, .25) + .16 * sine(glide(900, 1500, d), d) * _env(d, .1, .3))
+def schlauch_f(s, d=1.2): t = T(d); return norm(bp(noise(d, s), 700, 6500) * (.75 + .25 * np.sin(2 * np.pi * 31 * t)) * _env(d, .05, .2) + .4 * lp(noise(d, s + 1), 300) * _env(d, .03, .3))
+def abzieh_f(s, d=.7): t = T(d); return norm(hp(noise(d, s), 1500) * (np.sin(2 * np.pi * np.cumsum(glide(24, 70, d)) / SR) > .1) * _env(d, .02, .06) * (.4 + .6 * t / d))
+def aufzug_f(s, up=True, d=1.1): f = glide(95, 210, d, .8) if up else glide(210, 88, d, .8); return _mixs(d + .3, [(norm(sine(f, d) + .4 * sine(f * 2.01, d) + .2 * lp(noise(d, s), 500)) * _env(d, .12, .2), 0, .6), (bell(1318, .5, (1, 2, 3), 6), d - .15, .35)])
+def welle_f(s, d=1.6): t = T(d); return norm(lp(noise(d, s), 700) * (t / d) ** .8 * _env(d, .3, .3) + .45 * bp(noise(d, s + 3), 900, 6000) * (t / d) ** 1.8 * _env(d, .3, .3) + .5 * sine(glide(46, 34, d), d) * _env(d, .3, .3))
+def fall_f(s, d=1.4): return norm(bp(noise(d, s), 350, 6200) * _env(d, .12, .35) + .5 * lp(noise(d, s + 1), 380) * _env(d, .1, .4))
+def schrubb_f(s): return seq([(bp(noise(.13, s + i), 1500 + 900 * (i % 2), 6000) * _env(.13, .02, .05), i * .16) for i in range(5)], .85)
+def pumpe_f(s): return seq([(norm(bp(noise(.2, s + i), glide(500, 2600, .2), 5000) * _env(.2, .02, .08)), i * .3) for i in range(3)], .95)
+def juchz_f(s): return norm(sum(sine(glide(f0, f1, .5, .5) * (1 + .02 * np.sin(2 * np.pi * 7 * T(.5))), .5) * g for f0, f1, g in [(420, 880, 1), (840, 1760, .5), (1260, 2640, .25)]) * _env(.5, .04, .16))
+for _n, _f, _g in [('ice_skate', eis_f, .5), ('hose', schlauch_f, .5), ('peel', abzieh_f, .55), ('elevator_up', aufzug_f, .5), ('elevator_down', lambda s: aufzug_f(s, False), .5), ('wave_big', welle_f, .8), ('waterfall', fall_f, .55), ('scrub', schrubb_f, .45), ('pump', pumpe_f, .45), ('yeehaw', juchz_f, .3)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+for _a, _b in {'bubble': 'r_bubble', 'cloth_big': 'cloth_whip', 'gym_clank': 'metal_clank', 'metal_crash': 'armor_crash', 'panting': 'pant', 'sad_violin': 'violin_sad', 'trombone': 'sad_trombone', 'umbrella': 'cloth_whip', 'whistle_blow': 'whistle_ref'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b]
+# --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
+FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
+def render2(cues, dur, breite=.3):
+    out = np.zeros((2, int((dur + 3) * SR)))
+    for i, c in enumerate(cues):
+        name = c['s']
+        if name not in LIB: print('falta', name); continue
+        seed = int(hashlib.md5(f"{name}{i}".encode()).hexdigest()[:8], 16) % 100000; gen, lvl = LIB[name]; x = gen(seed, c)
+        if name not in ('riser', 'lullaby', 'lullaby2', 'bells7', 'braam', 'monitor_beep', 'flatline') and name not in FEST: x = shift(x, R(seed, 0.92, 1.09))
+        x = np.asarray(x, float) * lvl * c.get('g', 1); n = len(x); r = np.random.default_rng(seed)
+        if name in REC: y = rec(REC[name]) * lvl * .8 * c.get('g', 1); m = max(n, len(y)); x = np.pad(x, (0, m - n)); x[:len(y)] += y; n = m
+        p = c['p'] if 'p' in c else 0 if name in ('bumm', 'taiko', 'hicks_riese') or name.startswith('d_h') else r.uniform(-breite, breite)
+        if name in FEGER: d = r.choice([-1, 1]); p = d * np.linspace(-.75, .75, n)
+        a = (np.clip(p, -1, 1) + 1) * np.pi / 4; at(out[0], x * np.cos(a) * 1.414, max(0, c['t'])); at(out[1], x * np.sin(a) * 1.414, max(0, c['t'] + .0006 * (0 if np.ndim(p) else p)))
+    return out[:, :int(dur * SR)]
+# --- ambientes continuos (muy bajos) ---
+def _fb(x, lo, hi, k=4):   # filtro por FFT: rápido en pistas largas
+    n = len(x); f = np.fft.rfftfreq(n, 1 / SR); return np.fft.irfft(np.fft.rfft(x) / np.sqrt((1 + (lo / np.maximum(f, 1e-3)) ** k) * (1 + (f / hi) ** k)), n)
+def amb(dur, plan):
+    N = int(dur * SR); o = np.zeros((2, N)); t = np.arange(N) / SR; rn = lambda s: np.random.default_rng(s).normal(0, 1, N)
+    def wind(s, lo, hi): return norm(_fb(rn(s), lo, hi)) * (.6 + .4 * np.sin(2 * np.pi * .11 * t + s) * np.sin(2 * np.pi * .27 * t + s * 2))
+    def vogel(s, n):   # pájaros: trinos cortos
+        r = np.random.default_rng(s); x = np.zeros(N)
+        for _ in range(n):
+            t0 = r.uniform(0, dur - 1); f = r.uniform(2600, 4600); k = r.integers(2, 6); g = r.uniform(.25, 1)
+            for j in range(k): d = r.uniform(.05, .11); at(x, sine(glide(f * r.uniform(.9, 1.1), f * r.uniform(.95, 1.35), d), d) * np.sin(np.pi * T(d) / d) * g, t0 + j * r.uniform(.09, .15))
+        return norm(x)
+    def grille(s): return norm(_fb(rn(s), 3900, 4700)) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 27 * t))) * np.clip(np.sin(2 * np.pi * .9 * t) * 3, 0, 1)
+    def uhr(s):
+        x = np.zeros(N)
+        for k in range(int(dur / .5)): at(x, click(.02, 1900 if k % 2 else 1500, s + k % 7), k * .5)
+        return norm(x)
+    W = {'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
+         'zimmer': lambda s: norm(_fb(rn(s), 40, 260)) * .5 + .12 * uhr(s), 'pool': lambda s: .8 * norm(_fb(rn(s), 300, 1700)) * (.45 + .55 * np.sin(2 * np.pi * .55 * t + s) ** 2) + .12 * vogel(s + 3, 50),
+         'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
+    for k, f in W.items():
+        m = np.zeros(N)
+        for a, b, n in plan:
+            if n == k: m = np.maximum(m, np.clip(np.minimum((t - a) / .18 + .5, (b - t) / .18 + .5), 0, 1))
+        if m.max() > 0:
+            for ch in (0, 1): o[ch] += f(11 + 40 * ch) * m
+    return o / (np.abs(o).max() + 1e-9)
+def wav2(fn, arr):
+    w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]
-    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 186.6
-    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
-    TEN = {'riser', 'braam', 'riser_short', 'braam_short'}
-    ten = render([c for c in cues if c['s'] in TEN], DUR); ten = norm(ten, 0.9)
-    sfx = render([c for c in cues if c['s'] not in TEN], DUR); sfx = norm(sfx, 0.9)
-    for arr, fn in ((sfx, '/tmp/_sfx.wav'), (ten, '/tmp/_ten.wav')):
-        w = wave.open(fn, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((arr * 32767).astype('<i2').tobytes()); w.close()
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_ten.wav', out_f.replace('.wav', '-tension.wav')], check=True)
-    sfx_f = out_f.replace('.wav', '-sfx.wav')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_sfx.wav', sfx_f], check=True)
-    import os
-    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, sfx_f, out_f], check=True, env={**os.environ, 'TENSION': out_f.replace('.wav', '-tension.wav')})
+    import os; from drama import DRAMA, AMB
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 179.85; B = out_f.replace('.wav', '')
+    cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
+    cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
+    TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)
+    ten = render2([c for c in cues if c['s'] in TEN and c['s'] not in DRAMA_], DUR) * .35 + render2([{'t': t, 's': n, 'g': g, **x} for t, n, g, x in DRAMA], DUR, .15)
+    sfx = render2([c for c in cues if c['s'] not in TEN], DUR)
+    # compresor suave para que un golpe enorme no hunda el resto
+    for a in (ten, sfx):
+        e = np.maximum(np.abs(a[0]), np.abs(a[1])); k = max(1, int(.012 * SR)); m = np.maximum.reduceat(e, np.arange(0, len(e), k)); m = np.convolve(np.pad(m, (4, 4), 'edge'), np.ones(9) / 9, 'valid'); g = np.interp(np.arange(len(e)), np.arange(len(m)) * k, m); q = np.percentile(m[m > 1e-4], 82); a *= np.where(g > q, (np.maximum(g, 1e-9) / q) ** -.45, 1); a /= np.abs(a).max() + 1e-9; a *= .9
+    wav2(B + '-tension.wav', ten); wav2(B + '-sfx.wav', sfx); wav2(B + '-amb.wav', amb(DUR, AMB) * .9)
+    if '--solo' in sys.argv: sys.exit()
+    subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mezclar.sh'), voice_f, music_f, B + '-sfx.wav', out_f], check=True, env={**os.environ, 'TENSION': B + '-tension.wav', 'AMB': B + '-amb.wav'})
     print('ok', out_f)

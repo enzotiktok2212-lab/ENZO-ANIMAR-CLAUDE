@@ -22,7 +22,7 @@ def m(x):
     for s in segs:
         if x <= s['src'][1]: return round(s['dst'][0] + max(0, x - s['src'][0]), 3)
     return round(t, 3)
-R = json.load(open(raw)); norm = lambda w: re.sub(r'[^a-zà-ÿ0-9]', '', w.lower())
+R = json.load(open(raw)); norm = lambda w: re.sub(r'[^a-zäöüß0-9]', '', w.lower())
 SW = open(sk).read().split()
 sm = difflib.SequenceMatcher(None, [norm(w) for w in SW], [norm(w[2]) for w in R], autojunk=False)
 T = [None] * len(SW)

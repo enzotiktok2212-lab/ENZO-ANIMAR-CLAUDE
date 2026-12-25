@@ -8,6 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 export { THREE };
 
@@ -67,15 +68,16 @@ export function makeRenderer(stage) {
   return renderer;
 }
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, sht: { value: new THREE.Vector3(1, 1, 1) }, hlt: { value: new THREE.Vector3(1, 1, 1) }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; uniform vec3 sht, hlt; varying vec2 vUv;
   void main(){
     vec4 c = vec4(0.);
     if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, vUv + dir*blurAmt*float(i)/6.); } c/=13.; }
     else { c = texture2D(tDiffuse, vUv); vec3 nb = texture2D(tDiffuse, vUv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv + vec2(0., px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0., px.y)).rgb; c.rgb = clamp(c.rgb + (c.rgb - nb * .25) * sharp, 0., 1.); }
     float l = dot(c.rgb, vec3(.299,.587,.114));
     c.rgb = mix(vec3(l), c.rgb, sat);
+    c.rgb *= mix(sht, hlt, smoothstep(.04, .8, l));
     c.rgb += lift;
     vec3 sp = vec3(dot(c.rgb, vec3(.393,.769,.189)), dot(c.rgb, vec3(.349,.686,.168)), dot(c.rgb, vec3(.272,.534,.131)));
     c.rgb = mix(c.rgb, sp*vec3(1.0,.92,.78), sepia);
@@ -84,17 +86,25 @@ const GradeShader = {
     c.rgb = mix(c.rgb, vec3(1.), flash);
     gl_FragColor = c; }`
 };
+// ---------- rayos de sol en pantalla: lo brillante cerca del sol se difumina hacia fuera (a 1/4 de resolución) ----------
+export class StrahlPass extends Pass { constructor(w, h) { super(); const o = { type: THREE.HalfFloatType }; this.a = new THREE.WebGLRenderTarget(w >> 2, h >> 2, o); this.b = new THREE.WebGLRenderTarget(w >> 2, h >> 2, o); this.u = { pos: new THREE.Vector2(.5, .5), k: 0, tint: new THREE.Color(1, .8, .5), th: .8, w: .55 }; const vs = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
+  this.m1 = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, pos: { value: this.u.pos }, th: { value: .8 }, w: { value: .5 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t; uniform vec2 pos; uniform float th,w; varying vec2 vUv; void main(){ vec3 c=min(texture2D(t,vUv).rgb,vec3(4.)); float l=dot(c,vec3(.3,.55,.15)); vec2 d=(vUv-pos)*vec2(1.,1.7778); gl_FragColor=vec4(c*smoothstep(th,th*1.7,l)*exp(-dot(d,d)/(w*w)),1.); }' });
+  this.m2 = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, pos: { value: this.u.pos } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t; uniform vec2 pos; varying vec2 vUv; void main(){ vec3 s=vec3(0.); float g=0.; float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); for(int i=0;i<56;i++){ float q=(float(i)+j)/56.; float e=pow(1.-q,1.3); s+=texture2D(t,mix(vUv,pos,q*.94)).rgb*e; g+=e; } gl_FragColor=vec4(s/g,1.); }' });
+  this.m3 = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, s: { value: null }, k: { value: 0 }, tint: { value: this.u.tint }, q: { value: new THREE.Vector2(4 / w, 4 / h) } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t,s; uniform float k; uniform vec3 tint; uniform vec2 q; varying vec2 vUv; void main(){ vec3 r=vec3(0.); for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) r+=texture2D(s,vUv+vec2(float(i),float(j))*q).rgb; r/=9.; vec4 c=texture2D(t,vUv); vec3 a=r*tint*k; gl_FragColor=vec4(c.rgb+a*(1.-.55*clamp(c.rgb,0.,1.)),c.a); }' }); this.fs = new FullScreenQuad(this.m1); }
+  setSize(w, h) { this.a.setSize(w >> 2, h >> 2); this.b.setSize(w >> 2, h >> 2); this.m3.uniforms.q.value.set(4 / w, 4 / h); }
+  render(r, wb, rb) { this.m1.uniforms.t.value = rb.texture; this.m1.uniforms.th.value = this.u.th; this.m1.uniforms.w.value = this.u.w; this.fs.material = this.m1; r.setRenderTarget(this.a); this.fs.render(r); this.m2.uniforms.t.value = this.a.texture; this.fs.material = this.m2; r.setRenderTarget(this.b); this.fs.render(r); this.m3.uniforms.t.value = rb.texture; this.m3.uniforms.s.value = this.b.texture; this.m3.uniforms.k.value = this.u.k; this.fs.material = this.m3; r.setRenderTarget(this.renderToScreen ? null : wb); this.fs.render(r); } }
 export function makeComposer(renderer, scene, camera) {
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('ms') ?? 0) }));
   const rp = new RenderPass(scene, camera); composer.addPass(rp);
   const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = 1.0; ao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 1.6, scale: 1.5, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); composer.addPass(ao);
   // limpia píxeles inválidos (NaN/infinito) antes del desenfoque y el resplandor: si no, uno solo tiñe un bloque entero de verde o azul
   composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; float s(float x){ return isnan(x) ? 0. : (isinf(x) ? 100. : clamp(x, 0., 100.)); } void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(s(c.r), s(c.g), s(c.b), 1.); }' }));
+  const rays = new StrahlPass(W, H); composer.addPass(rays);
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.6, 0.78); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   if (new URLSearchParams(location.search).get('smaa') !== '0' && +(new URLSearchParams(location.search).get('ms') ?? 0) === 0) composer.addPass(new SMAAPass(W, H));
   const grade = new ShaderPass(GradeShader); composer.addPass(grade);
-  return { composer, bloom, grade, rp, ao };
+  return { composer, bloom, grade, rp, ao, rays };
 }
 
 // ---------- caras ----------

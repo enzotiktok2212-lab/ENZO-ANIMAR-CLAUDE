@@ -11,9 +11,8 @@ recursos_x
 hq/
 audio/musica-pf.wav
 rg*/
-src/test.js
-rvh/
-rv_*/
-rvt/
+src/index_t.js
+src/index.js
 src/index_cover.js
-partes-v1/
+rv*
+partes*/
