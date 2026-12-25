@@ -1,6 +1,6 @@
 # depilacao — LOG (PT-BR, tercera de «Nesta cidade»)
 - 25-12-2026: el usuario manda la referencia y pide «esta misma historia».
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz (210,3 s → 179,9 s; DUR 179.85; 515 palabras) [x] Mundo y reparto [x] 141 planos [x] Revisión (3 instantes por plano, orden y tiras de movimiento) [x] Mezcla [x] Portadas (`renders/`, se regeneran con `armar_cover.py` + `cover.mjs`) y `tiktok.md` [ ] Render (7 sesiones hijas)
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (210,3 s → 179,9 s; DUR 179.85; 515 palabras) [x] Mundo y reparto [x] 141 planos [x] Revisión (3 instantes por plano, orden y tiras de movimiento) [x] Mezcla [x] Portadas (`renders/`, se regeneran con `armar_cover.py` + `cover.mjs`) y `tiktok.md` [x] Render (7 sesiones hijas)
 - **Base definitiva: motor de `wachstag`** (la versión alemana de este cuento, más nueva que `dez-naos`): pelos rizados, cera, tela y aceite. Encima, ciudad (`src/cidade.js`) y reparto (`src/elenco.js`) brasileños nuevos.
 - v2 (usuario): el personaje se llama **Maria** (no Yasmin) y el gancho dice «xereca», como la referencia. Avisado el riesgo de moderación.
 - Maria adulta y siempre vestida; nada anatómico en imagen: el cielo es una bóveda rosa con pelos-liana. Humor de depilación, nunca sexual.
@@ -21,3 +21,5 @@
 - 7 sesiones hijas: `./hijo.sh N A B` con N=1..7, A=707·N, B=707·(N+1) (la 7 acaba en 5396) → ramas `claude/depilacao-render-N`. Aquí: fotogramas 0–707 (`./rango.sh 0 707 4 101`).
 - Al acabar: `./recoger.sh` → `./finish.sh` → `python3 fallos.py` → entregar MP4 + 2 portadas + `tiktok.md` juntos.
 - Usuario: comienzo parecido al original (Maria gigante tras la calle en fiesta) y **solo 3 planos** en los primeros 3,4 s, no seis.
+- 22:20 UTC: 5396/5396 fotogramas recogidos. Primer plano recentrado (la mano que saluda se cortaba): `nach.sh 0 60` y trozo p00000 rehecho. Entregado MP4 + 2 portadas + `tiktok.md`.
+- `partes.py` estaba tapado por `.gitignore` (`partes*/`): ahora va en el repo.
