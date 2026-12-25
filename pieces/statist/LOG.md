@@ -10,3 +10,8 @@
 4. **Reparto con ropa de oficio** (chubasqueros, petos, delantales, uniforme de capitana, frac y chistera): nadie en pijama ni repetido.
 5. **Físicas**: carro que baja la cuesta con ruedas que giran y barriles que saltan, choque con astillas, lluvia de arenques que rebotan, perro mojado de pelo largo.
 6. **Tiempo y hora que cambian con la historia**: mañana clara → tarde dorada → noche de tormenta con lluvia y relámpagos → atardecer final.
+
+## Estado (25-12-2026, 07:40 UTC)
+- [x] Mundo y reparto [x] 100 planos (media 1,19 s) [x] Revisión por tandas (`rvA`…`rvX`) y márgenes (`rand.mjs`) [x] Sonido (`./ton.sh`: 411 efectos, hueco máx. 1,02 s) [ ] Portadas (`node cover.mjs`) [ ] Render repartido (`hijo.sh` en 7 sesiones, `recoger.sh`) [ ] Entrega
+- Descripción y comentario fijado: `tiktok.md`.
+- Para seguir si se corta: `python3 armar.py` → `hijo.sh N A B` por tramos (T = 3522 fotogramas) → `recoger.sh` → `finish.sh`.
