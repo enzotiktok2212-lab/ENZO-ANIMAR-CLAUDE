@@ -23,6 +23,7 @@ RPM: a favor, regla mágica, niña débil, familia y final emotivo; en contra, l
 ## Qué se cambia
 Se conserva la mecánica (planta que solo ves en los demás, gorros, sombra, falso destinatario, giro).
 La flor blanca que se abre y «papá tiene piojos» se quedan IGUAL que en el original (pedido por el usuario, 25-12-2026).
-Propio: julio; pulmones (en vez de corazón); velas y deseo; carrito y cambio de papeles «heute ziehe ich dich»; panadero con tarta; zapatos atados tres veces; pájaro de sombra; final nuevo: el deseo de Emil cura la respiración de Nele.
-Siembras → pagos: sombra → colina; velas y deseo → deseo final; silbido → «ohne Pfeifen»; carrito → subida; Mütze / Torte / Schuhe → relectura.
+También IGUALES (pedido 25-12-2026): corazón débil y vecina que espía por la cortina.
+Propio: julio; velas y deseo de un corazón fuerte; carrito y cambio de papeles «heute ziehe ich dich»; zapatos atados tres veces; final nuevo: lo último que oye Emil es el corazón de Nele, tranquilo y fuerte.
+Siembras → pagos: sombra → colina; velas y deseo → deseo final → latido; carrito → subida; Mütze / Nachbarin / Schuhe → relectura.
 Reparto y encuadres propios: nada de trajes rojos, piel gris, gafas amarillas ni cuchara del canal original.

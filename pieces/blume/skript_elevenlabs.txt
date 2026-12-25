@@ -1,64 +1,66 @@
 [mysteriously] In dieser Stadt wächst dir an deinem letzten Tag eine weiße Blume aus den Haaren. [whispers] Ganz hinten, am Hinterkopf.
 
-[matter-of-factly] Jeder kann sie sehen. [whispers] Nur du nicht.
+[matter-of-factly] Deshalb kann jeder sie sehen, [whispers] nur du nicht.
 
-[softly] Geht die Sonne unter, öffnet sich die Blume. [sad] Und du schläfst für immer ein.
+[softly] Und sobald die Sonne untergeht, öffnet sich die Blume, [sad] und du schläfst für immer ein.
 
-[serious] Und es gibt nur eine Regel: Sag es niemals dem, der sie trägt. [warmly] Denn keiner soll an seinem letzten Tag Angst haben.
+[serious] Dabei gibt es nur eine Regel: Sag es niemals dem, der sie trägt. [warmly] Denn keiner soll an seinem letzten Tag Angst haben.
 
-[matter-of-factly] Deshalb setzt an so einem Tag die ganze Familie Wollmützen auf. [chuckles] Sogar der Hund. [mysteriously] Denn schon der Schatten würde alles verraten. [whispers] Und niemand sagt, wessen Tag es ist.
+[matter-of-factly] Deshalb setzt an so einem Tag die ganze Familie Wollmützen auf, [chuckles] sogar der Hund. [mysteriously] Denn die Blume wirft einen Schatten, und der würde alles verraten. [whispers] Aber niemand sagt, wessen Tag es ist.
 
-[cheerfully] Ich bin Emil, und Nele von nebenan ist meine beste Freundin. [happy] Sie frühstückt jeden Morgen bei uns, denn keiner macht so gute Pfannkuchen wie mein Papa.
+[cheerfully] Ich bin Emil, und Nele von nebenan ist meine beste Freundin. [happy] Sie frühstückt jeden Morgen bei uns, weil keiner so gute Pfannkuchen macht wie mein Papa.
 
-[softly] Aber Nele hat eine schwache Lunge. Sie darf nicht rennen. [sad] Nicht mal ihre Geburtstagskerzen schafft sie allein. [warmly] Also puste ich für sie, und ich ziehe sie überall im Bollerwagen hin.
+[softly] Aber Nele hat seit ihrer Geburt ein schwaches Herz. [sad] Deshalb darf sie nicht rennen, [warmly] und darum ziehe ich sie überall im Bollerwagen hin.
 
-[wistful] Und jedes Jahr hat sie denselben Wunsch: einmal richtig tief Luft holen.
+[wistful] Und jedes Jahr, wenn sie ihre Kerzen auspustet, wünscht sie sich dasselbe: ein starkes Herz.
 
-[confused] Heute Morgen wachte ich auf und hatte eine Mütze auf dem Kopf. [surprised] Im Juli!
+[confused] Doch heute Morgen wachte ich auf und hatte plötzlich eine Mütze auf dem Kopf. [surprised] Mitten im Juli!
 
-[nervous] Ich rannte in die Küche. Mama: Mütze. Papa: Mütze. [worried] Nele: Mütze.
+[nervous] Also rannte ich in die Küche. Mama hatte eine Mütze auf. Papa auch. [worried] Und Nele auch.
 
-[worried] Und Papa war nicht zur Arbeit gegangen. [sad] Das letzte Mal blieb er zu Hause, als Nele ins Krankenhaus musste.
+[worried] Außerdem war Papa nicht zur Arbeit gegangen. [sad] Und das letzte Mal blieb er zu Hause, als Nele am Herzen operiert wurde.
 
-[gasps] Mir wurde eiskalt. [sad] Heute war Neles letzter Tag.
+[gasps] Da wurde mir eiskalt, [sad] denn jetzt wusste ich: Heute war Neles letzter Tag.
 
-[determined] Und ich schwor mir: Sie darf es nicht merken.
+[determined] Also schwor ich mir, dass sie es nicht merken darf.
 
-[curious] „Warum tragen wir drinnen Mützen?“, fragte Nele.
-[nervous] „Papa hat Läuse.“
+[curious] „Warum tragen wir denn drinnen Mützen?“, fragte Nele.
+[nervous] „Weil Papa Läuse hat.“
 [shocked] „So viele?“
 [excited] „Millionen!“
 
-[playful] Dann machte ich ihr Schattentiere an die Küchenwand, bis sie lachte. [curious] Doch alle paar Minuten zog sie mir die Mütze tiefer. [warmly] „Sonst erkältest du dich.“ [chuckles] Genau wie meine Mama.
+[playful] Damit sie nicht weiterfragte, machte ich ihr Schattentiere an die Küchenwand, bis sie lachte. [determined] Und damit niemand sie anstarrte, zog ich die Vorhänge zu.
 
-[surprised] Der Bäcker brachte uns eine Erdbeertorte, einfach so. [mysteriously] Und dann musste er sich ganz schnell umdrehen.
+[curious] Doch alle paar Minuten streckte Nele die Hand aus und zog mir die Mütze tiefer. [warmly] „Sonst erkältest du dich noch.“ [chuckles] Genau wie meine Mama.
 
-[confused] Und Papa band mir die Schuhe zu. [deadpan] Dabei waren sie schon zu. [softly] Dreimal.
+[mysteriously] Währenddessen spähte die Nachbarin durch den Spalt im Vorhang, [gasps] und plötzlich hielt sie sich den Mund zu.
 
-[sad] Um halb neun wurde der Himmel orange. [whispers] Wie sagt man jemandem Tschüss, ohne dass er es merkt?
+[confused] Und dann band mir Papa die Schuhe zu, [deadpan] obwohl sie schon zu waren. [softly] Dreimal.
 
-[surprised] Aber plötzlich stand Nele vor der Tür, mit dem Bollerwagen. [determined] „Steig ein. Heute ziehe ich dich.“
+[sad] Um halb neun wurde der Himmel orange, und mir lief die Zeit davon. [whispers] Denn wie sagt man jemandem Tschüss, ohne dass er es merkt?
 
-[panicked] „Nele, das darfst du nicht!“ [amazed] Aber sie zog. Den ganzen Mühlenberg hoch. [worried] Und bei jedem Schritt pfiff ihre Lunge.
+[surprised] Aber plötzlich stand Nele mit dem Bollerwagen vor der Tür. [determined] „Steig ein. Heute ziehe ich dich.“
 
-[breathless] Oben fiel sie ins Gras. „Gleich“, keuchte sie. „Gleich ist es so weit.“
+[panicked] „Nele, das darfst du nicht! Dein Herz!“ [amazed] Trotzdem zog sie mich den ganzen Hügel hoch, [worried] obwohl sie kaum noch Luft bekam.
 
-[softly] Dann streckte sie die Hand aus. [surprised] Und diesmal zog sie mir die Mütze ab.
+[breathless] Oben fiel sie ins Gras. „Komm, setz dich, es ist gleich so weit.“
 
-[calm] Die Sonne stand so tief, dass unsere Schatten bis hinunter in die Stadt reichten. [warmly] Neles Schatten machte einen Vogel. [shocked] Und auf dem Kopf von meinem Schatten stand eine Blume.
+[softly] Also setzte ich mich neben sie. Wieder streckte sie die Hand aus, [surprised] aber diesmal zog sie mir die Mütze ab.
 
-[whispers] Da verstand ich alles. [sad] Nele hatte nie Angst, dass ich mich erkälte. Die Torte war nicht für sie. Und Papa ging es nie um die Schuhe.
+[calm] Die Sonne stand jetzt so tief, dass unsere Schatten bis hinunter in die Stadt reichten. [warmly] Neles Schatten machte einen Hasen. [shocked] Und aus dem Kopf von meinem Schatten wuchs eine Blume.
 
-[softly] Es war nicht Neles letzter Tag. [crying] Es war meiner.
+[whispers] Da verstand ich alles. [sad] Nele hatte mir die Mütze nicht wegen der Kälte runtergezogen. Die Nachbarin hatte gar nicht Nele angesehen. Und Papa ging es nie um die Schuhe.
+
+[softly] Denn es war nicht Neles letzter Tag. [crying] Es war meiner.
 
 [whispers] „Du wusstest es?“
-[crying] „Den ganzen Tag. [warmly] Keiner soll an seinem letzten Tag Angst haben.“
+[crying] „Den ganzen Tag. [warmly] Aber keiner soll an seinem letzten Tag Angst haben.“
 
-[tenderly] Ich zog ihr die Mütze über die Ohren. „Vergiss dein Spray nicht. Jeden Morgen.“
+[tenderly] Da zog ich ihr die Mütze über die Ohren. „Dann versprich mir, dass du deine Herztablette nimmst. Jeden Morgen.“
 [crying] „Jeden.“
 
-[thoughtful] Und da dachte ich an ihren Geburtstagswunsch. [warmly] Diesmal wünschte ich ihn mir für sie.
+[thoughtful] Und weil ich keine Kerze hatte, schaute ich in die Sonne [warmly] und wünschte mir dasselbe wie sie.
 
-[softly] Die Sonne ging unter. [amazed] Die Blume öffnete sich. [calm] Und ich schlief auf ihrem Schoß ein, ganz ohne Angst.
+[softly] Dann ging die Sonne unter, [amazed] und die Blume öffnete sich. [calm] Und ich schlief in ihren Armen ein, ganz ohne Angst, weil sie bei mir war.
 
-[whispers] Das Letzte, was ich hörte, war Nele. [warmly] Sie holte Luft. [softly] Ganz tief. [whispers] Ohne Pfeifen.
+[whispers] Und das Letzte, was ich hörte, war Neles Herz. [warmly] Es schlug ganz ruhig. [softly] Und ganz stark.
