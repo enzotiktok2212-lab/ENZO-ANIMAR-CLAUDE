@@ -1,6 +1,6 @@
 // textur.js — texturas propias, claras y neutras (el color lo da el tinte): madera, piedra, losas, adoquín, césped. Con relieve calculado.
 import { THREE, canvasTex, RNG } from './engine.js';
-import { normalVon } from './riese.js';
+import { normalVon } from './strick.js';
 const wrap = (x, w, h, X, Y, R, f) => { for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) if (X + dx + R > 0 && X + dx - R < w && Y + dy + R > 0 && Y + dy - R < h) f(X + dx, Y + dy); };
 const fleck = (x, w, h, r, n, R0, R1, cols) => { for (let i = 0; i < n; i++) { const X = r() * w, Y = r() * h, R = R0 + r() * (R1 - R0), c = cols[Math.floor(r() * cols.length)]; wrap(x, w, h, X, Y, R, (a, b) => { const q = x.createRadialGradient(a, b, 0, a, b, R); q.addColorStop(0, `rgba(${c})`); q.addColorStop(1, `rgba(${c.split(',').slice(0, 3)},0)`); x.fillStyle = q; x.fillRect(a - R, b - R, R * 2, R * 2); }); } };
 const Z = {
