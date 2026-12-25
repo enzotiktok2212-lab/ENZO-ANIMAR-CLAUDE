@@ -20,7 +20,7 @@
 
 [shouting] Hilfe! [urgent] Der Held stand nur drei Meter weiter. [annoyed] Aber er machte gerade ein Selfie.
 
-[sad] Keiner drehte sich um. Es dreht sich ja nie einer um.
+[sad] Keiner drehte sich um.
 
 [gasps] Plötzlich riss mich etwas zur Seite. [excited] Der Wagen krachte in die Hafenmauer, und es regnete Heringe.
 
