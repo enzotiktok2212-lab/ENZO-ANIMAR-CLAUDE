@@ -2,7 +2,7 @@
 Por qué engancha: ciudad absurda en un cuerpo + problema cotidiano (depilación) visto como catástrofe; cuenta atrás «um, dois, três» que cruza toda la segunda mitad; el defecto del niño (aceite) es la solución; giro: la mata no sostenía nada, solo tapaba el sol.
 | Tramo | Contenido |
 |---|---|
-| 0–16 | Dónde viven, ciudad, efectos de los movimientos de Yasmin |
+| 0–16 | Dónde viven, ciudad, efectos de los movimientos de Maria |
 | 16–38 | La mata, la regla, la ciudad cada vez más oscura, el gallo |
 | 38–57 | Niño aceitoso, apodo, abuela con bidones, refrán |
 | 57–79 | Calor, miel, cera, paño, «voy a tirar a la de tres» |
