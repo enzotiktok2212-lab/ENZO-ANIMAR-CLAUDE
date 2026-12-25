@@ -13,4 +13,8 @@
 5. **Gorros de lana de verdad**: canalé tejido, vuelta gruesa, pompón de hebras con física; el pelo asoma por debajo sin atravesarlo.
 6. **Ropa moderna nueva** (`mode.js`): sudadera con capucha, camiseta estampada, peto vaquero, delantal, chaqueta de punto, tirantes, zapatillas con cordones que se atan.
 7. **Pueblo nuevo** (`stadt.js`): plaza empedrada con fuente, café, tiendas, banderines, torre y la colina del molino al fondo; colina con miles de briznas de hierba al viento, flores, molino y la ciudad encendiéndose abajo.
-8. **Cámara de cine**: primeros términos fuera de foco, travellings con paralaje, contraluces; zooms con motivo, el primero desde el fotograma 0.
+8. **Cámara de cine**: primeros términos nítidos con paralaje, travellings, contraluces; zooms con motivo, el primero desde el fotograma 0.
+
+## Estado (25-12-2026)
+- 95 planos (media 1,22 s) escritos y revisados; abrazo final rehecho (`arm` en `5_huegel.js`: piernas en V, las dos caras visibles). `probe.mjs` prueba variantes de un plano en una sola carga (`window.PQ`); `orden.mjs` + `orden.py` comprueban que ningún plano dependa de lo dibujado antes (importante en el render repartido).
+- Portadas: `src/cover/z_cover.js` (1: letras de lana y flor con círculo rojo; 2: el sol es la flor). Sonido: `./ton.sh`. Falta: revisión final, render repartido (`hijo.sh`, 3468 fotogramas), montaje y entrega.
