@@ -5,6 +5,7 @@ cd "$(dirname "$0")"; N=$1; A=$2; B=$3; C=${4:-101}; R=claude/depilacao-render-$
 [ "$(cat renders/version 2>/dev/null)" = v2 ] || { [ -d renders/frames ] && mv renders/frames renders/frames-antes-$(date +%s); echo v2 > renders/version; } # los fotogramas de otra versión de la cámara no sirven
 if [ ! -f node_modules/three/build/three.module.js ]; then [ -L node_modules ] && rm node_modules; npm ci --no-audit --no-fund --silent || npm install --no-audit --no-fund --silent; fi
 [ -f node_modules/three/build/three.module.js ] || { echo "HIJO $N ERROR: falta three (npm)"; exit 1; }
+python3 armar.py
 if [ -z "$PRUEBA" ]; then [ "$(git branch --show-current)" = $R ] || git checkout -q -B $R; git config user.email >/dev/null || { git config user.name Claude; git config user.email noreply@anthropic.com; }; fi
 falta() { local n=0 f; for f in $(seq $1 $(($2 - 1))); do [ -s renders/frames/f$(printf %05d $f).jpg ] || n=$((n + 1)); done; echo $n; }
 ./rango.sh $A $B 4 $C > renders/rango.log 2>&1 & G=$!
