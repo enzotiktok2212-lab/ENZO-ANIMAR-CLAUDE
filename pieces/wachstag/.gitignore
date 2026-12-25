@@ -1,0 +1,14 @@
+rv*/
+renders/
+review*/
+*.log
+/montar_tmp*
+src/index_test.js
+index_test.html
+armar_test.py
+node_modules
+recursos_x
+hq/
+audio/musica-pf.wav
+rg*/
+src/index_t.js
