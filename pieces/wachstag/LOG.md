@@ -24,3 +24,9 @@
 6. **Ciudad nueva** (`haarburg.js`): ayuntamiento con reloj al fondo, iglesia con campanas, puesto de patatas con cucurucho gigante, guirnaldas de luces.
 7. **Reparto nuevo**, todo adulto, con efecto «engrasado» (piel, pelo y ropa brillantes).
 8. Multitud de 12.000 con personajes Roblox reales instanciados.
+
+## Producción (25-12-2026)
+- 104 planos (media 1,09 s; `src/p/1_stadt…5_ende.js`), revisados en hojas y en tiras de movimiento (`beweg.sh`).
+- Mejoras conseguidas además de las 8 comprometidas: grietas y burbujas en la cera endurecida; transiciones propias (rizos negros `P`, telón de cera `L`); la cámara no entra en la iglesia ni en el parterre (`grenze` en `welt.js`).
+- `ordenq.mjs`: prueba rápida de orden. Encontró que `HBG.T.position` y `FIT.BA` no volvían a su sitio entre planos (roto en el render repartido); corregido en `weltNull`.
+- Sonido: 378 efectos, 91 capas de tensión, −13,7 LUFS. Portadas en `portadas/`, textos en `tiktok.md`.
