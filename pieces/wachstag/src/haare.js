@@ -16,7 +16,7 @@ let MAT = null; export function haarM() { if (MAT) return MAT; const cv = canvas
   float y_=transformed.y, a_=sin(wi*1.1+o_.x*.11+o_.z*.07)+.45*sin(wi*2.3+o_.x*.31); transformed.x+=a_*.018*y_*y_; transformed.z+=cos(wi*.9+o_.z*.13)*.014*y_*y_; transformed.y+=sin(wi*1.6+o_.x)*.006*y_;
   wP=(modelMatrix*mi_*vec4(transformed,1.)).xyz; wN=normalize(mat3(modelMatrix)*mat3(mi_)*normal); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float wx,wh; varying vec3 wP; varying vec3 wN;').replace('#include <color_fragment>', `#include <color_fragment>
- float ws_=0.; if(wx>0.){ float n_=sin(wP.x*.7+sin(wP.y*.5)*1.4)*.5+sin(wP.z*.8+wP.y*.33)*.5; ws_=smoothstep(.0,.25,wx*2.3-1.1+n_*.55+wN.y*.35); vec3 w_=mix(vec3(1.,.36,.035),vec3(.93,.60,.24),wh); diffuseColor.rgb=mix(diffuseColor.rgb,w_,ws_*.94); }`)
+ float ws_=0.; if(wx>0.){ float n_=sin(wP.x*.7+sin(wP.y*.5)*1.4)*.5+sin(wP.z*.8+wP.y*.33)*.5; ws_=smoothstep(.0,.25,wx*2.3-1.1+n_*.55+wN.y*.35); vec3 w_=mix(vec3(1.,.42,.045),vec3(.93,.60,.24),wh); diffuseColor.rgb=mix(diffuseColor.rgb,w_,ws_*.94); }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,mix(.12,.5,wh),ws_);').replace('#include <opaque_fragment>', `{ float f_=pow(1.-saturate(dot(normal,normalize(vViewPosition))),2.4); outgoingLight+=(reflectedLight.indirectDiffuse*2.2+reflectedLight.directDiffuse*.8+vec3(.016,.014,.02))*f_*mix(1.6,.5,ws_); }\n#include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'haar3'; return MAT = m; }
 export const TON = [0x2a1a1c, 0x1e1316, 0x35211f, 0x241820, 0x2e1c18];
