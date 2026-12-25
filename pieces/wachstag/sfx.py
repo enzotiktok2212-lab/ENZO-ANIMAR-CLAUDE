@@ -720,6 +720,21 @@ DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck,
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
 LIB['hiccup'] = LIB['hicks']; LIB['leaf_swirl'] = LIB['leaf_rustle']
+# Wachstag: efectos nuevos
+_Lx = lambda n, s=1: LIB[n][0](s, {})
+def _env(d, a, r): return adsr(d, a, r)
+def eis_f(s, d=.75): t = T(d); return norm(bp(noise(d, s), glide(1800, 5200, d), 8200) * (.35 + .65 * np.abs(np.sin(2 * np.pi * 2.4 * t)) ** .6) * _env(d, .04, .25) + .16 * sine(glide(900, 1500, d), d) * _env(d, .1, .3))
+def schlauch_f(s, d=1.2): t = T(d); return norm(bp(noise(d, s), 700, 6500) * (.75 + .25 * np.sin(2 * np.pi * 31 * t)) * _env(d, .05, .2) + .4 * lp(noise(d, s + 1), 300) * _env(d, .03, .3))
+def abzieh_f(s, d=.7): t = T(d); return norm(hp(noise(d, s), 1500) * (np.sin(2 * np.pi * np.cumsum(glide(24, 70, d)) / SR) > .1) * _env(d, .02, .06) * (.4 + .6 * t / d))
+def aufzug_f(s, up=True, d=1.1): f = glide(95, 210, d, .8) if up else glide(210, 88, d, .8); return _mixs(d + .3, [(norm(sine(f, d) + .4 * sine(f * 2.01, d) + .2 * lp(noise(d, s), 500)) * _env(d, .12, .2), 0, .6), (bell(1318, .5, (1, 2, 3), 6), d - .15, .35)])
+def welle_f(s, d=1.6): t = T(d); return norm(lp(noise(d, s), 700) * (t / d) ** .8 * _env(d, .3, .3) + .45 * bp(noise(d, s + 3), 900, 6000) * (t / d) ** 1.8 * _env(d, .3, .3) + .5 * sine(glide(46, 34, d), d) * _env(d, .3, .3))
+def fall_f(s, d=1.4): return norm(bp(noise(d, s), 350, 6200) * _env(d, .12, .35) + .5 * lp(noise(d, s + 1), 380) * _env(d, .1, .4))
+def schrubb_f(s): return seq([(bp(noise(.13, s + i), 1500 + 900 * (i % 2), 6000) * _env(.13, .02, .05), i * .16) for i in range(5)], .85)
+def pumpe_f(s): return seq([(norm(bp(noise(.2, s + i), glide(500, 2600, .2), 5000) * _env(.2, .02, .08)), i * .3) for i in range(3)], .95)
+def juchz_f(s): return norm(sum(sine(glide(f0, f1, .5, .5) * (1 + .02 * np.sin(2 * np.pi * 7 * T(.5))), .5) * g for f0, f1, g in [(420, 880, 1), (840, 1760, .5), (1260, 2640, .25)]) * _env(.5, .04, .16))
+for _n, _f, _g in [('ice_skate', eis_f, .5), ('hose', schlauch_f, .5), ('peel', abzieh_f, .55), ('elevator_up', aufzug_f, .5), ('elevator_down', lambda s: aufzug_f(s, False), .5), ('wave_big', welle_f, .8), ('waterfall', fall_f, .55), ('scrub', schrubb_f, .45), ('pump', pumpe_f, .45), ('yeehaw', juchz_f, .3)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+for _a, _b in {'bubble': 'r_bubble', 'cloth_big': 'cloth_whip', 'gym_clank': 'metal_clank', 'metal_crash': 'armor_crash', 'panting': 'pant', 'sad_violin': 'violin_sad', 'trombone': 'sad_trombone', 'umbrella': 'cloth_whip', 'whistle_blow': 'whistle_ref'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b]
 # --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
 FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
 def render2(cues, dur, breite=.3):
@@ -766,7 +781,7 @@ def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 115.6; B = out_f.replace('.wav', '')
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 113.1; B = out_f.replace('.wav', '')
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)

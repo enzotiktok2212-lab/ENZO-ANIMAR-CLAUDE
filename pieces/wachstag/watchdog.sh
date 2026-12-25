@@ -5,7 +5,7 @@
 cd "$(dirname "$0")"; mkdir -p renders/frames; PG=""
 los() { setsid nohup ./render.sh >> renders/render.log 2>&1 & PG=$!; echo "$(date +%T) render lanzado, grupo $PG"; }   # grupo propio: al relanzar solo se para lo que lanzó este vigilante
 halt() { [ -n "$PG" ] && kill -- -"$PG" 2>/dev/null; sleep 5; }
-N=$(python3 -c "import math;print(math.ceil(115.6*30))"); last=-1; stall=0
+N=$(python3 -c "import math;print(math.ceil(113.1*30))"); last=-1; stall=0
 while true; do
   n=$(ls renders/frames 2>/dev/null | wc -l)
   if [ "$n" -ge "$N" ]; then echo "$(date +%T) todos los fotogramas ($n)"; break; fi
