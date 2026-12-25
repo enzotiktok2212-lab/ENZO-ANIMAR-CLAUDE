@@ -10,27 +10,25 @@
 
 [amazed] Rundherum wächst ein Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [deadpan] Touristen verlaufen sich ständig. [chuckles] Einer sucht seit drei Jahren den Eingang.
 
-[serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald. [mysteriously] Denn die Alten sagen: Ohne ihn fällt die Stadt runter. [worried] Aber er wächst jedes Jahr, deshalb wird es immer dunkler. [deadpan] Der Hahn kräht seit vier Jahren nicht mehr, weil er nicht weiß, dass Tag ist.
+[serious] Dabei gibt es nur eine Regel: Niemand schneidet den Wald, [whispers] denn sonst fällt die Stadt runter. [worried] Aber er wächst jedes Jahr, deshalb wird es immer dunkler. [deadpan] Der Hahn kräht seit vier Jahren nicht mehr, weil er denkt, es ist Nacht.
 
-[cheerfully] Ich bin Ole, fünfundzwanzig, und frittiere in Omas Pommesbude. [chuckles] Deshalb bin ich immer voller Öl. [mischievously] Beim Fangen auf dem Stadtfest kriegt mich keiner, weil ich jedem durch die Finger flutsche. [sad] Aber mein Nachbar Bruno nannte mich „Fritte“, und jetzt nennt mich die ganze Stadt so.
+[cheerfully] Ich bin Ole, fünfundzwanzig, und frittiere in Omas Pommesbude. [mischievously] Deshalb bin ich immer voller Öl und flutsche beim Fangen auf dem Stadtfest jedem durch die Finger. [sad] Mein Nachbar Bruno nennt mich nur „Fritte“.
 
 [mysteriously] Im Keller hortet Oma zweitausend Kanister Öl für den Notfall. [warmly] Und sie sagt immer: „Wer flutscht, den hält nichts fest.“
 
-[serious] Doch eines Tages hatte Vanessa einen Termin zum Waxing.
+[serious] Doch eines Tages ging Vanessa zum Waxing. [shocked] Plötzlich fiel heißes Wachs vom Himmel! [worried] Und wer reintrat, blieb stecken.
 
-[nervous] Erst kam die Hitze. [shocked] Dann fiel Wachs vom Himmel! [worried] Orange, heiß und klebrig. Und wer reintrat, blieb stecken.
+[amazed] Dann kam ein weißes Tuch herunter, so groß wie der Himmel. [shouting] KLATSCH! [cheerfully] Und draußen sagte die Kosmetikerin: „Ich ziehe bei drei!“ [panicked] Aber dann reißt sie die ganze Stadt mit!
 
-[cheerfully] Draußen sagte die Kosmetikerin: „Jetzt der Streifen!“ [amazed] Und ein weißes Tuch kam herunter, so groß wie der Himmel. [shouting] KLATSCH! [cheerfully] „Ich ziehe bei drei!“ [panicked] Aber wenn sie zieht, reißt sie die ganze Stadt mit!
-
-[shouting] Der Bürgermeister rief: „Regenschirme auf!“ [deadpan] Also klebten auch die Regenschirme. [excited] Die Feuerwehr spritzte Eiswasser. [deadpan] Dadurch wurde das Wachs hart wie Stein. [chuckles] Und Bruno wollte springen und klebte kopfüber fest.
+[shouting] Der Bürgermeister rief: „Regenschirme auf!“ [deadpan] Also klebten auch die Regenschirme. [excited] Die Feuerwehr spritzte Eiswasser, [deadpan] und das Wachs wurde hart wie Stein. [chuckles] Und Bruno klebte kopfüber fest.
 
 [cheerfully][shouting] „Eins!“
 
-[surprised] Da merkte ich es: Ich war der Einzige, der nicht klebte. [determined] Wer flutscht, den hält nichts fest!
+[surprised] Da merkte ich: Nur ich klebte nicht. [determined] Wer flutscht, den hält nichts fest!
 
-[curious] Dann hob sich der Streifen am Rand, [amazed] und Licht fiel herein. [whispers] Da verstand ich alles. [serious] Der Wald hat die Stadt nie festgehalten. Er hat nur die Sonne verdeckt. [determined] Und das Wachs wollte gar nicht uns, sondern den Wald!
+[curious] Dann hob sich der Streifen am Rand, [amazed] und Licht fiel herein. [whispers] Da verstand ich: Der Wald hat die Stadt nie festgehalten. [determined] Er hat nur die Sonne verdeckt!
 
-[shouting] Also schrie ich: „Oma! Notfall!“ [excited] Da machte sie den ganzen Keller auf. [shouting] Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! [softly] Und ganz zum Schluss: Bruno. [pleading] „Mich auch, Fritte?“
+[shouting] Also schrie ich: „Oma! Notfall!“ Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! [softly] Und ganz zum Schluss: Bruno. [pleading] „Mich auch, Fritte?“
 
 [cheerfully][shouting] „Zwei!“
 
@@ -40,10 +38,10 @@
 
 [shouting] RRRATSCH!
 
-[excited] Der Streifen nahm das Wachs mit. Er nahm den ganzen Wald mit. [relieved] Aber keinen von uns.
+[excited] Der Streifen nahm das Wachs mit und den ganzen Wald. [relieved] Aber keinen von uns.
 
-[whispers] Und die Stadt fiel nicht. [warmly] Zum ersten Mal seit Jahren schien die Sonne herein. [happy] Und der Hahn krähte!
+[whispers] Und die Stadt fiel nicht. [warmly] Zum ersten Mal seit Jahren schien die Sonne herein, [happy] und der Hahn krähte!
 
 [curious] Draußen roch die Kosmetikerin am Streifen: [confused] „Hä? Riecht nach Pommes.“
 
-[serious] Seitdem gibt es eine neue Regel: Am Wachstag wird geölt. [laughs] Und beim Fangen kriegt keiner mehr irgendwen.
+[serious] Seitdem gilt: Am Wachstag wird geölt. [laughs] Und beim Fangen kriegt keiner mehr irgendwen.
