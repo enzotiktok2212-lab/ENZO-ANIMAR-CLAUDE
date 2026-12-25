@@ -24,6 +24,7 @@ RPM: a favor, regla, niño débil que se vuelve héroe, abuela y 2:20; en contra
 - Gancho: Vanessa gigante, vestida, saluda detrás de la ciudad; zoom rápido a la plaza bajo un bosque negro y rizado. La ciudad es un pueblo normal en un claro del bosque, con cielo tapado por las copas.
 - Cita de la cera: solo la esteticista, el cartel y la tira; Vanessa vestida y de cintura para arriba.
 - Tsunami rojo una vez al mes (pedido por el usuario): agua ROJO CEREZA transparente y brillante, como zumo; nada de sangre ni heridos. Gente en lanchas, alcalde surfeando, calendario en pantalla.
+- João (pedido por el usuario): obrero adulto, casco amarillo; viga de madera CLARA, cuadrada, con vetas y clavos, siempre al hombro en horizontal. Al girarse tira balcón, puesto y toldo. Nunca un tubo ni un palo negro o redondeado, ni vertical.
 - **Todo el reparto es adulto** (Ole 25, Bruno vecino); no sale ningún niño.
 - Yasmin → Vanessa; Matagal → Haarburg; 20.000 → 12.000; pastelería → Pommesbude; Tuco → Ole; Guto → Bruno; 50° → 60°; 3 → 4 años; 1.000 → 2.000 bidones.
 - Igual que el original: orden de escenas, cuenta 1-2-3, refrán, los tres intentos, final.
