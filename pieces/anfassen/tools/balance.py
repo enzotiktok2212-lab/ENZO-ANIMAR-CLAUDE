@@ -4,7 +4,7 @@ from scipy.signal import resample_poly
 def rd(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; x = x.reshape(-1, w.getnchannels()).mean(1); return x, w.getframerate()
 v, sv = rd('voice/vo.wav'); v = resample_poly(v, 160, 147); m, _ = rd('renders/stem-music.wav'); s, _ = rd('renders/stem-sfx.wav')
-n = 48000 * 96; pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; v, m, s = pad(v), pad(m) * 10 ** (float(sys.argv[1]) / 20), pad(s) * 10 ** (float(sys.argv[2]) / 20)
+n = int(48000 * 81.6); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; v, m, s = pad(v), pad(m) * 10 ** (float(sys.argv[1]) / 20), pad(s) * 10 ** (float(sys.argv[2]) / 20)
 import json; W = json.load(open('voice/words_asr.json')); db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 R = []
 for w in W: a, b = int(w['s'] * 48000), int(w['e'] * 48000); R.append((db(v[a:b]) - db(m[a:b] + s[a:b]), db(v[a:b]) - db(m[a:b]), w['w'], w['s']))
