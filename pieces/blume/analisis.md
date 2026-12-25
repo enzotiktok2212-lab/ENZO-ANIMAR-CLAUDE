@@ -1,4 +1,4 @@
-# pusteblume — análisis de la referencia
+# blume — análisis de la referencia
 1:46 (historia hasta 1:42), español, 576×1024, 30 fps. 159 cambios detectados (umbral 11; incluye movimientos rápidos), ≈0,65 s de media.
 Premisa: en tu último día te crece una flor en la nuca; todos la ven menos tú. Regla: no decírselo.
 
@@ -22,6 +22,7 @@ RPM: a favor, regla mágica, niña débil, familia y final emotivo; en contra, l
 
 ## Qué se cambia
 Se conserva la mecánica (planta que solo ves en los demás, gorros, sombra, falso destinatario, giro).
-Propio: diente de león que vuela en vez de flor que se abre; julio y calefacción rota (en vez de piojos); pulmones (en vez de corazón); velas y deseo; carrito y cambio de papeles «heute ziehe ich dich»; panadero con tarta; zapatos atados tres veces; pájaro de sombra; final nuevo: el deseo de Emil cura la respiración de Nele.
+La flor blanca que se abre y «papá tiene piojos» se quedan IGUAL que en el original (pedido por el usuario, 25-12-2026).
+Propio: julio; pulmones (en vez de corazón); velas y deseo; carrito y cambio de papeles «heute ziehe ich dich»; panadero con tarta; zapatos atados tres veces; pájaro de sombra; final nuevo: el deseo de Emil cura la respiración de Nele.
 Siembras → pagos: sombra → colina; velas y deseo → deseo final; silbido → «ohne Pfeifen»; carrito → subida; Mütze / Torte / Schuhe → relectura.
 Reparto y encuadres propios: nada de trajes rojos, piel gris, gafas amarillas ni cuchara del canal original.

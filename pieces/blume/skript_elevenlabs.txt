@@ -1,8 +1,8 @@
-[mysteriously] In dieser Stadt wächst dir an deinem letzten Tag eine Pusteblume. [whispers] Mitten auf dem Hinterkopf.
+[mysteriously] In dieser Stadt wächst dir an deinem letzten Tag eine weiße Blume aus den Haaren. [whispers] Ganz hinten, am Hinterkopf.
 
 [matter-of-factly] Jeder kann sie sehen. [whispers] Nur du nicht.
 
-[softly] Geht die Sonne unter, fliegt sie davon. [sad] Und du schläfst für immer ein.
+[softly] Geht die Sonne unter, öffnet sich die Blume. [sad] Und du schläfst für immer ein.
 
 [serious] Und es gibt nur eine Regel: Sag es niemals dem, der sie trägt. [warmly] Denn keiner soll an seinem letzten Tag Angst haben.
 
@@ -25,9 +25,9 @@
 [determined] Und ich schwor mir: Sie darf es nicht merken.
 
 [curious] „Warum tragen wir drinnen Mützen?“, fragte Nele.
-[nervous] „Die Heizung ist kaputt.“
-[deadpan] „Im Juli?“
-[excited] „Total kaputt!“
+[nervous] „Papa hat Läuse.“
+[shocked] „So viele?“
+[excited] „Millionen!“
 
 [playful] Dann machte ich ihr Schattentiere an die Küchenwand, bis sie lachte. [curious] Doch alle paar Minuten zog sie mir die Mütze tiefer. [warmly] „Sonst erkältest du dich.“ [chuckles] Genau wie meine Mama.
 
@@ -45,7 +45,7 @@
 
 [softly] Dann streckte sie die Hand aus. [surprised] Und diesmal zog sie mir die Mütze ab.
 
-[calm] Die Sonne stand so tief, dass unsere Schatten bis hinunter in die Stadt reichten. [warmly] Neles Schatten machte einen Vogel. [shocked] Und auf dem Kopf von meinem Schatten stand eine Pusteblume.
+[calm] Die Sonne stand so tief, dass unsere Schatten bis hinunter in die Stadt reichten. [warmly] Neles Schatten machte einen Vogel. [shocked] Und auf dem Kopf von meinem Schatten stand eine Blume.
 
 [whispers] Da verstand ich alles. [sad] Nele hatte nie Angst, dass ich mich erkälte. Die Torte war nicht für sie. Und Papa ging es nie um die Schuhe.
 
@@ -57,8 +57,8 @@
 [tenderly] Ich zog ihr die Mütze über die Ohren. „Vergiss dein Spray nicht. Jeden Morgen.“
 [crying] „Jeden.“
 
-[thoughtful] Und da fiel mir ein: Bei einer Pusteblume darf man sich etwas wünschen. [warmly] Ich musste nicht lange überlegen.
+[thoughtful] Und da dachte ich an ihren Geburtstagswunsch. [warmly] Diesmal wünschte ich ihn mir für sie.
 
-[softly] Die Sonne ging unter. [amazed] Hundert kleine Schirmchen flogen in den Himmel. [calm] Und ich schlief auf ihrem Schoß ein, ganz ohne Angst.
+[softly] Die Sonne ging unter. [amazed] Die Blume öffnete sich. [calm] Und ich schlief auf ihrem Schoß ein, ganz ohne Angst.
 
 [whispers] Das Letzte, was ich hörte, war Nele. [warmly] Sie holte Luft. [softly] Ganz tief. [whispers] Ohne Pfeifen.
