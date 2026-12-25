@@ -11,3 +11,16 @@
 - 25-12-2026: guion v10: más corto (678 → 491 palabras) y todos los dobles sentidos en el primer minuto. Fuera: sauna, baño de hielo, cuerdas, olor a miel, bota del padre y el primer bidón. Sustituye a la v9; espera voz.
 - 25-12-2026: guion v11: resumido otra vez (491 → 430 palabras), mismos dobles sentidos al principio. Sustituye a la v10; espera voz.
 - [x] Análisis [x] Guion v11 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+
+## Voz (25-12-2026)
+- Guion v11 aprobado; voz recibida (120,4 s → 113,04 s, 430 palabras, completa). `audio/words.json` listo.
+
+## Mejoras frente a `blume` (compromiso, antes de empezar)
+1. **Bosque de rizos** propio (`haare.js`): cientos de rizos gigantes con brillo de cabello, viento, que crecen, se cubren de cera y salen volando.
+2. **Líquidos**: tsunami rojo con cresta que rompe, cera que cae y se endurece, aceite que brilla, lluvia y cascada.
+3. **Vanessa gigante** detrás de la ciudad (vestida, de pecho para arriba) y ciudad que sube y baja de verdad.
+4. **La tira**: tela enorme que baja, se pega, se levanta por una esquina y se arranca enrollándose.
+5. **La luz cuenta la historia**: tarde dorada → cada vez más oscuro → naranja de cera → sol a raudales.
+6. **Ciudad nueva** (`haarburg.js`): ayuntamiento con reloj al fondo, iglesia con campanas, puesto de patatas con cucurucho gigante, guirnaldas de luces.
+7. **Reparto nuevo**, todo adulto, con efecto «engrasado» (piel, pelo y ropa brillantes).
+8. Multitud de 12.000 con personajes Roblox reales instanciados.

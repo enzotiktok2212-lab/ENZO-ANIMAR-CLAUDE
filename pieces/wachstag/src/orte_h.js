@@ -1,6 +1,6 @@
 // orte_h.js — ayudas para lugares: planos de suelo, láminas pintadas, corazón, multitud horneada.
 import { THREE, clamp, lerp, V, canvasTex, RNG } from './engine.js';
-import { teil, kugel, lack, setLO } from './figur.js';
+import { G, teil, kugel, lack, setLO } from './figur.js';
 import { macheNachbar } from './leute.js';
 import { stell, kette } from './leben.js';
 import { miene } from './gesicht.js';
