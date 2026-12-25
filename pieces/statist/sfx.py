@@ -729,9 +729,17 @@ def amb(dur, plan):
         x = np.zeros(N)
         for k in range(int(dur / .5)): at(x, click(.02, 1900 if k % 2 else 1500, s + k % 7), k * .5)
         return norm(x)
+    def moewe(s, n):   # gaviotas lejanas: gritos que caen, en series
+        r = np.random.default_rng(s); x = np.zeros(N)
+        for _ in range(n):
+            t0 = r.uniform(0, dur - 3); f = r.uniform(1050, 1500); g = r.uniform(.2, 1); k = r.integers(2, 6)
+            for j in range(k):
+                d = r.uniform(.22, .42); q = glide(f * r.uniform(1.1, 1.3), f * r.uniform(.62, .75), d, .7) * (1 + .03 * np.sin(2 * np.pi * 24 * T(d))); y = sine(q, d) + .55 * sine(q * 2, d) + .3 * sine(q * 3, d); at(x, y * np.sin(np.pi * T(d) / d) ** .7 * g * (1 - j * .12), t0 + j * r.uniform(.34, .46))
+        return norm(x)
+    def hafen(s): wl = .5 + .5 * np.sin(2 * np.pi * .21 * t + s) * np.sin(2 * np.pi * .083 * t); return .75 * norm(_fb(rn(s), 220, 1500)) * (.35 + .65 * wl) + .35 * norm(_fb(rn(s + 4), 900, 3800)) * wl ** 3 + .35 * wind(s + 2, 160, 800) + .17 * moewe(s + 6, 17)
     W = {'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
          'zimmer': lambda s: norm(_fb(rn(s), 40, 260)) * .5 + .12 * uhr(s), 'pool': lambda s: .8 * norm(_fb(rn(s), 300, 1700)) * (.45 + .55 * np.sin(2 * np.pi * .55 * t + s) ** 2) + .12 * vogel(s + 3, 50),
-         'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
+         'hafen': hafen, 'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .5 + .7 * hafen(s + 3) + .05 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
     for k, f in W.items():
         m = np.zeros(N)
         for a, b, n in plan:
@@ -743,7 +751,7 @@ def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 100.9; B = out_f.replace('.wav', '')
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 117.4; B = out_f.replace('.wav', '')
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)
