@@ -1,0 +1,8 @@
+shot(0, '', '', L => { licht('tag', -.6, {}); hafen(L); cam([4, 6, 20], [0, 11, -40], 50); sh([0, 4, -14], 40, 200); });
+shot(2, '', '', L => { licht('gold', -.9); hafen(L, { ohne: 1, ma: 0 }); steht(baecker, 0, -8, .35, L); w(baecker, { s: .7 }); mimik(baecker, L.T, L.lt, 'froh'); rahm([[baecker, 'halb']], { yaw: .3, pitch: .05, fov: 30, z: .98 }, L); sh([0, 3, -8], 8); });
+shot(4, '', '', L => { licht('tag', .9); hafen(L, { ohne: 1, ma: 0 }); show(KAR, 0, 0, -9, .7); KAR.userData.wackel(L.T, .2); rahm([{ x: 0, y: 0, z: -9, w: 7, h: 6 }], { yaw: 0, pitch: .3, fov: 34 }, L); sh([0, 1, -8], 12); });
+shot(6, '', '', L => { licht('tag', .9); hafen(L, { ohne: 1, ma: 0 }); show(BUS, 0, 0, -9, 1.0); rahm([{ x: 0, y: 0, z: -9, w: 18, h: 9 }], { yaw: 0, pitch: .08, fov: 40 }, L); sh([0, 1, -8], 20); });
+shot(8, '', '', L => { innen({ az: -.9 }); use('BAD'); steht(ich, .5, 3.6, PI, L); steht(ich2, .5, -3.6, 0, L, 'ruhe', { y: 0 }); mimik(ich2, L.T, L.lt, 'frag'); w(ich, { s: .8 }); cam([-2.6, 5.2, 8.4], [.5, 3.4, 0], 48); sh([0, 3, 2], 10); });
+shot(10, '', '', L => { nacht(2.4); WAS.setz(L.T, 'sturm', { tief: 0x06202e, hell: 0x2a7a86 }); show(KUT, 0, 0, 0); schwimm(KUT, 0, 0, L.T, .9, 22, 7, .4); regen(L, 1); cam([14, 7, 34], [0, 4, 0], 46); sh([0, 3, 0], 30); });
+shot(12, '', '', L => { licht('meer', 1.2); WAS.setz(L.T, 'see', {}); show(KUT, 0, 0, 0); schwimm(KUT, 0, 0, L.T, .9, 22, 7, .4); cam([14, 5, 34], [0, 4, 0], 46); sh([0, 3, 0], 30); });
+shot(14, '', '', L => { licht('gold', 2.6); hafen(L, {}); steht(keno, -26, -5, 2.0, L); mimik(keno, L.T, L.lt, 'trau'); w(keno, { s: .7 }); rahm([[keno, 'halb']], { yaw: 1.0, pitch: .05, fov: 34, z: 1.1 }, L); sh([-26, 3, -5], 16); });
