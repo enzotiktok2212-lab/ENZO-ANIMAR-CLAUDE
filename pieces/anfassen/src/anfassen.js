@@ -37,7 +37,7 @@ function bigHand(x, y, s, rot = 0, o = {}) {   // a hand + sleeve, fingers towar
   ctx.restore();
 }
 function glove(x, y, s, rot = 0, side = 1, shape = 'relaxed') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); relief(-60, -40, 60, 95, () => { fillRR(-28, -30, 56, 26, 8, GLOVED); handHD({ ...LOOKS.kevin, ...GL }, side, shape); }, { r: 14, dark: '#5a0418', light: '#ffd6cc', drop: 1 }); ctx.restore(); }
-const holdGloves = () => { glove(-14, 34, 1.1, -0.25, 1); glove(20, 40, 1.1, 0.2, -1); };
+const holdGloves = () => { glove(-24, 40, 1.75, -0.22, 1); glove(34, 48, 1.75, 0.2, -1); };
 
 // ---------------------------------------------------------------- the golden case
 function goldCaseFlat(x, y, s, open = 0, o = {}) {
