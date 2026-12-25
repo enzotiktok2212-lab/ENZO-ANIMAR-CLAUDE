@@ -1,6 +1,6 @@
 #!/bin/bash
 # Espera a los fotogramas de aquí y a los trozos de las hijas, para el render local sobrante, codifica, mezcla el sonido y monta renders/dez-naos.mp4
-cd "$(dirname "$0")"; T=5598; LOCAL="0 790 1355 2065 2710 3480 4065 4795"
+cd "$(dirname "$0")"; T=5598; LOCAL="0 700"
 falta() { local n=0 a=($LOCAL) i f; for ((i = 0; i < ${#a[@]}; i += 2)); do for f in $(seq ${a[i]} $((a[i + 1] - 1))); do [ -s renders/frames/f$(printf %05d $f).jpg ] || n=$((n + 1)); done; done; echo $n; }
 for m in $(seq 1 300); do n=$(falta); [ $n -eq 0 ] && break; sleep 10; done; [ $(falta) -eq 0 ] || { echo "ERROR: faltan $(falta) locales"; exit 1; }
 [ -n "$RPID" ] && { pkill -P $RPID 2>/dev/null; kill $RPID 2>/dev/null; pkill -f "render2.mjs http://pieza/index.html renders/frames"; }; echo "$(date +%T) locales listos"

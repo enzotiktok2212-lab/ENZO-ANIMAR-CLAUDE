@@ -630,6 +630,16 @@ LIB['breath_mask'] = (lambda s, c: _mixs(1.1, [(lp(_L('breath_in')(s, {}), 900),
 LIB['violin_screech'] = (lambda s, c: norm(sum(saw(f * (1 + .01 * np.sin(2 * np.pi * 7 * T(.6))), .6) for f in (1245, 1319, 1397)) * env(.6, .01, .5)), .32)
 for _a, _b in {'balloon': 'rubber_squeak', 'run_sand': 'run_grass', 'shout_old': 'shout_f', 'throat': 'cough', 'tire_skid': 'skid', 'wrapper': 'paper_crumple'}.items():
     if _a not in LIB: LIB[_a] = LIB[_b] if _b in LIB else LIB['cloth_rustle']
+# ---------- DEZ NÃOS ----------
+def _batucada(s):   # surdo, tamborim y ganzá
+    d = 1.05; b = .125; L = [(impact(.35, 78, 44, .1, s), k * 4 * b, .9 if k else .7) for k in range(2)]
+    L += [(norm(bp(noise(.05, s + k), 1800, 5200) * env(.05, .001, .012)), k * b, .55) for k in (0, 1, 3, 4, 6, 7)]
+    L += [(norm(hp(noise(.07, s + 40 + k), 6000) * env(.07, .01, .02)), k * b / 2, .22) for k in range(16)]
+    return _mixs(d, L)
+LIB['samba'] = (lambda s, c: _batucada(s), .8)
+for _a, _b in dict(shout_kid='kid_shout', sleigh_bells='bells_sleigh', phone_pickup='switch_click', switchboard='office_amb', headset_beep='confirm_beep', electric_hum='r_hum', beep_soft='beep', glint='pling', creepy_laugh='evil_laugh', ding_wrong='error_beep', poof='snow_poof', slide_knees='slide_whoosh', puppy_whine='whimper', dog_whine='whimper', counter_roll='counter_fast', cloth_whoosh='cloth_whip', love_sigh='sigh_happy', mirror_shine='mirror_shimmer', old_laugh='laugh_old', music_sting='sting_end', door_slam_open='door_slam', man_shout='shout_m', magic_burst='explosion_gold', mmm='relief_sigh', firework_rocket='firework_launch', firework_burst='firework_boom').items():
+    LIB.setdefault(_a, LIB[_b])
+
 if __name__ == '__main__':
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]; DUR = 186.6

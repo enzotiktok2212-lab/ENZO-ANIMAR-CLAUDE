@@ -36,7 +36,7 @@ shot(75.94, 'W', null, L => { csZ(0, { noite: 1 }); show(REL, CSX, 8.4, 0, 0, 1)
 // 71 «olhei pela janela» — la cara de Biel tras el cristal con lluvia
 shot(77.23, 'Z', null, L => { csZ(0, { noite: 1 }); show(JANF, CSX, 6.2, 9.4, 0, .6); cs(0, biel, 0, 7.6, 0, 2.4); const k = easeOut(clamp(L.lt / .4)); A(biel, L, { aLx: 1.5 * k, aRx: 1.5 * k, aLz: .28, aRz: .28, aLe: .9, aRe: .9, lean: .14 * k }, { expr: 'gasp', eyes: L.lt > .55 ? 'wide' : 'side_l', mouth: 'o' }); chuva(L, { d: 9, k: .5 }); LAMP.position.set(CSX - 2, 8, 12); LAMP.color.setHex(0x9ac0ff); LAMP.intensity = 34; cx(CSX, [2, 6.6, 28, 0, 5.8, 7, 42], [0, 6.4, 22.6, 0, 6, 7, 42], L.k); }, [[0, 'curtain', 1.1], [.1, 'rain', 1.2], [.55, 'gasp', 1.2]]);
 // 72 «E ele estava lá»
-shot(78.27, 'F', null, L => { ptN(L, { casa: 5, c: [-9, 0, 10] }); hom(L, POSTE.x, 11.6, .25, {}, GRIN); kp(L, [2, 4, 46, -7, 7, 8, 46], [-3, 4, 38, -8.4, 7.4, 8, 44]); raio(L, .05, .7); rand(L, .2); }, [[0, 'dramatic_hit', 1.5], [.3, 'low_drone', 1.1]]);
+shot(78.27, 'F', null, L => { ptN(L, { casa: 5, c: [-9, 0, 10] }); hom(L, POSTE.x, 11.6, .25, {}, GRIN); kp(L, [1, 4, 41.5, -6.6, 7, 8, 48], [-3, 4, 36, -8.4, 7.4, 8, 45]); raio(L, .05, .7); rand(L, .2); }, [[0, 'dramatic_hit', 1.5], [.3, 'low_drone', 1.1]]);
 // 73 «debaixo do poste» — se toca el ala del sombrero
 shot(79.09, 'C', 'slow', L => { ptN(L, { casa: 5, c: [-9, 0, 10] }); const k = easeInOut(clamp((L.lt - .2) / .4)); hom(L, POSTE.x, 11.6, 0, { aLx: 2.5 * k, aLz: -.1 * k, aLe: 1.5 * k, headX: .16 * k }, { expr: 'grin', eyes: 'wide', mouth: 'grin', noBlink: true }); kp(L, [-7.4, 3, 32, -9.4, 6.2, 11, 44], [-8.8, 3.6, 28, -9.6, 6.8, 11, 44]); }, [[.3, 'cloth_whoosh', 1], [.6, 'creepy_laugh', 1]]);
 // 74 «Minha mãe ficou branca»

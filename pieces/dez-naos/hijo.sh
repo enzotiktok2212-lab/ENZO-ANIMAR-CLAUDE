@@ -9,6 +9,6 @@ while [ $# -ge 2 ]; do A=$1; B=$2; shift 2; ./rango.sh $A $B 4 > renders/rango.l
   ./trozos.sh $A $B partes-v1 || { echo "HIJO $N ERROR: ffmpeg"; exit 1; }; git add -f partes-v1/*.mp4; git diff --cached --quiet || git commit -qm "dez-naos: render $A-$B
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01URfvwbyM6aSKDFEv6yKhhX"
+Claude-Session: https://claude.ai/code/session_01URfvwYvKC3PKey3ir3Fohq"
   for i in 1 2 3 4 5; do git push -q origin $R 2> renders/push.log && break; sleep $((i * 5)); done; echo "$(date +%T) $A-$B subido"; done
 [ "$(git ls-remote origin refs/heads/$R | cut -f1)" = "$(git rev-parse HEAD)" ] && { echo "HIJO $N LISTO"; exit 0; }; echo "HIJO $N ERROR: sin subir"; tail -3 renders/push.log; exit 1
