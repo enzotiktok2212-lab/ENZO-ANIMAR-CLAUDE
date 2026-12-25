@@ -719,7 +719,7 @@ LIB['rubber_stretch'] = (lambda s, c: rubber_f(s), .45); LIB['teeth_chatter'] = 
 DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck, .6), 'd_puls': (d_puls, .6), 'd_streicher': (d_streicher, .55), 'd_traurig': (d_traurig, .6), 'd_chor': (d_chor, .6), 'd_wunder': (d_wunder, .5), 'd_herz': (d_herz, .9), 'd_uhr': (d_uhr, .55), 'd_blech': (d_blech, .7), 'd_fall': (d_fall, .4)}
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
-LIB['hiccup'] = LIB['hicks']
+LIB['hiccup'] = LIB['hicks']; LIB['leaf_swirl'] = LIB['leaf_rustle']
 # --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
 FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
 def render2(cues, dur, breite=.3):

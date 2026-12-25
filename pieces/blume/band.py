@@ -1,7 +1,7 @@
 # Franja de los subtítulos (58-84 % de alto) de cada plano en 3 momentos, para ver si algún personaje queda debajo del texto. uso: python3 band.py salida.jpg plano_ini plano_fin
 import re, glob, sys, os
 from PIL import Image, ImageDraw, ImageFont
-P=os.path.dirname(os.path.abspath(__file__))+'/'; A=sorted({float(m) for f in glob.glob(P+'src/p/[1-7]_*.js') for m in re.findall(r'^shot\(([\d.]+)', open(f).read(), re.M)}); E=A[1:]+[100.9]
+P=os.path.dirname(os.path.abspath(__file__))+'/'; A=sorted({float(m) for f in glob.glob(P+'src/p/[1-7]_*.js') for m in re.findall(r'^shot\(([\d.]+)', open(f).read(), re.M)}); E=A[1:]+[115.6]
 a,b=int(sys.argv[2]),int(sys.argv[3]); w,h=280,130; C=9; f=ImageFont.load_default(size=16)
 T=[(i,k) for i in range(a,b+1) for k in (.3,.62,.88)]; im=Image.new('RGB',(C*w,((len(T)+C-1)//C)*h)); d=ImageDraw.Draw(im)
 for j,(i,k) in enumerate(T):

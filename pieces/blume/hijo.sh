@@ -1,7 +1,7 @@
 #!/bin/bash
-# Sesión hija del render repartido: ./hijo.sh N A B → renderiza los fotogramas [A, B) y sube cada trozo MP4, en cuanto está, a la rama claude/herzschlag-render-N (sin forzar).
+# Sesión hija del render repartido: ./hijo.sh N A B → renderiza los fotogramas [A, B) y sube cada trozo MP4, en cuanto está, a la rama claude/blume-render-N (sin forzar).
 # Idempotente: si se corta, se vuelve a lanzar igual y sigue donde estaba. PRUEBA=1 no sube nada.
-cd "$(dirname "$0")"; N=$1; A=$2; B=$3; C=${4:-101}; R=claude/herzschlag-render-$N; mkdir -p renders partes-v2
+cd "$(dirname "$0")"; N=$1; A=$2; B=$3; C=${4:-101}; R=claude/blume-render-$N; mkdir -p renders partes-v2
 [ "$(cat renders/version 2>/dev/null)" = v2 ] || { [ -d renders/frames ] && mv renders/frames renders/frames-antes-$(date +%s); echo v2 > renders/version; } # los fotogramas de otra versión de la cámara no sirven
 if [ ! -f node_modules/three/build/three.module.js ]; then [ -L node_modules ] && rm node_modules; npm ci --no-audit --no-fund --silent || npm install --no-audit --no-fund --silent; fi
 [ -f node_modules/three/build/three.module.js ] || { echo "HIJO $N ERROR: falta three (npm)"; exit 1; }
@@ -12,10 +12,10 @@ for ((s = A; s < B; s += C)); do e=$((s + C < B ? s + C : B)); o=partes-v2/p$(pr
   while [ $(falta $s $e) -gt 0 ]; do if ! kill -0 $G 2>/dev/null && [ $(falta $s $e) -gt 0 ]; then echo "HIJO $N ERROR: faltan $(falta $s $e) fotogramas en $s-$e"; tail -3 renders/rlog*.txt; exit 1; fi; sleep 4; done
   [ -s $o ] || ./trozos.sh $s $e partes-v2 || { echo "HIJO $N ERROR: no se pudo codificar $s-$e"; exit 1; }
   [ -n "$PRUEBA" ] && { echo "$(date +%T) trozo $s-$e listo (prueba, sin subir)"; continue; }
-  git add -f $o; git diff --cached --quiet || git commit -qm "herzschlag: render $s-$e
+  git add -f $o; git diff --cached --quiet || git commit -qm "blume: render $s-$e
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01URfvwZUBrBSf6kSzUdH6cC"
+Claude-Session: https://claude.ai/code/session_017B1yBnf96WHoAq4CWrk4yf"
   for i in 1 2 3 4 5; do git push -q origin $R 2> renders/push.log && break; sleep $((i * 5)); done; echo "$(date +%T) trozo $s-$e: $(git rev-parse --short HEAD), en remoto $(git ls-remote origin refs/heads/$R | cut -c1-7)"
 done; wait $G
 [ -n "$PRUEBA" ] && exit 0
