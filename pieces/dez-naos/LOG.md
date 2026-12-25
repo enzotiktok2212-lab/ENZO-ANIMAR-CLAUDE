@@ -1,6 +1,6 @@
 # dez-naos — LOG (versión en portugués de Brasil de `zehn-neins` / `uhrmann`)
 - 25-12-2026: el usuario pide seguir la serie en portugués de Brasil, sin elegir episodio. Propuesto este: regla + número, RPM ≈3 $ en alemán (`zehn-neins`), y pasa en Nochevieja → publicar antes del 31.
-- [x] Guion v1 [ ] Aprobación y voz [ ] Motor y mundo de `bumbum` [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render (en 7 sesiones hijas)
+- [x] Guion v1 [x] Aprobación y voz (218,2 s → 185,8 s sin silencios; DUR 186,6; 550 palabras) [ ] Motor y mundo de `bumbum` [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render (en 7 sesiones hijas)
 - Se mantiene la mecánica: 10 noes al año, después todo es sí; el villano pregunta, la vecina cae en la trampa y el niño pesado le vacía los noes.
 - Datos cambiados: 3.000 → 5.000 veces; 2 de febrero → 9 de enero; Keks → Pastel (caramelo); Herr Brandt → Dona Cida; Käufer → Homem da Maleta; 1 € → 1 real; nieve → lluvia.
 - Nuevo: ceia de la abuela (14 síes), telemarketing (9 planes), 86 casas perdidas, factura de la luz, manzana de 1998 con la festa junina aún en marcha, «irmãozinho».
