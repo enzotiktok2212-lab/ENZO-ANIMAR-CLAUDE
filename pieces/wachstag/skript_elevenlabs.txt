@@ -1,8 +1,8 @@
-[excited] In dieser Stadt wohnen alle in Vanessas Achsel.
+[excited] In dieser Stadt wohnen alle in Vanessas Muschi.
 
 [matter-of-factly] Die Stadt heißt Haarburg: zwölftausend Einwohner, eine Kirche und eine Pommesbude.
 
-[cheerfully] Draußen ist Vanessa Fitnesstrainerin. [playful] Macht sie Klimmzüge, fährt die ganze Stadt hoch und runter wie ein Aufzug. [exhausted] Geht sie in die Sauna, haben wir sechzig Grad. [shouting] Und springt sie ins Eisbad, schreit die ganze Stadt!
+[cheerfully] Draußen ist Vanessa Fitnesstrainerin. [playful] Macht sie Kniebeugen, fährt die ganze Stadt hoch und runter wie ein Aufzug. [exhausted] Geht sie in die Sauna, haben wir sechzig Grad. [shouting] Und springt sie ins Eisbad, schreit die ganze Stadt!
 
 [amazed] Wir leben mitten im Wald. Einem Wald aus schwarzen, lockigen Haaren, hoch wie Häuser. [happy] Daraus bauen wir Seile, Brücken und Schaukeln.
 
@@ -10,9 +10,9 @@
 
 [curious] Doch eine Sache kann keiner erklären. [worried] Der Wald wächst jedes Jahr, deshalb wird es immer dunkler. [deadpan] Der Hahn kräht seit vier Jahren nicht mehr, weil er nicht weiß, dass Tag ist.
 
-[cheerfully] Ich bin Ole und wohne über Omas Pommesbude. [matter-of-factly] Jeden Nachmittag frittiere ich, deshalb bin ich immer voller Öl. [chuckles] Haare, Arme, sogar die Ohren. [mischievously] Beim Fangen kriegt mich keiner, denn ich flutsche jedem durch die Finger.
+[cheerfully] Ich bin Ole, fünfundzwanzig, und wohne über Omas Pommesbude. [matter-of-factly] Jeden Nachmittag frittiere ich, deshalb bin ich immer voller Öl. [chuckles] Haare, Arme, sogar die Ohren. [mischievously] Beim Fangen auf dem Stadtfest kriegt mich keiner, denn ich flutsche jedem durch die Finger.
 
-[annoyed] Aber Bruno, der stärkste Junge der Schule, nannte mich „Fritte“. [sad] Und jetzt nennt mich die ganze Stadt so.
+[annoyed] Aber mein Nachbar Bruno, der stärkste Kerl der Straße, nannte mich „Fritte“. [sad] Und jetzt nennt mich die ganze Stadt so.
 
 [mysteriously] Im Keller hortet Oma zweitausend Kanister Öl. [whispers] „Für den Notfall“, sagt sie. [warmly] Und sie sagt immer: „Wer flutscht, den hält nichts fest.“
 
@@ -34,7 +34,7 @@
 
 [fast] Also rannte ich in den Keller, schnappte mir einen Kanister und kippte ihn aus. [worried] Aber er reichte nur für eine Straße. [shouting] Deshalb schrie ich: „Oma! Notfall!“
 
-[excited] Da machte Oma den ganzen Keller auf. [shouting] Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! Öl auf Brunos Vater! [softly] Und ganz zum Schluss: Bruno. [sad] Kopfüber sah er mich an. [pleading] „Mach mich fettig, Fritte.“
+[excited] Da machte Oma den ganzen Keller auf. [shouting] Zweitausend Kanister! [excited][fast] Und ich flutschte von Straße zu Straße. Öl auf den Bürgermeister! Öl auf die Feuerwehr! Öl auf Brunos Vater! [softly] Und ganz zum Schluss: Bruno. [sad] Kopfüber sah er mich an. [pleading] „Mich auch, Fritte?“
 
 [cheerfully][shouting] „Zwei!“
 
@@ -50,4 +50,4 @@
 
 [curious] Draußen roch die Kosmetikerin am Streifen: [confused] „Hä? Riecht nach Pommes.“
 
-[cheerfully] Seitdem geht Vanessa jeden Monat zum Waxing. [serious] Deshalb haben wir jetzt eine neue Regel: Am Wachstag wird geölt. [laughs] Und beim Fangen kriegt keiner mehr irgendwen.
+[cheerfully] Seitdem geht Vanessa jeden Monat zum Waxing. [serious] Deshalb haben wir jetzt eine neue Regel: Am Wachstag wird geölt. [laughs] Und beim Fangen auf dem Stadtfest kriegt keiner mehr irgendwen.

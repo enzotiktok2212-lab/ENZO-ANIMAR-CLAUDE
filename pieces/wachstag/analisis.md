@@ -1,4 +1,4 @@
-# achsel — análisis de la referencia
+# wachstag — análisis de la referencia
 Portugués (Brasil), 576×1024, 30 fps, 2:32 (historia hasta 2:27). 161 cambios detectados (umbral 20), ≈0,9 s de media.
 Premisa original: una ciudad vive en los genitales de una mujer; bosque de pelo; llega la depilación con cera.
 
@@ -20,7 +20,10 @@ Premisa original: una ciudad vive en los genitales de una mujer; bosque de pelo;
 RPM: a favor, regla, niño débil que se vuelve héroe, abuela y 2:20; en contra, humor corporal.
 
 ## Qué se cambia
-- **Genitales → AXILA**: sin contenido sexual ni zoom a la entrepierna. La mecánica entera funciona igual.
-- Yasmin → Vanessa; Matagal → Haarburg; 20.000 → 12.000; pastelería → Pommesbude; Tuco → Ole; Guto → Bruno; sentadillas → dominadas; 50° → 60°; 3 → 4 años; 1.000 → 2.000 bidones.
+- **El texto dice lo mismo que el original; la IMAGEN no** (acordado con el usuario, 25-12-2026). Nunca se ven genitales, entrepierna, orificios ni paredes de carne.
+- Gancho: Vanessa gigante, vestida, saluda detrás de la ciudad; zoom rápido a la plaza bajo un bosque negro y rizado. La ciudad es un pueblo normal en un claro del bosque, con cielo tapado por las copas.
+- Cita de la cera: solo la esteticista, el cartel y la tira; Vanessa vestida y de cintura para arriba.
+- **Todo el reparto es adulto** (Ole 25, Bruno vecino); no sale ningún niño.
+- Yasmin → Vanessa; Matagal → Haarburg; 20.000 → 12.000; pastelería → Pommesbude; Tuco → Ole; Guto → Bruno; 50° → 60°; 3 → 4 años; 1.000 → 2.000 bidones.
 - Igual que el original: orden de escenas, cuenta 1-2-3, refrán, los tres intentos, final.
 - Reparto, ropa y encuadres propios.
