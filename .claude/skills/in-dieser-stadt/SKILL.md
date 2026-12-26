@@ -154,3 +154,10 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - **Render repartido**: caben 8 sesiones hijas a la vez; las demás no arrancan. Aquí se renderizan los tramos restantes (~2 s por fotograma en total). Correcciones: `nach.sh` + `ersetzen.py`.
 - **Portadas (dicho por el usuario, `blume`)**: profesionales, con buena fuente, colores y estructura; **más espacio libre arriba y abajo**; el texto **dice de qué trata el vídeo** y es **muy directo** (2 líneas, ≤5 palabras: la regla). Receta que sustituye al collage: un solo protagonista grande y nítido, 2–3 personas asustadas desenfocadas detrás, texto en `Bowlby One` blanco + una línea dorada con borde oscuro, todo entre y = 300 y 1500, comprobado en miniatura y en recorte 3:4. Código: `pieces/blume/src/cover/z_cover.js` (`maske`, `zeilen`).
 - **La imagen de la portada también tiene que contar la historia sin leer** (dicho por el usuario, `blume`): protagonista de **cara bonita, ojos grandes y abiertos** (nada de ojos casi cerrados ni ancianos de cara rara) + 2 personas nítidas que **reaccionan al objeto** (una lo señala, otra llora) o una nube de pensamiento con el objeto. Antes de elegir protagonista, sacar una hoja con las caras de todo el reparto.
+
+## 15. Lecciones de `stern` (26-12-2026)
+- **Peticiones del usuario sobre el guion**: cambiar datos **y situaciones**, parafrasear más, una **sorpresa cada ≤15 s**, quitar lo que no aporta y unir las frases con **conectores de causa** (deshalb, denn, doch, also, seitdem…).
+- **Carteles y halos que miran a la cámara**: orientarlos **después** de que el plano coloque la cámara (`himmDreh` en `renderShot`); si no, usan la del fotograma anterior y el render repartido da saltos. Lo detecta `ordenq.mjs` (≈3 min, en segundo plano).
+- **Mundo invernal reutilizable** en `pieces/stern/src`: `frost.js` (nieve, abetos, hielo con reflejos y grietas), `see.js` (lago y bajo el agua), `sternau.js` (pueblo de entramado verano/invierno), `innen.js`.
+- **Bajo el agua, la música se apaga** (paso bajo por tramos en `mezclar.sh`).
+- **Vaho y salpicaduras nunca delante de la boca** ni de color crema: tono azulado y a un lado.
