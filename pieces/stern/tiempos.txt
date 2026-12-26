@@ -1,0 +1,68 @@
+  0.00  In@0.00 dieser@0.13 Stadt@0.33 vergisst@0.67 du@1.09 es@1.21 sofort,@1.31 wenn@1.81 du@1.89 jemandem@1.97 das@2.33 Leben@2.43 rettest.@2.71
+  3.28  Nur@3.28 der@3.50 Gerettete@3.68 erinnert@4.10 sich@4.44 daran.@4.56
+  4.99  Deshalb@4.99 hält@5.35 sich@5.61 unser@5.75 Feuerwehrmann@5.91 für@6.43 den@6.59 schlechtesten@6.69 der@7.15 Welt.@7.29
+  7.64  Dabei@7.64 hat@7.84 er@7.96 schon@8.02 dreiundzwanzig@8.16 Menschen@8.78 aus@9.14 den@9.34 Flammen@9.46 geholt.@9.74
+ 10.20  Und@10.20 mein@10.38 Opa@10.56 hat@10.92 mal@11.14 eine@11.24 Ziege@11.46 gerettet.@11.76
+ 12.30  Er@12.30 weiß@12.42 nichts@12.60 mehr@12.78 davon,@12.92 aber@13.29 die@13.55 Ziege@13.69 schon.@13.93
+ 14.30  Denn@14.30 seitdem@14.45 schläft@14.85 sie@15.16 in@15.30 seinem@15.40 Bett.@15.56
+ 15.91  Damit@15.91 so@16.09 etwas@16.35 nicht@16.53 vergessen@16.71 wird,@16.97 hängt@17.45 dir@17.55 die@17.69 Stadt@17.81 nachts@17.99 einen@18.31 goldenen@18.49 Stern@18.87 an@19.03 die@19.19 Tür.@19.29
+ 19.52  Und@19.52 weil@19.65 ich@19.77 unbedingt@19.89 auch@20.19 einen@20.39 wollte,@20.57 übte@21.08 ich@21.32 an@21.44 meiner@21.56 kleinen@21.70 Schwester.@21.88
+ 22.59  Zuerst@22.59 rettete@22.98 ich@23.27 sie@23.43 vor@23.52 dem@23.64 Staubsauger.@23.75
+ 24.43  Dann@24.43 vor@24.61 einem@24.79 Brokkoli.@24.95
+ 25.39  Und@25.39 dann@25.59 sogar@25.80 von@26.07 der@26.39 Schaukel.@26.52
+ 26.86  „Mika!@26.86
+ 27.45  Ich@27.45 wollte@27.62 schaukeln!“@27.82
+ 28.33  Doch@28.33 dann@28.43 kam@28.63 der@28.79 kälteste@28.95 Tag@29.35 des@29.55 Jahres,@29.71 und@29.95 wir@30.34 zogen@30.48 unseren@30.68 Schlitten@30.90 auf@31.18 den@31.36 zugefrorenen@31.48 See.@32.06
+ 32.51  Zuerst@32.51 hielt@32.88 das@33.01 Eis.@33.16
+ 33.61  Aber@33.61 plötzlich@33.73 machte@34.03 es:@34.39
+ 34.53  Knack.@34.53
+ 35.15  Danach@35.15 weiß@35.41 ich@35.57 fast@35.73 nichts@35.87 mehr.@36.11
+ 36.48  Nur,@36.48 dass@36.68 es@36.86 eiskalt@36.98 war.@37.46
+ 37.85  Dass@37.85 meine@37.95 Schwester@38.11 schrie:@38.39
+ 38.63  „Mika!“@38.63
+ 39.19  Und@39.19 dass@39.34 sich@39.50 ihre@39.68 Hand@39.86 an@40.08 meine@40.20 klammerte.@40.34
+ 40.94  Am@40.94 nächsten@41.08 Morgen@41.28 hing@41.64 an@41.86 unserer@42.02 Zimmertür@42.22 ein@42.62 goldener@42.76 Stern!@43.10
+ 43.57  Aber@43.57 ich@43.75 konnte@43.87 mich@43.99 an@44.17 keine@44.31 Rettung@44.53 erinnern.@44.89
+ 45.40  Also@45.40 war@45.62 er@45.78 nicht@45.90 für@46.06 mich,@46.30 sondern@46.67 für@46.87 sie.@47.11
+ 47.37  Meine@47.37 kleine@47.55 Schwester@47.75 hatte@48.23 mir@48.43 das@48.57 Leben@48.71 gerettet.@48.91
+ 49.54  Deshalb@49.54 kam@49.74 abends@49.98 die@50.40 ganze@50.56 Stadt@50.80 mit@51.08 Laternen@51.34 zu@51.70 unserem@51.86 Haus.@52.06
+ 52.30  „Feiert@52.30 nicht@52.88 mich,@53.06 feiert@53.56 sie!“,@53.78 rief@54.19 ich.@54.37
+ 54.71  Aber@54.71 komischerweise@54.87 antwortete@55.51 mir@56.07 keiner.@56.21
+ 56.69  Seitdem@56.69 stellte@57.01 mir@57.29 meine@57.39 Schwester@57.55 jeden@57.85 Abend@58.11 einen@58.39 Teller@58.61 hin.@58.87
+ 59.06  Nur@59.06 hatte@59.24 ich@59.40 nie@59.56 wieder@59.76 Hunger.@59.96
+ 60.16  Und@60.16 jeden@60.48 Winter@60.66 ging@60.88 sie@61.08 zurück@61.30 zum@61.52 See,@61.70 stellte@62.09 eine@62.29 Laterne@62.43 aufs@62.79 Eis@63.01 und@63.11 flüsterte:@63.29
+ 63.80  „Danke,@63.80 Mika.“@64.32
+ 64.76  Da@64.76 musste@64.88 ich@65.02 lachen,@65.16 denn@65.49 sie@65.63 hatte@65.79 doch@65.95 mich@66.15 gerettet.@66.33
+ 66.96  Währenddessen@66.96 wuchs@67.40 sie@67.62 und@67.76 wuchs,@67.86 bis@68.34 meine@68.42 kleine@68.60 Schwester@68.78 plötzlich@69.16 größer@69.48 war@69.88 als@69.98 ich.@70.12
+ 70.54  Tja,@70.54 Helden@70.92 wachsen@71.18 eben@71.42 schneller.@71.58
+ 72.02  Doch@72.02 diesen@72.14 Winter@72.38 drehte@72.60 sie@72.86 sich@72.98 am@73.08 See@73.20 auf@73.32 einmal@73.44 um@73.62 und@73.80 rief:@73.90
+ 74.29  „Mika!@74.29
+ 74.82  Komm@74.82 her!“@74.88
+ 75.37  Also@75.37 rannte@75.69 ich@76.03 los,@76.19 so@76.57 schnell@76.69 ich@76.97 konnte.@77.13
+ 77.50  Aber@77.50 da@77.65 raste@77.81 ein@77.99 kleines@78.15 Mädchen@78.37 auf@78.71 einem@78.83 Schlitten@78.97 auf@79.23 mich@79.39 zu.@79.51
+ 79.81  Und@79.81 bevor@79.91 ich@80.11 ausweichen@80.23 konnte,@80.61 fuhr@81.20 sie@81.28 mitten@81.40 durch@81.60 mich@81.80 hindurch.@81.98
+ 82.55  „Mama,@82.55 wieso@83.06 steht@83.23 auf@83.44 dem@83.59 Stern@83.72 mein@83.92 Name?“@84.11
+ 84.53  „Weil@84.53 du@84.65 nach@84.75 ihm@84.87 heißt.“@85.03
+ 85.29  Erst@85.29 da@85.48 las@85.71 ich,@85.95 was@86.27 auf@86.33 dem@86.45 Stern@86.57 stand.@86.77
+ 87.27  Nicht@87.27 der@87.45 Name@87.59 meiner@87.77 Schwester,@87.97 sondern@88.65 meiner.@88.83
+ 89.33  „Weiß@89.33 er@89.67 denn,@89.78 was@90.11 er@90.19 getan@90.30 hat?“@90.53
+ 90.93  „Nein,@90.93 denn@91.46 Helden@91.54 vergessen@91.82 es.@92.10
+ 92.54  Deshalb@92.54 erzähle@92.76 ich@93.12 es@93.24 ihm@93.36 jeden@93.46 Winter.“@93.64
+ 94.09  Und@94.09 plötzlich@94.20 war@94.50 alles@94.72 wieder@94.88 da.@95.06
+ 95.41  Das@95.41 Eis@95.55 war@95.73 gebrochen,@95.89 aber@96.41 nicht@96.55 unter@96.73 mir,@96.99 sondern@97.33 unter@97.47 ihr.@97.71
+ 98.06  Also@98.06 sprang@98.28 ich@98.53 hinterher@98.66 und@99.03 drückte@99.22 sie@99.50 nach@99.59 oben@99.72 aufs@99.94 Eis.@100.19
+100.57  Da@100.57 packte@100.69 sie@100.95 meine@101.03 Hand@101.21 und@101.43 wollte@101.57 sie@101.75 nie@101.91 wieder@102.07 loslassen.@102.25
+102.71  „Verzeih@102.71 mir,@103.18 Mika“,@103.42 weinte@103.76 sie.@103.94
+104.22  „Ich@104.22 habe@104.38 dich@104.56 losgelassen.“@104.68
+105.64  So@105.64 viele@105.86 Jahre@106.06 gab@106.30 sie@106.50 sich@106.64 die@106.76 Schuld.@106.88
+107.28  Aber@107.28 das@107.42 stimmte@107.62 nicht.@107.96
+108.36  Denn@108.36 das@108.42 Eis@108.54 brach@108.76 auch@108.98 unter@109.10 ihr.@109.30
+109.61  Deshalb@109.61 habe@109.81 ich@110.02 losgelassen.@110.11
+110.73  Ich@110.73 wollte@110.85 immer@111.01 nur@111.23 so@111.37 einen@111.51 Stern.@111.67
+112.20  Dabei@112.20 hing@112.36 meiner@112.54 schon@112.72 die@112.88 ganze@113.00 Zeit@113.16 an@113.40 der@113.50 Tür.@113.58
+113.94  Dann@113.94 legte@114.07 die@114.31 kleine@114.43 Mika@114.53 ihre@114.85 Hand@115.03 aufs@115.25 Eis.@115.49
+115.89  „Danke,@115.89 dass@116.23 du@116.29 Mama@116.39 gerettet@116.57 hast.“@116.97
+117.48  Und@117.48 diesmal@117.52 lachte@117.78 ich@118.02 nicht,@118.18 sondern@118.52 flüsterte:@118.66
+119.30  „Gern@119.30 geschehen.“@119.44
+120.00  Da@120.00 hob@120.08 sie@120.19 plötzlich@120.31 den@120.61 Kopf.@120.84
+121.06  Und@121.06 sah@121.39 mir@121.61 direkt@121.77 in@122.07 die@122.23 Augen.@122.31
