@@ -450,6 +450,10 @@ LIB['chime'] = (lambda s, c: norm(sum(sine(f, 1.4) * np.exp(-T(1.4) * (3 + i)) f
 LIB['clap'] = (lambda s, c: norm(sum(np.pad(bp(noise(.06, s + k), 800, 4000) * env(.06, .001, .04), (int(k * .11 * SR), 0)) for k in range(6)[:1]) if False else seq([(bp(noise(.07, s + k), 800, 4000) * env(.07, .001, .05), k * .12 + (k % 2) * .02) for k in range(7)], 1.0)), .5)
 LIB['guitar'] = (lambda s, c: norm(np.tanh(6 * sum(saw(f * (1 + .003 * i), 1.0) for i, f in enumerate([82.4, 123.5, 164.8, 110]))) * env(1.0, .005, .7)), .4)
 LIB['net'] = (lambda s, c: norm(hp(noise(.5, s), 1800) * adsr(.5, .02, .35) + lp(noise(.5, s + 1), 200) * env(.5, .002, .12) * 1.5), .5)
+def _quack(s, c):
+    d = .22; k = T(d) / d; f = 330 * (1 + .25 * np.sin(np.pi * k)) * (1 - .25 * k); x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5 + saw(f, d) * .5
+    y = svf_bp(x, 1150 + 500 * np.sin(np.pi * k), 5) + .5 * svf_bp(x, np.full(len(x), 2300.), 6); return y * adsr(d, .012, .1)
+LIB['duck_quack'] = (lambda s, c: norm(cat(_quack(s, c), np.zeros(int(.03 * SR)), _quack(s, c) * .7)), .6)
 LIB['record_scratch'] = (lambda s, c: norm(svf_bp(noise(.5, s), glide(2400, 300, .5, .6), 3) * adsr(.5, .01, .15)), .55)
 
 for _a, _b in [('bass_hit','boom'),('drum_roll','ticks'),('power_down','hum_low'),('tsk','click_metal'),('ambience_low','wind'),('boing','spring'),('box_drop','thud'),('camera_beep','pling'),('creak','wood_creak'),('cuffs','click_metal'),('dough','slap'),('engine','wheels'),('fake_sneeze','cough'),('inhale','sigh'),('scan','zap'),('shout_f','shout_m'),('siren_short','alarm_soft'),('train_bell','bell_far'),('typing','ticks'),('water','splash')]:
