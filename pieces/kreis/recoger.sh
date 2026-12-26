@@ -1,7 +1,7 @@
 #!/bin/bash
 # Recoge los trozos de las 10 sesiones hijas (ramas claude/kreis-render-1…10) según llegan, los deja en renders/partes y saca sus fotogramas a renders/frames para revisarlos.
 # Termina cuando están los T fotogramas. Una línea por novedad. uso: nohup ./recoger.sh > renders/recoger.log 2>&1 &
-cd "$(dirname "$0")"; mkdir -p renders/partes renders/recogido renders/frames; T=3393; P=$(git rev-parse --show-prefix)
+cd "$(dirname "$0")"; mkdir -p renders/partes renders/recogido renders/frames; T=4608; P=$(git rev-parse --show-prefix)
 for m in $(seq 1 600); do
   git ls-remote origin 'refs/heads/claude/kreis-render-*' > renders/recogido/ls.txt 2>/dev/null
   for n in 1 2 3 4 5 6 7 8 9 10; do r=claude/kreis-render-$n; sha=$(awk -v r=refs/heads/$r '$2 == r { print $1 }' renders/recogido/ls.txt); [ -z "$sha" ] && continue
