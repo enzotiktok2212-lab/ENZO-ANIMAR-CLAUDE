@@ -166,4 +166,4 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - Técnica: `src/ring.js` (zonas de color y líneas de luz) convierte cualquier cosa en oro/rojo; un personaje de oro delante de un fondo de oro necesita un tono distinto (`altgold` para la ciudad, `gold` para él).
 - Al copiar una pieza, revisar los restos de la anterior: tiempos de `marca.py` (campanitas), `kontrolle.py` y duración en todos los scripts.
 - Si otra conversación ya usa 8 sesiones, las hijas nuevas no arrancan: se quedan creadas; mandarles un mensaje cuando acaben las otras, sin crear más.
-
+- El render en la sesión principal se lanza siempre con `run_in_background` (nunca `setsid nohup`): si la conversación queda en pausa, el contenedor se reinicia y mata lo que no esté registrado.
