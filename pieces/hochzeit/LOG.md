@@ -10,3 +10,11 @@
 - Truco nuevo: `KLIP`/`klipp` recorta solo bancos, faroles y ramos que se meten entre la cámara y la escena; el suelo no se toca.
 - Mezcla −13,6 LUFS, pico −1,9 dB (`./ton.sh`).
 - Render repartido a 90 fps: `./hijo.sh N A B` en sesiones hijas → ramas `claude/hochzeit-render-N`; `./recoger.sh` las junta; `./finish.sh` monta. Tramos: N=1..8 → [924·(N−1), 924·N); aquí [7392, 8316).
+
+## Revisión con los fotogramas definitivos (26-12-2026)
+Fallos vistos en las hojas de `kontrolle.py` y corregidos con `korr.sh` (2476 fotogramas repartidos entre las 8 sesiones; plan en `renders/korr-plan.json`):
+- **Sombra fantasma de bancos recortados:** la pasada de AO dibuja todo con un solo material y no conoce el recorte. Ahora `klipp()` pone el recorte también en esa pasada. `geist.mjs k/n` dice en qué fotogramas hay algo recortado delante (1 min con 4 procesos): pasarlo ANTES de renderizar.
+- **Reloj manchado:** un plano transparente no entra en la AO y se le marca la sombra de lo de detrás. Superficies opacas = `transparent: false` (círculo con su geometría, no un PNG).
+- **Rayas de luz en la entrada de Marla:** el sol se colaba por las rendijas del techo → tapa invisible desde dentro con `kirche({ dicht: 1 })`.
+- Falda que atravesaba el banco (P56) y farol cortado por la mitad (P59).
+- **Para el próximo:** renderizar 3 fotogramas por plano CON AO a tamaño completo antes de repartir el render; las hojas rápidas sin AO no enseñan estos fallos.
