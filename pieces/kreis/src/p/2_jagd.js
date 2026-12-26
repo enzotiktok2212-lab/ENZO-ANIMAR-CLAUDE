@@ -2,7 +2,7 @@
 shot(10.14, 'W', '', L => { stadt('tag', { az: 1.0 }); // «Ich bin hier der Langsamste»: todos lo adelantan
   spielt(ich, L, 'taschen', { bahn: weg({ x: -.4, z: 12.4, ry: .12, v: 1.7, a: .01, arme: false }) }); MI(ich, L, [[0, 'arrogant'], [.6, 'trotz']], { blick: [L.lt > .45 && L.lt < 1 ? -.6 : .2, 0] }); [[3, -5.8, 3, .02, 13, 0], [8, 3.4, -3, -.06, 13, .4], [12, -4.6, -9, .0, 14, .7]].forEach(([i, x, z, ry, v, ph]) => { spielt(NB[i], L, {}, { bahn: weg({ x, z, ry, v, run: true, a: .01, ph }) }); MI(NB[i], L, 'lach'); staub(L, V(x + ry * 5, 0, z + 6), .1, { n: 5, r: 1, s: .6, seed: i }); });
   rahm([ich], { yaw: [-.32, -.12], pitch: [.05, .08], fov: 40, z: [1.22, 1.06] }, L); muss(ich); sh([0, 0, 13], 16, 180); }, [[0, 'crowd_run', .7], [.25, 'whoosh', .5], [.7, 'whoosh', .4]]);
-shot(11.46, '', '', L => { stadt('tag', { az: .6, leben: .4 }); // «Aber ich bin auch der Einzige»
+shot(11.46, '', '', L => { stadt('tag', { az: 1.4, leben: .4 }); // «Aber ich bin auch der Einzige»
   steht(ich, -13, 14, .5, L, [[0, 'taschen'], [.18, 'prahl', { an: .14 }]], { dazu: red(L, .4) }); MI(ich, L, [[0, 'trotz'], [.3, 'kampf']]); rahm([[ich, 'halb']], { yaw: [.95, .72], pitch: [.0, .03], fov: 34, z: [1.12, 1.0] }, L); muss(ich.head); sh([-13, 0, 14], 12, 150); }, [[.18, 'cloth', .6]]);
 const PSTH = (c, k = 1) => { if (k > 0) greif(c, 'R', Q3(c, .02, .14, 1.16), { f: 'zeig', k }); };
 shot(12.62, 'Z', 'slow', L => { stadt('tag', { az: 1.0, leben: .4 }); // «der weiß, wo er gestartet ist»: la marca de salida, con la línea que nace de ella
