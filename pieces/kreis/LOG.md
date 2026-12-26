@@ -1,5 +1,5 @@
 # kreis — LOG
-- 26-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs. Base prevista: `wachstag` (motor más reciente). Espera aprobación y voz.
+- 26-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs (659 palabras, ~2:35; la referencia dura 2:42). Base prevista: `wachstag` (motor más reciente). Espera aprobación y voz.
 - [x] Análisis [x] Guion v1 [ ] Voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
 
 ## Mejoras respecto a `wachstag` (compromiso, antes de empezar)

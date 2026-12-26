@@ -16,4 +16,4 @@
 
 **Cambios propios**: ciudad medieval amurallada en octubre, de media tarde a anochecer (las líneas iluminan cada vez más); Vito rojo, Svea verde, narrador **oro** (parece el color del héroe y acaba dando miedo); estanque con patos en vez de parque; calabaza en vez de melón; carrusel viejo tras el molino en vez de columpios; cinco/tres/una calles, seis segundos; «Schnecke» es el insulto y luego el grito de victoria; por primera vez es el más rápido; promete «solo un momentito» y no lo cumple.
 
-**RPM**: regla mágica + niño débil + ~2:15 (a favor); final oscuro sin familia (en contra).
+**RPM**: regla mágica + niño débil + ~2:35 (a favor); final oscuro sin familia (en contra).
