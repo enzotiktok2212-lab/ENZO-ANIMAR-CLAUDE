@@ -9,6 +9,6 @@ ffmpeg -nostdin -loglevel error -y -framerate 30 -start_number $A -i renders/neu
 git add -f $o; git diff --cached --quiet || git commit -qm "stern: corrección $A-$B
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01URfvwZ8DZazexBQYcvWavQ"
+Claude-Session: https://claude.ai/code/session_01URfvwaiox98uvhGMXb9mbw"
 for i in 1 2 3 4 5; do git push -q origin $R 2> renders/push.log && break; sleep $((i * 5)); done
 [ "$(git ls-remote origin refs/heads/$R | cut -f1)" = "$(git rev-parse HEAD)" ] && { echo "HIJO $N LISTO"; exit 0; }; echo "HIJO $N ERROR: sin subir"; tail -3 renders/push.log; exit 1
