@@ -16,7 +16,7 @@ if [ -n "$TEN" ]; then GT=$(gain "$TEN" -27); TIN="-i $TEN"; TF="[3:a]aresample=
 AMB=${AMB:-}; if [ -n "$AMB" ] && [ -f "$AMB" ]; then GA=$(gain "$AMB" -43); AIN="-i $AMB"; AI=$([ -n "$TEN" ] && echo 4 || echo 3); AF="[$AI:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GA}dB,afade=t=in:d=0.3[amb];"; MIXIN="$MIXIN[amb]"; N=$((N+1)); else AIN=""; AF=""; fi
 ffmpeg -loglevel error -y -i "$V" -i "$M" -i "$S" $TIN $AIN -filter_complex "\
 [0:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GV}dB,alimiter=limit=0.8:attack=2:release=60,asplit=$SPL[v][sc1][sc2]$( [ $SPL = 4 ] && echo '[sc3]');\
-[1:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GM}dB[m0];[m0][sc1]sidechaincompress=threshold=0.04:ratio=1.5:attack=40:release=450[m];\
+[1:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GM}dB,lowpass=f=420:enable='between(t,35.15,38.6)+between(t,39.19,40.9)+between(t,99.03,99.94)+between(t,101.57,102.7)+between(t,109.61,110.85)',lowpass=f=700:enable='between(t,35.15,38.6)+between(t,39.19,40.9)+between(t,99.03,99.94)+between(t,101.57,102.7)+between(t,109.61,110.85)'[m0];[m0][sc1]sidechaincompress=threshold=0.04:ratio=1.5:attack=40:release=450[m];\
 [2:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=0:$D,volume=${GS}dB,equalizer=f=900:t=q:w=1.0:g=-6,equalizer=f=2400:t=q:w=1.0:g=-6[s0];\
 [s0][sc2]sidechaincompress=threshold=0.03:ratio=4:attack=5:release=250[s];\
 ${TF:+$TF;}${AF}${MIXIN}amix=inputs=$N:duration=first:normalize=0,alimiter=limit=0.8,volume=-1dB,atrim=0:$D" -ar 44100 -ac 2 "$O"

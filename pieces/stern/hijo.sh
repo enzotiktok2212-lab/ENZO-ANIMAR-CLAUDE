@@ -15,7 +15,7 @@ for ((s = A; s < B; s += C)); do e=$((s + C < B ? s + C : B)); o=partes-v2/p$(pr
   git add -f $o; git diff --cached --quiet || git commit -qm "stern: render $s-$e
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01URfvwZ8DZazexBQYcvWavQ"
+Claude-Session: https://claude.ai/code/session_01URfvwaiox98uvhGMXb9mbw"
   for i in 1 2 3 4 5; do git push -q origin $R 2> renders/push.log && break; sleep $((i * 5)); done; echo "$(date +%T) trozo $s-$e: $(git rev-parse --short HEAD), en remoto $(git ls-remote origin refs/heads/$R | cut -c1-7)"
 done; wait $G
 [ -n "$PRUEBA" ] && exit 0

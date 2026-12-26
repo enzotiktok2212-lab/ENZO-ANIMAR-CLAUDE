@@ -735,8 +735,47 @@ def juchz_f(s): return norm(sum(sine(glide(f0, f1, .5, .5) * (1 + .02 * np.sin(2
 for _n, _f, _g in [('ice_skate', eis_f, .5), ('hose', schlauch_f, .5), ('peel', abzieh_f, .55), ('elevator_up', aufzug_f, .5), ('elevator_down', lambda s: aufzug_f(s, False), .5), ('wave_big', welle_f, .8), ('waterfall', fall_f, .55), ('scrub', schrubb_f, .45), ('pump', pumpe_f, .45), ('yeehaw', juchz_f, .3)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
 for _a, _b in {'bubble': 'r_bubble', 'cloth_big': 'cloth_whip', 'gym_clank': 'metal_clank', 'metal_crash': 'armor_crash', 'panting': 'pant', 'sad_violin': 'violin_sad', 'trombone': 'sad_trombone', 'umbrella': 'cloth_whip', 'whistle_blow': 'whistle_ref'}.items():
     if _a not in LIB: LIB[_a] = LIB[_b]
+# Stern: hielo, campana, agua honda, cabra, aspiradora, fantasma
+def riss_f(s, n=26, d=.9):   # el hielo canta: chasquidos + «piu» grave que cae
+    r = np.random.default_rng(s); o = np.zeros(int(d * SR))
+    for i in range(n): at(o, hp(noise(.05, s + i), r.uniform(1500, 3200)) * np.exp(-T(.05) * r.uniform(60, 130)) * r.uniform(.3, 1), d * .8 * (i / n) ** 1.4)
+    at(o, norm(sine(glide(1500, 180, .35, .35), .35) * np.exp(-T(.35) * 11)) * .8, .03); at(o, norm(sine(glide(900, 130, .4, .35), .4) * np.exp(-T(.4) * 10)) * .5, .3); return _rev(norm(o), 1.4, .35, s, 90, 6000)
+def bruch_f(s): return _tel(_rev(_mixs(1.8, [(impact(1.2, 95, 30, 1.2, s), 0, 1), (norm(hp(noise(.7, s), 900) * np.exp(-T(.7) * 6)), 0, .8), (riss_f(s + 3, 34, .8), .02, .7), (norm(bp(noise(1.1, s + 5), 2200, 9000) * np.exp(-T(1.1) * 4) * (.4 + .6 * np.abs(np.sin(2 * np.pi * 13 * T(1.1))))), .12, .4)]), 1.6, .3, s, 60, 7000), .7)
+def tock_f(s): return _rev(_mixs(.5, [(impact(.3, 210, 90, .5, s), 0, 1), (norm(sine(glide(700, 260, .2, .4), .2) * np.exp(-T(.2) * 20)), .01, .5)]), 1.3, .35, s, 90, 4000)
+def glocke_f(s): return _tel(_rev(_mixs(3.0, [(bell(147, 3.0, (1, 1.2, 1.5, 2.0, 2.51, 3.0, 4.2), .9), 0, 1), (bell(294, 2.2, (1, 2.4, 3.6), 1.6), 0, .5), (impact(.9, 80, 32, 1, s), 0, .9)]), 2.2, .3, s, 60, 6000), .7)
+def fall_p(s, d=.75): t = T(d); return norm(sine(glide(2100, 620, d, 1.2) * (1 + .01 * np.sin(2 * np.pi * 9 * t)), d) * _ad(d, .04, .03) + .15 * bp(noise(d, s), 800, 5000) * t / d)
+def tief_f(s, d=1.7): t = T(d); return norm(lp(noise(d, s), 190) * _env(d, .25, .5) * 1.6 + .5 * sine(52 + 5 * np.sin(2 * np.pi * .8 * t), d) * _env(d, .3, .5) + .25 * lp(bp(noise(d, s + 2), 250, 700), 500) * (.5 + .5 * np.sin(2 * np.pi * 1.7 * t)) * _env(d, .3, .4))
+def dumpf_f(s): return norm(lp(lp(_rev(voice([620, 760, 700, 520], [I_, I_, A, A], .7, .25, s, .02), 1.4, .5, s, 80, 1200), 520), 700))
+def ziege_f(s): d = .62; t = T(d); r = np.random.default_rng(s); f = r.uniform(330, 400); return norm(voice([f * .92, f * 1.12, f * 1.05, f * .9], [E, A, E, E], d, .28, s) * (.42 + .58 * (np.sin(2 * np.pi * 13.5 * t) > -.15)) * _env(d, .03, .16))
+def saug_f(s, d=1.15): t = T(d); f = glide(120, 205, d, .35) * (1 + .03 * np.sin(2 * np.pi * 5 * t)); return norm((.5 * saw(f, d) + .35 * saw(f * 2.01, d) + .7 * bp(noise(d, s), 600, 4200)) * _env(d, .07, .16))
+def geist_f(s): d = 1.5; t = T(d); return _rev(_mixs(1.7, [(norm(bp(noise(d, s), glide(500, 4200, d, .5), 8500) * np.exp(-((t - .28) / .2) ** 2)), 0, .7), (norm(sum(sine(glide(f * 1.6, f, d, .5) * (1 + .006 * np.sin(2 * np.pi * 5 * t + i)), d) for i, f in enumerate([415, 523, 622, 831])) * np.exp(-t * 1.7) * np.minimum(1, t / .12)), .12, .7), (impact(1.0, 70, 28, .2, s), .22, .7)]), 2.2, .45, s, 90, 6500)
+def atem_f(s): d = 1.0; t = T(d); return _rev(norm(bp(noise(d, s), 500, 2600) * np.sin(np.pi * t / d) ** 2 + .3 * sine(glide(330, 247, d), d) * np.sin(np.pi * t / d) ** 2), 2.0, .5, s, 200, 4000)
+def stern_f(s): return _rev(_mixs(1.6, [(bell(f, 1.3, (1, 2, 3.01), 2.6), .055 * i, .45 + .05 * i) for i, f in enumerate([523, 659, 784, 1047, 1319, 1568, 2093])] + [(norm(bp(noise(.8, s), 1500, 9000) * np.sin(np.pi * T(.8) / .8) ** 2), 0, .3)]), 2.0, .4, s, 300, 9000)
+def boee_f(s, d=.8): t = T(d); return norm(bp(noise(d, s), 350 + 1500 * np.sin(np.pi * t / d), 5200) * np.sin(np.pi * t / d) ** 1.5 + .4 * lp(noise(d, s + 1), 400) * np.sin(np.pi * t / d) ** 2)
+def sleigh_f(s): return norm(seq([(norm(sum(sine(f, .16) for f in (3900, 4700, 5600, 6800)) * np.exp(-T(.16) * 26)) * (1 if i % 2 == 0 else .55), .13 * i) for i in range(7)], 1.1))
+def schaukel_f(s): d = 1.2; t = T(d); return norm(.7 * svf_bp(saw(300 + 120 * np.sin(2 * np.pi * .9 * t), d) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 31 * t))), 1300, 6) * np.sin(np.pi * t / d) ** 2 + .3 * bp(noise(d, s), 500, 2200) * np.sin(2 * np.pi * .9 * t) ** 2)
+def frage_f(s): return norm(seq([(sine(glide(420, 520, .12), .12) * _env(.12, .01, .04), 0), (sine(glide(520, 860, .22, .7), .22) * _env(.22, .01, .1), .13)], .42))
+def blip_f(s): return norm(seq([(sine(glide(520, 470, .13), .13) * _env(.13, .01, .05), 0), (sine(glide(410, 300, .26), .26) * _env(.26, .01, .14), .15)], .45))
+def hero_f(s): return _rev(norm(seq([(lp(saw(f, l) + saw(f * 1.005, l), 2600) * _env(l, .01, .07), t0) for f, l, t0 in [(392, .1, 0), (392, .1, .12), (587, .42, .24)]], .8)), 1.1, .2, s, 150, 5000)
+def steine_f(s): return seq([(impact(.16, 260 + 40 * (i % 4), 110, 1.4, s + i) * (1 - i * .07), .03 + i * .085 + .03 * ((i * 7) % 3)) for i in range(9)], 1.1)
+def menge_f(s): r = np.random.default_rng(s); return norm(seq([(lp(noise(.12, s + i), 1500) * np.exp(-T(.12) * 34) * r.uniform(.3, 1), r.uniform(0, 1.2)) for i in range(34)], 1.4))
+def hufe_f(s): return seq([(_mixs(.12, [(click(.05, 1500 + 300 * (i % 2), s + i), 0, 1), (impact(.09, 420, 210, .3, s + i), 0, .6)]), .15 * i) for i in range(6)], 1.0)
+def lick_f(s): d = .3; t = T(d); return norm(bp(noise(d, s), 500, 2600) * np.sin(np.pi * t / d) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 21 * t)) + .4 * sine(glide(320, 620, d), d) * np.sin(np.pi * t / d) ** 3)
+def yay_f(s): return norm(voice([560, 760, 820, 700], [I_, E, A, A], .55, .15, s, .02) * _env(.55, .03, .18))
+def kampf_f(s): return norm(voice([420, 640, 560, 380], [A, A, A, O], .5, .3, s, .02) * _env(.5, .02, .14))
+def fern_f(s): return norm(lp(_rev(voice([900, 1080, 980, 720], [I_, I_, A, A], .75, .2, s, .02), 1.8, .5, s, 200, 3200), 2600))
+def zaehne_f(s): return norm(seq([(click(.018, 2500 + 400 * (i % 2), s + i), i * .05) for i in range(16)], .85))
+def uhrspiel_f(s): return _rev(seq([(bell(f, .9, (1, 3.0, 5.9), 3.4) * .7, i * .2) for i, f in enumerate([784, 659, 587, 523])], 1.7), 1.2, .3, s, 300, 7000)
+def griff_f(s): return _tel(_rev(_mixs(.7, [(norm(lp(noise(.09, s), 1800) * np.exp(-T(.09) * 40)), 0, 1), (impact(.5, 95, 40, .3, s), .0, .8), (norm(bp(noise(.3, s), 300, 1500) * _env(.3, .03, .15)), .05, .4)]), 1.2, .3, s, 60, 2600), .5)
+def los_f(s): return _rev(_mixs(1.6, [(bell(523, 1.4, (1, 2, 3), 2), 0, .6), (bell(392, 1.6, (1, 2, 3), 1.8), .22, .6), (norm(bp(noise(1.2, s), glide(2600, 400, 1.2), 5000) * np.sin(np.pi * T(1.2) / 1.2) ** 2), 0, .4)]), 2.2, .45, s, 150, 5000)
+def knist_f(s): r = np.random.default_rng(s); return seq([(hp(noise(.02, s + i), 4200) * np.exp(-T(.02) * 200) * r.uniform(.2, 1), r.uniform(0, .8)) for i in range(30)], .95)
+def touch_f(s): return _rev(_mixs(.9, [(norm(lp(noise(.1, s), 1200) * np.exp(-T(.1) * 40)), 0, .7), (bell(1175, .8, (1, 2.02, 3.1), 4), .04, .5), (bell(1760, .7, (1, 2.02), 5), .1, .3)]), 1.6, .4, s, 200, 7000)
+for _n, _f, _g in [('eis_riss', riss_f, .75), ('eis_bruch', bruch_f, 1.15), ('eis_tock', tock_f, .7), ('eis_knister', knist_f, .4), ('glocke_schlag', glocke_f, 1.15), ('fall_pfeif', fall_p, .4), ('unterwasser', tief_f, .75), ('schrei_dumpf', dumpf_f, .5), ('goat', ziege_f, .45), ('staubsauger', saug_f, .5), ('geist_durch', geist_f, .9), ('geist_atem', atem_f, .45), ('stern_auf', stern_f, .5), ('schneeboe', boee_f, .55), ('sleigh', sleigh_f, .3), ('schaukel', schaukel_f, .4), ('frage', frage_f, .4), ('sad_blip', blip_f, .4), ('hero_sting', hero_f, .4), ('steine', steine_f, .6), ('steps_crowd', menge_f, .55), ('hufe', hufe_f, .45), ('lick', lick_f, .4), ('yay', yay_f, .35), ('fight_cry', kampf_f, .35), ('scream_far', fern_f, .4), ('zaehne', zaehne_f, .4), ('spieluhr', uhrspiel_f, .4), ('griff', griff_f, .8), ('loslassen', los_f, .6), ('ice_touch', touch_f, .5)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+LIB['pop_low'] = (lambda s, c: shift(_Lx('pop', s), .7), .45); LIB['riser_soft'] = (lambda s, c: riser(1.0, s), .2); LIB['slide_up'] = (lambda s, c: slide_f(s, .4, 420, 1100), .25)
+for _a, _b in {'feuer': 'fire_roar', 'flame': 'fire_whoosh', 'glas_set': 'glass_thud', 'grillen': 'crickets', 'huff': 'breath', 'ice_slide': 'ice_skate', 'laeuft': 'steps_run', 'reverse': 'rewind', 'schleich': 'steps_soft', 'wave_hand': 'whoosh_soft', 'sled_slide': 'ice_skate'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b]
 # --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
-FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
+FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air', 'schneeboe'}
 def render2(cues, dur, breite=.3):
     out = np.zeros((2, int((dur + 3) * SR)))
     for i, c in enumerate(cues):
@@ -767,7 +806,8 @@ def amb(dur, plan):
         x = np.zeros(N)
         for k in range(int(dur / .5)): at(x, click(.02, 1900 if k % 2 else 1500, s + k % 7), k * .5)
         return norm(x)
-    W = {'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
+    W = {'tief': lambda s: 1.6 * norm(_fb(rn(s), 25, 210)) * (.7 + .3 * np.sin(2 * np.pi * .3 * t + s)), 'schnee': lambda s: wind(s, 200, 1500) * 1.1, 'sturm': lambda s: wind(s, 160, 2600) * 2.0, 'feuer': lambda s: 1.2 * norm(_fb(rn(s), 80, 700)) * (.6 + .4 * np.sin(2 * np.pi * 3.1 * t + s)) + .4 * norm(_fb(rn(s + 1), 1500, 6000)) * (np.abs(np.sin(2 * np.pi * 7.3 * t)) ** 6), 'nachts': lambda s: wind(s, 140, 700) * .7 + .12 * grille(s + 2),
+         'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
          'zimmer': lambda s: norm(_fb(rn(s), 40, 260)) * .5 + .12 * uhr(s), 'pool': lambda s: .8 * norm(_fb(rn(s), 300, 1700)) * (.45 + .55 * np.sin(2 * np.pi * .55 * t + s) ** 2) + .12 * vogel(s + 3, 50),
          'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
     for k, f in W.items():
