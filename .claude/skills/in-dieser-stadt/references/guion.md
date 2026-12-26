@@ -1,0 +1,56 @@
+# Guion
+
+Ejemplos completos en `../ejemplos/<vídeo>/`: `skript.txt` (alemán), `skript_es.txt` (español), `skript_elevenlabs.txt` (con etiquetas), `analisis.md`.
+
+## 1. Analizar la referencia → `analisis.md`
+1. Datos: duración, palabras, nº de cortes y segundos por plano. Vistas, si el usuario las da.
+2. Tabla de tramos: tiempo → qué pasa → para qué sirve.
+3. **Por qué funciona**, la razón principal primero. Marca lo que es valoración tuya y no dato.
+4. Sorpresas y mini-ganchos, con su segundo.
+5. RPM esperado por el tema (ver [catalogo.md](catalogo.md)).
+6. **Qué se conserva y qué se cambia.**
+
+Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segundo, y los 6 primeros segundos a 4 por segundo.
+
+## 2. Qué se conserva y qué se cambia
+- Se conserva la **mecánica**: la regla, el orden de los giros y la energía del gancho.
+- Se cambian **situaciones, ejemplos, nombres, ciudad, edades, cifras, comidas, objetos, chistes, reparto, ropa y encuadres**. En `stern` el usuario pidió expresamente cambiar también las situaciones y no solo los datos.
+- Al menos una idea propia que mejore la historia: una pista sembrada, un final mejor (`hochzeit`: la abuela nota que la tarta se tambalea; `stern`: la niña lo mira a los ojos).
+- Si el resultado se puede poner al lado del original y parece una traducción, falta trabajo (pasó con la v1 de `haelfte`).
+
+## 3. Estructura
+| Tramo | % | Qué pasa |
+|---|---|---|
+| Gancho | 0–8 | «In dieser Stadt…» + regla + hasta 3 ejemplos que escalan |
+| Yo | 8–18 | soy la excepción, tengo un defecto o un secreto |
+| Cómo vive la ciudad | 18–32 | consecuencias graciosas o inquietantes de la regla |
+| Problema | 32–50 | alguien abusa de la regla, o la regla me toca a mí |
+| Giro | ~50 | lo que creíamos no era así |
+| Plan | 50–70 | mi defecto es la solución (sembrado antes dos veces) |
+| Clímax | 70–90 | cuenta atrás, repetición o persecución |
+| Final | 90–100 | reutiliza la regla del principio, con otro sentido |
+
+## 4. Reglas de escritura (del usuario)
+- Frases **cortas**, 3–10 palabras. Una idea por frase.
+- **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
+- **Una sorpresa, dato o chiste cada ≤15 s.** Haz la tabla segundo → sorpresa y mira si hay huecos.
+- **Fuera todo lo que no aporta.** El usuario casi siempre pide recortar: en `wachstag` se pasó de 678 a 430 palabras; en `blume`, de 587 a 485. Es mejor llegar ya corto.
+- Ejemplos en serie: **tres como máximo**, de menos a más, y que vuelvan después.
+- Cada número dicho saldrá en pantalla: escribe números concretos.
+- **Nada de preguntas al espectador ni llamadas a la acción.**
+- Marcas reales, solo en positivo («Wer will denn bitte keinen Porsche?»).
+- Un nombre alemán muy común para el personaje clave ayuda a que lo manden a un amigo (`riese`: Lukas).
+
+## 5. Duración
+- Con la voz habitual en alemán, ya sin silencios: **≈4,2–4,3 palabras por segundo** (430 palabras ≈ 1:42–1:55; 500 ≈ 2:00; 650 ≈ 2:35).
+- En portugués, ≈13–14 caracteres por segundo.
+
+## 6. ElevenLabs
+- Modelo **Eleven v3** (las etiquetas solo funcionan ahí). Números en letra.
+- **Etiquetas en todo el guion**: una emoción por frase o cambio de tono: `[excited] [serious] [whispers] [sad] [mischievously] [shouting] [laughs] [sighs]`.
+- Si hay varios personajes: cada diálogo en su línea, con una etiqueta de voz fija por personaje y `[normal voice]` al volver al narrador (`../ejemplos/riese/`).
+- Gritos repetidos: `[excited][shouting][very fast]`, y repetir `[very fast]` cada dos (`../ejemplos/huss/`).
+- Muchas etiquetas alargan la voz.
+
+## 7. Qué se entrega
+Alemán en un bloque para copiar, su traducción al español y la versión de ElevenLabs en otro bloque. Guarda los tres archivos en la pieza y espera la aprobación y la voz.

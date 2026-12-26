@@ -1,0 +1,49 @@
+# Motores y módulos reutilizables
+
+| Motor | Carpeta | Vídeos | Cuándo |
+|---|---|---|---|
+| **Actual** («leben») | `../motor/actual/` | `herzschlag statist blume wachstag kreis stern hochzeit depilacao` | **siempre, para vídeos nuevos** |
+| **Clásico** («vivo») | `../motor/clasico/` | de `schluck` a `verstecken`: `wolke weihnacht walze klinge prozent eis haare schach pfeifer riese tresor potsdorf schurke domaene bumbum dez-naos` | retocar esas piezas o reutilizar uno de sus mundos |
+
+`nueva-pieza.sh <nombre>` usa el actual; `nueva-pieza.sh <nombre> clasico`, el clásico (trae los planos de `schach` como ejemplo).
+
+**Qué ganó el actual**: cara continua (sin saltos entre dibujos), dedos y pies articulados, telas con pliegues, movimiento por muelles de todo el cuerpo, cielos con nubes que iluminan, cámara que encuadra sola y comprobadores automáticos. El usuario también aprecia mucho el acabado de `haare` y `schach` (nitidez, trajes, estadio lleno): son la vara de medir del clásico.
+
+## Biblioteca de módulos: `../motor/modulos/<vídeo>/`
+Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los de motor actual encajan casi directos; de los del clásico se aprovechan geometría, sombreadores y física, y hay que cambiar personajes y luces.
+
+| Necesitas… | Módulo | Motor |
+|---|---|---|
+| nieve, hielo con grietas y reflejos, abetos nevados | `stern/frost.js` | actual |
+| lago helado y vista bajo el agua | `stern/see.js` | actual |
+| pueblo de entramado, verano e invierno | `stern/sternau.js` | actual |
+| personaje fantasma, translúcido con borde de luz | `stern/besetzung.js` | actual |
+| iglesia o boda: vidrieras, velas, tarta, viñedos | `hochzeit/kirche.js` | actual |
+| baile orgánico al compás | `hochzeit/tanz.js` | actual |
+| falda y velo con física | `hochzeit/stoffe.js` | actual |
+| mar con olas, barcos que flotan | `statist/wasser.js` | actual |
+| palabras 3D sobre las cabezas, que se rompen | `statist/worte.js` | actual |
+| puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
+| gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
+| ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
+| zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |
+| rizos gigantes, cera, aceite, tsunami | `actual/src/haare.js`, `haarburg.js` | actual |
+| mundo de cubos (diseño propio) y su mitad redonda | `haelfte/block.js`, `rund.js` | actual |
+| melena larga con física | `haare/maehne.js` | clásico |
+| palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
+| gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |
+| criatura gigante con harapos, pantano con niebla | `pfeifer/silbon.js`, `pfwelt.js` | clásico |
+| noche cinematográfica, barco pirata, vehículos curvos | `verstecken/` | clásico |
+| cámara acorazada, archivo, tele que reproduce el vídeo | `tresor/trwelt.js` | clásico |
+| batalla estilo anime: auras, rayos, cúpulas, pantalla partida | `domaene/p_0_h.js`, `dowelt.js` | clásico |
+| héroes que vuelan, capas, sombras, haces de energía | `schurke/swfx.js`, `swwelt.js` | clásico |
+| castillo, dragón, lobos y gólems, armas con runas | `klinge/kwelt.js` | clásico |
+| academia, arena con gradas llenas, dragón de fuego | `prozent/pwelt.js` | clásico |
+| suelo de hielo transparente con ciudad debajo | `eis/eiswelt.js` | clásico |
+| rodillo gigante, valle, animales, polvo | `walze/wawelt.js` | clásico |
+| ajedrez, estadio con 724 espectadores | `clasico/src/scwelt.js` | clásico |
+
+Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
+
+## 60 o 90 fps
+Normalmente 30. `hochzeit` se hizo a 90 a petición del usuario: triplica los fotogramas y el tiempo de render.

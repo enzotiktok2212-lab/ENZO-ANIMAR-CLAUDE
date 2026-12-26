@@ -1,0 +1,35 @@
+# Lista de comprobación
+
+## Guion
+- [ ] Mecánica conservada; situaciones, datos, nombres y ciudad propios
+- [ ] Sorpresa cada ≤15 s; sin relleno, preguntas ni llamadas a la acción
+- [ ] Traducción y versión de ElevenLabs con etiquetas en todo el texto
+
+## Antes de los planos
+- [ ] `words.json` completo y en orden; ≥5 mejoras escritas en `LOG.md`
+
+## Gancho
+- [ ] Zoom desde el fotograma 0; la regla y el objeto del título se ven en 0, 0,3 y 0,6 s
+- [ ] ~5 escenas en 5 s; comparado con el original, igual de dinámico o más
+
+## Cada plano (al 12, 50 y 88 %)
+- [ ] Se ve lo que se dice; el número dicho está en pantalla y en alemán
+- [ ] Nadie cortado, tapado, de espaldas, atravesado ni debajo del subtítulo
+- [ ] La cámara se mueve y no está dentro de nada, tampoco al principio ni al final del plano
+- [ ] Todos hacen algo con todo el cuerpo; la cara cuadra con la frase
+- [ ] Carteles fuera de las caras y leídos a tamaño real
+- [ ] Nítido, sin quemar; sombra de la cara limpia
+- [ ] Ningún plano >2 s; media 1,1–1,25 s; transiciones sobrias
+- [ ] No quedan restos del vídeo que se copió (textos, reparto, tiempos)
+
+## Antes del render
+- [ ] 3 fotogramas por plano **con AO y a tamaño final**
+- [ ] `ordenq.mjs` limpio
+- [ ] Comparado con el último vídeo en 3 planos parecidos: se ve mejor
+
+## Antes de entregar
+- [ ] `kontrolle.py`: todos los planos vistos en los fotogramas definitivos; `fallos.py` sin sorpresas
+- [ ] Duración del MP4 = `pieza.json`; mezcla ≈ −13,7 LUFS; campanitas cada ≤10 s
+- [ ] Portadas en miniatura y recorte 3:4
+- [ ] MP4 + 2 portadas + `tiktok.md` juntos; recordar que escuche la mezcla
+- [ ] Código, `LOG.md` y catálogo subidos; ningún MP4, referencia ni captura en el repo

@@ -1,0 +1,31 @@
+# Imagen
+
+## Acabado
+- 1080×1920, supermuestreo ×1,5, AO, sombras de 4096, etalonaje: saturación ≈1,14, nitidez .6, viñeta ≈.28. **Bloom apagado.**
+- **Lo principal, nítido siempre.** El usuario lo ha pedido muchas veces: sin halos, sin brillos que laven la imagen, sin desenfoque. El desenfoque de zoom dura solo los fotogramas del golpe.
+- La luz cuenta la historia: que cambie de la mañana a la noche con la trama. Cada vídeo, otro lugar y otra hora.
+- Sombras visibles y coherentes con el sol del cielo. Si una sombra (farola, guirnalda, visera) cae en la cara y parece barba, mueve `az` en ese plano.
+- Fondos llenos y con vida: casas, colinas, gente lejana, hojas, humo, pájaros. Nunca horizonte vacío ni «puro monte».
+- Materiales: PBR en suelos, tejados, paredes y ropa. Repetición orientativa: calle 40–60, tejado 2–6, fachada 1–3. Con tinte, usa texturas claras.
+
+## Fallos que solo se ven en calidad final (AO encendido)
+Antes de repartir el render, saca 3 fotogramas por plano **con AO y a tamaño completo**. Las hojas rápidas (`ao=0`) no los enseñan.
+
+| Se ve | Causa | Arreglo |
+|---|---|---|
+| nube, humo o vaho negro, o figuras «en relieve» sobre él | la AO dibuja sombra de contacto en láminas | `userData.noAO = true`, o `ao.blendIntensity = 0` en ese plano |
+| mancha en un reloj o un cartel | material transparente: hereda la sombra de detrás | superficies opacas con `transparent: false` |
+| sombra fantasma de algo recortado | la pasada de AO no conoce el recorte | `klipp()` de `hochzeit` pone el recorte también ahí; `geist.mjs` los encuentra |
+| pieza negra | malla con las caras invertidas (perfil de arriba abajo) | invierte el orden de los puntos |
+| puntas y aristas negras en montañas | AO a mucha distancia | `AO(r)` ya corta a `r × 118` |
+| bloques verdes o azules | un NaN en un píxel, que el brillo extiende | limpiar NaN antes del brillo (hecho en `engine.js`); `fallos.py` los busca |
+| rayas de luz en un interior | el sol se cuela por rendijas del techo | tapa invisible desde dentro |
+
+## Fallos de encuadre más repetidos
+- Cámara **dentro** de casa, coche, mesa o árbol: imagen negra o de un color. Comprueba también **5 fotogramas después de empezar y 5 antes de acabar** el plano.
+- Mano, pompón, zapato o brazo rozando el borde. Personaje debajo del subtítulo.
+- Un brazo, un cartel o unas gotas delante de la cara. Dos personajes que se atraviesan.
+- Cartel cortado por su marco: míralo a tamaño real.
+- Un objeto suelto que parece otra cosa (una mano gigante sin brazo parece un tercer brazo).
+- Líquidos o vaho junto a la boca, o de color crema: hazlos azulados y a un lado.
+- Halos y carteles que miran a la cámara: oriéntalos **después** de colocar la cámara; si no, saltan en el render repartido.
