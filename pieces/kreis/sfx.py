@@ -737,6 +737,49 @@ for _a, _b in {'bubble': 'r_bubble', 'cloth_big': 'cloth_whip', 'gym_clank': 'me
     if _a not in LIB: LIB[_a] = LIB[_b]
 # --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
 FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
+# ---------- kreis: líneas que arden, conversión de color, pasos arrastrados (todo a partir de grabaciones reales) ----------
+def _r(n, s, a=0, d=None, k=1.0):   # trozo de una grabación con cambio de tono
+    x = np.asarray(_L(n)(s, {}), float); x = shift(x, k) if k != 1 else x; x = x[int(a * SR):]
+    if d: x = pad(x, d)[:int(d * SR)].copy(); f = min(len(x), int(.05 * SR)); x[-f:] *= np.linspace(1, 0, f)
+    return norm(x)
+def _bett(d, s, lo, hi, a=.05, r=.2): return norm(bp(noise(d, s), lo, hi)) * _env(d, a, r)
+def feuer_an_f(s): return _mixs(1.1, [(_bett(.7, s, 250, 2600, .02, .55), 0, .9), (lp(noise(.5, s + 1), 140) * env(.5, .01, .3) * 3, 0, .8), (_r('r_fire', s, .2, 1.0), .05, .7), (_crackle(.8, s, .99), .1, .35)])
+def feuer_lauf_f(s):   # la llama pasa corriendo: crepitar real + soplo que sube y baja (doppler)
+    d = 1.0; t = T(d); b = np.sin(np.pi * t / d) ** 1.3
+    return _mixs(d, [(_r('r_fire', s, .1 + (s % 7) * .1, d, 1.15) * (.35 + .65 * b), 0, .9), (norm(bp(noise(d, s), 500 + 900 * b, 1500 + 3500 * b)) * b, 0, .65), (norm(sine(glide(210, 120, d), d) * (1 + .4 * np.sin(2 * np.pi * 31 * t))) * b, 0, .18)])
+def feuer_loop_f(s): return _mixs(1.2, [(_r('r_fire', s, .3, 1.2) * _env(1.2, .1, .4), 0, 1), (_bett(1.2, s, 120, 700, .2, .4), 0, .25)])
+def quak_f(s):   # pato: dos graznidos nasales
+    def q(k, d=.17): t = T(d); f = glide(330 * k, 235 * k, d, .7); x = np.tanh(4 * saw(f, d)); return norm(svf_bp(x, 1150 * k, 3) + .7 * svf_bp(x, 2300 * k, 4) + .2 * bp(noise(d, s), 900, 3500)) * _env(d, .012, .07)
+    return norm(seq([(q(1.0), 0), (q(.94) * .85, .21), (q(.9, .13) * .5, .40)], .62))
+def wandel_f(s): d = .95; t = T(d); return _mixs(d + .3, [(_bett(d, s, 300, 3200, .3, .3) * (t / d) ** .5, 0, .5), (norm(sum(sine(glide(f, f * 1.5, d, 1.5), d) for f in (196, 294, 440))) * _env(d, .25, .3), 0, .35), (_r('r_metal_sheet', s, 0, .7), .25, .45), (bell(620, .9, (1, 1.51, 2.27, 3.1), 4), .32, .35)])
+def wandel_gold_f(s): return _mixs(1.5, [(wandel_f(s), 0, .7), (_r('r_chime', s, 0, 1.3), .18, .55), (seq([(bell(f, .7, (1, 2.0, 3.0), 5), i * .055) for i, f in enumerate([1047, 1319, 1568, 2093, 2637])], 1.2), .22, .45), (_r('r_rpg_item_coins', s, 0, .6), .3, .25)])
+def wandel_lauf_f(s): d = 1.1; t = T(d); b = np.sin(np.pi * np.minimum(1, t / d * 1.15)) ** .8; return _mixs(d + .1, [(norm(bp(noise(d, s), glide(300, 1500, d), 5200)) * b, 0, .6), (seq([(bell(700 * 1.122 ** i, .4, (1, 2.3, 3.7), 9) * (.5 + .05 * i), i * .075) for i in range(12)], d), 0, .4), (_r('r_metal_sheet', s, 0, .8), 0, .3)])
+def klopf_f(s): return _r('r_knock', s, 0, .5)
+def stampf_f(s): return _mixs(.7, [(_r('r_hard_footstep', s, 0, .4, .8), 0, .9), (impact(.5, 95, 42, .4, s), 0, .8), (_r('r_stones', s, 0, .4), .03, .25)])
+def rutsch_f(s): return _mixs(.8, [(_r('r_scrape', s, 0, .6), 0, .9), (_bett(.6, s, 900, 4200, .03, .4), 0, .5), (_r('r_stones', s, 0, .5), .05, .35)])
+def aufstieg_f(s): d = 1.3; t = T(d); return _mixs(d + .2, [(_bett(d, s, 200, 2600, .4, .5) * (.4 + .6 * t / d), 0, .7), (_r('r_wind', s, .4, d), 0, .6), (_bett(d, s + 2, 60, 240, .3, .5), 0, .4)])
+def schlurf_f(s):   # bota de goma que se arrastra por la hierba
+    d = .48; return _mixs(d, [(_r('r_hand_digging_dirt_leaves_crunch', s, .1 + (s % 9) * .12, .42) * _env(.42, .05, .2), 0, .85), (_bett(.4, s, 700, 3800, .12, .2), .02, .4), (impact(.2, 120, 70, .1, s), 0, .35)])
+def herz1_f(s): return _tel(_lub(s, 60, 1.0, .18, .7), .7)
+def cheer_cut_f(s): x = np.asarray(_L('cheer')(s, {}), float); x = pad(x, .29)[:int(.29 * SR)].copy(); x[-60:] *= np.linspace(1, 0, 60); return _rev(norm(x), .5, .12, s)
+def pfeifen_f(s):   # silbido despreocupado
+    N_ = [(988, .16), (1175, .14), (1319, .22), (1175, .12), (988, .3)]; o = []; p = 0
+    for f, d in N_: t = T(d); o.append((norm(sine(f * (1 + .012 * np.sin(2 * np.pi * 6.5 * t)) * (1 - .05 * np.exp(-t * 60)), d) + .10 * bp(noise(d, s), 900, 2600)) * _env(d, .02, .04), p)); p += d + .015
+    return _rev(seq(o, 1.05), .8, .2, s)
+def wisch_f(s): return _mixs(.36, [(_r('r_hand_digging_dirt_leaves_crunch', s, .2 + (s % 5) * .15, .3, 1.15) * _env(.3, .06, .14), 0, .8), (_bett(.3, s, 1300, 5200, .1, .14), 0, .5)])
+def aus_f(s): d = .9; t = T(d); return _mixs(1.0, [(norm(hp(noise(d, s), 2200)) * np.exp(-t * 4.5), 0, .7), (norm(sine(glide(480, 70, .5, .6), .5)) * _env(.5, .01, .35), 0, .5), (_crackle(.5, s, .992) * .5, 0, .3)])
+def zisch_f(s): d = .75; t = T(d); return norm(hp(noise(d, s), 2600) * np.exp(-t * 5.5) * (.8 + .2 * np.sin(2 * np.pi * 43 * t)) + .25 * _crackle(d, s, .992) * np.exp(-t * 3))
+def crowd_schreck_f(s): return _mixs(1.2, [(_r('gasp', s, 0, .8), 0, .7), (np.asarray(_L('gasp_f')(s + 1, {}), float), .04, .6), (np.asarray(_L('gasp_old')(s + 2, {}), float), .08, .5), (_r('r_clamour', s, 0, .9), .1, .35)])
+def spieluhr_f(s):   # el carrusel viejo: caja de música desafinada que se arrastra
+    N_ = [659, 784, 988, 784, 880, 659, 587]; return _rev(norm(seq([(bell(f * (1 + .012 * np.sin(i * 2.1)), .8, (1, 3.01, 5.2), 5), i * (.15 + .012 * i)) for i, f in enumerate(N_)], 1.8)), 1.4, .35, s)
+def keuch_f(s): return norm(seq([(_r('r_breath_female', s, 0, .38, 1.1), 0), (_r('r_breath_female', s + 1, 0, .38, 1.02) * .9, .42)], .9))
+def flacker_f(s): r = np.random.default_rng(s); d = .8; t = T(d); g = np.repeat(r.random(40) > .45, int(d * SR / 40) + 1)[:len(t)]; return norm(lp(np.sign(sine(100, d)) * .5 + bp(noise(d, s), 1500, 6000), 4200) * lp(g.astype(float), 300))
+def klapper_f(s): return norm(seq([(_hu(s, i % 3)[:int(.05 * SR)] * (.7 + .3 * (i % 2)), i * .062) for i in range(8)], .6))
+def kuller_f(s): return _mixs(1.0, [(_r('r_loop_rolling', s, .1, .85, .8) * _env(.85, .06, .4), 0, .8), (_hu(s, 0), .02, .35), (_hu(s, 1), .5, .25)])
+for _n, _f, _g in [('feuer_an', feuer_an_f, .8), ('feuer_lauf', feuer_lauf_f, .42), ('feuer_loop', feuer_loop_f, .32), ('quak', quak_f, .5), ('wandel', wandel_f, .75), ('wandel_gold', wandel_gold_f, .75), ('wandel_lauf', wandel_lauf_f, .6), ('klopf', klopf_f, .75), ('stampf', stampf_f, .95), ('rutsch', rutsch_f, .75),
+                   ('aufstieg', aufstieg_f, .6), ('schlurf', schlurf_f, .7), ('herz1', herz1_f, .85), ('cheer_cut', cheer_cut_f, .8), ('pfeifen', pfeifen_f, .4), ('wisch', wisch_f, .65), ('aus', aus_f, .6), ('zisch', zisch_f, .55), ('crowd_schreck', crowd_schreck_f, .6), ('spieluhr', spieluhr_f, .5), ('keuch', keuch_f, .55),
+                   ('flacker', flacker_f, .35), ('klapper', klapper_f, .65), ('kuller', kuller_f, .6), ('erinnerung', erinner_f, .5)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
+
 def render2(cues, dur, breite=.3):
     out = np.zeros((2, int((dur + 3) * SR)))
     for i, c in enumerate(cues):
@@ -781,7 +824,7 @@ def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
-    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 113.1; B = out_f.replace('.wav', '')
+    cues_f, voice_f, music_f, out_f = sys.argv[1:5]; DUR = 153.6; B = out_f.replace('.wav', '')
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)

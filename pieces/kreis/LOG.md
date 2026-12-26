@@ -1,6 +1,6 @@
 # kreis — LOG
 - 26-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs (659 palabras, ~2:35; la referencia dura 2:42). Base prevista: `wachstag` (motor más reciente). Espera aprobación y voz.
-- [x] Análisis [x] Guion v1 [ ] Voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- [x] Análisis [x] Guion v1 [x] Voz [x] Mundo y reparto [x] Planos (153) [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
 
 ## Mejoras respecto a `wachstag` (compromiso, antes de empezar)
 1. **Líneas de luz** que arden en el suelo, iluminan zapatos y fachadas y crecen con el corredor.
@@ -19,3 +19,11 @@ Pedidos del usuario durante la producción (mandan sobre todo lo demás):
 - **Transiciones sobrias** (corte, barrido corto, zoom, destello); aro de luz solo en 2–3 momentos clave.
 - **Ninguna escena dura más de 2 s.** Acción clara, todo se ve completo, nada relevante cortado ni debajo de los subtítulos.
 Hecho en el motor: `src/ring.js` (zonas de color + líneas), `src/mauerstadt.js` (ciudad), `koerper()` en leben.js (ola cadera→pecho→cabeza, contrapeso, muñecas con arrastre), `haarStil()` (mechones, puntas claras, inercia), pliegues reales en toda la tela, ojos más grandes.
+
+- **Fondo vivo pero discreto**: hojas, viento, gente lejana; nunca distrae de la acción. En los planos de cara, `leben: 0`.
+- **Las caras no se cambian radicalmente** (gustan las de antes; solo un poco mejoradas).
+- **Protagonista rebelde y competitivo** (pulgar al pecho, manos en los bolsillos, ceja partida, sudadera del caracol en llamas, botas amarillas).
+- **Buena ropa con buenos colores para cada uno**: Vito rojo/blanco/oro, Svea verde lima, Marit violeta/turquesa/mostaza, yo azul eléctrico/naranja/amarillo.
+
+Estado: los 153 planos montados (media 1,09 s, máximo 1,61 s) en `src/p/1_gancho.js` … `6_ende.js`. Revisar rápido: `./schau.sh dir "13-26" "0.6"` (una hoja, solo avisa de lo que falla; nunca dos a la vez, se queda sin memoria). 24 efectos nuevos hechos con grabaciones reales en `sfx.py`; tensión y ambientes en `drama.py`. Portadas en `src/cover/z_cover.js`, textos en `tiktok.md`.
+Falta: tiras de movimiento 24–153, mezcla, portadas, render repartido, entrega.
