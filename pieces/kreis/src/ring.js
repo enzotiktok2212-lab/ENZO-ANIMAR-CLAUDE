@@ -2,20 +2,20 @@
 // 2) SPUR: la línea de luz que se quema en el suelo (núcleo al blanco, halo, cortina baja, punta en llamas). Todo depende solo del tiempo que se le pasa.
 import { THREE, clamp, lerp, V } from './engine.js';
 const PI = Math.PI;
-export const FARB = { gold: [1.0, .62, .10], rot: [1.0, .045, .03], gruen: [.06, .92, .22], blau: [.08, .42, 1.0], pink: [1.0, .16, .48], lila: [.52, .16, 1.0] };
+export const FARB = { gold: [1.0, .60, .10], rot: [1.0, .045, .03], gruen: [.06, .92, .22], blau: [.08, .42, 1.0], pink: [1.0, .16, .48], lila: [.52, .16, 1.0], weiss: [.95, .93, .88] };
 // ---------- zonas (se inyectan en todos los materiales PBR) ----------
 export const ZN = 8, ZA = new Float32Array(ZN * 4), ZB = new Float32Array(ZN * 4), ZC = new Float32Array(ZN * 4), ZT = new Float32Array(1);
 { const C = THREE.ShaderChunk, U = THREE.ShaderLib.physical.uniforms; U.zA = { value: ZA }; U.zB = { value: ZB }; U.zC = { value: ZC }; U.zT = { value: ZT };
   C.metalnessmap_pars_fragment += `\nuniform vec4 zA[${ZN}]; uniform vec4 zB[${ZN}]; uniform vec4 zC[${ZN}]; uniform float zT[1];\n`;
   C.metalnessmap_fragment += `
 { vec3 wp_ = cameraPosition + (vec4(-vViewPosition, 0.) * viewMatrix).xyz; float kk_ = 0.; vec3 cc_ = vec3(0.), eg_ = vec3(0.); float nn_ = sin(wp_.x * 2.1 + wp_.y * 1.3 + 1.) * sin(wp_.z * 1.9 - wp_.y * 1.7) + .5 * sin(wp_.x * 5.3 - wp_.z * 4.7 + wp_.y * 3.9);
-  for (int i = 0; i < ${ZN}; i++) { vec4 a_ = zA[i], b_ = zB[i], c_ = zC[i]; if (b_.w == 0.) continue; float d_ = length(wp_.xz - a_.xy); float v_ = min(min(a_.z - d_, d_ - c_.y), min(a_.w - wp_.y, wp_.y - c_.x)) + (b_.w > 0. ? nn_ * c_.w : 0.); float m_ = smoothstep(0., .05 + c_.w * .25, v_);
+  for (int i = 0; i < ${ZN}; i++) { vec4 a_ = zA[i], b_ = zB[i], c_ = zC[i]; if (b_.w == 0.) continue; float d_ = length(wp_.xz - a_.xy); vec2 re_ = abs(wp_.xz - a_.xy); float v_ = min(c_.y < -900. ? min(a_.z - re_.x, -c_.y - 1000. - re_.y) : min(a_.z - d_, d_ - c_.y), min(a_.w - wp_.y, wp_.y - c_.x)) + (b_.w > 0. ? nn_ * c_.w : 0.); float m_ = smoothstep(0., .05 + c_.w * .25, v_);
     if (b_.w > 0.) { float q_ = m_ * b_.w; cc_ = mix(cc_, b_.rgb, kk_ > 0. ? q_ : 1.); kk_ = max(kk_, q_); eg_ += b_.rgb * c_.z * smoothstep(.10 + c_.w * 1.4, 0., abs(v_)); } else { kk_ *= 1. - m_ * -b_.w; } }
-  if (kk_ > 0.) { float l_ = dot(diffuseColor.rgb, vec3(.3, .59, .11)); l_ = pow(max(l_, 0.), .72); vec3 z_ = cc_ * (.16 + 1.02 * l_) + vec3(.10, .07, .03) * l_ * l_; diffuseColor.rgb = mix(diffuseColor.rgb, z_, kk_ * .96); roughnessFactor = mix(roughnessFactor, clamp(roughnessFactor * .42, .2, .36), kk_); metalnessFactor = mix(metalnessFactor, .62, kk_); totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * .3 + z_ * .10, kk_); }
+  if (kk_ > 0.) { float l_ = dot(diffuseColor.rgb, vec3(.3, .59, .11)); l_ = pow(max(l_, 0.), .72); vec3 z_ = cc_ * (.16 + 1.02 * l_) + vec3(.10, .07, .03) * l_ * l_; diffuseColor.rgb = mix(diffuseColor.rgb, z_, kk_ * .96); roughnessFactor = mix(roughnessFactor, clamp(roughnessFactor * .42, .2, .36), kk_); metalnessFactor = mix(metalnessFactor, .62, kk_); totalEmissiveRadiance = mix(totalEmissiveRadiance, totalEmissiveRadiance * .3 + z_ * (cc_.g > .5 && cc_.b < .2 ? .30 : .10), kk_); }
   totalEmissiveRadiance += eg_; }\n`; }
 let zn = 0; export const zoneNull = () => { zn = 0; ZB.fill(0); };
-// zone(x, z, r, col, {top: altura del frente, von: y mínima, innen: radio interior, k: fuerza (−1 = hueco sin color), glut: brillo del borde, rau: borde irregular})
-export const zone = (x, z, r, col, o = {}) => { if (zn >= ZN) return; const i = zn++ * 4, c = FARB[col] ?? col ?? [0, 0, 0]; ZA.set([x, z, r, o.top ?? 999], i); ZB.set([...c, o.k ?? 1], i); ZC.set([o.von ?? -50, o.innen ?? -9, o.glut ?? 0, o.rau ?? 0], i); };
+// zone(x, z, r, col, {top: altura del frente, von: y mínima, innen: radio interior, hz: medio fondo (rectángulo r×hz), k: fuerza (−1 = hueco sin color), glut: brillo del borde, rau: borde irregular})
+export const zone = (x, z, r, col, o = {}) => { if (zn >= ZN) return; const i = zn++ * 4, c = FARB[col] ?? col ?? [0, 0, 0]; ZA.set([x, z, r, o.top ?? 999], i); ZB.set([...c, o.k ?? 1], i); ZC.set([o.von ?? -50, o.hz ? -1000 - o.hz : o.innen ?? -9, o.glut ?? 0, o.rau ?? 0], i); };
 // ---------- líneas ----------
 const N = 420, VS = 'attribute float lang; varying vec2 vU; varying float vL; varying vec3 vP; void main(){ vU=uv; vL=lang; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
 const NOI = 'float h_(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n_(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h_(i),h_(i+vec2(1,0)),f.x),mix(h_(i+vec2(0,1)),h_(i+vec2(1,1)),f.x),f.y); }';

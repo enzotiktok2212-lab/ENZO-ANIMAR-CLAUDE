@@ -10,7 +10,7 @@ function knie(c, k = 1) { const e = c.hips.rotation.x; for (const l of [c.lL, c.
 // vecinos de verdad
 function volk(L, o = {}) { const n = o.n ?? 8, pr = o.pr ?? 4, dx = o.dx ?? 3.2, dz = o.dz ?? 3.3, z0 = o.z ?? 0, x0 = o.x ?? 0; const C = []; for (let i = 0; i < n; i++) { const c = NB[(i + (o.ab ?? 0)) % NB.length], r = Math.floor(i / pr), q = i % pr, s = c.spec.scale ?? 1; let x = x0 + (q - (pr - 1) / 2) * dx + (r % 2 ? .8 : -.4) + n1(i * 3.3, 5) * .3, z = z0 - r * dz + n1(i * 2.1, 6) * .35 + (s < .8 ? .7 : 0); const P = o.pos ? o.pos(i, x, z) : [x, z, 0]; if (!P) continue; const Kp = typeof o.K === 'function' ? o.K(i, c) : o.K ?? 'ruhe', dz_ = o.dazu ? t => o.dazu(i, t) : null; spiel(c, L.lt, Kp, { T: L.T, bahn: o.bahn ? o.bahn(i, P) : steh(P[0], P[1], P[2] ?? 0, P[3] ?? 0), dazu: dz_ }); const m = typeof o.M === 'function' ? o.M(i, c) : o.M ?? 'ruhig'; mimik(c, L.T, L.lt, m, { blick: o.blick ? (typeof o.blick === 'function' ? o.blick(i) : o.blick) : null }); if (o.nach) o.nach(i, c); C.push(c); } return C; }
 // gotas en la cara
-const schweiss = (T, c, k = 1, n = 3) => { const s = (c.spec.scale ?? 1) * c.hs; for (let i = 0; i < n; i++) { const u = (T * 1.1 + i * .37) % 1, a = (i - (n - 1) / 2) * .55, p = Q3(c, Math.sin(a) * .72, 1.0 - u * .72, Math.cos(a) * .74); _o.position.copy(p); const q = .1 * s * Math.sin(u * PI) * k; _o.scale.set(q, q * 1.5, q); _o.rotation.set(0, 0, 0); _o.updateMatrix(); if (TRN < 1400) { TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN, _c.setHex(0xbfe6ff)); TRN++; } } };
+const schweiss = (T, c, k = 1, n = 3) => { const s = (c.spec.scale ?? 1) * c.hs; for (let i = 0; i < n; i++) { const u = (T * 1.1 + i * .37) % 1, a = (i - (n - 1) / 2) * .85, p = Q3(c, Math.sin(a) * .72, 1.0 - u * .72, Math.cos(a) * .74); _o.position.copy(p); const q = .1 * s * Math.sin(u * PI) * k; _o.scale.set(q, q * 1.5, q); _o.rotation.set(0, 0, 0); _o.updateMatrix(); if (TRN < 1400) { TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN, _c.setHex(0xbfe6ff)); TRN++; } } };
 // una lágrima que rueda por la mejilla (u 0–1)
 const traene = (c, u, s = 1, k = 1) => { if (u <= 0 || u >= 1) return; const p = Q3(c, s * (.26 + .1 * u), .62 - u * .48, .70 + .05 * Math.sin(u * 3)), q = .125 * (c.spec.scale ?? 1) * c.hs * Math.min(1, u * 5) * k; _o.position.copy(p); _o.rotation.set(0, 0, 0); _o.scale.set(q, q * (1.25 + u * .6), q * .8); _o.updateMatrix(); TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN++, _c.setHex(0xaadfff)); };
 // luciérnagas / polvo de luz: puntos dorados aditivos
@@ -49,3 +49,13 @@ const funken = (fn, s, v, col, o = {}) => { if (FKT !== NOWT + FKN * 0 || !FUNK.
 // lauf + línea + chispas de una vez
 const LSP = { rot: SPR, gold: SPG };
 const rennt = (c, L, fn, s0, v, col, o = {}) => { laeuft(c, L, fn, s0, v, o); const s = Math.min(s0 + v * L.lt, o.bis ?? 1e9); linie(o.sp ?? LSP[col] ?? SPS, fn, { bis: s, col, b: o.b ?? 1.5, h: o.h ?? 1.0, flamme: o.fl ?? 1.7, licht: o.licht, von: o.von, ...(o.li ?? {}) }); if (o.fk !== 0) funken(fn, s, v, col, o); return s; };
+// calabazas sueltas (para la historia de la calabaza dorada y otras)
+const KUER = [[1.5, 0xf07a18], [.8, 0xf49a28], [.55, 0xe8641a]].map(([s, c]) => ding((() => { const g = G(null); MS_.kuerbis(g, 0, 0, 0, s, c); g.name = 'Kuerbis'; return g; })()));
+// caja de pies de un personaje (planos de zapatos)
+const FUSS = (c, w = 3.2, h = 2.3, o = {}) => ({ x: c.root.position.x + (o.x ?? 0), y: 0, z: c.root.position.z + (o.z ?? 0), w, h, d: 1.6 });
+const MI = (c, L, K, o) => mimik(c, L.T, L.lt, K, o);
+const spricht = (c, L, K, o = {}) => mimik(c, L.T, L.lt, K, { rede: true, ...o });
+const red = (L, k = 1) => t => reden(L.t0 + t, k);
+// temblor de rodillas/miedo
+const zitt = (T, k = 1) => ({ crouch: .22 + .05 * Math.sin(T * 41) * k, side: .015 * Math.sin(T * 37) * k, headZ: .02 * Math.sin(T * 44) * k });
+const strecke = (x0, z0, x1, z1) => bahnP([[x0, z0], [x1, z1]], false);
