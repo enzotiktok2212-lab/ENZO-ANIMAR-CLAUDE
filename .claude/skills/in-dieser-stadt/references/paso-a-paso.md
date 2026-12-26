@@ -47,6 +47,7 @@ python3 armar.py                                  # une todo en src/index.js (ha
 ```
 
 ## 7. Revisar → [checklist.md](checklist.md)
+Una sola herramienta a la vez: cada una abre 4 navegadores y dos juntas agotan la memoria («Target crashed»).
 ```bash
 ./sicht.sh rv1 "1-40" ".12,.5,.88"                # encuadre: recortes, subtítulo y tapados, con aviso por plano
 node rand.mjs all ".1,.5,.9" 0/1                  # márgenes de todos los personajes, también los secundarios
