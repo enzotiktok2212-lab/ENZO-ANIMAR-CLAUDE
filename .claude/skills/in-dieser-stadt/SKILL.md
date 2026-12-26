@@ -161,3 +161,5 @@ Mira cada hoja de 10 planos (al 12 % y al 60 %) y corrige: **nadie de espaldas s
 - **Mundo invernal reutilizable** en `pieces/stern/src`: `frost.js` (nieve, abetos, hielo con reflejos y grietas), `see.js` (lago y bajo el agua), `sternau.js` (pueblo de entramado verano/invierno), `innen.js`.
 - **Bajo el agua, la música se apaga** (paso bajo por tramos en `mezclar.sh`).
 - **Vaho y salpicaduras nunca delante de la boca** ni de color crema: tono azulado y a un lado.
+- **Revisar también con AO encendido** (`ao` por defecto) los planos con nubes, vaho denso o salpicaduras: la sombra de contacto se dibuja encima y marca las figuras en relieve; se apaga por plano con `ao.blendIntensity`. Las pruebas rápidas (`ao=0`) no lo muestran.
+- **Caras con «barba»**: comprobar sombras de farolas y guirnaldas sobre la cara; se arregla cambiando `az` del sol en ese plano.
