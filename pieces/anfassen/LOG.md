@@ -5,3 +5,4 @@
 - Portada (Lilita One, `tools/cover.mjs`) y descripción listas. Render de fotogramas en marcha.
 - Mezcla: voz ~12 dB por encima de todo (mediana), −13,4 LUFS / −1,4 dBTP.
 - Entregado: 81,6 s, 1440p. Vídeo revisado entero cada 0,4 s.
+- Portada rehecha a petición del usuario (el degradado amarillo pálido con borde blanco no gustó): título en blanco y amarillo puros, dibujado encima de la escena ya filtrada; Kevin y un coche rojo que se vuelve oro donde toca el dedo.
