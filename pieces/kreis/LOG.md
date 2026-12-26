@@ -1,6 +1,6 @@
 # kreis — LOG
 - 26-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs (659 palabras, ~2:35; la referencia dura 2:42). Base prevista: `wachstag` (motor más reciente). Espera aprobación y voz.
-- [x] Análisis [x] Guion v1 [x] Voz [x] Mundo y reparto [x] Planos (153) [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- [x] Análisis [x] Guion v1 [x] Voz [x] Mundo y reparto [x] Planos (153) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render
 
 ## Mejoras respecto a `wachstag` (compromiso, antes de empezar)
 1. **Líneas de luz** que arden en el suelo, iluminan zapatos y fachadas y crecen con el corredor.
@@ -26,4 +26,4 @@ Hecho en el motor: `src/ring.js` (zonas de color + líneas), `src/mauerstadt.js`
 - **Buena ropa con buenos colores para cada uno**: Vito rojo/blanco/oro, Svea verde lima, Marit violeta/turquesa/mostaza, yo azul eléctrico/naranja/amarillo.
 
 Estado: los 153 planos montados (media 1,09 s, máximo 1,61 s) en `src/p/1_gancho.js` … `6_ende.js`. Revisar rápido: `./schau.sh dir "13-26" "0.6"` (una hoja, solo avisa de lo que falla; nunca dos a la vez, se queda sin memoria). 24 efectos nuevos hechos con grabaciones reales en `sfx.py`; tensión y ambientes en `drama.py`. Portadas en `src/cover/z_cover.js`, textos en `tiktok.md`.
-Falta: tiras de movimiento 24–153, mezcla, portadas, render repartido, entrega.
+Hecho: tiras de movimiento de todos los planos, prueba de orden limpia, mezcla −13,8 LUFS, portadas. Render: hijas 1–8 con 505 fotogramas cada una (0–4040) y 4040–4608 en la sesión principal; `recoger.sh` junta los trozos. Falta: control de fotogramas finales, `finish.sh`, entrega.
