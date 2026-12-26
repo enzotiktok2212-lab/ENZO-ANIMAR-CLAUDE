@@ -10,14 +10,14 @@ const biss = u => { const e = 1 - (1 - u) ** 2.6; return lerp(u * u * (3 - 2 * u
 export function zyklus(K, b, st = .5) { const n = K.length, o = {}, keys = new Set(K.flatMap(Object.keys)); for (const k of keys) { const x = b / st - (LAG[k] ?? .05) / st, i = Math.floor(x), u = biss(x - i), g = j => K[((j % n) + n) % n][k] ?? 0; if (k === 'fL' || k === 'fR') { o[k] = K[((Math.round(x) % n) + n) % n][k] ?? 'locker'; continue; } o[k] = H(g(i - 1), g(i), g(i + 1), g(i + 2), u, .38); } return o; }
 // ---------- EL paso (Henrik, Marla y Piet hacen siempre este mismo): 8 medios golpes = 2 s ----------
 const HAUPT = [ // cadera derecha · izquierda · derecha doble · dedo al cielo · tira hacia abajo con rodilla · rueda de brazos
-  { hr: .3, sx: .26, side: -.12, twist: .22, crouch: .3, aLx: 1.5, aLz: .5, aLe: 1.75, aRx: .5, aRz: .75, aRe: 1.75, headZ: .14, headY: .15, Rx: .06, Ly: .0, Lp: .5, zuck: .2 },
+  { hr: .3, sx: .26, side: -.12, twist: .22, crouch: .3, aLx: 1.35, aLz: .72, aLe: 1.45, aRx: .5, aRz: .75, aRe: 1.75, headZ: .14, headY: .15, Rx: .06, Ly: .0, Lp: .5, zuck: .2 },
   { hr: .05, sx: .05, crouch: .04, aLx: 1.0, aLz: .7, aLe: 1.6, aRx: 1.0, aRz: .7, aRe: 1.6, headX: -.08, zuck: .5 },
-  { hr: -.3, sx: -.26, side: .12, twist: -.22, crouch: .3, aLx: .5, aLz: .75, aLe: 1.75, aRx: 1.5, aRz: .5, aRe: 1.75, headZ: -.14, headY: -.15, Rp: .5, zuck: .2 },
-  { hr: -.02, sx: -.05, crouch: .02, aLx: .4, aLz: .6, aLe: 1.5, aRx: 2.0, aRz: .5, aRe: 1.0, headX: -.1, zuck: .5 },
+  { hr: -.3, sx: -.26, side: .12, twist: -.22, crouch: .3, aLx: .5, aLz: .75, aLe: 1.75, aRx: 1.35, aRz: .72, aRe: 1.45, headZ: -.14, headY: -.15, Rp: .5, zuck: .2 },
+  { hr: -.02, sx: -.05, crouch: .02, aLx: .4, aLz: .6, aLe: 1.5, aRx: 1.9, aRz: .85, aRe: .8, headX: -.1, zuck: .5 },
   { hr: .26, sx: .24, side: -.2, twist: .3, crouch: .16, aLx: .1, aLz: .7, aLe: 1.6, aRx: 2.65, aRz: .62, aRe: .12, headX: -.24, headY: .3, Lp: .6, Lx: -.12, fR: 'zeig', fL: 'faust' },
   { hr: .1, sx: .12, twist: .1, crouch: .06, aLx: .3, aLz: .8, aLe: 1.7, aRx: 2.3, aRz: .8, aRe: .6, headX: -.1, headY: .2, fR: 'zeig', fL: 'faust', Lp: .3 },
-  { hr: -.28, sx: -.1, side: .2, twist: -.4, crouch: .1, bend: .18, aLx: 2.3, aLz: .5, aLe: .5, aRx: .7, aRz: .5, aRe: 2.1, headX: .08, headY: -.2, Ry: .55, Rz: .34, Rp: .3, fR: 'faust', fL: 'offen' },
-  { hr: .0, sx: .0, crouch: .22, aLx: 1.4, aLz: .8, aLe: 1.4, aRx: 1.2, aRz: .8, aRe: 1.6, headX: .04, Rz: .1 } ];
+  { hr: -.28, sx: -.1, side: .2, twist: -.4, crouch: .1, bend: .18, aLx: 2.3, aLz: .85, aLe: .4, aRx: .7, aRz: .5, aRe: 2.1, headX: .08, headY: -.2, Ry: .55, Rz: .34, Rp: .3, fR: 'faust', fL: 'offen' },
+  { hr: .0, sx: .0, crouch: .22, aLx: 1.3, aLz: .85, aLe: 1.3, aRx: 1.2, aRz: .8, aRe: 1.6, headX: .04, Rz: .1 } ];
 export const haupt = (T, k = 1, o = {}) => { const p = zyklus(HAUPT, T / TAKT + (o.ph ?? 0)); if (o.spiegel) for (const [a, b] of [['aLx', 'aRx'], ['aLz', 'aRz'], ['aLe', 'aRe'], ['Lp', 'Rp'], ['Ly', 'Ry'], ['Lz', 'Rz'], ['fL', 'fR'], ['Lx', 'Rx']]) [p[a], p[b]] = [p[b], p[a]]; if (o.spiegel) for (const q of ['hr', 'sx', 'side', 'twist', 'headY', 'headZ']) p[q] = -(p[q] ?? 0); p.Ly = Math.max(0, p.Ly ?? 0); p.Ry = Math.max(0, p.Ry ?? 0); p.Lp = Math.max(0, p.Lp ?? 0); p.Rp = Math.max(0, p.Rp ?? 0); p.stand = .16; if (k !== 1) for (const q in p) if (typeof p[q] === 'number') p[q] *= q[0] === 'a' ? lerp(.35, 1, Math.min(1, k)) * Math.max(1, k * .5 + .5) : k; return p; };
 // solo la cadera: círculo amplio, el resto casi quieto y horrorizado
 export const huefte = (T, k = 1) => { const w = T / TAKT * PI; return { hr: Math.sin(w) * .4 * k, sx: Math.sin(w) * .4 * k, sz: Math.cos(w) * .2 * k, hw: Math.cos(w - .3) * .26 * k, hx: -Math.cos(w) * .16 * k, crouch: .2 + .1 * Math.cos(w * 2) * k, side: -Math.sin(w - .3) * .18 * k, twist: -Math.cos(w - .5) * .22 * k, headZ: Math.sin(w - .8) * .1 * k, stand: .24, Lp: Math.max(0, Math.sin(w)) * .42 * k, Rp: Math.max(0, -Math.sin(w)) * .42 * k }; };
