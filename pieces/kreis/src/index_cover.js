@@ -248,15 +248,15 @@ const RING = [null, null];
 const COV = [
   L => { // yo dibujo el círculo de oro; Marit ya es medio oro, Vito se da cuenta
     stadt('spaet', { az: .55, leben: 0, l: { ex: 1.06, fog: .0002 } }); const z = 14; FG = [ich, marit, vito];
-    steht(ich, 0, z, 0, L, { wie: 'ruhe', headZ: .05, headX: -.02 }, { koerper: 0 }); mimik(ich, L.T, L.lt, { auf: 1.35, lu: .1, c: .75, w: 74, o: 0, bh: 12, ba: .35, rot: .3 }, { ruhig: 1, blinz: false, blick: [0, 0] }); 
-    steht(marit, -2.15, z - 1.3, .28, L, { wie: 'ruhe' }, { koerper: 0 }); mimik(marit, L.T, L.lt, { auf: 1.4, o: .8, w: 62, c: -.35, ba: -.85, bh: 24 }, { ruhig: 1, blinz: false, blick: [.5, -.3] }); haende(marit, 'backen', 1); zone(-2.15, z - 1.5, 1.75, 'gold', { top: 3.9, glut: 1.4, rau: .06 });
+    steht(ich, 0, z + 1.25, 0, L, { wie: 'ruhe', headZ: .07, headX: -.02, aLz: .3, aRz: .3 }, { koerper: 0 }); mimik(ich, L.T, L.lt, { auf: 1.35, lu: .1, c: .75, w: 80, o: 0, bh: 8, ba: .55, rot: .3 }, { ruhig: 1, blinz: false, blick: [0, 0] }); 
+    steht(marit, -1.95, z - 1.3, .28, L, { wie: 'ruhe' }, { koerper: 0 }); mimik(marit, L.T, L.lt, { auf: 1.4, o: .8, w: 62, c: -.35, ba: -.85, bh: 24 }, { ruhig: 1, blinz: false, blick: [.5, -.3] }); haende(marit, 'backen', 1); zone(-2.2, z - 1.6, 2.3, 'gold', { top: 3.9, glut: 1.4, rau: .06 });
     steht(vito, 2.15, z - 1.3, -.28, L, { ...GE.halt, aLx: 1.0, aRx: 1.0, aLz: .4, aRz: .4 }, { koerper: 0 }); mimik(vito, L.T, L.lt, { auf: 1.4, o: .85, w: 66, c: -.4, ba: -.9, bh: 24 }, { ruhig: 1, blinz: false, blick: [-.5, -.4] });
     RIM[0].position.set(-3.4, 5, z - 2.6); RIM[0].color.setHex(0xffb040); RIM[0].intensity = 26; RIM[1].position.set(3.4, 5, z - 2.6); RIM[1].color.setHex(0xff6a40); RIM[1].intensity = 24; LAMP.position.set(.4, 4.4, z + 5.5); LAMP.color.setHex(0xfff0dc); LAMP.intensity = 18;
     rahm([{ x: 0, y: 1.7, z, w: 5.7, h: 5.5, d: 1.2 }], { yaw: 0, pitch: .0, fov: 30, z: 1, miny: .5, rect: { l: .02, r: .98, t: .335, b: .80 } }, L); sh([0, 3, z], 12, 120); VIG = .28; RING[0] = proj(V(0, 1.55, z)); },
   L => { // Vito corre hacia la cámara y la ciudad entera arde roja detrás
     stadt('blau', { az: 1.0, leben: 0, l: { ex: 1.3, fog: .0002 } }); const z = 14; FG = [vito, ich, marit]; zone(0, -20, 60, 'rot', { top: 13, glut: 2, rau: .3 }); zone(0, z + 1, 9, 'rot', { k: -1 });
-    steht(vito, 0, z, 0, L, { ...GE.prahl, headX: -.03 }, { koerper: 0 }); mimik(vito, L.T, L.lt, { auf: 1.3, lu: .35, c: .9, w: 92, o: .35, bh: 6, ba: .5, rot: .2 }, { ruhig: 1, blinz: false, blick: [0, 0] });
-    steht(ich, -2.2, z - 1.3, .28, L, { ...GE.zeig, aRx: 1.2 }, { koerper: 0 }); greif(ich, 'R', B3(vito, -.9, 1.0, .5), { f: 'zeig' }); mimik(ich, L.T, L.lt, { auf: 1.4, o: .8, w: 62, c: -.3, ba: -.8, bh: 24 }, { ruhig: 1, blinz: false, blick: [.5, 0] });
+    steht(vito, 0, z + 1.1, 0, L, { ...GE.prahl, headX: -.03 }, { koerper: 0 }); mimik(vito, L.T, L.lt, { auf: 1.3, lu: .35, c: .9, w: 92, o: .35, bh: 6, ba: .5, rot: .2 }, { ruhig: 1, blinz: false, blick: [0, 0] });
+    steht(ich, -2.0, z - 1.3, .28, L, { wie: 'ruhe' }, { koerper: 0 }); haende(ich, 'backen', 1); mimik(ich, L.T, L.lt, { auf: 1.4, o: .8, w: 62, c: -.3, ba: -.8, bh: 24 }, { ruhig: 1, blinz: false, blick: [.5, 0] });
     steht(marit, 2.2, z - 1.3, -.28, L, { wie: 'ruhe' }, { koerper: 0 }); haende(marit, 'kopf', 1); mimik(marit, L.T, L.lt, { auf: 1.4, o: .9, w: 62, c: -.4, ba: -.9, bh: 24 }, { ruhig: 1, blinz: false, blick: [-.5, 0] });
     RIM[0].position.set(-3.4, 5, z - 2.6); RIM[0].color.setHex(0xff5030); RIM[0].intensity = 30; RIM[1].position.set(3.4, 5, z - 2.6); RIM[1].color.setHex(0xff5030); RIM[1].intensity = 30; LAMP.position.set(.4, 4.4, z + 5.5); LAMP.color.setHex(0xfff0dc); LAMP.intensity = 26;
     rahm([{ x: 0, y: 1.7, z, w: 5.7, h: 5.5, d: 1.2 }], { yaw: 0, pitch: .0, fov: 30, z: 1, miny: .5, rect: { l: .02, r: .98, t: .335, b: .80 } }, L); sh([0, 3, z], 12, 120); VIG = .28; RING[1] = proj(V(0, 1.55, z)); },

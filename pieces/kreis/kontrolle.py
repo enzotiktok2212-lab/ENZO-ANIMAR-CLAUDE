@@ -2,7 +2,7 @@
 import re, glob, sys, os
 from PIL import Image, ImageDraw, ImageFont
 os.chdir(os.path.dirname(os.path.abspath(__file__))); D = 153.6
-A = sorted({float(m) for f in glob.glob('src/p/[1-7]_*.js') for m in re.findall(r'^shot\(([\d.]+)', open(f).read(), re.M)}); E = A[1:] + [D]
+import json; S_ = json.load(open('audio/shots.json')); A = [x[0] for x in S_]; E = [x[1] for x in S_]
 a, b = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (1, len(A)); w, h, C, N = 240, 427, 9, 4   # 9 columnas = 3 planos por fila
 T = [(i, k) for i in range(a, b + 1) for k in (.22, .52, .82)]; f = ImageFont.load_default(size=22); out = []
 for s in range(0, len(T), C * N):
