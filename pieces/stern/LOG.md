@@ -1,6 +1,7 @@
 # stern — LOG
 - 26-12-2026: referencia analizada; guion v1 DE / ES / ElevenLabs. Base prevista: `wachstag` (motor más reciente terminado).
-- [x] Análisis [x] Guion v1 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
+- 26-12-2026: guion v2 a petición del usuario: situaciones propias, paráfrasis, sorpresa cada ≤15 s, sin relleno y con conectores (504 palabras, ≈2:00).
+- [x] Análisis [x] Guion v2 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render
 
 ## Mejoras frente a `wachstag` (compromiso, escrito antes de empezar)
 1. Lago helado realista: hielo con profundidad, reflejos, grietas que avanzan y placas con física.

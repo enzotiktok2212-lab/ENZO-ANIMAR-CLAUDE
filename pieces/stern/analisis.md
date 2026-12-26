@@ -22,13 +22,33 @@ Premisa: quien salva una vida lo olvida al instante; un niño cree que su herman
 4. Doble culpa resuelta y frase final mínima.
 RPM: a favor, regla mágica, niño héroe, familia, final emotivo, más de 2 min; en contra, muerte de un niño (hay que tratarla sin dureza).
 
-## Qué se cambia
-Igual: regla, estrella, lago, mano en el hielo, orden de escenas y todos los giros.
-Propio: Charlie → Mika (sirve para niño y niña); 19 → 23; tío y pato → abuelo y cabra; araña → avispa; sándwich → brócoli.
-Imagen propia: pueblo alemán de entramado junto al lago, embarcadero y caseta de botes; reparto, ropa y encuadres propios.
+## Qué se cambia (v2, pedido por el usuario: situaciones, paráfrasis, sorpresa cada ≤15 s, sin relleno, más conectores)
+Igual: la regla, la estrella, el lago, la mano, quién salvó a quién y el orden de los giros.
+Datos: Charlie → Mika (sirve para niño y niña); 19 → 23.
+Situaciones: pato → cabra que duerme en la cama del abuelo; araña y sándwich → aspiradora, brócoli y columpio; paseo → trineo; flores → farolillos; capa → plato en la mesa; mano en el hielo cada año → farolillo; la niña que corre → niña en trineo.
+Quitado por no aportar: la doctora (mismo chiste que el bombero), «no contaba», la capa y el «los dos nos equivocamos».
+Añadido por nosotros: «nadie me contestó», «nunca volví a tener hambre» y el final (la niña lo mira a los ojos).
+
+## Sorpresas (tiempo estimado a 4,2 palabras/s)
+| s | sorpresa |
+|---|---|
+| 14 | la cabra duerme en su cama |
+| 26 | la salvó del columpio |
+| 32 | crac |
+| 44 | la estrella no es para él |
+| 52 | nadie le contesta |
+| 56 | nunca vuelve a tener hambre |
+| 66 | ella ya es más alta que él |
+| 78 | el trineo lo atraviesa |
+| 85 | el nombre de la estrella es el suyo |
+| 93 | el hielo se rompió debajo de ella |
+| 106 | soltó él |
+| 119 | la niña lo mira |
+
 Cuidado: el agua se ve breve y suave (luz, burbujas, manos); nada de agonía ni cuerpo.
 
-## Pistas del giro en imagen (que se noten al verlo por segunda vez)
-- Tras el accidente nadie mira a Mika a los ojos; él no deja huellas en la nieve ni echa vaho, los demás sí.
+## Pistas del giro en imagen
+- Tras el accidente nadie mira a Mika; él no deja huellas ni echa vaho.
 - Lleva siempre la misma ropa; ella cambia cada invierno.
-- Las flores tapan el nombre de la estrella.
+- Un lazo tapa el nombre de la estrella hasta el giro.
+- El plato sigue lleno; las marcas del marco de la puerta: la de ella sube, la de él no.
