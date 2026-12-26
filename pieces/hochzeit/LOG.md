@@ -18,3 +18,5 @@ Fallos vistos en las hojas de `kontrolle.py` y corregidos con `korr.sh` (2476 fo
 - **Rayas de luz en la entrada de Marla:** el sol se colaba por las rendijas del techo → tapa invisible desde dentro con `kirche({ dicht: 1 })`.
 - Falda que atravesaba el banco (P56) y farol cortado por la mitad (P59).
 - **Para el próximo:** renderizar 3 fotogramas por plano CON AO a tamaño completo antes de repartir el render; las hojas rápidas sin AO no enseñan estos fallos.
+- 26-12-2026 05:35 UTC: **HECHO**. `renders/hochzeit.mp4` (92,4 s, 8316 fotogramas, 90 fps, 189 MB, −13,6 LUFS, pico −2,0 dB) entregado con 2 portadas y `tiktok.md`. 91 planos vistos con los fotogramas definitivos; uniones sin salto. Las 8 sesiones de render están archivadas.
+- `ersetzen.py` tarda ~20 s por corrección: con muchas, lanzarlo en segundo plano (si se corta a mitad, el original está en `renders/partes-antes`).
