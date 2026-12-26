@@ -9,3 +9,8 @@
 4. **Perro Keks** articulado: cola, orejas, nieve y telarañas que se desprenden.
 5. **Luz de antorchas** real en el bosque nevado; de día a noche en el mismo plano.
 6. **Recuerdos** con otro tratamiento (marco blanco, luz de verano).
+
+## Prueba de 5 s (26-12-2026, pedida por el usuario)
+- `probe.html` + `src/probe.js`: la línea entre los dos mundos (Mika salta y se vuelve de cubos) · casita que cae en su sitio · Keks espera de noche con faroles · reencuentro. Render: `./probe.sh`; sonido: `probe_ton.py`; revisión: `still.mjs`.
+- Motor nuevo: `src/block.js` (bloques con texturas propias y oclusión, figuras en vóxeles) y `src/rund.js` (mitad redonda). Mismas articulaciones en `mika()` y `mikaRund()`, así comparten poses.
+- **Diseño propio**: ni texturas ni personajes de Minecraft, ni planos calcados de la referencia. Del original se toma el ritmo, la energía, la luz y la idea del mundo partido.
