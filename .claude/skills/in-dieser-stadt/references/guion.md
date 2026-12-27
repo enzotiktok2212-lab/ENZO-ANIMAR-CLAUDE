@@ -15,6 +15,7 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 ## 2. Qué se conserva y qué se cambia
 - Se conserva la **mecánica**: la regla, el orden de los giros y la energía del gancho.
 - Se cambian **situaciones, ejemplos, nombres, ciudad, edades, cifras, comidas, objetos, chistes, reparto, ropa y encuadres**. En `stern` el usuario pidió expresamente cambiar también las situaciones y no solo los datos.
+- **No inventes otra historia** (petición del usuario, `haelfte`, 27-12-2026): mismos hechos y mismos giros, en el mismo orden, parafraseados. Antes de escribir, busca qué frena la retención en el original (frases gemelas, inventarios, explicaciones repetidas, epílogo largo) y recórtalo; pon la causalidad donde empuja y un mini-hook antes de cada bloque.
 - Al menos una idea propia que mejore la historia: una pista sembrada, un final mejor (`hochzeit`: la abuela nota que la tarta se tambalea; `stern`: la niña lo mira a los ojos).
 - Si el resultado se puede poner al lado del original y parece una traducción, falta trabajo (pasó con la v1 de `haelfte`).
 
