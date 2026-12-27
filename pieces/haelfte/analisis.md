@@ -24,35 +24,18 @@ RPM: a favor, regla mágica, misterio, final emotivo; en contra, dura menos de 2
 ## Mini-ganchos
 12,9 regla · 21,7 se agachan · 31,9 «era yo» · 34,7 cartel · 39,8 antorchas · 45,9 manos · 57,7 perro · 64 collar · 82,5 cola · 90,5 saludo.
 
-## v2 (27-12-2026): historia propia
-**Se conserva**: mundo partido (Minecraft / Roblox), línea en la plaza, regla única, dobles de cubos, amenaza que en realidad es espera, cruzo yo, la mano se vuelve cubo, obra sin terminar, el pueblo entero cruza, final circular.
-**Fuera** (era del original): perro, cartel «vuelvo enseguida», camino de antorchas, agacharse, casita sin techo, mudanza, cartero y panadera, casa de tierra, loro, árbol flotante, caída y rearme.
-**Propio**:
-- Al otro lado es de noche: medio cielo de día y medio de noche en cada plano general.
-- 312 camas vacías para 312 habitantes. Regla: no te acuestes.
-- Los dobles bostezan todos a la vez. Son pequeños: tienen la edad de la última partida.
-- La noche solo acaba si todos duermen: contador 1 → 309 → 311 → 312.
-- Dragón de piedra sin un ala. El último que falta es el hermano mayor, con los auriculares puestos.
-- Cierre: «Kommst du? Es wird dunkel.»
+## v3 (27-12-2026): la historia de la referencia, parafraseada (petición del usuario)
+Mismos hechos y mismo orden que el original; texto, datos, reparto y diseño propios. La v2 (camas, hermano) queda descartada: está en el historial de git.
 
-| s (estimado) | sorpresa |
-|---|---|
-| 3 | al otro lado es de noche; una cama en mi puerta |
-| 13 | gallina que llega cuadrada |
-| 21 | 312 camas, 312 habitantes |
-| 30 | bostezan todos a la vez |
-| 46 | mi nombre en la almohada |
-| 48 | mi doble, de niño |
-| 58 | zombis; el pequeño me defiende |
-| 66 | dragón sin ala |
-| 72 | somos nosotros |
-| 88 | uno de 312 |
-| 91 | solo quieren dormir |
-| 98 | falta uno: Ole |
-| 108 | se quita los auriculares |
-| 114 | sale el sol, cuadrado |
-| 125 | ahora me llama él |
+**Lo que frena la retención en el original y qué hacemos** (valoración propia, sin datos de retención)
+| s del original | problema | cambio |
+|---|---|---|
+| 15,6–19,4 | dos frases gemelas (panadera, cartero) | una enumeración rápida que acaba en chiste (bigote) |
+| 26,6–28 | «nos mudamos un lunes»: arranque lento | la mudanza y el doble, en una frase |
+| 34,7–39,6 | el cartel y las puertas trancadas van sueltos | causa: suena a amenaza → por eso trancan |
+| 53,6–57,5 | inventario (cama, pastel, cofre, pico) | solo la espada con mi nombre; lo demás se ve en imagen |
+| 65–77 | la explicación repite casa, techo y cartel | dos frases y al recuerdo |
+| 92–111 | 19 s de epílogo ya sin tensión | más corto, con el pago de la alcaldesa |
 
-RPM (estimación): a favor, regla mágica con número, familia, final emotivo, más de 2 min; en contra, sin villano.
-Pistas en imagen: los dobles son bajitos desde el primer plano; las antorchas miran hacia fuera, no hacia la ciudad; la silueta del dragón sin ala se ve al fondo en el gancho; la puerta de Ole, siempre cerrada, con luz debajo.
-Texturas, criaturas y personajes propios; sin logos ni recursos de los juegos.
+**Mini-hooks**: «nur eins darfst du nie» · «und keiner weiß, warum» · «das war ich!» · «bin gleich wieder da» · «trotzdem kam er näher» · «dachte ich» · «Nichts.» antes de la cola · qué significa agacharse (se resuelve tras el abrazo).
+**Causalidad** solo donde empuja: denn (regla, antorchas, perro, recuerdo), deshalb (puertas), trotzdem (antorchas), also (cruzo, corro).

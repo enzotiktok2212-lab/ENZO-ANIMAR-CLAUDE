@@ -16,3 +16,4 @@
 - **Diseño propio**: ni texturas ni personajes de Minecraft, ni planos calcados de la referencia. Del original se toma el ritmo, la energía, la luz y la idea del mundo partido.
 - 26-12-2026: prueba de 5 s renderizada y entregada (1080×1920). Falta la opinión del usuario. El guion v1 sigue demasiado de cerca la historia de la referencia: escribir una v2 con historia propia antes de la voz.
 - 27-12-2026: el usuario vuelve a mandar la referencia. Guion **v2** con historia propia (541 palabras, ≈2:07 estimado); sustituye a la v1 (queda en el historial de git). Se añade la skill `in-dieser-stadt` a esta rama. Espera aprobación y voz. Para producir: motor actual de la skill + `block.js` y `rund.js` de la prueba.
+- 27-12-2026: el usuario **no quiere historia original**: la de la referencia, parafraseada, más directa, con causalidad y mini-hooks. Guion **v3** hecho así; sustituye a la v2. Espera aprobación y voz.
