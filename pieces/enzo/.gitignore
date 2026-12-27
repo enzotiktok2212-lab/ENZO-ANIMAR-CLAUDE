@@ -8,3 +8,5 @@ __pycache__/
 src/index*.js
 audio/_f.txt
 audio/voz-sin-silencios.wav
+r[0-9]/
+q[0-9]/
