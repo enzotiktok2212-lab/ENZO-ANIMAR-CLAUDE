@@ -780,6 +780,75 @@ for _n, _f, _g in [('feuer_an', feuer_an_f, .8), ('feuer_lauf', feuer_lauf_f, .4
                    ('aufstieg', aufstieg_f, .6), ('schlurf', schlurf_f, .7), ('herz1', herz1_f, .85), ('cheer_cut', cheer_cut_f, .8), ('pfeifen', pfeifen_f, .4), ('wisch', wisch_f, .65), ('aus', aus_f, .6), ('zisch', zisch_f, .55), ('crowd_schreck', crowd_schreck_f, .6), ('spieluhr', spieluhr_f, .5), ('keuch', keuch_f, .55),
                    ('flacker', flacker_f, .35), ('klapper', klapper_f, .65), ('kuller', kuller_f, .6), ('erinnerung', erinner_f, .5)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
 
+# ---------- sorry: piedras, órgano, gigante, sirena de niebla y la criatura ----------
+def _st(s, k=1.0, d=.35): return _r('r_rock_hit' if s % 3 == 0 else 'r_rpg_item_stone', s, 0, d, k)
+def _orgel(fs, d, a=.05, r=.35, lft=.08):   # tubos: fundamental + octavas y quinta suaves, soplo de aire y trémolo leve
+    t = T(d); tr = 1 + .012 * np.sin(2 * np.pi * 5.2 * t); x = sum(sum(g * np.sin(2 * np.pi * f * h * (1 + e) * t + h) for h, g, e in ((1, 1, 0), (2, .5, .0006), (3, .18, 0), (4, .22, -.0005), (6, .06, 0), (8, .05, 0))) for f in fs)
+    return norm(norm(x) * tr + lft * norm(bp(noise(d, int(fs[0])), 900, 5200))) * _env(d, a, r)
+def stone_hit_f(s): return _mixs(.6, [(_st(s), 0, .9), (_st(s + 1, .8), .07, .6), (_st(s + 2, 1.15), .15, .45), (impact(.25, 160, 80, .2, s), 0, .4)])
+def stone_rain_f(s): return _mixs(1.6, [(_r('r_rock_falling', s, 0, 1.3), 0, .8)] + [(_st(s + i, .8 + .07 * (i % 6), .3), .05 + i * .075, .35 + .1 * (i % 3)) for i in range(16)])
+def stones_bag_f(s): return _mixs(.7, [(_r('r_rpg_stones', s, 0, .6), 0, .9), (_r('r_k_cloth', s, 0, .4, .8), .05, .4)])
+def stone_soft_f(s): return _mixs(.4, [(_st(s, .9), 0, .9)])
+def stone_set_f(s): return _mixs(.8, [(_st(s, .55, .6), 0, 1), (impact(.5, 90, 45, .3, s), 0, .7), (_r('r_scrape', s, 0, .35, .7), .1, .4)])
+def stone_turn_f(s): return _mixs(.6, [(_r('r_scrape', s, 0, .4, .9), 0, .8), (_st(s, 1.0), .38, .4)])
+def stone_lock_f(s): return _rev(_mixs(1.1, [(_st(s, .5, .7), 0, 1), (impact(.8, 80, 36, .5, s), 0, 1), (_r('r_rock_breaking', s, 0, .5, .7), .02, .5), (bell(392, 1.0, (1, 2, 3), 3), .06, .25)]), 1.6, .3, s, 80, 5000)
+def bonk_big(s): return _mixs(.7, [(_st(s, .7), 0, .7), (sine(glide(240, 95, .3), .3) * _env(.3, .004, .22), 0, .8)])
+def throw_heavy_f(s): return _mixs(.9, [(_bett(.6, s, 180, 1900, .12, .35), 0, 1), (_r('r_k_cloth', s, 0, .4, .8), 0, .5), (_r('r_breath_male', s, 0, .4, .9), 0, .35)])
+def whoosh_heavy_f(s): d = 1.0; t = T(d); return norm(bp(noise(d, s), glide(140, 520, d), 2400) * np.sin(np.pi * t / d) ** 1.6 + .8 * lp(noise(d, s + 1), 180) * np.sin(np.pi * t / d) ** 2)
+def riese_step_f(s): return _mixs(1.0, [(impact(.9, 70, 32, .5, s), 0, 1), (_r('r_hand_digging_dirt_leaves_crunch', s, .2, .5, .6), .02, .5), (_r('r_rock_falling', s, 0, .5, .8), .08, .2)])
+def riese_fall_f(s): return _rev(_mixs(2.4, [(impact(1.8, 58, 24, 1.0, s), 0, 1.2), (_r('r_boom_dsgnboom_lowboom', s, 0, 2.0), 0, .9), (_r('r_rock_falling', s, 0, 1.4, .7), .1, .5), (_bett(1.6, s, 60, 700, .02, 1.3), 0, .6)]), 1.8, .25, s, 40, 3000)
+def riese_stimme(f0, d, vib=5, s=0, a=.08, r=.25):   # vocal grave por formantes
+    t = T(d); f = f0 * (1 + .02 * np.sin(2 * np.pi * vib * t)); ph = 2 * np.pi * np.cumsum(np.ones_like(t) * f) / SR; x = sum(np.sin(ph * h) / h ** .9 for h in range(1, 26)); return norm(bp(x, 260, 620) + .5 * bp(x, 800, 1300) + .6 * lp(x, 240)) * _env(d, a, r)
+def groan_f(s): d = .8; t = T(d); return norm(riese_stimme(glide(92, 68, d), d, 7, s) + .12 * _bett(d, s, 300, 1800, .1, .3))
+def riese_brumm_f(s): return _mixs(.6, [(riese_stimme(glide(74, 82, .5), .5, 5, s, .05, .3), 0, .7)])
+def riese_wein_f(s): return _mixs(1.1, [(riese_stimme(glide(150, 96, .4), .4, 9, s, .06, .2), 0, .8), (_r('sniff', s, 0, .3, .7), .42, .5), (riese_stimme(glide(140, 88, .4), .4, 10, s, .06, .2), .66, .7)])
+def sigh_giant_f(s): d = 1.0; return _mixs(1.1, [(_bett(d, s, 180, 1500, .25, .6), 0, .9), (riese_stimme(glide(110, 78, .8), .8, 4, s, .2, .5), .05, .4)])
+def zittern_f(s): d = .8; t = T(d); return norm(_bett(d, s, 90, 700, .1, .2) * (.5 + .5 * np.sin(2 * np.pi * 17 * t)))
+def nebelhorn_f(s): d = 1.5; t = T(d); f = np.minimum(1, t / .14) * 14 + 96; x = sum(np.sin(2 * np.pi * np.cumsum(f * h) / SR + h) / h ** .75 for h in range(1, 20)); y = sum(np.sin(2 * np.pi * np.cumsum(f * 1.5 * h) / SR) / h ** .9 for h in range(1, 12)); return _rev(norm(lp(np.tanh(norm(x + .5 * y) * 2.2), 1900)) * _env(d, .07, .35), 2.2, .3, s, 70, 2600)
+def orgel_melodie_f(s):   # canción del final: sencilla, tubos soplados con cuidado
+    N_ = [(523.3, .0, .55), (659.3, .55, .5), (784, 1.05, .8), (880, 1.85, .4), (784, 2.25, .75), (659.3, 3.0, .45), (587.3, 3.45, .45), (523.3, 3.9, 1.5)]; B = [([130.8, 196, 261.6], 0, 1.85), ([174.6, 261.6], 1.85, 1.15), ([98, 196, 246.9], 3.0, .9), ([130.8, 196, 261.6], 3.9, 1.5)]
+    return _rev(_mixs(5.6, [(_orgel([f, f / 2], d + .12, .06, .3, .12), a, .8) for f, a, d in N_] + [(_orgel(f, d + .15, .14, .4, .03), a, .38) for f, a, d in B]), 2.6, .32, s, 90, 6500)
+def organ_hit_f(s): return _rev(_mixs(1.0, [(_orgel([196, 233, 277, 330], .7, .01, .5), 0, .8), (_r('r_wood_hit', s, 0, .4, .7), 0, .6)]), 1.8, .3, s, 80, 5000)
+def organ_crash_f(s): return _rev(_mixs(1.9, [(_orgel([98, 139, 147, 208, 294, 311], 1.3, .004, .9), 0, .9), (_r('r_wood_breaking', s, 0, .8, .8), 0, .8), (_r('r_metal_falling', s, 0, 1.0, .9), .08, .6), (impact(1.0, 75, 34, .6, s), 0, 1), (_orgel([415, 440], .5, .01, .4), .5, .25)]), 1.8, .25, s, 60, 6000)
+def organ_creak_f(s): return _mixs(1.0, [(_r('r_k_creak', s, 0, .8, .7), 0, .8), (_orgel([116.5, 123.5], .6, .15, .3), .15, .35)])
+def glocken_f(s): return _rev(seq([(norm(bell(262 if i % 2 else 330, 1.6, (1, 2.0, 2.4, 3.0, 4.2, 5.4), 1.8)) * (1 - .08 * i), i * .23) for i in range(6)], 2.6), 2.2, .3, s, 120, 7000)
+def ding_roar_f(s): return _rev(_mixs(2.0, [(_r('r_rpg_creature_roar', s, 0, 1.4, .55), 0, 1), (_r('r_lion_growl', s, 0, 1.5, .5), .02, .8), (_bett(1.5, s, 40, 260, .05, .8), 0, .8), (norm(np.tanh(3 * riese_stimme(glide(70, 42, 1.4), 1.4, 11, s, .05, .6))), 0, .5)]), 2.4, .3, s, 35, 3600)
+def ding_growl_f(s): return _rev(_mixs(1.5, [(_r('r_pantano_beast', s, 0, 1.2, .55), 0, .8), (_r('r_lion_growl', s, 0, 1.3, .45), 0, .9), (_bett(1.2, s, 40, 200, .2, .6), 0, .6)]), 1.8, .28, s, 35, 2600)
+def ding_scream_f(s): return _rev(_mixs(1.5, [(_r('r_rpg_creature_hurt', s, 0, .8, .6), 0, 1), (_r('r_rpg_creature_monster', s, 0, 1.2, .7), .08, .8), (norm(np.tanh(2.5 * (sine(glide(900, 380, 1.0), 1.0) + sine(glide(947, 401, 1.0), 1.0)))) * _env(1.0, .03, .6), 0, .28)]), 1.8, .28, s, 60, 5200)
+def claw_out_f(s): return _mixs(.9, [(_bett(.45, s, 200, 3000, .05, .25), 0, .9), (_r('r_splash', s, 0, .7, .75), .08, .7), (_r('r_slimy_bugs_crawling', s, .2, .5, .8), .1, .5), (impact(.4, 110, 50, .3, s), .2, .7)])
+def claw_hit_f(s): return _mixs(.8, [(_r('r_blast_expldsgn_crunchblast', s, 0, .5, .6), 0, .6), (impact(.6, 95, 38, .4, s), 0, 1), (_r('r_k_cloth', s, 0, .35, .6), 0, .6), (_bett(.25, s, 300, 2400, .01, .2), 0, .4)])
+def claw_scrape_f(s): return seq([(_r('r_scrape', s + i, 0, .35, .65 + .08 * i), i * .24) for i in range(4)], 1.2)
+def eye_open_f(s): return _rev(_mixs(.9, [(_r('r_slimy_bugs_crawling', s, .1, .35, .8), 0, .8), (_r('r_bubble', s, 0, .3, .6), .08, .7), (sine(glide(90, 160, .4), .4) * _env(.4, .05, .3), .05, .5)]), 1.2, .25, s, 60, 4000)
+def eye_hit_f(s): return _mixs(.9, [(_r('r_mud', s, 0, .5, .7), 0, .9), (impact(.5, 130, 50, .3, s), 0, 1), (_r('r_splash', s, 0, .5, 1.1), .04, .4), (sine(glide(300, 90, .35), .35) * _env(.35, .003, .28), 0, .5)])
+def tower_break_f(s): return _rev(_mixs(2.2, [(_r('r_rock_breaking', s, 0, 1.0, .6), 0, 1), (_r('r_wood_breaking', s, 0, .8, .6), .05, .7), (_r('r_rock_falling', s, 0, 1.6, .7), .25, .8), (impact(1.2, 70, 30, .7, s), 0, 1), (_r('r_glass_breaking', s, 0, .8), .5, .3)]), 1.6, .25, s, 40, 5000)
+def wall_slam_f(s): return _mixs(1.6, [(impact(1.3, 66, 28, .8, s), 0, 1.2), (_r('r_rock_falling', s, 0, 1.3, .75), .05, .8), (_r('r_boom_dsgnboom_lowboom', s, 0, 1.2), 0, .7), (_st(s, .6), .02, .6)])
+def stuff_hit_f(s): return _mixs(.8, [(_r(['r_metal_hit', 'r_pot', 'r_wood_hit', 'r_dishes'][s % 4], s, 0, .5, .8), 0, .8), (impact(.4, 110, 50, .25, s), 0, .8), (_st(s, .8), .05, .5)])
+def tub_clang_f(s): return _rev(_mixs(1.0, [(_r('r_k_metalpot', s, 0, .8, .5), 0, 1), (bell(210, .9, (1, 1.6, 2.7, 3.9), 4), 0, .5), (impact(.4, 120, 60, .2, s), 0, .6)]), 1.2, .2, s, 80, 5000)
+def fridge_f(s): return _mixs(.6, [(_r('r_microwave_door_open', s, 0, .4, .7), 0, .8), (_r('r_dishes', s, 0, .5), .08, .5)])
+def truck_horn_f(s): d = .75; t = T(d); x = sum(np.tanh(3 * np.sin(2 * np.pi * f * t)) for f in (311, 370, 466)); return _rev(norm(lp(norm(x), 3200)) * seq([(np.ones(int(.2 * SR)), 0), (np.ones(int(.42 * SR)), .27)], d)[:len(t)] * _env(d, .01, .06), 1.0, .2, s, 120, 5000)
+def bike_hit_f(s): return _mixs(.9, [(_r('r_metal_falling', s, 0, .7), 0, .9), (bell(1760, .5, (1, 2.4), 7), .03, .3), (bell(1760, .5, (1, 2.4), 7), .16, .25)])
+def pot_break_f(s): return _mixs(.7, [(_r('r_breaking', s, 0, .6), 0, .9), (_r('r_mud', s, 0, .3), .03, .4)])
+def peas_fall_f(s): r = np.random.default_rng(s); return _mixs(1.0, [(_r('r_tissue_pull', s, 0, .3), 0, .8)] + [(click(.02, r.uniform(1700, 3600), s + i), .05 + r.uniform(0, .75) ** 1.3, r.uniform(.15, .5)) for i in range(34)])
+def plastic_f(s): return _mixs(.6, [(_r('r_crumples', s, 0, .5, 1.2), 0, .9)])
+def salz_f(s): return _mixs(.4, [(_r('r_wood_cracking', s, 0, .3, 1.5), 0, 1), (click(.03, 2400, s), 0, .8)])
+def wood_snap_f(s): return _mixs(.9, [(_r('r_wood_slam', s, 0, .6, .7), 0, 1), (_r('r_k_creak', s, 0, .3, .8), 0, .4), (_bett(.5, s, 200, 1800, .1, .3), .05, .6)])
+def coin_f(s): return _mixs(.9, [(bell(2093, .7, (1, 1.5, 2.8), 5), 0, .6), (bell(2637, .7, (1, 1.5, 2.8), 5), .06, .5)])
+def pat_f(s): return seq([(_r('r_k_cloth', s + i, 0, .16, .7), i * .16) for i in range(2)], .5)
+def head_f(s): return seq([(_bett(.14, s + i, 400, 2400, .04, .08), i * .2) for i in range(3)], .7)
+def cloth_many_f(s): return seq([(_r('r_k_cloth', s + i, 0, .4, .8 + .05 * (i % 5)) * .8, i * .05) for i in range(9)], 1.0)
+def steps_sand_f(s, d=.9, p=.32): return seq([(_r('r_hand_digging_dirt_leaves_crunch', s + i, .15 + .2 * (i % 5), .2, 1.1) * _env(.2, .02, .12), i * p) for i in range(int(d / p) + 1)], d + .2)
+def sand_dig_f(s): return _mixs(.8, [(_r('r_hand_digging_dirt_leaves_crunch', s, .3, .7, .55), 0, 1), (impact(.4, 80, 40, .2, s), 0, .5)])
+def fall_whistle_f(s): d = .65; return norm(sine(glide(1250, 420, d, 1.2) * (1 + .01 * np.sin(2 * np.pi * 7 * T(d))), d)) * _env(d, .05, .1)
+def silence_hit_f(s): return _rev(_mixs(1.2, [(impact(.8, 60, 34, .5, s), 0, .9), (_bett(.3, s, 100, 500, .01, .25), 0, .4)]), 2.4, .4, s, 40, 1200)
+def magic_f(s): return _rev(seq([(bell(f, .8, (1, 2.0, 3.0), 4), i * .06) for i, f in enumerate([784, 988, 1175, 1568])], 1.1), 1.8, .35, s, 300, 8000)
+def tada_f(s): return _rev(_mixs(1.3, [(_orgel([261.6, 329.6, 392], .22, .01, .08), 0, .8), (_orgel([349.2, 440, 523.3, 698.5], .8, .01, .4), .24, 1), (_L('sparkle')(s, {}), .3, .4)]), 1.6, .25, s, 100, 7000)
+def crowd_f(s, k=1.0, d=1.0): return _mixs(d, [(np.asarray(_L('cheer')(s, {}), float)[:int(d * SR)] * 1.0, 0, .8), (_r('r_murmur', s, .5, d, k), 0, .5)])
+def crowd_far_f(s): return _rev(lp(crowd_f(s, .9), 1500), 2.2, .5, s, 200, 1500)
+def applaus_f(s): r = np.random.default_rng(s); return _mixs(1.7, [(np.asarray(_L('cheer')(s, {}), float)[:int(1.6 * SR)], 0, .45)] + [(_r('r_solo_clap', s + i % 7, 0, .12, r.uniform(.85, 1.2)), r.uniform(0, 1.45), r.uniform(.25, .8)) for i in range(70)])
+def trauer_hit_f(s): return _rev(_mixs(1.8, [(_str([146.8, 220, 261.6], 1.5, s, 0, 1500, .995), 0, .8), (bell(293.7, 1.4, (1, 2, 3), 2.5), 0, .35)]), 2.2, .35, s, 80, 3500)
+for _n, _f, _g in [('stone_hit', stone_hit_f, .7), ('stone_rain', stone_rain_f, .7), ('stones_bag', stones_bag_f, .65), ('stone_soft', stone_soft_f, .55), ('stone_set', stone_set_f, .8), ('stone_turn', stone_turn_f, .55), ('stone_lock', stone_lock_f, 1.0), ('bonk', bonk_big, .85), ('throw_heavy', throw_heavy_f, .8), ('whoosh_heavy', whoosh_heavy_f, .8), ('riese_step', riese_step_f, .85), ('riese_fall', riese_fall_f, 1.1), ('groan', groan_f, .55), ('riese_brumm', riese_brumm_f, .3), ('riese_wein', riese_wein_f, .6), ('sigh_giant', sigh_giant_f, .6), ('zittern', zittern_f, .5), ('nebelhorn', nebelhorn_f, .85), ('orgel_melodie', orgel_melodie_f, .75), ('organ_hit', organ_hit_f, .7), ('organ_crash', organ_crash_f, 1.0), ('organ_creak', organ_creak_f, .6), ('glocken', glocken_f, .75), ('ding_roar', ding_roar_f, 1.1), ('ding_growl', ding_growl_f, .85), ('ding_scream', ding_scream_f, .85), ('claw_out', claw_out_f, .9), ('claw_hit', claw_hit_f, .9), ('claw_scrape', claw_scrape_f, .6), ('eye_open', eye_open_f, .8), ('eye_hit', eye_hit_f, 1.0), ('tower_break', tower_break_f, 1.0), ('wall_slam', wall_slam_f, 1.1), ('stuff_hit', stuff_hit_f, .8), ('tub_clang', tub_clang_f, .75), ('fridge_door', fridge_f, .55), ('truck_horn', truck_horn_f, .6), ('bike_hit', bike_hit_f, .7), ('pot_break', pot_break_f, .6), ('peas_fall', peas_fall_f, .6), ('plastic', plastic_f, .5), ('salz_crack', salz_f, .8), ('wood_snap', wood_snap_f, .95), ('coin', coin_f, .55), ('pat', pat_f, .5), ('head_shake', head_f, .35), ('cloth_many', cloth_many_f, .7), ('steps_sand', steps_sand_f, .5), ('run_sand', lambda s: steps_sand_f(s, 1.1, .19), .6), ('sand_dig', sand_dig_f, .7), ('fall_whistle', fall_whistle_f, .4), ('silence_hit', silence_hit_f, .7), ('magic', magic_f, .5), ('wind_chime', magic_f, .4), ('tada', tada_f, .65), ('crowd_call', lambda s: crowd_f(s, 1.1, 1.1), .65), ('crowd_far', crowd_far_f, .6), ('applaus', applaus_f, .85), ('d_traurig_hit', trauer_hit_f, .55)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
+FEST |= {'orgel_melodie', 'nebelhorn', 'glocken', 'organ_crash', 'organ_hit', 'tada', 'd_traurig_hit', 'magic', 'wind_chime', 'truck_horn'}
+
 def render2(cues, dur, breite=.3):
     out = np.zeros((2, int((dur + 3) * SR)))
     for i, c in enumerate(cues):
@@ -812,7 +881,7 @@ def amb(dur, plan):
         return norm(x)
     W = {'wiese': lambda s: wind(s, 150, 900) + .16 * vogel(s + 5, 70), 'gasse': lambda s: wind(s, 180, 1100) * .55 + .13 * vogel(s + 5, 60) + .5 * norm(_fb(rn(s + 9), 250, 1500)) * (.5 + .5 * np.sin(2 * np.pi * .7 * t + s) ** 2),
          'zimmer': lambda s: norm(_fb(rn(s), 40, 260)) * .5 + .12 * uhr(s), 'pool': lambda s: .8 * norm(_fb(rn(s), 300, 1700)) * (.45 + .55 * np.sin(2 * np.pi * .55 * t + s) ** 2) + .12 * vogel(s + 3, 50),
-         'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
+         'himmel': lambda s: wind(s, 260, 2600) * 1.4, 'abend': lambda s: wind(s, 140, 800) * .8 + .1 * grille(s + 2), 'meer': lambda s: norm(_fb(rn(s), 120, 1400)) * (.35 + .65 * np.sin(2 * np.pi * .13 * t + s) ** 2) + .25 * wind(s + 1, 300, 1800), 'nachtdorf': lambda s: wind(s, 140, 800) * .7 + .09 * grille(s + 2), 'regen': lambda s: 1.9 * norm(_fb(rn(s), 700, 8500)) + .5 * norm(_fb(rn(s + 1), 60, 500))}
     for k, f in W.items():
         m = np.zeros(N)
         for a, b, n in plan:
