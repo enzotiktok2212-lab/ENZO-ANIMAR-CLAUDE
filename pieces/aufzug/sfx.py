@@ -421,6 +421,7 @@ for _a, _b in [('church_bell', 'bell_far'), ('snow_steps', 'steps_snow'), ('door
     if _a not in LIB: LIB[_a] = LIB[_b]
 REC.update({'snow_steps': 'footsteps', 'snow_crunch': 'footsteps', 'wind_trees': 'wind', 'blizzard': 'wind', 'wind_howl': 'wind', 'wind_rise': 'wind', 'door_close': 'door', 'snowball_hit': 'thud', 'thud_snow': 'thud', 'crow': 'pigeon', 'kids_chatter': 'crowd', 'cafeteria': 'crowd'})
 
+
 # ---------- Gänse: graznidos y efectos nuevos ----------
 def honk_f(s, f0=470, d=.34):
     r = np.random.default_rng(s); f0 *= r.uniform(.85, 1.15); t = T(d)
@@ -719,6 +720,8 @@ LIB['rubber_stretch'] = (lambda s, c: rubber_f(s), .45); LIB['teeth_chatter'] = 
 DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck, .6), 'd_puls': (d_puls, .6), 'd_streicher': (d_streicher, .55), 'd_traurig': (d_traurig, .6), 'd_chor': (d_chor, .6), 'd_wunder': (d_wunder, .5), 'd_herz': (d_herz, .9), 'd_uhr': (d_uhr, .55), 'd_blech': (d_blech, .7), 'd_fall': (d_fall, .4)}
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
+for _a, _b in [('gift', 'chime'), ('metal_crunch', 'metal_crash'), ('paper_rip', 'paper_tear'), ('pop_soft', 'pop'), ('whoosh_long', 'whoosh_time')]:   # aufzug
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 LIB['hiccup'] = LIB['hicks']; LIB['leaf_swirl'] = LIB['leaf_rustle']
 # Wachstag: efectos nuevos
 _Lx = lambda n, s=1: LIB[n][0](s, {})
