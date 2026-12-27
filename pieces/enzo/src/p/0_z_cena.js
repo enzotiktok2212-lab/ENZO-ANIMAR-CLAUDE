@@ -23,7 +23,10 @@ const PATO = ding((() => { const g = G(null), y = lack(0xffd21e, .25), l = lack(
 const boia = (L, x, z, ry, o = {}) => { const b = Math.sin(L.T * 1.9) * .12; show(PATO, x, -.75 + b, z, ry, 1.15); PATO.rotation.z = Math.sin(L.T * 1.4) * .05; sitz(jur, { x, y: -.35 + b, z: z, ry: ry + (o.ry ?? 0) }, L, o.K ?? { lean: -.28, headX: .2, aLx: .2, aLz: .9, aLe: .5, aRx: .2, aRz: .9, aRe: .5 }, { bein: 'lang', auf: .1, dazu: o.d }); };
 const MALA = ding((() => { const g = G(null), m = leder(0x9a5a2c); teil(g, 2.6, 1.9, .9, m, 0, .95, 0, { r: .16, m: 5 }); for (const s of [-.8, .8]) teil(g, .22, 1.96, .96, leder(0x5a3218), s, .95, 0, { r: .04 }); rohr(g, [[-.4, 1.85, 0], [-.3, 2.2, 0], [.3, 2.2, 0], [.4, 1.85, 0]], .07, leder(0x5a3218), 12, 7); return g; })());
 // mão aberta bem no alto, palma para a câmera
-const maoUp = (c, T = 0) => greif(c, 'R', B3(c, 1.5 + Math.sin(T * 5) * .06, 3.42, .1), { f: 'offen', dreh: 1.5, w: -.1, pol: [1, .2, -.4] });
+const maoUp = (c, T = 0, k = 1) => greif(c, 'R', B3(c, 1.5 + Math.sin(T * 5) * .06, lerp(1.9, 3.42, k), lerp(1.0, .1, k)), { f: 'offen', dreh: 1.5, w: -.1, pol: [1, .2, -.4] });
 // torcida que olha o jogo e, de repente, vira para o microfone
 const NL = V(0, 5, 20); const olha = (x, z, ry, X, Z) => { const a = Math.atan2(X - x, Z - z) - ry; return Math.atan2(Math.sin(a), Math.cos(a)); };
 const fundo = () => SA.PU.forEach((p, i) => { p.visible = i > 7; });
+// espeto de churrasco e bloquinho do policial
+const ESP = ding((() => { const g = G(null); rohr(g, [[0, -.9, 0], [0, 2.1, 0]], .04, MET, 2, 6); teil(g, .16, .7, .16, HO(0x8a5a34), 0, -.7, 0, { r: .05 }); for (let i = 0; i < 4; i++) teil(g, .52, .4, .46, lack(i % 2 ? 0x8a3a1e : 0xa8481e, .5), 0, .25 + i * .46, 0, { r: .13, m: 3 }); return g; })());
+const BLOCO = ding((() => { const g = G(null); teil(g, 1.0, 1.35, .12, lack(0xfffdf2, .6), 0, 0, 0, { r: .03 }); teil(g, 1.04, .22, .16, lack(0x23304e, .4), 0, .6, 0, { r: .04 }); return g; })());
