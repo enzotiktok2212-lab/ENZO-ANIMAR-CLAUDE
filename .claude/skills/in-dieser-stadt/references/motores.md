@@ -31,6 +31,8 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
 | cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
 | primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
+| avenida de ladrillo con cerezos, charco que ondula, reloj de calle, camión con faros, gato, avión de papel, dos soles que crecen | `sonnen/sonnenweg.js` (necesita `neueWand` en `strasse.js`, `o.wand` en `stadt.js`, `baeume` exportada en `mauerstadt.js` y el degradado de `himmel.js`: cópialos de `pieces/sonnen/src`) | actual |
+| gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

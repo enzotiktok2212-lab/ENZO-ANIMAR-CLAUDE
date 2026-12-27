@@ -46,6 +46,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
+| `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
 
 | `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
 
