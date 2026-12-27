@@ -80,3 +80,12 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Mesas, sillas y vallas delante del personaje: esconderlas en ese plano (`ST.TI.visible = false`, `ZAUN = 0`).
 - `hijo.sh` monta `src/index.js` él solo (no está en git). Prueba antes en un clon limpio con `PRUEBA=1`.
 - Si otra conversación está renderizando, sus hijas ocupan el cupo: las nuevas se crean pero no arrancan. Se reintenta con un mensaje corto a cada una.
+
+## Pantalla partida: `zwei` (`aufzug`, 27-12-2026)
+- `zwei(L, L => {mitad 1}, L => {mitad 2}, { senk: 1 })`: cada mitad es un plano entero con su cámara, luz y reparto. Sin `senk`, arriba/abajo (corte en y 845); con `senk`, izquierda/derecha. Está en `motor/modulos/aufzug/main.js` y necesita su `engine.js`.
+- Si la referencia parte la pantalla, **se parte solo en las escenas equivalentes** (petición del usuario); lo demás, a pantalla completa.
+- Color y rótulo fijos por mitad (aquí cálido 2024 / azul 2027): se entiende sin leer.
+- El subtítulo cae en la mitad de abajo: ahí, caras por encima del 60 % de la mitad.
+- Las transiciones con desenfoque (`S`) se rompen con el corte vertical: corte seco. Y nada de destellos blancos (`F`).
+- Cada fotograma partido tarda ≈1,5 veces más: al repartir el render, tramos más cortos en esas partes.
+- Suelos: dos planos a la misma altura parpadean; deja ≥0,02 entre ellos y alárgalos hasta detrás de la cámara.

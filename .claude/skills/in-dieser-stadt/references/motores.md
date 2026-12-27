@@ -33,6 +33,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
 | cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
 | primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
+| **pantalla partida** con dos cámaras (arriba/abajo o izquierda/derecha), un mismo piso en dos años, montaplatos con cuerda, pozo de ladrillo, hiedra que crece, calendario y reloj que cambian, tarta, rellano, consultas, hospital | `aufzug/main.js` (`zwei`), `engine.js` (`makeComposer`), `wohnung.js`, `orte.js`, `p_0_helfer.js` | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

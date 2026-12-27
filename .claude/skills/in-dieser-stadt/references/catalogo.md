@@ -50,6 +50,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
 
 | `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
+| `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 

@@ -1,5 +1,5 @@
 # aufzug — LOG
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz [x] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas [ ] Render [ ] Entrega
 - 27-12-2026: referencia del usuario analizada y guion v1 escrito. Espera aprobación y voz.
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 27-12-2026, guion v2: parafrasear, cambiar algunas escenas, más conectores de causa, recortar lo que no aporta y **marcar cada diálogo con voz de mujer u hombre** en ElevenLabs. Cambios: cuadros en vez de martillazos, lotería/huevos en vez de rica/famosa, el guante llega por el montaplatos y lo reconoce la vecina (sin flores), médico hombre para no confundir su voz con la de Marie.
@@ -13,3 +13,5 @@
 4. Planos ≤2 s y muchos más lugares que el original (calle, hueco, rellano, tres consultas, hospital).
 5. El guante rojo trabaja tres veces (broma, cuerda, reconocimiento) y la solución estaba en la regla.
 6. Línea divisoria usada como drama: vertical en el baile, se apaga la mitad de ella y al final desaparece.
+
+- 27-12-2026, render repartido: fotogramas [0,351) [351,702) [702,1054) [1054,1538) [1538,1924) [1924,2290) [2290,2799) en las hijas 1–7 (ramas `claude/aufzug-render-N`) y [2799,3285) aquí. Las hijas 2–7 esperan a que acabe el render de «morgen» (cupo). Después: `recoger.sh`, `kontrolle.py`, `fallos.py`, `saltos.py`, `finish.sh` y entregar.
