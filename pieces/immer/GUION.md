@@ -1,84 +1,87 @@
 # immer – 10 Millionen sofort oder 1 Cent pro Sekunde, für immer (DE)
 
-Guion v1, 2026-12-27, pendiente de aprobar. Gancho elegido por el usuario. Dos cantidades de dinero, simple y directo.
+Guion v2, 2026-12-27, pendiente de aprobar. Gancho elegido por el usuario. Pedido para la v2: un momento o dato inesperado (dramático o fatal)
+cada 15 s como máximo, causalidad, mini-ganchos, más breve y sin palabras que no aporten. (La v1, con el perro y los vuelos, está en el historial de git.)
 
 ## Guion (DE)
 
-10 Millionen Euro sofort? Oder 1 Cent pro Sekunde. Für immer?
+10 Millionen Euro sofort? Oder 1 Cent pro Sekunde, für immer?
 Jonas nimmt die Millionen. „Ein Cent? Dafür bück ich mich nicht mal!“
-Kevin nimmt den Cent. Und legt sich erst mal schlafen.
-Als er aufwacht, hat er 288 Euro verdient. Im Schlaf!
-Aber Jonas lacht nur. Denn bis Kevin 10 Millionen hat, dauert es fast 32 Jahre.
-Also gönnt Jonas sich was: ein echtes T-Rex-Skelett. Fürs Wohnzimmer. 6 Millionen Euro!
-Dumm nur: Jonas hat einen Hund. Und der liebt Knochen.
-Am nächsten Morgen fehlt der Kopf.
-„Egal! Ich hab ja noch 4 Millionen!“
-Und weil ihm der Burger in New York so gut schmeckt, fliegt er jeden Tag hin. First Class, mit Lufthansa. 11.000 Euro pro Tag.
-Ein Jahr später will er wieder buchen. Karte abgelehnt. Kontostand: null.
-Und Kevin? Der hat in der Zeit über 300.000 Euro verdient. Auf dem Sofa.
-Plötzlich klingelt es. „Lass uns tauschen! Mein T-Rex gegen deinen Cent!“
-„Der ohne Kopf?“ Tür zu.
-„Na warte! Irgendwann bist du alt. Dann ist Schluss mit deinem Cent!“
-32 Jahre später. Kevin hat graue Haare. Und die 10 Millionen.
-„Und jetzt ist Schluss?“ „Nein. Für immer heißt für immer.“ Hinter ihm winken seine Kinder. Und seine Enkel.
-Jonas geht traurig nach Hause. Da glänzt etwas auf dem Boden. Ein Cent!
-Er schaut nach links. Er schaut nach rechts. Und ganz langsam bückt er sich.
-„Ach! Jetzt bückst du dich doch?“
+Also nimmt Kevin den Cent. Und geht schlafen.
+Acht Stunden später: 288 Euro. Im Schlaf verdient!
+Aber er kommt nicht mehr aus dem Bett. Denn jeder Cent fällt als echte Münze von der Decke. 66 Kilo!
+Jonas wohnt direkt unter ihm. Und kauft sich ein echtes T-Rex-Skelett. 6 Millionen Euro!
+Was er nicht weiß: Über seinem Kopf wird es jeden Tag 200 Kilo schwerer.
+Tag 30. Sechs Tonnen. Es knackt. „Kevin?“ KRACH!
+66 Millionen Jahre hat der T-Rex überlebt. Kevins Kleingeld nicht.
+Doch jetzt wird es auch für Kevin bitter. Er will eine Pizza bezahlen. „Nö.“
+Denn in Deutschland muss niemand mehr als 50 Münzen annehmen. Kevin hat 26.000 Euro. Und darf damit 50 Cent bezahlen!
+Da wittert Jonas seine Chance. Denn für immer heißt: 10 Millionen in 32 Jahren!
+„Meine letzten 4 Millionen gegen deinen Cent!“
+Kevin sagt Ja. Viel zu schnell.
+In derselben Nacht liegt Jonas im Bett. Pling. Mitten auf die Stirn. Pling. Er dreht sich um. Pling.
+„Kevin! Wie geht das wieder aus?!“
+Kevin beißt in seine Pizza. „Gar nicht. Für immer.“
+Und seitdem bückt sich Jonas. Jede Sekunde.
+Pling.
 
 ## Traducción (español)
 
 ¿10 millones de euros ya? ¿O 1 céntimo por segundo, para siempre?
 Jonas coge los millones. «¿Un céntimo? ¡Por eso ni me agacho!»
-Kevin coge el céntimo. Y lo primero que hace es echarse a dormir.
-Cuando se despierta ha ganado 288 euros. ¡Durmiendo!
-Pero Jonas solo se ríe. Porque para que Kevin llegue a 10 millones faltan casi 32 años.
-Así que Jonas se da un capricho: un esqueleto de T-Rex de verdad. Para el salón. ¡6 millones de euros!
-Lo malo: Jonas tiene un perro. Y le encantan los huesos.
-A la mañana siguiente falta la cabeza.
-«¡Da igual! ¡Todavía tengo 4 millones!»
-Y como la hamburguesa de Nueva York le gusta tanto, vuela allí todos los días. En primera clase, con Lufthansa. 11.000 euros al día.
-Un año después quiere volver a reservar. Tarjeta rechazada. Saldo: cero.
-¿Y Kevin? En ese tiempo ha ganado más de 300.000 euros. En el sofá.
-De repente llaman a la puerta. «¡Cambiemos! ¡Mi T-Rex por tu céntimo!»
-«¿El que no tiene cabeza?» Portazo.
-«¡Ya verás! Algún día serás viejo. ¡Y entonces se acabó tu céntimo!»
-32 años después. Kevin tiene canas. Y los 10 millones.
-«¿Y ahora se acaba?» «No. Para siempre es para siempre.» Detrás de él saludan sus hijos. Y sus nietos.
-Jonas se va triste a casa. Entonces algo brilla en el suelo. ¡Un céntimo!
-Mira a la izquierda. Mira a la derecha. Y muy despacio se agacha.
-«¡Anda! ¿Ahora sí te agachas?»
+Así que Kevin coge el céntimo. Y se va a dormir.
+Ocho horas después: 288 euros. ¡Ganados durmiendo!
+Pero ya no puede salir de la cama. Porque cada céntimo cae del techo como moneda de verdad. ¡66 kilos!
+Jonas vive justo debajo de él. Y se compra un esqueleto de T-Rex auténtico. ¡6 millones de euros!
+Lo que no sabe: sobre su cabeza hay cada día 200 kilos más.
+Día 30. Seis toneladas. Algo cruje. «¿Kevin?» ¡CRAC!
+El T-Rex aguantó 66 millones de años. La calderilla de Kevin, no.
+Pero ahora también se le complica a Kevin. Quiere pagar una pizza. «No.»
+Porque en Alemania nadie está obligado a aceptar más de 50 monedas. Kevin tiene 26.000 euros. ¡Y con ellos puede pagar 50 céntimos!
+Entonces Jonas huele su oportunidad. Porque para siempre significa: ¡10 millones en 32 años!
+«¡Mis últimos 4 millones por tu céntimo!»
+Kevin dice que sí. Demasiado rápido.
+Esa misma noche Jonas está en la cama. Pling. En plena frente. Pling. Se da la vuelta. Pling.
+«¡Kevin! ¿¡Cómo se apaga esto!?»
+Kevin muerde su pizza. «No se apaga. Para siempre.»
+Y desde entonces Jonas se agacha. Cada segundo.
+Pling.
 
 ## Versión para ElevenLabs v3 (con tags)
 
-[dramatic, announcer tone] Zehn Millionen Euro sofort? [mysterious] Oder ein Cent pro Sekunde. [whispers] Für immer?
+[dramatic, announcer tone] Zehn Millionen Euro sofort? [mysterious] Oder ein Cent pro Sekunde, [whispers] für immer?
 [narrating, fast] Jonas nimmt die Millionen. [laughing] „Ein Cent? Dafür bück ich mich nicht mal!“
-[calm] Kevin nimmt den Cent. [deadpan] Und legt sich erst mal schlafen.
-[amazed] Als er aufwacht, hat er zweihundertachtundachtzig Euro verdient. [excited] Im Schlaf!
-[amused] Aber Jonas lacht nur. [tense] Denn bis Kevin zehn Millionen hat, dauert es fast zweiunddreißig Jahre.
-[playful] Also gönnt Jonas sich was: [impressed] ein echtes T-Rex-Skelett. Fürs Wohnzimmer. [shouting] Sechs Millionen Euro!
-[slyly] Dumm nur: Jonas hat einen Hund. [whispers] Und der liebt Knochen.
-[deadpan] Am nächsten Morgen fehlt der Kopf.
-[nervous laugh] „Egal! Ich hab ja noch vier Millionen!“
-[fast, playful] Und weil ihm der Burger in New York so gut schmeckt, fliegt er jeden Tag hin. [impressed] First Class, mit Lufthansa. [shocked] Elftausend Euro pro Tag.
-[tense] Ein Jahr später will er wieder buchen. [deadpan] Karte abgelehnt. [whispers] Kontostand: null.
-[curious] Und Kevin? [impressed] Der hat in der Zeit über dreihunderttausend Euro verdient. [deadpan] Auf dem Sofa.
-[fast] Plötzlich klingelt es. [desperate, out of breath] „Lass uns tauschen! Mein T-Rex gegen deinen Cent!“
-[calm, cocky] „Der ohne Kopf?“ [fast] Tür zu.
-[furious, shouting] „Na warte! Irgendwann bist du alt. Dann ist Schluss mit deinem Cent!“
-[dramatic, slowly] Zweiunddreißig Jahre später. [amused] Kevin hat graue Haare. [excited] Und die zehn Millionen.
-[old, hopeful] „Und jetzt ist Schluss?“ [calm, warm] „Nein. Für immer heißt für immer.“ [narrating, laughing] Hinter ihm winken seine Kinder. Und seine Enkel.
-[sad] Jonas geht traurig nach Hause. [curious] Da glänzt etwas auf dem Boden. [whispers, excited] Ein Cent!
-[suspenseful, slowly] Er schaut nach links. Er schaut nach rechts. Und ganz langsam bückt er sich.
-[laughing, teasing] „Ach! Jetzt bückst du dich doch?“
+[calm] Also nimmt Kevin den Cent. [deadpan] Und geht schlafen.
+[amazed] Acht Stunden später: zweihundertachtundachtzig Euro. [excited] Im Schlaf verdient!
+[tense] Aber er kommt nicht mehr aus dem Bett. Denn jeder Cent fällt als echte Münze von der Decke. [shocked] Sechsundsechzig Kilo!
+[playful] Jonas wohnt direkt unter ihm. [impressed] Und kauft sich ein echtes T-Rex-Skelett. [shouting] Sechs Millionen Euro!
+[whispers, ominous] Was er nicht weiß: Über seinem Kopf wird es jeden Tag zweihundert Kilo schwerer.
+[tense, slowly] Tag dreißig. Sechs Tonnen. [whispers] Es knackt. [nervous] „Kevin?“ [screaming] KRACH!
+[dramatic] Sechsundsechzig Millionen Jahre hat der T-Rex überlebt. [deadpan] Kevins Kleingeld nicht.
+[serious] Doch jetzt wird es auch für Kevin bitter. [fast] Er will eine Pizza bezahlen. [deadpan] „Nö.“
+[explaining, amazed] Denn in Deutschland muss niemand mehr als fünfzig Münzen annehmen. [tense] Kevin hat sechsundzwanzigtausend Euro. [laughing] Und darf damit fünfzig Cent bezahlen!
+[slyly] Da wittert Jonas seine Chance. [excited, fast] Denn für immer heißt: zehn Millionen in zweiunddreißig Jahren!
+[greedy, shouting] „Meine letzten vier Millionen gegen deinen Cent!“
+[calm] Kevin sagt Ja. [whispers] Viel zu schnell.
+[quiet, slowly] In derselben Nacht liegt Jonas im Bett. [cheerful] Pling. [amused] Mitten auf die Stirn. [cheerful] Pling. [annoyed] Er dreht sich um. [cheerful] Pling.
+[screaming, desperate] „Kevin! Wie geht das wieder aus?!“
+[amused] Kevin beißt in seine Pizza. [calm, cocky] „Gar nicht. [whispers] Für immer.“
+[deadpan] Und seitdem bückt sich Jonas. Jede Sekunde.
+[cheerful] Pling.
 
-## Cuentas
+## Cuentas y datos
 
-- 0,01 €/s: 8 h = **288 €**; 1 día = 864 €; 1 año = **315.360 €**; 10 Mio. € = 31,7 años.
-- Jonas: 10 − 6 (T-Rex) = 4 Mio.; 4 Mio. / 365 = ~11.000 € al día. durante un año; Kevin lleva entonces «über 300.000».
-- El precio del T-Rex y el de los vuelos son de la historia. No se cuentan intereses ni impuestos.
+- 1 céntimo pesa 2,30 g (BCE/Bundesbank). 8 h = 28.800 monedas = 288 € y 66 kg; 1 día = 199 kg; 30 días = 25.920 € y 5,96 t.
+- 10 Mio. € = 31,7 años. Jonas: 10 − 6 = 4 Mio.; tras el cambio, Kevin tiene 4 Mio. € y Jonas el céntimo.
+- Máximo de 50 monedas por pago: artículo 11 del Reglamento (CE) 974/98. Excepción: el Bundesbank cambia cualquier cantidad (usarlo en el comentario fijado).
+- El precio del T-Rex es de la historia.
+
+## Momentos inesperados
+
+Atrapado por las monedas → 200 kg al día sobre su cabeza → el techo cae sobre el T-Rex → 26.000 € que no se pueden gastar → el sí demasiado rápido → pling en la frente.
 
 ## Visual
 
-- Partir de `anfassen/src`. Contador de Kevin siempre visible, +1 céntimo por segundo; el de Jonas cae a golpes.
-- Salto de 32 años: mismos personajes con canas, misma ropa gastada en Jonas. El perro, también con canas, sigue con el cráneo.
-- Plano final: Jonas agachado y Kevin mirándolo desde la ventana. Avión y vasos sin logotipos.
+- Partir de `anfassen/src`. Edificio en corte: Kevin arriba, Jonas abajo, y el techo que se comba cada día (la amenaza siempre a la vista).
+- Contador doble de Kevin: euros y kilos. Monedas con física y «pling» cada segundo.
+- El último «Pling» enlaza con el primer fotograma para que el vídeo se repita en bucle.
