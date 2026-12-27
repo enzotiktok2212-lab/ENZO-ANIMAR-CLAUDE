@@ -80,3 +80,10 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Mesas, sillas y vallas delante del personaje: esconderlas en ese plano (`ST.TI.visible = false`, `ZAUN = 0`).
 - `hijo.sh` monta `src/index.js` él solo (no está en git). Prueba antes en un clon limpio con `PRUEBA=1`.
 - Si otra conversación está renderizando, sus hijas ocupan el cupo: las nuevas se crean pero no arrancan. Se reintenta con un mensaje corto a cada una.
+
+## Lecciones de `sorry` (27-12-2026)
+- **Palabras repetidas**: `wt('daneben', 2)` puede caer en otra frase (y `wt` busca por comienzo: 'Hau' encuentra 'Hause'). Usa siempre el tercer parámetro: `wt('palabra', 1, segundo)`. Un plano fuera de sitio no da error: solo se ve en las tiras de movimiento (`beweg.sh`), así que hazlas siempre antes del render.
+- **Un retoque de última hora también se mira**: antes de lanzar el render, `schau.sh` de cada plano tocado, varios fotogramas. Aquí un cambio sin mirar sacó de cuadro la bola del plano clave.
+- **Objeto rápido en un plano de menos de medio segundo**: que esté en cuadro desde el primer fotograma y termine el recorrido antes del corte.
+- Dos personajes de tamaños muy distintos: encuadra al gigante y pon al pequeño delante, de espaldas, por encima o por debajo del subtítulo.
+

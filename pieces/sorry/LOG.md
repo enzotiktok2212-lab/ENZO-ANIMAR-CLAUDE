@@ -1,6 +1,6 @@
 # sorry — LOG
 
-- [x] Análisis [x] Guion (v1) [x] Aprobación y voz [x] Mundo y reparto [x] Planos (121) [x] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion (v1) [x] Aprobación y voz [x] Mundo y reparto [x] Planos (121) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega
 
 ## Mejoras respecto al último vídeo (`haelfte`, `sonnen`)
 1. Un gigante con el mismo esqueleto y cara que los personajes (escala 6,5): actúa de verdad, se inclina, llora, tiembla, sopla. En `herzschlag` casi solo estaba tumbado.
@@ -16,3 +16,4 @@
 - 27-12-2026: guion v2 aprobado (el usuario mandó la voz: 144 s, 131,4 s sin silencios, 543 palabras).
 - Render: 3.949 fotogramas en 8 tramos (7 hijas `claude/sorry-render-N` + 1 aquí). Orden de planos comprobado (`ordenq.mjs`) y tiempos en orden de guion.
 - Fallo cazado con la tira de movimiento: `wt('daneben', 2)` caía en el segundo 25 y no en el 91. Con palabras repetidas, usar siempre `wt('palabra', 1, segundo)`.
+- Plano 85 rehecho después del render: la bola quedaba fuera de cuadro por un retoque sin comprobar. Revisados los 121 planos con fotogramas definitivos; sin negros ni destellos.

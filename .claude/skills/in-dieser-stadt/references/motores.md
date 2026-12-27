@@ -33,6 +33,11 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
 | cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
 | primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
+| **gigante que actúa** (mismo esqueleto y cara que los personajes, escala 6,5: reverencia, llanto, empujar, soplar; hierba en el pelo, bolsillo con piedra) y monstruo de un ojo con brazos de garra | `sorry/riese.js` (`macheRiese`, `macheDing`) | actual |
+| playa, duna con hierba al viento, muro de miles de rocas con agujero que se va tapando, faro que se parte, órgano de iglesia, catapulta | `sorry/strand.js` | actual |
+| lluvia de piedras u objetos que salen de una mano y caen donde pegan, pueblo en pijama, poses de lanzar y de reverencia | `sorry/welt.js`, `rollen.js`, `p_0_helfer.js` | actual |
+| letras de portada de piedra agrietada y pintadas en cantos rodados | `sorry/z_cover.js` | actual |
+| voz de gigante sobre una sola palabra de la locución | `sorry/riesenstimme.py` | — |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |
