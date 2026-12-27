@@ -1,7 +1,16 @@
-# Plan de tensión y ambientes de la pieza. Se rellena después de escribir los planos (ejemplo completo: src/p_ejemplo/drama_ejemplo.py).
-# DRAMA: (segundo, capa, ganancia, parámetros). Capas: d_riser d_hit d_rueck d_puls d_streicher d_traurig d_chor d_wunder d_herz d_uhr d_blech d_fall, taiko
-#   regla: d_riser ACABA justo en el corte de la revelación y ahí cae un d_hit; silencio de ~0,3 s antes de las frases importantes
+# Plan de tensión y ambientes de «Kerzen». (segundo, capa, volumen, parámetros)
 MOLL = [220, 261.6, 329.6, 440]; DUR_ = [261.6, 329.6, 392, 523.3]; ENG = [146.8, 155.6, 220]
-DRAMA = [(0.00, 'd_hit', .8, {}), (2.90, 'd_riser', .8, {'d': 1.1}), (4.05, 'd_hit', .8, {}), (4.80, 'd_puls', .5, {'d': 1.0})]
-# AMB: (desde, hasta, ambiente): wiese (campo) gasse (calle) zimmer (interior) pool himmel (altura) abend (noche) regen (lluvia)
-AMB = [(0, 1e4, 'gasse')]
+DRAMA = [
+ (0.00, 'd_hit', .7, {}), (0.35, 'd_riser', .6, {'d': .85}), (1.28, 'd_wunder', .5, {}), (5.75, 'd_riser', .7, {'d': 1.15}), (6.92, 'd_hit', .9, {}),
+ (8.32, 'd_hit', .5, {}), (13.2, 'd_fall', .35, {}), (14.75, 'd_riser', .4, {'d': .85}), (15.63, 'd_hit', .6, {}), (17.4, 'd_wunder', .5, {}),
+ (19.65, 'd_traurig', .6, {'d': 3.2}), (21.6, 'd_puls', .4, {'d': 1.2}), (24.5, 'd_traurig', .55, {'d': 2.4}), (26.6, 'd_wunder', .5, {}), (29.7, 'd_streicher', .35, {'d': 1.2}),
+ (32.95, 'd_streicher', .35, {'d': 1.4}), (38.0, 'd_traurig', .45, {'d': 3.0}), (40.9, 'd_riser', .55, {'d': .75}), (41.72, 'd_fall', .5, {}), (42.02, 'd_hit', .8, {}),
+ (43.4, 'd_traurig', .75, {'d': 5.6}), (46.7, 'd_herz', .4, {'d': 1.3}), (49.55, 'd_wunder', .3, {}), (52.5, 'd_riser', .45, {'d': .95}), (53.52, 'd_hit', .6, {}), (54.1, 'd_streicher', .45, {'d': 1.8}),
+ (56.6, 'd_puls', .45, {'d': 2.6}), (59.2, 'd_streicher', .5, {'d': 2.8}), (61.2, 'd_riser', .5, {'d': .9}), (62.12, 'd_hit', .8, {}), (63.8, 'd_puls', .55, {'d': 2.0}), (64.3, 'd_riser', .9, {'d': 1.72}), (66.06, 'd_hit', 1.0, {}), (66.1, 'd_chor', .5, {'d': 1.6}),
+ (67.0, 'd_streicher', .5, {'d': 3.6}), (70.4, 'd_puls', .6, {'d': 2.2}), (71.4, 'd_riser', .7, {'d': 1.8}), (73.24, 'd_hit', .8, {}), (73.4, 'd_streicher', .6, {'d': 1.8}), (75.0, 'd_chor', .5, {'d': 2.4}),
+ (77.5, 'd_riser', .6, {'d': 1.2}), (78.72, 'd_hit', .6, {}), (79.75, 'd_hit', .6, {}), (80.4, 'd_wunder', .7, {}), (80.5, 'd_chor', .6, {'d': 1.6}), (81.85, 'd_puls', .6, {'d': 1.8}), (83.7, 'd_wunder', .45, {}),
+ (84.8, 'd_traurig', .7, {'d': 2.8}), (88.3, 'd_riser', .4, {'d': .7}), (89.0, 'd_hit', .6, {}), (90.8, 'd_wunder', .4, {}), (91.7, 'd_traurig', .8, {'d': 3.4}), (93.95, 'd_hit', .5, {}), (95.0, 'd_streicher', .5, {'d': 1.8}),
+ (96.6, 'd_wunder', .45, {}), (99.3, 'd_wunder', .5, {}), (100.6, 'd_traurig', .5, {'d': 3.2}), (103.9, 'd_puls', .45, {'d': 1.2}), (104.1, 'd_riser', .6, {'d': 1.0}), (105.12, 'd_wunder', .8, {}), (105.2, 'd_chor', .6, {'d': 2.4}), (107.4, 'd_chor', .6, {'d': 2.2}), (108.4, 'd_wunder', .8, {}), (109.2, 'd_chor', .5, {'d': 1.8}),
+]
+# AMB: (desde, hasta, ambiente)
+AMB = [(0, 7.3, 'zimmer'), (7.3, 9.28, 'gasse'), (9.28, 10.0, 'zimmer'), (10.0, 10.9, 'gasse'), (10.9, 13.3, 'zimmer'), (13.3, 19.6, 'gasse'), (19.6, 40.9, 'zimmer'), (40.9, 43.3, 'regen'), (43.3, 47.8, 'abend'), (47.8, 55.7, 'zimmer'), (55.7, 56.5, 'gasse'), (56.5, 66.6, 'zimmer'), (66.6, 75.1, 'regen'), (75.1, 81.8, 'zimmer'), (81.8, 82.9, 'regen'), (82.9, 89.2, 'zimmer'), (89.2, 90.9, 'gasse'), (90.9, 95.1, 'zimmer'), (95.1, 96.6, 'regen'), (96.6, 99.3, 'zimmer'), (99.3, 100.6, 'wiese'), (100.6, 109.2, 'regen'), (109.2, 112, 'wiese')]

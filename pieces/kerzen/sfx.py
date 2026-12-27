@@ -780,6 +780,19 @@ for _n, _f, _g in [('feuer_an', feuer_an_f, .8), ('feuer_lauf', feuer_lauf_f, .4
                    ('aufstieg', aufstieg_f, .6), ('schlurf', schlurf_f, .7), ('herz1', herz1_f, .85), ('cheer_cut', cheer_cut_f, .8), ('pfeifen', pfeifen_f, .4), ('wisch', wisch_f, .65), ('aus', aus_f, .6), ('zisch', zisch_f, .55), ('crowd_schreck', crowd_schreck_f, .6), ('spieluhr', spieluhr_f, .5), ('keuch', keuch_f, .55),
                    ('flacker', flacker_f, .35), ('klapper', klapper_f, .65), ('kuller', kuller_f, .6), ('erinnerung', erinner_f, .5)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
 
+# ---------- Kerzen: gato, velas y varios ----------
+def miau(s, f=(430, 720, 690, 420), d=.62, br=.10):
+    f = [q * R(s, .96, 1.05) for q in f]; x = voice(f, [I_, E, A, U], d, br, s, .03); t = T(d)[:len(x)]; h = bp(noise(d, s + 1), 1800, 5200)[:len(x)] * .06 * np.exp(-((t - d * .45) / (d * .3)) ** 2); return norm((x[:len(h)] + h) * np.minimum(1, t[:len(h)] / .05) * np.minimum(1, (d - t[:len(h)]) / .14))
+def schnurr(s, d=1.3):
+    t = T(d); f = 25 + 2 * np.sin(2 * np.pi * .8 * t); p = np.cumsum(f) / SR; a = np.maximum(0, np.sin(2 * np.pi * p)) ** 1.6; x = bp(noise(d, s), 70, 520) * (.25 + a) + .5 * np.sin(2 * np.pi * 52 * t) * a; return norm(x * np.minimum(1, t / .2) * np.minimum(1, (d - t) / .35))
+def kratz(s):
+    o = np.zeros(int(.75 * SR))
+    for i in range(3): at(o, bp(noise(.16, s + i), 1100, 5200) * env(.16, .02, .1) * (1 + .7 * np.sign(np.sin(2 * np.pi * 70 * T(.16)))) * .6, i * .22)
+    return norm(o)
+def hatschi(s): a = voice([260, 330, 380], [A, A, A], .34, .6, s) * .45; b = bp(noise(.42, s + 2), 700, 7500) * env(.42, .008, .3); c = voice([420, 300, 190], [A, I_, U], .34, .35, s + 1); o = np.zeros(int(.8 * SR)); at(o, b, .0); at(o, c * .8, .0); return norm(o)
+LIB['meow'] = (lambda s, c: miau(s), .42); LIB['meow_sad'] = (lambda s, c: miau(s, (520, 560, 460, 330), .85, .16), .36); LIB['meow_scared'] = (lambda s, c: miau(s, (620, 980, 1020, 780), .5, .14), .42)
+LIB['cat_hiss'] = (lambda s, c: norm(bp(noise(.7, s), 2200, 8200) * env(.7, .03, .45) * (1 + .25 * np.sin(2 * np.pi * 31 * T(.7)))), .42); LIB['purr'] = (lambda s, c: schnurr(s), .55); LIB['cat_scratch'] = (lambda s, c: kratz(s), .5); LIB['sneeze'] = (lambda s, c: hatschi(s), .75)
+for _a, _b in {'ball': 'ball_bounce', 'bell_small': 'bell_tiny', 'clock': 'clock_tick', 'crack': 'back_crack', 'eat': 'chew', 'heart_slow': 'heartbeat', 'laptop_close': 'r_k_bookclose', 'magic_up': 'magic_rise', 'paper_rip': 'paper_tear', 'paws': 'steps_soft', 'poof': 'snow_poof', 'shake_fur': 'shake_cloth', 'sunrise': 'sunrise_shine', 'swim': 'water_slosh', 'ting': 'ding_soft', 'tire_skid': 'skid', 'water_big': 'water_rush', 'wax_turn': 'leather', 'yay': 'kid_yay'}.items(): LIB[_a] = LIB[_b]
 def render2(cues, dur, breite=.3):
     out = np.zeros((2, int((dur + 3) * SR)))
     for i, c in enumerate(cues):
