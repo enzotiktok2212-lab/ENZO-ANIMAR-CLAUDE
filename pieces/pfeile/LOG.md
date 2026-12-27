@@ -1,2 +1,14 @@
-# pfeile — registro
-- 27-12-2026: referencia analizada y guion v1. Espera: aprobación y voz de ElevenLabs.
+# pfeile — LOG
+
+- [x] Análisis [x] Guion [x] Aprobación y voz (135,2 s) [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas [ ] Render [ ] Entrega
+
+## Mejoras respecto a `kreis` (mínimo 5)
+1. Lugar nuevo: castillo con patio en primavera, cerezos en flor y pétalos al viento; luz que va de la mañana al cielo tapado por flechas y a la tarde dorada.
+2. Diez mil arqueros y diez mil flechas instanciados de verdad (kreis llegaba a cientos).
+3. Flechas con física: vuelan, frenan en seco vibrando y dejan una onda de aire.
+4. Arco que se tensa con cuerda real y manos agarrando la cuerda.
+5. Taller con fuego, virutas, luna por la ventana y luz por las rendijas del suelo.
+6. Pistas del giro escondidas en la imagen: luz bajo las tablas, flecha de luna en la caja.
+
+## Registro
+- 27-12-2026: referencia analizada, guion v1, voz recibida (aprueba el guion) y sincronizada.
