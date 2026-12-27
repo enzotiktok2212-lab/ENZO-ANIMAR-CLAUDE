@@ -1,4 +1,4 @@
-// KREIS — la ciudad donde te pertenece todo lo que rodeas.
+// HÄLFTE — la ciudad mitad de cubos y mitad redonda.
 // Cielos: himmel.js · personajes: figur/gesicht/leben/leute · flor y gorros: blume.js · mundo: stadt.js, huegel.js, raeume.js (welt.js) · planos: src/p/*.js (armar.py los une en src/index.js)
 import { zone, zoneNull, Spur, bahnK, bahnP, FARB, ZT } from './ring.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex } from './engine.js';
@@ -6,7 +6,9 @@ import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import { macheFinn, macheEis, macheFeuer, macheBm, mcFinn, mcEis, mcFeuer, mcBm, mcNachbar, macheKeks, macheHuhn, setzHand } from './besetzung.js';
+import { TEX, mat as mcMat, LICHTM, B, PX, Bau, block, kiste, vox, inn, rng } from './mc.js';
+import { baueHimmelH, bauePlatz, baueWald, baueHuette, bauePrado, baueStube, bauePult, FPFAD, KISTEN_ as KISTEN } from './hwelt.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +59,7 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const ich = rolle('Finn', macheFinn), eis = rolle('Eis', macheEis), feu = rolle('Feuer', macheFeuer), bm = rolle('Bm', macheBm), mf = rolle('mFinn', mcFinn), me = rolle('mEis', mcEis), mfe = rolle('mFeuer', mcFeuer), mb = rolle('mBm', mcBm); const MV = Array.from({ length: +(QS.get('mv') ?? 13) }, (_, i) => rolle('V' + i, s => mcNachbar(s, i))); const NB = Array.from({ length: +(QS.get('nb') ?? 12) }, (_, i) => rolle('N' + i, s => { return macheNachbar(s, i); })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
@@ -69,7 +71,7 @@ const STAUB = Array.from({ length: 60 }, () => { const s = new THREE.Sprite(new 
 // polvo: sale en anillo y se frena
 function staub(L, p, t0, o = {}) { const t = L.lt - t0, D = o.dur ?? 1.1; if (t < 0 || t > D) return; const n = o.n ?? 12, s = o.s ?? 1; for (let i = 0; i < n && STN < 60; i++) { const q = STAUB[STN++], r = RNG(i * 7 + 3 + (o.seed ?? 0)); r(); const a = (i + r()) / n * 6.283, k = 1 - Math.exp(-t * 3.2), v = (o.r ?? 3) * (.6 + r() * .7); q.visible = true; q.position.set(p.x + Math.cos(a) * (v * k + (o.r0 ?? 0)), p.y + s * .3 + t * (o.up ?? .8) * (.4 + r()), p.z + Math.sin(a) * (v * k + (o.r0 ?? 0))); q.scale.setScalar(s * (.8 + r() * .7) * (.6 + t * 1.6)); q.material.opacity = (o.op ?? .55) * (1 - t / D) ** 1.4; q.material.rotation = r() * 6 + t * .6; q.material.color.setHex(o.col ?? 0xe6dccb); } }
 // partículas instanciadas: gotas, plumas, chispas
-const TROPF = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, metalness: 0, transparent: true, opacity: .86, envMapIntensity: 1.6 }), 1400); TROPF.frustumCulled = false; TROPF.userData.noAO = true; TROPF.castShadow = false; TROPF.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(TROPF); let TRN = 0; const _c = new THREE.Color();
+const TROPF = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 10, 8), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, metalness: 0, transparent: true, opacity: .86, envMapIntensity: 1.6 }), 1400); TROPF.frustumCulled = false; TROPF.userData.noAO = true; TROPF.castShadow = false; TROPF.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(TROPF); let TRN = 0;
 function tropfen(L, p, t0, o = {}) { const t = L.lt - t0, D = o.dur ?? 1.2; if (t < 0 || t > D) return; const n = o.n ?? 60; for (let i = 0; i < n && TRN < 1400; i++) { const r = RNG(i * 13 + 5 + (o.seed ?? 0)); r(); const a = r() * 6.283, v = (o.v ?? 7) * (.35 + r() * .75), up = (o.up ?? 9) * (.4 + r() * .7), g = o.g ?? 16, tt = t - r() * (o.streu ?? .08); if (tt < 0) continue; const y = p.y + up * tt - g * tt * tt / 2; if (o.boden != null && y < o.boden) continue; _o.position.set(p.x + Math.cos(a) * (v * tt + (o.r0 ?? 0)), y, p.z + Math.sin(a) * (v * tt + (o.r0 ?? 0))); const s = (o.s ?? .16) * (.4 + r() * .9) * clamp((D - t) / .25), vy = up - g * tt; _o.scale.set(s, s * (1 + Math.min(1.4, Math.abs(vy) * .06)), s); _o.rotation.set(0, 0, 0); _o.updateMatrix(); TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN, _c.setHex(o.col ?? 0xbfe6ff)); TRN++; } }
 // tarjetas pequeñas que giran y caen: plumas de almohada, cartas, hojas
 const FLUG = {}; const flugM = (k, w, h, draw, n) => { const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(w, h, 1, 3), new THREE.MeshStandardMaterial({ map: canvasTex(128, 128, draw), alphaTest: .4, side: THREE.DoubleSide, roughness: .8 }), n); { const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getY(i) / h + .5) * PI) * h * .12); m.geometry.computeVertexNormals(); } m.frustumCulled = false; m.castShadow = true; m.userData.noAO = true; m.visible = false; scene.add(m); FLUG[k] = { m, n, c: 0 }; };
