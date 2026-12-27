@@ -21,6 +21,11 @@ Antes de repartir el render, saca 3 fotogramas por plano **con AO y a tamaño co
 | bloques verdes o azules | un NaN en un píxel, que el brillo extiende | limpiar NaN antes del brillo (hecho en `engine.js`); `fallos.py` los busca |
 | rayas de luz en un interior | el sol se cuela por rendijas del techo | tapa invisible desde dentro |
 
+## Lado Minecraft (petición del usuario en `haelfte`: lo más parecido posible)
+- Texturas de 16×16 con filtro sin suavizar, bloque = 2,8 unidades, muñeco de 32 px (cabeza 8×8×8, tronco 8×12×4), capas en relieve de 1 px para gorro, pelo y ropa.
+- Lo que lo hace creíble: esquinas oscurecidas por vértice, nubes planas, antorchas con luz cálida real, nieve por capas y restos en cubitos al romper algo. Resplandor de las antorchas, mínimo.
+- Las texturas se dibujan en código; no se copian las del juego.
+
 ## Fallos de encuadre más repetidos
 - Cámara **dentro** de casa, coche, mesa o árbol: imagen negra o de un color. Comprueba también **5 fotogramas después de empezar y 5 antes de acabar** el plano.
 - Mano, pompón, zapato o brazo rozando el borde. Personaje debajo del subtítulo.

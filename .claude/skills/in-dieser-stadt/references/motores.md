@@ -28,7 +28,9 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |
 | rizos gigantes, cera, aceite, tsunami | `actual/src/haare.js`, `haarburg.js` | actual |
-| mundo de cubos (diseño propio) y su mitad redonda | `haelfte/block.js`, `rund.js` | actual |
+| **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
+| cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
+| primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |
