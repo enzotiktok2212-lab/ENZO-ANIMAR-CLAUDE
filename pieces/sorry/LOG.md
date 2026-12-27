@@ -7,3 +7,4 @@
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 27-12-2026: referencia analizada y guion v1. Espera aprobación y voz.
+- 27-12-2026, sobre la v1: «cambios en algunas escenas, parafraseo, otros momentos mejores y sin relleno». Hecha la v2. Espera aprobación y voz.

@@ -26,28 +26,28 @@ RPM esperado (estimado): medio-alto. A favor: regla + número, niño bueno, mons
 ## Se conserva (mismos hechos y giros, mismo orden)
 Lanzamiento diario, edificio arrancado, puntería, piedra especial al bolsillo, catapulta e instrumento, rugido con la boca cerrada, muro, ojo, agarrón, aguante, ayuda, última piedra, cabeza tapada, nombre, música.
 
-## Se cambia
-- Colina y pueblo de piedra → duna y pueblo pesquero del mar del Norte, a la hora dorada.
-- Escuela → faro; campana → sirena de niebla; mediodía → seis de la tarde.
-- Maestra, panadero, abuela y sartén → dentista, cura, abuelo campeón de bolos y bola dorada.
-- Piano → órgano de iglesia, que suena cuando él sopla; tirita → guisantes congelados; tortitas → salchichas; camioneta → grúa.
-- Sonrisa → «Sorry»; Smiley → Sorry. Travis → Ben y su madre.
-- Gigante propio, no simio: pescador enorme con barba de hierba de duna, chaleco de vela remendada, nido de gaviota en la cabeza. Monstruo propio, sin tentáculos: crustáceo de aguas profundas con garra.
+## v2 (27-12-2026): petición del usuario — más escenas cambiadas, paráfrasis, mejores momentos y sin relleno
+Mismos giros y mismo orden; la v1 está en el historial de git. Aquí manda la v2.
 
-## Ideas propias
-1. Contesta «Hauab»: creía de verdad que se llamaba «Lárgate».
-2. Llamarlo por su nombre es pedirle perdón.
-3. 100 tardes × 1.000 = 100.000 piedras «menos una»: la que falta en el muro es la del bolsillo.
-4. El abuelo que nunca falla «no le da» por primera vez, a propósito.
-5. «Cien tardes gritando lárgate, y se quedó.»
-6. Final circular: seguimos tirando, pero salchichas.
-7. Se explica por qué nadie vio el muro: nadie se atreve a ir a la playa.
+| Original | Nuestra escena |
+|---|---|
+| el gigante recoge las piedras | hace una **reverencia** cada tarde (misterio del gancho): creía que lo ayudábamos a construir |
+| escuela arrancada | faro partido como un palito salado |
+| lista de lanzadores | niños con piedras pequeñas, turistas a 2 € |
+| abuela que nunca falla; sartén | abuelo: «solo los cobardes fallan»; al final falla a propósito |
+| tira flojo desde el principio | fallaba a propósito cada tarde, hasta que lo pillan |
+| mira la sonrisa y la guarda | coge la piedra del revés; al final la mira del derecho |
+| los coches botan; todos vitorean | las campanas suenan solas; él se inclina aunque le duele |
+| ella se cae con el rugido | se le caen los guisantes; el gigante tiembla |
+| muerde el brazo; el muro se agrieta | la suelta de un tirón y tapa el agujero, en una sola frase |
+| suben listos para tirar | suben en pijama en plena noche |
+| se tapa la cabeza; abrazo al dedo | él se inclina y **toda la ciudad se inclina ante él** |
+| no sabe su nombre → Smiley | dice orgulloso «Hauab» → Sorry: llamarlo es pedir perdón |
+| tortitas, tirita y piano | salchichas a las seis, órgano soplado, reverencia final y aplausos |
 
-## Lo que frenaba en el original y qué hacemos
-| s | problema | cambio |
-|---|---|---|
-| 15–21 | cinco lanzadores con la misma frase | tres, y el último con siembra |
-| 70–78 | inventario y explicación del muro | «menos una» y la ironía de las piedras |
-| 139–170 | 30 s de epílogo sin tensión | más corto, con un pago en cada frase |
+Datos: piano → órgano; tirita → guisantes congelados; 100 tardes × 1.000 piedras, y falta una: la del bolsillo.
+Lugar: pueblo pesquero con duna, hora dorada → noche con luna.
+Gigante propio, no simio: pescador enorme con barba de hierba de duna, chaleco de vela remendada y un nido de gaviota en la cabeza. Monstruo propio: crustáceo de aguas profundas, sin tentáculos.
+Quitado: quién tira (lista), los vítores, las grietas, la explicación de por qué nadie va a la playa, el abrazo, los guisantes del final.
 
 Cuidado: golpes al gigante sin sangre; el agarrón, breve; el monstruo da respeto, no terror.

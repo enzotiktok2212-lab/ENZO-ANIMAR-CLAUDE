@@ -17,6 +17,7 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - Se cambian **situaciones, ejemplos, nombres, ciudad, edades, cifras, comidas, objetos, chistes, reparto, ropa y encuadres**. En `stern` el usuario pidió expresamente cambiar también las situaciones y no solo los datos.
 - **No inventes otra historia** (petición del usuario, `haelfte`, 27-12-2026): mismos hechos y mismos giros, en el mismo orden, parafraseados. Antes de escribir, busca qué frena la retención en el original (frases gemelas, inventarios, explicaciones repetidas, epílogo largo) y recórtalo; pon la causalidad donde empuja y un mini-hook antes de cada bloque.
 - Al menos una idea propia que mejore la historia: una pista sembrada, un final mejor (`hochzeit`: la abuela nota que la tarta se tambalea; `stern`: la niña lo mira a los ojos).
+- **Cambiar objetos y nombres no basta** (petición repetida: `stern`, `sorry`): los giros se quedan, pero la mayoría de las escenas se cuentan de otra manera. Haz la tabla «original → nuestra escena» antes de enseñar la v1. Lo mejor es un gesto propio que se repita y cambie de sentido (la reverencia de `sorry`).
 - Si el resultado se puede poner al lado del original y parece una traducción, falta trabajo (pasó con la v1 de `haelfte`).
 
 ## 3. Estructura
