@@ -1,6 +1,6 @@
 # pause – 50 Millionen sofort oder eine Fernbedienung, die die Zeit anhält (DE)
 
-Guion v1, 2026-12-27, pendiente de aprobar. Formato de dos opciones; idea nueva en la serie (nada de parar el tiempo antes).
+Guion v1, 2026-12-27, DESCARTADO por el usuario (quiere dos cantidades de dinero, cosas valiosas o algo estúpido que pueda dar más). Formato de dos opciones; idea nueva en la serie (nada de parar el tiempo antes).
 Sin «pro Sekunde», apuesta, «Deal», Bugatti/Lambo/Rolex/yate/villa ni el giro de «lee la regla» de `anfassen`.
 
 ## Guion (DE)
