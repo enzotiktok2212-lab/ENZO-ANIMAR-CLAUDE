@@ -1,0 +1,70 @@
+// ---------- ayudas y atrezo (0) ----------
+const HO = (c = 0xc08a52) => farbe('holz', c), WEI = lack(0xfdfaf2, .5), MET = lack(0xc8ced6, .22, .85), GOL = lack(0xf0c04a, .28, .8), DUN = lack(0x23262e, .45, .3);
+// ---------- ayudas de escena ----------
+const Q3 = (c, x, y, z) => { c.root.updateMatrixWorld(true); return c.head.localToWorld(V(x * c.hs, y * c.hs, z * c.hs)); }, B3 = (c, x, y, z) => { c.root.updateMatrixWorld(true); return c.brust.localToWorld(V(x, y, z)); };
+// caja alrededor de cabeza + flor
+const KB = (c, w = 2.2, h = 2.9, o = {}) => { const p = Q3(c, 0, 0, o.dz ?? -.2), s = c.spec.scale ?? 1, k = s * c.hs; return { x: p.x, y: p.y - (o.y ?? .1) * k, z: p.z, w: w * k, h: h * k, d: 1.5 * k }; };
+// sentarse: y = altura del asiento
+const sitz = (c, p, L, KK, o = {}) => { const s = c.spec.scale ?? 1; spielt(c, L, KK, { bahn: t => { const q = typeof p === 'function' ? p(t) : p; return { ry: 0, rx: 0, rz: 0, ...q, y: q.y - 1.5 * s }; }, ...o }); const a = c.hips.rotation.x, B = { haengt: [-PI / 2 + .06, PI / 2 - .06, 0], lang: [-PI / 2 + .02, .14, -.12], knie: [-2.0, 1.95, .05], eng: [-2.35, 2.35, 0] }[o.bein ?? 'haengt']; [c.lL, c.lR].forEach((l, i) => { const w = o.baumel ? Math.sin(L.T * 5 + i * PI) * .3 * o.baumel : 0; l.hp.rotation.set(B[0] - a, 0, (i ? -1 : 1) * (o.auf ?? .04) * -1); l.kn.rotation.set(B[1] + w, 0, 0); l.an.rotation.set(B[2], 0, 0); l.ze.rotation.set(0, 0, 0); }); return c; };
+function knie(c, k = 1) { const e = c.hips.rotation.x; for (const l of [c.lL, c.lR]) { l.hp.rotation.x = lerp(l.hp.rotation.x, -e + .02, k); l.kn.rotation.x = lerp(l.kn.rotation.x, PI / 2 + .02, k); l.an.rotation.x = lerp(l.an.rotation.x, .95, k); l.ze.rotation.x = lerp(l.ze.rotation.x, 0, k); } }
+// vecinos de verdad
+function volk(L, o = {}) { const n = o.n ?? 8, pr = o.pr ?? 4, dx = o.dx ?? 3.2, dz = o.dz ?? 3.3, z0 = o.z ?? 0, x0 = o.x ?? 0; const C = []; for (let i = 0; i < n; i++) { const c = NB[(i + (o.ab ?? 0)) % NB.length], r = Math.floor(i / pr), q = i % pr, s = c.spec.scale ?? 1; let x = x0 + (q - (pr - 1) / 2) * dx + (r % 2 ? .8 : -.4) + n1(i * 3.3, 5) * .3, z = z0 - r * dz + n1(i * 2.1, 6) * .35 + (s < .8 ? .7 : 0); const P = o.pos ? o.pos(i, x, z) : [x, z, 0]; if (!P) continue; const Kp = typeof o.K === 'function' ? o.K(i, c) : o.K ?? 'ruhe', dz_ = o.dazu ? t => o.dazu(i, t) : null; spiel(c, L.lt, Kp, { T: L.T, bahn: o.bahn ? o.bahn(i, P) : steh(P[0], P[1], P[2] ?? 0, P[3] ?? 0), dazu: dz_ }); const m = typeof o.M === 'function' ? o.M(i, c) : o.M ?? 'ruhig'; mimik(c, L.T, L.lt, m, { blick: o.blick ? (typeof o.blick === 'function' ? o.blick(i) : o.blick) : null }); if (o.nach) o.nach(i, c); C.push(c); } return C; }
+// gotas en la cara
+const schweiss = (T, c, k = 1, n = 3) => { const s = (c.spec.scale ?? 1) * c.hs; for (let i = 0; i < n; i++) { const u = (T * 1.1 + i * .37) % 1, a = (i - (n - 1) / 2) * .85, p = Q3(c, Math.sin(a) * .72, 1.0 - u * .72, Math.cos(a) * .74); _o.position.copy(p); const q = .1 * s * Math.sin(u * PI) * k; _o.scale.set(q, q * 1.5, q); _o.rotation.set(0, 0, 0); _o.updateMatrix(); if (TRN < 1400) { TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN, _c.setHex(0xbfe6ff)); TRN++; } } };
+// una lágrima que rueda por la mejilla (u 0–1)
+const traene = (c, u, s = 1, k = 1) => { if (u <= 0 || u >= 1) return; const p = Q3(c, s * (.26 + .1 * u), 0.60 - u * .40, .70 + .04 * Math.sin(u * 3)), q = .125 * (c.spec.scale ?? 1) * c.hs * Math.min(1, u * 5) * k; _o.position.copy(p); _o.rotation.set(0, 0, 0); _o.scale.set(q, q * (1.25 + u * .6), q * .8); _o.updateMatrix(); TROPF.setMatrixAt(TRN, _o.matrix); TROPF.setColorAt(TRN++, _c.setHex(0xaadfff)); };
+// luciérnagas / polvo de luz: puntos dorados aditivos
+const GLIM = (() => { const t = canvasTex(64, 64, (c, w) => { const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,236,180,.8)'); g.addColorStop(1, 'rgba(255,200,110,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); }); return Array.from({ length: 90 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); s.userData.noAO = true; ding(s); s.visible = false; return s; }); })(); let GLN = 0;
+const glimmer = (L, p, o = {}) => { const n = o.n ?? 30, B = o.box ?? [8, 5, 6]; if (GLN >= 90 || o.neu !== 0) GLN = 0; for (let i = 0; i < n && GLN < 90; i++) { const s = GLIM[GLN++], r = RNG(i * 17 + (o.seed ?? 3)); r(); const ph = r() * 9, up = ((L.T * (o.v ?? .5) * (.5 + r()) + r() * 9) % 1); s.visible = true; s.scale.setScalar((o.s ?? .16) * (.5 + r())); s.position.set(p.x + (r() - .5) * B[0] + Math.sin(L.T * .9 + ph) * .4, p.y + up * B[1], p.z + (r() - .5) * B[2] + Math.cos(L.T * .7 + ph) * .4); s.material.opacity = (o.op ?? .9) * Math.sin(up * PI) * (.55 + .45 * Math.sin(L.T * 4 + ph * 3)); s.material.color.setHex(o.col ?? 0xffe2a0); } };
+// haces de sol que entran por una ventana (láminas aditivas suaves)
+const HAZ = (() => { const m = new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,240,205,.0)'); g.addColorStop(.1, 'rgba(255,240,205,.62)'); g.addColorStop(1, 'rgba(255,226,170,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); const q = c.createLinearGradient(0, 0, w, 0); q.addColorStop(0, 'rgba(0,0,0,1)'); q.addColorStop(.25, 'rgba(0,0,0,0)'); q.addColorStop(.75, 'rgba(0,0,0,0)'); q.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = q; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }); return Array.from({ length: 3 }, () => { const e = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m.clone()); e.userData.noAO = true; ding(e); return e; }); })();
+const haz = (p, w, l, op = .3, T = 0) => { const d = SV.clone().negate(); HAZ.forEach((e, i) => { show(e, 0, 0, 0); const x = V(0, 0, 0).crossVectors(d, V(0, .02, 1)).normalize().applyAxisAngle(d, (i - 1) * .85), y = d.clone().negate(), z = V(0, 0, 0).crossVectors(x, y); e.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); e.position.copy(p.isVector3 ? p : V(...p)).addScaledVector(d, l / 2); e.scale.set(w, l, 1); e.material.opacity = op * (.85 + .15 * Math.sin(T * .8 + i)); }); };
+// recuerdo: borde cálido difuminado
+const erin = (k = 1, col = '255,244,220') => FX2D.push(c => { const g = c.createRadialGradient(W / 2, H * .46, W * .5, W / 2, H * .46, W * 1.02); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},${.8 * k})`); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+// notas musicales de silbido
+const noten = (T, p, s = 1, n = 3, sd = 0) => { const q = proj(p); FX2D.push(c => { for (let i = 0; i < n; i++) { const u = (T * .8 + i / n + sd) % 1; c.save(); c.translate(q[0] + (Math.sin(u * 6 + i) * 24 + u * 60) * s, q[1] - u * 170 * s); c.rotate(Math.sin(u * 7) * .25); c.globalAlpha = Math.sin(u * PI) ** .6; c.font = `700 ${70 * s}px Cap`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 12 * s; c.strokeStyle = '#2a1c50'; c.strokeText(['♪', '♫'][i % 2], 0, 0); c.fillStyle = '#fff'; c.fillText(['♪', '♫'][i % 2], 0, 0); c.restore(); } }); };
+// tres rayitas de sorpresa / gotitas junto a la cabeza
+const blitz = (c_, k, s = 1, col = '#fff') => { if (k <= 0 || k >= .8) return; const p = proj(Q3(c_, 0, 1.45, 0)); FX2D.push(c => { c.save(); c.translate(p[0], p[1]); c.lineCap = 'round'; for (let i = -2; i <= 2; i++) { const a = i * .42, r0 = (90 + 60 * easeOut(k)) * s, r1 = r0 + 70 * s * (1 - k); for (const [w, q] of [[26, '#1a1230'], [13, col]]) { c.lineWidth = w * s; c.strokeStyle = q; c.beginPath(); c.moveTo(Math.sin(a) * r0, -Math.cos(a) * r0); c.lineTo(Math.sin(a) * r1, -Math.cos(a) * r1); c.stroke(); } } c.restore(); }); };
+// bocadillo con dibujo
+const denk = (T, x, y, hx, hy, k, draw, s = 1) => { if (k <= 0) return; FX2D.push(c => { const q = spring(clamp(k) * 1.6) * s; c.save(); for (let i = 0; i < 3; i++) { const u = .3 + i * .22, r = (13 + i * 8) * q; c.beginPath(); c.arc(lerp(hx, x, u), lerp(hy, y, u) + Math.sin(T * 4 + i) * 4, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#27365e'; c.stroke(); } c.translate(x, y + Math.sin(T * 2.4) * 6); c.scale(q, q); const P = [[0, 0, 150], [-130, 20, 100], [130, 20, 104], [-70, -70, 104], [76, -66, 108], [-60, 78, 100], [70, 78, 98]]; for (const [m, f] of [[14, '#27365e'], [0, '#fff']]) { c.fillStyle = f; for (const [a, b, r] of P) { c.beginPath(); c.ellipse(a, b, r + m, r * .88 + m, 0, 0, 7); c.fill(); } } draw(c); c.restore(); }); };
+const herz2 = (c, x, y, r, f = '#ff4a5e', a = 1) => { c.save(); c.translate(x, y); c.globalAlpha *= a; herzP(c, r); c.fillStyle = f; c.fill(); c.lineWidth = r * .16; c.strokeStyle = '#fff'; c.stroke(); c.restore(); };
+const backOutE = k => { const c = 1.9; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+// tumbado boca arriba: cabeza en −z, z = altura de la coronilla
+const liegt = (c, x, y, zk, L, K, o = {}) => { const s = c.spec.scale ?? 1; return spielt(c, L, K, { bahn: () => ({ x, y, z: zk + 5.5 * s, ry: 0, rx: -PI / 2 + (o.auf ?? .08), rz: o.rz ?? 0 }), ...o }); };
+const kn1 = (T, i) => n1(T, i);
+// cartel sobre poste: panel con textura propia
+const poster = (t, w, h, bg, fg, o = {}) => ding((() => { const g = G(null); for (const s of w > 5 ? [-1, 1] : [0]) K(g, .34, o.p ?? 4, .34, HO(o.pc ?? 0x8a5a34), s * w * .36, (o.p ?? 4) / 2, -.2, .06); K(g, w + .3, h + .3, .2, o.rm ?? HO(0x8a5a34), 0, (o.p ?? 4) + h / 2 - .3, 0, .08); bild(g, w, h, Math.round(w * 110), Math.round(h * 110), typeof t === 'function' ? t : tafel(t, bg, fg, 'Lilita', o), 0, (o.p ?? 4) + h / 2 - .3, .12); g.name = 'Schild'; return g; })());
+const GLASS = (L, p, t0) => tropfen(L, p, t0, { n: 60, v: 5, up: 5, s: .22, col: 0xd8f4ff, dur: 1 });
+const hoch2 = (T, i = 0) => Math.abs(Math.sin(T * 9 + i));
+const badge2 = (L, art, t, y, t0, o = {}) => badge(art, t, W / 2, H * y, clamp((L.lt - t0) / .2), o);
+// caja de pies de un personaje (planos de zapatos)
+const FUSS = (c, w = 3.2, h = 2.3, o = {}) => ({ x: c.root.position.x + (o.x ?? 0), y: 0, z: c.root.position.z + (o.z ?? 0), w, h, d: 1.6 });
+const MI = (c, L, K, o) => mimik(c, L.T, L.lt, K, o);
+const spricht = (c, L, K, o = {}) => mimik(c, L.T, L.lt, K, { rede: true, ...o });
+const red = (L, k = 1) => t => reden(L.t0 + t, k);
+// temblor de rodillas/miedo
+const zitt = (T, k = 1) => ({ crouch: .22 + .05 * Math.sin(T * 41) * k, side: .015 * Math.sin(T * 37) * k, headZ: .02 * Math.sin(T * 44) * k });
+
+// ---------- Kerzen: ayudas propias ----------
+const S_ = (a, b, t) => easeInOut(clamp((t - a) / (b - a)));
+// camino en línea recta para Mio: {x, z, ry, v, run, ab, bis}
+const lauf = (o = {}) => t => { const v = o.v ?? 3, a = o.ab ?? 0, b = o.bis ?? 1e9, d = v * clamp(t - a, 0, b - a) + (o.d0 ?? 0), steht_ = t < a || t > b; const p = gang(d, { run: o.run }); return { x: (o.x ?? 0) + Math.sin(o.ry ?? 0) * (d - (o.d0 ?? 0)), z: (o.z ?? 0) + Math.cos(o.ry ?? 0) * (d - (o.d0 ?? 0)), y: o.y ?? 0, ry: o.ry ?? 0, p, k: steht_ ? 1 - clamp((t < a ? a - t : t - b) / .2) : 1 }; };
+// objeto que cae desde p con velocidad v; rebota en boden
+const fallt = (t, p, v, o = {}) => { const g = o.g ?? 26, B = o.boden ?? 0; if (t <= 0) return [...p]; let y = p[1] + v[1] * t - g * t * t / 2, tt = t; const t0 = (v[1] + Math.sqrt(Math.max(0, v[1] * v[1] + 2 * g * (p[1] - B)))) / g; if (t > t0) { const u = t - t0, vb = (g * t0 - v[1]) * (o.e ?? .32), d1 = 2 * vb / g; y = u < d1 ? B + vb * u - g * u * u / 2 : B; tt = t0 + Math.min(u, .5) * (o.r ?? .55); } return [p[0] + v[0] * tt, y, p[2] + v[2] * tt]; };
+const band_ = (o = {}) => { an(ARM, o.p ?? mio.maul, 0, o.y ?? -.02, o.z ?? .06, [o.rx ?? .12, 0, 0], o.s ?? 1.0); return ARM; };
+const ballMaul = () => an(BALL, mio.maul, 0, -.12, .26, [0, 0, 0], .95);
+const rollt = (x, z, d, ry = 0, y = .46) => { show(BALL, x, y, z, ry); BALL.userData.q.rotation.set(d / .46, .4, .3); return BALL; };
+// siete llamas-alma en arco sobre un punto: k(i) 0–1
+const seelen = (T, p, k, o = {}) => { const n = o.n ?? 7, R = o.r ?? 2.0; for (let i = 0; i < n; i++) { const q = k(i); if (q <= 0) continue; const a = lerp(-1.15, 1.15, n > 1 ? i / (n - 1) : .5) * (o.a ?? 1), y = Math.cos(a) * R, x = Math.sin(a) * R * 1.05; const g = o.gr ?? 1, w = o.quer ?? 0; kerze(p.x + x * Math.cos(w), p.y + y - .2 + Math.sin(T * 2 + i) * .05 - (1 - spring(q)) * .5, p.z - x * Math.sin(w), { r: .15 * g * spring(q), h: .5 * g * spring(q), col: 0xffa030, an: 1, fs: .34 * g * q, seed: i, dl: .1 }); } };
+const zahl = (L, t, y = .2, t0 = .05, art = 'gelb', o = {}) => badge2(L, art, t, y, t0, o);
+// alter: etiqueta de edad sobre una cabeza
+const alterS = (c, txt, k, col = '#20408f', dy = 1.9, sc = .78) => { const p = proj(Q3(c, 0, dy, 0)); badge('schild', txt, clamp(p[0], W * .2, W * .8), Math.max(H * .11, p[1]), k, { sc, col }); };
+const wolk = (L, p, t0, o = {}) => staub(L, p, t0, { n: 16, s: 1.5, r: 2.4, up: 1.6, dur: .55, op: .95, col: 0xffffff, ...o });
+const regenFenster = (T, k = 1) => { RSCH.visible = true; RSCH.material.opacity = .85 * k; RSCH.material.map.offset.y = T * .11; };
+const knieT = (L, ab = 0, d = .35) => { const k = S_(ab, ab + d, L.lt); return k; };
+
+// arrodillarse: k 0–1 (se llama después de actuar); knieY = lo que baja el cuerpo
+const kniet = (c, x, z, ry, L, K, o = {}) => { const s = c.spec.scale ?? 1, k = o.k ?? 1; spielt(c, L, K, { bahn: () => ({ x, y: (o.y ?? 0) - .56 * s * k, z, ry }), ...o }); knie(c, k); return c; };
+const schneid = (c, x, y, z, ry, L, K, o = {}) => sitz(c, { x, y, z, ry }, L, K, { bein: 'knie', auf: .55, ...o }); // sentado en el suelo
+const traenen = (c, L, t0 = 0, n = 3, d = .9) => { for (let i = 0; i < n; i++) for (const s of [-1, 1]) traene(c, (L.lt - t0 - i * d / n * 1.4 - (s > 0 ? .2 : 0)) / d, s); };
+const inBett = (L, K, o = {}) => { liegt(emilP, -2.2, 2.95, -5.0, L, K, { auf: .2, ...o }); bettd(-2.2, 3.02, -.95); };
