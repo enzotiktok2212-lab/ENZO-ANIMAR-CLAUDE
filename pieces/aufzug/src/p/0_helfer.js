@@ -39,18 +39,6 @@ const KISTE = ding((() => { const g = G(null), h = HO(0xc8894a); for (const y of
 const GLASS = (L, p, t0) => tropfen(L, p, t0, { n: 60, v: 5, up: 5, s: .22, col: 0xd8f4ff, dur: 1 });
 const hoch2 = (T, i = 0) => Math.abs(Math.sin(T * 9 + i));
 const badge2 = (L, art, t, y, t0, o = {}) => badge(art, t, W / 2, H * y, clamp((L.lt - t0) / .2), o);
-// ---------- kreis: correr por un camino, chispas del talón, encogerse, etc. ----------
-// laeuft(c, L, camino, s0, v, {pose, neig, ph, ab}): corre por el camino a v; se inclina hacia dentro de la curva
-const laeuft = (c, L, fn, s0, v, o = {}) => spielt(c, L, o.K ?? {}, { ...o, bahn: t => { const s = Math.min(s0 + v * t, o.bis ?? 1e9), [x, z] = fn(s), r0 = fn.ry(s - .4), r1 = fn.ry(s + .4), kr = Math.atan2(Math.sin(r1 - r0), Math.cos(r1 - r0)) / .8, p = schritt(s / (c.spec.scale ?? 1), { run: 1, ph: o.ph ?? 0 }); p.lean = .36; p.headX = -.26 + (p.headX + .16); p.aLe += .15; p.aRe += .15; return { x, y: 0, z, ry: fn.ry(s) + (o.dreh ?? 0), rz: -clamp(kr * v * .10, -.32, .32) * (o.neig ?? 1), p: { ...p, ...(typeof o.p === 'function' ? o.p(t, p) : o.p ?? {}) }, v, d: s }; } });
-// chispas: nacen en la punta de la línea y salen hacia atrás y arriba (sin estado)
-const FUNK = (() => { const m = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.5, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false }), 160); m.frustumCulled = false; m.userData.noAO = true; m.castShadow = false; m.name = 'FUNKEN'; m.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(m); DINGE.push(m); return m; })(); let FKN = 0, FKT = -1;
-const FKF = { rot: [2.2, 1.0, .3], gold: [1.7, 1.0, .28], gruen: [.6, 1.6, .5], blau: [.5, 1.1, 1.8], pink: [1.7, .5, 1.0], lila: [1.1, .5, 1.8] };
-const funken = (fn, s, v, col, o = {}) => { if (FKT !== NOWT + FKN * 0 || !FUNK.visible) { FKN = 0; FKT = NOWT; } FUNK.visible = true; const T = NOWT, n = o.n ?? 46, D = .5; for (let i = 0; i < n && FKN < 160; i++) { const k = Math.floor(T / D + i / n), a = (T / D + i / n - k) * D, h = q => { const x = Math.sin(i * 91.7 + k * 13.1 + q * 47.3) * 43758.5; return x - Math.floor(x); }, sb = s - v * a; if (sb < (o.von ?? 0)) continue; const [x, z] = fn(Math.max(0, sb)), ry = fn.ry(Math.max(0, sb)), sp = (h(1) - .5) * 5, up = 2 + h(2) * 4.5, bk = v * (.35 + h(3) * .3); _o.position.set(x + Math.sin(ry) * bk * a + Math.cos(ry) * sp * a, Math.max(.08, .15 + up * a - 9 * a * a), z + Math.cos(ry) * bk * a - Math.sin(ry) * sp * a); _o.rotation.set(T * 9 + i, T * 7, i); _o.scale.setScalar((o.s ?? .2) * (.4 + h(4) * .9) * (1 - a / D)); _o.updateMatrix(); FUNK.setMatrixAt(FKN, _o.matrix); const c = FKF[col], w = .5 + h(5) * .7; FUNK.setColorAt(FKN++, _c.setRGB(c[0] * w, c[1] * w, c[2] * w)); } FUNK.count = FKN; FUNK.instanceMatrix.needsUpdate = true; FUNK.instanceColor.needsUpdate = true; };
-// lauf + línea + chispas de una vez
-const LSP = { rot: SPR, gold: SPG };
-const rennt = (c, L, fn, s0, v, col, o = {}) => { laeuft(c, L, fn, s0, v, o); const s = Math.min(s0 + v * L.lt, o.bis ?? 1e9); linie(o.sp ?? LSP[col] ?? SPS, fn, { bis: s, col, b: o.b ?? 1.5, h: o.h ?? 1.0, flamme: o.fl ?? 1.7, licht: o.licht, von: o.von, ...(o.li ?? {}) }); if (o.fk !== 0) funken(fn, s, v, col, o); return s; };
-// calabazas sueltas (para la historia de la calabaza dorada y otras)
-const KUER = [[1.5, 0xf07a18], [.8, 0xf49a28], [.55, 0xe8641a]].map(([s, c]) => ding((() => { const g = G(null); MS_.kuerbis(g, 0, 0, 0, s, c); g.name = 'Kuerbis'; return g; })()));
 // caja de pies de un personaje (planos de zapatos)
 const FUSS = (c, w = 3.2, h = 2.3, o = {}) => ({ x: c.root.position.x + (o.x ?? 0), y: 0, z: c.root.position.z + (o.z ?? 0), w, h, d: 1.6 });
 const MI = (c, L, K, o) => mimik(c, L.T, L.lt, K, o);
@@ -58,4 +46,19 @@ const spricht = (c, L, K, o = {}) => mimik(c, L.T, L.lt, K, { rede: true, ...o }
 const red = (L, k = 1) => t => reden(L.t0 + t, k);
 // temblor de rodillas/miedo
 const zitt = (T, k = 1) => ({ crouch: .22 + .05 * Math.sin(T * 41) * k, side: .015 * Math.sin(T * 37) * k, headZ: .02 * Math.sin(T * 44) * k });
-const strecke = (x0, z0, x1, z1) => bahnP([[x0, z0], [x1, z1]], false);
+
+// ---------- «Aufzug»: ayudas ----------
+// cocina: wg(0|1, 'tag'|'gold'|'abend'|'nacht'|'morgen', {lift: {y, …}, kal: ['NOVEMBER', 20], uhr: [h, m], x: true (mesa)})
+const mitte = () => ANS.q < 0 ? [H * .115, H * .30] : ANS.q === 0 ? [H * .115, SPL] : [SPL + 60, H];
+// etiqueta de año fija (arriba a la izquierda de su mitad)
+const jahr = (n, o = {}) => { const top = o.y ?? (ANS.q === 1 ? SPL + 74 : 232), k = o.k ?? 1, s = (o.s ?? 1) * spring(clamp(k) * 1.6), x = o.x ?? 176; FX2D.push(c => { if (s <= .01) return; c.save(); c.translate(x, top); c.scale(s, s); c.rotate(o.rot ?? -.03); c.font = '400 84px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; const [a, b, d] = n < 2026 ? ['#fff0a0', '#ffab1c', '#4a1c00'] : ['#d8f8ff', '#2aa4f4', '#04203f']; c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 14; c.shadowOffsetY = 7; c.lineWidth = 22; c.strokeStyle = d; c.strokeText(n, 0, 0); c.shadowColor = 'transparent'; const g = c.createLinearGradient(0, -40, 0, 40); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillText(n, 0, 0); c.restore(); }); };
+// oscurece solo la mitad actual (o todo si no hay mitades)
+const dunkel = (k, col = '4,6,18') => { const a = ANS.a, b = ANS.b; if (k > 0) FX2D.push(c => { c.fillStyle = `rgba(${col},${k})`; c.fillRect(0, a, W, b - a); }); };
+const LS = { v: [null, null] };
+const LIFTY = (j, y) => WGS[j].LI.C.getWorldPosition(V(0, 0, 0)).setY(y ?? WGS[j].LI.C.position.y);
+// objeto en la mano: posición de la palma en el mundo
+const palma = (c, s = 'R', y = -.42, z = .2) => { const A = s === 'L' ? c.aL : c.aR; c.root.updateMatrixWorld(true); return A.hand.localToWorld(V(0, y, z)); };
+const inHand = (o, c, s = 'R', x = 0, y = -.4, z = .3, r = [0, 0, 0], sc = 1) => an(o, (s === 'L' ? c.aL : c.aR).hand, x, y, z, r, sc);
+// objeto sujeto con las dos manos delante del pecho
+const beide = (c, o, x = 0, y = .35, z = 1.25, b = .8, r = [0, 0, 0], sc = 1) => { an(o, c.brust, x, y, z, r, sc); greif(c, 'L', B3(c, x - b, y, z - .05), { f: 'greif' }); greif(c, 'R', B3(c, x + b, y, z - .05), { f: 'greif' }); };
+const inLift = (j, o, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => an(o, WGS[j].LI.IN, x, y, z, r, s);

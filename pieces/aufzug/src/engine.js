@@ -93,17 +93,17 @@ export class StrahlPass extends Pass { constructor(w, h) { super(); const o = { 
   this.m3 = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, s: { value: null }, k: { value: 0 }, tint: { value: this.u.tint }, q: { value: new THREE.Vector2(4 / w, 4 / h) } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t,s; uniform float k; uniform vec3 tint; uniform vec2 q; varying vec2 vUv; void main(){ vec3 r=vec3(0.); for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) r+=texture2D(s,vUv+vec2(float(i),float(j))*q).rgb; r/=9.; vec4 c=texture2D(t,vUv); vec3 a=r*tint*k; gl_FragColor=vec4(c.rgb+a*(1.-.55*clamp(c.rgb,0.,1.)),c.a); }' }); this.fs = new FullScreenQuad(this.m1); }
   setSize(w, h) { this.a.setSize(w >> 2, h >> 2); this.b.setSize(w >> 2, h >> 2); this.m3.uniforms.q.value.set(4 / w, 4 / h); }
   render(r, wb, rb) { this.m1.uniforms.t.value = rb.texture; this.m1.uniforms.th.value = this.u.th; this.m1.uniforms.w.value = this.u.w; this.fs.material = this.m1; r.setRenderTarget(this.a); this.fs.render(r); this.m2.uniforms.t.value = this.a.texture; this.fs.material = this.m2; r.setRenderTarget(this.b); this.fs.render(r); this.m3.uniforms.t.value = rb.texture; this.m3.uniforms.s.value = this.b.texture; this.m3.uniforms.k.value = this.u.k; this.fs.material = this.m3; r.setRenderTarget(this.renderToScreen ? null : wb); this.fs.render(r); } }
-export function makeComposer(renderer, scene, camera) {
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('ms') ?? 0) }));
+export function makeComposer(renderer, scene, camera, W_ = W, H_ = H) {
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W_, H_, { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('ms') ?? 0) }));
   const rp = new RenderPass(scene, camera); composer.addPass(rp);
-  const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = 1.0; ao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 1.6, scale: 1.5, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); composer.addPass(ao);
+  const ao = new GTAOPass(scene, camera, W_, H_); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = 1.0; ao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 1.6, scale: 1.5, samples: 12 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); composer.addPass(ao);
   // limpia píxeles inválidos (NaN/infinito) antes del desenfoque y el resplandor: si no, uno solo tiñe un bloque entero de verde o azul
   composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; float s(float x){ return isnan(x) ? 0. : (isinf(x) ? 100. : clamp(x, 0., 100.)); } void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(s(c.r), s(c.g), s(c.b), 1.); }' }));
-  const rays = new StrahlPass(W, H); composer.addPass(rays);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.6, 0.78); composer.addPass(bloom);
+  const rays = new StrahlPass(W_, H_); composer.addPass(rays);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W_ / 2, H_ / 2), 0.45, 0.6, 0.78); composer.addPass(bloom);
   composer.addPass(new OutputPass());
-  if (new URLSearchParams(location.search).get('smaa') !== '0' && +(new URLSearchParams(location.search).get('ms') ?? 0) === 0) composer.addPass(new SMAAPass(W, H));
-  const grade = new ShaderPass(GradeShader); composer.addPass(grade);
+  if (new URLSearchParams(location.search).get('smaa') !== '0' && +(new URLSearchParams(location.search).get('ms') ?? 0) === 0) composer.addPass(new SMAAPass(W_, H_));
+  const grade = new ShaderPass(GradeShader); grade.uniforms.px.value.set(1 / W_, 1 / H_); composer.addPass(grade);
   return { composer, bloom, grade, rp, ao, rays };
 }
 
