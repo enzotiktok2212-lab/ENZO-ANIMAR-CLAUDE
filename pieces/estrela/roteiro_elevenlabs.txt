@@ -1,29 +1,26 @@
 [excited] Nesta cidade, se você salva a vida de alguém, esquece no mesmo segundo. Só quem foi salvo lembra.
-[mischievously] O nosso bombeiro já salvou vinte e três pessoas. Ele acha que é péssimo no trabalho.
-A nossa médica ganha um pudim todo santo dia. E não faz ideia do porquê.
-E o meu avô salvou uma capivara. Ele não lembra. A capivara lembra.
-[cheerfully] Por isso, quando você salva alguém, a cidade coloca uma estrela dourada na sua porta. E o que eu mais queria na vida era uma estrela dourada.
-Então eu treinava na minha irmãzinha, a Lia. Salvei ela de uma barata. Salvei ela de um pão de queijo. [shouting] “Rafa, me põe no chão!” [disappointed] Não valeu.
-[nervous] Até que, num verão, a gente foi pra lagoa. E o trapiche quebrou.
-[softly] Eu não lembro de muita coisa. Só da água gelada. E dela gritando o meu nome: [shouting] “Rafa!” [softly] E da mão dela, segurando a minha com toda a força.
-[amazed] Na manhã seguinte, tinha uma estrela dourada na porta do nosso quarto. A minha irmãzinha tinha me salvado!
-[happy] Fiquei tão orgulhoso! A cidade inteira trouxe flores. E eu falei: “Entrega pra ela! A heroína é ela!”
-[mischievously] Ela pegou a minha capa e usava todo dia. Eu nem liguei. Ela mereceu. E a minha mãe nunca mais brigou comigo. Achei ótimo.
-[softly] E todo verão, a Lia voltava na lagoa, encostava a mão na água e falava: “Obrigada, Rafa.”
-[cheerfully] Eu sempre ria. “Boba. Foi você que me salvou.”
-Todo verão, ela voltava mais alta. Acho que herói cresce mais rápido.
-[excited] Aí, neste verão, ela se virou e chamou o meu nome: “Rafa, vem cá!” “Tô aqui!” E eu corri pra ela o mais rápido que eu pude.
+[mischievously] Por isso, o nosso bombeiro, que já salvou vinte e três pessoas, acha que é péssimo no trabalho.
+E o meu avô não faz ideia de por que uma capivara dorme na cama dele. Ele salvou ela. Ele esqueceu. Ela não.
+[cheerfully] Então, pra ninguém ficar sem saber, a cidade coloca uma estrela dourada na porta de quem salvou. [mischievously] Só que aí teve gente jogando a sogra na piscina, só pra salvar depois. Não vale.
+[cheerfully] Eu queria tanto uma estrela que treinava na minha irmãzinha, a Lia. Salvei ela de uma barata. Salvei ela até de um pão de queijo. [shouting] “Rafa, me põe no chão!” [disappointed] Também não valeu.
+[nervous] Mas aí, num verão, na lagoa, o trapiche quebrou.
+[softly] Eu só lembro da água gelada, dela gritando [shouting] “Rafa!”, [softly] e da mão dela apertando a minha.
+[amazed] E, na manhã seguinte, a estrela estava na nossa porta. Só que não era minha. A minha irmãzinha de seis anos tinha me salvado!
+[happy] A cidade inteira trouxe flores. E eu falei: “Entrega pra ela! A heroína é ela!”
+[mysteriously] Mas, depois daquele dia, a cidade ficou estranha. A minha mãe nunca mais brigou comigo. Ninguém mais me dava bom dia. Só a capivara ainda olhava pra mim.
+[softly] E, todo verão, a Lia voltava na lagoa, encostava a mão na água e falava: “Obrigada, Rafa.” [cheerfully] E eu ria: “Boba, foi você que me salvou!”
+[mischievously] Num verão, ela voltou mais alta. No outro, de batom. No outro, de vestido de noiva! [confused] E o meu tênis ainda servia.
+[excited] Até que, neste verão, ela gritou: “Rafa, vem cá!” Então eu corri pra ela o mais rápido que eu pude.
 [slowly] E uma menininha passou correndo… por dentro de mim.
 [curious] “Mãe, por que o meu nome tá na estrela?”
 [softly] “Porque primeiro era o nome dele.”
-[shocked] Eu nunca tinha lido o nome naquela estrela. Era o meu.
-[curious] “Ele sabe o que ele fez?”
-[sad] “Não. Herói esquece. Por isso, a gente conta pra ele todo ano.”
+[shocked] Eu nunca tinha lido aquela estrela. Era o meu nome.
+[curious] “E ele sabe o que ele fez?” [sad] “Não. Herói esquece. Por isso, a gente conta pra ele todo ano.”
 [whispers] E aí eu lembrei.
-[urgent] Quem caiu na água foi ela. Eu pulei atrás. Empurrei ela pra cima do trapiche. E ela agarrou a minha mão. E não soltava.
+[urgent] Quem caiu na água foi ela. Então eu pulei atrás e empurrei ela pra cima do trapiche. Só que ela agarrou a minha mão e não soltava.
 [crying] “Desculpa, Rafa. Desculpa por eu ter soltado.”
-[emotional] Esse tempo todo, eu achava que ela tinha me salvado. E ela achava que tinha me soltado. Nós dois estávamos errados.
-[slowly] As tábuas estavam quebrando embaixo dela também. Então quem soltou… fui eu.
-[softly] Tudo que eu queria na vida era uma estrela dourada. Eu já tinha ganhado. Só tinha esquecido.
-[happy] A menininha encostou a mão na água: “Obrigada por salvar a minha mãe, tio Rafa.”
-[emotional] E, dessa vez, eu não ri. Eu falei: [softly] “De nada.”
+[emotional] Esse tempo todo, ela achava que tinha me soltado. Mas não foi ela. [slowly] As tábuas estavam quebrando embaixo dela também. Por isso, quem soltou… fui eu.
+[softly] Tudo que eu queria era uma estrela dourada. E eu já tinha ganhado. Só tinha esquecido.
+[happy] Aí a menininha encostou a mão na água: “Obrigada por salvar a minha mãe, tio Rafa.”
+[emotional] E, dessa vez, eu não ri. Eu falei: “De nada.”
+[whispers] E ela arregalou os olhos: [amazed] “Mãe… ele respondeu.”
