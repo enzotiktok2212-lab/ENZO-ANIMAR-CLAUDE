@@ -72,3 +72,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 
 ## Parámetros de la página
 `?ss=1.5` supermuestreo (por defecto) · `?ss=1&ao=0` rápido para revisar · `?sm=2048` sombras más ligeras.
+
+## Lecciones de `waechter` (27-12-2026)
+- **Estado que se queda pegado entre planos**: transparencias (`alpha`), materiales cambiados y `rotation.order` hay que devolverlos en `weltNull` (lista `NULLF`). `ordenq.mjs` lo caza: tiene que salir sin ninguna línea «P».
+- **Objetos en la mano**: `halt()` (de pie) y `haelt()` (papel con las dos manos); con las manos a mano salen al revés o tapan las letras.
+- **Postes que tapan la cámara** cuando viaja: 3 fotogramas por plano no bastan. Después del render, `python3 saltos.py`; se arregla con `camera.near = 4` en ese plano (se repone solo).
+- Mesas, sillas y vallas delante del personaje: esconderlas en ese plano (`ST.TI.visible = false`, `ZAUN = 0`).
+- `hijo.sh` monta `src/index.js` él solo (no está en git). Prueba antes en un clon limpio con `PRUEBA=1`.
+- Si otra conversación está renderizando, sus hijas ocupan el cupo: las nuevas se crean pero no arrancan. Se reintenta con un mensaje corto a cada una.
