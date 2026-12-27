@@ -7,7 +7,7 @@ const PI = Math.PI, LA = .44, LB = .44;
 // y altura del cuerpo · px cabeceo (+ hocico abajo) · rz balanceo · yo giro del pecho · yi giro de la cadera · hd cuello abajo · kx ky kz cabeza (absoluta)
 // v? h? pies [x,y,z] (l/r) · vp cabeceo de la mano · s0 base de cola (+ arriba) · s1 rizo · sy rizo lateral · sw vaivén · sf frecuencia
 // oh orejas (1 arriba, 0 caídas, −1 pegadas) · auf párpados · lw pena (+) / enfado (−) · pu pupila · mu boca abierta · la sonrisa
-const N = { y: 1.04, px: 0, rz: 0, yo: 0, yi: 0, hd: 0, hz: 0, kx: 0, ky: 0, kz: 0, vlx: -.3, vly: .1, vlz: .62, vrx: .3, vry: .1, vrz: .62, hlx: -.32, hly: .1, hlz: -.6, hrx: .32, hry: .1, hrz: -.6, vpl: 0, vpr: 0, s0: .95, s1: .16, sy: 0, sw: .22, sf: 1.6, oh: 1, auf: 1, lw: 0, pu: 1, bx: 0, by: 0, mu: 0, la: .4, sy_: 1 };
+const N = { y: 1.04, px: 0, rz: 0, yo: 0, yi: 0, hd: 0, hz: 0, kx: 0, ky: 0, kz: 0, vlx: -.3, vly: .1, vlz: .62, vrx: .3, vry: .1, vrz: .62, hlx: -.32, hly: .1, hlz: -.6, hrx: .32, hry: .1, hrz: -.6, vpl: 0, vpr: 0, s0: .95, s1: .16, sy: 0, sw: .22, sf: 1.6, oh: 1, auf: 1.08, lw: .2, pu: 1.12, bx: 0, by: 0, mu: 0, la: .4, sy_: 1 };
 export const KP = {
   steh: {}, stolz: { kx: -.22, s0: 1.35, s1: .05, auf: .72, la: .9, y: 1.1, vlz: .55, vrz: .74 },
   sitz: { y: .8, px: -.62, vlx: -.2, vrx: .2, vlz: .62, vrz: .62, hlz: .02, hrz: .02, hlx: -.42, hrx: .42, s0: -.05, s1: .02, sy: .26, sw: .1 },
