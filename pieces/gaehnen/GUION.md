@@ -1,6 +1,6 @@
 # gaehnen – 100 Millionen sofort oder 1 Cent für jedes Gähnen auf der Welt (DE)
 
-Guion v1, 2026-12-27, pendiente de aprobar. Pedido del usuario: dos cantidades de dinero, cosas valiosas o algo estúpido que pueda dar más.
+Guion v1, 2026-12-27, DESCARTADO por el usuario («bostezos no»). Pedido del usuario: dos cantidades de dinero, cosas valiosas o algo estúpido que pueda dar más.
 
 ## Guion (DE)
 
