@@ -1,12 +1,12 @@
-// KREIS — la ciudad donde te pertenece todo lo que rodeas.
+// KERZEN — la ciudad donde puedes regalar tus años de vida.
 // Cielos: himmel.js · personajes: figur/gesicht/leben/leute · flor y gorros: blume.js · mundo: stadt.js, huegel.js, raeume.js (welt.js) · planos: src/p/*.js (armar.py los une en src/index.js)
-import { zone, zoneNull, Spur, bahnK, bahnP, FARB, ZT } from './ring.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex } from './engine.js';
 import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import * as BE_ from './besetzung.js';
+import { macheMio, macheBall, macheArmband, KP, gang } from './katze.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +57,7 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const emil = rolle('Emil', BE_.macheEmil), emilP = rolle('EmilP', BE_.macheEmilP), emilE = rolle('EmilE', BE_.macheEmilE), emilO = rolle('EmilO', BE_.macheEmilO), mama = rolle('Mama', BE_.macheMama), mamaA = rolle('MamaA', BE_.macheMamaA), arzt = rolle('Arzt', BE_.macheArzt), onkel = rolle('Onkel', BE_.macheOnkel), onkelA = rolle('OnkelA', BE_.macheOnkelA), frau = rolle('Frau', BE_.macheFrau), mann = rolle('Mann', BE_.macheMann), mannA = rolle('MannA', BE_.macheMannA), dame = rolle('Dame', BE_.macheDame), dameA = rolle('DameA', BE_.macheDameA), tochter = rolle('Tochter', BE_.macheTochter); const NB = Array.from({ length: +(QS.get('nb') ?? 6) }, (_, i) => rolle('N' + i, s => macheNachbar(s, i + 2))); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
@@ -103,14 +103,14 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T + .02
 // ---------- planos ----------
 const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 //@@PLANOS@@
-S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
+S.sort((a, b) => a.t0 - b.t0); { const e = S.map(s => s.tr); S.forEach((s, i) => { s.tr = e[i + 1] ?? ''; }); } /* la transición escrita en un plano es la de ENTRADA */ for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
 // ---------- transiciones: W/S barrido · Z zoom · R giro · F destello · I iris · H corazón · K nubes · T tela de pijama · O agua · X láminas · C golpe · B negro ----------
 const TRW = { W: 4, S: 4, Z: 4, R: 5, F: 3, I: 5, H: 5, K: 6, T: 5, O: 6, X: 5, C: 4, B: 5, P: 6, L: 6, G: 6 }; const WOLK = []; for (let i = 0; i < 6; i++) { const im = new Image(); im.src = './himmel/puff' + i + '.webp'; await im.decode(); WOLK.push(im); }
 const CUES = []; const TRS = { W: ['whoosh_soft', 'swipe', 'whoosh_down'], Z: ['swoosh_up', 'zoom_in', 'whoosh_up'], F: ['flash', 'click_set', 'sparkle'], S: ['swipe', 'tape', 'whoosh_soft'], R: ['whirl', 'clock_spin', 'whoosh'], I: ['iris_pop', 'pop', 'pling'], H: ['herz_auf'], K: ['wolke'], T: ['stoff_zug'], O: ['wasser_zug'], X: ['laden'], P: ['leaf_swirl', 'whoosh_soft'], L: ['fire_whoosh', 'whoosh'], G: ['fire_whoosh', 'sparkle'], C: ['thump', 'impact_soft', 'fist'], B: ['soft_air'] }; let lastTr = '';
 S.forEach((s, i) => { for (const [lt, n, g, x] of s.sfx) CUES.push({ t: +(s.t0 + lt).toFixed(3), s: n, g: g ?? 1, ...(x ?? {}) }); if (s.tr && i + 1 < S.length) { const L_ = TRS[s.tr] ?? ['whoosh']; let n = L_[i % L_.length]; if (n === lastTr) n = L_[(i + 1) % L_.length]; lastTr = n; CUES.push({ t: +(s.t1 - TRW[s.tr] / FPS * .5).toFixed(3), s: n, g: .5, tr: 1 }); } if (s.zoom === 'punch') CUES.push({ t: s.t0, s: 'impact', g: .55 }); }); CUES.push({ t: 0, s: 'zoom_fast', g: .9 }); CUES.sort((a, b) => a.t - b.t);
 const shotAt = T => { for (let i = 0; i < S.length; i++) if (T < S[i].t1) return i; return S.length - 1; };
 
-function renderShot(i, T, tr, a) { NOWT = T; ZT[0] = T; const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1, i, w: (x, n, af) => wt(x, n, af ?? s.t0) - s.t0 }; hideAll(); ZB = 0; s.fn(L); for (const c of ALLE) if (c.root.visible) decken(c); TROPF.count = TRN; TROPF.visible = TRN > 0; if (TRN) { TROPF.instanceMatrix.needsUpdate = true; TROPF.instanceColor.needsUpdate = true; } for (const k in FLUG) { FLUG[k].m.count = FLUG[k].c; if (FLUG[k].c) FLUG[k].m.instanceMatrix.needsUpdate = true; }
+function renderShot(i, T, tr, a) { NOWT = T; const s = S[i], lt = T - s.t0, d = s.t1 - s.t0, L = { lt, k: clamp(lt / d), T, d, t0: s.t0, t1: s.t1, i, w: (x, n, af) => wt(x, n, af ?? s.t0) - s.t0 }; hideAll(); ZB = 0; s.fn(L); if (typeof weltEnde === 'function') weltEnde(L); for (const c of ALLE) if (c.root.visible) decken(c); TROPF.count = TRN; TROPF.visible = TRN > 0; if (TRN) { TROPF.instanceMatrix.needsUpdate = true; TROPF.instanceColor.needsUpdate = true; } for (const k in FLUG) { FLUG[k].m.count = FLUG[k].c; if (FLUG[k].c) FLUG[k].m.instanceMatrix.needsUpdate = true; }
   if (s.zoom === 'slow') { camera.fov *= lerp(1.03, .95, easeInOut(L.k)); } if (s.zoom === 'punch') camera.fov *= lerp(.8, 1, easeOut(clamp(lt / .2)));
   if (COVER) COVER(); else { const q = CAMT.distanceTo(camera.position) * .0035 * HAND; camera.position.x += n1(T * .7, 201) * q; camera.position.y += n1(T * .8, 202) * q * .8; camera.rotateZ(n1(T * .5, 203) * .004 * HAND); camera.rotateX(n1(T * .9, 204) * .0022 * HAND); if (SHAKE) { camera.rotateX((n1(T * 23, 205)) * .011 * SHAKE); camera.rotateY((n1(T * 21, 206)) * .009 * SHAKE); camera.rotateZ((n1(T * 19, 207)) * .012 * SHAKE); } }
   if (typeof wandAus === 'function') wandAus(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); kante.position.copy(kante.target.position).add(V(CAMT.x - camera.position.x, 0, CAMT.z - camera.position.z).normalize().multiplyScalar(60).add(V(0, 34, 0))); FILL.position.copy(camera.position).add(V(0, 2, 0)); if (SONNE.visible) { SONNE.position.copy(camera.position).addScaledVector(SDIR, 5000); SONNE.quaternion.copy(camera.quaternion); } SPOS.copy(camera.position).addScaledVector(SDIR, 5000).project(camera); if (SDIR.dot(V(0, 0, -1).applyQuaternion(camera.quaternion)) < .1) SPOS.z = 9; if (NUR) return;

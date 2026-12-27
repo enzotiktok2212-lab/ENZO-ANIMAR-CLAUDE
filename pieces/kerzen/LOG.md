@@ -3,7 +3,13 @@
 - [x] Análisis [x] Guion v2 [x] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. **Protagonista animal con actuación completa**: gato articulado (patas con cinemática inversa, cola de 9 tramos, párpados, orejas, pupilas), no un muñeco de fondo.
+2. **Luz de vela de verdad**: cientos de llamas que se mueven, se apagan con humo y alumbran las caras.
+3. **Pistas visibles que piden verlo otra vez**: velas de Emil color miel (todas las demás son blancas), huellas mojadas en el hospital, Mio mirando cómo se sopla, mamá en la puerta cuando digo «Später».
+4. **El mismo cuarto en tres edades** (niño, adulto, anciano) con otra luz y otro papel: el tiempo se ve sin leer.
+5. **Inundación nocturna**: lluvia, relámpagos y agua con olas; Mio nada de verdad sobre la ola.
+6. **Color con significado**: verde = Emil toda su vida; naranja = Mio; miel = sus vidas.
+7. **Final con aire**: 2 s más después de la voz para que la emoción respire.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 27-12-2026: referencia analizada y guion v1. Espera aprobación y voz.
