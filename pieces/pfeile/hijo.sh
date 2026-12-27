@@ -3,6 +3,7 @@
 # Idempotente: si se corta, se vuelve a lanzar igual y sigue donde estaba. PRUEBA=1 no sube nada.
 cd "$(dirname "$0")"; . ./pieza.sh; N=$1; A=$2; B=$3; C=${4:-101}; R=claude/$PIEZA-render-$N; mkdir -p renders partes-v2
 [ "$(cat renders/version 2>/dev/null)" = v2 ] || { [ -d renders/frames ] && mv renders/frames renders/frames-antes-$(date +%s); echo v2 > renders/version; } # los fotogramas de otra versión de la cámara no sirven
+python3 armar.py || exit 1 # src/index.js no va en el repositorio
 if [ ! -f node_modules/three/build/three.module.js ]; then [ -L node_modules ] && rm node_modules; npm ci --no-audit --no-fund --silent || npm install --no-audit --no-fund --silent; fi
 [ -f node_modules/three/build/three.module.js ] || { echo "HIJO $N ERROR: falta three (npm)"; exit 1; }
 if [ -z "$PRUEBA" ]; then [ "$(git branch --show-current)" = $R ] || git checkout -q -B $R; git config user.email >/dev/null || { git config user.name Claude; git config user.email noreply@anthropic.com; }; fi
