@@ -33,3 +33,4 @@
 6. Caída y rearme por piezas con física.
 - 27-12-2026: 108 planos (media 1,01 s), render repartido (6 hijas + aquí), 3 planos rehechos con los fotogramas definitivos (25, 45 y 86). Mezcla −13,6 LUFS; Whisper entiende 447 de 453 palabras. **Entregado**: MP4 1080×1920, 109,5 s, 2 portadas y `tiktok.md`.
 - Lecciones: `src/index.js` no está en git (las hijas necesitan `armar.py`; ya lo hace `hijo.sh`) · la pose `mund` vista de frente y baja puede parecer un gesto feo: mejor puños al pecho · en planos de suelo, brazos abiertos y cámara alta para que se vea la cara · `wt('Dach')` también encuentra «Dachte»: pasar siempre «después de».
+- Portadas rehechas a petición del usuario: letras propias (cubos/plástico y hielo) en vez de blanco + dorado; borde oscuro en la mitad de cubos porque sobre blanco no se leía.

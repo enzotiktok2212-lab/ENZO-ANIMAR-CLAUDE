@@ -30,6 +30,6 @@
 ## Antes de entregar
 - [ ] `kontrolle.py`: todos los planos vistos en los fotogramas definitivos; `fallos.py` sin sorpresas
 - [ ] Duración del MP4 = `pieza.json`; mezcla ≈ −13,7 LUFS; campanitas cada ≤10 s
-- [ ] Portadas en miniatura y recorte 3:4
+- [ ] Portadas en miniatura y recorte 3:4; letras legibles y con fuente y colores distintos a los últimos vídeos y entre sí
 - [ ] MP4 + 2 portadas + `tiktok.md` juntos; recordar que escuche la mezcla
 - [ ] Código, `LOG.md` y catálogo subidos; ningún MP4, referencia ni captura en el repo
