@@ -780,6 +780,18 @@ for _n, _f, _g in [('feuer_an', feuer_an_f, .8), ('feuer_lauf', feuer_lauf_f, .4
                    ('aufstieg', aufstieg_f, .6), ('schlurf', schlurf_f, .7), ('herz1', herz1_f, .85), ('cheer_cut', cheer_cut_f, .8), ('pfeifen', pfeifen_f, .4), ('wisch', wisch_f, .65), ('aus', aus_f, .6), ('zisch', zisch_f, .55), ('crowd_schreck', crowd_schreck_f, .6), ('spieluhr', spieluhr_f, .5), ('keuch', keuch_f, .55),
                    ('flacker', flacker_f, .35), ('klapper', klapper_f, .65), ('kuller', kuller_f, .6), ('erinnerung', erinner_f, .5)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
 
+# ---------- «Sonnen»: la bocina del camión y su versión ralentizada (el «tono del cielo»: el mismo acorde, dos octavas más abajo), empujón, temblor y gato ----------
+def _hupe(d, k, s, fc):   # acorde de dos trompetas (233/294/349 Hz) · k: factor de tono
+    t = T(d); x = sum(saw(f * k * (1 + .0025 * np.sin(2 * np.pi * (4.6 if k == 1 else .7) * t + i)), d) * g for i, (f, g) in enumerate([(233.1, 1), (293.7, .9), (349.2, .7), (234.3, .6)])); return norm(np.tanh(lp(lp(x, fc), fc * 1.6) * 1.4))
+def hupe_f(s, c): d = c.get('d', 1.0); return norm(_hupe(d, 1, s, 2600) * _ad(d, .03, .18) + bp(noise(d, s), 1500, 5000) * .05 * _ad(d, .03, .18))
+def himmelton_f(s, c): d = c.get('d', 1.5); t = T(d); return norm((_hupe(d, .25, s, 520) + .5 * _hupe(d, .5, s + 1, 700) * (.6 + .4 * np.sin(2 * np.pi * .9 * t))) * _ad(d, d * .3, d * .3))
+def d_ton(s, c): return himmelton_f(s, c)
+def schub_f(s, c): return norm(seq([(whoosh(.3, True, 300, 3500, s), 0), (impact(.6, 150, 42, 1.5, s), .06), (hp(noise(.18, s), 1200) * np.exp(-T(.18) * 22) * .5, .05)], .8))
+def beben_f(s, c): d = 1.3; t = T(d); return norm((lp(noise(d, s), 90) * 3 + lp(noise(d, s + 1), 260) * (.5 + .5 * np.sin(2 * np.pi * 13 * t))) * _ad(d, .1, .4) + seq([(impact(.2, 180 * R(s + i), 70, 1.2, s + i) * .35, i * .12) for i in range(9)], d) * .5)
+def miau_f(s, c): d = .55; t = T(d); f = glide(520, 860, d * .4); f = np.concatenate([f, glide(860, 430, d - d * .4)]); f = np.resize(f, len(t)); x = saw(f, d) + .5 * saw(f * 2.01, d); return norm(svf_bp(x, 900 + 1500 * np.sin(np.pi * t / d), 2.2) * _ad(d, .06, .2))
+DRAMA_['d_ton'] = (d_ton, .75); FEST |= {'d_ton', 'hupe', 'himmelton'}; LIB['d_ton'] = (lambda s, c: d_ton(s, c), .75)
+for _n, _f, _g in [('hupe', hupe_f, .8), ('himmelton', himmelton_f, .6), ('schub', schub_f, .85), ('beben', beben_f, .7), ('miau', miau_f, .4)]: LIB[_n] = (lambda s, c, f=_f: f(s, c), _g)
+
 def render2(cues, dur, breite=.3):
     out = np.zeros((2, int((dur + 3) * SR)))
     for i, c in enumerate(cues):
