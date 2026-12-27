@@ -48,7 +48,7 @@ const strecke = (x0, z0, x1, z1) => bahnP([[x0, z0], [x1, z1]], false);
 
 // ---------- atrezo ----------
 const TASSE = ding((() => { const g = G(null); dreh(g, [[0, 0], [.24, 0], [.3, .06], [.31, .56], [.26, .56], [.25, .08], [0, .08]], lack(0xfff0d8, .2), 0, 0, 0, 24); const h = new THREE.Mesh(new THREE.TorusGeometry(.16, .05, 8, 18, 4), lack(0xfff0d8, .2)); h.position.set(.32, .3, 0); h.rotation.z = -2; g.add(h); teil(g, .5, .02, .5, lack(0x5a3420, .2), 0, .5, 0, { r: .01 }); g.name = 'Tasse'; return g; })());
-const TASSE2 = ding(TASSE.clone());
+const TASSE2 = ding(TASSE.clone()), TORTE = ding(OR.torteH(null)), SONB = [0, 1, 2].map(i => ding((() => { const g = G(null); sonnenblume(g, 1.05 - i * .1, { stiel: 2.6 }); return g; })()));
 const HANDY = ding((() => { const g = G(null); teil(g, .62, 1.16, .1, lack(0x1c2230, .2, .3), 0, 0, 0, { r: .05, m: 2 }); const s = new THREE.Mesh(new THREE.PlaneGeometry(.52, 1.02), new THREE.MeshBasicMaterial({ color: 0xd8ecff, toneMapped: false })); s.position.z = .056; g.add(s); g.name = 'Handy'; return g; })()), HANDY2 = ding(HANDY.clone());
 const STIFT = ding((() => { const g = G(null); const a = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .9, 8), lack(0xe8483a, .4)); a.castShadow = true; g.add(a); const b = new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 8), lack(0xf0d0a0, .6)); b.rotation.x = PI; b.position.y = -.54; g.add(b); g.name = 'Stift'; return g; })());
 const FB = (x, y, z, w, h, d = w) => ({ x, y, z, w, h, d });
