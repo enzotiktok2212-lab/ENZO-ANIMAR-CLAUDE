@@ -1,6 +1,6 @@
 # immer – 10 Millionen sofort oder 1 Cent pro Sekunde, für immer (DE)
 
-Guion v2, 2026-12-27, pendiente de aprobar. Gancho elegido por el usuario. Pedido para la v2: un momento o dato inesperado (dramático o fatal)
+Guion v2, 2026-12-27, APROBADO por el usuario. Gancho elegido por el usuario. Pedido para la v2: un momento o dato inesperado (dramático o fatal)
 cada 15 s como máximo, causalidad, mini-ganchos, más breve y sin palabras que no aporten. (La v1, con el perro y los vuelos, está en el historial de git.)
 
 ## Guion (DE)
