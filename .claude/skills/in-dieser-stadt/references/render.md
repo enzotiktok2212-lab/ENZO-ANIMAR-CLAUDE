@@ -21,6 +21,7 @@ Si una hija no arranca o pide permisos, no busques un rodeo: haz su tramo aquí.
 ```bash
 python3 kontrolle.py renders/k          # 3 fotogramas definitivos por plano: míralos TODOS
 python3 fallos.py                       # destellos de color y negros
+python3 saltos.py                       # algo cruza y tapa la cámara dentro de un plano
 python3 band.py renders/band.jpg 1 40   # franja del subtítulo: ¿tapa algo?
 ./nach.sh A B && python3 ersetzen.py A B     # rehace solo esos fotogramas y los mete en su sitio
 ./finish.sh                             # monta con la mezcla (CRF 20; más ligero: ./finish.sh 23)

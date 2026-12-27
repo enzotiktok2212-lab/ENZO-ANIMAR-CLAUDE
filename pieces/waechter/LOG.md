@@ -1,6 +1,6 @@
 # waechter — LOG
 
-- [x] Análisis [x] Guion [x] Aprobación y voz [x] Mundo y reparto [x] Planos (primera versión) [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion [x] Aprobación y voz [x] Mundo y reparto [x] Planos (primera versión) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Mundo nuevo entero: pueblo nórdico de madera con fiordo, bosque e iglesia (el anterior era una ciudad amurallada).
@@ -17,3 +17,4 @@
 - [x] Referencia analizada (`analisis.md`)  [x] Guion v1  [ ] Aprobación y voz
 - 27-12: el usuario pide acortar, quitar lo que no aporta, algo inesperado cada ≤18 s y más conectores. Guion v2: 620 → 501 palabras. Pendiente de aprobación y voz.
 - 27-12: voz sincronizada (122,6 s). Mundo, interiores, reparto y 118 planos escritos (`src/p/1…6`). En revisión por tandas con `vista.sh`.
+- 27-12: 119 planos revisados, render repartido (8 tramos), P4 y P38 rehechos (un poste tapaba la cámara). Entregado.
