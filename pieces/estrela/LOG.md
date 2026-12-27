@@ -5,3 +5,4 @@
 - Lia: 6 años → adulta con hija. La hija se llama Rafa.
 - v2 (usuario): fuera lo que no aporta, algo inesperado cada ≤20 s, causalidad, conectores y mini-ganchos. Quitado: médica y pudim, repeticiones, la capa. Nuevo: capibara que duerme en la cama del abuelo y luego es la única que mira a Rafa; suegra a la piscina; «a cidade ficou estranha»; Lia vuelve con pintalabios y de novia, y a Rafa le siguen valiendo las zapatillas; final «Mãe… ele respondeu».
 - Sorpresas (s estimado): capibara 12 · suegra 26 · trapiche 42 · «me salvó ella» 55 · ciudad extraña 64 · novia 86 · lo atraviesa 97 · su nombre 105 · recuerda 115 · soltó él 134 · responde 151.
+- v3 (usuario aprobó los dos retoques): fuera «ninguém mais me dava bom dia» (delataba el giro); «Todo ano, eu ria e não escutava…» explica por qué recuerda este año. Falta la voz.

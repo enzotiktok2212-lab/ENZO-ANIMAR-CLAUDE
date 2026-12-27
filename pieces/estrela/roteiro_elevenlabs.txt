@@ -7,7 +7,7 @@ E o meu avô não faz ideia de por que uma capivara dorme na cama dele. Ele salv
 [softly] Eu só lembro da água gelada, dela gritando [shouting] “Rafa!”, [softly] e da mão dela apertando a minha.
 [amazed] E, na manhã seguinte, a estrela estava na nossa porta. Só que não era minha. A minha irmãzinha de seis anos tinha me salvado!
 [happy] A cidade inteira trouxe flores. E eu falei: “Entrega pra ela! A heroína é ela!”
-[mysteriously] Mas, depois daquele dia, a cidade ficou estranha. A minha mãe nunca mais brigou comigo. Ninguém mais me dava bom dia. Só a capivara ainda olhava pra mim.
+[mysteriously] Mas, depois daquele dia, a cidade ficou estranha. A minha mãe nunca mais brigou comigo. E só a capivara ainda olhava pra mim.
 [softly] E, todo verão, a Lia voltava na lagoa, encostava a mão na água e falava: “Obrigada, Rafa.” [cheerfully] E eu ria: “Boba, foi você que me salvou!”
 [mischievously] Num verão, ela voltou mais alta. No outro, de batom. No outro, de vestido de noiva! [confused] E o meu tênis ainda servia.
 [excited] Até que, neste verão, ela gritou: “Rafa, vem cá!” Então eu corri pra ela o mais rápido que eu pude.
@@ -16,7 +16,7 @@ E o meu avô não faz ideia de por que uma capivara dorme na cama dele. Ele salv
 [softly] “Porque primeiro era o nome dele.”
 [shocked] Eu nunca tinha lido aquela estrela. Era o meu nome.
 [curious] “E ele sabe o que ele fez?” [sad] “Não. Herói esquece. Por isso, a gente conta pra ele todo ano.”
-[whispers] E aí eu lembrei.
+[softly] Todo ano, eu ria e não escutava. Só que, dessa vez, eu escutei. [whispers] E aí eu lembrei.
 [urgent] Quem caiu na água foi ela. Então eu pulei atrás e empurrei ela pra cima do trapiche. Só que ela agarrou a minha mão e não soltava.
 [crying] “Desculpa, Rafa. Desculpa por eu ter soltado.”
 [emotional] Esse tempo todo, ela achava que tinha me soltado. Mas não foi ela. [slowly] As tábuas estavam quebrando embaixo dela também. Por isso, quem soltou… fui eu.
