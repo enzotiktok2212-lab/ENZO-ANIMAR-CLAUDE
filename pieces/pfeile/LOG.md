@@ -18,3 +18,4 @@
 - Revisión completa de los 138 planos (encuadre, orden y movimiento limpios), sonido y tensión listos, portadas y tiktok.md hechos. Sigue: render repartido en 8 tramos (ramas claude/pfeile-render-N).
 - Render repartido lanzado (7 hijas + local). Skill actualizada con el ejemplo y las lecciones.
 - Render completo (4062 fotogramas), control final limpio; plano 101 rehecho (flecha pegada a la cámara). Entregado.
+- Portadas v2 (pedido): personaje pegado al título, muchas flechas alrededor con estelas; las flechas pasan por debajo de las letras. Además, versión B del clímax «Eins… Stille» (más cerca, más flechas), por un malentendido.

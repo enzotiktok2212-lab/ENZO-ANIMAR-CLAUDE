@@ -18,3 +18,5 @@ Compruébalas en miniatura (~120 px de ancho) y en recorte 3:4.
 - `#indieserstadt #storytime #roblox #animation` + 1–2 del tema.
 - **Comentario fijado**: un detalle gracioso o una pista para verlo otra vez («Schau beim zweiten Mal genau hin, wer im Eis ein Spiegelbild hat»). Sin spoiler. Aquí sí puede ir una pregunta.
 - Todo con su traducción al español debajo, y el texto de cada portada también.
+
+**Pedido en `pfeile`**: la cabeza del protagonista queda cerca del título (sin hueco vacío en medio), con el objeto repetido muchas veces a su alrededor y estelas de velocidad; puede pasar por debajo de las letras.
