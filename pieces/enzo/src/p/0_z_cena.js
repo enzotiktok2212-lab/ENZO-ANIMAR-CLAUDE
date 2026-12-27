@@ -22,3 +22,8 @@ const agua = (L, x, z, n = 16, s = .2, v = 3, up = 5, t0 = 0) => tropfen(L, V(x,
 const PATO = ding((() => { const g = G(null), y = lack(0xffd21e, .25), l = lack(0xff7a1e, .3); const e = new THREE.Mesh(new THREE.TorusGeometry(2.2, .75, 20, 48), y); e.rotation.x = PI / 2; e.castShadow = e.receiveShadow = true; g.add(e); rohr(g, [[0, .3, 2.6], [0, 1.6, 3.0], [0, 2.6, 2.9]], .5, y, 14, 14); kugel(g, .85, y, 0, 3.1, 3.0, 1, .95, 1.05, 22); teil(g, .8, .26, .7, l, 0, 2.95, 3.95, { r: .12 }); for (const s of [-1, 1]) kugel(g, .14, lack(0x15171d, .1), s * .5, 3.35, 3.6, 1, 1.2, .7, 10); return g; })());
 const boia = (L, x, z, ry, o = {}) => { const b = Math.sin(L.T * 1.9) * .12; show(PATO, x, -.75 + b, z, ry, 1.15); PATO.rotation.z = Math.sin(L.T * 1.4) * .05; sitz(jur, { x, y: -.35 + b, z: z, ry: ry + (o.ry ?? 0) }, L, o.K ?? { lean: -.28, headX: .2, aLx: .2, aLz: .9, aLe: .5, aRx: .2, aRz: .9, aRe: .5 }, { bein: 'lang', auf: .1, dazu: o.d }); };
 const MALA = ding((() => { const g = G(null), m = leder(0x9a5a2c); teil(g, 2.6, 1.9, .9, m, 0, .95, 0, { r: .16, m: 5 }); for (const s of [-.8, .8]) teil(g, .22, 1.96, .96, leder(0x5a3218), s, .95, 0, { r: .04 }); rohr(g, [[-.4, 1.85, 0], [-.3, 2.2, 0], [.3, 2.2, 0], [.4, 1.85, 0]], .07, leder(0x5a3218), 12, 7); return g; })());
+// mão aberta bem no alto, palma para a câmera
+const maoUp = (c, T = 0) => greif(c, 'R', B3(c, 1.5 + Math.sin(T * 5) * .06, 3.42, .1), { f: 'offen', dreh: 1.5, w: -.1, pol: [1, .2, -.4] });
+// torcida que olha o jogo e, de repente, vira para o microfone
+const NL = V(0, 5, 20); const olha = (x, z, ry, X, Z) => { const a = Math.atan2(X - x, Z - z) - ry; return Math.atan2(Math.sin(a), Math.cos(a)); };
+const fundo = () => SA.PU.forEach((p, i) => { p.visible = i > 7; });
