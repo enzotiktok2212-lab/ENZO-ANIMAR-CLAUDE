@@ -5,12 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 R=renders
-MUS=${MUS:-10}; SFX=${SFX:-4}   # gains in dB
-ffmpeg -y -hide_banner -loglevel error -i voice/vo.wav -i $R/stem-music.wav -i $R/stem-sfx.wav -filter_complex "
-[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=3[v][k1][k2];
-[1:a]aresample=48000,volume=${MUS}dB[m0];[m0][k1]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=350[m];
-[2:a]aresample=48000,volume=${SFX}dB,volume=0dB,alimiter=limit=0.5:level=false[s0];[s0][k2]sidechaincompress=threshold=0.04:ratio=3:attack=8:release=180[s];
-[v][m][s]amix=inputs=3:normalize=0:duration=longest,atrim=0:77.8,loudnorm=I=-13.2:TP=-1.5:LRA=11[o]" -map "[o]" -ar 48000 $R/final-mix.wav
+python3 tools/mix.py ${MUS:-9.5} ${SFX:-4.5}   # voice + ducked music + ducked effects -> premix.wav
+LN="loudnorm=I=-13.4:TP=-1.5:LRA=11"
+M=$(ffmpeg -hide_banner -i $R/premix.wav -af "$LN:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
+g(){ echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
+ffmpeg -y -hide_banner -loglevel error -i $R/premix.wav -af "$LN:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset)" -ar 48000 $R/final-mix.wav
 [ "${1:-}" = mix ] && exit 0
 # picture first (slow), then the mix is muxed in: a new mix only needs the last command
 [ "${1:-}" = mux ] || ffmpeg -y -hide_banner -loglevel error -framerate 30 -i frames/f%04d.png \
