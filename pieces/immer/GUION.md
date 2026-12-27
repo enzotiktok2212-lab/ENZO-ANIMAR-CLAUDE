@@ -22,8 +22,8 @@ Kevin sagt Ja. Viel zu schnell.
 In derselben Nacht liegt Jonas im Bett. Pling. Mitten auf die Stirn. Pling. Er dreht sich um. Pling.
 „Kevin! Wie geht das wieder aus?!“
 Kevin beißt in seine Pizza. „Gar nicht. Für immer.“
-Und seitdem bückt sich Jonas. Jede Sekunde.
-Pling.
+Und seitdem bückt sich Jonas. Jede Sekunde. Pling.
+Aber wer ist in 20 Jahren reicher? Kevin mit seinen 4 Millionen? Oder Jonas mit seinem Cent?
 
 ## Traducción (español)
 
@@ -44,8 +44,8 @@ Kevin dice que sí. Demasiado rápido.
 Esa misma noche Jonas está en la cama. Pling. En plena frente. Pling. Se da la vuelta. Pling.
 «¡Kevin! ¿¡Cómo se apaga esto!?»
 Kevin muerde su pizza. «No se apaga. Para siempre.»
-Y desde entonces Jonas se agacha. Cada segundo.
-Pling.
+Y desde entonces Jonas se agacha. Cada segundo. Pling.
+Pero ¿quién será más rico dentro de 20 años? ¿Kevin con sus 4 millones? ¿O Jonas con su céntimo?
 
 ## Versión para ElevenLabs v3 (con tags)
 
@@ -66,13 +66,14 @@ Pling.
 [quiet, slowly] In derselben Nacht liegt Jonas im Bett. [cheerful] Pling. [amused] Mitten auf die Stirn. [cheerful] Pling. [annoyed] Er dreht sich um. [cheerful] Pling.
 [screaming, desperate] „Kevin! Wie geht das wieder aus?!“
 [amused] Kevin beißt in seine Pizza. [calm, cocky] „Gar nicht. [whispers] Für immer.“
-[deadpan] Und seitdem bückt sich Jonas. Jede Sekunde.
-[cheerful] Pling.
+[deadpan] Und seitdem bückt sich Jonas. Jede Sekunde. [cheerful] Pling.
+[curious, teasing] Aber wer ist in zwanzig Jahren reicher? Kevin mit seinen vier Millionen? [slyly] Oder Jonas mit seinem Cent?
 
 ## Cuentas y datos
 
 - 1 céntimo pesa 2,30 g (BCE/Bundesbank). 8 h = 28.800 monedas = 288 € y 66 kg; 1 día = 199 kg; 30 días = 25.920 € y 5,96 t.
 - 10 Mio. € = 31,7 años. Jonas: 10 − 6 = 4 Mio.; tras el cambio, Kevin tiene 4 Mio. € y Jonas el céntimo.
+- Pregunta final (**solución**): 20 años × 315.360 € = **6,3 Mio. €**, así que Jonas supera los 4 Mio. de Kevin (a partir de 12,7 años), sin contar gastos ni intereses.
 - Máximo de 50 monedas por pago: artículo 11 del Reglamento (CE) 974/98. Excepción: el Bundesbank cambia cualquier cantidad (usarlo en el comentario fijado).
 - El precio del T-Rex es de la historia.
 
@@ -84,4 +85,4 @@ Atrapado por las monedas → 200 kg al día sobre su cabeza → el techo cae sob
 
 - Partir de `anfassen/src`. Edificio en corte: Kevin arriba, Jonas abajo, y el techo que se comba cada día (la amenaza siempre a la vista).
 - Contador doble de Kevin: euros y kilos. Monedas con física y «pling» cada segundo.
-- El último «Pling» enlaza con el primer fotograma para que el vídeo se repita en bucle.
+- Pregunta final: pantalla con los dos contadores (4.000.000 € quieto, el céntimo sumando) y «pling» de fondo hasta el corte.
