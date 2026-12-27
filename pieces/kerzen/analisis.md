@@ -22,27 +22,30 @@ Inglés, 576×1024, 30 fps, 169 s (historia hasta 155 s; después, música y ep�
 - 13 s finales sin voz. Planos de 3–4 s en la oficina.
 - El perro no tiene nada que perder al ir: camina y ya está.
 
-## Original → nuestra escena
+## Original → nuestra escena (v2, con gato)
 | original | nuestra |
 |---|---|
-| oficina, papel y firma | sala del ayuntamiento llena de velas; se soplan y se sella con el pulgar en la cera |
-| hámster + tío y la pizza (dos bromas) | una sola: el tío estornuda, y el pez dorado se saca el carné |
-| roba el zapato izquierdo | roba la gorra amarilla **para que corra detrás** |
-| ronca, escalera, «abuelo» | una abuela le cede el asiento en el autobús |
-| — | **miedo a los truenos** (pista nueva) |
-| sopa de la abuela / filete | jugo de cebolla del abuelo / Schnitzel |
-| pelota, «not now» | la gorra, «Später» |
-| «you didn't even try», ya muerto | «no quieres quedarte conmigo», aún vivo: así sí es lo último que oye |
-| miro el móvil y mamá es vieja | también a mamá le decía «luego» (causa) |
-| nieve | **tormenta: va justo a través de lo que más teme** |
-| firma con la pata | pata en la cera; apaga las velas **con la cola** |
-| 12 − 11 = 1; 11 × 7 = 77; 83 años | 11 − 10 = 1; 10 × 7 = 70; 8 + 70 = 78 años |
-| mamá queda sin resolver | no puede darle velas, le da todos los domingos |
-| nieve y puerta | tormenta y puerta; ya no tiene miedo; echa a correr y esta vez lo sigo |
+| oficina, papel y firma | velas en el ayuntamiento, pulgar en la cera |
+| hámster + pizza | el tío estornuda; el pez se saca el carné |
+| perro que roba el zapato | gato que tira todo de la mesa, se cae de todas partes y se levanta: **siete vidas** |
+| — | le da miedo el agua (pista) |
+| «one more week» | **cumpleaños cinco meses antes**; el niño cree que tiene suerte |
+| zapato con nombre | pulsera del hospital, que desaparece esa noche |
+| hocico gris, siesta, «grandpa» | deja de saltar: «cobarde» (en realidad solo le queda una vida) |
+| filete | salmón en el plato bueno |
+| «not now» | «Luego. Si tienes siete vidas» |
+| muere a los cuatro; «you didn't even try» | cae del alféizar; el niño espera hasta la mañana a que se levante: «si tienes siete vidas» |
+| nieve | puente inundado: **nada** |
+| pata en el papel, 11 de 12 años × 7 | tira de la mesa **seis de sus siete velas**; 70 años; 8 + 70 = 78 |
+| mamá llega tarde | se arrodilla ante el gato: «gracias» |
+| no se explica el silencio de mamá | oyó lo que yo le decía al gato |
+| 83 años, zapato, «now, Rocky» | 78 años, lluvia, pelota, «Jetzt, Mio» |
 
-Último plano (sin voz): la cola de Bruno se mueve y apaga suavemente la última vela. El perro sale ya al fondo en el gancho, mirando cómo se soplan las velas: por eso sabe hacerlo.
+Frase eje: «Du hast doch sieben Leben». Suena tres veces: broma, súplica y culpa.
+Fuera de la v1: jugo de cebolla, asiento del autobús, gorra robada, «mil cosas que hacer», cuentas de años de perro.
+Imagen: el gato sale al fondo en el gancho mirando las velas. Final sin voz: la última vela se apaga sola y los dos salen a jugar.
 
 ## RPM esperado (estimado)
-Medio-alto: regla mágica, números y familia; sin villano y con final agridulce. Se parece en el perro fiel a `haelfte` (27-12): mejor no publicarlos seguidos.
+Medio-alto: regla mágica, números y familia; sin villano y con final agridulce.
 ## Contenido
-Las muertes, suaves y sin cuerpos: cesta vacía, vela que se apaga.
+Muertes suaves: al gato se le ve tapado en su cesta, como dormido; al final, solo la vela.

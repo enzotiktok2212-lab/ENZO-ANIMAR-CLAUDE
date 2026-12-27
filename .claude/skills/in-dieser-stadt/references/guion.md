@@ -36,6 +36,7 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
 - **Una sorpresa, dato o chiste cada ≤15 s.** Haz la tabla segundo → sorpresa y mira si hay huecos.
 - **Fuera todo lo que no aporta.** El usuario casi siempre pide recortar: en `wachstag` se pasó de 678 a 430 palabras; en `blume`, de 587 a 485. Es mejor llegar ya corto.
+- **Escenas emotivas que no se vean venir** (petición, `kerzen`): además de los giros del original, 2–3 momentos propios que salgan de una pista ya sembrada (el cumpleaños adelantado, la frase cariñosa que luego duele).
 - Ejemplos en serie: **tres como máximo**, de menos a más, y que vuelvan después.
 - Cada número dicho saldrá en pantalla: escribe números concretos.
 - **Nada de preguntas al espectador ni llamadas a la acción.**

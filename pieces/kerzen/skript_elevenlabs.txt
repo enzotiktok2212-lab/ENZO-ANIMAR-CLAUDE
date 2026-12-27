@@ -1,62 +1,47 @@
-[mysteriously] In dieser Stadt kannst du deine Lebensjahre verschenken.
+[mysteriously] In dieser Stadt kannst du deine Lebensjahre verschenken. [excited] Kerze auspusten, Daumen ins Wachs, und schon brennt sie bei jemand anderem.
 
-[curious] Denn für jedes Jahr, das dir noch bleibt, brennt im Rathaus eine Kerze. [excited] Auspusten, Daumen ins Wachs, und schon brennt sie bei jemand anderem.
+[amused] Mein Onkel musste dort nur einmal niesen. Gestern war er dreißig, [deadpan] heute ist er neunzig. [laughs] Und sein Goldfisch macht jetzt den Führerschein.
 
-[amused] Mein Onkel musste dort nur einmal niesen. Gestern war er dreißig. [deadpan] Heute ist er neunzig. [laughs] Und sein Goldfisch macht jetzt den Führerschein.
+[warmly] Ich hatte Mio. [playfully] Mio schob alles vom Tisch, was er fand. Er fiel vom Dach, vom Kran, sogar vom Kirchturm. Und jedes Mal stand er wieder auf. [proudly] Denn Katzen haben sieben Leben. [whispers] Nur vor Wasser hatte er Angst.
 
-[playfully] Ich hatte keinen Goldfisch. [warmly] Ich hatte Bruno.
+[serious] Mit acht wurde ich sehr krank. [whispers] „Noch eine Woche“, sagte die Ärztin leise. [softly] Also feierten wir meinen neunten Geburtstag fünf Monate zu früh. [innocently] Und ich dachte, ich hätte einfach Glück.
 
-[happy] Jeden Morgen klaute er meine gelbe Mütze, damit ich ihm hinterherrenne. Deshalb nähte Mama meinen Namen hinein: Emil.
+[surprised] Am nächsten Morgen war ich gesund. Einfach so. [curious] Nur mein Armband aus dem Krankenhaus war weg. Und Mio bekam ab da Lachs, von Mamas gutem Teller.
 
-[curious] Bruno war erst drei, aber seine Schnauze war schon ganz grau. [amused] Im Bus bot ihm sogar eine Oma ihren Platz an. [softly] Und sobald es donnerte, kroch er zitternd unter meine Decke.
+[amused] Seitdem sprang er nirgends mehr hinauf. „Feigling!“, lachte ich. [warmly] Jeden Abend legte er mir seinen Ball vor die Füße. [dismissive] Und jeden Abend sagte ich: „Später, Mio. Du hast doch sieben Leben.“
 
-[serious] Als ich acht war, wurde ich sehr krank. [whispers] „Noch eine Woche“, flüsterte die Ärztin. [surprised] Doch am nächsten Morgen war ich gesund. Einfach so.
+[sad] Dann rutschte er vom Fensterbrett. Nur vom Fensterbrett. [softly] Und ich setzte mich neben ihn und wartete, dass er wieder aufsteht. [crying] „Komm schon, Mio. Du hast doch sieben Leben.“
 
-[proudly] „Das war mein Zwiebelsaft!“, [normal voice] sagte Opa stolz. [annoyed] Also musste ich ihn jeden Tag trinken. Und Bruno bekam jeden Tag ein Schnitzel. [jealous] Ich war so neidisch!
+[whispers] Ich wartete bis zum Morgen.
 
-[excited] Aber jetzt konnte ich wieder rennen, und ich hatte tausend Sachen vor. [warmly] Jeden Tag stand Bruno mit meiner Mütze vor mir. [dismissive] Und jeden Tag sagte ich: „Später, Bruno.“
-
-[sad] Mit vier stand er nicht mehr auf. Und ich war so wütend auf ihn. [angry][crying] „Andere Hunde werden vierzehn! Du willst ja gar nicht bei mir bleiben!“
-
-[whispers] Am nächsten Morgen war sein Körbchen leer.
-
-[normal voice] Dann wurde ich groß. Und „später“ sagte ich jetzt auch zu Mama. [sad] So lange, bis sie auf einmal alt war.
-
-[determined] Also wollte ich ihr zehn meiner Kerzen schenken. [worried] Da fing sie an zu weinen. [pleading] „Bitte, Emil. Geh da nicht hin.“
+[normal voice] Dann wurde ich groß, und auf einmal war Mama alt. [determined] Also wollte ich ihr zehn Jahre schenken. [worried] Da fiel ihr die Tasse aus der Hand. [pleading] „Bitte, Emil. Geh da nicht hin.“
 
 [serious] Ich ging trotzdem.
 
-[mysteriously] Die Frau im Rathaus nahm meine erste Kerze, drehte sie um und wurde ganz still.
-[softly] „Die darf ich nicht nehmen. Die gehören nicht Ihnen.“
-[confused] „Wem denn sonst?“
-[softly] „Jemand hat sie Ihnen geschenkt. Als Sie acht waren.“
+[mysteriously] Die Frau im Rathaus drehte meine Kerze um und wurde ganz still. [softly] „Die gehört nicht Ihnen. Die hat Ihnen jemand geschenkt, als Sie acht waren.“
 
-[shocked] Mama! Deshalb war sie so schnell alt geworden. [nervous] Ich suchte ihren Daumen im Wachs. [whispers] Aber da war kein Daumen.
+[shocked] Mama! Deshalb war sie so alt geworden! [nervous] Ich suchte ihren Daumen im Wachs. [whispers] Aber da war kein Daumen.
 
 [whispers] Da war eine Pfote.
 
-[crying] Bruno.
+[emotional] In der Nacht nach meinem Geburtstag hatte Mio mir das Armband abgebissen, denn darauf stand mein Name. [serious] Draußen goss es, und die Brücke stand unter Wasser. [softly] Also schwamm er. [crying] Er, der vor jeder Pfütze weglief.
 
-[serious] In der Nacht, in der ich fast gestorben wäre, tobte ein Gewitter. [emotional] Und Bruno, der vor jedem Donner zitterte, lief los. Ganz allein, quer durch die Stadt. Im Maul meine gelbe Mütze. [softly] Denn darin stand, für wen.
+[serious] Im Rathaus brannten sieben Kerzen für ihn. Für jedes Leben eine. [tender] Und Mio schob sie vom Tisch. Eine nach der anderen. [whispers] Sechs Stück.
 
-[serious] Elf Kerzen hatte er noch. [tender] Pusten konnte er nicht. Also wedelte er sie aus. Eine nach der anderen. [whispers] Zehn Stück.
+[emotional] Für mich waren das siebzig Jahre.
 
-[emotional] Zehn Hundejahre. Für einen Jungen sind das siebzig.
+[urgent] Als Mama angerannt kam, um mir ihre zu schenken, brannten meine schon. [tender] Da kniete sie sich vor einen klatschnassen Kater und sagte: „Danke.“
 
-[urgent] Kurz darauf kam Mama angerannt. Sie wollte mir alle ihre Kerzen geben. [softly] Aber meine brannten schon. Und davor saß Bruno, klatschnass und ganz grau. [tender] Deshalb das Schnitzel.
+[softly] Mio war nie feige. Er hatte nur noch ein Leben. [emotional] Und das wollte er nicht auf dem Kirchturm verbringen, sondern mit mir.
 
-[softly] Nur eine Kerze behielt er. Ein einziges Jahr. Das wollte er mit mir spielen. [crying] Und ich sagte jeden Tag: „Später, Bruno.“
+[crying] Und ich sagte: „Später. Du hast doch sieben Leben.“
 
-[whispers][crying] Und das Letzte, was er von mir hörte, war: „Du willst ja gar nicht bei mir bleiben.“
+[whispers] Mama hatte es gehört. Deshalb hat sie all die Jahre geschwiegen.
 
-[determined] Ich habe nie wieder „später“ gesagt. [warmly] Und weil ich Mama keine Kerzen schenken durfte, schenkte ich ihr jeden Sonntag.
+[determined] „Später“ habe ich nie wieder gesagt. [warmly] Mama bekam keine Kerzen von mir. Sie bekam jeden Sonntag.
 
-[calm] Heute bin ich achtundsiebzig. Meine letzte Kerze flackert. [mysteriously] Und draußen donnert es.
+[calm] Heute bin ich achtundsiebzig, und meine letzte Kerze flackert. [mysteriously] Draußen regnet es. [whispers] Da kratzt etwas an der Tür.
 
-[whispers] Da kratzte etwas an meiner Tür.
+[amazed] Klatschnass sitzt er da. [tender] Und legt mir seinen Ball vor die Füße.
 
-[amazed] Seine Schnauze war wieder braun. Im Maul hatte er meine gelbe Mütze. [tender] Und vor dem Donner hatte er keine Angst mehr.
-
-[happy] Dann rannte er los, genau wie früher.
-
-[warmly][crying] „Jetzt, Bruno.“
+[warmly][crying] „Jetzt, Mio.“
