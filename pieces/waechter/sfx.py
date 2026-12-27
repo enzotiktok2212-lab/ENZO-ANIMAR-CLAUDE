@@ -498,6 +498,10 @@ for _a, _b in [('alarm_beep', 'alarm'), ('alarm_ring', 'alarm'), ('argue', 'shou
     ('wind_soft', 'wind'), ('wink', 'pling'), ('buzz', 'alarm_soft'), ('fanfare', 'bells'), ('punch', 'kick'), ('yawn', 'yawn_m'), ('sob', 'cry_girl'), ('steps_run', 'steps_run')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+# --- WÄCHTER: alias
+for _a, _b in [('breath_scared', 'breath'), ('camera', 'camera_click'), ('ceramic_break', 'porcelain_break'), ('chair_scrape', 'box_creak'), ('fire_ignite', 'torch_ignite'), ('floor_creak', 'wood_creak'), ('gas_hiss', 'steam'), ('glitter', 'sparkle'), ('pencil_pick', 'paper_slide'), ('phone_beep', 'tablet_beep'), ('radio_chatter', 'radio_voice'), ('step_stone', 'footstep_stone'), ('step_wood', 'footstep_wood'), ('thunder', 'deep_rumble'), ('window_close', 'door_close'), ('window_open', 'door_open')]:
+    if _a not in LIB: LIB[_a] = LIB.get(_b, LIB['whoosh'])
+    if _b in REC and _a not in REC: REC[_a] = REC[_b]
 # --- SCHLUCK: cerveza (tragos, jarras, espuma), dinero, hipo y alias ---
 def gulp_f(s, n=1, gap=.28):
     out = np.zeros(int((n * gap + .3) * SR))
