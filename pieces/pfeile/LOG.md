@@ -16,3 +16,4 @@
 - 27-12-2026: música cambiada por el usuario: «MONTAGEM SETHRON» (la de `schach`), montada con `musica.py`.
 - Música a −21,5 LUFS (pedido: un poco más alta). Pedido: efectos visuales, color, tensión (risers antes de cada golpe), acciones nada robóticas, sin recortes.
 - Revisión completa de los 138 planos (encuadre, orden y movimiento limpios), sonido y tensión listos, portadas y tiktok.md hechos. Sigue: render repartido en 8 tramos (ramas claude/pfeile-render-N).
+- Render repartido lanzado (7 hijas + local). Skill actualizada con el ejemplo y las lecciones.

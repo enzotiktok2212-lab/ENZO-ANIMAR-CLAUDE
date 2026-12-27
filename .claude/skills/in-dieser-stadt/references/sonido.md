@@ -30,3 +30,8 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - Cambiar de canción a mitad: `../motor/modulos/schach/musica.py`.
 - **Campanita** del canal: automática en 0 s y cada ≤10 s al empezar frase (`marca.py`).
 - Tú no puedes oírlo: comprueba niveles, huecos y que no haya cortes, y **pide al usuario que lo escuche**.
+
+## Lecciones de `pfeile`
+- Antes de escribir los planos no hace falta que el efecto exista: al final, compara los nombres usados con `sfx.LIB` (`import sfx`) y crea los que falten. Un nombre desconocido no suena y no avisa.
+- `sfx.py` de `pieces/pfeile` tiene arco y flechas propios: `bow_shot`, `bow_many`, `arrow_vib`, `arrows_up`, `arrows_fall`, `knock_long`.
+- Cuando algo se detiene ante una cara, deja hueco visible: cámara a 30–45° de lado; de frente parece que lo atraviesa.

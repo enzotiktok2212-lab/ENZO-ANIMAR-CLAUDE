@@ -12,6 +12,7 @@ ffmpeg -i videos/kreis-gancho.mp4 -vf "fps=4,scale=216:-2,tile=8x7" /tmp/hoja.jp
 | Carpeta | Regla | Mira esto |
 |---|---|---|
 | `kreis/` | te pertenece lo que rodeas | gancho calcado en energía al original y más bonito; un color por personaje; final moral |
+| `pfeile/` | ninguna flecha propia te alcanza | flecha directa a la cara que frena en seco en el fotograma 14; 10.000 arqueros y flechas instanciados; tensión con subida que acaba en cada golpe; pista del giro escondida en el suelo |
 | `stern/` | quien salva, lo olvida | tabla de sorpresas por segundo; pistas del giro escondidas en la imagen |
 | `hochzeit/` | bailas si tu amor está cerca | dos giros seguidos, final abierto, pista propia (la tarta) |
 | `blume/` | flor el último día | emoción, luz de la mañana a la noche, portada que cuenta la historia |
