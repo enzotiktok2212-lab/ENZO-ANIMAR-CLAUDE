@@ -2,8 +2,13 @@
 
 - [x] Análisis [x] Guion (v1) [x] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
-## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+## Mejoras respecto al último vídeo (`haelfte`, `sonnen`)
+1. Un gigante con el mismo esqueleto y cara que los personajes (escala 6,5): actúa de verdad, se inclina, llora, tiembla, sopla. En `herzschlag` casi solo estaba tumbado.
+2. Un muro de miles de rocas sueltas, con agujero que se va tapando con los objetos reales que se lanzan.
+3. Física de lanzamiento por fórmula: cada objeto sale de una mano concreta y cae justo donde pega.
+4. La luz cuenta la historia: tarde dorada → atardecer rojo → noche con luna → amanecer → tarde dorada otra vez.
+5. Un gesto (la reverencia) repetido cuatro veces con sentido distinto; encuadre parecido para que se reconozca.
+6. Mar y hierba de duna con viento en todos los exteriores; nada de «puro monte».
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 27-12-2026: referencia analizada y guion v1. Espera aprobación y voz.
