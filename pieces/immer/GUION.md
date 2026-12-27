@@ -23,7 +23,7 @@ In derselben Nacht liegt Jonas im Bett. Pling. Mitten auf die Stirn. Pling. Er d
 „Kevin! Wie geht das wieder aus?!“
 Kevin beißt in seine Pizza. „Gar nicht. Für immer.“
 Und seitdem bückt sich Jonas. Jede Sekunde. Pling.
-Aber wer ist in 20 Jahren reicher? Kevin mit seinen 4 Millionen? Oder Jonas mit seinem Cent?
+Aber wer ist in 20 Jahren reicher?
 
 ## Traducción (español)
 
@@ -45,7 +45,7 @@ Esa misma noche Jonas está en la cama. Pling. En plena frente. Pling. Se da la 
 «¡Kevin! ¿¡Cómo se apaga esto!?»
 Kevin muerde su pizza. «No se apaga. Para siempre.»
 Y desde entonces Jonas se agacha. Cada segundo. Pling.
-Pero ¿quién será más rico dentro de 20 años? ¿Kevin con sus 4 millones? ¿O Jonas con su céntimo?
+Pero ¿quién será más rico dentro de 20 años?
 
 ## Versión para ElevenLabs v3 (con tags)
 
@@ -67,7 +67,7 @@ Pero ¿quién será más rico dentro de 20 años? ¿Kevin con sus 4 millones? ¿
 [screaming, desperate] „Kevin! Wie geht das wieder aus?!“
 [amused] Kevin beißt in seine Pizza. [calm, cocky] „Gar nicht. [whispers] Für immer.“
 [deadpan] Und seitdem bückt sich Jonas. Jede Sekunde. [cheerful] Pling.
-[curious, teasing] Aber wer ist in zwanzig Jahren reicher? Kevin mit seinen vier Millionen? [slyly] Oder Jonas mit seinem Cent?
+[curious, teasing] Aber wer ist in zwanzig Jahren reicher?
 
 ## Cuentas y datos
 
