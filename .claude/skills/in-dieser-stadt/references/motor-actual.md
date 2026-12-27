@@ -31,6 +31,10 @@ shot(wt('Eisdielen') - .1, 'W', '', L => {
 - `L`: `lt` segundos desde el corte · `k` 0→1 · `T` segundo absoluto · `d` duración.
 - `zoom`: `''`, `'slow'` (empuje suave), `'punch'` (golpe de entrada).
 
+**Ojo**: en el motor la transición de un `shot` se aplica al **salir** de ese plano. En `haelfte` se cambió (una línea en `main.js`, tras `S.sort`) para que sea la de entrada.
+
+**Muñecos de otra proporción**: `leben.js` admite `ch.sw` (media distancia entre hombros) y `ch.lw` (entre piernas); así sirven todas las poses.
+
 **Transiciones**: `''` corte · `W` barrido · `S` vertical · `Z` zoom · `F` destello · `B` negro. Especiales, con cuentagotas: `R` giro, `I` iris, `K` nubes, `O` agua, `T` tela, `P` hojas, `X` láminas, `L`/`G` aro rojo/dorado, `H` corazón. Cada una trae ya su sonido.
 
 ## Cámara

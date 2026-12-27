@@ -47,7 +47,9 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
 
-Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`; `haelfte` (mitad cubos, mitad bloques) tiene hecha una prueba de 5 s y pide una historia más propia.
+| `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
+
+Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 
 **En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s).
 
