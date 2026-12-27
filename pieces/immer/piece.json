@@ -5,8 +5,8 @@
     "width": 1440,
     "height": 2560,
     "fps": 30,
-    "duration": 81.6,
-    "frames": 2448
+    "duration": 77.8,
+    "frames": 2334
   },
   "storyFormat": "Kevin vs Jonas, two options, coins that really fall; a cut every ~1.5 s",
   "style": "original series look with volume and light (src/flat2d.js + src/hd.js)",

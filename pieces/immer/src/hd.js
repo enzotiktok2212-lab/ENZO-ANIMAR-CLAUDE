@@ -146,7 +146,7 @@ function headHD(L, id, E, T, ex) {
 }
 function browsHD(L, id, E, tx, talk) {
   for (const sd of [-1, 1]) {   // brows: tapered, with hair strokes
-    const a = E.browA * sd * -1 + (E.asym ? sd * E.asym * 0.12 : 0), by = -58 - E.brow * 24 - (E.asym && sd > 0 ? E.asym * 10 : 0) + talk * -4, c = id === 'kevin' ? '#241612' : L.hairD; ctx.save(); ctx.translate(sd * 41 + tx, by); ctx.rotate(a); ctx.scale(sd, 1); ctx.fillStyle = c; ctx.fill(pathOf('M-27 6 C-22 -9 2 -13 30 -3 C14 0 -6 3 -25 10 Z')); ctx.globalAlpha = 0.35; for (let i = 0; i < 6; i++) line(-20 + i * 8, 3 - i * 0.6, -14 + i * 8, -6 + i * 0.7, 2, id === 'kevin' ? '#6a4a3a' : L.hairL); ctx.restore();
+    const a = E.browA * sd * -1 + (E.asym ? sd * E.asym * 0.12 : 0), by = Math.max(id === 'kevin' ? -64 : -200, -58 - E.brow * 24 - (E.asym && sd > 0 ? E.asym * 10 : 0) + talk * -4), c = id === 'kevin' ? '#241612' : L.hairD; ctx.save(); ctx.translate(sd * 41 + tx, by); ctx.rotate(a); ctx.scale(sd, 1); ctx.fillStyle = c; ctx.fill(pathOf('M-27 6 C-22 -9 2 -13 30 -3 C14 0 -6 3 -25 10 Z')); ctx.globalAlpha = 0.35; for (let i = 0; i < 6; i++) line(-20 + i * 8, 3 - i * 0.6, -14 + i * 8, -6 + i * 0.7, 2, id === 'kevin' ? '#6a4a3a' : L.hairL); ctx.restore();
   }
 }
 function faceHD(L, id, E, T, ex, R, tx) {

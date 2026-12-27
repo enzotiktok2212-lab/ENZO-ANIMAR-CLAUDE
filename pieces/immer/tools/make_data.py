@@ -13,11 +13,11 @@ def find(txt, after=0.0):
 # words come from tools/align_text.py (the script itself, verified run by run with whisper-small): no corrections needed
 words = [w for w in words if w]
 CLS = [
-    ("neg", r"^(NICHT|NULL|REINGELEGT|FEHLER|DÜMMSTEN|FÄLLT|STOLPERT|NEIN|MÜLLTONNE|FEUERT)$"),
-    ("money", r"^(100|140|40|MILLION|MILLIONEN|EURO|EINE|MIETE)$"),
-    ("pos", r"^(SOFORT|ALLES|60|50|20|SEKUNDEN|FLIEGT|CHEF|PLING|DREI|ZWEI|EINS)$"),
-    ("obj", r"^(HAND|HANDSCHUH|HANDSCHUHE|KOFFER|GOLDENE|GOLDENEN|MERCEDES|AUTOHAUS|HOCHHAUS|FUSSBALLSTADION|FUßBALLSTADION|SCHIEDSRICHTER|VERMIETER|FINGER|WAND|REGEL|DERBY)$"),
-    ("name", r"^(KEVIN|JONAS)$"),
+    ("neg", r"^(NICHT|NÖ|KRACH|KNACKT|BITTER|SCHWERER|NIEMAND|SCHNELL|TONNEN|KILO)$"),
+    ("money", r"^(10|288|6|4|26\\.000|MILLIONEN|EURO|CENT|50)$"),
+    ("pos", r"^(SOFORT|SEKUNDE|FÜR|IMMER|PLING|JA|CHANCE|SCHLAF|REICHER)$"),
+    ("obj", r"^(MÜNZE|MÜNZEN|DECKE|BETT|T-REX|T-REX-SKELETT|PIZZA|KLEINGELD|STIRN|DEUTSCHLAND)$"),
+    ("name", r"^(KEVIN|KEVINS|JONAS)$"),
 ]
 for w in words:
     key = re.sub(r"[.,!:;?…]+$", "", w["w"].upper().replace("ß","ß")); w["c"] = "plain"
@@ -41,8 +41,8 @@ hop = sr // FPS; n = len(x) // hop
 rms = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1)); ref = np.percentile(rms[rms > 0.01], 90)
 VENV = [round(float(v), 2) for v in np.clip(rms / ref, 0, 1.2)]
 SPEAK = []
-LINES = [("jonas", "Super Start!"), ("jonas", "Hier, nimm meine Handschuhe. Ist kalt heute."), ("kevin", "Ich hab mehr als du!"), ("jonas", "Lies noch mal die Regel."),
-         ("kevin", "Du hast mich reingelegt!"), ("jonas", "Nein. Du hast nicht zugehört."), ("jonas", "Das sind meine 100 Millionen!"), ("kevin", "Du hast nicht zugehört."), ("kevin", "Aber hier: Die Mülltonne kannst du behalten.")]
+LINES = [("jonas", "Ein Cent? Dafür bück ich mich nicht mal!"), ("jonas", "Kevin?"), ("wales", "Nö."), ("jonas", "Meine letzten 4 Millionen gegen deinen Cent!"), ("kevin", "Ja."),
+         ("jonas", "Kevin! Wie geht das wieder aus?!"), ("kevin", "Gar nicht. Für immer.")]
 toks = [w["w"] for w in words]; pos = 0
 for who, line in LINES:
     L = line.split()

@@ -297,12 +297,21 @@
       lowTone(t, 'sawtooth', f / 2, 0, 0.13, 0.09, 480); const n = semi(ch[[0, 1, 2, 1, 0, 2, 1, 2][st]], k + 12); pluck(t, n, 0.05, st % 2 ? 0.35 : -0.35, 0.11, 3400, 0.18); pluck(t + H2 / 4, n / 2, 0.03, st % 2 ? -0.35 : 0.35, 0.09, 2600, 0.12);
       if (st === 0 || st === 3 || st === 6) for (const m of ch) { const x = osc('sawtooth', semi(m, k), t, t + 0.16), lp = ac.createBiquadFilter(), g = ac.createGain(); lp.type = 'lowpass'; lp.frequency.value = 1900; env(g, t, 0.008, 0.022, 0.13); x.connect(lp); lp.connect(g); out(g, RS.n(0.4), 0.25); }
       if (o.lead && st % 2 === 0) pluck(t, semi(ch[(b / 2) % 3], k + 24), 0.045, 0.1, 0.24, 5000, 0.4); } }
-  chase(0.24, WS(12), { major: 1 }); heist(WS(13), WS(26) - 0.05, { kick: 1, lead: 1 }); chase(WS(26), WS(30) - 0.05); heist(WS(32), WS(36) - 0.05); heist(WS(39), WS(55) - 0.05, { lead: 1 });
-  chase(WS(57), WS(69) - 0.05, { lead: 1 }); heist(WS(69), WS(73) - 0.05); chase(WS(73), WS(86) - 0.05, { up: 2, lead: 1 }); heist(WS(86), WS(98) - 0.1, { kick: 1, lead: 1 });
-  chase(WS(100), WS(112) - 0.05, { up: 3, lead: 1 }); chase(WS(112), WS(116), { up: 4, drums: false }); chase(WS(124), WS(140) - 0.1, { up: 5, major: 1, lead: 1 });
-  heist(WS(171), WS(183) - 0.05, { lead: 1 }); chase(WS(204), 80.95, { major: 1, up: 3, lead: 1 });
-  for (let t = WS(183); t < WS(202); t += 0.5) { noiseHit(t, 0.012, 'highpass', 3000, 0.7, 0.09); pluck(t, nz('A3'), 0.05, 0, 0.12, 1200, 0.3); }   // the last seconds: only a ticking clock
-  { const t = 80.95; for (const n of ['C3', 'G3', 'C4', 'E4', 'G4', 'C5']) pluck(t, nz(n), 0.06, RS.n(0.4), 0.6, 3200, 0.5); kick(t, 1.1); }
+  // immer: "cents" — 108 BPM, a music-box / marimba tick (a coin on every beat), plucked bass, brushed snare; "creep" — low ostinato for the ceiling
+  const C1 = 60 / 108;
+  function cents(t0, t1, o = {}) { const k = o.up ?? 0, P = [['D2', ['F4', 'A4', 'D5']], ['Bb2', ['F4', 'Bb4', 'D5']], ['F2', ['F4', 'A4', 'C5']], ['C3', ['E4', 'G4', 'C5']]].map(([r, c]) => [r, c]);
+    for (let t = t0, b = 0; t < t1 - 0.05; t += C1 / 2, b++) { const st = b % 8, [root, ch] = P[Math.floor(b / 8) % 4], rt = semi(root, k);
+      if (st % 2 === 0) { pluck(t, rt * (st === 6 ? 1.5 : 1), 0.15, 0, 0.3, 850, 0.05); lowTone(t, 'sine', rt * (st === 6 ? 1.5 : 1), 0, 0.24, 0.12, 700); }
+      if (st % 2 === 1) for (const n of ch) pluck(t, semi(n, k), 0.03, 0.25, 0.09, 3600, 0.18);
+      const m = [2, 1, 0, 1, 2, 0, 1, 0][(b + Math.floor(b / 8)) % 8]; if (o.lead !== false && [0, 3, 5, 6].includes(st)) { const f = semi(ch[m], k + 12); tone(t, 'sine', f, 0, 0.5, 0.05, -0.2, 0.35, 0.001); tone(t, 'sine', f * 3.01, 0, 0.12, 0.012, -0.2, 0.2, 0.001); }
+      if (o.kick !== false && (st === 0 || st === 5)) kick(t, 0.75); if (st === 2 || st === 6) clap(t, 0.6); hat(t, st % 2 ? 0.6 : 0.35); if (o.busy) hat(t + C1 / 4, 0.4); } }
+  function creep(t0, t1, o = {}) { const k = o.up ?? 0, L = t1 - t0; for (let t = t0, b = 0; t < t1 - 0.05; t += C1 / 2, b++) { const st = b % 8, q = (t - t0) / L, f = semi(['D2', 'D2', 'Eb2', 'D2', 'F2', 'D2', 'Eb2', 'C2'][st], k); lowTone(t, 'sawtooth', f * 2, 0, 0.16, 0.07 + 0.05 * q, 420 + 500 * q); pluck(t, f * 4, 0.05, st % 2 ? 0.4 : -0.4, 0.12, 2200, 0.2); if (st % 4 === 0) kick(t, 0.6 + 0.4 * q); noiseHit(t, 0.01, 'highpass', 4500, 0.7, 0.05, 0, 0.1); } }
+  cents(0.24, A(11), { busy: 1 }); cents(WS(12), A(23), { up: 2 }); cents(WS(23), WS(30) - 0.05, { kick: false }); cents(WS(34), WS(43) - 0.1, { up: 2, busy: 1 });
+  creep(WS(43), A(59), { up: 2 }); cents(WS(59), A(73), { up: 3, busy: 1 }); creep(WS(73), WS(93) - 0.1, { up: 3 });
+  cents(WS(97), A(104), { kick: false }); cents(WS(105), WS(112) - 0.05, { up: 2, busy: 1 }); cents(WS(113), WS(118) - 0.05, { up: 2 }); creep(WS(119), WS(136) - 0.05, { up: 2 });
+  cents(WS(139), WS(160) - 0.05, { up: 4, busy: 1 }); creep(WS(160), WS(162) - 0.05, { up: 4 }); cents(WS(162), WS(166) - 0.1, { up: 4, busy: 1 });
+  cents(WS(185), WS(195) - 0.05, { up: 1 }); cents(WS(199), WS(206) - 0.05, { up: 1, busy: 1 }); cents(WS(207), 77.1, { up: 3, busy: 1 });
+  { const t = 77.15; for (const n of ['F3', 'C4', 'F4', 'A4', 'C5', 'F5']) pluck(t, nz(n), 0.06, RS.n(0.4), 0.6, 3200, 0.5); kick(t, 1.1); }
   // ---- risers into dramatic hits on the key / reveal moments
   to = 's';
   // a cinematic "braam": a low detuned saw chord through a closing filter, a sub drop and a reverb burst
