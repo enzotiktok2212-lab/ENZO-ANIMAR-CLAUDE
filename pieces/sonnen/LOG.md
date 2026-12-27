@@ -1,6 +1,6 @@
 # sonnen — LOG
 
-- [x] Análisis [x] Guion (v1, aprobado con la voz) [x] Aprobación y voz (81,5 s) [x] Mundo y reparto [x] Planos (72) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion (v1, aprobado con la voz) [x] Aprobación y voz (81,5 s) [x] Mundo y reparto [x] Planos (72) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render (8 máquinas, ~20 min) [x] Entrega 27-12
 
 ## Mejoras respecto a «stern» y «kreis»
 1. Tiempo congelado de verdad: cuerpos, pétalos, gato, panecillos, cartas y palomas quietos en el aire, y la cámara gira a su alrededor. Todo arranca de golpe con el empujón.
