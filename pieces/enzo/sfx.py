@@ -822,6 +822,8 @@ def amb(dur, plan):
     return o / (np.abs(o).max() + 1e-9)
 def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
+# --- ENZO: alias a gravações reais ---
+for _k, _v in {'bell_bike': 'bike_bell', 'call_far': 'shout_far', 'chair': 'chairs_scrape', 'chomp': 'chew', 'clatter': 'metal_crash', 'cloth_snap': 'cloth_whip', 'crack': 'glass_crack', 'echo_boom': 'boom', 'gulls': 'waves_soft', 'handcuffs': 'cuffs', 'heart': 'heartbeat_soft', 'hopp': 'jump_small', 'horn_fan': 'party_horn', 'laugh_crowd': 'crowd_laugh', 'laugh_kids': 'kids_laugh', 'rubber_duck': 'rubber_squeak', 'scream_many': 'screams', 'shockwave': 'boom_grave', 'slap_air': 'slap_soft', 'slide_down': 'slide_whistle', 'spark_idea': 'ding_reveal', 'stadium': 'crowd_stadium', 'steps_sneak': 'footsteps', 'strings_warm': 'warm_pad', 'truck_drive': 'truck'}.items(): LIB.setdefault(_k, LIB[_v])
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
