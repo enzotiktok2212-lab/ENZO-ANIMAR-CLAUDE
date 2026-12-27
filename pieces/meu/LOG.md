@@ -1,4 +1,4 @@
-# meu — LOG (PT-BR, cuarta de «Nesta cidade»; adapta `meins`, RPM 3,61 $)
+# meu — LOG (PT-BR, pendiente, «Nesta cidade»; adapta `meins`, RPM 3,61 $)
 - 26-12-2026: el usuario pide seguir la serie en portugués, sin elegir episodio. Propuesto este por ser el de mejor RPM.
 - [x] Guion v1 (541 palabras, ≈3:00 con el ritmo de `dez-naos`) [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render (7 sesiones hijas)
 - Se mantiene la mecánica: la primera palabra es el poder; «Meu» señala y se queda la cosa; el hermano se quedó el corazón enfermo de su hermana.
