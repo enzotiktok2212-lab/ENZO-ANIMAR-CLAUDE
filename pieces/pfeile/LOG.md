@@ -12,3 +12,5 @@
 
 ## Registro
 - 27-12-2026: referencia analizada, guion v1, voz recibida (aprueba el guion) y sincronizada.
+
+- 27-12-2026: música cambiada por el usuario: «MONTAGEM SETHRON» (la de `schach`), montada con `musica.py`.
