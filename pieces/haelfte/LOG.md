@@ -17,3 +17,17 @@
 - 26-12-2026: prueba de 5 s renderizada y entregada (1080×1920). Falta la opinión del usuario. El guion v1 sigue demasiado de cerca la historia de la referencia: escribir una v2 con historia propia antes de la voz.
 - 27-12-2026: el usuario vuelve a mandar la referencia. Guion **v2** con historia propia (541 palabras, ≈2:07 estimado); sustituye a la v1 (queda en el historial de git). Se añade la skill `in-dieser-stadt` a esta rama. Espera aprobación y voz. Para producir: motor actual de la skill + `block.js` y `rund.js` de la prueba.
 - 27-12-2026: el usuario **no quiere historia original**: la de la referencia, parafraseada, más directa, con causalidad y mini-hooks. Guion **v3** hecho así (original: 475 palabras; el nuestro, más corto); sustituye a la v2. Espera aprobación y voz.
+- 27-12-2026: guion v3 aprobado y voz recibida (la voz se salta «Drüben wohnen keine Monster»; quitada). Voz sincronizada: 109,3 s, 453 palabras.
+
+## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
+- Lado de bloques: **lo más parecido posible a Minecraft**. Lado Roblox: el nuestro de siempre.
+- Personajes propios, con otra ropa que los del original.
+- Acciones muy animadas y dinámicas, al nivel profesional del original.
+
+## Mejoras respecto a `hochzeit`/`kreis`
+1. Dos estilos en el mismo plano, con la costura en suelo, casas, fuente, ayuntamiento, montañas, nubes, cielo y sol.
+2. Motor de bloques nuevo (`src/mc.js`): texturas de 16 px, sombreado de esquinas, muñecos de 8×8×8 con capas en relieve y cara pixelada que habla y gesticula, con las mismas poses que los nuestros.
+3. Conversión al cruzar: gallina, pelota y manos estallan en cubitos y se rearman.
+4. Perro de bloques articulado (cola, orejas, mandíbula, patas), con nieve y telaraña que se desprenden.
+5. Luz de antorchas de verdad en bosque y nieve; paso de estaciones en el mismo encuadre.
+6. Caída y rearme por piezas con física.
