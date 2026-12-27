@@ -11,3 +11,4 @@ Der blaue Knopf war übrigens der Ersatzknopf. Den gelben hatte Leon beim Eisess
 Traducción (no publicar)
 - Descripción: En esta ciudad todos tienen un guardián. El mío estuvo nueve años quieto. En mi 13.º cumpleaños cruzó la calle…
 - Comentario: El botón azul, por cierto, era el de repuesto. El amarillo lo perdió Leon comiendo helado. ¿Qué sombrero llevaría tu guardián?
+- Portada 1: ¡Se acerca! · Portada 2: ¡Era su habitación!
