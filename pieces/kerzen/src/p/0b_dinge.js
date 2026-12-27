@@ -39,3 +39,7 @@ const flottZ = (L, a, b) => lerp(a, b, flott(L.k));
 const TELL = grp('Teller', g => { dreh(g, [[0, 0], [.5, 0], [.62, .08], [.58, .12], [.44, .06], [0, .05]], GOL, 0, 0, 0, 34); rohr(g, [[0, .05, 0], [0, -2.7, 0]], .12, HO(0x7a4224), 2, 10); dreh(g, [[0, -2.7], [.9, -2.7], [.85, -2.5], [.2, -2.3]], HO(0x7a4224), 0, 0, 0, 30); }); const K_T = (x, y, z) => show(TELL, x, y - .05, z);
 const RB = { l: .03, r: .97 }; // encuadre ancho: aprovecha todo el cuadro
 const kraft = (c, k = 1) => { for (const [S, s] of [['L', -1], ['R', 1]]) greif(c, S, B3(c, s * 1.75, 2.15, .3), { pol: [s, -.35, .1], f: 'faust', k }); };
+const K_STUHL = grp('Stuhl', g => { RA_.stuhl(g, 0, 0, 0, 0xb87440); });
+const K_ST2 = grp('Stuhl2', g => { RA_.stuhl(g, 0, 0, 0, 0xb87440); });
+// antebrazo y mano del niño dormido (primer plano de la pulsera)
+const ARMG = grp('Arm', g => { const h = haut(0xf6d2b4), t = stoff(0xe6f4ea, 'jersey'), b = stoff(0x3aa86a); const a = G(g); a.rotation.y = 0; teil(a, .66, .6, 1.5, h, 0, 0, -.2, { r: .26, m: 5 }); teil(a, .9, .84, 1.6, t, 0, .02, -1.5, { r: .3, m: 5, falten: .04 }); teil(a, .96, .9, .22, b, 0, .02, -.72, { r: .1, m: 4 }); teil(a, .8, .5, .7, h, 0, -.02, .72, { r: .22, m: 5 }); for (let i = 0; i < 4; i++) { const f = teil(a, .19, .24, .55, h, -.3 + i * .2, -.06, 1.2 - Math.abs(i - 1.4) * .06, { r: .09, m: 4 }); f.rotation.x = .25; } const d = teil(a, .22, .26, .5, h, .5, 0, .62, { r: .1, m: 4 }); d.rotation.y = .5; });

@@ -55,10 +55,16 @@ const band_ = (o = {}) => { an(ARM, o.p ?? mio.maul, 0, o.y ?? -.02, o.z ?? .06,
 const ballMaul = () => an(BALL, mio.maul, 0, -.12, .26, [0, 0, 0], .95);
 const rollt = (x, z, d, ry = 0, y = .46) => { show(BALL, x, y, z, ry); BALL.userData.q.rotation.set(d / .46, .4, .3); return BALL; };
 // siete llamas-alma en arco sobre un punto: k(i) 0–1
-const seelen = (T, p, k, o = {}) => { const n = o.n ?? 7, R = o.r ?? 2.0; for (let i = 0; i < n; i++) { const q = k(i); if (q <= 0) continue; const a = lerp(-1.15, 1.15, n > 1 ? i / (n - 1) : .5) * (o.a ?? 1), y = Math.cos(a) * R, x = Math.sin(a) * R * 1.05; kerze(p.x + x, p.y + y - .2 + Math.sin(T * 2 + i) * .05 - (1 - spring(q)) * .5, p.z, { r: .15 * spring(q), h: .5 * spring(q), col: 0xffb347, an: 1, fs: .3 * q, seed: i, dl: .1 }); } };
+const seelen = (T, p, k, o = {}) => { const n = o.n ?? 7, R = o.r ?? 2.0; for (let i = 0; i < n; i++) { const q = k(i); if (q <= 0) continue; const a = lerp(-1.15, 1.15, n > 1 ? i / (n - 1) : .5) * (o.a ?? 1), y = Math.cos(a) * R, x = Math.sin(a) * R * 1.05; const g = o.gr ?? 1, w = o.quer ?? 0; kerze(p.x + x * Math.cos(w), p.y + y - .2 + Math.sin(T * 2 + i) * .05 - (1 - spring(q)) * .5, p.z - x * Math.sin(w), { r: .15 * g * spring(q), h: .5 * g * spring(q), col: 0xffa030, an: 1, fs: .34 * g * q, seed: i, dl: .1 }); } };
 const zahl = (L, t, y = .2, t0 = .05, art = 'gelb', o = {}) => badge2(L, art, t, y, t0, o);
 // alter: etiqueta de edad sobre una cabeza
 const alterS = (c, txt, k, col = '#20408f', dy = 1.9, sc = .78) => { const p = proj(Q3(c, 0, dy, 0)); badge('schild', txt, clamp(p[0], W * .2, W * .8), Math.max(H * .11, p[1]), k, { sc, col }); };
 const wolk = (L, p, t0, o = {}) => staub(L, p, t0, { n: 16, s: 1.5, r: 2.4, up: 1.6, dur: .55, op: .95, col: 0xffffff, ...o });
 const regenFenster = (T, k = 1) => { RSCH.visible = true; RSCH.material.opacity = .85 * k; RSCH.material.map.offset.y = T * .11; };
 const knieT = (L, ab = 0, d = .35) => { const k = S_(ab, ab + d, L.lt); return k; };
+
+// arrodillarse: k 0–1 (se llama después de actuar); knieY = lo que baja el cuerpo
+const kniet = (c, x, z, ry, L, K, o = {}) => { const s = c.spec.scale ?? 1, k = o.k ?? 1; spielt(c, L, K, { bahn: () => ({ x, y: (o.y ?? 0) - .56 * s * k, z, ry }), ...o }); knie(c, k); return c; };
+const schneid = (c, x, y, z, ry, L, K, o = {}) => sitz(c, { x, y, z, ry }, L, K, { bein: 'knie', auf: .55, ...o }); // sentado en el suelo
+const traenen = (c, L, t0 = 0, n = 3, d = .9) => { for (let i = 0; i < n; i++) for (const s of [-1, 1]) traene(c, (L.lt - t0 - i * d / n * 1.4 - (s > 0 ? .2 : 0)) / d, s); };
+const inBett = (L, K, o = {}) => { liegt(emilP, -2.2, 2.42, -5.25, L, K, { auf: .16, ...o }); bettd(); };

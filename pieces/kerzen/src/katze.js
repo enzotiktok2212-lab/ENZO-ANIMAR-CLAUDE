@@ -20,7 +20,7 @@ export const KP = {
   fall: { y: 1.0, vlx: -.75, vrx: .75, vlz: .85, vrz: .85, vly: 1.1, vry: 1.1, hlx: -.75, hrx: .75, hlz: -.85, hrz: -.85, hly: 1.0, hry: 1.0, s0: 1.2, s1: .1, sw: .5, sf: 7, oh: .8, auf: 1.35, pu: .4, mu: .9, la: -.5, lw: .3 },
   platt: { y: .42, px: .02, hd: .9, vlx: -.85, vrx: .85, vlz: .75, vrz: .75, hlx: -.85, hrx: .85, hlz: -.7, hrz: -.7, s0: 0, s1: 0, sw: .02, oh: -.5, auf: .2, la: -.2, kz: .15 },
   schub: { y: .8, px: -.62, vlx: -.2, vlz: .62, vrx: .16, vry: .55, vrz: 1.25, vpr: -.5, hlz: .02, hrz: .02, hlx: -.42, hrx: .42, s0: -.05, s1: .02, sy: .26, sw: .3, auf: .7, la: .7 },
-  buckl: {}, trinkt: {},
+  schwimm: { y: 1.0, px: -.3, hd: -.15, kx: -.12, vlz: .9, vrz: .9, vly: .2, vry: .2, hlz: -.9, hrz: -.9, hly: .2, hry: .2, s0: .25, s1: .02, sw: .5, sf: 2, oh: .1, auf: 1.2, lw: .7, pu: 1.3, la: -.3 },
   frisst: { y: .86, px: .3, hd: .95, hz: .1, kx: .55, vlz: .72, vrz: .7, s0: .7, s1: .1, sw: .3, auf: .25, la: .8 },
   hoch: { y: 1.0, px: -.62, hd: -.25, kx: -.42, vlz: .52, vrz: .6, vly: .1, hlz: -.32, hrz: -.32, s0: .5, s1: .1, sw: .4 },
   trauer: { y: .5, hd: .85, hz: .05, kx: .12, vlx: -.24, vrx: .24, vlz: 1.02, vrz: 1.0, vly: .09, vry: .09, hlx: -.5, hrx: .5, hlz: -.3, hrz: -.3, s0: .0, s1: 0, sy: .2, sw: .03, sf: .8, oh: -.35, auf: .72, lw: .8, pu: 1.35, la: -.7 },
