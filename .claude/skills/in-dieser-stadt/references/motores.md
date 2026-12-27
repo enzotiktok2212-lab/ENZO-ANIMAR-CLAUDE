@@ -28,6 +28,8 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |
 | rizos gigantes, cera, aceite, tsunami | `actual/src/haare.js`, `haarburg.js` | actual |
+| avenida de ladrillo con cerezos, charco que ondula, reloj de calle, camión con faros, gato, avión de papel, dos soles que crecen | `sonnen/sonnenweg.js` (necesita `neueWand` en `strasse.js`, `o.wand` en `stadt.js`, `baeume` exportada en `mauerstadt.js` y el degradado de `himmel.js`: cópialos de `pieces/sonnen/src`) | actual |
+| gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
 | mundo de cubos (diseño propio) y su mitad redonda | `haelfte/block.js`, `rund.js` | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |

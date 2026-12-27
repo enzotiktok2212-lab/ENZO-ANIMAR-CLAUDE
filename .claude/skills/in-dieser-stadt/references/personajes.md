@@ -43,3 +43,5 @@ Alta en `main.js`: `const jonte = rolle('Jonte', macheJonte);`
 Hoja de frente, perfil y espalda, y otra solo con las caras de todo el reparto. Mira que nada atraviese cabeza o torso, que el pelo asiente, que la cara se lea en pequeño y que los colores no se pierdan de noche.
 
 Multitudes: siempre personajes de verdad (`volk`, `masse`), nunca bloques simples.
+
+Evita tiritas, palitos o piezas finas junto a la boca de un niño: en miniatura parecen un cigarrillo (`sonnen`). Bajo un bigote, sube el bigote y amplía la boca con `ges.sp.mundG` para que un grito se lea.

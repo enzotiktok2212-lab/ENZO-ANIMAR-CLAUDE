@@ -45,6 +45,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `stern` | 26-12 | Si salvas una vida lo olvidas; solo lo recuerda el salvado | 122 |
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
+| `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`; `haelfte` (mitad cubos, mitad bloques) tiene hecha una prueba de 5 s y pide una historia más propia.
 
