@@ -8,3 +8,4 @@
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 
 - 27-12-2026: referencia analizada y guion v1. Espera aprobación y voz.
+- 27-12-2026: guion v2. Pedido del usuario: gancho como el original (412 veces, sin regla ni «In dieser Stadt» delante), quitar lo flojo y algo inesperado cada ≤18 s. Espera aprobación y voz.
