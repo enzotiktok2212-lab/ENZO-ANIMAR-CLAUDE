@@ -720,6 +720,8 @@ DRAMA_ = {'d_riser': (d_riser, .85), 'd_hit': (d_hit, 1.1), 'd_rueck': (d_rueck,
 for _n, _v in DRAMA_.items(): LIB[_n] = _v
 FEST = set(DRAMA_) | {'bumm', 'taiko'}   # sin variación de tono
 LIB['hiccup'] = LIB['hicks']; LIB['leaf_swirl'] = LIB['leaf_rustle']
+def kuss_f(s): return norm(_mixs(.3, [(norm(bp(noise(.12, s), glide(1400, 3600, .12), 6500) * adsr(.12, .05, .02)), 0, .55), (norm(sine(glide(520, 1500, .05, .6), .05) * np.exp(-T(.05) * 30) + hp(noise(.05, s + 1), 2500) * np.exp(-T(.05) * 90) * .5), .115, 1)]))   # besito
+LIB['smooch'] = (lambda s, c: kuss_f(s), .6)
 # Wachstag: efectos nuevos
 _Lx = lambda n, s=1: LIB[n][0](s, {})
 def _env(d, a, r): return adsr(d, a, r)

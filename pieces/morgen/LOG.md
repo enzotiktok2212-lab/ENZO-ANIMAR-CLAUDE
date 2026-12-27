@@ -18,3 +18,4 @@
 - 27-12-2026: voz recibida. Mundo, reparto, 132 planos, sonido y dos portadas hechos. Render repartido lanzado.
 - Ayudas nuevas: `src/p/0_szene.js` (girasol en mano, de rodillas, beso en la mejilla, vapor, billetes), `zeig.mjs` (capturas rápidas con errores), `hoja_t.py` (tiempos por plano), `covmini.py` (portadas en miniatura).
 - Ojo: la transición de `shot(t, tr)` es la del FINAL de ese plano. Una cara `{wie: …}` suelta falla: usarla solo dentro de una lista y no en la primera entrada.
+- 27-12-2026: render completo (3972 fotogramas, 8 partes), revisado plano a plano; rehechos los planos 49, 52 y 121. Skill, catálogo y motor al día. Entregado.
