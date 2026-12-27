@@ -1,6 +1,6 @@
 # sonnen — LOG
 
-- [x] Análisis [x] Guion (v1, pendiente de aprobar) [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion (v1, aprobado con la voz) [x] Aprobación y voz (81,5 s) [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. 
