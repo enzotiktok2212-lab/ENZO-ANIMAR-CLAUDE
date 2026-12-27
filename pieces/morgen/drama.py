@@ -1,7 +1,26 @@
-# Plan de tensión y ambientes de la pieza. Se rellena después de escribir los planos (ejemplo completo: src/p_ejemplo/drama_ejemplo.py).
-# DRAMA: (segundo, capa, ganancia, parámetros). Capas: d_riser d_hit d_rueck d_puls d_streicher d_traurig d_chor d_wunder d_herz d_uhr d_blech d_fall, taiko
-#   regla: d_riser ACABA justo en el corte de la revelación y ahí cae un d_hit; silencio de ~0,3 s antes de las frases importantes
+# Plan de tensión y ambientes de «morgen»
 MOLL = [220, 261.6, 329.6, 440]; DUR_ = [261.6, 329.6, 392, 523.3]; ENG = [146.8, 155.6, 220]
-DRAMA = [(0.00, 'd_hit', .8, {}), (2.90, 'd_riser', .8, {'d': 1.1}), (4.05, 'd_hit', .8, {}), (4.80, 'd_puls', .5, {'d': 1.0})]
-# AMB: (desde, hasta, ambiente): wiese (campo) gasse (calle) zimmer (interior) pool himmel (altura) abend (noche) regen (lluvia)
-AMB = [(0, 1e4, 'gasse')]
+DRAMA = [
+    # gancho: 412 veces
+    (0.00, 'd_hit', .8, {}), (.55, 'd_riser', .8, {'d': 1.35}), (1.94, 'd_hit', 1.0, {}), (3.10, 'd_puls', .4, {'d': .9}), (4.67, 'd_wunder', .5, {}), (7.0, 'd_riser', .6, {'d': 1.0}), (8.05, 'd_hit', .9, {}),
+    (8.95, 'd_riser', .7, {'d': .85}), (9.80, 'd_wunder', .8, {}), (14.4, 'd_riser', .5, {'d': 1.0}), (16.70, 'd_wunder', .7, {}), (18.1, 'd_riser', .6, {'d': .65}), (18.80, 'd_blech', .5, {'d': .9}), (20.36, 'd_hit', .9, {}), (20.95, 'd_streicher', .4, {'d': .9, 'f': ENG}), (22.5, 'd_wunder', .5, {}),
+    # apuesta y varicela
+    (23.6, 'd_puls', .5, {'d': 1.5}), (25.4, 'd_riser', .8, {'d': .85}), (26.28, 'd_hit', 1.0, {}), (27.75, 'd_fall', .4, {'d': .7}), (28.9, 'd_traurig', .45, {'d': 1.2, 'n': [261.6, 246.9, 196]}),
+    (30.25, 'd_uhr', .8, {'d': 1.3}), (31.60, 'd_hit', .6, {}), (32.9, 'd_riser', .9, {'d': 1.0}), (33.95, 'd_hit', 1.0, {}), (34.1, 'd_chor', .4, {'d': 1.6, 'f': DUR_}), (38.2, 'd_riser', .6, {'d': 1.1}), (39.35, 'd_wunder', .9, {}), (39.99, 'd_chor', .45, {'d': 1.2, 'f': DUR_}),
+    # noria y boda
+    (42.0, 'd_chor', .4, {'d': 1.6, 'f': DUR_}), (44.0, 'd_riser', .9, {'d': 1.25}), (45.3, 'd_herz', .8, {}), (46.0, 'd_uhr', .7, {'d': .7}), (46.75, 'd_wunder', .5, {}), (47.62, 'd_fall', .6, {'d': 1.0}),
+    (50.3, 'd_puls', .6, {'d': 1.4}), (51.0, 'd_riser', .7, {'d': .8}), (51.83, 'd_hit', 1.0, {}), (54.72, 'd_wunder', .6, {}),
+    # cacao
+    (57.35, 'd_wunder', .35, {}), (60.24, 'd_chor', .4, {'d': 1.1, 'f': DUR_}), (62.6, 'd_riser', .4, {'d': .7}), (63.30, 'd_wunder', .6, {}), (65.65, 'd_chor', .4, {'d': 1.3, 'f': DUR_}),
+    # olvido
+    (66.95, 'd_uhr', .7, {'d': 2.2}), (69.34, 'd_hit', .5, {}), (70.42, 'd_hit', .8, {}), (70.75, 'd_traurig', .8, {'d': 2.1, 'n': [329.6, 293.7, 220]}), (72.95, 'd_puls', .5, {'d': 1.3}), (74.4, 'd_riser', .6, {'d': 1.05}), (75.45, 'd_wunder', .5, {}), (77.25, 'd_streicher', .4, {'d': 1.2, 'f': MOLL[:3]}), (78.62, 'd_wunder', .6, {}), (80.2, 'd_chor', .4, {'d': 1.2, 'f': DUR_}),
+    (82.6, 'd_puls', .5, {'d': 1.1}), (84.9, 'd_riser', .8, {'d': .85}), (85.80, 'd_hit', 1.0, {}),
+    # el secreto
+    (89.2, 'd_wunder', .5, {}), (92.6, 'd_riser', .7, {'d': 1.2}), (93.85, 'd_hit', .8, {}), (95.2, 'd_wunder', .4, {}), (95.8, 'd_fall', .35, {'d': .9}), (97.45, 'd_wunder', .9, {}), (97.5, 'd_chor', .55, {'d': 2.4, 'f': DUR_}), (100.75, 'd_traurig', .55, {'d': 2.1, 'n': [329.6, 293.7, 261.6]}),
+    # la última noche
+    (103.0, 'd_traurig', .45, {'d': 1.8, 'n': [220, 207.7, 174.6]}), (106.9, 'd_herz', .8, {}), (107.0, 'd_riser', .9, {'d': 1.2}), (108.24, 'd_uhr', .9, {'d': 1.0}), (109.32, 'd_hit', .9, {}), (112.2, 'd_chor', .3, {'d': 1.6, 'f': MOLL}), (115.62, 'd_wunder', .7, {}),
+    (117.55, 'd_traurig', .8, {'d': 1.9, 'n': [329.6, 293.7, 220]}), (119.5, 'd_riser', 1.0, {'d': 2.45}), (122.05, 'd_hit', .6, {}), (122.4, 'd_traurig', .6, {'d': 1.4, 'n': [261.6, 246.9, 220]}),
+    # la ventana
+    (127.9, 'd_riser', .5, {'d': 1.2}), (129.9, 'd_wunder', .7, {}), (130.0, 'd_chor', .6, {'d': 2.2, 'f': DUR_}), (131.45, 'd_wunder', .7, {}),
+]
+AMB = [(0, 6.5, 'zimmer'), (6.5, 8, 'gasse'), (8, 8.9, 'regen'), (8.9, 11.9, 'gasse'), (11.9, 18.7, 'regen'), (18.7, 21.8, 'gasse'), (21.8, 30.2, 'zimmer'), (30.2, 42, 'regen'), (42, 49, 'himmel'), (49, 57.2, 'wiese'), (57.2, 105.3, 'zimmer'), (105.3, 122.8, 'regen'), (122.8, 1e4, 'zimmer')]
