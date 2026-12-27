@@ -1,0 +1,2 @@
+const TT = [...Object.values(J), ...Object.values(LO), kruse, kruseA, schwester, pastor, ...SE, ...NB].filter(Boolean);
+TT.forEach((c, i) => shot(i * 2, '', '', L => { licht('morgen', .6, {}); steht(c, 0, 0, L.lt < 1 ? .25 : 1.2, L, 'ruhe'); MI(c, L, 'lieb'); if (L.lt > .5 && L.lt < 1) rahm([[c, 'kopf']], { yaw: .1, fov: 28, z: 1.1 }); else rahm([c], { yaw: 0, fov: 28, z: 1.05 }); sh([0, 0, 0], 8, 120); }));

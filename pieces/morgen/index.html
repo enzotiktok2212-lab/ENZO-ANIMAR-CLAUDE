@@ -26,6 +26,6 @@
 </head>
 <body>
 <div id="stage"></div>
-<script type="module" src="./src/index.js"></script>
+<script type="module">await import(new URLSearchParams(location.search).get("test") ? "./src/index_t.js" : "./src/index.js");</script>
 </body>
 </html>
