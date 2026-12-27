@@ -15,7 +15,7 @@ Am nächsten Morgen fehlt der Kopf.
 „Egal! Ich hab ja noch 4 Millionen!“
 Und weil ihm der Burger in New York so gut schmeckt, fliegt er jeden Tag hin. First Class, mit Lufthansa. 11.000 Euro pro Tag.
 Ein Jahr später will er wieder buchen. Karte abgelehnt. Kontostand: null.
-Und Kevin? Der hat in der Zeit über 600.000 Euro verdient. Auf dem Sofa.
+Und Kevin? Der hat in der Zeit über 300.000 Euro verdient. Auf dem Sofa.
 Plötzlich klingelt es. „Lass uns tauschen! Mein T-Rex gegen deinen Cent!“
 „Der ohne Kopf?“ Tür zu.
 „Na warte! Irgendwann bist du alt. Dann ist Schluss mit deinem Cent!“
@@ -38,7 +38,7 @@ A la mañana siguiente falta la cabeza.
 «¡Da igual! ¡Todavía tengo 4 millones!»
 Y como la hamburguesa de Nueva York le gusta tanto, vuela allí todos los días. En primera clase, con Lufthansa. 11.000 euros al día.
 Un año después quiere volver a reservar. Tarjeta rechazada. Saldo: cero.
-¿Y Kevin? En ese tiempo ha ganado más de 600.000 euros. En el sofá.
+¿Y Kevin? En ese tiempo ha ganado más de 300.000 euros. En el sofá.
 De repente llaman a la puerta. «¡Cambiemos! ¡Mi T-Rex por tu céntimo!»
 «¿El que no tiene cabeza?» Portazo.
 «¡Ya verás! Algún día serás viejo. ¡Y entonces se acabó tu céntimo!»
@@ -61,7 +61,7 @@ Mira a la izquierda. Mira a la derecha. Y muy despacio se agacha.
 [nervous laugh] „Egal! Ich hab ja noch vier Millionen!“
 [fast, playful] Und weil ihm der Burger in New York so gut schmeckt, fliegt er jeden Tag hin. [impressed] First Class, mit Lufthansa. [shocked] Elftausend Euro pro Tag.
 [tense] Ein Jahr später will er wieder buchen. [deadpan] Karte abgelehnt. [whispers] Kontostand: null.
-[curious] Und Kevin? [impressed] Der hat in der Zeit über sechshunderttausend Euro verdient. [deadpan] Auf dem Sofa.
+[curious] Und Kevin? [impressed] Der hat in der Zeit über dreihunderttausend Euro verdient. [deadpan] Auf dem Sofa.
 [fast] Plötzlich klingelt es. [desperate, out of breath] „Lass uns tauschen! Mein T-Rex gegen deinen Cent!“
 [calm, cocky] „Der ohne Kopf?“ [fast] Tür zu.
 [furious, shouting] „Na warte! Irgendwann bist du alt. Dann ist Schluss mit deinem Cent!“
@@ -73,8 +73,8 @@ Mira a la izquierda. Mira a la derecha. Y muy despacio se agacha.
 
 ## Cuentas
 
-- 0,01 €/s: 8 h = **288 €**; 1 día = 864 €; 1 año = 315.360 €; 2 años = **630.720 €**; 10 Mio. € = 31,7 años.
-- Jonas: 10 − 6 (T-Rex) = 4 Mio.; 4 Mio. / 365 = ~11.000 € al día. El primer año cubre la compra del T-Rex, el segundo los vuelos: por eso Kevin lleva «über 600.000».
+- 0,01 €/s: 8 h = **288 €**; 1 día = 864 €; 1 año = **315.360 €**; 10 Mio. € = 31,7 años.
+- Jonas: 10 − 6 (T-Rex) = 4 Mio.; 4 Mio. / 365 = ~11.000 € al día. durante un año; Kevin lleva entonces «über 300.000».
 - El precio del T-Rex y el de los vuelos son de la historia. No se cuentan intereses ni impuestos.
 
 ## Visual
