@@ -1,4 +1,4 @@
-// KREIS — la ciudad donde te pertenece todo lo que rodeas.
+// ENZO — Nesta cidade, todo mundo se chama Enzo.
 // Cielos: himmel.js · personajes: figur/gesicht/leben/leute · flor y gorros: blume.js · mundo: stadt.js, huegel.js, raeume.js (welt.js) · planos: src/p/*.js (armar.py los une en src/index.js)
 import { zone, zoneNull, Spur, bahnK, bahnP, FARB, ZT } from './ring.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex } from './engine.js';
@@ -6,7 +6,8 @@ import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import * as EL from './elenco.js';
+import { ladeWorte, wort, worteNull, setzWorte, splitter, WQ } from './worte.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +58,8 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const eu = rolle('Eu', EL.macheValdemar), vo = rolle('Vo', EL.macheVoE), avo = rolle('Avo', EL.macheAvo), mae = rolle('Mae', EL.macheMae), pai = rolle('Pai', EL.machePai), profa = rolle('Profa', EL.macheProfa), jur = rolle('Jurandir', EL.macheJur), maej = rolle('MaeJ', EL.macheMaeJ), pol = rolle('Policial', EL.machePol), gol = rolle('Goleiro', EL.macheGol), pra = rolle('MaePraia', EL.machePraiaM), novo = rolle('Novo', EL.macheNovo);
+const AL = Array.from({ length: 8 }, (_, i) => rolle('Aluno' + i, s => EL.macheAluno(s, i))), JG = Array.from({ length: 4 }, (_, i) => rolle('Jog' + i, s => EL.macheJog(s, i))), NB = Array.from({ length: +(QS.get('nb') ?? 14) }, (_, i) => rolle('N' + i, s => macheNachbar(s, i))); const cao = EL.macheCaramelo(scene); cao.root.visible = false; await ladeWorte(scene); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
@@ -83,7 +85,7 @@ const WELLE = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.RingGeome
 function welle(L, p, t0, o = {}) { const t = L.lt - t0, D = o.dur ?? .6; if (t < 0 || t > D || WEN > 2) return; const m = WELLE[WEN++]; m.visible = true; m.position.set(p.x, p.y + .08, p.z); m.scale.setScalar(lerp(.6, o.r ?? 9, easeOut(t / D))); m.material.opacity = (o.op ?? .5) * (1 - t / D) ** 1.3; m.material.color.setHex(o.col ?? 0xff5a6a); }
 // ---------- vuelta a cero antes de cada plano ----------
 const FX2D = [], BAD_ = [];
-function hideAll() { for (const c of ALLE) { c.root.visible = false; for (const k in c.props) c.props[k].visible = true; if (c.root.parent !== scene) scene.add(c.root); c.root.scale.setScalar(c.spec.scale ?? 1); c.root.rotation.order = 'YXZ'; c.root.rotation.set(0, 0, 0); c.vx = 0; c.oben = undefined; } for (const o of DINGE) { o.visible = false; o.rotation.set(0, 0, 0); o.scale.setScalar(1); if (o.parent !== scene) scene.add(o); } for (const k in SETS) SETS[k].visible = false; for (const s of STAUB) s.visible = false; STN = 0; TRN = 0; for (const k in FLUG) { FLUG[k].c = 0; FLUG[k].m.visible = false; } for (const w of WELLE) w.visible = false; WEN = 0; FX2D.length = 0; BAD_.length = 0; MUSS.length = 0; SHAKE = 0; DARK = 0; TINT = null; VIG = .28; SATU = 1.16; HAND = 1; LAMP.intensity = 0; AO(1.6); if (typeof weltNull === 'function') weltNull(); STRAHL = 0; SONNE.visible = false; licht('morgen', .8); }
+function hideAll() { for (const c of ALLE) { c.root.visible = false; for (const k in c.props) c.props[k].visible = true; if (c.root.parent !== scene) scene.add(c.root); c.root.scale.setScalar(c.spec.scale ?? 1); c.root.rotation.order = 'YXZ'; c.root.rotation.set(0, 0, 0); c.vx = 0; c.oben = undefined; } cao.root.visible = false; cao.root.scale.setScalar(1); cao.root.rotation.set(0, 0, 0); for (const o of DINGE) { o.visible = false; o.rotation.set(0, 0, 0); o.scale.setScalar(1); if (o.parent !== scene) scene.add(o); } for (const k in SETS) SETS[k].visible = false; for (const s of STAUB) s.visible = false; STN = 0; TRN = 0; for (const k in FLUG) { FLUG[k].c = 0; FLUG[k].m.visible = false; } for (const w of WELLE) w.visible = false; WEN = 0; FX2D.length = 0; BAD_.length = 0; MUSS.length = 0; SHAKE = 0; DARK = 0; TINT = null; VIG = .28; SATU = 1.16; HAND = 1; LAMP.intensity = 0; AO(1.6); if (typeof weltNull === 'function') weltNull(); STRAHL = 0; SONNE.visible = false; licht('morgen', .8); }
 const use = (...n) => { for (const k of n) SETS[k].visible = true; };
 // actores: pos + actuación + cara
 // brazos cruzados (1), pulgar al pecho (2) y mano en la barbilla (3) con las manos en su sitio exacto (nunca tapan la cara)
@@ -103,7 +105,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T + .02
 // ---------- planos ----------
 const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 //@@PLANOS@@
-S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
+S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].tr = S[i + 1]?.tr ?? ''; /* a transição escrita num plano é a de ENTRADA */ for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
 // ---------- transiciones: W/S barrido · Z zoom · R giro · F destello · I iris · H corazón · K nubes · T tela de pijama · O agua · X láminas · C golpe · B negro ----------
 const TRW = { W: 4, S: 4, Z: 4, R: 5, F: 3, I: 5, H: 5, K: 6, T: 5, O: 6, X: 5, C: 4, B: 5, P: 6, L: 6, G: 6 }; const WOLK = []; for (let i = 0; i < 6; i++) { const im = new Image(); im.src = './himmel/puff' + i + '.webp'; await im.decode(); WOLK.push(im); }
 const CUES = []; const TRS = { W: ['whoosh_soft', 'swipe', 'whoosh_down'], Z: ['swoosh_up', 'zoom_in', 'whoosh_up'], F: ['flash', 'click_set', 'sparkle'], S: ['swipe', 'tape', 'whoosh_soft'], R: ['whirl', 'clock_spin', 'whoosh'], I: ['iris_pop', 'pop', 'pling'], H: ['herz_auf'], K: ['wolke'], T: ['stoff_zug'], O: ['wasser_zug'], X: ['laden'], P: ['leaf_swirl', 'whoosh_soft'], L: ['fire_whoosh', 'whoosh'], G: ['fire_whoosh', 'sparkle'], C: ['thump', 'impact_soft', 'fist'], B: ['soft_air'] }; let lastTr = '';
