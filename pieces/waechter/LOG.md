@@ -9,3 +9,4 @@
 
 ## 27-12-2026
 - [x] Referencia analizada (`analisis.md`)  [x] Guion v1  [ ] Aprobación y voz
+- 27-12: el usuario pide acortar, quitar lo que no aporta, algo inesperado cada ≤18 s y más conectores. Guion v2: 620 → 501 palabras. Pendiente de aprobación y voz.

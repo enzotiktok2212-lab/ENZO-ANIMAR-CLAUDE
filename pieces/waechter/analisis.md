@@ -31,3 +31,24 @@ A favor: regla, números, niño héroe, familia, >2 min. En contra: tono inquiet
 
 ## Imagen prevista
 Pueblo de montaña con lluvia, tarde azul y farolas cálidas; el amarillo del impermeable, único color fuerte. Vigilantes sin rostro. Gas: solo un brillo suave en la grieta; nada de cuerpos.
+
+## Guion v2 (501 palabras, ≈2:00): sorpresa cada ≤12 s
+| s | sorpresa |
+|---|---|
+| 9 | hoy ha cruzado la calle |
+| 16 | se come los dos helados |
+| 28 | el avión 17 era la declaración de la renta |
+| 36 | está justo debajo, en el jardín |
+| 40 | la vecina: «otra vez no» |
+| 49 | «ya está dentro» |
+| 51 | todos los vigilantes rodean la casa |
+| 62 | se quedó mirando la chimenea |
+| 72 | el chiste está contestado |
+| 80 | el chico de la foto lleva el mismo impermeable |
+| 86 | no es mi cuarto, es el suyo |
+| 88 | «Fuera» |
+| 94–100 | la grieta y el gas: todo eran avisos |
+| 108 | rompe la regla: toca y saca a mamá |
+| 117 | «ahora eres mayor que yo» |
+
+Quitado: Oskar y la portería, la búsqueda en el colegio, la caja de lata, la moraleja y las repeticiones.
