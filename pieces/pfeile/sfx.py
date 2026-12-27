@@ -822,6 +822,27 @@ def amb(dur, plan):
     return o / (np.abs(o).max() + 1e-9)
 def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
+
+# --- PFEILE: cuerda de arco, astil que vibra y enjambre de flechas ---
+def _saite(f, d, s=1, dk=.996):   # cuerda pulsada (Karplus-Strong)
+    n = int(SR / f); b = np.random.default_rng(s).uniform(-1, 1, n); b = np.convolve(b, np.ones(3) / 3, 'same'); N = int(d * SR); y = np.zeros(N)
+    for i in range(0, N, n): k = min(n, N - i); y[i:i + k] = b[:k]; b = dk * .5 * (b + np.roll(b, 1))
+    return norm(y)
+def bow_shot(s=1, tief=1.0):
+    d = .55; o = np.zeros(int(d * SR)); at(o, _saite(128 * tief, .34, s, .985) * env(.34, .001, .22), 0); at(o, click(.03, 1400, s) * .7, 0); at(o, norm(bp(noise(.09, s + 3), 180, 900)) * env(.09, .001, .06) * .8, .002); at(o, whoosh(.42, False, 500, 5200, s + 1) * .75, .03); return norm(o)
+def arrow_vib(s=1):
+    d = .95; t = T(d); f = 74; x = (np.sin(2 * np.pi * 212 * t) + .6 * np.sin(2 * np.pi * 431 * t + .4) + .3 * np.sin(2 * np.pi * 655 * t)) * (.5 + .5 * np.sin(2 * np.pi * f * t * (1 - .12 * t))) * np.exp(-t * 5.2); x = norm(x) * .8; at(x, click(.02, 2200, s) * .5, 0); return norm(x)
+def bow_many(s=1):
+    r = np.random.default_rng(s); o = np.zeros(int(1.0 * SR)); B = [bow_shot(k + 1, q) for k, q in enumerate([.8, .92, 1.0, 1.12, 1.25])]
+    for i in range(46): at(o, B[i % 5] * r.uniform(.25, .7), abs(r.normal(.06, .10)) % .42)
+    return norm(o)
+def arrows(s=1, d=1.4, up=True):
+    r = np.random.default_rng(s); t = T(d); k = t / d; q = k if up else 1 - k; x = noise(d, s); y = norm(bp(x, 900, 5200)) * (.35 + .65 * np.abs(np.interp(t, np.linspace(0, d, 90), r.uniform(0, 1, 90))))
+    p = 2 * np.pi * np.cumsum(520 + 900 * q) / SR; z = sum(np.sin(p * a + b) for a, b in zip(r.uniform(.7, 1.4, 14), r.uniform(0, 6, 14))) * (.5 + .5 * np.sin(2 * np.pi * 17 * t)); e = (np.minimum(1, t / .08) * (1 - k) ** .8) if up else (k ** 1.6 * np.minimum(1, (d - t) / .02)); return norm((y + .16 * norm(z)) * e)
+def knock_long(s=1): o = np.zeros(int(.9 * SR)); b = LIB['knock_wood'][0](s, {}); at(o, b, 0); at(o, norm(np.sin(2 * np.pi * 92 * T(.7)) * np.exp(-T(.7) * 6)) * .7, 0); return norm(o)
+LIB.update({'bow_shot': (lambda s, c: bow_shot(s % 9 + 1), .85), 'arrow_vib': (lambda s, c: arrow_vib(s % 9 + 1), .6), 'bow_many': (lambda s, c: bow_many(s % 9 + 1), .95), 'arrows_up': (lambda s, c: arrows(s % 9 + 1, 1.5, True), .75), 'arrows_fall': (lambda s, c: arrows(s % 9 + 1, .62, False), .7), 'knock_long': (lambda s, c: knock_long(s % 9 + 1), .9)})
+for _a, _b in [('bell_soft', 'chime_soft'), ('earth_rumble', 'earthquake'), ('fanfare_short', 'fanfare'), ('harp_up', 'harp'), ('k_bite', 'chew'), ('laugh_evil', 'evil_laugh'), ('pizz', 'pop')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')

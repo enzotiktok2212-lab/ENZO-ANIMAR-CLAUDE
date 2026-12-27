@@ -1,7 +1,20 @@
-# Plan de tensión y ambientes de la pieza. Se rellena después de escribir los planos (ejemplo completo: src/p_ejemplo/drama_ejemplo.py).
-# DRAMA: (segundo, capa, ganancia, parámetros). Capas: d_riser d_hit d_rueck d_puls d_streicher d_traurig d_chor d_wunder d_herz d_uhr d_blech d_fall, taiko
-#   regla: d_riser ACABA justo en el corte de la revelación y ahí cae un d_hit; silencio de ~0,3 s antes de las frases importantes
+# Plan de tensión de «Pfeile»: cada subida acaba justo en el corte del golpe; ~0,3 s de casi silencio antes de las frases clave.
 MOLL = [220, 261.6, 329.6, 440]; DUR_ = [261.6, 329.6, 392, 523.3]; ENG = [146.8, 155.6, 220]
-DRAMA = [(0.00, 'd_hit', .8, {}), (2.90, 'd_riser', .8, {'d': 1.1}), (4.05, 'd_hit', .8, {}), (4.80, 'd_puls', .5, {'d': 1.0})]
-# AMB: (desde, hasta, ambiente): wiese (campo) gasse (calle) zimmer (interior) pool himmel (altura) abend (noche) regen (lluvia)
-AMB = [(0, 1e4, 'gasse')]
+DRAMA = [
+ (0.00, 'd_riser', .9, {'d': .46}), (0.46, 'd_hit', 1.0, {}), (2.30, 'd_riser', .7, {'d': .74}), (3.04, 'd_hit', .7, {}), (3.66, 'taiko', .8, {}), (4.36, 'd_puls', .6, {'d': 1.3}), (4.98, 'd_riser', .6, {'d': .72}), (5.72, 'd_hit', .55, {}),
+ (6.4, 'd_wunder', .35, {'d': 1.4}), (9.2, 'd_riser', .5, {'d': .71}), (9.91, 'd_hit', .5, {}),
+ (29.6, 'd_wunder', .3, {'d': 1.2}), (31.9, 'd_wunder', .35, {'d': 2.2}),
+ (34.3, 'd_streicher', .45, {'d': 2.0}), (35.7, 'd_riser', .5, {'d': .68}), (36.38, 'd_hit', .6, {}), (38.46, 'd_hit', .35, {}),
+ (39.5, 'd_streicher', .4, {'d': 1.8}), (40.5, 'd_riser', .55, {'d': .81}), (41.31, 'd_hit', .45, {}),
+ (46.14, 'd_riser', .5, {'d': 1.56}), (47.70, 'd_hit', .6, {}), (49.2, 'd_riser', .5, {'d': .84}), (50.04, 'd_hit', .7, {}),
+ (55.94, 'd_blech', .35, {'d': 1.4}), (57.04, 'taiko', .7, {}), (61.55, 'd_streicher', .45, {'d': 3.0}), (62.84, 'd_hit', .5, {}),
+ (64.89, 'd_fall', .45, {}), (66.63, 'd_puls', .6, {'d': 3.7}), (67.2, 'd_riser', .9, {'d': 3.44}), (70.64, 'd_hit', .6, {}), (71.39, 'd_hit', .5, {}), (71.9, 'd_riser', 1.0, {'d': 1.2}), (73.13, 'd_hit', 1.1, {}),
+ (80.92, 'd_hit', .7, {}), (82.80, 'd_hit', .7, {}), (81.92, 'd_riser', .5, {'d': .88}), (84.82, 'taiko', .5, {}), (88.19, 'd_herz', .7, {'d': 2.3}), (88.3, 'd_streicher', .4, {'d': 1.9}), (90.80, 'd_hit', .9, {}),
+ (91.73, 'd_puls', .5, {'d': 2.2}), (92.4, 'd_riser', .9, {'d': 1.63}), (94.03, 'd_hit', 1.1, {}), (94.06, 'taiko', .9, {}), (94.5, 'd_streicher', .5, {'d': 3.2}), (95.67, 'd_blech', .55, {'d': 1.4}), (96.9, 'd_herz', .8, {'d': 2.6}),
+ (97.78, 'taiko', .9, {}), (98.30, 'taiko', 1.0, {}), (98.90, 'taiko', 1.1, {}), (96.9, 'd_riser', 1.1, {'d': 2.63}),
+ (102.10, 'd_wunder', .8, {'d': 2.0}), (102.10, 'd_chor', .5, {'d': 1.9}), (102.10, 'd_hit', .45, {}), (103.9, 'd_riser', 1.0, {'d': 1.21}), (105.11, 'd_hit', 1.1, {}),
+ (107.9, 'd_streicher', .35, {'d': 1.8}), (110.3, 'd_riser', .5, {'d': 1.1}), (111.41, 'd_hit', .55, {}), (111.45, 'd_wunder', .5, {'d': 1.4}), (113.85, 'd_streicher', .5, {'d': 1.6}), (114.4, 'd_riser', .7, {'d': 1.06}), (115.46, 'd_hit', .8, {}),
+ (115.9, 'd_puls', .7, {'d': 1.8}), (116.6, 'd_riser', .8, {'d': 1.09}), (117.69, 'd_wunder', .6, {'d': 2.0}), (118.36, 'd_traurig', .4, {'d': 1.7}), (119.64, 'd_chor', .5, {'d': 1.2}),
+ (120.16, 'd_streicher', .45, {'d': 2.1}), (120.66, 'd_hit', .55, {}), (131.0, 'd_riser', .35, {'d': .13}), (132.9, 'd_chor', .4, {'d': 2.2}), (134.11, 'd_wunder', .5, {'d': 1.1})]
+AMB = [(0, 1.9, 'wiese'), (1.9, 3.04, 'zimmer'), (3.04, 6.03, 'wiese'), (6.03, 8.19, 'zimmer'), (8.19, 15.79, 'gasse'), (15.79, 16.91, 'wiese'), (16.91, 18, 'gasse'), (18, 35.21, 'zimmer'), (35.21, 36.7, 'abend'), (36.7, 39.46, 'gasse'), (39.46, 49.1, 'abend'),
+ (49.1, 68.84, 'wiese'), (68.84, 70.38, 'zimmer'), (70.38, 95.7, 'wiese'), (95.7, 99.3, 'himmel'), (101.5, 108.7, 'himmel'), (108.75, 113.85, 'wiese'), (113.85, 115.16, 'zimmer'), (115.16, 116.03, 'wiese'), (116.03, 116.85, 'gasse'), (116.85, 121.26, 'zimmer'), (121.26, 122.36, 'abend'), (122.36, 129.92, 'zimmer'), (129.92, 131.92, 'gasse'), (131.92, 132.86, 'zimmer'), (132.86, 1e4, 'gasse')]
