@@ -4,69 +4,69 @@
 
 [mysteriously] Gesehen haben wir uns noch nie. Aber in unserer Küche gibt es einen alten Speiseaufzug, und was einer hineinlegt, kommt beim anderen an.
 
-[young female voice] [annoyed] (Wer hat meinen Käsekuchen gegessen?)
+[young female voice] [annoyed] „Wer hat meinen Käsekuchen gegessen?“
 
-[young male voice] [deadpan] (Der war drei Jahre alt. Ich hab dir das Leben gerettet.)
+[young male voice] [deadpan] „Der war drei Jahre alt. Ich hab dir das Leben gerettet.“
 
-[young female voice] [playful] (Trotzdem schuldest du mir einen, Krümel!)
+[young female voice] [playful] „Trotzdem schuldest du mir einen, Krümel!“
 
-[young female voice] [curious] (Ich hab heute Efeu gepflanzt. Wächst er gut?)
+[young female voice] [curious] „Ich hab heute Efeu gepflanzt. Wächst er gut?“
 
-[young male voice] [deadpan] (Er hat mein Auto gefressen.)
+[young male voice] [deadpan] „Er hat mein Auto gefressen.“
 
-[young female voice] [excited] (Dann schick mir wenigstens die Lottozahlen!)
+[young female voice] [excited] „Dann schick mir wenigstens die Lottozahlen!“
 
-[young male voice] [confused] (Hab ich doch. Auf dem kleinen Zettel.)
+[young male voice] [confused] „Hab ich doch. Auf dem kleinen Zettel.“
 
-[young female voice] [shocked] (Das war keine Einkaufsliste?! [whispers] Ich hab neunundvierzig Eier gekauft.)
+[young female voice] [shocked] „Das war keine Einkaufsliste?! [whispers] Ich hab neunundvierzig Eier gekauft.“
 
 [curious] Eines Tages lag ein roter Handschuh im Aufzug. Nur einer.
 
-[young female voice] [mischievously] (Den zweiten kriegst du, wenn du mich findest.)
+[young female voice] [mischievously] „Den zweiten kriegst du, wenn du mich findest.“
 
 [cheerfully] Also zeigte ich ihn Frau Krause von nebenan, weil sie jeden im Haus kennt. [worried] Doch sie wurde ganz still.
 
-[old female voice] [sad] (Der gehörte Marie. Sie ist damals gestorben, am zwölften Dezember. [softly] Einfach eingeschlafen. Und kein Arzt wusste, warum.)
+[old female voice] [sad] „Der gehörte Marie. Sie ist damals gestorben, am zwölften Dezember. [softly] Einfach eingeschlafen. Und kein Arzt wusste, warum.“
 
 [sad] Bei mir war sie also längst tot. [slowly] Aber bei ihr war erst November. [serious] Ihr blieben noch zweiundzwanzig Tage.
 
-[young male voice] [nervous] (Geh bitte zum Arzt.)
+[young male voice] [nervous] „Geh bitte zum Arzt.“
 
-[young female voice] [laughing] (Warum? Mir geht's super!)
+[young female voice] [laughing] „Warum? Mir geht's super!“
 
 [tense] Mir zuliebe ging sie sogar zu dreien. [sad] Aber keiner fand etwas, und deshalb blieb auch das Datum gleich.
 
 [emotional] Also verriet ich ihr nichts. Stattdessen schenkte ich ihr die schönsten Tage ihres Lebens.
 
-[young female voice] [shocked] (Warum sind da vierzig Käsekuchen im Aufzug?!)
+[young female voice] [shocked] „Warum sind da vierzig Käsekuchen im Aufzug?!“
 
-[young male voice] [deadpan] (Ich hatte Schulden.)
+[young male voice] [deadpan] „Ich hatte Schulden.“
 
 [warmly] Abends tanzten wir in derselben Küche zum selben Lied. Nur eben drei Jahre auseinander.
 
-[young female voice] [laughing] (Du trittst mir auf die Füße!)
+[young female voice] [laughing] „Du trittst mir auf die Füße!“
 
-[young female voice] [softly] (Krümel? Woran erkennst du mich eigentlich, wenn du mich findest?)
+[young female voice] [softly] „Krümel? Woran erkennst du mich eigentlich, wenn du mich findest?“
 
-[young male voice] [warmly] (Ganz einfach. Du hast nur einen Handschuh an.)
+[young male voice] [warmly] „Ganz einfach. Du hast nur einen Handschuh an.“
 
 [serious] Dann kam der elfte Dezember.
 
-[young female voice] [tired] (Ich bin heute so müde. Hier, die Briefe der drei Ärzte. Damit du endlich Ruhe gibst.)
+[young female voice] [tired] „Ich bin heute so müde. Hier, die Briefe der drei Ärzte. Damit du endlich Ruhe gibst.“
 
 [gasps] Und da begriff ich meinen Fehler. [urgent] Alle drei Ärzte waren aus ihrer Zeit. Aber keiner aus meiner!
 
 [urgent] [fast] Deshalb rannte ich mit den Briefen ins Krankenhaus.
 
-[deep male voice] [serious] (Damals konnte das niemand erkennen. [hopeful] Heute reicht eine einzige Tablette.)
+[deep male voice] [serious] „Damals konnte das niemand erkennen. [hopeful] Heute reicht eine einzige Tablette.“
 
 [tense] Acht Minuten vor Mitternacht legte ich sie in den Aufzug. [shocked] Doch genau in dem Moment riss das Seil!
 
 [determined] Also zog ich ihren Handschuh an und zog den Aufzug selbst hoch. [breathless] Meter für Meter, bis es oben klingelte.
 
-[young female voice] [very tired] (Krümel? Eine Frage noch. [softly] Bin ich in deiner Zeit glücklich?)
+[young female voice] [very tired] „Krümel? Eine Frage noch. [softly] Bin ich in deiner Zeit glücklich?“
 
-[young male voice] [voice breaking] (Die Glücklichste.)
+[young male voice] [voice breaking] „Die Glücklichste.“
 
 [sad] Danach blieb der Aufzug still. [whispers] Die ganze Nacht.
 
@@ -74,6 +74,6 @@
 
 [emotional] Draußen stand eine Frau mit einem Käsekuchen. Und mit nur einem Handschuh.
 
-[young female voice] [laughing through tears] (Drei Jahre, Krümel! Weißt du, wie schwer es war, nicht früher zu klingeln?)
+[young female voice] [laughing through tears] „Drei Jahre, Krümel! Weißt du, wie schwer es war, nicht früher zu klingeln?“
 
 [warmly] Die Miete teilen wir uns immer noch. [softly] Aber jetzt im selben Jahr.
