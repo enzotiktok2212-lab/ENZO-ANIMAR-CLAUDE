@@ -9,3 +9,5 @@
 > Assiste de novo e repara: em que momento alguém da cidade fala com o Davi? 🪟
 
 *(Vuelve a verlo y fíjate: ¿en qué momento alguien de la ciudad habla con Davi?)*
+
+**Portadas:** 1. «AOS 16 ANOS: VERDADE OU DESAFIO?» *(A los 16 años: ¿verdad o reto?)* · 2. «TEM ALGUÉM NA MINHA CASA!» *(¡Hay alguien en mi casa!)*
