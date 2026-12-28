@@ -1,0 +1,7 @@
+// fotos dos quadros (./fotos.sh recorta para arte/)
+const _F = (i, f) => shot(200 + i, '', '', L => { L = { ...L, lt: .6, k: .5 }; f(L); VIG = 0; });
+_F(0, L => { patio(); steht(dudaU, 0, -1.5, 0, L, pAzedo); MI(dudaU, L, AZEDO); rahm([[dudaU, 'bust']], { yaw: 0, pitch: .02, fov: 30, z: [.86, .86] }, L); sh([0, 0, 0], 9, 60); });
+_F(1, L => { praia({ az: .9 }); steht(davi, 1, 9, 0, L, { aRx: 1.0, aRz: .3, aRe: 2.0, fR: 'sieg', headZ: .08 }); MI(davi, L, 'lach'); rahm([[davi, 'bust']], { yaw: .06, pitch: .02, fov: 30, z: [1.0, 1.0] }, L); sh([1, 0, 9], 9, 80); });
+_F(2, L => { palco(); steht(dudaB, 0, 0, .2, L, { aLx: 2.9, aRx: 2.9, aLz: .1, aRz: .1, aLe: .7, aRe: .7, tip: .8, fL: 'flach', fR: 'flach' }); MI(dudaB, L, 'froh'); rahm([[dudaB, 'halb'], V(0, 7.4, 0)], { yaw: .1, pitch: .02, fov: 34, z: [.95, .95] }, L); sh([0, 0, 0], 11, 80); });
+_F(3, L => { feira({ az: .3 }); steht(davi, -1.1, 6, .15, L, { headZ: -.12, aRx: .5 }); steht(duda, 1.35, 6, -.15, L, { headZ: .12 }); MI(davi, L, 'lach'); MI(duda, L, 'lach'); greif(davi, 'L', B3(duda, .2, 1.1, .9), { f: 'flach' }); rahm([[davi, 'bust'], [duda, 'bust']], { yaw: 0, pitch: .03, fov: 34, z: [.92, .92] }, L); sh([0, 0, 6], 10, 70); });
+_F(4, L => { praia({ az: .9 }); [[davi, -1.5, 9], [dudaP, 1.3, 9.2], [mae, 3.4, 6.6], [pai, -3.6, 6.4]].forEach(([c, x, z], i) => { steht(c, x, z, -x * .05, L, ['jubel', 'jubel', 'winken', 'huefte'][i]); MI(c, L, 'lach'); }); cam([0, 4.4, 20.5], [0, 3.9, 8], 56); sh([0, 0, 8], 13, 80); });
