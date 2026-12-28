@@ -23,7 +23,7 @@ const feira = (o = {}) => { use('FE'); luzz(o.z ?? 'manha', { az: .55, ...o }); 
 const dohyo = (o = {}) => { use('SU'); innen({ az: .6, el: 55, sun: 1.3, env: .7, hemi: .5, ...o }); AO(1.5); };
 const praia = (o = {}) => { use('PR'); luzz(o.z ?? 'dia', { az: .7, ...o }); PR.setz(NOWT); };
 const adeus = (o = {}) => { use('AD'); luzz('ouro', { az: .75, ...o }); };
-const nuvem = (o = {}) => { use('NU'); luzz(o.z ?? 'manha', { az: .6, ...o }); };
+const nuvem = (o = {}) => { use('NU'); luzz(o.z ?? 'manha', { az: 1.15, l: { el: 27, ex: .96, env: .72, hemi: .3, fog: .0006 }, ...o }); };
 const igreja = (o = {}) => { licht('morgen', o.az ?? -PI / 2 + .38, { el: 26, ex: 1.12, env: .7, sun: 1.8, hemi: .92, kante: 1.5, fog: .00001, fill: o.fill ?? 30, ...(o.l ?? {}) }); hemi.color.setHex(0xfff2e0); hemi.groundColor.setHex(0xd09a74); use('IG'); KIR.g.userData.dicht.visible = !!o.dicht; SONNE_U.sv.value.copy(SV); KIR.g.userData.flamme(NOWT); STR.userData.setz(SV, NOWT, o.strahl ?? .8); AO(1.8); if (o.porta) { KIR.g.userData.tuer(o.porta); KIR.HALO.visible = true; KIR.HALO.material.opacity = clamp(o.porta) * .7; } };
 const wandAus = () => { for (const w of WAENDE) { const p = w.userData.p, n = w.userData.n; const in_ = (camera.position.x - p.x) * n.x + (camera.position.y - p.y) * n.y + (camera.position.z - p.z) * n.z > .02; w.visible = w.userData.fest ?? (w.userData.inv ? !in_ : in_); } camera.updateMatrixWorld(); };
 // ---------- plateias ----------
