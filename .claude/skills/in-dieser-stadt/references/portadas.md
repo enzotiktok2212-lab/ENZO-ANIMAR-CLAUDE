@@ -13,6 +13,7 @@
 - **Letra limpia, nada de disfraces** (en `kerzen` rechazó las letras de cera que gotea y las atigradas: «esas fuentes de texto están horribles»). Fuente gorda y sencilla (`Lilita`, `Lucky`, `Paytone`, `Rubik`), colores casi planos sacados de la escena, contorno liso y relieve corto. La variedad viene del color y de la fuente, no de goteos, rayas ni texturas. Función `klar()` en `motor/modulos/kerzen/z_cover.js`. Prueba antes 5–6 fuentes juntas sobre el fondo sin texto.
 - **Que se lea**: letra clara y viva → borde oscuro y grueso; letra oscura o muy saturada → borde blanco. Verde o marrón claro sobre blanco no se lee (lo rechazó). Con textura, poco moteado.
 - **Letra alta y gruesa, no ancha** (rechazó `Chango` y `Sigmar` en `aufzug`: «no se lee bien»). Las fuentes anchas se encogen con las palabras alemanas largas. Usa `Anton` o `Lucky`, cada línea a casi todo el ancho y con mayúsculas de ≥150 px (sobre 1080); si no cabe, acorta la frase. El texto dice la premisa a quien no ha visto el vídeo.
+- **Letras sueltas, nunca metidas en una caja, etiqueta o panel**, ni imitando LED o rotulador: las rechazó en `enzo`. Lo que se hizo después: letra gorda en relieve con degradado, borde blanco y borde oscuro (`letras()` en `motor/modulos/enzo/z_cover.js`).
 - **Todo entre y = 300 y 1500**, con aire libre arriba y abajo: TikTok tapa esas zonas y el perfil recorta a 3:4.
 - Escena propia, no un fotograma del vídeo. Colores vivos, algo de viñeta, sin destripar el final.
 - Evita los collages con mucha gente y los círculos rojos.
