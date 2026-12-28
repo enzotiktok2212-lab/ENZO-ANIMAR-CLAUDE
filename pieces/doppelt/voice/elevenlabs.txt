@@ -1,20 +1,22 @@
-[dramatic, announcer tone] Zwölf Millionen Euro sofort? [mysterious] Oder ein Cent, der sich jeden Tag verdoppelt, [whispers] einen Monat lang?
-[narrating] Jonas rechnet kurz nach. [confident] Und nimmt die Millionen. [cocky] „Dir fehlt am Ende über eine Million!“
-[calm] Kevin nimmt den Cent. [ominous] Aber es gibt eine Regel: Gibt er auch nur einen Cent aus, ist alles weg.
-[deadpan] Tag acht. Kevin hat einen Euro achtundzwanzig. [whispers] Und Hunger.
-[mischievously] Deshalb kauft sich Jonas den schicksten Dönerladen der Stadt. [impressed] Eine halbe Million Euro! [amused] Direkt gegenüber. [laughing] Und isst jeden Mittag am Fenster.
-[excited] Tag sechzehn, Halbzeit! [deadpan] Dreihundertsiebenundzwanzig Euro. [tense, slowly] Kevin steht schon an der Theke. Er streckt die Hand aus. [long pause] [exhales] Und geht wieder. [deadpan] Zu Hause gibt's trockene Nudeln.
-[building] Tag einundzwanzig: zehntausend Euro. [excited] Tag sechsundzwanzig: dreihundertfünfunddreißigtausend! [whispers, tense] Und das verdoppelt sich noch fünf Mal.
-[cocky] „Egal, ich gewinne trotzdem!“ [narrating] Und damit hat Jonas sogar recht. [ominous] Aber gewinnen reicht ihm nicht. [slowly] Kevin soll alles verlieren.
-[slyly] Also hängt er ein Schild ins Fenster: [whispers] „Döner: ein Cent.“
-[dramatic] Nur ein einziger Cent. Und alles ist weg.
-[tense] Kevin riecht das Fleisch. [desperate] Er hält es nicht mehr aus. Er geht rüber.
-[surprised] Doch er ist nicht allein. [excited] Die ganze Stadt steht Schlange! [fast] Dreihunderttausend Döner! [laughing] Und an jedem verliert Jonas fünf Euro.
-[amused] Fünf Tage steht Kevin an. [excited, building] Und wird dabei Millionär. [shouting] Tag dreißig: über fünf Millionen!
-[whispers, tense] Tag einunddreißig. Eine Minute vor Mitternacht. Endlich ist er dran. [slowly] Er legt den Cent auf die Theke. [greedy, fast] Jonas greift zu …
-[screaming] DONG! [relieved] Mitternacht. Zu spät!
-[excited] Kevin: zehn Komma sieben Millionen. [calm] Jonas: zwölf Millionen. [fast] Minus Laden. Minus dreihunderttausend Döner. [shocked] Macht nur noch zehn!
-[amused, slowly] Hätte Jonas einfach nichts gemacht, hätte er gewonnen.
-[happy] Kevin strahlt. „Und jetzt: einen Döner, bitte!“
-[quiet] Jonas schaut auf den leeren Spieß. [deadpan] „Ausverkauft.“
-[long pause] [deadpan, amused] Und so isst ein Multimillionär an diesem Abend: trockene Nudeln.
+[dramatic, announcer tone] Fünfzehn Millionen Euro sofort? [mysterious] Oder ein Cent, der sich jeden Tag verdoppelt, [whispers] zwei Monate lang?
+[narrating, fast] Jonas nimmt die Millionen. [laughing] „Ein Cent? Viel Spaß beim Verhungern!“
+[calm] Kevin nimmt den Cent. [ominous] Aber es gibt eine Regel: Gibt er auch nur einen Cent aus, fängt er wieder ganz von vorne an.
+[deadpan] Tag sieben. Kevin hat vierundsechzig Cent. [whispers] Und Hunger.
+[mischievously] Deshalb kauft sich Jonas einen Dönerladen. [amused] Direkt gegenüber. [laughing] Und isst jeden Mittag am Fenster.
+[building] Tag einundzwanzig: zehntausend Euro. [deadpan] Und trockene Nudeln. [shouting, excited] Tag achtundzwanzig: über eine Million!
+[nervous] Jetzt schwitzt Jonas. [slyly] Also hängt er ein Schild ins Fenster: [whispers] „Nur heute: Döner für einen Cent.“
+[tense] Kevin riecht das Fleisch. Er geht rüber. [slowly] Er holt den Cent raus. [long pause] [emotional] Und beißt rein. Und weint vor Glück.
+[shocked] Eins Komma drei Millionen. Weg. [deadpan] Kontostand: ein Cent.
+[laughing hard] „Das war der teuerste Döner der Welt!“
+[serious] Noch zweiunddreißig Tage. Und Kevin fängt wieder bei einem Cent an. [determined] Aber diesmal mit einer Wäscheklammer auf der Nase.
+[fast, playful] Jonas versucht alles. Pizza für einen Cent! Burger für einen Cent! [shouting] Sogar eine PlayStation für einen Cent! [calm] Kevin bleibt hart.
+[building, faster] Tag sechsundfünfzig: wieder über eine Million. Tag achtundfünfzig: fünf Millionen. [excited] Tag neunundfünfzig: zehn Komma sieben!
+[triumphant] „Ich hab immer noch mehr!“ [amused] Jonas tanzt schon auf der Theke. [whispers, ominous] Aber er hat etwas vergessen. Es fehlt noch ein Tag.
+[tense, slowly] Tag sechzig. Mitternacht. [screaming] DONG! [excited] Einundzwanzig Komma vier Millionen!
+[amazed] Fast elf Millionen mehr. In einer einzigen Nacht!
+[deadpan] Jonas fällt der Döner aus der Hand.
+[slyly] Doch dann rechnet er nach. Und fängt an zu grinsen. [calm] „Weißt du, was du ohne diesen einen Döner hättest?“
+[whispers] „Was denn?“
+[slowly, dramatic] „Fünf Komma sieben Billiarden Euro. [amazed] Mehr Geld, als es auf der ganzen Welt gibt.“
+[whispers] Stille. [long pause]
+[deadpan, content] „War aber ein guter Döner.“
