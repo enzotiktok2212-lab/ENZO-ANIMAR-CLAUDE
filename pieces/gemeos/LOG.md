@@ -13,6 +13,7 @@
 6. Mareo, rubor y translúcido se reinician solos (`NULL2.f`), así el orden de render no importa.
 
 ## Aprendido
+- `mexe()` (pelo) también se devuelve en `NULL2.f`; `culpado.mjs t a b` dice qué plano ensucia a otro.
 - `geist()` y los muebles que se mueven (`SA.MESA`) hay que devolverlos a su sitio en cada fotograma: `sujo.mjs` enseña qué cambia según el plano anterior.
 - En `greif`, `L` es la mano del lado x negativo del muñeco: al mirarse de lado, la mano que se ve no es la que parece.
 - `NP`/procesos: 4 navegadores ya llenan la memoria; nunca dos pruebas a la vez.
