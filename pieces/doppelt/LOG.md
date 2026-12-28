@@ -2,3 +2,4 @@
 
 - 28.12.2026 · Guion v1 escrito con el gancho del usuario; pendiente de aprobación. Falta la voz.
 - 28.12.2026 · Guion v2: 11 Mio. contra 1 céntimo que se duplica cada dos días (acaba en 10,74 Mio.), a petición del usuario. Pendiente de aprobación.
+- 28.12.2026 · Guion v3: 12 Mio. contra 10,74 Mio. (diferencia mayor, a petición del usuario); Jonas acaba con 10 Mio. Pendiente de aprobación.
