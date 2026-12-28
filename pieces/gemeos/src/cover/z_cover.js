@@ -21,7 +21,7 @@ const COV = [
     FG = [davi, duda, { root: LIMM }]; RIM[0].position.set(-4, 6, z - 2.6); RIM[1].position.set(4, 6, z - 2.6); for (const l of RIM) { l.color.setHex(0xffe6a8); l.intensity = 24; } LAMP.position.set(.5, 5, z + 7); LAMP.color.setHex(0xfff0dc); LAMP.intensity = 30;
     rahm([{ x: 0, y: 2.75, z: z + .6, w: 4.7, h: 3.5, d: 1.2 }], { yaw: 0, pitch: .02, fov: 30, z: 1, rect: { l: .01, r: .99, t: .375, b: .82 } }, L); sh([0, 3, z], 13, 140); VIG = .2; },
   L => { // ela suspira pelo menino do pastel; quem cora é ele
-    feira({ az: .3 }); const z = 7;
+    feira({ az: .3 }); scene.traverse(o => { const m = o.material?.map?.image; if (m && Math.abs(m.width / m.height - 620 / 120) < .02) o.visible = false; }); const z = 7;
     steht(beto, .55, z - 3.6, .1, L, 'winken', { koerper: 0 }); olho(beto, L, RISO, [.4, 0]);
     steht(duda, 1.95, z - .4, -.35, L, { wie: 'ruhe', headZ: .1, headY: -.3, aLx: .9, aRx: .9, aLz: -.35, aRz: -.35, aLe: 1.7, aRe: 1.7, zuck: .5 }, { koerper: 0 }); olho(duda, L, { ...AMOR, auf: .95 }, [-.6, .2]);
     steht(davi, -1.4, z + .5, .08, L, { wie: 'ruhe' }, { koerper: 0 }); corar(davi, 1); bochecha(davi, L); olho(davi, L, { ...SUSTO, o: .5 }, [0, 0]);
