@@ -35,6 +35,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
 | los mismos personajes en varias edades, instituto (pasillo y patio), autobús con vaho, casa con escalera, noria, boda de girasoles, cocina, residencia | `morgen/orte.js`, `besetzung.js`, `welt.js` | actual |
 | objeto en la mano, arrodillarse, beso en la mejilla, vaho y escritura en el cristal, vapor, billetes, NEIN/JA tachado | `morgen/p_0_szene.js` | actual |
+| **pantalla partida** con dos cámaras (arriba/abajo o izquierda/derecha), un mismo piso en dos años, montaplatos con cuerda, pozo de ladrillo, hiedra que crece, calendario y reloj que cambian, tarta, rellano, consultas, hospital | `aufzug/main.js` (`zwei`), `engine.js` (`makeComposer`), `wohnung.js`, `orte.js`, `p_0_helfer.js` | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

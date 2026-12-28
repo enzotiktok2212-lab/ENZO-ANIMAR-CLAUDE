@@ -9,6 +9,7 @@
 - **Texto muy directo**: dice la regla, 2 líneas y ≤5 palabras. «UMRUNDET = DEINS!», «WER RETTET, VERGISST ES!»
 - **Letras propias en cada vídeo, y distintas entre las 2 portadas** (el usuario se quejó: «todo el tiempo el color de las letras es el mismo y el mismo estilo»). Prohibido repetir la fórmula línea blanca + línea dorada en `Bowlby One`. La letra sale del tema: fuente, color, material y colocación. Ejemplos en `haelfte`: media palabra de cubos de hierba y media de plástico rojo (`partido`), y letras de hielo que crecen como si se acercaran (`naeher`). Antes de diseñarlas, mira juntas las portadas de los últimos vídeos y no repitas ni fuente ni colores.
 - **Que se lea**: letra clara y viva → borde oscuro y grueso; letra oscura o muy saturada → borde blanco. Verde o marrón claro sobre blanco no se lee (lo rechazó). Con textura, poco moteado.
+- **Letra alta y gruesa, no ancha** (rechazó `Chango` y `Sigmar` en `aufzug`: «no se lee bien»). Las fuentes anchas se encogen con las palabras alemanas largas. Usa `Anton` o `Lucky`, cada línea a casi todo el ancho y con mayúsculas de ≥150 px (sobre 1080); si no cabe, acorta la frase. El texto dice la premisa a quien no ha visto el vídeo.
 - **Todo entre y = 300 y 1500**, con aire libre arriba y abajo: TikTok tapa esas zonas y el perfil recorta a 3:4.
 - Escena propia, no un fotograma del vídeo. Colores vivos, algo de viñeta, sin destripar el final.
 - Evita los collages con mucha gente y los círculos rojos.
