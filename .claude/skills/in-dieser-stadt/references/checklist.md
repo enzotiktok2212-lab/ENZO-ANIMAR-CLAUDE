@@ -40,3 +40,5 @@
 - Primer plano a contraluz (atardecer, noria): adelanta `LAMP` y ponla delante de la cara, o la piel sale marrón rojiza.
 - Los relojes del decorado tienen que marcar la hora de la historia.
 - Capturas rápidas de tiempos sueltos: `node zeig.mjs salida.jpg t1,t2,… columnas 'se=0' ancho` (`AO=1` para la luz real). Portadas en miniatura y 3:4: `python3 covmini.py salida.jpg`.
+- Manos: `node cruza.mjs .4` (3 s) lista las manos que cruzan el pecho o no llegan al objeto. En `greif`, 'L' es la mano del lado −x del propio personaje (a la izquierda de la imagen si mira a cámara). En `desafio` había 25 planos con la mano equivocada y nadie lo veía en las hojas pequeñas.
+- Manos oscuras sobre ropa oscura no se ven: guantes claros.

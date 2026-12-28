@@ -25,6 +25,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | palabras 3D sobre las cabezas, que se rompen | `statist/worte.js` | actual |
 | puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
 | pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
+| pueblo de sierra con placas de secretos y ayuntamiento con reloj, salón verde de «verdad o reto», cuarto azul con pared cortada y cuarto gemelo, cocina, coche, encapuchado de máscara | `desafio/vereda.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |
@@ -63,4 +64,4 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
 
 ## 60 o 90 fps
-Normalmente 30. `hochzeit` se hizo a 90 a petición del usuario: triplica los fotogramas y el tiempo de render.
+Se cambia con `"fps": 60` en `pieza.json` (sin él, 30): lo leen render, trozos, montaje y controles. Pregunta o recuerda la preferencia: en `desafio` el usuario pidió 90 y luego 60, repartido en 7 sesiones. TikTok suele mostrar 60 como máximo. `hochzeit` se hizo a 90 a petición del usuario: triplica los fotogramas y el tiempo de render.

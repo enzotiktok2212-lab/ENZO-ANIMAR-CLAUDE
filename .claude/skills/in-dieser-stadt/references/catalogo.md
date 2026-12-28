@@ -60,7 +60,7 @@ Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 **En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s).
 
 
-**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
+**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `desafio` (de una referencia inglesa «truth or dare at 16», 155 s, 28-12, 60 fps: verdad o reto a los 16; el escondido es el propio protagonista). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
 
 ## Todos los anteriores (noviembre y diciembre)
 
