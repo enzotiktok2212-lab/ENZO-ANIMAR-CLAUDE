@@ -6334,12 +6334,12 @@ function handBig(x, y, s, rot, who, shape = 'open', side = 1) { const L = LOOKS[
 const J200 = '200 MIO. €', J180 = '180 MIO. €', J170 = '170 MIO. €';
 
 // =====================================================================  THE OFFER
-Sx(0.0, { tr: 'cut', enter: 'none', cam: [[0, 540, 1010, 2.3], [0.42, 540, 965, 1.06], [A(2), 540, 955, 1.16]], shake: [[0.2, 26, 0.6], [WS(1), 12, 0.35]], roll: [[0, -0.06], [0.05, 0.015, 0.5]],
+Sx(0.0, { tr: 'cut', enter: 'none', cam: [[0, 540, 960, 1.5], [0.42, 540, 965, 1.06], [A(2), 540, 955, 1.16]], shake: [[0.2, 26, 0.6], [WS(1), 12, 0.35]], roll: [[0, -0.06], [0.05, 0.015, 0.5]],
   draw() { setVault({ blur: 2 }); const o = EZ.back(up(-0.1, 0.3)); glow(540, 1050, 900, '#ffe27a', 0.75); for (let i = 0; i < 7; i++) beam(540, 1120, Math.PI + (i - 3) * 0.3 + osc(1.2, i) * 0.06, 1300, 180, '#fff0a0', 0.18); cash('h1', -0.25, 40, { burst: [540, 1080], spread: 1.0, w: 150 });
     kn(205, { turn: 0.55, look: [0.8, 0.3], pose: [[0, P(HA(200, -330), HA(190, -380), { lean: -0.12, hl: 'open', hr: 'open' })], [0.62, P(R(205, -1, 120, 760), R(205, 1, 300, 770), { hl: 'open', hr: 'open', lean: 0.05 })]], emo: [[0, 'shock'], [0.8, 'scared']], jump: hops([0.02, 130, 0.42]), sq: hopSq([0.02, 130, 0.42]) });
     jo(875, { turn: -0.5, pose: [[0, P(UPH, UPH, { hl: 'fist', hr: 'fist' })], [0.5, P(HA(180, -420), R(875, -1, 640, 1010), { lean: -0.16, hl: 'open', hr: 'open' })], [0.9, P(UPH, UPH, { hl: 'fist', hr: 'fist' })]], emo: [[0, 'crazy']], jump: hops([0.05, 190, 0.45], [0.72, 120, 0.4]), sq: hopSq([0.05, 190, 0.45], [0.72, 120, 0.4]), face: (tx) => FX.euros(tx) });
     koffer(540, 1400, 0.86, osc(30) * 0.012, o); },
-  ui() { big('200.000.000 €', 540, 400, -1, 150, GOLD, -0.03, { wob: 0.008 }); cash('h1f', 0.05, 7, { w: 260, spread: 0.7 }); flash(-0.02, 0.22); }, sfx: [[0.0, 'impact'], [0.06, 'cashCannon'], [WS(1), 'bling'], [0.5, 'moneyRain', 0.7]] });
+  ui() { big('200.000.000 €', 540, 400, -1, 150, GOLD, -0.03, { wob: 0.008 }); cash('h1f', 0.05, 7, { w: 260, spread: 0.7 }); }, sfx: [[0.0, 'impact'], [0.06, 'cashCannon'], [WS(1), 'bling'], [0.5, 'moneyRain', 0.7]] });
 Sx(A(2), { tr: 'cut', cam: [[A(2), 540, 905, 2.0], [WS(3), 540, 890, 2.3], [A(4), 540, 885, 2.75]], punch: [[WS(3), 0.12]], shake: [[WS(3), 16, 0.35]],
   draw() { burstBg('#ffb81a', '#ff8a00', { rim: '#fff0a0', spin: 0.5 }); cash('h2', A(2) - 0.9, 30, { w: 170 }); jo(540, { pose: [[0, P(HA(170, -260), HA(170, -260), { hl: 'open', hr: 'open', lean: -0.05 })], [WS(3) - 0.02, P(HA(120, -345), HA(120, -345), { hl: 'open', hr: 'open', lean: 0.1, shrug: 1 })]], emo: [[0, 'grin'], [WS(3), 'crazy']], tilt: (t) => 0.1 * Math.sin(t * 9), jump: hops([WS(3) - 0.02, 40, 0.3]), face: (tx) => FX.euros(tx) }); },
   ui() { big('SOFORT?', 540, 400, WS(3), 210, '#ffffff', -0.05, { st: '#a83a00' }); }, sfx: [[WS(2), 'swish'], [WS(3), 'cashReg'], [WS(3) + 0.05, 'sparkle']] });
