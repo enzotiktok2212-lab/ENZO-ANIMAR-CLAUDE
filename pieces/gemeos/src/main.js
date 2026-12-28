@@ -7,7 +7,7 @@ import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoff
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
 import * as EL from './elenco.js';
-import { geist } from './geist.js';
+import { geist, geistU } from './geist.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -23,7 +23,7 @@ let { composer, grade, ao, rays } = KA_; for (const q of [KA_, KB_, KV_]) { q.ao
 let ANS = { h: H, y0: 0, a: 0, b: H, q: -1 }, ZWEI = null, YMARK = null; const HALB = [{ h: HB, y0: -118, a: 0, b: SPL, q: 0, safe: { l: .08, r: .92, t: .30, b: .86 } }, { h: HB, y0: SPL, a: SPL, b: H, q: 1, safe: { l: .08, r: .92, t: .07, b: .60 } }]; const SENK = [0, 1].map(q => ({ h: H, w: W / 2, x0: q * W / 2, y0: 0, a: 0, b: H, q, v: 1, safe: { l: .07, r: .93, t: .17, b: .70 } })); // SENK: izquierda / derecha
 const zwei = (L, o, u, op = {}) => { ZWEI = { o, u, op }; };
 const cmp = document.createElement('canvas'), cctx = cmp.getContext('2d'); let QUELLE = null;
-for (const { ao } of [KA_, KB_, KV_]) { ao.overrideVisibility = function () { const cache = this._visibilityCache; this.scene.traverse(o => { cache.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO || (o.isMesh && o.material?.transparent)) o.visible = false; }); };
+for (const { ao } of [KA_, KB_, KV_]) { ao.overrideVisibility = function () { const cache = this._visibilityCache; this.scene.traverse(o => { cache.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO || (o.isMesh && o.material?.transparent && !(o.material.userData.geist && geistU.k.value >= .8))) o.visible = false; }); };
 { const m = ao.gtaoMaterial, f = m.fragmentShader; m.uniforms.fern = { value: 1e6 }; m.fragmentShader = f.replace('uniform float radius;', 'uniform float radius; uniform float fern;').replace('vec3 viewNormal = getViewNormal(vUv);', 'if (-viewPos.z > fern) { gl_FragColor = vec4(1.); return; } vec3 viewNormal = getViewNormal(vUv);').replace('ao = pow(ao, scale);', 'ao = mix(pow(ao, scale), 1., smoothstep(fern * .6, fern, -viewPos.z));'); if (m.fragmentShader.split('fern').length !== 5) console.log('AO sin corte', m.fragmentShader.split('fern').length); m.needsUpdate = true; } } // sombra de contacto solo cerca: en montañas lejanas deja ruido negro
 const AO = r => { for (const { ao } of [KA_, KB_, KV_]) { ao.gtaoMaterial.uniforms.fern.value = r * 118; ao.updateGtaoMaterial({ radius: r, distanceExponent: 1.4, thickness: r * .75, scale: 1.35, samples: 12 }); } };
 const SS = +(QS.get('ss') ?? 1.5); if (SS > 1) { renderer.setPixelRatio(SS); renderer.setSize(W, H); KA_.composer.setPixelRatio(SS); KA_.composer.setSize(W, H); KB_.composer.setPixelRatio(SS); KB_.composer.setSize(W, HB); KV_.composer.setPixelRatio(SS); KV_.composer.setSize(W / 2, H); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; } cmp.width = Math.round(W * Math.max(SS, 1)); cmp.height = Math.round(H * Math.max(SS, 1)); QUELLE = renderer.domElement;
