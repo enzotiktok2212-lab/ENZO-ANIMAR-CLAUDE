@@ -1,33 +1,33 @@
 [normal voice][mysteriously] Nesta cidade, você joga verdade ou desafio uma vez na vida: na noite em que faz dezesseis anos.
-[normal voice] Se escolhe verdade, a cidade inteira descobre o seu pior segredo. [ominous] Mesmo assim, ninguém escolhe desafio. Porque a última pessoa que escolheu nunca mais voltou pra casa.
+[normal voice] Escolheu verdade, a cidade inteira descobre o seu pior segredo. [ominous] Mesmo assim, ninguém escolhe desafio. Porque a última pessoa que escolheu nunca mais voltou pra casa.
 [nervous] Hoje é a minha vez. E a minha mãe acabou de esconder um bilhete no meu tênis: [whispers] “Escolhe desafio.”
-[normal voice] E é sério: o seu segredo vira uma placa no seu jardim. Pra sempre. Da minha janela, eu leio todas.
-[mischievously] O seu Osvaldo roubava cueca do varal dos vizinhos. A dona Marlene inventou um namorado. Só que pediram pra conhecer, então ela matou ele num acidente de asa-delta. E o prefeito plantou uma árvore enorme na frente da dele.
-[nervous] Mas a minha placa ia ser pior. Porque, faz três meses, eu escondo da minha mãe que tem alguém morando na nossa casa.
-[mysteriously] Toda noite, às onze e sete, alguém bate três vezes na parede do meu quarto. Só que, do outro lado, não tem nada. Pelo menos, foi o que ela me falou.
-[tense] Na terça, eu não aguentei e bati de volta. Silêncio. [whispers] Aí bateram de novo. Só que bem atrás da minha cabeça.
-[normal voice] De manhã, a minha mãe perguntou se eu dormi bem. Falei que sim. E ela parou de sorrir:
-[warm female voice][nervous] “Não ouviu nada?”
-[normal voice][suspicious] Então eu comecei a reparar. Ela comprava comida que a gente nunca comia. E tinha sempre um prato a mais no escorredor. Por isso, eu joguei farinha no chão da cozinha.
-[whispers] De manhã, tinha pegadas. Do tamanho do meu pé.
-[urgent] Eu ia contar tudo pra ela. Só que aí eu achei o bilhete. Então ela já sabia de alguma coisa.
-[normal voice][tense] Às onze e meia, ela me tirou pela porta dos fundos, com o farol apagado. “Mãe, o que acontece se eu escolher desafio?” Ela não respondeu. Só ajeitou a minha gola:
+[normal voice] É que, aqui, o seu segredo vira uma placa no jardim. Pra sempre. Da minha janela, eu leio todas.
+[mischievously] O seu Osvaldo roubava cueca do varal. A dona Marlene inventou um namorado. Só que pediram pra conhecer, então ela matou ele de asa-delta. E o prefeito plantou uma árvore na frente da dele.
+[nervous] Mas a minha ia ser pior. Porque eu escondo uma coisa da minha mãe: tem alguém morando na nossa casa.
+[mysteriously] Toda noite, às onze e sete, alguém bate três vezes na minha parede. Só que, do outro lado, não tem nada. Pelo menos, é o que ela fala.
+[tense] Na terça, eu bati de volta. Silêncio. [whispers] Aí bateram de novo. Bem atrás da minha cabeça.
+[normal voice] De manhã, a minha mãe parou de sorrir:
+[warm female voice][nervous] “Você ouviu alguma coisa?”
+[normal voice][suspicious] Então eu comecei a reparar. Comida que a gente nunca comia. Um prato a mais no escorredor. Por isso, eu joguei farinha no chão da cozinha.
+[whispers] E, no outro dia, tinha pegadas. Do tamanho do meu pé.
+[urgent] Eu ia contar tudo pra ela. Só que aí eu achei o bilhete. Então ela já sabia.
+[normal voice][tense] Às onze e meia, ela me tirou pela porta dos fundos, com o farol apagado. Ajeitou a minha gola e falou:
 [warm female voice][emotional] “Aconteça o que acontecer, Davi, eu amei cada minuto.”
 [normal voice][ominous] A porta da prefeitura abriu sozinha. E, assim que eu entrei, trancou.
 Lá dentro, duas cartas, uma lâmpada verde e vermelha, e um homem de máscara branca.
 [deep slow voice][calm] “Verdade… ou desafio?”
 [normal voice][nervous] “E se eu não escolher?”
-[deep slow voice][calm] “A gente espera. Aquele senhor ali tá pensando desde mil novecentos e oitenta.”
-[normal voice][tense] Eu apertei o bilhete. E, pela primeira vez em dezesseis anos, alguém falou: [determined] “Desafio.”
-[mysteriously] A lâmpada ficou vermelha. O homem leu a carta. Olhou pra mim. E leu de novo. [whispers] Só que agora a mão dele tremia.
+[deep slow voice][calm] “Aquele senhor ali não escolheu. Tá pensando desde mil novecentos e oitenta.”
+[normal voice][tense] Então, pela primeira vez em dezesseis anos, alguém falou: [determined] “Desafio.”
+[mysteriously] A lâmpada ficou vermelha. O homem leu a carta. Olhou pra mim. E a mão dele começou a tremer.
 [deep slow voice][serious] “A última pessoa que escolheu desafio… foi a sua mãe.”
-[normal voice][confused] “Impossível! Quem escolhe não volta pra casa. E ela tá lá fora!”
+[normal voice][confused] “Impossível! Ela voltou. Ela tá lá fora!”
 [deep slow voice][softly] “Davi… o desafio era você.”
-[deep slow voice][serious] “Ela saiu daqui com dois bebês. Um pra criar. [slowly] E um pra esconder.”
-[normal voice][amazed] Dois? Então era isso! A comida. O prato. As pegadas do meu tamanho. Quem batia na parede era o meu irmão!
+[deep slow voice][serious] “Ela nunca voltou pra casa dela. Porque saiu daqui com dois bebês. Um pra criar. [slowly] E um pra esconder.”
+[normal voice][amazed] Dois? Então era isso! A comida, o prato, as pegadas… Quem batia na parede era o meu irmão!
 [sad] “Coitado. Dezesseis anos escondido.”
 [deep slow voice][slowly] “Davi… qual dos dois só conhece a cidade pela janela?”
 [normal voice][whispers] A janela. A porta dos fundos. O farol apagado. [slowly] O prato a mais… era o meu.
 [tense] E aí bateram na porta. Três vezes.
-[normal voice][softly] Entrou um menino da minha idade. Ele não me viu no escuro. Sentou, olhou pro homem e falou baixinho:
+[normal voice][softly] Entrou um menino da minha idade. Ele não me viu no escuro. Sentou e falou baixinho:
 [young male voice][whispers][scared] “Moço… tem alguém morando na nossa casa.”
