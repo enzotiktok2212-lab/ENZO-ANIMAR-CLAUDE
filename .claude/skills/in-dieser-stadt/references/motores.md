@@ -25,6 +25,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | palabras 3D sobre las cabezas, que se rompen | `statist/worte.js` | actual |
 | puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
 | pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
+| pantalla partida (`zwei(L, arriba, abajo, {senk: 1 = lado a lado})`), playa con mar, roca y hamaca, sala con fotos reales, cuarto, feria, escuela, escenario de ballet, sumo, nubes, despedida, iglesia con boda, personaje translúcido limpio (`geist`) | `gemeos/main.js`, `lares.js`, `welt.js`, `geist.js`, `p/` | actual |
 | gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |

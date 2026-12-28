@@ -57,7 +57,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 
-**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
+**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `gemeos` (de una referencia de gemelos, 142 s, 28-12: un gemelo siente todo lo que siente el otro; mismo giro que `estrela`, no publicar seguidos). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
 
 ## Todos los anteriores (noviembre y diciembre)
 

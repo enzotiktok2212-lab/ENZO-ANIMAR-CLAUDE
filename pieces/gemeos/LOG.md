@@ -1,8 +1,10 @@
 # gemeos — LOG (PT-BR, «Nesta cidade»)
 - 28-12-2026: el usuario manda esta referencia después de `barriga` (que queda con guion v1, sin aprobar). Guion v1 escrito.
 - Ojo: mismo giro que `estrela`; recomendado hacer este y dejar `estrela` para más adelante.
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz (164 s → 142,3 s; DUR 142,467; 465 palabras) [x] Mejoras [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (164 s → 142,3 s; DUR 142,467; 465 palabras) [x] Mejoras [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render (8 máquinas, ~33 min) [x] Entrega
 - 28-12-2026: el usuario manda la voz (= guion aprobado). Los guiones se llaman ahora `skript*.txt`, como pide el motor.
+
+- 28-12-2026, control final: rehechos el plano 5 (la pierna atravesaba la pata de la mesa) y el 97 (la vela «21» detrás del subtítulo).
 
 ## Mejoras sobre `enzo`
 1. Pantalla partida (`zwei`): causa en un gemelo y efecto en el otro a la vez, con dos escenarios distintos.
