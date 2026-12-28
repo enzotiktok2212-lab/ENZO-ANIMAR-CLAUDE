@@ -35,3 +35,4 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - Antes de escribir los planos no hace falta que el efecto exista: al final, compara los nombres usados con `sfx.LIB` (`import sfx`) y crea los que falten. Un nombre desconocido no suena y no avisa.
 - `sfx.py` de `pieces/pfeile` tiene arco y flechas propios: `bow_shot`, `bow_many`, `arrow_vib`, `arrows_up`, `arrows_fall`, `knock_long`.
 - Cuando algo se detiene ante una cara, deja hueco visible: cámara a 30–45° de lado; de frente parece que lo atraviesa.
+- **La mezcla caduca**: si después de `ton.sh` se mueve un plano, cambia un efecto o se toca la voz, hay que volver a pasar `./ton.sh` antes de `./finish.sh` (si el vídeo ya está montado, basta con cambiarle el audio sin recodificar la imagen). En `sorry` el silbido de la bola sonaba 66 segundos antes.

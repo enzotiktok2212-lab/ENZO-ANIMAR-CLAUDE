@@ -33,3 +33,9 @@
 - [ ] Portadas en miniatura y recorte 3:4; letras legibles y con fuente y colores distintos a los últimos vídeos y entre sí
 - [ ] MP4 + 2 portadas + `tiktok.md` juntos; recordar que escuche la mezcla
 - [ ] Código, `LOG.md` y catálogo subidos; ningún MP4, referencia ni captura en el repo
+## Aprendido en `morgen`
+- Mira la **tira de movimiento** de todos los planos (`node bewegung.mjs <carpeta> 1 N k/4 5`, en 4 partes), no solo fotos: así se vieron taquillas cruzando la cámara y transiciones en el corte equivocado.
+- La transición de `shot(t, tr)` es la del **final** de ese plano.
+- Primer plano a contraluz (atardecer, noria): adelanta `LAMP` y ponla delante de la cara, o la piel sale marrón rojiza.
+- Los relojes del decorado tienen que marcar la hora de la historia.
+- Capturas rápidas de tiempos sueltos: `node zeig.mjs salida.jpg t1,t2,… columnas 'se=0' ancho` (`AO=1` para la luz real). Portadas en miniatura y 3:4: `python3 covmini.py salida.jpg`.

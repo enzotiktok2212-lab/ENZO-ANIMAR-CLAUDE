@@ -31,9 +31,21 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | rizos gigantes, cera, aceite, tsunami | `actual/src/haare.js`, `haarburg.js` | actual |
 | avenida de ladrillo con cerezos, charco que ondula, reloj de calle, camión con faros, gato, avión de papel, dos soles que crecen | `sonnen/sonnenweg.js` (necesita `neueWand` en `strasse.js`, `o.wand` en `stadt.js`, `baeume` exportada en `mauerstadt.js` y el degradado de `himmel.js`: cópialos de `pieces/sonnen/src`) | actual |
 | gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
+| los mismos personajes en varias edades, instituto (pasillo y patio), autobús con vaho, casa con escalera, noria, boda de girasoles, cocina, residencia | `morgen/orte.js`, `besetzung.js`, `welt.js` | actual |
+| objeto en la mano, arrodillarse, beso en la mejilla, vaho y escritura en el cristal, vapor, billetes, NEIN/JA tachado | `morgen/p_0_szene.js` | actual |
 | **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
+| **gato articulado** (patas con cinemática inversa, cola, párpados, 20 poses, mojado, nadar), pelota, pulsera | `kerzen/katze.js` | actual |
+| velas: llama en sombreador, cera con gotas, sello de lacre con huella, cientos a la vez | `kerzen/kerze.js` | actual |
+| sala de velas, casa en tres edades (mismo cuarto, otro papel), ciudad con río y puente inundable, prado | `kerzen/orte.js` + `welt.js` | actual |
+| tarta, calendario que se arranca, coche de autoescuela, pecera, taza que se rompe… | `kerzen/p_0b_dinge.js` | actual |
 | cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
 | primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
+| **gigante que actúa** (mismo esqueleto y cara que los personajes, escala 6,5: reverencia, llanto, empujar, soplar; hierba en el pelo, bolsillo con piedra) y monstruo de un ojo con brazos de garra | `sorry/riese.js` (`macheRiese`, `macheDing`) | actual |
+| playa, duna con hierba al viento, muro de miles de rocas con agujero que se va tapando, faro que se parte, órgano de iglesia, catapulta | `sorry/strand.js` | actual |
+| lluvia de piedras u objetos que salen de una mano y caen donde pegan, pueblo en pijama, poses de lanzar y de reverencia | `sorry/welt.js`, `rollen.js`, `p_0_helfer.js` | actual |
+| letras de portada de piedra agrietada y pintadas en cantos rodados | `sorry/z_cover.js` | actual |
+| voz de gigante sobre una sola palabra de la locución | `sorry/riesenstimme.py` | — |
+| **pantalla partida** con dos cámaras (arriba/abajo o izquierda/derecha), un mismo piso en dos años, montaplatos con cuerda, pozo de ladrillo, hiedra que crece, calendario y reloj que cambian, tarta, rellano, consultas, hospital | `aufzug/main.js` (`zwei`), `engine.js` (`makeComposer`), `wohnung.js`, `orte.js`, `p_0_helfer.js` | actual |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

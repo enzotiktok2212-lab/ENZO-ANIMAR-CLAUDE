@@ -80,3 +80,25 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Mesas, sillas y vallas delante del personaje: esconderlas en ese plano (`ST.TI.visible = false`, `ZAUN = 0`).
 - `hijo.sh` monta `src/index.js` él solo (no está en git). Prueba antes en un clon limpio con `PRUEBA=1`.
 - Si otra conversación está renderizando, sus hijas ocupan el cupo: las nuevas se crean pero no arrancan. Se reintenta con un mensaje corto a cada una.
+## Lecciones de `sorry` (27-12-2026)
+- **Palabras repetidas**: `wt('daneben', 2)` puede caer en otra frase (y `wt` busca por comienzo: 'Hau' encuentra 'Hause'). Usa siempre el tercer parámetro: `wt('palabra', 1, segundo)`. Un plano fuera de sitio no da error: solo se ve en las tiras de movimiento (`beweg.sh`), así que hazlas siempre antes del render.
+- **Un retoque de última hora también se mira**: antes de lanzar el render, `schau.sh` de cada plano tocado, varios fotogramas. Aquí un cambio sin mirar sacó de cuadro la bola del plano clave.
+- **Objeto rápido en un plano de menos de medio segundo**: que esté en cuadro desde el primer fotograma y termine el recorrido antes del corte.
+- Dos personajes de tamaños muy distintos: encuadra al gigante y pon al pequeño delante, de espaldas, por encima o por debajo del subtítulo.
+- **Regla del usuario (28-12-2026): todo lo que se lanza a un personaje tiene que verse pegar, y el personaje reacciona herido o triste** (nunca sonriendo ni quieto). Receta en `motor/modulos/sorry/p_0_helfer.js`: `steinschlag` / `prallt` (llega, destello `knall`, trozos, rebota), `ruck` (el cuerpo se echa atrás), `leid` (miedo → dolor → pena) y quejido `riese_aua`. El objeto pega en un lado de la cara o en el pecho para que la reacción se vea.
+- **Ojos cerrados**: con el párpado de abajo subido (`lu` > 0) quedan en «∩» y parecen risa; para dolor, `lu` negativo y cejas `ba` −1. Un brazo levantado con la mano abierta parece un saludo: para protegerse, brazos encogidos delante del pecho (`SCHUTZ`).
+## Lecciones de `kerzen` (27-12-2026)
+- **Dos pasadas por fotograma** (`s.fn(L)` dos veces en `renderShot`): las miradas (`blick: personaje`) y la lluvia usan la pose y la cámara de ese mismo fotograma. Sin eso, `ordenq.mjs` da 12 planos distintos según el orden.
+- **`./pr.sh hoja.jpg "1-16" ".3 .85" 8 340`**: monta, calcula los segundos de cada plano y reparte la hoja entre 4 navegadores (~35 s por 32 fotogramas). Con `AO=1 SS=1.5` sale en calidad final.
+- `wt('palabra')` sin tercer dato coge la **primera** del vídeo y acepta prefijos («Klatschnass» pilla «klatschnassen»): da siempre el segundo desde el que buscar.
+- Llamas y otros transparentes grandes: `ao.blendIntensity = 0` en ese plano, o la sombra de contacto dibuja encima lo que hay detrás.
+- `aLz` levanta el brazo de lado pero el codo dobla hacia delante: para sacar músculo o tocar algo, `greif()` a un punto.
+- Un brazo suelto en primer plano parece cortado: usa el personaje entero y acerca la cámara.
+## Pantalla partida: `zwei` (`aufzug`, 27-12-2026)
+- `zwei(L, L => {mitad 1}, L => {mitad 2}, { senk: 1 })`: cada mitad es un plano entero con su cámara, luz y reparto. Sin `senk`, arriba/abajo (corte en y 845); con `senk`, izquierda/derecha. Está en `motor/modulos/aufzug/main.js` y necesita su `engine.js`.
+- Si la referencia parte la pantalla, **se parte solo en las escenas equivalentes** (petición del usuario); lo demás, a pantalla completa.
+- Color y rótulo fijos por mitad (aquí cálido 2024 / azul 2027): se entiende sin leer.
+- El subtítulo cae en la mitad de abajo: ahí, caras por encima del 60 % de la mitad.
+- Las transiciones con desenfoque (`S`) se rompen con el corte vertical: corte seco. Y nada de destellos blancos (`F`).
+- Cada fotograma partido tarda ≈1,5 veces más: al repartir el render, tramos más cortos en esas partes.
+- Suelos: dos planos a la misma altura parpadean; deja ≥0,02 entre ellos y alárgalos hasta detrás de la cámara.

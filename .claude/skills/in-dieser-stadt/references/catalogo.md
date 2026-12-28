@@ -44,12 +44,16 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `wachstag` | 26-12 | Ciudad sobre la giganta Vanessa; el día de la cera (doble sentido, solo en la voz) | 113 |
 | `stern` | 26-12 | Si salvas una vida lo olvidas; solo lo recuerda el salvado | 122 |
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
+| `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
 | `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
 
 | `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
+| `kerzen` | 27-12 | Regalas tus años soplando velas; el gato le dio seis de sus siete vidas a Emil | 111 |
+| `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
+| `morgen` | 27-12 | La pregunté 412 veces; nunca dijo que no, solo «pregúntame mañana» (52 años de amor, olvido) | 132 |
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 
