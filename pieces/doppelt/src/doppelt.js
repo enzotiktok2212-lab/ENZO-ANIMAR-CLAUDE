@@ -61,6 +61,7 @@ const hopSq = (...L) => (t) => { let q = 0; for (const [a, , d] of L) { const p 
 // ---------------------------------------------------------------- baked backgrounds
 const BK = {}, BX = -420, BY = -420, BW = 1920, BH = 2760;
 function bake(key, blur, fn) { const b = Math.round(blur || 0), k = key + '|' + b;
+  if (BK[k]) { const c = BK[k]; delete BK[k]; BK[k] = c; } else for (const q of Object.keys(BK).slice(0, -9)) { BK[q].width = 1; delete BK[q]; }   // the ten sets used last stay in memory
   if (!BK[k]) { const q = b >= 5 ? 0.6 : b >= 2 ? 0.95 : 1.5, mk = () => { const c = document.createElement('canvas'); c.width = BW * q; c.height = BH * q; return c; }; let c = mk(); const p = ctx, tt = TT, ox = OFX, oy = OFY, hd = HDEPTH; TT = 0; OFX = OFY = HDEPTH = 0; ctx = c.getContext('2d'); ctx.scale(q, q); ctx.translate(-BX, -BY); fn(); ctx = p; TT = tt; OFX = ox; OFY = oy; HDEPTH = hd;
     if (b) { const d = mk(), g = d.getContext('2d'); g.filter = `blur(${(b * q * 1.15).toFixed(2)}px)`; g.drawImage(c, 0, 0); g.filter = 'none'; c = d; } BK[k] = c; }
   ctx.imageSmoothingQuality = 'high'; ctx.drawImage(BK[k], BX, BY, BW, BH); }

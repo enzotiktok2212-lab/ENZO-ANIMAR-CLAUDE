@@ -8,7 +8,8 @@
 //  Loaded last of the drawing files: these declarations win.
 // =====================================================================
 const HLAY = {}; let HDEPTH = 0;
-function hlay(key, w, h) { let c = HLAY[key]; if (!c) { c = HLAY[key] = document.createElement('canvas'); c.width = 16; c.height = 16; } if (c.width < w || c.height < h) { c.width = Math.max(c.width, Math.ceil(w)); c.height = Math.max(c.height, Math.ceil(h)); }
+let HPX = 0; const HBK = (v) => { let b = 64; while (b < v + 2) b = Math.ceil(b * 1.3 / 8) * 8; return b; };   // layers come in size steps: a small object never copies a full-frame canvas
+function hlay(key, w, h) { const bw = HBK(w), bh = HBK(h); key += '|' + bw + 'x' + bh; let c = HLAY[key]; if (!c) { if ((HPX += bw * bh) > 5e7) { for (const k in HLAY) delete HLAY[k]; HPX = bw * bh; } c = HLAY[key] = document.createElement('canvas'); c.width = bw; c.height = bh; } if (c.width < w || c.height < h) { c.width = Math.max(c.width, Math.ceil(w)); c.height = Math.max(c.height, Math.ceil(h)); }
   const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.imageSmoothingEnabled = true; g.clearRect(0, 0, Math.ceil(w) + 2, Math.ceil(h) + 2); return [c, g]; }
 let GLQ = [], OFX = 0, OFY = 0; const glowFlat = glow;
 glow = function (x, y, r, c, a = 0.6) { if (HDEPTH > 0) { const T = ctx.getTransform(); T.e += OFX; T.f += OFY; GLQ.push([T, x, y, r, c, a * ctx.globalAlpha]); } else glowFlat(x, y, r, c, a); };
@@ -16,7 +17,7 @@ const paintGlows = (g, q, k) => { const pv = ctx; ctx = g; for (const [T, x, y, 
 const AMB = { dark: '#1c0a3c', light: '#fff2d8', refl: 0, cast: 0.2 };   // the light of the current set
 function relief(x0, y0, x1, y1, fn, o = {}) {
   const T = ctx.getTransform(), P = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [T.a * x + T.c * y + T.e, T.b * x + T.d * y + T.f]);
-  const bx = Math.floor(Math.max(0, Math.min(...P.map((p) => p[0])))), by = Math.floor(Math.max(0, Math.min(...P.map((p) => p[1])))), w = Math.ceil(Math.min(ctx.canvas.width, Math.max(...P.map((p) => p[0])))) - bx, h = Math.ceil(Math.min(ctx.canvas.height, Math.max(...P.map((p) => p[1])))) - by;
+  const MG = HDEPTH ? 0 : 56, bx = Math.floor(Math.max(-MG, Math.min(...P.map((p) => p[0])))), by = Math.floor(Math.max(-MG, Math.min(...P.map((p) => p[1])))), w = Math.ceil(Math.min(ctx.canvas.width + MG, Math.max(...P.map((p) => p[0])))) - bx, h = Math.ceil(Math.min(ctx.canvas.height + MG, Math.max(...P.map((p) => p[1])))) - by;   // the margin keeps the rim light off the frame edge
   if (w < 3 || h < 3) return; const sc = Math.hypot(T.a, T.b), key = 'r' + HDEPTH, [A, g] = hlay(key, w, h), prev = ctx, R = (o.r ?? 40) * sc, ga = prev.globalAlpha;
   HDEPTH++; OFX += bx; OFY += by; g.setTransform(T.a, T.b, T.c, T.d, T.e - bx, T.f - by); ctx = g; try { fn(); } finally { ctx = prev; HDEPTH--; OFX -= bx; OFY -= by; } const gq = HDEPTH === 0 ? GLQ : null; if (gq) GLQ = [];
   const q = R > 26 ? 0.2 : R > 10 ? 0.35 : 0.6, mw = Math.max(2, Math.ceil(w * q)), mh = Math.max(2, Math.ceil(h * q)), [Mk, gm] = hlay(key + 'm', mw, mh); gm.drawImage(A, 0, 0, w, h, 0, 0, mw, mh);
