@@ -13,5 +13,5 @@ Schau es noch mal und achte darauf, was er mit JEDEM Stein macht. 👀🪨
 *(Míralo otra vez y fíjate en lo que hace con CADA piedra.)*
 
 ## Portadas
-1. «TRIFF DEN RIESEN!» *(¡Dale al gigante!)*
-2. «EINER FEHLT!» *(¡Falta una!)*
+1. «JEDER BEWIRFT DEN RIESEN!» *(¡Todos le tiran cosas al gigante!)*
+2. «ER BAUT EINE MAUER!» *(¡Está construyendo un muro!)*
