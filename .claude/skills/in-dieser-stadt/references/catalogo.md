@@ -44,6 +44,8 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `wachstag` | 26-12 | Ciudad sobre la giganta Vanessa; el día de la cera (doble sentido, solo en la voz) | 113 |
 | `stern` | 26-12 | Si salvas una vida lo olvidas; solo lo recuerda el salvado | 122 |
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
+| `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
+| `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |

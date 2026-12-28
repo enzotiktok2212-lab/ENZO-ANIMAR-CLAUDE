@@ -40,6 +40,11 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | los mismos personajes en varias edades, instituto (pasillo y patio), autobús con vaho, casa con escalera, noria, boda de girasoles, cocina, residencia | `morgen/orte.js`, `besetzung.js`, `welt.js` | actual |
 | objeto en la mano, arrodillarse, beso en la mejilla, vaho y escritura en el cristal, vapor, billetes, NEIN/JA tachado | `morgen/p_0_szene.js` | actual |
 | **pantalla partida** con dos cámaras (arriba/abajo o izquierda/derecha), un mismo piso en dos años, montaplatos con cuerda, pozo de ladrillo, hiedra que crece, calendario y reloj que cambian, tarta, rellano, consultas, hospital | `aufzug/main.js` (`zwei`), `engine.js` (`makeComposer`), `wohnung.js`, `orte.js`, `p_0_helfer.js` | actual |
+| **gigante que actúa** (mismo esqueleto y cara que los personajes, escala 6,5: reverencia, llanto, empujar, soplar; hierba en el pelo, bolsillo con piedra) y monstruo de un ojo con brazos de garra | `sorry/riese.js` (`macheRiese`, `macheDing`) | actual |
+| playa, duna con hierba al viento, muro de miles de rocas con agujero que se va tapando, faro que se parte, órgano de iglesia, catapulta | `sorry/strand.js` | actual |
+| lluvia de piedras u objetos que salen de una mano y caen donde pegan, pueblo en pijama, poses de lanzar y de reverencia | `sorry/welt.js`, `rollen.js`, `p_0_helfer.js` | actual |
+| letras de portada de piedra agrietada y pintadas en cantos rodados | `sorry/z_cover.js` | actual |
+| voz de gigante sobre una sola palabra de la locución | `sorry/riesenstimme.py` | — |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

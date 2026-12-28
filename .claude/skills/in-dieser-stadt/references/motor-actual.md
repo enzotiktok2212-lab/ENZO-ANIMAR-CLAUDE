@@ -96,3 +96,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Llamas y otros transparentes grandes: `ao.blendIntensity = 0` en ese plano, o la sombra de contacto dibuja encima lo que hay detrás.
 - `aLz` levanta el brazo de lado pero el codo dobla hacia delante: para sacar músculo o tocar algo, `greif()` a un punto.
 - Un brazo suelto en primer plano parece cortado: usa el personaje entero y acerca la cámara.
+## Lecciones de `sorry` (27-12-2026)
+- **Palabras repetidas**: `wt('daneben', 2)` puede caer en otra frase (y `wt` busca por comienzo: 'Hau' encuentra 'Hause'). Usa siempre el tercer parámetro: `wt('palabra', 1, segundo)`. Un plano fuera de sitio no da error: solo se ve en las tiras de movimiento (`beweg.sh`), así que hazlas siempre antes del render.
+- **Un retoque de última hora también se mira**: antes de lanzar el render, `schau.sh` de cada plano tocado, varios fotogramas. Aquí un cambio sin mirar sacó de cuadro la bola del plano clave.
+- **Objeto rápido en un plano de menos de medio segundo**: que esté en cuadro desde el primer fotograma y termine el recorrido antes del corte.
+- Dos personajes de tamaños muy distintos: encuadra al gigante y pon al pequeño delante, de espaldas, por encima o por debajo del subtítulo.
+- **Regla del usuario (28-12-2026): todo lo que se lanza a un personaje tiene que verse pegar, y el personaje reacciona herido o triste** (nunca sonriendo ni quieto). Receta en `motor/modulos/sorry/p_0_helfer.js`: `steinschlag` / `prallt` (llega, destello `knall`, trozos, rebota), `ruck` (el cuerpo se echa atrás), `leid` (miedo → dolor → pena) y quejido `riese_aua`. El objeto pega en un lado de la cara o en el pecho para que la reacción se vea.
+- **Ojos cerrados**: con el párpado de abajo subido (`lu` > 0) quedan en «∩» y parecen risa; para dolor, `lu` negativo y cejas `ba` −1. Un brazo levantado con la mano abierta parece un saludo: para protegerse, brazos encogidos delante del pecho (`SCHUTZ`).
+

@@ -1,0 +1,4 @@
+shot(0, '', '', L => { strand(); DGR.g.visible = true; DGR.K.position.set(0, 14.5, MZ + 12); DGR.auge(.9); cam([-10, 14, -140], [0, 14, -170], 46); sh([0, 10, -160], 50, 200); window.KK = DGR; });
+shot(1, '', '', L => { strand(); DGR.g.visible = true; DGR.K.position.set(0, 14.5, MZ + 12); DGR.auge(.3); cam([20, 14, -140], [0, 14, -170], 46); sh([0, 10, -160], 50, 200); });
+shot(2, '', '', L => { strand(); DGR.g.visible = true; DGR.K.position.set(0, 14.5, MZ - 2); DGR.auge(1); DGR.A[0].userData.setz([[5, 10, MZ - 6], [7, 12, MZ + 6], [9, 13, MZ + 16], [3, 9, MZ + 26]], .9); cam([-20, 8, -134], [2, 12, -176], 50); sh([0, 10, -160], 50, 200); });
+shot(3, '', '', L => { ort('nacht', { az: .6 }); RI(L, 'ruhe', 'lieb'); mond(PI + .3, 20); cam([10, 34, -20], [0, 36, -78], 50); sh([0, 30, -78], 30, 200); });
