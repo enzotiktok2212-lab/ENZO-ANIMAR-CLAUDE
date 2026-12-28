@@ -52,6 +52,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
 | `morgen` | 27-12 | La pregunté 412 veces; nunca dijo que no, solo «pregúntame mañana» (52 años de amor, olvido) | 132 |
 | `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
+| `kerzen` | 27-12 | Regalas tus años soplando velas; el gato le dio seis de sus siete vidas a Emil | 111 |
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`.
 

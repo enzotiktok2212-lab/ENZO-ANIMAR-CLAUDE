@@ -89,3 +89,10 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Las transiciones con desenfoque (`S`) se rompen con el corte vertical: corte seco. Y nada de destellos blancos (`F`).
 - Cada fotograma partido tarda ≈1,5 veces más: al repartir el render, tramos más cortos en esas partes.
 - Suelos: dos planos a la misma altura parpadean; deja ≥0,02 entre ellos y alárgalos hasta detrás de la cámara.
+## Lecciones de `kerzen` (27-12-2026)
+- **Dos pasadas por fotograma** (`s.fn(L)` dos veces en `renderShot`): las miradas (`blick: personaje`) y la lluvia usan la pose y la cámara de ese mismo fotograma. Sin eso, `ordenq.mjs` da 12 planos distintos según el orden.
+- **`./pr.sh hoja.jpg "1-16" ".3 .85" 8 340`**: monta, calcula los segundos de cada plano y reparte la hoja entre 4 navegadores (~35 s por 32 fotogramas). Con `AO=1 SS=1.5` sale en calidad final.
+- `wt('palabra')` sin tercer dato coge la **primera** del vídeo y acepta prefijos («Klatschnass» pilla «klatschnassen»): da siempre el segundo desde el que buscar.
+- Llamas y otros transparentes grandes: `ao.blendIntensity = 0` en ese plano, o la sombra de contacto dibuja encima lo que hay detrás.
+- `aLz` levanta el brazo de lado pero el codo dobla hacia delante: para sacar músculo o tocar algo, `greif()` a un punto.
+- Un brazo suelto en primer plano parece cortado: usa el personaje entero y acerca la cámara.

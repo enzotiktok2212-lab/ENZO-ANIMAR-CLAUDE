@@ -1,0 +1,15 @@
+const O_ = (t, f) => shot(t, '', '', f);
+O_(20, L => { saal('tag'); steht(frau, 0, -3.6, 0, L); MI(frau, L, 'froh'); for (let i = 0; i < 7; i++) hk(i, -2.6 + i * .86, 2.8, -.2, { ry: 0 }); show(PLK.MIO, 0, 2.8, 1.1); cam([0, 5.4, 13], [0, 5.2, -4], 50); sh([0, 0, -2], 14); });
+O_(21, L => { saal('nacht'); mio.spiel(L, 'sitz', { x: .2, y: 2.8, z: -.4, ry: .3 }); for (let i = 0; i < 7; i++) hk(i, -3.4 + i * .5, 2.8, .7, {}); kl(-1, 5, 1.5, 18); cam([2, 5, 8], [0, 4, -1], 42); sh([0, 0, 0], 10); });
+O_(22, L => { saal('nacht', { tisch: 0 }); steht(mama, 0, 6, 0, L, 'schock'); SAAL.TO[0].rotation.y = -1.3; SAAL.TO[1].rotation.y = 1.3; cam([0, 4, -6], [0, 4, 12], 48); sh([0, 0, 6], 12); });
+O_(23, L => { saal('tag', { pult: 1 }); steht(mann, -2.9, .2, .6, L); steht(dameA, 2.9, .2, -.6, L); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.28; kerze(Math.sin(a) * 1.5, 2.72, Math.cos(a) * 1.5, { h: .7, r: .17 }); } kl(0, 4.6, 1); cam([0, 4.6, 12], [0, 4, 0], 42); sh([0, 0, 0], 10); });
+O_(24, L => { saal('tag'); gross('pfote', -1.4, 2.9, .5); gross('daumen', 1.4, 2.9, .5); cam([0, 5, 8], [0, 4.7, 0], 40); kl(0, 6, 3, 20); sh([0, 3, 0], 6); });
+O_(25, L => { haus_('tag', 'kind', { zeig: ['KO'] }); STU.KO.position.set(1.0, 0, 1.6); mio.spiel(L, 'sitz', { x: 4.2, y: 3.16, z: -5.5, ry: -.2 }); steht(emil, -3.2, 0, .3, L); MI(emil, L, 'lach'); cam([0, 5, 15], [0, 4.4, -4], 50); sh([0, 0, -1], 12); });
+O_(26, L => { haus_('regen', 'alt'); sitz(emilO, { x: 0, y: 2.0, z: -2.9 }, L, 'ruhe'); MI(emilO, L, 'ruhig'); STU.TD.rotation.y = 0; regen(L, .6, { zmax: -8 }); cam([1, 4.6, 11], [0, 4, -4], 46); sh([0, 0, -1], 12); });
+O_(27, L => { haus_('abend', 'mann', { zeig: ['TA', 'ST'] }); sitz(emilE, { x: 1.2, y: 1.5, z: 1.4, ry: PI / 2 }, L, 'ruhe'); sitz(mamaA, { x: 6.6, y: 1.5, z: 1.4, ry: -PI / 2 }, L, 'ruhe'); cam([3.9, 5.2, 12], [3.9, 3.6, 0], 46); sh([3, 0, 0], 12); });
+O_(28, L => { klinik('tag'); liegt(emilP, -2.2, 2.75, -5.0, L, 'ruhe'); steht(arzt, 2.4, 0, -.4, L); steht(mama, -5.4, -.4, .5, L); cam([2, 7, 11], [-1.6, 3, -2], 48); sh([-1, 0, 0], 10); });
+O_(29, L => { klinik('nacht'); mio.spiel(L, 'sitz', { x: -1.2, y: 2.7, z: 1.4, ry: .3 }); liegt(emilP, -2.4, 2.75, -5.0, L, 'schlafen'); regen(L, .5, { zmax: -8 }); cam([2.6, 6, 8.6], [-1.6, 3, -2], 46); sh([-1, 0, 0], 10); });
+O_(30, L => { fluss('tag'); mio.spiel(L, 'steh', { x: 0, y: .9, z: 0, ry: 0 }); FLU.HE.visible = true; FLU.HE.position.set(9, 0, 13); cam([6, 9, 34], [0, 7, -20], 46); sh([0, 0, 0], 60, 200); });
+O_(31, L => { fluss('nacht', { flut: 1.3 }); regen(L, 1); cam([2, 10, 32], [0, 5, -20], 46); sh([0, 0, -10], 50, 200); });
+O_(32, L => { fluss('abend'); cam([-30, 26, 10], [-14, 14, -34], 46); sh([-15, 0, -30], 50, 200); });
+O_(33, L => { aue('gold'); AUE.DE.visible = true; steht(emil, 0, 0, .4, L, 'jubel'); mio.spiel(L, 'steh', { x: 2, z: .8, ry: -.4 }); cam([2, 3.4, 13], [2, 3.6, 0], 44); sh([0, 0, 0], 16); });
