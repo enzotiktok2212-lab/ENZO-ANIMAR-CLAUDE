@@ -22,3 +22,4 @@
 
 ## Control final (28-12-2026)
 - 4350 fotogramas, 145,0 s, −13,8 LUFS, 216 MB. Rehechos tras el control: 51 (dedo a través de la lista), 79 y 119 (chaleco tapado al coger aire), 99 (blusa de la profesora), 112 (cartel volcado).
+- Portadas v2 (usuario: «no me gusta la fuente ni el color»): fuera la etiqueta roja y el panel LED; letras sueltas en relieve, Titan verde y Luckiest Guy rojo, con borde blanco y oscuro.

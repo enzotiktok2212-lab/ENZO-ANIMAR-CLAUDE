@@ -8,6 +8,7 @@
 - **La imagen cuenta la historia sin leer**: 2 personas nítidas que reaccionan al objeto (una lo señala, otra se asusta) o una nube de pensamiento con él. Fondo desenfocado detrás.
 - **Texto muy directo**: dice la regla, 2 líneas y ≤5 palabras. «UMRUNDET = DEINS!», «WER RETTET, VERGISST ES!»
 - **Letras propias en cada vídeo, y distintas entre las 2 portadas** (el usuario se quejó: «todo el tiempo el color de las letras es el mismo y el mismo estilo»). Prohibido repetir la fórmula línea blanca + línea dorada en `Bowlby One`. La letra sale del tema: fuente, color, material y colocación. Ejemplos en `haelfte`: media palabra de cubos de hierba y media de plástico rojo (`partido`), y letras de hielo que crecen como si se acercaran (`naeher`). Antes de diseñarlas, mira juntas las portadas de los últimos vídeos y no repitas ni fuente ni colores.
+- **Letras sueltas, nunca metidas en una caja, etiqueta o panel**, ni imitando LED o rotulador: las rechazó en `enzo`. Lo que se hizo después: letra gorda en relieve con degradado, borde blanco y borde oscuro (`letras()` en `motor/modulos/enzo/z_cover.js`).
 - **Que se lea**: letra clara y viva → borde oscuro y grueso; letra oscura o muy saturada → borde blanco. Verde o marrón claro sobre blanco no se lee (lo rechazó). Con textura, poco moteado.
 - **Todo entre y = 300 y 1500**, con aire libre arriba y abajo: TikTok tapa esas zonas y el perfil recorta a 3:4.
 - Escena propia, no un fotograma del vídeo. Colores vivos, algo de viñeta, sin destripar el final.
