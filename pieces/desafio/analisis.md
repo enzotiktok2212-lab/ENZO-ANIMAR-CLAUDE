@@ -14,9 +14,7 @@ Inglés, 576×1024, 157,5 s, 104 cortes (≈1,5 s de media). El vídeo no se sub
 1. Elección con dos salidas malas, y quien más me quiere me pide la peor. 2. Pistas domésticas fáciles de seguir. 3. Giro de cuatro palabras.
 Punto débil: nunca se sabe quién vive en la casa ni por qué la nota. Deja preguntas, pero también frustra.
 RPM esperado: alto (regla mágica con número, madre e hijo, final en familia).
-## Se conserva
-Regla, nota, tres secretos con chiste, golpes en la pared, plato de más, «amé cada minuto», dos opciones, luz roja y «el reto eras tú», en ese orden.
-## Se cambia
-16 → 18 años; cartel en el césped → neón en el tejado; máscara → búho de diseño propio; sobres → cajas; lámpara → vela; ayuntamiento → torre del reloj; vecinos y secretos brasileños; la pared canta.
-## Mejora
-Todas las pistas se pagan: quién golpea, el plato, la nota, «nunca volvió a casa». Reto = petición de ayuda. Final circular con la pared.
+## v2 (el usuario rechazó la v1 por cambiar el reto y la historia)
+- Se conserva todo: 16 años, placas en el jardín, nota en la zapatilla, golpes a la misma hora, comida y plato de más, «amé cada minuto», dos cartas, lámpara verde/roja, máscara blanca, «el reto eras tú».
+- Escenas más tensas: golpes detrás de la cabeza, harina y huellas de su tamaño, faros apagados, la puerta que se cierra, la mano que tiembla.
+- Giro final: el escondido es el propio narrador. Primero cree que es su hermano. La última frase repite la suya desde el otro lado.
