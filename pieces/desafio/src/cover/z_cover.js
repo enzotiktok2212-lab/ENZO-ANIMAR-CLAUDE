@@ -18,14 +18,14 @@ const COV = [
     salao(0, { l: { ex: 1.3 } }); SL.CJ.visible = false; SL.T.visible = false; SL.TO.forEach(d => { d.visible = false; }); SL.TR.visible = false; SL.LP.visible = false; const z = 2;
     steht(davi, 0, z, 0, L, { wie: 'ruhe', headZ: .05 }, { koerper: 0 }); olhar(davi, L, SUSTO, [0, 0]);
     masc.root.scale.setScalar(1.35); steht(masc, 0, z - 3.4, 0, L, { wie: 'ruhe', headX: .12 }, { koerper: 0 });
-    [[CV, -2.0, .2, .14, 'L'], [CR, 2.0, -.2, -.14, 'R']].forEach(([o, x, ry, rz, h]) => { show(o, x, 3.3, z + 1.5, ry, 1.02); o.rotation.set(0, ry, rz); greif(davi, h, V(x * 1.0, 1.95, z + 1.7), { f: 'greif' }); });
+    [[CV, -2.0, .2, .14, 'L'], [CR, 2.0, -.2, -.14, 'R']].forEach(([o, x, ry, rz, h]) => { show(o, x, 3.3, z + 1.5, ry, 1.02); o.rotation.set(0, ry, rz); greif(davi, h, V(x * 1.04, 1.72, z + 1.7), { f: 'greif' }); });
     FG = [davi, masc, { root: CV }, { root: CR }];
     RIM[0].position.set(-4.5, 5, z + 3); RIM[1].position.set(4.5, 5, z + 3); RIM[0].color.setHex(0x40ff80); RIM[1].color.setHex(0xff3a30); RIM[0].intensity = 26; RIM[1].intensity = 30; LAMP2.position.set(0, 5.4, z + 8); LAMP2.color.setHex(0xfff0dc); LAMP2.intensity = 56; LAMP2.distance = 20;
     rahm([{ x: 0, y: 2.9, z: z + .6, w: 5.6, h: 5.6, d: 1.2 }], { yaw: 0, pitch: .02, fov: 30, z: 1, rect: { l: .02, r: .98, t: .435, b: .87 } }, L); sh([0, 3, z], 12, 120); VIG = .26; },
   L => { // o quarto e o outro lado da parede: alguém no escuro bate
     quarto('noite', { irmao: .001, lampe: 60, l: { ex: 1.35 } }); QT.Q2.visible = false; show(BREU, 14.6, 6, 0); BREU.visible = true; const z = 2.6;
     steht(davi, 5.15, z, .5, L, { wie: 'ruhe', headZ: -.1, headY: .0 }, { koerper: 0 }); olhar(davi, L, SUSTO, [.7, 0]); greif(davi, 'R', V(6.8, 4.0, z + .5), { f: 'flach' });
-    steht(irmao, 9.5, z, -.75, L, { wie: 'ruhe' }, { koerper: 0 }); NEGRO.traverse(irmao); [-1, 1].forEach((q, i) => { const e = Q3(irmao, q * .36, .98, 1.04); OLH[i].visible = true; OLH[i].position.copy(e); }); greif(irmao, 'L', V(7.85, 4.3, z + .5), { f: 'faust' });
+    steht(irmao, 9.5, z, -.75, L, { wie: 'ruhe' }, { koerper: 0 }); NEGRO.traverse(irmao); [-1, 1].forEach((q, i) => { const e = Q3(irmao, q * .32, .96, .74); OLH[i].visible = true; OLH[i].position.copy(e); }); greif(irmao, 'L', V(7.85, 4.3, z + .5), { f: 'faust' });
     FG = [davi, irmao, { root: OLH[0] }, { root: OLH[1] }]; RIM[0].position.set(3.0, 6, z + 3.6); RIM[0].color.setHex(0xffc890); RIM[0].intensity = 46; RIM[1].position.set(11.2, 6.4, z - 2.4); RIM[1].color.setHex(0x4a7aff); RIM[1].intensity = 60;
     rahm([{ x: 7.3, y: 2.7, z, w: 6.0, h: 5.0, d: 1.2 }], { yaw: 0, pitch: .02, fov: 30, z: 1, rect: { l: .02, r: .98, t: .38, b: .84 } }, L); sh([7, 0, z], 12, 90); VIG = .26; },
 ];
