@@ -5,8 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 R=renders; N=8028
-mix() { ffmpeg -y -hide_banner -loglevel error -i $R/stem-sfx.wav -af 'acompressor=threshold=0.012:ratio=2.6:attack=3:release=140:knee=6:makeup=1' $R/stem-sfx-c.wav   # small effects up, big hits held
-  python3 tools/mix.py ${MUS:-9.5} ${SFX:-5}
+mix() { ffmpeg -y -hide_banner -loglevel error -i $R/stem-sfx.wav -filter_complex '[0]asplit[a][b];[a]acompressor=threshold=0.012:ratio=2.6:attack=3:release=140:knee=6:makeup=1[c];[b]volume=-11dB[d];[c][d]amix=inputs=2:normalize=0' $R/stem-sfx-c.wav   # small effects up, big hits kept
+  python3 tools/mix.py ${MUS:-9} ${SFX:-14}
   LN="loudnorm=I=-13.6:TP=-1.5:LRA=11"
   M=$(ffmpeg -hide_banner -i $R/premix.wav -af "$LN:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
   g(){ echo "$M" | sed -n "s/.*\"$1\" : \"\(.*\)\".*/\1/p"; }
