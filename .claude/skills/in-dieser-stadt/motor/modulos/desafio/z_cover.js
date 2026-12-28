@@ -15,13 +15,13 @@ const SUSTO = { auf: 1.42, o: .85, w: 66, c: -.35, ba: -.85, bh: 24 }, RISO = { 
 const MNEG = new THREE.MeshStandardMaterial({ color: 0x0c1230, roughness: .7 }), OLH = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.17, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false })); m.visible = false; scene.add(m); return m; }); const NEGRO = { traverse: c => c.root.traverse(o => { if (o.isMesh && !o.userData.alt) { o.userData.alt = o.material; if (o.material.transparent) o.visible = false; else o.material = MNEG; } }) };
 const COV = [
   L => { // Davi entre as duas cartas; o mascarado enorme atrás
-    salao(0, { l: { ex: 1.3 } }); SL.CJ.visible = false; SL.T.visible = false; SL.TO.forEach(d => { d.visible = false; }); SL.TR.visible = false; SL.LP.visible = false; const z = 2;
+    salao(0, { l: { ex: 1.3 } }); SL.CJ.visible = false; SL.T.visible = false; SL.TO.forEach(d => { d.visible = false; }); SL.TR.visible = false; SL.LP.visible = false; SL.VE.visible = false; const z = 2;
     steht(davi, 0, z, 0, L, { wie: 'ruhe', headZ: .05 }, { koerper: 0 }); olhar(davi, L, SUSTO, [0, 0]);
     masc.root.scale.setScalar(1.35); steht(masc, 0, z - 3.4, 0, L, { wie: 'ruhe', headX: .12 }, { koerper: 0 });
     [[CV, -2.0, .2, .14, 'L'], [CR, 2.0, -.2, -.14, 'R']].forEach(([o, x, ry, rz, h]) => { show(o, x, 3.3, z + 1.5, ry, 1.02); o.rotation.set(0, ry, rz); greif(davi, h, V(x * 1.04, 1.72, z + 1.7), { f: 'greif' }); });
     FG = [davi, masc, { root: CV }, { root: CR }];
     RIM[0].position.set(-4.5, 5, z + 3); RIM[1].position.set(4.5, 5, z + 3); RIM[0].color.setHex(0x40ff80); RIM[1].color.setHex(0xff3a30); RIM[0].intensity = 26; RIM[1].intensity = 30; LAMP2.position.set(0, 5.4, z + 8); LAMP2.color.setHex(0xfff0dc); LAMP2.intensity = 56; LAMP2.distance = 20;
-    rahm([{ x: 0, y: 2.9, z: z + .6, w: 5.6, h: 5.6, d: 1.2 }], { yaw: 0, pitch: .02, fov: 30, z: 1, rect: { l: .02, r: .98, t: .435, b: .87 } }, L); sh([0, 3, z], 12, 120); VIG = .26; },
+    rahm([{ x: 0, y: 2.9, z: z + .6, w: 5.6, h: 5.6, d: 1.2 }], { yaw: 0, pitch: .02, fov: 30, z: 1, rect: { l: .02, r: .98, t: .41, b: .74 } }, L); sh([0, 3, z], 12, 120); VIG = .26; },
   L => { // o quarto e o outro lado da parede: alguém no escuro bate
     quarto('noite', { irmao: .001, lampe: 60, l: { ex: 1.35 } }); QT.Q2.visible = false; show(BREU, 14.6, 6, 0); BREU.visible = true; const z = 2.6;
     steht(davi, 5.15, z, .5, L, { wie: 'ruhe', headZ: -.1, headY: .0 }, { koerper: 0 }); olhar(davi, L, SUSTO, [.7, 0]); greif(davi, 'R', V(6.8, 4.0, z + .5), { f: 'flach' });
@@ -36,7 +36,7 @@ const letras = (c, t, x, y, size, o) => { c.save(); c.translate(x, y); c.rotate(
   if (o.meio) { c.strokeStyle = o.meio; c.lineWidth = o.lw * .72; cada(q => c.strokeText(q, 0, 0)); } for (let i = Math.round(T * .55); i > 0; i--) { c.fillStyle = o.canto; cada(q => c.fillText(q, 0, i)); }
   cada(q => { const g = c.createLinearGradient(0, -size * .74, 0, 0); o.fill.forEach((f, i, a) => g.addColorStop(i / (a.length - 1), f)); c.fillStyle = g; c.fillText(q, 0, 0); }); c.restore(); };
 const LETRAS = [
-  c => { const o = { font: 'Anton', maxW: 930, maxK: 1.3, fora: '#1c0a1e', lw: 34, tief: 18, sp: 5 }; letras(c, 'AOS 16 ANOS:', 540, 392, 112, { ...o, lw: 26, tief: 12, canto: '#c9a87a', fill: ['#fff3d6', '#ffe6b0'] }); letras(c, 'VERDADE OU', 540, 604, 200, { ...o, maxW: 800, canto: '#0e8a6a', fill: ['#8dffd8', '#3df0b4'] }); letras(c, 'DESAFIO?', 540, 838, 226, { ...o, maxW: 880, canto: '#a01038', fill: ['#ff8a9a', '#ff4468'] }); },
+  c => { const o = { font: 'Anton', maxW: 930, maxK: 1.3, fora: '#1c0a1e', lw: 34, tief: 18, sp: 5 }; letras(c, 'AOS 16 ANOS:', 540, 486, 90, { ...o, lw: 22, tief: 10, canto: '#c9a87a', fill: ['#fff3d6', '#ffe6b0'] }); letras(c, 'VERDADE OU', 540, 652, 200, { ...o, maxW: 640, canto: '#0e8a6a', fill: ['#8dffd8', '#3df0b4'] }); letras(c, 'DESAFIO?', 540, 842, 226, { ...o, maxW: 710, canto: '#a01038', fill: ['#ff8a9a', '#ff4468'] }); },
   c => { const o = { font: 'Lilita', maxW: 930, maxK: 1.3, fora: '#0a0f3a', lw: 40, tief: 18, sp: 3 }; letras(c, 'TEM ALGUÉM', 540, 540, 200, { ...o, canto: '#7ea6d8', fill: ['#e6f7ff', '#b4e6ff'], rot: -.02 }); letras(c, 'NA MINHA CASA!', 540, 742, 200, { ...o, canto: '#b85a00', fill: ['#ffd23a', '#ff9a1a'], rot: -.02 }); },
 ];
 window.renderCover = async v => { for (const f of ['Anton', 'Lilita']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of RIM) l.intensity = 0;

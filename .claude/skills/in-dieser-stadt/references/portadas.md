@@ -30,3 +30,4 @@ Compruébalas en miniatura (~120 px de ancho) y en recorte 3:4.
 
 ## Aprendido en `morgen` (28-12-2026)
 Dos personajes mirando a cámara y un número no explican nada: el usuario la rechazó («no da a entender de qué trata el vídeo»). La imagen tiene que mostrar **la acción y el conflicto**: quién quiere qué y quién se lo niega (él de rodillas con el girasol, ella de brazos cruzados), con algo que cuente la repetición o la regla (el montón de girasoles) y, si ayuda, un bocadillo con un icono. El texto completa la frase con las dos mitades del conflicto («412× GEFRAGT, NIE EIN JA!»).
+- **Aire arriba y abajo**: en `desafio` el usuario devolvió la primera portada porque el título empezaba en y≈250 y las cartas llegaban a y≈1850. Lo que se hizo después: título desde y≈380 y personajes con sus objetos hasta y≈1550 (los pies, hasta 1720), con techo y suelo visibles. Y quitar del fondo cualquier cartel que repita el título.

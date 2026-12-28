@@ -17,3 +17,4 @@
 - **60 fps** (pedido del usuario, `fps` en `pieza.json`): T = 9284 fotogramas, 7 sesiones hijas (`claude/desafio-render-1…7`): 0 1327 2654 3981 5308 6635 7962 9284. Recoger: `./recoger.sh`; control `kontrolle.py`, `fallos.py`, `saltos.py`; final `./finish.sh`.
 - `cruza.mjs`: detecta manos que cruzan el cuerpo (en `greif`, ‘L’ es la mano del lado −x local).
 - Render completo (28-12, 21:30): 9284 fotogramas; plano 104 (7527–7620) rehecho con más luz. Montaje: `renders/desafio.mp4`.
+- Portada 1 (28-12): más espacio arriba y abajo, a petición del usuario.
