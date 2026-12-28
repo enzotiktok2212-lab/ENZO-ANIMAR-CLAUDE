@@ -6,3 +6,4 @@
 - 28.12.2026 · Guion v4: se duplica cada día durante un mes (31 días), 12 Mio. contra 10,74 Mio. Pendiente de aprobación.
 - 28.12.2026 · Guion v5: cada día, 2 meses, 15 Mio. contra 21,47 Mio. (Kevin gasta el día 28 y vuelve a empezar). Pendiente de aprobación.
 - 28.12.2026 · Guion v6: 200 Mio. contra 171,8 Mio.; final abierto con llamada a la acción para calcular. Pendiente de aprobación.
+- 28.12.2026 · Guion v7: final de una sola pregunta, algo en juego (limpiar el baño), estornudo antes de medianoche, más corto. Pendiente de aprobación.

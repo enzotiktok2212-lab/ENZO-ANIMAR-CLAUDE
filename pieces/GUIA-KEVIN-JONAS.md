@@ -15,6 +15,9 @@
 - 70-75 s (más de 1 min para el RPM), público alemán, temas gaming/tecnología/dinero.
 - Entrega: alemán + traducción al español + versión corrida con tags de ElevenLabs + descripción + comentario fijado con la solución.
 
+- Llamada a la acción final (usuario, 28.12.2026): una sola pregunta y es la última frase. Uno dice su cifra y se pregunta la del otro («Wie viel hat Kevin?»). Nada de dos preguntas seguidas ni «schreib's in die Kommentare».
+- Algo sorprendente, dramático o un dato revelador cada 13 s como máximo; repasar el guion entero buscando partes débiles antes de entregarlo.
+
 ## Anti-plantilla (desde million24)
 - No repetir el formato "X sofort vs Y pro Sekunde" ni la estructura de 40 Mio. (gasta/gana/videollamada/puerta/portátil/pantalla partida).
 - Gancho = una situación nueva ("Kevin hat 24 Stunden…"), algo que no se calcule en 2 s, una meta o cuenta atrás visible.
