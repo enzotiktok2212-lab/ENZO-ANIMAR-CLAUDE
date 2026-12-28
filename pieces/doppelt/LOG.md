@@ -12,3 +12,4 @@
 - 28.12.2026 · Sonido nuevo: 27 efectos propios (campana, estornudo, pinza, tripas…) y 4 músicas (basar, sad, epic, love). `tools/stems.mjs` calcula el audio por tramos: 40 s en vez de más de 10 min.
 - 28.12.2026 · Render más rápido: capas del tamaño justo en `hd.js` (la mitad de tiempo, misma imagen) y tope de memoria. `tools/render90.sh` exporta los 8.028 fotogramas y se puede reanudar.
 - 28.12.2026 · Portada (Luckiest Guy, montaña de céntimos, pinza en la nariz), descripción y comentario fijado con la solución.
+- 28.12.2026 · Exportados y revisados los 8.028 fotogramas (sin fotogramas en negro ni congelados, sin saltos fuera de los cortes); quitada una banda negra en el plano de la moneda.
