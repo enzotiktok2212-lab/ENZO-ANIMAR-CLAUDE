@@ -1,5 +1,18 @@
 # gemeos — LOG (PT-BR, «Nesta cidade»)
 - 28-12-2026: el usuario manda esta referencia después de `barriga` (que queda con guion v1, sin aprobar). Guion v1 escrito.
 - Ojo: mismo giro que `estrela`; recomendado hacer este y dejar `estrela` para más adelante.
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz (164 s → 142,3 s; DUR 142,467; 465 palabras) [ ] Mejoras [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (164 s → 142,3 s; DUR 142,467; 465 palabras) [x] Mejoras [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
 - 28-12-2026: el usuario manda la voz (= guion aprobado). Los guiones se llaman ahora `skript*.txt`, como pide el motor.
+
+## Mejoras sobre `enzo`
+1. Pantalla partida (`zwei`): causa en un gemelo y efecto en el otro a la vez, con dos escenarios distintos.
+2. Colgante de medio sol que se enciende (`liga`): la regla se ve siempre, sin explicarla.
+3. Fotos reales de la propia historia en los cuadros (`fotos.sh`), y la foto de la careta vuelve en la despedida.
+4. 12 decorados propios y tres edades de la protagonista (10, 15, 26) con la regla de alturas en la puerta.
+5. Mar, hamaca, nado, manos que se encuentran y el mismo llanto en dos caras con corte igualado.
+6. Mareo, rubor y translúcido se reinician solos (`NULL2.f`), así el orden de render no importa.
+
+## Aprendido
+- `geist()` y los muebles que se mueven (`SA.MESA`) hay que devolverlos a su sitio en cada fotograma: `sujo.mjs` enseña qué cambia según el plano anterior.
+- En `greif`, `L` es la mano del lado x negativo del muñeco: al mirarse de lado, la mano que se ve no es la que parece.
+- `NP`/procesos: 4 navegadores ya llenan la memoria; nunca dos pruebas a la vez.

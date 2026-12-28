@@ -13,7 +13,7 @@ const weltNull = () => { WIND.value = NOWT; LICHTER.emissiveIntensity = 0; LATM.
 // luzes: manha · dia · tarde · ouro · noite
 const ZEIT = { manha: ['morgen', { el: 40, ex: 1.05, env: 1.0, hemi: .42, fog: .0006 }, .3, 0], dia: ['morgen', { el: 52, ex: 1.07, env: 1.04, hemi: .45, fog: .0005 }, .3, 0], tarde: ['morgen', { el: 30, ex: 1.03, env: .98, hemi: .4, fog: .0009 }, .5, .05], ouro: ['abend', { el: 26, ex: 1.03, env: .97, hemi: .42, fog: .0011 }, 1.2, .3], noite: ['nacht', { el: 44, ex: 1.46, env: .98, hemi: .5, fog: .0008, sun: 1.75 }, 2.6, 1] };
 const luzz = (z, o = {}) => { const [sky, l, la, fe] = ZEIT[z]; licht(sky, o.az ?? .8, { ...l, drift: NOWT * .0014, ...(o.l ?? {}) }); LATM.emissiveIntensity = la; LICHTER.emissiveIntensity = fe; AO(1.8); };
-const sala = (o = {}) => { use('SA'); innen({ az: -PI * .30, el: 36, sun: 1.25, env: .95, ...o }); AO(1.5); };
+const sala = (o = {}) => { use('SA'); SA.MESA.visible = false; innen({ az: -PI * .30, el: 36, sun: 1.25, env: .95, ...o }); AO(1.5); };
 const quarto = (o = {}) => { use('QU'); innen({ az: PI * .84, el: 34, sun: 1.2, env: .95, ...o }); AO(1.5); };
 const avos = (o = {}) => { use('AV'); innen({ sky: 'nacht', az: PI * .8, el: 36, sun: 1.5, env: .85, ex: 1.35, hemi: .55, ...o }); LAMP.position.set(-8.4, 5.6, -5.4); LAMP.intensity = 60; LAMP2.position.set(4, 5.6, -5.4); LAMP2.intensity = 60; AO(1.5); };
 const palco = (o = {}) => { use('PA'); innen({ az: .5, el: 48, sun: 1.35, env: .62, hemi: .5, ex: 1.05, ...o }); AO(1.5); };
@@ -22,8 +22,8 @@ const pista = (o = {}) => { use('PI'); luzz('dia', { az: .7, ...o }); };
 const feira = (o = {}) => { use('FE'); luzz(o.z ?? 'manha', { az: .55, ...o }); };
 const dohyo = (o = {}) => { use('SU'); innen({ az: .6, el: 55, sun: 1.3, env: .7, hemi: .5, ...o }); AO(1.5); };
 const praia = (o = {}) => { use('PR'); luzz(o.z ?? 'dia', { az: .7, ...o }); PR.setz(NOWT); };
-const adeus = (o = {}) => { use('AD'); luzz('ouro', { az: .75, ...o }); };
-const nuvem = (o = {}) => { use('NU'); luzz(o.z ?? 'manha', { az: 1.15, l: { el: 27, ex: .96, env: .72, hemi: .3, fog: .0006 }, ...o }); };
+const adeus = (o = {}) => { use('AD'); AD.CV.visible = !o.semQ; luzz('ouro', { az: .75, ...o }); };
+const nuvem = (o = {}) => { use('NU'); luzz(o.z ?? 'manha', { az: 1.15, l: { el: 27, ex: .96, env: .72, hemi: .3, fog: .0006 }, ...o }); LAMP.position.set(1, 5.6, 10.5); LAMP.color.setHex(0xfff0dc); LAMP.intensity = o.lamp ?? 30; };
 const igreja = (o = {}) => { licht('morgen', o.az ?? -PI / 2 + .38, { el: 26, ex: 1.12, env: .7, sun: 1.8, hemi: .92, kante: 1.5, fog: .00001, fill: o.fill ?? 30, ...(o.l ?? {}) }); hemi.color.setHex(0xfff2e0); hemi.groundColor.setHex(0xd09a74); use('IG'); KIR.g.userData.dicht.visible = !!o.dicht; SONNE_U.sv.value.copy(SV); KIR.g.userData.flamme(NOWT); STR.userData.setz(SV, NOWT, o.strahl ?? .8); AO(1.8); if (o.porta) { KIR.g.userData.tuer(o.porta); KIR.HALO.visible = true; KIR.HALO.material.opacity = clamp(o.porta) * .7; } };
 const wandAus = () => { for (const w of WAENDE) { const p = w.userData.p, n = w.userData.n; const in_ = (camera.position.x - p.x) * n.x + (camera.position.y - p.y) * n.y + (camera.position.z - p.z) * n.z > .02; w.visible = w.userData.fest ?? (w.userData.inv ? !in_ : in_); } camera.updateMatrixWorld(); };
 // ---------- plateias ----------
