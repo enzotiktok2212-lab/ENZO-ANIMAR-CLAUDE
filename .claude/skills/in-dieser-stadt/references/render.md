@@ -28,4 +28,8 @@ python3 band.py renders/band.jpg 1 40   # franja del subtítulo: ¿tapa algo?
 ```
 `ersetzen.py` guarda los originales en `renders/partes-antes`. Con muchos retoques, repártelos: `./korr.sh N A B` en la hija y `./korr-recoger.sh "N A"` aquí.
 
+Si las hijas no arrancan por el cupo, `./local.sh` hace aquí los tramos que falten mientras se reintentan. Varios retoques seguidos: `./nachs.sh A-B C-D …`.
+
+Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mueva del decorado se reinicia en los demás (en `enzo` un cartel quedó volcado en el plano siguiente).
+
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.

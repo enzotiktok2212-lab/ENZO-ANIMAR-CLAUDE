@@ -24,6 +24,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | mar con olas, barcos que flotan | `statist/wasser.js` | actual |
 | palabras 3D sobre las cabezas, que se rompen | `statist/worte.js` | actual |
 | puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
+| pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |

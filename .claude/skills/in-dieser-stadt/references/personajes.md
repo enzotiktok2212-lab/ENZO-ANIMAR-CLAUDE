@@ -39,6 +39,8 @@ Alta en `main.js`: `const jonte = rolle('Jonte', macheJonte);`
 - Coherente con lo que se dice y con lo que tiene en la mano. Quien habla mueve los labios (`rede: true`).
 - Desfasa a los vecinos: nunca todos con el mismo gesto a la vez.
 
+- Coger aire (`atem`) infla el pecho y tapa chalecos y camisas abiertas: con ropa encima, `atem` ≤ .6 (`enzo`).
+
 ## 4. Compruébalo
 Hoja de frente, perfil y espalda, y otra solo con las caras de todo el reparto. Mira que nada atraviese cabeza o torso, que el pelo asiente, que la cara se lea en pequeño y que los colores no se pierdan de noche.
 
