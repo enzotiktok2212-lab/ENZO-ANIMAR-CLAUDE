@@ -16,3 +16,4 @@
 - 27-12-2026, sobre la v1: «en vez de un perro, un gato; otras escenas tristes y emotivas que el espectador no espere; eliminar lo que no aporta, acortar y parafrasear sin perder la esencia». Hecha la v2. Espera aprobación y voz.
 - 27-12-2026: voz recibida (= guion v2 aprobado). Vídeo entregado: 107 planos, 1:51,4, mezcla −13,7 LUFS. Retocados tras el render los planos 85, 98 y 105.
 - 28-12-2026: rechazó las letras de las portadas («horribles»: cera que gotea y rayas de tigre). Rehechas limpias: Lilita marfil/rojo lacre y Luckiest Guy blanco/azul agua.
+- 28-12-2026: pidió que texto e imagen de las portadas expliquen de qué trata el vídeo. Nuevas escenas: Emil regala una vela a su madre (regla) y Emil enfermo con Mio y las siete velas (conflicto).

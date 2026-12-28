@@ -13,5 +13,5 @@ Schau beim zweiten Mal auf den Boden im Krankenhaus. 🐾 Und auf die Farbe der 
 *(ES: La segunda vez, fíjate en el suelo del hospital. Y en el color de las velas.)*
 
 ## Portadas
-- `portada-1`: «1 KERZE = 1 JAHR» (ES: «1 vela = 1 año»)
-- `portada-2`: «WOHIN SCHWIMMT ER?» (ES: «¿Adónde nada?»)
+- `portada-1`: «VERSCHENK DEINE LEBENSJAHRE!» + placas «−10 JAHRE / +10 JAHRE» (ES: «¡Regala tus años de vida!», −10 años / +10 años)
+- `portada-2`: «ER HAT 7 LEBEN, ICH 1 WOCHE!» (ES: «Él tiene 7 vidas; yo, 1 semana»)
