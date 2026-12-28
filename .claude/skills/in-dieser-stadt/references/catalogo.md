@@ -47,7 +47,6 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
-| `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
 | `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
 
