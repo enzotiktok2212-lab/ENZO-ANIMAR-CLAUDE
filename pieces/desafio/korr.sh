@@ -5,7 +5,7 @@ cd "$(dirname "$0")"; . ./pieza.sh; N=$1; A=$2; B=$3; R=claude/$PIEZA-render-$N;
 [ "$(git branch --show-current)" = $R ] || { echo "HIJO $N ERROR: rama $(git branch --show-current)"; exit 1; }
 for t in 1 2 3; do ./nach.sh $A $B | tee renders/nach.log; grep -q "faltan 0" renders/nach.log && break; done; grep -q "faltan 0" renders/nach.log || { echo "HIJO $N ERROR: faltan fotogramas"; exit 1; }
 V="scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int,format=yuv420p"
-ffmpeg -nostdin -loglevel error -y -framerate 30 -start_number $A -i renders/neu/f%05d.jpg -frames:v $((B - A)) -vf "$V" -c:v libx264 -preset slow -crf 12 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -f mp4 $o.tmp && mv $o.tmp $o || { echo "HIJO $N ERROR: ffmpeg"; exit 1; }
+ffmpeg -nostdin -loglevel error -y -framerate $FPS -start_number $A -i renders/neu/f%05d.jpg -frames:v $((B - A)) -vf "$V" -c:v libx264 -preset slow -crf 12 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -f mp4 $o.tmp && mv $o.tmp $o || { echo "HIJO $N ERROR: ffmpeg"; exit 1; }
 git add -f $o; git diff --cached --quiet || git commit -qm "$PIEZA: corrección $A-$B
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
