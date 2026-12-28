@@ -17,3 +17,4 @@
 - Render: 3.949 fotogramas en 8 tramos (7 hijas `claude/sorry-render-N` + 1 aquí). Orden de planos comprobado (`ordenq.mjs`) y tiempos en orden de guion.
 - Fallo cazado con la tira de movimiento: `wt('daneben', 2)` caía en el segundo 25 y no en el 91. Con palabras repetidas, usar siempre `wt('palabra', 1, segundo)`.
 - Plano 85 rehecho después del render: la bola quedaba fuera de cuadro por un retoque sin comprobar. Revisados los 121 planos con fotogramas definitivos; sin negros ni destellos.
+- 28-12-2026, sobre el vídeo entregado: «cuando le lanzan cosas al gigante se tiene que ver el impacto y la reacción del gigante, que debería ser triste o herido». Rehechos los planos 1, 3–6, 21, 32, 35, 39, 40, 42, 60, 88 y 90: golpe con destello y trozos, retroceso, cara de dolor que acaba en pena, quejido. Las salchichas del final siguen alegres.
