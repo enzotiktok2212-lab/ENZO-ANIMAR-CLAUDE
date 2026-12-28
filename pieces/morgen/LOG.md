@@ -19,3 +19,4 @@
 - Ayudas nuevas: `src/p/0_szene.js` (girasol en mano, de rodillas, beso en la mejilla, vapor, billetes), `zeig.mjs` (capturas rápidas con errores), `hoja_t.py` (tiempos por plano), `covmini.py` (portadas en miniatura).
 - Ojo: la transición de `shot(t, tr)` es la del FINAL de ese plano. Una cara `{wie: …}` suelta falla: usarla solo dentro de una lista y no en la primera entrada.
 - 27-12-2026: render completo (3972 fotogramas, 8 partes), revisado plano a plano; rehechos los planos 49, 52 y 121. Skill, catálogo y motor al día. Entregado.
+- 28-12-2026: portada 1 rehecha a petición del usuario (otra fuente y color; la anterior no daba a entender de qué va el vídeo): Jonas de rodillas entre girasoles, Lotte de brazos cruzados, bocadillo ♥?, «412× GEFRAGT, NIE EIN JA!» en Carter One, blanco y lima con borde morado.

@@ -13,5 +13,5 @@ Achtet beim zweiten Mal auf die Uhr. ⏰ Zweimal zeigt sie genau dieselbe Zeit.
 **Traducción:** La segunda vez, fijaos en el reloj. ⏰ Dos veces marca exactamente la misma hora.
 
 ## Portadas
-1. `portada-1.png`: «412-MAL GEFRAGT!» → «¡412 veces preguntado!»
+1. `portada-1.png`: «412× GEFRAGT, NIE EIN JA!» → «Preguntado 412 veces, ¡nunca un sí!»
 2. `portada-2.png`: «Frag mich morgen!» → «¡Pregúntame mañana!»
