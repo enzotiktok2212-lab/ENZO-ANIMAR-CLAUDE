@@ -6,18 +6,18 @@ Guion v7, 2026-12-28, pendiente de aprobar. Pedidos del usuario: cada día, 2 me
 
 Zweihundert Millionen Euro sofort? Oder ein Cent, der sich jeden Tag verdoppelt, zwei Monate lang?
 Jonas schnappt sich die Millionen. „Wer am Ende weniger hat, putzt dem anderen ein Jahr lang das Klo!“
-Kevin nimmt den Cent. Doch die Sache hat einen Haken: Gibt er auch nur einen Cent aus, fängt er wieder ganz von vorne an.
-Tag sieben: vierundsechzig Cent. Und Kevin hat Hunger. Deshalb kauft Jonas eine ganze Dönerkette. Zwanzig Millionen! Nur um direkt vor Kevins Fenster zu essen.
-Aber dann rechnet er nach. Und wird kreidebleich. Denn in zwei Monaten hätte Kevin fünf Komma sieben Billiarden. Mehr Geld, als es auf der ganzen Welt gibt!
-Also muss Kevin etwas kaufen. Egal was. Und Jonas hängt ein Schild ins Fenster: „Döner: ein Cent.“
-Tag fünfundzwanzig. Kevin hat hundertsiebenundsechzigtausend Euro. Und isst seit Wochen trockene Nudeln. Er geht rüber. Er beißt rein. Er weint vor Glück.
-Zack. Alles weg. Kontostand: ein Cent. „Das war der teuerste Döner der Welt!“
-Noch fünfunddreißig Tage. Deshalb klemmt sich Kevin jetzt eine Wäscheklammer auf die Nase. Kein Geruch, kein Hunger.
-Da dreht Jonas völlig durch: PlayStations für einen Cent! Die ganze Stadt rennt los. Nur Kevin nicht. Und das kostet Jonas zehn Millionen.
-Währenddessen wächst der Cent. Tag siebenundfünfzig: einundzwanzig Millionen. Tag achtundfünfzig: zweiundvierzig. Tag neunundfünfzig: fünfundachtzig Komma neun! Nur noch eine einzige Verdopplung.
+Kevin nimmt den Cent. Doch es gibt einen Haken: Gibt er auch nur einen Cent aus, fängt er von vorne an.
+Tag sieben: vierundsechzig Cent. Und Hunger. Deshalb kauft Jonas eine Dönerkette. Zwanzig Millionen! Nur um vor Kevins Fenster zu essen.
+Aber dann wird er kreidebleich. Denn in zwei Monaten hätte Kevin fünf Komma sieben Billiarden. Mehr Geld, als es auf der ganzen Welt gibt!
+Also hängt er ein Schild ins Fenster: „Döner: ein Cent.“
+Tag fünfundzwanzig. Kevin hat hundertsiebenundsechzigtausend Euro. Und riecht Döner. Er geht rüber. Er beißt rein. Er weint vor Glück.
+Zack. Alles weg. Kontostand: ein Cent. „Der teuerste Döner der Welt!“
+Noch fünfunddreißig Tage. Deshalb klemmt sich Kevin eine Wäscheklammer auf die Nase.
+Da dreht Jonas durch: PlayStations für einen Cent! Die ganze Stadt rennt los. Nur Kevin nicht. Das kostet Jonas zehn Millionen.
+Und der Cent wächst. Tag siebenundfünfzig: einundzwanzig Millionen. Tag achtundfünfzig: zweiundvierzig. Tag neunundfünfzig: fünfundachtzig Komma neun! Nur noch eine Verdopplung.
 Doch eine Minute vor Mitternacht muss Kevin niesen. Die Klammer fliegt weg. Und er riecht … Döner.
-Seine Hand greift in die Tasche. Der Cent liegt schon auf der Theke. Jonas streckt die Finger aus … DONG! Mitternacht!
-„Egal! Ich hab noch hundertsiebzig Millionen! Hier ist deine Klobürste!“
+Der Cent liegt schon auf der Theke. Jonas greift zu … DONG! Mitternacht!
+„Egal! Ich hab noch hundertsiebzig Millionen! Hier, deine Klobürste!“
 Kevin schaut auf sein Handy.
 Wie viel hat Kevin?
 
