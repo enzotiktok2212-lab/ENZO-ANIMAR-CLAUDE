@@ -1,9 +1,15 @@
 # pflicht — LOG
 
-- [x] Análisis [x] Guion v3 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. **Pueblo de letreros**: cada tejado lleva un letrero luminoso con su secreto (tubos encendidos, parpadeo, luz real sobre la calle) y hay una ladera entera de letreros al fondo. En `gertrud` y `platz` la noche era de feria o de interior.
+2. **El único tejado a oscuras** se ve en el gancho y vuelve en el giro.
+3. **Una carta de dos caras** como objeto único de los dos giros: se ve girar de cerca, con texto propio en cada lado.
+4. **Planos desde los ojos del espectador**: su cama y su silla, con sus manos en cuadro.
+5. **Pared cortada**: al otro lado no hay nada; en la revelación se enciende el cuarto acogedor de la niña.
+6. **Pistas para la segunda vez**: Felix es pelirrojo y mamá morena; tres cepillos; la carta vieja enseña las dos caras; a la niña le falta un calcetín.
+7. **Salón de bombillas**: una por casa; solo una apagada, la de mamá.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026: misma referencia que `desafio`, ahora en alemán. El usuario: «pueden salir igual en estructura» «y en info». Se conservan los dos; escenas, frases y desenlace propios. El guion se edita en `gen.py`. Espera aprobación y voz.
