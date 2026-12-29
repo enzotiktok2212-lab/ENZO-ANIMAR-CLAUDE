@@ -114,3 +114,4 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Texto sobre cartas claras: poca luz delante y tinta muy oscura, o el brillo se lo come.
 - Un personaje de espaldas o de perfil con melena tapa al otro: gira al adulto ~40° hacia la cámara y pon al niño del lado de la cámara.
 - La prueba `ordenq.mjs` con 138 planos tarda ~15 min: en segundo plano y con tres procesos.
+- Coche y puerta: para que se vea a quien va dentro y al que llama, cámara delante del capó y `wagen(…, { cabrio: 1 })` (quita los postes). De lado, el poste tapa justo la mano que llama.

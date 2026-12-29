@@ -21,3 +21,7 @@
 - [x] Reparto, lugares, 138 planos, revisión en calidad final, mezcla (tras cualquier cambio de planos: ./ton.sh), portadas y tiktok.md.
 - [ ] Render repartido: T = 4375 fotogramas a 30 fps, cortes 0 547 1094 1641 2188 2735 3282 3829 4375; hijas 1–7 (claude/pflicht-render-N) y el último tramo aquí. Después: ./recoger.sh, kontrolle.py, fallos.py, saltos.py, ./finish.sh, entrega, catálogo.
 - Base: ayudas y salas de `motor/modulos/desafio` (mismo motor). Nada reconocible de `desafio`: pueblo de entramado alemán de noche con letreros, otros colores, otra máscara.
+
+## Control final (29-12)
+- 4375/4375 fotogramas; los negros son fundidos. Corregido tras el render: planos 130–131 (4076–4135), el poste del coche tapaba el puño y a mamá.
+- Mezcla −13,7 LUFS, 16 campanitas cada ≤10 s. Falta que el usuario la escuche.
