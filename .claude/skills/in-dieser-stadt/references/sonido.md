@@ -1,0 +1,38 @@
+# Sonido
+
+`./ton.sh` hace toda la cadena (~40 s): lee los efectos de los planos → efectos → tensión → ambiente → música → campanitas → cierre. Sale `renders/mezcla-final.wav`. Con `./ton.sh nocues` no vuelve a leer los planos.
+
+| Pista | Nivel | Nota |
+|---|---|---|
+| voz | −16 LUFS | siempre delante |
+| música | −24 LUFS | `audio/musica-fondo.mp3`, la del canal, en todo el vídeo |
+| tensión | −27 LUFS | `drama.py`: risers, golpes, cuerdas, pulso, coro |
+| efectos | −30 LUFS | se apartan solos mientras habla la voz |
+| ambiente | −43 LUFS | calle, campo, interior, noche, lluvia… por tramos |
+| **mezcla** | **≈ −13,7 LUFS** | pico ≈ −2 dB |
+
+## Efectos
+- En cada plano: `[[segundos desde el corte, 'nombre', volumen], …]`. Uno por acción, realista. Los huecos de más de ~1 s se rellenan solos.
+- Nombres: los de `LIB` en `sfx.py`, más `r_<archivo>` y los alias en español de `../recursos/sfxlib.py` (`pasos correr puerta_abre portazo cristal_roto monedas chapoteo lluvia trueno viento gente latido reloj risa grito jadeo campana…`). Lista de grabaciones: `../recursos/sfx/indice.tsv`.
+- Si falta uno, crea un alias en `sfx.py` a partir de una grabación, no de un pitido.
+
+## Tensión (`drama.py`)
+Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': duración})`.
+- El `d_riser` **acaba justo en el corte** de la revelación, y ahí cae el `d_hit`.
+- Capas: `d_riser d_hit d_rueck d_puls d_streicher d_traurig d_chor d_wunder d_herz d_uhr d_blech d_fall taiko`.
+- Un momento de casi silencio antes de la frase importante vale más que otro golpe.
+
+`AMB` = `(desde, hasta, ambiente)`: `wiese gasse zimmer pool himmel abend regen`.
+
+## Trucos
+- Bajo el agua, la música se apaga (paso bajo por tramos en el `mezclar.sh` de `stern`).
+- Un sonido puede contar la regla: en `pfeifer`, el silbido sube y baja con la distancia.
+- Cambiar de canción a mitad: `../motor/modulos/schach/musica.py`.
+- **Campanita** del canal: automática en 0 s y cada ≤10 s al empezar frase (`marca.py`).
+- Tú no puedes oírlo: comprueba niveles, huecos y que no haya cortes, y **pide al usuario que lo escuche**.
+
+## Lecciones de `pfeile`
+- Antes de escribir los planos no hace falta que el efecto exista: al final, compara los nombres usados con `sfx.LIB` (`import sfx`) y crea los que falten. Un nombre desconocido no suena y no avisa.
+- `sfx.py` de `pieces/pfeile` tiene arco y flechas propios: `bow_shot`, `bow_many`, `arrow_vib`, `arrows_up`, `arrows_fall`, `knock_long`.
+- Cuando algo se detiene ante una cara, deja hueco visible: cámara a 30–45° de lado; de frente parece que lo atraviesa.
+- **La mezcla caduca**: si después de `ton.sh` se mueve un plano, cambia un efecto o se toca la voz, hay que volver a pasar `./ton.sh` antes de `./finish.sh` (si el vídeo ya está montado, basta con cambiarle el audio sin recodificar la imagen). En `sorry` el silbido de la bola sonaba 66 segundos antes.

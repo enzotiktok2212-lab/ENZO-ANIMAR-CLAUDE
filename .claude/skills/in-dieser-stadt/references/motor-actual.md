@@ -1,0 +1,106 @@
+# Motor actual (desde `herzschlag`, 24-12-2026; copia de `kreis`, 26-12-2026)
+
+Código en `../motor/actual/src/`. Todo sale **del tiempo**: ningún plano puede depender de lo que se dibujó antes, porque el render se reparte entre máquinas.
+
+| Archivo | Qué tiene |
+|---|---|
+| `engine.js` | render, AO, bloom, etalonaje, utilidades (`V lerp clamp easeIn/Out/InOut spring RNG canvasTex`) |
+| `figur.js` · `gesicht.js` | cuerpo de bloques detallado, telas PBR, pelo · cara continua de 1024 px |
+| `leben.js` | poses, muelles, andar, saltar, manos, labios con la voz, inercia de pelo y ropa |
+| `himmel.js` + `himmel/` | 4 cielos de nubes precalculados que además iluminan |
+| `leute.js` · `besetzung.js` | ropa y accesorios reutilizables, vecinos · reparto del vídeo |
+| `stadt.js strasse.js haarburg.js mauerstadt.js huegel.js natur.js` | casas, tiendas, fuente, torre, molino, colina, árboles, hierba |
+| `raeume.js zimmer.js` | cocina, pasillo, cuarto, barbería, hospital, gimnasio, plató, ascensor |
+| `main.js` | luz, cámara, planos, subtítulos, carteles, transiciones, comprobador de encuadre |
+| `welt.js` · `p/0_helfer.js` | mundo y ayudas de este vídeo (se unen a `main.js` con `armar.py`) |
+
+## Un plano
+```js
+// «Eisdielen»: la heladera ve cómo cierran el aro alrededor de su tienda
+shot(wt('Eisdielen') - .1, 'W', '', L => {
+  stadt('tag', { az: .6, leben: .5 });                                  // lugar + hora + sol
+  steht(eisf, 0, 8, 0, L, [[0, 'winken'], [.4, 'schock']]);             // dónde está y qué hace
+  mimik(eisf, L.T, L.lt, [[0, 'froh'], [.4, 'schock']]);                // cara
+  rahm([eisf], { yaw: [.25, .05], pitch: .1, fov: 38, z: [1.25, 1.05] }, L);   // cámara
+  muss(eisf);                                                            // lo que tiene que verse entero
+  sh([0, 0, 8], 16, 200);                                                // sombras nítidas alrededor de este punto
+}, [[.4, 'gasp', .6]]);                                                  // efectos: [retraso en s, nombre, volumen]
+```
+- `shot(segundo, transición, zoom, L => {…}, efectos)`. El plano dura hasta el siguiente.
+- `wt('palabra', nº, después_de)` = segundo en que empieza esa palabra. Úsalo siempre: si cambia la voz, los cortes se recolocan solos.
+- `L`: `lt` segundos desde el corte · `k` 0→1 · `T` segundo absoluto · `d` duración.
+- `zoom`: `''`, `'slow'` (empuje suave), `'punch'` (golpe de entrada).
+
+**Ojo**: en el motor la transición de un `shot` se aplica al **salir** de ese plano. En `haelfte` se cambió (una línea en `main.js`, tras `S.sort`) para que sea la de entrada.
+
+**Muñecos de otra proporción**: `leben.js` admite `ch.sw` (media distancia entre hombros) y `ch.lw` (entre piernas); así sirven todas las poses.
+
+**Transiciones**: `''` corte · `W` barrido · `S` vertical · `Z` zoom · `F` destello · `B` negro. Especiales, con cuentagotas: `R` giro, `I` iris, `K` nubes, `O` agua, `T` tela, `P` hojas, `X` láminas, `L`/`G` aro rojo/dorado, `H` corazón. Cada una trae ya su sonido.
+
+## Cámara
+`rahm(sujetos, opciones, L)` calcula sola la posición para que todo quepa en la zona segura.
+- Sujetos: `personaje` (entero) · `[personaje, 'kopf' | 'bust' | 'halb']` · `{x, y, z, w, h, d}` (una caja: objeto, hueco para un cartel…).
+- `yaw`, `pitch` (radianes), `fov`, `z` (distancia; **≥ 1 para no cortar nada**), `vs: [x, y]` (descentrar), `roll`. Cada uno admite un número, `[inicio, fin]` o `[inicio, medio, fin]`.
+- `in` segundos que tarda, `ab` cuándo empieza, `e` curva, `rect: {l, r, t, b}` cambia la zona segura, `zoom` solo óptico.
+- Golpes: `z: schnapp(L, t, de, a)` acercamiento corto · `rueck(L, t, de, a)` retroceso · `flott` curva para acercamientos largos · `stoss(L, t, fuerza)` sacudida.
+- Movimiento libre: `cam([x,y,z], [mira x,y,z], fov, giro)`, `cm([px,py,pz,tx,ty,tz,fov], […], L.k)`.
+
+## Actuación
+- `steht(c, x, z, ry, L, claves, {y, dazu, koerper, leben})` quieto en un sitio · `spielt(c, L, claves, { bahn })` con recorrido. `ry` 0 = mira a cámara (+z).
+- **Claves** `[[segundo, pose, {dur, an}], …]`: las poses se encadenan con muelle y retraso por partes. Encadena **preparación → acción → reacción**, con la acción en la palabra que la nombra.
+- **Poses** (`GE`): `ruhe schock kopf backen jubel zeig zeigL hoch achsel zurueck vor denk kreuz huefte pst pstL winken halt hocken schleich lausch umarm trag mund bauch ruf augen schieb faust prahl lauer taschen stramm schlafen liegen`. Se mezclan: `{ ...GE.halt, headY: .3 }`.
+- `dazu: t => ({ headY: …, crouch: … })` suma un movimiento propio encima.
+- **Andar y correr**: `bahn: weg({ x, z, ry, v, run: true, ab, bis })`. Saltos: `huepf`, `sprung`. Puntillas: `zehen`. Temblor: `zitt(T)`.
+- **Manos exactas** sobre el cuerpo, después de actuar: `haende(c, 'backen' | 'mund' | 'kopf' | 'augen' | 'herz' | 'bauch' | 'huefte' | 'ohr' | 'ruf' | 'gebet')`. Agarrar un punto del mundo: `greif(c, 'R', punto)`.
+- **Caras** (`mimik`): `ruhig lieb lach froh zu schlaf genuss schock oh angst panik schrei sorge trau wein wut ernst stolz arrogant trotz kampf ekel frag hicks press pst staun`, o números sueltos (`auf` ojos, `ba` cejas, `w/o/c` boca, `rot` rubor). `blick:` a dónde mira (`[x, y]`, punto o personaje). `rede: true` mueve los labios con la voz (atajo `spricht`).
+- Mirar a algo: `...zuBlick(c, objetivo)`.
+- **Vecinos**: `volk(L, { n, pr: por fila, x, z, dx, K: pose, M: cara })`, `passant(L, i, {…})` pasa por el fondo, `masse()` para cientos.
+
+## Lugar y luz
+- `stadt(hora, { az, leben, l })` con `morgen tag spaet abend blau`. `az` = de dónde viene el sol; cámbialo si una sombra cae en la cara. `leben: 0` apaga el fondo en los planos de cara.
+- Luz a mano: `licht(cielo, az, { sun, el, env, ex, fog, fill, kante })` con cielos `morgen abend glut nacht`; interiores `innen({ fill, env })`; sol visible y rayos `sonne(altura, radio)`.
+- `sh(punto, radio)` en **todos** los planos: 10–14 primer plano, 16–22 grupo, 60+ aéreo.
+- Por plano: `VIG` viñeta, `EXPO` exposición, `SATU` saturación, `DARK` oscurecer.
+
+## Texto y efectos
+- `badge(tipo, texto, x, y, k)` o `badge2(L, tipo, texto, alto 0–1, segundo)`. Tipos: `rot gelb weiss gruen blau` (letra gorda con contorno) y `schild` (placa). Siempre entre el 10 y el 30 % de alto y fuera de las caras.
+- Dibujo libre en 2D: `FX2D.push(c => {…})`, con `proj(V)` para pasar de 3D a pantalla.
+- `staub` polvo · `tropfen` gotas · `konfetti` · `flug('brief' | 'feder' | 'blatt', …)` · `welle` onda en el suelo · `puffs` nubes · `glimmer` luciérnagas · `haz` rayos por la ventana · `zone` tiñe de color todo lo que cae dentro · `rennt` corre dejando línea de luz.
+
+## Mundo nuevo
+Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(sc); …; return { g, … } }`. En `welt.js`: `SETS.MIO = …` y `use('MIO')` en su función de lugar. Devuelve las cajas de las casas en `KISTEN` para que la cámara no las atraviese, y en `weltNull()` devuelve **a su sitio** todo lo que un plano mueva. Persona ≈ 4,7 unidades de alto.
+
+## Parámetros de la página
+`?ss=1.5` supermuestreo (por defecto) · `?ss=1&ao=0` rápido para revisar · `?sm=2048` sombras más ligeras.
+
+## Lecciones de `waechter` (27-12-2026)
+- **Estado que se queda pegado entre planos**: transparencias (`alpha`), materiales cambiados y `rotation.order` hay que devolverlos en `weltNull` (lista `NULLF`). `ordenq.mjs` lo caza: tiene que salir sin ninguna línea «P».
+- **Objetos en la mano**: `halt()` (de pie) y `haelt()` (papel con las dos manos); con las manos a mano salen al revés o tapan las letras.
+- **Postes que tapan la cámara** cuando viaja: 3 fotogramas por plano no bastan. Después del render, `python3 saltos.py`; se arregla con `camera.near = 4` en ese plano (se repone solo).
+- Mesas, sillas y vallas delante del personaje: esconderlas en ese plano (`ST.TI.visible = false`, `ZAUN = 0`).
+- `hijo.sh` monta `src/index.js` él solo (no está en git). Prueba antes en un clon limpio con `PRUEBA=1`.
+- Si otra conversación está renderizando, sus hijas ocupan el cupo: las nuevas se crean pero no arrancan. Se reintenta con un mensaje corto a cada una.
+
+## Pantalla partida: `zwei` (`aufzug`, 27-12-2026)
+- `zwei(L, L => {mitad 1}, L => {mitad 2}, { senk: 1 })`: cada mitad es un plano entero con su cámara, luz y reparto. Sin `senk`, arriba/abajo (corte en y 845); con `senk`, izquierda/derecha. Está en `motor/modulos/aufzug/main.js` y necesita su `engine.js`.
+- Si la referencia parte la pantalla, **se parte solo en las escenas equivalentes** (petición del usuario); lo demás, a pantalla completa.
+- Color y rótulo fijos por mitad (aquí cálido 2024 / azul 2027): se entiende sin leer.
+- El subtítulo cae en la mitad de abajo: ahí, caras por encima del 60 % de la mitad.
+- Las transiciones con desenfoque (`S`) se rompen con el corte vertical: corte seco. Y nada de destellos blancos (`F`).
+- Cada fotograma partido tarda ≈1,5 veces más: al repartir el render, tramos más cortos en esas partes.
+- Suelos: dos planos a la misma altura parpadean; deja ≥0,02 entre ellos y alárgalos hasta detrás de la cámara.
+## Lecciones de `kerzen` (27-12-2026)
+- **Dos pasadas por fotograma** (`s.fn(L)` dos veces en `renderShot`): las miradas (`blick: personaje`) y la lluvia usan la pose y la cámara de ese mismo fotograma. Sin eso, `ordenq.mjs` da 12 planos distintos según el orden.
+- **`./pr.sh hoja.jpg "1-16" ".3 .85" 8 340`**: monta, calcula los segundos de cada plano y reparte la hoja entre 4 navegadores (~35 s por 32 fotogramas). Con `AO=1 SS=1.5` sale en calidad final.
+- `wt('palabra')` sin tercer dato coge la **primera** del vídeo y acepta prefijos («Klatschnass» pilla «klatschnassen»): da siempre el segundo desde el que buscar.
+- Llamas y otros transparentes grandes: `ao.blendIntensity = 0` en ese plano, o la sombra de contacto dibuja encima lo que hay detrás.
+- `aLz` levanta el brazo de lado pero el codo dobla hacia delante: para sacar músculo o tocar algo, `greif()` a un punto.
+- Un brazo suelto en primer plano parece cortado: usa el personaje entero y acerca la cámara.
+## Lecciones de `sorry` (27-12-2026)
+- **Palabras repetidas**: `wt('daneben', 2)` puede caer en otra frase (y `wt` busca por comienzo: 'Hau' encuentra 'Hause'). Usa siempre el tercer parámetro: `wt('palabra', 1, segundo)`. Un plano fuera de sitio no da error: solo se ve en las tiras de movimiento (`beweg.sh`), así que hazlas siempre antes del render.
+- **Un retoque de última hora también se mira**: antes de lanzar el render, `schau.sh` de cada plano tocado, varios fotogramas. Aquí un cambio sin mirar sacó de cuadro la bola del plano clave.
+- **Objeto rápido en un plano de menos de medio segundo**: que esté en cuadro desde el primer fotograma y termine el recorrido antes del corte.
+- Dos personajes de tamaños muy distintos: encuadra al gigante y pon al pequeño delante, de espaldas, por encima o por debajo del subtítulo.
+- **Regla del usuario (28-12-2026): todo lo que se lanza a un personaje tiene que verse pegar, y el personaje reacciona herido o triste** (nunca sonriendo ni quieto). Receta en `motor/modulos/sorry/p_0_helfer.js`: `steinschlag` / `prallt` (llega, destello `knall`, trozos, rebota), `ruck` (el cuerpo se echa atrás), `leid` (miedo → dolor → pena) y quejido `riese_aua`. El objeto pega en un lado de la cara o en el pecho para que la reacción se vea.
+- **Ojos cerrados**: con el párpado de abajo subido (`lu` > 0) quedan en «∩» y parecen risa; para dolor, `lu` negativo y cejas `ba` −1. Un brazo levantado con la mano abierta parece un saludo: para protegerse, brazos encogidos delante del pecho (`SCHUTZ`).
+

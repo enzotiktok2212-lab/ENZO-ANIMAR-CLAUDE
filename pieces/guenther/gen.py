@@ -1,0 +1,41 @@
+# (alemán con etiquetas, español) por párrafo -> skript.txt, skript_es.txt, skript_elevenlabs.txt
+import re
+P = [
+("[mysteriously] In dieser Stadt gibt es ein Kind, das gar kein Kind ist. [whispers] Alle wissen es. [serious] Aber es darf niemals merken, dass wir es wissen.",
+ "En esta ciudad hay un niño que no es un niño. Todos lo saben. Pero no puede darse cuenta jamás de que lo sabemos."),
+("[normal voice] Es nennt sich Günther und spielt in unserer Fußballmannschaft. [amused] Seine Knie gehen in beide Richtungen, deshalb ist er unser bester Stürmer. Beim Abklatschen nimmt er den Handrücken. [curious] Und in der Halbzeit isst er erst die Orange, dann das Netz [deadpan] und dann den Teller. [robotic][cheerful] „Ich bin heute ein ganz normaler Junge“, [amused] sagt er danach. Und ist richtig stolz auf sich.",
+ "Se hace llamar Günther y juega en nuestro equipo de fútbol. Las rodillas se le doblan hacia los dos lados, por eso es nuestro mejor delantero. Choca los cinco con el dorso de la mano. Y en el descanso se come primero la naranja, luego la malla y luego el plato. «Hoy soy un niño completamente normal», dice después. Y está orgullosísimo de sí mismo."),
+("[serious] Also haben wir drei Regeln. Zähl nie seine Zähne. Frag nie, wer ihn abholt. [whispers] Und wenn er wissen will: [robotic] „War das normal?“, [serious] dann gibt es nur eine Antwort. [nervous] „Ganz normal, Günther.“",
+ "Así que tenemos tres reglas. Nunca le cuentes los dientes. Nunca preguntes quién lo recoge. Y si quiere saber: «¿Ha sido normal?», solo hay una respuesta: «Completamente normal, Günther.»"),
+("[serious] Denn letztes Jahr zeigte unser Torwart Malte auf unsere Bank und schrie: [shouting] „Das ist doch kein Kind!“ [whispers] Am nächsten Morgen war das Tor leer. Und Günther trug seine Handschuhe.",
+ "Porque el año pasado nuestro portero, Malte, señaló nuestro banquillo y gritó: «¡Pero si eso no es un niño!» A la mañana siguiente, la portería estaba vacía. Y Günther llevaba sus guantes."),
+("[deadpan] Seitdem spielen wir ohne Torwart. [amused] Verloren haben wir trotzdem nie, denn in unsere Hälfte traut sich keiner mehr.",
+ "Desde entonces jugamos sin portero. Aun así, nunca hemos perdido, porque ya nadie se atreve a entrar en nuestro campo."),
+("[worried] Und ausgerechnet mich hat er sich ausgesucht. Jeden Samstag schiebt er mir die Hälfte von seinem Essen rüber und zwinkert, als hätten wir ein Geheimnis. [nervous] Ich esse mit, aus Angst. [amused] Das Netz schmeckt gar nicht so schlecht.",
+ "Y justo me ha elegido a mí. Cada sábado me pasa la mitad de su comida y me guiña un ojo, como si tuviéramos un secreto. Yo como también, por miedo. La malla no sabe tan mal."),
+("[nervous] Manchmal vergesse ich vor Angst sogar das Blinzeln. Stundenlang. [softly] Dann flüstert Lotte hinter mir: [whispers] „Ganz normal, Ole. Ganz normal.“ [warmly] Lotte lässt mich nie aus den Augen. Ich glaube, sie mag mich.",
+ "A veces, del miedo, se me olvida hasta parpadear. Durante horas. Entonces Lotte me susurra desde atrás: «Completamente normal, Ole. Completamente normal.» Lotte nunca me quita los ojos de encima. Creo que le gusto."),
+("[serious] Dann kam das Finale. Unser Schiedsrichter war krank, also schickten sie eine Neue aus der Großstadt. [whispers] Und keiner hatte sie gewarnt.",
+ "Entonces llegó la final. Nuestro árbitro estaba enfermo, así que mandaron a una nueva de la gran ciudad. Y nadie la había avisado."),
+("[tense] Sie lief die Reihe ab und verglich jedes Gesicht mit dem Spielerpass. Vor uns blieb sie stehen. Die Pfeife fiel ihr aus dem Mund. [shocked] „Was … ist das denn?“ [tense] Sie zeigte genau in unsere Richtung, und zweihundert Zuschauer hörten auf zu atmen.",
+ "Recorrió la fila y comparó cada cara con su ficha. Delante de nosotros se paró. Se le cayó el silbato de la boca. «¿Qué… es eso?» Señaló justo hacia nosotros, y doscientos espectadores dejaron de respirar."),
+("[whispers] Günther legte den Ball weg und stand auf. [tense] Und er hörte nicht mehr auf aufzustehen. Erst neben dem Flutlicht hielt sein Kopf an. [scared] Die Lampen flackerten, sein Schatten fiel über den ganzen Platz, [whispers] und zum ersten Mal lächelte er nicht. Ganz langsam beugte er sich zu ihr hinunter.",
+ "Günther dejó el balón y se levantó. Y no paraba de levantarse. Su cabeza solo se detuvo junto a los focos. Las luces parpadearon, su sombra cubrió todo el campo y, por primera vez, no sonreía. Muy despacio, se inclinó hacia ella."),
+("[scared] Ich sah das leere Tor. Jemand musste etwas tun. [determined] Also stellte ich mich dazwischen, obwohl meine Knie in alle Richtungen zitterten. [nervous] „Das ist nur Günther“, sagte ich. „Ganz normal.“",
+ "Vi la portería vacía. Alguien tenía que hacer algo. Así que me puse en medio, aunque las rodillas me temblaban hacia todos los lados. «Es solo Günther», dije. «Completamente normal.»"),
+("[whispers] Stille. [hopeful] Dann nickte Lotte. „Ganz normal.“ Dann nickte der Trainer. Dann die Gegner. [amused] Dann die ganze Tribüne, sogar die Oma am Bratwurststand.",
+ "Silencio. Entonces asintió Lotte. «Completamente normal.» Luego asintió el entrenador. Luego los rivales. Luego toda la grada, hasta la abuela del puesto de salchichas."),
+("[tense] Die Schiedsrichterin schaute zu uns. Dann nach oben. Dann zum leeren Tor. [whispers] Und da begriff sie es. [nervous] „Mein Fehler“, flüsterte sie. „Ganz normal.“ [amused] Und gab uns sicherheitshalber einen Elfmeter.",
+ "La árbitra nos miró. Luego miró hacia arriba. Luego, a la portería vacía. Y entonces lo entendió. «Error mío», susurró. «Completamente normal.» Y, por si acaso, nos pitó un penalti a favor."),
+("[serious] Günther überlegte. [relieved] Dann klappte er sich zusammen, Stück für Stück, bis er wieder in sein Trikot passte. [excited] Er schoss. Wir gewannen. Und ich hatte alle gerettet!",
+ "Günther se lo pensó. Luego se fue plegando, trozo a trozo, hasta que volvió a caber en su camiseta. Tiró. Ganamos. ¡Y yo los había salvado a todos!"),
+("[softly] Nach dem Spiel wurden alle abgeholt. Nur Günther und ich saßen noch auf der Bank. [deadpan] Wie jedes Mal.",
+ "Después del partido vinieron a recoger a todos. Solo Günther y yo seguíamos sentados en el banquillo. Como siempre."),
+("[mysteriously] Er schob mir seine halbe Orange rüber. Dann kam sein Mund ganz nah an mein Ohr. [robotic][whispers] „Danke“, [normal voice] flüsterte er. [robotic][whispers] „Aber sie hat gar nicht auf mich gezeigt.“",
+ "Me pasó la mitad de su naranja. Luego acercó la boca hasta mi oído. «Gracias», susurró. «Pero ella no me estaba señalando a mí.»"),
+("[confused] Ich verstand kein Wort. [cheerful] Also klatschte ich ihn ab. [whispers] Mit dem Handrücken.",
+ "No entendí ni una palabra. Así que choqué los cinco con él. Con el dorso de la mano."),
+]
+el = '\n\n'.join(a for a, _ in P); de = re.sub(r' {2,}', ' ', re.sub(r'\[[^\]]+\] ?', '', el))
+for f, t in (('skript_elevenlabs.txt', el), ('skript.txt', de), ('skript_es.txt', '\n\n'.join(b for _, b in P))): open(f, 'w').write(t + '\n')
+print(len(de.split()), 'palabras, ≈', round(len(de.split()) / 4.25), 's')
