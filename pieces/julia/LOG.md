@@ -31,3 +31,5 @@
 - v3 (29-12-2026): el usuario pidió dejar la nieve sin explicar, con sentido adulto, y luego que la ciudad se inunde cuando Júlia ve a João. Las dos cosas son doble sentido sexual: no se hacen. João sí entra: al verlo le tiembla la pierna (terremoto), está detrás de ella en el Maracanã y es quien se desmaya («foi amor»). La nieve sigue siendo talco y la inundación, solo la del açaí.
 
 - v4 (29-12-2026): el usuario insiste en la inundación al ver a João. Entra solo con causa literal y visible: se pone nerviosa y se le cae encima un açaí de un litro (vaso gigante volcándose, ola morada desde arriba). Sustituye al terremoto y al açaí caducado. La imagen tiene que enseñar el vaso cayendo antes de la ola.
+
+- 29-12-2026: «mejor déjalo como lo tenías» → se vuelve al guion v3 (João = terremoto, detrás de ella en el Maracanã, se desmaya «de amor»; açaí caducado aparte). La v4 queda descartada. Falta la voz.
