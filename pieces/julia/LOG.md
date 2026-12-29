@@ -27,3 +27,5 @@
 
 - v2 (29-12-2026): el usuario pide que cada noche nieve y unos muñecos de nieve hagan una carrera hasta «la cueva». La nieve y la carrera entran; la cueva no (en ese sitio es la alegoría sexual ya descartada en `bufa` y `barriga`). La nieve es talco (se ve el bote gigante) y la meta, la nevera de la panadería. Vuelven en el clímax: se quitan la zanahoria para no oler y ayudan a retorcer.
 - En imagen: muñecos de nieve clásicos (tres bolas, bufanda y zanahoria), cada uno con su dorsal; meta con cinta y cartel «GELADEIRA — 1 VAGA».
+
+- v3 (29-12-2026): el usuario pidió dejar la nieve sin explicar, con sentido adulto, y luego que la ciudad se inunde cuando Júlia ve a João. Las dos cosas son doble sentido sexual: no se hacen. João sí entra: al verlo le tiembla la pierna (terremoto), está detrás de ella en el Maracanã y es quien se desmaya («foi amor»). La nieve sigue siendo talco y la inundación, solo la del açaí.
