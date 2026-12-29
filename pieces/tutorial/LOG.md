@@ -1,6 +1,6 @@
 # tutorial — LOG
 
-- [x] Análisis [x] Guion v3 (≈905 palabras, ≈3:30) [x] Aprobación y voz [ ] Mejoras [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 (≈905 palabras, ≈3:30) [x] Aprobación y voz [x] Mejoras [x] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 - 29-12-2026: referencia del usuario (7:06) analizada y guion v1 escrito. Espera aprobación y voz.
 - El guion se edita en `gen.py` (alemán, español y etiquetas juntos) y genera los `skript*.txt`. El texto de ElevenLabs va en un solo bloque.
@@ -13,3 +13,12 @@
 - 29-12-2026, sobre la v2: «le estás quitando mucho»: preservar las escenas clave e interesantes del original y decirlas de otra manera para que se entiendan mejor.
 - v3: vuelven, contados a nuestra manera: magia y piso oscuro, los reales viven fuera, nivel uno y la burla, el robo de la gorra, la chispa y la pared nueva, el torneo, la primera oleada, «ein bisschen Ahnung», la noche en pleno día, el agujero en la noche y el perdón al rey.
 - 29-12-2026: **música de fondo = «MONTAGEM SETHRON»**, la del vídeo de ajedrez (`schach`), no la del canal. Archivo `audio/musica-sethron.mp3`; la monta `musica.py` (lo llama `ton.sh`) con las bajadas en: tobogán roto, «Jetzt!», portón, noche y fuego de Manfred. A −21,5 LUFS, como en `pfeile`, donde el usuario la pidió algo más alta.
+
+## Mejoras (sobre `waechter`)
+1. **Criatura con cuerpo propio**: Manfred no es un muñeco escalado; cuello de tramos, párpados, cejas, mandíbula, cola de 9 huesos y alas de dos tramos que abrazan.
+2. **Diez escenarios** (antes 3–4): plaza de torres, pozo de 9 plantas, sala, cueva, escalera de noche, cuarto de la gallina, campamento, escuela, dormitorio y arena. La hora cambia con la historia.
+3. **Batallas legibles**: coreografía «links, rechts, links» repetida igual tres veces (caballero, monstruos, abuelo), con chispas donde chocan las espadas.
+4. **Multitudes que actúan**: ejército de seis especies que ataca, frena, se asusta y huye; público que salta por zonas.
+5. **Pistas sembradas en imagen**: tenedor en el bolsillo del abuelo, frase tapada en el escudo, el caballero mira al abuelo, el rey despierta de una pesadilla. Se entienden al volver a ver el vídeo.
+6. **Fuego y chispas sólidos** de dibujos, sin halos: nítidos en móvil.
+7. **La hora se mueve en pantalla**: cronómetro «3:00 → 40 JAHRE» y contador de intentos («NR. 17», «8.000 ×») siempre en alemán.
