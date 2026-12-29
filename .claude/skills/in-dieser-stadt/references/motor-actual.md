@@ -122,6 +122,15 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Oro y rojo con luz cálida se lavan a color melocotón: baja el color base (`0xc99200`, `0xa8081a`) y sube un poco `hell`, no la lámpara.
 - Las tiras de movimiento de 140 planos no caben en 2 min: por tandas de ~8 planos por proceso, y comprueba con `ps` que no quedan navegadores vivos de una tanda anterior (se comen la memoria).
 
+## Lecciones de `hunger` (29-12-2026)
+- **174 planos en 182 s** (media 1,04 s, máx. 1,96): hoja a .12 y .55 de cada plano, y después tiras de 5 fotogramas; las tiras sacan lo que la hoja no enseña (farola que cruza al arrancar, personaje que corre hasta tapar la cámara).
+- **Un cambio de luz lejos no se nota en móvil** (la ciudad que se apaga): dibuja encima puntos de luz en oleada y oscurece el resto (`stadtLichter`).
+- **Plano final con las dos caras visibles**: quien está de espaldas, fuera. El abrazo se ve de frente, con la cabeza del niño en el hombro.
+- **Muebles del decorado en grupos ocultables** (`visible = false` en el plano, `weltNull` los devuelve): sillas y copas tapan la mitad de los primeros planos de una mesa.
+- En `greif`, 'L' es el lado −x del personaje: si mira a cámara, la izquierda de la imagen. Cruzarlo cruza los brazos.
+- `ordenq.mjs` con 174 planos: ~5 min en 4 partes, siempre en segundo plano (con un límite de 2 min se corta y no vale como prueba).
+- Tras `ton.sh`: `nivel_mezcla.py renders/mezcla-final.wav audio/voz-nivelada.wav`; frases de una palabra con un golpe encima bajan de +8 dB: retrasa el efecto o bájalo.
+
 ## Lecciones de `pflicht` (29-12-2026)
 - **Petición del usuario: personajes supremamente detallados**, nunca simples. Listón: `rollen.js` de `pflicht` (cremallera diente a diente, costuras, parches, botones cosidos, llavero y pendientes que cuelgan, puños de punto). Las ayudas `naht tasche uhr rizos handschuh druck ausschnitt` se exportan desde `besetzung.js`.
 - **Viñeta según la tensión**: `angst(L, fuerza, color, latidos por segundo)`; roja en el giro malo, azul oscuro en el misterio, ninguna en los recuerdos.

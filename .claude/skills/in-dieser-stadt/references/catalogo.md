@@ -56,6 +56,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
 | `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
 | `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
+| `hunger` | 29-12 | Todos nacen con una fuerza y él solo con hambre: lo que toca se lo come y se queda con el sabor. Giro a mitad: el séptimo nombre es mamá; giro final: ella no come desde antes de que él naciera, porque su hambre lo huele a él | 182 |
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
 
 Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mucho), `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
