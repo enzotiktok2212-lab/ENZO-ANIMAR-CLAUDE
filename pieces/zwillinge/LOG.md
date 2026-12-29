@@ -17,3 +17,9 @@
 
 - 29-12-2026: voz recibida (156 s). **La voz se saltó «Es hört nicht auf, wenn einer von uns geht»**; se cortaron las dos frases (88,62–90,72 del original). Con la frase: `skript_mit_satz.txt`. Si manda ese trozo, se inserta. `voz-original.wav` no se sube: `ffmpeg -i audio/voz-original.m4a -af "aselect='not(between(t,88.62,90.72))',asetpts=N/SR/TB" audio/voz-original.wav`.
 - Vídeo 140,0 s. Reparto en `src/elenco.js`, lugares en `src/orte.js` (alta en `src/welt.js`), objetos y ayudas en `src/p/0_objekte.js`.
+
+## Música
+- 29-12-2026, pedido del usuario: música de fondo **TEMPOREX – Numbers** (la original de `kette`/`hase`/`fenster`, 184,5 s, a velocidad original). `audio/musica-fondo.mp3` ya es esa; no usar la de la plantilla.
+
+## Planos
+- [x] `src/p/1_gancho.js` (1–36, 0–34 s) y `src/p/2_muehle.js` (37–71, 34–73,5 s): escritos y revisados una vez.
