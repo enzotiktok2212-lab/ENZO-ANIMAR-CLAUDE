@@ -1,10 +1,10 @@
 // ===== 6 · la segunda cena: el hambre de mamá y la mitad del chicle (155,8–181,6 s) =====
 // de pie: Piet apoyado en la nevera (mira a +z), mamá entre la mesa y él (mira a +x)
 const stehK = (L, o = {}) => { kueche({ lampe: .75, ...(o.k ?? {}) }); KU.S2.visible = false; A_(piet, L, 4.7, -1.75, o.pry ?? -.45, o.pp ?? 'kreuz', o.pm ?? 'ernst', { blick: o.pb ?? mama, rede: o.pr, dazu: o.pd }); A_(mama, L, 1.2, -1.2, o.mry ?? PI / 2 - .2, o.mp ?? 'ruhe', o.mm ?? 'froh', { blick: o.mb ?? piet, rede: o.mr, dazu: o.md }); show(TEL[0], -1.15, 2.44, 1.0, 0, .9); };
-const mbauch = (L, k = 1) => { greif(mama, 'L', B3(mama, .42, .15, .98), { f: 'flach', k }); greif(mama, 'R', B3(mama, -.42, .15, .98), { f: 'flach', k }); };
+const mbauch = (L, k = 1) => { greif(mama, 'L', B3(mama, -.42, .15, .98), { f: 'flach', k }); greif(mama, 'R', B3(mama, .42, .15, .98), { f: 'flach', k }); };
 const KUE = () => sh([3, 1, -1], 8, 70);
 // «Am Abend schob mir Mama wieder»: la misma mesa, el mismo plato
-shot(155.79, 'D', '', L => { essen(L, { tx: 1.5, mp: { wie: 'ruhe', lean: .12 }, mm: 'lieb', pm: 'ruhig' }); greif(mama, 'L', V(1.9, 2.75, .4), { f: 'flach' }); greif(mama, 'R', V(1.9, 2.75, 1.6), { f: 'flach' }); cam([lerp(-.9, -.4, L.k), lerp(6.6, 5.8, L.k), lerp(9.6, 8.9, L.k)], [.2, 3.0, .8], 46); sh([0, 1, 1], 8, 70); }, [[0, 'music_box', .4], [.3, 'plate_set', .5]]);
+shot(155.79, 'D', '', L => { essen(L, { tx: 1.5, mp: { wie: 'ruhe', lean: .12 }, mm: 'lieb', pm: 'ruhig' }); greif(mama, 'L', V(1.9, 2.75, .4), { f: 'flach' }); greif(mama, 'R', V(1.9, 2.75, 1.6), { f: 'flach' }); rahm([[piet, 'halb'], [mama, 'halb']], { yaw: [.55, .75], pitch: [.16, .1], fov: 44, z: [1.1, .98] }, L); sh([0, 1, 1], 8, 70); }, [[0, 'music_box', .4], [.3, 'plate_set', .5]]);
 // «ihren Teller hin.»
 shot(157.02, '', '', L => { const u = easeInOut(clamp(L.lt / .5)), x = lerp(1.4, -.9, u); essen(L, { tx: x, mp: { wie: 'ruhe', lean: .12 + .4 * u }, pm: 'sorge', po: { blick: V(x, 2.5, 1) } }); TEL[1].visible = false; greif(mama, 'R', V(Math.max(x + .8, .2), 2.72, 1.0), { f: 'flach' }); cam([lerp(4.4, 3.4, u), 5.6, 5.4], [lerp(-.2, -1.6, u), 3.1, 1.0], 48); sh([0, 1, 1], 8, 70); }, [[0, 'plate_slide', 1]]);
 // «„Nimm du. Ich hab schon gegessen.“»: pero ahora le veo los ojos
@@ -16,7 +16,7 @@ shot(159.83, '', '', L => { stehK(L, { mr: 1, mm: [[0, 'froh'], [.55, 'schock'],
 // «Da knurrte es.»: los vasos tiemblan
 shot(161.1, 'Z', '', L => { stehK(L, { mp: 'bauch', mm: 'panik', pm: [[0, 'ernst'], [.25, 'staun']] }); mbauch(L); const p = B3(mama, 0, .1, .9); knurr(L, p, .12, 1.2); knurr(L, p, .45, 1); lz(LAMP2, 0xa050ff, 34 * Math.abs(Math.sin(L.T * 8)), [p.x + .8, p.y, p.z + .8], 8); rahm([[mama, 'halb'], [piet, 'halb']], { yaw: [.12, .02], pitch: .05, fov: 40, z: [.9, .78] }, L); angst(L, .8, LILAV, 2); stoss(L, .14, 1); KUE(); }, [[.1, 'growl', 1], [.12, 'stomach', .9], [.2, 'glass_rattle', .6]]);
 // «„Das ist der Kühlschrank.“»: sonrisa falsa, señala
-shot(162.08, '', '', L => { stehK(L, { mr: 1, mm: [[0, 'panik'], [.2, 'froh']], mp: [[0, 'ruhe']] }); greif(mama, 'L', Q3(mama, .9, .1, 1.0), { f: 'zeig', k: clamp((L.lt - .15) * 6) }); schweiss(L.T, mama, 1.2, 4); rahm([[mama, 'bust']], { yaw: [.7, .8], pitch: .02, fov: 34, z: [1.0, 1.05] }, L); KUE(); }, [[.2, 'gulp_nervous', .5]]);
+shot(162.08, '', '', L => { stehK(L, { mr: 1, mm: [[0, 'panik'], [.2, 'froh']], mp: [[0, 'ruhe']] }); greif(mama, 'L', Q3(mama, -.55, -.25, 1.7), { f: 'zeig', k: clamp((L.lt - .15) * 6) }); schweiss(L.T, mama, 1.2, 4); rahm([[mama, 'bust']], { yaw: [.7, .8], pitch: .02, fov: 34, z: [1.0, 1.05] }, L); KUE(); }, [[.2, 'gulp_nervous', .5]]);
 // «Aber an dem lehnte ich.»: la cámara retrocede: la nevera es mi respaldo
 shot(163.13, 'S', '', L => { stehK(L, { pm: [[0, 'ernst'], [.6, 'arrogant']], pb: [0, 0], pry: 0 }); cam([lerp(4.7, 4.2, L.k), lerp(4.1, 3.9, L.k), lerp(2.0, 5.6, easeInOut(clamp(L.k * 1.3)))], [lerp(4.7, 4.6, L.k), lerp(4.0, 3.7, L.k), -2.6], 48); KUE(); }, [[.1, 'whoosh_soft', .5], [.45, 'thump', .5]]);
 // «„Der Junge riecht so gut.“»: la boca de su barriga

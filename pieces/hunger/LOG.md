@@ -1,9 +1,15 @@
 # hunger — LOG
 
-- [x] Análisis [x] Guion v2 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. Dos giros de verdad (el séptimo nombre es mamá; ella pasa hambre desde antes de que él naciera), pagados con pistas vistas antes: ring, puerta violeta, nevera, plato.
+2. El hambre es un personaje: una boca con dientes en la barriga que habla con la voz (`maul`), en Piet, en la heroína y en mamá.
+3. Los poderes tienen sabor y objeto: caramelo eléctrico, chicle partido en dos; la mitad guardada cierra la historia.
+4. 174 planos, media 1,04 s y ninguno de más de 2 s (en `pflicht`, menos y más largos).
+5. Decorados de escala: ciudad a los pies de la fortaleza que se apaga y se enciende por barrios, salón cuyo techo sale volando, montaña rusa parada boca abajo.
+6. Polvo que las lágrimas borran de verdad sobre la placa hasta leer el nombre.
+7. Copas y sillas ocultables (`SA.KE`, `SA.SES`, `KU.S2`) para que nada tape las caras en los planos clave.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026: el usuario manda la referencia (poderes; el niño que come). Guion v1; se edita en `gen.py`. Espera aprobación y voz.
