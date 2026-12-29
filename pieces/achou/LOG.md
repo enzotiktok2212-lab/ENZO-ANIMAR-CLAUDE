@@ -1,0 +1,17 @@
+# achou — LOG
+
+- [x] Análisis [x] Guion v1 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+
+## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
+1. 
+
+## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
+- 29-12-2026, con la referencia: «solo tiene acciones, sin narrador, pero el nuestro sí va a narrar lo que pasa; añadir algunas frases del papá o del hijo; triste y emotivo; y otras escenas relevantes para dar más peso».
+- Falta decidir con el usuario: música (la canción triste de la referencia o «Numbers») y 30 o 60 fps (`desafio` fue a 60 a petición suya).
+
+## Continuidad obligatoria
+- **El gesto «Achou!» es siempre igual**: manos abiertas a los dos lados de la cara, palmas al frente. Se ve en el gancho, en la regla y en la ventanita, porque es lo que se reconoce en la sombra.
+- **En el destello NO se ve si el padre abre las manos.** Lo último que se ve de él es con las manos en los ojos. La sombra se enseña por partes: cuerpo primero, manos después.
+- Cuando el bombero sale, la cámara no enseña la puerta por fuera: solo su cara y su mano tapando los ojos de Caio.
+- El padre se quita la chaqueta antes de salir: la sombra va sin chaqueta. Caio la lleva desde ahí y también de adulto.
+- El narrador es Caio adulto (25 años); de niño tiene 5.
