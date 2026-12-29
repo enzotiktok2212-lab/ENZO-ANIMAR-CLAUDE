@@ -45,3 +45,5 @@ Rechazadas «MEU PAI DISSE: É BRINCADEIRA!» (blanco + turquesa) y «A PORTA S�
 - **Contraste de color entre los dos mundos**: exterior violeta o azul frío (`hue-rotate` al componer el fondo) contra luz cálida dentro. El fondo todo rojo se comía las caras y los magentas puros quedaban chillones.
 - `./capa2.sh carpeta hoja.jpg` hace las dos a la vez (~1 min); `letras.mjs` prueba varias fuentes y colores sobre las portadas sin texto (`SEM=1`).
 - Lo hecho con `InstancedMesh` de colores (barba) desaparecía del recorte nítido: `maske()` quita `instanceColor`. La hierba y el suelo se ocultan en la pasada nítida (`SOFUNDO`). `noFundo(px, py, D)` coloca un objeto 3D en un punto de la pantalla; `sobe(dy, D)` sube la escena dy píxeles.
+## Aprendido en `julia` (29-12-2026)
+- «Mini» personajes alrededor de una protagonista normal cuentan que es gigante (`mini()` en `motor/modulos/julia/z_cover.js`: escala .4, volando o señalando). Con `cam()` directa se cuadra mejor que con `rahm`: cabeza de la protagonista justo bajo el título.

@@ -41,3 +41,5 @@
 - Capturas rápidas de tiempos sueltos: `node zeig.mjs salida.jpg t1,t2,… columnas 'se=0' ancho` (`AO=1` para la luz real). Portadas en miniatura y 3:4: `python3 covmini.py salida.jpg`.
 - Manos: `node cruza.mjs .4` (3 s) lista las manos que cruzan el pecho o no llegan al objeto. En `greif`, 'L' es la mano del lado −x del propio personaje (a la izquierda de la imagen si mira a cámara). En `desafio` había 25 planos con la mano equivocada y nadie lo veía en las hojas pequeñas.
 - Manos oscuras sobre ropa oscura no se ven: guantes claros.
+- (`julia`) En un personaje que mira a cámara, la mano 'R' queda a la **derecha de la imagen** (+x) y la 'L' a la izquierda: `node cruza.mjs .4` avisa de brazos cruzados.
+- (`julia`) Un grupo de planos seguidos en el mismo decorado se ve monótono: alternar luz, color del decorado y lugar cada 2–3 planos.
