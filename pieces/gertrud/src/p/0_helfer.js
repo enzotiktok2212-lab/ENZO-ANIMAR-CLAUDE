@@ -34,23 +34,9 @@ const liegt = (c, x, y, zk, L, K, o = {}) => { const s = c.spec.scale ?? 1; retu
 const kn1 = (T, i) => n1(T, i);
 // cartel sobre poste: panel con textura propia
 const poster = (t, w, h, bg, fg, o = {}) => ding((() => { const g = G(null); for (const s of w > 5 ? [-1, 1] : [0]) K(g, .34, o.p ?? 4, .34, HO(o.pc ?? 0x8a5a34), s * w * .36, (o.p ?? 4) / 2, -.2, .06); K(g, w + .3, h + .3, .2, o.rm ?? HO(0x8a5a34), 0, (o.p ?? 4) + h / 2 - .3, 0, .08); bild(g, w, h, Math.round(w * 110), Math.round(h * 110), typeof t === 'function' ? t : tafel(t, bg, fg, 'Lilita', o), 0, (o.p ?? 4) + h / 2 - .3, .12); g.name = 'Schild'; return g; })());
-const besen = (c, b) => ding((() => { const g = G(null); rohr(g, [[0, 0, 0], [0, 4.6, 0]], .08, HO(c), 2, 8); teil(g, 1.5, .24, .36, HO(0x8a4a2a), 0, 0, 0, { r: .08, m: 2 }); for (let i = 0; i < 9; i++) teil(g, .14, .62, .3, stoff(b, 'fleece'), -.64 + i * .16, -.36, 0, { r: .05, m: 1 }); g.name = 'Besen'; return g; })()); const BES = [besen(0xd8a060, 0xffd23a), besen(0xe85a4a, 0x5ab4f0)];
-const KISTE = ding((() => { const g = G(null), h = HO(0xc8894a); for (const y of [.25, .85, 1.45]) { K(g, 2.6, .5, .12, h, 0, y, 1.0, .04); K(g, 2.6, .5, .12, h, 0, y, -1.0, .04); for (const s of [-1, 1]) K(g, .12, .5, 2.0, h, s * 1.3, y, 0, .04); } K(g, 2.5, .1, 2.0, h, 0, 1.6, 0, .03); return g; })());
 const GLASS = (L, p, t0) => tropfen(L, p, t0, { n: 60, v: 5, up: 5, s: .22, col: 0xd8f4ff, dur: 1 });
 const hoch2 = (T, i = 0) => Math.abs(Math.sin(T * 9 + i));
 const badge2 = (L, art, t, y, t0, o = {}) => badge(art, t, W / 2, H * y, clamp((L.lt - t0) / .2), o);
-// ---------- kreis: correr por un camino, chispas del talón, encogerse, etc. ----------
-// laeuft(c, L, camino, s0, v, {pose, neig, ph, ab}): corre por el camino a v; se inclina hacia dentro de la curva
-const laeuft = (c, L, fn, s0, v, o = {}) => spielt(c, L, o.K ?? {}, { ...o, bahn: t => { const s = Math.min(s0 + v * t, o.bis ?? 1e9), [x, z] = fn(s), r0 = fn.ry(s - .4), r1 = fn.ry(s + .4), kr = Math.atan2(Math.sin(r1 - r0), Math.cos(r1 - r0)) / .8, p = schritt(s / (c.spec.scale ?? 1), { run: 1, ph: o.ph ?? 0 }); p.lean = .36; p.headX = -.26 + (p.headX + .16); p.aLe += .15; p.aRe += .15; return { x, y: 0, z, ry: fn.ry(s) + (o.dreh ?? 0), rz: -clamp(kr * v * .10, -.32, .32) * (o.neig ?? 1), p: { ...p, ...(typeof o.p === 'function' ? o.p(t, p) : o.p ?? {}) }, v, d: s }; } });
-// chispas: nacen en la punta de la línea y salen hacia atrás y arriba (sin estado)
-const FUNK = (() => { const m = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.5, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false }), 160); m.frustumCulled = false; m.userData.noAO = true; m.castShadow = false; m.name = 'FUNKEN'; m.setColorAt(0, new THREE.Color(1, 1, 1)); scene.add(m); DINGE.push(m); return m; })(); let FKN = 0, FKT = -1;
-const FKF = { rot: [2.2, 1.0, .3], gold: [1.7, 1.0, .28], gruen: [.6, 1.6, .5], blau: [.5, 1.1, 1.8], pink: [1.7, .5, 1.0], lila: [1.1, .5, 1.8] };
-const funken = (fn, s, v, col, o = {}) => { if (FKT !== NOWT + FKN * 0 || !FUNK.visible) { FKN = 0; FKT = NOWT; } FUNK.visible = true; const T = NOWT, n = o.n ?? 46, D = .5; for (let i = 0; i < n && FKN < 160; i++) { const k = Math.floor(T / D + i / n), a = (T / D + i / n - k) * D, h = q => { const x = Math.sin(i * 91.7 + k * 13.1 + q * 47.3) * 43758.5; return x - Math.floor(x); }, sb = s - v * a; if (sb < (o.von ?? 0)) continue; const [x, z] = fn(Math.max(0, sb)), ry = fn.ry(Math.max(0, sb)), sp = (h(1) - .5) * 5, up = 2 + h(2) * 4.5, bk = v * (.35 + h(3) * .3); _o.position.set(x + Math.sin(ry) * bk * a + Math.cos(ry) * sp * a, Math.max(.08, .15 + up * a - 9 * a * a), z + Math.cos(ry) * bk * a - Math.sin(ry) * sp * a); _o.rotation.set(T * 9 + i, T * 7, i); _o.scale.setScalar((o.s ?? .2) * (.4 + h(4) * .9) * (1 - a / D)); _o.updateMatrix(); FUNK.setMatrixAt(FKN, _o.matrix); const c = FKF[col], w = .5 + h(5) * .7; FUNK.setColorAt(FKN++, _c.setRGB(c[0] * w, c[1] * w, c[2] * w)); } FUNK.count = FKN; FUNK.instanceMatrix.needsUpdate = true; FUNK.instanceColor.needsUpdate = true; };
-// lauf + línea + chispas de una vez
-const LSP = { rot: SPR, gold: SPG };
-const rennt = (c, L, fn, s0, v, col, o = {}) => { laeuft(c, L, fn, s0, v, o); const s = Math.min(s0 + v * L.lt, o.bis ?? 1e9); linie(o.sp ?? LSP[col] ?? SPS, fn, { bis: s, col, b: o.b ?? 1.5, h: o.h ?? 1.0, flamme: o.fl ?? 1.7, licht: o.licht, von: o.von, ...(o.li ?? {}) }); if (o.fk !== 0) funken(fn, s, v, col, o); return s; };
-// calabazas sueltas (para la historia de la calabaza dorada y otras)
-const KUER = [[1.5, 0xf07a18], [.8, 0xf49a28], [.55, 0xe8641a]].map(([s, c]) => ding((() => { const g = G(null); MS_.kuerbis(g, 0, 0, 0, s, c); g.name = 'Kuerbis'; return g; })()));
 // caja de pies de un personaje (planos de zapatos)
 const FUSS = (c, w = 3.2, h = 2.3, o = {}) => ({ x: c.root.position.x + (o.x ?? 0), y: 0, z: c.root.position.z + (o.z ?? 0), w, h, d: 1.6 });
 const MI = (c, L, K, o) => mimik(c, L.T, L.lt, K, o);
@@ -58,4 +44,3 @@ const spricht = (c, L, K, o = {}) => mimik(c, L.T, L.lt, K, { rede: true, ...o }
 const red = (L, k = 1) => t => reden(L.t0 + t, k);
 // temblor de rodillas/miedo
 const zitt = (T, k = 1) => ({ crouch: .22 + .05 * Math.sin(T * 41) * k, side: .015 * Math.sin(T * 37) * k, headZ: .02 * Math.sin(T * 44) * k });
-const strecke = (x0, z0, x1, z1) => bahnP([[x0, z0], [x1, z1]], false);

@@ -5,6 +5,7 @@ import { G, teil, kugel, rohr, dreh, figur, stoff, muster, MU, lack, leder, haut
 import { haeng } from './leben.js';
 import { band, kapuze, zopf, latzhose, brille, schuerze, rock, fliege, dutt, schnurrbart, macheNachbar } from './leute.js';
 import { strickM } from './strick.js';
+import { haarForm } from './blume.js';
 const PI = Math.PI;
 const druck = (ch, w, h, f, y = .62, z = .562, p = ch.rumpf) => { const e = new THREE.Mesh(new THREE.PlaneGeometry(w, h, 6, 6), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, f), transparent: true, roughness: .8, polygonOffset: true, polygonOffsetFactor: -3 })); e.position.set(0, y, z); e.receiveShadow = true; p.add(e); return e; };
 const ausschnitt = (ch, m, y = 1.46) => { const e = new THREE.Mesh(new THREE.TorusGeometry(.42, .075, 10, 34), m); e.rotation.x = PI / 2 - .16; e.scale.set(1.12, .94, 1); e.position.set(0, y, .03); e.castShadow = true; ch.brust.add(e); return e; };
@@ -21,8 +22,8 @@ export function vielHand(ch, S, n) { const A = S === 'L' ? ch.aL : ch.aR, H = A.
 export function handNull(ch) { for (const A of [ch.aL, ch.aR]) if (A.X && A.X[0].visible) { A.X.forEach(a => { a.visible = false; }); A.palme.scale.set(1, 1, 1); A.F.forEach(([a]) => { a.visible = true; }); A.F[4][0].position.z = .3; } }
 // Gertrud
 export function macheGertrud(sc) { const k = stoff(0xffffff, 'jersey', { map: muster('jersey', MU.punkt('#8a4fd0', '#f3e6ff', 13)), rep: .8 }), st = stoff(0xffffff, 'strick', { map: muster('strick', MU.quer('#fffaf2', '#c79af0', 5)), rep: .62 }), w = stoff(0xfffdf6, 'jersey'), gb = stoff(0xffc81e, 'samt');
-  const f = figur(sc, { seed: 401, scale: .80, hs: 1.2, haut: 0xf8dccb, hautCss: '#f8dccb', oben: k, unten: st, kragen: 1, kragenM: w, knopf: 0, tasche: 0, paspel: w, buend: w, schuh: ['schuh', 0x2a1c34], gesicht: { iris: '#7a3fd0', braue: '#3a2036', wimpern: 1.5, aug: 1.12, lippen: '#d8566e' }, pelo: ['2283903158', { scale: 1.12 }], kappe: 0x3c2030 }); haarStil(f, 0x4a2438, { spitze: 0x7a3a58 });
-  rock(f, k, 1.35, { weit: .34, band: gb }); for (const s of [-1, 1]) zopf(f, 0x4a2438, s, 0xffc81e); { const b = haeng(f, schleife(f.head, gb, 1.5), .08, .35); b.position.set(0, 1.42 * f.hs, -.08); b.rotation.x = -.18; f.sek.at(-1).r0 = [-.18, 0, 0]; } { const b = schleife(f.brust, gb, .62); b.position.set(0, 1.2, .66); }
+  const f = figur(sc, { seed: 401, scale: .80, hs: 1.2, haut: 0xf8dccb, hautCss: '#f8dccb', oben: k, unten: st, kragen: 1, kragenM: w, knopf: 0, tasche: 0, paspel: w, buend: w, schuh: ['schuh', 0x2a1c34], gesicht: { iris: '#7a3fd0', braue: '#3a2036', wimpern: 1.5, aug: 1.12, lippen: '#d8566e' }, pelo: ['2283903158', { scale: 1.12 }], kappe: 0x3c2030 }); { const hs = f.hs; haarForm(f, v => { const k = clamp((.66 * hs - v.y) / (.2 * hs)) * clamp((v.z - .12) / .2); if (k > 0) { const s = Math.sign(v.x) || 1, x = Math.abs(v.x), m = .60 * hs; if (x < m) v.x = s * lerp(x, m + x * .12, k); v.z = lerp(v.z, Math.min(v.z, .46 * hs), k); } }); } haarStil(f, 0x4a2438, { spitze: 0x7a3a58 });
+  rock(f, k, 1.35, { weit: .34, band: gb }); { const b = haeng(f, schleife(f.head, gb, 2.0), .08, .35); b.position.set(.1, 1.60 * f.hs, .12); b.rotation.set(-.12, 0, -.1); f.sek.at(-1).r0 = [-.12, 0, -.1]; } { const b = schleife(f.brust, gb, .62); b.position.set(0, 1.2, .66); }
   for (const s of [-1, 1]) { const q = teil(f.brust, .86, .5, .14, w, s * .5, 1.24, .53, { r: .06, m: 4, falten: .01 }); q.rotation.z = -s * .1; } for (let i = 0; i < 3; i++) dreh(f.brust, [[0, .03], [.06, .03], [.08, .012], [.08, -.02], [0, -.02]], lack(0xffd84a, .25, .5), 0, .72 - i * .36, .565, 14).rotation.x = PI / 2;
   // cremallera pequeña en la nuca (la misma que lleva Ole bajo la capucha)
   reissv(f); f.quer = 1; f.oben = .78; return f; }
