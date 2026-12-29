@@ -12,33 +12,35 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][amazed] De noite, ela passa talco. Por isso, neva! Aí os bonecos de neve apostam corrida até a geladeira da padaria, porque só cabe um. [amused] Ontem, o campeão comemorou com um cafezinho. Derreteu.
 
-[normal voice][excited] E, quando ela vê o João, a perna dela treme. [shouting] Terremoto! [amused] A prefeitura já caiu duas vezes.
+[normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade foi espremida! [amused] Eu acordei na cama do vizinho. Abraçado com o padre.
 
-[normal voice][serious] Mas a nossa única lei tá numa etiqueta gigante, que desce do céu: “Não torcer.” [whispers] Por isso, futebol é proibido. O meu pai gritou “gol” em 2002. Tá preso até hoje.
+[normal voice][cheerfully] No restaurante, ela pediu só uma salada. A cidade inteira comemorou! [serious] Só que era de repolho. Com ovo.
 
-[normal voice][nervous] Só que a Júlia ama futebol. E, no domingo, ela foi ver a final no Maracanã. Depois de comer feijão, ovo e repolho. O homem do tempo só falou:
-[old male voice][calm] “Foi um prazer, gente.”
+[normal voice][urgent] Aí tocou a sirene. O prefeito fugiu de balão. [amused] O vento trouxe ele de volta. Sem a peruca.
 
-[normal voice][tense] Aí a biruta, o túnel de pano por onde o furacão sai, começou a encher. [urgent] E, bem nessa hora, o juiz apitou: [slowly] um minuto de silêncio. [whispers] Setenta e oito mil pessoas. Caladas. E, bem atrás da Júlia… o João.
+[normal voice][tense] E a barriga dela roncou tão alto que o João perguntou:
+[warm deep male voice][confused] “Isso foi trovão?”
+[young female voice][nervous] “Foi.”
+[normal voice][deadpan] Não tinha uma nuvem no céu.
 
-[normal voice][urgent] O prefeito segurou a biruta… e desmaiou. O padre segurou… e desmaiou. Porque ninguém aguentava o cheiro. Então todo mundo olhou pra mim.
+[normal voice][whispers] E aí o João se ajoelhou. E tirou uma aliança. O restaurante inteiro ficou em silêncio.
+
+[normal voice][urgent] Se o furacão saísse agora, acabava o casamento! Então a cidade inteira correu pra segurar o portão. Só que o prefeito desmaiou. O padre desmaiou. Porque ninguém aguentava o cheiro. E todo mundo olhou pra mim.
 
 [confused] “Que cheiro?”
 
-[normal voice][nervous] Só que sozinho eu não dava conta. [surprised] E aí eu finalmente entendi os prendedores! Um em cada nariz! [amused] Os bonecos de neve só tiraram a cenoura.
+[normal voice][surprised] Foi aí que eu finalmente entendi os prendedores! Botei um em cada nariz. [mischievously] E cobrei o dobro.
 
-[urgent] Dez segundos! A gente empurrou. Nada. Aí a minha avó olhou pra etiqueta:
-[old female voice][whispers] “E se a gente… torcer?”
+[normal voice][tense] Cinco mil pessoas empurrando. O portão tremendo. A Júlia suando. E ela falou:
+[young female voice][strained] “Sim!”
 
-[normal voice][emotional] Então, pela primeira vez, a cidade inteira torceu. [tense] Três. Dois. Um. Fechou! [whispers] E ninguém ouviu nada.
+[normal voice][whispers] Ninguém ouviu nada. [happy] A gente conseguiu! [nervous] Só que a minha avó espirrou. [shouting] E soltou o portão!
 
-[normal voice][nervous] Só que o pano tava escapando. A gente precisava de barulho. Precisava de um gol! Então a cidade torceu de novo. [shouting] Só que agora, gritando!
+[normal voice][excited] Bem nessa hora, o garçom abriu o champanhe. [shouting] Pou! [amazed] Um barulho cobriu o outro! [nervous] Só que ninguém lembrou da vela.
 
-[shouting][very fast] “Vai! Vai! Goool!”
+[shouting] Fuuum! [amused] A vela virou um maçarico. E o João ficou sem sobrancelha. [mischievously] Ele falou que era o fogo da paixão.
 
-[normal voice][excited] E a gente soltou. Foi o maior furacão da história, e ninguém ouviu! [mischievously] Só o João desmaiou. Falaram que foi amor.
-
-[normal voice][warmly] Soltaram até o meu pai. [curious] E, na festa, alguém virou a etiqueta. Do outro lado, tava escrito: “Lavar depois de usar.”
+[normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, escondida na costura da calça. Tava escrito: “Lavar depois de usar.”
 
 [deadpan] Ela usa essa calça desde o Natal.
 

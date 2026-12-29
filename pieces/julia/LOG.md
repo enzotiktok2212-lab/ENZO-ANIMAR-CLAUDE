@@ -46,3 +46,7 @@
 - Nuevo: la abuela cree que es brigadeiro («já comeu três») y cruza el tsunami con la boca abierta; es la misma abuela que luego resuelve la ley y cierra el vídeo.
 - Sorpresas (s, a 15 car/s): regla 2 · huracán 10 · brigadeiro 21 · tsunami 28 · boca abierta 32 · estatua 37 · pinzas 47 · se derrite 60 · terremoto 64 · padre preso 77 · «foi um prazer» 87 · João detrás 101 · «que cheiro?» 111 · zanahoria 121 · torcer 127 · la tela se escapa 134 · gol 144 · João 152 · Navidad 162 · «o que é lavar?» 167.
 - En imagen: la abuela muerde una bolita con ojos en envoltorio de brigadeiro y pone cara de «mmm»; plano corto y de dibujos, sin primer plano asqueroso. Solo adultos.
+
+- v9 (29-12-2026): «en el segundo minuto no me gustan los chistes o sorpresas». El primer minuto no cambia. Desde el 60, historia nueva: fuera la ley «Não torcer», el fútbol, el padre preso, el Maracanã y el terremoto; entra la cena con João, que le pide matrimonio en pleno silencio mientras la ciudad sujeta el portón. Las pinzas se pagan («cobrei o dobro»), la abuela suelta el portón, el champán tapa el ruido y la vela se vuelve soplete. Se mantiene el final de la etiqueta. Las tablas de arriba sobre el Maracanã y la biruta ya no valen.
+- En imagen: portón metálico de garaje con rueda y luces de alarma, sin nada anatómico; gas verde; la vela, de dibujos: João con la cara tiznada y sin cejas, sin quemaduras. Pantalón: siempre el mismo.
+- Ojo: el portón y «desmayarse por el olor» se parecen a `bufa` (sin hacer); no publicar seguidos.
