@@ -95,7 +95,8 @@ de='\n'.join(' '.join(clean(x[2]) for x in b) for b in T)+'\n'
 es='\n'.join(' '.join(x[3] for x in b) for b in T)+'\n'
 P=next(i for i,b in enumerate(T) if b[0][2].startswith('Am nächsten Tag'))   # corte para ElevenLabs
 bl=[' '.join(f'{v}{t} {d}' for v,t,d,_ in b) for b in T]
-bl=[('[normal voice] '+x if i and T[i-1][0][0] and not T[i][0][0] and not x.startswith('[normal voice]') else x) for i,x in enumerate(bl)]   # tras un diálogo, vuelve el narrador; el='\n\n'.join(bl)+'\n'
+bl=[('[normal voice] '+x if i and T[i-1][0][0] and not T[i][0][0] and not x.startswith('[normal voice]') else x) for i,x in enumerate(bl)]   # tras un diálogo, vuelve el narrador
+el='\n\n'.join(bl)+'\n'
 open('skript_elevenlabs_teil1.txt','w').write('\n\n'.join(bl[:P])+'\n'); open('skript_elevenlabs_teil2.txt','w').write('\n\n'.join(bl[P:])+'\n')
 open('skript.txt','w').write(de); open('skript_es.txt','w').write(es); open('skript_elevenlabs.txt','w').write(el)
 n=len(de.split()); print(n,'palabras ≈',round(n/4.15),'s', len(el),'caracteres EL')
