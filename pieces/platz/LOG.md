@@ -12,6 +12,7 @@
 7. Luz por actos: mañana, noche de estrellas, mediodía en el lago, garaje con bombilla y bajada al anochecer con las ventanas que se encienden.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
+- 29-12-2026: música de fondo **TEMPOREX – Numbers** (la misma de `zwillinge`), no la de la plantilla.
 - 29-12-2026: render repartido en 3 sesiones.
 - 29-12-2026: rechazó las primeras portadas («FÜR SIE BIN ICH NUR PLATZ 23!» y «SEIN RENNEN ODER IHR ANRUF?»): había que seguir sus instrucciones nuevas (`zwillinge`, en `references/portadas.md`). Rehechas desde cero: concurso del corazón con el hámster en el 3, y Ben sentado en la salida con el casco de su hermano, que se va al fondo hablando por el móvil. **Aprobadas las dos el 29-12-2026.**
 - 29-12-2026: referencia analizada y guion v1 (650 palabras, ≈2:33). Espera aprobación y voz.
