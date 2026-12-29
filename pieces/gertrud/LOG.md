@@ -18,3 +18,5 @@
 - 29-12-2026: voz recibida: **v3 aprobada**. La voz se saltó «Dann wieder durch die Kamera»; quitada de los guiones. Vídeo 133,2 s (la voz acaba en 131,8; el resto es la libreta de Lotte).
 - 29-12-2026: «arreglas las portadas con la actualización que hice» → reglas del 29-12 de `portadas.md` (rama de `zwillinge`): escena propia, luz con dirección, fondo detallado y dos composiciones distintas. Rehechas de cero: 1 la sombra que la delata; 2 la cabeza que baja en arco junto a Ole.
 - 29-12-2026: pidió el render **solo en 3 sesiones** («esta vez no necesito 7»). Sesiones A, B y C (ramas `claude/gertrud-render-8`, `-9`, `-10`); de las ramas `-1` a `-7` se aprovechan los trozos ya subidos.
+- 29-12-2026: música pedida por el usuario: **la de `schach`, MONTAGEM SETHRON, «con un buen volumen»**. `musica.py` la monta con los golpes en la historia (5,5 nombre · 83,2 se levanta · 88,3 se para · 103,1 trescientas personas · 117,3 salvados · 130,8 giro). −20 LUFS (en schach −22) con hueco de −5 dB en la banda de la voz. Mezcla −13,7 LUFS, pico −2 dB.
+- 29-12-2026: reintento programado a las 05:31 UTC por si se agota el límite de 5 horas.
