@@ -44,3 +44,5 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - El mezclador **ignora los `d_*` escritos en los planos** salvo que `drama.py` los recoja de `audio/cues.json`: usa el de `motor/modulos/tutorial/drama.py` (también pone risers que acaban en cada revelación).
 - Separación mínima entre efectos: 0,42 s (si se juntan más, gana el más fuerte).
 - Vídeos de más de 3 minutos con una canción corta: `musica.py` la monta con las bajadas en los giros.
+## Música que ha pedido el usuario
+- `zwillinge` y `platz` (29-12-2026): **TEMPOREX – Numbers** (184,5 s, a velocidad original), no la de la plantilla. Está en `pieces/platz/audio/musica-fondo.mp3`. Antes de mezclar, mira en el `LOG.md` del último vídeo qué música pidió y dile cuál vas a usar.

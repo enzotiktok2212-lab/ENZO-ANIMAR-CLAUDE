@@ -1,0 +1,3 @@
+const TS = (t, f) => shot(t, '', '', f);
+[0,6,12].forEach((a,i)=>TS(i*2, L=>{ hang('morgen',{az:.5}); for(let j=0;j<6&&a+j<16;j++){const c=NB[a+j]; A_(c,L,(j%3-1)*3.8,-12-(j/3|0)*5,0,'ruhe','froh'); badge('weiss',String(a+j),0,0,0); wort(c,String(a+j),{col:0xffffff,s:1.4});} rahm([{x:0,y:0,z:-12,w:12,h:8}],{},L); sh([0,0,-12],12,160);}));
+['tal','brunnen','garage','rechts','gasse','unten','links'].forEach((n,i)=>TS(6+i*2, L=>{ hang(i%2?'spaet':'morgen',{az:.8+OR()}); ort(n); A_(lena,L,-1.6,0,.1,'winken','lach'); A_(ich,L,1.8,0,-.1,'ruhe','froh'); zahl(lena,23,L); R_([lena,ich,{x:0,y:0,z:0,w:7,h:7}],{yaw:.1,pitch:.06,fov:38},L); sh_(); }));

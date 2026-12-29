@@ -110,6 +110,7 @@ Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber`
 | `dampf` | vapear prohibido: el humo se recoge | 123 |  |
 | `lispeln` | «In diether Thtadt itht der Buchthtabe S verboten» | 95 |  |
 | `aura` | In dieser Stadt ist Aura-Farmen verboten. | 175 |  |
+| `platz` | In dieser Stadt schwebt über jedem Menschen eine Zahl: dein Platz in seinem Herzen. (29-12; hermano pequeño, carrera; final «Erster!») | 157 | medio-alto (estimado) |
 | `ballon` | Wenn dein Ballon jemals wegfliegt, stirbst du. | 139 |  |
 | `besuch` | Jeder, der stirbt, bekommt noch einen Tag mehr: der Besuchstag. | 99 |  |
 | `dickkopf` | Dein Kopf wird mit jedem HUSS größer. (saga HUSS) | 94 |  |

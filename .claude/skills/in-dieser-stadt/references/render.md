@@ -12,6 +12,7 @@ Calidad final: ≈35 fotogramas por minuto en una máquina con 4 procesos. Un v�
 5. `./recoger.sh` baja los trozos según llegan. Deja también una comprobación programada (`send_later`).
 6. Al entregar, ofrece archivar las hijas y borrar sus ramas `claude/<pieza>-render-*`.
 
+Si al crearlas el cupo está lleno, quedan creadas pero paradas: un mensaje corto a cada una unos minutos después suele bastar. Mientras, `./tramo.sh A B` (en `pieces/platz`) hace aquí un tramo con los mismos cortes. En `platz` el usuario pidió repartirlo en 3 sesiones.
 Si una hija no arranca o pide permisos, no busques un rodeo: haz su tramo aquí.
 
 ## Sin repartir
@@ -36,3 +37,7 @@ Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mue
 
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.
 - **Cuántas sesiones**: pregunta o mira lo último que dijo. En `gertrud` (29-12) pidió **solo 3** («esta vez no necesito 7»): 4.000 fotogramas en unos 50 min. Si ya había más en marcha, se paran, se archivan y se aprovechan los trozos subidos.
+## Lecciones de `platz` (29-12-2026)
+- `render2.mjs` se salta los fotogramas que ya existen: para probar un retoque usa cada vez una carpeta nueva (o `nach.sh`, que ya limpia lo suyo).
+- Al ayudar con el final del tramo de una hija, respeta sus cortes (A, A+101, A+202…); si no, los trozos se solapan y `partes.py` se queja.
+- Con los fotogramas definitivos, busca en las hojas: objetos del decorado atravesando el móvil u otro objeto en primer plano, gestos de manos ambiguos y objetos alargados que tapan la cara.
