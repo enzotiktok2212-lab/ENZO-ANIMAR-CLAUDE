@@ -77,3 +77,4 @@ Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortad
 
 ## 60 o 90 fps
 Se cambia con `"fps": 60` en `pieza.json` (sin él, 30): lo leen render, trozos, montaje y controles. Pregunta o recuerda la preferencia: en `desafio` el usuario pidió 90 y luego 60, repartido en 7 sesiones. TikTok suele mostrar 60 como máximo. `hochzeit` se hizo a 90 a petición del usuario: triplica los fotogramas y el tiempo de render.
+**`gertrud/`** (29-12): `besetzung.js` (clase `Zoll`: cuello, brazos y piernas de metro plegable que se estiran; `vielHand`, manos de N dedos), `ort.js` (plaza, parque, cementerio, bosque, casa de noche, cuarto con espejo, feria con noria y gradas de 300 personas, camión de helados, buzón), `gesicht.js` (parpadeo lateral `qb`), `leben.js` (`starr`: nunca parpadea), `z_cover.js` (portada con sombra propia: gemela invisible que tapa la luz).

@@ -36,6 +36,9 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - Frases **cortas**, 3–10 palabras. Una idea por frase.
 - **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
 - **Una sorpresa, dato o chiste cada ≤15 s.** Haz la tabla segundo → sorpresa y mira si hay huecos.
+- **Una sorpresa cada ≤10 s** (petición del 29-12-2026, `gertrud`; antes eran 15): algo dramático, emotivo, gracioso o raro que no se vea venir. Compruébalo con números: marca cada una con «^» en `gen.py` y calcula los huecos (`pieces/gertrud/gen.py`).
+- **Mini-ganchos que siembren una duda** y hagan esperar lo siguiente, como afirmación y nunca como pregunta: «Komisch war nur: Sie sah dabei gar nicht nach oben», «Genau deshalb hätte ich am nächsten Tag fast alles verloren».
+- **Escenas originales que digan lo mismo**: el usuario quiere que se cambien hasta el protagonista y el lugar, no solo los objetos (en `gertrud`, la v1 pasaba de colegio a fútbol y aun así pidió una chica en vez del niño y más escenas nuevas).
 - **Busca las fugas antes de enseñar el guion** (petición, `tutorial`): léelo como espectador. Si a la mitad hay una escena que parece el final, la frase siguiente abre un misterio nuevo; si hay pruebas en fila, una se resuelve de forma inesperada; y el giro final cambia el sentido de una frase del principio.
 - **Recortar no es vaciar** (`tutorial`: «le estás quitando mucho»): de una referencia larga (7 min) se conservan todas las escenas clave y los mejores chistes, dichos en una o dos frases. Se quitan repeticiones y peleas largas, no escenas buenas. 700 palabras fueron pocas; la versión siguiente tiene unas 900.
 - **Fuera todo lo que no aporta.** El usuario casi siempre pide recortar: en `wachstag` se pasó de 678 a 430 palabras; en `blume`, de 587 a 485. Es mejor llegar ya corto.
