@@ -36,3 +36,5 @@
 
 - v5 (29-12-2026): el usuario pide mal olor, tsunami de diarrea y que la dieta de los vecinos sea plátano, berenjena y pepino. Entran los tres; la dieta pasa a plátano, guayaba y arroz (estriñen: causa clara), porque el trío pedido es chiste sexual. El tsunami sustituye al açaí caducado. Fuera la frenada marrón (era de `bumbum`) para no pasar de 3 min.
 - En imagen: ola marrón de dibujos que baja por la avenida (como la de `bumbum`, pero con sirena, boyas y la abuela en el sofá); nunca se ve en Júlia. Estatua del turista con la nariz tapada y placa «4 MINUTOS». La estatua puede volver al fondo del clímax.
+
+- v6 (29-12-2026): el usuario quita la dieta de plátano y pide «alimentos duros y deliciosos», dicho así. Queda literal, con comida brasileña de verdad: rapadura, torresmo y pé de moleque. En imagen: vecinos mordiendo la rapadura (¡crac!), un diente que salta y el dentista contando billetes.
