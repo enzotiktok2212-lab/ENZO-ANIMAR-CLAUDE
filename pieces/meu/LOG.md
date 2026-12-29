@@ -6,3 +6,5 @@
 - Final nuevo: Nina guardaba su primera palabra y dice «Nosso»: la enfermedad se parte en dos. Remate: «Nosso» sobre el pastel.
 - Nuevo: Pix y boleto; Léo lleva a Bento a la espalda; Nina se comunica con un cuadernito.
 - Base prevista: motor de `depilacao`, el último entregado en portugués. Mirar también `kreis` y `hochzeit` (26-12), más recientes.
+- 29-12-2026: sesión nueva (rama `claude/sweet-hawking-hxpom4`, partiendo de `affectionate-faraday-4uefpg`, con lo aprendido en `achou`). Archivos renombrados a `skript*.txt`, como pide el motor. **Guion v2**: con las correcciones que el usuario hizo en `achou` (menos relleno, más directo) y una voz por personaje en la versión de ElevenLabs. Fuera: datos y frases repetidas. Nuevo: «ele não tinha doze minutos» y «Só não sei qual palavra salva ele» (explica por qué Nina esperó y añade tensión); Nina se sube a la silla, como Bento de pequeño.
+- Sin aprobar: falta el visto bueno del usuario y la voz.
