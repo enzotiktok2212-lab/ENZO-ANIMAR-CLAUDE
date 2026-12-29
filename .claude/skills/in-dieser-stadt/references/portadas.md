@@ -3,6 +3,14 @@
 ## Portadas: dos por vídeo
 `src/cover/z_cover.js` → `python3 armar_cover.py && node cover.mjs 0,1` → `renders/portada-1.png` y `-2.png`. Ejemplos: las `portada-*.jpg` de `../ejemplos/`.
 
+## Instrucciones del usuario (29-12-2026, `zwillinge`): léelas antes de diseñar
+1. **Que no todas sean iguales**: «si todas van a ser iguales va a parecer muy repetitivo». Cambia en cada vídeo, y entre la 1 y la 2, el escenario, la composición (dos planos de profundidad, uno solo con fondo épico, pantalla partida, vista desde abajo…), la hora y el color de la luz, la pose y las letras. Pon antes juntas las portadas de los últimos 6 vídeos y no repitas ninguna de esas cosas.
+2. **La ilustración sale del tema del vídeo**, nunca «una escena algo random». Prueba: ¿se ve la regla o el conflicto de ESTE vídeo sin leer?
+3. **Muy detallada, el fondo también**: decorado completo y reconocible, con objetos del tema; desenfoque suave (2–3 px), no una mancha.
+4. **Buenas sombras e iluminación**: una luz principal con dirección (foco, fuego, luna, ventana), sombras proyectadas, contraluz de otro color en el pelo y los hombros, y fondo más oscuro que los protagonistas. Nada de luz plana.
+5. **Se puede crear desde cero**: la portada no tiene que ser un plano ni un decorado del vídeo; monta una escena solo para ella.
+6. **La estructura base se mantiene**: título limpio de dos líneas arriba (y≈380–740), personajes grandes debajo, sin cortar por los lados. Rechazadas aquí: personajes torcidos y cortados, burbujas verdes que parecían vómito, letras de dos colores vivos con borde blanco grueso.
+
 **La receta que gusta** (tras varios rechazos en `blume`):
 - **Un protagonista grande y nítido**: cara bonita, ojos grandes y abiertos. Nada de ancianos raros ni ojos entrecerrados. Mira antes una hoja con las caras de todo el reparto.
 - **La imagen cuenta la historia sin leer**: 2 personas nítidas que reaccionan al objeto (una lo señala, otra se asusta) o una nube de pensamiento con él. Fondo desenfocado detrás.
@@ -32,4 +40,14 @@ Compruébalas en miniatura (~120 px de ancho) y en recorte 3:4.
 Dos personajes mirando a cámara y un número no explican nada: el usuario la rechazó («no da a entender de qué trata el vídeo»). La imagen tiene que mostrar **la acción y el conflicto**: quién quiere qué y quién se lo niega (él de rodillas con el girasol, ella de brazos cruzados), con algo que cuente la repetición o la regla (el montón de girasoles) y, si ayuda, un bocadillo con un icono. El texto completa la frase con las dos mitades del conflicto («412× GEFRAGT, NIE EIN JA!»).
 - **Aire arriba y abajo**: en `desafio` el usuario devolvió la primera portada porque el título empezaba en y≈250 y las cartas llegaban a y≈1850. Lo que se hizo después: título desde y≈380 y personajes con sus objetos hasta y≈1550 (los pies, hasta 1720), con techo y suelo visibles. Y quitar del fondo cualquier cartel que repita el título.
 - Ningún rótulo del decorado detrás del texto de la portada: se oculta (en `gemeos`, el cartel de la barraca asomaba entre las dos líneas).
-- **Contraste «todos / yo»** (`tutorial`): dos líneas cortas con dos puntos («ALLE: HUHN / ICH: DRACHE!») y la imagen con las dos mitades: el otro niño abraza su gallina, detrás de mí asoma el dragón. El monstruo gigante, con los ojos por debajo del título.
+- **Pelo con grano en la portada**: el relieve de `haarStil` se calcula por píxel y con focos fuertes sale a rayas. `haarGlatt()` (en `motor/modulos/tutorial/z_cover.js`) lo deja liso y sedoso; se llama dentro de `renderCover`, cuando el pelo ya está cargado.
+
+## Letra que vale (corregido en `pflicht`, 29-12-2026)
+El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarillo, y blanco + rojo, los dos con reborde blanco y letras estiradas a lo alto («no me gusta su estilo ni color»). La receta, igual que en las portadas aprobadas de `platz`:
+- Línea 1 **blanca lisa**, línea 2 de **un solo color** sacado de la escena (verde lima de neón, dorado de bombilla…), con degradado corto.
+- **Un único borde oscuro** del tono del fondo y relieve corto. Nunca reborde blanco ni letras deformadas.
+- Fuentes gruesas y sencillas; cada portada, la suya. `letra()` en `motor/modulos/tutorial/z_cover.js`. Fuente nueva: `Passion` (Passion One).
+- Antes de empezar una portada, mira si otra rama tiene un `portadas.md` más nuevo: las instrucciones del 29-12 estaban en la rama de otro chat y no se leyeron.
+- **Otra letra Y otro sitio** (pedido en `tutorial`, 29-12-2026: «que la fuente sea algo diferente a las demás portadas y que esté ubicado en otra parte»). El título no va siempre arriba: puede ir **abajo**, en el suelo vacío bajo los pies (`y` 1345 y 1500, sin tapar a nadie), o **a un lado** («40 / JAHRE» enorme a la izquierda, protagonista a la derecha y la última palabra abajo). Esto manda sobre el punto 6 de arriba. Se sube el encuadre con `rect: { t: .11, b: .56 }` y el decorado necesita suelo hasta el borde inferior.
+- Fuentes nuevas en `motor/modulos/tutorial/fonts/`: `Changa` (Changa One, cuadrada) y `Alfa` (Alfa Slab One, con remates: solo para palabras de ≤9 letras, es ancha). `letra()` admite posición y alineación por línea.
+- **Contraste «todos / yo»** (`tutorial`): «ALLE: HUHN / ICH: DRACHE!»; el otro niño abraza su gallina y detrás de mí asoma el dragón. **El número, contado en la imagen**: 40 rayas de tiza en la pared (ocho grupos de cinco) para «40 JAHRE».

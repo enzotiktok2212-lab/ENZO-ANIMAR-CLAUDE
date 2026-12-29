@@ -29,4 +29,5 @@
 - `ordenq` hay que partirlo desde 0 (`0/12 … 11/12`, de 4 en 4): `n/n` no comprueba nada y sale «limpio» en falso. Igual con `rand`.
 - Fallo real encontrado: los interiores (`huhnraum`, `stube`) heredaban el giro `DRH` del último exterior y un poste quedaba delante de la cámara. Ahora lo ponen a 0.
 - Sonido: `drama.py` recoge los `d_*` de los planos (el mezclador los ignoraba); efectos separados ≥0,42 s.
-- Portadas: ALLE: HUHN / ICH: DRACHE! y TUTORIAL: 40 JAHRE!
+- Portadas v1 (título arriba, Luckiest Guy y Lilita): sustituidas.
+- **Corrección del usuario (29-12):** leer las instrucciones nuevas de portadas; fuente distinta a las demás y texto en otra parte. Rehechas: 1) «ALLE: HUHN / ICH: DRACHE!» en Changa One, **abajo**; 2) «40 JAHRE TUTORIAL!» en Alfa Slab One, **a la izquierda y abajo**, con 40 rayas de tiza en la pared. Luz con dirección, pelo liso, fondo detallado con desenfoque suave.

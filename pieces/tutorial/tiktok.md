@@ -14,7 +14,7 @@ Achtet beim zweiten Mal auf die kleine Pommesgabel an der Wand. 🍟 Die taucht 
 
 ## Portadas
 1. **ALLE: HUHN / ICH: DRACHE!** — *Todos: gallina. Yo: ¡dragón!*
-2. **TUTORIAL: 40 JAHRE!** (en el escudo: «Besiege ein Huhn») — *Tutorial: ¡40 años! («Vence a una gallina»)*
+2. **40 JAHRE TUTORIAL!** (en el escudo: «Besiege ein Huhn»; en la pared, 40 rayas) — *¡40 años de tutorial! («Vence a una gallina»)*
 
 ## Música
 MONTAGEM SETHRON (la del vídeo de ajedrez)
