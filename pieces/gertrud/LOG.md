@@ -1,12 +1,18 @@
 # gertrud — LOG
 
-- [x] Análisis [x] Guion v3 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (108) [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. Criatura con sistema propio: patas, cuello y brazos de **metro plegable** (`Zoll`): tramos con marcas y bisagras que se abren de verdad; sirve para asomar, plegarse en el buzón y llegar a la noria.
+2. **Parpadeo lateral** dibujado en la cara (`qb`), y manos con cualquier número de dedos (`vielHand`).
+3. Apagón por grupos de luces (noria, tiovivo, guirnaldas, puestos) en vez de oscurecer la imagen.
+4. Público de 300 personas que asiente a la vez, con ocho colores de pelo.
+5. Pistas visibles del giro: Ole nunca parpadea, lleva manoplas en verano, los demás lo miran a él, la libreta pone OLE; remate sin voz con «MERKT NICHTS!».
+6. Seis lugares nuevos y la plaza rodada desde cuatro ángulos.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026: el usuario manda la referencia. Guion v1; se edita en `gen.py`. Espera aprobación y voz.
 - 29-12-2026, sobre la v1 (equipo de fútbol): «en vez de un niño podría ser un animo» (entendido como **animal**), cambiar partes y escenas por otras originales que digan lo mismo, **palabras de causalidad**, **cada 10 s un momento dramático, emotivo o interesante que no se vea venir** y mini-ganchos que hagan sentir qué viene después o planteen una duda.
 - v2: Günther es un perro que no es un perro; el otro «falso» es Ole. Espera aprobación y voz.
 - 29-12-2026, sobre la v2: «una chica dije». «Animo» era una **chica**, no un animal. v3: Gertrud; la pieza pasa de `guenther` a `gertrud`. Espera aprobación y voz.
+- 29-12-2026: voz recibida: **v3 aprobada**. La voz se saltó «Dann wieder durch die Kamera»; quitada de los guiones. Vídeo 133,2 s (la voz acaba en 131,8; el resto es la libreta de Lotte).

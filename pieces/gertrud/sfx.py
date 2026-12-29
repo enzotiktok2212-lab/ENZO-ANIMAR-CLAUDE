@@ -824,6 +824,17 @@ def amb(dur, plan):
     return o / (np.abs(o).max() + 1e-9)
 def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
+# --- GERTRUD: metro plegable (tablillas de madera que se abren y se cierran) y alias ---
+def zoll_f(s, n=9, d=.62, up=True):   # clac-clac de madera seca con bisagra, cada vez más rápido y agudo
+    r = np.random.default_rng(s); P = []
+    for i in range(n):
+        u = (i / n) ** (.75 if up else 1.25); f = (900 + 700 * (i / n if up else 1 - i / n)) * r.uniform(.93, 1.07)
+        k = norm(sine(f, .05) * np.exp(-T(.05) * 90) + .6 * sine(f * 2.4, .05) * np.exp(-T(.05) * 130) + .8 * click(.05, 2600, s + i) + .5 * sine(f * .38, .05) * np.exp(-T(.05) * 60)); P.append((k * r.uniform(.7, 1), u * d))
+    return norm(seq(P, d + .12))
+LIB['ratchet'] = (lambda s, c: zoll_f(s, 9, .62), .5); LIB['ratchet_fast'] = (lambda s, c: zoll_f(s, 13, .55), .55); LIB['ratchet_soft'] = (lambda s, c: zoll_f(s, 6, .6), .32)
+for _a, _b in {'creak_long': 'branch_creak', 'dark_drone': 'drone_low', 'hmm_girl': 'hmm', 'horse_snort': 'reindeer_snort', 'ice_bell': 'ice_cream_bell', 'lightning': 'electric_flicker', 'paper_turn': 'paper_flip', 'psst': 'whisper', 'robot_beep': 'robot_voice', 'sneeze': 'fake_sneeze', 'stone_slide': 'r_stones', 'switch_off': 'switch', 'ta_da': 'fanfare', 'wind_low': 'wind_soft', 'yell_m': 'shout_m'}.items():
+    assert _b in LIB, _b; LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
