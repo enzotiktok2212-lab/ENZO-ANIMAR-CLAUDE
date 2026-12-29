@@ -1,5 +1,0 @@
-const X = (f) => shot(S.length, '', '', L => { f(L); });
-X(L => { gasse('nacht'); wagen(L, 0, 10, 0, { felix: 1, kof: .3, luz: 1 }); MI(mama, L, 'ruhig'); MI(felix, L, 'sorge'); cam([5, 6, 24], [0, 4, 10], 40); sh([0,0,10], 12, 150); });
-X(L => { saal(0); karten(); show(BROT, -3, 3, -4, .3, 1); tisch(KALT, 3.4, -4.6); show(KORB, 0, 3.0, -6.2, 0, .8); meister(L); MI(leiter, L, 'ruhig'); leiter.props.serviette.visible = true; cam([0, 8.4, 3], [0, 3.4, -5.6], 48); sh([0,3,-5], 9, 80); });
-X(L => { kueche(); show(KUEHL, 0, 0, -1); MILCH.forEach((m, i) => show(m, -1.2 + (i % 3) * 1.2, 3.76, -1.2 + (i > 2 ? .9 : 0), 0, 1)); show(KOFA, 5, 0, 3); show(SOCKE, 5, 5, 3); show(SCH, 3, 0, 4, .5); show(ZET, 3, 3, 4); cam([3, 6, 14], [2, 3.4, 0], 50); sh([2,0,1], 11, 80); });
-X(L => { hof('tag'); show(LEINE, 0, 0, 5); kuchen(L, -3, 1, 9); show(BUCH, 0, 2, 9); show(MUETZE, 3, 0, 9); show(ALTB, 4.6, 1, 9); wecker('23:00', 0, .2, 10); steht(ida, 5, 8, 0, L); steht(mama18, -5.6, 7, 0, L); cam([0, 6, 23], [0, 3.6, 4], 48); sh([0,0,6], 14, 110); });
