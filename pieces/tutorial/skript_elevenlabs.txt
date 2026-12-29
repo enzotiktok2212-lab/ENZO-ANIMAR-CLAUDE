@@ -9,7 +9,7 @@
 [boy voice] „Drei Minuten, Opa. Dann bin ich wieder da.“
 [normal voice] Der Ritter hob sein Schwert. Er sah mich. [whispers] Und legte es ganz leise wieder hin. [amazed] Denn das war der Satz auf dem Schild: Alles, was die Kopien erleben, träumen die echten. [mischievously] Die ganze Armee hatte also vierzig Jahre Albträume. Von mir. Deshalb rannten alle weg. Nur ein Huhn rannte mir in die Arme. [tense] Da landete ein Drache auf dem Rathaus. Alle schrien. Ich hörte nur: [hiccups] Hick.
 [boy voice] [surprised] „Manfred?“
-[normal voice] Er wedelte so doll mit dem Schwanz, dass der Kirchturm umfiel. [serious] Nur der Schattenkönig hatte keine Angst.
+[normal voice] Er wedelte so doll mit dem Schwanz, dass der Kirchturm umfiel. Nur der Schattenkönig hatte keine Angst.
 [deep voice] [menacing] „Hier oben wachst du nicht wieder auf.“
 [normal voice] Und weil er mich aus seinen Träumen kannte, schlug er genau dahin, wo ich immer hinspringe. [whispers] Also blieb ich stehen. Und ließ mein Schwert fallen.
 [deep voice] [laughing] „Den Trick kenne ich!“
@@ -20,11 +20,11 @@
 [normal voice] [hiccups] Hick. Danach rauchte sogar seine Krone. [nervous] Doch dann ging die Sonne unter, und mir fielen die Hausaufgaben ein. Vor mir stand der Schattenkönig. Als Kopie. Dauer: drei Minuten.
 [boy voice] [shouting] „Das stand da letztes Mal auch!“
 [normal voice] Er sah mich an, seufzte und setzte sich hin.
-[deep voice] [tired] „Ich geb auf. Geh schon, deine Pommes werden kalt.“
+[deep voice] „Ich geb auf. Geh schon, deine Pommes werden kalt.“
 [normal voice] Opa hatte auf mich gewartet.
 [old man] [softly] „Hast du damals eigentlich meine Pommesgabel gefunden? An der Wand?“
 [normal voice] [whispers] Mir blieb das Herz stehen. Denn die hatte ich nie erwähnt.
-[old man] [emotional] „Links, rechts, links war nie für die Ampel, Oskar. Ich hatte nur gehofft, dass du es nicht brauchst.“
+[old man] „Links, rechts, links war nie für die Ampel, Oskar. Ich hatte nur gehofft, dass du es nicht brauchst.“
 [normal voice] [sad] Die Pommes waren längst kalt. Wir aßen sie trotzdem.
 [boy voice] „Bleibst du noch kurz sitzen?“
 [old man] „Wie lange?“
