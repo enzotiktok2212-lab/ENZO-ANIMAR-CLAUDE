@@ -1,0 +1,1 @@
+if (QS.get('v') === 'mo') { ['panik', 'schrei', 'angst', 'schock'].forEach((m, i) => zeige(L => { schule('morgen', { az: .5, leben: 0 }); MO.slice(0, 6).forEach((c, j) => { steht(c, (j % 3 - 1) * 3.8, 4 - Math.floor(j / 3) * 4, 0, L, 'ruhe', { y: j > 2 ? 4.5 : 0 }); mimik(c, L.T, L.lt, m); }); cam([0, 5, 22], [0, 5, 0], 40); sh([0, 0, 4], 14, 100); })); }

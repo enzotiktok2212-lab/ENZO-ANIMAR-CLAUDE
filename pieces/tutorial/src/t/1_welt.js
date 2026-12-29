@@ -1,0 +1,22 @@
+const V_ = QS.get('v') ?? 'set'; const TL = []; const zeige = f => { const i = TL.length; TL.push(f); shot(i * 2, '', '', f); };
+if (V_ === 'set') {
+  zeige(L => { stadt('morgen', { az: .9 }); cam([2, 7, 34], [0, 10, -8], 52); sh([0, 0, 0], 34, 200); });
+  zeige(L => { stadt('morgen', { az: .9 }); cam([-8, 4, 17], [-12, 5, 3], 45); sh([-10, 0, 4], 20, 200); });
+  zeige(L => { stadt('abend', { az: 2.4 }); cam([14, 14, 24], [0, 8, -10], 55); sh([0, 0, 0], 34, 200); });
+  zeige(L => { arena('gold', { az: 2.2 }); rang({ P: () => 1 }); cam([0, 9, 21], [0, 6, -30], 55); sh([0, 0, -8], 36, 200); });
+  zeige(L => { arena('gold', { az: 2.2 }); rang({ P: () => 0 }); cam([6, 7, -16], [-6, 5, 18], 55); sh([0, 0, 6], 36, 200); });
+  zeige(L => { schule('morgen', { az: .5 }); cam([0, 6, 16], [0, 5, -12], 52); sh([0, 0, -4], 26, 200); });
+  zeige(L => { schule('morgen', { az: .5 }); SCH.zieg(.45, 0, 3.6, 3.8); cam([0, 6, 12], [0, 4, -12], 50); sh([0, 0, -4], 26, 200); });
+  zeige(L => { schacht(80); cam([0, 95, 3], [0, 60, 0], 70); sh([0, 80, 0], 14, 60); });
+  zeige(L => { schacht(88); cam([0, 92, 6.5], [0, 90, -6], 60); sh([0, 86, 0], 14, 60); });
+  zeige(L => { halle(); cam([3, 5, 16], [0, 5, -14], 60); sh([0, 0, 0], 22, 80); });
+  zeige(L => { halle(); cam([2, 4.5, -8], [5.2, 4.1, -17.7], 45); sh([0, 0, -10], 16, 80); });
+  zeige(L => { hoehle(); MANF.visible = true; MANF.position.set(0, 0, -6); MANF.userData.set(L.T, { fl: .4 }); cam([3, 5, 15], [0, 7, -6], 60); sh([0, 0, -4], 20, 80); });
+  zeige(L => { treppe(); steht(koen, 0, -10, 0, L, 'kreuz', { y: 9 }); cam([2, 4, 17], [0, 12, -16], 60); sh([0, 6, -6], 30, 90); });
+  zeige(L => { huhnraum(); HUHN.visible = true; HUHN.position.set(0, 1.2, -3.6); HUHN.userData.set(L.T, {}); cam([1, 4, 8], [0, 3.6, -4], 55); sh([0, 0, 0], 14, 60); });
+  zeige(L => { stube(); steht(osk, 0, 1, 0, L); cam([1, 5, 11], [0, 4, -4], 60); sh([0, 0, 0], 14, 60); });
+  zeige(L => { lager(); HEER.visible = true; HEER.userData.setz(Array.from({ length: 30 }, (_, i) => ({ x: Math.sin(i * 2.4) * (5 + i * .4), y: 0, z: Math.cos(i * 2.4) * (5 + i * .4), ry: i, v: i, p: 2 }))); cam([4, 7, 20], [0, 4, -6], 55); sh([0, 0, -4], 26, 160); });
+}
+if (V_ === 'cast') { const A = [osk, os12, opa, rit, koen, stahl, kas, ...MO.slice(0, 6)]; A.forEach((c, i) => zeige(L => { schule('morgen', { az: .5, leben: 0 }); const r = (L.lt / 2) * 2 * PI * 0; steht(c, 0, 4, QS.get('ry') ? +QS.get('ry') : .3, L, 'ruhe'); mimik(c, L.T, L.lt, QS.get('m') ?? 'ruhig'); rahm([c], { yaw: 0, pitch: .06, fov: 32, z: 1.05 }, L); sh([0, 0, 4], 9, 100); })); zeige(L => { schule('morgen', { az: .5 }); HUHN.visible = true; HUHN.position.set(0, 0, 4); HUHN.rotation.y = .5; HUHN.userData.set(L.T, {}); rahm({ x: 0, y: 0, z: 4, w: 3, h: 4.2 }, { pitch: .1 }, L); sh([0, 0, 4], 9, 100); }); zeige(L => { schule('morgen', { az: .5 }); MANF.visible = true; MANF.position.set(0, 0, -4); MANF.rotation.y = .5; MANF.userData.set(L.T, { fl: .9 }); rahm({ x: 0, y: 0, z: -4, w: 13, h: 13 }, { pitch: .06 }, L); sh([0, 0, 0], 18, 100); }); }
+if (V_ === 'kopf') { const A = [osk, os12, opa, rit, koen, stahl, kas, ...MO.slice(0, 6)]; A.forEach((c, i) => zeige(L => { schule('morgen', { az: .5, leben: 0 }); steht(c, 0, 4, 0, L, 'ruhe'); mimik(c, L.T, L.lt, QS.get('m') ?? ['froh', 'ernst', 'lieb', 'wut', 'arrogant', 'stolz', 'lach', 'kampf', 'schock', 'panik', 'froh', 'schrei', 'ernst'][i]); rahm([[c, 'bust']], { yaw: .25, pitch: .06, fov: 32, z: 1.05 }, L); sh([0, 0, 4], 9, 100); })); }
+if (V_ === 'haar') { const { figur: F_ } = await import('./figur.js'); const P_ = ['12401269941', '4829021752', '4599157519', '12342594369', '2283903158', '10644617308', '11268431947', '8169113830', '16878193624', '15896152563', '5435023554', '9602709944', '8273742858', '698784175', '10981596225', '12340233084', '12254154663', '3780589016', '17266891295', '16081537394', '14054714460']; const H_ = P_.map((id, i) => rolle('H' + i, s => F_(s, { seed: i + 1, scale: .6, hs: 1.2, haut: 0xf6cda8, hautCss: '#f6cda8', oben: stoff(0xf2b21c), unten: stoff(0x1f6a52), pelo: [id, {}] }))); zeige(L => { schule('morgen', { az: .5, leben: 0 }); H_.forEach((c, i) => { steht(c, (i % 4 - 1.5) * 2.3, 4 - Math.floor(i / 4) * .01, .25, L, 'ruhe', { y: -Math.floor(i / 4) * 2.5 + 12 }); mimik(c, L.T, L.lt, 'froh'); c.hips.visible = true; }); SETS.SCHULE.visible = false; cam([0, 9.3, 24], [0, 9.3, 4], 46); sh([0, 8, 4], 14, 100); }); }
