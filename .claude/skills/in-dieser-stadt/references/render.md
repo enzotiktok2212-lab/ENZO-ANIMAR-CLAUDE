@@ -12,6 +12,8 @@ Calidad final: ≈35 fotogramas por minuto en una máquina con 4 procesos. Un v�
 5. `./recoger.sh` baja los trozos según llegan. Deja también una comprobación programada (`send_later`).
 6. Al entregar, ofrece archivar las hijas y borrar sus ramas `claude/<pieza>-render-*`.
 
+Si al crearlas el cupo está lleno, quedan creadas pero paradas: un mensaje corto a cada una unos minutos después suele bastar. Mientras, `./tramo.sh A B` (en `pieces/platz`) hace aquí un tramo con los mismos cortes. En `platz` el usuario pidió repartirlo en 3 sesiones.
+
 Si una hija no arranca o pide permisos, no busques un rodeo: haz su tramo aquí.
 
 ## Sin repartir

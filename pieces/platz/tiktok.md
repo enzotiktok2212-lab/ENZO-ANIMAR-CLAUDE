@@ -13,5 +13,5 @@ Schau beim zweiten Mal genau hin, wohin Ben jeden Morgen zuerst guckt. 👀 Und 
 *(ES: La segunda vez, fíjate bien en adónde mira Ben primero cada mañana. Y sí: Günther es una estrella de verdad.)*
 
 ## Portadas
-- `portada-1`: «FÜR SIE BIN ICH NUR PLATZ 23!» (ES: «¡Para ella solo soy el puesto 23!»)
-- `portada-2`: «SEIN RENNEN ODER IHR ANRUF?» (ES: «¿Su carrera o la llamada de ella?»)
+- `portada-1`: «HAMSTER: PLATZ 3 / ICH: PLATZ 23!» (ES: «Hámster: puesto 3. Yo: ¡puesto 23!»)
+- `portada-2`: «ICH HATTE ES IHM VERSPROCHEN!» (ES: «¡Se lo había prometido!»)

@@ -103,4 +103,9 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Las transiciones con desenfoque (`S`) se rompen con el corte vertical: corte seco. Y nada de destellos blancos (`F`).
 - Cada fotograma partido tarda ≈1,5 veces más: al repartir el render, tramos más cortos en esas partes.
 - Suelos: dos planos a la misma altura parpadean; deja ≥0,02 entre ellos y alárgalos hasta detrás de la cámara.
-
+## Lecciones de `platz` (29-12-2026)
+- **Sitios locales**: `ort('tal')` y después `A_`, `zeig`, `R_` y `sh_` en coordenadas locales (+z hacia la cámara). Cambia de fondo sin rehacer el plano: un mismo pueblo da siete vistas distintas.
+- Terreno con altura: el tope inferior de cámara (`miny`) tiene que seguir al suelo; si no, en la parte baja la cámara sube sola y mira desde arriba.
+- Un cartel con un número suelto sobre la cabeza de alguien parece SU número: si la regla va de números, los demás datos van en placa con palabra («NOCH 5 TAGE»).
+- Oro y rojo con luz cálida se lavan a color melocotón: baja el color base (`0xc99200`, `0xa8081a`) y sube un poco `hell`, no la lámpara.
+- Las tiras de movimiento de 140 planos no caben en 2 min: por tandas de ~8 planos por proceso, y comprueba con `ps` que no quedan navegadores vivos de una tanda anterior (se comen la memoria).

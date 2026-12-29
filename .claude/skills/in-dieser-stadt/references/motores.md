@@ -22,6 +22,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | baile orgánico al compás | `hochzeit/tanz.js` | actual |
 | falda y velo con física | `hochzeit/stoffe.js` | actual |
 | mar con olas, barcos que flotan | `statist/wasser.js` | actual |
+| **pueblo en cuesta** (plaza arriba, calle que baja 38 unidades, arcos de salida y meta, ventanas que se encienden con `fen` 0–1), garaje por dentro y por fuera, cuarto, coche de madera con dos asientos, barcas de cisne y pato con pedales, hámster, casco abierto que se pone y se resbala, zapatilla grande, tornillo, teléfono con llamada, podio | `platz/hang.js`, `orte.js`, `rollen.js`, `p_0b_dinge.js`, `p_0c_szene.js` (`ort`, `R_`, `imSitz`, `boot`, `hold`) | actual |
 | palabras 3D sobre las cabezas, que se rompen | `statist/worte.js` | actual |
 | puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
 | pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
