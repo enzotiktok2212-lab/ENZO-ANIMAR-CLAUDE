@@ -25,3 +25,6 @@
 ## Control final (29-12)
 - 4375/4375 fotogramas; los negros son fundidos. Corregido tras el render: planos 130–131 (4076–4135), el poste del coche tapaba el puño y a mamá.
 - Mezcla −13,7 LUFS, 16 campanitas cada ≤10 s. Falta que el usuario la escuche.
+
+## Correcciones del usuario
+- 29-12: no le gustó el estilo ni el color del texto de las portadas; pidió seguir las instrucciones actualizadas. Letra rehecha (blanca + lima / blanca + dorado, un solo borde oscuro), sin letreros cortados ni rótulos detrás, pelo liso y foco con sombra. Las ilustraciones son las mismas.
