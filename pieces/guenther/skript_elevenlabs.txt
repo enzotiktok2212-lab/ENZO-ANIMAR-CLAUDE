@@ -1,8 +1,8 @@
 [mysteriously] In dieser Stadt gibt es ein Kind, das gar kein Kind ist. [whispers] Alle wissen es. [serious] Aber es darf niemals merken, dass wir es wissen.
 
-[normal voice] Es nennt sich Günther und spielt in unserer Fußballmannschaft. [amused] Seine Knie gehen in beide Richtungen, deshalb ist er unser bester Stürmer. Beim Abklatschen nimmt er den Handrücken. [curious] Und in der Halbzeit isst er erst die Orange, dann das Netz [deadpan] und dann den Teller. [robotic][cheerful] „Ich bin heute ein ganz normaler Junge“, [amused] sagt er danach. Und ist richtig stolz auf sich.
+[normal voice] Es nennt sich Günther und spielt in unserer Fußballmannschaft. [amused] Seine Knie gehen in beide Richtungen, deshalb ist er unser bester Stürmer. Beim Abklatschen nimmt er den Handrücken. [curious] Und in der Halbzeit isst er erst die Orange, dann das Netz [deadpan] und dann den Teller. [robotic][cheerful] „Ich bin heute ein ganz normaler Junge“, [normal voice] sagt er danach. Und ist richtig stolz auf sich.
 
-[serious] Also haben wir drei Regeln. Zähl nie seine Zähne. Frag nie, wer ihn abholt. [whispers] Und wenn er wissen will: [robotic] „War das normal?“, [serious] dann gibt es nur eine Antwort. [nervous] „Ganz normal, Günther.“
+[serious] Also haben wir drei Regeln. Zähl nie seine Zähne. Frag nie, wer ihn abholt. [whispers] Und wenn er wissen will: [robotic] „War das normal?“, [normal voice] dann gibt es nur eine Antwort. [nervous] „Ganz normal, Günther.“
 
 [serious] Denn letztes Jahr zeigte unser Torwart Malte auf unsere Bank und schrie: [shouting] „Das ist doch kein Kind!“ [whispers] Am nächsten Morgen war das Tor leer. Und Günther trug seine Handschuhe.
 
@@ -16,7 +16,7 @@
 
 [tense] Sie lief die Reihe ab und verglich jedes Gesicht mit dem Spielerpass. Vor uns blieb sie stehen. Die Pfeife fiel ihr aus dem Mund. [shocked] „Was … ist das denn?“ [tense] Sie zeigte genau in unsere Richtung, und zweihundert Zuschauer hörten auf zu atmen.
 
-[whispers] Günther legte den Ball weg und stand auf. [tense] Und er hörte nicht mehr auf aufzustehen. Erst neben dem Flutlicht hielt sein Kopf an. [scared] Die Lampen flackerten, sein Schatten fiel über den ganzen Platz, [whispers] und zum ersten Mal lächelte er nicht. Ganz langsam beugte er sich zu ihr hinunter.
+[whispers] Günther legte den Ball weg und stand auf. [tense] Und er stand immer weiter auf. Erst neben dem Flutlicht hielt sein Kopf an. [scared] Die Lampen flackerten, sein Schatten fiel über den ganzen Platz, [whispers] und zum ersten Mal lächelte er nicht. Ganz langsam beugte er sich zu ihr hinunter.
 
 [scared] Ich sah das leere Tor. Jemand musste etwas tun. [determined] Also stellte ich mich dazwischen, obwohl meine Knie in alle Richtungen zitterten. [nervous] „Das ist nur Günther“, sagte ich. „Ganz normal.“
 
