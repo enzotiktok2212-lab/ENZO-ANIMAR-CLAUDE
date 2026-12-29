@@ -58,3 +58,8 @@
 
 - v12 (29-12-2026): el usuario pide que la ropa interior sea el CIELO, que los vecinos se quejen a Júlia y revisar qué datos son flojos. Cielo marrón desde el segundo 12; se paga en la etiqueta («Branca? Todo mundo olhou pro céu»). Tres quejas: «chega de pastel!», «Respira, Júlia!», «Fala logo, Júlia!». Quitados por flojos: carrera de muñecos de nieve (13 s y no volvía a la historia) y la avenida-pasillo.
 - En imagen: el cielo es una tela marrón con costuras vista desde dentro, como una carpa; la etiqueta cuelga de él. Nunca se ve en Júlia. Sustituye a lo del suelo marrón.
+
+## Producción (29-12-2026)
+- Voz de ElevenLabs recibida = guion v12 aprobado (152,2 s).
+- **Pedidos del usuario durante la producción**: la ciudad tiene que ser **distinta** de la de Maria (`depilacao`) y **todo más detallado**; **ambiente y cielo muy detallados y nítidos**.
+- Mejoras sobre los últimos vídeos: 1) cielo propio de tela tejida punto a punto, con costuras, remiendos, elástico y etiqueta en 3D (nada de nubes); 2) ciudad nueva en ladera: escalinata de azulejos, casas con laje, cajas de agua, antenas, tranvía sobre arcos y dos cerros llenos de casas; 3) seis lugares (ciudad, bosque de rizos, portón, restaurante, cuarto del vecino, fiesta) y ocho luces distintas; 4) reparto nuevo con objeto propio cada uno; 5) la ciudad reacciona a Júlia en el mismo plano (se encoge, tiembla, llueve); 6) la etiqueta cuelga del cielo desde el principio y paga el final; 7) nadie tiene tendedero en ninguna fachada (chiste de los prendedores).
