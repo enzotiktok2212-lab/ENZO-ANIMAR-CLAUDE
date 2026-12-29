@@ -1,0 +1,4 @@
+const TT_ = (i, f) => shot(i * 2, '', '', f);
+const REIHE = [[emil, emilP, emilE, emilO], [mama, mamaA, arzt, frau], [onkel, onkelA, mann, mannA], [dame, dameA, tochter, NB[0]]];
+REIHE.forEach((R, i) => TT_(i, L => { licht('morgen', .5); scene.background = null; R.forEach((c, j) => { steht(c, (j % 2 - .5) * 3.4, 0, 0, L, 'ruhe', { y: j < 2 ? 5.8 : 0 }); MI(c, L, 'froh'); }); cam([0, 5.6, 19], [0, 4.9, 0], 38); sh([0, 0, 0], 12); }));
+TT_(4, L => { licht('morgen', .5); ['steh', 'sitz', 'lieg', 'schlaf', 'angst', 'schub', 'trauer', 'bitte', 'platt'].forEach(() => 0); const P = ['steh', 'sitz', 'lieg', 'schlaf', 'angst', 'schub', 'trauer', 'bitte', 'platt', 'buckel', 'hoch', 'zieh']; const i = Math.floor(L.lt / 2 * P.length); mio.spiel(L, P[Math.min(P.length - 1, i)], { ry: .6 }); cam([0, 2.6, 6.5], [0, 1.1, 0], 32); sh([0, 0, 0], 6); });

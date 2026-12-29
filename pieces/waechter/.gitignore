@@ -1,0 +1,12 @@
+*.log
+renders/
+review*/
+rv*/
+node_modules
+partes-*/
+__pycache__/
+src/index*.js
+audio/_f.txt
+audio/voz-sin-silencios.wav
+audio/cues.json
+audio/shots.json
