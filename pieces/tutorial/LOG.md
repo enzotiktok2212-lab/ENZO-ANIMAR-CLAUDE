@@ -24,3 +24,9 @@
 7. **La hora se mueve en pantalla**: cronómetro «3:00 → 40 JAHRE» y contador de intentos («NR. 17», «8.000 ×») siempre en alemán.
 
 - **Corrección del usuario (29-12):** «los primeros segundos tienen que ilustrar de qué va a tratar el vídeo». Gancho rehecho: 0 s letrero TUTORIAL entero + niño bajando con espada; 2,2 s niño contra gallina con «TUTORIAL»; 3 s medalla y 3:00; 3,8 s Oskar ante el caballero gigante (3:00); 4,4 s Oskar huye del dragón y el reloj salta a 40 JAHRE. Se entiende sin sonido.
+
+## Revisión y sonido (29-12-2026)
+- `ordenq` hay que partirlo desde 0 (`0/12 … 11/12`, de 4 en 4): `n/n` no comprueba nada y sale «limpio» en falso. Igual con `rand`.
+- Fallo real encontrado: los interiores (`huhnraum`, `stube`) heredaban el giro `DRH` del último exterior y un poste quedaba delante de la cámara. Ahora lo ponen a 0.
+- Sonido: `drama.py` recoge los `d_*` de los planos (el mezclador los ignoraba); efectos separados ≥0,42 s.
+- Portadas: ALLE: HUHN / ICH: DRACHE! y TUTORIAL: 40 JAHRE!

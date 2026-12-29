@@ -851,6 +851,10 @@ if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
     cues = [c for c in json.load(open(cues_f)) if not c['s'].startswith('pf_')]
+    _k = []   # nunca dos efectos pegados: dentro de .42 s gana el más fuerte (las d_* van por drama.py)
+    for c in sorted([c for c in cues if not c['s'].startswith('d_')], key=lambda c: -c.get('g', 1)):
+        if all(abs(c['t'] - q['t']) >= .42 for q in _k): _k.append(c)
+    cues = sorted(_k, key=lambda c: c['t'])
     cues = fill_gaps(cues, DUR); print(len(cues), 'efectos +', len(DRAMA), 'capas dramáticas; hueco máximo', max(np.diff(sorted([0] + [c['t'] for c in cues] + [DUR]))).round(2))
     TEN = {'riser', 'braam', 'riser_short', 'braam_short'} | set(DRAMA_)
     ten = render2([c for c in cues if c['s'] in TEN and c['s'] not in DRAMA_], DUR) * .35 + render2([{'t': t, 's': n, 'g': g, **x} for t, n, g, x in DRAMA], DUR, .15)
