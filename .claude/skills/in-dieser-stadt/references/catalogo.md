@@ -54,6 +54,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `morgen` | 27-12 | La pregunté 412 veces; nunca dijo que no, solo «pregúntame mañana» (52 años de amor, olvido) | 132 |
 | `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
 | `kerzen` | 27-12 | Regalas tus años soplando velas; el gato le dio seis de sus siete vidas a Emil | 111 |
+| `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 

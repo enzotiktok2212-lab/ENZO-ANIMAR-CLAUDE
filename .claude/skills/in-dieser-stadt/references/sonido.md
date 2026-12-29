@@ -36,3 +36,8 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - `sfx.py` de `pieces/pfeile` tiene arco y flechas propios: `bow_shot`, `bow_many`, `arrow_vib`, `arrows_up`, `arrows_fall`, `knock_long`.
 - Cuando algo se detiene ante una cara, deja hueco visible: cámara a 30–45° de lado; de frente parece que lo atraviesa.
 - **La mezcla caduca**: si después de `ton.sh` se mueve un plano, cambia un efecto o se toca la voz, hay que volver a pasar `./ton.sh` antes de `./finish.sh` (si el vídeo ya está montado, basta con cambiarle el audio sin recodificar la imagen). En `sorry` el silbido de la bola sonaba 66 segundos antes.
+
+## Lecciones de `tutorial`
+- El mezclador **ignora los `d_*` escritos en los planos** salvo que `drama.py` los recoja de `audio/cues.json`: usa el de `motor/modulos/tutorial/drama.py` (también pone risers que acaban en cada revelación).
+- Separación mínima entre efectos: 0,42 s (si se juntan más, gana el más fuerte).
+- Vídeos de más de 3 minutos con una canción corta: `musica.py` la monta con las bajadas en los giros.

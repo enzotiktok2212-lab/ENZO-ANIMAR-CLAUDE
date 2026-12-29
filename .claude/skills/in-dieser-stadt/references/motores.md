@@ -48,6 +48,10 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | lluvia de piedras u objetos que salen de una mano y caen donde pegan, pueblo en pijama, poses de lanzar y de reverencia | `sorry/welt.js`, `rollen.js`, `p_0_helfer.js` | actual |
 | letras de portada de piedra agrietada y pintadas en cantos rodados | `sorry/z_cover.js` | actual |
 | voz de gigante sobre una sola palabra de la locución | `sorry/riesenstimme.py` | — |
+| **dragón que actúa** (cuello de tramos, párpados, cejas, mandíbula, cola de 9 huesos, alas que abrazan; hipo y fuego sólido) | `tutorial/manfred.js` | actual |
+| ciudad de torres con tobogán y pozo de 9 plantas, sala de piedra con caballero gigante, cueva, escalera, cuarto de la gallina, campamento | `tutorial/turmstadt.js`, `unten.js`, `orte_h.js` | actual |
+| arena de torneo con gradas, portón y torre que cae; ejército de seis especies que ataca y huye (`heer`); rey de sombra y copias azules | `tutorial/arena.js`, `elenco.js`, `welt.js`, `p/` | actual |
+| 23 efectos nuevos (gallina, dragón, hipo, espadas, estampida, puf…) y tensión recogida de los planos | `tutorial/sfx.py`, `drama.py`, `musica.py` | — |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |
