@@ -1,7 +1,7 @@
 // ===== 0–10,4 s: a regra =====
 const olhaAtras = { headY: 1.35, headX: .06, lean: .04, aLz: .55, aRz: .55, aLe: .5, aRe: .5 };
 // 1 · Júlia inteira, de corpo todo; do bolso da calça sai uma cidade acesa (a regra no fotograma 0)
-shot(0, 'Z', '', L => { parque({ az: 2.5 }); julia.pino(0); spielt(julia, L, [[0, 'schock'], [.45, olhaAtras]], { bahn: steh(0, 5.2, -2.38) }); M_(L, [[0, 'schock'], [.5, 'staun']], julia); julia.bolsoT.scale.set(2.2, 3.0 + .12 * Math.sin(L.T * 14), 2.2); cidadeViva(L);
+shot(0, 'Z', '', L => { parque({ az: 2.5 }); julia.pino(0); spielt(julia, L, [[0, 'schock'], [.45, olhaAtras]], { bahn: steh(0, 5.2, -2.38) }); M_(L, [[0, 'schock'], [.5, 'staun']], julia); julia.bolsoT.scale.set(2.2, 3.0 + .12 * Math.sin(L.T * 14), 2.2);
   rahm([julia], { yaw: [.30, .02], pitch: [.10, .05], fov: 36, z: [1.32, .92], in: .55, e: easeOut }, L); muss(julia); sh([0, 2, 4], 14, 200); }, [[0, 'whoosh_up', .6], [.12, 'crowd_happy', .35], [.55, 'sparkle', .5]]);
 // 2 · «todo mundo»: o largo cheio, câmera desce do céu
 shot(1.06, 'S', '', L => { cid('dia'); gente(L, { n: 12, pr: 4, dx: 3.6, dz: 3.6, z: 20, K: i => [[0, 'winken'], [.35 + (i % 4) * .06, 'jubel']], M: i => ['lach', 'froh'][i % 2], dazu: (i, t) => ({ hy: Math.abs(Math.sin(t * 8 + i)) * .3 }) });
