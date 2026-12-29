@@ -1,7 +1,7 @@
 // ---------- ayudas de «Achou!» ----------
 flugM('cinza', .10, .10, (c, w) => { c.clearRect(0, 0, w, w); c.fillStyle = '#b8b0a8'; c.beginPath(); c.moveTo(20, 60); c.lineTo(60, 14); c.lineTo(112, 44); c.lineTo(100, 104); c.lineTo(44, 116); c.fill(); }, 160);
 flugM('palha', .07, .62, (c, w, h) => { c.fillStyle = '#e0c078'; c.fillRect(0, 0, w, h); }, 140);
-const cenaNull = () => { pai.jaq(NOWT < 34.62); caio.jaq(NOWT > 35.75); adulto.jaq(true); };
+const cenaNull = () => { pai.jaq(NOWT < 34.62); caio.jaq(NOWT > 35.75); adulto.jaq(true); adulto.barba(NOWT > 96.5); };
 const CEU = 'rgba';
 // gesto: k 0 = mãos tapando os olhos · 1 = ACHOU! (mãos abertas dos dois lados do rosto, palmas para a frente)
 const esconde = (c, k, o = {}) => { const e = k <= 0 ? 0 : k >= 1 ? 1 : k, tr = o.treme ? Math.sin(NOWT * 38) * .03 * o.treme : 0; for (const [S, s] of [['L', -1], ['R', 1]]) { if (o.nur && o.nur !== S) continue; const x = lerp(.30, 1.14, e), y = lerp(.93, .74, e) + Math.sin(e * PI) * .12 + tr, z = lerp(.98, .52, e) + Math.sin(e * PI) * .25; greif(c, S, Q3(c, s * x, y, z), { f: e < .5 ? 'flach' : 'offen', pol: [s * lerp(1, .75, e), lerp(-.75, -1, e), lerp(.1, -.1, e)], hand: .34 }); const A = S === 'L' ? c.aL : c.aR; A.hand.rotation.x = lerp(-.2, -.12, e); A.hand.rotation.y = s * lerp(-.25, -1.45, e); A.hand.rotation.z = s * lerp(-.32, 0, e); } };
