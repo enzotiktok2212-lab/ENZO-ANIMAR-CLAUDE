@@ -24,14 +24,14 @@ const COV = [
     cid('verde', { az: .6 }); FUR.userData.setz(1.3, 1.5, 0, -8, .95); CID.BA.visible = false; const z = 16;
     el(L, [[julia, 0, z, 0, { aLx: 1.0, aRx: 1.0, aLe: 1.5, aRe: 1.5, headZ: .05 }, 'froh']]); olho(julia, L, { auf: 1.25, o: .85, w: 104, c: .5, bh: 14, ba: .4 });
     const m = Q3(julia, 0, -.52, 1.42); show(REP, m.x, m.y, m.z, .6, .80); greif(julia, 'R', V(m.x + .74, m.y - .22, m.z), { f: 'offen' }); greif(julia, 'L', V(m.x - .74, m.y - .22, m.z), { f: 'offen' });
-    mini(vo, -2.35, 3.75, z + .4, .40, L, VOA, SUSTO, { rz: .55, ry: .35 }); mini(zeca, 2.3, 3.85, z + .4, .40, L, VOA, SUSTO, { rz: -.5, ry: -.35 }); mini(pref, -2.45, .75, z + .8, .38, L, VOA, SUSTO, { rz: -.45, ry: .3 }); mini(tonho, 2.5, .8, z + .8, .38, L, VOA, SUSTO, { rz: .5, ry: -.3 });
+    mini(vo, -2.1, 3.75, z + .4, .40, L, VOA, SUSTO, { rz: .55, ry: .35 }); mini(zeca, 2.1, 3.85, z + .4, .40, L, VOA, SUSTO, { rz: -.5, ry: -.35 }); mini(pref, -2.45, .75, z + .8, .38, L, VOA, SUSTO, { rz: -.45, ry: .3 }); mini(tonho, 2.5, .8, z + .8, .38, L, VOA, SUSTO, { rz: .5, ry: -.3 });
     FG = [julia, { root: REP }, vo, zeca, pref, tonho]; lampeR(0, [-4, 7, z - 2.5], 0xb8ff40, 50); lampeR(1, [4, 7, z - 2.5], 0xb8ff40, 50); spot(0, [2.5, 9, z + 13], [0, 3.6, z], 0xfff4dc, 110, .4);
     cam([0, 5.1, z + 22.4], [0, 4.75, z], 32); sh([0, 3, z], 14, 160); } },
   { sat: 1.3, topo: '60,8,90', chao: '16,20,70', f: L => { // de corpo inteiro no parque: ela descobre a cidade no bolso e os vizinhos acenam
     parque({ az: 2.3 }); spielt(julia, L, olhaAtras_, { bahn: () => ({ x: 0, z: 5.2, y: 0, ry: -2.38 }) }); julia.root.visible = true; julia.pino(0); olho(julia, L, SUSTO, [-.3, -.5]); julia.bolsoT.scale.set(2.5, 3.4, 2.5); julia.root.updateMatrixWorld(true);
     const p = i => julia.bolsoT.localToWorld(V([-.34, 0, .34][i], 0, .0)); const y = p(1).y;
     FG = [julia]; lampeR(0, [-4, 7, 2.5], 0xff70d0, 46); lampeR(1, [4, 7, 2.5], 0xffc040, 46); spot(0, [-2, 9, 18], [0, 3.4, 5], 0xfff4e4, 70, .4);
-    mini(zeca, 2.75, .05, 7.6, .46, L, { aRx: 2.8, aRz: .4, aLz: .5, fR: 'zeig' }, RISO, { ry: -.5 }); mini(vo, -1.75, .05, 7.6, .46, L, { aLx: 2.7, aLz: .5, aRz: .5 }, RISO, { ry: .5 }); FG.push(zeca, vo);
+    mini(zeca, 2.5, .05, 7.6, .43, L, { aRx: 2.8, aRz: .4, aLz: .5, fR: 'zeig' }, RISO, { ry: -.5 }); mini(vo, -1.5, .05, 7.6, .43, L, { aLx: 2.7, aLz: .5, aRz: .5 }, RISO, { ry: .5 }); FG.push(zeca, vo);
     cam([3.6, 5.0, 25.6], [.1, 4.75, 5.2], 32); sh([0, 3, 5], 13, 160); } },
 ];
 const olhaAtras_ = { headY: 1.35, headX: .06, lean: .04, aLz: .55, aRz: .55, aLe: .5, aRe: .5 };
