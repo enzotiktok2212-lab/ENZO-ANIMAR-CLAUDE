@@ -24,12 +24,12 @@ const COV = [
     drache(.3, z - 15.5, -.0, 1.3, { fl: .75, jaw: .8, neig: .15, pitch: .2, brau: .9, blinz: 0, blick: [-.1, -.5] }, 0, .63);
     steht(k, -1.85, z + 1.1, .22, L, 'umarm', { koerper: 0 }); mimik(k, L.T, L.lt, { auf: 1.25, lu: .25, c: 1, w: 92, o: .55, bh: 14, ba: .5, rot: .5 }, { ...augen0, blick: [0, 0] }); ordne(MED, k, .15); FG.push(R_(MED)); huhn(-1.75, .95, z + 2.35, .1, 1.1, { sitz: 1 }, .56); greif(k, 'R', V(-2.35, 1.45, z + 2.3)); greif(k, 'L', V(-1.15, 1.45, z + 2.3));
     steht(osk, 1.65, z + 1.6, -.12, L, 'ruhe', { koerper: 0 }); haende(osk, 'backen', 1); mimik(osk, L.T, L.lt, { auf: 1.42, o: .85, w: 64, c: -.35, ba: -.8, bh: 24 }, { ...augen0, blick: [0, 0] });
-    licht3(z, 0xffc060, 0x6ae0ff, 26, 26, 16); rahm([{ x: 0, y: .9, z, w: 5.6, h: 6.8, d: 1.2 }], { yaw: 0, pitch: .0, fov: 32, z: 1, miny: .4, rect: { l: .02, r: .98, t: .33, b: .82 } }, L); sh([0, 3, z], 14, 140); VIG = .22; },
+    licht3(z, 0xffc060, 0x6ae0ff, 26, 26, 16); rahm([{ x: 0, y: .9, z, w: 5.6, h: 6.8, d: 1.2 }], { yaw: 0, pitch: .0, fov: 32, z: 1, miny: .4, rect: { l: .02, r: .98, t: .33, b: .78 } }, L); sh([0, 3, z], 14, 140); VIG = .22; },
   L => { // el cartel dice «gallina»; detrás hay un caballero gigante
-    halle({ la: 60, ex: 1.35 }); const z = 4; FG = [osk, rit, R_(SCHILD)];
-    kaempf(rit, .1, z - 13.6, 0, L, { sw: SCHW.ritter, a0: 1, hi: .5 }); MI(rit, L, 'ernst'); FG.push(R_(SCHW.ritter));
-    steht(osk, 0, z + 1.6, 0, L, 'ruhe', { koerper: 0 }); show(SCHILD, 0, 1.5, z + 2.9, 0, .84); greif(osk, 'R', V(-1.0, 1.6, z + 2.75), { f: 'greif' }); greif(osk, 'L', V(1.0, 1.6, z + 2.75), { f: 'greif' }); mimik(osk, L.T, L.lt, { auf: 1.42, o: .75, w: 60, c: -.35, ba: -.85, bh: 24 }, { ...augen0, blick: [0, 0] });
-    licht3(z, 0xff9a40, 0x6ab0ff, 34, 34, 20); rahm([{ x: 0, y: .5, z, w: 5.2, h: 7.4, d: 1.2 }], { yaw: 0, pitch: -.03, fov: 34, z: 1, miny: .3, rect: { l: .02, r: .98, t: .33, b: .82 } }, L); sh([0, 3, z], 12, 110); VIG = .25; },
+    halle({ la: 60, ex: 1.35 }); const z = 7.2; FG = [osk, rit, R_(SCHILD)];
+    kaempf(rit, .1, z - 18, 0, L, { sw: SCHW.ritter, a0: 1, hi: .5 }); MI(rit, L, 'ernst'); FG.push(R_(SCHW.ritter));
+    steht(osk, 0, z + 1.6, 0, L, 'ruhe', { koerper: 0, y: .42 }); show(SCHILD, 0, 2.15, z + 2.9, 0, .84); greif(osk, 'R', V(-1.0, 2.25, z + 2.75), { f: 'greif' }); greif(osk, 'L', V(1.0, 2.25, z + 2.75), { f: 'greif' }); mimik(osk, L.T, L.lt, { auf: 1.42, o: .75, w: 60, c: -.35, ba: -.85, bh: 24 }, { ...augen0, blick: [0, 0] });
+    licht3(z, 0xff9a40, 0x6ab0ff, 34, 34, 20); rahm([{ x: 0, y: .6, z, w: 4.4, h: 6.3, d: 1.2 }], { yaw: 0, pitch: -.03, fov: 34, z: 1, miny: .3, rect: { l: .02, r: .98, t: .33, b: .78 } }, L); sh([0, 3, z], 12, 110); VIG = .25; },
 ];
 const zeile = (t, y, h, f, o) => { octx.font = `${h}px ${f}`; const w = octx.measureText(t).width; h = Math.min(h, h * 930 / w); txt3(t, W / 2, y, h, { font: f, maxW: 940, lw: 30, ...o }); };
 window.renderCover = async v => { for (const f of ['Lucky', 'Lilita']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of RIM) l.intensity = 0;

@@ -2,7 +2,7 @@
 // 18 · «Also rutschte ich los»
 shot(17.05, 'S', '', L => { stadt('morgen', { az: .5 }); const u = .02 + easeIn(clamp((L.lt - .35) / .75)) * .10, F = rutsch(osk, L, u, [[0, 'faust'], [.4, 'jubel']]); MI(osk, L, [[0, 'press'], [.4, 'schrei']]); schildAn(SCHILD, osk, .55); rahm([osk], { yaw: [1.15, .95], pitch: [-.10, -.02], fov: 46, z: [1.2, 1.5], frei: 1 }, L); sh([0, 14, -9], 10, 180); }, [[.35, 'whoosh_long', .7]]);
 // 19 · «Doch mitten in der Kurve»
-shot(18.12, '', '', L => { schacht(96); kurve(0); const u = .36 + L.k * .14, F = rutsch(osk, L, u, 'jubel', { cu: KCU }); MI(osk, L, 'lach'); cam([lerp(1.5, 3.4, L.k), 100.9, 5.2 - L.k], [F.p.x, F.p.y + 1.4, F.p.z], 66, .08); sh([F.p.x, 97, F.p.z], 11, 60); tempo(L, .6); }, [[0, 'whoosh', .6]]);
+shot(18.12, '', '', L => { schacht(96); kurve(0); const u = .36 + L.k * .14, F = rutsch(osk, L, u, 'jubel', { cu: KCU }); MI(osk, L, 'lach'); cam([lerp(1.5, 3.4, L.k), 101.1, 5.9 - L.k * .5], [F.p.x, F.p.y + 1.75, F.p.z], 66, .08); sh([F.p.x, 97, F.p.z], 11, 60); tempo(L, .6); }, [[0, 'whoosh', .6]]);
 // 20 · «brach die Rutsche durch»
 shot(18.96, '', '', L => { schacht(96); const k = clamp((L.lt - .12) / .8); kurve(k); const F = KCU.getPointAt(.57), y = -11 * Math.max(0, L.lt - .34) ** 2; faellt(osk, F.x + .3, F.y + .1 + y, F.z, L, { ry: 1.2 }); MI(osk, L, [[0, 'schock'], [.3, 'schrei']]); staub(L, V(F.x, F.y, F.z), .12, { n: 18 }); if (L.lt > .12) klirr(L, V(F.x, F.y - .2, F.z + .6), .12, 1.2); stoss(L, .12, 1); cam([lerp(-1.5, -.4, L.k), lerp(95.4, 97.6, L.k), -6.0], [F.x + .1, F.y + .7 + y * .75 - k * 1.2, F.z], 66, .05); sh([F.x, F.y, F.z], 10, 60); }, [[.12, 'wood_crack', .9], [.3, 'd_fall', .6]]);
 // 21 · «und ich fiel am Huhn vorbei»: la gallina lo sigue con la mirada
