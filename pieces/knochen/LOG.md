@@ -9,3 +9,4 @@
 
 ## Registro
 - 29-12-2026: referencia analizada; guion v1. Espera: aprobación y voz.
+- 29-12-2026: guion v2 a petición del usuario (puntos débiles, resumir, enganchar): «la cuarta despierta a los muertos» en los 5 primeros segundos, 99 de 100 bestias (falta una), la campana en juego en el torneo, cuenta atrás 99→0, lanza la pelota él mismo, dos frases al espectador.

@@ -1,47 +1,47 @@
-[mysteriously] In dieser Stadt läutest du an deinem achtzehnten Geburtstag eine von vier Glocken. [excited] Denn jede ruft einen legendären Meister. Und der macht dich zum Helden.
+[mysteriously] In dieser Stadt läutest du mit achtzehn eine von vier Glocken. [excited] Drei machen dich zum Helden. [whispers] Die vierte weckt die Toten.
 
-[excited] Die goldene ruft die Blitzreiterin. Bei ihr reitest du auf Gewittern. [serious] Die blaue ruft den Eisschmied. Sein Schwert friert sogar Feuer ein. Die graue ruft den Bergkönig. Seine Schüler werden hart wie Stein. [amused] Einer hat es übertrieben. Er steht jetzt im Park. Die Tauben lieben ihn.
+[excited] Läutest du Gold, reitest du auf Blitzen. Läutest du Blau, friert dein Schwert sogar Feuer ein. Läutest du Grau, wird deine Haut zu Stein. [amused] Einer hat es übertrieben. Er steht jetzt im Park. Die Tauben lieben ihn.
 
-[whispers] Und dann ist da noch die vierte. Rostig und voller Spinnweben. [mysteriously] Sie ruft den Knochenhirten. Er weckt tote Tiere. [deadpan] Seit dreihundert Jahren hat sie keiner geläutet.
+[mischievously] Du hättest Gold genommen. Jeder nimmt Gold. [whispers] An der vierten hingen seit dreihundert Jahren nur Spinnweben. [serious] Bis ich kam.
 
-[serious] Ich schon.
+[tense] Ich zog am Seil. [confused] Kein Ton. [laughs] Die ganze Stadt lachte. [mocking] „Willst du dein Leben lang Knochen ausgraben?“ [amused] Sogar der Eisschmied lachte, der Held der blauen Glocke. Und der lacht nie, weil ihm sonst der Bart abbricht.
 
-[confused] Sie machte keinen Ton. [laughs] Und die ganze Stadt lachte. [mocking] „Willst du dein Leben lang Knochen ausgraben?“ [amused] Sogar der Eisschmied lachte. Und der lacht nie, weil ihm sonst der Bart abbricht.
+[softly] Warum ich geläutet hatte, sagte ich keinem. Ich drückte nur den alten Ball in meiner Tasche.
 
-[softly] Warum ich sie geläutet habe, sagte ich keinem. Ich hielt nur den alten Ball in meiner Tasche fest.
+[nervous] Dann hörten alle auf zu lachen. Denn hinter mir stand er. Der Knochenhirte. Drei Meter groß. Er beugte sich zu mir runter: [deep voice] „Endlich Besuch. Und ich hab nicht aufgeräumt.“
 
-[nervous] Dann wurde es still. Denn hinter mir stand er. Drei Meter groß. Er legte mir die Hand auf die Schulter. [deep voice] „Dreihundert Jahre“, sagte er. „Und ich hab nicht aufgeräumt.“
+[mysteriously] Unter dem Friedhof lagen hundert Bestien. Säbelzahntiger. Mammuts. Ein Drache, so lang wie eine Straße. [deep voice] „Besieg ihre Geister, dann gehorchen dir ihre Knochen.“
 
-[mysteriously] Unter dem Friedhof lagen sie: tausend Bestien. Säbelzahntiger. Mammuts. Ein Drache, so lang wie eine Straße. [deep voice] „Besieg ihre Geister, dann gehorchen dir ihre Knochen.“
+[suspicious] Komisch war nur: Jedes Monster trug ein Halsband. Mit dem Wappen unserer Stadt. [nervous] „Wer hat ihnen die umgelegt?“ [whispers] Er schaute weg. [deep voice] „Frag mich nach dem Turnier.“
 
-[suspicious] Komisch war nur: Jede Bestie trug ein Halsband. Mit dem Wappen unserer Stadt. [nervous] „Wer legt einem Monster ein Halsband um?“ [deep voice] „Frag mich das nach dem Turnier.“ [whispers] Und er schaute weg.
+[tense] Der Tiger warf mich vierzigmal um. [amused] Das Mammut setzte sich auf mich. Beim Mittagessen. [proud] Nach drei Monaten gehorchten mir neunundneunzig. [whispers] Einer fehlte.
 
-[tense] Drei Monate lang kämpfte ich. Der Tiger warf mich vierzigmal um. [amused] Das Mammut setzte sich auf mich. Beim Mittagessen. Aber jede Nacht gehorchte mir ein Geist mehr.
+[whispers] Ich hörte ihn nur. Nachts, im Dunkeln, ein Glöckchen. Und immer, wenn ich hinlief, war da nichts. [deep voice] „Den kannst du nicht besiegen“, sagte der Hirte. [softly] Und zum ersten Mal klang er traurig.
 
-[whispers] Nur einen habe ich nie gesehen. Denn manchmal klingelte da unten im Dunkeln ein Glöckchen. Und immer, wenn ich hinlief, war da nichts. [deep voice] „Den kannst du nicht besiegen“, sagte der Hirte. „Den nicht.“
+[excited] Zum Turnier kamen zehntausend Zuschauer. [amused] Für mich kam genau einer. Er hatte sich extra gekämmt. Er hat gar keine Haare.
 
-[excited] Dann kam das Turnier. Zehntausend Zuschauer. [amused] Auf meiner Tribüne saß genau einer. Er hatte sich extra gekämmt. Er hat gar keine Haare.
+[shouting] „Verliert der Junge, schmelzen wir seine Glocke ein!“ [scared] Mir wurde schlecht. Denn ohne die Glocke würde ich ihn nie wiedersehen. [whispers] Wen, das wusste hier keiner.
 
-[tense] Mein erster Gegner kam auf einem Blitz geritten. Ich legte nur die Hand in den Sand. Da brach der Boden auf, und mein Tiger stieg heraus. [shouting] Der Blitz traf ihn genau in die Brust! [deadpan] Und flog hinten wieder raus. Denn zwischen Rippen ist nun mal viel Platz.
+[tense] Mein erster Gegner ritt auf einem Blitz. Ich legte die Hand in den Sand, und mein Tiger brach aus dem Boden. [shouting] Der Blitz traf ihn mitten in die Brust! [deadpan] Und flog hinten wieder raus. Zwischen Rippen ist eben viel Platz.
 
-[mischievously] Dann tippte ihm der Tiger von hinten auf die Schulter. [laughs] Er landete in der Zuckerwatte. [shocked] Die Blitzreiterin sprang auf: [shouting] „Unmöglich! Den habe ich vor vierhundert Jahren getötet!“ [proud] Und das war erst mein kleinster.
+[mischievously] Dann tippte der Tiger ihm auf die Schulter. [laughs] Er landete in der Zuckerwatte. [shocked] Seine Meisterin sprang auf: [shouting] „Unmöglich! Den habe ich vor vierhundert Jahren getötet!“ [proud] Und das war erst mein kleinster.
 
-[serious] Die Nächste war aus Stein. Keiner hatte sie je auch nur einen Zentimeter bewegt. [mischievously] Also versuchte ich es gar nicht erst. Mein Riesenmaulwurf grub einfach unter ihr durch. [deadpan] Sie stand immer noch. Nur sechs Meter tiefer.
+[serious] Die Nächste war aus Stein. Keiner hatte sie je einen Zentimeter bewegt. [mischievously] Ich auch nicht. Mein Riesenmaulwurf grub einfach unter ihr durch. [deadpan] Jetzt steht sie sechs Meter tiefer.
 
-[normal voice] Jetzt lachte keiner mehr. Dann rief ein kleines Mädchen: [childlike] „Mama, warum trägt das Monster unser Wappen?“ [whispers] Zehntausend Menschen sahen hin. Und die drei Meister wurden blass. [shouting] „Das Turnier ist vorbei!“
+[proud] Ich hatte gewonnen. [serious] Doch da rief ein kleines Mädchen: [childlike] „Mama, warum trägt das Monster unser Wappen?“ [whispers] Zehntausend Menschen wurden still. Und die drei Helden wurden blass.
 
-[serious] Da stand der Knochenhirte auf. [deep voice] „Es waren nie Monster. Sie haben diese Stadt bewacht. Aber eine Stadt mit Wächtern braucht keine Helden. Also haben die drei sie getötet. In einer Nacht. Im Schlaf.“ [shocked] „Warum hast du nie etwas gesagt?“ [deep voice][sad] „Es hat ja nie einer geläutet.“
+[serious] Der Hirte stand auf. [deep voice] „Es waren nie Monster. Sie haben euch bewacht. Aber wer Wächter hat, braucht keine Helden. Also haben die drei sie getötet. Im Schlaf.“ [shocked] „Warum hast du nie was gesagt?“ [deep voice][sad] „Es hat ja nie einer geläutet.“
 
-[tense] Da griffen sie an. Alle drei. Gegen mich. [shouting] Ein Blitz, und mein Tiger zerfiel! Ein Schlag, und mein Mammut war Staub! [sad] Und mein Drache gefror mitten im Flug und zersprang in tausend Stücke.
+[tense] Da griffen sie an. Alle drei. Gegen mich. [shouting] Blitz! Faust! Eis! [sad] Neunundneunzig Bestien. Fünfzig. Zehn. Keine.
 
-[whispers] Ich lag im Sand. Ich hatte nichts mehr. Nur der alte Ball rollte mir aus der Tasche. Ins Dunkle. [long pause] Dann klingelte ein Glöckchen. [long pause] [softly] Und der Ball kam zurück.
+[whispers] Ich lag im Sand. Ich hatte nur noch den alten Ball. Mit letzter Kraft warf ich ihn. Nicht auf sie. Ins Dunkle. [long pause] Ein Glöckchen. [long pause] [softly] Und der Ball kam zurück.
 
-[emotional] In einer winzigen Schnauze aus Knochen. [sad] Krümel. Mein Hund. Ich war neun, als er starb. Nur seinetwegen habe ich geläutet. [softly] Alle anderen musste ich besiegen. Er kam von allein.
+[emotional] In einer winzigen Schnauze aus Knochen. [sad] Krümel. Mein Hund. Ich war neun, als er starb. [softly] Besiegen konnte ich ihn nie. Ich musste nur den Ball werfen.
 
-[laughs] Der Eisschmied lachte so laut, dass ihm der Bart abbrach. [mocking] „Das ist deine letzte Bestie?“ [serious] Krümel bellte. Einmal. [whispers] Und unter der ganzen Stadt fing es an zu beben.
+[laughs] Der Eisschmied lachte, bis ihm der Bart abbrach. [mocking] „Das ist deine letzte Bestie?“ [serious] Krümel bellte. Einmal. [whispers] Und unter der ganzen Stadt brüllte es zurück.
 
-[warmly] Denn Krümel war neun Jahre lang da unten gewesen. Und er hatte Freunde gefunden. [excited] Alle tausend! [emotional] Diesmal hatte sie keiner besiegt. Sie kamen freiwillig. Und sie stellten sich vor die Menschen. Genau wie früher.
+[warmly] Denn neun Jahre war er da unten gewesen. Und er hatte Freunde gefunden. [excited] Alle neunundneunzig standen wieder auf. [emotional] Diesmal hatte sie keiner besiegt. Und sie stellten sich vor die Menschen. Genau wie früher.
 
-[amused] Die drei Meister rennen heute noch. Und vor der vierten Glocke stehen sie jetzt Schlange. [softly] Die meisten mit einer leeren Leine in der Hand.
+[amused] Die drei Helden rennen heute noch. Und vor der vierten Glocke stehen sie jetzt Schlange. [softly] Fast jeder mit einer leeren Leine in der Hand. [whispers] Du weißt, wen du rufen würdest.
 
-[warmly] Und ja: Ich grabe jetzt mein Leben lang Knochen aus. [amused] Denn Krümel vergräbt sie. [laughs] Meistens seine eigenen.
+[warmly] Und ja: Ich grabe jetzt mein Leben lang Knochen aus. [amused] Krümel vergräbt sie. [laughs] Meistens seine eigenen.
