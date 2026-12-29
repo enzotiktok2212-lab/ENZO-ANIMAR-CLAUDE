@@ -1,6 +1,6 @@
 # gertrud — LOG
 
-- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (108) [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (108) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Criatura con sistema propio: patas, cuello y brazos de **metro plegable** (`Zoll`): tramos con marcas y bisagras que se abren de verdad; sirve para asomar, plegarse en el buzón y llegar a la noria.
@@ -16,3 +16,5 @@
 - v2: Günther es un perro que no es un perro; el otro «falso» es Ole. Espera aprobación y voz.
 - 29-12-2026, sobre la v2: «una chica dije». «Animo» era una **chica**, no un animal. v3: Gertrud; la pieza pasa de `guenther` a `gertrud`. Espera aprobación y voz.
 - 29-12-2026: voz recibida: **v3 aprobada**. La voz se saltó «Dann wieder durch die Kamera»; quitada de los guiones. Vídeo 133,2 s (la voz acaba en 131,8; el resto es la libreta de Lotte).
+- 29-12-2026: «arreglas las portadas con la actualización que hice» → reglas del 29-12 de `portadas.md` (rama de `zwillinge`): escena propia, luz con dirección, fondo detallado y dos composiciones distintas. Rehechas de cero: 1 la sombra que la delata; 2 la cabeza que baja en arco junto a Ole.
+- 29-12-2026: pidió el render **solo en 3 sesiones** («esta vez no necesito 7»). Sesiones A, B y C (ramas `claude/gertrud-render-8`, `-9`, `-10`); de las ramas `-1` a `-7` se aprovechan los trozos ya subidos.
