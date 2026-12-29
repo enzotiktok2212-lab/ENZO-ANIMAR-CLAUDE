@@ -37,6 +37,7 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
 - **Una sorpresa, dato o chiste cada ≤15 s.** Haz la tabla segundo → sorpresa y mira si hay huecos.
 - **Busca las fugas antes de enseñar el guion** (petición, `tutorial`): léelo como espectador. Si a la mitad hay una escena que parece el final, la frase siguiente abre un misterio nuevo; si hay pruebas en fila, una se resuelve de forma inesperada; y el giro final cambia el sentido de una frase del principio.
+- **Recortar no es vaciar** (`tutorial`: «le estás quitando mucho»): de una referencia larga (7 min) se conservan todas las escenas clave y los mejores chistes, dichos en una o dos frases. Se quitan repeticiones y peleas largas, no escenas buenas. 700 palabras fueron pocas; la versión siguiente tiene unas 900.
 - **Fuera todo lo que no aporta.** El usuario casi siempre pide recortar: en `wachstag` se pasó de 678 a 430 palabras; en `blume`, de 587 a 485. Es mejor llegar ya corto.
 - **Escenas emotivas que no se vean venir** (petición, `kerzen`): además de los giros del original, 2–3 momentos propios que salgan de una pista ya sembrada (el cumpleaños adelantado, la frase cariñosa que luego duele).
 - Ejemplos en serie: **tres como máximo**, de menos a más, y que vuelvan después.
@@ -55,7 +56,7 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - Si hay varios personajes: cada diálogo en su línea, con una etiqueta de voz fija por personaje y `[normal voice]` al volver al narrador (`../ejemplos/riese/`).
 - Gritos repetidos: `[excited][shouting][very fast]`, y repetir `[very fast]` cada dos (`../ejemplos/huss/`).
 - Muchas etiquetas alargan la voz.
-- **Un solo bloque, nunca en partes** («todo tiene que ir junto», `tutorial`): el texto con etiquetas por debajo de 5.000 caracteres. Si se pasa, quita etiquetas repetidas y acorta frases.
+- **Un solo bloque, nunca en partes** («todo tiene que ir junto», `tutorial`): las etiquetas que se repiten sobran.
 
 ## 7. Qué se entrega
 Alemán en un bloque para copiar, su traducción al español y la versión de ElevenLabs en otro bloque. Guarda los tres archivos en la pieza y espera la aprobación y la voz.

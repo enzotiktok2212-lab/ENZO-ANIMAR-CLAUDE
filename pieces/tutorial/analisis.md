@@ -52,3 +52,6 @@ Las derrotas son «me pilló» y despertar en la colchoneta: sin muerte explíci
 
 ## Guion v2 (29-12-2026): cambios frente a la tabla de arriba
 Fuera: la frase de la profesora, el «¿por qué te tienen miedo?», «So umarmt keiner». Nuevo: Manfred se hace amigo (ala) y es él quien espera detrás del rey; tenedorcito grabado en la pared = Opa estuvo allí antes; la letra pequeña del cartel se anuncia a mitad y se revela en el ataque. Sorpresa cada ≤12,4 s (lista con segundos: `python3 gen.py`).
+
+## Guion v3 (29-12-2026)
+Recupera las escenas clave del original que faltaban en la v2 (lista en `LOG.md`). El truco final junta dos siembras: el hipo de Manfred y la chispa «klein wie ein Sandkorn».

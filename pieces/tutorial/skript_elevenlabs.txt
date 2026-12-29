@@ -1,29 +1,43 @@
 [excited] In dieser Stadt bekommt jedes Kind zum neunten Geburtstag ein Tutorial. Es dauert drei Minuten. [serious] Meins dauerte vierzig Jahre. [amused] Dabei ist es babyleicht: Du rutschst runter, besiegst ein Huhn und kriegst eine Medaille. Weil ich trotzdem Angst hatte, kaufte Opa mir Pommes.
 [old man] [warmly] „Drei Minuten, Oskar. Dann sind die noch warm. Und denk dran: links, rechts, links.“
-[normal voice] Das sagt er sonst nur an der Ampel. [tense] Also rutschte ich los. Doch mitten in der Kurve brach die Rutsche durch, und ich fiel am Huhn vorbei. Neun Stockwerke tiefer. Auf meinem Schild stand: Besiege ein Huhn. Aber ich fand nur eine Feder, und die war größer als ich. [whispers] Denn sie steckte auf einem Helm. Und der Helm stand auf. [serious] Ein Schlag, und alles fing von vorne an. Nur mein Kopf vergaß nichts. [amazed] Deshalb merkte ich beim siebzehnten Mal: Er schlägt immer links, rechts, links. Wie an der Ampel! [deadpan] Nach einem Jahr besiegte ich ihn. Aber er zählte nicht, weil er kein Huhn war. [mysteriously] Und hinter ihm hatte jemand eine kleine Pommesgabel in die Wand geritzt. Hier unten? [normal voice] Weiter oben wohnte Manfred, der Drache. Er erwischte mich achttausendmal, bis ich es hörte: Bevor er Feuer spuckt, bekommt er Schluckauf. [hiccups] Hick. Hick. Hick. [shouting] Wusch! [sad] Doch nach zwanzig Jahren wusste ich nicht mehr, wie Opas Stimme klingt. Deshalb saß ich vor Manfred und weinte. Er holte tief Luft. [softly] Und legte seinen Flügel um mich. [tense] An der letzten Treppe wartete der Schattenkönig. Er kannte jeden Trick, also ließ ich einfach mein Schwert fallen. [whispers] Er schaute hinterher. Ich nicht.
+[normal voice] Das sagt er sonst nur an der Ampel. [tense] Also rutschte ich los. Doch mitten in der Kurve brach die Rutsche durch, und ich fiel am Huhn vorbei. Neun Stockwerke tiefer. Auf meinem Schild stand: Besiege ein Huhn. Aber ich fand nur eine Feder, und die war größer als ich. [whispers] Denn sie steckte auf einem Helm. Und der Helm stand auf. [serious] Ein Schlag, und ich wachte wieder am Anfang auf. Jedes Mal. Nur mein Kopf vergaß nichts. [amazed] Deshalb merkte ich beim siebzehnten Mal: Er schlägt immer links, rechts, links. Wie an der Ampel! [deadpan] Nach einem Jahr besiegte ich ihn. Aber er zählte nicht, weil er kein Huhn war. [mysteriously] Und hinter ihm hatte jemand eine kleine Pommesgabel in die Wand geritzt. Hier unten? [normal voice] Im dritten Jahr lernte ich, Funken zu machen. Zum Glück, denn ein Stockwerk höher war es stockdunkel. Und dort wohnte Manfred, der Drache. Er erwischte mich achttausendmal, bis ich es hörte: Bevor er Feuer spuckt, bekommt er Schluckauf. [hiccups] Hick. Hick. Hick. [shouting] Wusch! [sad] Doch nach zwanzig Jahren wusste ich nicht mehr, wie Opas Stimme klingt. Deshalb saß ich vor Manfred und weinte. Er holte tief Luft. [softly] Und legte seinen Flügel um mich. [amused] Seitdem liefen die anderen Monster vor uns weg. Dabei waren sie nur Kopien. Die echten lebten draußen, weit hinter den Bergen. [tense] An der letzten Treppe wartete der Schattenkönig. Er kannte jeden Trick, also ließ ich einfach mein Schwert fallen. [whispers] Er schaute hinterher. Ich nicht.
 [deep voice] [exhausted] „Was bist du?“
 [boy voice] „Neun.“
-[normal voice] Nach vierzig Jahren machte ich die letzte Tür auf. Und da saß es. Das Huhn. [emotional] Ich konnte es nicht besiegen. Also umarmte ich es. Und das zählte. Oben fiel gerade das letzte Sandkorn.
+[normal voice] Nach vierzig Jahren machte ich die letzte Tür auf. Und da saß es. Das Huhn. [emotional] Ich konnte es nicht besiegen. Also umarmte ich es. Und das zählte. Oben waren genau drei Minuten vergangen.
 [old man] „Na, wie war das Huhn?“
-[normal voice] [emotional] Ich bekam kein Wort raus, deshalb hielt ich ihn nur fest. Die Pommes waren noch warm. [whispers] Nur eins verriet ich ihm nicht. Ganz klein stand auf dem Schild noch ein Satz. Und wenn der stimmte, würden sie mich holen kommen. [deadpan] Am nächsten Tag war meine Kraft weg. Ich bekam nicht mal das Gurkenglas auf. [mischievously] Aber mein Kopf war jetzt neunundvierzig. Also klaute ich Frau Stahl, der besten Ritterin der Stadt, die Mütze, bevor sie blinzeln konnte. [deadpan] Zur Strafe gab es Hausaufgaben. Und das heißt hier: Abends kommt dein stärkster Gegner vom Tag zurück. Als Kopie. Und die wollte ihre Mütze wiederhaben. [serious] Drei Jahre ging das gut. Dann flog das Stadttor auf. Hunderte Monster. Und diesmal die echten. [tense] Alle rannten weg. Nur Opa stellte sich vor mich, mit der Pommeszange. Aber seine Hand zitterte. Also schob ich ihn zur Seite.
+[normal voice] [emotional] Ich bekam kein Wort raus, deshalb hielt ich ihn nur fest. Die Pommes waren noch warm. [whispers] Nur eins verriet ich ihm nicht. Ganz klein stand auf dem Schild noch ein Satz. Und wenn der stimmte, würden sie mich holen kommen. [sad] Am nächsten Tag war alles weg: meine Kraft, mein Schwert, mein Feuer. Auf meiner Medaille stand: Stufe eins.
+[cheeky boy] [laughing] „Eins? Ich hab drei! Hast du dich vor dem Huhn versteckt?“
+[normal voice] Aber mein Kopf war jetzt neunundvierzig. Und das merkte zuerst Frau Stahl, die beste Ritterin der Stadt.
+[female voice] [confident] „Wer mir die Mütze klaut, hat keine Hausaufgaben!“
+[normal voice] Ich war viel zu langsam. Deshalb schaute ich nur auf ihre Füße. Linke Ferse hoch. Jetzt!
+[boy voice] [innocently] „Meinen Sie die hier?“
+[normal voice] Danach sollte jeder eine Flamme machen. Ich schaffte nur einen Funken. Also drückte ich ihn zusammen, so klein wie ein Sandkorn.
+[female voice] [panicked] „Oskar, leg das sofort weg!“
+[normal voice] Am Nachmittag bestellte die Schule eine neue Wand. Deshalb bekam ich doch Hausaufgaben. Und das heißt hier: Abends kommt dein stärkster Gegner vom Tag zurück. Als Kopie. Und die wollte ihre Mütze wiederhaben. [proudly] Drei Jahre später stand ich im Finale des Stadtturniers. Opa verkaufte Pommes in der ersten Reihe. [tense] Da flog das Stadttor auf. Hunderte Monster. Und diesmal die echten. Alle rannten weg. Nur Opa stellte sich vor mich, mit der Pommeszange. Aber seine Hand zitterte. Also schob ich ihn zur Seite.
 [boy voice] „Drei Minuten, Opa. Dann bin ich wieder da.“
-[normal voice] Der Ritter hob sein Schwert. Er sah mich. [whispers] Und legte es ganz leise wieder hin. [amazed] Denn das war der Satz auf dem Schild: Alles, was die Kopien erleben, träumen die echten. [mischievously] Die ganze Armee hatte also vierzig Jahre Albträume. Von mir. Deshalb rannten alle weg. Nur ein Huhn rannte mir in die Arme. [tense] Da landete ein Drache auf dem Rathaus. Alle schrien. Ich hörte nur: [hiccups] Hick.
+[normal voice] Die ersten griffen an. Links, rechts, links. [deadpan] Vierzig Jahre, und keiner hatte das repariert. [tense] Dann hob der große Ritter sein Schwert. Er sah mich. [whispers] Und legte es ganz leise wieder hin. [amazed] Denn das war der Satz auf dem Schild: Alles, was die Kopien erleben, träumen die echten Monster. [mischievously] Die ganze Armee hatte also vierzig Jahre Albträume. Von mir. Deshalb rannten alle weg. Nur ein Huhn rannte mir in die Arme.
+[cheeky boy] [scared] „Oskar, warum haben die Angst vor dir?“
+[boy voice] [innocently] „Keine Ahnung.“
+[normal voice] Na gut. Ein bisschen Ahnung. [tense] Da landete ein Drache auf dem Rathaus und holte tief Luft. Alle schrien. Ich hörte nur: [hiccups] Hick.
 [boy voice] [surprised] „Manfred?“
-[normal voice] Er wedelte so doll mit dem Schwanz, dass der Kirchturm umfiel. Nur der Schattenkönig hatte keine Angst.
+[normal voice] Er legte seinen Flügel um mich. [amused] Und wedelte so doll mit dem Schwanz, dass der Kirchturm umfiel. [serious] Doch plötzlich wurde es mitten am Tag Nacht. Der Schattenkönig.
 [deep voice] [menacing] „Hier oben wachst du nicht wieder auf.“
-[normal voice] Und weil er mich aus seinen Träumen kannte, schlug er genau dahin, wo ich immer hinspringe. [whispers] Also blieb ich stehen. Und ließ mein Schwert fallen.
+[normal voice] Diesmal hatte ich also nur einen Versuch. Und weil er mich aus seinen Träumen kannte, schlug er genau dahin, wo ich immer hinspringe. [whispers] Also blieb ich stehen. Und ließ mein Schwert fallen.
 [deep voice] [laughing] „Den Trick kenne ich!“
 [normal voice] Deshalb schaute er nicht hin. Und sah auch nicht, wer hinter ihm stand. [hiccups] Hick.
 [deep voice] [nervous] „Nein.“
 [normal voice] [hiccups] Hick.
 [deep voice] [panicked] „Nein, nein, nein!“
-[normal voice] [hiccups] Hick. Danach rauchte sogar seine Krone. [nervous] Doch dann ging die Sonne unter, und mir fielen die Hausaufgaben ein. Vor mir stand der Schattenkönig. Als Kopie. Dauer: drei Minuten.
+[normal voice] [hiccups] Hick. [excited] Manfreds Feuer und mein kleiner Funke brannten zusammen ein Loch in die Nacht. Und die Sonne kam zurück.
+[deep voice] [exhausted] „Du lässt mich leben?“
+[boy voice] „Klar. Ich hab Opa was versprochen.“
+[normal voice] Also zog er mit seiner Armee ab. [nervous] Doch dann wurde es Abend, und mir fielen die Hausaufgaben ein. Vor mir stand der Schattenkönig. Als Kopie. Dauer: drei Minuten.
 [boy voice] [shouting] „Das stand da letztes Mal auch!“
 [normal voice] Er sah mich an, seufzte und setzte sich hin.
 [deep voice] „Ich geb auf. Geh schon, deine Pommes werden kalt.“
 [normal voice] Opa hatte auf mich gewartet.
-[old man] [softly] „Hast du damals eigentlich meine Pommesgabel gefunden? An der Wand?“
-[normal voice] [whispers] Mir blieb das Herz stehen. Denn die hatte ich nie erwähnt.
+[old man] [softly] „Hast du damals eigentlich meine Pommesgabel gefunden? Ganz unten, an der Wand?“
+[normal voice] [whispers] Mir blieb das Herz stehen. Opa war auch dort gewesen.
 [old man] „Links, rechts, links war nie für die Ampel, Oskar. Ich hatte nur gehofft, dass du es nicht brauchst.“
 [normal voice] [sad] Die Pommes waren längst kalt. Wir aßen sie trotzdem.
 [boy voice] „Bleibst du noch kurz sitzen?“
