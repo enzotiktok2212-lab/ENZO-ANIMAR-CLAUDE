@@ -824,6 +824,15 @@ def amb(dur, plan):
     return o / (np.abs(o).max() + 1e-9)
 def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
+# --- PFLICHT: soprano que se pasa de volumen, zumbido de letrero y alias ---
+def oper_f(s, d=1.35):   # nota de ópera: fuente glotal con vibrato ancho y formantes de «aaa», con un saltito al agudo
+    t = T(d); f = glide(620, 880, d, .35) * (1 + .028 * np.sin(2 * np.pi * 6.1 * t) * np.minimum(1, t * 3)); ph = 2 * np.pi * np.cumsum(f) / (len(t) / d)
+    q = sum(np.sin(ph * k) / k ** 1.15 for k in range(1, 9)); q = norm(_fb(q, 760, 1500)) + .55 * norm(_fb(q, 2500, 3600)) + .3 * norm(_fb(q, 500, 900))
+    return norm(q * _ad(d, .09, .22))
+LIB['opera_note'] = (lambda s, c: oper_f(s), .7)
+for _a, _b in {'crash_metal': 'car_hit', 'drag_wood': 'sack_drag', 'electric_hum': 'neon_buzz', 'fridge_open': 'hatch_hiss', 'giggle_kid': 'kid_giggle', 'glass_ping': 'glass_clink', 'horn_soft': 'car_horn_soft', 'kiss': 'smooch', 'knock_glass': 'window_knock', 'latch': 'lock_click', 'paper_slam': 'paper_slap', 'thump_soft': 'thud_soft', 'tire_squeal': 'brakes_squeak', 'whimper_kid': 'whimper'}.items():
+    assert _b in LIB, _b; LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
