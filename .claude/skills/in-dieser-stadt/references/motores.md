@@ -26,10 +26,15 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | puerto de pescadores, faro, callejón | `statist/hafen.js` | actual |
 | pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | pueblo de sierra con placas de secretos y ayuntamiento con reloj, salón verde de «verdad o reto», cuarto azul con pared cortada y cuarto gemelo, cocina, coche, encapuchado de máscara | `desafio/vereda.js`, `elenco.js`, `welt.js`, `p/` | actual |
+| pantalla partida (`zwei(L, arriba, abajo, {senk: 1 = lado a lado})`), playa con mar, roca y hamaca, sala con fotos reales, cuarto, feria, escuela, escenario de ballet, sumo, nubes, despedida, iglesia con boda, personaje translúcido limpio (`geist`) | `gemeos/main.js`, `lares.js`, `welt.js`, `geist.js`, `p/` | actual |
 | gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |
 | rizos gigantes, cera, aceite, tsunami | `actual/src/haare.js`, `haarburg.js` | actual |
+| avenida de ladrillo con cerezos, charco que ondula, reloj de calle, camión con faros, gato, avión de papel, dos soles que crecen | `sonnen/sonnenweg.js` (necesita `neueWand` en `strasse.js`, `o.wand` en `stadt.js`, `baeume` exportada en `mauerstadt.js` y el degradado de `himmel.js`: cópialos de `pieces/sonnen/src`) | actual |
+| gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
+| los mismos personajes en varias edades, instituto (pasillo y patio), autobús con vaho, casa con escalera, noria, boda de girasoles, cocina, residencia | `morgen/orte.js`, `besetzung.js`, `welt.js` | actual |
+| objeto en la mano, arrodillarse, beso en la mejilla, vaho y escritura en el cristal, vapor, billetes, NEIN/JA tachado | `morgen/p_0_szene.js` | actual |
 | **mundo de bloques estilo Minecraft** (texturas propias de 16 px, casas, árboles, nieve, cabaña, muñecos de cubos con el mismo esqueleto, perro articulado) | `haelfte/mc.js`, `hwelt.js`, `besetzung.js` | actual |
 | **gato articulado** (patas con cinemática inversa, cola, párpados, 20 poses, mojado, nadar), pelota, pulsera | `kerzen/katze.js` | actual |
 | velas: llama en sombreador, cera con gotas, sello de lacre con huella, cientos a la vez | `kerzen/kerze.js` | actual |
@@ -37,10 +42,6 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | tarta, calendario que se arranca, coche de autoescuela, pecera, taza que se rompe… | `kerzen/p_0b_dinge.js` | actual |
 | cielo partido, antorchas con luz, explosión en cubitos, copos, manos de cubo, caerse a piezas (`zerleg`), paraguas, cartel | `haelfte/welt.js`, `p_0_helfer.js` | actual |
 | primera prueba de cubos (sustituida por la anterior) | `haelfte/block.js`, `rund.js` | actual |
-| avenida de ladrillo con cerezos, charco que ondula, reloj de calle, camión con faros, gato, avión de papel, dos soles que crecen | `sonnen/sonnenweg.js` (necesita `neueWand` en `strasse.js`, `o.wand` en `stadt.js`, `baeume` exportada en `mauerstadt.js` y el degradado de `himmel.js`: cópialos de `pieces/sonnen/src`) | actual |
-| gente, pétalos y objetos congelados en el aire que arrancan de golpe | `sonnen/p_0_sonnen.js` (`starr`), `welt.js` (`EIS`, `FZ`) | actual |
-| los mismos personajes en varias edades, instituto (pasillo y patio), autobús con vaho, casa con escalera, noria, boda de girasoles, cocina, residencia | `morgen/orte.js`, `besetzung.js`, `welt.js` | actual |
-| objeto en la mano, arrodillarse, beso en la mejilla, vaho y escritura en el cristal, vapor, billetes, NEIN/JA tachado | `morgen/p_0_szene.js` | actual |
 | **pantalla partida** con dos cámaras (arriba/abajo o izquierda/derecha), un mismo piso en dos años, montaplatos con cuerda, pozo de ladrillo, hiedra que crece, calendario y reloj que cambian, tarta, rellano, consultas, hospital | `aufzug/main.js` (`zwei`), `engine.js` (`makeComposer`), `wohnung.js`, `orte.js`, `p_0_helfer.js` | actual |
 | **gigante que actúa** (mismo esqueleto y cara que los personajes, escala 6,5: reverencia, llanto, empujar, soplar; hierba en el pelo, bolsillo con piedra) y monstruo de un ojo con brazos de garra | `sorry/riese.js` (`macheRiese`, `macheDing`) | actual |
 | playa, duna con hierba al viento, muro de miles de rocas con agujero que se va tapando, faro que se parte, órgano de iglesia, catapulta | `sorry/strand.js` | actual |

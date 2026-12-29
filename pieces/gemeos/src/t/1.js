@@ -1,0 +1,17 @@
+const XX = (f) => shot(TI++, '', '', L => { f(L); }); let TI = 0;
+const poe = (L, c, x, z, ry = 0, y = 0) => { steht(c, x, z, ry, L, 'ruhe', { y }); mimik(c, L.T, L.lt, 'froh'); };
+XX(L => { sala(); poe(L, davi, 0, 1.8); poe(L, mae, 5, -1); cam([1, 5.5, 17], [1, 4.6, -2], 46); sh([0, 0, 0], 16, 60); });
+XX(L => { sala(); poe(L, duda, -7.2, -6.4); poe(L, pai, 8, 1, -1); cam([-1, 5, 7], [-6, 4.4, -7], 46); sh([0, 0, 0], 16, 60); });
+XX(L => { quarto(); poe(L, davi, 0, 0); poe(L, duda, 6, 2); cam([0, 5.5, 15], [0, 4, -3], 46); sh([0, 0, 0], 16, 60); });
+XX(L => { avos(); poe(L, voc, 0, 4); poe(L, vo, -5, 4); cam([0, 6, 16], [0, 4, -3], 48); sh([0, 0, 0], 16, 60); });
+XX(L => { palco(); poe(L, dudaB, 0, 2); BA.forEach((b, i) => poe(L, b, [-7, -3.5, 3.5, 7][i], -1.5)); poe(L, profb, -11, 2, 1); cam([0, 5.5, 24], [0, 6.5, 0], 46); sh([0, 0, 0], 20, 60); });
+XX(L => { patio(); poe(L, dudaU, 0, -.6); poe(L, fotog, 4, 5, PI - .5); show(CAM_, 0, 0, 6); show(BANQ, -3, 0, 0); cam([5, 6, 16], [0, 4.5, -2], 46); sh([0, 0, 0], 18, 60); });
+XX(L => { pista(); CO.forEach((c, i) => poe(L, c, -7.5 + i * 3, 2)); poe(L, daviR, 0, 6); show(CARR, 13, 0, 7, -.6); torcida(PI_.SI, i => ({ p: i % 2 })); cam([5, 7, 34], [0, 5, 0], 46); sh([0, 0, 4], 24, 70); });
+XX(L => { feira(); poe(L, beto, 0, -3.1); poe(L, duda, -1.6, 2.4, PI - .4); poe(L, davi, 1.8, 2.8, -.2); cam([1, 5.5, 19], [0, 5, -2], 46); sh([0, 0, 0], 20, 60); });
+XX(L => { dohyo(); poe(L, sumo, -2.4, 0, PI / 2 - .4); poe(L, rival, 2.4, 0, -PI / 2 + .4); poe(L, juiz, 0, -4.6); torcida(SU.SI, i => ({ p: i % 2 })); cam([0, 6, 21], [0, 6, 0], 46); sh([0, 0, 0], 24, 70); });
+XX(L => { praia(); show(REDE, 8.5, 0, 9.2); REDE.userData.setz(); poe(L, davi, 1, 8); poe(L, dudaP, -3, 6); show(BOIA, -5.5, .7, 6); cam([3, 6, 26], [2, 4.5, 4], 46); sh([2, 0, 6], 22, 70); });
+XX(L => { praia(); poe(L, dudaP, PEDRA.x, PEDRA.z, 0, PEDRA.y); poe(L, davi, 8, -30, 0, -2.6); cam([PEDRA.x + 4, 3.2, PEDRA.z + 19], [PEDRA.x, 2.2, PEDRA.z], 46); sh([PEDRA.x, 0, PEDRA.z], 20, 70); });
+XX(L => { adeus(); poe(L, dudaL, 0, 3); poe(L, maeL, -3, 2); poe(L, paiL, 3, 2); sentados(L, 0, { f: lugarA, nk: 3, bis: 4 }); cam([0, 6, 24], [0, 4.6, 0], 46); sh([0, 0, 4], 22, 70); });
+XX(L => { nuvem(); poe(L, davi, 0, 1.5); show(LIM, 2, 3, 2); show(LIMM, -2, 3, 2, 0, 2); LIMM.rotation.x = 1.2; cam([1, 5, 21], [0, 4, -2], 46); sh([0, 0, 0], 20, 70); });
+XX(L => { igreja(); poe(L, noiva, -1.7, -8, .5, ALT); poe(L, noivo, 1.7, -8, -.5, ALT); poe(L, padre, 0, -11.4, 0, ALT); cam([0, 6.5, 10], [0, 5.4, -9], 46); sh([0, 0, -6], 22, 70); });
+XX(L => { igreja(); poe(L, noiva, 0, 8, PI); sentados(L, 0); show(CADV, -4.2, 0, BANK_Z(0) - 3); cam([3, 6, -6], [-1, 4, 14], 50); sh([0, 0, 10], 26, 70); });
