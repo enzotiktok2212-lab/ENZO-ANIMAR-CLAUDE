@@ -1,6 +1,6 @@
 # achou — LOG
 
-- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [x] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [x] Mundo y reparto [x] Planos (121) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. **Un gesto con significado** (`esconde`): el mismo «Achou!» en gancho, regla, ventanita y sombra; el giro se entiende sin palabras.
@@ -25,3 +25,9 @@
 - 29-12-2026: el usuario manda la voz (= guion v2 aprobado).
 - 29-12-2026: «que todo sea movido, todo con acciones y los efectos visuales; la música de fondo te la mandaré» → NO usar ni la de la referencia ni «Numbers»: esperar su archivo y ponerlo en `audio/musica-fondo.mp3`.
 - 29-12-2026: **el usuario mandó la música** (vídeo de 216 s). Pidió: empezarla en **su segundo 20**, sonando desde el primer fotograma, y **a un volumen más alto de lo normal** → `audio/musica-fondo.mp3` ya recortada (20→141 s) y música a −19,5 LUFS en `mezclar.sh` (lo normal, −24). La canción baja sola hacia el segundo 114 del vídeo: encaja con «Só bem na hora do barulho… Achou, pai».
+
+## Final y render (29-12-2026)
+- Pedido del usuario: el hijo adulto con más barba (`barba` de mechones instanciados en `elenco.js`; `adulto.barba(v)`, solo desde los 96,5 s) y, cerca del final, que la imagen del hijo haciendo el gesto **se disuelva** en la del padre 20 años antes. Se encajó sin alargar el vídeo, acortando los planos de las manos: 119 (hijo) → transición `D` → 120 (padre, misma cámara `JJ(T)`) → 121 (los dos).
+- `D` (en `main.js`): disolución real de dos escenas, 5 fotogramas a cada lado.
+- 30 fps, T = 3601. Tramos: 0 450 900 1350 1800 2251 2701 3151 3601; hijas `claude/achou-render-1…7`, el último tramo aquí. Recoger: `./recoger.sh`; control `kontrolle.py`, `fallos.py`, `saltos.py`; final `./finish.sh`.
+- Música del usuario desde su s 20, a −19,5 LUFS (normal −24). Voz sobre el fondo: mediana 10,8 dB.
