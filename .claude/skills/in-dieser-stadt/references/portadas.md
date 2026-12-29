@@ -38,3 +38,7 @@ Rechazadas «EU COMO LIMÃO, ELA SENTE!» (naranja + turquesa con doble borde) y
 - **Saturación al componer**: `saturate(1.5) contrast(1.06)` en el fondo y `saturate(1.42) contrast(1.07)` en los personajes; cielo gris → degradado morado-rosa-naranja en modo `overlay`.
 - `SEM=1 ./capas.sh hoja.jpg` saca las portadas sin texto, para probar 6 fuentes y colores encima antes de elegir. `semLetras()` esconde los carteles del decorado. Los focos con sombra muy cerca de la cara dibujan anillos: `castShadow = false`.
 - **Aire arriba y abajo**: en `desafio` el usuario devolvió la primera portada porque el título empezaba en y≈250 y las cartas llegaban a y≈1850. Lo que se hizo después: título desde y≈380 y personajes con sus objetos hasta y≈1550 (los pies, hasta 1720), con techo y suelo visibles. Y quitar del fondo cualquier cartel que repita el título.
+## Aprendido en `achou` (29-12-2026; falta saber si le gustan)
+- «MEU PAI DISSE: É BRINCADEIRA!» (`Lilita`, blanco + turquesa sobre azul muy oscuro): el peligro (sirena roja y destello) y las dos reacciones (padre asustado, niño riendo) en la misma imagen. «A PORTA SÓ FECHA POR FORA!» (`Anton`, blanco + naranja sobre granate): él fuera agarrado al volante, el niño dentro en la ventanita.
+- Lo hecho con `InstancedMesh` de colores (barba) desaparecía del recorte nítido: `maske()` quita `instanceColor` mientras dibuja la máscara.
+- `noFundo(px, py, D)` coloca un objeto 3D en un punto de la pantalla a la distancia D (sirena, estrella).

@@ -27,6 +27,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | pueblo brasileño de costa, aula, playa, estadio lleno, puertas de noche, sala de la abuela, bici, camión (y su reparto) | `enzo/vila.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | pantalla partida (`zwei(L, arriba, abajo, {senk: 1 = lado a lado})`), playa con mar, roca y hamaca, sala con fotos reales, cuarto, feria, escuela, escenario de ballet, sumo, nubes, despedida, iglesia con boda, personaje translúcido limpio (`geist`) | `gemeos/main.js`, `lares.js`, `welt.js`, `geist.js`, `p/` | actual |
 | pueblo de sierra con placas de secretos y ayuntamiento con reloj, salón verde de «verdad o reto», cuarto azul con pared cortada y cuarto gemelo, cocina, coche, encapuchado de máscara | `desafio/vereda.js`, `elenco.js`, `welt.js`, `p/` | actual |
+| campo con sirena y cielo rojo (y su versión quemada, de noche y con bosque nuevo), refugio de hormigón con puerta redonda y ventanita, sombra quemada en la puerta con enredaderas y polvo que se quitan, casa familiar, chaqueta que se pone y se quita (`jaq`), barba de mechones, bombero | `achou/abrigo.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | gigante esculpido del mismo estilo | `herzschlag/riese.js` + `sdf.js` | actual |
 | ciudad con forma de cuerpo, vista aérea | `herzschlag/koerper.js` | actual |
 | zonas que se vuelven oro o rojo, líneas de luz | `actual/src/ring.js` | actual |

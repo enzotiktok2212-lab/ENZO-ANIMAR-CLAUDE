@@ -26,7 +26,7 @@ shot(wt('Eisdielen') - .1, 'W', '', L => {
   sh([0, 0, 8], 16, 200);                                                // sombras nítidas alrededor de este punto
 }, [[.4, 'gasp', .6]]);                                                  // efectos: [retraso en s, nombre, volumen]
 ```
-- `shot(segundo, transición, zoom, L => {…}, efectos)`. El plano dura hasta el siguiente.
+- `shot(segundo, transición, zoom, L => {…}, efectos)`. El plano dura hasta el siguiente. Transición `D`: disolución real entre dos escenas (0,33 s); con la misma cámara en los dos planos, calculada desde `L.T`, una persona se convierte en otra (`achou`: el hijo en el padre 20 años antes, pedido por el usuario).
 - `wt('palabra', nº, después_de)` = segundo en que empieza esa palabra. Úsalo siempre: si cambia la voz, los cortes se recolocan solos.
 - `L`: `lt` segundos desde el corte · `k` 0→1 · `T` segundo absoluto · `d` duración.
 - `zoom`: `''`, `'slow'` (empuje suave), `'punch'` (golpe de entrada).

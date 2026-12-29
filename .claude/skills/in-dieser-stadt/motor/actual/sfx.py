@@ -824,6 +824,13 @@ def amb(dur, plan):
     return o / (np.abs(o).max() + 1e-9)
 def wav2(fn, arr):
     w = wave.open(fn, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1).T * 32767).astype('<i2').tobytes()); w.close()
+# --- ACHOU: efectos que faltaban ---
+LIB['air_blast'] = (lambda s, c: norm(lp(noise(1.4, s), 900) * np.clip(T(1.4) / .03, 0, 1) * np.exp(-T(1.4) * 2.4) + bp(noise(1.4, s + 1), 900, 5000) * np.exp(-T(1.4) * 5) * .5), .7)
+LIB['echo_soft'] = (lambda s, c: norm(seq([(bp(noise(.5, s + k), 300, 1800) * adsr(.5, .04, .35) * .55 ** k, k * .24) for k in range(4)], 1.4)), .3)
+LIB['r_brush'] = (lambda s, c: norm(seq([(bp(noise(.22, s + k), 1200, 6000) * np.sin(np.pi * T(.22) / .22), k * .19) for k in range(3)], .7)), .4)
+for _a, _b in [('door', 'door_open'), ('magic_shimmer', 'sparkle'), ('plate_clink', 'spoon')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
