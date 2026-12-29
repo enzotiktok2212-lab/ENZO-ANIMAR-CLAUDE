@@ -1,10 +1,10 @@
 # tutorial — LOG
 
-- [x] Análisis [x] Guion v3 (≈905 palabras, ≈3:30) [ ] Aprobación y voz [ ] Mejoras [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 (≈905 palabras, ≈3:30) [x] Aprobación y voz [ ] Mejoras [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 - 29-12-2026: referencia del usuario (7:06) analizada y guion v1 escrito. Espera aprobación y voz.
 - El guion se edita en `gen.py` (alemán, español y etiquetas juntos) y genera los `skript*.txt`. El texto de ElevenLabs va en un solo bloque.
-- Al aprobar: `nueva-pieza.sh` no acepta una carpeta que ya existe; mover estos archivos, crear la pieza y devolverlos.
+- 29-12-2026: voz recibida (4:01 en bruto, `audio/voz-original.m4a`): guion v3 aprobado.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026, sobre la v1: «todo tiene que ir junto» (un solo bloque para ElevenLabs, nunca en partes); conectores de causa; recortar y quitar lo que no aporta con la misma historia; cambiar escenas por otras más interesantes; **un momento que el espectador no se espere cada 30 s como mucho**; revisar el guion entero buscando que nadie se vaya.
