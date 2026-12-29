@@ -55,3 +55,6 @@
 - En imagen: la ropa interior no se ve nunca en Júlia, solo la etiqueta y el suelo marrón visto desde dentro. El suelo tiene que ser marrón desde el primer plano (pista sembrada). Dos sonidos de pedo distintos, hechos por nosotros.
 
 - v11 (29-12-2026): «quita lo que no sirve / resume de una buena manera». Fuera el trueno (tercer ruido seguido), «acabava o casamento», las cinco mil personas y repeticiones. Nuevo mini-gancho: «E o terceiro… era o furacão.» justo antes de la pedida.
+
+- v12 (29-12-2026): el usuario pide que la ropa interior sea el CIELO, que los vecinos se quejen a Júlia y revisar qué datos son flojos. Cielo marrón desde el segundo 12; se paga en la etiqueta («Branca? Todo mundo olhou pro céu»). Tres quejas: «chega de pastel!», «Respira, Júlia!», «Fala logo, Júlia!». Quitados por flojos: carrera de muñecos de nieve (13 s y no volvía a la historia) y la avenida-pasillo.
+- En imagen: el cielo es una tela marrón con costuras vista desde dentro, como una carpa; la etiqueta cuelga de él. Nunca se ve en Júlia. Sustituye a lo del suelo marrón.

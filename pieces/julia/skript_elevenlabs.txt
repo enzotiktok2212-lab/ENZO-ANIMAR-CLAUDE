@@ -2,17 +2,19 @@
 
 Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela come repolho… [shouting] corre, que é furacão!
 
-[normal voice][amused] A nossa floresta são os pelos, porque ali ela nunca se depila. Por isso, sempre tem cocô grudado nos galhos. [mischievously] A minha avó jura que é brigadeiro. Já comeu três.
+[normal voice][warmly] O nosso céu é a calcinha dela. [proud] Um marrom lindo.
 
-[normal voice][serious] Só que o pior é sexta-feira. Porque quinta tem pastel de dois reais. E aí vem… [shouting] o tsunami de diarreia! [amused] A minha avó atravessou a cidade boiando no sofá. De boca aberta.
+[normal voice][amused] E a floresta são os pelos, porque ali ela nunca se depila. Por isso, sempre tem cocô grudado nos galhos. [mischievously] A minha avó jura que é brigadeiro. Já comeu três.
+
+[normal voice][serious] Só que o pior é sexta-feira. Porque quinta tem pastel de dois reais. E aí vem… [shouting] o tsunami de diarreia! [amused] A minha avó atravessou a cidade boiando no sofá, gritando:
+[old female voice][shouting] “Júlia, chega de pastel!”
+[normal voice][deadpan] Por isso, engoliu metade.
 
 [whispers] E o cheiro… [amused] O turista que mais aguentou ficou quatro minutos. Ganhou uma estátua.
 
 [normal voice][cheerfully] Mas eu não sinto nada, porque nasci sem olfato. Eu sou o Zeca, e vendo prendedor de roupa. Todo dia acaba tudo! [confused] Só que ninguém aqui tem varal. Nunca entendi.
 
-[normal voice][amazed] De noite, ela passa talco. Por isso, neva! Aí os bonecos de neve apostam corrida até a geladeira, porque só cabe um. [amused] O campeão comemorou com um cafezinho. Derreteu.
-
-[normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade encolheu! A avenida virou corredor. [amused] E eu acordei na cama do vizinho. Abraçado com o padre.
+[normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade encolheu! [amused] Eu acordei na cama do vizinho. Abraçado com o padre. [shouting] “Respira, Júlia!”
 
 [normal voice][cheerfully] No restaurante, ela pediu só uma salada. A cidade inteira comemorou! [serious] Só que era de repolho. Com ovo.
 
@@ -26,7 +28,8 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][surprised] Foi aí que eu finalmente entendi os prendedores! Botei um em cada nariz. [mischievously] E cobrei o dobro.
 
-[normal voice][tense] O portão tremia. E a Júlia suava tanto que, aqui, começou a chover. [amused] Salgado. [tense] Até que ela falou:
+[normal voice][tense] O portão tremia. E a Júlia suava tanto que, aqui, começou a chover. [amused] Salgado. [tense] Até que a cidade inteira gritou:
+[shouting] “Fala logo, Júlia!”
 [young female voice][strained] “Sim!”
 
 [normal voice][happy] A gente conseguiu! [nervous] Só que a minha avó espirrou. [shouting] E soltou o portão!
@@ -37,7 +40,9 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, na costura. Tava escrito: “Calcinha branca. Lavar depois de usar.”
 
-[confused] Branca? O nosso chão sempre foi marrom.
+[confused] Branca?
+
+[slowly][nervous] Todo mundo olhou pro céu.
 
 [deadpan] Ela usa a mesma desde o Natal.
 
