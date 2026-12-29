@@ -2,7 +2,7 @@
 
 ## Guion
 - [ ] Mecánica conservada; situaciones, datos, nombres y ciudad propios
-- [ ] Sorpresa cada ≤15 s; sin relleno, preguntas ni llamadas a la acción
+- [ ] Sorpresa cada ≤10 s; sin relleno, preguntas ni llamadas a la acción
 - [ ] Traducción y versión de ElevenLabs con etiquetas en todo el texto
 
 ## Antes de los planos
