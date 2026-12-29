@@ -28,7 +28,7 @@ const pTrau = { headX: .42, lean: .14, zuck: .2, aLz: .03, aRz: .03, aLe: .2, aR
 const pBaeh = { lean: .2, headX: .12, headZ: .1, crouch: .24, zuck: 1, aLx: .7, aRx: .7, aLz: .5, aRz: .5, aLe: 1.8, aRe: 1.8, fL: 'kralle', fR: 'kralle' };
 // piel de la cara que se pone roja (material propio)
 for (const c of [theo, theoS, frieda, friedaL, friedaE, theoF]) { const m0 = new Map(); c.haut_ = []; c.head.traverse(o => { if (o.isMesh && !o.material.transparent && !o.userData.noOutline && o.material.color && Math.abs(o.material.color.getHex() - (c.spec.haut ?? 0)) < 0x101010) { if (!m0.has(o.material)) { const q = o.material.clone(); q.onBeforeCompile = o.material.onBeforeCompile; q.customProgramCacheKey = o.material.customProgramCacheKey; m0.set(o.material, q); c.haut_.push([q, q.color.clone()]); } o.material = m0.get(o.material); } }); }
-const ROTC = new THREE.Color(0xe8241c), rot_ = (c, k) => c.haut_?.forEach(([m, b]) => m.color.copy(b).lerp(ROTC, k * .8));
+const ROTC = new THREE.Color(0xe8241c), rot_ = (c, k) => c.haut_?.forEach(([m, b]) => { m.color.copy(b).lerp(ROTC, k * .8); m._gm?.color?.copy(m.color); });
 const LUZT = new THREE.PointLight(0xfff0c8, 0, 14, 1.4); scene.add(LUZT);
 NULL2.f = () => { for (const c of ALLE) if (c.haut_) rot_(c, 0); LUZT.intensity = 0; RAN = 0; for (const s of RAUCH) s.visible = false; STIER.userData.buck(0, 1, 0); };
 // Theo después: el mismo niño, un poco de luz por dentro y algo transparente
