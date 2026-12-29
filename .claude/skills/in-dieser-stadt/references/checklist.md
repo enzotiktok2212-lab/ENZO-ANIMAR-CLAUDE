@@ -2,7 +2,7 @@
 
 ## Guion
 - [ ] Mecánica conservada; situaciones, datos, nombres y ciudad propios
-- [ ] Sorpresa cada ≤15 s; sin relleno, preguntas ni llamadas a la acción
+- [ ] Sorpresa cada ≤10 s; sin relleno, preguntas ni llamadas a la acción
 - [ ] Traducción y versión de ElevenLabs con etiquetas en todo el texto
 
 ## Antes de los planos
@@ -33,6 +33,7 @@
 - [ ] Portadas en miniatura y recorte 3:4; letras legibles y con fuente y colores distintos a los últimos vídeos y entre sí
 - [ ] MP4 + 2 portadas + `tiktok.md` juntos; recordar que escuche la mezcla
 - [ ] Código, `LOG.md` y catálogo subidos; ningún MP4, referencia ni captura en el repo
+
 ## Aprendido en `morgen`
 - Mira la **tira de movimiento** de todos los planos (`node bewegung.mjs <carpeta> 1 N k/4 5`, en 4 partes), no solo fotos: así se vieron taquillas cruzando la cámara y transiciones en el corte equivocado.
 - La transición de `shot(t, tr)` es la del **final** de ese plano.

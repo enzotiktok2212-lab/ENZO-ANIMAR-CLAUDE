@@ -35,7 +35,6 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 ## 4. Reglas de escritura (del usuario)
 - Frases **cortas**, 3–10 palabras. Una idea por frase.
 - **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
-- **Una sorpresa, dato o chiste cada ≤15 s.** Haz la tabla segundo → sorpresa y mira si hay huecos.
 - **Una sorpresa cada ≤10 s** (petición del 29-12-2026, `gertrud`; antes eran 15): algo dramático, emotivo, gracioso o raro que no se vea venir. Compruébalo con números: marca cada una con «^» en `gen.py` y calcula los huecos (`pieces/gertrud/gen.py`).
 - **Algo que retenga cada 5–7 s** (petición, `pflicht`): sorpresa cada ≤9 s y, entre medias, un mini-gancho o una duda. `pieces/pflicht/gen.py` mide las dos cosas («^» sorpresa, «°» gancho).
 - **Mete al espectador dentro** en 3–5 momentos (petición, `pflicht`): «Stell dir die Wand neben deinem Bett vor», «Jetzt sitzt du auf diesem Stuhl». En afirmación, nunca como pregunta.

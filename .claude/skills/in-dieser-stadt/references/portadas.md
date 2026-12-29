@@ -35,9 +35,11 @@ Compruébalas en miniatura (~120 px de ancho) y en recorte 3:4.
 - Todo con su traducción al español debajo, y el texto de cada portada también.
 
 **Pedido en `pfeile`**: la cabeza del protagonista queda cerca del título (sin hueco vacío en medio), con el objeto repetido muchas veces a su alrededor y estelas de velocidad; puede pasar por debajo de las letras.
+
 ## Aprendido en `morgen` (28-12-2026)
 Dos personajes mirando a cámara y un número no explican nada: el usuario la rechazó («no da a entender de qué trata el vídeo»). La imagen tiene que mostrar **la acción y el conflicto**: quién quiere qué y quién se lo niega (él de rodillas con el girasol, ella de brazos cruzados), con algo que cuente la repetición o la regla (el montón de girasoles) y, si ayuda, un bocadillo con un icono. El texto completa la frase con las dos mitades del conflicto («412× GEFRAGT, NIE EIN JA!»).
 - Ningún rótulo del decorado detrás del texto de la portada: se oculta (en `gemeos`, el cartel de la barraca asomaba entre las dos líneas).
+
 ## Aprendido en `gemeos` (29-12-2026)
 Rechazadas «EU COMO LIMÃO, ELA SENTE!» (naranja + turquesa con doble borde) y «ELA AMA, EU FICO VERMELHO!» (rosa + crema): «malos su color y estilo, y que diga de qué trata y que tenga más saturación». Lo que se hizo (falta saber si le gustan):
 - **El texto dice la regla general** («MINHA GÊMEA SENTE TUDO!», «EU SINTO TUDO QUE ELA SENTE!»), no un ejemplo suelto; el ejemplo lo pone la imagen.
@@ -46,6 +48,7 @@ Rechazadas «EU COMO LIMÃO, ELA SENTE!» (naranja + turquesa con doble borde) y
 - **Saturación al componer**: `saturate(1.5) contrast(1.06)` en el fondo y `saturate(1.42) contrast(1.07)` en los personajes; cielo gris → degradado morado-rosa-naranja en modo `overlay`.
 - `SEM=1 ./capas.sh hoja.jpg` saca las portadas sin texto, para probar 6 fuentes y colores encima antes de elegir. `semLetras()` esconde los carteles del decorado. Los focos con sombra muy cerca de la cara dibujan anillos: `castShadow = false`.
 - **Aire arriba y abajo**: en `desafio` el usuario devolvió la primera portada porque el título empezaba en y≈250 y las cartas llegaban a y≈1850. Lo que se hizo después: título desde y≈380 y personajes con sus objetos hasta y≈1550 (los pies, hasta 1720), con techo y suelo visibles. Y quitar del fondo cualquier cartel que repita el título.
+
 ## Aprendido en `achou` (29-12-2026)
 Rechazadas «MEU PAI DISSE: É BRINCADEIRA!» (blanco + turquesa) y «A PORTA SÓ FECHA POR FORA!» (blanco + naranja): «no me gustan los colores de sus textos, lo ilustrado tiene que ser más bonito, más emotivo, o que diga de qué trata el vídeo, y el texto también». Lo que se hizo (falta saber si le gustan):
 - **Una imagen que emociona y cuenta el conflicto sin leer**: (1) corte de la puerta: fuera, el padre arrodillado y llorando; dentro, el niño riendo; las dos palmas en el mismo punto y en la pared el dibujo de los dos. (2) el padre, detrás, le tapa los ojos al niño que ríe, mientras él llora y el misil cae.
@@ -54,6 +57,7 @@ Rechazadas «MEU PAI DISSE: É BRINCADEIRA!» (blanco + turquesa) y «A PORTA S�
 - `./capa2.sh carpeta hoja.jpg` hace las dos a la vez (~1 min); `letras.mjs` prueba varias fuentes y colores sobre las portadas sin texto (`SEM=1`).
 - Lo hecho con `InstancedMesh` de colores (barba) desaparecía del recorte nítido: `maske()` quita `instanceColor`. La hierba y el suelo se ocultan en la pasada nítida (`SOFUNDO`). `noFundo(px, py, D)` coloca un objeto 3D en un punto de la pantalla; `sobe(dy, D)` sube la escena dy píxeles.
 - **Pelo con grano en la portada**: el relieve de `haarStil` se calcula por píxel y con focos fuertes sale a rayas. `haarGlatt()` (en `motor/modulos/tutorial/z_cover.js`) lo deja liso y sedoso; se llama dentro de `renderCover`, cuando el pelo ya está cargado.
+
 ## Letra que vale (corregido en `pflicht`, 29-12-2026)
 El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarillo, y blanco + rojo, los dos con reborde blanco y letras estiradas a lo alto («no me gusta su estilo ni color»). La receta, igual que en las portadas aprobadas de `platz`:
 - Línea 1 **blanca lisa**, línea 2 de **un solo color** sacado de la escena (verde lima de neón, dorado de bombilla…), con degradado corto.
@@ -63,4 +67,3 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 - **Otra letra Y otro sitio** (pedido en `tutorial`, 29-12-2026: «que la fuente sea algo diferente a las demás portadas y que esté ubicado en otra parte»). El título no va siempre arriba: puede ir **abajo**, en el suelo vacío bajo los pies (`y` 1345 y 1500, sin tapar a nadie), o **a un lado** («40 / JAHRE» enorme a la izquierda, protagonista a la derecha y la última palabra abajo). Esto manda sobre el punto 6 de arriba. Se sube el encuadre con `rect: { t: .11, b: .56 }` y el decorado necesita suelo hasta el borde inferior.
 - Fuentes nuevas en `motor/modulos/tutorial/fonts/`: `Changa` (Changa One, cuadrada) y `Alfa` (Alfa Slab One, con remates: solo para palabras de ≤9 letras, es ancha). `letra()` admite posición y alineación por línea.
 - **Contraste «todos / yo»** (`tutorial`): «ALLE: HUHN / ICH: DRACHE!»; el otro niño abraza su gallina y detrás de mí asoma el dragón. **El número, contado en la imagen**: 40 rayas de tiza en la pared (ocho grupos de cinco) para «40 JAHRE».
-- Fuentes gruesas y sencillas; cada portada, la suya. `letra()` en `motor/modulos/pflicht/z_cover.js`. Fuente nueva: `Passion` (Passion One).

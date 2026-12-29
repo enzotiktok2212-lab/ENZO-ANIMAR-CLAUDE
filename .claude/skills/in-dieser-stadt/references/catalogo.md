@@ -31,7 +31,6 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `walze` | 21-12 | Nunca puedes pararte: detrás rueda un rodillo de piedra más alto que las montañas | 171 |
 | `haare` | 22-12 | Cuanto más largo el pelo, más fuerte eres | 151 |
 | `schach` | 22-12 | El ajedrez es poder: el mejor de hoy contra el mejor de la historia | 156 |
-| `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
 | `pfeifer` | 22-12 | Si oyes fuerte el silbido, estás a salvo; si suena lejos, ya está a tu lado (El Silbón) | 105 |
 | `domaene` | 22-12 | Cada discusión se decide en una batalla de dominios (efectos de anime) | 110 |
 | `tresor` | 23-12 | Encierro este vídeo hasta finales de 2027 | 73 |
@@ -45,25 +44,24 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `wachstag` | 26-12 | Ciudad sobre la giganta Vanessa; el día de la cera (doble sentido, solo en la voz) | 113 |
 | `stern` | 26-12 | Si salvas una vida lo olvidas; solo lo recuerda el salvado | 122 |
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
+| `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
 | `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
-| `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
-| `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
-| `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
 | `sonnen` | 27-12 | Dos soles que crecen si alguien se mueve; son los faros de un camión y papá corre a salvarme | 81 |
-
 | `haelfte` | 27-12 | Mitad Minecraft, mitad Roblox: los dobles de cubos esperan en la línea; el perro lleva seis años sentado | 110 |
 | `kerzen` | 27-12 | Regalas tus años soplando velas; el gato le dio seis de sus siete vidas a Emil | 111 |
 | `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
 | `morgen` | 27-12 | La pregunté 412 veces; nunca dijo que no, solo «pregúntame mañana» (52 años de amor, olvido) | 132 |
-
-
-**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `gemeos` (de una referencia de gemelos, 142 s, 28-12: un gemelo siente todo lo que siente el otro; mismo giro que `estrela`, no publicar seguidos); `desafio` (de una referencia inglesa «truth or dare at 16», 155 s, 28-12, 60 fps: verdad o reto a los 16; el escondido es el propio protagonista); `achou` (de una referencia sin narrador de padre e hijo jugando a «peekaboo» mientras cae un misil, 120 s, 29-12: el padre convierte la sirena en un juego y la puerta del refugio solo cierra por fuera; triste, sin remate gracioso). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
+| `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
+| `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
+| `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
+
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 
-En marcha el 29-12-2026 en otros chats (no repetir): `gertrud`, `platz`, `tutorial`.
+**En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `gemeos` (de una referencia de gemelos, 142 s, 28-12: un gemelo siente todo lo que siente el otro; mismo giro que `estrela`, no publicar seguidos); `desafio` (de una referencia inglesa «truth or dare at 16», 155 s, 28-12, 60 fps: verdad o reto a los 16; el escondido es el propio protagonista); `achou` (de una referencia sin narrador de padre e hijo jugando a «peekaboo» mientras cae un misil, 120 s, 29-12: el padre convierte la sirena en un juego y la puerta del refugio solo cierra por fuera; triste, sin remate gracioso). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
+
 ## Todos los anteriores (noviembre y diciembre)
 
 | Vídeo | Gancho o tema | Dur. | RPM |

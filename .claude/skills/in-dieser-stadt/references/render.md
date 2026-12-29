@@ -37,6 +37,7 @@ Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mue
 
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.
 - **Cuántas sesiones**: pregunta o mira lo último que dijo. En `gertrud` (29-12) pidió **solo 3** («esta vez no necesito 7»): 4.000 fotogramas en unos 50 min. Si ya había más en marcha, se paran, se archivan y se aprovechan los trozos subidos.
+
 ## Lecciones de `platz` (29-12-2026)
 - `render2.mjs` se salta los fotogramas que ya existen: para probar un retoque usa cada vez una carpeta nueva (o `nach.sh`, que ya limpia lo suyo).
 - Al ayudar con el final del tramo de una hija, respeta sus cortes (A, A+101, A+202…); si no, los trozos se solapan y `partes.py` se queja.
