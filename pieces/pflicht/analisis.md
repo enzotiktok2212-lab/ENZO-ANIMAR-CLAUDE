@@ -33,7 +33,7 @@ Remate: mi carta dice lo mismo de la niña; hoy ella cumple dieciocho y hay una 
 | vecinos | abeto del alcalde: chiste largo que desviaba el final | Führerschein, kaputte Birne | dos chistes y el tejado oscuro |
 | golpes | «Genau so klopft Mama… seit ich klein bin» | dreimal, kein Zimmer, kicherte | la pared es la tuya; el golpe significa «Hab dich lieb» |
 | pistas | despensa (cuarta prueba seguida) | Socke, Daumen | tres pruebas |
-| coche | «wie früher», «Es klang wie ein Abschied» (lo explica) | jede einzelne Minute | la maleta lo enseña; «Merk dir diesen Satz» |
+| coche | «wie früher», «Es klang wie ein Abschied» (lo explica) | jede einzelne Minute | la maleta lo enseña; «Merk dir das» |
 | elección | «das Wort, das hier seit… keiner mehr gesagt hat» | Pflicht | «Jetzt sitzt du auf diesem Stuhl» |
 | final | cesta, padres, cartas gastadas, alcalde: cuatro explicaciones | Die Pflicht warst du | una carta de dos caras |
 
