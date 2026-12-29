@@ -24,6 +24,7 @@
 ## Planos
 - [x] `src/p/1_gancho.js` (1–36, 0–34 s) y `src/p/2_muehle.js` (37–71, 34–73,5 s): escritos y revisados una vez.
 - [x] `src/p/3_danach.js` (72–107) y `src/p/4_hochzeit.js` (108–134). `ordenq` limpio; `cruza` corregido (19 planos cogían con la mano contraria: en `greif`, 'R' es el lado +x del personaje).
-- Portadas: «WAS ER ISST, SCHMECKT SIE!» (Lucky, verde/rosa) y «ER SITZT DRAUF, SIE SCHREIT AUA!» (Anton, blanco/amarillo con borde frambuesa).
+- Portadas v2 (29-12-2026): el usuario rechazó las primeras («horribles, no se parecen en estructura a las anteriores»). Rehechas de cero en `src/cover/z_cover.js`: 1 «WAS ER ISST, SCHMECKT SIE!» (teatro del colegio: Frieda en el balcón con asco y Theo comiendo el pepinillo) y 2 «ICH FÜHLE, WAS SIE FÜHLT!» (molino con el rayo, los dos con el mismo susto). Finales: `node cover.mjs 0 2` y `node cover.mjs 1 2` en paralelo.
 - Mezcla: −13,7 LUFS, pico −2 dB, música (Numbers) a −24 LUFS.
 - Render repartido (4.200 fotogramas, 525 por tramo): hijas 1–7 = 0–3675, aquí 3675–4200. Ramas `claude/zwillinge-render-N`.
+- Retoque tras el render: las trenzas de Frieda atravesaban las mangas (P7, P8, P91–P94); ahora cuelgan por detrás (`zoepfe` en `src/elenco.js`). Rehechos solo los fotogramas 161–188 y 2806–2918; el resto del vídeo conserva la trenza anterior.

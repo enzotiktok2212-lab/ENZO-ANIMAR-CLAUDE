@@ -14,4 +14,4 @@ Schau es noch mal und achte auf Theos Klamotten. 👀🥒
 
 ## Portadas
 1. «WAS ER ISST, SCHMECKT SIE!» *(Lo que él come, ¡lo saborea ella!)*
-2. «ER SITZT DRAUF, SIE SCHREIT AUA!» *(Él se sienta encima, ¡ella grita «ay»!)*
+2. «ICH FÜHLE, WAS SIE FÜHLT!» *(¡Siento lo que ella siente!)*
