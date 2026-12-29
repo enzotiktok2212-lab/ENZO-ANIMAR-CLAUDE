@@ -58,7 +58,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
 
-Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
+Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mucho), `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 
 **En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `gemeos` (de una referencia de gemelos, 142 s, 28-12: un gemelo siente todo lo que siente el otro; mismo giro que `estrela`, no publicar seguidos); `desafio` (de una referencia inglesa «truth or dare at 16», 155 s, 28-12, 60 fps: verdad o reto a los 16; el escondido es el propio protagonista); `achou` (de una referencia sin narrador de padre e hijo jugando a «peekaboo» mientras cae un misil, 120 s, 29-12: el padre convierte la sirena en un juego y la puerta del refugio solo cierra por fuera; triste, sin remate gracioso). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
 
