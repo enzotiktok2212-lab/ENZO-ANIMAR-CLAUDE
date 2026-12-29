@@ -53,3 +53,5 @@
 
 - v10 (29-12-2026): el usuario pide pedos y sus ruidos, ropa interior sucia, sudor y que la ciudad se encoja. Entran: dos pedos con sonido (piiii/móvil, prrrr/silla), ciudad encogida (avenida = pasillo), sudor = lluvia salada, y en la etiqueta «Calcinha branca… O nosso chão sempre foi marrom». Fuera el globo del alcalde.
 - En imagen: la ropa interior no se ve nunca en Júlia, solo la etiqueta y el suelo marrón visto desde dentro. El suelo tiene que ser marrón desde el primer plano (pista sembrada). Dos sonidos de pedo distintos, hechos por nosotros.
+
+- v11 (29-12-2026): «quita lo que no sirve / resume de una buena manera». Fuera el trueno (tercer ruido seguido), «acabava o casamento», las cinco mil personas y repeticiones. Nuevo mini-gancho: «E o terceiro… era o furacão.» justo antes de la pedida.

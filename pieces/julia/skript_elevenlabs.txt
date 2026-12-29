@@ -10,37 +10,32 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][cheerfully] Mas eu não sinto nada, porque nasci sem olfato. Eu sou o Zeca, e vendo prendedor de roupa. Todo dia acaba tudo! [confused] Só que ninguém aqui tem varal. Nunca entendi.
 
-[normal voice][amazed] De noite, ela passa talco. Por isso, neva! Aí os bonecos de neve apostam corrida até a geladeira da padaria, porque só cabe um. [amused] Ontem, o campeão comemorou com um cafezinho. Derreteu.
+[normal voice][amazed] De noite, ela passa talco. Por isso, neva! Aí os bonecos de neve apostam corrida até a geladeira, porque só cabe um. [amused] O campeão comemorou com um cafezinho. Derreteu.
 
 [normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade encolheu! A avenida virou corredor. [amused] E eu acordei na cama do vizinho. Abraçado com o padre.
 
 [normal voice][cheerfully] No restaurante, ela pediu só uma salada. A cidade inteira comemorou! [serious] Só que era de repolho. Com ovo.
 
-[normal voice][nervous] Primeiro, escapou um fininho. Piiii! [amused] O João atendeu o celular. [nervous] Depois, escapou um grosso. Prrrr! [amused] Ela arrastou a cadeira.
+[normal voice][nervous] Primeiro, escapou um fininho. Piiii! [amused] O João atendeu o celular. [nervous] Depois, escapou um grosso. Prrrr! [amused] Ela arrastou a cadeira. [tense] E o terceiro… era o furacão.
 
-[normal voice][tense] Só que aí a barriga dela roncou tão alto que o João perguntou:
-[warm deep male voice][confused] “Isso foi trovão?”
-[young female voice][nervous] “Foi.”
-[normal voice][deadpan] Não tinha uma nuvem no céu.
+[normal voice][whispers] Só que, bem nessa hora, o João se ajoelhou. Com uma aliança. O restaurante inteiro ficou em silêncio.
 
-[normal voice][whispers] E aí o João se ajoelhou. E tirou uma aliança. O restaurante inteiro ficou em silêncio.
-
-[normal voice][urgent] Se o furacão saísse agora, acabava o casamento! Então a cidade inteira correu pra segurar o portão. Só que o prefeito desmaiou. O padre desmaiou. Porque ninguém aguentava o cheiro. E todo mundo olhou pra mim.
+[normal voice][urgent] Então a cidade correu pra segurar o portão! O prefeito desmaiou. O padre desmaiou. Porque ninguém aguentava o cheiro. E todo mundo olhou pra mim.
 
 [confused] “Que cheiro?”
 
 [normal voice][surprised] Foi aí que eu finalmente entendi os prendedores! Botei um em cada nariz. [mischievously] E cobrei o dobro.
 
-[normal voice][tense] Cinco mil pessoas empurrando. O portão tremendo. E a Júlia suava tanto que, aqui, começou a chover. [amused] Salgado. [tense] Aí ela respirou fundo e falou:
+[normal voice][tense] O portão tremia. E a Júlia suava tanto que, aqui, começou a chover. [amused] Salgado. [tense] Até que ela falou:
 [young female voice][strained] “Sim!”
 
-[normal voice][whispers] Ninguém ouviu nada. [happy] A gente conseguiu! [nervous] Só que a minha avó espirrou. [shouting] E soltou o portão!
+[normal voice][happy] A gente conseguiu! [nervous] Só que a minha avó espirrou. [shouting] E soltou o portão!
 
 [normal voice][excited] Bem nessa hora, o garçom abriu o champanhe. [shouting] Pou! [amazed] Um barulho cobriu o outro! [nervous] Só que ninguém lembrou da vela.
 
 [shouting] Fuuum! [amused] A vela virou um maçarico. E o João ficou sem sobrancelha. [mischievously] Ele falou que era o fogo da paixão.
 
-[normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, escondida na costura. Tava escrito: “Calcinha branca. Lavar depois de usar.”
+[normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, na costura. Tava escrito: “Calcinha branca. Lavar depois de usar.”
 
 [confused] Branca? O nosso chão sempre foi marrom.
 
