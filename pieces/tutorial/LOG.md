@@ -22,3 +22,5 @@
 5. **Pistas sembradas en imagen**: tenedor en el bolsillo del abuelo, frase tapada en el escudo, el caballero mira al abuelo, el rey despierta de una pesadilla. Se entienden al volver a ver el vídeo.
 6. **Fuego y chispas sólidos** de dibujos, sin halos: nítidos en móvil.
 7. **La hora se mueve en pantalla**: cronómetro «3:00 → 40 JAHRE» y contador de intentos («NR. 17», «8.000 ×») siempre en alemán.
+
+- **Corrección del usuario (29-12):** «los primeros segundos tienen que ilustrar de qué va a tratar el vídeo». Gancho rehecho: 0 s letrero TUTORIAL entero + niño bajando con espada; 2,2 s niño contra gallina con «TUTORIAL»; 3 s medalla y 3:00; 3,8 s Oskar ante el caballero gigante (3:00); 4,4 s Oskar huye del dragón y el reloj salta a 40 JAHRE. Se entiende sin sonido.
