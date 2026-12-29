@@ -50,7 +50,8 @@ const KLEMMB = ding((() => { const g = G(null); teil(g, 1.3, 1.7, .08, HO(0x8a5a
 const FERNL = ding((() => { const g = G(null); dreh(g, [[0, 0], [.16, 0], [.18, .1], [.18, .9], [.3, 1.2], [.32, 1.45], [0, 1.45]], lack(0x23262e, .3, .4), 0, 0, 0, 22); dreh(g, [[0, 1.46], [.28, 1.46]], lack(0xfffbe0, .1, 0, { emissive: 0xfff0c0, emissiveIntensity: 3 }), 0, 0, 0, 22); g.name = 'Lampe'; return g; })());
 // letrero propio para dos momentos: «DEIN GEHEIMNIS» y el que delataría a la familia
 const eigen = (L, col) => { if (!GA) return null; const s = schild(GA.g, L, col, 0, 0, 0, 0, 11.6, 4.3); s.g.visible = false; return s; }; const SDEIN = eigen(['DEIN', 'GEHEIMNIS'], 'rosa'), SWAND = eigen(['IN UNSERER WAND', 'WOHNT JEMAND'], 'rot');
-const aufDach = (s, k = 1) => { const F = GA.S.FELIX; F.g.visible = false; s.g.visible = true; s.g.position.copy(F.g.position); s.an(k); };
+const frei = () => { for (const k of ['WERBUNG', 'FÜHRERSCHEIN']) { GA.S[k].g.visible = false; GA.S[k].P.visible = false; } }; // quita el letrero del vecino que tapa el nuestro
+const aufDach = (s, k = 1) => { frei(); const F = GA.S.FELIX; F.g.visible = false; s.g.visible = true; s.g.position.copy(F.g.position); s.an(k); };
 const dingNull = () => { for (const s of [SDEIN, SWAND]) if (s) s.g.visible = false; if (KOFA.userData.D) KOFA.userData.D.rotation.x = -1.92; };
 // ---------- poses de escena ----------
 const spieler = (c, L, KK, o = {}) => sitz(c, { x: 0, y: 1.98, z: -.75, ry: PI, ...(o.p ?? {}) }, L, KK, o), meister = (L, KK = 'ruhe', o = {}) => { sitz(leiter, { x: 0, y: 2.0, z: -8.9, ry: 0, ...(o.p ?? {}) }, L, KK, o); if (o.maos !== 0) { greif(leiter, 'L', V(-1.9, 3.15, -6.6), { f: 'flach' }); greif(leiter, 'R', V(1.9, 3.15, -6.6), { f: 'flach' }); } };
@@ -69,3 +70,4 @@ const PZ = -69.6;
 const traegt = (c, k = 1.05, wieg = 0, L = null) => { const w = L ? .06 * Math.sin(L.T * 2.6) * wieg : 0, a = B3(c, -.05 + w, .42, 1.08); show(BABY, a.x, a.y, a.z, c.root.rotation.y, k * (c.spec.scale ?? 1)); BABY.rotation.z = -.5 + w; greif(c, 'L', B3(c, -.5, .12, 1.5), { f: 'flach' }); greif(c, 'R', B3(c, .55, .2, 1.45), { f: 'flach' }); };
 const erinn = (k = .5) => { erin(k); SATU = 1.02; };
 const kniet = (c, x, z, ry, L, KK, o = {}) => { const s = c.spec.scale ?? 1; spielt(c, L, KK, { bahn: () => ({ x, y: -1.02 * s, z, ry, rx: 0, rz: 0 }), ...o }); knie(c, 1); return c; };
+const PFL = ding((() => { const g = G(null); teil(g, .62, .22, .05, stoff(0xf2b98c), 0, 0, 0, { r: .024, m: 3 }); teil(g, .22, .2, .03, stoff(0xffffff), 0, 0, .03, { r: .01 }); g.name = 'Pflaster'; return g; })());
