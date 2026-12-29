@@ -12,13 +12,13 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][amazed] De noite, ela passa talco. Por isso, neva! Aí os bonecos de neve apostam corrida até a geladeira da padaria, porque só cabe um. [amused] Ontem, o campeão comemorou com um cafezinho. Derreteu.
 
-[normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade foi espremida! [amused] Eu acordei na cama do vizinho. Abraçado com o padre.
+[normal voice][nervous] Só que, no sábado, ela foi jantar com o João. E, pra parecer mais magra, encolheu a barriga. Por isso, a cidade encolheu! A avenida virou corredor. [amused] E eu acordei na cama do vizinho. Abraçado com o padre.
 
 [normal voice][cheerfully] No restaurante, ela pediu só uma salada. A cidade inteira comemorou! [serious] Só que era de repolho. Com ovo.
 
-[normal voice][urgent] Aí tocou a sirene. O prefeito fugiu de balão. [amused] O vento trouxe ele de volta. Sem a peruca.
+[normal voice][nervous] Primeiro, escapou um fininho. Piiii! [amused] O João atendeu o celular. [nervous] Depois, escapou um grosso. Prrrr! [amused] Ela arrastou a cadeira.
 
-[normal voice][tense] E a barriga dela roncou tão alto que o João perguntou:
+[normal voice][tense] Só que aí a barriga dela roncou tão alto que o João perguntou:
 [warm deep male voice][confused] “Isso foi trovão?”
 [young female voice][nervous] “Foi.”
 [normal voice][deadpan] Não tinha uma nuvem no céu.
@@ -31,7 +31,7 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [normal voice][surprised] Foi aí que eu finalmente entendi os prendedores! Botei um em cada nariz. [mischievously] E cobrei o dobro.
 
-[normal voice][tense] Cinco mil pessoas empurrando. O portão tremendo. A Júlia suando. E ela falou:
+[normal voice][tense] Cinco mil pessoas empurrando. O portão tremendo. E a Júlia suava tanto que, aqui, começou a chover. [amused] Salgado. [tense] Aí ela respirou fundo e falou:
 [young female voice][strained] “Sim!”
 
 [normal voice][whispers] Ninguém ouviu nada. [happy] A gente conseguiu! [nervous] Só que a minha avó espirrou. [shouting] E soltou o portão!
@@ -40,9 +40,11 @@ Quando ela senta, é noite. Quando ela come pimenta, é verão. E quando ela com
 
 [shouting] Fuuum! [amused] A vela virou um maçarico. E o João ficou sem sobrancelha. [mischievously] Ele falou que era o fogo da paixão.
 
-[normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, escondida na costura da calça. Tava escrito: “Lavar depois de usar.”
+[normal voice][curious] Na festa, a minha avó achou uma etiqueta gigante, escondida na costura. Tava escrito: “Calcinha branca. Lavar depois de usar.”
 
-[deadpan] Ela usa essa calça desde o Natal.
+[confused] Branca? O nosso chão sempre foi marrom.
+
+[deadpan] Ela usa a mesma desde o Natal.
 
 [normal voice][nervous] E foi aí que, lá de cima, veio um barulho de água.
 
