@@ -49,3 +49,6 @@ Ideas propias que cierran círculo: la gallina de la plaza (también soñó) cor
 
 ## Cuidado
 Las derrotas son «me pilló» y despertar en la colchoneta: sin muerte explícita, sangre ni cuerpos. Fuego del dragón al rey: humo en la corona, cómico. Diseño propio de caballero, dragón y rey (nada de los de la referencia). No repetir la academia de `prozent` ni el castillo de `pfeile`.
+
+## Guion v2 (29-12-2026): cambios frente a la tabla de arriba
+Fuera: la frase de la profesora, el «¿por qué te tienen miedo?», «So umarmt keiner». Nuevo: Manfred se hace amigo (ala) y es él quien espera detrás del rey; tenedorcito grabado en la pared = Opa estuvo allí antes; la letra pequeña del cartel se anuncia a mitad y se revela en el ataque. Sorpresa cada ≤12,4 s (lista con segundos: `python3 gen.py`).

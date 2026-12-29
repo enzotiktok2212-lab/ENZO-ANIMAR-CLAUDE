@@ -1,105 +1,89 @@
-# una sola fuente: (etiquetas ElevenLabs, alemán, español) → skript.txt, skript_es.txt, skript_elevenlabs.txt
+# fuente única del guion v2: (voz, etiqueta, alemán, español, *sorpresa opcional*) → skript.txt, skript_es.txt, skript_elevenlabs.txt
 import re
-N=''; O='[old male voice] '; F='[female voice] '; K='[deep male voice] '; J='[young boy voice] '
-T=[
-[(N,'[excited]','In dieser Stadt bekommt jedes Kind zum neunten Geburtstag ein Tutorial. Es dauert drei Minuten.','En esta ciudad, cada niño recibe un tutorial al cumplir nueve años. Dura tres minutos.'),
- (N,'[serious]','Meins dauerte vierzig Jahre.','El mío duró cuarenta años.')],
-[(N,'[amused]','Der Kleine mit den zitternden Knien, das bin ich, Oskar.','El pequeño al que le tiemblan las rodillas soy yo, Oskar.'),
- (N,'[normal voice]','Dabei ist es ganz einfach: Du rutschst runter, besiegst ein Huhn und kriegst eine Medaille.','Y eso que es muy fácil: bajas por el tobogán, vences a una gallina y te dan una medalla.')],
-[(N,'[warmly]','Nur mein Opa war mitgekommen. Ihm gehört die Pommesbude am Marktplatz.','Solo había venido mi abuelo. Es el dueño del puesto de patatas fritas de la plaza.')],
-[(O,'[warmly]','„Drei Minuten, Oskar. Dann sind deine Pommes noch warm. Und denk dran: links, rechts, links.“','«Tres minutos, Oskar. Tus patatas seguirán calientes. Y recuerda: izquierda, derecha, izquierda.»')],
-[(N,'[amused]','Das sagt er sonst nur an der Ampel.','Eso normalmente solo lo dice en el semáforo.'),
- (N,'[sad]','Es war das Letzte, was ich vierzig Jahre lang von ihm hörte.','Fue lo último que le oí decir en cuarenta años.')],
-[(N,'[tense]','Denn mitten in der Kurve brach die Rutsche durch. Und ich fiel am Huhn vorbei. Neun Stockwerke tiefer.','Porque en plena curva el tobogán se partió. Y pasé de largo a la gallina. Nueve pisos más abajo.')],
-[(N,'[curious]','Auf meinem Schild stand: Besiege ein Huhn. Null von eins. Also suchte ich ein Huhn.','En mi cartel ponía: «Vence a una gallina. Cero de uno.» Así que busqué una gallina.'),
- (N,'[nervous]','Ich fand aber nur eine Feder. Sie war größer als ich.','Pero solo encontré una pluma. Era más grande que yo.'),
- (N,'[whispers]','Sie steckte auf einem Helm. Und der Helm stand auf.','Estaba clavada en un casco. Y el casco se levantó.')],
-[(N,'[deadpan]','Das war kein Huhn.','Eso no era una gallina.')],
-[(N,'[excited]','Ein Schlag, und ich wachte wieder auf. Gleiche Matte, gleicher Ritter, gleiches blödes Schild.','Un golpe, y volví a despertar. La misma colchoneta, el mismo caballero, el mismo cartel tonto.'),
- (N,'[serious]','Mein Körper fing jedes Mal neu an. Nur mein Kopf vergaß nichts.','Mi cuerpo empezaba de cero cada vez. Solo mi cabeza no olvidaba nada.')],
-[(N,'[curious]','Beim siebzehnten Mal fiel mir etwas auf. Er schlug immer gleich zu. Links. Rechts. Links.','A la decimoséptima vez noté algo. Siempre golpeaba igual. Izquierda. Derecha. Izquierda.'),
- (N,'[amazed]','Wie an der Ampel.','Como en el semáforo.')],
-[(N,'[proudly]','Nach einem Jahr lag er endlich am Boden.','Al cabo de un año por fin estaba en el suelo.'),
- (N,'[deadpan]','Ich schaute auf mein Schild. Null von eins. Er zählte nicht.','Miré mi cartel. Cero de uno. Él no contaba.')],
-[(N,'[mysteriously]','Zwei Stockwerke höher wohnte Manfred, der Drache.','Dos pisos más arriba vivía Manfred, el dragón.'),
- (N,'[deadpan]','Er erwischte mich achttausendmal.','Me pilló ocho mil veces.')],
-[(N,'[mischievously]','Aber kurz bevor er Feuer spuckte, bekam er immer Schluckauf. [hiccups] Hick. Hick. Hick. [shouting] Dann brannte alles!','Pero justo antes de escupir fuego siempre le entraba hipo. Hip. Hip. Hip. ¡Y entonces ardía todo!')],
-[(N,'[curious]','Dabei waren die Monster da unten nur Kopien. Aber alles, was eine Kopie erlebt, träumt das echte Monster. So stand es ganz klein auf meinem Schild.','Y eso que los monstruos de allí abajo solo eran copias. Pero todo lo que vive una copia, lo sueña el monstruo de verdad. Lo ponía muy pequeñito en mi cartel.')],
-[(N,'[mischievously]','Nach zwanzig Jahren liefen die ersten vor mir weg.','A los veinte años, los primeros empezaron a huir de mí.')],
-[(N,'[tense]','Und an der letzten Treppe wartete der Schattenkönig. Er kannte jeden Trick. Also ließ ich einfach mein Schwert fallen.','Y en la última escalera esperaba el Rey de las Sombras. Se sabía todos los trucos. Así que simplemente dejé caer mi espada.'),
- (N,'[whispers]','Er schaute dem Schwert hinterher. Ich nicht.','Él siguió la espada con la mirada. Yo no.')],
-[(K,'[exhausted]','„Was bist du?“','«¿Qué eres?»')],
-[(J,'[calm]','„Neun.“','«Nueve años.»')],
-[(N,'[softly]','Nach vierzig Jahren machte ich die letzte Tür auf. Gras. Sonne. Und mittendrin saß es. Das Huhn.','Cuarenta años después abrí la última puerta. Hierba. Sol. Y allí en medio estaba. La gallina.'),
- (N,'[emotional]','Ich habe es nicht besiegt. Ich habe es umarmt. Eins von eins.','No la vencí. La abracé. Uno de uno.')],
-[(N,'[amazed]','Oben fiel gerade das letzte Sandkorn. Drei Minuten.','Arriba caía justo el último grano de arena. Tres minutos.')],
-[(O,'[warmly]','„Na, wie war das Huhn?“','«¿Y qué tal la gallina?»')],
-[(N,'[emotional]','Ich hatte vergessen, wie seine Stimme klingt. Deshalb hielt ich ihn einfach fest.','Había olvidado cómo sonaba su voz. Por eso simplemente lo abracé fuerte.'),
- (N,'[whispers]','Die Pommes waren noch warm.','Las patatas seguían calientes.')],
-[(N,'[deadpan]','Am nächsten Tag war meine ganze Kraft weg. Ich bekam nicht mal das Gurkenglas auf.','Al día siguiente toda mi fuerza había desaparecido. No podía abrir ni el tarro de pepinillos.'),
- (N,'[mischievously]','Aber mein Kopf war immer noch neunundvierzig.','Pero mi cabeza seguía teniendo cuarenta y nueve años.')],
-[(N,'[normal voice]','Das merkte zuerst Frau Stahl, unsere Sportlehrerin. Früher die beste Ritterin der Stadt.','La primera en notarlo fue la señora Stahl, nuestra profesora de gimnasia. Antes, la mejor caballera de la ciudad.')],
-[(F,'[confident]','„Wer mir die Mütze klaut, hat keine Hausaufgaben!“','«¡Quien me robe la gorra no tiene deberes!»')],
-[(N,'[tense]','Alle rannten los. Ich schaute auf ihre Füße. Linke Ferse hoch.','Todos echaron a correr. Yo le miré los pies. Talón izquierdo arriba.')],
-[(J,'[innocently]','„Suchen Sie die hier?“','«¿Busca esta?»')],
-[(N,'[deadpan]','Hausaufgaben gab es trotzdem. Denn bei uns kommt abends dein stärkster Gegner vom Tag zurück. Als Kopie.','Deberes hubo igualmente. Porque aquí, por la noche, vuelve tu rival más fuerte del día. En copia.'),
- (N,'[amused]','Und die wollte ihre Mütze wiederhaben.','Y esa quería recuperar su gorra.')],
-[(N,'[serious]','Drei Jahre später flog plötzlich das Stadttor auf. Hunderte Monster. Und diesmal die echten.','Tres años después, la puerta de la ciudad se abrió de golpe. Cientos de monstruos. Y esta vez, los de verdad.'),
- (N,'[tense]','Alle rannten weg. Nur Opa stellte sich vor mich. Mit der Pommeszange.','Todos huyeron. Solo el abuelo se puso delante de mí. Con las pinzas de las patatas.')],
-[(O,'[scared]','„Hinter mich, Junge.“','«Detrás de mí, chico.»')],
-[(N,'[softly]','Seine Hand zitterte. Also schob ich ihn ganz sanft zur Seite.','Le temblaba la mano. Así que lo aparté con mucho cuidado.')],
-[(J,'[calm]','„Drei Minuten, Opa. Dann bin ich wieder da.“','«Tres minutos, abuelo. Y vuelvo.»')],
-[(N,'[tense]','Da landete ein Drache auf dem Rathaus. Alle hörten nur das Brüllen. [whispers] Ich hörte: [hiccups] Hick.','Entonces un dragón aterrizó sobre el ayuntamiento. Todos oían solo el rugido. Yo oí: hip.')],
-[(J,'[surprised]','„Manfred?“','«¿Manfred?»')],
-[(N,'[amused]','Ich ging einen Schritt vor. Er ging zwei zurück.','Di un paso adelante. Él dio dos atrás.')],
-[(N,'[amazed]','Und plötzlich fiel mir das Kleingedruckte ein. Alles, was die Kopien erleben, träumen die echten.','Y de repente me acordé de la letra pequeña. Todo lo que viven las copias, lo sueñan los de verdad.'),
- (N,'[mischievously]','Die ganze Armee hatte also vierzig Jahre Albträume gehabt. In drei Minuten. Von mir.','O sea que todo el ejército había tenido cuarenta años de pesadillas. En tres minutos. Conmigo.')],
-[(N,'[amused]','Der Ritter legte sein Schwert hin und ging auf Zehenspitzen rückwärts. Die letzte Reihe rannte zuerst.','El caballero dejó su espada en el suelo y se fue hacia atrás de puntillas. La última fila fue la primera en correr.'),
- (N,'[warmly]','Nur ein Huhn lief nicht weg. Es lief direkt in meine Arme.','Solo una gallina no huyó. Corrió directa a mis brazos.')],
-[(O,'[confused]','„Oskar, warum haben die Angst vor dir?“','«Oskar, ¿por qué te tienen miedo?»')],
-[(J,'[innocently]','„Keine Ahnung, Opa.“','«Ni idea, abuelo.»')],
-[(N,'[serious]','Dann wurde es dunkel. Der echte Schattenkönig.','Entonces se hizo de noche. El Rey de las Sombras de verdad.')],
-[(K,'[menacing]','„Hier oben wachst du nicht wieder auf.“','«Aquí arriba no vuelves a despertar.»')],
-[(N,'[nervous]','Diesmal hatte ich nur einen Versuch. Und er kannte mich aus seinen Träumen.','Esta vez solo tenía un intento. Y él me conocía de sus sueños.'),
- (N,'[tense]','Links. Rechts. Links. Er schlug genau dahin, wo ich immer hinspringe. [whispers] Also blieb ich stehen.','Izquierda. Derecha. Izquierda. Golpeó justo donde yo siempre salto. Así que me quedé quieto.')],
-[(N,'[calm]','Dann ließ ich mein Schwert fallen.','Entonces dejé caer mi espada.')],
-[(K,'[laughing]','„Den Trick kenne ich!“','«¡Ese truco ya me lo sé!»')],
-[(N,'[mischievously]','Also schaute er nicht hin. Und sah nicht, wo es landete. Auf Manfreds Schwanz.','Así que no miró. Y no vio dónde cayó. En la cola de Manfred.')],
-[(N,'[hiccups]','Hick.','Hip.')],
-[(K,'[nervous]','„Nein.“','«No.»')],
-[(N,'[hiccups]','Hick.','Hip.')],
-[(K,'[panicked]','„Nein, nein, nein!“','«¡No, no, no!»')],
-[(N,'[hiccups]','Hick.','Hip.')],
-[(N,'[amused]','Danach rauchte sogar seine Krone.','Después le echaba humo hasta la corona.')],
-[(K,'[exhausted]','„Du lässt mich leben?“','«¿Me dejas vivir?»')],
-[(J,'[calm]','„Klar. Ich hab Opa drei Minuten versprochen.“','«Claro. Le prometí al abuelo tres minutos.»')],
-[(N,'[relieved]','Und die ganze Armee zog ab. Geschafft!','Y todo el ejército se marchó. ¡Conseguido!'),
- (N,'[nervous]','Doch dann ging die Sonne unter. Und mir fielen die Hausaufgaben ein.','Pero entonces se puso el sol. Y me acordé de los deberes.')],
-[(J,'[panicked]','„Nein. Nein, nein, nein!“','«No. ¡No, no, no!»')],
-[(N,'[tense]','Vor mir stand der Schattenkönig als Kopie. Dauer: drei Minuten.','Delante de mí estaba la copia del Rey de las Sombras. Duración: tres minutos.')],
-[(J,'[shouting]','„Das stand da letztes Mal auch!“','«¡Eso ponía también la última vez!»')],
-[(N,'[amused]','Er sah mich an, seufzte und setzte sich hin.','Me miró, suspiró y se sentó.')],
-[(K,'[tired]','„Ich geb auf. Geh schon. Deine Pommes werden kalt.“','«Me rindo. Anda, vete. Se te enfrían las patatas.»')],
-[(N,'[softly]','Opa hatte auf mich gewartet.','El abuelo me había esperado.')],
-[(O,'[softly]','„Damals im Tutorial. Das waren keine drei Minuten, oder?“','«Aquella vez, en el tutorial. No fueron tres minutos, ¿verdad?»')],
-[(J,'[surprised]','„Woher weißt du das?“','«¿Cómo lo sabes?»')],
-[(O,'[emotional]','„So umarmt keiner nach drei Minuten.“','«Nadie abraza así después de tres minutos.»')],
-[(N,'[sad]','Die Pommes waren längst kalt.','Las patatas ya estaban frías hacía rato.')],
-[(J,'[softly]','„Bleibst du noch kurz sitzen?“','«¿Te quedas un ratito más?»')],
-[(O,'[warmly]','„Wie lange?“','«¿Cuánto?»')],
-[(J,'[softly]','„Drei Minuten.“','«Tres minutos.»')],
-[(N,'[emotional]','Und ich hoffte so sehr, dass sie wieder vierzig Jahre dauern.','Y deseé con todas mis fuerzas que volvieran a durar cuarenta años.')],
+N=''; O='[old man] '; K='[deep voice] '; J='[boy voice] '
+L=[
+(N,'[excited]','In dieser Stadt bekommt jedes Kind zum neunten Geburtstag ein Tutorial. Es dauert drei Minuten.','En esta ciudad, cada niño recibe un tutorial al cumplir nueve años. Dura tres minutos.'),
+(N,'[serious]','Meins dauerte vierzig Jahre.','El mío duró cuarenta años.','40 años'),
+(N,'[amused]','Dabei ist es babyleicht: Du rutschst runter, besiegst ein Huhn und kriegst eine Medaille.','Y eso que es facilísimo: bajas por el tobogán, vences a una gallina y te dan una medalla.','una gallina'),
+(N,'','Weil ich trotzdem Angst hatte, kaufte Opa mir Pommes.','Como aun así tenía miedo, el abuelo me compró patatas fritas.'),
+(O,'[warmly]','„Drei Minuten, Oskar. Dann sind die noch warm. Und denk dran: links, rechts, links.“','«Tres minutos, Oskar. Seguirán calientes. Y recuerda: izquierda, derecha, izquierda.»'),
+(N,'[amused]','Das sagt er sonst nur an der Ampel.','Eso normalmente solo lo dice en el semáforo.'),
+(N,'[tense]','Also rutschte ich los. Doch mitten in der Kurve brach die Rutsche durch, und ich fiel am Huhn vorbei. Neun Stockwerke tiefer.','Así que me lancé. Pero en plena curva el tobogán se partió y pasé de largo a la gallina. Nueve pisos más abajo.','el tobogán se rompe'),
+(N,'','Auf meinem Schild stand: Besiege ein Huhn. Aber ich fand nur eine Feder, und die war größer als ich.','En mi cartel ponía: «Vence a una gallina». Pero solo encontré una pluma, y era más grande que yo.'),
+(N,'[whispers]','Denn sie steckte auf einem Helm. Und der Helm stand auf.','Porque estaba clavada en un casco. Y el casco se levantó.','el casco se levanta'),
+(N,'[serious]','Ein Schlag, und alles fing von vorne an. Nur mein Kopf vergaß nichts.','Un golpe, y todo empezaba de cero. Solo mi cabeza no olvidaba nada.'),
+(N,'[amazed]','Deshalb merkte ich beim siebzehnten Mal: Er schlägt immer links, rechts, links. Wie an der Ampel!','Por eso, a la decimoséptima vez, me di cuenta: siempre golpea izquierda, derecha, izquierda. ¡Como en el semáforo!','el consejo del semáforo funciona'),
+(N,'[deadpan]','Nach einem Jahr besiegte ich ihn. Aber er zählte nicht, weil er kein Huhn war.','Al cabo de un año lo vencí. Pero no contaba, porque no era una gallina.'),
+(N,'[mysteriously]','Und hinter ihm hatte jemand eine kleine Pommesgabel in die Wand geritzt. Hier unten?','Y detrás de él alguien había grabado en la pared un tenedorcito de patatas fritas. ¿Aquí abajo?','MISTERIO: el tenedor en la pared'),
+(N,'[normal voice]','Weiter oben wohnte Manfred, der Drache. Er erwischte mich achttausendmal, bis ich es hörte: Bevor er Feuer spuckt, bekommt er Schluckauf.','Más arriba vivía Manfred, el dragón. Me pilló ocho mil veces, hasta que lo oí: antes de escupir fuego le entra hipo.'),
+(N,'[hiccups]','Hick. Hick. Hick. [shouting] Wusch!','Hip. Hip. Hip. ¡Fuuush!','dragón con hipo'),
+(N,'[sad]','Doch nach zwanzig Jahren wusste ich nicht mehr, wie Opas Stimme klingt. Deshalb saß ich vor Manfred und weinte.','Pero a los veinte años ya no recordaba cómo sonaba la voz del abuelo. Por eso me senté delante de Manfred y lloré.','olvida la voz del abuelo'),
+(N,'','Er holte tief Luft. [softly] Und legte seinen Flügel um mich.','Él cogió aire. Y me rodeó con su ala.','el dragón lo abraza'),
+(N,'[tense]','An der letzten Treppe wartete der Schattenkönig. Er kannte jeden Trick, also ließ ich einfach mein Schwert fallen. [whispers] Er schaute hinterher. Ich nicht.','En la última escalera esperaba el Rey de las Sombras. Se sabía todos los trucos, así que simplemente dejé caer mi espada. Él la siguió con la mirada. Yo no.','deja caer la espada'),
+(K,'[exhausted]','„Was bist du?“','«¿Qué eres?»'),
+(J,'','„Neun.“','«Nueve años.»','«Neun»'),
+(N,'[softly]','Nach vierzig Jahren machte ich die letzte Tür auf. Und da saß es. Das Huhn. [emotional] Ich konnte es nicht besiegen. Also umarmte ich es. Und das zählte.','Cuarenta años después abrí la última puerta. Y allí estaba. La gallina. No fui capaz de vencerla. Así que la abracé. Y contó.','abraza a la gallina'),
+(N,'','Oben fiel gerade das letzte Sandkorn.','Arriba caía justo el último grano de arena.'),
+(O,'','„Na, wie war das Huhn?“','«¿Y qué tal la gallina?»'),
+(N,'[emotional]','Ich bekam kein Wort raus, deshalb hielt ich ihn nur fest. Die Pommes waren noch warm.','No me salían las palabras, por eso solo lo abracé fuerte. Las patatas seguían calientes.','las patatas siguen calientes'),
+(N,'[whispers]','Nur eins verriet ich ihm nicht. Ganz klein stand auf dem Schild noch ein Satz. Und wenn der stimmte, würden sie mich holen kommen.','Solo una cosa no le conté. En el cartel, muy pequeñita, había otra frase. Y si era cierta, vendrían a por mí.','MISTERIO: la letra pequeña'),
+(N,'[deadpan]','Am nächsten Tag war meine Kraft weg. Ich bekam nicht mal das Gurkenglas auf. [mischievously] Aber mein Kopf war jetzt neunundvierzig.','Al día siguiente ya no tenía fuerza. No podía abrir ni el tarro de pepinillos. Pero mi cabeza tenía ahora cuarenta y nueve años.','no abre los pepinillos'),
+(N,'','Also klaute ich Frau Stahl, der besten Ritterin der Stadt, die Mütze, bevor sie blinzeln konnte.','Así que le robé la gorra a la señora Stahl, la mejor caballera de la ciudad, antes de que pudiera pestañear.','roba la gorra'),
+(N,'[deadpan]','Zur Strafe gab es Hausaufgaben. Und das heißt hier: Abends kommt dein stärkster Gegner vom Tag zurück. Als Kopie. Und die wollte ihre Mütze wiederhaben.','De castigo, deberes. Y aquí eso significa: por la noche vuelve tu rival más fuerte del día. En copia. Y esa quería recuperar su gorra.','los deberes'),
+(N,'[serious]','Drei Jahre ging das gut. Dann flog das Stadttor auf. Hunderte Monster. Und diesmal die echten.','Tres años fue todo bien. Entonces la puerta de la ciudad saltó por los aires. Cientos de monstruos. Y esta vez, los de verdad.','ataque'),
+(N,'[tense]','Alle rannten weg. Nur Opa stellte sich vor mich, mit der Pommeszange. [softly] Aber seine Hand zitterte. Also schob ich ihn zur Seite.','Todos huyeron. Solo el abuelo se puso delante de mí, con las pinzas de las patatas. Pero le temblaba la mano, así que lo aparté con cuidado.','el abuelo lo protege'),
+(J,'','„Drei Minuten, Opa. Dann bin ich wieder da.“','«Tres minutos, abuelo. Y vuelvo.»'),
+(N,'[tense]','Der Ritter hob sein Schwert. Er sah mich. [whispers] Und legte es ganz leise wieder hin.','El caballero levantó la espada. Entonces me vio. Y la volvió a dejar en el suelo muy despacito.','el caballero se rinde'),
+(N,'[amazed]','Denn das war der Satz auf dem Schild: Alles, was die Kopien erleben, träumen die echten. [mischievously] Die ganze Armee hatte also vierzig Jahre Albträume. Von mir.','Porque esa era la frase del cartel: todo lo que viven las copias, lo sueñan los de verdad. Así que todo ese ejército tuvo cuarenta años de pesadillas. Conmigo.','GIRO: pesadillas'),
+(N,'','Deshalb rannten alle weg. [warmly] Nur ein Huhn rannte zu mir. Direkt in meine Arme.','Por eso huyeron todos. Solo una gallina corrió hacia mí. Directa a mis brazos.','la gallina vuelve'),
+(N,'[tense]','Da landete ein Drache auf dem Rathaus. Alle schrien. Ich hörte nur: [hiccups] Hick.','Entonces un dragón aterrizó en el ayuntamiento. Todos gritaron. Pero yo solo oí: hip.'),
+(J,'[surprised]','„Manfred?“','«¿Manfred?»'),
+(N,'[laughing]','Er wedelte so doll mit dem Schwanz, dass der Kirchturm umfiel.','Meneó la cola con tanta alegría que se cayó la torre de la iglesia.','Manfred mueve la cola'),
+(N,'[serious]','Nur der Schattenkönig hatte keine Angst.','Solo el Rey de las Sombras no tenía miedo.'),
+(K,'[menacing]','„Hier oben wachst du nicht wieder auf.“','«Aquí arriba no vuelves a despertar.»','solo un intento'),
+(N,'[tense]','Und weil er mich aus seinen Träumen kannte, schlug er genau dahin, wo ich immer hinspringe. [whispers] Also blieb ich stehen. Und ließ mein Schwert fallen.','Y como me conocía de sus sueños, golpeó justo donde yo siempre salto. Así que me quedé quieto. Y dejé caer mi espada.','se queda quieto'),
+(K,'[laughing]','„Den Trick kenne ich!“','«¡Ese truco ya me lo sé!»'),
+(N,'[mischievously]','Deshalb schaute er nicht hin. Und sah auch nicht, wer hinter ihm stand. [hiccups] Hick.','Por eso no miró. Y tampoco vio quién estaba detrás de él. Hip.','Manfred detrás'),
+(K,'[nervous]','„Nein.“','«No.»'),
+(N,'[hiccups]','Hick.','Hip.'),
+(K,'[panicked]','„Nein, nein, nein!“','«¡No, no, no!»'),
+(N,'[hiccups]','Hick. [amused] Danach rauchte sogar seine Krone.','Hip. Después le echaba humo hasta la corona.','fuego'),
+(N,'[relieved]','Gewonnen! [nervous] Doch dann ging die Sonne unter, und mir fielen die Hausaufgaben ein. Vor mir stand der Schattenkönig. Als Kopie. Dauer: drei Minuten.','¡Había ganado! Pero entonces se puso el sol y me acordé de los deberes. Delante de mí estaba el Rey de las Sombras. En copia. Duración: tres minutos.','los deberes = el rey'),
+(J,'[shouting]','„Das stand da letztes Mal auch!“','«¡Eso ponía también la última vez!»'),
+(N,'[amused]','Er sah mich an, seufzte und setzte sich hin.','Me miró, suspiró y se sentó.','el rey se sienta'),
+(K,'[tired]','„Ich geb auf. Geh schon, deine Pommes werden kalt.“','«Me rindo. Anda, vete, que se te enfrían las patatas.»'),
+(N,'[softly]','Opa hatte auf mich gewartet.','El abuelo me había esperado.'),
+(O,'[softly]','„Hast du damals eigentlich meine Pommesgabel gefunden? An der Wand?“','«Oye, ¿aquella vez encontraste mi tenedorcito? ¿En la pared?»','GIRO FINAL: era del abuelo'),
+(N,'[whispers]','Mir blieb das Herz stehen. Denn die hatte ich nie erwähnt.','Se me paró el corazón. Porque nunca lo había mencionado.'),
+(O,'[emotional]','„Links, rechts, links war nie für die Ampel, Oskar. Ich hatte nur gehofft, dass du es nicht brauchst.“','«Izquierda, derecha, izquierda nunca fue por el semáforo, Oskar. Solo esperaba que no te hiciera falta.»','nunca fue por el semáforo'),
+(N,'[sad]','Die Pommes waren längst kalt. Wir aßen sie trotzdem.','Las patatas ya estaban frías. Nos las comimos igual.'),
+(J,'','„Bleibst du noch kurz sitzen?“','«¿Te quedas un ratito más?»'),
+(O,'','„Wie lange?“','«¿Cuánto?»'),
+(J,'','„Drei Minuten.“','«Tres minutos.»'),
+(N,'[emotional]','Und ich hoffte, dass sie wieder vierzig Jahre dauern.','Y deseé que volvieran a durar cuarenta años.','frase circular'),
 ]
 clean=lambda s:re.sub(r'\s*\[[^\]]+\]\s*',' ',s).strip()
-de='\n'.join(' '.join(clean(x[2]) for x in b) for b in T)+'\n'
-es='\n'.join(' '.join(x[3] for x in b) for b in T)+'\n'
-P=next(i for i,b in enumerate(T) if b[0][2].startswith('Am nächsten Tag'))   # corte para ElevenLabs
-bl=[' '.join(f'{v}{t} {d}' for v,t,d,_ in b) for b in T]
-bl=[('[normal voice] '+x if i and T[i-1][0][0] and not T[i][0][0] and not x.startswith('[normal voice]') else x) for i,x in enumerate(bl)]   # tras un diálogo, vuelve el narrador
-el='\n\n'.join(bl)+'\n'
-open('skript_elevenlabs_teil1.txt','w').write('\n\n'.join(bl[:P])+'\n'); open('skript_elevenlabs_teil2.txt','w').write('\n\n'.join(bl[P:])+'\n')
-open('skript.txt','w').write(de); open('skript_es.txt','w').write(es); open('skript_elevenlabs.txt','w').write(el)
-n=len(de.split()); print(n,'palabras ≈',round(n/4.15),'s', len(el),'caracteres EL')
-c=0
-for b in T:
-    print(f'{c/4.15:5.0f}s', ' '.join(clean(x[2]) for x in b)[:80]); c+=sum(len(clean(x[2]).split()) for x in b)
+def lineas(k):   # un diálogo por línea; el narrador sigue seguido
+    o=[]
+    for i,x in enumerate(L):
+        t=clean(x[k])
+        if i and not x[0] and not L[i-1][0]: o[-1]+=' '+t
+        else: o.append(t)
+    return '\n'.join(o)+'\n'
+de,es=lineas(2),lineas(3); el=[]
+for i,x in enumerate(L):
+    vuelve = i and L[i-1][0] and not x[0]; fuerte = x[1] in ('[hiccups]','[whispers]','[emotional]','[sad]')
+    e = x[1] if (x[0] or fuerte or not vuelve) else ''
+    if not x[0] and not vuelve and i and (re.findall(r'\[[^\]]+\]', L[i-1][1]+L[i-1][2]) or [''])[-1] == x[1]: e = ''   # misma emoción seguida: no se repite
+    s=' '.join(q for q in (x[0].strip() or ('[normal voice]' if vuelve else ''), '' if e == '[normal voice]' and vuelve else e, x[2]) if q)
+    if i and not x[0] and not L[i-1][0]: el[-1]+=' '+s
+    else: el.append(s)
+el='\n'.join(el)+'\n'
+for f,t in (('skript.txt',de),('skript_es.txt',es),('skript_elevenlabs.txt',el)): open(f,'w').write(t)
+R=4.28; n=len(de.split()); print(n,'palabras ≈',round(n/R),'s ·',len(el),'caracteres para ElevenLabs')
+c=0; ult=0; mx=0; out=[]
+for x in L:
+    m=len(clean(x[2]).split())
+    if len(x)>4: s=(c+m)/R; mx=max(mx,s-ult); ult=s; out.append(f'{s:.0f} {x[4]}')
+    c+=m
+print('hueco máximo',round(mx,1),'s'); print(' · '.join(out))
