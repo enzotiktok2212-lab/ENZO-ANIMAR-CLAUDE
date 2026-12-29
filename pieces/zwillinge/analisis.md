@@ -20,24 +20,30 @@ Premisa: los gemelos sienten lo mismo; el narrador salva a su hermana y no vuelv
 4. Risa y llanto a la vez en el funeral y en la boda.
 Frena: «only warm / only breathe» repite el giro dos veces; pesadilla y abrazo repiten la tristeza; 17 s sin voz al final. Fuera.
 
-## Original → nuestra escena
+## Original → nuestra escena (v2)
 | original | nuestro |
 |---|---|
-| pieza de juguete / tarta | cactus / grito en el coro |
+| pieza de juguete / tarta | cactus / grito en directo en la tele |
 | chile en casa | pepinillos mientras ella hace teatro («Ich liebe di… bäääh!») |
 | cosquillas en el examen, helados antes del penalti | picapica en la final de ajedrez; el rival se rinde |
 | conductor del bus | el conserje, siempre en medio; el amor es el príncipe del teatro |
-| surf en Australia | toros en Texas y casco en el desayuno |
+| abuelo y gemelo surfista en Australia | alcaldesa atada al atril; su gemela monta toros en Texas |
+| (no existe) | montaña rusa: a él le faltan 2 cm, a ella le da miedo |
 | abrazarse a sí misma | pellizco doble en la oreja = «Ich bin da» |
 | lago helado, frío, «come helado» | molino, sudor en agua fría, «come chile», sabor a humo |
 | golpes bajo el hielo | el pellizco guía: ella oye los pasos |
-| «Leo tiene frío aún» | «noto sabor a humo aún» |
-| cosquillas en el funeral | pepinillo: vuelve la cara del teatro |
-| «Stop crying, you idiot» | «Hör auf zu heulen, du Gurke!» |
+| abre los ojos: mamá abraza a Mia | se mira: no lleva ninguna manta |
+| funeral y cosquillas | tres semanas sin hablar; su primera palabra es «Bäääh!» |
+| abrazo contra la pesadilla | respira despacio y le calma el corazón |
+| chile de cumpleaños | a los 18 se sube a la montaña rusa para que él monte |
+| rubor, ya no es el conductor | otra vez el conserje: ahora es el príncipe |
+| silla vacía con chile | tercera figurita en la tarta |
+| lágrimas de él en la boda | pepinillo en el «sí, quiero»: se repite la escena del teatro |
+| «Stop crying, you idiot» | «Doch nicht jetzt, du Gurke!» |
 | abrazo final | pellizco doble y él lo devuelve |
 
-Pistas: pepinillo (teatro → despedida → cumpleaños → silla → chiste final), oreja (tristeza → rescate → boda), príncipe (teatro → rubor → boda), conserje (rubor → regreso).
-Se evita el lago, la nieve y el trineo (`stern`) y el mar, el limón y la carrera (`gemeos`).
+Pistas: «bäääh» (teatro → mates → boda), oreja (tristeza → rescate → final), dos centímetros (feria → «blieb zehn» → 18 años), conserje (rubor → príncipe).
+Se evita el lago, la nieve y el trineo (`stern`), el mar, el limón, la carrera, la despedida y la silla vacía (`gemeos`).
 
 ## Imagen
 Pantalla partida (`zwei`) solo donde la usa el original. Incendio breve: humo y luz naranja, sin llamas sobre nadie ni nadie caído. Theo, después, sin alas ni aureola.
