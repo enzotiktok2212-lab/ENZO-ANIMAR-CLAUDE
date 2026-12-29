@@ -12,5 +12,5 @@ Volta no começo e olha a cara do pai enquanto o Caio dá risada. 💔 Quem repa
 > Vuelve al principio y mira la cara del papá mientras Caio se ríe. ¿Quién se dio cuenta?
 
 ## Capas
-1. «MEU PAI DISSE: É BRINCADEIRA!» → «Mi papá dijo: ¡es un juego!»
-2. «A PORTA SÓ FECHA POR FORA!» → «¡La puerta solo cierra por fuera!»
+1. «MEU PAI FICOU LÁ FORA POR MIM» → «Mi papá se quedó afuera por mí»
+2. «PAPAI FINGIU QUE ERA BRINCADEIRA!» → «¡Papá fingió que era un juego!»

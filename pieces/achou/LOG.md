@@ -1,6 +1,6 @@
 # achou — LOG
 
-- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [x] Mundo y reparto [x] Planos (121) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [x] Mundo y reparto [x] Planos (121) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. **Un gesto con significado** (`esconde`): el mismo «Achou!» en gancho, regla, ventanita y sombra; el giro se entiende sin palabras.
@@ -31,3 +31,4 @@
 - `D` (en `main.js`): disolución real de dos escenas, 5 fotogramas a cada lado.
 - 30 fps, T = 3601. Tramos: 0 450 900 1350 1800 2251 2701 3151 3601; hijas `claude/achou-render-1…7`, el último tramo aquí. Recoger: `./recoger.sh`; control `kontrolle.py`, `fallos.py`, `saltos.py`; final `./finish.sh`.
 - Música del usuario desde su s 20, a −19,5 LUFS (normal −24). Voz sobre el fondo: mediana 10,8 dB.
+- Retoque: suelo de la casa más largo (planos 5, 6 y 23), con `nach.sh` + `ersetzen.py`. Portadas rehechas a petición del usuario (ver `portadas.md` de la skill). Final: `renders/achou.mp4`, 120,03 s, 30 fps.
