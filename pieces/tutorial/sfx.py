@@ -737,6 +737,29 @@ def juchz_f(s): return norm(sum(sine(glide(f0, f1, .5, .5) * (1 + .02 * np.sin(2
 for _n, _f, _g in [('ice_skate', eis_f, .5), ('hose', schlauch_f, .5), ('peel', abzieh_f, .55), ('elevator_up', aufzug_f, .5), ('elevator_down', lambda s: aufzug_f(s, False), .5), ('wave_big', welle_f, .8), ('waterfall', fall_f, .55), ('scrub', schrubb_f, .45), ('pump', pumpe_f, .45), ('yeehaw', juchz_f, .3)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
 for _a, _b in {'bubble': 'r_bubble', 'cloth_big': 'cloth_whip', 'gym_clank': 'metal_clank', 'metal_crash': 'armor_crash', 'panting': 'pant', 'sad_violin': 'violin_sad', 'trombone': 'sad_trombone', 'umbrella': 'cloth_whip', 'whistle_blow': 'whistle_ref'}.items():
     if _a not in LIB: LIB[_a] = LIB[_b]
+# ---------- Tutorial: gallina, dragón con hipo, espadas, estampida ----------
+def gacker_f(s, n=4, lang=True):   # gallina: «po-po-po-POOK»
+    r = np.random.default_rng(s); o = []; p = 0
+    def g(d, f0, f1, k): t = T(d); x = np.tanh(3 * saw(glide(f0, f1, d, .6) * (1 + .03 * np.sin(2 * np.pi * 38 * t)), d)); return norm(svf_bp(x, 1250, 3) + .6 * svf_bp(x, 2700, 4) + .12 * bp(noise(d, s), 1200, 4500)) * _env(d, .008, d * .5) * k
+    for i in range(n): d = r.uniform(.06, .09); o.append((g(d, 430 * r.uniform(.92, 1.08), 330, .5 + .1 * i), p)); p += d + r.uniform(.05, .09)
+    if lang: o.append((g(.3, 520, 760, 1.0), p)); p += .3
+    return norm(seq(o, p + .1))
+def drache_f(s): return _mixs(1.3, [(_r('r_lion_growl', s, 0, 1.2, .72), 0, .9), (norm(np.tanh(4 * lp(saw(glide(95, 58, 1.1) * (1 + .06 * np.sin(2 * np.pi * 23 * T(1.1))), 1.1), 700))) * _env(1.1, .08, .4), .03, .5), (_bett(1.0, s, 150, 900, .1, .4), .05, .3)])
+def schwert_f(s): d = .7; t = T(d); return norm(sum(sine(f * (1 + .001 * (s % 9)), d) * np.exp(-t * k) * g for f, k, g in [(1870, 9, .5), (2930, 11, .45), (4410, 14, .3), (5870, 18, .2), (760, 16, .4)]) + pad(hp(noise(.03, s), 2500) * np.exp(-T(.03) * 120), d) * .9 + pad(impact(.2, 150, 70, .5, s), d) * .5)
+def schwertfall_f(s): return _mixs(1.1, [(schwert_f(s), 0, .9), (schwert_f(s + 3), .24, .5), (schwert_f(s + 5), .40, .28), (schwert_f(s + 8), .50, .15)])
+def stein_f(s): return _mixs(.9, [(_r('r_stones', s, 0, .7), 0, .8), (impact(.5, 90, 40, .5, s), 0, .7), (_bett(.7, s, 80, 500, .05, .4), 0, .3)])
+def funke_f(s): return _mixs(.8, [(_crackle(.5, s, .99), 0, .6), (bell(2093, .7, (1, 2, 3.01), 4.5), .04, .45), (bell(3136, .6, (1, 2), 5), .12, .3)])
+def herde_f(s, d=1.6): r = np.random.default_rng(s); return _mixs(d + .3, [(impact(.22, r.uniform(80, 120), 45, .3, s + i), r.uniform(0, d - .2), r.uniform(.3, .8)) for i in range(26)] + [(_bett(d, s, 50, 320, .2, .5), 0, .5)])
+def marsch_f(s): return _mixs(1.5, [(_mixs(.35, [(impact(.25, 100, 50, .4, s + i), 0, .8), (_r('r_hard_footstep', s + i, 0, .3, .85), 0, .6), (_r('r_hard_footstep', s + i + 9, 0, .3, .95), .02, .4)]), i * .33, .9) for i in range(4)])
+def schnurr_f(s, d=1.2): t = T(d); return norm(lp(noise(d, s), 420) * (.25 + .75 * np.maximum(0, np.sin(2 * np.pi * 21 * t)) ** 2) * _env(d, .2, .3) + .25 * sine(66, d) * _env(d, .2, .3))
+def tuer_f(s): return _mixs(1.5, [(_r('wood_creak', s, 0, 1.1, .7), 0, .8), (_bett(1.2, s, 60, 380, .2, .4), 0, .4), (impact(.6, 70, 34, .3, s), .95, .8)])
+def puff_f(s): return norm(bp(noise(.4, s), glide(1800, 500, .4), 4000) * _env(.4, .01, .3) + lp(noise(.4, s + 1), 260) * _env(.4, .005, .2) * 1.4)
+def schwirr_f(s): return norm(seq([(bell(1568 * 1.12 ** ((i * 5) % 7), .3, (1, 2), 9), i * .11) for i in range(8)], 1.1))
+for _n, _f, _g in [('chicken', gacker_f, .6), ('chicken_run', lambda s: gacker_f(s, 9, False), .5), ('dragon', drache_f, .85), ('sword_hit', schwert_f, .6), ('sword_drop', schwertfall_f, .6), ('stone', stein_f, .7), ('spark', funke_f, .5), ('stampede', herde_f, .8),
+                   ('footsteps_army', marsch_f, .75), ('purr', schnurr_f, .6), ('door_big', tuer_f, .75), ('poof', puff_f, .5), ('birds_dizzy', schwirr_f, .3)]: LIB[_n] = ((lambda f: lambda s, c: f(s))(_f), _g)
+LIB['whoosh_heavy'] = (lambda s, c: norm(whoosh(.5, False, 120, 1500, s) + .5 * _bett(.5, s, 50, 260, .1, .25)), .65); LIB['whoosh_long'] = (lambda s, c: whoosh(.9, True, 200, 3200, s), .5)
+for _a, _b in {'laugh_evil': 'evil_laugh', 'scream_crowd': 'crowd_scream', 'ice': 'ice_crack', 'phone': 'r_bell', 'rub': 'cloth', 'wind_eerie': 'wind'}.items(): LIB[_a] = LIB[_b]
+LIB['hick'] = (lambda s, c: (lambda x: x * np.interp(np.arange(len(x)) / SR, [0, .6, .9], [1, 1, 0]))(np.asarray(LIB['hicks_riese'][0](s, {}), float)[:int(.9 * SR)]), LIB['hicks_riese'][1])
 # --- estéreo: cada efecto tiene su sitio; los barridos cruzan la imagen ---
 FEGER = {'whoosh_soft', 'swipe', 'whoosh_down', 'swoosh_up', 'zoom_in', 'whoosh_up', 'tape', 'whirl', 'clock_spin', 'whoosh', 'stoff_zug', 'wasser_zug', 'laden', 'wolke', 'soft_air'}
 # ---------- kreis: líneas que arden, conversión de color, pasos arrastrados (todo a partir de grabaciones reales) ----------
