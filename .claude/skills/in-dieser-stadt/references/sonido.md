@@ -5,7 +5,7 @@
 | Pista | Nivel | Nota |
 |---|---|---|
 | voz | −16 LUFS | siempre delante |
-| música | −24 LUFS | `audio/musica-fondo.mp3`, la del canal, en todo el vídeo |
+| música | −24 LUFS | `audio/musica-fondo.mp3`, la del canal, en todo el vídeo. Si el usuario pide otra «con buen volumen» (`gertrud`, 29-12: MONTAGEM SETHRON, la de `schach`), −20 LUFS con un hueco de −5 dB en 1100 y 2600 Hz (`mezclar.sh`), y se comprueba la voz transcribiendo la mezcla |
 | tensión | −27 LUFS | `drama.py`: risers, golpes, cuerdas, pulso, coro |
 | efectos | −30 LUFS | se apartan solos mientras habla la voz |
 | ambiente | −43 LUFS | calle, campo, interior, noche, lluvia… por tramos |
@@ -27,7 +27,7 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 ## Trucos
 - Bajo el agua, la música se apaga (paso bajo por tramos en el `mezclar.sh` de `stern`).
 - Un sonido puede contar la regla: en `pfeifer`, el silbido sube y baja con la distancia.
-- Cambiar de canción a mitad: `../motor/modulos/schach/musica.py`.
+- Cambiar de canción a mitad: `../motor/modulos/schach/musica.py`; mejor `../motor/modulos/gertrud/musica.py`: tabla de cortes con silencios y volumen por tramo, golpes de la canción en los momentos fuertes. La canción está en `pieces/gertrud/audio/musica-sethron.mp3`.
 - **Campanita** del canal: automática en 0 s y cada ≤10 s al empezar frase (`marca.py`).
 - Tú no puedes oírlo: comprueba niveles, huecos y que no haya cortes, y **pide al usuario que lo escuche**.
 

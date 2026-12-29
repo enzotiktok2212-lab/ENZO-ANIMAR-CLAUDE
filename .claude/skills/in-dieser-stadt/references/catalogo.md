@@ -31,6 +31,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `walze` | 21-12 | Nunca puedes pararte: detrás rueda un rodillo de piedra más alto que las montañas | 171 |
 | `haare` | 22-12 | Cuanto más largo el pelo, más fuerte eres | 151 |
 | `schach` | 22-12 | El ajedrez es poder: el mejor de hoy contra el mejor de la historia | 156 |
+| `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
 | `pfeifer` | 22-12 | Si oyes fuerte el silbido, estás a salvo; si suena lejos, ya está a tu lado (El Silbón) | 105 |
 | `domaene` | 22-12 | Cada discusión se decide en una batalla de dominios (efectos de anime) | 110 |
 | `tresor` | 23-12 | Encierro este vídeo hasta finales de 2027 | 73 |

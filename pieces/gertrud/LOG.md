@@ -1,6 +1,6 @@
 # gertrud — LOG
 
-- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (108) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (108) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render (3 sesiones, 3996 fotogramas) [x] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Criatura con sistema propio: patas, cuello y brazos de **metro plegable** (`Zoll`): tramos con marcas y bisagras que se abren de verdad; sirve para asomar, plegarse en el buzón y llegar a la noria.

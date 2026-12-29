@@ -35,3 +35,5 @@ Si `ordenq.mjs` marca planos: `node culpado.mjs t a b` dice qué plano ensucia a
 Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mueva del decorado se reinicia en los demás (en `enzo` un cartel quedó volcado en el plano siguiente).
 
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.
+
+- **Cuántas sesiones**: pregunta o mira lo último que dijo. En `gertrud` (29-12) pidió **solo 3** («esta vez no necesito 7»): 4.000 fotogramas en unos 50 min. Si ya había más en marcha, se paran, se archivan y se aprovechan los trozos subidos.
