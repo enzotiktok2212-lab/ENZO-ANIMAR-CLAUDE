@@ -40,3 +40,9 @@
 - v6 (29-12-2026): el usuario quita la dieta de plátano y pide «alimentos duros y deliciosos», dicho así. Queda literal, con comida brasileña de verdad: rapadura, torresmo y pé de moleque. En imagen: vecinos mordiendo la rapadura (¡crac!), un diente que salta y el dentista contando billetes.
 
 - v7 (29-12-2026): fuera la dieta. Nuevo, pedido por el usuario: los pelos siempre tienen trocitos de caca pegados; remate «No Natal, a gente põe luzinha». En imagen: bosque de árboles rizados de dibujos con bolitas marrones con ojos, y luego con luces de Navidad; nada anatómico.
+
+- v8 (29-12-2026): el usuario pide resumir, quitar lo que no aporta, lo más controvertido en el primer minuto, causalidad, chistes, mini-ganchos y algo inesperado cada 14 s; una de esas sorpresas, que se coman la caca pegada. De 2935 a 2511 caracteres (≈2:32–2:47).
+- Quitado: nueve horas de noche y el gallo, luces de Navidad, parte de la cuenta atrás, segunda explicación de la biruta, pantalla gigante.
+- Nuevo: la abuela cree que es brigadeiro («já comeu três») y cruza el tsunami con la boca abierta; es la misma abuela que luego resuelve la ley y cierra el vídeo.
+- Sorpresas (s, a 15 car/s): regla 2 · huracán 10 · brigadeiro 21 · tsunami 28 · boca abierta 32 · estatua 37 · pinzas 47 · se derrite 60 · terremoto 64 · padre preso 77 · «foi um prazer» 87 · João detrás 101 · «que cheiro?» 111 · zanahoria 121 · torcer 127 · la tela se escapa 134 · gol 144 · João 152 · Navidad 162 · «o que é lavar?» 167.
+- En imagen: la abuela muerde una bolita con ojos en envoltorio de brigadeiro y pone cara de «mmm»; plano corto y de dibujos, sin primer plano asqueroso. Solo adultos.
