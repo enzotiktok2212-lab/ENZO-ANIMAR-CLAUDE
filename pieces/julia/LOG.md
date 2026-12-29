@@ -33,3 +33,6 @@
 - v4 (29-12-2026): el usuario insiste en la inundación al ver a João. Entra solo con causa literal y visible: se pone nerviosa y se le cae encima un açaí de un litro (vaso gigante volcándose, ola morada desde arriba). Sustituye al terremoto y al açaí caducado. La imagen tiene que enseñar el vaso cayendo antes de la ola.
 
 - 29-12-2026: «mejor déjalo como lo tenías» → se vuelve al guion v3 (João = terremoto, detrás de ella en el Maracanã, se desmaya «de amor»; açaí caducado aparte). La v4 queda descartada. Falta la voz.
+
+- v5 (29-12-2026): el usuario pide mal olor, tsunami de diarrea y que la dieta de los vecinos sea plátano, berenjena y pepino. Entran los tres; la dieta pasa a plátano, guayaba y arroz (estriñen: causa clara), porque el trío pedido es chiste sexual. El tsunami sustituye al açaí caducado. Fuera la frenada marrón (era de `bumbum`) para no pasar de 3 min.
+- En imagen: ola marrón de dibujos que baja por la avenida (como la de `bumbum`, pero con sirena, boyas y la abuela en el sofá); nunca se ve en Júlia. Estatua del turista con la nariz tapada y placa «4 MINUTOS». La estatua puede volver al fondo del clímax.
