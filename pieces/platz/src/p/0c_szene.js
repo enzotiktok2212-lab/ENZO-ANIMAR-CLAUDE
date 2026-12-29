@@ -1,5 +1,5 @@
 // ---------- sitios del pueblo: el plano se escribe en coordenadas locales (0,0 = sitio, +z = hacia la cámara) ----------
-let ORT = null; const ORTE = { tal: [0, -5, PI], brunnen: [-7.5, -41, PI / 2], garage: [12, -23, -PI / 2], rechts: [10, -16, -PI / 2], gasse: [0, 46, 0, 1], unten: [0, 104, 0, 1], links: [-9, -17, PI / 2] };
+let ORT = null; const ORTE = { tal: [0, -5, PI], brunnen: [-7.5, -41, PI / 2], garage: [12, -23, -PI / 2], rechts: [10, -16, -PI / 2], gasse: [0, 46, 0, 1], unten: [0, 104, 0, 1], links: [-9, -17, PI / 2], traum: [5.5, -15, PI] };
 const ort = n => { ORT = n ? ORTE[n] : null; return ORT; }; NULLF.push(() => { ORT = null; });
 const OP = (x, z) => { if (!ORT) return [x, z, 0]; const [a, b, r, s] = ORT, c = Math.cos(r), q = Math.sin(r), X = a + x * c + z * q, Z = b - x * q + z * c; return [X, Z, s ? hS(Z) : 0]; }, OR = () => ORT?.[2] ?? 0;
 const zeig = (e, x, y, z, ry = 0, s = 1) => { const [X, Z, h] = OP(x, z); return show(e, X, y + h, Z, ry + OR(), s); };
@@ -26,7 +26,7 @@ const oben_ = (c, k = 1, col = 0xffc83a) => { const p = hp(c), s = c.spec.scale 
 // brillo dorado que asoma por el borde de arriba
 const schein = (k = 1, col = '255,200,50') => FX2D.push(c => { const g = c.createRadialGradient(W / 2, -90, 30, W / 2, -90, 620); g.addColorStop(0, `rgba(${col},${.75 * k})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(0, 0, W, 620); });
 // rayos detrás de un punto (revelación)
-const strahlen = (p, k = 1, T = 0, col = '255,214,70', R = 900) => { if (k <= 0) return; const q = proj(p); FX2D.push(c => { c.save(); c.translate(q[0], q[1]); c.rotate(T * .25); c.globalCompositeOperation = 'screen'; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283; const g = c.createRadialGradient(0, 0, 60, 0, 0, R * k); g.addColorStop(0, `rgba(${col},.42)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a - .09) * R, Math.sin(a - .09) * R); c.lineTo(Math.cos(a + .09) * R, Math.sin(a + .09) * R); c.fill(); } c.restore(); }); };
+const strahlen = (p, k = 1, T = 0, col = '255,214,70', R = 900) => { if (k <= 0) return; const q = proj(p); FX2D.push(c => { c.save(); c.translate(q[0], q[1]); c.rotate(T * .25); c.globalCompositeOperation = 'screen'; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283; const g = c.createRadialGradient(0, 0, 60, 0, 0, R * k); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.16, `rgba(${col},0)`); g.addColorStop(.34, `rgba(${col},.20)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a - .09) * R, Math.sin(a - .09) * R); c.lineTo(Math.cos(a + .09) * R, Math.sin(a + .09) * R); c.fill(); } c.restore(); }); };
 // recuerdo en blanco cálido por los bordes
 const denkB = (k = 1) => erin(k, '255,240,205');
 // líneas de velocidad

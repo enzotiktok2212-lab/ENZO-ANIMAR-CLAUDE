@@ -8,7 +8,7 @@ import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh
 import { ladeLeute, macheNachbar, band } from './leute.js';
 import { schal } from './besetzung.js';
 import { macheIch, macheLena, macheBen, macheMama, macheMami, macheRosa, macheKunze, macheFriseur, macheHamster, helmG, blitzP } from './rollen.js';
-import { ladeWorte, wort, worteNull, setzWorte, splitter, anker } from './worte.js';
+import { ladeWorte, wort, worteNull, setzWorte, splitter, anker, WQ as WQ_ } from './worte.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';

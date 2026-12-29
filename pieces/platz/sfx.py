@@ -435,6 +435,8 @@ def honk_crowd_f(s, d=1.6):
     return norm(out)
 LIB['honk'] = (lambda s, c: honk2_f(s), .55)
 LIB['honk_crowd'] = (lambda s, c: honk_crowd_f(s), .5)
+for _a, _b in {'crowd_yay': 'crowd_cheer', 'glocke': 'bell', 'grillen': 'crickets', 'harfe': 'harp', 'kamera': 'camera_shutter', 'pizz': 'creep', 'quack': 'honk', 'quietsch': 'squeak', 'slide': 'down_whistle'}.items():
+    if _a not in LIB: LIB[_a] = LIB[_b if _b in LIB else 'pop']
 LIB['lock'] = (lambda s, c: norm(seq([(click(.03, 3200, s), 0), (click(.05, 1400, s + 1), .07), (norm(sine(2600, .08) * np.exp(-T(.08) * 50)) * .5, .08)], .3)), .5)
 LIB['beep'] = (lambda s, c: norm(seq([(sine(1900, .1) * env(.1, .005, .05, .05), 0), (sine(1900, .1) * env(.1, .005, .05, .05), .16)], .3)), .3)
 LIB['buzzer'] = (lambda s, c: norm(lp(np.sign(sine(118, .45)), 2200) * adsr(.45, .01, .08)), .3)
