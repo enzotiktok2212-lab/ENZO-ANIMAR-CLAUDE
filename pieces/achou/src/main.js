@@ -1,4 +1,4 @@
-// KREIS — la ciudad donde te pertenece todo lo que rodeas.
+// ACHOU! — Neste mundo, quando a sirene toca, você tem um minuto pra se esconder.
 // Cielos: himmel.js · personajes: figur/gesicht/leben/leute · flor y gorros: blume.js · mundo: stadt.js, huegel.js, raeume.js (welt.js) · planos: src/p/*.js (armar.py los une en src/index.js)
 import { zone, zoneNull, Spur, bahnK, bahnP, FARB, ZT } from './ring.js';
 import { THREE, W, H, FPS, makeRenderer, makeComposer, V, lerp, clamp, easeOut, easeIn, easeInOut, spring, RNG, mat, box, sphere, cyl, textPlane, canvasTex } from './engine.js';
@@ -6,7 +6,7 @@ import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import * as EL from './elenco.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +57,7 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const caio = rolle('Caio', EL.macheCaio), pai = rolle('Pai', EL.machePai), adulto = rolle('Adulto', EL.macheAdulto), mae = rolle('Mae', EL.macheMaeC), bomb = rolle('Bombeiro', EL.macheBombeiro); const NB = Array.from({ length: +(QS.get('nb') ?? 9) }, (_, i) => rolle('N' + i, s => EL.vizinho(s, i))); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
@@ -91,7 +91,7 @@ const HANDK = (c, L, K) => { const A = Array.isArray(K) ? K : [[0, K]]; let i = 
 const spielt = (c, L, K, o = {}) => { spiel(c, L.lt, K, { T: L.T, ...o }); HANDK(c, L, K); return c; };
 const steht = (c, x, z, ry, L, K = 'ruhe', o = {}) => { const { y = 0, ...q } = o; return spielt(c, L, K, { bahn: steh(x, z, ry, y), ...q }); };
 const hp = c => { c.root.updateMatrixWorld(true); return c.head.getWorldPosition(V(0, 0, 0)); };
-const wt = (w, n = 1, after = 0) => { const N = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, ''), q = N(w); let k = 0; for (const x of WORDS) { if (x[0] < after - .01) continue; if (N(x[2]).startsWith(q) && ++k === n) return +(x[0]).toFixed(3); } throw new Error('wt: ' + w + ' ' + n); };
+const wt = (w, n = 1, after = 0) => { const N = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), q = N(w); let k = 0; for (const x of WORDS) { if (x[0] < after - .01) continue; if (N(x[2]).startsWith(q) && ++k === n) return +(x[0]).toFixed(3); } throw new Error('wt: ' + w + ' ' + n); };
 // ---------- capa 2D ----------
 const proj = v => { camera.updateMatrixWorld(); const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; };
 const badge = (kind, text, x, y, k, o = {}) => BAD_.push({ kind, text, x, y, s: spring(clamp(k) * 1.6) * (o.sc ?? 1), a: o.a ?? 1, on: k > 0, rot: o.rot ?? 0, col: o.col });
@@ -103,7 +103,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T + .02
 // ---------- planos ----------
 const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 //@@PLANOS@@
-S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
+S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].tr = S[i + 1]?.tr ?? ''; /* la transición escrita en un plano es la de ENTRADA */ for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
 // ---------- transiciones: W/S barrido · Z zoom · R giro · F destello · I iris · H corazón · K nubes · T tela de pijama · O agua · X láminas · C golpe · B negro ----------
 const TRW = { W: 4, S: 4, Z: 4, R: 5, F: 3, I: 5, H: 5, K: 6, T: 5, O: 6, X: 5, C: 4, B: 5, P: 6, L: 6, G: 6 }; const WOLK = []; for (let i = 0; i < 6; i++) { const im = new Image(); im.src = './himmel/puff' + i + '.webp'; await im.decode(); WOLK.push(im); }
 const CUES = []; const TRS = { W: ['whoosh_soft', 'swipe', 'whoosh_down'], Z: ['swoosh_up', 'zoom_in', 'whoosh_up'], F: ['flash', 'click_set', 'sparkle'], S: ['swipe', 'tape', 'whoosh_soft'], R: ['whirl', 'clock_spin', 'whoosh'], I: ['iris_pop', 'pop', 'pling'], H: ['herz_auf'], K: ['wolke'], T: ['stoff_zug'], O: ['wasser_zug'], X: ['laden'], P: ['leaf_swirl', 'whoosh_soft'], L: ['fire_whoosh', 'whoosh'], G: ['fire_whoosh', 'sparkle'], C: ['thump', 'impact_soft', 'fist'], B: ['soft_air'] }; let lastTr = '';
@@ -115,7 +115,7 @@ function renderShot(i, T, tr, a) { NOWT = T; ZT[0] = T; const s = S[i], lt = T -
   if (COVER) COVER(); else { const q = CAMT.distanceTo(camera.position) * .0035 * HAND; camera.position.x += n1(T * .7, 201) * q; camera.position.y += n1(T * .8, 202) * q * .8; camera.rotateZ(n1(T * .5, 203) * .004 * HAND); camera.rotateX(n1(T * .9, 204) * .0022 * HAND); if (SHAKE) { camera.rotateX((n1(T * 23, 205)) * .011 * SHAKE); camera.rotateY((n1(T * 21, 206)) * .009 * SHAKE); camera.rotateZ((n1(T * 19, 207)) * .012 * SHAKE); } }
   if (typeof wandAus === 'function') wandAus(); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); kante.position.copy(kante.target.position).add(V(CAMT.x - camera.position.x, 0, CAMT.z - camera.position.z).normalize().multiplyScalar(60).add(V(0, 34, 0))); FILL.position.copy(camera.position).add(V(0, 2, 0)); if (SONNE.visible) { SONNE.position.copy(camera.position).addScaledVector(SDIR, 5000); SONNE.quaternion.copy(camera.quaternion); } SPOS.copy(camera.position).addScaledVector(SDIR, 5000).project(camera); if (SDIR.dot(V(0, 0, -1).applyQuaternion(camera.quaternion)) < .1) SPOS.z = 9; if (NUR) return;
   renderer.toneMappingExposure = EXPO; const g = grade.uniforms; g.sat.value = SATU; g.sht.value.set(...TON[0]); g.hlt.value.set(...TON[1]); g.sharp.value = .6; g.vig.value = VIG; g.lift.value = 0; g.sepia.value = 0; g.flash.value = tr === 'F' ? a * .9 : 0; if (tr === 'W' || tr === 'S') { g.blurAmt.value = a * .06; g.dir.value.set(tr === 'W' ? 1 : 0, tr === 'W' ? 0 : 1); } else g.blurAmt.value = 0; rays.enabled = STRAHL > 0 && SPOS.z > -1 && SPOS.z < 1; if (rays.enabled) { rays.u.pos.set((SPOS.x + 1) / 2, (SPOS.y + 1) / 2); rays.u.k = STRAHL; } composer.render(); }
-const herzP = (c, r) => { c.beginPath(); c.moveTo(0, r * .92); c.bezierCurveTo(-r * 1.5, -r * .05, -r * .85, -r * 1.15, 0, -r * .42); c.bezierCurveTo(r * .85, -r * 1.15, r * 1.5, -r * .05, 0, r * .92); c.closePath(); };
+function herzP(c, r) { c.beginPath(); c.moveTo(0, r * .92); c.bezierCurveTo(-r * 1.5, -r * .05, -r * .85, -r * 1.15, 0, -r * .42); c.bezierCurveTo(r * .85, -r * 1.15, r * 1.5, -r * .05, 0, r * .92); c.closePath(); };
 function renderAt(T) { const i = shotAt(T), s = S[i]; let tr = null, a = 0, ph = 0; const fO = (s.t1 - T) * FPS, fI = (T - s.t0) * FPS; if (s.tr && fO < TRW[s.tr] && i + 1 < S.length) { tr = s.tr; a = 1 - fO / TRW[s.tr]; ph = -1; } else if (i > 0 && S[i - 1].tr && fI < TRW[S[i - 1].tr]) { tr = S[i - 1].tr; a = 1 - fI / TRW[S[i - 1].tr]; ph = 1; } a = clamp(a);
   renderShot(i, T, tr, a); const c = octx, src = renderer.domElement; c.save(); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.translate(W / 2, H / 2); const a2 = a * a; if (tr === 'W') c.translate(ph * a2 * W * .42, 0); if (tr === 'S') c.translate(0, ph * a2 * H * .32); if (tr === 'Z') { const q = 1 + a2 * (ph < 0 ? .55 : .3); c.scale(q, q); c.filter = `blur(${(a * 3).toFixed(1)}px)`; } if (tr === 'R') { const th = a2 * .5, q = Math.cos(th) + 1.79 * Math.sin(th) + .01; c.rotate((ph < 0 ? 1 : -1) * th); c.scale(q, q); c.filter = `blur(${(a * 2.5).toFixed(1)}px)`; } if (tr === 'C' && ph > 0) c.scale(1 + a * .16, 1 + a * .16); if (tr === 'I') { c.fillStyle = '#0c1230'; c.fillRect(-W / 2, -H / 2, W, H); c.beginPath(); c.arc(0, -H * .06, Math.max(1, (1 - a2) * H * .66), 0, 7); c.clip(); } if (tr === 'H') { c.fillStyle = '#d81f3c'; c.fillRect(-W / 2, -H / 2, W, H); c.translate(0, -H * .06); herzP(c, Math.max(2, (1 - a2) * H * 1.02)); c.clip(); c.translate(0, H * .06); }
   c.drawImage(src, -W / 2, -H / 2, W, H); if (ZB > .006) { const al = c.globalAlpha; for (let j = 1; j <= 6; j++) { const q = 1 + Math.min(.055, ZB * .7) * j / 6; c.globalAlpha = 1 / (j + 1); c.drawImage(src, -W / 2 * q, -H / 2 * q, W * q, H * q); } c.globalAlpha = al; } if (tr === 'W') c.drawImage(src, -W / 2 - ph * W, -H / 2, W, H); if (tr === 'S') c.drawImage(src, -W / 2, -H / 2 - ph * H, W, H);
