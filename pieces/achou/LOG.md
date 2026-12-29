@@ -15,3 +15,4 @@
 - Cuando el bombero sale, la cámara no enseña la puerta por fuera: solo su cara y su mano tapando los ojos de Caio.
 - El padre se quita la chaqueta antes de salir: la sombra va sin chaqueta. Caio la lleva desde ahí y también de adulto.
 - El narrador es Caio adulto (25 años); de niño tiene 5.
+- 29-12-2026, corrección del usuario al guion v1: «cidade no, mundo» → empieza por «Neste mundo,». Se mantiene «reabriram a cidade» (es el lugar que estuvo cerrado). Carteles, portada y descripción: «Neste mundo».
