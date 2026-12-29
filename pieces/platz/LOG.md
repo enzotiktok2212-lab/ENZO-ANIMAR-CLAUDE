@@ -1,9 +1,15 @@
 # platz — LOG
 
-- [x] Análisis [x] Guion v1 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (170 s → 155,5 s; DUR 155,667) [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. Un pueblo en cuesta de verdad: la calle baja 38 unidades, las casas van escalonadas y el coche la recorre entera sin cortes de terreno.
+2. Números 3D con bisel sobre las cabezas, con un color por puesto (oro, verde, naranja, rojo), que crecen, caen y cambian en pantalla en la palabra exacta.
+3. Coche de madera propio, con ruedas que giran, volante, dos asientos y un tornillo que falta a la vista desde su primer plano.
+4. Barcas de cisne con pedales sobre agua que se mueve; la del protagonista gira en círculo con estela.
+5. Atrezo que cuenta la historia sin sonido: el tornillo entra en el zapato, pincha, sale y acaba en la rueda.
+6. El número de Ben nunca se ve antes del «Eins», y cada mañana él mira por encima del narrador y apunta algo.
+7. Luz por actos: mañana, noche de estrellas, mediodía en el lago, garaje con bombilla y bajada al anochecer con las ventanas que se encienden.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026: referencia analizada y guion v1 (650 palabras, ≈2:33). Espera aprobación y voz.
@@ -15,3 +21,4 @@
 - El tornillo de cada mañana es el mismo modelo; el hueco del último se ve en la rueda desde el principio.
 - El segundo asiento vacío: mismo encuadre en el cisne y en el coche de Ben.
 - Ben ronca y se mueve al dormir: que nadie piense otra cosa.
+- 29-12-2026: voz recibida, completa; guion aprobado con ella.
