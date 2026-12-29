@@ -1,6 +1,6 @@
 # achou — LOG
 
-- [x] Análisis [x] Guion v2 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. 
@@ -17,3 +17,5 @@
 - El narrador es Caio adulto (25 años); de niño tiene 5.
 - 29-12-2026, corrección del usuario al guion v1: «cidade no, mundo» → empieza por «Neste mundo,». Se mantiene «reabriram a cidade» (es el lugar que estuvo cerrado). Carteles, portada y descripción: «Neste mundo».
 - 29-12-2026, segunda corrección: «creo que tiene mucho relleno». v2 de 355 palabras (antes 478): fuera apagón, hospital, deseo, viento, «ela batia no meu pé», segunda explicación de la rabia y «reabriram a cidade».
+- 29-12-2026: el usuario manda la voz (= guion v2 aprobado).
+- 29-12-2026: «que todo sea movido, todo con acciones y los efectos visuales; la música de fondo te la mandaré» → NO usar ni la de la referencia ni «Numbers»: esperar su archivo y ponerlo en `audio/musica-fondo.mp3`.
