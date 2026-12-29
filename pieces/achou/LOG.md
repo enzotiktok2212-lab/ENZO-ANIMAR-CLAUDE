@@ -1,9 +1,14 @@
 # achou — LOG
 
-- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz (140,7 s → 119,9 s; DUR 120,033; 355 palabras) [x] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. **Un gesto con significado** (`esconde`): el mismo «Achou!» en gancho, regla, ventanita y sombra; el giro se entiende sin palabras.
+2. **Cielo en llamas pintado con capas** (rojo → ceniza → azul → aurora) y estrella que crece durante 60 s: la luz cuenta el tiempo.
+3. **Padre con el hijo en brazos de verdad** (`colo`): el niño va sujeto y rebota con la carrera.
+4. **Cámara dentro y fuera del mismo decorado**: puerta que abre, manivela, volante y ventanita reales; se ve al padre a través del cristal.
+5. **La chaqueta cambia de dueño**: prenda suelta que vuela, cubre al niño y de adulto le queda bien.
+6. **Efectos atmosféricos propios**: vento, palha, cinzas, brasas, líneas de velocidad y barrido de luz.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026, con la referencia: «solo tiene acciones, sin narrador, pero el nuestro sí va a narrar lo que pasa; añadir algunas frases del papá o del hijo; triste y emotivo; y otras escenas relevantes para dar más peso».
@@ -19,3 +24,4 @@
 - 29-12-2026, segunda corrección: «creo que tiene mucho relleno». v2 de 355 palabras (antes 478): fuera apagón, hospital, deseo, viento, «ela batia no meu pé», segunda explicación de la rabia y «reabriram a cidade».
 - 29-12-2026: el usuario manda la voz (= guion v2 aprobado).
 - 29-12-2026: «que todo sea movido, todo con acciones y los efectos visuales; la música de fondo te la mandaré» → NO usar ni la de la referencia ni «Numbers»: esperar su archivo y ponerlo en `audio/musica-fondo.mp3`.
+- 29-12-2026: **el usuario mandó la música** (vídeo de 216 s). Pidió: empezarla en **su segundo 20**, sonando desde el primer fotograma, y **a un volumen más alto de lo normal** → `audio/musica-fondo.mp3` ya recortada (20→141 s) y música a −19,5 LUFS en `mezclar.sh` (lo normal, −24). La canción baja sola hacia el segundo 114 del vídeo: encaja con «Só bem na hora do barulho… Achou, pai».
