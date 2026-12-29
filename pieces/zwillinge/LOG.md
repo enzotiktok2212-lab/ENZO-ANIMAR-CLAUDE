@@ -1,6 +1,6 @@
 # zwillinge — LOG
 
-- [x] Análisis [x] Guion v2 [x] Aprobación y voz [x] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas [ ] Descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Contacto físico exacto entre gemelos en pantalla partida: el golpe de arriba y la reacción de abajo salen en el mismo fotograma (cactus/plató, pepinillo/teatro).
@@ -23,3 +23,7 @@
 
 ## Planos
 - [x] `src/p/1_gancho.js` (1–36, 0–34 s) y `src/p/2_muehle.js` (37–71, 34–73,5 s): escritos y revisados una vez.
+- [x] `src/p/3_danach.js` (72–107) y `src/p/4_hochzeit.js` (108–134). `ordenq` limpio; `cruza` corregido (19 planos cogían con la mano contraria: en `greif`, 'R' es el lado +x del personaje).
+- Portadas: «WAS ER ISST, SCHMECKT SIE!» (Lucky, verde/rosa) y «ER SITZT DRAUF, SIE SCHREIT AUA!» (Anton, blanco/amarillo con borde frambuesa).
+- Mezcla: −13,7 LUFS, pico −2 dB, música (Numbers) a −24 LUFS.
+- Render repartido (4.200 fotogramas, 525 por tramo): hijas 1–7 = 0–3675, aquí 3675–4200. Ramas `claude/zwillinge-render-N`.
