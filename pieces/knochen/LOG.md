@@ -6,6 +6,7 @@
 1. 
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
+- 29-12-2026: **más serio, más detallado, un poco más nítido y más oscuro** en algunos personajes y detalles del entorno. Hueso envejecido, armaduras gastadas, piedra oscura, hierro forjado; Krümel sigue siendo tierno.
 
 ## Registro
 - 29-12-2026: referencia analizada; guion v1. Espera: aprobación y voz.
