@@ -1,6 +1,6 @@
 # pflicht — LOG
 
-- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (138) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos (138) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega (29-12)
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. **Pueblo de letreros**: cada tejado lleva un letrero luminoso con su secreto (tubos encendidos, parpadeo, luz real sobre la calle) y hay una ladera entera de letreros al fondo. En `gertrud` y `platz` la noche era de feria o de interior.
@@ -19,7 +19,7 @@
 
 ## Dónde voy
 - [x] Reparto, lugares, 138 planos, revisión en calidad final, mezcla (tras cualquier cambio de planos: ./ton.sh), portadas y tiktok.md.
-- [ ] Render repartido: T = 4375 fotogramas a 30 fps, cortes 0 547 1094 1641 2188 2735 3282 3829 4375; hijas 1–7 (claude/pflicht-render-N) y el último tramo aquí. Después: ./recoger.sh, kontrolle.py, fallos.py, saltos.py, ./finish.sh, entrega, catálogo.
+- [x] Render repartido: T = 4375 fotogramas a 30 fps, cortes 0 547 1094 1641 2188 2735 3282 3829 4375; hijas 1–7 (claude/pflicht-render-N) y el último tramo aquí. Después: ./recoger.sh, kontrolle.py, fallos.py, saltos.py, ./finish.sh, entrega, catálogo.
 - Base: ayudas y salas de `motor/modulos/desafio` (mismo motor). Nada reconocible de `desafio`: pueblo de entramado alemán de noche con letreros, otros colores, otra máscara.
 
 ## Control final (29-12)
