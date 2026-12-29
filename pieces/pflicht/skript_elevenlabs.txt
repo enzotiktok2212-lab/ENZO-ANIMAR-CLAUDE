@@ -36,10 +36,10 @@
 
 [whispers] Da wollte ich auch nie wieder nach Hause. [deep voice][softly] „Dreh sie um“, sagte der Mann. [whispers] Auf der Rückseite stand nur ein Satz: „Nur für diese eine Nacht.“
 
-[shocked] Eine Nacht. [emotional] Mehr musste sie nie. [serious] Am Morgen wollte mich das Heim abholen. [surprised] Doch da war sie schon weg. [tender] Mit mir. [crying] Deshalb kam sie nie wieder nach Hause.
+[shocked] Eine Nacht. [emotional] Mehr musste sie nie. [serious] Am Morgen wollte mich das Heim abholen. [surprised] Doch sie gab mich nicht mehr her. [sad] „Das Kind oder wir“, sagten ihre Eltern. [crying] Deshalb kam sie nie wieder nach Hause.
 
 [emotional] Achtzehn Jahre. [amazed] Das sind neuneinhalb Millionen Minuten. [crying] Und sie hat jede einzelne geliebt.
 
-[urgent] Ich rannte raus und riss den Koffer auf. [softly] Drei Zahnbürsten. [emotional] Er war nie für mich allein. Sie wäre wieder weggelaufen. [crying] Mit uns beiden. [tender] Also klopfte ich an Mamas Fenster. Dreimal.
+[urgent] Ich rannte raus und riss den Koffer auf. [softly] Drei Zahnbürsten. [serious] Denn bei Wahrheit hätten sie das Kind hinter der Wand geholt. [emotional] Also wäre Mama geflohen. [crying] Mit uns beiden. [tender] Da klopfte ich an Mamas Fenster. Dreimal.
 
-[calm] Und auf meiner Karte stand: [whispers] „Das Mädchen hinter deiner Wand. Nur für diese eine Nacht.“ [warmly] Heute wird sie achtzehn. [whispers] Und in ihrem Schuh steckt ein Zettel.
+[calm] Und auf meiner Karte stand: [whispers] „Das Mädchen hinter deiner Wand. Nur für diese eine Nacht.“ [warmly] Aus der einen Nacht wurden vierzehn Jahre. Heute wird sie achtzehn. [whispers] Und in ihrem Schuh steckt ein Zettel.

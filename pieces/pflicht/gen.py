@@ -40,14 +40,14 @@ P = [
  "Y ahora yo tenía dieciocho años, así que ya había terminado conmigo. Por eso la maleta. Y detrás de mi pared ya vivía el siguiente niño. Hasta le había enseñado nuestros golpes."),
 ("[whispers] Da wollte ich auch nie wieder nach Hause. [deep voice][softly] °„Dreh sie um“, sagte der Mann. [whispers] Auf der Rückseite stand nur ein Satz: ^„Nur für diese eine Nacht.“",
  "Entonces yo tampoco quise volver nunca a casa. «Dale la vuelta», dijo el hombre. Detrás solo había una frase: «Solo por esta noche.»"),
-("[shocked] Eine Nacht. [emotional] Mehr musste sie nie. [serious] Am Morgen wollte mich das Heim abholen. [surprised] ^Doch da war sie schon weg. [tender] Mit mir. [crying] °Deshalb kam sie nie wieder nach Hause.",
- "Una noche. Nunca tuvo que hacer más. Por la mañana, el orfanato iba a venir a buscarme. Pero ella ya no estaba. Se había ido conmigo. Por eso no volvió nunca a casa."),
+("[shocked] Eine Nacht. [emotional] Mehr musste sie nie. [serious] Am Morgen wollte mich das Heim abholen. [surprised] ^Doch sie gab mich nicht mehr her. [sad] „Das Kind oder wir“, sagten ihre Eltern. [crying] °Deshalb kam sie nie wieder nach Hause.",
+ "Una noche. Nunca tuvo que hacer más. Por la mañana, el orfanato iba a venir a buscarme. Pero ella ya no me soltó. «El niño o nosotros», dijeron sus padres. Por eso no volvió nunca a casa."),
 ("[emotional] Achtzehn Jahre. [amazed] Das sind neuneinhalb Millionen Minuten. [crying] ^Und sie hat jede einzelne geliebt.",
  "Dieciocho años. Son nueve millones y medio de minutos. Y ella amó cada uno."),
-("[urgent] Ich rannte raus und riss den Koffer auf. [softly] °Drei Zahnbürsten. [emotional] Er war nie für mich allein. ^Sie wäre wieder weggelaufen. [crying] Mit uns beiden. [tender] Also klopfte ich an Mamas Fenster. °Dreimal.",
- "Salí corriendo y abrí la maleta de un tirón. Tres cepillos de dientes. Nunca fue solo para mí. Se habría vuelto a escapar. Con los dos. Así que llamé a la ventanilla de mamá. Tres veces."),
-("[calm] Und auf meiner Karte stand: [whispers] ^„Das Mädchen hinter deiner Wand. Nur für diese eine Nacht.“ [warmly] °Heute wird sie achtzehn. [whispers] ^Und in ihrem Schuh steckt ein Zettel.",
- "Y en mi carta ponía: «La niña que hay detrás de tu pared. Solo por esta noche.» Hoy cumple dieciocho. Y en su zapatilla hay una nota."),
+("[urgent] Ich rannte raus und riss den Koffer auf. [softly] °Drei Zahnbürsten. [serious] Denn bei Wahrheit hätten sie das Kind hinter der Wand geholt. [emotional] ^Also wäre Mama geflohen. [crying] Mit uns beiden. [tender] Da klopfte ich an Mamas Fenster. °Dreimal.",
+ "Salí corriendo y abrí la maleta de un tirón. Tres cepillos de dientes. Porque, con la verdad, se habrían llevado a la criatura de detrás de la pared. Así que mamá habría huido. Con los dos. Entonces llamé a la ventanilla de mamá. Tres veces."),
+("[calm] Und auf meiner Karte stand: [whispers] ^„Das Mädchen hinter deiner Wand. Nur für diese eine Nacht.“ [warmly] °Aus der einen Nacht wurden vierzehn Jahre. Heute wird sie achtzehn. [whispers] ^Und in ihrem Schuh steckt ein Zettel.",
+ "Y en mi carta ponía: «La niña que hay detrás de tu pared. Solo por esta noche.» De esa noche salieron catorce años. Hoy cumple dieciocho. Y en su zapatilla hay una nota."),
 ]
 V = 4.25   # palabras por segundo de la voz habitual
 raw = '\n\n'.join(a for a, _ in P); el = re.sub('[\\^°]', '', raw); lim = lambda t: re.sub(r' {2,}', ' ', re.sub(r'\[[^\]]+\] ?', '', t)); de = lim(el)
