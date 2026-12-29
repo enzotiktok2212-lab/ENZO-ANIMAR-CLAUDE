@@ -35,6 +35,7 @@ Regla, orden de los hechos y de los giros: débil → abusón → excursión →
 | «¿es ese?» | no sabe ni su nombre: «Bio… Björn» |
 | «¿por qué estás frío?» | se le ponen los pelos de punta |
 | acaba en «Him next» | **se ve la venganza**: el 1 pasa a 6 y se queda pegado |
-| — | **giro final**: el hambre de mamá también habla; «ya he comido» lo decía para protegerlo |
+| el muro de caras no se explica | **giro a mitad (v2)**: el séptimo nombre es el de mamá |
+| — | **giro final (v2)**: mamá no come poderes desde el día antes de que él naciera, porque su hambre lo huele a él; él le guardó la mitad |
 
-Semillas del final: «nachts knurrt es aus ihrem Zimmer… der Kühlschrank», el plato («einer bekommt … Hunger»), «Ich hab schon gegessen».
+Semillas del final (v2: deseo de la vela, anillo que se cae, «doce», media golosina): «nachts knurrt es aus ihrem Zimmer… der Kühlschrank», el plato («einer bekommt … Hunger»), «Ich hab schon gegessen».
