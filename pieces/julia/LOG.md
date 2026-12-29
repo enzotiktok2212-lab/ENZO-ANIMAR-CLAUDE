@@ -38,3 +38,5 @@
 - En imagen: ola marrón de dibujos que baja por la avenida (como la de `bumbum`, pero con sirena, boyas y la abuela en el sofá); nunca se ve en Júlia. Estatua del turista con la nariz tapada y placa «4 MINUTOS». La estatua puede volver al fondo del clímax.
 
 - v6 (29-12-2026): el usuario quita la dieta de plátano y pide «alimentos duros y deliciosos», dicho así. Queda literal, con comida brasileña de verdad: rapadura, torresmo y pé de moleque. En imagen: vecinos mordiendo la rapadura (¡crac!), un diente que salta y el dentista contando billetes.
+
+- v7 (29-12-2026): fuera la dieta. Nuevo, pedido por el usuario: los pelos siempre tienen trocitos de caca pegados; remate «No Natal, a gente põe luzinha». En imagen: bosque de árboles rizados de dibujos con bolitas marrones con ojos, y luego con luces de Navidad; nada anatómico.
