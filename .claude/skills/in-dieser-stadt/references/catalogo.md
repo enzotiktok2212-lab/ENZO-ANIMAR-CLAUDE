@@ -46,6 +46,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
 | `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
 | `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
+| `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
@@ -58,7 +59,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 
-En marcha el 29-12-2026 en otros chats (no repetir): `gertrud`, `platz`, `tutorial`. En este: `pflicht` (misma referencia que `desafio`, con otro final).
+En marcha el 29-12-2026 en otros chats (no repetir): `gertrud`, `platz`, `tutorial`.
 
 **En portugués de Brasil («Nesta cidade»)**: `bumbum` (de `potsdorf`, 181 s); `dez-naos` (de `zehn-neins`, 187 s); `depilacao` (de `wachstag`, 180 s); `enzo` (de `adrian`, 145 s, 28-12: todo el mundo se llama Enzo); `desafio` (de una referencia inglesa «truth or dare at 16», 155 s, 28-12, 60 fps: verdad o reto a los 16; el escondido es el propio protagonista); `gemeos` (de una referencia de gemelos, 142 s, 28-12: un gemelo siente todo lo que siente el otro; mismo giro que `estrela`, no publicar seguidos). Vistas a 27-12-2026, según el usuario: `bumbum` 400 mil (entregado el 24-12), `depilacao` 40 mil y `dez-naos` 37 mil (entregados el 25-12).
 
