@@ -24,15 +24,12 @@ El juego, la puerta que solo cierra por fuera, la ventanita, «te veo», «ábre
 ## Se cambia
 «Peekaboo» → «Cadê?… Achou!»; misil → «estrela cadente» (así lo cuenta un niño); soldado con máscara → bombero; 41 s → un minuto; muñecos blancos → reparto propio vestido; botas amarillas → la chaqueta del padre.
 ## Escenas nuevas (peso)
-1. De dónde sale el juego: el apagón, el hospital y el día en que la madre no volvió («sempre falava»).
-2. La chaqueta: le llega a los pies → 20 años después le queda bien.
+1. De dónde sale el juego: el día en que la madre no volvió («sempre falava»).
+2. La chaqueta: le queda enorme (solo en imagen) → 20 años después le queda bien.
 3. «Pai, eu tô te vendo!» → «Eu achei que ele tava rindo».
 4. El bombero ve la puerta y le tapa los ojos: «Então não abre ainda, não».
 5. Rabia de 20 años: «foi a única vez que o meu pai não falou».
 6. **Giro final:** en la sombra las manos están abiertas, junto a la cara: sí lo dijo, justo en el momento del ruido.
-
-## Sorpresas (palabra aproximada ≈ segundo)
-regla y juego 0 · estrella fugaz 12 · la madre no volvió 28 · la puerta no cierra 36 · solo por fuera 41 · «hoje vale» 53 · «Achou!» 58 · «achei que tava rindo» 71 · luz y ruido 84 · «ainda não falou» 104 · el bombero le tapa los ojos 112 · la rabia 118 · la sombra 128 · las manos abiertas 135 · «Achou, pai» 143
 
 ## Límites
 Sin sangre ni cuerpos: el impacto es luz y polvo; del padre solo se ve la silueta. No se nombra guerra, país ni arma.

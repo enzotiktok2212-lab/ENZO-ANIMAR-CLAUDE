@@ -3,68 +3,58 @@
 [warm deep male voice][playful] “Cadê o Caio?”
 [little boy voice][giggling] “Achou!”
 
-[normal voice][urgent] Todo mundo corria, o céu tava vermelho, [softly] e eu ria no colo dele.
+[normal voice][tense] O céu tava vermelho, [softly] e eu ria no colo dele.
 [little boy voice][excited] “Olha, pai! Uma estrela cadente!”
-[warm deep male voice][breathless] “É, filho. Faz um pedido.”
-[normal voice][tense] E ele correu mais rápido.
+[normal voice][urgent] E ele correu mais rápido.
 
-[normal voice][warmly] Eu tinha cinco anos, então eu acreditava. A regra era simples: você tapa o olho, e só abre quando o outro abre as mãos e fala “achou”.
+[normal voice][warmly] A regra era simples: você tapa o olho, e só abre quando o outro abre as mãos e fala “achou”. E o meu pai sempre falava. [sad] Até no dia em que a minha mãe não voltou pra casa.
 
-[normal voice][warmly] E o meu pai sempre falava. Falou no apagão. Falou no hospital. [sad] Falou até no dia em que a minha mãe não voltou pra casa.
+[normal voice][nervous] Só que, no abrigo, a porta não fechava. Ele puxou, girou… [slowly][serious] e aí entendeu: ela só trancava por fora.
 
-[normal voice] Por isso, eu entrei no abrigo rindo.
-[little boy voice][excited] “De novo, pai!”
-[normal voice][nervous] Mas ele não respondeu. Porque ele girava a trava, girava… e a porta não fechava.
-
-[normal voice][urgent] Aí veio um vento quente e arrancou a porta da mão dele. [slowly][serious] E ele entendeu: ela só trancava por fora.
-
-[normal voice][tense] Faltavam trinta segundos. Ele olhou pra porta. Olhou pra mim. [softly] E tirou a jaqueta.
+[normal voice][softly] Então ele olhou pra mim. E tirou a jaqueta.
 [warm deep male voice][gentle] “Veste, filho. Aí dentro faz frio.”
-[normal voice][softly] Ela batia no meu pé.
 [little boy voice][curious] “E você?”
 [warm deep male voice][holding back tears] “Eu vou me esconder lá fora.”
 [little boy voice][surprised] “Vale lá fora?”
 [warm deep male voice][emotional] “Hoje vale.”
 
-[normal voice][serious] A porta fechou. E a janelinha ficou vazia. [slowly] Um segundo. Dois.
+[normal voice][serious] A porta fechou. A janelinha ficou vazia. [slowly] E aí…
 [warm deep male voice][excited] “Achou!”
 
 [normal voice][warmly] Eu ri tanto que caí sentado.
 [little boy voice][laughing] “De novo!”
-[normal voice][tense] Ele olhou pra trás. A estrela tava enorme. [softly] Mesmo assim, ele tapou o olho de novo.
+[normal voice][tense] Atrás dele, a estrela tava enorme. [softly] Mesmo assim, ele tapou o olho.
 
 [normal voice][softly] Só que, dessa vez, ele demorou. O ombro dele tremia.
 [little boy voice][giggling] “Pai, eu tô te vendo!”
 [normal voice][sad] Eu achei que ele tava rindo.
 
-[normal voice][emotional] Então ele encostou a mão no vidro:
-[warm deep male voice][voice breaking] “Agora é a sua vez, Caio. Fecha bem o olho. [softly] E só abre quando eu falar.”
-[normal voice] Eu tapei.
+[warm deep male voice][voice breaking] “Agora é a sua vez, Caio. [softly] E só abre quando eu falar.”
 [little boy voice][happy] “Pronto, pai!”
 
-[normal voice][slowly] Primeiro, veio uma luz. [tense] Depois, um barulho. O maior que eu já ouvi. [quietly] E depois… nada.
+[normal voice][slowly] Primeiro, veio uma luz. [tense] Depois, um barulho. [quietly] E depois… nada.
 
 [little boy voice][scared] “Pai? Você tem que falar.”
 
-[normal voice][sad] A lâmpada apagou. Deu frio. Deu fome. Mesmo assim, eu não abri o olho. [emotional] Porque ele ainda não tinha falado. E ele sempre falava.
+[normal voice][sad] Deu frio. Deu fome. Mas eu não abri o olho. [emotional] Porque ele ainda não tinha falado.
 
-[normal voice] No outro dia, a porta abriu. Era um bombeiro.
+[normal voice] No outro dia, um bombeiro abriu a porta.
 [rough male voice][gentle] “Pode abrir o olho, garoto.”
 [little boy voice][sad] “Não posso. O meu pai ainda não falou.”
 
-[normal voice][softly] Ele me pegou no colo. [mysteriously] Só que, quando a gente passou pela porta, ele parou. E tapou o meu olho com a mão dele.
+[normal voice][softly] Ele me pegou no colo. [mysteriously] Só que, quando viu a porta, ele parou. E tapou o meu olho.
 [rough male voice][voice breaking] “Então não abre ainda, não.”
 
-[normal voice][serious] Ele nunca me contou o que viu. E eu cresci com raiva. [sad] Porque foi a única vez que o meu pai não falou.
+[normal voice][serious] Eu cresci com raiva. [sad] Porque foi a única vez que o meu pai não falou.
 
-[normal voice] Até que, vinte anos depois, reabriram a cidade. Eu voltei com a jaqueta dele. [emotional] Agora ela me serve.
+[normal voice] Até que, vinte anos depois, eu voltei. Com a jaqueta dele. [emotional] Agora ela me serve.
 
-[normal voice][slowly] E, na porta, eu vi. A luz tinha queimado tudo. Menos o lugar onde ele ficou. [emotional] Era a sombra do meu pai. Do meu tamanho.
+[normal voice][slowly] E, na porta, eu vi. A luz queimou tudo, menos onde ele ficou. [emotional] Era a sombra do meu pai.
 
 [normal voice][confused] Só que as mãos dele não tavam no olho. [slowly] Tavam abertas. Do lado do rosto.
 
-[normal voice][amazed] Ele falou. [crying] Ele falou “achou”. [emotional] Só que foi bem na hora do barulho.
+[normal voice][crying] Ele falou. [emotional] Só que foi bem na hora do barulho.
 
-[normal voice][softly] Então eu encostei as minhas mãos nas dele. Tapei o olho. E abri.
+[normal voice][softly] Então eu encostei as minhas mãos nas dele.
 
 [normal voice][laughing through tears] “Achou, pai.”
