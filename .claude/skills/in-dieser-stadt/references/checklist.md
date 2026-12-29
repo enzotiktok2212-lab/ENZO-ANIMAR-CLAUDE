@@ -41,4 +41,6 @@
 - Los relojes del decorado tienen que marcar la hora de la historia.
 - Capturas rápidas de tiempos sueltos: `node zeig.mjs salida.jpg t1,t2,… columnas 'se=0' ancho` (`AO=1` para la luz real). Portadas en miniatura y 3:4: `python3 covmini.py salida.jpg`.
 - Manos: `node cruza.mjs .4` (3 s) lista las manos que cruzan el pecho o no llegan al objeto. En `greif`, 'L' es la mano del lado −x del propio personaje (a la izquierda de la imagen si mira a cámara). En `desafio` había 25 planos con la mano equivocada y nadie lo veía en las hojas pequeñas.
+- Coger algo o a alguien: siempre con la mano del lado donde está (en `zwillinge` salieron 19 planos con el brazo cruzado por delante del cuerpo). Para darse la mano: quien está a la izquierda de la imagen usa 'R' y quien está a la derecha usa 'L'.
+- Guirnaldas de luces y cables: lejos de donde se coloca la cámara; una bombilla cerca tapa medio plano.
 - Manos oscuras sobre ropa oscura no se ven: guantes claros.
