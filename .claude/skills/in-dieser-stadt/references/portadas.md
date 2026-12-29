@@ -30,3 +30,10 @@ Compruébalas en miniatura (~120 px de ancho) y en recorte 3:4.
 ## Aprendido en `morgen` (28-12-2026)
 Dos personajes mirando a cámara y un número no explican nada: el usuario la rechazó («no da a entender de qué trata el vídeo»). La imagen tiene que mostrar **la acción y el conflicto**: quién quiere qué y quién se lo niega (él de rodillas con el girasol, ella de brazos cruzados), con algo que cuente la repetición o la regla (el montón de girasoles) y, si ayuda, un bocadillo con un icono. El texto completa la frase con las dos mitades del conflicto («412× GEFRAGT, NIE EIN JA!»).
 - Ningún rótulo del decorado detrás del texto de la portada: se oculta (en `gemeos`, el cartel de la barraca asomaba entre las dos líneas).
+## Aprendido en `gemeos` (29-12-2026)
+Rechazadas «EU COMO LIMÃO, ELA SENTE!» (naranja + turquesa con doble borde) y «ELA AMA, EU FICO VERMELHO!» (rosa + crema): «malos su color y estilo, y que diga de qué trata y que tenga más saturación». Lo que se hizo (falta saber si le gustan):
+- **El texto dice la regla general** («MINHA GÊMEA SENTE TUDO!», «EU SINTO TUDO QUE ELA SENTE!»), no un ejemplo suelto; el ejemplo lo pone la imagen.
+- **Causa y efecto en dos sitios a la vez**: pantalla partida con línea de luz en diagonal (`partes` en `motor/modulos/gemeos/z_cover.js`: una función por mitad). En la otra, corazones que van de ella a él.
+- **Un color por línea y un solo borde grueso**: blanco sobre rojo + rojo sobre blanco (`Londrina`), amarillo sobre morado (`Anton`). Nada de borde blanco y otro oscuro a la vez.
+- **Saturación al componer**: `saturate(1.5) contrast(1.06)` en el fondo y `saturate(1.42) contrast(1.07)` en los personajes; cielo gris → degradado morado-rosa-naranja en modo `overlay`.
+- `SEM=1 ./capas.sh hoja.jpg` saca las portadas sin texto, para probar 6 fuentes y colores encima antes de elegir. `semLetras()` esconde los carteles del decorado. Los focos con sombra muy cerca de la cara dibujan anillos: `castShadow = false`.

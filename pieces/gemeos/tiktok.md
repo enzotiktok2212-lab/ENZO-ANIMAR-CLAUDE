@@ -10,4 +10,4 @@
 
 *(Vuelve a verlo y fíjate en el collar de los dos: se enciende cada vez que uno siente al otro.)*
 
-**Capas:** 1. «EU COMO LIMÃO, ELA SENTE!» *(Yo como limón, ¡ella lo siente!)* · 2. «ELA AMA, EU FICO VERMELHO!» *(Ella ama, ¡yo me pongo rojo!)*
+**Capas:** 1. «MINHA GÊMEA SENTE TUDO!» *(¡Mi gemela lo siente todo!)*, com «EU» e «ELA» · 2. «EU SINTO TUDO QUE ELA SENTE!» *(¡Yo siento todo lo que ella siente!)*

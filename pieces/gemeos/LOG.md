@@ -5,6 +5,7 @@
 - 28-12-2026: el usuario manda la voz (= guion aprobado). Los guiones se llaman ahora `skript*.txt`, como pide el motor.
 
 - 28-12-2026, control final: rehechos el plano 5 (la pierna atravesaba la pata de la mesa) y el 97 (la vela «21» detrás del subtítulo).
+- 29-12-2026, correcciones del usuario: portadas nuevas (texto con la regla, otros colores y fuentes, más saturación) y voz nivelada: antes las frases iban de −15,5 a +8,1 dB sobre la mediana; ahora, de −2,3 a +1,0. Vídeo sin tocar, solo audio nuevo (−13,5 LUFS, pico −1,5 dB). Música: la de la plantilla, no «Numbers».
 
 ## Mejoras sobre `enzo`
 1. Pantalla partida (`zwei`): causa en un gemelo y efecto en el otro a la vez, con dos escenarios distintos.
