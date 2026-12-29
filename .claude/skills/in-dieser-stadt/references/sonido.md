@@ -36,3 +36,6 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - `sfx.py` de `pieces/pfeile` tiene arco y flechas propios: `bow_shot`, `bow_many`, `arrow_vib`, `arrows_up`, `arrows_fall`, `knock_long`.
 - Cuando algo se detiene ante una cara, deja hueco visible: cámara a 30–45° de lado; de frente parece que lo atraviesa.
 - **La mezcla caduca**: si después de `ton.sh` se mueve un plano, cambia un efecto o se toca la voz, hay que volver a pasar `./ton.sh` antes de `./finish.sh` (si el vídeo ya está montado, basta con cambiarle el audio sin recodificar la imagen). En `sorry` el silbido de la bola sonaba 66 segundos antes.
+
+## Música que ha pedido el usuario
+- `zwillinge` y `platz` (29-12-2026): **TEMPOREX – Numbers** (184,5 s, a velocidad original), no la de la plantilla. Está en `pieces/platz/audio/musica-fondo.mp3`. Antes de mezclar, mira en el `LOG.md` del último vídeo qué música pidió y dile cuál vas a usar.

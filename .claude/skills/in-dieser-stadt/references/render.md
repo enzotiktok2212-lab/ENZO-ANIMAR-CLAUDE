@@ -37,3 +37,8 @@ Si `ordenq.mjs` marca planos: `node culpado.mjs t a b` dice qué plano ensucia a
 Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mueva del decorado se reinicia en los demás (en `enzo` un cartel quedó volcado en el plano siguiente).
 
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.
+
+## Lecciones de `platz` (29-12-2026)
+- `render2.mjs` se salta los fotogramas que ya existen: para probar un retoque usa cada vez una carpeta nueva (o `nach.sh`, que ya limpia lo suyo).
+- Al ayudar con el final del tramo de una hija, respeta sus cortes (A, A+101, A+202…); si no, los trozos se solapan y `partes.py` se queja.
+- Con los fotogramas definitivos, busca en las hojas: objetos del decorado atravesando el móvil u otro objeto en primer plano, gestos de manos ambiguos y objetos alargados que tapan la cara.

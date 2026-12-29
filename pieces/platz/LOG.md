@@ -1,6 +1,6 @@
 # platz — LOG
 
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz (170 s → 155,5 s; DUR 155,667) [x] Mundo y reparto [x] Planos (140) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (170 s → 155,5 s; DUR 155,667) [x] Mundo y reparto [x] Planos (140) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega (29-12-2026)
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Un pueblo en cuesta de verdad: la calle baja 38 unidades, las casas van escalonadas y el coche la recorre entera sin cortes de terreno.
@@ -25,3 +25,4 @@
 - El segundo asiento vacío: mismo encuadre en el cisne y en el coche de Ben.
 - Ben ronca y se mueve al dormir: que nadie piense otra cosa.
 - 29-12-2026: voz recibida, completa; guion aprobado con ella.
+- 29-12-2026: con los fotogramas definitivos se rehicieron 4 planos: 65 y 66 (libros y silla tapaban el móvil), 91 (tornillo de lado, cara visible) y 121 (puños de alegría).
