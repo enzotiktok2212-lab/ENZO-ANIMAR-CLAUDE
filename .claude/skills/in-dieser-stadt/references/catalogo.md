@@ -47,6 +47,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `kreis` | 26-12 | Te pertenece todo lo que rodeas corriendo | 154 |
 | `sorry` | 27-12 | Cada tarde le tiran mil piedras a un gigante y él hace una reverencia: cree que le ayudan a construir el muro que los protege | 132 |
 | `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
+| `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `waechter` | 27-12 | Cada persona tiene un guardián que nunca se acerca; el suyo cruza la calle | 123 |
 | `pfeile` | 27-12 | No te alcanza ninguna flecha que hayas hecho tú | 138 |
 | `hochzeit` | 26-12 | Te pones a bailar cuando tu gran amor está cerca; en mi propia boda | 92 |
@@ -62,6 +63,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
 Solo guion o prueba: `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 
+En marcha el 29-12-2026 en otros chats (no repetir): `gertrud`, `platz`, `tutorial`.
 ## Todos los anteriores (noviembre y diciembre)
 
 | Vídeo | Gancho o tema | Dur. | RPM |

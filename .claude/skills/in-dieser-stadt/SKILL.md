@@ -90,7 +90,7 @@ Son peticiones del usuario repetidas vídeo tras vídeo. Si dos se contradicen e
 - Campanita en el segundo 0 y cada ≤10 s.
 
 **Guion**
-- **Sin preguntas al espectador ni llamadas a la acción.** Una sorpresa cada ≤15 s. Conectores de causa. Frases cortas.
+- **Sin preguntas al espectador ni llamadas a la acción.** Una sorpresa cada ≤10 s y mini-ganchos que dejen una duda. Conectores de causa. Frases cortas.
 - Se conserva la mecánica de la referencia, pero con **situaciones, datos, nombres, ciudad y diseño propios**: no es un calco.
 
 **Cada vídeo, mejor que el anterior.** Antes del render compara 3 planos parecidos del nuevo y del último. Si no se nota la mejora, sigue.

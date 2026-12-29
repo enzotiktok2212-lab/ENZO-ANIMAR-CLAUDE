@@ -130,3 +130,13 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Un cartel con un número suelto sobre la cabeza de alguien parece SU número: si la regla va de números, los demás datos van en placa con palabra («NOCH 5 TAGE»).
 - Oro y rojo con luz cálida se lavan a color melocotón: baja el color base (`0xc99200`, `0xa8081a`) y sube un poco `hell`, no la lámpara.
 - Las tiras de movimiento de 140 planos no caben en 2 min: por tandas de ~8 planos por proceso, y comprueba con `ps` que no quedan navegadores vivos de una tanda anterior (se comen la memoria).
+## Lecciones de `pflicht` (29-12-2026)
+- **Petición del usuario: personajes supremamente detallados**, nunca simples. Listón: `rollen.js` de `pflicht` (cremallera diente a diente, costuras, parches, botones cosidos, llavero y pendientes que cuelgan, puños de punto). Las ayudas `naht tasche uhr rizos handschuh druck ausschnitt` se exportan desde `besetzung.js`.
+- **Viñeta según la tensión**: `angst(L, fuerza, color, latidos por segundo)`; roja en el giro malo, azul oscuro en el misterio, ninguna en los recuerdos.
+- **Zoom a la velocidad del momento**: `schnapp` (.1–.2 s) en sustos, `rueck` cuando la cara lo entiende, `flott` en lo emotivo y travelling compensado (la cara se queda y el fondo se aleja) solo en el giro. Cada uno con su sonido.
+- **No destripar con el atrezo**: el objeto del giro final no puede enseñar su texto antes. La carta que lee el hombre salía legible 30 s antes; ahora hay una copia con el dorso (`KLES`).
+- Letreros en tejados: el del vecino tapa el bueno. Hay que esconderlo en ese plano (`frei()`) y ver el letrero desde ≥30 unidades.
+- Texto sobre cartas claras: poca luz delante y tinta muy oscura, o el brillo se lo come.
+- Un personaje de espaldas o de perfil con melena tapa al otro: gira al adulto ~40° hacia la cámara y pon al niño del lado de la cámara.
+- La prueba `ordenq.mjs` con 138 planos tarda ~15 min: en segundo plano y con tres procesos.
+- Coche y puerta: para que se vea a quien va dentro y al que llama, cámara delante del capó y `wagen(…, { cabrio: 1 })` (quita los postes). De lado, el poste tapa justo la mano que llama.
