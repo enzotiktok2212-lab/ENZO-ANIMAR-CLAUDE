@@ -1,49 +1,45 @@
-[mysteriously] In dieser Stadt spielst du genau einmal Wahrheit oder Pflicht. [whispers] In der Nacht, in der du sechzehn wirst.
+[mysteriously] In dieser Stadt spielst du genau einmal Wahrheit oder Pflicht. [whispers] In der Nacht, in der du achtzehn wirst.
 
-[serious] Nimmst du Wahrheit, leuchtet dein schlimmstes Geheimnis für immer auf eurem Dach. Trotzdem nimmt keiner Pflicht. [whispers] Denn wer das zuletzt tat, kam nie wieder nach Hause. Und wer das war, sagt einem hier keiner.
+[serious] Nimmst du Wahrheit, leuchtet dein schlimmstes Geheimnis für immer auf deinem Dach. [whispers] Und du weißt genau, welches das wäre. [serious] Trotzdem nimmt keiner Pflicht. Denn wer das zuletzt tat, kam nie wieder nach Hause.
 
-[nervous] Heute bin ich dran. Und Mama hat mir gerade heimlich einen Zettel in den Schuh gesteckt: [whispers] „Nimm Pflicht.“
+[nervous] Deshalb wollte auch ich Wahrheit nehmen. Doch kurz vorher drückte etwas in meinem Schuh. Ein Zettel, in Mamas Schrift: [whispers] „Nimm Pflicht.“
 
-[amused] Dabei kann man mit Wahrheit ganz gut leben. Herr Krause ist gar nicht taub. Seine Frau singt nur so gern. [laughs] Unser Fahrlehrer hat keinen Führerschein. [deadpan] Und der Bürgermeister hat vor sein Dach die höchste Tanne der Stadt gepflanzt.
+[amused] Dabei lebt es sich mit Wahrheit gar nicht schlecht. Herr Krause ist nicht taub, seine Frau singt nur so gern. [laughs] Und unser Fahrlehrer hat keinen Führerschein. [curious] Nur unser Dach blieb dunkel. „Die Birne ist kaputt“, sagte Mama. Achtzehn Jahre lang.
 
-[curious] Nur unser Dach ist dunkel. Mama sagt, die Birne ist kaputt. [whispers] Seit sechzehn Jahren.
+[whispers] Aber auch ich hatte ein Geheimnis: In unserem Haus wohnte noch jemand.
 
-[nervous] Und ich weiß genau, was bei mir leuchten würde. Denn seit drei Monaten verheimliche ich Mama etwas: [whispers] In unserem Haus wohnt noch jemand.
+[tense] Stell dir die Wand neben deinem Bett vor. Genau da klopft es. Jede Nacht um elf. Dreimal. [whispers] Und dahinter ist gar kein Zimmer.
 
-[tense] Jede Nacht um elf klopft es an meine Wand. Dreimal. [confused] Genau so klopft Mama abends an meine Tür, seit ich klein bin. [whispers] Nur steht Mama um elf unten in der Küche. Und hinter meiner Wand ist gar kein Zimmer.
+[confused] Dreimal klopfen, das ist eigentlich Mamas Zeichen für mich. Es heißt: Hab dich lieb. [whispers] Nur stand Mama da unten in der Küche. [scared] Also klopfte ich zurück. Stille. Und dann kicherte jemand.
 
-[scared] Am Dienstag klopfte ich zurück. Stille. Dann klopfte es zweimal. [whispers] Und jemand kicherte.
+[uneasy] Am Morgen sah Mama mich viel zu lange an. [whispers] „Hast du etwas gehört?“ [nervous] Du hättest auch Nein gesagt.
 
-[uneasy] Beim Frühstück sah Mama mich viel zu lange an. [whispers] „Hast du heute Nacht etwas gehört?“ [nervous] „Nein“, log ich.
+[suspicious] Doch ab da sah ich es überall: Erdbeermilch, die bei uns keiner trinkt. Ein dritter Teller in der Spüle. [whispers] Und an der Leine eine Socke, kaum größer als mein Daumen.
 
-[suspicious] Aber ab da passte ich auf. Mama kaufte Erdbeermilch, die bei uns keiner trinkt. In der Spüle stand ein dritter Teller. Und die Speisekammer war jeden Morgen offen, obwohl ich sie abends zumache. [whispers] Und an der Leine hing eine Socke, kaum größer als mein Daumen.
+[serious] Mama versteckte also jemanden. [whispers] Und ausgerechnet sie wollte, dass ich Pflicht nehme.
 
-[determined] Heute wollte ich sie endlich fragen. [shocked] Da drückte etwas in meinem Schuh. Der Zettel. [whispers] Sie wusste also längst, dass ich es weiß.
+[tense] Um halb zwölf fuhr sie mich zum Rathaus. „Mama, was passiert bei Pflicht?“ Keine Antwort. Da rutschte hinten etwas gegen den Sitz. Mein Koffer. [whispers] Fertig gepackt.
 
-[serious] Um halb zwölf fuhren wir zum Rathaus. [nervous] „Mama, was passiert bei Pflicht?“ [serious] Sie sah nur geradeaus. Erst vor der Treppe kniete sie sich hin und band mir die Schuhe zu, wie früher. [emotional] „Egal, was du da drin hörst, Felix: Ich habe jede einzelne Minute geliebt.“ [whispers] Es klang wie ein Abschied.
+[emotional] Vor der Treppe band sie mir die Schuhe zu, als wäre ich fünf. „Egal, was du gleich hörst, Felix: Ich habe jede einzelne Minute geliebt.“ [whispers] Merk dir diesen Satz. Denn ich verstand ihn völlig falsch.
 
-[mysteriously] Drinnen saß ein Mann mit weißer Maske. Vor ihm zwei Karten, über ihm eine Lampe, halb grün, halb rot. [deep voice] „Lesen darf ich nur die, die du nimmst. Also: Wahrheit oder Pflicht?“
+[mysteriously] Drinnen saß ein Mann mit weißer Maske. Zwei Karten. Eine Lampe, halb grün, halb rot. [nervous] „Und wenn ich nichts nehme?“ [deep voice] „Dann warten wir.“ [amused] Und er packte ein Käsebrot aus.
 
-[nervous] „Und wenn ich gar nichts nehme?“ [deep voice] „Dann warten wir.“ [amused] Und er packte ein Käsebrot aus.
+[tense] Jetzt sitzt du auf diesem Stuhl. Nimmst du Wahrheit, weiß morgen die ganze Stadt, wer in deiner Wand wohnt. Nimmst du Pflicht, kommst du nie wieder nach Hause. [determined] Ich vertraute Mama. Also sagte ich: [whispers] „Pflicht.“
 
-[tense] Bei Wahrheit wüsste morgen die ganze Stadt, wer bei uns in der Wand wohnt. Also sagte ich das Wort, das hier seit sechzehn Jahren keiner mehr gesagt hat. [whispers] „Pflicht.“
+[scared] Die Lampe wurde rot. Er las meine Karte. Dann las er sie noch einmal. [whispers] Und das Käsebrot fiel ihm aus der Hand.
 
-[scared] Die Lampe wurde rot. Er las die Karte. Er sah mich an. Er las sie noch einmal. [whispers] Und das Käsebrot fiel ihm aus der Hand.
+[deep voice][serious] „Vor achtzehn Jahren hat deine Mutter Pflicht genommen.“ [confused] „Unmöglich. Die sitzt draußen im Auto.“ [deep voice][softly] „Felix. Die Pflicht warst du.“
 
-[deep voice][serious] „Vor sechzehn Jahren hat deine Mutter Pflicht genommen.“ [confused] „Unmöglich. Die sitzt draußen im Auto.“ [deep voice][softly] „Felix. Die Pflicht warst du.“
+[shocked] Er schob mir ihre alte Karte hin. Darauf stand: „Kümmere dich um dieses Baby.“ [sad] Ich war also gar nicht ihr Sohn. Ich war ihre Aufgabe. [crying] Jedes Pflaster, jede Gutenachtgeschichte: alles nur Pflicht.
 
-[emotional] Ich lag in einem Korb, genau auf diesem Tisch. Keiner wollte mich. Und sie war selbst erst sechzehn. [sad] Ihre Eltern sagten: „Das Kind oder wir.“ [whispers] Deshalb kam sie nie wieder nach Hause.
+[bitter] Und jetzt war ich achtzehn, also war sie fertig mit mir. Deshalb der Koffer. [sad] Und hinter meiner Wand wohnte schon das nächste Kind. [crying] Sie hatte ihm sogar unser Klopfen beigebracht.
 
-[softly] Und unsere Birne war nie kaputt. Denn wer Pflicht nimmt, darf sein Geheimnis behalten. [crying] Ihres war ich.
+[whispers] Da wollte ich auch nie wieder nach Hause. [deep voice][softly] „Dreh sie um“, sagte der Mann. [whispers] Auf der Rückseite stand nur ein Satz: „Nur für diese eine Nacht.“
 
-[nervous] „Und was steht auf meiner Karte?“ [mysteriously] Er drehte sie um. [whispers] „Das Mädchen hinter deiner Wand.“
+[shocked] Eine Nacht. [emotional] Mehr musste sie nie. Am Morgen wollte mich das Heim abholen. Doch da war sie schon weg. Mit mir. [crying] Deshalb kam sie nie wieder nach Hause.
 
-[serious] Vor drei Monaten stand hier nämlich wieder ein Korb. Doch nur wer Pflicht nimmt, darf so ein Kind behalten. Und Mama hatte ihre schon verbraucht. [emotional] Also versteckte sie die Kleine und wartete auf meinen Geburtstag.
+[emotional] Achtzehn Jahre. Das sind neuneinhalb Millionen Minuten. [whispers] Und sie hat jede einzelne geliebt.
 
-[surprised] Da nahm der Mann die Maske ab. Es war der Bürgermeister. [crying] „Geht es ihr gut?“, fragte er leise. „Meiner Tochter?“
+[urgent] Ich rannte raus und riss den Koffer auf. [softly] Drei Zahnbürsten. [emotional] Er war nie für mich allein. Sie wäre wieder weggelaufen. Mit uns beiden. [tender] Also klopfte ich an Mamas Fenster. Dreimal.
 
-[softly] Jetzt wusste ich, was hinter der Tanne leuchtet. [warmly] „Fragen Sie sie doch selbst. Sie sitzt draußen im Auto.“
-
-[emotional] Mama traute sich kaum, mich anzusehen. [tender] Also kniete ich mich hin und band ihr die Schuhe zu. „Komm, Mama. Wir fahren nach Hause.“
-
-[warmly] Um elf am nächsten Abend klopfte ich zuerst. Dreimal. [whispers] Das heißt bei uns: Hab dich lieb. [softly] Und hinter der Wand klopfte eine kleine Hand zurück. Zweimal. [tender] Ich auch.
+[serious] Und auf meiner Karte stand: „Das Mädchen hinter deiner Wand. Nur für diese eine Nacht.“ [warmly] Heute wird sie achtzehn. [whispers] Und in ihrem Schuh steckt ein Zettel.

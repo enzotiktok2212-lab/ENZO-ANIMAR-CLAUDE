@@ -36,6 +36,10 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 - Frases **cortas**, 3–10 palabras. Una idea por frase.
 - **Conectores de causa y consecuencia**: denn, deshalb, weil, also, damit, trotzdem, seitdem, doch. Sin abusar.
 - **Una sorpresa cada ≤10 s** (petición del 29-12-2026, `gertrud`; antes eran 15): algo dramático, emotivo, gracioso o raro que no se vea venir. Compruébalo con números: marca cada una con «^» en `gen.py` y calcula los huecos (`pieces/gertrud/gen.py`).
+- **Algo que retenga cada 5–7 s** (petición, `pflicht`): sorpresa cada ≤9 s y, entre medias, un mini-gancho o una duda. `pieces/pflicht/gen.py` mide las dos cosas («^» sorpresa, «°» gancho).
+- **Mete al espectador dentro** en 3–5 momentos (petición, `pflicht`): «Stell dir die Wand neben deinem Bett vor», «Jetzt sitzt du auf diesem Stuhl». En afirmación, nunca como pregunta.
+- **Dos giros al final** (petición, `pflicht`): el primero malo, para que crean lo peor; el último bueno y devastador, sin salirse de la historia. Mejor si los dos salen del mismo objeto y le cambian el sentido a una frase del principio.
+- **Palabras débiles y fuertes** (petición, `pflicht`): antes de enseñar el guion, repasa cada párrafo, quita lo que explica o repite y deja la palabra fuerte al final de la frase.
 - **Mini-ganchos que siembren una duda** y hagan esperar lo siguiente, como afirmación y nunca como pregunta: «Komisch war nur: Sie sah dabei gar nicht nach oben», «Genau deshalb hätte ich am nächsten Tag fast alles verloren».
 - **Escenas originales que digan lo mismo**: el usuario quiere que se cambien hasta el protagonista y el lugar, no solo los objetos (en `gertrud`, la v1 pasaba de colegio a fútbol y aun así pidió una chica en vez del niño y más escenas nuevas).
 - **Busca las fugas antes de enseñar el guion** (petición, `tutorial`): léelo como espectador. Si a la mitad hay una escena que parece el final, la frase siguiente abre un misterio nuevo; si hay pruebas en fila, una se resuelve de forma inesperada; y el giro final cambia el sentido de una frase del principio.

@@ -1,9 +1,10 @@
 # pflicht — LOG
 
-- [x] Análisis [x] Guion v1 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. 
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 29-12-2026: misma referencia que `desafio`, ahora en alemán. El usuario: «pueden salir igual en estructura» «y en info». Se conservan los dos; escenas, frases y desenlace propios. El guion se edita en `gen.py`. Espera aprobación y voz.
+- 29-12-2026, sobre la v1: 18 años en vez de 16; sorpresa cada ≤9 s y algo que retenga cada 5–7 s; más causalidad, conectores y mini-ganchos que siembren dudas; algunas partes desde el punto de vista del espectador («du»); analizar palabras débiles y fuertes; dos giros al final (primero uno malo, luego uno bueno y devastador) sin alejarse de la historia; quitar lo que no aporta y resumir. v2: fuera el alcalde, el abeto, la despensa y los padres. Espera aprobación y voz.
