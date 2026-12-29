@@ -6,7 +6,7 @@ import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import { schal } from './besetzung.js'; import * as RL from './rollen.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +57,7 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const piet = rolle('Piet', RL.machePiet), mama = rolle('Mama', RL.macheMama), marieH = rolle('MarieH', RL.macheMarieH), kon = rolle('Konstantin', RL.macheKonstantin), mila = rolle('Mila', RL.macheMila), kurz = rolle('Kurzschluss', RL.macheKurz), leucht = rolle('Leuchtmann', RL.macheLeucht), stahl = rolle('Stahl', RL.macheStahl), flieger = rolle('Flieger', RL.macheFlieger), post = rolle('Post', RL.machePost), repo = rolle('Reporterin', RL.macheRepo); const SK = Array.from({ length: 6 }, (_, i) => rolle('S' + i, s => RL.macheSchueler(s, i))); const NB = Array.from({ length: +(QS.get('nb') ?? 10) }, (_, i) => rolle('N' + i, s => { return macheNachbar(s, i); })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
@@ -103,7 +103,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T + .02
 // ---------- planos ----------
 const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 //@@PLANOS@@
-S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
+S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].tr = S[i + 1]?.tr ?? ''; for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
 // ---------- transiciones: W/S barrido · Z zoom · R giro · F destello · I iris · H corazón · K nubes · T tela de pijama · O agua · X láminas · C golpe · B negro ----------
 const TRW = { D: 5, W: 4, S: 4, Z: 4, R: 5, F: 3, I: 5, H: 5, K: 6, T: 5, O: 6, X: 5, C: 4, B: 5, P: 6, L: 6, G: 6 }; const WOLK = []; for (let i = 0; i < 6; i++) { const im = new Image(); im.src = './himmel/puff' + i + '.webp'; await im.decode(); WOLK.push(im); }
 const CUES = []; const TRS = { D: ['whoosh_soft'], W: ['whoosh_soft', 'swipe', 'whoosh_down'], Z: ['swoosh_up', 'zoom_in', 'whoosh_up'], F: ['flash', 'click_set', 'sparkle'], S: ['swipe', 'tape', 'whoosh_soft'], R: ['whirl', 'clock_spin', 'whoosh'], I: ['iris_pop', 'pop', 'pling'], H: ['herz_auf'], K: ['wolke'], T: ['stoff_zug'], O: ['wasser_zug'], X: ['laden'], P: ['leaf_swirl', 'whoosh_soft'], L: ['fire_whoosh', 'whoosh'], G: ['fire_whoosh', 'sparkle'], C: ['thump', 'impact_soft', 'fist'], B: ['soft_air'] }; let lastTr = '';
