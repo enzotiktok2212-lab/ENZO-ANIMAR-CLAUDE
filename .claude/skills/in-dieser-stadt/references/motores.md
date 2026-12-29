@@ -56,6 +56,10 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | ciudad de torres con tobogán y pozo de 9 plantas, sala de piedra con caballero gigante, cueva, escalera, cuarto de la gallina, campamento | `tutorial/turmstadt.js`, `unten.js`, `orte_h.js` | actual |
 | arena de torneo con gradas, portón y torre que cae; ejército de seis especies que ataca y huye (`heer`); rey de sombra y copias azules | `tutorial/arena.js`, `elenco.js`, `welt.js`, `p/` | actual |
 | 23 efectos nuevos (gallina, dragón, hipo, espadas, estampida, puf…) y tensión recogida de los planos | `tutorial/sfx.py`, `drama.py`, `musica.py` | — |
+| **ocho bestias de esqueleto que actúan** (`macheTier`: tigre, mamut, dragón, topo, ciervo, rinoceronte, oso y perro; mandíbula, `hoch`, `hy`, `sitz`, `liegt`, cadenas, collar con escudo, armadura rota) y manada de 99 (`herde`, `rudel`) que se deshace en huesos | `knochen/tiere.js`, `welt.js` | actual |
+| nigromante de 3 m con cráneo, cuernos y cayado con farol; tres héroes (rayo, hielo con barba que se rompe, piedra); persona convertida en estatua | `knochen/rollen.js` | actual |
+| plaza de cuatro campanas gigantes y carillón de apertura (`TORG`), cementerio de mascotas, cripta de costillas, arena con tribunas y foso | `knochen/orte.js`, `p/1_glocken.js` | actual |
+| rugidos por capas, campanas por material (`glo_f`), huesos, piedra, electricidad y cascabel de nota fija | `knochen/sfx.py` | — |
 | melena larga con física | `haare/maehne.js` | clásico |
 | palacio, ejército que sale volando | `haare/hawelt.js` | clásico |
 | gigante-paisaje que respira, mano de cinco dedos | `riese/riwelt.js`, `rikern.js` | clásico |

@@ -132,3 +132,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Un personaje de espaldas o de perfil con melena tapa al otro: gira al adulto ~40° hacia la cámara y pon al niño del lado de la cámara.
 - La prueba `ordenq.mjs` con 138 planos tarda ~15 min: en segundo plano y con tres procesos.
 - Coche y puerta: para que se vea a quien va dentro y al que llama, cámara delante del capó y `wagen(…, { cabrio: 1 })` (quita los postes). De lado, el poste tapa justo la mano que llama.
+
+## Lecciones de `knochen` (29-12-2026)
+- **Petición del usuario: más serio, más nítido y más oscuro, y los monstruos nunca simples.** Lo que se hizo: `SCHARF .85`, `VIG .36`, `SATU 1.10`; hueso envejecido con grietas, musgo, cadenas, cuero remachado, runas que brillan y armadura rota (`tiere.js`, `rollen.js`). La luz de color va detrás o a un lado: si da de frente, el hueso sale naranja o verde liso.
+- **El fotograma 0 enseña la regla entera** en un solo objeto hecho para ese plano (carillón `TORG` con las cuatro campanas y el poder de cada una), no un plano general de la plaza.
+- Las tiras de movimiento (5 fotogramas por plano) sacaron tres cosas que cruzaban la cámara y que no se veían en las hojas de 2 fotogramas: míralas siempre.
+- Una lámpara o viga suelta que estorba: su propio grupo con `dyn` y se esconde en ese plano, con el reinicio en `NULLF`.
+- Suelo con foso: el terreno de `umland` también tiene que hundirse (`tief`), o sale hierba dentro del agujero.
+- `nivel_mezcla.py renders/mezcla-final.wav audio/voz-nivelada.wav` mide la voz sobre el fondo por frase (≥8 dB). Restar la voz a mano no vale: la mezcla la procesa y la desplaza.
