@@ -1,5 +1,5 @@
 # pflicht — análisis de la referencia
-Inglés, 576×1024, 30 fps, 157,5 s, 103 cortes medidos (≈1,5 s de media), ≈400 palabras. El vídeo no se sube. Es la misma referencia que `desafio` (PT-BR, 28-12-2026).
+Inglés, 576×1024, 30 fps, 157,5 s, 103 cortes medidos (≈1,5 s de media), 548 palabras. El vídeo no se sube. Es la misma referencia que `desafio` (PT-BR, 28-12-2026).
 
 | s | qué pasa | para qué |
 |---|---|---|
