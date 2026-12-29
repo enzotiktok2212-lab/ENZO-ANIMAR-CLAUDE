@@ -30,6 +30,8 @@ python3 band.py renders/band.jpg 1 40   # franja del subtítulo: ¿tapa algo?
 
 Si las hijas no arrancan por el cupo, `./local.sh` hace aquí los tramos que falten mientras se reintentan. Varios retoques seguidos: `./nachs.sh A-B C-D …`.
 
+Si `ordenq.mjs` marca planos: `node culpado.mjs t a b` dice qué plano ensucia al instante `t`, y `node sujo.mjs hoja.jpg t1,t2 tA tB` enseña la diferencia. Lo que se mueve (pelo, muebles, translúcido, rubor) se devuelve a su sitio en `NULL2.f` (`gemeos`).
+
 Cada proceso empieza en un fotograma cualquiera: todo lo que un plano gire o mueva del decorado se reinicia en los demás (en `enzo` un cartel quedó volcado en el plano siguiente).
 
 Si cambias planos después de renderizar, los fotogramas viejos no valen: borra los de ese tramo en `renders/frames` antes de relanzar.
