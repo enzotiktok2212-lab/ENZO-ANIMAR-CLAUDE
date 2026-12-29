@@ -27,4 +27,4 @@
 - Portadas v2 (29-12-2026): el usuario rechazó las primeras («horribles, no se parecen en estructura a las anteriores»). Rehechas de cero en `src/cover/z_cover.js`: 1 «WAS ER ISST, SCHMECKT SIE!» (teatro del colegio: Frieda en el balcón con asco y Theo comiendo el pepinillo) y 2 «ICH FÜHLE, WAS SIE FÜHLT!» (molino con el rayo, los dos con el mismo susto). Finales: `node cover.mjs 0 2` y `node cover.mjs 1 2` en paralelo.
 - Mezcla: −13,7 LUFS, pico −2 dB, música (Numbers) a −24 LUFS.
 - Render repartido (4.200 fotogramas, 525 por tramo): hijas 1–7 = 0–3675, aquí 3675–4200. Ramas `claude/zwillinge-render-N`.
-- Retoque tras el render: las trenzas de Frieda atravesaban las mangas (P7, P8, P91–P94); ahora cuelgan por detrás (`zoepfe` en `src/elenco.js`). Rehechos solo los fotogramas 161–188 y 2806–2918; el resto del vídeo conserva la trenza anterior.
+- Retoque tras el render: las trenzas de Frieda atravesaban las mangas (P5–P8, P41, P42, P91–P94); ahora cuelgan por detrás (`zoepfe` en `src/elenco.js`). Rehechos solo los fotogramas 112–188, 1158–1221 y 2806–2918; el resto del vídeo conserva la trenza anterior.
