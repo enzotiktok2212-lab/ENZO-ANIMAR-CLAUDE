@@ -8,3 +8,4 @@
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 30-12-2026: el usuario manda la referencia (el cielo de piedra que cae). Guion v1 en `gen.py`. Espera aprobación y voz.
 - 30-12-2026: el usuario teme que TikTok frene las vistas por parecerse demasiado al original. Pide más originalidad, causalidad, algo inesperado cada ≤15 s, espectador dentro de la historia solo a ratos, fuera lo que no aporta y mejores palabras. Guion v2: de la referencia quedan la regla y la imagen del gancho; el resto (abuelo cantero, tres golpes, «PARA YA» → cielo sin agujero, martillo) es propio. v1 en `v1/`.
+- 30-12-2026: el usuario da por bueno el guion v2 («solo es el guión bien»). Falta la voz.
