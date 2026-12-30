@@ -6,3 +6,12 @@
 - Usuario aprueba 4 cambios tras comparar con el original: valor por espadas («desto mehr bist du wert»), «Nur ein Stück», «Danach hat meine Hand gesucht» y papá no sonríe. Guion v3. Falta la voz. Imagen: paleta propia, no el azul oscuro del original.
 - Usuario: final igual que el original (fuera la frase final de papá, «seit sieben Jahren» y lo de la mano) y etiquetas de voz por personaje, porque usa una sola voz de ElevenLabs. Guion v4.
 - Voz recibida (.m4a, 79,4 s) → 72,45 s sin silencios; vídeo 72,63 s. Cada personaje con su tono.
+
+## Mejoras frente a `deckel` y anteriores (antes de tocar código)
+1. Gancho calcado en imagen al original (portón en el cielo que se abre, cazadores de espaldas, mano que asoma), pero al atardecer dorado-magenta, con vórtice turquesa y portón de arenisca y latón: nada del azul gris del original.
+2. Gigantes de piedra articulados (dedos de tres falanges, ojos, barba de losas, pinos en los hombros) + 100 instanciados que encienden los ojos en ola y se arrodillan de verdad.
+3. Espadas flotantes instanciadas con abanico que se abre, cuenta 4 → 20 → 60 y vida propia (respiran con el dueño); cada cazador, su color.
+4. Luz que cuenta la historia: atardecer (ciudad) → oro cálido (papá) → noche en la cocina → templo ámbar con ojos turquesa → todo dorado al encajar la punta → violeta en la rendija final.
+5. El gorro naranja de papá: se lo pone en el recuerdo y Felix lo lleva todo el vídeo (hilo emocional sin decirlo).
+6. Escala siempre legible: personas, tranvía, casas y pinos junto a cada cosa gigante.
+7. Ritmo: ~64 planos en 72,6 s (1,13 s de media), ninguno de más de 2 s.
