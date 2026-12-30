@@ -1,6 +1,6 @@
 # hunger — LOG
 
-- [x] Análisis [x] Guion v2 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v2 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. Dos giros de verdad (el séptimo nombre es mamá; ella pasa hambre desde antes de que él naciera), pagados con pistas vistas antes: ring, puerta violeta, nevera, plato.
@@ -18,3 +18,4 @@
 ## Estado (30-12-2026, 00:27 UTC)
 - Render v2 repartido (3 sesiones + local) casi completo; retoques con `nach.sh` + `ersetzen.py`: 567–591, 1709–1749, 3859–3899, 4863–4894, 5012–5032, 5196–5239.
 - Luego: `kontrolle.py`, `fallos.py`, `saltos.py`, `band.py`, `finish.sh`, entrega con las dos portadas (`renders/portada-1.png`, `-2.png`) y el texto de `tiktok.md`.
+- Entregado: MP4 (CRF 23, 224 MB; copia CRF 20 de 341 MB en `renders/`), portadas y texto. Música: TEMPOREX – Numbers.
