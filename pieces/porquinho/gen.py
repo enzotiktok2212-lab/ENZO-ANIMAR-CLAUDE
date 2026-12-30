@@ -2,21 +2,21 @@
 """Guion con marcas -> skript.txt y segundos. ^ sorpresa · @ interacción. Ritmo: 16,5 car/s (medido en julia: 2511 car = 152,2 s)."""
 import re
 T = """Assiste logo, porque em 2027 esse vídeo some!^
-No dia 31 de dezembro, à meia-noite, eu vou trancar ele num cofre. E só abro no fim de 2027.
-Até lá, ninguém mais assiste. Nem você. Nem o seu ex.^ Nem a minha mãe. E ela não gostou nada disso.
-É que, nesta cidade, o cofre é um porquinho gigante, com porta de aço.^ E ele é guloso: só fecha a porta com 2.027 moedas na barriga. Cada comentário é uma moeda.
-Só que sozinho eu não encho esse bicho. Então curte, joga a sua@ e manda pro amigo que só responde “kkk”,@ porque até “kkk” vale!^
-A Duda jogou um pedido: um namorado. E vai ganhar! Só que ele vem com a mãe junto.^
-Por isso, salva o vídeo,@ porque ele é o recibo. Sem recibo, o porco não aceita devolução.^
-Já o Caio só escreveu o que tinha no congelador: “Um pote de sorvete.” Mas, quando ele abriu… era feijão.^
-Culpa da avó dele. E ela também jogou uma moeda: “Ano que vem, guarda o meu lugar na mesa.”
-Então ele vai guardar. Só que, no fim de 2027, a mesa vai tá cheia… e a cadeira dela, vazia.^
-Ninguém vai ter coragem de falar. Até que a porta abre. Ela só tinha ido buscar o sorvete. É feijão.^
-E, se aí já é 2027, dá um oi pra gente,@ porque a gente já virou peça de museu!
-Mas nada disso acontece se a porta não fechar. E ainda falta uma moeda! Só que 2027 já tá descendo a ladeira… sem freio!^
-Por isso, eu entrei no porquinho pra contar de novo. Três. Dois. Um. E aí cai a última moeda. Então a porta fecha… comigo dentro.^
-E quem jogou foi a minha mãe: “Só sai daí quando lavar a louça!”^
-Pelo menos ela me deixou um pote de sorvete.
+Dia 31, à meia-noite, eu tranco ele no cofre da cidade: um porquinho gigante, que só abre no fim de 2027.^
+Só que ele é guloso: a porta só fecha com 2.027 moedas. E cada comentário é uma moeda.
+Então curte e joga a sua.@ Vale até “kkk”!^ E compartilha com todo mundo que você puder,@ porque sozinho eu não encho esse bicho!
+Depois, ninguém mais vê. Nem você. Nem o seu ex.^ Nem a minha mãe. E ela odiou a ideia.
+A Duda escreveu: “Quero um namorado.” E vai ganhar! Só que ele vem com a mãe junto.^
+Por isso, salva o vídeo:@ é o recibo da devolução.^
+Já o Caio escreveu o que tinha no congelador: “Sorvete.” Mas, quando ele abriu o pote… era feijão.^
+Culpa da avó dele, que escreveu: “Ano que vem, guarda o meu lugar na mesa.”
+E ele vai guardar. Só que, no fim de 2027, a cadeira dela vai tá vazia.^ E ninguém vai ter coragem de falar.
+Até que a porta abre: ela só foi buscar o sorvete. É feijão.^
+E, se aí já é 2027, dá um oi,@ porque a gente já virou peça de museu!
+Mas nada disso acontece se o porquinho não fechar. Falta uma moeda! E 2027 já tá descendo a ladeira… sem freio!^
+Então eu entrei pra contar de novo. Três. Dois. Um. Cai a última moeda. E a porta fecha… comigo dentro.^
+Quem jogou foi a minha mãe: “Só sai daí quando lavar a louça!”^
+Pelo menos ela me deixou um sorvete.
 Ah, não…^"""
 limpio = re.sub(r'[\^@]', '', T); open('skript.txt', 'w').write(limpio + '\n')
 pos = 0; S = []; I = []

@@ -20,3 +20,16 @@ Orden completo, fecha, encierro, comentarios guardados, viajero del tiempo, ejem
 | llave olvidada fuera | copo de mamá | moneda de mamá: «Só sai daí quando lavar a louça!» |
 
 Lleva llamada a la acción porque es la esencia de la referencia (como `tresor` y `schneekugel`).
+
+## Original contra nuestro guion v2 (valoración propia; no hay datos de retención)
+| | Original | v2 | v3 |
+|---|---|---|---|
+| Duración | 61,6 s | ≈93 s | ≈80 s |
+| Primera petición | 15 s | 28 s | 16 s |
+| Mitad | tres ejemplos sueltos | historia con causa y susto | igual, más corta |
+| Final | la llave quedó fuera | madre + bote, sembrados | igual |
+
+Hasta el segundo 30 gana el original (más corto y directo); desde ahí gana el nuestro. v3 = arranque del original + historia nuestra.
+
+**Dónde pueden irse en el original**: 15–24 (nueve segundos solo de peticiones), 31–45 (tres ejemplos con la misma forma), 45–50 (pregunta al espectador sin historia).
+**Dónde podían irse en v2**: 3–12 (la fecha antes del cerdito), 19–31 (explicación de la regla), 49–60 (preparación lenta de la abuela), 66–72 (tras el alivio parece que acaba).
