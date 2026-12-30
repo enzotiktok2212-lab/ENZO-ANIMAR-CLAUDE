@@ -1,0 +1,33 @@
+[mysteriously] In dieser Stadt kann dich kein Pfeil treffen, den du selbst gemacht hast.
+[serious] Und heute zielten zehntausend Bogenschützen genau auf mich.
+[normal] Denn Pfeile vergessen hier nie, wer sie geschnitzt hat. Fliegt einer auf seinen eigenen Macher zu, bleibt er einfach in der Luft stehen.
+Ich heiße Till, bin dreizehn und arbeite für Meister Krall, den berühmtesten Pfeilmacher der Stadt. Jeder Pfeil der Königin kommt aus seiner Werkstatt.
+[mischievously] Nur kann Krall nicht mal eine Karotte schälen. [serious] Die Pfeile mache ich. Sechs Stück am Tag, seit ich acht bin.
+Er schreibt seinen Namen drauf, und ich kriege dafür eine kalte Kartoffel.
+[warmly] Dabei gehörte die Werkstatt früher meinem Papa. Er hat mir alles beigebracht. Auch, wie man sein Zeichen unter den Federn versteckt, wo niemand nachschaut.
+Seins war ein kleiner Mond. Meins ist ein kleiner Stern.
+[sad] Doch eines Nachts ging er Holz holen und kam nie zurück. Am nächsten Morgen gehörte die Werkstatt Krall. Und ich gleich mit.
+[whispers] Seitdem klopft es nachts unter dem Boden. Dreimal kurz, einmal lang. [annoyed] „Ratten“, sagt Krall.
+[normal] Und weil ich deshalb nicht schlafen kann, zähle ich meine Pfeile. Gestern waren es genau neuntausendneunhundertneunundneunzig.
+[curious] Aber Krall lieferte heute zehntausend ab. Also hatte ich mich wohl verzählt.
+[excited] Denn heute war sein großer Tag: Die Königin wollte ihn zum königlichen Pfeilmacher machen. Im Burghof standen zehntausend Bogenschützen, jeder mit einem einzigen Pfeil.
+[calm] Die Königin lächelte. „Nur noch eine kleine Probe. Wir schießen einen deiner Pfeile auf dich. Ist er wirklich von dir, bleibt er stehen.“
+[nervous] Krall wurde weiß wie Quark. „Muss das sein?“
+[serious] Die beste Schützin spannte ihren Bogen. Den Pfeil kannte ich. Den hatte ich an meinem Geburtstag geschnitzt.
+[urgent] Sie ließ los. Und Krall packte mich am Kragen und zog mich vor sich!
+[whispers] Der Pfeil blieb stehen. Einen Zentimeter vor meiner Nase.
+[suspicious] „Komisch“, sagte die Königin. „Er ist bei dem Jungen stehen geblieben.“ [nervous] „Der hat ihn nur poliert!“, rief Krall.
+[serious] „Noch einer.“ Er stoppte vor meinem Ohr. „Noch einer.“ Er stoppte vor meinem Knie.
+Da sah sie sich meine Hände an. Voller Splitter. Und dann seine. [mischievously] Weich wie Pudding.
+[calm] „Wie viele hast du gemacht, Junge?“ [nervous] Krall drückte meine Schulter, damit ich schweige. [determined] Trotzdem sagte ich: „Alle.“
+[shouting] „Er lügt!“ [determined] Also ging ich ganz allein in die Mitte vom Hof. „Dann schießt.“
+[tense] Zehntausend Pfeile stiegen auf, und es wurde dunkel wie in der Nacht. Ich machte die Augen zu. Drei. Zwei. Eins.
+[whispers] Stille. [amazed] Über mir hing ein ganzer Himmel aus Pfeilen. Und unter jeder Feder leuchtete ein kleiner Stern.
+[urgent] Doch einer flog weiter. Zack! Er steckte im Boden, direkt neben meinem Fuß.
+[curious] Ich hatte mich also doch nicht verzählt. Dieser Pfeil war nicht von mir.
+[softly] Ich hob die Feder an. Darunter war ein kleiner Mond. [amazed] Und das Holz war noch ganz frisch.
+[whispers] Dreimal kurz, einmal lang. [emotional] Das waren nie Ratten.
+[urgent] Ich rannte in die Werkstatt, riss die Bretter hoch, und da saß er. Mit Splittern in den Händen. [emotional] Papa.
+[sad] Krall hatte ihn eingesperrt, weil er die Werkstatt wollte. [warmly] Und deshalb hatte Papa mir durch einen Spalt im Boden diesen einen Pfeil zwischen meine geschoben.
+[mischievously] Krall schnitzt jetzt selbst. Sechs Pfeile am Tag. Für eine kalte Kartoffel.
+[softly] In dieser Stadt kann dich kein Pfeil treffen, den du selbst gemacht hast. [emotional] Aber der von meinem Papa traf mich mitten ins Herz.
