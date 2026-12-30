@@ -4,3 +4,4 @@
 - Usuario: el gancho sin «a veces», como algo obligatorio y casi igual al original. Hecho («In dieser Stadt gilt: Wenn sich am Himmel ein Tor öffnet, muss jemand rein…», Hochhaus en vez de Schule).
 - Usuario: sin «es ley»/«gilt»; la frase tal cual la del original. Hecho: «Wenn sich in dieser Stadt am Himmel ein Tor öffnet, muss jemand rein, bevor etwas rauskommt.»
 - Usuario aprueba 4 cambios tras comparar con el original: valor por espadas («desto mehr bist du wert»), «Nur ein Stück», «Danach hat meine Hand gesucht» y papá no sonríe. Guion v3. Falta la voz. Imagen: paleta propia, no el azul oscuro del original.
+- Usuario: final igual que el original (fuera la frase final de papá, «seit sieben Jahren» y lo de la mano) y etiquetas de voz por personaje, porque usa una sola voz de ElevenLabs. Guion v4.

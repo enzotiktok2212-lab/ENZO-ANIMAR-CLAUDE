@@ -8,5 +8,5 @@
 ## v2 (30-12-2026), pedida por el usuario
 - Fuera las llaves, la hermana, la sierra, el tiempo distinto y el final cerrado de la v1.
 - Se queda la historia del original, en su orden: mano, espadas, pedazo, mochilas, familiar perdido, corte de la mano, 100 gigantes, «uno se queda», empujón, puño, la punta, se arrodillan, puerta sujeta con la espalda, corte final.
-- Nuestro: papá en vez de mamá; Felix, Viktor y Hanna; colegio, raviolis, el plato en la mesa y su remate («Es wird heute etwas später»); «Und keins blieb bei mir»; la mano buscaba la punta.
+- Nuestro: papá en vez de mamá; Felix, Viktor y Hanna; colegio, raviolis, el plato en la mesa; «Und keins blieb bei mir».
 - El final enlaza con la primera frase («bevor etwas rauskommt»): se puede ver en bucle.
