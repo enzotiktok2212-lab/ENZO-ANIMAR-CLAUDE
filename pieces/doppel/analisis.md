@@ -21,21 +21,19 @@
 ## Se conserva
 Regla, letra perdida, plazo, pista por día, partida de ella con tres letras, «devuélvela» y «No».
 
-## Original → nuestra escena
+## Original → nuestra escena (v2)
 | Original | Nuestra |
 |---|---|
-| parejas de taquilla y perro | paraguas; dentadura postiza de Otto y Lotte; Leon, que solo tiene un hámster |
-| levantan la mano en el cole | pescan la misma M en la sopa de letras |
-| se ríe con toda la cara | se ríe como una gaviota (vuelve tres veces: risa, silencio, final) |
-| casa del árbol «SS only» | barca verde «MM», que resulta ser la de la comadrona |
-| excursión a Canadá | permiso para llevar barcas |
-| quitan el cartel | rascan la M y se la dan en una bolsa |
-| solo un plazo | plazo + Tommy, el sustituto con patinete y flores |
-| la madre gritaba «S, S» | la madre gritaba «MMMMM!» y sonaba a dolor |
-| sótano del hospital, ventisca, pasillo | faro, gran inundación, comadrona remando entre dos casas |
-| «no» | «La M solo viene junto conmigo»: cierra con el «zusammen» de la primera frase |
+| dos parejas gemelas | Otto y Lotte (dentadura) y Paul, desterrado a Bielefeld por añadirse una N: enseña el castigo y cierra la trampa fácil |
+| partida para una excursión | a los 16 graban tu nombre en el puente, delante de todos: TIM |
+| quitan el cartel | Emma tiene que soltarle la mano |
+| la letra se perdió | **giro a mitad**: a contraluz en el faro se ve que la borraron |
+| enfermera: «lo escribí en algún sitio» | comadrona: «si la encuentras, se la quitarás a alguien» |
+| — | sospechoso falso: Tommy, que es de Bielefeld |
+| despiste por cansancio | **giro final**: no fue un error; Gerda se la dio a Emma, prematura, para que se quedara |
+| «¿la devuelves?» «No» (ella) | él renuncia; 3 + 1 = 4, no falta ninguna «mientras estemos juntos» |
 
-Pistas propias: un día más joven (nacieron a los dos lados de la medianoche), barca verde, luz enfrente en casa de Emma.
+Pistas: cumpleaños cuatro días después (tardó cuatro días en apuntarla), risa de gaviota (su primer grito), manos cogidas.
 
 ## Gancho visual (calcar)
-0–3,6 s: plano general frontal; la pareja entra caminando desde los dos lados, nombre flotando con la letra doble en dorado, sale un hilo de luz de pecho a pecho, se dan la mano y suben corazones; la cámara se acerca. Detrás, el escondite con su cartel. Nuestra versión: puente sobre el canal con la barca «MM» debajo; más cortes.
+0–3,6 s: plano general frontal; la pareja entra caminando desde los dos lados, nombre flotando con la letra doble en dorado, sale un hilo de luz de pecho a pecho, se dan la mano y suben corazones; la cámara se acerca. Detrás, el escondite con su cartel. Nuestra versión: puente de piedra con los nombres grabados, el faro detrás; más cortes.

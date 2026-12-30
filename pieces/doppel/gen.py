@@ -1,66 +1,58 @@
 # Fuente del guion. ^ = sorpresa, ° = mini-gancho. Genera skript.txt y skript_elevenlabs.txt y mide los huecos.
 import re
-T='''[mysteriously] In dieser Stadt gehört ihr zusammen, wenn ihr denselben Doppelbuchstaben im Namen habt.
+T='''[mysteriously] In dieser Stadt dürft ihr nur zusammen sein, wenn ihr denselben Doppelbuchstaben im Namen habt.
 
-[happy] Anna hat zwei N. Hannes auch. Sie teilen sich einen Regenschirm. [amused] Otto hat zwei T. Lotte auch. ^Sie teilen sich ein Gebiss. [deadpan] Leon hat nichts doppelt. ^Leon hat einen Hamster.
+[happy] Otto und Lotte haben beide zwei T. Also teilen sie sich alles. ^[amused] Sogar das Gebiss. [serious] Paul liebte Anna. Deshalb schrieb er sich heimlich ein N dazu. ^[deadpan] Jetzt wohnt er in Bielefeld.
 
-[proudly] Ich heiße Timm. T, I, M, M. °[softly] Und in der ganzen Stadt gibt es nur ein einziges Mädchen mit zwei M. Emma.
+[proudly] Ich heiße Timm. Mit zwei M. °[softly] Und in der ganzen Stadt passt nur ein einziges Mädchen zu mir. Emma.
 
-[warmly] Gemerkt haben wir es mit fünf. Bei Buchstabensuppe. ^Wir griffen beide nach demselben M.
+[warmly] Sie hat vier Tage nach mir Geburtstag und nennt mich deshalb Opa. ^[laughs] Und wenn sie lacht, klingt sie wie eine Möwe. Die echten antworten sogar. [softly] Wir zwei waren uns immer sicher. °[serious] Bis Montag.
 
-[happy] Emma tunkt Pommes in Vanilleeis. Sie ist genau einen Tag jünger und nennt mich deshalb Opa. ^[laughs] Und wenn sie lacht, klingt sie wie eine Möwe. [amused] Die echten antworten ihr.
+[excited] Denn mit sechzehn wird dein Name in die Brücke gemeißelt. Für immer. Die ganze Stadt schaute zu. [tense] Der Steinmetz öffnete das Geburtenbuch und schlug zu. T. I. M. ^[shocked] Dann packte er den Meißel ein.
 
-[proudly] Uns gehört ein altes Ruderboot. Vorne steht: MM. Bei uns gab es nie einen Zweifel. °[serious] Bis Montag.
+[nervous] „Da fehlt noch eins“, sagte ich. [serious] Er riss meine Seite heraus und gab sie mir. „Hier nicht.“
 
-[casually] Am Montag wollte ich nur meinen Bootsführerschein beantragen. Dafür brauchte ich meine Geburtsurkunde. ^Mama fand sie im Raclettegerät.
+^[sad] Da ließ Emma meine Hand los. Nicht, weil sie wollte. Weil sie musste.
 
-[tense] Der Mann im Namensamt hob den Stempel. °Und ließ ihn oben. [suspicious] „Junge, wie schreibst du dich?“ [confused] „T, I, M, M.“ [serious] „Hier nicht.“ Er drehte das Blatt um. T. I. M. ^[shocked] Danach kam nichts mehr.
+[serious] „Am Freitag ist Emma dran. Hast du dein M bis dahin nicht, steht ein anderer neben ihr.“ ^[annoyed] Der andere hieß Tommy. Und er hatte schon Blumen gekauft.
 
-[nervous] Ich schaute sogar auf der Rückseite nach. ^[sad] Fünfzehn Jahre lang hatte ich meinen eigenen Namen falsch geschrieben.
+[determined] Aber ein Buchstabe läuft nicht einfach weg. Also musste ihn jemand vergessen haben. °[whispers] Dachte ich.
 
-[serious] Mittags wusste es die ganze Stadt. Um drei kniete ein Mann vor unserem Boot und kratzte ein M ab. ^[deadpan] Er gab es mir in einer Tüte mit.
+[indignant] „Natürlich zwei M!“, rief Mama am Dienstag. „Ich hab’s der Hebamme doch zugeschrien!“ [suspicious] „Was genau hast du geschrien?“ ^[shouting] „Na, MMMMM!“
 
-[sad] Emma stand am Steg. Sie lachte nicht. ^Sogar die Möwen waren still. [softly] „Es ist doch nur ein M.“ [emotional] „Aber es war unseres.“
+[mysteriously] Deshalb stieg ich am Mittwoch auf den Leuchtturm. Dort bin ich geboren, denn in jener Nacht stand die ganze Stadt unter Wasser. Der Wärter hielt meine Seite vor die große Lampe. °[whispers] Und plötzlich sah ich es. Hinter dem M war ein Schatten. Noch ein M.
 
-[serious] Das Amt gab mir Zeit bis Freitag. Ohne zweites M wären wir getrennt. ^[annoyed] Und für Emma hatten sie schon Ersatz. Er hieß Tommy. Und er hatte einen Roller.
+[shocked] Niemand hatte es vergessen. ^Jemand hatte es ausradiert.
 
-[determined] Aber ein Buchstabe läuft nicht einfach weg. °Also musste ihn jemand verloren haben.
+[old man voice] „In dieser Nacht lagen hier oben zwei Babys“, sagte der Wärter. „Eins warst du.“ [nervous] „Und das andere?“ °[old man voice] „Das weiß nur Gerda.“
 
-[curious] Am Dienstag fragte ich Mama. [indignant] „Natürlich zwei M! Ich hab’s der Hebamme doch zugeschrien!“ [suspicious] „Was genau hast du geschrien?“ ^[shouting] „Na, MMMMM!“
+[normal voice] Gerda war die Hebamme. Am Donnerstag zeigte ich ihr das Blatt, und sie wurde blass. ^[old female voice] „Such nicht weiter, Junge. Sonst nimmst du es jemandem weg.“ [normal voice] Dann schloss sie die Tür.
 
-[mysteriously] Am Mittwoch stieg ich auf den Leuchtturm. Ganz oben liegen die alten Akten. °[whispers] Denn dort kommt das Wasser nicht hin. [normal voice] Der Wärter aß gerade ein Fischbrötchen. [old man voice] „In welcher Nacht bist du geboren?“ [normal voice] Ich sagte es ihm. ^[whispers] Er hörte auf zu kauen.
+[tense] Also hatte jemand mein M. Jemand in meinem Alter. °[angry] Und mir fiel nur einer ein. T, O, M, M, Y.
 
-[old man voice] „Die Sturmflut. Das Wasser stand bis zur Türklinke. Kein Strom. Nur eine einzige Hebamme. Und zwei Babys.“ [shocked] „Zwei?“ ^[old man voice] „Zwei. Eins links vom Kanal, eins rechts. Sie ist die ganze Nacht hin und her gerudert. Mit einer Laterne und einem einzigen Bleistift. In einem kleinen grünen Boot.“
+[shouting] „Er hat mein M!“, rief ich am Freitag vor der ganzen Stadt. ^[deadpan] Tommy zeigte seinen Ausweis. „Ich bin aus Bielefeld.“
 
-^[whispers] Unser Boot ist grün.
+[sad] Damit war es vorbei. „Tut mir leid, Emma. Ich passe nicht zu dir.“
 
-[normal voice] Am Donnerstag fand ich sie. Hebamme Gerda, dreiundachtzig. ^Sie hielt meine Urkunde so nah, dass ihre Nase darauf lag. [old female voice] „Das ist meine Schrift. Ach, ich war so müde. Deine Mutter schrie: MMM! ^Und ich dachte noch: Das hab ich doch längst geschrieben.“ [sad] „Haben Sie aber nicht.“ [old female voice] °„Doch, Junge. Irgendwo hab ich’s hingeschrieben.“
+[tense] Der Steinmetz schlug ihre Seite auf. Da riss Emma ihm das Buch aus der Hand. Und den Stift gleich mit. ^[determined] „Dann streiche ich eben eins von meinen. Dann haben wir beide nur eins.“
 
-[whispers] Irgendwo. In dieser Nacht konnte ich nicht schlafen. ^Und drüben, auf der anderen Seite vom Kanal, brannte auch noch Licht. Bei Emma.
+[tense] Sie setzte den Stift an. °Und erstarrte. [whispers] „Timm. ^Es sind drei.“
 
-[tense] Freitag. Die ganze Stadt war da. ^Tommy hatte Blumen dabei. Die Richterin hielt den Stempel schon in der Hand. [serious] „Timm“, sagte sie. „Verzeihung. Tim.“ ^[sad] Man hörte keinen Unterschied. Es tat trotzdem weh.
+[shocked] E. M. M. M. A.
 
-[serious] „Hast du dein M gefunden?“ [sad] Ich schüttelte den Kopf. „Tut mir leid, Emma. Ich passe nicht mehr zu dir.“
+[whispers] Keiner sagte ein Wort. °Nur ganz hinten fing jemand an zu weinen. Gerda.
 
-[determined] Da knallte Emma ihre eigene Urkunde auf den Tisch. Und schnappte sich den Stift. ^„Dann streiche ich eben eins von meinen. Dann haben wir beide nur eins.“
+[old female voice] [emotional] „Emma kam in derselben Nacht wie du. Viel zu früh. Klein wie ein Brot. ^Und ganz still. Ich hatte nur noch eine trockene Decke, also legte ich sie zu dir. Da hast du nach ihrer Hand gegriffen. °Und sie hat geschrien. ^Wie eine Möwe.“
 
-°[shouting] „Halt!“ [tense] Die Richterin beugte sich über das Blatt. [suspicious] „Emma. Wann bist du geboren?“ [confused] „In der Sturmflut. Kurz nach Mitternacht. Wieso?“
+[old female voice] [softly] „Erst nach vier Tagen habe ich mich getraut, ihren Namen einzutragen. Und damit sie bleibt, gab ich ihr eins von deinen M. ^Doppelt hält besser, sagt man. Aber sie brauchte dreifach.“
 
-^[whispers] Mir stellten sich alle Haare auf. Zwei Babys. Eine Hebamme. Ein Bleistift.
+[serious] Der Steinmetz räusperte sich. „Das M gehört dir, Timm. Willst du es zurück?“
 
-[tense] Ganz langsam drehte sie das Blatt um. E. M. M. °Ich beugte mich vor. [shocked] M. ^Es waren drei.
+^[softly] „Nein. Sie soll es behalten.“
 
-[amazed] „Emmmma“, las die Richterin vor. [normal voice] In der ersten Reihe packte Gerda ihre Stulle aus. ^[old female voice] „Sag ich doch. Irgendwo hab ich’s hingeschrieben.“
+°[sad] „Dann dürft ihr nicht zusammen sein.“
 
-[emotional] Eine Woche lang hatte ich mein M gesucht. Dabei hatte Emma es die ganze Zeit. ^[softly] Sie trägt es für mich, seit wir auf der Welt sind.
-
-[amused] Tommy schenkte die Blumen Leons Hamster.
-
-[serious] „Rechtlich gehört dieses M ihm“, sagte die Richterin. „Möchtest du es zurückgeben?“
-
-[softly] Emma sah auf das Blatt. Dann zu mir. ^[laughs] Und dann lachte sie wie eine Möwe. Und draußen antworteten alle.
-
-[softly] Sie faltete das Blatt zusammen und steckte es ein. ^[playfully] „Nein. Das M gibt es nur mit mir zusammen.“'''
+[curious] Da zählte Emma an ihren Fingern. „Drei von mir. Eins von ihm. Macht vier. Also zwei für jeden.“ ^[laughs] Und dann lachte sie, und alle Möwen antworteten. [softly] „Es fehlt keins. °Solange wir zusammen sind.“'''
 clean=re.sub(r'\[[^\]]*\]\s*','',T)
 open('skript_elevenlabs.txt','w').write(re.sub('[\\^°]','',T)+'\n')
 open('skript.txt','w').write(re.sub('[\\^°]','',clean).replace('Emmmma','Emmma')+'\n')
