@@ -158,3 +158,6 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Plano que empieza en negro o con la transición `'B'`: el primer 20 % se pierde. No usarla en frases cortas ni en recuerdos.
 - Travelling hacia atrás en una plaza llena: comprueba con `beweg.sh` que la cámara no empieza dentro de la piedra o de un vecino.
 - Portada con manos arriba: `greif` a los lados de la cabeza, nunca cruzando la cara; sin piedrecitas ni gotas encima de los ojos.
+- **Pelo largo y mirada hacia arriba**: al echar la cabeza atrás, las puntas atravesaban las piernas. `haarStil` (motor común) ya las empuja hacia atrás según `headX`.
+- **Gorras**: si el objeto lleva `userData.kappe = 1` y cuelga de `ch.head`, el pelo que quedaría por encima se recorta solo. Así no asoma por la tela.
+- **`greif` con el brazo equivocado**: al ver de espaldas a alguien, el brazo del lado derecho de la imagen puede ser el `'L'`. Si el objeto flota, prueba el otro brazo.
