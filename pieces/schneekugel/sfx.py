@@ -433,6 +433,20 @@ def honk_crowd_f(s, d=1.6):
     r = np.random.default_rng(s); out = np.zeros(int(d * SR))
     for k in range(14): at(out, (honk2_f(s + k) if k % 3 == 0 else honk_f(s + k, r.uniform(380, 560), r.uniform(.2, .36))) * r.uniform(.4, 1), r.uniform(0, d - .5))
     return norm(out)
+# ---------- fangen: tren, gaviotas, pato ----------
+def _pato(s):
+    q = lambda d, f: bp(saw(glide(f * 1.25, f * .8, d), d), 700, 2600) * env(d, .008, d * .7, .02)
+    return norm(seq([(q(.17, 330), 0), (q(.13, 300), .24), (q(.12, 290), .42)], .62))
+def _gaviota(s):
+    def k(d, f):
+        n = int(d * SR); x = np.linspace(0, 1, n); fr = f * (1 + .42 * np.sin(np.pi * np.minimum(1, x * 1.5)) - .25 * x); ph = 2 * np.pi * np.cumsum(fr) / SR
+        return (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * np.minimum(1, x * 14) * (1 - x) ** .6
+    return norm(seq([(k(.42, 1150), 0), (k(.26, 1300), .5), (k(.24, 1280), .8), (k(.22, 1240), 1.08), (k(.5, 1080) * .5, 1.5)], 2.1))
+def _silbato(s):
+    d = 1.1; t = T(d); w = sum(np.sin(2 * np.pi * f * t + .3 * np.sin(2 * np.pi * 5 * t)) for f in (466, 587, 740)); return norm((w + bp(noise(d, s), 900, 4000) * .5) * adsr(d, .05, .3))
+LIB['quack'] = (lambda s, c: _pato(s), .5)
+LIB['seagulls'] = (lambda s, c: _gaviota(s), .4)
+LIB['train_whistle'] = (lambda s, c: _silbato(s), .4)
 LIB['honk'] = (lambda s, c: honk2_f(s), .55)
 LIB['honk_crowd'] = (lambda s, c: honk_crowd_f(s), .5)
 LIB['lock'] = (lambda s, c: norm(seq([(click(.03, 3200, s), 0), (click(.05, 1400, s + 1), .07), (norm(sine(2600, .08) * np.exp(-T(.08) * 50)) * .5, .08)], .3)), .5)
@@ -831,6 +845,7 @@ LIB['r_brush'] = (lambda s, c: norm(seq([(bp(noise(.22, s + k), 1200, 6000) * np
 for _a, _b in [('door', 'door_open'), ('magic_shimmer', 'sparkle'), ('plate_clink', 'spoon')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+LIB['train_brake'] = LIB['brakes_squeak']; LIB['poke'] = LIB['boing_soft']   # fangen
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')

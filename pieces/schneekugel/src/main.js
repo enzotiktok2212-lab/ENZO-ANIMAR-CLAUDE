@@ -6,7 +6,7 @@ import { ladeHimmel, LICHT, ladePuffs, puffs, NAMEN } from './himmel.js';
 import { G, teil, kugel, rohr, dreh, stoff, haut, lack, leder, finger, ladeStoffe, figur, muster, MU } from './figur.js';
 import { decken, spiel, stell, kette, misch, mimik, setStimme, huelle, weg, steh, huepf, sprung, zehen, atemz, zitter, greif, reden, zuBlick, n1, GE, haeng, schritt, leb, haende } from './leben.js';
 import { ladeLeute, macheNachbar, band } from './leute.js';
-import { macheVito, macheSvea, macheMarit, macheSchnecke, macheBademeister, macheEisfrau, macheAnton, macheRosa, schal } from './besetzung.js';
+import * as RO from './rollen.js'; const { GLUT, handschuhG } = RO; import { schal } from './besetzung.js';
 import { strickM, cordM, normalVon } from './strick.js';
 const PI = Math.PI, QS = new URLSearchParams(location.search), TEST = QS.get('test');
 const FONT = 'Cap';
@@ -57,7 +57,7 @@ const rueck = (L, t0, z0, z1, d = .13) => zug(L, t => { const q = t - t0; return
 const stoss = (L, t0, a = 1, d = .35) => { const t = L.lt - t0; if (t >= 0 && t < d) SHAKE = Math.max(SHAKE, a * (1 - t / d) ** 2); };
 // ---------- reparto ----------
 const ALLE = [], REQ = []; const rolle = (n, f) => { const c = f(scene); c.name_ = n; ALLE.push(c); return c; };
-const vito = rolle('Vito', macheVito), svea = rolle('Svea', macheSvea), marit = rolle('Marit', macheMarit), ich = rolle('Ich', macheSchnecke), eisf = rolle('Eisfrau', macheEisfrau), bade = rolle('Bademeister', macheBademeister), anton = rolle('Anton', macheAnton), rosa = rolle('Rosa', macheRosa); const NB = Array.from({ length: +(QS.get('nb') ?? 16) }, (_, i) => rolle('N' + i, s => { const f = macheNachbar(s, i); if (i % 3 === 0) schal(f, [0xd8542a, 0x2f8a7a, 0xe8a82a, 0x8a4ab0, 0xc8344a, 0x3a6ab8][i / 3], 0xfff0c8, .8); return f; })); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
+const jule = rolle('Jule', RO.macheJule), jule2 = rolle('Jule2', c => RO.macheJule(c, 802)), jule9 = rolle('Jule9', RO.macheJule9), papa = rolle('Papa', RO.machePapa), mama = rolle('Mama', RO.macheMama), emre = rolle('Emre', RO.macheEmre), hm = rolle('Hausmeister', RO.macheHausm), justin = rolle('Justin', RO.macheJustin), oma = rolle('Krueger', RO.macheKrueger), opa = rolle('HerrK', RO.macheHerrK), mathe = rolle('Mathe', RO.macheMathe), zahn = rolle('Zahnarzt', RO.macheZahn), kiosk = rolle('Kiosk', RO.macheKiosk), erst = rolle('Erst', RO.macheErst); const NB = Array.from({ length: +(QS.get('nb') ?? 14) }, (_, i) => rolle('N' + i, c => RO.macheBuerger(c, i))); const DINGE = []; const ding = o => { if (!o.parent) scene.add(o); DINGE.push(o); return o; };
 const show = (o, x, y, z, ry = 0, s = 1) => { o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); return o; };
 const an = (o, p, x = 0, y = 0, z = 0, r = [0, 0, 0], s = 1) => { p.add(o); o.position.set(x, y, z); o.rotation.set(...r); o.scale.setScalar(s); o.visible = true; return o; };
 let COVER = null, NUR = false, NOWT = 0; const SETS = {}, _o = new THREE.Object3D();
