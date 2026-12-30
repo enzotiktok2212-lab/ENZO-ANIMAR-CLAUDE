@@ -13,3 +13,16 @@
 - 30-12-2026, tras la v4: acortar el primer bloque porque ahí se va la gente, sin perder fuerza y dando un motivo para quedarse. Guion v6: arranque más corto; «y justo de eso me voy a arrepentir».
 - 30-12-2026, tras la v5: no alejarse de la bóveda del original. Guion v6: la bola de nieve ES la bóveda («Tresor»), con puerta redonda de acero, volante, cadenas y candado, y el televisor con el vídeo dentro, como en la referencia.
 - 30-12-2026: voz recibida (guion v6 aprobado), 78,5 s sin silencios.
+
+## Correcciones del usuario (30-12-2026)
+- «Todo se tiene que ver muy bien, muy detallado. El 2027 se tiene que ver muy claramente» → el 2027 de hielo sale siempre entero, con cielo oscuro detrás; calendarios y carteles con 2027 enteros.
+- «Nítido y buena calidad, 60 FPS y que las acciones no se vean robóticas» → `"fps": 60`; capa `takt()` en `main.js`.
+
+## Mejoras sobre el último vídeo
+1. 60 FPS.
+2. Acento corporal con cada palabra de la voz (`takt`): cabeza, pecho, cadera y brazo contrario, con retraso y fuerza propios de cada personaje.
+3. Un villano que es un número: el 2027 de hielo con ojos, boca y carámbanos, que salta por la montaña.
+4. Bola de nieve gigante con cristal real, 2.027 copos con mensajes distintos y puerta blindada que gira, con rueda, cadenas y candado.
+5. Mundo en dos épocas: el mismo lugar en 2026 (noche, nuevo) y en 2027 (día, óxido, telarañas, carámbanos); los personajes también envejecen (barba, parches, copos pegados).
+6. Cambio de escala: el espectador de 2027 es un gigante que mira la bola desde su mesa.
+7. La puerta, el contador y el reloj cuentan la historia sin texto extra.
