@@ -4,9 +4,9 @@ T='''[mysteriously] Wenn sich in dieser Stadt am Himmel ein Tor öffnet, [tense]
 
 [scared] Beim Tor von heute war schon eine Hand draußen. ^Aus Stein. Und größer als unser Hochhaus.
 
-[serious] Zum Glück haben wir die Jäger. Hinter ihrem Rücken schweben Schwerter. Je mehr, desto stärker. [impressed] Unser Hauptmann Viktor hat sechzig.
+[serious] Hinter dem Rücken unserer Jäger schweben Schwerter. Je mehr du hast, desto mehr bist du wert. [impressed] Unser Hauptmann Viktor hat sechzig.
 
-[embarrassed] Ich habe eins. ^Und nicht mal ein ganzes. [deadpan] Damit kriege ich keine Dose Ravioli auf.
+[embarrassed] Ich habe eins. ^Und nicht mal ein ganzes. Nur ein Stück. [deadpan] Damit kriege ich keine Dose Ravioli auf.
 
 [serious] Ich heiße Felix und trage nur die Rucksäcke. °Trotzdem gehe ich durch jedes Tor. [sad] Denn vor sieben Jahren ging Papa durch so eins. „Bin zum Abendessen zurück“, sagte er. ^[whispers] Sein Teller steht immer noch auf dem Tisch.
 
@@ -28,9 +28,9 @@ T='''[mysteriously] Wenn sich in dieser Stadt am Himmel ein Tor öffnet, [tense]
 
 [amazed] Da knieten hundert Riesen nieder. Vor dem Jungen mit den Rucksäcken.
 
-[deep giant voice] „Endlich“, [normal voice] sagte der größte. ^[deep giant voice] „Meine Hand sollte nur dich holen. °Dein Papa hält nicht mehr lange durch.“
+[deep giant voice] „Endlich“, [normal voice] sagte der größte. ^[deep giant voice] „Danach hat meine Hand gesucht. °Dein Papa hält nicht mehr lange durch.“
 
-[normal voice] [crying] Hinter ihm stand Papa. Mit dem Rücken hielt er ein riesiges Tor zu. ^Seit sieben Jahren. [softly] Er sah mich an und lächelte. ^[tired male voice] „Felix. Es wird heute etwas später.“
+[normal voice] [crying] Hinter ihm stand Papa. Mit dem Rücken hielt er ein riesiges Tor zu. ^Seit sieben Jahren. [softly] Er sah mich an. ^[tired male voice] „Felix. Es wird heute etwas später.“
 
 [normal voice] [whispers] Und von der anderen Seite drückte etwas dagegen.
 '''
