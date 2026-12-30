@@ -28,7 +28,10 @@ Orden completo, fecha, encierro, comentarios guardados, viajero del tiempo, tres
 | mates → suspenso | carné de conducir → puerta nueva en el ayuntamiento |
 | «primero» → 1.012 | abuela Gerda: «el año que viene volveremos a estar todos aquí» (momento emotivo) |
 | 2027 de piedra sale del mar | 2027 de hielo baja por la montaña |
-| «saluda» | «¡no la agites!» |
-| olvidó la llave fuera | lo encerró mamá, sembrada hacia el segundo 13: «¡no sales hasta que recojas!» |
+| «saluda» | «¡no la agites! Escríbenos cómo está todo ahí fuera» (llamada para quien lo vea en 2027) |
+| olvidó la llave fuera | el copo 2027 es de mamá, cierra la puerta y lo deja dentro (sembrado hacia el segundo 13: «eso fue un error») |
 
 Lleva llamada a la acción porque es la esencia de la referencia (como en `tresor`).
+
+## v2: hilo que sostiene las peticiones
+La puerta solo se cierra con 2027 copos → contador → 2026, falta uno → cae el último → él se queda dentro → era de mamá. Compartir se cuenta con Finn y su abuela; guardar, con la prisa. La referencia no pide compartir ni guardar.
