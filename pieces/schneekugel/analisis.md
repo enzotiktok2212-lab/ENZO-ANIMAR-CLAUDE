@@ -25,10 +25,10 @@ Orden completo, fecha, encierro, comentarios guardados, viajero del tiempo, tres
 | meta de 2.000 | 2.027, el mismo número del año |
 | ¿qué comiste? | qué hay en tu nevera |
 | arroz y huevo → hambre | media pizza → sigue ahí y saluda |
-| mates → suspenso | carné de conducir → puerta nueva en el ayuntamiento |
+| mates → suspenso | por fin novio → es Finn, que lleva la misma media pizza (los dos, adultos jóvenes) |
 | «primero» → 1.012 | abuela Gerda: «el año que viene volveremos a estar todos aquí» (momento emotivo) |
 | 2027 de piedra sale del mar | 2027 de hielo baja por la montaña |
-| «saluda» | «¡no la agites! Escríbenos cómo está todo ahí fuera» (llamada para quien lo vea en 2027) |
+| «saluda» | «¡no la agites! Salúdanos» (llamada para quien lo vea en 2027) |
 | olvidó la llave fuera | el copo 2027 es de mamá, cierra la puerta y lo deja dentro (sembrado hacia el segundo 13: «eso fue un error») |
 
 Lleva llamada a la acción porque es la esencia de la referencia (como en `tresor`).
