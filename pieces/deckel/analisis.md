@@ -18,3 +18,9 @@
 | no se ve quién pulsa el botón | el bebé la imita y lo pulsa |
 | se corta | cielo azul con el dibujo de tiza del bebé |
 - RPM esperado: medio-alto (estimación: regla mágica, hermanos, sin violencia).
+
+## v2 (30-12-2026): historia propia (la tabla de arriba es de la v1)
+- Se conserva: el cielo de piedra con un agujero que cambia, y la imagen de la primera escena.
+- Fuera: juego de adivinar, dibujo copiado, círculo sin rellenar, guardar sitio, cuarto de juegos, bebé, botón, tiza partida.
+- Nuevo: tres golpes nocturnos, abuelo desaparecido, agujeros que encogen, mensaje que casi mata a todos, quien parecía el malo es el abuelo, la ciudad entera ayuda.
+- Ojo: `sorry` (27-12) también tenía un «malo» que protege a la ciudad; `fangen` (30-12), un familiar perdido que reaparece. Mejor no publicarlos seguidos.
