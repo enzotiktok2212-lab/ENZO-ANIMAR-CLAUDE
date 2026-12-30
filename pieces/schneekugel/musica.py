@@ -17,6 +17,7 @@ P = [(0, B - .2),                       # gancho: el 2027 en la montaña
      (49.02, B, .7),                    # la mesa llena
      (50.14, 4, .65),                   # a quién se lo mandas
      (55.33, A - 3.50, .95),            # contador; bajada cuando llega el 2027 (58,83)
+     (63.45, A + 4.62, .45),            # cuenta atrás: la música se aparta
      (64.75, None),                     # cae el último copo
      (66.36, 0, .6),                    # encerrados
      (67.70, 5, .7),                    # quien mira, en 2027
