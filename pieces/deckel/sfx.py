@@ -846,6 +846,50 @@ for _a, _b in [('door', 'door_open'), ('magic_shimmer', 'sparkle'), ('plate_clin
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
 LIB['train_brake'] = LIB['brakes_squeak']; LIB['poke'] = LIB['boing_soft']   # fangen
+
+# ---------- deckel: piedra, cincel, golpes de todo un pueblo (a partir de grabaciones reales) ----------
+def _al(*ns):   # primera que exista
+    for n in ns:
+        if n in LIB: return n
+    raise KeyError(ns)
+def meissel_f(s): return _mixs(.42, [(_r('r_kmetal_metlimpt_metalhit', s, 0, .3, 1.25 + .1 * (s % 3)) if 'r_kmetal_metlimpt_metalhit' in LIB else bell(2100, .3, (1, 2.7, 4.3), 14), 0, .55), (_r('r_rock_hit', s, 0, .4), 0, .9), (_r('r_stones', s, .05, .3), .06, .3)])
+def grollen_f(s): d = 1.5; return _mixs(d + .1, [(_r('r_earthquake', s, .3, d) * _env(d, .15, .5), 0, .9), (_r('r_scrape', s, 0, .8, .55) * _env(.8, .1, .3), .1, .5), (_bett(d, s, 35, 170, .2, .6), 0, .6)])
+def aufschlag_f(s): return _mixs(1.6, [(impact(1.3, 78, 30, 1.0, s), 0, 1), (_r('r_rock_falling', s, 0, 1.2, .8), .02, .8), (_r('r_rock_hit', s, 0, .5, .6), 0, .8), (_r('r_stones', s, 0, .8), .3, .35)])
+def steinkurz_f(s): return _mixs(.6, [(_r('r_rock_hit', s, 0, .5, .7), 0, .95), (impact(.5, 110, 45, .5, s), 0, .7), (_r('r_stones', s, 0, .4), .06, .3)])
+def reiben_f(s): return _mixs(.6, [(_r('rock_grind', s, 0, .5), 0, .8), (_r('r_scrape', s, 0, .5, .7), 0, .6)])
+def geroell_f(s): return _mixs(1.1, [(_r('r_rock_falling', s, .1, 1.0), 0, .8), (_r('r_stones', s, 0, .8), .15, .6)])
+def tocktief_f(s): return _rev(_mixs(.6, [(_r('r_rock_hit', s, 0, .35, .55), 0, .9), (impact(.55, 92, 44, .3, s), 0, .9), (_r('r_knock', s, 0, .14, .6), 0, .5)]), 1.4, .38, s, 80, 2600)
+def tock1_f(s): return _mixs(.35, [(_r('r_knock', s, 0, .15, .85), 0, .9), (impact(.25, 170, 85, .4, s), 0, .6)])
+def tockviele_f(s):   # miles de golpes casi a la vez: ataque común + cola de los que van tarde
+    r = np.random.default_rng(s); L = [(tocktief_f(s), 0, .8)]
+    for i in range(34): L.append((_r('r_knock', s + i, 0, .13, r.uniform(.6, 1.3)), abs(r.normal(0, .035)), r.uniform(.2, .6)))
+    return _rev(_mixs(1.0, L), 1.6, .45, s, 120, 4200)
+def vielehaemmer_f(s): r = np.random.default_rng(s); return _rev(_mixs(1.5, [(meissel_f(s + i), i * .055 + r.uniform(0, .05), r.uniform(.3, .9)) for i in range(20)]), 1.4, .35, s)
+def kreide_f(s):
+    r = np.random.default_rng(s); L = []
+    for i in range(3): d = r.uniform(.16, .26); L.append((bp(noise(d, s + i), 1700, 6200) * (.55 + .45 * np.abs(np.sin(2 * np.pi * r.uniform(28, 40) * T(d)))) * np.sin(np.pi * T(d) / d) ** .6, i * .24, r.uniform(.6, 1)))
+    return _mixs(.8, L)
+def duntone_f(s): return _rev(_mixs(.9, [(impact(.8, 88, 40, .5, s), 0, .9), (chord_pad([110, 164.8, 220], .7, .01, .5, 900), 0, .45)]), 1.2, .3, s)
+def rissknack_f(s): return _mixs(.9, [(_r('r_rock_breaking', s, 0, .8), 0, .9), (_r('r_wood_cracking', s, 0, .4, .8), 0, .45), (_r('r_stones', s, 0, .5), .2, .3)])
+def lichtan_f(s): d = 1.0; return _mixs(1.3, [(_bett(d, s, 900, 5200, .03, .8), 0, .25), (seq([(bell(f, 1.0, (1, 2.0, 3.0), 3), i * .03) for i, f in enumerate([523, 784, 1047, 1568])], 1.2), 0, .7), (impact(.4, 120, 60, .2, s), 0, .35)])
+def quetschblech_f(s): return _mixs(.9, [(_r('r_metal_falling', s, 0, .7, .8), 0, .8), (_r('metal_creak', s, 0, .6), .1, .4), (impact(.4, 130, 55, 1, s), 0, .7)])
+def klettern_f(s): return _mixs(.8, [(_r('r_scrape', s, 0, .35, 1.1), 0, .5), (_r('r_hard_footstep', s, 0, .2), .18, .8), (_r('r_hard_footstep', s + 1, 0, .2, 1.1), .44, .8), (_r('r_k_cloth', s, 0, .4), .1, .5)])
+def hammerfall_f(s): return _mixs(.9, [(_r('r_metal_hit', s, 0, .5, .8), 0, .7), (_r('r_rock_hit', s, 0, .4, .8), 0, .8), (_r('r_wood_hit_02b', s, 0, .3), .14, .5)])
+def kisten_f(s): return _mixs(.9, [(_r('r_wood_hit_0%db' % (1 + i % 3), s + i, 0, .25, 1 + .06 * i), i * .13, .8) for i in range(5)] + [(_r('r_glass_hit', s, 0, .5), .2, .3)])
+def lufthol_f(s): return _mixs(1.0, [(_r('crowd_gasp', s, 0, .9), 0, .8), (_r('sigh', s, 0, .6), .1, .3)])
+for _n, _f, _g in [('meissel', meissel_f, .8), ('stein_grollen', grollen_f, .75), ('stein_aufschlag', aufschlag_f, 1.0), ('stein_kurz', steinkurz_f, .8), ('stein_reiben', reiben_f, .6), ('geroell', geroell_f, .6),
+                   ('steinchen', lambda s: _r('r_stones', s, 0, .6), .5), ('tock_tief', tocktief_f, .95), ('tock', tock1_f, .85), ('tock_viele', tockviele_f, 1.0), ('viele_haemmer', vielehaemmer_f, .85), ('kreide', kreide_f, .55),
+                   ('dun_kurz', duntone_f, .8), ('riss_knack', rissknack_f, .9), ('licht_an', lichtan_f, .7), ('auto_quetschen', quetschblech_f, .8), ('klettern', klettern_f, .6), ('hammer_faellt', hammerfall_f, .8), ('kisten_stapel', kisten_f, .75), ('gente_uff', lufthol_f, .55)]: LIB[_n] = (lambda s, c, f=_f: f(s), _g)
+for _a, _b in [('stempel', ('stamp',)), ('pasos_corren', ('r_running_shoes', 'steps_run')), ('gente_grita', ('crowd_scream', 'crowd_panic')), ('gente_murmelt', ('crowd_murmur',)), ('gente_rennt', ('footsteps_crowd', 'crowd_run')), ('uff', ('strain_grunt', 'grunt')), ('herz', ('herz1',)), ('sprung', ('jump',)), ('sprung_landen', ('land',)),
+               ('blech_wackeln', ('r_metal_sheet',)), ('ente_quak', ('quak',)), ('pop_hoch', ('pop',)), ('pop_tief', ('iris_pop',)), ('hund_bellt', ('bark',)), ('hund_hechel', ('dog_pant',)), ('hund_winsel', ('dog_whine',)), ('wunder', ('sparkle',)), ('metall_leise', ('r_metal_hit', 'click_metal')), ('stoff_riss', ('rip',)),
+               ('wecker', ('r_loop_alarm', 'alarm_ring')), ('decke', ('r_blanket_movement', 'blanket')), ('stoff_leise', ('r_k_cloth', 'cloth')), ('faust', ('r_k_clothbelt', 'fist')), ('seufzer', ('relief_sigh', 'sigh')), ('schnarch', ('snore_soft', 'snore')), ('jadeo', ('keuch',)), ('papier_schieben', ('r_paper', 'paper')), ('klappe', ('r_metal_close', 'lid_click')),
+               ('hohl_klopf', ('r_metal_hit_02b',)), ('rakete_start', ('rocket_launch',)), ('quetsch', ('rubber_squeak',)), ('grillen', ('crickets',)), ('ruf_opa', ('scream_kid',)), ('wut', ('strain_grunt',)), ('flaschen', ('r_glass_hit', 'bottle_drop')), ('pling_tief', ('ding_soft',)), ('plitsch', ('r_splash', 'splash')), ('quietsch', ('rubber_squeak',)), ('spielzeug', ('toy', 'r_wood_hit')),
+               ('laterne_quietscht', ('metal_creak',)), ('holz_knarz', ('r_k_creak', 'wood_creak')), ('tasse_klirr', ('cup_set', 'spoon'))]: LIB[_a] = LIB[_al(*_b)]
+LIB['r_boom'] = LIB[_al('boom')]
+def _kurz(n, d, f=.25): g, l = LIB[n]; LIB[n] = (lambda s, c: (lambda x: x * np.interp(np.arange(len(x)), [0, len(x) - int(f * SR), len(x)], [1, 1, 0]))(norm(np.asarray(g(s, c), float)[:int(d * SR)])), l)
+_kurz('pasos_corren', 1.1); _kurz('r_wind', 2.2, .9); _kurz('decke', .9)
+def _dicht(n, k): g, l = LIB[n]; LIB[n] = (lambda s, c: norm(np.tanh(k * norm(np.asarray(g(s, c), float)))), l)
+for _n, _k in [('meissel', 3), ('riss_knack', 4), ('hammer_faellt', 3), ('viele_haemmer', 3), ('tock_viele', 2.5), ('geroell', 4), ('steinchen', 3), ('kisten_stapel', 2.5), ('rakete_start', 3)]: _dicht(_n, _k)
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')

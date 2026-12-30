@@ -1,4 +1,4 @@
-# python3 musica.py : MONTAGEM SETHRON (pedida por el usuario) montada sobre Fangen → audio/musica-fondo.mp3
+# python3 musica.py : MONTAGEM SETHRON (pedida por el usuario) montada sobre el vídeo de la piedra (deckel) → audio/musica-fondo.mp3
 # Bajadas de la canción: A 20,93 · B 44,4 · D 99,25 (se miden solas). (t del vídeo, s de la canción o None = silencio, volumen)
 import subprocess, numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -7,31 +7,27 @@ SR = 44100; a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'au
 g = np.abs(sosfiltfilt(butter(4, 120, 'low', fs=SR, output='sos'), a.mean(1))); H = 441; g = g[:len(g) // H * H].reshape(-1, H).max(1)
 def baj(x0, x1): i0, i1 = int(x0 * 100), int(x1 * 100); s = g[i0:i1]; return (i0 + int(np.argmax(s > .55 * s.max()))) / 100
 A, B, D = baj(19, 23), baj(43, 46.5), baj(97, 101); print('bajadas', A, B, D)
-P = [(0, B - .2),                        # gancho
-     (26.03, A - 4.35, .9),              # el tren; la bajada cae en «Viermal» (30,38)
-     (44.40, None),
-     (65.58 - A, 0, .8),                 # Mamá: solo la parte sin graves; la bajada cae en el colegio (65,58)
-     (72.70, D - 2.50, .95),             # el espejo; bajada en «nur vier Fingern» (75,20)
-     (79.10, None),                      # suena el teléfono
-     (80.30, 0, .7),                     # la llamada
-     (84.67, A - 6.43, .9),              # el columpio; bajada en «Justin» (91,10)
-     (97.60, None),                      # «Noch ein Schritt»
-     (98.41, 2, .7),                     # «für meine Oma»
-     (102.09, D - 2.16, .9),             # el sombrero; bajada en las puertas cerradas (104,25)
-     (107.40, 3, .75),                   # Frau Krüger
-     (116.19, B),                        # 23:38
-     (124.60, None),                     # «seine Hand zitterte»
-     (126.77, 0, .8),                    # Mamá entendida
-     (129.60, B),                        # corre
-     (137.50, A - 2.13, .95),            # 23:57; bajada en la puerta (139,63)
-     (142.45, None),                     # «Papa. Warum ich?»
-     (143.62, 1, .75),                   # escalera, «Bitte, Jule», risa y llanto
-     (152.20, None),
-     (152.60, 5, .8),                    # guante amarillo y nota
-     (163.55, None),
-     (163.99, 0, .85),                   # GIRO: Papá estaba «dran»
-     (172.40, None),                     # «Nichts»
-     (173.13, A - 9.34, .8)]             # final; la bajada cae en Mamá (182,47)
+P = [(0, B - .2, .85),                      # gancho
+     (24.83, 0, .75),                    # la noche: tock, tock, tock
+     (30.56, A - 7.74, .9),              # Oskar dibuja; la bajada cae en «riesigen Dackel» (38,30)
+     (43.38, 1, .75),                    # Opa, la gorra
+     (48.64, B + 6, .9),                 # los agujeros encogen
+     (53.59, 3, .8),                     # «HÖR AUF!»
+     (56.10, None),                      # la noche sin golpes
+     (59.03, D - 1.43, .95),             # la bajada cae en «Ohne Loch» (60,46)
+     (63.30, None),                      # a oscuras
+     (66.68, A - 2.72, .95),             # martillazos; la bajada cae en «krachte» (69,40)
+     (72.76, None),                      # «Da begriff ich es»
+     (73.55, 0, .75),
+     (84.33, D - 2.16, .95),             # salta a la piedra; bajada al subir por las nubes (86,49)
+     (87.40, None),                      # una lámpara, un martillo, un viejo
+     (91.17, 1, .75),                    # Opa
+     (102.32, None),                     # las manos
+     (105.49, 2, .75),
+     (108.49, A - 6.01, .95),            # coge el martillo; la bajada cae en «ein Hammer» (114,50)
+     (121.84, B + 10, .9),               # el agujero enorme
+     (127.30, None),                     # tres golpes en la pared
+     (129.55, B - .04)]                  # siete mil contestan
 X = int(.05 * SR); N = int(DUR * SR); out = np.zeros((N + X, 2), np.float32)
 for i, (t, s, *v) in enumerate(P):
     if s is None: continue
