@@ -1,6 +1,6 @@
 # knochen — LOG
 
-- [x] Análisis [x] Guion [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render (7 sesiones + esta, 4872 fotogramas) [x] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. **Bestias propias con esqueleto entero** (8 especies, 99 a la vez): costillas, mandíbula, cadena, collar con escudo, grietas, musgo, armadura rota y ojos que brillan. Antes no había más que muñecos y objetos.
@@ -19,3 +19,4 @@
 - 29-12-2026: referencia analizada; guion v1. Espera: aprobación y voz.
 - 29-12-2026: guion v2 a petición del usuario (puntos débiles, resumir, enganchar): «la cuarta despierta a los muertos» en los 5 primeros segundos, 99 de 100 bestias (falta una), la campana en juego en el torneo, cuenta atrás 99→0, lanza la pelota él mismo, dos frases al espectador.
 - 29-12-2026: planos, sonido y portadas hechos. Orden de los planos limpio (`ordenq.mjs`). Música: la del canal.
+- 30-12-2026: render completo. Retoques sobre los definitivos: farol sobre el mamut (54), telaraña ante la cámara (114), farol junto a «9 JAHRE» (145), hueso que tapaba la boca (157).
