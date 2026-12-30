@@ -1,6 +1,6 @@
 # fangen — LOG
 
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. **Mundo nuevo de invierno**: casco antiguo nevado de noche con luz real de farolas que sigue a los personajes (4 luces por plano, elegidas por cercanía), charcos de luz en la nieve y copos.
@@ -14,3 +14,8 @@
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 30-12-2026: el usuario manda la referencia (pilla-pilla nocturno) y pide aplicar todo lo corregido en vídeos anteriores. «Lo de cada 15 segundos»: algo fuerte al menos cada 15 s (así lo entendí). Guion v1 en `gen.py`. Espera aprobación y voz.
 - 30-12-2026: voz recibida (guion aprobado). Música de fondo: MONTAGEM SETHRON (petición del usuario), como en `hunger` (`pieces/gertrud/audio/musica-sethron.mp3`, `pieces/hunger/musica.py` en la rama claude/hopeful-ritchie-fko41h).
+
+## Revisión (30-12-2026)
+- 171 planos, 1,08 s de media. `sicht.sh` no comprobaba nada en esta pieza (ningún plano declaraba `muss`): ahora `rahm()` declara solo a cada personaje que encuadra, y la nieve (`isPoints`) ya no cuenta como personaje. Con eso, los 171 planos miden de verdad.
+- `ordenq`: ningún plano depende de otro. `beweg` y otra herramienta a la vez agotan la memoria: una cada vez.
+- Música: `musica.py` (SETHRON): bajadas en «Viermal», colegio, «vier Fingern», «Justin», 21:00, puerta abierta y Mamá; silencios en «Noch ein Schritt», «zitterte», «Warum ich?», «Nichts».
