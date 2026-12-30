@@ -8,7 +8,7 @@ T='''[mysteriously] In dieser Stadt fällt jeden Morgen der Himmel runter. [exci
 
 [tense] Stell dir vor, du wachst auf und hast vier Minuten. Siebentausend Leute rennen los. [amused] Und du landest im Entenschnabel. ^[laughs] Neben deinem Mathelehrer. Im Bademantel.
 
-[whispers] Und jede Nacht klopft es da oben. Tock. Tock. Tock. [serious] „Nur Donner“, sagen die Erwachsenen. °[whispers] Aber Donner zählt nicht bis drei. [warmly] Mein kleiner Bruder Oskar klopft trotzdem jedes Mal zurück.
+[whispers] Und jede Nacht klopft es da oben. Tock. Tock. Tock. [serious] „Nur Donner“, sagen die Erwachsenen. °[whispers] Aber Donner zählt nicht bis drei. [playfully] Eines Nachts klopfte mein kleiner Bruder Oskar zurück. Viermal. [whispers] Und der Himmel antwortete. ^[scared] Auch viermal.
 
 [sad] Vor drei Jahren war unser Opa zu langsam. ^Gefunden haben wir nur seine Mütze. [angry] Seitdem hasse ich den, der diese Löcher macht. [tense] Denn sie werden immer kleiner.
 
