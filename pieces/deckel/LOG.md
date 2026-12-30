@@ -11,3 +11,4 @@
 - 30-12-2026: el usuario da por bueno el guion v2 («solo es el guión bien»). Falta la voz.
 - 30-12-2026: cambio aprobado: Oskar da cuatro golpes y el cielo responde con cuatro (el usuario comparó los golpes con el juego de dibujos). Guion definitivo; falta la voz.
 - 30-12-2026: el usuario no entendía qué cambiaban los golpes: «tiene que seguir esa estructura» (cada dibujo decide la forma). v3: vuelve el dibujo → agujero del día siguiente (perro salchicha con tres patas); los golpes son el sonido de abrir el agujero; «HÖR AUF» → sin golpes → sin agujero. Se quita la respuesta de cuatro golpes.
+- 30-12-2026: voz recibida (guion v3 aprobado). Música: MONTAGEM SETHRON «a un volumen más alto de lo normal» → por encima de los −20 LUFS de `gertrud`/`fangen` (objetivo ≈ −18), comprobando que la voz se entiende.
