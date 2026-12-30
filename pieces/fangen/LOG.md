@@ -25,3 +25,4 @@
 - Mezcla: −13,5 LUFS, pico −1,5; voz sobre el fondo: mediana 12 dB, mínimo 7,4.
 - Portadas v3 (`renders/portada-1.png`, `portada-2.png`; se rehacen con `./capa2.sh`).
 - Render en 3 sesiones hijas (0–1414, 1414–2828, 2828–4242) y aquí 4242–5523.
+- Retoques tras el render (tramos 544-597, 1736-1772, 3165-3370, 3417-3486, 4634-4736, 4791-4833): carta opaca, días de la semana sobre la cabeza, falda de Frau Krüger, techo del dentista.

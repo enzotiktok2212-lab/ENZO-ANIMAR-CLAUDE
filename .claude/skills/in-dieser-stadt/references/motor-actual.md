@@ -147,3 +147,5 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - La nieve (`isPoints`) no cuenta como «fuera de cuadro».
 - Mano plana sobre el pecho de otro, vista de frente: el dorso queda hacia la cámara y el pulgar hacia **arriba** con la derecha (la de la izquierda de la imagen al mirar a otro lado, comprobar con `dreh: PI`).
 - Tiras con AO y a tamaño completo: 4 procesos con 7 instantes cada uno (~35 s); en uno solo se pasa de 2 min.
+- **`noAO` en algo opaco lo vuelve transparente**: la sombra de contacto de lo que hay detrás se pinta encima (la carta dejaba ver el cuerpo). Solo para cosas translúcidas o brillos. En la revisión rápida (`ao=0`) no se ve: saca unos fotogramas con calidad final antes de repartir.
+- Falda larga sentada en un banco: atraviesa el asiento; en `decken` se acorta a la mitad al sentarse.
