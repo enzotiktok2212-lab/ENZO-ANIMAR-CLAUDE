@@ -8,3 +8,4 @@ __pycache__/
 plugins/**/index.html
 plugins/**/review/
 **/audio/voz-nivelada.wav
+pieces/knochen/audio/musica-fondo.wav
