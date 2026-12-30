@@ -70,6 +70,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | suelo de hielo transparente con ciudad debajo | `eis/eiswelt.js` | clásico |
 | rodillo gigante, valle, animales, polvo | `walze/wawelt.js` | clásico |
 | ajedrez, estadio con 724 espectadores | `clasico/src/scwelt.js` | clásico |
+| ciudad nevada con reloj que marca cualquier hora, estación y tren, casa con escalera y puerta que da al mar, mano brillante en la espalda (`glut`), manojos de llaves | `fangen/orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
 
 Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
 

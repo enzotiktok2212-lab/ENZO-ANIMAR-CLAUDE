@@ -53,6 +53,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `kerzen` | 27-12 | Regalas tus años soplando velas; el gato le dio seis de sus siete vidas a Emil | 111 |
 | `aufzug` | 27-12 | Compartes piso con alguien de otro año; el montaplatos une 2024 y 2027 y hay que salvarla | 110 |
 | `morgen` | 27-12 | La pregunté 412 veces; nunca dijo que no, solo «pregúntame mañana» (52 años de amor, olvido) | 132 |
+| `fangen` | 30-12 | Cada noche se juega a pillar, en invierno y con guantes: a medianoche el que «es» desaparece con el conserje de las llaves; solo te pillan por amor (Papa pilla a Jule para mandarla con Mama) | 184 |
 | `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
 | `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
 | `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |

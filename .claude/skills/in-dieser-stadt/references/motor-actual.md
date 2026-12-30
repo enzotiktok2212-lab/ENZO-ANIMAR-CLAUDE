@@ -141,3 +141,9 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Un personaje de espaldas o de perfil con melena tapa al otro: gira al adulto ~40° hacia la cámara y pon al niño del lado de la cámara.
 - La prueba `ordenq.mjs` con 138 planos tarda ~15 min: en segundo plano y con tres procesos.
 - Coche y puerta: para que se vea a quien va dentro y al que llama, cámara delante del capó y `wagen(…, { cabrio: 1 })` (quita los postes). De lado, el poste tapa justo la mano que llama.
+
+## Lecciones de `fangen` (30-12-2026)
+- **`rahm` apunta solo a quién hay que ver**: cada personaje encuadrado entra en `MUSS` y `sicht.sh` lo comprueba sin escribir nada. Los encuadres parciales llevan `~` (solo visibilidad). Antes salía «(sin muss)» en todo: no se comprobaba nada.
+- La nieve (`isPoints`) no cuenta como «fuera de cuadro».
+- Mano plana sobre el pecho de otro, vista de frente: el dorso queda hacia la cámara y el pulgar hacia **arriba** con la derecha (la de la izquierda de la imagen al mirar a otro lado, comprobar con `dreh: PI`).
+- Tiras con AO y a tamaño completo: 4 procesos con 7 instantes cada uno (~35 s); en uno solo se pasa de 2 min.

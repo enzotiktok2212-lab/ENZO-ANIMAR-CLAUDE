@@ -19,3 +19,9 @@
 - 171 planos, 1,08 s de media. `sicht.sh` no comprobaba nada en esta pieza (ningún plano declaraba `muss`): ahora `rahm()` declara solo a cada personaje que encuadra, y la nieve (`isPoints`) ya no cuenta como personaje. Con eso, los 171 planos miden de verdad.
 - `ordenq`: ningún plano depende de otro. `beweg` y otra herramienta a la vez agotan la memoria: una cada vez.
 - Música: `musica.py` (SETHRON): bajadas en «Viermal», colegio, «vier Fingern», «Justin», 21:00, puerta abierta y Mamá; silencios en «Noch ein Schritt», «zitterte», «Warum ich?», «Nichts».
+
+## 30-12 · cierre antes del render
+- 172 planos, media 1,07 s, máximo < 2 s. `ordenq` limpio 4/4, `sicht` solo con parciales queridos, gancho comparado con la referencia.
+- Mezcla: −13,5 LUFS, pico −1,5; voz sobre el fondo: mediana 12 dB, mínimo 7,4.
+- Portadas v3 (`renders/portada-1.png`, `portada-2.png`; se rehacen con `./capa2.sh`).
+- Render en 3 sesiones hijas (0–1414, 1414–2828, 2828–4242) y aquí 4242–5523.
