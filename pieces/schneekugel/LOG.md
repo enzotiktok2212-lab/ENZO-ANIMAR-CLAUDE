@@ -1,6 +1,6 @@
 # schneekugel — LOG
 
-- [x] Análisis [x] Guion v6 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v6 [x] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
 1. 
@@ -12,3 +12,4 @@
 - 30-12-2026, tras la v3: conservar el saludo de quien lo vea en 2027 y cambiar el carné por una meta con la que la gente se identifique (novio o novia, un coche). Guion v6: Lena pide novio y resulta ser Finn, con la misma pizza. Imagen: Lena sentada a la mesa de la abuela en 2027; copos con un coche dibujado.
 - 30-12-2026, tras la v4: acortar el primer bloque porque ahí se va la gente, sin perder fuerza y dando un motivo para quedarse. Guion v6: arranque más corto; «y justo de eso me voy a arrepentir».
 - 30-12-2026, tras la v5: no alejarse de la bóveda del original. Guion v6: la bola de nieve ES la bóveda («Tresor»), con puerta redonda de acero, volante, cadenas y candado, y el televisor con el vídeo dentro, como en la referencia.
+- 30-12-2026: voz recibida (guion v6 aprobado), 78,5 s sin silencios.
