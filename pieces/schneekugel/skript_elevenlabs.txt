@@ -1,10 +1,8 @@
 [excited] Sieh dir das an, solange noch zweitausendsechsundzwanzig ist!
-[relieved] Wenn du das hier siehst, hast du es geschafft. [whispers] Ganz knapp.
-[serious] Denn am einunddreißigsten Dezember um Mitternacht schließe ich dieses Video ein.
-[dramatically] Und dann sieht es keiner mehr. Bis Ende zweitausendsiebenundzwanzig.
-[serious] Du nicht. Deine Freunde nicht. [mischievously] Und meine Mama erst recht nicht. [deadpan] Das war ein Fehler. Aber der Reihe nach.
-[amazed] In dieser Stadt kommt das Video in die große Schneekugel. Und jede Flocke darin ist ein Kommentar.
-[serious] Doch die Tür geht erst zu, wenn zweitausendsiebenundzwanzig Flocken drin sind. Keine einzige weniger.
+[whispers] Du hast es gerade noch geschafft.
+[serious] Denn am einunddreißigsten Dezember um Mitternacht schließe ich dieses Video ein. [dramatically] Bis Ende zweitausendsiebenundzwanzig.
+[serious] Du siehst es nicht mehr. Deine Freunde nicht. [mischievously] Nicht mal meine Mama. [ominous] Und genau das werde ich noch bereuen.
+[amazed] In dieser Stadt kommt es in eine riesige Schneekugel. Jede Flocke darin ist ein Kommentar. [serious] Und erst bei zweitausendsiebenundzwanzig Flocken geht die Tür zu.
 [excited] Also Like drauf und schreib irgendwas. Ein Buchstabe reicht.
 [mysteriously] Denn wenn die Kugel wieder aufgeht, ist deine Flocke immer noch von zweitausendsechsundzwanzig. [amazed] Und alle schwören, du kommst aus der Vergangenheit.
 [cheerfully] Finn schrieb einfach, was in seinem Kühlschrank lag:

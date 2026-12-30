@@ -29,7 +29,7 @@ Orden completo, fecha, encierro, comentarios guardados, viajero del tiempo, tres
 | «primero» → 1.012 | abuela Gerda: «el año que viene volveremos a estar todos aquí» (momento emotivo) |
 | 2027 de piedra sale del mar | 2027 de hielo baja por la montaña |
 | «saluda» | «¡no la agites! Salúdanos» (llamada para quien lo vea en 2027) |
-| olvidó la llave fuera | el copo 2027 es de mamá, cierra la puerta y lo deja dentro (sembrado hacia el segundo 13: «eso fue un error») |
+| olvidó la llave fuera | el copo 2027 es de mamá, cierra la puerta y lo deja dentro (sembrado hacia el segundo 12: «de eso me voy a arrepentir») |
 
 Lleva llamada a la acción porque es la esencia de la referencia (como en `tresor`).
 
