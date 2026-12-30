@@ -149,3 +149,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Tiras con AO y a tamaño completo: 4 procesos con 7 instantes cada uno (~35 s); en uno solo se pasa de 2 min.
 - **`noAO` en algo opaco lo vuelve transparente**: la sombra de contacto de lo que hay detrás se pinta encima (la carta dejaba ver el cuerpo). Solo para cosas translúcidas o brillos. En la revisión rápida (`ao=0`) no se ve: saca unos fotogramas con calidad final antes de repartir.
 - Falda larga sentada en un banco: atraviesa el asiento; en `decken` se acorta a la mitad al sentarse.
+
+## Lecciones de `doppel` (30-12-2026)
+- **Nombres y letras flotando** (`nam`, `wort`): mira el último cuarto del plano, no solo la mitad. Al crecer se salen por los lados, y si suben junto a un techo o una campana quedan cortados por detrás: menos altura y más `z` hacia la cámara.
+- **Hoja en la mano** (`zeigS`): sube desde el puño y tapa la cara. Baja la mano unos .7 y adelanta la hoja .4 en `z` para que los dedos no la atraviesen.
+- **Primer plano triste**: sin `mund` ni `backen` si la manga lleva rayas (el codo doblado enseña una diana). Cabeza que niega despacio y lágrimas.
+- **Comparar tamaños** («klein wie ein Brot»): los dos objetos, del mismo tamaño en pantalla.
+- `words.json`: si se fusionan palabras (T-O-M-M-Y), conserva el número de frase; sin él falla `nivel_voz.py`.
+- Corrige los planos mientras rinden las hijas: `kontrolle.py` con los trozos que van llegando ya enseña los fotogramas definitivos.

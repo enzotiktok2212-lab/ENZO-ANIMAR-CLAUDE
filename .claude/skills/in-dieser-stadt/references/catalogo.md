@@ -59,6 +59,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `hunger` | 29-12 | Todos nacen con una fuerza y él solo con hambre: lo que toca se lo come y se queda con el sabor. Giro a mitad: el séptimo nombre es mamá; giro final: ella no come desde antes de que él naciera, porque su hambre lo huele a él | 182 |
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
+| `doppel` | 30-12 | Solo podéis estar juntos con la misma letra doble en el nombre; a Timm le borran su segunda M. Giro a mitad: se la borró la comadrona para dársela a Emma, una bebé prematura; final: él se la deja (3 + 1 = 4, dos para cada uno). Referencia: vídeo de letras dobles | 132 |
 
 Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mucho), `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 
