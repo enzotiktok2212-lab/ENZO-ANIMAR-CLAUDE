@@ -1,6 +1,6 @@
 # Fuente del guion. ^ = sorpresa, ° = mini-gancho. Genera skript.txt y skript_elevenlabs.txt y mide los huecos.
 import re
-T='''[mysteriously] In dieser Stadt gilt: Wenn sich am Himmel ein Tor öffnet, [tense] °muss jemand rein, bevor etwas rauskommt.
+T='''[mysteriously] Wenn sich in dieser Stadt am Himmel ein Tor öffnet, [tense] °muss jemand rein, bevor etwas rauskommt.
 
 [scared] Beim Tor von heute war schon eine Hand draußen. ^Aus Stein. Und größer als unser Hochhaus.
 
