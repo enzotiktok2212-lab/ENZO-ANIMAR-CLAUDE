@@ -45,3 +45,4 @@
 - (`julia`) Un grupo de planos seguidos en el mismo decorado se ve monótono: alternar luz, color del decorado y lugar cada 2–3 planos.
 - (`julia`) `z` en `rahm`/`qd` es **distancia**: mayor que 1 aleja, menor que 1 acerca. Un plano 'bust' con brazos abiertos necesita z ≥ 1,25 para que no se corten.
 - (`julia`) Mira el fotograma 0 en grande **antes** de repartir el render: el pelo tapaba la ciudad del bolsillo y hubo que rehacer el gancho.
+- (`julia`) Si la ciudad vive **dentro** de alguien, nada pegado por fuera: personaje entero → zoom rápido hasta el sitio → transición sencilla → la ciudad. Sin efectos intermedios largos.
