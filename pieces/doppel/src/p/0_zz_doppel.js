@@ -75,8 +75,14 @@ const RADI = ding((() => { const g = G(null); teil(g, .5, .9, .36, lack(0xf0607a
 const SCHALB = ding((() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), stoff(0xffffff, 'strick', { map: muster('strick', MU.streif('#d8303a', '#fff0d0', 10)), rep: 1 })); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.name = 'Schal'; return m; })());
 const schalB = (L, a, b) => { const p = B3(a, .1, 1.45, .55), q = B3(b, -.1, 1.45, .55), m = p.clone().lerp(q, .5).add(V(0, -.75 + .05 * Math.sin(L.T * 3), .35)); SCHALB.geometry.dispose(); SCHALB.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([B3(a, -.7, 1.4, 0), B3(a, -.4, 1.42, .66), p, m, q, B3(b, .4, 1.42, .66), B3(b, .7, 1.4, 0)]), 70, .17, 9); SCHALB.visible = true; SCHALB.position.set(0, 0, 0); };
 // hoja en la mano sin tapar el texto (se coge por abajo)
-const zeigS = (c, s, side = 'R', p = [.75, .15, 1.45], o = {}) => { const k = o.s ?? .8; hold(c, s, side, [p[0], p[1] - .6, p[2]], { s: k, dy: SEITE_H * .5 * k * .82, rx: -.12, ...o }); return s; };
+const zeigS = (c, s, side = 'R', p = [.75, .15, 1.45], o = {}) => { const k = o.s ?? .8; hold(c, s, side, [p[0], p[1] - .6, p[2]], { s: k, dy: SEITE_H * .5 * k * 1.0, rx: -.06, ...o }); const r = c.root.rotation.y; s.position.x += Math.sin(r) * .4; s.position.z += Math.cos(r) * .4; return s; };
 // libro abierto en las dos manos
 const buchH = (c, p = [0, .5, 1.6], o = {}) => { const k = o.s ?? .6; beide(c, BUCH, p, { s: k, rx: o.rx ?? -.35, b: 1.55 * k / .6 * .62 * 1.5, gy: -1.75 * k * .55, gz: .1, f: 'greif', ...o }); return BUCH; };
 const M_AT = (x, y, z, o = {}) => mfl({ x, y, z }, o);
 const trauer = (k = 1) => { SATU = 1.16 - .4 * k; VIG = Math.max(VIG, .28 + .16 * k); };
+
+// n dedos en alto: la mano junto a la cara y los dedos como cápsulas propias
+const FING = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.12, .5, 6, 12), new THREE.MeshStandardMaterial({ color: 0xf0c8a4, roughness: .7 })); return ding(m); });
+const fing = (c, n, L) => { const q = B3(c, 1.05, 1.25, 1.45); greif(c, 'R', q, { f: 'faust' }); for (let i = 0; i < n; i++) { const e = FING[i]; show(e, q.x + (i - 1) * .24 , q.y + .42 + (i === 1 ? .08 : 0), q.z + .05, 0, .92); e.rotation.z = -(i - 1) * .16; } return q; };
+
+const SCHW = new THREE.MeshStandardMaterial({ color: 0x15131f, roughness: .9 }); const DUNKEL = c => { c.root.traverse(o => { if (o.isMesh && !o.userData.gm0) { o.userData.gm0 = o.material; o.material = o.material.transparent && o.material.map ? LEERM : SCHW; } }); GEISTER.push(c); }; const LEERM = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });

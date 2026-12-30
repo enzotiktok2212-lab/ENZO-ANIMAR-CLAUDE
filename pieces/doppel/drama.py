@@ -1,11 +1,11 @@
-# Plan de tensión y ambientes de «Fangen».
+# Plan de tensión y ambientes de «Doppel».
 # Los d_* escritos en los planos se recogen de audio/cues.json (uno cada ≥1,6 s, el más fuerte gana); aquí se añaden los risers que ACABAN en el corte de cada revelación.
 import json, os
 MOLL = [220, 261.6, 329.6, 440]
-RISER = [(2.06, .6), (5.86, .6), (11.11, .7), (13.8, .5), (24.99, .5), (30.38, .8), (35.58, .8), (44.52, .5), (65.58, .8), (75.2, .9), (77.21, .6), (84.67, .7), (91.1, .8), (104.25, .7), (116.19, .8), (129.66, .6), (137.5, .9), (139.63, .7), (152.39, .8), (155.54, .5), (163.99, .9), (168.38, .6), (179.95, .6), (182.47, .9)]
+RISER = [(2.6, .5), (10.14, .6), (13.97, .5), (23.25, .8), (29.63, .7), (37.01, .7), (41.16, .8), (52.0, .7), (59.62, .7), (61.95, .8), (63.70, .9), (72.9, .7), (76.4, .6), (80.20, .9), (84.75, .5), (89.5, .6), (96.5, .9), (101.0, .6), (108.9, .7), (114.95, .8), (120.62, .9), (126.95, .8), (130.6, .6)]
 _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio/cues.json'); _c = [c for c in json.load(open(_f)) if c['s'].startswith('d_') and c['s'] != 'd_stille'] if os.path.exists(_f) else []
 _o = []
 for c in sorted(_c, key=lambda c: -c.get('g', 1)):
     if all(abs(c['t'] - q['t']) >= 1.6 for q in _o): _o.append(c)
 DRAMA = sorted([(c['t'], c['s'], c.get('g', 1), {k: v for k, v in c.items() if k not in 'tsg'}) for c in _o] + [(max(0, t - .9), 'd_riser', g, {'d': .9}) for t, g in RISER], key=lambda q: q[0])
-AMB = [(0, 11.1, 'gasse'), (11.1, 12.0, 'zimmer'), (12.0, 44.5, 'gasse'), (44.5, 65.5, 'zimmer'), (65.5, 84.6, 'zimmer'), (84.6, 94.4, 'gasse'), (94.4, 102.0, 'zimmer'), (102.0, 137.0, 'abend'), (137.0, 139.6, 'abend'), (139.6, 173.1, 'zimmer'), (173.1, 174.0, 'gasse'), (174.0, 181.4, 'zimmer'), (181.4, 1e4, 'abend')]
+AMB = [(0, 7.3, 'gasse'), (7.3, 10.1, 'abend'), (10.1, 47.1, 'gasse'), (47.1, 53.1, 'zimmer'), (53.1, 54.8, 'abend'), (54.8, 57.7, 'regen'), (57.7, 63.7, 'zimmer'), (63.7, 68.5, 'regen'), (68.5, 70.2, 'zimmer'), (70.2, 78.0, 'regen'), (78.0, 101.5, 'abend'), (101.5, 111.0, 'regen'), (111.0, 115.4, 'zimmer'), (115.4, 1e4, 'abend')]
