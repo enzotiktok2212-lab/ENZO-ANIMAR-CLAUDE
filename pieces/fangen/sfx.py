@@ -447,8 +447,6 @@ def _silbato(s):
 LIB['quack'] = (lambda s, c: _pato(s), .5)
 LIB['seagulls'] = (lambda s, c: _gaviota(s), .4)
 LIB['train_whistle'] = (lambda s, c: _silbato(s), .4)
-LIB['train_brake'] = LIB['brakes_squeak']
-LIB['poke'] = LIB['boing_soft']
 LIB['honk'] = (lambda s, c: honk2_f(s), .55)
 LIB['honk_crowd'] = (lambda s, c: honk_crowd_f(s), .5)
 LIB['lock'] = (lambda s, c: norm(seq([(click(.03, 3200, s), 0), (click(.05, 1400, s + 1), .07), (norm(sine(2600, .08) * np.exp(-T(.08) * 50)) * .5, .08)], .3)), .5)
@@ -847,6 +845,7 @@ LIB['r_brush'] = (lambda s, c: norm(seq([(bp(noise(.22, s + k), 1200, 6000) * np
 for _a, _b in [('door', 'door_open'), ('magic_shimmer', 'sparkle'), ('plate_clink', 'spoon')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
+LIB['train_brake'] = LIB['brakes_squeak']; LIB['poke'] = LIB['boing_soft']   # fangen
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
