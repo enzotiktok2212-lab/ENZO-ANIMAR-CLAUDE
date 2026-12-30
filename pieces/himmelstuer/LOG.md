@@ -1,3 +1,4 @@
 # LOG himmelstuer
 - 30-12-2026: referencia analizada y guion v1 (alemán, español, ElevenLabs). Esperando aprobación y voz.
 - Correcciones del usuario a la v1: nada de llaves (no están en el original), papá en vez de hermana, mejores nombres alemanes, más corto, algo inesperado cada 15 s como mucho y el final como el del original. Guion v2 hecho; esperando aprobación y voz.
+- Usuario: el gancho sin «a veces», como algo obligatorio y casi igual al original. Hecho («In dieser Stadt gilt: Wenn sich am Himmel ein Tor öffnet, muss jemand rein…», Hochhaus en vez de Schule).
