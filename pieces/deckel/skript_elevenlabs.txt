@@ -6,13 +6,17 @@
 
 [tense] Stell dir vor, du wachst auf und hast vier Minuten. Siebentausend Leute rennen los. [amused] Und du landest im Entenschnabel. [laughs] Neben deinem Mathelehrer. Im Bademantel.
 
-[whispers] Und jede Nacht klopft es da oben. Tock. Tock. Tock. [serious] „Nur Donner“, sagen die Erwachsenen. [whispers] Aber Donner zählt nicht bis drei. [playfully] Eines Nachts klopfte mein kleiner Bruder Oskar zurück. Viermal. [whispers] Und der Himmel antwortete. [scared] Auch viermal.
+[whispers] Und jede Nacht klopft es da oben. Tock. Tock. Tock. [serious] „Nur Donner“, sagen die Erwachsenen. [whispers] Aber Donner macht keine Löcher.
 
-[sad] Vor drei Jahren war unser Opa zu langsam. Gefunden haben wir nur seine Mütze. [angry] Seitdem hasse ich den, der diese Löcher macht. [tense] Denn sie werden immer kleiner.
+[playfully] Einmal malte mein kleiner Bruder Oskar mit Kreide auf den Stein. Den Dackel vom Bäcker. [tense] Drei Beine schaffte er noch, dann hob der Himmel ab. [whispers] Nachts klopfte es. [shocked] Und am Morgen standen siebentausend Leute in einem riesigen Dackel. [deadpan] Mit drei Beinen.
 
-[serious] Am Donnerstag saß Oskar schon auf meinen Schultern. [amused] Und auf Oskar der Dackel vom Bäcker. [determined] Also schrieb ich mit Kreide auf den Stein: [shouting] „HÖR AUF!“
+[whispers] Da oben ist jemand. Und er schlägt genau das Loch, das wir malen.
 
-[softly] In dieser Nacht klopfte es nicht. [proudly] Ich dachte, ich hätte uns gerettet. [shocked] Am nächsten Morgen kam der Himmel runter. Ohne Loch.
+[sad] Vor drei Jahren war unser Opa zu langsam. Gefunden haben wir nur seine Mütze. [angry] Seitdem hasse ich den, der diese Löcher macht. [tense] Und jetzt wurden sie auch noch kleiner. [serious] Am Donnerstag saß Oskar schon auf meinen Schultern. [amused] Und auf Oskar der echte Dackel.
+
+[determined] Also malte ich diesmal nichts. Ich schrieb: [shouting] „HÖR AUF!“
+
+[softly] In dieser Nacht klopfte es nicht. [proudly] Ich dachte, ich hätte uns gerettet. [shocked] Doch am Morgen kam der Himmel runter. Ohne Loch.
 
 [scared] Siebentausend Leute. Und nirgendwo Sonne. Es wurde so dunkel, dass ich Oskar nur noch an der Hand spürte. [tense] Und dann klopfte es. Schnell. Wie verrückt. Ein Riss. Ein Lichtstrahl. [shouting] Und ein Stück Himmel krachte auf den Marktplatz! [relieved] Wir passten alle rein. Gestapelt wie Pfandkisten.
 
@@ -30,7 +34,7 @@
 
 [normal voice] [sad] Dann sah ich seine Hände. Sie zitterten. Deshalb wurden die Löcher kleiner. Und gestern hatte er meine Schrift erkannt. Er wollte sich nur kurz hinsetzen. Zum ersten Mal seit drei Jahren.
 
-[determined] In dieser Nacht nahm ich den Hammer. Und am Morgen standen unten alle in einer neuen Form. [confused] Keiner verstand sie. [softly] Nur Oskar. [excited] Es war ein Hammer.
+[determined] In dieser Nacht nahm ich den Hammer. Diesmal suchte ich die Form aus. Und am Morgen standen unten alle drin. [confused] Keiner verstand sie. [softly] Nur Oskar. [excited] Es war ein Hammer.
 
 [emotional] Er kletterte als Erster hoch. Dann die Bäckerin. Dann mein Mathelehrer. [laughs] Immer noch im Bademantel. [excited] Und in dieser Nacht klopfte eine ganze Stadt.
 
