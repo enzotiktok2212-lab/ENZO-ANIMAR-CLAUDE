@@ -17,4 +17,4 @@ Achte beim zweiten Mal darauf, was von Anfang an an meinem Gürtel hängt. 👀 
 2. «KEINER WOLLTE DIESE GLOCKE!» — ¡Nadie quería esta campana!
 
 ## Música
-La del canal (TEMPOREX – Numbers), baja y de fondo.
+MONTAGEM SETHRON

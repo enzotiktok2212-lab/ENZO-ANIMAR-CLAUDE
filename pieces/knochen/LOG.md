@@ -20,3 +20,4 @@
 - 29-12-2026: guion v2 a petición del usuario (puntos débiles, resumir, enganchar): «la cuarta despierta a los muertos» en los 5 primeros segundos, 99 de 100 bestias (falta una), la campana en juego en el torneo, cuenta atrás 99→0, lanza la pelota él mismo, dos frases al espectador.
 - 29-12-2026: planos, sonido y portadas hechos. Orden de los planos limpio (`ordenq.mjs`). Música: la del canal.
 - 30-12-2026: render completo. Retoques sobre los definitivos: farol sobre el mamut (54), telaraña ante la cámara (114), farol junto a «9 JAHRE» (145), hueso que tapaba la boca (157).
+- 30-12-2026: **música cambiada por el usuario: «MONTAGEM SETHRON»** (la de `schach`), no la del canal. `musica.py` pone las bajadas en: 0 campanas · 33,1 Knochenhirte · 80,15 tigre · 119 ataque · 141,1 la ciudad ruge. −20 LUFS.
