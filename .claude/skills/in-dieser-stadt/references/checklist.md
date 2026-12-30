@@ -43,3 +43,5 @@
 - Manos oscuras sobre ropa oscura no se ven: guantes claros.
 - (`julia`) En un personaje que mira a cámara, la mano 'R' queda a la **derecha de la imagen** (+x) y la 'L' a la izquierda: `node cruza.mjs .4` avisa de brazos cruzados.
 - (`julia`) Un grupo de planos seguidos en el mismo decorado se ve monótono: alternar luz, color del decorado y lugar cada 2–3 planos.
+- (`julia`) `z` en `rahm`/`qd` es **distancia**: mayor que 1 aleja, menor que 1 acerca. Un plano 'bust' con brazos abiertos necesita z ≥ 1,25 para que no se corten.
+- (`julia`) Mira el fotograma 0 en grande **antes** de repartir el render: el pelo tapaba la ciudad del bolsillo y hubo que rehacer el gancho.
