@@ -29,5 +29,9 @@ for i, (t, s, *v) in enumerate(P):
     if i: seg[:X] *= r
     if i + 1 < len(P): seg[-X:] *= 1 - r
     m = min(len(seg), len(out) - k); out[k:k + m] += seg[:m]
+# huecos de −3 dB en las frases más bajas de la voz
+T = np.arange(N + X) / SR; h = np.ones(N + X, np.float32)
+for u, v in [(9.5, 10.85), (25.4, 26.2), (71.8, 72.6), (130.85, 131.45), (144.6, 145.35)]: h -= .3 * np.clip(np.minimum((T - u + .1) / .1, (v + .1 - T) / .1), 0, 1).astype(np.float32)
+out *= h[:, None]
 f = int(1.6 * SR); out = out[:N]; out[-f:] *= np.linspace(1, 0, f)[:, None]; out = np.clip(out * .5, -1, 1)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ac', '2', '-ar', str(SR), '-i', '-', '-b:a', '224k', 'audio/musica-fondo.mp3'], input=(out * 32767).astype('<i2').tobytes(), check=True); print('ok', len(out) / SR)

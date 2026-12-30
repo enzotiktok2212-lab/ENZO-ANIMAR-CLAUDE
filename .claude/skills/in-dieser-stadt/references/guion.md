@@ -67,3 +67,8 @@ Mira los fotogramas, no solo la transcripción: hoja a 1–2 imágenes por segun
 
 ## 7. Qué se entrega
 Alemán en un bloque para copiar, su traducción al español y la versión de ElevenLabs en otro bloque. Guarda los tres archivos en la pieza y espera la aprobación y la voz.
+
+## El gancho copia también la IMAGEN de la referencia (petición del usuario, «hunger», 30-12-2026)
+- No basta con traducir la primera frase: la **primera escena** debe calcar la del original en qué se ve, encuadre, luz y orden de planos (con nuestros personajes y decorado). Antes de animar, saca una tira del original (`fps=3`, primeros 9 s) y pon la nuestra al lado.
+- En «hunger» el original abre con el protagonista a oscuras, ojos encendidos y poder en las manos (cuerpo entero desde abajo → cara). Nosotros abríamos con un bebé: hubo que rehacerlo. Ejemplo hecho: `pieces/hunger/src/p/1_haken.js`, planos 0 y 1,23 (gesto `macht` con `gl: 1` = ojos encendidos, en `gesicht.js`; `ladung`, `augenL`).
+- Adelantar una imagen del minuto fuerte de la historia (sin explicar nada) sirve de gancho y no destripa el giro.
