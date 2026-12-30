@@ -9,7 +9,7 @@ inst numpy numpy; inst PIL pillow; inst scipy scipy; inst numba numba
 [ -f "$K/motor/actual/node_modules/three/build/three.module.js" ] || (cd "$K/motor/actual" && npm install --no-audit --no-fund --silent)
 [ "$1" = solo-motor ] && { echo "motor listo (sin Whisper)"; exit 0; }
 # Whisper small (tiempos de palabra): el modelo sale de npm porque Hugging Face suele estar bloqueado
-inst faster_whisper faster-whisper; M=${WHISPER_MODEL:-/home/user/whisper-small/model}
+inst faster_whisper "faster-whisper av<16"; M=${WHISPER_MODEL:-/home/user/whisper-small/model}
 if [ ! -f $M/model.bin ]; then tmp=$(mktemp -d); mkdir -p $M
   for p in 0 1 2 3; do (cd $tmp && npm pack -q @skillninja/shortmovie-telop-model-p$p >/dev/null && mkdir x$p && tar xzf skillninja-shortmovie-telop-model-p$p-*.tgz -C x$p) & done; wait
   cp $tmp/x0/package/{tokenizer.json,vocabulary.json,config.json,preprocessor_config.json} $M/
