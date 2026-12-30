@@ -26,3 +26,4 @@
 - Portadas v3 (`renders/portada-1.png`, `portada-2.png`; se rehacen con `./capa2.sh`).
 - Render en 3 sesiones hijas (0–1414, 1414–2828, 2828–4242) y aquí 4242–5523.
 - Retoques tras el render (tramos 544-597, 1736-1772, 3165-3370, 3417-3486, 4634-4736, 4791-4833): carta opaca, días de la semana sobre la cabeza, falda de Frau Krüger, techo del dentista.
+- **Entregado 30-12**: MP4 5.523 fotogramas (184 s), −13,6 LUFS; versión CRF 24 para que TikTok la acepte (a CRF 20 pesaba 325 MB).

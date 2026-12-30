@@ -42,3 +42,4 @@ Si cambias planos después de renderizar, los fotogramas viejos no valen: borra 
 - `render2.mjs` se salta los fotogramas que ya existen: para probar un retoque usa cada vez una carpeta nueva (o `nach.sh`, que ya limpia lo suyo).
 - Al ayudar con el final del tramo de una hija, respeta sus cortes (A, A+101, A+202…); si no, los trozos se solapan y `partes.py` se queja.
 - Con los fotogramas definitivos, busca en las hojas: objetos del decorado atravesando el móvil u otro objeto en primer plano, gestos de manos ambiguos y objetos alargados que tapan la cara.
+- **Peso** (`fangen`, 184 s): a CRF 20 salen 325 MB; en vídeos de ~3 min usa directamente `./finish.sh 24`.
