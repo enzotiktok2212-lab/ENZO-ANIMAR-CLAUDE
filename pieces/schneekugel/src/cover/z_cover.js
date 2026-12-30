@@ -1,3 +1,4 @@
+const S_ = (x, z, r = 12, y = 2) => sh([x, y, z], r, 160);
 // ---------- portadas de «Schneekugel» ----------
 const letra = (t, x, y, size, o = {}) => { const c = octx; c.save(); c.translate(x, y); c.rotate(o.rot ?? 0); c.font = `${size}px ${o.font}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; const k = Math.min(1, (o.maxW ?? 980) / c.measureText(t).width); c.scale(k, k * (o.hoch ?? 1)); c.shadowColor = 'rgba(0,0,20,.55)'; c.shadowBlur = 50; c.shadowOffsetY = 20; c.strokeStyle = o.rand; c.lineWidth = o.lw ?? 44; c.strokeText(t, 0, 0); c.shadowColor = 'transparent'; for (let i = 16; i > 0; i -= 2) c.strokeText(t, 0, i); for (let i = 10; i > 0; i--) { c.fillStyle = o.kante; c.fillText(t, 0, i); } const g = c.createLinearGradient(0, -size * .72, 0, 0); o.fill.forEach((f, i, a) => g.addColorStop(i / Math.max(1, a.length - 1), f)); c.fillStyle = g; c.fillText(t, 0, 0); c.restore(); };
 const schein2 = (x, y, r, col, a) => { const c = octx, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.35, `rgba(${col},${a * .42})`); g.addColorStop(1, `rgba(${col},0)`); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); };
@@ -5,20 +6,20 @@ const verlauf = (y0, y1, a0, a1, col) => { const c = octx, g = c.createLinearGra
 const RIM = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 18, 1.4); scene.add(l); return l; });
 const COV = [
   L => { // la puerta blindada encadenada con el vídeo dentro; Theo la sujeta; el 2027 de hielo se asoma detrás
-    dorf('nacht', { h: 0, m: 0, auf: .30, n: 2026, eis: { z: -62, y: 33, x: 0, s: .84, maul: .9, blick: [0, -.9] }, fk: { frei: (x, y, z) => z > -1.4 && Math.abs(x) < 3.4 && y < 9.4 } }); KG.sb.visible = KG.zg.visible = false; KG.haube.visible = true;
-    steht(theo, 3.3, 20.4, -.30, L, { wie: 'schieb', lean: .10, headY: .1 }); greif(theo, 'R', V(1.6, 6.0, 17.6), { f: 'flach' }); greif(theo, 'L', V(2.0, 5.0, 17.6), { f: 'flach' }); MI(theo, L, 'schrei', { blick: [-.1, 0] });
-    steht(pia, -3.4, 20.8, .30, L, { wie: 'backen' }); MI(pia, L, 'schock', { blick: [.1, 0] });
+    dorf('nacht', { h: 0, m: 0, auf: .30, n: 2026, eis: { z: 13.6, y: 10.5, x: 0, s: .172, maul: .9, blick: [0, -.9] }, fk: { frei: (x, y, z) => z > -1.4 && Math.abs(x) < 3.4 && y < 9.4 }, h: 0 }); KG.sb.visible = KG.zg.visible = false; KG.haube.visible = true;
+    steht(theo, 3.2, 21.4, -.26, L, { wie: 'schieb', lean: .10, headY: .1 }, { y: 2.3 }); greif(theo, 'R', V(1.6, 7.9, 18.4), { f: 'flach' }); greif(theo, 'L', V(4.4, 9.4, 21.0), { f: 'flach' }); MI(theo, L, 'schock', { blick: [-.05, 0], blinz: false });
+    steht(pia, -3.2, 22.0, .30, L, { wie: 'backen' }, { y: 2.6 }); MI(pia, L, 'schock', { blick: [.1, 0] });
     RIM[0].position.set(-6, 7, 17); RIM[0].color.setHex(0x40b0ff); RIM[0].intensity = 90; RIM[1].position.set(6, 7, 17); RIM[1].color.setHex(0xff9a40); RIM[1].intensity = 80; key(1, 7, 27, 60, 0xfff0dc, 22); lz(LAMP2, 0xffc060, 90, [0, 7, 5], 24);
-    cam([0, 6.2, 41], [0, 9.6, 8], 42); S_(0, 14, 14, 8); VIG = .2; },
+    cam([0, 6.2, 46], [0, 8.0, 8], 42); S_(0, 14, 14, 8); VIG = .2; },
   L => { // Pia y la abuela meten un copo enorme «HALLO» en la bola; al otro lado, los copos de todos
     dorf('abend', { h: 18, m: 0, auf: 1, n: 1990, eis: null, fk: { s: 1.35, frei: (x, y, z) => z > 3 } }); KG.sb.visible = KG.zg.visible = false;
-    show(KP.hallo, 0, 8.1, 20.6, 0, 2.3).rotation.z = -.05;
-    steht(theo, -3.0, 21.4, .22, L, { wie: 'ruhe', headX: -.1 }); MI(theo, L, 'lach', { blick: [.1, .2] }); greif(theo, 'L', V(-1.7, 7.0, 21.0), { f: 'flach' }); greif(theo, 'R', V(-3.6, 7.6, 21.0), { f: 'flach' });
-    steht(pia, 3.0, 21.4, -.22, L, { wie: 'ruhe', headX: -.1 }); MI(pia, L, 'lach', { blick: [-.1, .2] }); greif(pia, 'R', V(1.7, 7.0, 21.0), { f: 'flach' }); greif(pia, 'L', V(3.6, 7.6, 21.0), { f: 'flach' });
+    show(KP.hallo, 0, 7.7, 23.4, 0, 1.75).rotation.z = -.05;
+    steht(theo, -2.15, 25.4, .20, L, { wie: 'ruhe', headX: -.1 }); MI(theo, L, 'froh', { blick: [.05, 0], blinz: false }); greif(theo, 'L', V(-.9, 6.1, 24.2), { f: 'flach' }); greif(theo, 'R', V(-2.9, 6.9, 24.2), { f: 'flach' });
+    steht(pia, 2.15, 25.8, -.20, L, { wie: 'ruhe', headX: -.1 }); MI(pia, L, 'froh', { blick: [-.05, 0], blinz: false }); greif(pia, 'R', V(.9, 6.1, 24.4), { f: 'flach' }); greif(pia, 'L', V(2.9, 6.9, 24.4), { f: 'flach' });
     RIM[0].position.set(-6, 7, 17); RIM[0].color.setHex(0xff70b0); RIM[0].intensity = 90; RIM[1].position.set(6, 7, 17); RIM[1].color.setHex(0xffb040); RIM[1].intensity = 90; key(1, 8, 30, 60, 0xfff4e4, 24);
-    cam([0, 5.4, 43], [0, 6.6, 8], 40); S_(0, 15, 14, 8); VIG = .15; },
+    cam([0, 5.2, 46], [0, 7.6, 8], 40); S_(0, 15, 14, 8); VIG = .15; },
 ];
 window.renderCover = async v => { for (const f of ['Passion', 'Titan']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of RIM) l.intensity = 0;
   S[0].fn = COV[v]; renderShot(0, 30, null, 0); renderShot(0, 30, null, 0); const c = octx; c.save(); c.filter = 'saturate(1.28) contrast(1.05)'; c.drawImage(renderer.domElement, 0, 0, W, H); c.restore();
-  if (v === 0) { schein2(540, 620, 620, '80,170,255', .25); verlauf(0, 420, .5, 0, '4,8,40'); verlauf(H, 1500, .55, 0, '4,8,40'); if (!window.SEM) { letra('DIESES VIDEO IST', 540, 400, 250, { font: 'Passion', fill: ['#ffffff', '#ffffff'], kante: '#a8c4e8', rand: '#101a5a', maxW: 960, hoch: 1.12 }); letra('WEG BIS 2027!', 540, 610, 300, { font: 'Passion', fill: ['#ffe84a', '#ffb800'], kante: '#b86a00', rand: '#101a5a', maxW: 960 }); } }
-  else { schein2(540, 820, 640, '255,190,110', .22); verlauf(H, 1120, .75, 0, '60,8,60'); if (!window.SEM) { letra('DEIN KOMMENTAR', 540, 1370, 210, { font: 'Titan', fill: ['#ffffff', '#ffffff'], kante: '#e0b8d8', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); letra('BLEIBT BIS 2027!', 540, 1545, 210, { font: 'Titan', fill: ['#7dfff0', '#19d8e0'], kante: '#067a90', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); } } };
+  if (v === 0) { schein2(540, 620, 620, '80,170,255', .25); verlauf(0, 420, .5, 0, '4,8,40'); verlauf(H, 1380, 1.6, 0, '4,8,40'); if (!window.SEM) { letra('DIESES VIDEO IST', 540, 1385, 240, { font: 'Passion', fill: ['#ffffff', '#ffffff'], kante: '#a8c4e8', rand: '#101a5a', maxW: 960, hoch: 1.12 }); letra('WEG BIS 2027!', 540, 1575, 290, { font: 'Passion', fill: ['#ffe84a', '#ffb800'], kante: '#b86a00', rand: '#101a5a', maxW: 960 }); } }
+  else { schein2(540, 820, 640, '255,190,110', .22); verlauf(0, 700, .6, 0, '60,8,60'); if (!window.SEM) { letra('DEIN KOMMENTAR', 540, 400, 200, { font: 'Titan', fill: ['#ffffff', '#ffffff'], kante: '#e0b8d8', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); letra('BLEIBT BIS 2027!', 540, 575, 200, { font: 'Titan', fill: ['#7dfff0', '#19d8e0'], kante: '#067a90', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); } } };
