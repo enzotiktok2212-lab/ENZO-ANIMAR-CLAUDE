@@ -22,3 +22,8 @@
 - 30-12-2026: cambio aprobado: Oskar da cuatro golpes y el cielo responde con cuatro (el usuario comparó los golpes con el juego de dibujos). Guion definitivo; falta la voz.
 - 30-12-2026: el usuario no entendía qué cambiaban los golpes: «tiene que seguir esa estructura» (cada dibujo decide la forma). v3: vuelve el dibujo → agujero del día siguiente (perro salchicha con tres patas); los golpes son el sonido de abrir el agujero; «HÖR AUF» → sin golpes → sin agujero. Se quita la respuesta de cuatro golpes.
 - 30-12-2026: voz recibida (guion v3 aprobado). Música: MONTAGEM SETHRON «a un volumen más alto de lo normal» → por encima de los −20 LUFS de `gertrud`/`fangen` (objetivo ≈ −18), comprobando que la voz se entiende.
+
+## Entrega (30-12-2026)
+- `renders/deckel.mp4`: 131,5 s, 1080×1920, 30 fps, 267 MB, −13,6 LUFS, pico −1,9 dB. Voz sobre el fondo: mediana 11,8 dB, mínimo 5,8 dB.
+- 18 planos repetidos tras la revisión: rótulos sobre las figuras, pelo largo, gorras, tiza y manta.
+- El reconocedor de voz entiende la frase empalmada del 104 («Und er hatte meine Schrift erkannt»). Falta la opinión del usuario.
