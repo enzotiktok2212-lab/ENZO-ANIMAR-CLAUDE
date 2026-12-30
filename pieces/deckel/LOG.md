@@ -1,9 +1,19 @@
 # deckel — LOG
 
-- [x] Análisis [x] Guion v2 [ ] Aprobación y voz [ ] Mundo y reparto [ ] Planos [ ] Revisión [ ] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mundo y reparto [x] Planos [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior (mínimo 5, antes de empezar)
-1. 
+1. Multitud de verdad: hasta 2.600 vecinos (`MINI`, instanciados, con cara) que llenan la forma exacta del agujero; se inclinan hacia atrás para que se les vea la cara desde arriba.
+2. Cielo de piedra con agujeros de cualquier forma (`src/formen.js` + `stein(form)`): 16 formas, cara de abajo pintada como un cielo con nubes, canto en estratos y anillo tallado.
+3. Tiza que dibuja de verdad sobre la piedra (`kreide`): la mano sigue la punta, a escala de persona y desde el aire.
+4. Pueblo nuevo en anillo alrededor de la plaza, con ayuntamiento, puestos, mosaico y ventanas que se encienden una a una (`FENG`: halo de luz por ventana).
+5. Taller del abuelo encima del cielo, sobre un mar de nubes: farol, dibujos tendidos, pared con las noches contadas.
+6. Luz como historia: día → sombra → oscuridad casi total → grieta → columna de luz.
+7. 133 planos (media 0,99 s), ninguno de más de 2 s.
+8. Sonidos nuevos hechos con grabaciones: cincel, piedra que roza, piedra que cae, golpes de siete mil personas.
+
+## Voz
+- La grabación unía «Sie zitterten» y la frase siguiente. Se cortó y se dejó «Und er hatte meine Schrift erkannt.» Nadie la ha escuchado con oído humano: avisar al usuario al entregar.
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 30-12-2026: el usuario manda la referencia (el cielo de piedra que cae). Guion v1 en `gen.py`. Espera aprobación y voz.

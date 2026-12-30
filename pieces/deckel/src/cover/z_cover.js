@@ -1,4 +1,4 @@
-// ---------- portadas de «fangen»: un rostro enorme, fondo desenfocado, luz de cine, texto corto ----------
+// ---------- portadas de «deckel»: un rostro enorme, fondo desenfocado, luz de cine, texto corto ----------
 // Dos capas: el fondo (con los vecinos) se desenfoca; el protagonista va nítido encima, recortado con una máscara blanca/negra.
 let FG = []; // protagonistas nítidos de esta portada
 const txt3 = (t, x, y, size, o = {}) => { const c = octx; c.save(); c.translate(x, y); c.rotate(o.rot ?? 0); c.font = `${size}px ${o.font ?? 'Bowlby'}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; const k = Math.min(1, (o.maxW ?? 880) / c.measureText(t).width); c.scale(k, k); const rand = o.rand ?? '#160a2c';
@@ -18,32 +18,32 @@ const letra = Z => { const c = octx; for (const [t, y, g0, maxW, font, f, kante,
 const SPOT = [0, 1].map(() => { const l = new THREE.SpotLight(0xffffff, 0, 60, .3, .55, 1.1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0004; l.shadow.normalBias = .03; scene.add(l, l.target); return l; });
 const spot = (i, p, z, col, k, w = .3) => { const l = SPOT[i]; l.position.set(...p); l.target.position.set(...z); l.target.updateMatrixWorld(); l.color.setHex(col); l.intensity = k; l.angle = w; };
 // pelo liso: el relieve por píxel sale a rayas con focos fuertes
-let haarOk = false; const haarGlatt = () => { if (haarOk) return; haarOk = true; const M0 = new Set(); for (const F_ of [jule, papa]) F_.head.traverse(o => { const m = o.material; if (!o.isMesh || M0.has(m) || !m.customProgramCacheKey || !String(m.customProgramCacheKey()).startsWith('haarstil')) return; M0.add(m); const alt = m.onBeforeCompile, key = m.customProgramCacheKey(); m.onBeforeCompile = (q, r) => { alt(q, r); q.fragmentShader = q.fragmentShader.replace('*.055;', '*.004;').replace('hn_(u*9.1+31.)*.22', 'hn_(u*7.+31.)*.22').replace('(.55+.95*st_)', '(.7+.75*st_)'); }; m.customProgramCacheKey = () => key + 'cov'; m.roughness = .6; m.needsUpdate = true; }); };
+let haarOk = false; const haarGlatt = () => { if (haarOk) return; haarOk = true; const M0 = new Set(); for (const F_ of [ich, oskar, mathe, back, post, opa, ...NB]) F_.head.traverse(o => { const m = o.material; if (!o.isMesh || M0.has(m) || !m.customProgramCacheKey || !String(m.customProgramCacheKey()).startsWith('haarstil')) return; M0.add(m); const alt = m.onBeforeCompile, key = m.customProgramCacheKey(); m.onBeforeCompile = (q, r) => { alt(q, r); q.fragmentShader = q.fragmentShader.replace('*.055;', '*.004;').replace('hn_(u*9.1+31.)*.22', 'hn_(u*7.+31.)*.22').replace('(.55+.95*st_)', '(.7+.75*st_)'); }; m.customProgramCacheKey = () => key + 'cov'; m.roughness = .6; m.needsUpdate = true; }); };
 const stern2 = (x, y, r, col, a = 0) => { const c = octx; c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .46 : r, w = i * PI / 5 - PI / 2; c.lineTo(Math.cos(w) * q, Math.sin(w) * q); } c.closePath(); c.lineJoin = 'round'; c.lineWidth = 12; c.strokeStyle = '#3a1206'; c.stroke(); c.fillStyle = col; c.fill(); c.restore(); };
 const heben = (b, o, y, L, a = .06) => { b.aL.rotation.z = -.12 + a * Math.sin(L.T * 21); b.aR.rotation.z = .12 - a * Math.sin(L.T * 19); };
 let NACH = null, MID = null; const TC = 31.4;
 const COV = [
-  L => { // la regla: de espaldas, la mano encendida; mira por encima del hombro y todos se apartan
-    gasse('nacht', { h: 23, m: 57, fl: { a: 0 } }); FG = [jule];
-    A_(jule, L, .5, 6, PI + .62, { wie: 'ruhe', headY: 1.25, twist: .5, headX: -.02, aLx: .35, aRx: .35, aLz: .42, aRz: .42, aLe: .7, aRe: .7, fL: 'offen', fR: 'offen' }, 'schock', { blick: [.5, .05] }); jule.head.rotation.y += .55; glut(jule, 1.25, 5, { i: 24 });
-    const F = [[emre, -2.95, -3.6, .3, 'zeig', 'schock'], [justin, 3.2, -3.8, -.3, 'zeigL', 'panik'], [oma, -6.9, -8.6, .3, 'ruhe', 'schock'], [mathe, 6.9, -8.8, -.3, 'ruhe', 'panik'], [kiosk, -2.6, -11, .1, 'kopf', 'schreck'], [zahn, 3.4, -11, -.1, 'kopf', 'schock']];
-    F.forEach(([c, x, z, ry, p, m]) => { spielt(c, L, p, { bahn: () => ({ x, y: 0, z, ry }) }); MI(c, L, m, { blick: jule }); });
-    spot(0, [-8, 15, 18], [0, 3.4, 5], 0xd8e4ff, 150, .3); LAMP.position.set(2, 7, 11); LAMP.color.setHex(0xffe8d0); LAMP.intensity = 26; RIM[0].position.set(-3.6, 6, 2.6); RIM[0].color.setHex(0xff9a3a); RIM[0].intensity = 60; RIM[1].position.set(3.8, 6, 2.6); RIM[1].color.setHex(0xff5a8a); RIM[1].intensity = 50;
-    cam([.4, 3.0, 18.3], [.1, 4.45, 3], 43); sh([0, 1, 2], 16, 120); VIG = .3; MID = () => schein2(540, 1180, 720, '40,255,230', .34); NACH = () => { const q = proj(B3(jule, 0, .5, -1.0)); schein2(q[0], q[1], 330, '60,255,235', .3); }; },
-  L => { // el conflicto: papá la abraza llorando y su mano le enciende la espalda; el Hausmeister mira por la ventana
-    heim('nacht', { lampe: 40 }); FG = [papa, jule];
-    A_(papa, L, -1.75, .5, .3, { wie: 'ruhe', headZ: .14, headX: .14, lean: .12 }, 'wein', { blick: [.5, -.4] }); traene(papa, .4, 1.3, 1.1); A_(jule, L, 1.15, 2.2, -.14, { wie: 'ruhe', headZ: -.06, aLz: .12, aRz: .12, lean: -.04 }, 'schock', { blick: [-.1, .1] }); traene(jule, .3, 1, 1); papa.guantes(1, 0); greif(papa, 'L', B3(jule, -1.0, 1.12, .5), { f: 'flach' }); papa.guantes(0, 1); haende(papa, 'herz', 1); greif(papa, 'L', B3(jule, -.55, .8, 1.0), { f: 'flach', dreh: PI }); { const q = B3(jule, -1.3, 1.0, 1.7); lz(GLUTL, GLUT, 15, [q.x, q.y, q.z], 5); }
-    A_(hm, L, -6.6, -9.8, .35, 'ruhe', 'ernst');
-    spot(0, [6, 11, 12], [0, 3.6, 1], 0xffdcb0, 100, .3); RIM[0].position.set(-3.8, 6, -2.4); RIM[0].color.setHex(0x5a8cff); RIM[0].intensity = 80; RIM[1].position.set(4.2, 6.4, -2.0); RIM[1].color.setHex(0xffa040); RIM[1].intensity = 60;
-    cam([.2, 4.0, 17.0], [.05, 2.3, .6], 42); sh([0, 1, 0], 10, 80); VIG = .32; MID = () => schein2(620, 980, 640, '60,240,225', .26); NACH = () => { const q = proj(B3(jule, -1.0, 1.2, .7)); schein2(q[0], q[1], 360, '60,255,235', .6); }; },
+  L => { // la regla: el cielo de piedra con un agujero de pato y todos apretados dentro, mirando hacia arriba
+    dorf('tag', { form: 'ente', y: 0, l: { el: 58, az: .6, ex: .94 } }); const s = stein('ente'), q = .165; s.scale.set(q, 1.0, q); s.position.y = 1.6; FG = [ich, oskar];
+    const P = [[ich, -1.6, 3.1, 'zurueck', 'schock'], [oskar, .95, 3.7, 'hoch', 'panik'], [mathe, -4.0, 1.7, 'kopf', 'schock'], [back, 3.7, 2.4, 'hoch', 'schreck'], [post, .9, 1.1, 'kopf', 'panik'], [NB[3], -1.9, .4, 'hoch', 'schock'], [NB[5], 2.6, -1.6, 'hoch', 'panik'], [NB[8], 4.6, -3.0, 'kopf', 'schock'], [NB[2], 2.2, -4.2, 'hoch', 'panik']];
+    P.forEach(([c, x, z, p, m], i) => A_(c, L, x, z, -x * .03, { wie: p, lean: -.42, headX: -.42 }, m, { blick: [0, .3] }));
+    spot(0, [-10, 34, 22], [0, 2, 1], 0xfff0c8, 150, .34); LAMP.position.set(3, 14, 13); LAMP.color.setHex(0xffe6c0); LAMP.intensity = 34;
+    cam([.3, 37, 18.4], [.3, 1.0, -5.0], 35); sh([0, 1, 0], 22, 120); VIG = .3; MID = () => schein2(560, 1000, 760, '255,220,130', .22); NACH = () => {}; },
+  L => { // el conflicto: el cielo pintado les cae encima; Mila lo aguanta con las manos y Oskar se agarra a ella
+    dorf('abend', { form: 'voll', y: 5.05, unten: .42, l: { el: 14, az: .5, ex: 1.12, env: 1.5, hemi: 1.2 } }); FG = [ich, oskar];
+    A_(ich, L, -.6, 6, .12, { wie: 'ruhe', crouch: .34, lean: .06, headX: -.04, headZ: .06 }, 'panik', { blick: [.05, .1] }); greif(ich, 'R', V(1.2, 5.0, 6.4), { f: 'flach' }); greif(ich, 'L', V(-2.4, 5.0, 6.4), { f: 'flach' }); 
+    A_(oskar, L, 1.8, 7.0, -.32, { wie: 'umarm', headX: -.18 }, 'wein', { blick: [.05, .1] }); traene(oskar, .4, 1, 1.1); greif(oskar, 'L', B3(ich, .75, .1, .75), { f: 'greif' }); greif(oskar, 'R', B3(ich, .95, -.5, .8), { f: 'greif' });
+    [[mathe, -4.6, -2, 'hocken', 'panik'], [back, 4.8, -2.4, 'hocken', 'schock'], [NB[3], 1.4, -5, 'hocken', 'panik']].forEach(([c, x, z, p, m]) => A_(c, L, x, z, -x * .04, { wie: p, crouch: .75, aLx: 2.2, aRx: 2.2 }, m));
+    spot(0, [-7, 6, 20], [0, 3, 5], 0xffdcb0, 190, .32); LAMP.position.set(.6, 3.2, 14.5); LAMP.color.setHex(0xffe6d0); LAMP.intensity = 190; RIM[0].position.set(-3.8, 3.4, 3); RIM[0].color.setHex(0x5a9cff); RIM[0].intensity = 60; RIM[1].position.set(3.8, 3.4, 3); RIM[1].color.setHex(0xff8a3a); RIM[1].intensity = 60;
+    cam([.2, 2.2, 20], [.2, .75, 4], 42); sh([0, 1, 4], 14, 80); VIG = .32; MID = () => schein2(540, 900, 700, '255,190,110', .22); NACH = () => {}; },
 ];
-window.renderCover = async v => { for (const f of ['Titan', 'Carter', 'Lilita', 'Londrina', 'Rammetto', 'Chewy', 'Bungee', 'Anton']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of [...RIM, ...SPOT]) l.intensity = 0; haarGlatt();
+window.renderCover = async v => { stein("ente").scale.set(1, 1, 1); for (const f of ['Titan', 'Carter', 'Lilita', 'Londrina', 'Rammetto', 'Chewy', 'Lucky', 'Changa', 'Anton']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of [...RIM, ...SPOT]) l.intensity = 0; haarGlatt();
   let nur = false; S[0].fn = L => { COV[v](L); if (nur) for (const f of FG) f.root.visible = false; }; renderShot(0, TC, null, 0); renderShot(0, TC, null, 0); const vorn = kopie(), m = maske(); nur = true; renderShot(0, TC, null, 0); const hint = kopie(); nur = false; COV[v]({ lt: 0, k: 0, T: TC, d: 1, t0: 0, t1: 1, i: 0, w: () => 0 });
-  const x = m.getContext('2d'); x.globalCompositeOperation = 'source-in'; x.drawImage(vorn, 0, 0); const c = octx; c.drawImage(hint, 0, 0, W, H); c.save(); c.filter = 'blur(2px)'; c.drawImage(hint, 0, 0, W, H); c.restore(); MID?.();
-  verlauf(0, 760, .62, 0, v ? '24,4,50' : '20,6,70'); c.drawImage(m, 0, 0, W, H); NACH(); verlauf(H, 1560, .6, 0, v ? '24,4,50' : '16,8,50');
+  const x = m.getContext('2d'); x.globalCompositeOperation = 'source-in'; x.drawImage(vorn, 0, 0); const c = octx; c.drawImage(hint, 0, 0, W, H); c.save(); c.filter = v ? 'blur(2px) saturate(1.3)' : 'saturate(1.25)'; c.drawImage(hint, 0, 0, W, H); c.restore(); MID?.();
+  verlauf(0, 760, v ? .3 : .62, 0, '10,16,70'); c.drawImage(m, 0, 0, W, H); NACH(); verlauf(H, 1560, .6, 0, v ? '24,4,50' : '16,8,50');
   const BASIS = document.createElement('canvas'); BASIS.width = 2 * W; BASIS.height = 2 * H; BASIS.getContext('2d').drawImage(out, 0, 0); window.probe = Z => { octx.drawImage(BASIS, 0, 0, W, H); letra(Z); };
   letra(TITEL[v]); };
 const TITEL = [ // [texto, y, cuerpo, ancho máx., fuente, [arriba, abajo], canto, borde]
-  [['EINE BERÜHRUNG', 480, 300, 900, 'Anton', ['#ffffff', '#ffffff'], '#b8c4ea', '#0a1038'], ['UND DU BIST WEG!', 690, 300, 900, 'Anton', ['#ff7a5a', '#ff3b2e'], '#8a1210', '#0a1038']],
-  [['PAPA HAT MICH', 1290, 300, 880, 'Londrina', ['#ffffff', '#ffffff'], '#c8d8c0', '#0c2a22'], ['GEFANGEN!', 1500, 330, 860, 'Londrina', ['#d6ff5a', '#9cf02a'], '#3c7a10', '#0c2a22']],
+  [['DER HIMMEL FÄLLT', 440, 300, 930, 'Lucky', ['#ffffff', '#ffffff'], '#b8c8ea', '#0c1c48'], ['JEDEN MORGEN!', 620, 300, 930, 'Lucky', ['#ffe84a', '#ffc21a'], '#a8620a', '#0c1c48']],
+  [['DER HIMMEL', 1345, 300, 800, 'Changa', ['#ffffff', '#ffffff'], '#b8c4ea', '#101040'], ['ZERQUETSCHT UNS!', 1505, 300, 930, 'Changa', ['#7af0ff', '#2fc4ff'], '#0c5a9a', '#101040']],
 ];
