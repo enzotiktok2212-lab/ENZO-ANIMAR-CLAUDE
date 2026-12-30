@@ -97,3 +97,5 @@ export function macheKaefer(sc) {
 // ---------- vecinos ----------
 const HFAR = [0xe8503a, 0x3a9ad8, 0xf0b52e, 0x4ab06a, 0xb05ac8, 0xf4f0e4, 0xe87a9a, 0x5a6ac8];
 export function macheBuerger(sc, i) { const f = macheNachbar(sc, i + 9), c = HFAR[(i * 3 + 2) % 8]; if (i % 3 !== 1) puffer(f, HFAR[(i * 5 + 1) % 8], { c2: HFAR[(i * 5 + 4) % 8], pas: 0xfff2dc, lang: 4 }); if (i % 2 === 0) schal(f, HFAR[(i * 3 + 1) % 8], 0xfff0c8, .8); if (i % 3 === 0) wollmuetze(f, c, { pc: HFAR[(i + 4) % 8] }); else if (i % 4 === 2) ohrwaermer(f, 0xfff6ea); handschuhe(f, HFAR[(i * 5 + 2) % 8], { c2: HFAR[(i * 5 + 5) % 8] }); return f; }
+
+export function macheRiese(sc) { return macheNachbar(sc, 3); }

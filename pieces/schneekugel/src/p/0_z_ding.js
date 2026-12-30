@@ -59,7 +59,7 @@ const KART = ding((() => { const g = G(null), m = stoff(0xd8b07a, 'fleece'), w =
 // gafas «2026» con brillo
 const brille = (t, c1) => ding((() => { const g = G(null), m = lack(c1, .2, .3, { emissive: c1, emissiveIntensity: .35 }); const sh = OR.zahlForm(t, .92), e = new THREE.Mesh(sh, m); e.castShadow = true; g.add(e); for (const s of [-1, 1]) K(g, .07, .1, 1.1, m, s * .98, 0, -.5, .03); g.name = 'Brille' + t; return g; })());
 const BR26 = Array.from({ length: 5 }, (_, i) => brille('2026', [0xffc21c, 0xff4a8a, 0x2ad0c0, 0xffc21c, 0x8a6af0][i])), BR27 = Array.from({ length: 3 }, (_, i) => brille('2027', [0x2ad0ff, 0x6af08a, 0xff8a3a][i]));
-const setzB = (c, b, o = {}) => { b.visible = true; c.head.add(b); b.position.set(0, (o.y ?? .60) * c.hs, .84 * c.hs + .1); b.rotation.set(o.rx ?? 0, 0, 0); b.scale.setScalar(c.hs * (o.s ?? .92)); return b; };
+const setzB = (c, b, o = {}) => { b.visible = true; c.head.add(b); b.position.set(0, (o.y ?? 1.06) * c.hs, .84 * c.hs + .1); b.rotation.set(o.rx ?? 0, 0, 0); b.scale.setScalar(c.hs * (o.s ?? .92)); return b; };
 // móvil grande con pantalla que se redibuja (1.3 × 2.5)
 const HANDY = Array.from({ length: 2 }, (_, i) => ding((() => { const g = G(null); teil(g, 1.44, 2.7, .18, lack([0x23262e, 0xe8486a][i], .25, .3), 0, 0, 0, { r: .14, m: 4 }); const s = g.userData.s = schirm(g, 1.3, 2.5, 520, 1000, 0, 0, .095, .9); s.material.toneMapped = false; g.name = 'Handy' + i; for (const y of [.9, .5]) kugel(g, .13, lack(0x101218, .1), -.42, y, -.1, 1, 1, .4, 12); return g; })()));
 // escena de la bola dibujada en 2D (para pantallas)
