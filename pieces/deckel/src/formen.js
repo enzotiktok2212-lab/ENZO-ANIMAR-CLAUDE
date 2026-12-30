@@ -18,14 +18,17 @@ FORM.dackel4 = kontur((x, y) => sm(8, kap(x, y, -58, -8, 44, -6, 24, 23), sm(7, 
 FORM.blume = kontur((x, y) => { let d = kr(x, y, 0, 0, 24); for (let i = 0; i < 6; i++) d = sm(6, d, kr(x, y, Math.sin(i * PI / 3) * 34, Math.cos(i * PI / 3) * 34, 19)); return d; });
 FORM.herz = svg('M 0 -38 C -58 4 -38 46 0 18 C 38 46 58 4 0 -38 Z');
 FORM.fisch = kontur((x, y) => sm(5, kap(x, y, -8, 0, 12, 0, 13, 9), kap(x, y, -22, 0, -32, 11, 4, 5), kap(x, y, -22, 0, -32, -11, 4, 5)), 50, 110);
-FORM.riss = gezackt([[-62, 12], [-44, 50], [-8, 40], [22, 68], [40, 34], [70, 22], [50, -14], [60, -46], [16, -40], [-10, -66], [-32, -36], [-66, -34]], 9, 5, 1.2);
+FORM.riss = gezackt([[-62, 12], [-44, 50], [-8, 40], [22, 68], [40, 34], [70, 22], [50, -14], [60, -46], [16, -40], [-10, -66], [-32, -36], [-66, -34]].map(([x, y]) => [x * .84, y * .84]), 9, 5, 1.2);
 FORM.riss0 = gezackt([[-40, 4], [-12, 8], [10, 2], [38, 10], [40, 5], [12, -4], [-10, 1], [-38, -2]], 3, 9, .8);
 FORM.hammer = dreh2(svg('M -12 -92 L 12 -92 L 11 24 L 50 24 L 58 30 L 58 74 L 50 80 L -34 80 C -58 80 -74 66 -84 48 C -64 52 -48 44 -44 26 L -11 24 Z'), -.62, .98, -6, 0);
 FORM.gross = kontur((x, y) => Math.hypot(x, y) - 92, 105, 90);
 for (const [i, k] of [.82, .62, .40, .20].entries()) FORM['zu' + i] = gezackt(FORM.ente.filter((_, j) => j % 3 === 0).map(([x, y]) => [x * k + 4 * (1 - k), y * k + 6 * (1 - k)]), 5 * k + 2, 20 + i, 1.4);
+for (const [k, q] of [['blume', 1.25], ['herz', 1.65], ['fisch', 1.75]]) FORM[k] = FORM[k].map(([x, y]) => [x * q + (k === 'fisch' ? 10 : 0), y * q]);
 export const inP = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if ((b > y) !== (e > y) && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
 export const rand = (P, x, y) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, d] = P[j], h = clamp(((x - a) * (c - a) + (y - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2 + 1e-9)); m = Math.min(m, Math.hypot(x - a - (c - a) * h, y - b - (d - b) * h)); } return m; };
 export const fl = P => Math.abs(P.reduce((s, [a, b], i) => { const [c, d] = P[(i + 1) % P.length]; return s + a * d - c * b; }, 0) / 2);
+// giro de la piedra para que el taller (en 0, −42) caiga siempre en piedra maciza
+export const DREH = { ente: -.675, dackel: -.233, rakete: 1.33, teddy: 1.39, hammer: 2.356, zu0: -.675, zu1: -.675, zu2: -.675, zu3: -.675 };
 // sitios para la gente dentro de una forma (unidades del mundo, z = −y)
 export function plaetze(P, k, dx, dz, m = 1.2, sd = 1) { const r = RNG(sd * 77 + 5), L = [], Q = P.map(([x, y]) => [x * k, y * k]), X = Q.map(q => q[0]), Y = Q.map(q => q[1]); r(); let j = 0; for (let y = Math.max(...Y); y > Math.min(...Y); y -= dz, j++) for (let x = Math.min(...X) + (j % 2) * dx / 2; x < Math.max(...X); x += dx) { const a = x + (r() - .5) * dx * .4, b = y + (r() - .5) * dz * .35, q = r(); if (inP(Q, a, b) && rand(Q, a, b) > m) L.push([a, -b, q]); } return L; }
 // ---------- piedra: disco de radio R con agujero P (null = maciza); y 0 abajo, D arriba ----------
