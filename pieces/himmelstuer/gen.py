@@ -12,9 +12,9 @@ T='''[mysteriously] In dieser Stadt geht manchmal am Himmel eine Tür auf. [tens
 
 [sad] Er fiel mir vor sieben Jahren direkt vor die Füße. °An dem Tag, als meine große Schwester Lotte durch die Tür ging. Sie war zwölf. Ich war fünf. [tense] Sieben Jahre lang war er eiskalt. ^Aber heute Morgen glühte er.
 
-[determined] Seitdem trage ich Falks Leuten die Butterbrote hinterher. Denn nur so komme ich nah genug an die Tür. [softly] Und Mama schmiert jedes Mal eins zu viel. °Ohne Rinde. So mochte es Lotte.
+[determined] Seit Lotte weg ist, trage ich Falks Leuten die Butterbrote hinterher. Denn nur so komme ich nah genug an die Tür. [softly] Und Mama schmiert jedes Mal eins zu viel. °Ohne Rinde. So mochte es Lotte.
 
-[tense] Heute stand Falk ganz oben auf der Feuerwehrleiter. [deep male voice] „Einer muss rein.“ [normal voice] [amused] Alle schauten auf ihre Schuhe. [serious] Falk zählte seine Leute. Mich zählte er nicht mit. ^[shocked] Und genau deshalb schubste er mich.
+[tense] Heute stand Falk ganz oben auf der Feuerwehrleiter. [deep male voice] „Einer muss rein.“ [normal voice] [amused] Alle schauten auf ihre Schuhe. ^Der Bürgermeister hatte plötzlich Rücken. [serious] Falk zählte seine Leute. Mich zählte er nicht mit. ^[shocked] Und genau deshalb schubste er mich.
 
 [whispers] °Da wusste ich, wie freiwillig die anderen waren.
 
