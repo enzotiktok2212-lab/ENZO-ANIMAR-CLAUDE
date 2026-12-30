@@ -1,0 +1,18 @@
+shot(0, '', '', L => { gasse('nacht'); cam([0, 13, 40], [0, 4, 0], 50); sh([0, 0, 10], 40, 150); }, []);
+shot(1, '', '', L => { gasse('nacht'); A_(jule, L, -1.3, 6, .3, 'ruhe', 'froh'); A_(papa, L, 1.5, 6, -.3, 'ruhe', 'lieb'); nackt(papa); rahm([[jule, 'halb'], [papa, 'halb']], { yaw: .1, pitch: .03, fov: 34 }, L); sh([0, 0, 6], 9, 150); }, []);
+shot(2, '', '', L => { gasse('nacht'); A_(jule, L, 0, 6, PI - .3, 'ruhe', 'froh'); glut(jule, 1, 5); rahm([[jule, 'halb']], { yaw: .1, pitch: .03, fov: 34 }, L); sh([0, 0, 6], 9, 150); }, []);
+shot(3, '', '', L => { gasse('nacht'); A_(mama, L, -1.4, 6, .2, 'ruhe', 'froh'); nackt(mama); A_(oma, L, 1.4, 6, -.2, 'ruhe', 'lieb'); rahm([[mama, 'halb'], [oma, 'halb']], { yaw: .1, pitch: .03, fov: 34 }, L); sh([0, 0, 6], 9, 150); }, []);
+shot(4, '', '', L => { gasse('nacht'); A_(justin, L, -1.4, 6, .2, 'ruhe', 'froh'); A_(kiosk, L, 1.4, 6, -.2, 'ruhe', 'lieb'); rahm([[justin, 'halb'], [kiosk, 'halb']], { yaw: .1, pitch: .03, fov: 34 }, L); sh([0, 0, 6], 9, 150); }, []);
+shot(5, '', '', L => { gasse('nacht'); A_(mathe, L, -1.4, 6, .2, 'ruhe', 'froh'); A_(opa, L, 1.4, 6, -.2, 'ruhe', 'lieb'); rahm([[mathe, 'halb'], [opa, 'halb']], { yaw: .1, pitch: .03, fov: 34 }, L); sh([0, 0, 6], 9, 150); }, []);
+shot(6, '', '', L => { bahnhof('nacht'); cam([-14, 5, 5.5], [4, 4, 4], 60); sh([0, 0, 0], 30, 150); }, []);
+shot(7, '', '', L => { bahnhof('nacht'); BH.T.position.x = 60; A_(emre, L, 1, -18, PI, 'ruhe', 'froh'); cam([0, 5, -30], [1, 4, -14], 50); sh([0, 0, -14], 24, 150); }, []);
+shot(8, '', '', L => { heim('morgen'); A_(jule, L, 3, -2, 0, 'ruhe', 'froh'); cam([0, 5, 14], [0, 4, 0], 62); sh([0, 0, 0], 12, 80); }, []);
+shot(9, '', '', L => { heim('nacht', { tuer: 1 }); A_(papa, L, 5, 0, 0, 'ruhe', 'froh'); nackt(papa); cam([2, 5, 10], [3, 4, -4], 62); sh([0, 0, 0], 12, 80); }, []);
+shot(10, '', '', L => { heim('nacht', { tuer: 1, meer: 1 }); cam([3.4, 5, 5], [3.4, 4, -9], 55); sh([3, 0, -4], 14, 80); }, []);
+shot(11, '', '', L => { hof('abend'); cam([-4, 5, 20], [0, 7, -10], 55); sh([0, 0, 0], 26, 120); }, []);
+shot(12, '', '', L => { klasse(); cam([0, 5, 9], [0, 5, -9], 62); sh([0, 0, 0], 14, 80); }, []);
+shot(13, '', '', L => { klo(); A_(jule, L, 0, -1.2, .4, 'ruhe', 'schock'); A_(jule2, L, 0, -6.8, PI - .4, 'ruhe', 'schock'); jule2.marke.set(1, 4); cam([1.5, 5.4, 5], [0, 4.6, -4], 55); sh([0, 0, -4], 14, 80); }, []);
+shot(14, '', '', L => { doener(); A_(justin, L, 0, -.6, PI, 'ruhe', 'froh'); cam([1.5, 5.4, 9], [0, 4.6, -4], 58); sh([0, 0, -2], 14, 80); }, []);
+shot(15, '', '', L => { zahnp(); A_(zahn, L, 2.6, .6, 0, 'ruhe', 'froh'); cam([1.5, 5.4, 11], [0, 4, -2], 52); sh([0, 0, 0], 12, 80); }, []);
+shot(16, '', '', L => { meer(); A_(mama, L, 2, -8, 0, 'winken', 'lieb'); nackt(mama); cam([0, 5, 10], [0, 3.6, -9], 50); sh([0, 0, -6], 14, 80); }, []);
+shot(17, '', '', L => { gasse('nacht'); show(MATR, -3, 3, 6); show(RUCK, 0, 0, 7); show(AUTO, 5, 0, 0, .3); show(BREZEL[0], -1, 5, 7, 0, .8); show(ZANGE, 1.4, 4, 7); show(DOEN, 2, 3, 7); show(SCHLT, 3, 4, 7); show(HGELB, 0, 4, 7); show(ZET[2], -2, 6.4, 6); show(KEKS, 2, 1.6, 8); show(TASSE2[0], 3.4, 1, 8); cam([0, 5, 17], [0, 3.4, 6], 40); sh([0, 0, 4], 14, 150); }, []);
