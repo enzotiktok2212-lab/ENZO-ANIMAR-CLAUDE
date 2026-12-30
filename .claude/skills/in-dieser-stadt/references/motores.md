@@ -71,6 +71,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | rodillo gigante, valle, animales, polvo | `walze/wawelt.js` | clásico |
 | ajedrez, estadio con 724 espectadores | `clasico/src/scwelt.js` | clásico |
 | ciudad nevada con reloj que marca cualquier hora, estación y tren, casa con escalera y puerta que da al mar, mano brillante en la espalda (`glut`), manojos de llaves | `fangen/orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
+| plaza redonda en anillo, cielo de piedra con agujeros de 16 formas (`stein(form)`), multitud de 2.600 con cara que llena cualquier forma, tiza que dibuja, ventanas que se encienden una a una, taller sobre las nubes | `deckel/formen.js`, `orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
 
 Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
 

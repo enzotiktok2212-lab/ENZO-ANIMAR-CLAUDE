@@ -149,3 +149,12 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Tiras con AO y a tamaño completo: 4 procesos con 7 instantes cada uno (~35 s); en uno solo se pasa de 2 min.
 - **`noAO` en algo opaco lo vuelve transparente**: la sombra de contacto de lo que hay detrás se pinta encima (la carta dejaba ver el cuerpo). Solo para cosas translúcidas o brillos. En la revisión rápida (`ao=0`) no se ve: saca unos fotogramas con calidad final antes de repartir.
 - Falda larga sentada en un banco: atraviesa el asiento; en `decken` se acorta a la mitad al sentarse.
+
+## Lecciones de `deckel` (30-12-2026)
+- **La estructura de la referencia es sagrada**: en el guion v2 cambié los dibujos por golpes y el usuario no entendió la historia. Lo que hace la gente tiene que causar lo que pasa al día siguiente. Cambia el mundo, los objetos, los personajes y el giro; no el mecanismo.
+- Multitud desde el aire: los muñecos se inclinan hacia atrás para enseñar la cara; si no, solo se ven pelos.
+- Una forma recortada (pato, cohete) solo se reconoce si se ve entera y desde muy arriba; en portada, con poca gente dentro y grande.
+- Ventanas que se encienden: el material emisivo solo no se nota de lejos; hace falta un halo aditivo por ventana (`FENG`).
+- Plano que empieza en negro o con la transición `'B'`: el primer 20 % se pierde. No usarla en frases cortas ni en recuerdos.
+- Travelling hacia atrás en una plaza llena: comprueba con `beweg.sh` que la cámara no empieza dentro de la piedra o de un vecino.
+- Portada con manos arriba: `greif` a los lados de la cabeza, nunca cruzando la cara; sin piedrecitas ni gotas encima de los ojos.
