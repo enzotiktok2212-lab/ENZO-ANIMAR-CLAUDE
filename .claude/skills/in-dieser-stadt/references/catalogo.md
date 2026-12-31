@@ -61,6 +61,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `hunger` | 29-12 | Todos nacen con una fuerza y él solo con hambre: lo que toca se lo come y se queda con el sabor. Giro a mitad: el séptimo nombre es mamá; giro final: ella no come desde antes de que él naciera, porque su hambre lo huele a él | 182 |
 | `tutorial` | 29-12 | A los 9 años te toca un tutorial de 3 minutos (tobogán, gallina, medalla); el mío se rompe y dura 40 años bajo tierra. La pista de la pared era del abuelo | 220 |
 | `doppel` | 30-12 | Solo podéis estar juntos con la misma letra doble en el nombre; a Timm le borran su segunda M. Giro a mitad: se la borró la comadrona para dársela a Emma, una bebé prematura; final: él se la deja (3 + 1 = 4, dos para cada uno). Referencia: vídeo de letras dobles | 132 |
+| `schneekugel` | 31-12 | El 31 de diciembre a medianoche este vídeo entra en la cámara blindada de una bola de nieve gigante hasta finales de 2027; cada comentario es un copo. Theo cierra por fuera… y se queda dentro: la bola está en la mesa de quien mira en 2027 | 79 |
 
 Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mucho), `nabel`, `flickenstadt`, `plakate`, `fieber`. Ojo: `fieber` tiene el mismo giro que `kerzen` (gato que se sacrifica por el niño enfermo); no publicar seguidos.
 

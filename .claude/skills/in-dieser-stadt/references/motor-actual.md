@@ -169,3 +169,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - **Pelo largo y mirada hacia arriba**: al echar la cabeza atrás, las puntas atravesaban las piernas. `haarStil` (motor común) ya las empuja hacia atrás según `headX`.
 - **Gorras**: si el objeto lleva `userData.kappe = 1` y cuelga de `ch.head`, el pelo que quedaría por encima se recorta solo. Así no asoma por la tela.
 - **`greif` con el brazo equivocado**: al ver de espaldas a alguien, el brazo del lado derecho de la imagen puede ser el `'L'`. Si el objeto flota, prueba el otro brazo.
+
+## Lecciones de `schneekugel` (31-12-2026)
+- **Que nadie parezca un robot**: `takt(T, seed, k)` en `motor/modulos/schneekugel/src/main.js` da un pequeño golpe de cabeza, pecho, cadera y brazo en cada palabra de la voz, distinto en cada personaje. `spielt` lo aplica solo (`o.takt` cambia la fuerza). En cuentas atrás y gritos, además saltos (`hups`).
+- El usuario pide **60 fps y todo nítido**: pon `"fps": 60` desde el principio (79 s = 4721 fotogramas ≈ 1 h entre 4 máquinas).
+- Un número clave (2027) tiene que verse **entero desde el primer fotograma de cada plano**: comprueba el inicio, no solo el centro; ojo con lámparas y pelo delante.
+- Los contadores van siempre hacia arriba: repasa el número de todos los planos seguidos (`n` por defecto lo devuelve al inicial).
+- Si un plano apaga un objeto (`visible = false`), vuelve a encenderlo en su función de puesta a cero o seguirá apagado el resto del vídeo.
+- `cover.mjs` no carga los `src/p/*.js` de los planos: los ayudantes que use una portada se definen en `z_cover.js`.
