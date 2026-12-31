@@ -8,3 +8,18 @@
 - Nuevo en v2: cerdito tragón, «até kkk vale», recibo y devolución del novio con suegra, silla vacía de la abuela (susto triste con alivio), el narrador entra a contar monedas y por eso se queda dentro, bote de helado que vuelve tres veces y cierra. Fuera: «por um triz», «veio do passado», segunda petición de compartir, segunda de guardar y el novio con el mismo bote.
 - En imagen: la silla vacía, breve y suave; el alivio llega en el plano siguiente. La madre ya sale enfadada en el segundo 12 (pista). El último plano es el bote abierto con frijoles. La tabla de `analisis.md` sobre Duda y el novio con el bote ya no vale.
 - 30-12-2026, tras la v2 el usuario pide: quitar palabras que sobran, comparar con el original (cuál es mejor, por qué y dónde se haría scroll), interacciones un poco antes y una que diga **que se comparta con todas las personas que se pueda**. **Guion v3**: 80 s (antes 93); like y comentario 16 s, compartir 20, guardar 33, saludo a 2027 57; hueco máximo entre sorpresas 11 s. El cerdito sale ya en la segunda frase. Comparación en `analisis.md`.
+- 31-12-2026: voz recibida (= guion v3 aprobado), 92,0 s sin silencios.
+
+## Peticiones para la imagen (31-12-2026, mandan sobre todo lo demás)
+- «Uno de los mejores vídeos»: acciones no robóticas, claras y fluidas; **60 FPS**; buen movimiento del cuerpo.
+- Muy llamativo; efectos por encima de la escena, sin abusar ni molestar.
+- Personajes y ambiente bien hechos; buena luz, buenas sombras, mucha nitidez y claridad; aspecto de cine; algo de física.
+- Los primeros 5 s tienen que atrapar y explicar solos de qué va el vídeo.
+
+## Mejoras sobre `schneekugel` y `julia`
+1. Física: monedas que caen, rebotan y se quedan en el montón; barriga y orejas del cerdito con inercia; chancla que rebota.
+2. El cerdito es un personaje: parpadea, mira la moneda, abre la boca y traga.
+3. El 2027 es una carroza de carnaval con ruedas que baja la escalinata.
+4. Ciudad en ladera de noche con ventanas encendidas y de día un año después, con enredaderas y óxido.
+5. Reparto nuevo de verano, sin nada del original.
+6. Gancho: en 5 s se ve el 2027, el cerdito, el vídeo en la tele, el reloj y la puerta.
