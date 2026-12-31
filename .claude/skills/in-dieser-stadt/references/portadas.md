@@ -70,3 +70,7 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 ## Aprendido en `julia` (29-12-2026)
 - «Mini» personajes alrededor de una protagonista normal cuentan que es gigante (`mini()` en `motor/modulos/julia/z_cover.js`: escala .4, volando o señalando). Con `cam()` directa se cuadra mejor que con `rahm`: cabeza de la protagonista justo bajo el título.
 - (`julia`, 30-12-2026) **Si el tema ya tuvo un vídeo, mira primero sus portadas** (`git log --all --name-only -- '*portadas/*'`): el usuario rechazó una que repetía la idea de `bumbum` (ella de espaldas + círculo con la ciudad). El texto dice la premisa **directamente**, sin insinuar; la imagen la explica (mapa con alfiler «VOCÊ ESTÁ AQUI», pantalón abierto como casa de muñecas). Naranja con borde blanco junto a morado: «feo».
+
+## Aprendido en `porquinho` (31-12-2026; falta la opinión del usuario)
+- El personaje gigante **haciendo** la acción del título (el cerdito se come el móvil: «ESTE VÍDEO SOME EM 2027!», texto abajo, Sigmar) y el objeto que explica la regla sujetado por los dos niños («SEU COMENTÁRIO FICA ATÉ 2027!», texto arriba, Londrina, blanco + verde).
+- Cada niño sujeta el objeto con la mano de su lado y levanta la otra: con las dos manos se tapan la cara.

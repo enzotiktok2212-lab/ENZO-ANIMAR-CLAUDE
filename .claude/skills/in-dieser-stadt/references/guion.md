@@ -72,3 +72,8 @@ Alemán en un bloque para copiar, su traducción al español y la versión de El
 - No basta con traducir la primera frase: la **primera escena** debe calcar la del original en qué se ve, encuadre, luz y orden de planos (con nuestros personajes y decorado). Antes de animar, saca una tira del original (`fps=3`, primeros 9 s) y pon la nuestra al lado.
 - En «hunger» el original abre con el protagonista a oscuras, ojos encendidos y poder en las manos (cuerpo entero desde abajo → cara). Nosotros abríamos con un bebé: hubo que rehacerlo. Ejemplo hecho: `pieces/hunger/src/p/1_haken.js`, planos 0 y 1,23 (gesto `macht` con `gl: 1` = ojos encendidos, en `gesicht.js`; `ladung`, `augenL`).
 - Adelantar una imagen del minuto fuerte de la historia (sin explicar nada) sirve de gancho y no destripa el giro.
+
+## Lecciones de `porquinho` (31-12-2026)
+- **Peticiones (like, comentar, compartir, guardar) lo antes posible sin que suenen forzadas**: like y comentario hacia el segundo 16, compartir «con todas las personas que puedas» hacia el 20, guardar hacia el 34. Entran porque la historia las necesita (el cerdito tiene hambre de monedas y él solo no lo llena), repartidas y cada una con su chiste.
+- **Antes de enseñar el guion, compáralo con el original**: segundo de la primera petición, duración, dónde harían scroll y por qué. Suele ganar el original en los primeros 30 s (va más directo) y el nuestro después (tiene causa); se une lo mejor de los dos.
+- `pieces/porquinho/gen.py` mide sorpresas («^») e interacciones («@»). Portugués con esta voz: 1324 caracteres = 92 s sin silencios (14,4 por segundo).

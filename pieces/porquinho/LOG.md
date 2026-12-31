@@ -1,5 +1,5 @@
 # porquinho — LOG (PT-BR, «Nesta cidade»)
-- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mejoras [x] Mundo y reparto [x] Planos (87) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v3 [x] Aprobación y voz [x] Mejoras [x] Mundo y reparto [x] Planos (87) [x] Revisión [x] Mezcla [x] Portadas y descripción [x] Render [x] Entrega
 - 30-12-2026: el usuario manda la referencia sin texto. **Hay que publicarlo antes del 31-12 a medianoche (Brasil).** `estrela` sigue pendiente de voz.
 - Guion v1 aplica ya lo que corrigió en `schneekugel`: arranque corto con motivo para quedarse, like y comentario en ≈2 s, compartir entretenido, meta con la que identificarse (novio), saludo a 2027 y sin alejarse de la caja fuerte (puerta de acero, volante, cadenas, candado y televisor dentro).
 - También valen sus correcciones de imagen: 2027 siempre entero y legible, todo nítido y detallado, 60 fps, nada robótico.
@@ -27,3 +27,4 @@
 ## Producción (31-12-2026)
 - 87 planos (media 1,06 s, máx. 1,78), 5532 fotogramas a 60 fps. `ordenq.mjs` limpio tras devolver a su sitio la luz interior y el candado. Música MONTAGEM SETHRON, voz 7,8 dB o más por encima del fondo.
 - Render: aquí 0–696; hijas 1–7 → ramas `claude/porquinho-render-N`.
+- 31-12-2026: render completo (5532 fotogramas), retoques en los planos 6 (fuegos más grandes) y 17 (la moneda entra antes). Entregado; falta la opinión del usuario.

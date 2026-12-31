@@ -169,3 +169,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - **Pelo largo y mirada hacia arriba**: al echar la cabeza atrás, las puntas atravesaban las piernas. `haarStil` (motor común) ya las empuja hacia atrás según `headX`.
 - **Gorras**: si el objeto lleva `userData.kappe = 1` y cuelga de `ch.head`, el pelo que quedaría por encima se recorta solo. Así no asoma por la tela.
 - **`greif` con el brazo equivocado**: al ver de espaldas a alguien, el brazo del lado derecho de la imagen puede ser el `'L'`. Si el objeto flota, prueba el otro brazo.
+
+## Lecciones de `porquinho` (31-12-2026)
+- **Módulos nuevos** en `motor/modulos/porquinho/`: cerdito-caja fuerte con cara (`KG.gesicht({ zu, blick, auf, nick })`), barriga que tiembla al tragar (`wob`), 2027 de carroza con ruedas, ciudad en ladera de `julia` montada para plaza (`baueLadeira`), monedas con mensaje (`moeda`), lluvia de monedas con rebotes (`chuva`, `pula`), lanzamiento con látigo del cuerpo (`JOGA`, `joga`), destellos breves (`brilho`).
+- **Manos**: con el personaje de cara a la cámara, `'L'` es la izquierda de la imagen y `'R'` la derecha. El objeto a la izquierda se coge con `'L'`; si no, el brazo cruza la cara.
+- **Botes, tazas y mesas delante del personaje**: por debajo de la barbilla (mesa ≈2,2 de alto), o tapan la boca.
+- **Luces con color propio** (`INNENL`): al cambiarles color o posición en un plano, devuélvelas en `weltNull`. `ordenq.mjs` marcaba 40 planos por esto.
+- `wt()` borraba las letras acentuadas («mãe» = «me»): en portugués usa la versión de esta pieza (`a-zà-ÿ`).
+- Un repositorio traído con `--filter=blob:none` baja los archivos de uno en uno al hacer checkout: pide antes todos juntos con `git fetch --stdin`.
