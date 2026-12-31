@@ -47,7 +47,7 @@ export const GE = {
 };
 const zu = v => typeof v === 'string' ? FP[v] ?? FP.locker : typeof v === 'number' ? [v, v, v, v, v * .8] : v; const PO = (p, t) => { let q = typeof p === 'function' ? p(t) : typeof p === 'string' ? GE[p] ?? {} : p; if (q.wie) { const b = PO(q.wie, t); q = { ...b, ...q }; delete q.wie; } if (typeof q.fL === 'string' || typeof q.fL === 'number') q = { ...q, fL: zu(q.fL) }; if (typeof q.fR === 'string' || typeof q.fR === 'number') q = { ...q, fR: zu(q.fR) }; return q; };
 export function misch(a, b, k) { const o = {}; for (const q of new Set([...Object.keys(a), ...Object.keys(b)])) { if (q === 'fL' || q === 'fR') { const x = a[q] ?? FP.locker, y = b[q] ?? FP.locker; o[q] = x.map((v, i) => lerp(v, y[i], k)); } else o[q] = lerp(a[q] ?? 0, b[q] ?? 0, k); } return o; }
-const feder = (k, an) => { if (k <= 0) return 0; if (k >= 1.6) return 1; const A = an ? .18 : 0; if (k < A) return -an * Math.sin(PI * k / A); const q = (k - A) / (1 - A); return 1 - Math.exp(-5.2 * q) * Math.cos(2.5 * PI * q); };
+const feder = (k, an) => { if (k <= 0) return 0; if (k >= 1.6) return 1; const A = an ? .24 : 0; if (k < A) return -an * .8 * (1 - Math.cos(2 * PI * k / A)) / 2; let q = (k - A) / (1 - A); q = q < .24 ? q * q / .48 : q - .12; /* arranca y frena sin tirones a 60 fps */ return 1 - Math.exp(-5.2 * q) * Math.cos(2.5 * PI * q); };
 // claves: [[t, pose|nombre|fn(t), {dur, an}], …]
 export function kette(K, t) { let c = PO(K[0][1], t); for (let i = 1; i < K.length; i++) { const [ti, p, o = {}] = K[i]; if (t < ti) break; c = misch(c, PO(p, t), feder((t - ti) / (o.dur ?? .34), o.an ?? .1)); } return c; }
 const ARM = ['aLx', 'aLz', 'aLe', 'aLy', 'aRx', 'aRz', 'aRe', 'aRy', 'wL', 'wR', 'fL', 'fR'], KOPF = ['headX', 'headY', 'headZ'];

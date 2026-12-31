@@ -44,3 +44,4 @@
 - Coger algo o a alguien: siempre con la mano del lado donde está (en `zwillinge` salieron 19 planos con el brazo cruzado por delante del cuerpo). Para darse la mano: quien está a la izquierda de la imagen usa 'R' y quien está a la derecha usa 'L'.
 - Guirnaldas de luces y cables: lejos de donde se coloca la cámara; una bombilla cerca tapa medio plano.
 - Manos oscuras sobre ropa oscura no se ven: guantes claros.
+- [ ] `node sprung.mjs .3` sin saltos de manos mayores de 0,5 (gestos robóticos).

@@ -177,3 +177,4 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Los contadores van siempre hacia arriba: repasa el número de todos los planos seguidos (`n` por defecto lo devuelve al inicial).
 - Si un plano apaga un objeto (`visible = false`), vuelve a encenderlo en su función de puesta a cero o seguirá apagado el resto del vídeo.
 - `cover.mjs` no carga los `src/p/*.js` de los planos: los ayudantes que use una portada se definen en `z_cover.js`.
+- **Antes del render, `node sprung.mjs .3`** (7 s, no dibuja): lista las manos, cabezas y cuerpos que saltan de un fotograma al siguiente. Causa típica: `greif` que se enciende de golpe; usa `k: easeInOut(clamp((u - t0 + .13) / .13))` o `lerp` entre los dos objetivos. `feder` (los cambios de pose) ya arranca suave.
