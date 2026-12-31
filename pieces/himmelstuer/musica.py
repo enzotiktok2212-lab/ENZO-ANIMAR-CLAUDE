@@ -16,7 +16,7 @@ P = [(0, B - .1, .8),                       # gancho: el portón se abre
      (33.93, None),                      # el dedo; «Einer bleibt»
      (36.26, 1, .7),                     # Hanna
      (43.19, B - .55, .72),              # el empujón y la carrera
-     (45.35, None),                      # solo
+     (44.88, None),                      # «Sechzig Schwerter», solo
      (46.44, D - 3.7, .85),              # el puño baja, sube la tensión
      (50.10, None),                      # el puño se para: silencio
      (52.27, 0, .72),                    # el trozo tiembla
