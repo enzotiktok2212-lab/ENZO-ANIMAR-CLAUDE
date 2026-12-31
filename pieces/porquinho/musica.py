@@ -1,4 +1,4 @@
-# python3 musica.py : MONTAGEM SETHRON (pedida por el usuario) montada sobre Schneekugel → audio/musica-fondo.mp3
+# python3 musica.py : MONTAGEM SETHRON (pedida por el usuario) montada sobre Porquinho → audio/musica-fondo.mp3
 # Bajadas de la canción: A 20,93 · B 44,4 · D 99,25 (se miden solas). (t del vídeo, s de la canción o None = silencio, volumen)
 import subprocess, numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -7,24 +7,31 @@ SR = 44100; a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'au
 g = np.abs(sosfiltfilt(butter(4, 120, 'low', fs=SR, output='sos'), a.mean(1))); H = 441; g = g[:len(g) // H * H].reshape(-1, H).max(1)
 def baj(x0, x1): i0, i1 = int(x0 * 100), int(x1 * 100); s = g[i0:i1]; return (i0 + int(np.argmax(s > .55 * s.max()))) / 100
 A, B, D = baj(19, 23), baj(43, 46.5), baj(97, 101); print('bajadas', A, B, D)
-P = [(0, B - .2),                       # gancho: el 2027 en la montaña
-     (13.35, 0, .7),                    # la ciudad y la bola
-     (21.54, A - 3.86, .85),            # like y copo; la bajada cae cuando la puerta se abre en 2027 (25,40)
-     (30.08, A - 5.27, .75),            # Finn; bajada cuando la pizza abre los ojos (35,35)
-     (36.62, 2, .65),                   # Lena
-     (40.60, D - 2.75, .85),            # góndola; bajada en «Dieselbe» (43,35)
-     (44.12, 0, .55),                   # la abuela
-     (49.02, B, .7),                    # la mesa llena
-     (50.14, 4, .65),                   # a quién se lo mandas
-     (55.33, A - 3.50, .95),            # contador; bajada cuando llega el 2027 (58,83)
-     (63.45, A + 4.62, .45),            # cuenta atrás: la música se aparta
-     (64.75, None),                     # cae el último copo
-     (66.36, 0, .6),                    # encerrados
-     (67.70, 5, .7),                    # quien mira, en 2027
-     (70.56, B, .85),                   # sacudida
-     (71.12, 3, .65),                   # Hallo 2027
-     (74.45, None),                     # «Ach ja»
-     (75.60, D - 1.75, .9)]             # Mamá; bajada en el desorden (77,35)
+P = [(0, B - .2),                       # gancho
+     (12.09, 0, .75),                   # el cerdito glotón
+     (18.02, A - 1.27, .9),             # la moneda gigante; bajada en «curte» (19,3)
+     (25.33, 4, .7),                    # él solo con el bicho
+     (27.39, None),                     # portazo
+     (28.25, 6, .7),                    # nadie más lo ve
+     (32.17, B, .8),                    # la chancla
+     (33.51, 2, .6),                    # Duda
+     (35.73, D - 1.54, .9),             # llega el novio; bajada con la suegra (37,27)
+     (41.80, 0, .7),                    # Caio
+     (46.84, None),                     # la tapa sube: silencio
+     (48.00, B, .85),                   # feijão
+     (48.95, 5, .55),                   # la abuela
+     (56.90, None),                     # la silla vacía: sin música
+     (61.80, B, .75),                   # la abuela en la puerta
+     (63.40, None),                     # feijão otra vez
+     (64.28, 3, .8),                    # 2027
+     (69.47, A - 5.40, .9),             # rebobina; bajada cuando baja el 2027 (74,87)
+     (78.50, A + 4.62, .45),            # cuenta atrás
+     (80.24, None),                     # cae la última moneda
+     (82.60, 0, .7),                    # portazo
+     (84.62, D - 1.45, .85),            # la madre; bajada al girarse (86,07)
+     (88.90, 2, .5),                    # el helado
+     (90.27, None),                     # la tapa
+     (90.96, B, .9)]                    # feijão
 X = int(.05 * SR); N = int(DUR * SR); out = np.zeros((N + X, 2), np.float32)
 for i, (t, s, *v) in enumerate(P):
     if s is None: continue

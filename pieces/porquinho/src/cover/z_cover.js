@@ -1,25 +1,24 @@
-const S_ = (x, z, r = 12, y = 2) => sh([x, y, z], r, 160);
-// ---------- portadas de «Schneekugel» ----------
+// ---------- portadas de «Porquinho» ----------
 const letra = (t, x, y, size, o = {}) => { const c = octx; c.save(); c.translate(x, y); c.rotate(o.rot ?? 0); c.font = `${size}px ${o.font}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; const k = Math.min(1, (o.maxW ?? 980) / c.measureText(t).width); c.scale(k, k * (o.hoch ?? 1)); c.shadowColor = 'rgba(0,0,20,.55)'; c.shadowBlur = 50; c.shadowOffsetY = 20; c.strokeStyle = o.rand; c.lineWidth = o.lw ?? 44; c.strokeText(t, 0, 0); c.shadowColor = 'transparent'; for (let i = 16; i > 0; i -= 2) c.strokeText(t, 0, i); for (let i = 10; i > 0; i--) { c.fillStyle = o.kante; c.fillText(t, 0, i); } const g = c.createLinearGradient(0, -size * .72, 0, 0); o.fill.forEach((f, i, a) => g.addColorStop(i / Math.max(1, a.length - 1), f)); c.fillStyle = g; c.fillText(t, 0, 0); c.restore(); };
 const schein2 = (x, y, r, col, a) => { const c = octx, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.35, `rgba(${col},${a * .42})`); g.addColorStop(1, `rgba(${col},0)`); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); };
 const verlauf = (y0, y1, a0, a1, col) => { const c = octx, g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(${col},${a0})`); g.addColorStop(1, `rgba(${col},${a1})`); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
 const RIM = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 18, 1.4); scene.add(l); return l; });
 const COV = [
-  L => { // la puerta blindada encadenada con el vídeo dentro; Theo la sujeta; el 2027 de hielo se asoma detrás
-    dorf('nacht', { h: 0, m: 0, auf: .30, n: 2026, eis: { z: 13.6, y: 10.5, x: 0, s: .172, maul: .9, blick: [0, -.9] }, fk: { frei: (x, y, z) => z > -1.4 && Math.abs(x) < 3.4 && y < 9.4 }, h: 0 }); KG.sb.visible = KG.zg.visible = false; KG.haube.visible = true;
-    steht(theo, 3.2, 21.4, -.26, L, { wie: 'schieb', lean: .10, headY: .1 }, { y: 2.3 }); greif(theo, 'R', V(1.6, 7.9, 18.4), { f: 'flach' }); greif(theo, 'L', V(4.4, 9.4, 21.0), { f: 'flach' }); MI(theo, L, 'schock', { blick: [-.05, 0], blinz: false });
-    steht(pia, -3.2, 22.0, .30, L, { wie: 'backen' }, { y: 2.6 }); MI(pia, L, 'schock', { blick: [.1, 0] });
-    RIM[0].position.set(-6, 7, 17); RIM[0].color.setHex(0x40b0ff); RIM[0].intensity = 90; RIM[1].position.set(6, 7, 17); RIM[1].color.setHex(0xff9a40); RIM[1].intensity = 80; key(1, 7, 27, 60, 0xfff0dc, 22); lz(LAMP2, 0xffc060, 90, [0, 7, 5], 24);
-    cam([0, 6.2, 46], [0, 8.0, 8], 42); S_(0, 14, 14, 8); VIG = .2; },
-  L => { // Pia y la abuela meten un copo enorme «HALLO» en la bola; al otro lado, los copos de todos
-    dorf('abend', { h: 18, m: 0, auf: 1, n: 1990, eis: null, fk: { s: 1.35, frei: (x, y, z) => z > 3 } }); KG.sb.visible = KG.zg.visible = false;
-    show(KP.hallo, 0, 7.7, 23.4, 0, 1.75).rotation.z = -.05;
-    steht(theo, -2.15, 25.4, .20, L, { wie: 'ruhe', headX: -.1 }); MI(theo, L, 'froh', { blick: [.05, 0], blinz: false }); greif(theo, 'L', V(-.9, 6.1, 24.2), { f: 'flach' }); greif(theo, 'R', V(-2.9, 6.9, 24.2), { f: 'flach' });
-    steht(pia, 2.15, 25.8, -.20, L, { wie: 'ruhe', headX: -.1 }); MI(pia, L, 'froh', { blick: [-.05, 0], blinz: false }); greif(pia, 'R', V(.9, 6.1, 24.4), { f: 'flach' }); greif(pia, 'L', V(2.9, 6.9, 24.4), { f: 'flach' });
-    RIM[0].position.set(-6, 7, 17); RIM[0].color.setHex(0xff70b0); RIM[0].intensity = 90; RIM[1].position.set(6, 7, 17); RIM[1].color.setHex(0xffb040); RIM[1].intensity = 90; key(1, 8, 30, 60, 0xfff4e4, 24);
-    cam([0, 5.2, 46], [0, 7.6, 8], 40); S_(0, 15, 14, 8); VIG = .15; },
+  L => { // el cerdito se traga el móvil con el vídeo; Eu tira de él con todas sus fuerzas; el 2027 ruge detrás
+    dorf('nacht', { h: 0, m: 0, auf: .8, n: 2026, eis: { z: -30, y: 25.6, x: 8.6, s: .40, maul: .9, blick: [0, -.8] }, cara: { auf: 1.35, blick: [-.55, -.75], nick: .02, dreh: -.34 } }); KG.sb.visible = KG.zg.visible = false; KG.pes.visible = false;
+    zeigS(HANDY[1], 'v', SB_.video); const h = show(HANDY[1], 11.6, 8.3, 12.6, -.10, 1.72); h.rotation.z = .12; h.rotation.x = -.12;
+    steht(eu, 7.6, 14.6, .62, L, { wie: 'ruhe', lean: -.34, crouch: .28, headY: .15, headX: -.05 }, { y: 2.6 }); eu.root.scale.setScalar(1.12); greif(eu, 'R', h.localToWorld(V(-.8, -.2, .1)), { f: 'greif' }); greif(eu, 'L', h.localToWorld(V(-.7, -1.0, .15)), { f: 'greif' }); MI(eu, L, 'schrei', { blick: [.25, .15], blinz: false });
+    RIM[0].position.set(2, 14, 16); RIM[0].color.setHex(0x8a6aff); RIM[0].intensity = 70; RIM[1].position.set(20, 9, 15); RIM[1].color.setHex(0xffa040); RIM[1].intensity = 80; key(13, 11, 28, 90, 0xfff0e8, 30); lz(LAMP2, 0xffe0f0, 40, [11.6, 8.4, 15.4], 9);
+    cam([12.8, 9.4, 40], [11.0, 11.4, 4], 44); S_(11, 8, 15, 9); VIG = .16; },
+  L => { // Cris y Caio meten su moneda-comentario; dentro, miles de comentarios guardados
+    dorf('nacht', { h: 0, m: 0, auf: 1, n: 2026, fk: { s: 1.35, frei: (x, y, z) => z > 3 }, cara: { auf: .9, blick: [-.9, -.8], dreh: -.45, nick: .16 } }); KG.sb.visible = KG.zg.visible = false;
+    show(MO.fala, .2, 7.0, 25.2, -.12, 1.7).rotation.z = -.06;
+    steht(caio, -2.5, 25.2, .30, L, { wie: 'ruhe', headX: -.12, lean: -.05, aLx: 2.6, aLz: .75, aLe: .3, fL: 'offen' }); MI(caio, L, 'lach', { blick: [.10, .1], blinz: false }); greif(caio, 'R', V(-1.45, 5.6, 25.9), { f: 'flach' });
+    steht(cris, 2.7, 25.4, -.45, L, { wie: 'ruhe', headX: -.14, aRx: 2.6, aRz: .75, aRe: .3, fR: 'offen' }, { y: 1.5 }); show(KNOPFU, 2.7, 0, 25.4, 0, .42).scale.y = 1.87; MI(cris, L, 'lach', { blick: [-.10, .1], blinz: false }); greif(cris, 'L', V(1.85, 5.8, 25.8), { f: 'flach' });
+    RIM[0].position.set(-6, 7, 17); RIM[0].color.setHex(0xff60a0); RIM[0].intensity = 90; RIM[1].position.set(6, 7, 17); RIM[1].color.setHex(0xffb040); RIM[1].intensity = 90; key(1, 8, 31, 70, 0xfff4e4, 26);
+    cam([-7.4, 5.6, 49], [4.0, 8.9, 8], 44); S_(1, 17, 16, 8); VIG = .15; },
 ];
-window.renderCover = async v => { for (const f of ['Passion', 'Titan']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of RIM) l.intensity = 0;
-  S[0].fn = COV[v]; renderShot(0, 30, null, 0); renderShot(0, 30, null, 0); const c = octx; c.save(); c.filter = 'saturate(1.28) contrast(1.05)'; c.drawImage(renderer.domElement, 0, 0, W, H); c.restore();
-  if (v === 0) { schein2(540, 620, 620, '80,170,255', .25); verlauf(0, 420, .5, 0, '4,8,40'); verlauf(H, 1380, 1.6, 0, '4,8,40'); if (!window.SEM) { letra('DIESES VIDEO IST', 540, 1385, 240, { font: 'Passion', fill: ['#ffffff', '#ffffff'], kante: '#a8c4e8', rand: '#101a5a', maxW: 960, hoch: 1.12 }); letra('WEG BIS 2027!', 540, 1575, 290, { font: 'Passion', fill: ['#ffe84a', '#ffb800'], kante: '#b86a00', rand: '#101a5a', maxW: 960 }); } }
-  else { schein2(540, 820, 640, '255,190,110', .22); verlauf(0, 700, .6, 0, '60,8,60'); if (!window.SEM) { letra('DEIN KOMMENTAR', 540, 400, 200, { font: 'Titan', fill: ['#ffffff', '#ffffff'], kante: '#e0b8d8', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); letra('BLEIBT BIS 2027!', 540, 575, 200, { font: 'Titan', fill: ['#7dfff0', '#19d8e0'], kante: '#067a90', rand: '#5a0a52', maxW: 960, hoch: 1.35 }); } } };
+window.renderCover = async v => { for (const f of ['Sigmar', 'Londrina']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of RIM) l.intensity = 0;
+  S[0].fn = COV[v]; renderShot(0, 30, null, 0); renderShot(0, 30, null, 0); const c = octx; c.save(); c.filter = 'saturate(1.18) contrast(1.04)'; c.drawImage(renderer.domElement, 0, 0, W, H); c.restore();
+  if (v === 0) { verlauf(H, 1290, 1.5, 0, '40,4,60'); if (!window.SEM) { letra('ESTE VÍDEO SOME', 540, 1500, 170, { font: 'Sigmar', fill: ['#ffffff', '#ffffff'], kante: '#d8b0e0', rand: '#3a0852', maxW: 960, hoch: 1.2 }); letra('EM 2027!', 540, 1700, 215, { font: 'Sigmar', fill: ['#ffe84a', '#ffbe14'], kante: '#b86a00', rand: '#3a0852', maxW: 900 }); } }
+  else { verlauf(0, 640, .8, 0, '40,4,70'); if (!window.SEM) { letra('SEU COMENTÁRIO', 540, 380, 230, { font: 'Londrina', fill: ['#ffffff', '#ffffff'], kante: '#d0b0e8', rand: '#3c0a5e', maxW: 960 }); letra('FICA ATÉ 2027!', 540, 580, 250, { font: 'Londrina', fill: ['#8dff6a', '#3fdc3a'], kante: '#0f7a2a', rand: '#3c0a5e', maxW: 960 }); } } };

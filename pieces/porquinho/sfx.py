@@ -846,6 +846,45 @@ for _a, _b in [('door', 'door_open'), ('magic_shimmer', 'sparkle'), ('plate_clin
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 
 LIB['train_brake'] = LIB['brakes_squeak']; LIB['poke'] = LIB['boing_soft']   # fangen
+# --- JULIA: gases sintetizados (pum_fino = «piiii», pum_grosso = «prrrr»), espirro, cadeira arrastada ---
+def _pum(d, f0, f1, tr, ruido, s=1, form=(420, 1500), pulo=.06):
+    t = T(d); r = np.random.default_rng(s); n = len(t); u = t / d
+    j = np.interp(t, np.linspace(0, d, 26), r.normal(0, pulo, 26)); f = (f0 + (f1 - f0) * u) * (1 + j)
+    ph = np.cumsum(f) / SR; x = ph % 1.0; w = np.clip(np.interp(t, np.linspace(0, d, 18), r.uniform(.28, .5, 18)), .15, .6)
+    p = np.where(x < w, np.clip(np.sin(np.pi * x / w), 0, 1) ** 1.6, -.22)               # aba que abre e fecha
+    if tr: p = p * (.45 + .55 * (np.sin(2 * np.pi * np.cumsum(tr * (1 + 2 * j)) / SR) > -.35))
+    y = p + noise(d, s + 3)[:n] * ruido * (p > 0) ; y = bp(y, form[0] * .35, form[1]) + .6 * bp(y, form[0] * .8, form[0] * 1.5)
+    return norm(y * np.clip(t / .012, 0, 1) * np.clip((d - t) / .07, 0, 1) * (1 - .35 * u))
+def pum_fino(s, c):
+    d = .74; t = T(d); r = np.random.default_rng(s + 5); f = 760 + 520 * (t / d) ** .7 + 40 * np.sin(2 * np.pi * 9 * t) + np.interp(t, np.linspace(0, d, 20), r.normal(0, 22, 20))
+    ph = np.cumsum(f) / SR; x = ph % 1.0; y = np.where(x < .3, 1.0, -.4) * .55 + np.sin(2 * np.pi * ph) * .7 + noise(d, s)[:len(t)] * .22
+    return norm(bp(y, 500, 4200) * np.clip(t / .03, 0, 1) * np.clip((d - t) / .1, 0, 1) * (.75 + .25 * np.sin(2 * np.pi * 17 * t)))
+LIB['pum_fino'] = (pum_fino, 1.0)
+LIB['pum_grosso'] = (lambda s, c: _pum(.92, 96, 58, 13, .55, s, (300, 1300), .10), 1.25)
+def sneeze(s, c):
+    a = bp(noise(.30, s), 900, 5200) * np.linspace(0, 1, len(T(.30))) ** 2 * .35; d = .42; t = T(d)
+    b = bp(noise(d, s + 1), 700, 7500) * np.exp(-t * 9) * np.clip(t / .006, 0, 1) + .5 * np.sin(2 * np.pi * np.cumsum(330 - 200 * t / d) / SR) * np.exp(-t * 11)
+    return norm(seq([(a, 0), (b, .27)], .75))
+LIB['sneeze'] = (lambda s, c: sneeze(s, c), 1.1)
+for _a, _b in [('chair_drag', 'chairs_scrape'), ('crowd_schreck_f', 'crowd_gasp'), ('feuer_an_f', 'fire_whoosh'), ('kuss_f', 'kiss_cheek'), ('noten', 'sparkle'), ('pfeifen_f', 'whistle_tune'), ('scream_crowd', 'crowd_scream'), ('splash_big_f', 'pool_splash'), ('splash_f', 'r_splash_03'), ('squirt_f', 'squirt'), ('welle_f', 'wave_big'), ('kiss_cheek', 'pop')]:
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+if 'kuss_f' not in LIB: LIB['kuss_f'] = LIB['pop']
+
+# --- PORQUINHO: ronco de porco, arroto, impressora ---
+def _oink(s):   # dos resoplidos nasales: fuente de pulsos, formantes nasales y ruido que raspa
+    def g(d, f0, f1, k):
+        t = T(d); u = t / d; r = np.random.default_rng(s + k); f = glide(f0, f1, d, .8) * (1 + .06 * np.interp(t, np.linspace(0, d, 14), r.normal(0, 1, 14))); p = saw(f, d) * (.55 + .45 * np.sign(np.sin(2 * np.pi * np.cumsum(31 + 14 * u) / SR)))
+        y = 1.0 * svf_bp(p, 520 + 500 * np.sin(np.pi * u), 3.2) + .7 * svf_bp(p, 1350 + 300 * u, 4) + .35 * bp(noise(d, s + k), 500, 2600) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 27 * t))); return norm(y * np.sin(np.pi * np.clip(u, 0, 1)) ** .5)
+    return norm(seq([(g(.20, 190, 330, 1) * .8, 0), (g(.30, 260, 150, 2), .24)], .62))
+def _burp(s):   # eructo largo de dibujos: garganta que aletea y baja de tono, con eco corto
+    d = 1.05; t = T(d); u = t / d; r = np.random.default_rng(s); f = (92 - 34 * u + 10 * np.sin(2 * np.pi * 3.1 * t)) * (1 + .10 * np.interp(t, np.linspace(0, d, 40), r.normal(0, 1, 40))); p = saw(f, d) + .5 * saw(f * .5, d)
+    y = svf_bp(p, 480 + 260 * np.sin(np.pi * u * 1.4), 3) + .8 * svf_bp(p, 950 - 200 * u, 4) + .2 * bp(noise(d, s), 300, 1800); return _rev(norm(np.tanh(norm(y) * 2) * np.clip(t / .04, 0, 1) * np.clip((d - t) / .28, 0, 1)), .9, .18, s)
+def _printer(s):
+    o = np.zeros(int(1.0 * SR)); r = np.random.default_rng(s)
+    for k in range(17): at(o, norm(bp(noise(.045, s + k), 900, 4800) + .8 * sine(620 + 90 * (k % 3), .045)) * np.hanning(int(.045 * SR)) * r.uniform(.6, 1), .02 + k * .054)
+    return norm(o)
+LIB['pig_oink'] = (lambda s, c: _oink(s), .85); LIB['burp'] = (lambda s, c: _burp(s), 1.0); LIB['printer'] = (lambda s, c: _printer(s), .45)
+
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')
