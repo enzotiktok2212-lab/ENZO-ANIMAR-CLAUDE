@@ -29,3 +29,6 @@
 
 ## Música
 - 31-12-2026, pedido del usuario: música de fondo **TEMPOREX – Numbers** (antes llevaba SETHRON). Suena seguida a velocidad original; `musica.py` solo mueve el volumen y la calla en «el último copo» (64,75) y «Ach ja» (74,45).
+
+## Entrega
+- 31-12-2026: entregado, 78,7 s, 60 fps, 209 MB, -13,5 LUFS, música Numbers. Corregidos tras el render: contador, 2027 del plano 3, guirnalda, móvil de Theo y saltos de manos (`sprung.mjs`).
