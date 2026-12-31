@@ -169,3 +169,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - **Pelo largo y mirada hacia arriba**: al echar la cabeza atrás, las puntas atravesaban las piernas. `haarStil` (motor común) ya las empuja hacia atrás según `headX`.
 - **Gorras**: si el objeto lleva `userData.kappe = 1` y cuelga de `ch.head`, el pelo que quedaría por encima se recorta solo. Así no asoma por la tela.
 - **`greif` con el brazo equivocado**: al ver de espaldas a alguien, el brazo del lado derecho de la imagen puede ser el `'L'`. Si el objeto flota, prueba el otro brazo.
+
+## Lecciones de `himmelstuer` (31-12-2026)
+- **Gigantes imponentes** (el usuario rechazó los primeros por «muy simples y menos imponentes»): siluetas con cuernos, colmillos y corona; losas irregulares, no cajas; venas y ojos encendidos; metal con cadenas; máscaras de guerra en las rodillas, que es lo que se ve junto a los personajes. Siempre alguien pequeño al lado para la escala.
+- **Coherencia entre planos**: lo que alguien sostiene en un plano (el trozo en alto) tiene que seguir en los siguientes hasta que se vea que lo baja.
+- Para enseñar algo en alto sin taparse la cara: una sola mano, a un lado (`haelt(c, L, [1.25, 3.5, .7], { nur: 'R' })`), no las dos por encima de la cabeza.
+- Nada de rótulos sobre la cara en primeros planos: si el subtítulo ya lo dice, sobra.
+- Personaje pequeño delante de un gigante: sube el fov (60 → 70) y baja la mirada de la cámara hasta que su cara quede por encima del 70 % de alto.
+- Mano que sale de un fondo con niebla: aleja el fondo (`tief`), o parece cortada.

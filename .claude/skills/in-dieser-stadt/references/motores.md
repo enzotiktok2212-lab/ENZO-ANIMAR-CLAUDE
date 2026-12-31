@@ -72,6 +72,7 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | ajedrez, estadio con 724 espectadores | `clasico/src/scwelt.js` | clásico |
 | ciudad nevada con reloj que marca cualquier hora, estación y tren, casa con escalera y puerta que da al mar, mano brillante en la espalda (`glut`), manojos de llaves | `fangen/orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
 | plaza redonda en anillo, cielo de piedra con agujeros de 16 formas (`stein(form)`), multitud de 2.600 con cara que llena cualquier forma, tiza que dibuja, ventanas que se encienden una a una, taller sobre las nubes | `deckel/formen.js`, `orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
+| gigantes de piedra temibles (cuernos, colmillos, máscaras de guerra, venas de luz, dedos articulados con garras) + 100 instanciados que se arrodillan en ola, portón en el cielo con remolino, templo, espadas flotantes en abanico (hasta 60), espada-montaña, ojo tras la rendija | `himmelstuer/titan.js`, `stein.js`, `tempel.js`, `schwert.js`, `stadt2.js`, `p/` | actual |
 
 Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
 
