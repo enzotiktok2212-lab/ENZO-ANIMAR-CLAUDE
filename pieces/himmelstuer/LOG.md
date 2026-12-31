@@ -21,5 +21,7 @@
 - 72 planos, media 1,01 s, máximo 1,79 s. `ordenq` limpio. Quitado el rótulo «NUR EIN STÜCK» (tapaba la cara).
 - Usuario: duda entre MONTAGEM SETHRON y «Numbers». Recomendada SETHRON (golpes en la mano cortada, el puño y la espada); se entregan las dos: `musica.py` / `musica_numbers.py` + `./ton.sh nocues`.
 - Portadas: `src/cover/z_cover.js` (1 Passion naranja arriba, 2 Titan turquesa abajo).
+- Control final: gaviotas nuevas sin sombra negra (`noAO`), lata de ravioli sin tapar la cara, garras del final salen por la rendija.
+- **La voz NO dice «Sechzig Schwerter»** (ElevenLabs lo saltó: solo hay un suspiro en 44,91–45,37 s, ni una sibilante en el espectro). Se lee en el subtítulo. Si el usuario manda esa frase suelta: meterla ahí y alargar el plano 46 (~0,3 s).
 
-[x] guion [x] voz [x] mundo [x] planos [x] mezcla [x] portadas [ ] render [ ] entrega
+[x] guion [x] voz [x] mundo [x] planos [x] mezcla [x] portadas [x] render [x] entrega
