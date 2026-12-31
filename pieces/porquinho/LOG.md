@@ -28,3 +28,4 @@
 - 87 planos (media 1,06 s, máx. 1,78), 5532 fotogramas a 60 fps. `ordenq.mjs` limpio tras devolver a su sitio la luz interior y el candado. Música MONTAGEM SETHRON, voz 7,8 dB o más por encima del fondo.
 - Render: aquí 0–696; hijas 1–7 → ramas `claude/porquinho-render-N`.
 - 31-12-2026: render completo (5532 fotogramas), retoques en los planos 6 (fuegos más grandes) y 17 (la moneda entra antes). Entregado; falta la opinión del usuario.
+- 31-12-2026, tras la entrega: **la música tiene que ser TEMPOREX – Numbers** (no SETHRON) y **la primera escena, más llamativa**. v2: gancho 0–3,83 s nuevo (el cerdito aspira el vídeo; el chico, como una bandera; el 2027 cae cifra a cifra; se traga el móvil y él se estrella).
