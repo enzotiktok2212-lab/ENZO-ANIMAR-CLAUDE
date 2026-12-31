@@ -15,3 +15,11 @@
 5. El gorro naranja de papá: se lo pone en el recuerdo y Felix lo lleva todo el vídeo (hilo emocional sin decirlo).
 6. Escala siempre legible: personas, tranvía, casas y pinos junto a cada cosa gigante.
 7. Ritmo: ~64 planos en 72,6 s (1,13 s de media), ninguno de más de 2 s.
+
+## Producción
+- Usuario (con la voz): todo más detallado, gigantes mucho más detallados y temibles, todo coherente. Hecho: `titan.js` rehecho (losas, venas de luz, colmillos, cuernos, máscaras de guerra, cadenas), portón, templo, puño, ojo y garras del final; Felix sigue con el trozo en alto cuando el puño se para.
+- 72 planos, media 1,01 s, máximo 1,79 s. `ordenq` limpio. Quitado el rótulo «NUR EIN STÜCK» (tapaba la cara).
+- Usuario: duda entre MONTAGEM SETHRON y «Numbers». Recomendada SETHRON (golpes en la mano cortada, el puño y la espada); se entregan las dos: `musica.py` / `musica_numbers.py` + `./ton.sh nocues`.
+- Portadas: `src/cover/z_cover.js` (1 Passion naranja arriba, 2 Titan turquesa abajo).
+
+[x] guion [x] voz [x] mundo [x] planos [x] mezcla [x] portadas [ ] render [ ] entrega
