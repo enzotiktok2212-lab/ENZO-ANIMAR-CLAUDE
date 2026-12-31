@@ -30,3 +30,4 @@
 - 31-12-2026: render completo (5532 fotogramas), retoques en los planos 6 (fuegos más grandes) y 17 (la moneda entra antes). Entregado; falta la opinión del usuario.
 - 31-12-2026, tras la entrega: **la música tiene que ser TEMPOREX – Numbers** (no SETHRON) y **la primera escena, más llamativa**. v2: gancho 0–3,83 s nuevo (el cerdito aspira el vídeo; el chico, como una bandera; el 2027 cae cifra a cifra; se traga el móvil y él se estrella).
 - 31-12-2026: **v2 entregada** (`porquinho-v2.mp4`) con Numbers a −22 LUFS y el gancho nuevo. Falta la opinión del usuario.
+- 31-12-2026: portada 1 v2: más espacio arriba y abajo (el perfil cortaba el 2027) y más saturación.

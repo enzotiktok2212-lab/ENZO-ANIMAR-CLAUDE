@@ -74,3 +74,4 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 ## Aprendido en `porquinho` (31-12-2026; falta la opinión del usuario)
 - El personaje gigante **haciendo** la acción del título (el cerdito se come el móvil: «ESTE VÍDEO SOME EM 2027!», texto abajo, Sigmar) y el objeto que explica la regla sujetado por los dos niños («SEU COMENTÁRIO FICA ATÉ 2027!», texto arriba, Londrina, blanco + verde).
 - Cada niño sujeta el objeto con la mano de su lado y levanta la otra: con las dos manos se tapan la cara.
+- **Espacio arriba y abajo** (corregido en `porquinho`, y antes en `desafio`): el perfil de TikTok recorta la portada a 3:4 (solo se ve de y 240 a y 1680 en 1080×1920). Todo lo importante (número grande, cara y título) va entre **y 300 y y 1580**. Comprueba siempre el recorte antes de entregar: `im.crop((0, 240, 1080, 1680))`. El usuario la quiere además **más saturada** (`saturate(1.62) contrast(1.08)`).
