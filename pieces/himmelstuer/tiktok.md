@@ -11,8 +11,8 @@ Schau beim zweiten Mal auf die Mütze von Papa 👀
 *(La segunda vez, fíjate en el gorro de papá 👀)*
 
 ## Portadas
-1. «ER: 60 SCHWERTER / ICH: 1 SPLITTER!» — *(Él: 60 espadas. Yo: ¡1 trozo!)*
-2. «100 RIESEN / GEGEN MICH!» — *(¡100 gigantes contra mí!)*
+1. «ICH MUSS DA REIN!» — *(¡Tengo que entrar ahí!)*
+2. «100 RIESEN GEGEN MICH!» — *(¡100 gigantes contra mí!)*
 
 ## Música
 MONTAGEM SETHRON (versión recomendada) · segunda versión con «Numbers» (TEMPOREX)

@@ -23,5 +23,8 @@
 - Portadas: `src/cover/z_cover.js` (1 Passion naranja arriba, 2 Titan turquesa abajo).
 - Control final: gaviotas nuevas sin sombra negra (`noAO`), lata de ravioli sin tapar la cara, garras del final salen por la rendija.
 - **La voz NO dice «Sechzig Schwerter»** (ElevenLabs lo saltó: solo hay un suspiro en 44,91–45,37 s, ni una sibilante en el espectro). Se lee en el subtítulo. Si el usuario manda esa frase suelta: meterla ahí y alargar el plano 46 (~0,3 s).
+- Usuario tras la entrega: portada 1 rechazada (texto y mano que sale). Rehechas las dos: 1 «ICH MUSS DA REIN!» (cabeza del rey saliendo del portón, los demás miran a Felix), 2 «100 RIESEN GEGEN MICH!» (rey enorme, Felix con el trozo en alto). Falta su opinión.
+- Usuario: la música no empezaba donde empieza la canción y se cortaba a ratos; la quiere seguida, como un bucle. Hecho: `python3 musica.py [sethron|numbers]` la pone desde su segundo 0, sin silencios, huecos propios rellenados con el compás anterior; ducking 1,35 en `mezclar.sh`.
+- Usuario: guion con otro personaje que parezca no tener aura y al final la tenga, sorpresa cada ~15 s, conectores, frases más cortas. Hecho guion **v5** (`skript_v5*.txt`): papá era solo cocinero, sin espada, y él solo sujeta el portón; «zu spät»; el trozo aparece la noche en que papá no vuelve. Esperando aprobación y voz; con la voz nueva hay que rehacer tiempos y los planos afectados.
 
 [x] guion [x] voz [x] mundo [x] planos [x] mezcla [x] portadas [x] render [x] entrega

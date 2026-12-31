@@ -72,3 +72,6 @@ Alemán en un bloque para copiar, su traducción al español y la versión de El
 - No basta con traducir la primera frase: la **primera escena** debe calcar la del original en qué se ve, encuadre, luz y orden de planos (con nuestros personajes y decorado). Antes de animar, saca una tira del original (`fps=3`, primeros 9 s) y pon la nuestra al lado.
 - En «hunger» el original abre con el protagonista a oscuras, ojos encendidos y poder en las manos (cuerpo entero desde abajo → cara). Nosotros abríamos con un bebé: hubo que rehacerlo. Ejemplo hecho: `pieces/hunger/src/p/1_haken.js`, planos 0 y 1,23 (gesto `macht` con `gl: 1` = ojos encendidos, en `gesicht.js`; `ladung`, `augenL`).
 - Adelantar una imagen del minuto fuerte de la historia (sin explicar nada) sirve de gancho y no destripa el giro.
+
+## Un segundo personaje con aura (petición del usuario, `himmelstuer`, 31-12-2026)
+Además del protagonista, alguien que parezca no valer nada y que al final impresione. Se siembra pronto con una frase corta y se paga al final con la misma palabra (`skript_v5.txt`: «Dabei war er nur Koch. Ohne ein einziges Schwert.» → «Der Koch ohne Schwert. Ganz allein hielt er … ein riesiges Tor zu.»).

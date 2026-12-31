@@ -22,27 +22,32 @@ let haarOk = false; const haarGlatt = () => { if (haarOk) return; haarOk = true;
 const stern2 = (x, y, r, col, a = 0) => { const c = octx; c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .46 : r, w = i * PI / 5 - PI / 2; c.lineTo(Math.cos(w) * q, Math.sin(w) * q); } c.closePath(); c.lineJoin = 'round'; c.lineWidth = 12; c.strokeStyle = '#3a1206'; c.stroke(); c.fillStyle = col; c.fill(); c.restore(); };
 const heben = (b, o, y, L, a = .06) => { b.aL.rotation.z = -.12 + a * Math.sin(L.T * 21); b.aR.rotation.z = .12 - a * Math.sin(L.T * 19); };
 let NACH = null, MID = null; const TC = 31.4;
+const KOPF = [19, [0, 78, -452]];
 const COV = [
-  L => { // la regla y el conflicto: él, 60 espadas; yo, un trozo roto. Detrás, la garra sale del portón
-    dach({ az: -.75, ty: 96, tz: -330, l: { ex: 1.0, sun: .9, hemi: .5, env: .6 } }); HI.Wi.userData.u.k.value = .8; FG = [ich, viktor, { root: SPL }];
-    A_(viktor, L, -1.55, -1.2, .16, { wie: 'huefte', headX: .10, headZ: .05 }, 'arrogant', { blick: [.45, .05] }); FN(viktor, L, { n: 60, open: 1, s: .92 });
-    A_(ich, L, 1.45, 1.5, -.10, { wie: 'halt', headX: .04, headZ: -.08 }, 'trau', { blick: [0, -.02] }); haelt(ich, L, [0, -.35, 1.55], { rz: PI + .12, s: .92, glut: 1.4, g: [[-.24, -.05, .06], [.24, -.05, .06]] }); traene(ich, .45, 1, 1.1);
-    spot(0, [-7, 9, 18], [0, 3, 0], 0xffe4c0, 120, .34); LAMP.position.set(1.8, 4.2, 9.5); LAMP.color.setHex(0xfff0e0); LAMP.intensity = 22; RIM[0].position.set(-4.6, 6, -4); RIM[0].color.setHex(0xc87aff); RIM[0].intensity = 44; RIM[1].position.set(4.6, 5, -1); RIM[1].color.setHex(0x7ad8ff); RIM[1].intensity = 40;
-    cam([.1, 2.9, 17.5], [.1, 4.9, 0], 42); sh([0, 3, 0], 13, 120); VIG = .3; MID = () => {}; NACH = () => { const p = proj(SPL.position); schein2(p[0], p[1], 240, '255,190,80', .35); }; },
-  L => { // 100 gigantes y yo solo: el rey se inclina sobre mí con el puño en alto
-    tempel({ az: .9, l: { el: 34, ex: 1.05, sun: 1.2, hemi: .4, env: .6, fog: .0022, fogc: [.46, .34, .56] } }); TE.HO.userData.setz({ auge: 1, T: 0, farbe: TUERK }); augen(TE.KO, 1.2, TUERK); brasa(1.2, TUERK); TE.TH.visible = false; TE.KO.root.position.set(0, 0, -150); setP(TE.KO, { ...KNIE, lean: .30, k: [.10, .04, .04], m: .8, aL: [1.3, .75, 1.3, 0, 0] }); TE.KO.aL.H.setz(.5, .2, .3); FG = [ich, { root: SPL }];
-    A_(ich, L, 0, 8.6, .06, { wie: 'halt', headX: .02, crouch: .1, headZ: .05 }, 'panik', { blick: [0, -.05] }); haelt(ich, L, [0, -.3, 1.55], { rz: PI + .1, s: .95, glut: 1.5, g: [[-.24, -.05, .06], [.24, -.05, .06]] }); schweiss(L.T, ich, 1, 4);
-    spot(0, [-6, 9, 22], [0, 3, 6], 0xffe0b8, 95, .3); LAMP.position.set(1.0, 3.6, 16); LAMP.color.setHex(0xfff0dc); LAMP.intensity = 15; RIM[0].position.set(-3.6, 6, 2.5); RIM[0].color.setHex(0x50ffe8); RIM[0].intensity = 90; RIM[1].position.set(3.6, 6, 2.5); RIM[1].color.setHex(0xb070ff); RIM[1].intensity = 90;
-    cam([.2, 2.2, 25], [0, 4.5, 0], 55); sh([0, 24, -20], 70, 320); VIG = .34; MID = () => {}; NACH = () => { const p = proj(SPL.position); schein2(p[0], p[1], 220, '255,190,80', .4); }; },
+  L => { // la regla: el portón se abre en el cielo, sale la garra y todos me señalan a mí
+    dach({ az: -.75, ty: 92, tz: -470, l: { ex: .92, sun: .8, hemi: .42, env: .55 } }); HI.Wi.userData.u.k.value = .75; FG = [ich, viktor, hanna];
+    setP(TE.KO, { ...SITZ, k: [.10, .05, -.04], m: 1 }); const K_ = TE.KO.hals; if (K_.parent !== scene) scene.add(K_); K_.visible = true; K_.scale.setScalar(KOPF[0]); K_.position.set(...KOPF[1]); augen(TE.KO, 1.8, TUERK); brasa(1.5, TUERK); // solo la cabeza del rey, saliendo del portal
+    LAMP4.position.set(-60, 170, -360); LAMP4.color.setHex(0xffd8b0); LAMP4.intensity = 3200; LAMP4.distance = 400;
+    A_(ich, L, 0, 3.2, 0, 'schock', 'schock', { blick: [0, .02], dazu: () => ({ crouch: .10, headX: -.03 }) });
+    A_(viktor, L, -3.5, -2.2, .55, 'arme' in GE ? 'arme' : 'huefte', 'ernst', { blick: ich }); A_(hanna, L, 3.3, -1.6, -.55, 'backen', 'angst', { blick: ich });
+    spot(0, [-6, 10, 18], [0, 3, 1], 0xffdcb0, 62, .4); LAMP.position.set(1.4, 4.4, 13); LAMP.color.setHex(0xfff0e0); LAMP.intensity = 9; RIM[0].position.set(-3.4, 7, -3); RIM[0].color.setHex(0x6ae8ff); RIM[0].intensity = 70; RIM[1].position.set(3.4, 7, -3); RIM[1].color.setHex(0x6ae8ff); RIM[1].intensity = 70;
+    cam([0, 2.7, 22], [0, 2.6, 0], 50); sh([0, 3, 0], 13, 120); VIG = .3; MID = () => {}; NACH = () => {}; },
+  L => { // el conflicto: cien gigantes; el rey baja el puño y yo solo levanto mi trozo
+    tempel({ az: .9, l: { el: 34, ex: .98, sun: 1.15, hemi: .36, env: .55, fog: .0022, fogc: [.40, .32, .56] } }); TE.HO.userData.setz({ auge: 1, T: 0, farbe: TUERK }); augen(TE.KO, 1.2, TUERK); brasa(1.2, TUERK); FG = [ich, { root: SPL }];
+    KOVER(L);
+    A_(ich, L, 0, 18, .06, 'bauch', 'panik', { blick: [0, -.02], dazu: () => ({ crouch: .12, headX: -.04 }) }); haelt(ich, L, [1.25, 3.4, .7], { rz: PI, s: 1.15, glut: 1.3, nur: 'R', g: [[0, 0, 0], [.0, -.2, .06]] }); schweiss(L.T, ich, 1, 4);
+    spot(0, [-6, 9, 34], [0, 3, 20], 0xffdcb0, 50, .34); LAMP.position.set(1.0, 3.8, 30); LAMP.color.setHex(0xfff0dc); LAMP.intensity = 8; RIM[0].position.set(-3.2, 6, 16.5); RIM[0].color.setHex(0x50ffe8); RIM[0].intensity = 80; RIM[1].position.set(3.2, 6, 16.5); RIM[1].color.setHex(0xb070ff); RIM[1].intensity = 80;
+    TE.KO.root.position.y = -34; cam([.2, 1.7, 41], [0, 3.0, 20], 50); sh([0, 24, -20], 70, 320); VIG = .34; MID = () => {}; NACH = () => { const p = proj(SPL.position); schein2(p[0], p[1], 260, '255,190,80', .5); }; },
 ];
+const KOVER = L => { setP(TE.KO, { ...SITZ, lean: .26, k: [.16, .03, .03], m: .8, aL: [2.3, -.1, 1.5, 0, 0] }); TE.KO.aL.H?.setz(.9, .05, .8); TE.KO.aR.H?.setz(.95, .04, .9); };
 const dunkel = () => SPL.traverse(o => { if (o.isMesh && !o.material.userData.dk) { o.material = o.material.clone(); o.material.userData.dk = 1; o.material.color?.multiplyScalar(.42); } });
-window.renderCover = async v => { dunkel(); for (const f of ['Passion', 'Titan', 'Bungee', 'Lilita', 'Londrina', 'Rammetto', 'Chewy']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of [...RIM, ...SPOT]) l.intensity = 0; haarGlatt();
+window.renderCover = async v => { dunkel(); for (const f of ['Passion', 'Titan', 'Bungee', 'Lilita', 'Londrina', 'Rammetto', 'Chewy', 'Anton']) await document.fonts.load(`80px ${f}`); COVER = () => {}; out.width = 2 * W; out.height = 2 * H; octx.setTransform(2, 0, 0, 2, 0, 0); octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high'; for (const l of [...RIM, ...SPOT]) l.intensity = 0; haarGlatt();
   let nur = false; S[0].fn = L => { COV[v](L); if (nur) for (const f of FG) f.root.visible = false; }; renderShot(0, TC, null, 0); renderShot(0, TC, null, 0); const vorn = kopie(), m = maske(); nur = true; renderShot(0, TC, null, 0); const hint = kopie(); nur = false; COV[v]({ lt: 0, k: 0, T: TC, d: 1, t0: 0, t1: 1, i: 0, w: () => 0 });
   const x = m.getContext('2d'); x.globalCompositeOperation = 'source-in'; x.drawImage(vorn, 0, 0); const c = octx; c.drawImage(hint, 0, 0, W, H); c.save(); c.filter = 'blur(1.4px) saturate(1.3) contrast(1.05)'; c.drawImage(hint, 0, 0, W, H); c.restore(); MID?.();
   verlauf(0, 720, v ? .35 : .5, 0, v ? '24,8,50' : '40,10,60'); c.save(); c.filter = 'saturate(1.15) contrast(1.03)'; c.drawImage(m, 0, 0, W, H); c.restore(); NACH(); verlauf(H, v ? 1240 : 1480, v ? .8 : .55, 0, v ? '20,6,44' : '40,10,50');
   const BASIS = document.createElement('canvas'); BASIS.width = 2 * W; BASIS.height = 2 * H; BASIS.getContext('2d').drawImage(out, 0, 0); window.probe = Z => { octx.drawImage(BASIS, 0, 0, W, H); letra(Z); };
   if (!window.SEM) letra(TITEL[v]); };
 const TITEL = [ // [texto, y, cuerpo, ancho máx., fuente, [arriba, abajo], canto, borde]
-  [['ER: 60 SCHWERTER', 450, 300, 930, 'Passion', ['#ffffff', '#ffffff'], '#c8b8e4', '#2a0c48'], ['ICH: 1 SPLITTER!', 640, 300, 930, 'Passion', ['#ffd24a', '#ff9a1e'], '#a04a08', '#2a0c48']],
-  [['100 RIESEN', 1345, 300, 860, 'Titan', ['#ffffff', '#ffffff'], '#b8b4e4', '#1c0a40'], ['GEGEN MICH!', 1510, 300, 900, 'Titan', ['#7dfff0', '#2fdcc8'], '#0c7a78', '#1c0a40']],
+  [['ICH MUSS', 1345, 300, 640, 'Lilita', ['#ffffff', '#ffffff'], '#c8b4e4', '#2a0a4a'], ['DA REIN!', 1540, 300, 700, 'Lilita', ['#d6ff4a', '#9cf01e'], '#4a7a08', '#2a0a4a']],
+  [['100 RIESEN', 1370, 300, 860, 'Titan', ['#ffffff', '#ffffff'], '#b8b4e4', '#1c0a40'], ['GEGEN MICH!', 1535, 300, 900, 'Titan', ['#7dfff0', '#2fdcc8'], '#0c7a78', '#1c0a40']],
 ];
