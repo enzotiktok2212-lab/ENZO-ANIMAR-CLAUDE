@@ -26,3 +26,6 @@
 5. Mundo en dos épocas: el mismo lugar en 2026 (noche, nuevo) y en 2027 (día, óxido, telarañas, carámbanos); los personajes también envejecen (barba, parches, copos pegados).
 6. Cambio de escala: el espectador de 2027 es un gigante que mira la bola desde su mesa.
 7. La puerta, el contador y el reloj cuentan la historia sin texto extra.
+
+## Música
+- 31-12-2026, pedido del usuario: música de fondo **TEMPOREX – Numbers** (antes llevaba SETHRON). Suena seguida a velocidad original; `musica.py` solo mueve el volumen y la calla en «el último copo» (64,75) y «Ach ja» (74,45).
