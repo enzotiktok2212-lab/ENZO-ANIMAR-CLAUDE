@@ -68,17 +68,19 @@ export function makeRenderer(stage) {
   return renderer;
 }
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, sht: { value: new THREE.Vector3(1, 1, 1) }, hlt: { value: new THREE.Vector3(1, 1, 1) }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) } },
+  uniforms: { tDiffuse: { value: null }, sat: { value: 1.22 }, vig: { value: 0.32 }, lift: { value: 0.0 }, flash: { value: 0 }, blurAmt: { value: 0 }, dir: { value: new THREE.Vector2(1, 0) }, sepia: { value: 0 }, sharp: { value: .55 }, sht: { value: new THREE.Vector3(1, 1, 1) }, hlt: { value: new THREE.Vector3(1, 1, 1) }, px: { value: new THREE.Vector2(1 / 1080, 1 / 1920) }, ca: { value: 0 }, ring: { value: new THREE.Vector4(.5, .5, 0, 0) }, kon: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp; uniform vec2 dir, px; uniform vec3 sht, hlt; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec4 ring; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp, ca, kon; uniform vec2 dir, px; uniform vec3 sht, hlt; varying vec2 vUv;
   void main(){
+    vec2 uv = vUv; if (ring.w > 0.) { vec2 q = (vUv - ring.xy) * vec2(.5625, 1.); float r = length(q), e = r - ring.z; uv -= (q / max(r, .001)) * vec2(1.7778, 1.) * ring.w * exp(-e * e * 420.) * sign(e + .0001) * smoothstep(0., .012, abs(e)); }
     vec4 c = vec4(0.);
-    if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, vUv + dir*blurAmt*float(i)/6.); } c/=13.; }
-    else { c = texture2D(tDiffuse, vUv); vec3 nb = texture2D(tDiffuse, vUv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, vUv + vec2(0., px.y)).rgb + texture2D(tDiffuse, vUv - vec2(0., px.y)).rgb; c.rgb = clamp(c.rgb + (c.rgb - nb * .25) * sharp, 0., 1.); }
+    if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, uv + dir*blurAmt*float(i)/6.); } c/=13.; }
+    else { c = texture2D(tDiffuse, uv); vec3 nb = texture2D(tDiffuse, uv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, uv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, uv + vec2(0., px.y)).rgb + texture2D(tDiffuse, uv - vec2(0., px.y)).rgb; c.rgb = clamp(c.rgb + (c.rgb - nb * .25) * sharp, 0., 1.); }
+    if (ca > 0.) { vec2 o = (uv - vec2(.5,.56)) * ca; c.r = mix(c.r, texture2D(tDiffuse, uv + o).r, .9); c.b = mix(c.b, texture2D(tDiffuse, uv - o).b, .9); }
     float l = dot(c.rgb, vec3(.299,.587,.114));
     c.rgb = mix(vec3(l), c.rgb, sat);
     c.rgb *= mix(sht, hlt, smoothstep(.04, .8, l));
-    c.rgb += lift;
+    c.rgb += lift; c.rgb = mix(c.rgb, c.rgb * c.rgb * (3. - 2. * c.rgb), kon);
     vec3 sp = vec3(dot(c.rgb, vec3(.393,.769,.189)), dot(c.rgb, vec3(.349,.686,.168)), dot(c.rgb, vec3(.272,.534,.131)));
     c.rgb = mix(c.rgb, sp*vec3(1.0,.92,.78), sepia);
     float d = distance(vUv, vec2(.5,.48));
