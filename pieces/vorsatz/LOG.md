@@ -12,3 +12,4 @@
 - El usuario pidió render con 3 sesiones hijas y SIN portadas. Tramos: hijas 0–165, 165–330, 330–495; aquí 495–659.
 - Música: SETHRON desde el segundo 21, continua desde el principio.
 - Mejoras tras la primera revisión: tres vecinos separados con sus nubes en cadena · tarjetas por encima del subtítulo · bigote rizado para que se le vea la boca a papá · pelo de mamá y papá liso, sin rayas · pulgar arriba legible pegado a la mano · plano de mamá con el cucharón entero · retroceso de cámara con la nube final · efectos con nombres reales de la librería.
+- ENTREGADO 1-1-2027: 659 fotogramas a 60 fps, 10,98 s, −13,6 LUFS. 3 hijas + tramo local: unos 8 min en total (cortes de 55). Sin portadas.
