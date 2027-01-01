@@ -3,3 +3,5 @@
 - Se conserva: hueso, test a los 18, contrato, operación, sello roto, puñetazo por la espalda, hermana en la puerta, gala, frase de arrodillarse. Propio: abuelo Willi en silla de ruedas, perro salchicha 110, página cuatro, estornudo, la cifra que cae en la gala, el nombre grabado, el abuelo se levanta, cacao.
 - Operación: nunca sangre ni cortes a la vista; luz y silueta.
 - [x] Guion v1 [ ] aprobación [ ] voz
+- El usuario lo quiere en PORTUGUÉS de Brasil («Nesta cidade») y manda él la voz. `roteiro_elevenlabs.txt` (Eleven v3, un bloque) y `roteiro.txt`. Cambios frente al alemán: Enrico, vô Tião = Sebastião, vira-lata, Nescau, pé de manga, y «Cuida bem dele» (él cree que es del Enrico; era del hueso).
+- [x] Guion PT v1 [ ] voz del usuario
