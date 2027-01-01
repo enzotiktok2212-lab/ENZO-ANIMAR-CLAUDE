@@ -72,7 +72,7 @@ const GradeShader = {
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform vec4 ring; uniform float sat, vig, lift, flash, blurAmt, sepia, sharp, ca, kon; uniform vec2 dir, px; uniform vec3 sht, hlt; varying vec2 vUv;
   void main(){
-    vec2 uv = vUv; if (ring.w > 0.) { vec2 q = (vUv - ring.xy) * vec2(.5625, 1.); float r = length(q), e = r - ring.z; uv -= (q / max(r, .001)) * vec2(1.7778, 1.) * ring.w * exp(-e * e * 420.) * sign(e + .0001) * smoothstep(0., .012, abs(e)); }
+    vec2 uv = vUv; if (ring.w > 0.) { vec2 q = (vUv - ring.xy) * vec2(.5625, 1.); float r = length(q), e = r - ring.z; uv -= (q / max(r, .001)) * vec2(1.7778, 1.) * ring.w * exp(-e * e * 300.) * e * 34.; }
     vec4 c = vec4(0.);
     if (blurAmt > 0.001) { for (int i=-6;i<=6;i++){ c += texture2D(tDiffuse, uv + dir*blurAmt*float(i)/6.); } c/=13.; }
     else { c = texture2D(tDiffuse, uv); vec3 nb = texture2D(tDiffuse, uv + vec2(px.x, 0.)).rgb + texture2D(tDiffuse, uv - vec2(px.x, 0.)).rgb + texture2D(tDiffuse, uv + vec2(0., px.y)).rgb + texture2D(tDiffuse, uv - vec2(0., px.y)).rgb; c.rgb = clamp(c.rgb + (c.rgb - nb * .25) * sharp, 0., 1.); }
