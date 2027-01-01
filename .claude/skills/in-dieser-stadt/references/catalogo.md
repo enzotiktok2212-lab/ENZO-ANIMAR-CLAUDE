@@ -159,6 +159,7 @@ Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mu
 | `zocken` | Jeder zockt GTA 6, außer mir. (saga HUSS) | 111 |  |
 | `zuschauer` | «Moment! Er schaut schon wieder zu.» | 94 |  |
 | `vorsatz` | 1-1-2027 | Quien rompe su propósito de Año Nuevo desaparece; papá juró no mentir y la sopa de mamá es horrible (corto en bucle, voz local) | 11 |
+| `knochen` (render `vertebra`) | 1-1-2027 | Brasil: la familia le quita un hueso de la espalda y se lo da al hermanastro; era un candado, y era del abuelo (voz del usuario, MONTAGEM SETHRON) | 162 |
 
 El trabajo completo de cada pieza está en las ramas `claude/*` del repo, en `pieces/<vídeo>/`. Para traer una: `git fetch --filter=blob:none origin` y `git log --all --oneline -- pieces/<vídeo>`.
 
