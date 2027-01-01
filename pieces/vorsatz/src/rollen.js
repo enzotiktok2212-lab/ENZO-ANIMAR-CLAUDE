@@ -1,5 +1,5 @@
 // rollen.js — reparto de «vorsatz» (Nochevieja, calle nevada y cocina)
-// Papá, 43: jersey nórdico burdeos con copos y renos, pantalón de pana mostaza, gafas redondas, bigote negro enorme y gorro de fiesta dorado de cartón. Es lo único que queda de él.
+// Papá, 43: jersey nórdico burdeos con copos y renos, pantalón de pana mostaza, gafas redondas, bigote negro de puntas rizadas y gorro de fiesta dorado de cartón. Es lo único que queda de él.
 // Mamá, 41: melena cobriza con moño y cucharas de madera, vestido esmeralda de lunares, delantal crema con una olla bordada, pendientes de perla.
 // Uwe, el vecino: redondo, calvo, bigote rubio; bata de felpa celeste de estrellas sobre pijama de rayas, zapatillas de conejo y cadena con «U».
 // Ich (11): peto vaquero, jersey arcoíris, coletas castañas con pompones y serpentina de papel al cuello.
@@ -38,14 +38,14 @@ const nordisch = (a, b, c3) => (c, w, h) => { c.fillStyle = a; c.fillRect(0, 0, 
 // ---------- Papá ----------
 export function machePapa(sc) {
   const j = stoff(0xffffff, 'strick', { map: muster('strick', nordisch('#8c1c34', '#fff1dc', '#f0b030')), rep: .62 }), bu = strickM(0x6c1226, 1.6), h = cordM ? cordM(0xc8942e) : stoff(0xc8942e, 'denim');
-  const f = figur(sc, { seed: 211, scale: 1.05, hs: 1.06, haut: 0xe2ad84, hautCss: '#e2ad84', innen: 0xc07a5c, oben: j, unten: h, paspel: bu, buend: bu, kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0x3f5a8a, 0xf4ead8], gesicht: { iris: '#5a3a1c', braue: '#1a1210', sommer: 0 }, pelo: ['10644617308', { scale: 1.06 }], kappe: 0x1c1412 }); haarStil(f, 0x1c1412, { spitze: 0x4a342a, glanz: .7 });
-  teil(f.brust, 2.1, 1.92, 1.2, j, 0, .55, 0, { r: .27, m: 7, falten: .026 }); ausschnitt(f, bu); teil(f.spine, 2.16, .3, 1.22, bu, 0, .0, 0, { r: .12, m: 5, falten: .02 }); schnurrbart(f, 0x1c1412); brille(f, 0xd8a030);
+  const f = figur(sc, { seed: 211, scale: 1.05, hs: 1.06, haut: 0xe2ad84, hautCss: '#e2ad84', innen: 0xc07a5c, oben: j, unten: h, paspel: bu, buend: bu, kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0x3f5a8a, 0xf4ead8], gesicht: { iris: '#5a3a1c', braue: '#1a1210', sommer: 0 }, pelo: ['10644617308', { scale: 1.06 }], kappe: 0x2a1c16 });
+  teil(f.brust, 2.1, 1.92, 1.2, j, 0, .55, 0, { r: .27, m: 7, falten: .026 }); ausschnitt(f, bu); teil(f.spine, 2.16, .3, 1.22, bu, 0, .0, 0, { r: .12, m: 5, falten: .02 }); schnurrbart(f, 0x1c1412, 'zwirbel'); brille(f, 0xd8a030);
   for (const A of [f.aL, f.aR]) teil(A.el, .97, .26, 1.0, bu, 0, -.66, 0, { r: .1, m: 5, falten: .02 }); setzHut(f, partyhutG('#f2b21e', '#d8263e')); f.ges.sp.mundG = 1.1; f.breite = 3.6; return f;
 }
 // ---------- Mamá ----------
 export function macheMama(sc) {
   const p = stoff(0xffffff, 'jersey', { map: muster('jersey', MU.punkt('#0f7a5c', '#f8f4e0', 11)), rep: .7 }), u = stoff(0x3a2a4a, 'denim'), cr = stoff(0xfff2d8, 'fleece', { fein: 2.4 });
-  const f = figur(sc, { seed: 221, scale: .98, hs: 1.06, haut: 0xf6d2b6, hautCss: '#f6d2b6', innen: 0xe89a84, oben: p, unten: u, paspel: cr, buend: cr, kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0xd84a6a, 0xfff0e0], gesicht: { iris: '#3a8a5a', braue: '#8a3c1a', wimpern: 2, lippen: '#d2384e', sommer: 8 }, pelo: ['15896152563', { scale: 1.12 }], kappe: 0xb04a1e }); haarStil(f, 0x9c3410, { spitze: 0xd8702a, glanz: .6 });
+  const f = figur(sc, { seed: 221, scale: .98, hs: 1.06, haut: 0xf6d2b6, hautCss: '#f6d2b6', innen: 0xe89a84, oben: p, unten: u, paspel: cr, buend: cr, kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0xd84a6a, 0xfff0e0], gesicht: { iris: '#3a8a5a', braue: '#8a3c1a', wimpern: 2, lippen: '#d2384e', sommer: 8 }, pelo: ['15896152563', { scale: 1.12, tint: 0xd0602a }], kappe: 0x8a3814 });
   ausschnitt(f, cr); rock(f, p, 1.5, { weit: .24, band: cr, fa: 10 }); schuerze(f, cr, (c, w) => { c.clearRect(0, 0, w, w); c.fillStyle = '#d2384e'; c.beginPath(); c.roundRect(w * .2, w * .44, w * .6, w * .38, 30); c.fill(); c.fillRect(w * .12, w * .48, w * .76, w * .07); c.fillStyle = '#fff'; c.beginPath(); c.arc(w * .38, w * .62, w * .06, 0, 7); c.fill(); c.strokeStyle = '#0f7a5c'; c.lineWidth = w * .035; c.lineCap = 'round'; for (const x of [.34, .5, .66]) { c.beginPath(); c.moveTo(w * x, w * .38); c.bezierCurveTo(w * (x - .07), w * .28, w * (x + .07), w * .2, w * x, w * .1); c.stroke(); } });
   for (const s of [-1, 1]) kugel(f.head, .085, lack(0xfff8f0, .12), s * .72 * f.hs, .36 * f.hs, .02, 1, 1, 1, 14); for (let i = 0; i < 13; i++) { const a = -.95 + i * .158; kugel(f.brust, .062, lack(0xfff8f0, .12), Math.sin(a) * .52, 1.30 - Math.cos(a) * .26, .60 - Math.abs(a) * .14, 1, 1, 1, 10); }
   for (const A of [f.aL, f.aR]) teil(A.el, .97, .24, 1.0, cr, 0, -.62, 0, { r: .1, m: 5, falten: .02 }); f.breite = 3.6; return f;
@@ -64,7 +64,7 @@ export function macheUwe(sc) {
 // ---------- Ich (11 años) ----------
 export function macheIch(sc) {
   const r = stoff(0xffffff, 'strick', { map: muster('strick', (c, w, h) => { ['#f0555a', '#ffb03a', '#ffe25a', '#5ac87a', '#4aa8f0', '#a878e0'].forEach((k, i) => { c.fillStyle = k; c.fillRect(0, i * h / 6, w, h / 6 + 1); }); }), rep: .7 }), d = stoff(0x3a62a8, 'denim');
-  const f = figur(sc, { seed: 241, scale: .72, hs: 1.24, haut: 0xf2c4a0, hautCss: '#f2c4a0', innen: 0xe09078, oben: r, unten: d, paspel: stoff(0xfff0d0), buend: strickM(0xa878e0, 1.5), kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0xffc83a, 0xffffff], gesicht: { iris: '#7a4a1c', braue: '#4a2a16', wimpern: 1.3, sommer: 6 }, pelo: ['8273742858', { scale: 1.08 }], kappe: 0x5a3218 }); haarStil(f, 0x5a3218, { spitze: 0x9a6030, glanz: .8 });
+  const f = figur(sc, { seed: 241, scale: .72, hs: 1.24, haut: 0xf2c4a0, hautCss: '#f2c4a0', innen: 0xe09078, oben: r, unten: d, paspel: stoff(0xfff0d0), buend: strickM(0xa878e0, 1.5), kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0xffc83a, 0xffffff], gesicht: { iris: '#7a4a1c', braue: '#4a2a16', wimpern: 1.3, sommer: 6 }, pelo: ['8273742858', { scale: 1.08 }], kappe: 0x5a3218 });
   latzhose(f, d); for (const s of [-1, 1]) zopf(f, 0x5a3218, s, 0xffc83a); setzHut(f, partyhutG('#4aa8f0', '#ffe25a', 0xff6a9a), -.1, .12); f.hut.scale.setScalar(.9); f.breite = 2.8; return f;
 }
 // ---------- Bodo ----------

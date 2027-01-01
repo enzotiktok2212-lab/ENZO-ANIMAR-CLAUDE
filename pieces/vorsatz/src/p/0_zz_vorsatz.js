@@ -37,4 +37,7 @@ const FEUER = [[-13, 45, -78, -.40, 0xff5a7a, 11], [11, 50, -78, -.14, 0xffd23a,
 const silv = (L, v = 0, o = {}) => feuer(L, FEUER.map(a => { const b = [...a]; b[3] -= v; return b; }), { size: 1.5, ...o });
 // la calle de Nochevieja y la cocina
 const nachtG = (o = {}) => { gasse('nacht', { h: o.h ?? 0, m: o.m ?? 4, fl: { a: .55, s: .7 }, schnee: .55, ...o }); hemi.intensity *= 1.25; };
-const kueche = (o = {}) => { heim('nacht', { lampe: 40, key: 30, l: { env: .46, fill: 22, hemi: .62, sun: .3, ex: 1.12 }, ...o }); LAMP4.color.setHex(0xfff0e0); LAMP.color.setHex(0xffdcb4); HE.LP.visible = !!o.lp; HE.CUP.visible = false; VIG = .2; };
+const kueche = (o = {}) => { heim('nacht', { lampe: 40, key: 30, l: { env: .46, fill: 22, hemi: .7, sun: .12, ex: 1.14 }, ...o }); LAMP4.color.setHex(0xfff0e0); LAMP.color.setHex(0xffdcb4); HE.LP.visible = !!o.lp; HE.CUP.visible = false; VIG = .2; };
+// pulgar bien visible (la mano cerrada sola no se lee)
+const DAUM = ding((() => { const g = G(null), h = haut(0xe2ad84); teil(g, .24, .62, .24, h, 0, .2, 0, { r: .11, m: 5 }); g.name = 'Daumen'; return g; })());
+const daumen = (c, p) => { greif(c, 'R', B3(c, ...p), { f: 'faust' }); c.root.updateMatrixWorld(true); const w = c.aR.hand.localToWorld(V(0, -.3, 0)); show(DAUM, w.x - .06, w.y + .34, w.z + .1, 0, c.spec.scale); DAUM.rotation.z = .12 + .1 * Math.sin(NOWT * 9); DAUM.updateMatrixWorld(true); c.aR.hand.attach(DAUM); };
