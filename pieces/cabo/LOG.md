@@ -7,3 +7,4 @@
 
 ## Peticiones del usuario en este vídeo (mandan sobre todo lo demás)
 - 1-1-2027: pieza en PT-BR. Referencia @kaevoanimates (espada en la piedra). Guion v1 propuesto; falta visto bueno y voz.
+- Recortado de 2663 a ~2300 caracteres antes de enseñarlo.
