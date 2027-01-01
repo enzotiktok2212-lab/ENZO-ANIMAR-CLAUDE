@@ -6,3 +6,9 @@
 - La sopa tiene que verse horrible (verde, burbujas, una espina) ANTES de la pregunta: sin eso no se entiende que miente.
 - Planos previstos: 0 puf en la plaza nevada con fuegos artificiales · regla: ropa vacía cayendo · propósitos en papeles · vecino con la tableta de chocolate · reloj 0:11 y puf · papá con la mano en alto · plato de sopa verde · mamá sonriendo con el cucharón · papá sudando, cuchara en la boca · «Köstlich!» y puf.
 - Alternativas ofrecidas: `nummer` (tu propio número te llama; bucle perfecto) y `suchverlauf` (el campanario lee tus búsquedas; emotivo).
+
+## Estado (1-1-2027)
+- El usuario pidió «genera tú la voz»: voz local (Chatterbox + referencias Piper libres), 10,5 s. No comprobada de oído, solo con Whisper y f0.
+- El usuario pidió render con 3 sesiones hijas y SIN portadas. Tramos: hijas 0–165, 165–330, 330–495; aquí 495–659.
+- Música: SETHRON desde el segundo 21, continua desde el principio.
+- Mejoras tras la primera revisión: tres vecinos separados con sus nubes en cadena · tarjetas por encima del subtítulo · bigote rizado para que se le vea la boca a papá · pelo de mamá y papá liso, sin rayas · pulgar arriba legible pegado a la mano · plano de mamá con el cucharón entero · retroceso de cámara con la nube final · efectos con nombres reales de la librería.

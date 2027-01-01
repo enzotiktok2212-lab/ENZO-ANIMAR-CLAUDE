@@ -58,3 +58,10 @@ Se escribe al final, con los planos cerrados: `(segundo, capa, volumen, {'d': du
 - **Al recibir la voz, compárala palabra por palabra con `skript.txt`** antes de animar: ElevenLabs a veces se salta una frase corta y deja un suspiro (himmelstuer, «Sechzig Schwerter»). Si dos palabras del guion caben en menos de 0,5 s, sospecha. Se pide al usuario esa frase suelta. No lo confundas con música que tapa: transcribe también la voz sola.
 - **La música va SEGUIDA desde el segundo 0 de la canción, sin cortes ni silencios** (corrección del usuario, `himmelstuer`, 31-12-2026: «no empieza donde normalmente empieza», «en algunas partes se corta», «se debería repetir como un bucle»). Manda sobre los montajes por trozos de `hunger`, `gertrud` y `deckel`. Usa `motor/modulos/himmelstuer/musica.py [sethron|numbers]`: volumen con curvas suaves (nunca menos de ×0,6), los huecos propios de SETHRON (42 y 66 s) rellenos con el compás anterior a tempo, y bucle si el vídeo es más largo. En `mezclar.sh`, ducking de la música 1,35 con 900 ms.
 - `schneekugel` (31-12-2026): pidió **Numbers** cuando ya estaba montada con SETHRON. Archivo y montaje en `pieces/schneekugel` (`audio/musica-numbers.mp3`, `musica.py`: la canción sigue sin cortes y solo se mueve el volumen, porque no tiene bajadas). **Dile qué música llevará antes de mezclar.**
+
+## Voz hecha aquí, sin ElevenLabs (`vorsatz`, 1-1-2027)
+Solo si el usuario dice «genera tú la voz»; avisa de que no es su narrador de siempre.
+- Chatterbox Multilingual en ONNX (MIT, `huggingface.co`, CPU) con una voz Piper libre de referencia por personaje (Thorsten, Kerstin). Guiones en `pieces/vorsatz/stimme/`.
+- 2–5 tomas por frase con semillas distintas; se eligen con Whisper (texto exacto) y el tono f0. `ex` .5 narrador, .95–1.0 diálogos.
+- `ausricht.py` alinea toma a toma: `voz.sh` junta mal las palabras cuando cambia el hablante.
+- Corto en bucle: nada de cierre suave; `ton.sh` con fundido de .06 s.

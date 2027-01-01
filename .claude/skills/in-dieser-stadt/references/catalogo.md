@@ -158,6 +158,7 @@ Solo guion o prueba: `hunger` (29-12: el 99 % nace con un poder; yo solo como mu
 | `wunsch` | Wer morgens als Erster aufwacht, darf sich alles wünschen. | 175 |  |
 | `zocken` | Jeder zockt GTA 6, außer mir. (saga HUSS) | 111 |  |
 | `zuschauer` | «Moment! Er schaut schon wieder zu.» | 94 |  |
+| `vorsatz` | 1-1-2027 | Quien rompe su propósito de Año Nuevo desaparece; papá juró no mentir y la sopa de mamá es horrible (corto en bucle, voz local) | 11 |
 
 El trabajo completo de cada pieza está en las ramas `claude/*` del repo, en `pieces/<vídeo>/`. Para traer una: `git fetch --filter=blob:none origin` y `git log --all --oneline -- pieces/<vídeo>`.
 
