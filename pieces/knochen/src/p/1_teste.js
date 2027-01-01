@@ -1,0 +1,10 @@
+shot(0, '', '', L => { vazio(); const C = [eu, euH, enr, enrH, pai]; C.forEach((c, i) => A_(c, L, (i - 2) * 3.9, 0, 0, 'ruhe', 'ruhig')); osso(L, V(-3, 7.5, 0), { name: 0 }); osso(L, V(3, 7.5, 0), { zwei: 1, ry: .4 }); cam([0, 5, 30], [0, 4.2, 0], 52); sh([0, 0, 0], 16, 80); });
+shot(2, '', '', L => { vazio(); [mad, irma, vo, neide, dra].forEach((c, i) => A_(c, L, (i - 2) * 3.9, 0, 0, 'ruhe', 'ruhig')); show(cao, 0, 0, 5, .6); CAO.leb(L.T, { sitz: 1 }); osso(L, V(0, 7.6, 0), { name: 1, ry: PI, rz: PI / 2 }); cam([0, 5, 30], [0, 4.2, 0], 52); sh([0, 0, 0], 16, 80); });
+shot(4, '', '', L => { op(); baixo(L, euH, 3.6, {}); galeria(L); cam([2, 9, 17], [0, 4.4, -2], 50); sh([0, 0, 0], 14, 80); });
+shot(6, '', '', L => { pa(L, { scr: telaN('???') }); A_(eu, L, 0, 0, 0, 'ruhe', 'ruhig', { y: 1.5 }); feixe(5); cam([3, 7, 21], [0, 8, 0], 55); sh([0, 0, 0], 16, 90); });
+shot(8, '', '', L => { pa(L, { gala: 1, scr: telaN('310') }); A_(enr, L, 0, 0, 0, 'jubel', 'froh', { y: 1.5 }); cam([3, 7, 21], [0, 8, 0], 55); sh([0, 0, 0], 16, 90); });
+shot(10, '', '', L => { sala(); show(CONTR, SA.TX, SA.TY + .1, SA.TZ + .6).rotation.x = -PI / 2; cam([2, 8, 20], [0, 4.5, 0], 62); sh([0, 0, 0], 18, 90); });
+shot(12, '', '', L => { gar(); GA.auf(.8); naCad(L, vo, -1, 2, .2); show(ONIB, 30, 0, 0); cam([1, 7, 18], [0, 4, 0], 60); sh([0, 0, 0], 14, 90); });
+shot(14, '', '', L => { casa(); CA.tuer(.9); show(CANECA, CA.TX, CA.TY, CA.TZ); show(LATA, CA.TX + 1, CA.TY, CA.TZ); cam([1, 7, 17], [0, 4, 0], 60); sh([0, 0, 0], 14, 90); });
+shot(16, '', '', L => { rua(); A_(irma, L, 0, 0, 0, 'jubel', 'froh'); show(ONIB, 4, 6.4, 0, PI / 2); show(cao, -3, 0, 4, .6); CAO.leb(L.T, { v: 1 }); cam([2, 7, 26], [0, 6, 0], 58); sh([0, 0, 0], 20, 100); });
+shot(18, '', '', L => { vazio(); cadeado(L, V(-3, 4, 0), .0); show(BERCO, 3, 0, 0, .3); show(BEBE, 3, 2.1, 0, .3); show(BOLO, 0, 0, 3); show(BETON[0], -5, 0, 4); show(BETON[1], -5, 0, 4); show(MOCH, 6, 2, 2, PI); show(CANETA, 1, 4, 2); show(BAL[0], 6, 7, -2); cam([0, 5, 20], [0, 3.6, 0], 50); sh([0, 0, 0], 16, 80); });
