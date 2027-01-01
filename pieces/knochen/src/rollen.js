@@ -19,8 +19,8 @@ const flores = P => (c, w, h) => { c.fillStyle = P[0]; c.fillRect(0, 0, w, h); f
 // camisón de hospital: falda recta y lunarcitos, atado atrás
 const camisola = (f, m) => { rock(f, m, 1.5, { weit: .10, band: m, fa: 7 }); ausschnitt(f, stoff(0xffffff)); for (const A of [f.aL, f.aR]) teil(A.sh, 1.02, .2, 1.05, stoff(0xffffff), 0, -.94, 0, { r: .08, m: 4 }); };
 const camT = (a, b) => stoff(0xffffff, 'jersey', { map: muster('jersey', MU.punkt(a, b, 24)), rep: .7 });
-const EU = { scale: .96, hs: 1.12, haut: 0xb07448, hautCss: '#b07448', innen: 0x8c5436, pelo: null, kappe: 0x2e1a10 };
-const euKopf = f => { const e = rizos(f, { seed: 9, n: 250, lang: 1.0 }); e.material = lack(0x4a2a18, .52); f.oben = .42; };
+const EU = { pelo: ['17266891295', { scale: 1.14, tint: 0xe0c8b8 }], kappe: 0x3a2116, scale: .96, hs: 1.12, haut: 0xb07448, hautCss: '#b07448', innen: 0x8c5436 };
+const euKopf = f => { f.oben = .42; };
 // ---------- eu ----------
 export function macheEu(sc) {
   const o = stoff(0xe06a24, 'fleece', { fein: 2 }), d = stoff(0x3a5f96, 'denim'), br = strickM(0xb84a14, 1.6), w = stoff(0xf4ead8, 'jersey');

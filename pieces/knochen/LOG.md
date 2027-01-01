@@ -9,3 +9,4 @@
 
 ## Petición del usuario durante el montaje (manda sobre lo demás)
 - «todo muy detallado y realista»: más detalle y realismo en lugares, materiales (madera, tela, metal, cristal con textura y desgaste), luz y sombra, ropa, objetos y movimiento. Los personajes siguen siendo bloques, con caras, telas y gestos muy trabajados.
+- «no esta realista, la prueba de 10 segundos que diste tenía mejor calidad y quiero más» (tras ver las pruebas de lugares): la vara es `vorsatz`; hay que superarla en luz, materiales y personajes. Comparar siempre fotogramas a calidad final (ao=1, ss=2), no pruebas rápidas.
