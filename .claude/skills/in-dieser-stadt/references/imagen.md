@@ -32,6 +32,7 @@ Antes de repartir el render, saca 3 fotogramas por plano **con AO y a tamaño co
 - Un brazo, un cartel o unas gotas delante de la cara. Dos personajes que se atraviesan.
 - Cartel cortado por su marco: míralo a tamaño real.
 - Las poses `mund` y `backen` de frente y desde abajo pueden parecer un gesto obsceno (un dedo suelto junto a la cara): usa puños al pecho.
+- Una mano abierta vista de canto parece un solo dedo: en `jubel` la palma gira hacia delante (`wLy`/`wRy` en `leben.js` de `knochen`) y `backen` va con puños.
 - Un objeto suelto que parece otra cosa (una mano gigante sin brazo parece un tercer brazo).
 - Líquidos o vaho junto a la boca, o de color crema: hazlos azulados y a un lado.
 - Halos y carteles que miran a la cámara: oriéntalos **después** de colocar la cámara; si no, saltan en el render repartido.
