@@ -5,3 +5,4 @@
 - [x] Guion v1 [ ] aprobación [ ] voz
 - El usuario lo quiere en PORTUGUÉS de Brasil («Nesta cidade») y manda él la voz. `roteiro_elevenlabs.txt` (Eleven v3, un bloque) y `roteiro.txt`. Cambios frente al alemán: Enrico, vô Tião = Sebastião, vira-lata, Nescau, pé de manga, y «Cuida bem dele» (él cree que es del Enrico; era del hueso).
 - [x] Guion PT v1 [ ] voz del usuario
+- v3 PT: el usuario pidió no arrancar con «Nesta cidade» (no hace falta siempre) y acortar. Cierra en «Andando.»
