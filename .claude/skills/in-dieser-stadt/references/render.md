@@ -44,3 +44,4 @@ Si cambias planos después de renderizar, los fotogramas viejos no valen: borra 
 - Con los fotogramas definitivos, busca en las hojas: objetos del decorado atravesando el móvil u otro objeto en primer plano, gestos de manos ambiguos y objetos alargados que tapan la cara.
 - **Peso** (`fangen`, 184 s): a CRF 20 salen 325 MB; en vídeos de ~3 min usa directamente `./finish.sh 24`.
 - **Hija lenta** (`doppel`): una de las tres iba a la mitad de velocidad. Cuando otra acaba, mándale con `send_message` el final del tramo lento (`./hijo.sh 2 808 1010`, con los mismos cortes de 101); `recoger.sh` lo junta solo. Total: 3957 fotogramas en 55 min.
+- **`stirn`** (60 fps, 6476 fotogramas, 7 hijas + esta): 45 min de render y 8 de montaje. Revisa las hojas con los fotogramas que ya han llegado mientras sale el resto, y da a las hijas que acaban el final del tramo lento. Mientras renderiza aquí, no abras más de un navegador a la vez: se acaba la memoria.

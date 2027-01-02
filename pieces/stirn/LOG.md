@@ -7,6 +7,7 @@
 - El final enlaza con la primera frase: el vídeo debe terminar en el mismo encuadre del fotograma 0 y la voz no puede llevar cola.
 - Distinto del original: caras, ropa, símbolos y decorados propios.
 - `nueva-pieza.sh` no escribe sobre una carpeta que ya existe: al empezar, apartar estos archivos y volver a ponerlos.
-- [x] Voz [x] Mundo y reparto [x] Planos (111) [x] Revisión de movimiento de los 111 planos [x] Mezcla (MONTAGEM SETHRON, −13,4 LUFS, voz +8,3 dB) [x] Portadas y descripción [ ] Render (7 sesiones + esta, 60 fps, 6476 fotogramas)
+- [x] Voz [x] Mundo y reparto [x] Planos (111) [x] Revisión de movimiento de los 111 planos [x] Mezcla (MONTAGEM SETHRON, −13,4 LUFS, voz +8,3 dB) [x] Portadas y descripción [x] Render y entrega (241 MB; 7 sesiones + esta, 60 fps, 6476 fotogramas)
 - **Mejoras respecto a `cabo`**: 1) manos que viajan en arco, sin saltos; 2) sin sombras falsas sobre coronas y gorros; 3) dragón articulado con mandíbula, cola y peso; 4) doce dioses con ropa, corona y signo propios; 5) reacciones escalonadas en los grupos, nadie en fila quieto; 6) cueva cuyo techo se abre al cielo; 7) prueba de orden en 8 s.
 - La grabación no trae «wenn nicht»: se quitó del guion («Aber ich wusste auch, was mit ihr passiert.»).
+- Con los fotogramas definitivos salieron dos fallos que no se veían antes: un brasero tapaba a la profesora al final del vuelo (72) y tras la puerta se veía césped (60). Rehechos con `nach.sh` + `ersetzen.py`.

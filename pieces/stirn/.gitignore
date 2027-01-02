@@ -9,3 +9,4 @@ src/index*.js
 audio/_f.txt
 audio/voz-sin-silencios.wav
 index_t.html
+*.mp4
