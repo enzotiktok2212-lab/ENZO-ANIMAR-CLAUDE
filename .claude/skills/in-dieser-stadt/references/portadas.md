@@ -84,3 +84,7 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 ## Aprendido en `cabo` (1-1-2027; falta la opinión del usuario)
 - Las hojas que brillan (fuego, rayo, hielo) se pierden sobre una fachada clara de día: escena de noche con luz de relleno cálida, y las hojas mandan.
 - La misma idea contada de dos maneras: el que tiene menos que los demás («MINHA ESPADA VEIO SÓ O CABO!», texto arriba, Lucky, blanco + oro) y el poder que eso esconde («ESTE CABO VIRA QUALQUER ESPADA!», abanico de 7 espadas, texto abajo, Passion, blanco + cian).
+
+## Hecho en `stirn` (2-1-2027; falta la opinión del usuario)
+- «MEINE STIRN IST LEER!» (`Changa`, blanco + naranja, arriba): todos con su signo en la frente y el protagonista con un círculo de puntos vacío. «ICH BIN 6 UND IHR KÖNIG!» (`Bowlby`, blanco + rosa, abajo): niño en pijama entre generales arrodillados.
+- Los detalles que explican la regla se agrandan solo en la portada (signos ×1,4).

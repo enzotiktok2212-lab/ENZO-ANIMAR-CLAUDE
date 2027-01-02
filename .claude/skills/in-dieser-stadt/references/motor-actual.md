@@ -209,3 +209,11 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Una lámpara o viga suelta que estorba: su propio grupo con `dyn` y se esconde en ese plano, con el reinicio en `NULLF`.
 - Suelo con foso: el terreno de `umland` también tiene que hundirse (`tief`), o sale hierba dentro del agujero.
 - `nivel_mezcla.py renders/mezcla-final.wav audio/voz-nivelada.wav` mide la voz sobre el fondo por frase (≥8 dB). Restar la voz a mano no vale: la mezcla la procesa y la desplaza.
+
+## Lecciones de `stirn` (2-1-2027)
+- El usuario lo repitió a mitad del montaje: «la animación y las acciones no pueden ser robóticas ni estáticas ni trabadas». Antes de renderizar: `sprung.mjs .3`, tiras `beweg.sh` de **todos** los planos y, en cada uno, algo que ocurra (un peso que cambia, una reacción escalonada, una mano que hace algo), no solo respiración.
+- **`greif()` con `k < 1` viaja en arco** desde donde está la mano: antes cruzaba por el hombro y daba saltos de 3 unidades al llegar. Ya está en `motor/actual/src/leben.js`.
+- **Garabatos negros en el cielo encima de una corona o un gorro**: la sombra de contacto (AO) veía el pelo que el gorro recorta. `haarStil` marca ese pelo como `noAO` mientras haya `kappe`.
+- **`ordenz.mjs`**: prueba de orden sin dibujar (matrices, materiales, luces, cámara), 111 planos en 8 s. Las luces a 0 no cuentan.
+- Paladar, suelo o placa con manchas de otro color al moverse la cámara: dos caras en el mismo plano; separa .05.
+- Módulo `motor/modulos/stirn/`: dragón con mandíbula y cola (`drache.js`), coronas y signos de frente (`zeichen.js`), 12 dioses, 11 generales, cueva con techo que se abre, templo en las nubes con piscina.

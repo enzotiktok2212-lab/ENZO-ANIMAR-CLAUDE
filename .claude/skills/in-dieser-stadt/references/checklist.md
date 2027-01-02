@@ -24,7 +24,7 @@
 
 ## Antes del render
 - [ ] 3 fotogramas por plano **con AO y a tamaño final**
-- [ ] `ordenq.mjs` limpio
+- [ ] `ordenz.mjs .15,.5,.9` limpio (8 s; `ordenq.mjs` solo si se pinta en lienzos que dependen del plano anterior)
 - [ ] Comparado con el último vídeo en 3 planos parecidos: se ve mejor
 
 ## Antes de entregar

@@ -65,3 +65,7 @@ Solo si el usuario dice «genera tú la voz»; avisa de que no es su narrador de
 - 2–5 tomas por frase con semillas distintas; se eligen con Whisper (texto exacto) y el tono f0. `ex` .5 narrador, .95–1.0 diálogos.
 - `ausricht.py` alinea toma a toma: `voz.sh` junta mal las palabras cuando cambia el hablante.
 - Corto en bucle: nada de cierre suave; `ton.sh` con fundido de .06 s.
+
+## Lecciones de `stirn` (2-1-2027)
+- Con SETHRON a −20 LUFS y tensión a −27, la voz quedaba 7,2 dB por encima; con música −21, efectos −30 y tensión −29, 8,3 dB (mezcla −13,4 LUFS). En frases de 2–3 palabras, baja el `d_hit` que cae encima.
+- Efectos propios en `motor/modulos/stirn/sfx.py`: dragón, puerta de piedra, cinta adhesiva, marca mágica, estornudo enorme, esponja, pato.

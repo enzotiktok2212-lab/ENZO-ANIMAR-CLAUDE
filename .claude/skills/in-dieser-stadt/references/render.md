@@ -4,7 +4,7 @@
 Calidad final: ≈35 fotogramas por minuto en una máquina con 4 procesos. Un vídeo de 2 min (3.600 fotogramas) son ~1 h 45 min aquí solo, o **15–35 min repartido**. Máximo 4 procesos por máquina: cada uno ocupa ~2,4 GB. Mide los primeros minutos antes de dar una hora.
 
 ## Repartido (lo normal; el usuario lo quiere siempre así)
-1. Sube el código cerrado (commit + push). `ordenq.mjs` tiene que salir limpio.
+1. Sube el código cerrado (commit + push). `ordenz.mjs` (8 s) tiene que salir limpio; `ordenq.mjs` es la versión lenta que dibuja.
 2. Divide los T fotogramas en 8 tramos: 7 para sesiones hijas y uno para aquí. Caben unas 8 hijas a la vez; las que sobran no arrancan hasta que acabe otra.
 3. Crea cada hija con `create_session`: modelo `sonnet`, `clone_depth: 1`, `source_revision` = tu rama, `outcome_branch: claude/<pieza>-render-N` y `sparse_checkout_paths: ["pieces/<pieza>", ".claude/skills/in-dieser-stadt"]`. Encargo:
    > En `pieces/<pieza>` ejecuta `./hijo.sh N A B` en segundo plano y espera. Si se corta, lánzalo igual: sigue donde estaba. No cambies código ni abras un PR. Responde solo «listo» o el error.

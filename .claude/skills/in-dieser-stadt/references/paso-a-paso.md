@@ -52,6 +52,7 @@ Una sola herramienta a la vez: cada una abre 4 navegadores y dos juntas agotan l
 ./sicht.sh rv1 "1-40" ".12,.5,.88"                # encuadre: recortes, subtítulo y tapados, con aviso por plano
 node rand.mjs all ".1,.5,.9" 0/1                  # márgenes de todos los personajes, también los secundarios
 ./beweg.sh mv 1 40                                # tiras de movimiento: nadie quieto
+node ordenz.mjs .15,.5,.9   # ningún plano depende del anterior: compara el estado de la escena sin dibujar (8 s). Basta con esta
 for k in 0 1 2 3; do node ordenq.mjs $k/4 & done; wait   # ningún plano depende del anterior (obligatorio si se reparte el render)
 ```
 Al final, **3 fotogramas por plano en calidad final** (con AO): hay fallos que solo se ven ahí ([imagen.md](imagen.md)).
