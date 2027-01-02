@@ -1,0 +1,5 @@
+// node cruza.mjs [umbral] : manos que cruzan el cuerpo (objetivo al otro lado del pecho) o que no llegan (> 2.3). No dibuja: tarda segundos.
+import { createRequire } from 'module'; import { serve } from './serve.mjs'; const { chromium } = createRequire(import.meta.url)('playwright');
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd()); p.on('pageerror', e => console.log('pageerror:', e.message));
+await p.goto('http://pieza/index.html?ss=.5&ao=0'); await p.waitForFunction('window.__ready === true', null, { timeout: 300000 });
+console.log(await p.evaluate(u => { const out = []; window.SHOTS.forEach(([a, b], i) => { const M = {}; for (const k of [.1, .5, .9]) { window.GREIF = []; window.posiere(a + (b - a) * k); for (const g of window.GREIF) { const q = g[0] + g[1]; if (g[2] < -u || g[5] > 2.35) M[q] = g.join(' '); } } for (const q in M) out.push(`P${i + 1} ${a} ${M[q]}`); }); window.GREIF = null; return out.join('\n'); }, +(process.argv[2] ?? .3))); await br.close();
