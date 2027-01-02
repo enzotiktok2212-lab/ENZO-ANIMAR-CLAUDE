@@ -22,3 +22,8 @@
 - El usuario mandó esta referencia en vez de aprobar `schritte`, que queda pendiente.
 - 2-1-2027: «en vez de decir sí, no» → la palabra prohibida es «Nein». Guion v2 y carpeta renombrada (antes `darf-ich`; la v1 con «Ja» está en el historial). Para que «no» dé permiso, el gigante pregunta «Störe ich?».
 - 2-1-2027, correcciones del usuario a la v2: la tarjeta de cliente «no causa sentimiento»; un giro inesperado o impactante cada 30 s; quitar lo que no aporta. → v3: arranque con «Kommt Papa wieder?», de 718 a unas 555 palabras. Fuera: aspiradoras, hámsters, 1986, parpadeo, regla explicada dos veces, cura. Nuevo: la lágrima riega el cerezo; «Gehst du auch wieder weg?».
+
+## Cierre (2-1-2027)
+- 7740 fotogramas a 60 fps, 129 s, 247 MB, mezcla −13,4 LUFS. 7 sesiones de render + esta.
+- Después de la revisión a tamaño final se rehicieron 38–40, 44, 72–74, 109, 117 y 129 (personajes cortados) con `nachdreh.sh`.
+- Entregado: MP4, 2 portadas, descripción y comentario. Falta la opinión del usuario (portadas, música Numbers).

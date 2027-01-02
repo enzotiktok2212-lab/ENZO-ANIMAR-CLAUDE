@@ -208,3 +208,4 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - **Gigante y persona en el mismo plano**: cámara baja, el gigante lejos (60–90 unidades) y fov 50–66; de cerca solo se ve la barriga. Comprueba que se le ve la cara.
 - `tira de movimiento`: con 4 navegadores y 130 planos tarda unos 5 min; si un navegador se para, se relanza solo ese rango en otra carpeta.
 - **Flores, hojas y papel con «fantasmas» de la casa de detrás**: la sombra de contacto (AO) no veía las caras traseras ni los objetos con `noAO`. Ya corregido en `main.js` (`ao.normalMaterial.side = DoubleSide`); no pongas `noAO` a hojas de geometría real. Solo se ve a calidad final (`AO=1`).
+- **Mira las hojas de control antes de repartir el render, no después**: `kontrolle.py` enseñó a tres personajes cortados por los lados que la tira de movimiento ya enseñaba. Si pasa, `nachdreh.sh "A-B C-D"` (en `pieces/stoere-ich`) rehace solo esos tramos y sus trozos.
