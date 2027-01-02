@@ -1,4 +1,4 @@
-# darf-ich — análisis de la referencia
+# stoere-ich — análisis de la referencia
 Referencia: @blockystoryen (TikTok, inglés), 241,6 s, 655 palabras, 112 cortes detectados (≈2,1 s por plano). Vistas: no las sabemos.
 
 | Tiempo | Qué pasa | Para qué sirve |
@@ -20,27 +20,28 @@ Referencia: @blockystoryen (TikTok, inglés), 241,6 s, 655 palabras, 112 cortes 
 3. Tres giros encadenados, y el último cambia quiénes somos en la historia.
 
 ## Qué frena
-Plano medio de 2,1 s, muchos huecos en la voz, y «hace 47 años / mañana» se repite. Nuestra versión: unos 2:37, una sorpresa cada ≤8,2 s.
+Plano medio de 2,1 s, muchos huecos en la voz, y «hace 47 años / mañana» se repite. Nuestra versión: unos 2:50, una sorpresa cada ≤8,2 s.
 
 RPM esperado (estimado): medio-alto. Regla con gigantes como `mauern` (2,83 $), niño débil que salva a la ciudad y final con la familia; lo baja un poco el tono inquietante.
 
-## Original → nuestra escena
+## Original → nuestra escena (v2: la palabra prohibida es «Nein», petición del usuario)
 | Original | Nuestra |
 |---|---|
-| Camarera: «¿patatas?» | Cajera: «Sammeln Sie Punkte?» |
-| Escolar gris de piedra y tweed, puño en alto, viene de las montañas | Niño de **porcelana blanca con dibujos azules**, mochila escolar alemana, dedo índice levantado, viene del **mar** |
+| Prohibido «yes»; «May I?» | Prohibido **«Nein»**; el gigante pregunta «Störe ich?» y cada «Nein» le da permiso |
+| Camarera: «¿patatas?» «Yes!» | Cajera: «Haben Sie eine Kundenkarte?» «Nein!» |
+| Escolar gris de piedra, puño en alto, viene de las montañas | Niño de porcelana blanca con dibujos azules, mochila, dedo levantado, viene del mar |
 | 1980, 47 años | 1986, 41 años |
-| Equipo sin marcar → 9 touchdowns | Frau Möller gana 3 millones y solo asiente → un año después grita «Jaaa!» |
-| Birdie, «Sure», 4 gatitos | Bela, «Gerne», 9 hámsters y 5 mochilas |
-| Dale, ferretero, porche, puente | Enno, jardinero, **el cerezo que nunca florece porque el gigante le da sombra**; lo llena de mil flores de papel |
-| «Ask me tomorrow» | «Wenn der Kirschbaum blüht» (además evita repetir el «mañana» de `morgen`) |
-| Mamá sentada en el porche | Mamá riega sola el árbol de Enno |
-| «Mother May I» | «Kaiser, wie viele Schritte darf ich gehen», el juego alemán |
-| Se va y ya está | Se va y por primera vez da el sol; el cerezo florece de verdad |
-| Esperan hasta mañana | Su viento tira las flores; esperan a que vuelva a florecer… y al **sentarse** dejan pasar el sol y lo hacen florecer ellos |
-| Cartel «Halfway» | La ciudad se llama **Mittendrin**: «Keiner hat je gefragt, mitten in was» → «Wir stehen nur mittendrin» |
-| Silueta de la Madre | El Káiser detrás de las montañas, con corona de papel |
+| Nadie está de acuerdo con nada; equipo sin marcar | Todos dicen que sí a todo: 14 aspiradoras, Frau Möller va por su quinto marido → «Neiiin!» desde el balcón |
+| Birdie no sabe decir que no | Bela no sabe decirle a nadie que molesta: 9 hámsters, banda de música en su cuarto |
+| Dale, porche, «Ask me tomorrow» | Enno, jardinero, «Wenn der Kirschbaum blüht»; el gigante le da sombra al cerezo |
+| Mamá dice «Yes» a la boda | Mil flores de papel, «Ist es zu spät?», «Nein!» |
+| Juego «Mother May I» | Llegar tarde a clase: preguntas en la puerta; quien entra sin preguntar sale y empieza de nuevo |
+| «No. You didn't say May I» | «Ja! Du störst! Und du hast nicht gefragt!» |
+| Boda con «Yes» → contestan | «¿Alguien tiene algo en contra?» y la ciudad entera grita «Nein!» → «Danke. Danke. Danke.» |
+| La clase entera; «May we?» | Todo el autobús escolar llega tarde; «Stören wir?» |
+| Esperan hasta mañana | Su viento tira las flores; al sentarse dejan pasar el sol y el cerezo florece |
+| Cartel «Halfway»; la Madre | La ciudad se llama Langenflur: somos el pasillo; detrás de las montañas, la puerta y la profesora |
 
 ## Gancho: calcar la imagen
 Fotograma 0: el gigante entero con el pie levantado sobre el pueblo, y la cámara retrocede hasta la calle llena de gente → cajera → cliente feliz → cara del gigante «Danke» → pie que baja sobre la plaza. Nuestro: pueblo costero, mar detrás.
-El final («Ihr dürft») enlaza con el pie en el aire del principio: bucle.
+El final («Nein. … Kommt rein.») enlaza con el pie en el aire del principio: bucle.
