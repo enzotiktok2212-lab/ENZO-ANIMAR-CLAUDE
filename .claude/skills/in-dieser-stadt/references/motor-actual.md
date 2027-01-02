@@ -201,3 +201,10 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - **Texto dentro del decorado** (pasteles, pancartas, pantallas): comprueba que el subtítulo no le cae encima durante todo el movimiento de cámara, no solo al principio.
 - **Memoria**: con 15 GB caben 4 navegadores de render a la vez. Con 8, el sistema mata alguno y faltan fotogramas (`nach.sh` lo dice: «faltan N»).
 - Si las sesiones hijas no arrancan por el límite de máquinas, la máquina local avanza desde el final de cada tramo hacia atrás hasta encontrarse con ellas.
+
+## Lecciones de `stoere-ich` (2-1-2027)
+- **La transición de `shot` es la de SALIDA** de ese plano. Si escribes los planos pensando en la entrada, cada flash o barrido cae un corte antes de lo debido. En la pieza se desplazó con una línea en `main.js` (ver su `LOG.md`); decide una sola regla al empezar.
+- **Lo que un plano deforma (escala o giro de un árbol, orden de giro de un objeto, color del cielo de una ventana) se devuelve en `NULLF`**: `ordenq.mjs` lo caza; si no, sale distinto en cada sesión del render repartido.
+- **Gigante y persona en el mismo plano**: cámara baja, el gigante lejos (60–90 unidades) y fov 50–66; de cerca solo se ve la barriga. Comprueba que se le ve la cara.
+- `tira de movimiento`: con 4 navegadores y 130 planos tarda unos 5 min; si un navegador se para, se relanza solo ese rango en otra carpeta.
+- **Flores, hojas y papel con «fantasmas» de la casa de detrás**: la sombra de contacto (AO) no veía las caras traseras ni los objetos con `noAO`. Ya corregido en `main.js` (`ao.normalMaterial.side = DoubleSide`); no pongas `noAO` a hojas de geometría real. Solo se ve a calidad final (`AO=1`).

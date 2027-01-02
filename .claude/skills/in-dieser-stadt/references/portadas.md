@@ -84,3 +84,7 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 ## Aprendido en `cabo` (1-1-2027; falta la opinión del usuario)
 - Las hojas que brillan (fuego, rayo, hielo) se pierden sobre una fachada clara de día: escena de noche con luz de relleno cálida, y las hojas mandan.
 - La misma idea contada de dos maneras: el que tiene menos que los demás («MINHA ESPADA VEIO SÓ O CABO!», texto arriba, Lucky, blanco + oro) y el poder que eso esconde («ESTE CABO VIRA QUALQUER ESPADA!», abanico de 7 espadas, texto abajo, Passion, blanco + cian).
+
+## Aprendido en `stoere-ich` (2-1-2027; falta la opinión del usuario)
+- Gigante detrás y gente delante: primero sale la barriga sin cara. Calcula la distancia para que la cara quede a y≈350–500 (texto abajo) o justo bajo el título (texto arriba).
+- Portada de la regla: todos tapándose la boca y el gigante con el pie en el aire («SAG NIEMALS NEIN!», `Lucky`, texto abajo). Portada del conflicto: el gigante se lleva a Enno y mamá estira el brazo («MAMAS NEIN HOLTE DEN RIESEN!», `Passion`, texto arriba).
