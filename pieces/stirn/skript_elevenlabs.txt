@@ -8,9 +8,9 @@
 
 [deep old voice, solemn] „Eure Befehle, Majestät?“
 
-[little boy, annoyed] „Schuhe aus. Mama hat gewischt.“
+[little boy, whispers] „Pssst. Mama schläft.“
 
-[normal voice] [deadpan] Da stand der Älteste auf Socken vor mir und nahm seinen Helm ab. [whispers] Auf seiner Stirn war ein schwarzer Mond mit einem roten Auge.
+[normal voice] [softly] Da nahm der Älteste ganz leise seinen Helm ab. [whispers] Auf seiner Stirn war ein schwarzer Mond mit einem roten Auge.
 
 [deep old voice, solemn] „Das ist Euer Zeichen, Majestät. Ihr seid der König der Nacht. Deshalb ist Eure Stirn leer. Denn Ihr müsst niemandem gehorchen.“
 
@@ -18,7 +18,7 @@
 
 [deep old voice, whispers] „Verstecken. Denn wenn die Götter Euch finden, löschen sie Euch aus.“
 
-[normal voice] [serious] Die neun Götter wohnen direkt über unserer Stadt. [curious] Und ihre Kronen nehmen sie nie ab. [deadpan] Nicht mal im Schwimmbad.
+[normal voice] [serious] Die zwölf Götter wohnen direkt über unserer Stadt. [curious] Und ihre Kronen nehmen sie nie ab. [deadpan] Nicht mal im Schwimmbad.
 
 [sighs] Seitdem spiele ich den Schwächling. Platz achtzig von achtzig in der Heldenschule. [mischievously] Am schwersten ist das Niesen. [embarrassed] Denn seit letztem Winter steht unser Kirchturm schief.
 
@@ -30,33 +30,33 @@
 
 [scared] Stufe dreihundert. [whispers] Frau Kruse war Stufe fünfzig.
 
-[ominously] Dann kam ein Wolf aus dem Dunkeln. [amazed] So groß wie eine Kirche.
+[ominously] Dann kam ein Drache aus dem Dunkeln.
 
-[fast] [scared] Mit einem Hieb schleuderte er sie gegen die Wand. Ihr Schild zerbrach. [emotional] Trotzdem stand sie wieder auf und stellte sich vor mich. [woman, shouting] „Lauf, Till!“
+[fast] [scared] Mit einem Schwanzhieb schleuderte er sie gegen die Wand. [emotional] Trotzdem stand sie wieder auf, mit gebrochenem Arm, und stellte sich vor mich. [woman, shouting] „Lauf, Till!“
 
-[normal voice] [tense] Der Wolf riss das Maul auf.
+[normal voice] [tense] Der Drache riss das Maul auf.
 
 [serious] Ich wusste, was passiert, wenn ich meine Kräfte benutze. [softly] Aber ich wusste auch, was mit ihr passiert, wenn nicht.
 
 [calm] Also klopfte ich ihr zweimal auf die Schulter. [confident] „Rutschen Sie mal, Frau Kruse.“
 
-[slowly] Ich ging einen Schritt nach vorn und sagte nur ein Wort.
+[slowly] Ich ging einen Schritt nach vorn.
 
-[cold, commanding] „Sitz.“
+[cold, commanding] „Auf die Knie.“
 
-[deadpan] Der Wolf setzte sich.
+[amazed] Der Drache fiel auf die Knie.
 
-[whispers] Und über uns krachte es. [ominously] Neunmal.
+[whispers] Und über uns krachte es. [ominously] Zwölfmal.
 
-[dramatically] Die Decke der Höhle riss auf. Und da oben, zwischen den Wolken, saßen alle neun Götter. [deadpan] Auf dem Hintern.
+[dramatically] Die Decke der Höhle riss auf. Und da oben, zwischen den Wolken, knieten auch alle zwölf Götter.
 
-[amused] Der Gott des Krieges wollte aufstehen. Er drückte. Er zitterte. Er wurde knallrot. [serious] Aber er konnte nicht.
+[tense] Der Gott des Krieges stützte sich auf sein Schwert und wollte aufstehen. [serious] Aber er konnte nicht.
 
-[suspicious] Und dann sah ich ihre Kronen. Bei allen neun saßen sie tief im Gesicht. [whispers] Viel zu tief.
+[suspicious] Und dann sah ich ihre Kronen. Bei allen zwölf saßen sie tief im Gesicht. [whispers] Viel zu tief.
 
 [cold, commanding] „Kronen ab.“
 
-[dramatically] Alle neun gehorchten. Und auf jeder Stirn war ein schwarzer Mond mit einem roten Auge.
+[dramatically] Alle zwölf gehorchten. Und auf jeder Stirn war ein schwarzer Mond mit einem roten Auge.
 
 [whispers] Mein Zeichen.
 
