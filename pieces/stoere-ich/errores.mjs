@@ -1,0 +1,6 @@
+// node cruza.mjs [umbral] : manos que cruzan el cuerpo (objetivo al otro lado del pecho) o que no llegan (> 2.3). No dibuja: tarda segundos.
+import { createRequire } from 'module'; import { serve } from './serve.mjs'; const { chromium } = createRequire(import.meta.url)('playwright');
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd()); p.on('pageerror', async e => { console.log('pageerror:', e.message); await br.close(); process.exit(1); });
+await p.goto('http://pieza/index.html?ss=.5&ao=0'); await p.waitForFunction('window.__ready === true', null, { timeout: 300000 });
+// node errores.mjs [a b] : posa todas las tomas (sin dibujar) y da el error de cada una
+console.log(await p.evaluate(([x, y]) => { const out = []; window.SHOTS.forEach(([a, b], i) => { if (a < x || a > y) return; for (const k of [.05, .5, .95]) try { window.posiere(a + (b - a) * k); } catch (e) { out.push(`P${i + 1} ${a} ` + (e.stack || e).split('\n').slice(0, 4).join(' | ')); break; } }); return out.join('\n') || 'sin errores ' + window.SHOTS.length; }, [+(process.argv[2] ?? 0), +(process.argv[3] ?? 999)])); await br.close();
