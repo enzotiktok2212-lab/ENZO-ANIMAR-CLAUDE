@@ -1,93 +1,89 @@
 [normal voice][mysteriously] In dieser Stadt sagt man niemals, wirklich niemals: Nein.
 
-[bored cashier voice] Haben Sie eine Kundenkarte?
+[small boy voice][sad, quiet] Mama? Kommt Papa wieder?
 
-[cheerful man voice] Nein!
+[gentle mother voice][crying, quiet] Nein.
 
 [giant child voice][softly, polite] Danke.
 
-[normal voice][serious] Denn bei jedem Nein macht es einen Riesenschritt auf uns zu. [deadpan] Der Mann wollte nur Butter.
+[normal voice][serious] Denn bei jedem Nein macht es einen Riesenschritt auf uns zu. [sad] Der kleine Junge war ich.
 
-[mysteriously] Neunzehnhundertsechsundachtzig war es ein weißer Punkt, weit draußen im Meer. [ominous] Einundvierzig Jahre später stand es auf unserem Marktplatz.
+[ominous] Vor einundvierzig Jahren war es nur ein weißer Punkt im Meer. Nach Mamas Nein stand es auf unserem Marktplatz.
 
-[amazed] Ein Kind aus Porzellan, höher als der Kirchturm. Mit Schulranzen und erhobenem Finger. [nervous] Es blinzelt nie. Es schaut nie nach unten. [whispers] Und es stellt immer nur eine Frage.
+[amazed] Ein Kind aus Porzellan, höher als der Kirchturm. [nervous] Es schaut nie nach unten. [whispers] Und es fragt immer dasselbe.
 
 [giant child voice][softly, polite] Störe ich?
 
-[normal voice][serious] Und jedes Nein hält es für die Antwort. Unsere Stadt heißt Langenflur. Keiner weiß, warum. [ominous] Und keiner weiß, was passiert, wenn es am Ziel ist. Wir dachten, das Ziel sind wir.
+[normal voice][serious] Jedes Nein hält es für die Antwort. Unsere Stadt heißt Langenflur. [ominous] Und wir dachten, wir sind sein Ziel.
 
-[amused] Deshalb sagt hier jeder zu allem Ja. Mein Opa hat vierzehn Staubsauger. [deadpan] Er hat nicht mal Strom. [mischievously] Und Frau Möller ist zum fünften Mal verheiratet. Sie wurde nur gefragt.
+[mischievously] Deshalb sagt hier jeder zu allem Ja. Frau Möller ist zum fünften Mal verheiratet. [deadpan] Sie wurde nur gefragt.
 
-[warmly] Ich heiße Bela, und ich bin der Höflichste von allen. Ich kann keinem sagen, dass er mich stört. [amused] Deshalb füttere ich neun fremde Hamster. Und in meinem Zimmer probt seit Montag eine Blaskapelle.
+[sad] Und ich stelle keine Fragen mehr. Ich sage nicht mal, wenn mich etwas stört. [deadpan] In meinem Zimmer probt seit Montag eine Blaskapelle.
 
-[warmly] Drei Jahre lang fragte Enno, der Gärtner, meine Mama jeden Abend, ob sie ihn heiratet. Nein durfte sie nicht sagen. Und Ja traute sie sich nicht. Deshalb sagte sie immer:
+[ominous] Bis Mama ein zweites Mal Nein sagte. [warmly] Schuld war Enno, der Gärtner. Drei Jahre lang fragte er sie jeden Abend, ob sie ihn heiratet. Nein durfte sie nicht sagen. [sad] Und Ja traute sie sich nicht mehr. Deshalb sagte sie immer:
 
 [gentle mother voice] Wenn der Kirschbaum blüht.
 
-[normal voice][sad] Nur blühte der nie. Denn er stand im Schatten von dem Kind. [softly] Enno lächelte dann. Und goss ihn trotzdem.
+[normal voice][sad] Nur blühte der nie. Denn er stand im Schatten von dem Kind. [softly] Enno goss ihn trotzdem.
 
-[amazed] Aber eines Abends war der Baum plötzlich weiß. [emotional] Enno hatte tausend Blüten aus Papier gefaltet. Und jede einzeln festgebunden.
+[amazed] Aber eines Abends war der Baum weiß. [emotional] Enno hatte tausend Blüten aus Papier gefaltet.
 
 [shy man voice] Ist es zu spät?
 
 [gentle mother voice][crying, happy] Nein!
 
-[normal voice][panicked] Sie schlug sich beide Hände vor den Mund.
-
 [giant child voice][softly, polite] Danke.
 
-[normal voice][shocked] Ein Schritt. Und wo gerade noch unsere Straße war, stand ein Schuh. [panicked] Dann kam die Hand herunter. Und nahm Enno mit.
+[normal voice][shocked] Ein Schritt. Und wo unsere Straße war, stand ein Schuh. [panicked] Dann kam die Hand herunter. Und nahm Enno mit.
 
 [sad] Am nächsten Abend stand Mama allein unter dem Baum. Und goss ihn.
 
-[curious] Ich kletterte aufs Dach und sah mir das Kind ganz lange an. Es drückte Enno nicht. [softly] Es hielt ihn nur fest. So wie man beim Schulausflug die Hand vom Nachbarn hält.
+[curious] Ich kletterte aufs Dach. Das Kind drückte Enno nicht. [softly] Es hielt ihn fest wie die Hand vom Nachbarn beim Schulausflug.
 
-[amazed] Und da erkannte ich es. Der Ranzen. Der Finger. Störe ich. So steht man vor der Klassentür, wenn man zu spät kommt!
+[amazed] Der Ranzen. Der erhobene Finger. Störe ich. So steht man vor der Klassentür, wenn man zu spät kommt!
 
-[serious] Du fragst: Störe ich? Die Lehrerin sagt Nein. Du sagst Danke und gehst rein. [mischievously] Aber wer einfach reinplatzt, ohne zu fragen, muss wieder raus. Und noch mal ganz von vorne. [embarrassed] Ich weiß das. Mir passiert es jeden Montag.
+[serious] Du fragst, ob du störst. Die Lehrerin sagt Nein. Du sagst Danke und gehst rein. [whispers] Aber wer reinplatzt, ohne zu fragen, muss wieder ganz raus.
 
-[whispers] Und als es Enno nahm, hatte es nicht gefragt.
+[determined] Und als es Enno nahm, hatte es nicht gefragt. Also stellte ich mich vor den Schuh. Und sagte, was ich noch nie gesagt hatte. [shouting] Ja! Du störst!
 
-[determined] Also stellte ich mich auf den Marktplatz, direkt vor die Schuhspitze. Und sagte das, was ich noch nie zu jemandem gesagt hatte. [shouting] Ja! Du störst! Und du hast nicht gefragt!
+[nervous] Zum ersten Mal schaute es nach unten. Und sein Lächeln verschwand.
 
-[nervous] Es schaute auf Enno. Es schaute auf seine Hand. [softly] Und nach einundvierzig Jahren verschwand sein Lächeln.
+[giant child voice][crying, ashamed, quiet] Entschuldigung.
 
-[giant child voice][ashamed, quiet] Entschuldigung.
+[normal voice][emotional] Eine Träne fiel, so groß wie ein Auto. Genau auf den Kirschbaum. [relieved] Dann stellte es Enno ab und ging zurück, bis es nur noch ein Punkt im Meer war.
 
-[normal voice][relieved] Es stellte Enno unter den Kirschbaum. Dann ging es zurück. Jeden einzelnen Schritt, bis es nur noch ein Punkt im Meer war. [amazed] Und zum ersten Mal schien bei uns die Sonne.
-
-[excited] In dieser Nacht sagten wir es alle. Nein zu Staubsaugern. Nein zur Blaskapelle. [laughing] Und Frau Möller rannte auf den Balkon und brüllte, fünf Ehemänner zu spät:
+[excited] Zum ersten Mal schien bei uns die Sonne. [laughing] Und Frau Möller brüllte vom Balkon, fünf Ehemänner zu spät:
 
 [old woman voice][shouting, overjoyed] Neiiin!
 
-[normal voice][warmly] Im Frühling blühte der Kirschbaum. Diesmal echt. Und Mama traute sich. [happy] Der Pfarrer fragte nur noch, ob jemand etwas dagegen hat. Und die ganze Stadt brüllte:
+[normal voice][warmly] Im Frühling blühte der Kirschbaum wirklich. Mama heiratete Enno. [softly] Und ich stellte zum ersten Mal wieder eine Frage.
 
-[crowd shouting, happy] Nein!
+[small boy voice][quiet, afraid] Gehst du auch wieder weg?
 
-[normal voice][nervous] Dann wurde es still. Denn weit draußen im Meer antwortete jemand.
+[shy man voice][warmly] Nein.
+
+[normal voice][nervous] Alle weinten. Dann wurde es still. Denn weit draußen im Meer antwortete jemand.
 
 [giant child voice][softly, polite] Danke. [whispers] Danke. Danke.
 
-[normal voice][ominous] Das Wichtigste hatte ich vergessen. Wenn der Schulbus zu spät kommt, kommen alle zu spät.
+[normal voice][ominous] Ich hatte etwas vergessen. Kommt der Schulbus zu spät, kommen alle zu spät.
 
-[panicked] Am nächsten Morgen waren sie da. Die ganze Klasse. Gleiche Ranzen. Gleiches Lächeln. Jeder Finger oben.
+[panicked] Am Morgen stand die ganze Klasse da. Jeder Finger oben.
 
 [many children voices][softly, polite] Stören wir?
 
-[normal voice][nervous] Viertausend Menschen hielten die Luft an. Ich musste nur Ja sagen. [softly] Aber sie sahen so müde aus. [determined] Da schaute ich zum Kirschbaum. Der Wind von ihren Schritten hatte jede Blüte heruntergeweht.
+[normal voice][nervous] Ich musste nur Ja sagen. [softly] Aber sie sahen so müde aus. Und ihr Wind hatte jede Blüte vom Baum geweht. [determined] Also rief ich:
 
 [brave boy voice][loudly] Fragt noch mal, wenn er wieder blüht!
 
-[normal voice][mischievously] Das ist kein Ja. Das ist kein Nein. Und sie sind sehr, sehr höflich.
-
 [many children voices][softly, polite] Dann warten wir.
 
-[normal voice][softly] Also setzten sie sich rund um die Stadt. [nervous] Doch weil sie jetzt saßen, kam die Sonne über ihre Köpfe. [whispers] Und heute Morgen ging die erste Blüte auf.
+[normal voice][softly] Sie setzten sich rund um die Stadt. [nervous] Doch im Sitzen ließen sie die Sonne durch. [whispers] Und heute Morgen ging die erste Blüte auf.
 
-[serious] Ich holte tief Luft. [confused] Aber sie schauten gar nicht zu mir. Das haben sie nie. Sie haben die ganze Zeit über uns hinweggeschaut.
+[confused] Alle hoben den Finger. Aber keiner schaute zu uns. [whispers] Da drehten wir uns zum ersten Mal um.
 
-[whispers] Da drehten wir uns zum ersten Mal um. [shocked] Hinter den Bergen stand eine Tür offen. Und darin stand die Lehrerin.
+[shocked] Hinter den Bergen stand eine Tür offen. Und darin stand die Lehrerin.
 
-[ominous] Jetzt weiß ich, warum wir Langenflur heißen. Wir waren nie das Ziel. Wir sind nur der Flur.
+[ominous] Langenflur. Wir waren nie das Ziel. Wir sind nur der Flur.
 
 [giant woman voice][deep, kind, slowly] Nein. Ihr stört nicht. Kommt rein.
