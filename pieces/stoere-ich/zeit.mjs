@@ -1,0 +1,5 @@
+// node zeit.mjs t1,t2,… : milisegundos por fotograma en cada segundo (encuentra planos lentos)
+import { createRequire } from 'module'; import { serve } from './serve.mjs'; const { chromium } = createRequire(import.meta.url)('playwright');
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); await serve(p, process.cwd());
+await p.goto('http://pieza/index.html?ss=.5&ao=0&sm=2048'); await p.waitForFunction('window.__ready === true', null, { timeout: 100000 });
+for (const t of process.argv[2].split(',').map(Number)) console.log(t, await p.evaluate(t => { const a = performance.now(); window.renderAt(t); const c = document.createElement('canvas'); c.width = c.height = 2; c.getContext('2d').drawImage(document.querySelector('#stage canvas'), 0, 0, 2, 2); c.getContext('2d').getImageData(0, 0, 1, 1); return Math.round(performance.now() - a); }, t)); await br.close();

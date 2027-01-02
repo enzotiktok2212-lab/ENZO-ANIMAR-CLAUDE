@@ -33,7 +33,7 @@ const schau = (c, t) => () => zuBlick(c, t);
 const MOENCH = 0; const WT = (w, af) => wt(w, 1, af);
 // giro lento de la cámara alrededor de un punto: orbit(punto, radio, alto, ángulo0, ángulo1, k, fov)
 const orbit = (p, r, h, a0, a1, k, fov = 40, dy = 0) => { const a = lerp(a0, a1, k); cam([p.x + Math.sin(a) * r, p.y + h, p.z + Math.cos(a) * r], [p.x, p.y + dy, p.z], fov); };
-NULLF.push(() => { HASI.scale.setScalar(1); EBL.userData.setz(1); });
+NULLF.push(() => { for (const o of DINGE) o.rotation.order = 'XYZ'; HASI.scale.setScalar(1); EBL.userData.setz(1); BAUM.scale.set(1, 1, 1); BAUM.rotation.set(0, 0, 0); ZI_.hi.material.color.setHex(0xbcd8ee); });
 // luz cálida de cara para planos a contraluz
 const gesichtL = (x, y, z, i = 34, col = 0xffdcc0) => { FIXL = 2; lz(LAMP, col, i, [x, y, z], 22); };
 const passant = (L, i, o = {}) => { const c = NB[i % NB.length], v = o.v ?? 2.2; spiel(c, L.lt + 3, 'ruhe', { T: L.T, bahn: weg({ x: (o.x ?? 0) - Math.sin(o.ry ?? 0) * v * 3, z: (o.z ?? -20) - Math.cos(o.ry ?? 0) * v * 3, ry: o.ry ?? 0, v, a: .1, ph: i * .37 }) }); mimik(c, L.T, L.lt, 'ruhig'); return c; };

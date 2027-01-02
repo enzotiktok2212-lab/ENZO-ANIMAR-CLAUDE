@@ -854,6 +854,19 @@ LIB['sneeze'] = (lambda s, c: sneeze(s, c), 1.1)
 for _a, _b in [('chair_drag', 'chairs_scrape'), ('crowd_schreck_f', 'crowd_gasp'), ('feuer_an_f', 'fire_whoosh'), ('kuss_f', 'kiss_cheek'), ('noten', 'sparkle'), ('pfeifen_f', 'whistle_tune'), ('scream_crowd', 'crowd_scream'), ('splash_big_f', 'pool_splash'), ('splash_f', 'r_splash_03'), ('squirt_f', 'squirt'), ('welle_f', 'wave_big'), ('kiss_cheek', 'pop')]:
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 if 'kuss_f' not in LIB: LIB['kuss_f'] = LIB['pop']
+# ---------- «Störe ich»: banda, autobús, sirena de niebla, viento fuerte, puerta gigante ----------
+def _blech(f, d, s, hell=900): t = T(d); return norm(np.tanh(lp(saw(f, d) * .7 + saw(f * 1.004, d) * .5 + sine(f, d) * .6, hell + 1400 * np.exp(-t * 9)) * 1.6) * adsr(d, .03, .07))
+def _marsch(s, c, d=1.9): b = .218; mel = [349.2, 349.2, 440, 523.3, 440, 523.3, 698.5, 523.3]; return seq([(_blech(87.3 if i % 4 == 0 else 65.4, .2, s, 420), i * b) for i in range(0, 9, 2)] + [(_blech(f, .17, s, 1900) * .5, i * b) for i, f in enumerate(mel)] + [(impact(.25, 90, 46, .5, s + i) * .9, i * b) for i in range(0, 9, 2)] + [(bp(noise(.3, s + i), 4000, 11000) * np.exp(-T(.3) * 12) * .35, i * b) for i in range(1, 9, 2)], d)
+LIB['marsch'] = (_marsch, 1.1); LIB['tuba'] = (lambda s, c: seq([(_blech(58.3, .55, s, 460), 0)], .7), 1.1); LIB['cymbal'] = (lambda s, c: norm(bp(noise(1.1, s), 3500, 12000) * np.exp(-T(1.1) * 4)), .5)
+LIB['engine_cough'] = (lambda s, c: seq([(norm(lp(saw(glide(62, 40, .3), .3) + noise(.3, s + i) * .5, 500)) * adsr(.3, .01, .12) * (1 - i * .16), i * .3) for i in range(4)] + [(bp(noise(.9, s), 1500, 7000) * adsr(.9, .05, .7) * .4, 1.2)], 2.1), .8)
+LIB['seagull'] = (lambda s, c: norm(seq([(norm(saw(glide(1500, 900, .22), .22) * .5 + sine(glide(1500, 900, .22), .22)) * adsr(.22, .03, .1), i * .27) for i in range(3)], 1.0)), .35)
+LIB['foghorn'] = (lambda s, c: norm(lp(saw(73.4, 1.5) + saw(73.9, 1.5) + sine(110, 1.5) * .6, 380) * adsr(1.5, .18, .6)), .7)
+LIB['wind_strong'] = (lambda s, c: norm(svf_bp(noise(1.8, s), 380 + 420 * np.sin(np.pi * T(1.8) / 1.8), 1.6) * adsr(1.8, .25, .7)), .9)
+LIB['door_giant'] = (lambda s, c: seq([(impact(.9, 90, 30, 1.2, s), 0), (creak(1.5, 120, s) * .8, .1), (lp(noise(1.5, s), 160) * adsr(1.5, .3, .5) * .7, .1)], 1.8), 1.0)
+LIB['shout_echo'] = (lambda s, c: norm(seq([(bp(noise(.4, s + k), 400, 1600) * adsr(.4, .03, .3) * .5 ** k, .12 + k * .3) for k in range(4)], 1.5)), .35)
+for _a, _b in {'glas_kling': 'bell_tiny', 'seagull_': 'crow', 'kids': 'kids_playing', 'chair': 'wood_creak', 'climb': 'cloth', 'tile': 'footstep_stone', 'debris': 'rubble', 'falling': 'whistle_fall', 'schrei_fern': 'fall_scream', 'night': 'night_forest', 'water_pour': 'pour', 'cartoon_pop': 'pop', 'riese_gaehn': 'yawn_low', 'school_bell': 'clock_bell', 'church_bell': 'bells_church', 'hey': 'kid_call'}.items():
+    if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
+    elif _a not in LIB: print('sin sonido', _a, _b)
 
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB

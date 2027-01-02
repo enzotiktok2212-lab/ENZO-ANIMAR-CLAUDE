@@ -103,7 +103,7 @@ function caption(T) { let cur = null; for (const w of CAPS) { if (w.t <= T + .02
 // ---------- planos ----------
 const S = []; const shot = (t0, tr, zoom, fn, sfx = []) => S.push({ t0, tr, zoom, fn, sfx });
 //@@PLANOS@@
-S.sort((a, b) => a.t0 - b.t0); for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
+S.sort((a, b) => a.t0 - b.t0); { const t_ = S.map(s => s.tr); S.forEach((s, i) => { s.tr = t_[i + 1] ?? ''; }); } /* en esta pieza la transición de un plano es la de ENTRADA */ for (let i = 0; i < S.length; i++) S[i].t1 = i + 1 < S.length ? S[i + 1].t0 : TEST ? S[i].t0 + 2 : DUR;
 // ---------- transiciones: W/S barrido · Z zoom · R giro · F destello · I iris · H corazón · K nubes · T tela de pijama · O agua · X láminas · C golpe · B negro ----------
 const TRW = { D: 5, W: 4, S: 4, Z: 4, R: 5, F: 3, I: 5, H: 5, K: 6, T: 5, O: 6, X: 5, C: 4, B: 5, P: 6, L: 6, G: 6 }; const WOLK = []; for (let i = 0; i < 6; i++) { const im = new Image(); im.src = './himmel/puff' + i + '.webp'; await im.decode(); WOLK.push(im); }
 const CUES = []; const TRS = { D: ['whoosh_soft'], W: ['whoosh_soft', 'swipe', 'whoosh_down'], Z: ['swoosh_up', 'zoom_in', 'whoosh_up'], F: ['flash', 'click_set', 'sparkle'], S: ['swipe', 'tape', 'whoosh_soft'], R: ['whirl', 'clock_spin', 'whoosh'], I: ['iris_pop', 'pop', 'pling'], H: ['herz_auf'], K: ['wolke'], T: ['stoff_zug'], O: ['wasser_zug'], X: ['laden'], P: ['leaf_swirl', 'whoosh_soft'], L: ['fire_whoosh', 'whoosh'], G: ['fire_whoosh', 'sparkle'], C: ['thump', 'impact_soft', 'fist'], B: ['soft_air'] }; let lastTr = '';
