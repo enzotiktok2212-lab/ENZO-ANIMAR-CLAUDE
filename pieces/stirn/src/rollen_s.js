@@ -32,7 +32,7 @@ const meer = (c, w, h) => { c.fillStyle = '#9ccbe8'; c.fillRect(0, 0, w, h); for
 export function macheTill6(sc) { const p = stoff(0xffffff, 'jersey', { map: muster('jersey', meer), rep: .62 }), f = figur(sc, { seed: 2103, scale: .64, hs: 1.38, haut: THA, hautCss: '#f2c6a0', innen: 0xdf8f72, oben: p, unten: p, paspel: stoff(0xffffff), knopfM: lack(0xe8504a, .3), kragenM: stoff(0xffffff), schuh: ['haus', 0xfff4dc, 0xe8504a], gesicht: { ...TG, sommer: 9 }, pelo: ['5435023554', { scale: 1.1 }], kappe: null }); haarStil(f, TH, { spitze: 0x8a5a34, glanz: .9 }); f.oben = .42; return f; }
 export function macheBaby(sc) { const w = stoff(0xe2a52a, 'fleece', { fein: 1.4 }), f = figur(sc, { seed: 2105, scale: .5, hs: 1.55, haut: 0xf6cdae, hautCss: '#f6cdae', innen: 0xe89a82, oben: w, unten: w, paspel: w, kragen: 0, knopf: 0, tasche: 0, schuh: ['haus', 0xe2a52a, 0xfff0d0], gesicht: { ...TG, sommer: 3, braue: '#8a6040' }, pelo: null });
   { const hs = f.hs, m = stoff(0x6a4426, 'fleece'); for (let i = 0; i < 5; i++) { const a = -.5 + i * .25; rohr(f.head, [[a * .2, 1.27 * hs, .05], [a * .5, 1.42 * hs, .1], [a * .9 + .1, 1.44 * hs, .28]], .035 * hs, m, 8, 6); } } // arrullo: envuelve cuerpo y brazos
-  const B = G(f.brust, 0, -.35, 0); teil(B, 3.0, 3.6, 1.7, w, 0, -.35, .0, { r: .75, m: 4, falten: .05, fq: 3 }); for (let i = 0; i < 3; i++) { const q = teil(B, 3.1, .26, 1.84, stoff(0xfff0d0, 'samt'), 0, .55 - i * .95, 0, { r: .1, m: 5, falten: .03 }); q.rotation.z = (i % 2 ? 1 : -1) * .22; } teil(B, 1.9, .7, 1.5, w, 0, 1.55, -.05, { r: .3, m: 4, falten: .04 }); return f; }
+  const B = G(f.brust, 0, -.35, 0); teil(B, 3.0, 3.6, 1.7, w, 0, -.35, .0, { r: .75, m: 4, falten: .05, fq: 3 }); for (let i = 0; i < 3; i++) { const q = teil(B, 3.1, .26, 1.84, stoff(0xfff0d0, 'samt'), 0, .55 - i * .95, 0, { r: .1, m: 5, falten: .03 }); q.rotation.z = (i % 2 ? 1 : -1) * .22; } teil(B, 1.9, .7, 1.5, w, 0, 1.55, -.05, { r: .3, m: 4, falten: .04 }); for (const l of [f.lL, f.lR]) l.hp.visible = false; f.hips.children.forEach(o => { if (o.isMesh) o.visible = false; }); return f; }
 export function macheKruse(sc) { const mt = stoff(0x1f6a72, 'denim', { fein: 1.2 }), bl = stoff(0xffffff, 'jersey', { map: muster('jersey', MU.streif('#fff6e4', '#c8b490', 9)), rep: .6 }), ho = stoff(0x3e3428, 'denim');
   const f = figur(sc, { seed: 2111, scale: 1.04, hs: 1.06, haut: 0xe8b48e, hautCss: '#e8b48e', innen: 0xc8785c, oben: bl, unten: ho, paspel: bl, kragen: 0, knopf: 0, tasche: 0, schuh: ['schuh', 0x5a3620], gesicht: { iris: '#5a7a3a', braue: '#6a564a', wimpern: 1, lippen: '#c0605a', extra: c => { c.strokeStyle = 'rgba(140,76,54,.34)'; c.lineWidth = 5; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(512 + s * 236, 300); c.lineTo(512 + s * 272, 286); c.moveTo(512 + s * 238, 318); c.lineTo(512 + s * 276, 322); c.moveTo(512 + s * 108, 470); c.quadraticCurveTo(512 + s * 146, 500, 512 + s * 140, 556); c.stroke(); } } }, pelo: ['10981596225', { scale: 1.1 }], kappe: null }); haarStil(f, 0x7a6658, { spitze: 0xc8b8a8, glanz: .9 }); dutt(f, 0x8a7464, { band: 0xe8b23a, y: 1.30, z: -.42, s: 1.05 }); zeichen(f, 'welle'); brille(f, 0xc8923a);
   weste(f, mt, { rand: leder(0x6a4426) }); rock(f, mt, 1.35, { weit: .22, fa: 6, band: leder(0x6a4426) }); for (const A of [f.aL, f.aR]) { teil(A.sh, 1.1, .5, 1.14, leder(0x6a4426), 0, -.02, 0, { r: .2, m: 4 }); for (let i = 0; i < 3; i++) kugel(A.sh, .05, GOLD(), A.s * .5, .1 - i * .15, .35, 1, 1, 1, 8); teil(A.el, .6, .5, .12, leder(0x6a4426), 0, .02, -.48, { r: .05 }); }
@@ -71,17 +71,17 @@ export function macheGeneral(sc, i) { const [art, tc, fc, sca] = GENS[i], alt = 
 // ---------- los doce dioses ----------
 // [nombre, arte, mujer, piel, css, pelo, color de pelo, ropa, segunda, gema, metal, corona, aro, barba]
 const GO = [
-  ['Krieg', 'schwert', 0, 0xc07a54, '#c07a54', '3780589016', 0xa82418, 0x9a1a1c, 0x3a0e14, 0xff3a1a, 0, 'spitz', 0, 1],
+  ['Krieg', 'schwert', 0, 0xc07a54, '#c07a54', '5435023554', 0xa82418, 0x9a1a1c, 0x3a0e14, 0xff3a1a, 0, 'spitz', 0, 1],
   ['Sonne', 'sonne', 1, 0xb8744a, '#b8744a', '8169113830', 0xf0b83a, 0xfff2d8, 0xe89a1a, 0xffb01a, 0, 'strahl', 0, 0],
   ['Meer', 'welle', 0, 0xe0b090, '#e0b090', '10981596225', 0x2a6a8a, 0x1a6aa8, 0x8ae0e8, 0x2ac8ff, 1, 'welle', 1, 1],
   ['Wald', 'blatt', 1, 0x7a4a30, '#7a4a30', '4599157519', 0x3a5a24, 0x2f7a3a, 0xc8a050, 0x5aff6a, 0, 'blatt', 1, 0],
   ['Donner', 'blitz', 0, 0x5a3626, '#5a3626', '698784175', 0xe8e4f0, 0x5a3aa8, 0xf0d050, 0xc08aff, 0, 'zinne', 2, 1],
   ['Winter', 'flocke', 1, 0xf6dcd0, '#f6dcd0', '12340233084', 0xe4f0fa, 0xa8d8f0, 0xffffff, 0x8ae8ff, 1, 'strahl', 2, 0],
   ['Sterne', 'stern', 1, 0xd8a078, '#d8a078', '15896152563', 0x1c1a3a, 0x24285a, 0xffe08a, 0xffe27a, 1, 'spitz', 0, 0],
-  ['Feuer', 'flamme', 0, 0x9a5a3a, '#9a5a3a', '12254154663', 0xf06a1a, 0xd8501a, 0xffc83a, 0xff8a1a, 0, 'welle', 0, 0],
+  ['Feuer', 'flamme', 0, 0x9a5a3a, '#9a5a3a', '5435023554', 0xf06a1a, 0xd8501a, 0xffc83a, 0xff8a1a, 0, 'welle', 0, 0],
   ['Berg', 'berg', 0, 0xd0a080, '#d0a080', '10644617308', 0x6a5a4a, 0x7a6450, 0xb8a888, 0xe8a050, 0, 'zinne', 1, 1],
   ['Liebe', 'herz', 1, 0xf3c7a4, '#f3c7a4', '2283903158', 0xe87aa0, 0xe8588a, 0xfff0f4, 0xff5a9a, 0, 'blatt', 1, 0],
-  ['Hafen', 'anker', 0, 0x8a5a40, '#8a5a40', '5435023554', 0x3a3a44, 0x24406a, 0xd8d8e0, 0x4a8ad8, 1, 'spitz', 2, 0],
+  ['Hafen', 'anker', 0, 0x8a5a40, '#8a5a40', '12254154663', 0x3a3a44, 0x24406a, 0xd8d8e0, 0x4a8ad8, 1, 'spitz', 2, 0],
   ['Traum', 'auge', 1, 0xe8b894, '#e8b894', '9602709944', 0x3a8a80, 0x1f8a84, 0xe0c8f0, 0x5af0c0, 1, 'strahl', 2, 0]];
 export const GNAMEN = GO.map(g => g[0]);
 export function macheGott(sc, i) { const [n, zei, w, h, css, pe, hc, c1, c2, gem, sil, kr, au, ba] = GO[i], M = sil ? SILB() : GOLD(), M2 = sil ? lack(0x6a7a94, .35, .8) : lack(0x9a5a10, .35, .8), t = stoff(c1, 'samt'), t2 = stoff(c2, 'samt'), F = i < 6;

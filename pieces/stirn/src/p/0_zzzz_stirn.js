@@ -4,6 +4,7 @@ const NVI = 0xa45aff, NRO = 0xff3a2a, GOLDL = 0xffc860;
 // encuadre de la frente: caja pequeña alrededor de la marca
 const STIRN = (c, w = 1.5, h = 1.1, o = {}) => { const s = (c.spec.scale ?? 1) * c.hs, p = Q3(c, 0, 1.05 + (o.y ?? 0), .55); return { x: p.x, y: p.y - h * s / 2, z: p.z, w: w * s, h: h * s, d: .1 }; };
 // resplandor suave en pantalla alrededor de un punto 3D
+const BB = (w, h, dy = 0, c = ba) => { const p = Q3(c, 0, .68 + dy, .3); return { x: p.x, y: p.y - h / 2, z: p.z, w, h, d: .6 }; };
 const schimmer = (p, r, col, a) => { const q = proj(p); if (q[2] > 1 || a <= 0) return; FX2D.push(c => { c.save(); c.globalCompositeOperation = 'screen'; const g = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.4, `rgba(${col},${a * .35})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); c.restore(); }); };
 // viñeta que respira en los momentos de tensión
 const tens = (L, k = 1, col = '8,4,20', hz = 1.1) => angst(L, k, col, hz);
@@ -31,3 +32,7 @@ const gottK = (c, L, x, z, ry, t0 = -1, o = {}) => kniet2(c, x, z, ry, L, o.K ??
 // disposición de los doce en tres filas: el de la guerra al centro delante
 const RANG = [[0, 0], [-3.9, -.6], [3.9, -.6], [-7.6, -2.0], [7.6, -2.0], [-2.0, -4.2], [2.0, -4.2], [-5.9, -5.0], [5.9, -5.0], [-9.8, -5.6], [9.8, -5.6], [0, -8.0]];
 const zwoelf = (L, f) => GT.forEach((c, i) => f(c, RANG[i][0], RANG[i][1] + 2, i));
+// cara del rey: ojos encendidos de rojo
+const MACHT_ = { auf: .95, lu: .12, bh: -30, ba: 1.15, w: 84, c: .15, as: .25, rot: .2, gl: 1 };
+// pizarra de caballete con la primera frase
+const TAFEL = ding((() => { const g = G(null), h = farbe('holz', 0x9a6238, 1.2); for (const s of [-1, 1]) { K(g, .3, 6.8, .3, h, s * 2.35, 3.3, -.15, .05); } K(g, 5.2, .3, .5, h, 0, 1.75, .05, .05); K(g, 5.2, 4.2, .2, h, 0, 4.0, 0, .05); bild(g, 4.7, 3.7, 940, 740, (c, w, h_) => { c.fillStyle = '#24463a'; c.fillRect(0, 0, w, h_); const r = RNG(4); r(); for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(230,240,230,${r() * .05})`; c.save(); c.translate(r() * w, r() * h_); c.rotate(r() * 3); c.fillRect(-120, -16, 240, 32); c.restore(); } c.fillStyle = '#f6f4e6'; c.textAlign = 'center'; c.font = '400 92px Chewy'; ['Das Zeichen auf', 'deiner Stirn verrät,', 'wem du gehorchst.'].forEach((t, i) => c.fillText(t, w / 2, 200 + i * 118)); c.strokeStyle = '#ffd24a'; c.lineWidth = 9; c.beginPath(); c.moveTo(150, 486); c.quadraticCurveTo(w / 2, 520, w - 150, 480); c.stroke(); ['sonne', 'welle', 'flamme', 'stern', 'blatt'].forEach((a, i) => { c.drawImage(ZE.zTex(a).image, w / 2 + (i - 2) * 140 - 52, 560, 104, 104); }); }, 0, 4.0, .12); g.name = 'Tafel'; return g; })());
