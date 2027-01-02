@@ -32,6 +32,15 @@ Antes de repartir el render, saca 3 fotogramas por plano **con AO y a tamaño co
 - Un brazo, un cartel o unas gotas delante de la cara. Dos personajes que se atraviesan.
 - Cartel cortado por su marco: míralo a tamaño real.
 - Las poses `mund` y `backen` de frente y desde abajo pueden parecer un gesto obsceno (un dedo suelto junto a la cara): usa puños al pecho.
+- Una mano abierta vista de canto parece un solo dedo: en `jubel` la palma gira hacia delante (`wLy`/`wRy` en `leben.js` de `knochen`) y `backen` va con puños.
 - Un objeto suelto que parece otra cosa (una mano gigante sin brazo parece un tercer brazo).
 - Líquidos o vaho junto a la boca, o de color crema: hazlos azulados y a un lado.
 - Halos y carteles que miran a la cámara: oriéntalos **después** de colocar la cámara; si no, saltan en el render repartido.
+
+## Lecciones de `knochen`/`vertebra` (1-1-2027)
+- **Efectos de cine** en `pieces/knochen/src/p/0_zy_kino.js`: `tensao` (viñeta que respira, frío, latido), `impacto` (destello, onda, aberración), `haces`, `flare`, `memoria`. Solo en los planos que lo piden.
+- Todo interior de día necesita `sh(...)`: sin él, el sol hereda la posición del plano anterior y la luz cambia entre trozos del render.
+- Un hueso del cuerpo no puede parecer el de un perro: aquí es una vértebra.
+- Un número en la pantalla gigante se tapa fácil con el personaje: cámara a la altura de la cabeza y el número encima.
+- `rahm` no evita muebles: revisa 3 momentos de cada plano con mesa, frutero o banco de trabajo cerca.
+- Antes de renderizar, mira si ya existen ramas `claude/<pieza>-render-*` de otro vídeo con el mismo nombre; si las hay, cambia `nombre` en `pieza.json`.
