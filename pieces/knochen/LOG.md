@@ -29,3 +29,8 @@
 
 ## Fallo que conviene recordar
 - Interiores de día sin `sh()`: el sol se quedaba donde lo dejó el plano anterior y el suelo cambiaba de luz entre trozos del render. Ahora `sala`, `gar` y `casa` lo fijan. `diforden.mjs a-i-b` enseña qué piezas cambian.
+
+## Control final (2-1-2027)
+- Render completo (9719 fotogramas) con 7 sesiones hijas y esta máquina. Rehechos 23 tramos: manos de canto que parecían un dedo, y 5 encuadres (53,0 · 83,1 · 84,7 · 105,0 · 107,1 s).
+- `fallos.py` y `saltos.py`: solo destellos, barridos y fundidos previstos.
+- Montaje con `./finish.sh 20`.
