@@ -855,6 +855,100 @@ for _a, _b in [('chair_drag', 'chairs_scrape'), ('crowd_schreck_f', 'crowd_gasp'
     if _a not in LIB and _b in LIB: LIB[_a] = LIB[_b]
 if 'kuss_f' not in LIB: LIB['kuss_f'] = LIB['pop']
 
+# --- CABO: cada espada con su propio timbre al aparecer (_in), al cortar (_sw) y al golpear (_hit) ---
+def _rg(s): return np.random.default_rng(s)
+def _sw(d, pk=.45, a=1.6): u = T(d) / d; return np.where(u < pk, (u / pk) ** a, np.clip((1 - u) / (1 - pk), 0, 1) ** 1.3)   # crece, pasa por la cámara y se va
+def _crep(d, n, s, lo=900, hi=7000, pico=None):   # chasquidos irregulares de fuego/electricidad
+    r = _rg(s); y = np.zeros(int(d * SR))
+    for k in range(n):
+        q = r.uniform(.004, .022); b = bp(noise(q, s + k), lo, hi) * np.exp(-T(q) / q * 5) * r.uniform(.25, 1) ** 2; at(y, b, (r.beta(*pico) if pico else r.uniform()) * max(.01, d - q))
+    return y
+def _bol(d, n, s, f0=260, f1=1100, sube=1.9):   # burbujas: senos cortos que suben
+    r = _rg(s); y = np.zeros(int(d * SR))
+    for k in range(n): q = r.uniform(.03, .09); f = r.uniform(f0, f1); at(y, sine(glide(f, f * sube, q), q) * np.sin(np.pi * T(q) / q) ** .7 * r.uniform(.3, 1), r.uniform() * max(.01, d - q))
+    return y
+def _cris(d, n, s, f0=2200, f1=7200, dec=9, pico=None):   # cristal: parciales inarmónicos
+    r = _rg(s); y = np.zeros(int(d * SR))
+    for k in range(n):
+        q = min(d, r.uniform(.15, .6)); f = r.uniform(f0, f1); t = T(q); at(y, (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 1.506 * t) + .3 * np.sin(2 * np.pi * f * 2.31 * t)) * np.exp(-t * dec) * r.uniform(.3, 1), (r.beta(*pico) if pico else r.uniform()) * max(.01, d - q))
+    return y
+def _rug(d, s, fc, am=17, pr=.5): t = T(d); w = lp(noise(d, s + 9), am) ; w = w / (np.abs(w).max() + 1e-9); return lp(noise(d, s), fc) * (1 - pr + pr * (.5 + w))
+def _res(x, d=.5, s=3, k=.28): r = np.exp(-T(d) * 7) * noise(d, s); r = lp(r, 3800); n = len(x) + len(r); m = 1 << int(np.ceil(np.log2(n))); y = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(r, m), m)[:n]; return norm(pad(norm(x), n / SR)[:n] + k * norm(y))   # cola de sala
+def fogo_in(s, c): d = 1.15; t = T(d); e = np.minimum(1, t / .05) * np.exp(-t * 2.6); return norm(_rug(d, s, 260 + 1900 * np.exp(-t * 5), 22, .6) * e * 1.3 + sine(glide(70, 42, d), d) * np.exp(-t * 6) * .5 + _crep(d, 42, s, pico=(1.3, 2.4)) * .5)
+def fogo_sw(s, c): d = .62; e = _sw(d); u = T(d) / d; return norm(_rug(d, s, 350 + 2400 * np.sin(np.pi * u) ** 2, 30, .75) * e * 1.5 + svf_bp(noise(d, s + 2), 500 + 1500 * np.sin(np.pi * u), 1.1) * e * .5 + _crep(d, 20, s, pico=(3, 2)) * .45)
+def fogo_hit(s, c): d = 1.0; t = T(d); return norm(pad(impact(.5, 130, 42, 1, s), d) * .9 + _rug(d, s, 400 + 3200 * np.exp(-t * 7), 26, .6) * np.exp(-t * 4.5) * 1.2 + _crep(d, 54, s, pico=(1.1, 2.6)) * .6)
+def fogo_loop(s, c): d = 1.5; t = T(d); return norm((_rug(d, s, 620, 9, .7) + _crep(d, 34, s) * .5) * np.minimum(1, t / .12) * np.clip((d - t) / .5, 0, 1))
+def agua_in(s, c): d = 1.1; t = T(d); u = t / d; return norm(bp(noise(d, s), 500, 5200) * np.minimum(1, t / .03) * np.exp(-t * 4) * .8 + _bol(d, 46, s, 240, 900) * .55 * np.exp(-t * 1.4) + svf_bp(noise(d, s + 1), 300 + 1900 * u ** .6, 3) * np.sin(np.pi * u) * .5)
+def agua_sw(s, c): d = .7; e = _sw(d, .42); u = T(d) / d; return norm(svf_bp(noise(d, s), 700 + 1700 * np.sin(np.pi * u), 1.6) * e + _bol(d, 30, s, 380, 1500) * e * .6 + hp(noise(d, s + 2), 4200) * e ** 2 * .18)
+def agua_hit(s, c): d = 1.0; t = T(d); return norm(bp(noise(d, s), 350, 6500) * np.exp(-t * 6) + _bol(d, 40, s, 300, 1300) * np.exp(-t * 2.5) * .6 + sine(glide(140, 60, d), d) * np.exp(-t * 12) * .6)
+def agua_cae(s, c): d = 1.5; t = T(d); return norm(bp(noise(d, s), 500, 3800) * np.minimum(1, t / .5) * np.clip((d - t) / .8, 0, 1) * .45 + pad(np.pad(agua_hit(s + 4, c), (int(.45 * SR), 0)), d)[:len(t)] * .9 + _bol(d, 30, s, 500, 1700, 1.5) * .3)
+def gelo_in(s, c): d = 1.2; t = T(d); return norm(_crep(d, 26, s, 1800, 9000, (1.2, 2.2)) * .9 + _cris(d, 26, s, pico=(1.3, 1.8)) * .5 + hp(noise(d, s), 5200) * np.sin(np.pi * t / d) ** 2 * .22)
+def gelo_sw(s, c): d = .6; e = _sw(d); u = T(d) / d; return norm(svf_bp(noise(d, s), 2200 + 3600 * np.sin(np.pi * u), 2.2) * e + _cris(d, 12, s, 3200, 8000, 11) * .35)
+def gelo_hit(s, c): d = 1.0; t = T(d); return norm(pad(impact(.25, 220, 90, 1, s), d) * .5 + _cris(d, 40, s, 1800, 8800, 12, (1, 3.6)) * .7 + bp(noise(d, s), 2500, 9000) * np.exp(-t * 14))
+def vento_in(s, c): d = 1.2; u = T(d) / d; f = 380 + 900 * u + 120 * np.sin(2 * np.pi * 5 * T(d)); return norm((svf_bp(noise(d, s), f, 7) + .6 * svf_bp(noise(d, s + 1), f * 1.5, 9) + .5 * lp(noise(d, s + 2), 700)) * np.sin(np.pi * u) ** .8)
+def vento_sw(s, c): d = .75; e = _sw(d, .4); u = T(d) / d; f = 600 + 1700 * np.sin(np.pi * u); return norm((svf_bp(noise(d, s), f, 5) + .7 * svf_bp(noise(d, s + 1), f * 1.34, 8) + .8 * lp(noise(d, s + 3), 900)) * e)
+def neve_in(s, c): d = 1.0; u = T(d) / d; return norm(bp(noise(d, s), 1800, 7000) * np.sin(np.pi * u) ** 1.4 * .6 + _cris(d, 14, s, 2600, 5200, 6) * .28 + _crep(d, 26, s, 700, 2600) * .2)
+def neve_sw(s, c): d = .7; e = _sw(d); return norm(bp(noise(d, s), 900, 4200) * e + _crep(d, 40, s, 800, 3000, (3, 3)) * .5 + _cris(d, 8, s, 3000, 6000, 7) * .2)
+def feijao_in(s, c): d = .9; t = T(d); return norm(_bol(d, 26, s, 90, 320, 1.7) * 1.1 + _rug(d, s, 420, 24, .9) * np.exp(-t * 4) + _bol(d, 8, s + 2, 300, 600) * .4)
+def feijao_mole(s, c): d = .8; t = T(d); f = 260 * np.exp(-t * 1.9) + 30 * np.sin(2 * np.pi * 9 * t); return norm(sine(f, d) * np.clip(t / .03, 0, 1) * np.exp(-t * 2.2) + .5 * sine(f * 2.02, d) * np.exp(-t * 4) + _bol(d, 9, s, 120, 300) * .35)
+def feijao_hit(s, c): d = 1.1; t = T(d); return norm(pad(impact(.3, 170, 60, .8, s), d) * .7 + lp(noise(d, s), 1300) * np.exp(-t * 15) * 1.6 + _bol(d, 34, s, 110, 480, 1.5) * np.exp(-t * 2) * .9)
+def _arco(d, s, f=96): t = T(d); r = _rg(s); g = np.repeat(r.choice([0, .25, 1, .7], int(d * 46) + 2, p=[.2, .25, .35, .2]), int(SR / 46) + 1)[:len(t)]; return np.tanh(saw(f + 9 * lp(noise(d, s), 20), d) * 2.5) * (.35 + .65 * g)   # arco eléctrico
+def raio_in(s, c): d = 1.7; t = T(d); return norm(hp(noise(d, s), 1200) * np.exp(-t * 26) * 1.6 + bp(_arco(d, s), 300, 6500) * np.exp(-t * 2.6) * .55 + lp(noise(d, s + 1), 170 + 900 * np.exp(-t * 6)) * np.exp(-t * 2.0) * 2.2 + sine(glide(64, 30, d), d) * np.exp(-t * 2.4) * .8)
+def raio_loop(s, c): d = .95; t = T(d); return norm(bp(_arco(d, s, 110), 400, 7000) * np.sin(np.pi * t / d) ** .6 + _crep(d, 46, s, 2500, 9500) * .6)
+def raio_sw(s, c): d = .6; e = _sw(d); u = T(d) / d; return norm(bp(_arco(d, s, 90 + 60 * 1), 250, 7000) * e + svf_bp(noise(d, s), 900 + 3500 * np.sin(np.pi * u), 1.3) * e * .9 + _crep(d, 26, s, 2500, 9500, (3, 2)) * .5)
+def raio_hit(s, c): return norm(raio_in(s + 7, c) + pad(impact(.8, 110, 34, 1, s), 1.7) * .8)
+def lenda_in(s, c): d = 1.7; t = T(d); y = sum(np.sin(2 * np.pi * f * t + k) * np.clip((t - k * .07) / .12, 0, 1) * np.exp(-t * (1.5 + k * .2)) / (1 + k * .35) for k, f in enumerate([392, 587.3, 784, 987.8, 1174.7, 1568, 2349.3])); return norm(y + _cris(d, 16, s, 3100, 7800, 6, (1.4, 2)) * .25)
+def lenda_sw(s, c): d = .75; e = _sw(d, .4); u = T(d) / d; t = T(d); return norm(svf_bp(noise(d, s), 1100 + 2600 * np.sin(np.pi * u), 2) * e + sum(np.sin(2 * np.pi * f * t) for f in (784, 1174.7, 1568)) * e * np.exp(-t * 2) * .22 + _cris(d, 8, s, 3000, 7000, 8) * .2)
+def lava_in(s, c): d = 1.7; t = T(d); return norm(sine(46 + 10 * np.exp(-t * 3), d) * np.exp(-t * 1.6) + pad(fogo_in(s, c), d) * .7 + _bol(d, 18, s, 60, 190, 1.6) * .8 + _rug(d, s, 320, 12, .8) * np.exp(-t * 1.3) * .8)
+def lava_sw(s, c): d = .85; e = _sw(d, .42); return norm(_rug(d, s, 900, 22, .8) * e * 1.4 + sine(glide(90, 48, d), d) * e * .6 + _bol(d, 12, s, 70, 220) * e * .6 + _crep(d, 16, s) * .3)
+def lava(s, c): d = 1.9; t = T(d); return norm((_rug(d, s, 260, 5, .7) + _bol(d, 22, s, 55, 170, 1.5) * .9) * np.minimum(1, t / .2) * np.clip((d - t) / .5, 0, 1))
+def aco_puxa(s, c): d = .75; t = T(d); u = t / d; r = svf_bp(noise(d, s), 2600 + 3000 * u, 6) * np.clip(t / .02, 0, 1) * np.clip((.34 - t) / .06, 0, 1); q = np.clip(t - .28, 0, None); g = sum(np.sin(2 * np.pi * f * q) / (1 + k * .5) for k, f in enumerate([2093, 3322, 4870, 6420])) * np.exp(-q * 7) * (t > .28); return norm(r + g * .55)
+def lamina(s, c): d = 1.0; t = T(d); g = sum(np.sin(2 * np.pi * f * t) / (1 + k * .5) for k, f in enumerate([1480, 2350, 3770, 5210])) * np.exp(-t * 3.4) * np.clip(t / .05, 0, 1); return norm(g + svf_bp(noise(d, s), 3000 + 2500 * t, 8) * np.sin(np.pi * t / d) ** 2 * .5)
+def pedra_range(s, c): d = .8; t = T(d); w = (.5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(24 + 10 * lp(noise(d, s + 1), 8)) / SR))); return norm(_rug(d, s, 900, 40, .9) * (.35 + .65 * w) * np.sin(np.pi * t / d) ** .6 + _crep(d, 20, s, 400, 2500) * .4)
+def racha(s, c): d = 1.3; t = T(d); return norm(pad(impact(.7, 95, 32, 1, s), d) + _crep(d, 46, s, 250, 3200, (1, 2.4)) * 1.6 + lp(noise(d, s), 380) * np.exp(-t * 3) * 1.3)
+def puxa_grave(s, c): d = 1.1; t = T(d); u = t / d; return norm(np.tanh(sine(glide(118, 36, d, .6), d) * 2.2) * np.sin(np.pi * u) ** .5 + _rug(d, s, 300, 30, .7) * u ** 1.5 * np.clip((1 - u) / .1, 0, 1) * 1.2)
+def suga(s, c): d = .95; u = T(d) / d; return norm(svf_bp(noise(d, s), 250 + 3600 * u ** 2.2, 2.4) * u ** 1.8 * np.clip((1 - u) / .03, 0, 1) + _bol(d, 30, s, 80, 400, 2.4) * u * .6 + sine(glide(60, 320, d, 2.2), d) * u ** 2 * .4)
+def rasga(s, c): d = 1.5; t = T(d); u = t / d; return norm(svf_bp(noise(d, s), 5200 - 4300 * u ** .6, 1.4) * np.exp(-t * 1.5) * (.5 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(140 - 90 * u) / SR))) + lp(noise(d, s + 1), 200) * np.sin(np.pi * u) * 2.4 + _crep(d, 50, s, 1500, 9000, (1.2, 2)) * .6)
+def queda(s, c): d = 1.6; t = T(d); u = t / d; return norm((svf_bp(noise(d, s), 1500 - 800 * u + 260 * np.sin(2 * np.pi * 3.1 * t), 1.6) + .8 * lp(noise(d, s + 1), 420)) * np.sin(np.pi * u) ** .5)
+def respira(s, c): d = 2.0; t = T(d); u = t / d; return norm(lp(noise(d, s), 260 + 520 * np.sin(np.pi * u) ** 2) * np.sin(np.pi * u) ** 1.5 * (1 + .25 * np.sin(2 * np.pi * 21 * t)) + sine(41, d) * np.sin(np.pi * u) ** 2 * .3)
+def voz_grave(s, c): d = 1.5; t = T(d); return norm(lp(np.tanh(saw(52 + 2.5 * np.sin(2 * np.pi * 5 * t), d) * 1.6), 420) * np.sin(np.pi * t / d) ** .7 * (1 + .3 * np.sin(2 * np.pi * 27 * t)) + lp(noise(d, s), 300) * np.sin(np.pi * t / d))
+def ressoa(s, c): d = 1.6; t = T(d); return norm(sum(np.sin(2 * np.pi * f * (1 + .004 * np.sin(2 * np.pi * 5.5 * t)) * t) for f in (220, 331, 523.3, 788)) * np.sin(np.pi * t / d) ** 1.3)
+def olhos(s, c): d = 1.3; t = T(d); return norm(pad(pedra_range(s, c), d) * .9 + pad(impact(1.2, 62, 26, .4, s), d) * .9)
+def ossos(s, c): d = .95; r = _rg(s); y = np.zeros(int(d * SR)); [at(y, sine(r.uniform(480, 1500), .06) * np.exp(-T(.06) * r.uniform(60, 110)) * r.uniform(.4, 1) + bp(noise(.06, s + k), 900, 4000) * np.exp(-T(.06) * 130) * .5, r.uniform(0, d - .08)) for k in range(20)]; return _res(y, .4, s)
+def morcegos(s, c): d = 1.2; r = _rg(s); t = T(d); y = np.zeros(len(t)); [at(y, sine(glide(r.uniform(5200, 7600), r.uniform(3600, 4800), .07), .07) * np.sin(np.pi * T(.07) / .07) * r.uniform(.15, .4), r.uniform(0, d - .1)) for k in range(16)]; [at(y, bp(noise(.055, s + k), 250, 1700) * np.sin(np.pi * T(.055) / .055) * r.uniform(.5, 1), k * .035) for k in range(33)]; return norm(y * np.sin(np.pi * t / d) ** .5)
+def gigante(s, c): d = 1.8; t = T(d); f = 62 + 26 * np.sin(np.pi * t / d) + 5 * lp(noise(d, s + 2), 14) * 30; x = np.tanh(saw(f, d) * 2 + saw(f * 1.49, d)); return norm((lp(x, 900) + .6 * svf_bp(x, 520 + 260 * np.sin(np.pi * t / d), 3) + lp(noise(d, s), 600) * .8) * np.clip(t / .12, 0, 1) * np.clip((d - t) / .7, 0, 1))
+def trovao(s, c): d = 2.4; t = T(d); w = 1 + .7 * lp(noise(d, s + 5), 7) * 40; return norm(lp(noise(d, s), 150 + 900 * np.exp(-t * 5)) * np.exp(-t * 1.5) * np.clip(t / .01, 0, 1) * np.clip(w, .2, 2.2))
+def trovao_p(s, c): d = 2.0; t = T(d); return norm(hp(noise(d, s + 1), 900) * np.exp(-t * 20) * .6 + trovao(s, c)[:len(t)] * np.clip((d - t) / .3, 0, 1))
+def chuva(s, c): d = 1.7; t = T(d); return norm((bp(noise(d, s), 1200, 8500) * .5 + bp(noise(d, s + 1), 300, 1100) * .3 + _crep(d, 110, s, 1200, 5000) * .6) * np.clip(t / .2, 0, 1) * np.clip((d - t) / .6, 0, 1))
+def chuva_dentro(s, c): return norm(lp(chuva(s, c), 900))
+def vela(s, c): d = .7; t = T(d); return norm(bp(noise(d, s), 700, 6000) * np.clip(t / .01, 0, 1) * np.exp(-t * 11) + _rug(d, s, 500, 18, .8) * np.exp(-t * 5) * .6 + _crep(d, 7, s) * .4)
+def velas15(s, c): y = np.zeros(int(1.5 * SR)); [at(y, vela(s + k, c) * .6 + _cris(.7, 1, s + k, 900 + 130 * k, 905 + 130 * k, 7) * .35, k * .05) for k in range(15)]; return norm(y)
+def sopro(s, c): d = .55; t = T(d); return norm(bp(noise(d, s), 500, 3800) * np.sin(np.pi * t / d) ** .8)
+def motor(s, c): d = 1.6; t = T(d); f = 31 + 1.2 * np.sin(2 * np.pi * 3.3 * t); p = (np.cumsum(f) / SR) % 1; y = np.exp(-p * 9) * (1 + .35 * (np.floor(np.cumsum(f) / SR) % 4 == 0)); return norm((lp(y - y.mean(), 900) + bp(noise(d, s), 300, 2600) * np.exp(-p * 7) * .5) * np.clip(t / .1, 0, 1) * np.clip((d - t) / .4, 0, 1))
+def samba(s, c):   # surdo, caixa, agogó: un compás de batucada
+    y = np.zeros(int(1.9 * SR)); q = .113
+    for k in range(16):
+        if k % 8 in (4, 7): at(y, sine(glide(92, 58, .32), .32) * np.exp(-T(.32) * 9), k * q)
+        at(y, bp(noise(.07, s + k), 1600, 7500) * np.exp(-T(.07) * (34 if k % 4 in (0, 3) else 62)) * (.5 if k % 4 in (0, 3) else .22), k * q)
+        if k in (0, 3, 6, 8, 10, 13): f = 880 if k in (0, 3, 10) else 1175; at(y, (sine(f, .14) + .5 * sine(f * 2.7, .14)) * np.exp(-T(.14) * 26) * .32, k * q)
+    return norm(y)
+def sino_escola(s, c): d = 1.0; t = T(d); return norm(sum(np.sin(2 * np.pi * f * t) for f in (1860, 2790, 4120)) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 19 * t))) * np.clip((d - t) / .4, 0, 1))
+def microfonia(s, c): d = .6; t = T(d); return norm(np.sin(2 * np.pi * (1650 + 260 * np.clip(t / .3, 0, 1)) * t) * np.sin(np.pi * t / d) ** 2)
+def _palma(s): d = .12; return bp(noise(d, s), 700, 3600) * np.exp(-T(d) * 46)
+def palma_lenta(s, c): return _res(seq([(_palma(s + k), .05 + k * .42) for k in range(2)], .9), .45, s, .35)
+def palmas(s, c): r = _rg(s); y = np.zeros(int(1.3 * SR)); [at(y, _palma(s + k) * r.uniform(.4, 1), (k // 3) * .28 + r.uniform(0, .03)) for k in range(12)]; return _res(y, .4, s)
+def moedas(s, c): return norm(_cris(.9, 26, s, 2400, 6400, 16))
+def grilos(s, c): d = 1.7; t = T(d); return norm(sum(np.sin(2 * np.pi * f * t) * np.clip(np.sin(2 * np.pi * 27 * t), 0, 1) * (np.sin(2 * np.pi * v * t + v) > .1) for f, v in ((4300, 1.9), (3900, 1.4))) * np.sin(np.pi * t / d) ** .5)
+def feixe(s, c): d = 1.4; t = T(d); u = t / d; return norm(sum(np.sin(2 * np.pi * f * t) for f in (196, 293.7, 392, 587.3)) * np.sin(np.pi * u) * .3 + svf_bp(noise(d, s), 700 + 3200 * u, 4) * np.sin(np.pi * u) ** 2 + _cris(d, 12, s, 2800, 6400, 5) * .2)
+def steps_cave(s, c): y = np.zeros(int(1.5 * SR)); [at(y, impact(.16, 150, 70, 1.2, s + k) * .9, k * .36) for k in range(4)]; return _res(y, .9, s, .5)
+def d_triste(s, c): d = 1.6; t = T(d); return norm(lp(sum(saw(f * (1 + .004 * np.sin(2 * np.pi * 5 * t)), d) for f in (220, 261.6, 329.6)), 1100) * np.sin(np.pi * t / d) ** 1.2)
+def coruja(s, c): d = .9; t = T(d); return _res(seq([(sine(glide(420, 380, .16), .16) * np.sin(np.pi * T(.16) / .16), 0), (sine(glide(430, 350, .42), .42) * np.sin(np.pi * T(.42) / .42), .28)], d), .7, s, .4)
+for _n, _v in dict(fogo_in=.85, fogo_sw=.8, fogo_hit=.9, fogo_loop=.42, agua_in=.85, agua_sw=.8, agua_hit=.8, agua_cae=.75, gelo_in=.7, gelo_sw=.65, gelo_hit=.75, vento_in=.6, vento_sw=.8, neve_in=.55, neve_sw=.65, feijao_in=.8, feijao_mole=.6, feijao_hit=.95,
+                   raio_in=1.0, raio_loop=.45, raio_sw=.85, raio_hit=.95, lenda_in=.6, lenda_sw=.7, lava_in=1.0, lava_sw=.9, lava=.55, aco_puxa=.75, lamina=.55, pedra_range=.55, racha=.95, puxa_grave=.9, suga=.85, rasga=.95, queda=.6, respira=.7, voz_grave=.5, ressoa=.4,
+                   olhos=.95, ossos=.65, morcegos=.6, gigante=.85, trovao=.7, trovao_p=.9, chuva=.22, chuva_dentro=.3, vela=.5, velas15=.6, sopro=.5, motor=.6, samba=.6, sino_escola=.3, microfonia=.2, palma_lenta=.6, palmas=.5, moedas=.4, grilos=.12, feixe=.5, steps_cave=.5, d_triste=.4, coruja=.35).items(): LIB[_n] = (globals()[_n], _v)
+for _a, _b in [('bell_soft', 'chime_soft'), ('bocejo', 'bostezo'), ('creak_s', 'creak'), ('d_rasp', 'metal_scrape' if 'metal_scrape' in LIB else 'record_scratch'), ('scream_b', 'fall_scream'), ('shout_kid', 'kid_shout'), ('tada', 'fanfare')]:
+    LIB[_a] = LIB[_b] if _b in LIB else LIB['whoosh']
+
 if __name__ == '__main__':
     import os; from drama import DRAMA, AMB
     cues_f, voice_f, music_f, out_f = sys.argv[1:5]; from pieza import DUR; B = out_f.replace('.wav', '')

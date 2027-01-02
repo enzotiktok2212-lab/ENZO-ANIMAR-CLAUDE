@@ -36,7 +36,7 @@
 
 [normal voice] [tense] Der Drache riss das Maul auf.
 
-[serious] Ich wusste, was passiert, wenn ich meine Kräfte benutze. [softly] Aber ich wusste auch, was mit ihr passiert, wenn nicht.
+[serious] Ich wusste, was passiert, wenn ich meine Kräfte benutze. [softly] Aber ich wusste auch, was mit ihr passiert.
 
 [calm] Also klopfte ich ihr zweimal auf die Schulter. [confident] „Rutschen Sie mal, Frau Kruse.“
 
