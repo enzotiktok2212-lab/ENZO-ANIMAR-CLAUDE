@@ -80,3 +80,7 @@ El usuario rechazó «MIT 18 LEUCHTET» en azul + «DEIN GEHEIMNIS!» en amarill
 - El usuario preguntó si las portadas eran buenas y no lo eran: dos muñecos mirando a cámara con «ER: 60 SCHWERTER / ICH: 1 SPLITTER!» no explican nada. Júzgalas así antes de entregarlas.
 - Rechazó una mano gigante saliendo del portón: de frente y en escorzo parece un montón de piedras. **Una cara se entiende; una mano o un brazo suelto, no.** Se puso solo la cabeza del gigante (`KO.hals` colgado de `scene`) sobre el azul del portal. También rechazó «TOR AM HIMMEL: EINER MUSS REIN!» (Anton, blanco + amarillo).
 - Hecho (falta saber si le gustan): «ICH MUSS DA REIN!» (`Lilita`, blanco + lima) y «100 RIESEN GEGEN MICH!» (`Titan`, blanco + turquesa), título abajo, bajo los pies.
+
+## Aprendido en `cabo` (1-1-2027; falta la opinión del usuario)
+- Las hojas que brillan (fuego, rayo, hielo) se pierden sobre una fachada clara de día: escena de noche con luz de relleno cálida, y las hojas mandan.
+- La misma idea contada de dos maneras: el que tiene menos que los demás («MINHA ESPADA VEIO SÓ O CABO!», texto arriba, Lucky, blanco + oro) y el poder que eso esconde («ESTE CABO VIRA QUALQUER ESPADA!», abanico de 7 espadas, texto abajo, Passion, blanco + cian).

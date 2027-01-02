@@ -192,3 +192,12 @@ Un módulo `src/<mundo>.js` con `export function baue<Mundo>(sc) { const g = G(s
 - Si un plano apaga un objeto (`visible = false`), vuelve a encenderlo en su función de puesta a cero o seguirá apagado el resto del vídeo.
 - `cover.mjs` no carga los `src/p/*.js` de los planos: los ayudantes que use una portada se definen en `z_cover.js`.
 - **Antes del render, `node sprung.mjs .3`** (7 s, no dibuja): lista las manos, cabezas y cuerpos que saltan de un fotograma al siguiente. Causa típica: `greif` que se enciende de golpe; usa `k: easeInOut(clamp((u - t0 + .13) / .13))` o `lerp` entre los dos objetivos. `feder` (los cambios de pose) ya arranca suave.
+
+## Lecciones de `cabo` (1-1-2027)
+- **Módulos nuevos** en `motor/modulos/cabo/`: `espada.js` (nueve hojas con partículas, luz, estela y estallido propios), `orte*.js` (plaza colonial, masmorra, lava, pozo, trío eléctrico…), `p/0_zz_esp.js` y `p/0_zzz_cena.js` (golpes con anticipación, impacto y rebote).
+- **Manos fluidas**: el agarre a dos manos (`beid`) es un peso de 0 a 1, no un sí/no. Se entra y se sale en unos 0,13 s.
+- **`node errores.mjs`** ejecuta todas las tomas sin dibujar (7 s) y dice cuál falla: pásalo después de cada cambio.
+- **Mancha blanca en una cara** = una lámpara puntual a menos de 2 unidades. `ruaO` deja `LAMP` en (0, 3,6, 4): si alguien pasa por ahí, recolócala detrás de él con `lz(LAMP, …)` después de `ruaO`. Las vistas previas pequeñas no lo enseñan; los fotogramas finales sí.
+- **Texto dentro del decorado** (pasteles, pancartas, pantallas): comprueba que el subtítulo no le cae encima durante todo el movimiento de cámara, no solo al principio.
+- **Memoria**: con 15 GB caben 4 navegadores de render a la vez. Con 8, el sistema mata alguno y faltan fotogramas (`nach.sh` lo dice: «faltan N»).
+- Si las sesiones hijas no arrancan por el límite de máquinas, la máquina local avanza desde el final de cada tramo hacia atrás hasta encontrarse con ellas.

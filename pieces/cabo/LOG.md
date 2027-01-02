@@ -1,6 +1,6 @@
 # cabo — LOG
 
-- [x] Análisis [x] Guion v1 [x] Aprobación y voz (la grabó el usuario con el guion exacto) [x] Mundo y reparto [x] Planos (130) [x] Revisión [x] Mezcla [ ] Portadas y descripción [ ] Render [ ] Entrega
+- [x] Análisis [x] Guion v1 [x] Aprobación y voz (la grabó el usuario con el guion exacto) [x] Mundo y reparto [x] Planos (130) [x] Revisión [x] Mezcla [x] Portadas y descripción [ ] Render [ ] Entrega
 
 ## Mejoras respecto al vídeo anterior
 1. Cada espada es un sistema propio (`espada.js`): hoja, partículas, luz, estela y estallido distintos para fuego, agua, hielo, viento, nieve, frijol, rayo, lendária y lava.
