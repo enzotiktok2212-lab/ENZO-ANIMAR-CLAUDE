@@ -1,0 +1,40 @@
+# Fuente única del guion: [etiqueta] texto alemán ‖ español. «^» = sorpresa. Genera skript.txt, skript_es.txt y skript_elevenlabs.txt y mide los huecos.
+import re
+T='''
+[mysteriously] In dieser Stadt hat jeder nur tausend Schritte am Tag. [serious] ^Beim letzten werden deine Schuhe zu Stein. Bis Mitternacht.‖En esta ciudad, cada uno tiene solo mil pasos al día. Con el último, tus zapatos se vuelven de piedra. Hasta medianoche.
+[mischievously] Stell dir vor, das Klo ist elf Schritte weg. ^Und du hast noch zehn. [deadpan] Genau so steht Herr Wendt da. Seit heute Mittag.‖Imagínate que el váter está a once pasos. Y te quedan diez. Así está el señor Wendt. Desde este mediodía.
+[amused] Bei der Hochzeit meiner Tante fehlte dem Bräutigam ein einziger Schritt bis zum Altar. ^Also haben wir den Altar geschoben.‖En la boda de mi tía, al novio le faltó un solo paso hasta el altar. Así que empujamos el altar.
+[warmly] Die Zahl leuchtet vorne auf dem Schuh. Jeden Morgen steht da tausend. [sad] Nur bei mir nicht. Ich bin Jonte, zehn Jahre alt. ^Und auf meinen Schuhen steht seit meiner Geburt: null.‖El número brilla en la punta del zapato. Cada mañana pone mil. Menos en los míos. Soy Jonte, tengo diez años. Y en mis zapatos pone, desde que nací: cero.
+[serious] Denn ich sitze im Rollstuhl. [sad] „Der Arme“, sagen alle. [mischievously] ^Dabei bin ich der Einzige, der nach dem Mittagessen noch wegkommt.‖Porque voy en silla de ruedas. «Pobrecito», dicen todos. Y eso que soy el único que después de comer todavía puede irse a algún sitio.
+[curious] Komisch war nur Mama. Ihre Bäckerei liegt direkt gegenüber. Achtzig Schritte hin, achtzig zurück. ^Trotzdem war sie jeden Nachmittag um vier aus Stein. [softly] „Ich laufe eben viel“, sagte sie. Und schaute dabei auf meine Räder.‖Lo único raro era mamá. Su panadería está justo enfrente. Ochenta pasos de ida, ochenta de vuelta. Aun así, cada tarde a las cuatro era de piedra. «Es que ando mucho», decía. Y miraba mis ruedas.
+[ominous] Nur einer blieb nie stehen: Herr Vogt. ^Denn er kauft Schritte. Einen Cent pro Stück. [sad] Deshalb stehen die Armen schon beim Frühstück still. [annoyed] Und Herr Vogt joggt. Im Kreis. Damit es jeder sieht.‖Solo uno no se paraba nunca: el señor Vogt. Porque compra pasos. A un céntimo cada uno. Por eso los pobres ya están quietos en el desayuno. Y el señor Vogt hace footing. En círculos. Para que lo vea todo el mundo.
+[nervous] Dann kam der Dienstag. Um sieben Uhr früh sprangen alle Schuhe auf null. ^Viertausend Menschen. Gleichzeitig Stein. [angry] Denn in Herrn Vogts Vertrag stand ganz klein: Er darf auch alles auf einmal holen.‖Entonces llegó el martes. A las siete de la mañana, todos los zapatos saltaron a cero. Cuatro mil personas. De piedra a la vez. Porque en el contrato del señor Vogt ponía, en letra muy pequeña, que también podía llevárselo todo de golpe.
+[amused] Der Bürgermeister in Unterhose. Mein Lehrer mit der Zahnbürste im Mund. [worried] Und Mama in der Tür der Bäckerei, eine Hand nach mir ausgestreckt.‖El alcalde, en calzoncillos. Mi profesor, con el cepillo de dientes en la boca. Y mamá, en la puerta de la panadería, con una mano tendida hacia mí.
+[urgent] Nur Herr Vogt rannte. Mit einem Koffer, der leuchtete. ^Darin war jeder Schritt der Stadt. [ominous] Doch er rannte nicht vor uns weg.‖Solo el señor Vogt corría. Con un maletín que brillaba. Dentro estaban todos los pasos de la ciudad. Pero no huía de nosotros.
+[panicked] ^Er rannte vor dem Damm weg. [angry] Denn den hatte er gebaut. Aus dem billigsten Beton. [whispers] Und seit dieser Nacht hatte der Damm einen Riss.‖Huía de la presa. Porque la había construido él. Con el hormigón más barato. Y desde esa noche, la presa tenía una grieta.
+[serious] Viertausend Menschen saßen fest. Nur einer konnte sie noch retten. [determined] ^Denn Räder machen keine Schritte.‖Cuatro mil personas estaban atrapadas. Solo uno podía salvarlas todavía. Porque las ruedas no dan pasos.
+[excited] Vom Rathaus bis zum Hafen geht es zwei Kilometer bergab. Herr Vogt hatte sechs Millionen Schritte. [mischievously] ^Ich hatte Schwerkraft.‖Del ayuntamiento al puerto hay dos kilómetros cuesta abajo. El señor Vogt tenía seis millones de pasos. Yo tenía la gravedad.
+[excited] Ich löste die Bremse. Dreißig. Fünfzig. Siebzig Stundenkilometer! [confused] ^Plötzlich saß ein Huhn auf meinem Schoß. Ich weiß bis heute nicht, woher.‖Solté el freno. Treinta. Cincuenta. ¡Setenta kilómetros por hora! De repente llevaba una gallina en el regazo. Aún hoy no sé de dónde salió.
+[shocked] Herr Vogt drehte sich um. „Du? Du hast doch null!“ [deadpan] „Genau“, sagte ich. [shouting] ^Rumms!‖El señor Vogt se giró. «¿Tú? ¡Pero si tienes cero!» «Exacto», dije. ¡Pum!
+[amazed] Der Koffer platzte auf, und die Schritte flogen heraus wie Glühwürmchen. Jeder zurück zu seinem Schuh. [excited] Und die ganze Stadt rannte los, den Berg hinauf.‖El maletín reventó y los pasos salieron volando como luciérnagas. Cada uno, de vuelta a su zapato. Y la ciudad entera echó a correr cuesta arriba.
+[curious] Nur ein Haufen blieb liegen. Der größte von allen. Zwei Millionen Schritte. [softly] ^Und auf jedem stand derselbe Name. Mama.‖Solo un montón se quedó en el suelo. El más grande de todos. Dos millones de pasos. Y en cada uno ponía el mismo nombre. Mamá.
+[sad] Sechshundert am Tag. Neun Jahre lang. Darunter lag die Quittung: [whispers] ^„Für einen Rollstuhl.“ [crying] Meine Räder waren ihre Schritte.‖Seiscientos al día. Durante nueve años. Debajo estaba el recibo: «Para una silla de ruedas». Mis ruedas eran sus pasos.
+[panicked] Dann brach der Damm. ^Alle waren oben. Nur ich war ganz unten. [nervous] Und bergauf hilft keine Schwerkraft.‖Entonces reventó la presa. Todos estaban arriba. Solo yo estaba abajo del todo. Y cuesta arriba la gravedad no ayuda.
+[amazed] Da stiegen die zwei Millionen in die Luft. Den ganzen Berg hinauf. Zu einem einzigen Paar Schuhe.‖Entonces los dos millones se elevaron en el aire. Montaña arriba. Hacia un único par de zapatos.
+[emotional] ^Ich hatte Mama noch nie rennen sehen. Sie rannte, als hätte sie neun Jahre darauf gewartet.‖Yo nunca había visto correr a mamá. Corría como si llevara nueve años esperándolo.
+[urgent] Mit einer Hand packte sie meinen Rollstuhl. ^Mit der anderen Herrn Vogt. An der Krawatte. [firmly] „Hier bleibt keiner stehen“, sagte sie.‖Con una mano agarró mi silla. Con la otra, al señor Vogt. Por la corbata. «Aquí no se queda parado nadie», dijo.
+[excited] Hinter uns das Wasser. Tausend Schritte. Zweitausend. Dreitausend! [relieved] ^Und ihre Schuhe wurden nicht zu Stein.‖Detrás, el agua. Mil pasos. Dos mil. ¡Tres mil! Y sus zapatos no se volvieron de piedra.
+[warmly] Heute verkauft hier niemand mehr Schritte. Und jeden Nachmittag um vier, wenn Mama früher zu Stein wurde, ^tanzt sie mit mir über den Marktplatz. [happy] Auf meinen Schuhen steht immer noch null. Aber „der Arme“ sagt keiner mehr.‖Hoy aquí ya nadie vende pasos. Y cada tarde a las cuatro, cuando antes mamá se volvía de piedra, baila conmigo por la plaza. En mis zapatos sigue poniendo cero. Pero «pobrecito» ya no lo dice nadie.
+[mischievously] Herr Vogt hat jetzt auch nur tausend Schritte am Tag. Wir haben ihm sogar eine schöne Wohnung gebaut. [deadpan] ^Das Klo ist genau tausendundeinen Schritt entfernt.‖El señor Vogt ahora también tiene solo mil pasos al día. Hasta le hemos construido un piso muy bonito. El váter está exactamente a mil y un pasos.
+'''
+L=[l.split('‖') for l in T.strip().split('\n')]
+lim=lambda s: re.sub(r' +',' ',re.sub(r'\[[^]]*\]|\^','',s)).strip()
+de=[lim(a) for a,_ in L]
+open('skript.txt','w').write('\n\n'.join(de)+'\n'); open('skript_es.txt','w').write('\n\n'.join(b.strip() for _,b in L)+'\n')
+open('skript_elevenlabs.txt','w').write('\n\n'.join(a.replace('^','') for a,_ in L)+'\n')
+V=4.25; t=0; S=[]
+for tok in re.sub(r'\[[^]]*\]','',' '.join(a for a,_ in L)).split():
+    if tok.startswith(('^','„^')): S.append(t)
+    t+=1/V
+H=[b-a for a,b in zip([0]+S,S+[t])]
+print('palabras',round(t*V),'dur %.0f s'%t,'sorpresas',len(S),'hueco max %.1f'%max(H)); print(' '.join('%.0f'%s for s in S))
