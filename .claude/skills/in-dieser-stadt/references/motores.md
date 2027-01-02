@@ -74,6 +74,10 @@ Copia el archivo a `src/`, ajusta los `import` y dalo de alta en `welt.js`. Los 
 | ciudad nevada con reloj que marca cualquier hora, estación y tren, casa con escalera y puerta que da al mar, mano brillante en la espalda (`glut`), manojos de llaves | `fangen/orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
 | plaza redonda en anillo, cielo de piedra con agujeros de 16 formas (`stein(form)`), multitud de 2.600 con cara que llena cualquier forma, tiza que dibuja, ventanas que se encienden una a una, taller sobre las nubes | `deckel/formen.js`, `orte.js`, `welt.js`, `rollen.js`, `p/` | actual |
 | gigantes de piedra temibles (cuernos, colmillos, máscaras de guerra, venas de luz, dedos articulados con garras) + 100 instanciados que se arrodillan en ola, portón en el cielo con remolino, templo, espadas flotantes en abanico (hasta 60), espada-montaña, ojo tras la rendija | `himmelstuer/titan.js`, `stein.js`, `tempel.js`, `schwert.js`, `stadt2.js`, `p/` | actual |
+| **ocho bestias de esqueleto que actúan** (`macheTier`: tigre, mamut, dragón, topo, ciervo, rinoceronte, oso y perro; mandíbula, `hoch`, `hy`, `sitz`, `liegt`, cadenas, collar con escudo, armadura rota) y manada de 99 (`herde`, `rudel`) que se deshace en huesos | `knochen/tiere.js`, `welt.js` | actual |
+| nigromante de 3 m con cráneo, cuernos y cayado con farol; tres héroes (rayo, hielo con barba que se rompe, piedra); persona convertida en estatua | `knochen/rollen.js` | actual |
+| plaza de cuatro campanas gigantes y carillón de apertura (`TORG`), cementerio de mascotas, cripta de costillas, arena con tribunas y foso | `knochen/orte.js`, `p/1_glocken.js` | actual |
+| rugidos por capas, campanas por material (`glo_f`), huesos, piedra, electricidad y cascabel de nota fija | `knochen/sfx.py` | — |
 
 Herramientas sueltas: `hochzeit/geist.mjs` (en qué fotogramas hay algo recortado delante de la cámara), `herzschlag/riesenstimme.py` (voz grave de gigante), `schach/musica.py` (cambiar de canción a mitad del vídeo).
 

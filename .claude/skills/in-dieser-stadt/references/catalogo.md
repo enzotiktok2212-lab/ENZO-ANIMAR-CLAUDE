@@ -56,6 +56,7 @@ Si manda varias referencias: puntúa cada una con esto y recomienda **las 2 mejo
 | `fangen` | 30-12 | Cada noche se juega a pillar, en invierno y con guantes: a medianoche el que «es» desaparece con el conserje de las llaves; solo te pillan por amor (Papa pilla a Jule para mandarla con Mama) | 184 |
 | `deckel` | 30-12 | Cada mañana cae el cielo, que es de piedra, y hay que estar dentro del agujero; lo que dibujas en la piedra decide la forma del día siguiente. Escribimos «HÖR AUF!» y no hay agujero; quien lo abre a golpes cada noche es el abuelo | 131 |
 | `gertrud` | 29-12 | Una chica que no es humana: todos lo saben y ella no puede enterarse nunca; giro: el que no es humano es también el narrador | 133 |
+| `knochen` | 29-12 | A los 18 tocas una de cuatro campanas; la cuarta despierta a los muertos. El Pastor de Huesos, 99 bestias y una que falta: mi perro. Los «monstruos» eran los guardianes de la ciudad | 162 |
 | `zwillinge` | 29-12 | Los gemelos sienten todo lo que siente el otro (misma referencia que `gemeos`, con los momentos cambiados: cactus/plató, pepinillo/teatro, montaña rusa, molino, boda) | 140 |
 | `pflicht` | 29-12 | Verdad o reto a los 18: el secreto brilla en un letrero sobre tu tejado; «el reto eras tú»… y era solo por una noche (misma referencia que `desafio`, otro final) | 146 |
 | `hunger` | 29-12 | Todos nacen con una fuerza y él solo con hambre: lo que toca se lo come y se queda con el sabor. Giro a mitad: el séptimo nombre es mamá; giro final: ella no come desde antes de que él naciera, porque su hambre lo huele a él | 182 |
